@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+openai
+langchain
+langgraph
+langchain-openai
+qdrant-client
+azure-ai-documentintelligence
+azure-core
+boto3
+aio-pika
+httpx
+python-dotenv
+pytest
+pytest-asyncio
