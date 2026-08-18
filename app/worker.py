@@ -10,12 +10,17 @@ logger = logging.getLogger(__name__)
 
 
 async def main() -> None:
-    """Initialize worker dependencies before starting RabbitMQ consumption."""
+    """Document the remaining composition step for provider implementations."""
     settings = get_settings()
     configure_logging(settings.app_env)
 
-    # Future milestones will connect RabbitMQ, register job handlers, and consume.
-    logger.info("AI worker scaffold initialized; consumer is not implemented yet")
+    # Messaging and handler registration are implemented in WorkerRuntime. Keep
+    # this entrypoint fail-safe until real provider adapters are composed; an
+    # empty consumer would dead-letter valid production commands.
+    logger.info(
+        "AI worker infrastructure is ready; compose exam-import stage adapters "
+        "before enabling consumption (see docs/EXAM_IMPORT_PIPELINE.md)"
+    )
 
 
 if __name__ == "__main__":

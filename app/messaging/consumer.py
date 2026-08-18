@@ -1,24 +1,168 @@
-"""RabbitMQ consumer and handler resolution skeleton."""
+"""Typed RabbitMQ consumer with bounded retry and dead-letter handling."""
 
+import logging
 from collections.abc import Awaitable, Callable
+from dataclasses import dataclass
 
+from aio_pika import DeliveryMode, IncomingMessage, Message
+from aio_pika.abc import AbstractRobustExchange, AbstractRobustQueue
+from pydantic import ValidationError
+
+from app.core.exceptions import JobValidationError, PermanentJobError
 from app.messaging.rabbitmq import RabbitMQConnection
 from app.schemas.jobs import BaseJobMessage
 
+logger = logging.getLogger(__name__)
+
 JobHandler = Callable[[BaseJobMessage], Awaitable[None]]
+FailureHandler = Callable[[BaseJobMessage, Exception], Awaitable[None]]
+
+
+@dataclass(frozen=True, slots=True)
+class HandlerRegistration:
+    message_model: type[BaseJobMessage]
+    handler: JobHandler
+    failure_handler: FailureHandler | None = None
 
 
 class MessageConsumer:
-    """Validate incoming messages, resolve handlers, and manage acknowledgements."""
+    """Deserialize by route and ACK only after successful processing."""
 
-    def __init__(self, connection: RabbitMQConnection) -> None:
+    def __init__(
+        self,
+        connection: RabbitMQConnection,
+        queue_name: str,
+        retry_exchange_name: str,
+        max_retries: int,
+    ) -> None:
         self._connection = connection
-        self._handlers: dict[str, JobHandler] = {}
+        self._queue_name = queue_name
+        self._retry_exchange_name = retry_exchange_name
+        self._max_retries = max_retries
+        self._handlers: dict[str, HandlerRegistration] = {}
+        self._queue: AbstractRobustQueue | None = None
+        self._retry_exchange: AbstractRobustExchange | None = None
+        self._consumer_tag: str | None = None
 
-    def register_handler(self, routing_key: str, handler: JobHandler) -> None:
-        """Register one handler for a routing key."""
-        self._handlers[routing_key] = handler
+    def register_handler(
+        self,
+        routing_key: str,
+        message_model: type[BaseJobMessage],
+        handler: JobHandler,
+        failure_handler: FailureHandler | None = None,
+    ) -> None:
+        if routing_key in self._handlers:
+            raise ValueError(f"handler already registered for {routing_key}")
+        self._handlers[routing_key] = HandlerRegistration(
+            message_model=message_model,
+            handler=handler,
+            failure_handler=failure_handler,
+        )
 
     async def start(self) -> None:
-        """Start consuming in a future implementation milestone."""
-        raise NotImplementedError("RabbitMQ consumption is not implemented")
+        channel = self._connection.channel
+        self._queue = await channel.get_queue(self._queue_name)
+        self._retry_exchange = await channel.get_exchange(self._retry_exchange_name)
+        self._consumer_tag = await self._queue.consume(
+            self._handle_message,
+            no_ack=False,
+        )
+        logger.info("RabbitMQ consumer started queue=%s", self._queue_name)
+
+    async def stop(self) -> None:
+        if self._queue is not None and self._consumer_tag is not None:
+            await self._queue.cancel(self._consumer_tag)
+        self._consumer_tag = None
+
+    async def _handle_message(self, message: IncomingMessage) -> None:
+        routing_key = message.routing_key
+        registration = self._handlers.get(routing_key)
+        if registration is None:
+            logger.error("No handler registered routing_key=%s", routing_key)
+            await message.reject(requeue=False)
+            return
+
+        try:
+            job = registration.message_model.model_validate_json(message.body)
+        except ValidationError as error:
+            logger.error(
+                "Invalid RabbitMQ payload routing_key=%s error=%s",
+                routing_key,
+                error,
+            )
+            await message.reject(requeue=False)
+            return
+
+        try:
+            await registration.handler(job)
+        except (JobValidationError, PermanentJobError) as error:
+            await self._terminal_failure(registration, job, error)
+            await message.reject(requeue=False)
+        except Exception as error:
+            retry_count = self._retry_count(message)
+            if retry_count < self._max_retries:
+                await self._publish_retry(message, retry_count + 1)
+                await message.ack()
+                logger.warning(
+                    "Job scheduled for retry job_id=%s attempt=%s error=%s",
+                    job.job_id,
+                    retry_count + 1,
+                    error,
+                )
+            else:
+                await self._terminal_failure(registration, job, error)
+                await message.reject(requeue=False)
+        else:
+            await message.ack()
+            logger.info("Job completed job_id=%s routing_key=%s", job.job_id, routing_key)
+
+    async def _publish_retry(
+        self,
+        incoming: IncomingMessage,
+        retry_count: int,
+    ) -> None:
+        if self._retry_exchange is None:
+            raise RuntimeError("RabbitMQ consumer has not been started")
+
+        headers = dict(incoming.headers or {})
+        headers["x-retry-count"] = retry_count
+        await self._retry_exchange.publish(
+            Message(
+                body=incoming.body,
+                content_type=incoming.content_type or "application/json",
+                content_encoding=incoming.content_encoding or "utf-8",
+                delivery_mode=DeliveryMode.PERSISTENT,
+                message_id=incoming.message_id,
+                correlation_id=incoming.correlation_id,
+                type=incoming.type,
+                app_id=incoming.app_id,
+                headers=headers,
+            ),
+            routing_key=incoming.routing_key,
+            mandatory=True,
+        )
+
+    @staticmethod
+    def _retry_count(message: IncomingMessage) -> int:
+        raw_count = (message.headers or {}).get("x-retry-count", 0)
+        try:
+            return max(0, int(raw_count))
+        except (TypeError, ValueError):
+            return 0
+
+    @staticmethod
+    async def _terminal_failure(
+        registration: HandlerRegistration,
+        job: BaseJobMessage,
+        error: Exception,
+    ) -> None:
+        logger.error(
+            "Job permanently failed job_id=%s error=%s",
+            job.job_id,
+            error,
+        )
+        if registration.failure_handler is not None:
+            try:
+                await registration.failure_handler(job, error)
+            except Exception:
+                logger.exception("Failed to publish terminal job failure job_id=%s", job.job_id)

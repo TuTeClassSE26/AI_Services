@@ -1,0 +1,348 @@
+# Hướng dẫn phát triển Exam Import Pipeline
+
+Tài liệu này là context kỹ thuật chung cho luồng giáo viên upload đề PDF/DOCX,
+AI trích xuất câu hỏi và giáo viên review trước khi publish. Đây là tài liệu dành
+cho cả Backend, AI và Frontend; contract trong source code là nguồn sự thật cuối
+cùng khi tài liệu và code khác nhau.
+
+## 1. Trạng thái hiện tại
+
+Repo đã có:
+
+- Contract version 1 cho command và event RabbitMQ.
+- Ba model trung gian chính: `DocumentBlock`, `Candidate`, `ReviewIssue`.
+- `ExamImportPipeline` điều phối các stage theo thứ tự cố định.
+- Protocol cho từng stage để có thể triển khai và test độc lập.
+- RabbitMQ durable topology, publisher confirm, manual ACK, bounded retry và DLQ.
+- Handler phát progress, completion và terminal failure event.
+- Unit test mẫu cho contract và pipeline orchestration.
+
+Repo chưa có implementation thật cho S3, preview, Azure extraction, OMML,
+Pix2Tex, GPT structure resolver và artifact storage. Không được bật consumer nhận
+job thật trước khi các adapter này được compose vào `WorkerRuntime`.
+
+## 2. Mục tiêu và nguyên tắc
+
+Luồng MVP:
+
+```text
+Teacher -> BE upload -> S3 original -> RabbitMQ command
+                                      -> AI worker
+                                      -> canonical preview
+                                      -> extraction/formula/normalize
+                                      -> risk/GPT/post-validation
+                                      -> S3 result + preview
+                                      -> RabbitMQ events -> BE
+                                      -> Teacher review -> Verified -> Publish
+```
+
+Các nguyên tắc bắt buộc:
+
+1. File gốc không bị AI thay thế hoặc ghi đè.
+2. BBox luôn tham chiếu canonical preview mà FE đang hiển thị.
+3. BBox trong model trung gian được normalize về `0..1`.
+4. RabbitMQ chỉ mang metadata và object reference, không mang PDF, ảnh hoặc toàn
+   bộ `DocumentBlock[]`.
+5. Azure, Pix2Tex và OpenAI chỉ xuất dữ liệu qua stage interface; pipeline không
+   import SDK của provider.
+6. Job có thể được giao nhiều lần. Mọi side effect phải idempotent theo `jobId`.
+7. Chỉ BE được chuyển workflow từ `reviewRequired` sang `verified/published`.
+
+## 3. Ranh giới trách nhiệm
+
+### Backend
+
+- Validate extension, MIME, kích thước và quyền truy cập.
+- Tạo `ImportJob`, lưu file gốc lên S3 và publish command bằng outbox.
+- Consume event AI theo `eventId` một cách idempotent.
+- Lưu workflow state, teacher correction và lịch sử verify.
+- Chặn publish nếu document chưa verified.
+
+### AI Service
+
+- Consume command, tải file nguồn và tạo canonical preview.
+- Extract text, formula, image, table và BBox.
+- Normalize, đánh giá risk, resolve structure và post-validate.
+- Lưu artifact theo key xác định từ `jobId`.
+- Publish progress/completed/failed event.
+
+### Frontend
+
+- Hiển thị canonical preview do AI trả về.
+- Highlight bằng `pageNumber + bbox`.
+- Chỉ phụ thuộc vào `ReviewIssue`, không phụ thuộc schema Azure/Pix2Tex.
+
+## 4. RabbitMQ contract
+
+Topology mặc định:
+
+| Thành phần | Tên |
+|---|---|
+| Command exchange | `tuteclass.ai.commands` |
+| Event exchange | `tuteclass.ai.events` |
+| Retry exchange | `tuteclass.ai.retry` |
+| Dead-letter exchange | `tuteclass.ai.dead-letter` |
+| Main queue | `ai.exam-import.v1` |
+| Retry queue | `ai.exam-import.retry.v1` |
+| Dead-letter queue | `ai.dead-letter.v1` |
+
+Routing keys:
+
+| Hướng | Routing key | Pydantic model |
+|---|---|---|
+| BE -> AI | `exam.import.requested.v1` | `ExamImportRequested` |
+| AI -> BE | `exam.import.progressed.v1` | `ExamImportProgressed` |
+| AI -> BE | `exam.import.completed.v1` | `ExamImportCompleted` |
+| AI -> BE | `exam.import.failed.v1` | `ExamImportFailed` |
+
+Contract được serialize camelCase để tương thích .NET. Ví dụ command:
+
+```json
+{
+  "schemaVersion": 1,
+  "messageId": "50e73853-d1c7-4970-b6a3-83fdd8f725e5",
+  "jobId": "8a91f905-483f-4245-89a8-571304ff8b44",
+  "jobType": "ai.exam.import",
+  "correlationId": "trace-or-request-id",
+  "requestedAt": "2026-08-18T08:00:00Z",
+  "documentId": "cb55a68b-7784-49e9-8bbc-c54170f71cc0",
+  "tenantId": "6166ff76-9b5f-4222-a250-6c0de5f39e89",
+  "source": {
+    "key": "imports/8a91f905/original.docx",
+    "bucket": "tuteclass",
+    "etag": "source-etag",
+    "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  },
+  "sourceType": "docx",
+  "originalFileName": "de-thi.docx"
+}
+```
+
+Quy tắc xử lý message:
+
+- ACK chỉ sau khi pipeline hoàn thành, artifact đã lưu và completion event đã
+  được broker confirm.
+- Payload sai schema hoặc `PermanentJobError` đi thẳng DLQ.
+- Exception khác được coi là transient và retry tối đa
+  `RABBITMQ_MAX_RETRIES` lần.
+- Retry được publish sang retry exchange; chỉ khi broker confirm thì original
+  message mới được ACK.
+- Khi hết retry, handler phát failed event rồi message được dead-letter.
+- BE phải deduplicate command theo `messageId/jobId`; AI và BE đều phải
+  deduplicate event theo `eventId`.
+
+## 5. Pipeline stage contract
+
+Thứ tự nằm trong `app/pipelines/exam_import_pipeline.py`:
+
+```text
+ExamSourceLoader
+  -> PreviewGenerator
+  -> DocumentExtractor
+  -> FormulaExtractor
+  -> DocumentNormalizer
+  -> RiskEvaluator
+  -> StructureResolver
+  -> PostValidator
+  -> ExamImportArtifactStore
+```
+
+Interface của các stage nằm trong `app/services/exam_import_stages.py`.
+Implementation provider phải tạo ở file riêng, ví dụ:
+
+```text
+app/services/exam_import/
+├── s3_source_loader.py
+├── libreoffice_preview_generator.py
+├── azure_layout_extractor.py
+├── omml_formula_extractor.py
+├── pix2tex_formula_extractor.py
+├── default_document_normalizer.py
+├── rule_based_risk_evaluator.py
+├── openai_structure_resolver.py
+├── default_post_validator.py
+└── s3_artifact_store.py
+```
+
+Không sửa signature của Protocol khi chỉ triển khai một provider. Nếu contract
+thật sự thiếu dữ liệu, thảo luận và sửa contract trước, sau đó cập nhật test.
+
+### Chia việc gợi ý
+
+1. Source + artifact storage: S3 download/upload, deterministic keys, checksum.
+2. Preview: PDF passthrough/render; DOCX -> PDF bằng LibreOffice headless; render
+   page images khi cần crop.
+3. Azure extraction: text/table/figure/formula region và normalized BBox.
+4. DOCX extraction: OOXML paragraph/table/image và OMML -> LaTeX.
+5. Formula OCR: crop formula region, Pix2Tex, timeout/batch handling.
+6. Normalizer: merge OOXML/Azure/Pix2Tex thành `DocumentBlock[]`.
+7. Rule engine: confidence, source disagreement, LaTeX và structure risk.
+8. Structure resolver: strict structured output cho question/choice/multi-part.
+9. Post-validator: question sequence, missing choice/figure, invalid LaTeX.
+10. Worker composition + integration test với RabbitMQ/S3 thật hoặc container.
+
+Mỗi pull request nên giới hạn trong một hoặc hai stage và dùng fake cho các
+stage còn lại.
+
+## 6. Model trung gian
+
+### `DocumentBlock`
+
+- `blockId`: định danh ổn định trong một processing version.
+- `pageNumber`: bắt đầu từ 1.
+- `blockType`: `text`, `formula`, `image`, `table`.
+- `bbox`: tọa độ normalized so với canonical preview.
+- `candidates`: các dự đoán từ Azure/OMML/Pix2Tex/teacher.
+- `metadata`: chỉ dùng cho dữ liệu phụ, không thay thế field có contract rõ.
+
+### `Candidate`
+
+- `source`: nguồn dự đoán.
+- `value`: text hoặc LaTeX.
+- `confidence`: nullable; OMML không bắt buộc có confidence.
+- Không xóa candidate thua cuộc vì cần hiển thị conflict và đánh giá accuracy.
+
+### `ReviewIssue`
+
+- FE chỉ cần hiểu model này để scroll/highlight/review.
+- Issue phải có `pageNumber`; nên có `blockId` và `bbox` nếu xác định được vùng.
+- `severity` dùng để sắp xếp, `status` do workflow review quản lý.
+
+## 7. Artifact layout và idempotency
+
+Key đề xuất:
+
+```text
+imports/{jobId}/original-reference.json
+imports/{jobId}/preview.pdf
+imports/{jobId}/pages/0001.png
+imports/{jobId}/crops/{blockId}.png
+imports/{jobId}/result.json
+imports/{jobId}/provider/azure.json
+```
+
+`result.json` chứa `ExamImportResult`. Completion event chỉ chứa key tới result,
+preview và issue summary. Ghi lại cùng một key phải an toàn; nếu muốn giữ lịch sử
+model thì thêm `processingVersion` vào key.
+
+Không ACK original command trước khi:
+
+1. `result.json` và `preview.pdf` đã được lưu thành công.
+2. Completion event đã được RabbitMQ publisher-confirm.
+
+## 8. Phân loại lỗi
+
+Dùng `PermanentJobError` cho:
+
+- MIME/extension hoặc file signature không hợp lệ.
+- PDF có password mà hệ thống không hỗ trợ.
+- File hỏng, document vượt hard limit.
+- Contract hoặc invariant không thể khôi phục bằng retry.
+
+Dùng exception thông thường hoặc `RetryableJobError` cho:
+
+- Azure/OpenAI/Pix2Tex timeout hoặc rate limit.
+- S3/RabbitMQ/network tạm thời không sẵn sàng.
+
+Không tự viết vòng retry trong từng stage nếu lỗi đã được retry ở message layer,
+trừ retry ngắn do SDK thực hiện và có giới hạn rõ ràng.
+
+## 9. Compose worker sau khi có adapter
+
+`WorkerRuntime` đã đóng gói connection, topology, publisher và consumer. Khi các
+adapter sẵn sàng, composition root trong `app/worker.py` cần làm đúng thứ tự:
+
+```python
+runtime = WorkerRuntime(settings)
+pipeline = ExamImportPipeline(
+    source_loader=...,
+    preview_generator=...,
+    document_extractor=...,
+    formula_extractor=...,
+    normalizer=...,
+    risk_evaluator=...,
+    structure_resolver=...,
+    post_validator=...,
+    artifact_store=...,
+)
+handler = ExamImportHandler(pipeline, runtime.event_publisher)
+runtime.register_exam_import_handler(handler)
+await runtime.start()
+```
+
+Sau đó giữ process sống cho tới signal và luôn gọi `await runtime.close()` trong
+`finally`. Không đặt provider construction bên trong handler hoặc pipeline.
+
+## 10. Local setup và test
+
+Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pytest -q
+```
+
+Nếu không activate environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+Linux/macOS:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest -q
+```
+
+Khởi động hạ tầng local:
+
+```powershell
+Copy-Item .env.example .env
+docker compose up --build rabbitmq qdrant
+```
+
+`docker-compose.yml` đọc `.env.example` làm mặc định và `.env` làm override nếu
+tồn tại. Không commit `.env`.
+
+### Test bắt buộc cho mỗi stage
+
+- Happy path với fixture nhỏ.
+- Invalid input/permanent error.
+- Timeout/transient error.
+- Contract camelCase nếu thay đổi schema RabbitMQ.
+- Golden test cho BBox/OMML/formula normalization nếu output có tính xác định.
+
+Integration test RabbitMQ phải xác minh ít nhất:
+
+- Success -> ACK và completion event.
+- Transient failure -> retry queue -> main queue.
+- Exhausted retry -> failed event + DLQ.
+- Duplicate `jobId` không tạo artifact hoặc business record trùng.
+
+## 11. Definition of Done cho MVP
+
+- PDF và DOCX fixture đều tạo được canonical preview.
+- BBox highlight khớp preview trên ít nhất bộ golden documents đã thống nhất.
+- Có text/formula/image/table extraction cơ bản.
+- OMML được ưu tiên, image formula có candidate Pix2Tex.
+- Conflict tạo đúng `ReviewIssue` và severity.
+- GPT structured output được validate bằng Pydantic, không dùng raw JSON tự do.
+- Post-validator bắt được missing choice/figure, sequence và invalid LaTeX.
+- Result/artifact idempotent theo `jobId`.
+- Retry/DLQ và failure event đã có integration test.
+- BE bắt buộc teacher verify trước publish.
+- Log có `jobId`, `messageId`, `correlationId`, stage và duration; không log file
+  content, credentials hoặc presigned URL.
+
+## 12. Những điều chưa làm trong MVP
+
+- Handwriting, PPTX, auto-publish.
+- Fine-tune model hoặc risk ML model riêng.
+- Vision model cho toàn bộ document.
+- Multi-OCR voting phức tạp.
+- Cho AI Service ghi trực tiếp vào database của Backend.

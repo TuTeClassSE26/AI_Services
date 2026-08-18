@@ -108,5 +108,15 @@ GET http://localhost:8000/api/v1/health
 - `schemas/`: Pydantic API, queue message, and internal data contracts.
 - `core/`: environment configuration, logging, exceptions, and constants.
 
-All provider calls, production RabbitMQ behavior, and AI feature logic are
-intentionally left unimplemented in this initial scaffold.
+The shared runtime foundation and exam-import RabbitMQ behavior are implemented.
+Provider calls and feature-specific AI logic remain explicit stage interfaces for
+incremental implementation.
+
+## Exam import development
+
+The versioned RabbitMQ contracts, deterministic pipeline boundaries, retry/DLQ
+topology, and team implementation guide for PDF/DOCX exam import are documented
+in [`docs/EXAM_IMPORT_PIPELINE.md`](docs/EXAM_IMPORT_PIPELINE.md).
+
+The five-day, three-member AI-only delivery plan is available in
+[`docs/EXAM_IMPORT_5_DAY_TEAM_PLAN.md`](docs/EXAM_IMPORT_5_DAY_TEAM_PLAN.md).

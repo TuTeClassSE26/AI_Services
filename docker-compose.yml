@@ -3,8 +3,10 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.api
-    env_file:
-      - .env.example
+    env_file: &ai-env-files
+      - path: .env.example
+      - path: .env
+        required: false
     environment:
       QDRANT_URL: http://qdrant:6333
       RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
@@ -20,8 +22,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.worker
-    env_file:
-      - .env.example
+    env_file: *ai-env-files
     environment:
       QDRANT_URL: http://qdrant:6333
       RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/

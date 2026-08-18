@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -28,6 +29,16 @@ class Settings(BaseSettings):
     aws_s3_bucket: str | None = None
 
     rabbitmq_url: str = "amqp://guest:guest@localhost:5672/"
+    rabbitmq_command_exchange: str = "tuteclass.ai.commands"
+    rabbitmq_event_exchange: str = "tuteclass.ai.events"
+    rabbitmq_retry_exchange: str = "tuteclass.ai.retry"
+    rabbitmq_dead_letter_exchange: str = "tuteclass.ai.dead-letter"
+    rabbitmq_exam_import_queue: str = "ai.exam-import.v1"
+    rabbitmq_exam_import_retry_queue: str = "ai.exam-import.retry.v1"
+    rabbitmq_dead_letter_queue: str = "ai.dead-letter.v1"
+    rabbitmq_prefetch_count: int = Field(default=1, ge=1)
+    rabbitmq_retry_delay_ms: int = Field(default=30_000, ge=1_000)
+    rabbitmq_max_retries: int = Field(default=3, ge=0)
 
     backend_internal_base_url: str = "http://localhost:5000"
     backend_internal_api_key: str | None = None

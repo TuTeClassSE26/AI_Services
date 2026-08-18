@@ -2,6 +2,7 @@
 
 from datetime import UTC, datetime
 from enum import StrEnum
+from typing import Literal
 from uuid import UUID, uuid4
 
 from pydantic import Field
@@ -10,6 +11,7 @@ from app.schemas.common import APIModel
 
 
 class JobType(StrEnum):
+    EXAM_IMPORT = "ai.exam.import"
     DOCUMENT_PROCESS = "ai.document.process"
     EXERCISE_GENERATE = "ai.exercise.generate"
     STUDENT_ANALYZE = "ai.student.analyze"
@@ -18,12 +20,16 @@ class JobType(StrEnum):
 
 
 class JobStatus(StrEnum):
+    QUEUED = "queued"
     PROCESSING = "processing"
+    RETRYING = "retrying"
     COMPLETED = "completed"
     FAILED = "failed"
 
 
 class BaseJobMessage(APIModel):
+    schema_version: Literal[1] = 1
+    message_id: UUID = Field(default_factory=uuid4)
     job_id: UUID = Field(default_factory=uuid4)
     job_type: JobType
     correlation_id: str | None = None

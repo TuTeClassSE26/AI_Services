@@ -11,3 +11,11 @@ class ExternalServiceError(AIServiceError):
 
 class JobValidationError(AIServiceError):
     """Raised when an asynchronous job payload is invalid."""
+
+
+class PermanentJobError(AIServiceError):
+    """Raised when retrying a job cannot make it succeed."""
+
+
+class RetryableJobError(AIServiceError):
+    """Raised when a transient dependency failure may succeed after retrying."""
