@@ -5,11 +5,30 @@ Add one adapter per module and implement the protocols declared in
 package so the pipeline remains provider-independent.
 """
 
+from app.services.exam_import.llm_structure_resolver import (
+    LLMStructureResolver,
+)
 from app.services.exam_import.openai_structure_resolver import (
     OpenAIStructureResolver,
 )
+from app.services.exam_import.risk_rules import (
+    CandidateConflictRule,
+    EmptyBlockAnomalyRule,
+    LowConfidenceRule,
+    RiskRule,
+    UnbalancedLatexRule,
+    get_default_risk_rules,
+)
 from app.services.exam_import.rule_based_risk_evaluator import RuleBasedRiskEvaluator
 
-__all__ = ["OpenAIStructureResolver", "RuleBasedRiskEvaluator"]
-
-
+__all__ = [
+    "CandidateConflictRule",
+    "EmptyBlockAnomalyRule",
+    "LLMStructureResolver",
+    "LowConfidenceRule",
+    "OpenAIStructureResolver",
+    "RiskRule",
+    "RuleBasedRiskEvaluator",
+    "UnbalancedLatexRule",
+    "get_default_risk_rules",
+]

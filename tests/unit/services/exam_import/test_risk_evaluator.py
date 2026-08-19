@@ -2,10 +2,8 @@
 
 import json
 from pathlib import Path
-from uuid import uuid4
 
 import pytest
-
 from app.schemas.exam_imports import (
     BlockType,
     Candidate,
@@ -28,7 +26,9 @@ async def test_evaluate_empty_blocks_safe(evaluator: RuleBasedRiskEvaluator) -> 
 
 
 @pytest.mark.asyncio
-async def test_evaluate_structure_anomaly_empty_block(evaluator: RuleBasedRiskEvaluator) -> None:
+async def test_evaluate_structure_anomaly_empty_block(
+    evaluator: RuleBasedRiskEvaluator,
+) -> None:
     block = DocumentBlock(
         page_number=1,
         block_type=BlockType.TEXT,
@@ -42,7 +42,44 @@ async def test_evaluate_structure_anomaly_empty_block(evaluator: RuleBasedRiskEv
 
 
 @pytest.mark.asyncio
-async def test_evaluate_low_confidence_candidate(evaluator: RuleBasedRiskEvaluator) -> None:
+async def test_evaluate_structure_anomaly_whitespace_only(
+    evaluator: RuleBasedRiskEvaluator,
+) -> None:
+    block = DocumentBlock(
+        page_number=1,
+        block_type=BlockType.TEXT,
+        text="   \t\n   ",
+        candidates=[],
+    )
+    issues = await evaluator.evaluate([block])
+    assert len(issues) == 1
+    assert issues[0].issue_type == ReviewIssueType.STRUCTURE_ANOMALY
+
+
+@pytest.mark.asyncio
+async def test_evaluate_image_and_table_blocks_with_bbox_not_anomalous(
+    evaluator: RuleBasedRiskEvaluator,
+) -> None:
+    from app.schemas.exam_imports import BoundingBox
+
+    image_block = DocumentBlock(
+        page_number=1,
+        block_type=BlockType.IMAGE,
+        bbox=BoundingBox(x=0.1, y=0.1, width=0.5, height=0.5),
+    )
+    table_block = DocumentBlock(
+        page_number=1,
+        block_type=BlockType.TABLE,
+        bbox=BoundingBox(x=0.0, y=0.1, width=0.8, height=0.4),
+    )
+    issues = await evaluator.evaluate([image_block, table_block])
+    assert issues == []
+
+
+@pytest.mark.asyncio
+async def test_evaluate_low_confidence_candidate(
+    evaluator: RuleBasedRiskEvaluator,
+) -> None:
     block = DocumentBlock(
         page_number=1,
         block_type=BlockType.TEXT,
@@ -59,7 +96,9 @@ async def test_evaluate_low_confidence_candidate(evaluator: RuleBasedRiskEvaluat
 
 
 @pytest.mark.asyncio
-async def test_evaluate_formula_conflict(evaluator: RuleBasedRiskEvaluator) -> None:
+async def test_evaluate_formula_conflict_multi_source(
+    evaluator: RuleBasedRiskEvaluator,
+) -> None:
     block = DocumentBlock(
         page_number=1,
         block_type=BlockType.FORMULA,
@@ -71,29 +110,63 @@ async def test_evaluate_formula_conflict(evaluator: RuleBasedRiskEvaluator) -> N
     )
     issues = await evaluator.evaluate([block])
     assert any(i.issue_type == ReviewIssueType.FORMULA_CONFLICT for i in issues)
-    conflict_issue = next(i for i in issues if i.issue_type == ReviewIssueType.FORMULA_CONFLICT)
+    conflict_issue = next(
+        i for i in issues if i.issue_type == ReviewIssueType.FORMULA_CONFLICT
+    )
     assert conflict_issue.severity == RiskSeverity.HIGH
     assert len(conflict_issue.candidates) == 2
+    assert "multiple sources" in conflict_issue.message
 
 
 @pytest.mark.asyncio
-async def test_evaluate_invalid_latex(evaluator: RuleBasedRiskEvaluator) -> None:
+async def test_evaluate_conflict_single_source(
+    evaluator: RuleBasedRiskEvaluator,
+) -> None:
+    block = DocumentBlock(
+        page_number=1,
+        block_type=BlockType.TEXT,
+        text="x + 1",
+        candidates=[
+            Candidate(source="azure", value="x + 1", confidence=0.9),
+            Candidate(source="azure", value="x + 2", confidence=0.9),
+        ],
+    )
+    issues = await evaluator.evaluate([block])
+    assert any(i.issue_type == ReviewIssueType.IDENTITY_CONFLICT for i in issues)
+    conflict_issue = next(
+        i for i in issues if i.issue_type == ReviewIssueType.IDENTITY_CONFLICT
+    )
+    assert (
+        "single source" in conflict_issue.message or "azure" in conflict_issue.message
+    )
+
+
+@pytest.mark.asyncio
+async def test_evaluate_invalid_latex_deterministic_order(
+    evaluator: RuleBasedRiskEvaluator,
+) -> None:
+    # Multiple invalid candidates: should deterministically flag the first one encountered
     block = DocumentBlock(
         page_number=1,
         block_type=BlockType.FORMULA,
-        text="\\sqrt{x + 1",
+        text="\\frac{a",
         candidates=[
-            Candidate(source="pix2tex", value="\\sqrt{x + 1", confidence=0.9),
+            Candidate(source="azure", value="\\frac{a", confidence=0.9),
+            Candidate(source="pix2tex", value="\\sqrt{b", confidence=0.9),
         ],
     )
     issues = await evaluator.evaluate([block])
     assert any(i.issue_type == ReviewIssueType.INVALID_LATEX for i in issues)
-    latex_issue = next(i for i in issues if i.issue_type == ReviewIssueType.INVALID_LATEX)
-    assert latex_issue.severity == RiskSeverity.HIGH
+    latex_issue = next(
+        i for i in issues if i.issue_type == ReviewIssueType.INVALID_LATEX
+    )
+    assert "\\frac{a" in latex_issue.message
 
 
 @pytest.mark.asyncio
-async def test_evaluate_golden_fixture_blocks(evaluator: RuleBasedRiskEvaluator) -> None:
+async def test_evaluate_golden_fixture_blocks(
+    evaluator: RuleBasedRiskEvaluator,
+) -> None:
     fixture_path = Path("tests/fixtures/exam_import/expected/document_blocks.json")
     assert fixture_path.exists(), "document_blocks.json fixture must exist"
 
@@ -109,3 +182,34 @@ async def test_evaluate_golden_fixture_blocks(evaluator: RuleBasedRiskEvaluator)
     assert ReviewIssueType.FORMULA_CONFLICT in issue_types
     assert ReviewIssueType.INVALID_LATEX in issue_types
     assert ReviewIssueType.STRUCTURE_ANOMALY in issue_types
+
+
+@pytest.mark.asyncio
+async def test_evaluate_with_custom_rule_plugin() -> None:
+    """Test that custom RiskRule plugins can be plugged into RuleBasedRiskEvaluator seamlessly."""
+    from app.schemas.exam_imports import ReviewIssue
+
+    class CustomWatermarkRule:
+        def evaluate_block(self, block: DocumentBlock) -> list[ReviewIssue]:
+            if block.text and "WATERMARK" in block.text:
+                return [
+                    ReviewIssue(
+                        page_number=block.page_number,
+                        block_id=block.block_id,
+                        issue_type=ReviewIssueType.STRUCTURE_ANOMALY,
+                        severity=RiskSeverity.HIGH,
+                        message="Watermark text detected",
+                    )
+                ]
+            return []
+
+    custom_evaluator = RuleBasedRiskEvaluator(rules=[CustomWatermarkRule()])
+    block = DocumentBlock(
+        page_number=1,
+        block_type=BlockType.TEXT,
+        text="Sample test with WATERMARK text",
+    )
+    issues = await custom_evaluator.evaluate([block])
+    assert len(issues) == 1
+    assert issues[0].message == "Watermark text detected"
+    assert issues[0].severity == RiskSeverity.HIGH

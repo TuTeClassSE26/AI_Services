@@ -1,62 +1,67 @@
-"""Unit tests for OpenAIStructureResolver."""
+"""Unit tests for LLMStructureResolver and OpenAIStructureResolver."""
 
 import json
 from pathlib import Path
 from unittest.mock import AsyncMock
-from uuid import UUID, uuid4
+from uuid import uuid4
 
 import pytest
-
-from app.clients.openai_client import OpenAIClient
-from app.core.exceptions import JobValidationError, PermanentJobError, RetryableJobError
+from app.clients.base_llm import LLMClient
+from app.core.exceptions import PermanentJobError, RetryableJobError
 from app.schemas.exam_imports import (
     BlockType,
     Candidate,
     DocumentBlock,
     QuestionChoice,
-    ReviewIssue,
-    ReviewIssueType,
-    RiskSeverity,
     StructuredQuestion,
 )
-from app.services.exam_import.openai_structure_resolver import (
+from app.services.exam_import.llm_structure_resolver import (
     ExtractedQuestionItem,
     ExtractedQuestionsResponse,
+    LLMStructureResolver,
+)
+from app.services.exam_import.openai_structure_resolver import (
     OpenAIStructureResolver,
 )
 
 
 @pytest.fixture
-def mock_openai_client() -> AsyncMock:
-    return AsyncMock(spec=OpenAIClient)
+def mock_llm_client() -> AsyncMock:
+    return AsyncMock(spec=LLMClient)
 
 
 @pytest.mark.asyncio
-async def test_resolve_empty_blocks_returns_empty(mock_openai_client: AsyncMock) -> None:
-    resolver = OpenAIStructureResolver(client=mock_openai_client)
+async def test_resolve_empty_blocks_returns_empty(mock_llm_client: AsyncMock) -> None:
+    resolver = LLMStructureResolver(client=mock_llm_client)
     result = await resolver.resolve(blocks=[], issues=[])
     assert result == []
-    mock_openai_client.create_structured_completion.assert_not_called()
+    mock_llm_client.create_structured_completion.assert_not_called()
 
 
 @pytest.mark.asyncio
-async def test_resolve_single_choice_question_success(mock_openai_client: AsyncMock) -> None:
+async def test_resolve_single_choice_question_success(
+    mock_llm_client: AsyncMock,
+) -> None:
     b1_id = uuid4()
     b2_id = uuid4()
 
-    mock_openai_client.create_structured_completion.return_value = ExtractedQuestionsResponse(
-        questions=[
-            ExtractedQuestionItem(
-                sequence=1,
-                stem="Tính đạo hàm của hàm số y = x^2",
-                choices=[
-                    QuestionChoice(label="A", content="2x", source_block_ids=[b2_id]),
-                    QuestionChoice(label="B", content="x", source_block_ids=[]),
-                ],
-                answer="A",
-                source_block_ids=[b1_id, b2_id],
-            )
-        ]
+    mock_llm_client.create_structured_completion.return_value = (
+        ExtractedQuestionsResponse(
+            questions=[
+                ExtractedQuestionItem(
+                    sequence=1,
+                    stem="Tính đạo hàm của hàm số y = x^2",
+                    choices=[
+                        QuestionChoice(
+                            label="A", content="2x", source_block_ids=[b2_id]
+                        ),
+                        QuestionChoice(label="B", content="x", source_block_ids=[]),
+                    ],
+                    answer="A",
+                    source_block_ids=[b1_id, b2_id],
+                )
+            ]
+        )
     )
 
     blocks = [
@@ -71,10 +76,13 @@ async def test_resolve_single_choice_question_success(mock_openai_client: AsyncM
             page_number=1,
             block_type=BlockType.TEXT,
             text="A. 2x  B. x",
+            candidates=[
+                Candidate(source="azure", value="A. 2x  B. x", confidence=0.95),
+            ],
         ),
     ]
 
-    resolver = OpenAIStructureResolver(client=mock_openai_client)
+    resolver = LLMStructureResolver(client=mock_llm_client, model_name="gpt-4o")
     questions = await resolver.resolve(blocks=blocks, issues=[])
 
     assert len(questions) == 1
@@ -87,10 +95,39 @@ async def test_resolve_single_choice_question_success(mock_openai_client: AsyncM
     assert q.answer == "A"
     assert b1_id in q.source_block_ids
 
+    # Verify model override and payload candidate metadata were passed
+    mock_llm_client.create_structured_completion.assert_called_once()
+    call_kwargs = mock_llm_client.create_structured_completion.call_args.kwargs
+    assert call_kwargs["model"] == "gpt-4o"
+    messages = call_kwargs["messages"]
+    assert "candidates" in messages[1]["content"]
+    assert "0.95" in messages[1]["content"]
+
 
 @pytest.mark.asyncio
-async def test_resolve_provider_timeout_is_retryable(mock_openai_client: AsyncMock) -> None:
-    mock_openai_client.create_structured_completion.side_effect = RetryableJobError("OpenAI timeout")
+async def test_resolve_backward_compatible_openai_resolver(
+    mock_llm_client: AsyncMock,
+) -> None:
+    mock_llm_client.create_structured_completion.return_value = (
+        ExtractedQuestionsResponse(questions=[])
+    )
+    resolver = OpenAIStructureResolver(client=mock_llm_client)
+    res = await resolver.resolve(
+        blocks=[
+            DocumentBlock(page_number=1, block_type=BlockType.TEXT, text="Test"),
+        ],
+        issues=[],
+    )
+    assert res == []
+
+
+@pytest.mark.asyncio
+async def test_resolve_provider_timeout_is_retryable(
+    mock_llm_client: AsyncMock,
+) -> None:
+    mock_llm_client.create_structured_completion.side_effect = RetryableJobError(
+        "LLM timeout"
+    )
 
     block = DocumentBlock(
         page_number=1,
@@ -98,15 +135,17 @@ async def test_resolve_provider_timeout_is_retryable(mock_openai_client: AsyncMo
         text="Câu 1: Câu hỏi mẫu",
     )
 
-    resolver = OpenAIStructureResolver(client=mock_openai_client)
+    resolver = LLMStructureResolver(client=mock_llm_client)
 
     with pytest.raises(RetryableJobError):
         await resolver.resolve(blocks=[block], issues=[])
 
 
 @pytest.mark.asyncio
-async def test_resolve_permanent_error_propagates(mock_openai_client: AsyncMock) -> None:
-    mock_openai_client.create_structured_completion.side_effect = PermanentJobError("API Key missing")
+async def test_resolve_permanent_error_propagates(mock_llm_client: AsyncMock) -> None:
+    mock_llm_client.create_structured_completion.side_effect = PermanentJobError(
+        "API Key missing"
+    )
 
     block = DocumentBlock(
         page_number=1,
@@ -114,16 +153,20 @@ async def test_resolve_permanent_error_propagates(mock_openai_client: AsyncMock)
         text="Câu 1: Câu hỏi mẫu",
     )
 
-    resolver = OpenAIStructureResolver(client=mock_openai_client)
+    resolver = LLMStructureResolver(client=mock_llm_client)
 
     with pytest.raises(PermanentJobError):
         await resolver.resolve(blocks=[block], issues=[])
 
 
 @pytest.mark.asyncio
-async def test_resolve_golden_fixture_blocks(mock_openai_client: AsyncMock) -> None:
-    blocks_fixture_path = Path("tests/fixtures/exam_import/expected/document_blocks.json")
-    expected_fixture_path = Path("tests/fixtures/exam_import/expected/structured_questions.json")
+async def test_resolve_golden_fixture_blocks(mock_llm_client: AsyncMock) -> None:
+    blocks_fixture_path = Path(
+        "tests/fixtures/exam_import/expected/document_blocks.json"
+    )
+    expected_fixture_path = Path(
+        "tests/fixtures/exam_import/expected/structured_questions.json"
+    )
 
     with open(blocks_fixture_path, encoding="utf-8") as f:
         blocks_data = json.load(f)
@@ -131,22 +174,26 @@ async def test_resolve_golden_fixture_blocks(mock_openai_client: AsyncMock) -> N
         expected_data = json.load(f)
 
     blocks = [DocumentBlock.model_validate(item) for item in blocks_data]
-    expected_questions = [StructuredQuestion.model_validate(item) for item in expected_data]
+    expected_questions = [
+        StructuredQuestion.model_validate(item) for item in expected_data
+    ]
 
-    mock_openai_client.create_structured_completion.return_value = ExtractedQuestionsResponse(
-        questions=[
-            ExtractedQuestionItem(
-                sequence=q.sequence,
-                stem=q.stem,
-                choices=q.choices,
-                answer=q.answer,
-                source_block_ids=q.source_block_ids,
-            )
-            for q in expected_questions
-        ]
+    mock_llm_client.create_structured_completion.return_value = (
+        ExtractedQuestionsResponse(
+            questions=[
+                ExtractedQuestionItem(
+                    sequence=q.sequence,
+                    stem=q.stem,
+                    choices=q.choices,
+                    answer=q.answer,
+                    source_block_ids=q.source_block_ids,
+                )
+                for q in expected_questions
+            ]
+        )
     )
 
-    resolver = OpenAIStructureResolver(client=mock_openai_client)
+    resolver = LLMStructureResolver(client=mock_llm_client)
     resolved = await resolver.resolve(blocks=blocks, issues=[])
 
     assert len(resolved) == len(expected_questions)
