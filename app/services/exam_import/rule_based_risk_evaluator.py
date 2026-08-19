@@ -1,8 +1,6 @@
 """Rule-based risk evaluator for exam import document blocks."""
 
 import re
-from typing import Any
-from uuid import UUID
 
 from app.schemas.exam_imports import (
     BlockType,
@@ -15,12 +13,29 @@ from app.schemas.exam_imports import (
 
 
 class RuleBasedRiskEvaluator:
-    """Evaluates risks on normalized document blocks using deterministic rules."""
+    """Evaluates risks on normalized document blocks using deterministic rules.
+
+    Implements the ``RiskEvaluator`` protocol from ``app.services.exam_import_stages``.
+    Detects empty/anomalous blocks, low confidence OCR/extraction candidates,
+    disagreements between multi-source candidates, and unbalanced LaTeX syntax.
+
+    Args:
+        confidence_threshold: Minimum confidence score (0.0 to 1.0) below which
+            a candidate is flagged as low confidence. Defaults to 0.75.
+    """
 
     def __init__(self, confidence_threshold: float = 0.75) -> None:
         self._confidence_threshold = confidence_threshold
 
     async def evaluate(self, blocks: list[DocumentBlock]) -> list[ReviewIssue]:
+        """Evaluate deterministic risks on normalized document blocks.
+
+        Args:
+            blocks: List of normalized document blocks to inspect.
+
+        Returns:
+            List of detected review issues, preserving block positions and candidates.
+        """
         issues: list[ReviewIssue] = []
 
         for block in blocks:
@@ -85,10 +100,25 @@ class RuleBasedRiskEvaluator:
         return issues
 
     def _normalize_text(self, text: str) -> str:
-        """Normalize whitespace and basic symbols for comparing candidate values."""
+        """Normalize whitespace and basic symbols for comparing candidate values.
+
+        Args:
+            text: Raw candidate string value.
+
+        Returns:
+            Normalized string without whitespace for invariant comparison.
+        """
         return re.sub(r"\s+", "", text).strip()
 
     def _check_latex_syntax(self, block: DocumentBlock) -> list[ReviewIssue]:
+        """Validate syntax balance for formula blocks and LaTeX expressions.
+
+        Args:
+            block: Document block containing text and candidate representations.
+
+        Returns:
+            List of invalid LaTeX review issues if unbalanced tokens are detected.
+        """
         issues: list[ReviewIssue] = []
         texts_to_check: list[str] = []
 
@@ -117,13 +147,20 @@ class RuleBasedRiskEvaluator:
         return issues
 
     def _is_latex_balanced(self, text: str) -> bool:
-        """Check if curly braces, brackets, and math dollar delimiters are balanced."""
+        """Check if curly braces, brackets, parentheses, and math delimiters are balanced.
+
+        Args:
+            text: Mathematical expression or LaTeX text to check.
+
+        Returns:
+            True if all delimiters are properly paired and balanced, False otherwise.
+        """
         stack: list[str] = []
         pairs = {"{": "}", "[": "]", "(": ")"}
         in_escape = False
 
         dollar_count = 0
-        for i, char in enumerate(text):
+        for char in text:
             if in_escape:
                 in_escape = False
                 continue
@@ -149,3 +186,4 @@ class RuleBasedRiskEvaluator:
             return False
 
         return True
+
