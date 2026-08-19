@@ -38,7 +38,7 @@ class Settings(BaseSettings):
     rabbitmq_dead_letter_queue: str = "ai.dead-letter.v1"
     rabbitmq_prefetch_count: int = Field(default=1, ge=1)
     rabbitmq_retry_delay_ms: int = Field(default=30_000, ge=1_000)
-    rabbitmq_max_retries: int = Field(default=3, ge=0)
+    rabbitmq_max_retries: int = Field(default=2, ge=0)
 
     backend_internal_base_url: str = "http://localhost:5000"
     backend_internal_api_key: str | None = None

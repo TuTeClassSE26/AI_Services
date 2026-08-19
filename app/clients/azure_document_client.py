@@ -24,7 +24,17 @@ from app.schemas.documents import ParsedDocument
 logger = logging.getLogger(__name__)
 
 _RETRYABLE_STATUS_CODES = frozenset({408, 429, 500, 502, 503, 504})
-_PERMANENT_STATUS_CODES = frozenset({400, 401, 403, 404, 415, 422})
+_PERMANENT_STATUS_CODES = frozenset({400, 401, 403, 404, 409, 413, 415, 422})
+_TOO_LARGE_MARKERS = (
+    "too large",
+    "payload too large",
+    "request entity too large",
+    "max size",
+    "maximum size",
+    "content length",
+    "file size",
+    "limit exceeded",
+)
 _LAYOUT_MODEL_ID = "prebuilt-layout"
 _DEFAULT_TIMEOUT_SECONDS = 60.0
 
@@ -66,7 +76,8 @@ class AzureDocumentClient:
 
     Args:
         settings: Application settings containing Azure endpoint and key.
-        timeout_seconds: Maximum seconds to wait for analyze + polling.
+        timeout_seconds: Maximum seconds for the entire Azure call, including
+            the initial request and polling.
         sdk_client: Optional injected async SDK client (tests only).
     """
 
@@ -99,8 +110,8 @@ class AzureDocumentClient:
             Pages and regions without Azure SDK types.
 
         Raises:
-            PermanentJobError: Empty content, missing credentials, or
-                unsupported/invalid document.
+            PermanentJobError: Empty content, missing credentials,
+                unsupported/invalid document, or document too large.
             RetryableJobError: Timeout, rate limit, or transient Azure error.
         """
         if not content:
@@ -135,13 +146,16 @@ class AzureDocumentClient:
             return await self._poll_analyze(sdk_client, content)
 
     async def _poll_analyze(self, sdk_client: Any, content: bytes) -> Any:
-        poller = await sdk_client.begin_analyze_document(
-            _LAYOUT_MODEL_ID,
-            body=content,
-            content_type="application/pdf",
-            features=[DocumentAnalysisFeature.FORMULAS],
-        )
-        return await asyncio.wait_for(poller.result(), timeout=self._timeout_seconds)
+        async def _analyze() -> Any:
+            poller = await sdk_client.begin_analyze_document(
+                _LAYOUT_MODEL_ID,
+                body=content,
+                content_type="application/pdf",
+                features=[DocumentAnalysisFeature.FORMULAS],
+            )
+            return await poller.result()
+
+        return await asyncio.wait_for(_analyze(), timeout=self._timeout_seconds)
 
     def _require_credentials(self) -> tuple[str, str]:
         if not self._endpoint or not self._api_key:
@@ -204,9 +218,9 @@ def layout_result_from_analyze_result(result: Any) -> AzureLayoutResult:
         if page_number not in page_numbers:
             continue
         for formula in getattr(page, "formulas", None) or ():
-            polygon = tuple(getattr(formula, "polygon", None) or ())
+            polygon = flatten_polygon(getattr(formula, "polygon", None))
             text = getattr(formula, "value", None)
-            if not polygon or not text:
+            if len(polygon) < 4 or not text:
                 logger.warning(
                     "Skipping Azure formula missing polygon or value page_number=%s",
                     page_number,
@@ -217,7 +231,7 @@ def layout_result_from_analyze_result(result: Any) -> AzureLayoutResult:
                     kind="formula",
                     page_number=int(page_number),
                     text=str(text),
-                    polygon=tuple(float(value) for value in polygon),
+                    polygon=polygon,
                     confidence=_optional_confidence(getattr(formula, "confidence", None)),
                 )
             )
@@ -261,7 +275,7 @@ def _region_from_element(
         return None
     first = regions[0]
     page_number = getattr(first, "page_number", None)
-    polygon = tuple(getattr(first, "polygon", None) or ())
+    polygon = flatten_polygon(getattr(first, "polygon", None))
     if page_number is None or page_number not in page_numbers or len(polygon) < 4:
         logger.warning(
             "Skipping Azure %s region with incomplete geometry page_number=%s",
@@ -273,9 +287,55 @@ def _region_from_element(
         kind=kind,
         page_number=int(page_number),
         text=str(text) if text else None,
-        polygon=tuple(float(value) for value in polygon),
+        polygon=polygon,
         confidence=_optional_confidence(confidence),
     )
+
+
+def flatten_polygon(raw: Any) -> tuple[float, ...]:
+    """Normalize Azure polygon payloads to a flat ``x, y, x, y, ...`` tuple.
+
+    Accepts the SDK's usual ``list[float]`` and the alternate point forms
+    ``[{x, y}, ...]``, objects with ``x``/``y``, or ``[[x, y], ...]``.
+    """
+    if raw is None:
+        return ()
+    if not isinstance(raw, (list, tuple)):
+        return ()
+    if not raw:
+        return ()
+
+    first = raw[0]
+    if isinstance(first, (int, float)):
+        try:
+            return tuple(float(value) for value in raw)
+        except (TypeError, ValueError):
+            return ()
+
+    coords: list[float] = []
+    for point in raw:
+        if isinstance(point, dict) and "x" in point and "y" in point:
+            try:
+                coords.extend((float(point["x"]), float(point["y"])))
+            except (TypeError, ValueError):
+                return ()
+            continue
+        x = getattr(point, "x", None)
+        y = getattr(point, "y", None)
+        if x is not None and y is not None:
+            try:
+                coords.extend((float(x), float(y)))
+            except (TypeError, ValueError):
+                return ()
+            continue
+        if isinstance(point, (list, tuple)) and len(point) >= 2:
+            try:
+                coords.extend((float(point[0]), float(point[1])))
+            except (TypeError, ValueError):
+                return ()
+            continue
+        return ()
+    return tuple(coords)
 
 
 def _table_text(table: Any) -> str | None:
@@ -297,8 +357,19 @@ def _optional_confidence(value: Any) -> float | None:
 
 def _map_http_error(error: HttpResponseError) -> PermanentJobError | RetryableJobError:
     status_code = error.status_code
+    message = str(error).lower()
+    if _is_too_large(status_code, message):
+        return PermanentJobError("Azure rejected the document as too large.")
     if status_code in _RETRYABLE_STATUS_CODES:
         return RetryableJobError("Azure layout provider returned a transient error.")
     if status_code in _PERMANENT_STATUS_CODES:
         return PermanentJobError("Azure layout rejected the document or credentials.")
+    if status_code is not None and 400 <= status_code < 500:
+        return PermanentJobError("Azure layout rejected the document or credentials.")
     return RetryableJobError("Azure layout returned an unexpected HTTP error.")
+
+
+def _is_too_large(status_code: int | None, message: str) -> bool:
+    if status_code == 413:
+        return True
+    return any(marker in message for marker in _TOO_LARGE_MARKERS)

@@ -5,7 +5,11 @@ from __future__ import annotations
 import logging
 from typing import Protocol
 
-from app.clients.azure_document_client import AzureLayoutPage, AzureLayoutResult
+from app.clients.azure_document_client import (
+    AzureLayoutPage,
+    AzureLayoutResult,
+    flatten_polygon,
+)
 from app.core.exceptions import PermanentJobError
 from app.schemas.exam_imports import (
     BlockType,
@@ -87,13 +91,22 @@ class AzureLayoutExtractor:
             raise PermanentJobError("Canonical preview is empty.")
 
         layout = await self._client.analyze_layout(preview.pdf_content)
-        pages_by_number = {page.page_number: page for page in layout.pages}
+        pages_by_number = {
+            page.page_number: page
+            for page in layout.pages
+            if 1 <= page.page_number <= preview.page_count
+        }
         if not pages_by_number:
             raise PermanentJobError("Azure layout returned no pages.")
 
         blocks: list[ExtractedBlock] = []
         for index, region in enumerate(layout.regions):
-            block = _block_from_region(region, pages_by_number, index)
+            block = _block_from_region(
+                region,
+                pages_by_number,
+                index,
+                preview_page_count=preview.page_count,
+            )
             if block is None:
                 continue
             blocks.append(block)
@@ -116,12 +129,23 @@ def _block_from_region(
     region: object,
     pages_by_number: dict[int, AzureLayoutPage],
     index: int,
+    *,
+    preview_page_count: int,
 ) -> ExtractedBlock | None:
     kind = getattr(region, "kind", None)
     page_number = getattr(region, "page_number", None)
     polygon = getattr(region, "polygon", None)
     if kind not in _KIND_TO_BLOCK_TYPE or page_number is None:
         logger.warning("Skipping Azure region missing kind or page_number index=%s", index)
+        return None
+    page_number = int(page_number)
+    if page_number < 1 or page_number > preview_page_count:
+        logger.warning(
+            "Skipping Azure region outside preview pages page_number=%s preview_page_count=%s index=%s",
+            page_number,
+            preview_page_count,
+            index,
+        )
         return None
     page = pages_by_number.get(int(page_number))
     if page is None:
@@ -132,7 +156,7 @@ def _block_from_region(
         )
         return None
     block_type = _KIND_TO_BLOCK_TYPE[str(kind)]
-    bbox = normalize_polygon(tuple(polygon or ()), page.width, page.height)
+    bbox = normalize_polygon(flatten_polygon(polygon), page.width, page.height)
     if bbox is None:
         logger.warning(
             "Skipping Azure region with invalid bbox page_number=%s index=%s",

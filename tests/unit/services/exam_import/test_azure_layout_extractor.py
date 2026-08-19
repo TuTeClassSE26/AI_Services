@@ -1,5 +1,6 @@
 """Unit tests for Azure layout mapping without calling Azure."""
 
+import asyncio
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -11,6 +12,7 @@ from app.clients.azure_document_client import (
     AzureLayoutPage,
     AzureLayoutRegion,
     AzureLayoutResult,
+    flatten_polygon,
     layout_result_from_analyze_result,
 )
 from app.core.config import Settings
@@ -371,3 +373,99 @@ def test_layout_result_from_analyze_result_skips_incomplete_elements() -> None:
     assert kinds == {"text", "formula", "table", "image"}
     assert any(region.confidence == 0.3 for region in mapped.regions)
     assert all(not type(region).__module__.startswith("azure.") for region in mapped.regions)
+
+
+@pytest.mark.asyncio
+async def test_region_beyond_preview_page_count_is_skipped(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    client = AsyncMock()
+    client.analyze_layout.return_value = AzureLayoutResult(
+        pages=(
+            AzureLayoutPage(page_number=1, width=8.5, height=11.0),
+            AzureLayoutPage(page_number=3, width=8.5, height=11.0),
+        ),
+        regions=(
+            AzureLayoutRegion(
+                kind="text",
+                page_number=1,
+                text="On preview",
+                polygon=(1.0, 1.0, 2.0, 1.0, 2.0, 2.0, 1.0, 2.0),
+                confidence=0.9,
+            ),
+            AzureLayoutRegion(
+                kind="text",
+                page_number=3,
+                text="Ghost page",
+                polygon=(1.0, 1.0, 2.0, 1.0, 2.0, 2.0, 1.0, 2.0),
+                confidence=0.9,
+            ),
+        ),
+    )
+    extractor = AzureLayoutExtractor(client)
+
+    with caplog.at_level("WARNING"):
+        result = await extractor.extract(_source(), _preview(page_count=2))
+
+    assert len(result.blocks) == 1
+    assert result.blocks[0].text == "On preview"
+    assert result.blocks[0].page_number == 1
+    assert "outside preview pages" in caplog.text
+
+
+@pytest.mark.asyncio
+async def test_client_maps_payload_too_large_to_permanent() -> None:
+    response = SimpleNamespace(reason="Payload Too Large", status_code=413)
+    poller = AsyncMock()
+    poller.result.side_effect = HttpResponseError(response=response)
+    sdk = AsyncMock()
+    sdk.begin_analyze_document.return_value = poller
+    client = AzureDocumentClient(Settings(), sdk_client=sdk)
+
+    with pytest.raises(PermanentJobError, match="too large"):
+        await client.analyze_layout(b"%PDF-1.4")
+
+
+@pytest.mark.asyncio
+async def test_client_timeout_covers_initial_azure_request() -> None:
+    async def hang(*args: object, **kwargs: object) -> None:
+        del args, kwargs
+        await asyncio.sleep(10)
+
+    sdk = AsyncMock()
+    sdk.begin_analyze_document.side_effect = hang
+    client = AzureDocumentClient(Settings(), timeout_seconds=0.05, sdk_client=sdk)
+
+    with pytest.raises(RetryableJobError, match="timed out"):
+        await client.analyze_layout(b"%PDF-1.4")
+
+
+def test_flatten_polygon_accepts_point_objects() -> None:
+    assert flatten_polygon([1.0, 2.0, 3.0, 4.0]) == (1.0, 2.0, 3.0, 4.0)
+    assert flatten_polygon([{"x": 1, "y": 2}, {"x": 3, "y": 4}]) == (1.0, 2.0, 3.0, 4.0)
+    assert flatten_polygon([[1, 2], [3, 4]]) == (1.0, 2.0, 3.0, 4.0)
+
+
+def test_layout_result_maps_point_style_polygons() -> None:
+    result = SimpleNamespace(
+        pages=[SimpleNamespace(page_number=1, width=8.5, height=11.0, formulas=[])],
+        paragraphs=[
+            SimpleNamespace(
+                content="Hello",
+                role=None,
+                bounding_regions=[
+                    SimpleNamespace(
+                        page_number=1,
+                        polygon=[{"x": 1.0, "y": 3.0}, {"x": 4.0, "y": 3.0}, {"x": 4.0, "y": 4.0}, {"x": 1.0, "y": 4.0}],
+                    )
+                ],
+            )
+        ],
+        tables=[],
+        figures=[],
+    )
+
+    mapped = layout_result_from_analyze_result(result)
+
+    assert len(mapped.regions) == 1
+    assert mapped.regions[0].polygon == (1.0, 3.0, 4.0, 3.0, 4.0, 4.0, 1.0, 4.0)
