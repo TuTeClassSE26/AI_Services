@@ -21,9 +21,7 @@ class TeachingAssistantAgent:
         """Return the compiled graph for runtime diagnostics and testing."""
         return self._graph
 
-    async def invoke(
-        self, state: TeachingAssistantState
-    ) -> TeachingAssistantState:
+    async def invoke(self, state: TeachingAssistantState) -> TeachingAssistantState:
         """Run one stateless invocation with context supplied by the Backend."""
         result = await self._graph.ainvoke(state)
         return cast(TeachingAssistantState, result)

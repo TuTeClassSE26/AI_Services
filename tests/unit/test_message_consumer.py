@@ -5,7 +5,6 @@ from unittest.mock import AsyncMock
 from uuid import uuid4
 
 import pytest
-
 from app.core.config import Settings
 from app.messaging.consumer import MessageConsumer
 from app.messaging.rabbitmq import RabbitMQConnection
@@ -24,9 +23,7 @@ def create_consumer(max_retries: int | None = None) -> MessageConsumer:
         queue_name=settings.rabbitmq_exam_import_queue,
         retry_exchange_name=settings.rabbitmq_retry_exchange,
         max_retries=(
-            settings.rabbitmq_max_retries
-            if max_retries is None
-            else max_retries
+            settings.rabbitmq_max_retries if max_retries is None else max_retries
         ),
     )
 
@@ -41,7 +38,9 @@ def create_job() -> ExamImportRequested:
     )
 
 
-def create_message(job: ExamImportRequested, headers: dict | None = None) -> SimpleNamespace:
+def create_message(
+    job: ExamImportRequested, headers: dict | None = None
+) -> SimpleNamespace:
     return SimpleNamespace(
         routing_key=EXAM_IMPORT_REQUESTED_ROUTING_KEY,
         body=job.model_dump_json(by_alias=True).encode("utf-8"),

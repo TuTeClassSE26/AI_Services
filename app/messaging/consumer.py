@@ -114,7 +114,9 @@ class MessageConsumer:
                 await message.reject(requeue=False)
         else:
             await message.ack()
-            logger.info("Job completed job_id=%s routing_key=%s", job.job_id, routing_key)
+            logger.info(
+                "Job completed job_id=%s routing_key=%s", job.job_id, routing_key
+            )
 
     async def _publish_retry(
         self,
@@ -165,4 +167,6 @@ class MessageConsumer:
             try:
                 await registration.failure_handler(job, error)
             except Exception:
-                logger.exception("Failed to publish terminal job failure job_id=%s", job.job_id)
+                logger.exception(
+                    "Failed to publish terminal job failure job_id=%s", job.job_id
+                )

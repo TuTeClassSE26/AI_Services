@@ -86,7 +86,9 @@ class AzureLayoutExtractor:
                 unsupported source type.
         """
         if source.source_type not in {SourceDocumentType.PDF, SourceDocumentType.DOCX}:
-            raise PermanentJobError("Azure layout extractor does not support this source type.")
+            raise PermanentJobError(
+                "Azure layout extractor does not support this source type."
+            )
         if not preview.pdf_content or preview.page_count < 1:
             raise PermanentJobError("Canonical preview is empty.")
 
@@ -121,7 +123,10 @@ class AzureLayoutExtractor:
         )
         return RawExtraction(
             blocks=tuple(blocks),
-            metadata={"page_count": preview.page_count, "source_file_name": source.file_name},
+            metadata={
+                "page_count": preview.page_count,
+                "source_file_name": source.file_name,
+            },
         )
 
 
@@ -136,7 +141,9 @@ def _block_from_region(
     page_number = getattr(region, "page_number", None)
     polygon = getattr(region, "polygon", None)
     if kind not in _KIND_TO_BLOCK_TYPE or page_number is None:
-        logger.warning("Skipping Azure region missing kind or page_number index=%s", index)
+        logger.warning(
+            "Skipping Azure region missing kind or page_number index=%s", index
+        )
         return None
     page_number = int(page_number)
     if page_number < 1 or page_number > preview_page_count:

@@ -1,7 +1,6 @@
 """Structural tests for the scaffolded Teaching Assistant graph."""
 
 import pytest
-
 from app.agents.teaching_assistant.agent import TeachingAssistantAgent
 from app.agents.teaching_assistant.graph.builder import (
     build_teaching_assistant_graph,

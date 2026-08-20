@@ -124,7 +124,9 @@ class AzureDocumentClient:
         except HttpResponseError as error:
             raise _map_http_error(error) from error
         except (ServiceRequestError, ServiceResponseError) as error:
-            raise RetryableJobError("Azure layout request failed transiently.") from error
+            raise RetryableJobError(
+                "Azure layout request failed transiently."
+            ) from error
 
         mapped = layout_result_from_analyze_result(raw_result)
         logger.info(
@@ -202,7 +204,9 @@ def layout_result_from_analyze_result(result: Any) -> AzureLayoutResult:
 
     for figure in getattr(result, "figures", None) or ():
         caption = getattr(figure, "caption", None)
-        caption_text = getattr(caption, "content", None) if caption is not None else None
+        caption_text = (
+            getattr(caption, "content", None) if caption is not None else None
+        )
         mapped = _region_from_element(
             kind="image",
             element=figure,
@@ -232,7 +236,9 @@ def layout_result_from_analyze_result(result: Any) -> AzureLayoutResult:
                     page_number=int(page_number),
                     text=str(text),
                     polygon=polygon,
-                    confidence=_optional_confidence(getattr(formula, "confidence", None)),
+                    confidence=_optional_confidence(
+                        getattr(formula, "confidence", None)
+                    ),
                 )
             )
 
@@ -249,7 +255,9 @@ def _map_pages(pages: Sequence[Any]) -> list[AzureLayoutPage]:
             logger.warning("Skipping Azure page missing page_number or size")
             continue
         if float(width) <= 0 or float(height) <= 0:
-            logger.warning("Skipping Azure page with non-positive size page_number=%s", page_number)
+            logger.warning(
+                "Skipping Azure page with non-positive size page_number=%s", page_number
+            )
             continue
         mapped.append(
             AzureLayoutPage(
