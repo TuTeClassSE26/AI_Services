@@ -1,8 +1,8 @@
 """Document ingestion pipeline skeleton."""
 
-from app.schemas.documents import DocumentProcessJob
 from app.retrieval.chunker import DocumentChunker
 from app.retrieval.document_loader import DocumentLoader
+from app.schemas.documents import DocumentProcessJob
 from app.services.document_service import DocumentService
 from app.services.embedding_service import EmbeddingService
 from app.services.storage_service import StorageService

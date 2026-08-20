@@ -7,6 +7,8 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
+from azure.core.exceptions import HttpResponseError, ServiceRequestError
+
 from app.clients.azure_document_client import (
     AzureDocumentClient,
     AzureLayoutPage,
@@ -23,7 +25,6 @@ from app.services.exam_import.azure_layout_extractor import (
     normalize_polygon,
 )
 from app.services.exam_import_stages import PreviewDocument, SourceDocument
-from azure.core.exceptions import HttpResponseError, ServiceRequestError
 
 _FIXTURE_DIR = Path(__file__).resolve().parents[3] / "fixtures" / "exam_import"
 
@@ -114,15 +115,24 @@ def _landscape_result() -> AzureLayoutResult:
 @pytest.mark.asyncio
 async def test_valid_layout_maps_to_raw_extraction() -> None:
     client = AsyncMock()
-    client.analyze_layout.return_value = _layout_from_json(_FIXTURE_DIR / "azure_layout.json")
+    client.analyze_layout.return_value = _layout_from_json(
+        _FIXTURE_DIR / "azure_layout.json"
+    )
     extractor = AzureLayoutExtractor(client)
 
     preview = _preview(page_count=2)
     result = await extractor.extract(_source(), preview)
 
-    expected = json.loads((_FIXTURE_DIR / "expected" / "raw_extraction.json").read_text(encoding="utf-8"))
+    expected = json.loads(
+        (_FIXTURE_DIR / "expected" / "raw_extraction.json").read_text(encoding="utf-8")
+    )
     kinds = {block.kind for block in result.blocks}
-    assert kinds == {BlockType.TEXT, BlockType.FORMULA, BlockType.TABLE, BlockType.IMAGE}
+    assert kinds == {
+        BlockType.TEXT,
+        BlockType.FORMULA,
+        BlockType.TABLE,
+        BlockType.IMAGE,
+    }
     assert [block.source_id for block in result.blocks] == [
         item["sourceId"] for item in expected["blocks"]
     ]
@@ -138,9 +148,7 @@ async def test_valid_layout_maps_to_raw_extraction() -> None:
         and block.candidate.confidence < 0.3
     ]
     assert low_confidence
-    assert all(
-        type(block).__module__.startswith("app.") for block in result.blocks
-    )
+    assert all(type(block).__module__.startswith("app.") for block in result.blocks)
     client.analyze_layout.assert_awaited_once_with(preview.pdf_content)
 
 
@@ -210,14 +218,18 @@ async def test_empty_preview_is_permanent() -> None:
     extractor = AzureLayoutExtractor(client)
 
     with pytest.raises(PermanentJobError):
-        await extractor.extract(_source(), PreviewDocument(pdf_content=b"", page_count=0))
+        await extractor.extract(
+            _source(), PreviewDocument(pdf_content=b"", page_count=0)
+        )
     client.analyze_layout.assert_not_awaited()
 
 
 @pytest.mark.asyncio
 async def test_provider_timeout_is_retryable() -> None:
     client = AsyncMock()
-    client.analyze_layout.side_effect = RetryableJobError("Azure layout analysis timed out.")
+    client.analyze_layout.side_effect = RetryableJobError(
+        "Azure layout analysis timed out."
+    )
     extractor = AzureLayoutExtractor(client)
 
     with pytest.raises(RetryableJobError):
@@ -332,7 +344,11 @@ def test_layout_result_from_analyze_result_skips_incomplete_elements() -> None:
                 width=8.5,
                 height=11.0,
                 formulas=[
-                    SimpleNamespace(value="x^2", polygon=(1.0, 1.0, 2.0, 1.0, 2.0, 2.0, 1.0, 2.0), confidence=0.3),
+                    SimpleNamespace(
+                        value="x^2",
+                        polygon=(1.0, 1.0, 2.0, 1.0, 2.0, 2.0, 1.0, 2.0),
+                        confidence=0.3,
+                    ),
                     SimpleNamespace(value=None, polygon=(), confidence=0.1),
                 ],
             ),
@@ -343,7 +359,9 @@ def test_layout_result_from_analyze_result_skips_incomplete_elements() -> None:
                 content="Hello",
                 role=None,
                 bounding_regions=[
-                    SimpleNamespace(page_number=1, polygon=(1.0, 3.0, 4.0, 3.0, 4.0, 4.0, 1.0, 4.0))
+                    SimpleNamespace(
+                        page_number=1, polygon=(1.0, 3.0, 4.0, 3.0, 4.0, 4.0, 1.0, 4.0)
+                    )
                 ],
             ),
             SimpleNamespace(content="No box", role=None, bounding_regions=[]),
@@ -352,7 +370,9 @@ def test_layout_result_from_analyze_result_skips_incomplete_elements() -> None:
             SimpleNamespace(
                 cells=[SimpleNamespace(content="A"), SimpleNamespace(content="B")],
                 bounding_regions=[
-                    SimpleNamespace(page_number=1, polygon=(1.0, 5.0, 3.0, 5.0, 3.0, 6.0, 1.0, 6.0))
+                    SimpleNamespace(
+                        page_number=1, polygon=(1.0, 5.0, 3.0, 5.0, 3.0, 6.0, 1.0, 6.0)
+                    )
                 ],
             )
         ],
@@ -360,7 +380,9 @@ def test_layout_result_from_analyze_result_skips_incomplete_elements() -> None:
             SimpleNamespace(
                 caption=SimpleNamespace(content="Fig 1"),
                 bounding_regions=[
-                    SimpleNamespace(page_number=1, polygon=(1.0, 7.0, 2.0, 7.0, 2.0, 8.0, 1.0, 8.0))
+                    SimpleNamespace(
+                        page_number=1, polygon=(1.0, 7.0, 2.0, 7.0, 2.0, 8.0, 1.0, 8.0)
+                    )
                 ],
             )
         ],
@@ -372,7 +394,9 @@ def test_layout_result_from_analyze_result_skips_incomplete_elements() -> None:
     kinds = {region.kind for region in mapped.regions}
     assert kinds == {"text", "formula", "table", "image"}
     assert any(region.confidence == 0.3 for region in mapped.regions)
-    assert all(not type(region).__module__.startswith("azure.") for region in mapped.regions)
+    assert all(
+        not type(region).__module__.startswith("azure.") for region in mapped.regions
+    )
 
 
 @pytest.mark.asyncio
@@ -456,7 +480,12 @@ def test_layout_result_maps_point_style_polygons() -> None:
                 bounding_regions=[
                     SimpleNamespace(
                         page_number=1,
-                        polygon=[{"x": 1.0, "y": 3.0}, {"x": 4.0, "y": 3.0}, {"x": 4.0, "y": 4.0}, {"x": 1.0, "y": 4.0}],
+                        polygon=[
+                            {"x": 1.0, "y": 3.0},
+                            {"x": 4.0, "y": 3.0},
+                            {"x": 4.0, "y": 4.0},
+                            {"x": 1.0, "y": 4.0},
+                        ],
                     )
                 ],
             )
