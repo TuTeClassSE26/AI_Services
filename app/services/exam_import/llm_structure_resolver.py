@@ -2,6 +2,7 @@
 
 import json
 import logging
+from difflib import SequenceMatcher
 from typing import Any
 from uuid import UUID
 
@@ -104,7 +105,9 @@ class LLMStructureResolver:
     ) -> list[StructuredQuestion]:
         """Resolve document blocks and pre-validation issues into structured questions."""
         if not blocks:
-            logger.info("No document blocks provided to structure resolver; returning empty list")
+            logger.info(
+                "No document blocks provided to structure resolver; returning empty list"
+            )
             return []
 
         # If document is within single batch limit, resolve directly
@@ -155,11 +158,17 @@ class LLMStructureResolver:
         except (PermanentJobError, RetryableJobError, JobValidationError):
             raise
         except ExternalServiceError as exc:
-            logger.warning("External service error during structure resolution: %s", exc)
+            logger.warning(
+                "External service error during structure resolution: %s", exc
+            )
             raise RetryableJobError(f"LLM external service failure: {exc}") from exc
         except (TypeError, KeyError, AttributeError, ValueError) as exc:
-            logger.exception("Programming or mapping error during structure resolution: %s", exc)
-            raise PermanentJobError(f"Fatal processing error in structure resolver: {exc}") from exc
+            logger.exception(
+                "Programming or mapping error during structure resolution: %s", exc
+            )
+            raise PermanentJobError(
+                f"Fatal processing error in structure resolver: {exc}"
+            ) from exc
 
         return [
             StructuredQuestion(
@@ -205,17 +214,31 @@ class LLMStructureResolver:
         candidate: StructuredQuestion,
         existing_questions: list[StructuredQuestion],
     ) -> bool:
-        """Return true only for likely overlap duplicates, never by sequence alone."""
+        """Return true only for likely sliding-window duplicates."""
         candidate_stem = LLMStructureResolver._normalize_stem(candidate.stem)
         candidate_sources = set(candidate.source_block_ids)
 
         for existing in existing_questions:
             existing_sources = set(existing.source_block_ids)
-            if candidate_sources and existing_sources and candidate_sources & existing_sources:
-                return True
-
             existing_stem = LLMStructureResolver._normalize_stem(existing.stem)
-            if candidate_stem and candidate_stem == existing_stem:
+
+            if not candidate_sources or not existing_sources:
+                continue
+
+            shared_sources = candidate_sources & existing_sources
+            if not shared_sources:
+                continue
+
+            source_overlap = len(shared_sources) / min(
+                len(candidate_sources),
+                len(existing_sources),
+            )
+            stems_match = candidate_stem and (
+                candidate_stem == existing_stem
+                or SequenceMatcher(None, candidate_stem, existing_stem).ratio() >= 0.86
+            )
+
+            if source_overlap >= 0.5 and stems_match:
                 return True
 
         return False
@@ -243,9 +266,11 @@ class LLMStructureResolver:
                         {
                             "source": c.source,
                             "value": c.value,
-                            "confidence": round(c.confidence, 4)
-                            if c.confidence is not None
-                            else None,
+                            "confidence": (
+                                round(c.confidence, 4)
+                                if c.confidence is not None
+                                else None
+                            ),
                         }
                         for c in b.candidates
                     ],

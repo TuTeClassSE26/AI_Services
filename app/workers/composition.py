@@ -1,5 +1,7 @@
 """Worker composition factory for assembling exam import pipeline and runtime."""
 
+import importlib
+import inspect
 import logging
 from typing import Any
 from uuid import uuid4
@@ -55,7 +57,10 @@ class FakeSourceLoader:
     """Fake source loader returning synthetic source document."""
 
     async def load(self, job: Any) -> SourceDocument:
-        logger.info("FakeSourceLoader: loading document for job=%s", getattr(job, "job_id", "unknown"))
+        logger.info(
+            "FakeSourceLoader: loading document for job=%s",
+            getattr(job, "job_id", "unknown"),
+        )
         return SourceDocument(
             content=b"%PDF-1.4 Fake PDF Content",
             source_type=getattr(job, "source_type", SourceDocumentType.PDF),
@@ -67,7 +72,9 @@ class FakePreviewGenerator:
     """Fake preview generator returning synthetic preview document."""
 
     async def generate(self, source: SourceDocument) -> PreviewDocument:
-        logger.info("FakePreviewGenerator: generating preview for file=%s", source.file_name)
+        logger.info(
+            "FakePreviewGenerator: generating preview for file=%s", source.file_name
+        )
         return PreviewDocument(
             pdf_content=b"%PDF-1.4 Fake Preview",
             page_count=1,
@@ -122,7 +129,9 @@ class FakeDocumentNormalizer:
         extraction: RawExtraction,
         formula_candidates: list[FormulaCandidateAssignment],
     ) -> list[DocumentBlock]:
-        logger.info("FakeDocumentNormalizer: normalizing %d blocks", len(extraction.blocks))
+        logger.info(
+            "FakeDocumentNormalizer: normalizing %d blocks", len(extraction.blocks)
+        )
         b_id = uuid4()
         return [
             DocumentBlock(
@@ -149,7 +158,9 @@ class FakeStructureResolver:
         blocks: list[DocumentBlock],
         issues: list[ReviewIssue],
     ) -> list[StructuredQuestion]:
-        logger.info("FakeStructureResolver: resolving structure for %d blocks", len(blocks))
+        logger.info(
+            "FakeStructureResolver: resolving structure for %d blocks", len(blocks)
+        )
         block_ids = [b.block_id for b in blocks]
         return [
             StructuredQuestion(
@@ -242,6 +253,18 @@ def build_fake_exam_import_pipeline() -> ExamImportPipeline:
     )
 
 
+def build_configured_exam_import_pipeline(settings: Settings) -> ExamImportPipeline:
+    """Compose the exam import pipeline selected by application settings."""
+    if settings.exam_import_pipeline_mode == "fake":
+        logger.warning(
+            "Exam import worker is using fake pipeline adapters; do not use this mode for real jobs."
+        )
+        return build_fake_exam_import_pipeline()
+
+    adapters = _load_real_cross_owner_adapters(settings)
+    return build_real_exam_import_pipeline(settings, **adapters)
+
+
 def build_real_exam_import_pipeline(
     settings: Settings,
     *,
@@ -301,6 +324,61 @@ def _require_cross_owner_adapter(adapter: object | None, name: str) -> None:
             f"Cannot build real exam import worker without {name}; "
             "this adapter is owned by Huy/Kiệt and must be composed after their task output is merged."
         )
+
+
+def _load_real_cross_owner_adapters(
+    settings: Settings,
+) -> dict[
+    str,
+    PreviewGenerator | FormulaExtractor | DocumentNormalizer | ExamImportArtifactStore,
+]:
+    return {
+        "preview_generator": _instantiate_adapter(
+            "app.services.exam_import.libreoffice_preview_generator",
+            "LibreOfficePreviewGenerator",
+            settings,
+        ),
+        "formula_extractor": _instantiate_adapter(
+            "app.services.exam_import.pix2tex_formula_extractor",
+            "Pix2TexFormulaExtractor",
+            settings,
+        ),
+        "normalizer": _instantiate_adapter(
+            "app.services.exam_import.default_document_normalizer",
+            "DefaultDocumentNormalizer",
+            settings,
+        ),
+        "artifact_store": _instantiate_adapter(
+            "app.services.exam_import.s3_artifact_store",
+            "S3ArtifactStore",
+            settings,
+        ),
+    }
+
+
+def _instantiate_adapter(
+    module_name: str, class_name: str, settings: Settings
+) -> object:
+    try:
+        module = importlib.import_module(module_name)
+        adapter_class = getattr(module, class_name)
+    except (ImportError, AttributeError) as exc:
+        raise PermanentJobError(
+            f"Real exam import adapter {module_name}.{class_name} is not available. "
+            "Implement the adapter or set EXAM_IMPORT_PIPELINE_MODE=fake for local scaffold runs."
+        ) from exc
+
+    signature = inspect.signature(adapter_class)
+    required_parameters = [
+        parameter
+        for parameter in signature.parameters.values()
+        if parameter.default is inspect.Parameter.empty
+        and parameter.kind
+        in (inspect.Parameter.POSITIONAL_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD)
+    ]
+    if required_parameters:
+        return adapter_class(settings)
+    return adapter_class()
 
 
 def build_worker_runtime(

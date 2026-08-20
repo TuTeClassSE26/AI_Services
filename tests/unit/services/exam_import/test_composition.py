@@ -16,6 +16,7 @@ from app.workers.composition import (
     FakeDocumentNormalizer,
     FakeFormulaExtractor,
     FakePreviewGenerator,
+    build_configured_exam_import_pipeline,
     build_exam_import_pipeline,
     build_fake_exam_import_pipeline,
     build_real_exam_import_pipeline,
@@ -62,6 +63,34 @@ def test_build_real_exam_import_pipeline_requires_cross_owner_adapters() -> None
 
     with pytest.raises(PermanentJobError, match="preview_generator"):
         build_real_exam_import_pipeline(settings)
+
+
+def test_build_configured_exam_import_pipeline_uses_fake_mode() -> None:
+    settings = Settings(
+        app_name="test-ai-service",
+        rabbitmq_url="amqp://guest:guest@localhost:5672/",
+        exam_import_pipeline_mode="fake",
+    )
+
+    pipeline = build_configured_exam_import_pipeline(settings)
+
+    assert isinstance(pipeline, ExamImportPipeline)
+
+
+def test_build_configured_exam_import_pipeline_real_mode_requires_real_adapters() -> (
+    None
+):
+    settings = Settings(
+        app_name="test-ai-service",
+        rabbitmq_url="amqp://guest:guest@localhost:5672/",
+        openai_api_key="sk-test-fake-key",
+        azure_document_intelligence_endpoint="https://example.cognitiveservices.azure.com/",
+        azure_document_intelligence_api_key="fake-azure-key",
+        exam_import_pipeline_mode="real",
+    )
+
+    with pytest.raises(PermanentJobError, match="LibreOfficePreviewGenerator"):
+        build_configured_exam_import_pipeline(settings)
 
 
 def test_build_real_exam_import_pipeline_instantiates_with_explicit_adapters() -> None:

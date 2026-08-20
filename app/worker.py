@@ -8,7 +8,7 @@ import sys
 from app.core.config import get_settings
 from app.core.logging import configure_logging
 from app.workers.composition import (
-    build_real_exam_import_pipeline,
+    build_configured_exam_import_pipeline,
     build_worker_runtime,
 )
 
@@ -21,7 +21,7 @@ async def main() -> None:
     configure_logging(settings.app_env)
 
     logger.info("Initializing exam import pipeline and worker runtime...")
-    pipeline = build_real_exam_import_pipeline(settings)
+    pipeline = build_configured_exam_import_pipeline(settings)
     runtime = build_worker_runtime(settings, pipeline)
 
     stop_event = asyncio.Event()

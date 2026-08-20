@@ -150,7 +150,7 @@ async def test_resolve_sliding_window_chunking_scaling(
             questions=[
                 ExtractedQuestionItem(
                     sequence=2,
-                    stem="Câu 2 duplicate",
+                    stem="Câu 2",
                     source_block_ids=[blocks[2].block_id],
                 ),
                 ExtractedQuestionItem(
@@ -224,6 +224,48 @@ async def test_resolve_sliding_window_keeps_same_sequence_with_different_sources
     questions = await resolver.resolve(blocks=blocks, issues=[])
 
     assert [q.stem for q in questions] == ["Phần I - Câu 1", "Phần II - Câu 1"]
+
+
+@pytest.mark.asyncio
+async def test_resolve_sliding_window_keeps_different_questions_with_shared_source(
+    mock_llm_client: AsyncMock,
+) -> None:
+    blocks = [
+        DocumentBlock(page_number=1, block_type=BlockType.TEXT, text=f"Block {i}")
+        for i in range(4)
+    ]
+
+    mock_llm_client.create_structured_completion.side_effect = [
+        ExtractedQuestionsResponse(
+            questions=[
+                ExtractedQuestionItem(
+                    sequence=1,
+                    stem="Câu 1: Tính đạo hàm của hàm số y = x^2",
+                    source_block_ids=[blocks[0].block_id, blocks[1].block_id],
+                ),
+            ]
+        ),
+        ExtractedQuestionsResponse(
+            questions=[
+                ExtractedQuestionItem(
+                    sequence=2,
+                    stem="Câu 2: Tìm nguyên hàm của hàm số y = 2x",
+                    source_block_ids=[blocks[1].block_id, blocks[2].block_id],
+                ),
+            ]
+        ),
+        ExtractedQuestionsResponse(questions=[]),
+    ]
+
+    resolver = LLMStructureResolver(
+        client=mock_llm_client,
+        max_blocks_per_batch=2,
+        batch_overlap=1,
+    )
+
+    questions = await resolver.resolve(blocks=blocks, issues=[])
+
+    assert [q.sequence for q in questions] == [1, 2]
 
 
 @pytest.mark.asyncio
