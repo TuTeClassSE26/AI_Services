@@ -43,6 +43,15 @@ class Settings(BaseSettings):
     backend_internal_base_url: str = "http://localhost:5000"
     backend_internal_api_key: str | None = None
 
+    exam_import_docx_max_source_bytes: int = Field(
+        default=5 * 1024 * 1024,
+        ge=1,
+    )
+    exam_import_docx_max_document_xml_bytes: int = Field(
+        default=4 * 1024 * 1024,
+        ge=1,
+    )
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

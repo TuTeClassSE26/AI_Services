@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+import asyncio
 import io
 import logging
 import xml.etree.ElementTree as ET
 import zipfile
+import zlib
 from collections.abc import Callable
 from typing import NoReturn
 
+from app.core.config import get_settings
 from app.core.exceptions import PermanentJobError
 from app.schemas.exam_imports import (
     BlockType,
@@ -30,6 +33,8 @@ _DOCUMENT_XML = "word/document.xml"
 _IMAGE_PLACEHOLDER = "[image]"
 _TABLE_PLACEHOLDER = "[table]"
 _MATH_TAGS = frozenset({"oMath", "oMathPara"})
+_ZIP_ENCRYPTED_FLAG = 0x1
+_OLE_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
 
 
 def _local(tag: str) -> str:
@@ -44,8 +49,9 @@ class DocxExtractor:
     when the subset converter succeeds.
 
     Raises:
-        PermanentJobError: Source is not DOCX, the ZIP/XML is corrupt, the
-            preview is empty, or no usable blocks are found.
+        PermanentJobError: Source is not DOCX, the package is encrypted,
+            corrupt, too large, the preview is empty, or no usable blocks
+            are found.
     """
 
     async def extract(
@@ -63,8 +69,8 @@ class DocxExtractor:
             RawExtraction with text, table, image, and formula blocks.
 
         Raises:
-            PermanentJobError: Invalid source type, corrupt DOCX, empty
-                preview, or empty document body.
+            PermanentJobError: Invalid source type, encrypted/corrupt/too-large
+                DOCX, empty preview, or empty document body.
         """
         if source.source_type != SourceDocumentType.DOCX:
             _fail_permanent(
@@ -85,8 +91,21 @@ class DocxExtractor:
                 reason="empty_source",
                 file_name=source.file_name,
             )
+        max_source_bytes = get_settings().exam_import_docx_max_source_bytes
+        if len(source.content) > max_source_bytes:
+            _fail_permanent(
+                "DOCX source exceeds the size limit.",
+                reason="source_too_large",
+                size_bytes=len(source.content),
+                limit_bytes=max_source_bytes,
+            )
+        if source.content.startswith(_OLE_MAGIC):
+            _fail_permanent(
+                "DOCX is encrypted or password-protected.",
+                reason="encrypted_docx",
+            )
 
-        root = _parse_document_xml(source.content)
+        root = await asyncio.to_thread(_parse_document_xml, source.content)
         body = _find_child(root, "body")
         if body is None:
             _fail_permanent(
@@ -147,10 +166,47 @@ def _parse_document_xml(content: bytes) -> ET.Element:
                     "DOCX is missing word/document.xml.",
                     reason="missing_document_xml",
                 )
+            info = archive.getinfo(_DOCUMENT_XML)
+            if info.flag_bits & _ZIP_ENCRYPTED_FLAG:
+                _fail_permanent(
+                    "DOCX is encrypted or password-protected.",
+                    reason="encrypted_docx",
+                )
+            max_document_xml_bytes = (
+                get_settings().exam_import_docx_max_document_xml_bytes
+            )
+            if info.file_size > max_document_xml_bytes:
+                _fail_permanent(
+                    "DOCX document.xml exceeds the uncompressed size limit.",
+                    reason="document_xml_too_large",
+                    uncompressed_bytes=info.file_size,
+                    limit_bytes=max_document_xml_bytes,
+                )
             xml_bytes = archive.read(_DOCUMENT_XML)
     except PermanentJobError:
         raise
-    except (zipfile.BadZipFile, OSError, KeyError) as error:
+    except RuntimeError as error:
+        encrypted = "encrypt" in str(error).lower() or "password" in str(error).lower()
+        reason = "encrypted_docx" if encrypted else "invalid_ooxml_package"
+        logger.error(
+            "DOCX extraction failed reason=%s error_type=%s",
+            reason,
+            type(error).__name__,
+        )
+        if encrypted:
+            raise PermanentJobError(
+                "DOCX is encrypted or password-protected."
+            ) from error
+        raise PermanentJobError(
+            "DOCX is not a valid Office Open XML package."
+        ) from error
+    except (
+        zipfile.BadZipFile,
+        OSError,
+        KeyError,
+        NotImplementedError,
+        zlib.error,
+    ) as error:
         logger.error(
             "DOCX extraction failed reason=%s error_type=%s",
             "invalid_ooxml_package",
@@ -159,6 +215,15 @@ def _parse_document_xml(content: bytes) -> ET.Element:
         raise PermanentJobError(
             "DOCX is not a valid Office Open XML package."
         ) from error
+
+    max_document_xml_bytes = get_settings().exam_import_docx_max_document_xml_bytes
+    if len(xml_bytes) > max_document_xml_bytes:
+        _fail_permanent(
+            "DOCX document.xml exceeds the uncompressed size limit.",
+            reason="document_xml_too_large",
+            uncompressed_bytes=len(xml_bytes),
+            limit_bytes=max_document_xml_bytes,
+        )
 
     try:
         return ET.fromstring(xml_bytes)

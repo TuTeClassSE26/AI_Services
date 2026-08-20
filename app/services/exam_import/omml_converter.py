@@ -76,10 +76,12 @@ def _find_nested(element: ET.Element, *names: str) -> ET.Element | None:
 
 def _convert(element: ET.Element) -> str:
     name = _local(element.tag)
+    if name in _SKIP_TAGS:
+        return ""
     converter = _CONVERTERS.get(name)
-    if converter is not None:
-        return converter(element)
-    return _join_children(element)
+    if converter is None:
+        raise ValueError(f"unsupported OMML element {name}")
+    return converter(element)
 
 
 def _join_children(element: ET.Element) -> str:
@@ -111,40 +113,37 @@ def _convert_run(element: ET.Element) -> str:
     return _escape_text("".join(text_el.itertext()))
 
 
+def _require(element: ET.Element, name: str) -> ET.Element:
+    child = _find(element, name)
+    if child is None:
+        raise ValueError(f"OMML element {_local(element.tag)} is missing {name}")
+    return child
+
+
 def _convert_fraction(element: ET.Element) -> str:
-    num = _find(element, "num")
-    den = _find(element, "den")
-    if num is None or den is None:
-        return _join_children(element)
+    num = _require(element, "num")
+    den = _require(element, "den")
     return rf"\frac{{{_convert(num)}}}{{{_convert(den)}}}"
 
 
 def _convert_sub(element: ET.Element) -> str:
-    base = _find(element, "e")
-    sub = _find(element, "sub")
-    if base is None:
-        return _join_children(element)
-    if sub is None:
-        return _convert(base)
+    base = _require(element, "e")
+    sub = _require(element, "sub")
     return rf"{{{_convert(base)}}}_{{{_convert(sub)}}}"
 
 
 def _convert_sup(element: ET.Element) -> str:
-    base = _find(element, "e")
-    sup = _find(element, "sup")
-    if base is None:
-        return _join_children(element)
-    if sup is None:
-        return _convert(base)
+    base = _require(element, "e")
+    sup = _require(element, "sup")
     return rf"{{{_convert(base)}}}^{{{_convert(sup)}}}"
 
 
 def _convert_subsup(element: ET.Element) -> str:
-    base = _find(element, "e")
+    base = _require(element, "e")
     sub = _find(element, "sub")
     sup = _find(element, "sup")
-    if base is None:
-        return _join_children(element)
+    if sub is None and sup is None:
+        raise ValueError("sSubSup is missing sub and sup")
     latex = rf"{{{_convert(base)}}}"
     if sub is not None:
         latex += rf"_{{{_convert(sub)}}}"
@@ -154,10 +153,8 @@ def _convert_subsup(element: ET.Element) -> str:
 
 
 def _convert_rad(element: ET.Element) -> str:
-    radicand = _find(element, "e")
+    radicand = _require(element, "e")
     degree = _find(element, "deg")
-    if radicand is None:
-        return _join_children(element)
     inner = _convert(radicand)
     if degree is None or not _convert(degree).strip():
         return rf"\sqrt{{{inner}}}"
@@ -178,15 +175,13 @@ def _convert_nary(element: ET.Element) -> str:
     op = _NARY_LATEX.get(symbol, symbol)
     sub = _find(element, "sub")
     sup = _find(element, "sup")
-    body = _find(element, "e")
+    body = _require(element, "e")
     latex = op
     if sub is not None:
         latex += rf"_{{{_convert(sub)}}}"
     if sup is not None:
         latex += rf"^{{{_convert(sup)}}}"
-    if body is not None:
-        latex += rf" {_convert(body)}"
-    return latex
+    return rf"{latex} {_convert(body)}"
 
 
 def _chr(props: ET.Element, name: str, default: str) -> str:
@@ -198,6 +193,34 @@ def _chr(props: ET.Element, name: str, default: str) -> str:
     ) or node.attrib.get("val")
     return value if value else default
 
+
+_SKIP_TAGS = frozenset(
+    {
+        "accPr",
+        "argPr",
+        "barPr",
+        "borderBoxPr",
+        "boxPr",
+        "ctrlPr",
+        "dPr",
+        "degHide",
+        "eqArrPr",
+        "fPr",
+        "funcPr",
+        "groupChrPr",
+        "limLowPr",
+        "limUppPr",
+        "mPr",
+        "naryPr",
+        "oMathParaPr",
+        "rPr",
+        "radPr",
+        "sPrePr",
+        "sSubPr",
+        "sSubSupPr",
+        "sSupPr",
+    }
+)
 
 _CONVERTERS = {
     "oMath": _join_children,

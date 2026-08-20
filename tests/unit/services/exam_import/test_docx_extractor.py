@@ -8,7 +8,7 @@ import zipfile
 from pathlib import Path
 
 import pytest
-
+from app.core.config import get_settings
 from app.core.exceptions import PermanentJobError
 from app.schemas.exam_imports import BlockType, CandidateSource, SourceDocumentType
 from app.services.exam_import.docx_extractor import DocxExtractor
@@ -240,3 +240,96 @@ def test_omml_converter_supports_fraction_sub_sup_and_root() -> None:
 def test_omml_converter_returns_none_for_empty_math() -> None:
     empty = ET.fromstring(f'<m:oMath xmlns:m="{_M}"></m:oMath>')
     assert omml_to_latex(empty) is None
+
+
+def test_omml_converter_returns_none_for_unsupported_or_incomplete_math() -> None:
+    matrix = ET.fromstring(
+        f'<m:oMath xmlns:m="{_M}">'
+        "<m:m><m:mr><m:e><m:r><m:t>x</m:t></m:r></m:e></m:mr></m:m>"
+        "</m:oMath>"
+    )
+    assert omml_to_latex(matrix) is None
+
+    incomplete = ET.fromstring(
+        f'<m:oMath xmlns:m="{_M}">'
+        "<m:f><m:num><m:r><m:t>a</m:t></m:r></m:num></m:f>"
+        "</m:oMath>"
+    )
+    assert omml_to_latex(incomplete) is None
+
+
+@pytest.mark.asyncio
+async def test_encrypted_zip_docx_is_permanent(
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    original_getinfo = zipfile.ZipFile.getinfo
+
+    def getinfo(self: zipfile.ZipFile, name: str) -> zipfile.ZipInfo:
+        info = original_getinfo(self, name)
+        if name == "word/document.xml":
+            info.flag_bits |= 0x1
+        return info
+
+    monkeypatch.setattr(zipfile.ZipFile, "getinfo", getinfo)
+    extractor = DocxExtractor()
+    with caplog.at_level("ERROR"):
+        with pytest.raises(PermanentJobError, match="password-protected"):
+            await extractor.extract(_source(_sample_exam_docx()), _preview())
+    assert "encrypted_docx" in caplog.text
+
+
+@pytest.mark.asyncio
+async def test_ole_encrypted_docx_is_permanent(caplog: pytest.LogCaptureFixture) -> None:
+    ole = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + b"\x00" * 32
+    extractor = DocxExtractor()
+    with caplog.at_level("ERROR"):
+        with pytest.raises(PermanentJobError, match="password-protected"):
+            await extractor.extract(_source(ole), _preview())
+    assert "encrypted_docx" in caplog.text
+
+
+@pytest.mark.asyncio
+async def test_source_over_size_limit_is_permanent(
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    monkeypatch.setattr(get_settings(), "exam_import_docx_max_source_bytes", 8)
+    extractor = DocxExtractor()
+    with caplog.at_level("ERROR"):
+        with pytest.raises(PermanentJobError, match="size limit"):
+            await extractor.extract(_source(_sample_exam_docx()), _preview())
+    assert "source_too_large" in caplog.text
+
+
+@pytest.mark.asyncio
+async def test_document_xml_over_size_limit_is_permanent(
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    monkeypatch.setattr(get_settings(), "exam_import_docx_max_document_xml_bytes", 32)
+    extractor = DocxExtractor()
+    with caplog.at_level("ERROR"):
+        with pytest.raises(PermanentJobError, match="uncompressed size limit"):
+            await extractor.extract(_source(_sample_exam_docx()), _preview())
+    assert "document_xml_too_large" in caplog.text
+
+
+@pytest.mark.asyncio
+async def test_unsupported_omml_does_not_become_omml_candidate(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    body = (
+        f'<w:p><m:oMath xmlns:m="{_M}">'
+        "<m:eqArr><m:e><m:r><m:t>x</m:t></m:r></m:e></m:eqArr>"
+        "</m:oMath></w:p>"
+    )
+    extractor = DocxExtractor()
+    with caplog.at_level("WARNING"):
+        result = await extractor.extract(
+            _source(_docx_zip(_document(body))), _preview()
+        )
+    formula = result.blocks[0]
+    assert formula.kind == BlockType.FORMULA
+    assert formula.candidate is None
+    assert "could not be converted" in caplog.text
