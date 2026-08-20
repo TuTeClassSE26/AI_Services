@@ -280,7 +280,9 @@ async def test_encrypted_zip_docx_is_permanent(
 
 
 @pytest.mark.asyncio
-async def test_ole_encrypted_docx_is_permanent(caplog: pytest.LogCaptureFixture) -> None:
+async def test_ole_encrypted_docx_is_permanent(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
     ole = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + b"\x00" * 32
     extractor = DocxExtractor()
     with caplog.at_level("ERROR"):
