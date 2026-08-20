@@ -1,0 +1,195 @@
+[
+  {
+    "block_id": "a0000001-0000-0000-0000-000000000001",
+    "page_number": 1,
+    "block_type": "text",
+    "bbox": {
+      "x": 0.1,
+      "y": 0.08,
+      "width": 0.8,
+      "height": 0.04
+    },
+    "text": "Câu 1: Cho hàm số y = f(x) có đồ thị và bảng biến thiên như hình vẽ.",
+    "candidates": [
+      {
+        "source": "azure",
+        "value": "Câu 1: Cho hàm số y = f(x) có đồ thị và bảng biến thiên như hình vẽ.",
+        "confidence": 0.98,
+        "metadata": {}
+      }
+    ],
+    "metadata": {}
+  },
+  {
+    "block_id": "a0000001-0000-0000-0000-000000000002",
+    "page_number": 1,
+    "block_type": "image",
+    "bbox": {
+      "x": 0.15,
+      "y": 0.13,
+      "width": 0.7,
+      "height": 0.15
+    },
+    "text": "[Hình ảnh đồ thị hàm số]",
+    "candidates": [
+      {
+        "source": "azure",
+        "value": "[Hình ảnh đồ thị hàm số]",
+        "confidence": 0.95,
+        "metadata": {}
+      }
+    ],
+    "metadata": {
+      "image_format": "png"
+    }
+  },
+  {
+    "block_id": "a0000001-0000-0000-0000-000000000003",
+    "page_number": 1,
+    "block_type": "text",
+    "bbox": {
+      "x": 0.1,
+      "y": 0.29,
+      "width": 0.8,
+      "height": 0.04
+    },
+    "text": "Giá trị cực đại của hàm số đã cho bằng:",
+    "candidates": [
+      {
+        "source": "azure",
+        "value": "Giá trị cực đại của hàm số đã cho bằng:",
+        "confidence": 0.55,
+        "metadata": {}
+      }
+    ],
+    "metadata": {}
+  },
+  {
+    "block_id": "a0000001-0000-0000-0000-000000000004",
+    "page_number": 1,
+    "block_type": "text",
+    "bbox": {
+      "x": 0.1,
+      "y": 0.34,
+      "width": 0.35,
+      "height": 0.04
+    },
+    "text": "A. 2",
+    "candidates": [
+      {
+        "source": "omml",
+        "value": "A. 2",
+        "confidence": null,
+        "metadata": {}
+      }
+    ],
+    "metadata": {}
+  },
+  {
+    "block_id": "a0000001-0000-0000-0000-000000000005",
+    "page_number": 1,
+    "block_type": "formula",
+    "bbox": {
+      "x": 0.5,
+      "y": 0.34,
+      "width": 0.35,
+      "height": 0.04
+    },
+    "text": "B. \\frac{a}{b}",
+    "candidates": [
+      {
+        "source": "azure",
+        "value": "B. \\frac{a}{b}",
+        "confidence": 0.85,
+        "metadata": {}
+      },
+      {
+        "source": "pix2tex",
+        "value": "B. \\frac{a}{6}",
+        "confidence": 0.82,
+        "metadata": {}
+      }
+    ],
+    "metadata": {}
+  },
+  {
+    "block_id": "a0000001-0000-0000-0000-000000000006",
+    "page_number": 1,
+    "block_type": "formula",
+    "bbox": {
+      "x": 0.1,
+      "y": 0.39,
+      "width": 0.35,
+      "height": 0.04
+    },
+    "text": "C. \\sqrt{x + 1",
+    "candidates": [
+      {
+        "source": "pix2tex",
+        "value": "C. \\sqrt{x + 1",
+        "confidence": 0.9,
+        "metadata": {}
+      }
+    ],
+    "metadata": {}
+  },
+  {
+    "block_id": "a0000001-0000-0000-0000-000000000007",
+    "page_number": 1,
+    "block_type": "text",
+    "bbox": {
+      "x": 0.5,
+      "y": 0.39,
+      "width": 0.35,
+      "height": 0.04
+    },
+    "text": "D. -1",
+    "candidates": [
+      {
+        "source": "azure",
+        "value": "D. -1",
+        "confidence": 0.97,
+        "metadata": {}
+      }
+    ],
+    "metadata": {}
+  },
+  {
+    "block_id": "a0000001-0000-0000-0000-000000000008",
+    "page_number": 1,
+    "block_type": "text",
+    "bbox": {
+      "x": 0.1,
+      "y": 0.45,
+      "width": 0.1,
+      "height": 0.01
+    },
+    "text": "",
+    "candidates": [],
+    "metadata": {}
+  },
+  {
+    "block_id": "a0000001-0000-0000-0000-000000000009",
+    "page_number": 2,
+    "block_type": "table",
+    "bbox": {
+      "x": 0.1,
+      "y": 0.1,
+      "width": 0.8,
+      "height": 0.15
+    },
+    "text": "| x | -\\infty | 0 | 2 | +\\infty |\n| y' | | + | 0 | - |",
+    "candidates": [
+      {
+        "source": "azure",
+        "value": "| x | -\\infty | 0 | 2 | +\\infty |\n| y' | | + | 0 | - |",
+        "confidence": 0.92,
+        "metadata": {}
+      }
+    ],
+    "metadata": {
+      "rows": 2,
+      "columns": 5
+    }
+  }
+]
