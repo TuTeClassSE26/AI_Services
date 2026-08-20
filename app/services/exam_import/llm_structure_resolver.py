@@ -2,6 +2,7 @@
 
 import json
 import logging
+from difflib import SequenceMatcher
 from typing import Any
 from uuid import UUID
 
@@ -74,42 +75,60 @@ Rules:
 class LLMStructureResolver:
     """Resolves exam document blocks into structured questions using an LLMClient.
 
+    Supports chunking & sliding window partitioning for long documents (> max_blocks_per_batch).
+
     Implements the ``StructureResolver`` protocol from ``app.services.exam_import_stages``.
 
     Args:
         client: Configured ``LLMClient`` instance.
         model_name: Optional override for the LLM model name.
+        max_blocks_per_batch: Maximum blocks per batch sent to LLM.
+        batch_overlap: Number of overlapping blocks between adjacent batches.
     """
 
-    def __init__(self, client: LLMClient, model_name: str | None = None) -> None:
+    def __init__(
+        self,
+        client: LLMClient,
+        model_name: str | None = None,
+        max_blocks_per_batch: int = 50,
+        batch_overlap: int = 3,
+    ) -> None:
         self._client = client
         self._model_name = model_name
+        self._max_blocks_per_batch = max_blocks_per_batch
+        self._batch_overlap = max(0, batch_overlap)
 
     async def resolve(
         self,
         blocks: list[DocumentBlock],
         issues: list[ReviewIssue],
     ) -> list[StructuredQuestion]:
-        """Resolve document blocks and pre-validation issues into structured questions.
-
-        Args:
-            blocks: Normalized document blocks from the normalizer stage.
-            issues: Pre-validation review issues from the rule risk evaluator stage.
-
-        Returns:
-            List of structured questions with stem, choices, answer, and source block IDs.
-
-        Raises:
-            PermanentJobError: If the document blocks cannot be processed or configuration is invalid.
-            RetryableJobError: If the LLM provider encounters transient errors (timeout, rate limit).
-            JobValidationError: If LLM output fails schema validation.
-        """
+        """Resolve document blocks and pre-validation issues into structured questions."""
         if not blocks:
             logger.info(
                 "No document blocks provided to structure resolver; returning empty list"
             )
             return []
 
+        # If document is within single batch limit, resolve directly
+        if len(blocks) <= self._max_blocks_per_batch:
+            return await self._resolve_chunk(blocks, issues)
+
+        # Scaled processing: Sliding window chunking across document blocks
+        logger.info(
+            "Document has %d blocks; partitioning into batches of %d with %d overlap",
+            len(blocks),
+            self._max_blocks_per_batch,
+            self._batch_overlap,
+        )
+        return await self._resolve_windowed(blocks, issues)
+
+    async def _resolve_chunk(
+        self,
+        blocks: list[DocumentBlock],
+        issues: list[ReviewIssue],
+    ) -> list[StructuredQuestion]:
+        """Resolve a single batch of document blocks."""
         prompt_payload = self._build_prompt_payload(blocks, issues)
 
         messages = [
@@ -121,7 +140,7 @@ class LLMStructureResolver:
         ]
 
         logger.info(
-            "Resolving question structure with LLMClient block_count=%d issue_count=%d model=%s",
+            "Resolving chunk with LLMClient block_count=%d issue_count=%d model=%s",
             len(blocks),
             len(issues),
             self._model_name or "default",
@@ -144,7 +163,6 @@ class LLMStructureResolver:
             )
             raise RetryableJobError(f"LLM external service failure: {exc}") from exc
         except (TypeError, KeyError, AttributeError, ValueError) as exc:
-            # Code / mapping bug: raise as PermanentJobError to avoid infinite retry loops
             logger.exception(
                 "Programming or mapping error during structure resolution: %s", exc
             )
@@ -163,22 +181,78 @@ class LLMStructureResolver:
             for q in response.questions
         ]
 
+    async def _resolve_windowed(
+        self,
+        blocks: list[DocumentBlock],
+        issues: list[ReviewIssue],
+    ) -> list[StructuredQuestion]:
+        """Partition blocks into overlapping windows, resolve, and deduplicate questions."""
+        all_questions: list[StructuredQuestion] = []
+
+        step = max(1, self._max_blocks_per_batch - self._batch_overlap)
+        block_count = len(blocks)
+
+        for start_idx in range(0, block_count, step):
+            end_idx = min(block_count, start_idx + self._max_blocks_per_batch)
+            chunk_blocks = blocks[start_idx:end_idx]
+            chunk_block_ids = {b.block_id for b in chunk_blocks}
+            chunk_issues = [i for i in issues if i.block_id in chunk_block_ids]
+
+            chunk_questions = await self._resolve_chunk(chunk_blocks, chunk_issues)
+
+            for q in chunk_questions:
+                if not self._is_duplicate_question(q, all_questions):
+                    all_questions.append(q)
+
+            if end_idx >= block_count:
+                break
+
+        return all_questions
+
+    @staticmethod
+    def _is_duplicate_question(
+        candidate: StructuredQuestion,
+        existing_questions: list[StructuredQuestion],
+    ) -> bool:
+        """Return true only for likely sliding-window duplicates."""
+        candidate_stem = LLMStructureResolver._normalize_stem(candidate.stem)
+        candidate_sources = set(candidate.source_block_ids)
+
+        for existing in existing_questions:
+            existing_sources = set(existing.source_block_ids)
+            existing_stem = LLMStructureResolver._normalize_stem(existing.stem)
+
+            if not candidate_sources or not existing_sources:
+                continue
+
+            shared_sources = candidate_sources & existing_sources
+            if not shared_sources:
+                continue
+
+            source_overlap = len(shared_sources) / min(
+                len(candidate_sources),
+                len(existing_sources),
+            )
+            stems_match = candidate_stem and (
+                candidate_stem == existing_stem
+                or SequenceMatcher(None, candidate_stem, existing_stem).ratio() >= 0.86
+            )
+
+            if source_overlap >= 0.5 and stems_match:
+                return True
+
+        return False
+
+    @staticmethod
+    def _normalize_stem(stem: str) -> str:
+        """Normalize stem text enough to identify repeated overlap output."""
+        return " ".join(stem.casefold().split())
+
     def _build_prompt_payload(
         self,
         blocks: list[DocumentBlock],
         issues: list[ReviewIssue],
     ) -> str:
-        """Construct a lightweight, structured text payload of blocks and issues.
-
-        Preserves candidate metadata (source, confidence) to aid LLM disambiguation.
-
-        Args:
-            blocks: List of document blocks.
-            issues: List of review issues.
-
-        Returns:
-            JSON-formatted string representation for the LLM prompt.
-        """
         compact_blocks: list[dict[str, Any]] = []
         for b in blocks:
             best_val = b.text or (b.candidates[0].value if b.candidates else "")
@@ -192,9 +266,11 @@ class LLMStructureResolver:
                         {
                             "source": c.source,
                             "value": c.value,
-                            "confidence": round(c.confidence, 4)
-                            if c.confidence is not None
-                            else None,
+                            "confidence": (
+                                round(c.confidence, 4)
+                                if c.confidence is not None
+                                else None
+                            ),
                         }
                         for c in b.candidates
                     ],

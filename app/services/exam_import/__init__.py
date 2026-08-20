@@ -11,6 +11,15 @@ from app.services.exam_import.llm_structure_resolver import (
 from app.services.exam_import.openai_structure_resolver import (
     OpenAIStructureResolver,
 )
+from app.services.exam_import.post_validation_rules import (
+    MissingChoiceRule,
+    MissingFigureRule,
+    PostValidationLatexRule,
+    PostValidationRule,
+    QuestionSequenceRule,
+    get_default_post_validation_rules,
+)
+from app.services.exam_import.post_validator import DefaultPostValidator
 from app.services.exam_import.risk_rules import (
     CandidateConflictRule,
     EmptyBlockAnomalyRule,
@@ -23,12 +32,19 @@ from app.services.exam_import.rule_based_risk_evaluator import RuleBasedRiskEval
 
 __all__ = [
     "CandidateConflictRule",
+    "DefaultPostValidator",
     "EmptyBlockAnomalyRule",
     "LLMStructureResolver",
     "LowConfidenceRule",
+    "MissingChoiceRule",
+    "MissingFigureRule",
     "OpenAIStructureResolver",
+    "PostValidationLatexRule",
+    "PostValidationRule",
+    "QuestionSequenceRule",
     "RiskRule",
     "RuleBasedRiskEvaluator",
     "UnbalancedLatexRule",
+    "get_default_post_validation_rules",
     "get_default_risk_rules",
 ]
