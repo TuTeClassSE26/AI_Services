@@ -360,3 +360,61 @@ async def test_worker_runtime_lifecycle(test_settings: Settings) -> None:
         await runtime.close()
         runtime._consumer.stop.assert_awaited_once()
         mock_conn.close.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_worker_handle_duplicate_job_id_is_idempotent(
+    test_settings: Settings,
+    mock_rabbitmq_connection: AsyncMock,
+) -> None:
+    """Verify that processing the same job message multiple times succeeds idempotently and ACKs each time."""
+    pipeline = build_fake_exam_import_pipeline()
+    publisher = MessagePublisher(
+        mock_rabbitmq_connection,
+        test_settings.rabbitmq_event_exchange,
+    )
+    handler = ExamImportHandler(pipeline=pipeline, event_publisher=publisher)
+
+    published_messages: list[tuple[str, object]] = []
+
+    async def mock_publish(routing_key: str, message: object) -> None:
+        published_messages.append((routing_key, message))
+
+    publisher.publish = AsyncMock(side_effect=mock_publish)  # type: ignore[method-assign]
+
+    consumer = MessageConsumer(
+        connection=mock_rabbitmq_connection,
+        queue_name=test_settings.rabbitmq_exam_import_queue,
+        retry_exchange_name=test_settings.rabbitmq_retry_exchange,
+        max_retries=test_settings.rabbitmq_max_retries,
+    )
+    consumer.register_handler(
+        EXAM_IMPORT_REQUESTED_ROUTING_KEY,
+        ExamImportRequested,
+        handler.handle,
+        handler.handle_terminal_failure,
+    )
+
+    job = ExamImportRequested(
+        document_id=uuid4(),
+        tenant_id=uuid4(),
+        source=ObjectStorageReference(key="imports/job-duplicate/original.pdf"),
+        source_type=SourceDocumentType.PDF,
+        original_file_name="duplicate_test.pdf",
+    )
+    incoming1 = _make_incoming_message(job.model_dump_json(by_alias=True).encode("utf-8"))
+    incoming2 = _make_incoming_message(job.model_dump_json(by_alias=True).encode("utf-8"))
+
+    # First delivery
+    await consumer._handle_message(incoming1)
+    incoming1.ack.assert_awaited_once()
+
+    # Redelivery of identical job
+    await consumer._handle_message(incoming2)
+    incoming2.ack.assert_awaited_once()
+
+    completed_events = [msg for rk, msg in published_messages if rk == EXAM_IMPORT_COMPLETED_ROUTING_KEY]
+    assert len(completed_events) == 2
+    assert completed_events[0].job_id == job.job_id
+    assert completed_events[1].job_id == job.job_id
+
