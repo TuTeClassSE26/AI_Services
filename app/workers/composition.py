@@ -1,0 +1,260 @@
+"""Worker composition factory for assembling exam import pipeline and runtime."""
+
+import logging
+from typing import Any
+from uuid import uuid4
+
+from app.core.config import Settings
+from app.pipelines.exam_import_pipeline import ExamImportPipeline
+from app.schemas.exam_imports import (
+    BlockType,
+    Candidate,
+    CandidateSource,
+    DocumentBlock,
+    ObjectStorageReference,
+    QuestionChoice,
+    ReviewIssue,
+    SourceDocumentType,
+    StructuredQuestion,
+)
+from app.services.exam_import import (
+    DefaultPostValidator,
+    RuleBasedRiskEvaluator,
+)
+from app.services.exam_import_stages import (
+    DocumentExtractor,
+    DocumentNormalizer,
+    ExamImportArtifactStore,
+    ExamSourceLoader,
+    ExtractedBlock,
+    FormulaCandidateAssignment,
+    FormulaExtractor,
+    PostValidator,
+    PreviewDocument,
+    PreviewGenerator,
+    RawExtraction,
+    RiskEvaluator,
+    SourceDocument,
+    StoredExamImportArtifacts,
+    StructureResolver,
+)
+from app.workers.handlers.exam_import_handler import ExamImportHandler
+from app.workers.runtime import WorkerRuntime
+
+logger = logging.getLogger(__name__)
+
+
+# --- Fake / Stub Adapters for Skeleton & Offline Testing ---
+
+
+class FakeSourceLoader:
+    """Fake source loader returning synthetic source document."""
+
+    async def load(self, job: Any) -> SourceDocument:
+        logger.info("FakeSourceLoader: loading document for job=%s", getattr(job, "job_id", "unknown"))
+        return SourceDocument(
+            content=b"%PDF-1.4 Fake PDF Content",
+            source_type=getattr(job, "source_type", SourceDocumentType.PDF),
+            file_name=getattr(job, "original_file_name", "test_exam.pdf"),
+        )
+
+
+class FakePreviewGenerator:
+    """Fake preview generator returning synthetic preview document."""
+
+    async def generate(self, source: SourceDocument) -> PreviewDocument:
+        logger.info("FakePreviewGenerator: generating preview for file=%s", source.file_name)
+        return PreviewDocument(
+            pdf_content=b"%PDF-1.4 Fake Preview",
+            page_count=1,
+            page_images=(b"\x89PNG\r\n\x1a\nFakeImage",),
+        )
+
+
+class FakeDocumentExtractor:
+    """Fake document extractor returning initial extracted blocks."""
+
+    async def extract(
+        self,
+        source: SourceDocument,
+        preview: PreviewDocument,
+    ) -> RawExtraction:
+        logger.info("FakeDocumentExtractor: extracting blocks from source")
+        return RawExtraction(
+            blocks=(
+                ExtractedBlock(
+                    source_id="ext-1",
+                    page_number=1,
+                    kind=BlockType.TEXT,
+                    text="Câu 1: Cho hàm số y = f(x). Giá trị cực đại bằng:",
+                    candidate=Candidate(
+                        source=CandidateSource.AZURE,
+                        value="Câu 1: Cho hàm số y = f(x). Giá trị cực đại bằng:",
+                        confidence=0.95,
+                    ),
+                ),
+            )
+        )
+
+
+class FakeFormulaExtractor:
+    """Fake formula extractor returning formula candidates."""
+
+    async def extract(
+        self,
+        source: SourceDocument,
+        preview: PreviewDocument,
+        extraction: RawExtraction,
+    ) -> list[FormulaCandidateAssignment]:
+        logger.info("FakeFormulaExtractor: processing formulas")
+        return []
+
+
+class FakeDocumentNormalizer:
+    """Fake document normalizer returning normalized DocumentBlocks."""
+
+    async def normalize(
+        self,
+        extraction: RawExtraction,
+        formula_candidates: list[FormulaCandidateAssignment],
+    ) -> list[DocumentBlock]:
+        logger.info("FakeDocumentNormalizer: normalizing %d blocks", len(extraction.blocks))
+        b_id = uuid4()
+        return [
+            DocumentBlock(
+                block_id=b_id,
+                page_number=1,
+                block_type=BlockType.TEXT,
+                text="Câu 1: Cho hàm số y = f(x). Giá trị cực đại bằng:",
+                candidates=[
+                    Candidate(
+                        source=CandidateSource.AZURE,
+                        value="Câu 1: Cho hàm số y = f(x). Giá trị cực đại bằng:",
+                        confidence=0.95,
+                    )
+                ],
+            )
+        ]
+
+
+class FakeStructureResolver:
+    """Fake structure resolver returning structured questions."""
+
+    async def resolve(
+        self,
+        blocks: list[DocumentBlock],
+        issues: list[ReviewIssue],
+    ) -> list[StructuredQuestion]:
+        logger.info("FakeStructureResolver: resolving structure for %d blocks", len(blocks))
+        block_ids = [b.block_id for b in blocks]
+        return [
+            StructuredQuestion(
+                sequence=1,
+                stem="Cho hàm số y = f(x). Giá trị cực đại bằng:",
+                choices=[
+                    QuestionChoice(label="A", content="2", source_block_ids=block_ids),
+                    QuestionChoice(label="B", content="3", source_block_ids=block_ids),
+                    QuestionChoice(label="C", content="4", source_block_ids=block_ids),
+                    QuestionChoice(label="D", content="5", source_block_ids=block_ids),
+                ],
+                answer="A",
+                source_block_ids=block_ids,
+            )
+        ]
+
+
+class FakeArtifactStore:
+    """Fake artifact store returning synthetic storage references."""
+
+    async def save(
+        self,
+        job: Any,
+        preview: PreviewDocument,
+        result: Any,
+    ) -> StoredExamImportArtifacts:
+        job_id = getattr(job, "job_id", "test-job")
+        logger.info("FakeArtifactStore: saving artifacts for job=%s", job_id)
+        return StoredExamImportArtifacts(
+            result=ObjectStorageReference(key=f"imports/{job_id}/result.json"),
+            preview=ObjectStorageReference(key=f"imports/{job_id}/preview.pdf"),
+        )
+
+
+# --- Pipeline & Runtime Composition Builders ---
+
+
+def build_exam_import_pipeline(
+    source_loader: ExamSourceLoader,
+    preview_generator: PreviewGenerator,
+    document_extractor: DocumentExtractor,
+    formula_extractor: FormulaExtractor,
+    normalizer: DocumentNormalizer,
+    risk_evaluator: RiskEvaluator,
+    structure_resolver: StructureResolver,
+    post_validator: PostValidator,
+    artifact_store: ExamImportArtifactStore,
+) -> ExamImportPipeline:
+    """Compose an ExamImportPipeline instance from explicit stage adapters.
+
+    Args:
+        source_loader: Source loader adapter.
+        preview_generator: Preview generator adapter.
+        document_extractor: Document extractor adapter.
+        formula_extractor: Formula extractor adapter.
+        normalizer: Document normalizer adapter.
+        risk_evaluator: Risk evaluator adapter.
+        structure_resolver: Structure resolver adapter.
+        post_validator: Post validator adapter.
+        artifact_store: Artifact store adapter.
+
+    Returns:
+        Fully configured ExamImportPipeline instance.
+    """
+    return ExamImportPipeline(
+        source_loader=source_loader,
+        preview_generator=preview_generator,
+        document_extractor=document_extractor,
+        formula_extractor=formula_extractor,
+        normalizer=normalizer,
+        risk_evaluator=risk_evaluator,
+        structure_resolver=structure_resolver,
+        post_validator=post_validator,
+        artifact_store=artifact_store,
+    )
+
+
+def build_fake_exam_import_pipeline() -> ExamImportPipeline:
+    """Compose the offline task-3 skeleton pipeline using fake adapters."""
+    return build_exam_import_pipeline(
+        source_loader=FakeSourceLoader(),
+        preview_generator=FakePreviewGenerator(),
+        document_extractor=FakeDocumentExtractor(),
+        formula_extractor=FakeFormulaExtractor(),
+        normalizer=FakeDocumentNormalizer(),
+        risk_evaluator=RuleBasedRiskEvaluator(),
+        structure_resolver=FakeStructureResolver(),
+        post_validator=DefaultPostValidator(),
+        artifact_store=FakeArtifactStore(),
+    )
+
+
+def build_worker_runtime(
+    settings: Settings,
+    pipeline: ExamImportPipeline,
+) -> WorkerRuntime:
+    """Compose the complete worker messaging runtime and register the exam import handler.
+
+    Args:
+        settings: Application settings.
+        pipeline: Preconfigured ExamImportPipeline using real provider adapters.
+
+    Returns:
+        Configured WorkerRuntime instance ready to start.
+    """
+    runtime = WorkerRuntime(settings)
+    handler = ExamImportHandler(
+        pipeline=pipeline,
+        event_publisher=runtime.event_publisher,
+    )
+    runtime.register_exam_import_handler(handler)
+    return runtime
