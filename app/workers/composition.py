@@ -4,7 +4,11 @@ import logging
 from typing import Any
 from uuid import uuid4
 
+from app.clients.azure_document_client import AzureDocumentClient
+from app.clients.openai_client import OpenAIClient
+from app.clients.s3_client import S3Client
 from app.core.config import Settings
+from app.core.exceptions import PermanentJobError
 from app.pipelines.exam_import_pipeline import ExamImportPipeline
 from app.schemas.exam_imports import (
     BlockType,
@@ -17,10 +21,10 @@ from app.schemas.exam_imports import (
     SourceDocumentType,
     StructuredQuestion,
 )
-from app.services.exam_import import (
-    DefaultPostValidator,
-    RuleBasedRiskEvaluator,
-)
+from app.services.exam_import import DefaultPostValidator, LLMStructureResolver
+from app.services.exam_import.azure_layout_extractor import AzureLayoutExtractor
+from app.services.exam_import.rule_based_risk_evaluator import RuleBasedRiskEvaluator
+from app.services.exam_import.s3_source_loader import S3SourceLoader
 from app.services.exam_import_stages import (
     DocumentExtractor,
     DocumentNormalizer,
@@ -236,6 +240,67 @@ def build_fake_exam_import_pipeline() -> ExamImportPipeline:
         post_validator=DefaultPostValidator(),
         artifact_store=FakeArtifactStore(),
     )
+
+
+def build_real_exam_import_pipeline(
+    settings: Settings,
+    *,
+    preview_generator: PreviewGenerator | None = None,
+    formula_extractor: FormulaExtractor | None = None,
+    normalizer: DocumentNormalizer | None = None,
+    artifact_store: ExamImportArtifactStore | None = None,
+) -> ExamImportPipeline:
+    """Compose an ExamImportPipeline instance using configured provider adapters.
+
+    Args:
+        settings: Application settings containing AWS, Azure, and OpenAI credentials.
+        preview_generator: Huy-owned preview adapter.
+        formula_extractor: Kiệt-owned formula adapter.
+        normalizer: Kiệt-owned normalizer adapter.
+        artifact_store: Huy-owned artifact adapter.
+
+    Returns:
+        Configured ExamImportPipeline with real adapters only.
+    """
+    _require_cross_owner_adapter(preview_generator, "preview_generator")
+    _require_cross_owner_adapter(formula_extractor, "formula_extractor")
+    _require_cross_owner_adapter(normalizer, "normalizer")
+    _require_cross_owner_adapter(artifact_store, "artifact_store")
+
+    s3_client = S3Client(settings)
+    source_loader = S3SourceLoader(s3_client)
+
+    azure_client = AzureDocumentClient(settings)
+    document_extractor = AzureLayoutExtractor(azure_client)
+
+    llm_client = OpenAIClient(settings)
+    structure_resolver = LLMStructureResolver(
+        client=llm_client,
+        model_name=settings.openai_chat_model,
+    )
+
+    risk_evaluator = RuleBasedRiskEvaluator()
+    post_validator = DefaultPostValidator()
+
+    return build_exam_import_pipeline(
+        source_loader=source_loader,
+        preview_generator=preview_generator,
+        document_extractor=document_extractor,
+        formula_extractor=formula_extractor,
+        normalizer=normalizer,
+        risk_evaluator=risk_evaluator,
+        structure_resolver=structure_resolver,
+        post_validator=post_validator,
+        artifact_store=artifact_store,
+    )
+
+
+def _require_cross_owner_adapter(adapter: object | None, name: str) -> None:
+    if adapter is None:
+        raise PermanentJobError(
+            f"Cannot build real exam import worker without {name}; "
+            "this adapter is owned by Huy/Kiệt and must be composed after their task output is merged."
+        )
 
 
 def build_worker_runtime(

@@ -1,7 +1,10 @@
 """Deterministic orchestration for importing PDF/DOCX exams."""
 
+import logging
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
+from time import perf_counter
+from typing import TypeVar
 
 from app.schemas.exam_imports import (
     ExamImportRequested,
@@ -23,6 +26,8 @@ from app.services.exam_import_stages import (
 )
 
 ProgressCallback = Callable[[ExamImportStage, int], Awaitable[None]]
+T = TypeVar("T")
+logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True, slots=True)
@@ -63,37 +68,59 @@ class ExamImportPipeline:
         on_progress: ProgressCallback | None = None,
     ) -> ExamImportPipelineResult:
         await self._report(on_progress, ExamImportStage.DOWNLOADING, 5)
-        source = await self._source_loader.load(job)
+        source = await self._run_stage(
+            job,
+            ExamImportStage.DOWNLOADING,
+            self._source_loader.load(job),
+        )
 
         await self._report(on_progress, ExamImportStage.GENERATING_PREVIEW, 15)
-        preview = await self._preview_generator.generate(source)
+        preview = await self._run_stage(
+            job,
+            ExamImportStage.GENERATING_PREVIEW,
+            self._preview_generator.generate(source),
+        )
 
         await self._report(on_progress, ExamImportStage.EXTRACTING, 30)
-        extraction = await self._document_extractor.extract(source, preview)
+        extraction = await self._run_stage(
+            job,
+            ExamImportStage.EXTRACTING,
+            self._document_extractor.extract(source, preview),
+        )
 
         await self._report(on_progress, ExamImportStage.PROCESSING_FORMULAS, 45)
-        formula_candidates = await self._formula_extractor.extract(
-            source,
-            preview,
-            extraction,
+        formula_candidates = await self._run_stage(
+            job,
+            ExamImportStage.PROCESSING_FORMULAS,
+            self._formula_extractor.extract(source, preview, extraction),
         )
 
         await self._report(on_progress, ExamImportStage.NORMALIZING, 55)
-        blocks = await self._normalizer.normalize(extraction, formula_candidates)
+        blocks = await self._run_stage(
+            job,
+            ExamImportStage.NORMALIZING,
+            self._normalizer.normalize(extraction, formula_candidates),
+        )
 
         await self._report(on_progress, ExamImportStage.EVALUATING_RISK, 65)
-        pre_validation_issues = await self._risk_evaluator.evaluate(blocks)
+        pre_validation_issues = await self._run_stage(
+            job,
+            ExamImportStage.EVALUATING_RISK,
+            self._risk_evaluator.evaluate(blocks),
+        )
 
         await self._report(on_progress, ExamImportStage.RESOLVING_STRUCTURE, 75)
-        questions = await self._structure_resolver.resolve(
-            blocks,
-            pre_validation_issues,
+        questions = await self._run_stage(
+            job,
+            ExamImportStage.RESOLVING_STRUCTURE,
+            self._structure_resolver.resolve(blocks, pre_validation_issues),
         )
 
         await self._report(on_progress, ExamImportStage.VALIDATING, 85)
-        post_validation_issues = await self._post_validator.validate(
-            blocks,
-            questions,
+        post_validation_issues = await self._run_stage(
+            job,
+            ExamImportStage.VALIDATING,
+            self._post_validator.validate(blocks, questions),
         )
         issues = [*pre_validation_issues, *post_validation_issues]
         result = ExamImportResult(
@@ -104,7 +131,11 @@ class ExamImportPipeline:
         )
 
         await self._report(on_progress, ExamImportStage.SAVING_ARTIFACTS, 95)
-        artifacts = await self._artifact_store.save(job, preview, result)
+        artifacts = await self._run_stage(
+            job,
+            ExamImportStage.SAVING_ARTIFACTS,
+            self._artifact_store.save(job, preview, result),
+        )
 
         return ExamImportPipelineResult(
             result=result,
@@ -120,3 +151,35 @@ class ExamImportPipeline:
     ) -> None:
         if callback is not None:
             await callback(stage, percent)
+
+    @staticmethod
+    async def _run_stage(
+        job: ExamImportRequested,
+        stage: ExamImportStage,
+        operation: Awaitable[T],
+    ) -> T:
+        started = perf_counter()
+        try:
+            result = await operation
+        except Exception:
+            duration_ms = int((perf_counter() - started) * 1000)
+            logger.exception(
+                "exam_import_stage_failed jobId=%s messageId=%s correlationId=%s stage=%s durationMs=%s",
+                job.job_id,
+                job.message_id,
+                job.correlation_id,
+                stage,
+                duration_ms,
+            )
+            raise
+
+        duration_ms = int((perf_counter() - started) * 1000)
+        logger.info(
+            "exam_import_stage_completed jobId=%s messageId=%s correlationId=%s stage=%s durationMs=%s",
+            job.job_id,
+            job.message_id,
+            job.correlation_id,
+            stage,
+            duration_ms,
+        )
+        return result
