@@ -24,6 +24,7 @@ dependencies = [
     "aio-pika",
     "httpx",
     "python-dotenv",
+    "pymupdf",
 ]
 
 [project.optional-dependencies]

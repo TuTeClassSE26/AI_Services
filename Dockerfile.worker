@@ -5,6 +5,17 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+# Install LibreOffice headless for DOCX → PDF conversion (PreviewGenerator)
+# libreoffice-writer-nogui is the minimal subset; fonts-recommended avoids
+# rendering artifacts on CJK / math characters common in exam documents.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        libreoffice-writer \
+        libreoffice-math \
+        fonts-recommended \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
