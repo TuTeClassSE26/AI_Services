@@ -51,6 +51,7 @@ class Settings(BaseSettings):
         default=4 * 1024 * 1024,
         ge=1,
     )
+    exam_import_pix2tex_timeout_seconds: float = Field(default=30.0, gt=0)
 
     model_config = SettingsConfigDict(
         env_file=".env",

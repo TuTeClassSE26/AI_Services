@@ -1,0 +1,95 @@
+"""Merge extractor blocks and Pix2Tex assignments into DocumentBlock list."""
+
+from __future__ import annotations
+
+import logging
+from collections import defaultdict
+from uuid import UUID, uuid5
+
+from app.core.exceptions import PermanentJobError
+from app.schemas.exam_imports import Candidate, DocumentBlock
+from app.services.exam_import_stages import (
+    ExtractedBlock,
+    FormulaCandidateAssignment,
+    RawExtraction,
+)
+
+logger = logging.getLogger(__name__)
+
+_BLOCK_ID_NAMESPACE = UUID("6ba7b811-9dad-11d1-80b4-00c04fd430c8")
+
+
+class DefaultDocumentNormalizer:
+    """Map RawExtraction plus formula OCR into provider-neutral DocumentBlock[].
+
+    ``block_id`` is uuid5 of the extractor ``source_id`` so the same input
+    yields the same id. Existing Azure/OMML candidates are kept; Pix2Tex
+    assignments are appended and never replace them.
+    """
+
+    async def normalize(
+        self,
+        extraction: RawExtraction,
+        formula_candidates: list[FormulaCandidateAssignment],
+    ) -> list[DocumentBlock]:
+        """Normalize extraction blocks for risk and structure stages.
+
+        Args:
+            extraction: Provider-neutral extractor output.
+            formula_candidates: Pix2Tex assignments keyed by ``source_id``.
+
+        Returns:
+            One DocumentBlock per extracted block, in extractor order.
+
+        Raises:
+            PermanentJobError: Extraction contains no blocks.
+        """
+        if not extraction.blocks:
+            logger.error("Document normalization failed reason=%s", "empty_extraction")
+            raise PermanentJobError("Cannot normalize an empty extraction.")
+
+        extras = _assignments_by_source_id(formula_candidates, extraction.blocks)
+        blocks = [
+            _to_document_block(block, extras.get(block.source_id, ()))
+            for block in extraction.blocks
+        ]
+        logger.info("Document normalization produced blocks=%s", len(blocks))
+        return blocks
+
+
+def _assignments_by_source_id(
+    formula_candidates: list[FormulaCandidateAssignment],
+    blocks: tuple[ExtractedBlock, ...],
+) -> dict[str, tuple[Candidate, ...]]:
+    known_ids = {block.source_id for block in blocks}
+    grouped: dict[str, list[Candidate]] = defaultdict(list)
+    for assignment in formula_candidates:
+        if assignment.source_block_id not in known_ids:
+            logger.warning(
+                "Ignoring Pix2Tex assignment for unknown source_id=%s",
+                assignment.source_block_id,
+            )
+            continue
+        grouped[assignment.source_block_id].append(assignment.candidate)
+    return {key: tuple(value) for key, value in grouped.items()}
+
+
+def _to_document_block(
+    block: ExtractedBlock,
+    extra_candidates: tuple[Candidate, ...],
+) -> DocumentBlock:
+    candidates: list[Candidate] = []
+    if block.candidate is not None:
+        candidates.append(block.candidate)
+    candidates.extend(extra_candidates)
+    metadata = dict(block.metadata)
+    metadata["source_id"] = block.source_id
+    return DocumentBlock(
+        block_id=uuid5(_BLOCK_ID_NAMESPACE, block.source_id),
+        page_number=block.page_number,
+        block_type=block.kind,
+        bbox=block.bbox,
+        text=block.text,
+        candidates=candidates,
+        metadata=metadata,
+    )
