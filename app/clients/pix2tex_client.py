@@ -32,9 +32,11 @@ class Pix2TexClient:
         timeout_seconds: float | None = None,
     ) -> None:
         self._recognizer = recognizer
+        settings = get_settings()
         if timeout_seconds is None:
-            timeout_seconds = get_settings().exam_import_pix2tex_timeout_seconds
+            timeout_seconds = settings.exam_import_pix2tex_timeout_seconds
         self._timeout_seconds = timeout_seconds
+        self._max_image_bytes = settings.exam_import_pix2tex_max_image_bytes
 
     async def recognize(self, image_bytes: bytes) -> str:
         """Convert a formula image to LaTeX.
@@ -46,12 +48,23 @@ class Pix2TexClient:
             Stripped LaTeX, or an empty string when the model produced nothing.
 
         Raises:
-            PermanentJobError: Image is empty or no recognizer is configured.
+            PermanentJobError: Image is empty, too large, or no recognizer
+                is configured.
             RetryableJobError: Timeout or transient recognition failure.
         """
         if not image_bytes:
+            logger.error("Pix2Tex rejected reason=%s", "empty_image")
             raise PermanentJobError("Pix2Tex image is empty.")
+        if len(image_bytes) > self._max_image_bytes:
+            logger.error(
+                "Pix2Tex rejected reason=%s size_bytes=%s limit_bytes=%s",
+                "image_too_large",
+                len(image_bytes),
+                self._max_image_bytes,
+            )
+            raise PermanentJobError("Pix2Tex image exceeds the size limit.")
         if self._recognizer is None:
+            logger.error("Pix2Tex rejected reason=%s", "not_configured")
             raise PermanentJobError("Pix2Tex recognizer is not configured.")
 
         try:
@@ -78,4 +91,10 @@ class Pix2TexClient:
 
         if latex is None:
             return ""
-        return str(latex).strip()
+        stripped = str(latex).strip()
+        logger.info(
+            "Pix2Tex recognition succeeded image_bytes=%s latex_chars=%s",
+            len(image_bytes),
+            len(stripped),
+        )
+        return stripped

@@ -7,6 +7,8 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
+from azure.core.exceptions import HttpResponseError, ServiceRequestError
+
 from app.clients.azure_document_client import (
     AzureDocumentClient,
     AzureLayoutPage,
@@ -23,7 +25,6 @@ from app.services.exam_import.azure_layout_extractor import (
     normalize_polygon,
 )
 from app.services.exam_import_stages import PreviewDocument, SourceDocument
-from azure.core.exceptions import HttpResponseError, ServiceRequestError
 
 _FIXTURE_DIR = Path(__file__).resolve().parents[3] / "fixtures" / "exam_import"
 
@@ -396,6 +397,69 @@ def test_layout_result_from_analyze_result_skips_incomplete_elements() -> None:
     assert all(
         not type(region).__module__.startswith("azure.") for region in mapped.regions
     )
+
+
+def test_layout_result_keeps_formula_without_latex_value() -> None:
+    result = SimpleNamespace(
+        pages=[
+            SimpleNamespace(
+                page_number=1,
+                width=8.5,
+                height=11.0,
+                formulas=[
+                    SimpleNamespace(
+                        value=None,
+                        polygon=(1.0, 1.0, 2.0, 1.0, 2.0, 2.0, 1.0, 2.0),
+                        confidence=0.4,
+                    ),
+                    SimpleNamespace(
+                        value="   ",
+                        polygon=(3.0, 1.0, 4.0, 1.0, 4.0, 2.0, 3.0, 2.0),
+                        confidence=0.5,
+                    ),
+                    SimpleNamespace(value="x^2", polygon=(), confidence=0.9),
+                ],
+            )
+        ],
+        paragraphs=[],
+        tables=[],
+        figures=[],
+    )
+
+    mapped = layout_result_from_analyze_result(result)
+
+    formulas = [region for region in mapped.regions if region.kind == "formula"]
+    assert len(formulas) == 2
+    assert all(region.text is None for region in formulas)
+    assert {region.confidence for region in formulas} == {0.4, 0.5}
+
+
+@pytest.mark.asyncio
+async def test_formula_region_without_text_still_extracts_block() -> None:
+    client = AsyncMock()
+    client.analyze_layout.return_value = AzureLayoutResult(
+        pages=(AzureLayoutPage(page_number=1, width=8.5, height=11.0),),
+        regions=(
+            AzureLayoutRegion(
+                kind="formula",
+                page_number=1,
+                text=None,
+                polygon=(1.0, 2.5, 3.0, 2.5, 3.0, 3.0, 1.0, 3.0),
+                confidence=0.2,
+            ),
+        ),
+    )
+    extractor = AzureLayoutExtractor(client)
+    result = await extractor.extract(_source(), _preview())
+
+    assert len(result.blocks) == 1
+    block = result.blocks[0]
+    assert block.kind == BlockType.FORMULA
+    assert block.bbox is not None
+    assert block.text is None
+    assert block.candidate is not None
+    assert block.candidate.source == CandidateSource.AZURE
+    assert block.candidate.value == "[formula]"
 
 
 @pytest.mark.asyncio

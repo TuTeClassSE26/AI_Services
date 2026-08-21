@@ -3,6 +3,8 @@
 from uuid import UUID, uuid4
 
 import pytest
+from pydantic import ValidationError
+
 from app.schemas.exam_imports import (
     BoundingBox,
     ExamImportRequested,
@@ -13,7 +15,6 @@ from app.schemas.exam_imports import (
     RiskSeverity,
     SourceDocumentType,
 )
-from pydantic import ValidationError
 
 
 def test_exam_import_command_serializes_as_camel_case_json() -> None:

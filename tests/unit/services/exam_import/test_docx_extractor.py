@@ -8,6 +8,7 @@ import zipfile
 from pathlib import Path
 
 import pytest
+
 from app.core.config import get_settings
 from app.core.exceptions import PermanentJobError
 from app.schemas.exam_imports import BlockType, CandidateSource, SourceDocumentType

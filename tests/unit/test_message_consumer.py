@@ -5,6 +5,7 @@ from unittest.mock import AsyncMock
 from uuid import uuid4
 
 import pytest
+
 from app.core.config import Settings
 from app.messaging.consumer import MessageConsumer
 from app.messaging.rabbitmq import RabbitMQConnection

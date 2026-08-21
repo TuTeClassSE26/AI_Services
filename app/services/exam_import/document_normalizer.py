@@ -53,7 +53,14 @@ class DefaultDocumentNormalizer:
             _to_document_block(block, extras.get(block.source_id, ()))
             for block in extraction.blocks
         ]
-        logger.info("Document normalization produced blocks=%s", len(blocks))
+        candidate_count = sum(len(block.candidates) for block in blocks)
+        logger.info(
+            "Document normalization produced blocks=%s formula_assignments=%s "
+            "candidates=%s",
+            len(blocks),
+            len(formula_candidates),
+            candidate_count,
+        )
         return blocks
 
 

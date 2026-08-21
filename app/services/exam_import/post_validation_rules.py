@@ -77,7 +77,9 @@ class QuestionSequenceRule:
 
             for missing_seq in sorted(missing_seqs):
                 # Attach to location of preceding or succeeding question
-                ref_seq = missing_seq - 1 if (missing_seq - 1) in seen_sequences else min_seq
+                ref_seq = (
+                    missing_seq - 1 if (missing_seq - 1) in seen_sequences else min_seq
+                )
                 ref_q = seen_sequences[ref_seq][0]
                 page_num, block_id, bbox = self._find_primary_location(ref_q, blocks)
                 issues.append(
@@ -165,7 +167,9 @@ class MissingChoiceRule:
             # If question has a subset of standard A, B, C, D (e.g. 2 or 3 choices), flag missing options
             if 0 < len(labels) < len(self._standard_labels):
                 if any(lbl in self._standard_labels for lbl in labels):
-                    missing_labels = [lbl for lbl in self._standard_labels if lbl not in labels]
+                    missing_labels = [
+                        lbl for lbl in self._standard_labels if lbl not in labels
+                    ]
                     issues.append(
                         ReviewIssue(
                             page_number=page_num,
@@ -216,7 +220,9 @@ class MissingFigureRule:
 
     FIGURE_PATTERNS = [
         re.compile(r"hình\s+(?:vẽ|ảnh|dưới|bên|sau|trên|\d+)", re.IGNORECASE),
-        re.compile(r"bảng\s+(?:biến\s+thiên|số\s+liệu|dưới|bên|sau|trên|\d+)", re.IGNORECASE),
+        re.compile(
+            r"bảng\s+(?:biến\s+thiên|số\s+liệu|dưới|bên|sau|trên|\d+)", re.IGNORECASE
+        ),
         re.compile(r"đồ\s+thị\s+(?:dưới|bên|sau|trên|hàm\s+số|\d+)", re.IGNORECASE),
         re.compile(r"figure\s+\d+|graph\s+\d+|diagram", re.IGNORECASE),
     ]
@@ -231,7 +237,9 @@ class MissingFigureRule:
 
         for q in questions:
             stem_text = q.stem or ""
-            has_figure_ref = any(pattern.search(stem_text) for pattern in self.FIGURE_PATTERNS)
+            has_figure_ref = any(
+                pattern.search(stem_text) for pattern in self.FIGURE_PATTERNS
+            )
 
             if not has_figure_ref:
                 continue

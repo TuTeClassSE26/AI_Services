@@ -25,7 +25,9 @@ class DefaultPostValidator:
         self,
         rules: Sequence[PostValidationRule] | None = None,
     ) -> None:
-        self._rules = tuple(rules) if rules is not None else get_default_post_validation_rules()
+        self._rules = (
+            tuple(rules) if rules is not None else get_default_post_validation_rules()
+        )
 
     async def validate(
         self,
@@ -55,8 +57,14 @@ class DefaultPostValidator:
                 rule_issues = rule.validate(blocks, questions)
                 all_issues.extend(rule_issues)
             except Exception as exc:
-                logger.exception("Error executing post-validation rule %s: %s", type(rule).__name__, exc)
+                logger.exception(
+                    "Error executing post-validation rule %s: %s",
+                    type(rule).__name__,
+                    exc,
+                )
                 raise
 
-        logger.info("Post-validation completed, generated %d review issues", len(all_issues))
+        logger.info(
+            "Post-validation completed, generated %d review issues", len(all_issues)
+        )
         return all_issues

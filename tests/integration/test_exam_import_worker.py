@@ -5,6 +5,7 @@ from uuid import uuid4
 
 import pytest
 from aio_pika import IncomingMessage, Message
+
 from app.core.config import Settings
 from app.core.exceptions import PermanentJobError, RetryableJobError
 from app.messaging.consumer import MessageConsumer
@@ -104,7 +105,9 @@ async def test_worker_handle_success_publishes_progress_and_completed_and_acks(
         source_type=SourceDocumentType.PDF,
         original_file_name="test_exam.pdf",
     )
-    incoming = _make_incoming_message(job.model_dump_json(by_alias=True).encode("utf-8"))
+    incoming = _make_incoming_message(
+        job.model_dump_json(by_alias=True).encode("utf-8")
+    )
 
     await consumer._handle_message(incoming)
 
@@ -114,8 +117,12 @@ async def test_worker_handle_success_publishes_progress_and_completed_and_acks(
 
     # Verify events published: 9 progress events + 1 completed event
     assert len(published_messages) == 10
-    progress_events = [msg for rk, msg in published_messages if rk == EXAM_IMPORT_PROGRESS_ROUTING_KEY]
-    completed_events = [msg for rk, msg in published_messages if rk == EXAM_IMPORT_COMPLETED_ROUTING_KEY]
+    progress_events = [
+        msg for rk, msg in published_messages if rk == EXAM_IMPORT_PROGRESS_ROUTING_KEY
+    ]
+    completed_events = [
+        msg for rk, msg in published_messages if rk == EXAM_IMPORT_COMPLETED_ROUTING_KEY
+    ]
 
     assert len(progress_events) == 9
     assert len(completed_events) == 1
@@ -168,7 +175,9 @@ async def test_worker_handle_permanent_error_publishes_failed_and_rejects(
         source_type=SourceDocumentType.PDF,
         original_file_name="corrupt.pdf",
     )
-    incoming = _make_incoming_message(job.model_dump_json(by_alias=True).encode("utf-8"))
+    incoming = _make_incoming_message(
+        job.model_dump_json(by_alias=True).encode("utf-8")
+    )
 
     await consumer._handle_message(incoming)
 
@@ -177,7 +186,9 @@ async def test_worker_handle_permanent_error_publishes_failed_and_rejects(
     incoming.ack.assert_not_called()
 
     # Failed event must be published
-    failed_events = [msg for rk, msg in published_messages if rk == EXAM_IMPORT_FAILED_ROUTING_KEY]
+    failed_events = [
+        msg for rk, msg in published_messages if rk == EXAM_IMPORT_FAILED_ROUTING_KEY
+    ]
     assert len(failed_events) == 1
     failed = failed_events[0]
     assert isinstance(failed, ExamImportFailed)
@@ -296,7 +307,9 @@ async def test_worker_handle_exhausted_retries_publishes_failed_and_rejects(
     incoming.ack.assert_not_called()
 
     # Should emit failure event
-    failed_events = [msg for rk, msg in published_messages if rk == EXAM_IMPORT_FAILED_ROUTING_KEY]
+    failed_events = [
+        msg for rk, msg in published_messages if rk == EXAM_IMPORT_FAILED_ROUTING_KEY
+    ]
     assert len(failed_events) == 1
     failed = failed_events[0]
     assert isinstance(failed, ExamImportFailed)
@@ -342,8 +355,12 @@ async def test_worker_runtime_lifecycle(test_settings: Settings) -> None:
     """Verify runtime start, topology declaration, and graceful close lifecycle."""
     pipeline = build_fake_exam_import_pipeline()
 
-    with patch("app.workers.runtime.RabbitMQConnection") as mock_conn_cls, \
-         patch("app.workers.runtime.declare_topology", new_callable=AsyncMock) as mock_decl:
+    with (
+        patch("app.workers.runtime.RabbitMQConnection") as mock_conn_cls,
+        patch(
+            "app.workers.runtime.declare_topology", new_callable=AsyncMock
+        ) as mock_decl,
+    ):
         mock_conn = AsyncMock()
         mock_conn.channel = AsyncMock()
         mock_conn_cls.return_value = mock_conn
@@ -402,8 +419,12 @@ async def test_worker_handle_duplicate_job_id_is_idempotent(
         source_type=SourceDocumentType.PDF,
         original_file_name="duplicate_test.pdf",
     )
-    incoming1 = _make_incoming_message(job.model_dump_json(by_alias=True).encode("utf-8"))
-    incoming2 = _make_incoming_message(job.model_dump_json(by_alias=True).encode("utf-8"))
+    incoming1 = _make_incoming_message(
+        job.model_dump_json(by_alias=True).encode("utf-8")
+    )
+    incoming2 = _make_incoming_message(
+        job.model_dump_json(by_alias=True).encode("utf-8")
+    )
 
     # First delivery
     await consumer._handle_message(incoming1)
@@ -413,8 +434,9 @@ async def test_worker_handle_duplicate_job_id_is_idempotent(
     await consumer._handle_message(incoming2)
     incoming2.ack.assert_awaited_once()
 
-    completed_events = [msg for rk, msg in published_messages if rk == EXAM_IMPORT_COMPLETED_ROUTING_KEY]
+    completed_events = [
+        msg for rk, msg in published_messages if rk == EXAM_IMPORT_COMPLETED_ROUTING_KEY
+    ]
     assert len(completed_events) == 2
     assert completed_events[0].job_id == job.job_id
     assert completed_events[1].job_id == job.job_id
-

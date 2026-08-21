@@ -28,6 +28,7 @@ from unittest.mock import patch
 
 import pymupdf
 import pytest
+
 from app.core.exceptions import PermanentJobError, RetryableJobError
 from app.schemas.exam_imports import SourceDocumentType
 from app.services.exam_import import preview_generator as preview_module
@@ -185,7 +186,9 @@ async def test_pdf_happy_path_returns_correct_preview_document() -> None:
 
     result = await GENERATOR.generate(source)
 
-    assert result.pdf_content == valid_pdf, "canonical preview must equal original bytes"
+    assert (
+        result.pdf_content == valid_pdf
+    ), "canonical preview must equal original bytes"
     assert result.page_count == 3
     assert len(result.page_images) == 3
     for img_bytes in result.page_images:
@@ -223,9 +226,9 @@ async def test_docx_happy_path_calls_libreoffice_correctly() -> None:
     profile_args = [a for a in cmd if a.startswith("-env:UserInstallation=")]
     assert len(profile_args) == 1, "expected exactly one -env:UserInstallation= arg"
     profile_uri = profile_args[0].split("=", 1)[1]
-    assert profile_uri.startswith("file://"), (
-        f"UserInstallation must be a file:// URI, got: {profile_uri!r}"
-    )
+    assert profile_uri.startswith(
+        "file://"
+    ), f"UserInstallation must be a file:// URI, got: {profile_uri!r}"
 
     assert result.pdf_content == converted_pdf
     assert result.page_count == 2
@@ -438,9 +441,9 @@ async def test_tempdir_cleaned_up_on_success() -> None:
         await GENERATOR.generate(source)
 
     for tmp_path in seen_dirs:
-        assert not tmp_path.exists(), (
-            f"Temporary directory {tmp_path} was not cleaned up after success"
-        )
+        assert (
+            not tmp_path.exists()
+        ), f"Temporary directory {tmp_path} was not cleaned up after success"
 
 
 async def test_tempdir_cleaned_up_on_timeout() -> None:
@@ -450,9 +453,7 @@ async def test_tempdir_cleaned_up_on_timeout() -> None:
     )
     seen_dirs: list[Path] = []
 
-    def _spy(
-        self: PdfPreviewGenerator, src: SourceDocument, work_dir: Path
-    ) -> object:
+    def _spy(self: PdfPreviewGenerator, src: SourceDocument, work_dir: Path) -> object:
         seen_dirs.append(work_dir)
         raise RetryableJobError("LibreOffice conversion timed out after 60s")
 
@@ -471,9 +472,7 @@ async def test_tempdir_cleaned_up_on_invalid_output_pdf() -> None:
     )
     seen_dirs: list[Path] = []
 
-    def _spy(
-        self: PdfPreviewGenerator, src: SourceDocument, work_dir: Path
-    ) -> object:
+    def _spy(self: PdfPreviewGenerator, src: SourceDocument, work_dir: Path) -> object:
         seen_dirs.append(work_dir)
         raise PermanentJobError("not a valid PDF")
 
@@ -534,9 +533,9 @@ async def test_page_images_rendered_from_canonical_preview_pdf() -> None:
 
     assert len(result.page_images) == len(expected)
     for i, (actual, exp) in enumerate(zip(result.page_images, expected, strict=True)):
-        assert actual == exp, (
-            f"page {i + 1} does not match re-rendered canonical preview"
-        )
+        assert (
+            actual == exp
+        ), f"page {i + 1} does not match re-rendered canonical preview"
 
 
 # ---------------------------------------------------------------------------
@@ -766,8 +765,6 @@ async def test_oversize_page_rejected_before_pixmap() -> None:
     )
 
 
-
-
 # ---------------------------------------------------------------------------
 # Test — DOCX uses unique LibreOffice profile per call
 # ---------------------------------------------------------------------------
@@ -794,9 +791,9 @@ async def test_docx_uses_unique_profile_per_call() -> None:
         await GENERATOR.generate(source)
 
     assert len(profile_uris) == 2
-    assert profile_uris[0] != profile_uris[1], (
-        "Two consecutive DOCX conversions must use different LibreOffice profiles"
-    )
+    assert (
+        profile_uris[0] != profile_uris[1]
+    ), "Two consecutive DOCX conversions must use different LibreOffice profiles"
 
 
 # ---------------------------------------------------------------------------
@@ -829,15 +826,11 @@ async def _assert_pymupdf_thread_ownership(
         thread_ids["open"] = threading.get_ident()
         return _TrackedDocument(original_open(*args, **kwargs))
 
-    def _tracked_validate(
-        doc: pymupdf.Document, limits: PreviewLimits
-    ) -> None:
+    def _tracked_validate(doc: pymupdf.Document, limits: PreviewLimits) -> None:
         thread_ids["validate"] = threading.get_ident()
         original_validate(doc, limits)
 
-    def _tracked_render(
-        doc: pymupdf.Document, limits: PreviewLimits
-    ) -> list[bytes]:
+    def _tracked_render(doc: pymupdf.Document, limits: PreviewLimits) -> list[bytes]:
         thread_ids["render"] = threading.get_ident()
         return original_render(doc, limits)
 
@@ -960,9 +953,7 @@ async def test_tempdir_creation_error_is_retryable() -> None:
     )
     error = PermissionError(errno.EACCES, "denied")
 
-    with patch.object(
-        preview_module.tempfile, "TemporaryDirectory", side_effect=error
-    ):
+    with patch.object(preview_module.tempfile, "TemporaryDirectory", side_effect=error):
         with pytest.raises(RetryableJobError) as exc_info:
             await GENERATOR.generate(source)
 

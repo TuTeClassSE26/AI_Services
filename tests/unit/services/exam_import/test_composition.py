@@ -3,6 +3,7 @@
 from uuid import uuid4
 
 import pytest
+
 from app.core.config import Settings
 from app.core.exceptions import PermanentJobError
 from app.pipelines.exam_import_pipeline import ExamImportPipeline

@@ -5,6 +5,7 @@ from __future__ import annotations
 from uuid import UUID
 
 import pytest
+
 from app.core.exceptions import PermanentJobError
 from app.schemas.exam_imports import (
     BlockType,
@@ -124,3 +125,28 @@ async def test_omml_candidate_is_kept_when_no_pix2tex() -> None:
     )
     assert blocks[0].bbox is None
     assert blocks[0].candidates[0].source == CandidateSource.OMML
+
+
+@pytest.mark.asyncio
+async def test_omml_and_pix2tex_candidates_are_both_kept() -> None:
+    omml = ExtractedBlock(
+        source_id="docx-0",
+        page_number=1,
+        kind=BlockType.FORMULA,
+        bbox=_bbox(),
+        text=r"\frac{a}{b}",
+        candidate=Candidate(source=CandidateSource.OMML, value=r"\frac{a}{b}"),
+    )
+    pix2tex = FormulaCandidateAssignment(
+        source_block_id="docx-0",
+        candidate=Candidate(source=CandidateSource.PIX2TEX, value=r"\frac{a}{c}"),
+    )
+    blocks = await DefaultDocumentNormalizer().normalize(
+        RawExtraction(blocks=(omml,)),
+        [pix2tex],
+    )
+    sources = [candidate.source for candidate in blocks[0].candidates]
+    values = [candidate.value for candidate in blocks[0].candidates]
+    assert sources == [CandidateSource.OMML, CandidateSource.PIX2TEX]
+    assert r"\frac{a}{b}" in values
+    assert r"\frac{a}{c}" in values
