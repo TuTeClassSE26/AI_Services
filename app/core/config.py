@@ -1,6 +1,7 @@
 """Environment-based application settings."""
 
 from functools import lru_cache
+from typing import Literal
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -18,6 +19,8 @@ class Settings(BaseSettings):
 
     azure_document_intelligence_endpoint: str | None = None
     azure_document_intelligence_api_key: str | None = None
+
+    exam_import_pipeline_mode: Literal["real", "fake"] = "real"
 
     qdrant_url: str = "http://localhost:6333"
     qdrant_api_key: str | None = None
