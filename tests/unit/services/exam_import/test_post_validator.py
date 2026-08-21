@@ -3,6 +3,7 @@
 from uuid import uuid4
 
 import pytest
+
 from app.schemas.exam_imports import (
     BlockType,
     BoundingBox,
@@ -76,7 +77,9 @@ async def test_question_sequence_rule_detects_duplicate_and_missing(
     assert "duplicate_sequence" in reasons
     assert "gap_in_sequence" in reasons
 
-    missing_seq_issue = next(i for i in issues if i.metadata.get("reason") == "gap_in_sequence")
+    missing_seq_issue = next(
+        i for i in issues if i.metadata.get("reason") == "gap_in_sequence"
+    )
     assert missing_seq_issue.metadata.get("missing_sequence") == 2
     # Verify BBox and block_id are localized
     assert missing_seq_issue.block_id == sample_blocks[0].block_id
@@ -94,8 +97,12 @@ async def test_missing_choice_rule_detects_incomplete_options_and_empty_content(
         sequence=1,
         stem="Câu 1",
         choices=[
-            QuestionChoice(label="A", content="2", source_block_ids=[sample_blocks[0].block_id]),
-            QuestionChoice(label="B", content="   ", source_block_ids=[sample_blocks[0].block_id]),
+            QuestionChoice(
+                label="A", content="2", source_block_ids=[sample_blocks[0].block_id]
+            ),
+            QuestionChoice(
+                label="B", content="   ", source_block_ids=[sample_blocks[0].block_id]
+            ),
         ],
         source_block_ids=[sample_blocks[0].block_id],
     )
@@ -118,8 +125,12 @@ async def test_missing_choice_rule_handles_true_false_questions(
         sequence=1,
         stem="Câu 1: Chọn Đúng hoặc Sai",
         choices=[
-            QuestionChoice(label="Đ", content="Đúng", source_block_ids=[sample_blocks[0].block_id]),
-            QuestionChoice(label="S", content="Sai", source_block_ids=[sample_blocks[0].block_id]),
+            QuestionChoice(
+                label="Đ", content="Đúng", source_block_ids=[sample_blocks[0].block_id]
+            ),
+            QuestionChoice(
+                label="S", content="Sai", source_block_ids=[sample_blocks[0].block_id]
+            ),
         ],
         source_block_ids=[sample_blocks[0].block_id],
     )
@@ -203,7 +214,9 @@ async def test_missing_figure_rule_passes_when_image_is_linked() -> None:
 
 
 @pytest.mark.asyncio
-async def test_post_validation_latex_rule_detects_unbalanced_math_and_environments() -> None:
+async def test_post_validation_latex_rule_detects_unbalanced_math_and_environments() -> (
+    None
+):
     rule = PostValidationLatexRule()
 
     b1_id = uuid4()
@@ -244,10 +257,18 @@ async def test_default_post_validator_e2e(sample_blocks: list[DocumentBlock]) ->
         sequence=1,
         stem="Cho đồ thị hàm số như hình vẽ bên. Ma trận $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$.",
         choices=[
-            QuestionChoice(label="A", content="1", source_block_ids=[sample_blocks[0].block_id]),
-            QuestionChoice(label="B", content="2", source_block_ids=[sample_blocks[0].block_id]),
-            QuestionChoice(label="C", content="3", source_block_ids=[sample_blocks[0].block_id]),
-            QuestionChoice(label="D", content="4", source_block_ids=[sample_blocks[0].block_id]),
+            QuestionChoice(
+                label="A", content="1", source_block_ids=[sample_blocks[0].block_id]
+            ),
+            QuestionChoice(
+                label="B", content="2", source_block_ids=[sample_blocks[0].block_id]
+            ),
+            QuestionChoice(
+                label="C", content="3", source_block_ids=[sample_blocks[0].block_id]
+            ),
+            QuestionChoice(
+                label="D", content="4", source_block_ids=[sample_blocks[0].block_id]
+            ),
         ],
         source_block_ids=[sample_blocks[0].block_id, sample_blocks[1].block_id],
     )

@@ -223,18 +223,21 @@ def layout_result_from_analyze_result(result: Any) -> AzureLayoutResult:
             continue
         for formula in getattr(page, "formulas", None) or ():
             polygon = flatten_polygon(getattr(formula, "polygon", None))
-            text = getattr(formula, "value", None)
-            if len(polygon) < 4 or not text:
+            if len(polygon) < 4:
                 logger.warning(
-                    "Skipping Azure formula missing polygon or value page_number=%s",
+                    "Skipping Azure formula missing polygon page_number=%s",
                     page_number,
                 )
                 continue
+            raw_text = getattr(formula, "value", None)
+            text = str(raw_text).strip() if raw_text is not None else None
+            if not text:
+                text = None
             regions.append(
                 AzureLayoutRegion(
                     kind="formula",
                     page_number=int(page_number),
-                    text=str(text),
+                    text=text,
                     polygon=polygon,
                     confidence=_optional_confidence(
                         getattr(formula, "confidence", None)

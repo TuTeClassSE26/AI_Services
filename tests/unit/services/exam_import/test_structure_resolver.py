@@ -6,6 +6,7 @@ from unittest.mock import AsyncMock
 from uuid import uuid4
 
 import pytest
+
 from app.clients.base_llm import LLMClient
 from app.core.exceptions import PermanentJobError, RetryableJobError
 from app.schemas.exam_imports import (

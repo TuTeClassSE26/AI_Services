@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
+
 from app.schemas.exam_imports import (
     BlockType,
     Candidate,

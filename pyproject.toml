@@ -25,6 +25,7 @@ dependencies = [
     "httpx",
     "python-dotenv",
     "pymupdf",
+    "pillow",
 ]
 
 [project.optional-dependencies]
