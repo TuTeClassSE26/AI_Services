@@ -4,7 +4,6 @@ from unittest.mock import AsyncMock
 from uuid import UUID, uuid4
 
 import pytest
-
 from app.core.exceptions import PermanentJobError, RetryableJobError
 from app.schemas.exam_imports import (
     ExamImportRequested,

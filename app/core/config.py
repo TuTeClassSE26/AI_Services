@@ -28,8 +28,15 @@ class Settings(BaseSettings):
 
     aws_access_key_id: str | None = None
     aws_secret_access_key: str | None = None
+    aws_session_token: str | None = None
     aws_region: str | None = None
     aws_s3_bucket: str | None = None
+    aws_s3_endpoint_url: str | None = None
+    aws_s3_connect_timeout_seconds: float = Field(default=5.0, gt=0)
+    aws_s3_read_timeout_seconds: float = Field(default=30.0, gt=0)
+    aws_s3_max_attempts: int = Field(default=3, ge=1)
+
+    exam_import_artifact_prefix: str = Field(default="imports", min_length=1)
 
     rabbitmq_url: str = "amqp://guest:guest@localhost:5672/"
     rabbitmq_command_exchange: str = "tuteclass.ai.commands"
