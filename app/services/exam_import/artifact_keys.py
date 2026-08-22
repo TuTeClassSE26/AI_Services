@@ -1,0 +1,55 @@
+"""Build deterministic, provider-neutral exam import artifact keys."""
+
+from uuid import UUID
+
+DEFAULT_ARTIFACT_PREFIX = "imports"
+
+
+def validate_artifact_prefix(prefix: str) -> str:
+    """Return a valid artifact prefix without silently changing it."""
+    invalid_segment = any(segment in {"", ".", ".."} for segment in prefix.split("/"))
+    has_control_character = any(ord(character) < 32 for character in prefix)
+    if (
+        not prefix
+        or prefix != prefix.strip()
+        or prefix.startswith("/")
+        or prefix.endswith("/")
+        or "\\" in prefix
+        or invalid_segment
+        or has_control_character
+    ):
+        raise ValueError(
+            "artifact prefix must be a non-empty, relative object-key prefix"
+        )
+    return prefix
+
+
+def build_preview_key(
+    job_id: UUID,
+    artifact_prefix: str = DEFAULT_ARTIFACT_PREFIX,
+) -> str:
+    """Return the idempotent canonical-preview key for an import job."""
+    return f"{_build_job_prefix(job_id, artifact_prefix)}/preview.pdf"
+
+
+def build_page_image_key(
+    job_id: UUID,
+    page_number: int,
+    artifact_prefix: str = DEFAULT_ARTIFACT_PREFIX,
+) -> str:
+    """Return the idempotent PNG key for one 1-based preview page."""
+    if page_number < 1:
+        raise ValueError("page_number must be at least 1")
+    return f"{_build_job_prefix(job_id, artifact_prefix)}/pages/{page_number:04d}.png"
+
+
+def build_result_key(
+    job_id: UUID,
+    artifact_prefix: str = DEFAULT_ARTIFACT_PREFIX,
+) -> str:
+    """Return the idempotent structured-result key for an import job."""
+    return f"{_build_job_prefix(job_id, artifact_prefix)}/result.json"
+
+
+def _build_job_prefix(job_id: UUID, artifact_prefix: str) -> str:
+    return f"{validate_artifact_prefix(artifact_prefix)}/{job_id}"

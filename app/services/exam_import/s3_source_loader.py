@@ -2,13 +2,24 @@
 
 from pathlib import PurePath
 from typing import Protocol
-from uuid import UUID
 
 from app.core.exceptions import PermanentJobError, RetryableJobError
 from app.schemas.exam_imports import ExamImportRequested, SourceDocumentType
+from app.services.exam_import.artifact_keys import (
+    build_page_image_key,
+    build_preview_key,
+    build_result_key,
+)
 from app.services.exam_import_stages import SourceDocument
 
-_ARTIFACT_PREFIX = "imports"
+__all__ = [
+    "S3Downloader",
+    "S3SourceLoader",
+    "build_page_image_key",
+    "build_preview_key",
+    "build_result_key",
+]
+
 _SOURCE_TYPE_BY_EXTENSION = {
     ".docx": SourceDocumentType.DOCX,
     ".pdf": SourceDocumentType.PDF,
@@ -78,53 +89,6 @@ class S3SourceLoader:
             source_type=source_type,
             file_name=job.original_file_name,
         )
-
-
-def build_preview_key(job_id: UUID) -> str:
-    """Return the idempotent canonical-preview key for an import job.
-
-    Args:
-        job_id: Stable exam import job identifier.
-
-    Returns:
-        A key under the job artifact prefix that never targets the original.
-    """
-    return f"{_build_job_prefix(job_id)}/preview.pdf"
-
-
-def build_page_image_key(job_id: UUID, page_number: int) -> str:
-    """Return the idempotent PNG key for one 1-based preview page.
-
-    Args:
-        job_id: Stable exam import job identifier.
-        page_number: One-based page number.
-
-    Returns:
-        A zero-padded page image key under the job artifact prefix.
-
-    Raises:
-        ValueError: ``page_number`` is less than one.
-    """
-    if page_number < 1:
-        raise ValueError("page_number must be at least 1")
-
-    return f"{_build_job_prefix(job_id)}/pages/{page_number:04d}.png"
-
-
-def build_result_key(job_id: UUID) -> str:
-    """Return the idempotent structured-result key for an import job.
-
-    Args:
-        job_id: Stable exam import job identifier.
-
-    Returns:
-        A key under the job artifact prefix that never targets the original.
-    """
-    return f"{_build_job_prefix(job_id)}/result.json"
-
-
-def _build_job_prefix(job_id: UUID) -> str:
-    return f"{_ARTIFACT_PREFIX}/{job_id}"
 
 
 def _validate_source_metadata(job: ExamImportRequested) -> SourceDocumentType:

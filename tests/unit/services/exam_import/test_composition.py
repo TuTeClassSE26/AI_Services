@@ -3,7 +3,6 @@
 from uuid import uuid4
 
 import pytest
-
 from app.core.config import Settings
 from app.core.exceptions import PermanentJobError
 from app.pipelines.exam_import_pipeline import ExamImportPipeline
@@ -12,6 +11,7 @@ from app.schemas.exam_imports import (
     ObjectStorageReference,
     SourceDocumentType,
 )
+from app.services.exam_import.s3_artifact_store import S3ExamImportArtifactStore
 from app.workers.composition import (
     FakeArtifactStore,
     FakeDocumentNormalizer,
@@ -120,6 +120,29 @@ def test_build_real_exam_import_pipeline_instantiates_with_explicit_adapters() -
     assert pipeline._formula_extractor is formula_extractor
     assert pipeline._normalizer is normalizer
     assert pipeline._artifact_store is artifact_store
+
+
+def test_build_real_pipeline_composes_default_artifact_store_with_shared_client() -> (
+    None
+):
+    settings = Settings(
+        _env_file=None,
+        openai_api_key="sk-test-fake-key",
+        azure_document_intelligence_endpoint="https://example.cognitiveservices.azure.com/",
+        azure_document_intelligence_api_key="fake-azure-key",
+        exam_import_artifact_prefix="exam-import-stage",
+    )
+
+    pipeline = build_real_exam_import_pipeline(
+        settings,
+        preview_generator=FakePreviewGenerator(),
+        formula_extractor=FakeFormulaExtractor(),
+        normalizer=FakeDocumentNormalizer(),
+    )
+
+    assert isinstance(pipeline._artifact_store, S3ExamImportArtifactStore)
+    assert pipeline._artifact_store._uploader is pipeline._source_loader._s3_client
+    assert pipeline._artifact_store._artifact_prefix == "exam-import-stage"
 
 
 def test_build_worker_runtime_registers_handler() -> None:

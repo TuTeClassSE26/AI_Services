@@ -26,6 +26,7 @@ from app.schemas.exam_imports import (
 from app.services.exam_import import DefaultPostValidator, LLMStructureResolver
 from app.services.exam_import.azure_layout_extractor import AzureLayoutExtractor
 from app.services.exam_import.rule_based_risk_evaluator import RuleBasedRiskEvaluator
+from app.services.exam_import.s3_artifact_store import S3ArtifactStore
 from app.services.exam_import.s3_source_loader import S3SourceLoader
 from app.services.exam_import_stages import (
     DocumentExtractor,
@@ -280,7 +281,8 @@ def build_real_exam_import_pipeline(
         preview_generator: Huy-owned preview adapter.
         formula_extractor: Kiệt-owned formula adapter.
         normalizer: Kiệt-owned normalizer adapter.
-        artifact_store: Huy-owned artifact adapter.
+        artifact_store: Optional artifact-store override. By default, composition
+            injects the same S3 client used by the source loader.
 
     Returns:
         Configured ExamImportPipeline with real adapters only.
@@ -288,10 +290,14 @@ def build_real_exam_import_pipeline(
     _require_cross_owner_adapter(preview_generator, "preview_generator")
     _require_cross_owner_adapter(formula_extractor, "formula_extractor")
     _require_cross_owner_adapter(normalizer, "normalizer")
-    _require_cross_owner_adapter(artifact_store, "artifact_store")
-
     s3_client = S3Client(settings)
     source_loader = S3SourceLoader(s3_client)
+    resolved_artifact_store = artifact_store
+    if resolved_artifact_store is None:
+        resolved_artifact_store = S3ArtifactStore(
+            s3_client,
+            artifact_prefix=settings.exam_import_artifact_prefix,
+        )
 
     azure_client = AzureDocumentClient(settings)
     document_extractor = AzureLayoutExtractor(azure_client)
@@ -314,7 +320,7 @@ def build_real_exam_import_pipeline(
         risk_evaluator=risk_evaluator,
         structure_resolver=structure_resolver,
         post_validator=post_validator,
-        artifact_store=artifact_store,
+        artifact_store=resolved_artifact_store,
     )
 
 
@@ -330,7 +336,7 @@ def _load_real_cross_owner_adapters(
     settings: Settings,
 ) -> dict[
     str,
-    PreviewGenerator | FormulaExtractor | DocumentNormalizer | ExamImportArtifactStore,
+    PreviewGenerator | FormulaExtractor | DocumentNormalizer,
 ]:
     return {
         "preview_generator": _instantiate_adapter(
@@ -346,11 +352,6 @@ def _load_real_cross_owner_adapters(
         "normalizer": _instantiate_adapter(
             "app.services.exam_import.default_document_normalizer",
             "DefaultDocumentNormalizer",
-            settings,
-        ),
-        "artifact_store": _instantiate_adapter(
-            "app.services.exam_import.s3_artifact_store",
-            "S3ArtifactStore",
             settings,
         ),
     }
