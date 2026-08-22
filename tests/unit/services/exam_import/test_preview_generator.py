@@ -28,7 +28,6 @@ from unittest.mock import patch
 
 import pymupdf
 import pytest
-
 from app.core.exceptions import PermanentJobError, RetryableJobError
 from app.schemas.exam_imports import SourceDocumentType
 from app.services.exam_import import preview_generator as preview_module

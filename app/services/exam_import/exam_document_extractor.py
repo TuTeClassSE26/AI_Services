@@ -135,7 +135,9 @@ def _is_omml_formula(block: ExtractedBlock) -> bool:
     return candidate.source == CandidateSource.OMML or candidate.source == "omml"
 
 
-def _attach_omml(azure_block: ExtractedBlock, omml_block: ExtractedBlock) -> ExtractedBlock:
+def _attach_omml(
+    azure_block: ExtractedBlock, omml_block: ExtractedBlock
+) -> ExtractedBlock:
     extra: list[object] = []
     if azure_block.candidate is not None:
         extra.append(azure_block.candidate.model_dump(mode="json"))

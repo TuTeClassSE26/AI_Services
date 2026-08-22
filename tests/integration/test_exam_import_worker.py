@@ -5,7 +5,6 @@ from uuid import uuid4
 
 import pytest
 from aio_pika import IncomingMessage, Message
-
 from app.core.config import Settings
 from app.core.exceptions import PermanentJobError, RetryableJobError
 from app.messaging.consumer import MessageConsumer

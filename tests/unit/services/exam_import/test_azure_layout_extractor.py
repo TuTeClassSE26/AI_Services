@@ -7,8 +7,6 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
-from azure.core.exceptions import HttpResponseError, ServiceRequestError
-
 from app.clients.azure_document_client import (
     AzureDocumentClient,
     AzureLayoutPage,
@@ -25,6 +23,7 @@ from app.services.exam_import.azure_layout_extractor import (
     normalize_polygon,
 )
 from app.services.exam_import_stages import PreviewDocument, SourceDocument
+from azure.core.exceptions import HttpResponseError, ServiceRequestError
 
 _FIXTURE_DIR = Path(__file__).resolve().parents[3] / "fixtures" / "exam_import"
 

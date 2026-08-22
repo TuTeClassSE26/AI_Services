@@ -3,7 +3,6 @@
 from uuid import uuid4
 
 import pytest
-
 from app.schemas.exam_imports import (
     BlockType,
     BoundingBox,

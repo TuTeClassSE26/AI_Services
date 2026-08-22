@@ -67,8 +67,10 @@ def _azure_block(
         source_id=source_id,
         page_number=page_number,
         kind=kind,
-        bbox=_bbox() if kind != BlockType.TEXT else BoundingBox(
-            x=0.1, y=0.1, width=0.8, height=0.05
+        bbox=(
+            _bbox()
+            if kind != BlockType.TEXT
+            else BoundingBox(x=0.1, y=0.1, width=0.8, height=0.05)
         ),
         text=text,
         candidate=Candidate(source=CandidateSource.AZURE, value=text, confidence=0.9),
@@ -142,18 +144,22 @@ def _project_blocks(blocks: list[DocumentBlock]) -> list[dict[str, object]]:
                 "sourceId": block.metadata["source_id"],
                 "pageNumber": block.page_number,
                 "blockType": block.block_type.value,
-                "bbox": None
-                if bbox is None
-                else {
-                    "x": round(bbox.x, 6),
-                    "y": round(bbox.y, 6),
-                    "width": round(bbox.width, 6),
-                    "height": round(bbox.height, 6),
-                },
+                "bbox": (
+                    None
+                    if bbox is None
+                    else {
+                        "x": round(bbox.x, 6),
+                        "y": round(bbox.y, 6),
+                        "width": round(bbox.width, 6),
+                        "height": round(bbox.height, 6),
+                    }
+                ),
                 "sources": [
-                    candidate.source
-                    if isinstance(candidate.source, str)
-                    else candidate.source.value
+                    (
+                        candidate.source
+                        if isinstance(candidate.source, str)
+                        else candidate.source.value
+                    )
                     for candidate in block.candidates
                 ],
             }
@@ -190,9 +196,7 @@ async def test_docx_merges_omml_onto_azure_formula_bbox() -> None:
         )
     )
     extractor = ExamImportDocumentExtractor(azure=azure, docx=DocxExtractor())
-    source = SourceDocument(
-        _docx_with_omml(), SourceDocumentType.DOCX, "exam.docx"
-    )
+    source = SourceDocument(_docx_with_omml(), SourceDocumentType.DOCX, "exam.docx")
     result = await extractor.extract(source, _preview())
     assert [block.kind for block in result.blocks] == [
         BlockType.TEXT,
@@ -287,9 +291,7 @@ async def test_merged_omml_then_normalize_orders_candidates() -> None:
         )
     )
     extractor = ExamImportDocumentExtractor(azure=azure, docx=DocxExtractor())
-    source = SourceDocument(
-        _docx_with_omml(), SourceDocumentType.DOCX, "exam.docx"
-    )
+    source = SourceDocument(_docx_with_omml(), SourceDocumentType.DOCX, "exam.docx")
     extraction = await extractor.extract(source, _preview())
     blocks = await DefaultDocumentNormalizer().normalize(extraction, [])
     sources = [candidate.source for candidate in blocks[0].candidates]
