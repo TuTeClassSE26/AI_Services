@@ -5,7 +5,6 @@ from __future__ import annotations
 from uuid import UUID
 
 import pytest
-
 from app.core.exceptions import PermanentJobError
 from app.schemas.exam_imports import (
     BlockType,
@@ -150,3 +149,34 @@ async def test_omml_and_pix2tex_candidates_are_both_kept() -> None:
     assert sources == [CandidateSource.OMML, CandidateSource.PIX2TEX]
     assert r"\frac{a}{b}" in values
     assert r"\frac{a}{c}" in values
+
+
+@pytest.mark.asyncio
+async def test_metadata_extra_candidates_precede_pix2tex() -> None:
+    azure = Candidate(source=CandidateSource.AZURE, value="2+2", confidence=0.4)
+    omml = Candidate(source=CandidateSource.OMML, value=r"2+2")
+    block = ExtractedBlock(
+        source_id="azure-1-1",
+        page_number=1,
+        kind=BlockType.FORMULA,
+        bbox=_bbox(),
+        text=r"2+2",
+        candidate=omml,
+        metadata={"extra_candidates": [azure.model_dump(mode="json")]},
+    )
+    pix2tex = FormulaCandidateAssignment(
+        source_block_id="azure-1-1",
+        candidate=Candidate(source=CandidateSource.PIX2TEX, value=r"2+3"),
+    )
+    blocks = await DefaultDocumentNormalizer().normalize(
+        RawExtraction(blocks=(block,)),
+        [pix2tex],
+    )
+    sources = [candidate.source for candidate in blocks[0].candidates]
+    assert sources == [
+        CandidateSource.OMML,
+        CandidateSource.AZURE,
+        CandidateSource.PIX2TEX,
+    ]
+    assert "extra_candidates" not in blocks[0].metadata
+    assert blocks[0].metadata["source_id"] == "azure-1-1"
