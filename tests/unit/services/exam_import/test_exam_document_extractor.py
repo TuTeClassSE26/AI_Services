@@ -23,12 +23,15 @@ from app.schemas.exam_imports import (
     DocumentBlock,
     SourceDocumentType,
 )
+from app.services.exam_import import exam_document_extractor as extractor_mod
 from app.services.exam_import.azure_layout_extractor import AzureLayoutExtractor
 from app.services.exam_import.document_normalizer import DefaultDocumentNormalizer
 from app.services.exam_import.docx_extractor import DocxExtractor
 from app.services.exam_import.exam_document_extractor import (
     EXTRA_CANDIDATES_METADATA_KEY,
     ExamImportDocumentExtractor,
+    _FormulaSite,
+    _match_omml_to_azure,
 )
 from app.services.exam_import.formula_extractor import Pix2TexFormulaExtractor
 from app.services.exam_import_stages import (
@@ -221,8 +224,9 @@ async def test_unmatched_omml_appended_without_bbox(
     azure = AsyncMock()
     azure.extract.return_value = RawExtraction(
         blocks=(
+            _azure_block(source_id="azure-1-0", kind=BlockType.TEXT, text="Cau 1"),
             _azure_block(
-                source_id="azure-1-0",
+                source_id="azure-1-1",
                 kind=BlockType.FORMULA,
                 text="first",
             ),
@@ -236,12 +240,209 @@ async def test_unmatched_omml_appended_without_bbox(
     )
     with caplog.at_level("WARNING"):
         result = await extractor.extract(source, _preview(page_count=2))
-    assert len(result.blocks) == 2
-    leftover = result.blocks[1]
+    assert len(result.blocks) == 3
+    leftover = result.blocks[2]
     assert leftover.kind == BlockType.FORMULA
     assert leftover.bbox is None
     assert leftover.page_number == 1
+    assert leftover.metadata.get("needs_review") is True
     assert "no Azure region" in caplog.text
+    assert result.blocks[1].candidate is not None
+    assert result.blocks[1].candidate.source == CandidateSource.OMML
+
+
+def _omml_block(*, source_id: str, latex: str) -> ExtractedBlock:
+    return ExtractedBlock(
+        source_id=source_id,
+        page_number=1,
+        kind=BlockType.FORMULA,
+        bbox=None,
+        text=latex,
+        candidate=Candidate(source=CandidateSource.OMML, value=latex),
+    )
+
+
+@pytest.mark.asyncio
+async def test_missed_azure_formula_does_not_shift_later_omml() -> None:
+    azure = AsyncMock()
+    azure.extract.return_value = RawExtraction(
+        blocks=(
+            _azure_block(source_id="azure-t1", kind=BlockType.TEXT, text="Cau 1"),
+            _azure_block(source_id="azure-f1", kind=BlockType.FORMULA, text="F1"),
+            _azure_block(source_id="azure-t3", kind=BlockType.TEXT, text="Cau 3"),
+            _azure_block(source_id="azure-f3", kind=BlockType.FORMULA, text="F3"),
+        )
+    )
+    docx = AsyncMock()
+    docx.extract.return_value = RawExtraction(
+        blocks=(
+            _azure_block(source_id="docx-t1", kind=BlockType.TEXT, text="Cau 1"),
+            _omml_block(source_id="docx-f1", latex=r"\frac{a}{b}"),
+            _azure_block(source_id="docx-t2", kind=BlockType.TEXT, text="Cau 2"),
+            _omml_block(source_id="docx-f2", latex=r"\frac{c}{d}"),
+            _azure_block(source_id="docx-t3", kind=BlockType.TEXT, text="Cau 3"),
+            _omml_block(source_id="docx-f3", latex=r"\frac{e}{f}"),
+        )
+    )
+    extractor = ExamImportDocumentExtractor(azure=azure, docx=docx)
+    source = SourceDocument(b"docx", SourceDocumentType.DOCX, "exam.docx")
+    result = await extractor.extract(source, _preview())
+    by_id = {block.source_id: block for block in result.blocks}
+    assert by_id["azure-f1"].candidate is not None
+    assert by_id["azure-f1"].candidate.value == r"\frac{a}{b}"
+    assert by_id["azure-f3"].candidate is not None
+    assert by_id["azure-f3"].candidate.value == r"\frac{e}{f}"
+    leftover = by_id["docx-f2"]
+    assert leftover.bbox is None
+    assert leftover.candidate is not None
+    assert leftover.candidate.value == r"\frac{c}{d}"
+    assert leftover.metadata.get("needs_review") is True
+
+
+def test_ambiguous_best_and_second_scores_do_not_match() -> None:
+    context = "cau 1 tinh"
+    omml = _FormulaSite(
+        block=_omml_block(source_id="docx-f1", latex=r"x+1"),
+        order=0,
+        context=context,
+        page_rank=0.5,
+    )
+    azure_a = _FormulaSite(
+        block=_azure_block(source_id="azure-a", kind=BlockType.FORMULA, text="A"),
+        order=0,
+        context=context,
+        page_rank=0.5,
+    )
+    azure_b = _FormulaSite(
+        block=_azure_block(source_id="azure-b", kind=BlockType.FORMULA, text="B"),
+        order=1,
+        context=context,
+        page_rank=0.5,
+    )
+    assert _match_omml_to_azure([omml], [azure_a, azure_b]) == {}
+
+
+def test_conflicting_azure_goes_to_higher_score_not_larger_gap(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    omml_f1 = _FormulaSite(
+        block=_omml_block(source_id="f1", latex="x"),
+        order=0,
+        context="",
+        page_rank=0.0,
+    )
+    omml_f2 = _FormulaSite(
+        block=_omml_block(source_id="f2", latex="y"),
+        order=1,
+        context="",
+        page_rank=1.0,
+    )
+    azure_a = _FormulaSite(
+        block=_azure_block(source_id="a", kind=BlockType.FORMULA, text="A"),
+        order=0,
+        context="",
+        page_rank=0.0,
+    )
+    azure_b = _FormulaSite(
+        block=_azure_block(source_id="b", kind=BlockType.FORMULA, text="B"),
+        order=1,
+        context="",
+        page_rank=1.0,
+    )
+    pair_scores = {
+        ("f1", "a"): 0.90,
+        ("f1", "b"): 0.50,
+        ("f2", "a"): 0.70,
+        ("f2", "b"): 0.10,
+    }
+
+    def _fake_score(
+        omml: _FormulaSite,
+        azure: _FormulaSite,
+        *,
+        page_filter: bool,
+    ) -> float:
+        del page_filter
+        return pair_scores[(omml.block.source_id, azure.block.source_id)]
+
+    monkeypatch.setattr(extractor_mod, "_score_pair", _fake_score)
+    assert _match_omml_to_azure([omml_f1, omml_f2], [azure_a, azure_b]) == {0: 0}
+
+
+def test_ambiguous_second_omml_does_not_claim_azure(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    omml_f1 = _FormulaSite(
+        block=_omml_block(source_id="f1", latex="x"),
+        order=0,
+        context="",
+        page_rank=0.0,
+    )
+    omml_f2 = _FormulaSite(
+        block=_omml_block(source_id="f2", latex="y"),
+        order=1,
+        context="",
+        page_rank=1.0,
+    )
+    azure_a = _FormulaSite(
+        block=_azure_block(source_id="a", kind=BlockType.FORMULA, text="A"),
+        order=0,
+        context="",
+        page_rank=0.0,
+    )
+    azure_b = _FormulaSite(
+        block=_azure_block(source_id="b", kind=BlockType.FORMULA, text="B"),
+        order=1,
+        context="",
+        page_rank=1.0,
+    )
+    pair_scores = {
+        ("f1", "a"): 0.90,
+        ("f1", "b"): 0.50,
+        ("f2", "a"): 0.88,
+        ("f2", "b"): 0.87,
+    }
+
+    def _fake_score(
+        omml: _FormulaSite,
+        azure: _FormulaSite,
+        *,
+        page_filter: bool,
+    ) -> float:
+        del page_filter
+        return pair_scores[(omml.block.source_id, azure.block.source_id)]
+
+    monkeypatch.setattr(extractor_mod, "_score_pair", _fake_score)
+    assert _match_omml_to_azure([omml_f1, omml_f2], [azure_a, azure_b]) == {0: 0}
+
+
+@pytest.mark.asyncio
+async def test_low_score_leftover_azure_is_not_greedily_assigned() -> None:
+    azure = AsyncMock()
+    azure.extract.return_value = RawExtraction(
+        blocks=(
+            _azure_block(source_id="azure-t1", kind=BlockType.TEXT, text="Cau 1 Tinh"),
+            _azure_block(source_id="azure-a", kind=BlockType.FORMULA, text="A"),
+            _azure_block(source_id="azure-t2", kind=BlockType.TEXT, text="Khac han"),
+            _azure_block(source_id="azure-b", kind=BlockType.FORMULA, text="B"),
+        )
+    )
+    docx = AsyncMock()
+    docx.extract.return_value = RawExtraction(
+        blocks=(
+            _azure_block(source_id="docx-t1", kind=BlockType.TEXT, text="Cau 1 Tinh"),
+            _omml_block(source_id="docx-f1", latex=r"x+1"),
+            _azure_block(source_id="docx-t2", kind=BlockType.TEXT, text="Cau 1 Tinh"),
+            _omml_block(source_id="docx-f2", latex=r"y+2"),
+        )
+    )
+    extractor = ExamImportDocumentExtractor(azure=azure, docx=docx)
+    source = SourceDocument(b"docx", SourceDocumentType.DOCX, "exam.docx")
+    result = await extractor.extract(source, _preview())
+    by_id = {block.source_id: block for block in result.blocks}
+    assert by_id["azure-b"].candidate is not None
+    assert by_id["azure-b"].candidate.source == CandidateSource.AZURE
+    assert by_id["azure-b"].candidate.value == "B"
 
 
 @pytest.mark.asyncio
@@ -283,8 +484,9 @@ async def test_merged_omml_then_normalize_orders_candidates() -> None:
     azure = AsyncMock()
     azure.extract.return_value = RawExtraction(
         blocks=(
+            _azure_block(source_id="azure-1-0", kind=BlockType.TEXT, text="Cau 1"),
             _azure_block(
-                source_id="azure-1-0",
+                source_id="azure-1-1",
                 kind=BlockType.FORMULA,
                 text="azure-latex",
             ),
@@ -294,9 +496,10 @@ async def test_merged_omml_then_normalize_orders_candidates() -> None:
     source = SourceDocument(_docx_with_omml(), SourceDocumentType.DOCX, "exam.docx")
     extraction = await extractor.extract(source, _preview())
     blocks = await DefaultDocumentNormalizer().normalize(extraction, [])
-    sources = [candidate.source for candidate in blocks[0].candidates]
+    formula = next(block for block in blocks if block.block_type == BlockType.FORMULA)
+    sources = [candidate.source for candidate in formula.candidates]
     assert sources == [CandidateSource.OMML, CandidateSource.AZURE]
-    assert blocks[0].bbox == _bbox()
+    assert formula.bbox == _bbox()
 
 
 @pytest.mark.asyncio

@@ -66,6 +66,8 @@ class Settings(BaseSettings):
         default=4 * 1024 * 1024,
         ge=1,
     )
+    exam_import_omml_azure_min_score: float = Field(default=0.45, ge=0, le=1)
+    exam_import_omml_azure_margin: float = Field(default=0.12, ge=0, le=1)
 
     model_config = SettingsConfigDict(
         env_file=".env",
