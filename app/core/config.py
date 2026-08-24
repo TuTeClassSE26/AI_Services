@@ -68,6 +68,8 @@ class Settings(BaseSettings):
     )
     exam_import_omml_azure_min_score: float = Field(default=0.45, ge=0, le=1)
     exam_import_omml_azure_margin: float = Field(default=0.12, ge=0, le=1)
+    openai_timeout_seconds: float = Field(default=60.0, gt=0)
+    azure_document_intelligence_timeout_seconds: float = Field(default=60.0, gt=0)
 
     model_config = SettingsConfigDict(
         env_file=".env",

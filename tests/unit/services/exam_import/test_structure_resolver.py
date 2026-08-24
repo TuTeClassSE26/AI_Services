@@ -105,6 +105,44 @@ async def test_resolve_single_choice_question_success(
 
 
 @pytest.mark.asyncio
+async def test_prompt_payload_does_not_treat_first_candidate_as_content(
+    mock_llm_client: AsyncMock,
+) -> None:
+    mock_llm_client.create_structured_completion.return_value = (
+        ExtractedQuestionsResponse(questions=[])
+    )
+    azure_latex = r"x^2"
+    pix2tex_latex = r"x^{2}+1"
+    block = DocumentBlock(
+        page_number=1,
+        block_type=BlockType.FORMULA,
+        text=azure_latex,
+        candidates=[
+            Candidate(source="azure", value=azure_latex, confidence=0.4),
+            Candidate(source="pix2tex", value=pix2tex_latex, confidence=None),
+        ],
+    )
+    resolver = LLMStructureResolver(client=mock_llm_client)
+    await resolver.resolve(blocks=[block], issues=[])
+
+    payload = mock_llm_client.create_structured_completion.call_args.kwargs[
+        "messages"
+    ][1]["content"]
+    assert azure_latex in payload
+    assert pix2tex_latex in payload
+    assert '"source": "azure"' in payload or '"source": "Azure"' in payload or "azure" in payload
+    assert "pix2tex" in payload
+    assert "preferred_hint" in payload
+    assert pix2tex_latex in payload
+    parsed = json.loads(payload.split("\n\n", 1)[-1])
+    formula_block = parsed["document_blocks"][0]
+    assert formula_block["layout_text"] == azure_latex
+    assert formula_block["preferred_hint"] == pix2tex_latex
+    candidate_values = {item["value"] for item in formula_block["candidates"]}
+    assert candidate_values == {azure_latex, pix2tex_latex}
+
+
+@pytest.mark.asyncio
 async def test_resolve_backward_compatible_openai_resolver(
     mock_llm_client: AsyncMock,
 ) -> None:

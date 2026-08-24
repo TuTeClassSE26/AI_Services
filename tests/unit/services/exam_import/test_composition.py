@@ -4,13 +4,18 @@ from uuid import uuid4
 
 import pytest
 from app.core.config import Settings
-from app.core.exceptions import PermanentJobError
 from app.pipelines.exam_import_pipeline import ExamImportPipeline
 from app.schemas.exam_imports import (
     ExamImportRequested,
     ObjectStorageReference,
     SourceDocumentType,
 )
+from app.services.exam_import.document_normalizer import DefaultDocumentNormalizer
+from app.services.exam_import.exam_document_extractor import (
+    ExamImportDocumentExtractor,
+)
+from app.services.exam_import.formula_extractor import Pix2TexFormulaExtractor
+from app.services.exam_import.preview_generator import PdfPreviewGenerator
 from app.services.exam_import.s3_artifact_store import S3ExamImportArtifactStore
 from app.workers.composition import (
     FakeArtifactStore,
@@ -53,17 +58,19 @@ async def test_build_exam_import_pipeline_executes_with_fake_adapters() -> None:
     assert len(progress_events) == 9
 
 
-def test_build_real_exam_import_pipeline_requires_cross_owner_adapters() -> None:
+def test_build_real_exam_import_pipeline_requires_settings_only() -> None:
     settings = Settings(
-        app_name="test-ai-service",
-        rabbitmq_url="amqp://guest:guest@localhost:5672/",
+        _env_file=None,
         openai_api_key="sk-test-fake-key",
         azure_document_intelligence_endpoint="https://example.cognitiveservices.azure.com/",
         azure_document_intelligence_api_key="fake-azure-key",
     )
 
-    with pytest.raises(PermanentJobError, match="preview_generator"):
-        build_real_exam_import_pipeline(settings)
+    pipeline = build_real_exam_import_pipeline(settings)
+
+    assert isinstance(pipeline, ExamImportPipeline)
+    assert isinstance(pipeline._document_extractor, ExamImportDocumentExtractor)
+    assert isinstance(pipeline._preview_generator, PdfPreviewGenerator)
 
 
 def test_build_configured_exam_import_pipeline_uses_fake_mode() -> None:
@@ -78,20 +85,22 @@ def test_build_configured_exam_import_pipeline_uses_fake_mode() -> None:
     assert isinstance(pipeline, ExamImportPipeline)
 
 
-def test_build_configured_exam_import_pipeline_real_mode_requires_real_adapters() -> (
-    None
-):
+def test_build_configured_exam_import_pipeline_real_mode_wires_real_adapters() -> None:
     settings = Settings(
-        app_name="test-ai-service",
-        rabbitmq_url="amqp://guest:guest@localhost:5672/",
+        _env_file=None,
         openai_api_key="sk-test-fake-key",
         azure_document_intelligence_endpoint="https://example.cognitiveservices.azure.com/",
         azure_document_intelligence_api_key="fake-azure-key",
         exam_import_pipeline_mode="real",
     )
 
-    with pytest.raises(PermanentJobError, match="LibreOfficePreviewGenerator"):
-        build_configured_exam_import_pipeline(settings)
+    pipeline = build_configured_exam_import_pipeline(settings)
+
+    assert isinstance(pipeline._document_extractor, ExamImportDocumentExtractor)
+    assert isinstance(pipeline._preview_generator, PdfPreviewGenerator)
+    assert isinstance(pipeline._formula_extractor, Pix2TexFormulaExtractor)
+    assert isinstance(pipeline._normalizer, DefaultDocumentNormalizer)
+    assert isinstance(pipeline._artifact_store, S3ExamImportArtifactStore)
 
 
 def test_build_real_exam_import_pipeline_instantiates_with_explicit_adapters() -> None:

@@ -1,21 +1,39 @@
-"""Thin OpenAI API client skeleton and structured output wrapper."""
+"""Thin OpenAI API client with timeout and job-error mapping."""
 
+from __future__ import annotations
+
+import logging
 from typing import Any, TypeVar
 
-from pydantic import BaseModel
+from openai import (
+    APIConnectionError,
+    APIStatusError,
+    APITimeoutError,
+    AsyncOpenAI,
+    AuthenticationError,
+    BadRequestError,
+    RateLimitError,
+)
+from pydantic import BaseModel, ValidationError
 
 from app.core.config import Settings
 from app.core.exceptions import (
+    ExternalServiceError,
+    JobValidationError,
     PermanentJobError,
+    RetryableJobError,
 )
+
+logger = logging.getLogger(__name__)
 
 T = TypeVar("T", bound=BaseModel)
 
 
 class OpenAIClient:
-    """Thin wrapper over OpenAI API with timeout and error mapping.
+    """Call OpenAI Chat Completions and map failures to job errors.
 
-    Implements ``app.clients.base_llm.LLMClient``.
+    Implements ``app.clients.base_llm.LLMClient``. SDK response objects never
+    leave this module.
     """
 
     def __init__(self, settings: Settings) -> None:
@@ -24,6 +42,13 @@ class OpenAIClient:
         self._embedding_model = (
             settings.openai_embedding_model or "text-embedding-3-small"
         )
+        self._timeout_seconds = settings.openai_timeout_seconds
+        self._client: AsyncOpenAI | None = None
+        if self._api_key:
+            self._client = AsyncOpenAI(
+                api_key=self._api_key,
+                timeout=self._timeout_seconds,
+            )
 
     async def create_chat_completion(
         self,
@@ -46,10 +71,17 @@ class OpenAIClient:
             RetryableJobError: If a transient rate limit or timeout occurs.
             ExternalServiceError: If OpenAI service returns an unhandled error.
         """
-        del prompt, model, temperature
-        if not self._api_key:
-            raise PermanentJobError("OpenAI API key is not configured")
-        raise NotImplementedError("OpenAI chat integration is not implemented")
+        client = self._require_client()
+        try:
+            response = await client.chat.completions.create(
+                model=model or self._chat_model,
+                messages=[{"role": "user", "content": prompt}],
+                temperature=temperature,
+            )
+        except Exception as error:
+            raise _map_openai_error(error) from error
+        content = response.choices[0].message.content if response.choices else None
+        return content or ""
 
     async def create_structured_completion(
         self,
@@ -75,10 +107,25 @@ class OpenAIClient:
             JobValidationError: If the model output fails schema validation.
             ExternalServiceError: If an unexpected error occurs during completion.
         """
-        del messages, response_model, model, temperature
-        if not self._api_key:
-            raise PermanentJobError("OpenAI API key is not configured")
-        raise NotImplementedError("OpenAI structured completion is not implemented")
+        client = self._require_client()
+        try:
+            response = await client.beta.chat.completions.parse(
+                model=model or self._chat_model,
+                messages=messages,
+                response_format=response_model,
+                temperature=temperature,
+            )
+        except ValidationError as error:
+            raise JobValidationError(
+                "OpenAI structured output failed schema validation."
+            ) from error
+        except Exception as error:
+            raise _map_openai_error(error) from error
+
+        parsed = response.choices[0].message.parsed if response.choices else None
+        if parsed is None:
+            raise JobValidationError("OpenAI structured output was empty.")
+        return parsed
 
     async def create_embeddings(
         self,
@@ -98,7 +145,35 @@ class OpenAIClient:
             PermanentJobError: If API key is missing.
             RetryableJobError: If a transient error occurs.
         """
-        del texts, model
-        if not self._api_key:
-            raise PermanentJobError("OpenAI API key is not configured")
-        raise NotImplementedError("OpenAI embedding integration is not implemented")
+        client = self._require_client()
+        try:
+            response = await client.embeddings.create(
+                model=model or self._embedding_model,
+                input=texts,
+            )
+        except Exception as error:
+            raise _map_openai_error(error) from error
+        return [item.embedding for item in response.data]
+
+    def _require_client(self) -> AsyncOpenAI:
+        if self._client is None or not self._api_key:
+            raise PermanentJobError("OpenAI API key is not configured.")
+        return self._client
+
+
+def _map_openai_error(error: Exception) -> Exception:
+    if isinstance(error, AuthenticationError | BadRequestError):
+        return PermanentJobError("OpenAI rejected the request.")
+    if isinstance(
+        error,
+        RateLimitError | APITimeoutError | APIConnectionError,
+    ):
+        return RetryableJobError("OpenAI request failed transiently.")
+    if isinstance(error, APIStatusError):
+        status = getattr(error, "status_code", None)
+        if status in {408, 409, 429, 500, 502, 503, 504}:
+            return RetryableJobError("OpenAI request failed transiently.")
+        if status in {400, 401, 403, 404, 422}:
+            return PermanentJobError("OpenAI rejected the request.")
+    logger.warning("OpenAI unhandled error_type=%s", type(error).__name__)
+    return ExternalServiceError("OpenAI request failed.")

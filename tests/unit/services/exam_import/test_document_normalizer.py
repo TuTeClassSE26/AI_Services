@@ -70,9 +70,8 @@ async def test_normalizer_merges_azure_and_pix2tex_without_dropping_conflict() -
     assert text.metadata["source_id"] == "azure-1-0"
     assert formula.block_type == BlockType.FORMULA
     sources = [candidate.source for candidate in formula.candidates]
-    assert CandidateSource.AZURE in sources
-    assert CandidateSource.PIX2TEX in sources
-    assert formula.candidates[0].confidence == 0.21
+    assert sources == [CandidateSource.PIX2TEX, CandidateSource.AZURE]
+    assert formula.candidates[1].confidence == 0.21
 
 
 @pytest.mark.asyncio
@@ -152,7 +151,7 @@ async def test_omml_and_pix2tex_candidates_are_both_kept() -> None:
 
 
 @pytest.mark.asyncio
-async def test_metadata_extra_candidates_precede_pix2tex() -> None:
+async def test_metadata_extra_candidates_sort_omml_then_pix2tex_then_azure() -> None:
     azure = Candidate(source=CandidateSource.AZURE, value="2+2", confidence=0.4)
     omml = Candidate(source=CandidateSource.OMML, value=r"2+2")
     block = ExtractedBlock(
@@ -175,8 +174,8 @@ async def test_metadata_extra_candidates_precede_pix2tex() -> None:
     sources = [candidate.source for candidate in blocks[0].candidates]
     assert sources == [
         CandidateSource.OMML,
-        CandidateSource.AZURE,
         CandidateSource.PIX2TEX,
+        CandidateSource.AZURE,
     ]
     assert "extra_candidates" not in blocks[0].metadata
     assert blocks[0].metadata["source_id"] == "azure-1-1"

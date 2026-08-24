@@ -1,23 +1,30 @@
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    HF_HOME=/root/.cache/huggingface
 
 WORKDIR /app
 
-# Install LibreOffice headless for DOCX → PDF conversion (PreviewGenerator)
-# libreoffice-writer-nogui is the minimal subset; fonts-recommended avoids
-# rendering artifacts on CJK / math characters common in exam documents.
+# LibreOffice (DOCX preview) + native libs used by Pix2Tex / OpenCV / PyTorch
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         libreoffice-writer \
         libreoffice-math \
-        fonts-recommended \
+        fonts-liberation \
+        fonts-dejavu-core \
+        libgl1 \
+        libglib2.0-0 \
+        libgomp1 \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY requirements.txt requirements-worker.txt ./
+RUN pip install --no-cache-dir \
+        torch torchvision \
+        --index-url https://download.pytorch.org/whl/cpu \
+    && pip install --no-cache-dir -r requirements-worker.txt
 
 COPY app ./app
 

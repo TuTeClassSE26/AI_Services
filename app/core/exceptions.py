@@ -19,3 +19,9 @@ class PermanentJobError(AIServiceError):
 
 class RetryableJobError(AIServiceError):
     """Raised when a transient dependency failure may succeed after retrying."""
+
+
+PermanentJobError = PermanentJobError
+RetryableJobError = RetryableJobError
+JobValidationError = JobValidationError
+ExternalServiceError = ExternalServiceError

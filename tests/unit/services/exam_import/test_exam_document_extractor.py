@@ -525,7 +525,7 @@ async def test_azure_pix2tex_conflict_keeps_both_candidates() -> None:
     blocks = await DefaultDocumentNormalizer().normalize(extraction, assignments)
     sources = [candidate.source for candidate in blocks[0].candidates]
     values = [candidate.value for candidate in blocks[0].candidates]
-    assert sources == [CandidateSource.AZURE, CandidateSource.PIX2TEX]
+    assert sources == [CandidateSource.PIX2TEX, CandidateSource.AZURE]
     assert r"x^2" in values
     assert r"x^{2}+1" in values
 
