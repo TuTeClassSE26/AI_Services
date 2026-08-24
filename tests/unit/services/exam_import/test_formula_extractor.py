@@ -8,8 +8,6 @@ import time
 from unittest.mock import AsyncMock, Mock
 
 import pytest
-from PIL import Image
-
 from app.clients.pix2tex_client import Pix2TexClient
 from app.core.config import get_settings
 from app.core.exceptions import PermanentJobError, RetryableJobError
@@ -28,6 +26,7 @@ from app.services.exam_import_stages import (
     RawExtraction,
     SourceDocument,
 )
+from PIL import Image
 
 _MIN_PNG = base64.b64decode(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQ"

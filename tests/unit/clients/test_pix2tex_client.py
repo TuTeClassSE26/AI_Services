@@ -5,7 +5,6 @@ from __future__ import annotations
 import time
 
 import pytest
-
 from app.clients.pix2tex_client import Pix2TexClient
 from app.core.config import get_settings
 from app.core.exceptions import PermanentJobError, RetryableJobError

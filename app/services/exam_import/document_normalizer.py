@@ -8,6 +8,9 @@ from uuid import UUID, uuid5
 
 from app.core.exceptions import PermanentJobError
 from app.schemas.exam_imports import Candidate, DocumentBlock
+from app.services.exam_import.exam_document_extractor import (
+    EXTRA_CANDIDATES_METADATA_KEY,
+)
 from app.services.exam_import_stages import (
     ExtractedBlock,
     FormulaCandidateAssignment,
@@ -23,8 +26,9 @@ class DefaultDocumentNormalizer:
     """Map RawExtraction plus formula OCR into provider-neutral DocumentBlock[].
 
     ``block_id`` is uuid5 of the extractor ``source_id`` so the same input
-    yields the same id. Existing Azure/OMML candidates are kept; Pix2Tex
-    assignments are appended and never replace them.
+    yields the same id. Existing Azure/OMML candidates are kept; metadata
+    ``extra_candidates`` (Azure when OMML is primary) are appended next;
+    Pix2Tex assignments are appended last and never replace them.
     """
 
     async def normalize(
@@ -88,8 +92,10 @@ def _to_document_block(
     candidates: list[Candidate] = []
     if block.candidate is not None:
         candidates.append(block.candidate)
+    candidates.extend(_metadata_extra_candidates(block))
     candidates.extend(extra_candidates)
     metadata = dict(block.metadata)
+    metadata.pop(EXTRA_CANDIDATES_METADATA_KEY, None)
     metadata["source_id"] = block.source_id
     return DocumentBlock(
         block_id=uuid5(_BLOCK_ID_NAMESPACE, block.source_id),
@@ -100,3 +106,14 @@ def _to_document_block(
         candidates=candidates,
         metadata=metadata,
     )
+
+
+def _metadata_extra_candidates(block: ExtractedBlock) -> list[Candidate]:
+    raw = block.metadata.get(EXTRA_CANDIDATES_METADATA_KEY) or ()
+    extras: list[Candidate] = []
+    for item in raw:
+        if isinstance(item, Candidate):
+            extras.append(item)
+            continue
+        extras.append(Candidate.model_validate(item))
+    return extras

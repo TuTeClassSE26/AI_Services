@@ -4,7 +4,6 @@ from unittest.mock import AsyncMock
 from uuid import uuid4
 
 import pytest
-
 from app.pipelines.exam_import_pipeline import ExamImportPipeline
 from app.schemas.exam_imports import (
     BlockType,
