@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import io
 import time
+from pathlib import Path
 from unittest.mock import AsyncMock, Mock
 
 import pytest
@@ -31,6 +32,12 @@ from PIL import Image
 _MIN_PNG = base64.b64decode(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQ"
     "AAAABJRU5ErkJggg=="
+)
+_FORMULA_PAGE_PNG = (
+    Path(__file__).resolve().parents[3]
+    / "fixtures"
+    / "exam_import"
+    / "formula_page.png"
 )
 _DEFAULT_FORMULA_BBOX = BoundingBox(x=0.1, y=0.1, width=0.2, height=0.1)
 
@@ -84,6 +91,22 @@ async def test_azure_formula_with_page_image_gets_pix2tex() -> None:
 
     assert len(assignments) == 1
     assert assignments[0].source_block_id == "azure-1-0"
+    assert assignments[0].candidate.source == CandidateSource.PIX2TEX
+    assert assignments[0].candidate.value == r"\frac{a}{b}"
+
+
+@pytest.mark.asyncio
+async def test_formula_page_png_fixture_gets_pix2tex_candidate() -> None:
+    page_png = _FORMULA_PAGE_PNG.read_bytes()
+    client = Pix2TexClient(recognizer=lambda _image: r"\frac{a}{b}")
+    extractor = Pix2TexFormulaExtractor(client)
+    assignments = await extractor.extract(
+        _source(),
+        _preview(page_images=(page_png,)),
+        RawExtraction(blocks=(_formula_block(),)),
+    )
+
+    assert len(assignments) == 1
     assert assignments[0].candidate.source == CandidateSource.PIX2TEX
     assert assignments[0].candidate.value == r"\frac{a}{b}"
 

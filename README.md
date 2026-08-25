@@ -121,6 +121,25 @@ in [`docs/EXAM_IMPORT_PIPELINE.md`](docs/EXAM_IMPORT_PIPELINE.md).
 The five-day, three-member AI-only delivery plan is available in
 [`docs/EXAM_IMPORT_5_DAY_TEAM_PLAN.md`](docs/EXAM_IMPORT_5_DAY_TEAM_PLAN.md).
 
+Synthetic fixtures (no PII) live in `tests/fixtures/exam_import/`. Refresh them with:
+
+```bash
+python tests/fixtures/exam_import/generate_fixtures.py
+```
+
+Default tests skip live broker and paid providers:
+
+```bash
+python -m pytest -q
+pytest -m requires_broker
+```
+
+Live Azure/GPT/S3 smoke (worker must already be running):
+
+```bash
+python scripts/smoke_exam_import.py
+```
+
 ## Exam import with real Azure, GPT, and Pix2Tex
 
 Worker `EXAM_IMPORT_PIPELINE_MODE=real` (default) calls:
@@ -165,19 +184,19 @@ The worker image installs LibreOffice (DOCX → PDF) and **CPU PyTorch + Pix2Tex
 docker compose up --build
 ```
 
-- API: `http://localhost:8000/api/v1/health`
-- RabbitMQ UI: `http://localhost:15672` (guest/guest)
-- Worker logs should include `azure_configured=True openai_configured=True pix2tex_configured=True` after keys are set and Pix2Tex loads.
+Set `EXAM_IMPORT_PIPELINE_MODE=real` in `.env` only when you intentionally want Azure/GPT/Pix2Tex. Compose defaults to **fake** if the variable is unset. After a real quality run, set it back to `fake` and `docker compose stop ai-worker` (or recreate the worker) so jobs do not keep spending tokens.
 
-Publish an `ExamImportRequested` command to exchange `tuteclass.ai.commands` with routing key `exam.import.requested.v1`. The source object must already exist in the configured S3 bucket.
-
-To rebuild only the worker after dependency changes:
+Quality check **without S3** (files on disk, Azure + GPT + Pix2Tex inside the worker container):
 
 ```bash
-docker compose build ai-worker
-docker compose up ai-worker
+docker compose up -d ai-worker
+docker cp scripts/quality_exam_import_local.py ai_services-ai-worker-1:/tmp/quality_exam_import_local.py
+docker cp path/to/exam.pdf ai_services-ai-worker-1:/tmp/exam.pdf
+docker compose exec -e PYTHONPATH=/app ai-worker python /tmp/quality_exam_import_local.py /tmp/exam.pdf
+docker compose stop ai-worker
 ```
 
+Full RabbitMQ smoke still needs `AWS_*` + `python scripts/smoke_exam_import.py`.
 ### 3. Run the worker on the host (optional)
 
 Needs Python 3.11+, LibreOffice on `PATH` (for DOCX), and a heavy Pix2Tex install:

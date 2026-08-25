@@ -15,11 +15,11 @@ Repo đã có:
 - Protocol cho từng stage để có thể triển khai và test độc lập.
 - RabbitMQ durable topology, publisher confirm, manual ACK, bounded retry và DLQ.
 - Handler phát progress, completion và terminal failure event.
-- Unit test mẫu cho contract và pipeline orchestration.
+- Adapter thật đã được compose vào `WorkerRuntime`: S3 source/artifact, PDF/DOCX preview (LibreOffice), Azure layout, OMML, Pix2Tex, `DefaultDocumentNormalizer`, rule risk, GPT structured resolver, post-validator.
+- Worker mặc định `EXAM_IMPORT_PIPELINE_MODE=real`. Mode `fake` chỉ dùng cho test messaging skeleton.
+- Unit test không gọi provider trả phí. Live RabbitMQ: `pytest -m requires_broker`. Smoke Azure/GPT/S3: `python scripts/smoke_exam_import.py`.
 
-Repo chưa có implementation thật cho S3, preview, Azure extraction, OMML,
-Pix2Tex, GPT structure resolver và artifact storage. Không được bật consumer nhận
-job thật trước khi các adapter này được compose vào `WorkerRuntime`.
+`AzureDocumentClient.analyze` vẫn raise `NotImplementedError`; exam import dùng `analyze_layout`.
 
 ## 2. Mục tiêu và nguyên tắc
 
@@ -346,3 +346,13 @@ Integration test RabbitMQ phải xác minh ít nhất:
 - Vision model cho toàn bộ document.
 - Multi-OCR voting phức tạp.
 - Cho AI Service ghi trực tiếp vào database của Backend.
+
+## 13. Known limitations (exam import)
+
+- DOCX preview cần LibreOffice headless trong worker image (hoặc trên PATH nếu chạy host).
+- Pix2Tex chạy CPU, load lazy; thiếu package hoặc lỗi load model thì formula OCR `PermanentJobError`.
+- OMML không match Azure region thì `bbox=None` và `needs_review`.
+- GPT so candidate, không coi `candidates[0]` hay `preferred_hint` là ground truth; structure vẫn có thể sai.
+- Scan/handwriting kém hơn PDF text; fixture `sample_scan.pdf` là raster synthetic, không phải đề thi thật.
+- Default `pytest -q` bỏ qua `requires_broker` và `requires_providers`. Smoke thật tốn token và cần `.env`.
+- Log không được chứa file content, credential, hoặc presigned URL.
