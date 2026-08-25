@@ -20,6 +20,7 @@ import pymupdf
 import pytest
 from app.core.exceptions import PermanentJobError
 from app.schemas.exam_imports import (
+    BoundingBox,
     ExamImportRequested,
     ExamImportResult,
     ObjectStorageReference,
@@ -139,6 +140,134 @@ async def test_real_pdf_generates_valid_preview(sample_pdf_bytes: bytes) -> None
     assert w2 > h2, "Page 2 should be landscape (wider than tall)"
 
 
+def _assert_bbox_inside_page(bbox: BoundingBox, width: int, height: int) -> None:
+    x0 = bbox.x * width
+    y0 = bbox.y * height
+    x1 = (bbox.x + bbox.width) * width
+    y1 = (bbox.y + bbox.height) * height
+    assert 0 <= x0 <= x1 <= width + 1e-6
+    assert 0 <= y0 <= y1 <= height + 1e-6
+
+
+@pytest.mark.integration
+async def test_normalized_bboxes_map_inside_page_images(
+    sample_text_pdf_bytes: bytes,
+) -> None:
+    """Golden 0..1 bboxes stay inside the rendered preview page images."""
+    source = SourceDocument(
+        content=sample_text_pdf_bytes,
+        source_type=SourceDocumentType.PDF,
+        file_name="sample_text.pdf",
+    )
+    preview = await GENERATOR.generate(source)
+    golden = json.loads(
+        (
+            Path(__file__).resolve().parents[1]
+            / "fixtures"
+            / "exam_import"
+            / "expected"
+            / "kiet_document_blocks_pdf.json"
+        ).read_text(encoding="utf-8")
+    )
+    for item in golden:
+        page_index = item["pageNumber"] - 1
+        image = preview.page_images[page_index]
+        width, height = _png_dimensions(image)
+        bbox = BoundingBox.model_validate(item["bbox"])
+        _assert_bbox_inside_page(bbox, width, height)
+
+
+@pytest.mark.integration
+async def test_scan_pdf_generates_valid_preview(sample_scan_pdf_bytes: bytes) -> None:
+    source = SourceDocument(
+        content=sample_scan_pdf_bytes,
+        source_type=SourceDocumentType.PDF,
+        file_name="sample_scan.pdf",
+    )
+    result = await GENERATOR.generate(source)
+    assert result.page_count == 1
+    assert len(result.page_images) == 1
+    assert result.page_images[0][:8] == _PNG_MAGIC
+    width, height = _png_dimensions(result.page_images[0])
+    _assert_bbox_inside_page(
+        BoundingBox(x=0.1, y=0.1, width=0.2, height=0.1),
+        width,
+        height,
+    )
+
+
+@pytest.mark.integration
+async def test_detoan1trang_preview_is_single_page(
+    detoan1trang_pdf_bytes: bytes,
+) -> None:
+    """Raster exam page: canonical preview is one page; highlight bboxes fit the PNG."""
+    source = SourceDocument(
+        content=detoan1trang_pdf_bytes,
+        source_type=SourceDocumentType.PDF,
+        file_name="detoan1trang.pdf",
+    )
+    result = await GENERATOR.generate(source)
+    assert result.page_count == 1
+    assert len(result.page_images) == 1
+    assert result.page_images[0][:8] == _PNG_MAGIC
+    width, height = _png_dimensions(result.page_images[0])
+    assert width > 0 and height > 0
+    spec = json.loads(
+        (
+            Path(__file__).resolve().parents[1]
+            / "fixtures"
+            / "exam_import"
+            / "expected"
+            / "detoan1trang_structure.json"
+        ).read_text(encoding="utf-8")
+    )
+    assert spec["questionsInFile"] == 8
+    _assert_bbox_inside_page(
+        BoundingBox(x=0.08, y=0.12, width=0.5, height=0.2),
+        width,
+        height,
+    )
+
+
+@pytest.mark.integration
+@pytest.mark.requires_libreoffice
+async def test_ham_so_de1_docx_preview_page_count(
+    ham_so_de1_docx_bytes: bytes,
+    libreoffice_available: bool,
+) -> None:
+    """DOCX → LibreOffice preview; structure JSON expects 5 pages for this exam."""
+    if not libreoffice_available:
+        pytest.skip(reason="LibreOffice unavailable")
+    source = SourceDocument(
+        content=ham_so_de1_docx_bytes,
+        source_type=SourceDocumentType.DOCX,
+        file_name="11_ktra-gt-chuong-i-ham-so-de-1_chinh sua.docx",
+    )
+    result = await GENERATOR.generate(source)
+    assert result.page_count == 5
+    assert len(result.page_images) == 5
+    for page_num, img_bytes in enumerate(result.page_images, start=1):
+        assert img_bytes[:8] == _PNG_MAGIC, f"Page {page_num} is not a valid PNG"
+        width, height = _png_dimensions(img_bytes)
+        assert width > 0 and height > 0
+        _assert_bbox_inside_page(
+            BoundingBox(x=0.08, y=0.1, width=0.4, height=0.15),
+            width,
+            height,
+        )
+    spec = json.loads(
+        (
+            Path(__file__).resolve().parents[1]
+            / "fixtures"
+            / "exam_import"
+            / "expected"
+            / "ham_so_de1_structure.json"
+        ).read_text(encoding="utf-8")
+    )
+    assert spec["questionsInFile"] == 18
+    assert spec["pageCount"] == result.page_count
+
+
 # ---------------------------------------------------------------------------
 # 2. Real DOCX → PreviewDocument (requires LibreOffice)
 # ---------------------------------------------------------------------------
@@ -161,8 +290,7 @@ async def test_real_docx_generates_valid_preview(
     """
     if not libreoffice_available:
         pytest.skip(
-            "REAL DOCX CONVERSION NOT EXECUTED — "
-            "reason=LibreOffice unavailable"
+            "REAL DOCX CONVERSION NOT EXECUTED — " "reason=LibreOffice unavailable"
         )
 
     source = SourceDocument(
@@ -395,9 +523,9 @@ async def test_cleanup_after_docx_conversion(sample_docx_bytes: bytes) -> None:
 
     assert len(seen_dirs) >= 1
     for tmp_path in seen_dirs:
-        assert not tmp_path.exists(), (
-            f"Temporary directory {tmp_path} was not cleaned up after success"
-        )
+        assert (
+            not tmp_path.exists()
+        ), f"Temporary directory {tmp_path} was not cleaned up after success"
 
 
 def sample_pdf_bytes_helper() -> bytes:
@@ -451,9 +579,9 @@ async def test_libreoffice_profile_isolation(
         await GENERATOR.generate(source)
 
     assert len(profile_uris) == 2
-    assert profile_uris[0] != profile_uris[1], (
-        "Two DOCX conversions must use different LibreOffice profiles"
-    )
+    assert (
+        profile_uris[0] != profile_uris[1]
+    ), "Two DOCX conversions must use different LibreOffice profiles"
 
 
 # ---------------------------------------------------------------------------
@@ -612,6 +740,6 @@ async def test_cleanup_after_conversion_failure(sample_docx_bytes: bytes) -> Non
 
     assert len(seen_dirs) >= 1
     for tmp_path in seen_dirs:
-        assert not tmp_path.exists(), (
-            f"Temporary directory {tmp_path} was not cleaned up after failure"
-        )
+        assert (
+            not tmp_path.exists()
+        ), f"Temporary directory {tmp_path} was not cleaned up after failure"

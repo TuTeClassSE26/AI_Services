@@ -16,6 +16,14 @@ def pytest_configure(config: pytest.Config) -> None:
         "markers",
         "requires_libreoffice: test requires LibreOffice headless binary",
     )
+    config.addinivalue_line(
+        "markers",
+        "requires_broker: live RabbitMQ (fake pipeline, no paid providers)",
+    )
+    config.addinivalue_line(
+        "markers",
+        "requires_providers: live Azure, OpenAI, and S3 smoke",
+    )
 
 
 def _probe_libreoffice() -> bool:
@@ -67,3 +75,24 @@ def sample_pdf_bytes(sample_pdf_path: Path) -> bytes:
 def sample_docx_bytes(sample_docx_path: Path) -> bytes:
     """Raw bytes of the real DOCX fixture."""
     return sample_docx_path.read_bytes()
+
+
+@pytest.fixture(scope="session")
+def sample_text_pdf_bytes() -> bytes:
+    path = FIXTURE_DIR / "sample_text.pdf"
+    assert path.exists(), f"Missing fixture: {path}"
+    return path.read_bytes()
+
+
+@pytest.fixture(scope="session")
+def detoan1trang_pdf_bytes() -> bytes:
+    path = FIXTURE_DIR / "detoan1trang.pdf"
+    assert path.exists(), f"Missing fixture: {path}"
+    return path.read_bytes()
+
+
+@pytest.fixture(scope="session")
+def ham_so_de1_docx_bytes() -> bytes:
+    path = FIXTURE_DIR / "11_ktra-gt-chuong-i-ham-so-de-1_chinh sua.docx"
+    assert path.exists(), f"Missing fixture: {path}"
+    return path.read_bytes()

@@ -121,9 +121,28 @@ in [`docs/EXAM_IMPORT_PIPELINE.md`](docs/EXAM_IMPORT_PIPELINE.md).
 The five-day, three-member AI-only delivery plan is available in
 [`docs/EXAM_IMPORT_5_DAY_TEAM_PLAN.md`](docs/EXAM_IMPORT_5_DAY_TEAM_PLAN.md).
 
+Synthetic fixtures (no PII) live in `tests/fixtures/exam_import/`. Refresh them with:
+
+```bash
+python tests/fixtures/exam_import/generate_fixtures.py
+```
+
+Default tests skip live broker and paid providers:
+
+```bash
+python -m pytest -q
+pytest -m requires_broker
+```
+
+Live Azure/GPT/S3 smoke (worker must already be running):
+
+```bash
+python scripts/smoke_exam_import.py
+```
+
 ## Exam import with real Azure, GPT, and Pix2Tex
 
-Worker `EXAM_IMPORT_PIPELINE_MODE=real` (default) calls:
+With `EXAM_IMPORT_PIPELINE_MODE=real`, the worker calls:
 
 | Provider | Used for | Env vars you fill |
 |---|---|---|
@@ -133,6 +152,11 @@ Worker `EXAM_IMPORT_PIPELINE_MODE=real` (default) calls:
 | S3 | Source PDF/DOCX + preview/result artifacts | `AWS_*` |
 | RabbitMQ | Import commands and progress/completed events | `RABBITMQ_URL` (Compose overrides this to the `rabbitmq` service) |
 
+Compose defaults the worker to **fake** when `EXAM_IMPORT_PIPELINE_MODE` is unset
+(`${EXAM_IMPORT_PIPELINE_MODE:-fake}`). Set `real` in `.env` only when you
+intentionally want paid providers. After a real run, set it back to `fake` and
+stop or recreate `ai-worker` so jobs do not keep spending tokens.
+
 Never put real keys in git. `.env` is gitignored.
 
 ### 1. Create `.env` and fill secrets
@@ -141,7 +165,7 @@ Never put real keys in git. `.env` is gitignored.
 cp .env.example .env
 ```
 
-Minimum for a real exam-import job:
+Minimum for a real exam-import job (RabbitMQ + S3 path):
 
 ```env
 EXAM_IMPORT_PIPELINE_MODE=real
@@ -165,17 +189,48 @@ The worker image installs LibreOffice (DOCX → PDF) and **CPU PyTorch + Pix2Tex
 docker compose up --build
 ```
 
-- API: `http://localhost:8000/api/v1/health`
+- API health: `http://localhost:8000/api/v1/health`
 - RabbitMQ UI: `http://localhost:15672` (guest/guest)
-- Worker logs should include `azure_configured=True openai_configured=True pix2tex_configured=True` after keys are set and Pix2Tex loads.
+- With `EXAM_IMPORT_PIPELINE_MODE=real` and keys set, worker logs should include
+  `azure_configured=True openai_configured=True pix2tex_configured=True`
+  after Pix2Tex loads.
 
-Publish an `ExamImportRequested` command to exchange `tuteclass.ai.commands` with routing key `exam.import.requested.v1`. The source object must already exist in the configured S3 bucket.
+#### Quality check without S3 (Azure + GPT + Pix2Tex on a local file)
 
-To rebuild only the worker after dependency changes:
+```bash
+# .env must have EXAM_IMPORT_PIPELINE_MODE=real and Azure/OpenAI keys
+docker compose up -d ai-worker
+docker cp scripts/quality_exam_import_local.py ai_services-ai-worker-1:/tmp/quality_exam_import_local.py
+docker cp path/to/exam.pdf ai_services-ai-worker-1:/tmp/exam.pdf
+docker compose exec -e PYTHONPATH=/app ai-worker python /tmp/quality_exam_import_local.py /tmp/exam.pdf
+# Turn real AI off when done:
+#   set EXAM_IMPORT_PIPELINE_MODE=fake in .env
+docker compose stop ai-worker
+```
+
+#### Full RabbitMQ path (needs `AWS_*`)
+
+Publish an `ExamImportRequested` command to exchange `tuteclass.ai.commands`
+with routing key `exam.import.requested.v1`. The source object must already
+exist in the configured S3 bucket. Or use the smoke script:
+
+```bash
+python scripts/smoke_exam_import.py
+```
+
+Optional paid-provider pytest (default CI skips this):
+
+```bash
+# PowerShell
+$env:EXAM_IMPORT_RUN_PROVIDER_SMOKE="1"
+pytest -m requires_providers
+```
+
+To rebuild only the worker after dependency changes (for example `aiohttp`):
 
 ```bash
 docker compose build ai-worker
-docker compose up ai-worker
+docker compose up -d ai-worker
 ```
 
 ### 3. Run the worker on the host (optional)
@@ -191,7 +246,7 @@ pip install pix2tex
 python -m app.worker
 ```
 
-Use `EXAM_IMPORT_PIPELINE_MODE=fake` only for messaging skeleton tests without providers.
+Use `EXAM_IMPORT_PIPELINE_MODE=fake` for messaging skeleton tests without providers.
 
 ### 4. Typical failures
 

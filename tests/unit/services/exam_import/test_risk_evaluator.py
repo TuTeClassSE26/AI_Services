@@ -163,6 +163,14 @@ async def test_evaluate_invalid_latex_deterministic_order(
     assert "\\frac{a" in latex_issue.message
 
 
+def _issue_golden_key(payload: dict) -> tuple:
+    return (
+        payload.get("blockId"),
+        payload.get("issueType"),
+        payload.get("message"),
+    )
+
+
 @pytest.mark.asyncio
 async def test_evaluate_golden_fixture_blocks(
     evaluator: RuleBasedRiskEvaluator,
@@ -182,6 +190,17 @@ async def test_evaluate_golden_fixture_blocks(
     assert ReviewIssueType.FORMULA_CONFLICT in issue_types
     assert ReviewIssueType.INVALID_LATEX in issue_types
     assert ReviewIssueType.STRUCTURE_ANOMALY in issue_types
+
+    golden_path = Path("tests/fixtures/exam_import/expected/review_issues.json")
+    golden = json.loads(golden_path.read_text(encoding="utf-8"))
+    actual = [
+        issue.model_dump(mode="json", by_alias=True, exclude={"issue_id"})
+        for issue in issues
+    ]
+    assert sorted(actual, key=_issue_golden_key) == sorted(
+        golden, key=_issue_golden_key
+    )
+    assert any(item["issueType"] == "formulaConflict" for item in golden)
 
 
 @pytest.mark.asyncio

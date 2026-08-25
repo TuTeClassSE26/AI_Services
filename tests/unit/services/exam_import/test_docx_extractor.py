@@ -18,12 +18,9 @@ from app.services.exam_import_stages import PreviewDocument, SourceDocument
 _W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 _M = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 _WP = "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
-_FIXTURE_DOCX = (
-    Path(__file__).resolve().parents[3]
-    / "fixtures"
-    / "exam_import"
-    / "sample_omml.docx"
-)
+_FIXTURE_DIR = Path(__file__).resolve().parents[3] / "fixtures" / "exam_import"
+_FIXTURE_DOCX = _FIXTURE_DIR / "sample_omml.docx"
+_FIXTURE_FORMULA_IMAGE_DOCX = _FIXTURE_DIR / "sample_formula_image.docx"
 
 
 def _preview(page_count: int = 1) -> PreviewDocument:
@@ -74,6 +71,19 @@ def _sample_exam_docx() -> bytes:
         f"<w:p><w:r><w:t>Cau 2. Ket thuc</w:t></w:r></w:p>"
     )
     return _docx_zip(_document(body))
+
+
+@pytest.mark.asyncio
+async def test_sample_formula_image_fixture_extracts_image() -> None:
+    extractor = DocxExtractor()
+    result = await extractor.extract(
+        _source(_FIXTURE_FORMULA_IMAGE_DOCX.read_bytes()),
+        _preview(),
+    )
+    image = next(block for block in result.blocks if block.kind == BlockType.IMAGE)
+    assert image.candidate is not None
+    assert image.candidate.value == "formula image"
+    assert any(block.kind == BlockType.TEXT for block in result.blocks)
 
 
 @pytest.mark.asyncio

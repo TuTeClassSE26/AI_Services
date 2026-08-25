@@ -1,0 +1,75 @@
+{
+  "sourceFile": "detoan1trang.pdf",
+  "pageCount": 1,
+  "headerClaimsPageCount": 4,
+  "headerClaimsQuestionCount": 12,
+  "questionsInFile": 8,
+  "isRasterPage": true,
+  "notes": "Page 1/4 of a multiple-choice math exam. Structural spec only; not GPT/Azure wording goldens. Do not assert school/student header text.",
+  "questions": [
+    {
+      "sequence": 1,
+      "hasTable": true,
+      "hasImage": false,
+      "hasFormula": false,
+      "choiceCount": 4,
+      "figureRefInStem": false
+    },
+    {
+      "sequence": 2,
+      "hasTable": false,
+      "hasImage": true,
+      "hasFormula": false,
+      "choiceCount": 4,
+      "figureRefInStem": true
+    },
+    {
+      "sequence": 3,
+      "hasTable": false,
+      "hasImage": false,
+      "hasFormula": true,
+      "choiceCount": 4,
+      "figureRefInStem": false
+    },
+    {
+      "sequence": 4,
+      "hasTable": false,
+      "hasImage": false,
+      "hasFormula": false,
+      "choiceCount": 4,
+      "figureRefInStem": false
+    },
+    {
+      "sequence": 5,
+      "hasTable": false,
+      "hasImage": false,
+      "hasFormula": false,
+      "choiceCount": 4,
+      "figureRefInStem": false
+    },
+    {
+      "sequence": 6,
+      "hasTable": false,
+      "hasImage": false,
+      "hasFormula": true,
+      "choiceCount": 4,
+      "figureRefInStem": false
+    },
+    {
+      "sequence": 7,
+      "hasTable": false,
+      "hasImage": false,
+      "hasFormula": true,
+      "choiceCount": 4,
+      "figureRefInStem": false
+    },
+    {
+      "sequence": 8,
+      "hasTable": false,
+      "hasImage": false,
+      "hasFormula": true,
+      "choiceCount": 4,
+      "figureRefInStem": false
+    }
+  ]
+}

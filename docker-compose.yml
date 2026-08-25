@@ -26,7 +26,8 @@ services:
     environment:
       QDRANT_URL: http://qdrant:6333
       RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
-      EXAM_IMPORT_PIPELINE_MODE: real
+      # Default fake so local Compose does not burn Azure/GPT unless .env says real.
+      EXAM_IMPORT_PIPELINE_MODE: ${EXAM_IMPORT_PIPELINE_MODE:-fake}
     shm_size: "1gb"
     volumes:
       - pix2tex_cache:/root/.cache

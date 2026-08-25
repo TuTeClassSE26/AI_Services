@@ -35,7 +35,6 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import urlunparse
 
 import pymupdf  # PyMuPDF ≥ 1.24 ships as `pymupdf`; `fitz` is an alias
 
@@ -698,5 +697,4 @@ def _path_to_file_uri(path: Path) -> str:
         A ``file://`` URI string suitable for ``-env:UserInstallation=``.
     """
     # Use forward slashes; Path.as_posix() handles Windows separators.
-    posix = path.resolve().as_posix()
-    return urlunparse(("file", "", posix, "", "", ""))
+    return path.resolve().as_uri()

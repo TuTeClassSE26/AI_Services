@@ -42,9 +42,19 @@ dev = [
 include = ["app*"]
 
 [tool.pytest.ini_options]
-addopts = "-q"
+addopts = [
+    "-q",
+    "-m",
+    "not requires_broker and not requires_providers",
+]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+markers = [
+    "integration: real-file integration test",
+    "requires_libreoffice: test requires LibreOffice headless binary",
+    "requires_broker: live RabbitMQ (fake pipeline, no paid providers)",
+    "requires_providers: live Azure, OpenAI, and S3 smoke",
+]
 
 [tool.black]
 line-length = 88

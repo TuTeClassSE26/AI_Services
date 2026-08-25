@@ -1,0 +1,93 @@
+[
+  {
+    "pageNumber": 1,
+    "issueType": "lowConfidence",
+    "severity": "medium",
+    "status": "unverified",
+    "blockId": "a0000001-0000-0000-0000-000000000003",
+    "bbox": {
+      "x": 0.1,
+      "y": 0.29,
+      "width": 0.8,
+      "height": 0.04
+    },
+    "message": "Candidate confidence below threshold (0.75)",
+    "candidates": [
+      {
+        "source": "azure",
+        "value": "Giá trị cực đại của hàm số đã cho bằng:",
+        "confidence": 0.55,
+        "metadata": {}
+      }
+    ],
+    "metadata": {}
+  },
+  {
+    "pageNumber": 1,
+    "issueType": "formulaConflict",
+    "severity": "high",
+    "status": "unverified",
+    "blockId": "a0000001-0000-0000-0000-000000000005",
+    "bbox": {
+      "x": 0.5,
+      "y": 0.34,
+      "width": 0.35,
+      "height": 0.04
+    },
+    "message": "Conflicting candidate values across multiple sources (azure, pix2tex)",
+    "candidates": [
+      {
+        "source": "azure",
+        "value": "B. \\frac{a}{b}",
+        "confidence": 0.85,
+        "metadata": {}
+      },
+      {
+        "source": "pix2tex",
+        "value": "B. \\frac{a}{6}",
+        "confidence": 0.82,
+        "metadata": {}
+      }
+    ],
+    "metadata": {}
+  },
+  {
+    "pageNumber": 1,
+    "issueType": "invalidLatex",
+    "severity": "high",
+    "status": "unverified",
+    "blockId": "a0000001-0000-0000-0000-000000000006",
+    "bbox": {
+      "x": 0.1,
+      "y": 0.39,
+      "width": 0.35,
+      "height": 0.04
+    },
+    "message": "Unbalanced braces or invalid LaTeX syntax in expression: C. \\sqrt{x + 1",
+    "candidates": [
+      {
+        "source": "pix2tex",
+        "value": "C. \\sqrt{x + 1",
+        "confidence": 0.9,
+        "metadata": {}
+      }
+    ],
+    "metadata": {}
+  },
+  {
+    "pageNumber": 1,
+    "issueType": "structureAnomaly",
+    "severity": "low",
+    "status": "unverified",
+    "blockId": "a0000001-0000-0000-0000-000000000008",
+    "bbox": {
+      "x": 0.1,
+      "y": 0.45,
+      "width": 0.1,
+      "height": 0.01
+    },
+    "message": "Block has no text content or extraction candidates",
+    "candidates": [],
+    "metadata": {}
+  }
+]

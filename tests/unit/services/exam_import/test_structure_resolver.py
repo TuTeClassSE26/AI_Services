@@ -125,12 +125,16 @@ async def test_prompt_payload_does_not_treat_first_candidate_as_content(
     resolver = LLMStructureResolver(client=mock_llm_client)
     await resolver.resolve(blocks=[block], issues=[])
 
-    payload = mock_llm_client.create_structured_completion.call_args.kwargs[
-        "messages"
-    ][1]["content"]
+    payload = mock_llm_client.create_structured_completion.call_args.kwargs["messages"][
+        1
+    ]["content"]
     assert azure_latex in payload
     assert pix2tex_latex in payload
-    assert '"source": "azure"' in payload or '"source": "Azure"' in payload or "azure" in payload
+    assert (
+        '"source": "azure"' in payload
+        or '"source": "Azure"' in payload
+        or "azure" in payload
+    )
     assert "pix2tex" in payload
     assert "preferred_hint" in payload
     assert pix2tex_latex in payload
