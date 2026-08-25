@@ -26,6 +26,10 @@ services:
     environment:
       QDRANT_URL: http://qdrant:6333
       RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      EXAM_IMPORT_PIPELINE_MODE: real
+    shm_size: "1gb"
+    volumes:
+      - pix2tex_cache:/root/.cache
     depends_on:
       rabbitmq:
         condition: service_healthy
@@ -55,3 +59,4 @@ services:
 volumes:
   rabbitmq_data:
   qdrant_data:
+  pix2tex_cache:

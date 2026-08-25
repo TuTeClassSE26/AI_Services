@@ -17,6 +17,7 @@ from app.core.exceptions import (
 )
 from app.schemas.common import APIModel
 from app.schemas.exam_imports import (
+    CandidateSource,
     DocumentBlock,
     QuestionChoice,
     ReviewIssue,
@@ -67,7 +68,7 @@ Rules:
 2. Handle Multi-part & Page-Split Questions: Questions that span across multiple blocks or pages must be grouped into a single StructuredQuestion.
 3. Multiple Choice: Extract choices with labels 'A', 'B', 'C', 'D' (or 'A.', 'B.', etc.). The content must preserve LaTeX math formatting (e.g. \\frac{a}{b}, \\sqrt{x}).
 4. Context & Images: If an image or table block belongs to a question stem or choice, include its block_id in `source_block_ids` and reference it in the stem/content.
-5. Review Issues Context: Use provided pre-validation issues (e.g. formula conflicts, low confidence) and candidate metadata (source and confidence) to select the most coherent representation.
+5. Candidates are alternatives, not ranked answers: never treat the first list item or `preferred_hint` as ground truth. Use review issues and compare every candidate. When one LaTeX value is required, prefer OMML, then Pix2Tex, then Azure.
 6. Traceability: Every question and choice MUST track the exact `source_block_ids` (UUIDs) from which it was constructed.
 """
 
@@ -255,13 +256,13 @@ class LLMStructureResolver:
     ) -> str:
         compact_blocks: list[dict[str, Any]] = []
         for b in blocks:
-            best_val = b.text or (b.candidates[0].value if b.candidates else "")
             compact_blocks.append(
                 {
                     "block_id": str(b.block_id),
                     "page": b.page_number,
                     "type": b.block_type.value,
-                    "content": best_val,
+                    "layout_text": b.text,
+                    "preferred_hint": _preferred_formula_hint(b),
                     "candidates": [
                         {
                             "source": c.source,
@@ -296,3 +297,30 @@ class LLMStructureResolver:
             ensure_ascii=False,
             indent=2,
         )
+
+
+_PREFERRED_CANDIDATE_SOURCES = (
+    CandidateSource.OMML,
+    CandidateSource.PIX2TEX,
+    CandidateSource.AZURE,
+)
+
+
+def _preferred_formula_hint(block: DocumentBlock) -> str | None:
+    """Layout-independent hint; not a ground-truth formula value."""
+    values_by_source: dict[CandidateSource, str] = {}
+    for candidate in block.candidates:
+        source = candidate.source
+        if isinstance(source, str):
+            try:
+                source = CandidateSource(source)
+            except ValueError:
+                continue
+        values_by_source.setdefault(source, candidate.value)
+    for source in _PREFERRED_CANDIDATE_SOURCES:
+        value = values_by_source.get(source)
+        if value:
+            return value
+    if block.text:
+        return block.text
+    return None

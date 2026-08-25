@@ -120,3 +120,85 @@ in [`docs/EXAM_IMPORT_PIPELINE.md`](docs/EXAM_IMPORT_PIPELINE.md).
 
 The five-day, three-member AI-only delivery plan is available in
 [`docs/EXAM_IMPORT_5_DAY_TEAM_PLAN.md`](docs/EXAM_IMPORT_5_DAY_TEAM_PLAN.md).
+
+## Exam import with real Azure, GPT, and Pix2Tex
+
+Worker `EXAM_IMPORT_PIPELINE_MODE=real` (default) calls:
+
+| Provider | Used for | Env vars you fill |
+|---|---|---|
+| Azure Document Intelligence | Layout, text, tables, formula regions, bbox | `AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT`, `AZURE_DOCUMENT_INTELLIGENCE_API_KEY` |
+| OpenAI | Question structure (GPT structured output) | `OPENAI_API_KEY`, `OPENAI_CHAT_MODEL` |
+| Pix2Tex | LaTeX from formula image crops | Installed in the **worker image**; no API key |
+| S3 | Source PDF/DOCX + preview/result artifacts | `AWS_*` |
+| RabbitMQ | Import commands and progress/completed events | `RABBITMQ_URL` (Compose overrides this to the `rabbitmq` service) |
+
+Never put real keys in git. `.env` is gitignored.
+
+### 1. Create `.env` and fill secrets
+
+```bash
+cp .env.example .env
+```
+
+Minimum for a real exam-import job:
+
+```env
+EXAM_IMPORT_PIPELINE_MODE=real
+OPENAI_API_KEY=sk-...
+OPENAI_CHAT_MODEL=gpt-4o-mini
+AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT=https://YOUR_RESOURCE.cognitiveservices.azure.com/
+AZURE_DOCUMENT_INTELLIGENCE_API_KEY=...
+AWS_ACCESS_KEY_ID=...
+AWS_SECRET_ACCESS_KEY=...
+AWS_REGION=ap-southeast-1
+AWS_S3_BUCKET=...
+```
+
+Azure endpoint must be the **Document Intelligence / Cognitive Services** resource URL, not a browser portal link.
+
+### 2. Run with Docker (recommended)
+
+The worker image installs LibreOffice (DOCX → PDF) and **CPU PyTorch + Pix2Tex**. First build is large and slow. First formula OCR downloads model weights into the `pix2tex_cache` volume.
+
+```bash
+docker compose up --build
+```
+
+- API: `http://localhost:8000/api/v1/health`
+- RabbitMQ UI: `http://localhost:15672` (guest/guest)
+- Worker logs should include `azure_configured=True openai_configured=True pix2tex_configured=True` after keys are set and Pix2Tex loads.
+
+Publish an `ExamImportRequested` command to exchange `tuteclass.ai.commands` with routing key `exam.import.requested.v1`. The source object must already exist in the configured S3 bucket.
+
+To rebuild only the worker after dependency changes:
+
+```bash
+docker compose build ai-worker
+docker compose up ai-worker
+```
+
+### 3. Run the worker on the host (optional)
+
+Needs Python 3.11+, LibreOffice on `PATH` (for DOCX), and a heavy Pix2Tex install:
+
+```bash
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+pip install pix2tex
+python -m app.worker
+```
+
+Use `EXAM_IMPORT_PIPELINE_MODE=fake` only for messaging skeleton tests without providers.
+
+### 4. Typical failures
+
+| Log / error | What to check |
+|---|---|
+| `OpenAI API key is not configured` | `OPENAI_API_KEY` in `.env`, then recreate containers |
+| `Azure Document Intelligence is not configured` | Endpoint + key; no trailing path required |
+| `Pix2Tex package is not installed` | You are not on `Dockerfile.worker`, or `pip install pix2tex` was skipped |
+| `Pix2Tex recognizer is not configured` | Model failed to load; see worker traceback on startup |
+| S3 `PermanentJobError` | Bucket, region, credentials, and object key on the command |

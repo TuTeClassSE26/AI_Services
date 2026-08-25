@@ -345,5 +345,5 @@ async def test_extractor_then_normalizer_keeps_azure_and_pix2tex() -> None:
         assignments,
     )
     sources = [candidate.source for candidate in documents[0].candidates]
-    assert sources == [CandidateSource.AZURE, CandidateSource.PIX2TEX]
-    assert documents[0].candidates[1].value == r"2+2"
+    assert sources == [CandidateSource.PIX2TEX, CandidateSource.AZURE]
+    assert documents[0].candidates[0].value == r"2+2"

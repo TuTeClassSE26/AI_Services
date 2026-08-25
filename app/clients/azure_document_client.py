@@ -84,12 +84,14 @@ class AzureDocumentClient:
     def __init__(
         self,
         settings: Settings,
-        timeout_seconds: float = _DEFAULT_TIMEOUT_SECONDS,
+        timeout_seconds: float | None = None,
         *,
         sdk_client: Any | None = None,
     ) -> None:
         self._endpoint = settings.azure_document_intelligence_endpoint
         self._api_key = settings.azure_document_intelligence_api_key
+        if timeout_seconds is None:
+            timeout_seconds = settings.azure_document_intelligence_timeout_seconds
         self._timeout_seconds = timeout_seconds
         self._sdk_client = sdk_client
 

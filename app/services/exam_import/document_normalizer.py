@@ -7,7 +7,7 @@ from collections import defaultdict
 from uuid import UUID, uuid5
 
 from app.core.exceptions import PermanentJobError
-from app.schemas.exam_imports import Candidate, DocumentBlock
+from app.schemas.exam_imports import Candidate, CandidateSource, DocumentBlock
 from app.services.exam_import.exam_document_extractor import (
     EXTRA_CANDIDATES_METADATA_KEY,
 )
@@ -20,15 +20,19 @@ from app.services.exam_import_stages import (
 logger = logging.getLogger(__name__)
 
 _BLOCK_ID_NAMESPACE = UUID("6ba7b811-9dad-11d1-80b4-00c04fd430c8")
+_CANDIDATE_SOURCE_ORDER = {
+    CandidateSource.OMML: 0,
+    CandidateSource.PIX2TEX: 1,
+    CandidateSource.AZURE: 2,
+}
 
 
 class DefaultDocumentNormalizer:
     """Map RawExtraction plus formula OCR into provider-neutral DocumentBlock[].
 
     ``block_id`` is uuid5 of the extractor ``source_id`` so the same input
-    yields the same id. Existing Azure/OMML candidates are kept; metadata
-    ``extra_candidates`` (Azure when OMML is primary) are appended next;
-    Pix2Tex assignments are appended last and never replace them.
+    yields the same id. All candidates are kept. Display order is OMML,
+    then Pix2Tex, then Azure, then any other source.
     """
 
     async def normalize(
@@ -94,6 +98,7 @@ def _to_document_block(
         candidates.append(block.candidate)
     candidates.extend(_metadata_extra_candidates(block))
     candidates.extend(extra_candidates)
+    candidates = _ordered_candidates(candidates)
     metadata = dict(block.metadata)
     metadata.pop(EXTRA_CANDIDATES_METADATA_KEY, None)
     metadata["source_id"] = block.source_id
@@ -117,3 +122,17 @@ def _metadata_extra_candidates(block: ExtractedBlock) -> list[Candidate]:
             continue
         extras.append(Candidate.model_validate(item))
     return extras
+
+
+def _ordered_candidates(candidates: list[Candidate]) -> list[Candidate]:
+    return sorted(candidates, key=_candidate_source_rank)
+
+
+def _candidate_source_rank(candidate: Candidate) -> int:
+    source = candidate.source
+    if isinstance(source, str):
+        try:
+            source = CandidateSource(source)
+        except ValueError:
+            return 9
+    return _CANDIDATE_SOURCE_ORDER.get(source, 9)
