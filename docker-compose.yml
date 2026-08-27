@@ -9,14 +9,14 @@ services:
         required: false
     environment:
       QDRANT_URL: http://qdrant:6333
-      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      RABBITMQ_URL: ${AI_RABBITMQ_URL:-amqp://guest:guest@host.docker.internal:5672/}
     ports:
       - "8000:8000"
     depends_on:
-      rabbitmq:
-        condition: service_healthy
       qdrant:
         condition: service_started
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
   ai-worker:
     build:
@@ -25,23 +25,25 @@ services:
     env_file: *ai-env-files
     environment:
       QDRANT_URL: http://qdrant:6333
-      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      RABBITMQ_URL: ${AI_RABBITMQ_URL:-amqp://guest:guest@host.docker.internal:5672/}
       # Default fake so local Compose does not burn Azure/GPT unless .env says real.
       EXAM_IMPORT_PIPELINE_MODE: ${EXAM_IMPORT_PIPELINE_MODE:-fake}
     shm_size: "1gb"
     volumes:
       - pix2tex_cache:/root/.cache
     depends_on:
-      rabbitmq:
-        condition: service_healthy
       qdrant:
         condition: service_started
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
   rabbitmq:
     image: rabbitmq:4-management
+    profiles:
+      - local-rabbitmq
     ports:
-      - "5672:5672"
-      - "15672:15672"
+      - "${RABBITMQ_HOST_PORT:-5673}:5672"
+      - "${RABBITMQ_MANAGEMENT_HOST_PORT:-15673}:15672"
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
       interval: 10s
