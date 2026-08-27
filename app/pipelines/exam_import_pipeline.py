@@ -12,6 +12,7 @@ from app.schemas.exam_imports import (
     ExamImportStage,
     IssueSummary,
 )
+from app.services.exam_import.formula_decision import annotate_formula_decisions
 from app.services.exam_import_stages import (
     DocumentExtractor,
     DocumentNormalizer,
@@ -101,6 +102,7 @@ class ExamImportPipeline:
             ExamImportStage.NORMALIZING,
             self._normalizer.normalize(extraction, formula_candidates),
         )
+        blocks = annotate_formula_decisions(blocks)
 
         await self._report(on_progress, ExamImportStage.EVALUATING_RISK, 65)
         pre_validation_issues = await self._run_stage(

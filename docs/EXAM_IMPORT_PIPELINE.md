@@ -352,7 +352,18 @@ Integration test RabbitMQ phải xác minh ít nhất:
 - DOCX preview cần LibreOffice headless trong worker image (hoặc trên PATH nếu chạy host).
 - Pix2Tex chạy CPU, load lazy; thiếu package hoặc lỗi load model thì formula OCR `PermanentJobError`.
 - OMML không match Azure region thì `bbox=None` và `needs_review`.
-- GPT so candidate, không coi `candidates[0]` hay `preferred_hint` là ground truth; structure vẫn có thể sai.
-- Scan/handwriting kém hơn PDF text; fixture `sample_scan.pdf` là raster synthetic, không phải đề thi thật.
+- Nhiều đề Word cũ nhúng công thức dạng **OLE/WMF** (không phải OMML). `DocxExtractor` không chuyển OLE → LaTeX; sau LibreOffice convert, formula phụ thuộc Azure layout + Pix2Tex trên `preview.pdf`. Fixture `11_ktra-gt-chuong-i-ham-so-de-1_chinh sua.docx` thuộc nhóm này.
+- GPT structure: **theo trang** (port Math) — mỗi `page_number` một GPT call, mang `unfinished_from_previous_page` khi stem Đúng/Sai dở trang, rồi `merge_split_essay_questions` + renumber `sequence`. Trong trang quá dài mới window theo `max_blocks_per_batch`. Prompt cứng: một object / `Câu N`; PHẦN II giữ a–d cùng stem. Post-process: drop hallucinate / formula-only invented, dedupe sequence gần trùng, thay `:formula:`/`[formula]` **tuần tự** theo FORMULA `source_block_ids` (lock/`chosen_latex`); post-validate `FormulaPlaceholderRule` + `QuestionMarkerCountRule`.
+- **Formula decision** (port Math): sau normalize gắn `metadata.formula_decision` = `lock` | `needs_llm` | `review` | `not_formula`; GPT nhận 3 bucket; thêm `has_invalid_latex` / `identity_conflict` / `prefer_azure_on_identity`. Risk bỏ `formulaConflict` khi đã `lock`/`not_formula`.
+- Pix2Tex: crop ưu tiên **PDF Matrix(2,2)** từ `preview.pdf_content` (fallback PNG trang 96 DPI); recognizer trả `FormulaOcrResult` (LaTeX + mean token confidence khi decode path chạy được).
+- Đo quality: `quality_exam_import_local.py` trên `detoan1trang.pdf` (kỳ vọng ~8 câu, giảm `:formula:` sót / conflict). Re-measure sau port này khi Docker Desktop bật + rebuild/cp worker.
+- Scan/handwriting kém hơn PDF text; fixture `sample_scan.pdf` / `detoan1trang.pdf` là raster, không phải OCR golden wording.
 - Default `pytest -q` bỏ qua `requires_broker` và `requires_providers`. Smoke thật tốn token và cần `.env`.
 - Log không được chứa file content, credential, hoặc presigned URL.
+- Schema `ExamImportResult` / message contracts: **Lâm** map theo `ai-services-integration-contract.md` (BE). Không đổi field public AI khi harden chất lượng nội dung.
+
+### Blockers còn lại cho team
+
+- **Lâm:** BE integration contract (RMQ topology, S3 keys `imports/{jobId}/...`, command/events, adapter `result.json` ↔ BE loader).
+- **Kiệt (sau):** OLE/WMF native không nằm MVP; cải thiện tiếp qua path preview→Azure→Pix2Tex + đo quality lại 2 đề thật.
+- **Huy/BE:** mapping `ExamImportResult` → Exam sau khi AI artifact + event xanh.

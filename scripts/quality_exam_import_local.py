@@ -90,9 +90,9 @@ def _summarize(result: ExamImportResult) -> dict[str, Any]:
         questions.append(
             {
                 "sequence": q.sequence,
-                "stem": (q.stem or "")[:180],
+                "stem": (q.stem or "")[:500],
                 "choices": [
-                    f"{c.label}. {(c.content or '')[:80]}" for c in q.choices
+                    f"{c.label}. {(c.content or '')[:200]}" for c in q.choices
                 ],
             }
         )

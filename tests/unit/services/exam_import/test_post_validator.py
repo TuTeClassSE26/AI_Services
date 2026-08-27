@@ -13,9 +13,11 @@ from app.schemas.exam_imports import (
     StructuredQuestion,
 )
 from app.services.exam_import.post_validation_rules import (
+    FormulaPlaceholderRule,
     MissingChoiceRule,
     MissingFigureRule,
     PostValidationLatexRule,
+    QuestionMarkerCountRule,
     QuestionSequenceRule,
 )
 from app.services.exam_import.post_validator import DefaultPostValidator
@@ -245,6 +247,76 @@ async def test_post_validation_latex_rule_detects_unbalanced_math_and_environmen
 
     assert len(issues) == 2
     assert all(i.issue_type == ReviewIssueType.INVALID_LATEX for i in issues)
+
+
+@pytest.mark.asyncio
+async def test_formula_placeholder_rule_flags_stem_and_choice() -> None:
+    rule = FormulaPlaceholderRule()
+    block_id = uuid4()
+    blocks = [
+        DocumentBlock(
+            block_id=block_id,
+            page_number=1,
+            block_type=BlockType.TEXT,
+            text="Câu 1",
+        )
+    ]
+    question = StructuredQuestion(
+        sequence=1,
+        stem="Tính :formula:",
+        choices=[
+            QuestionChoice(label="A", content="[formula]"),
+            QuestionChoice(label="B", content="2"),
+        ],
+        source_block_ids=[block_id],
+    )
+    issues = rule.validate(blocks, [question])
+    assert len(issues) == 2
+    assert all(i.issue_type == ReviewIssueType.STRUCTURE_ANOMALY for i in issues)
+    assert all(i.metadata.get("reason") == "formula_placeholder" for i in issues)
+
+
+@pytest.mark.asyncio
+async def test_question_marker_count_rule_detects_over_split() -> None:
+    rule = QuestionMarkerCountRule()
+    blocks = [
+        DocumentBlock(
+            page_number=1,
+            block_type=BlockType.TEXT,
+            text="Câu 1. A  Câu 2. B  Câu 3. C",
+        )
+    ]
+    questions = [
+        StructuredQuestion(sequence=i, stem=f"Câu {i}", source_block_ids=[blocks[0].block_id])
+        for i in range(1, 10)
+    ]
+    issues = rule.validate(blocks, questions)
+    assert len(issues) == 1
+    assert issues[0].issue_type == ReviewIssueType.QUESTION_SEQUENCE_WARNING
+    assert issues[0].metadata["expected_from_markers"] == 3
+    assert issues[0].metadata["actual"] == 9
+    assert issues[0].metadata["reason"] == "marker_count_mismatch"
+
+
+@pytest.mark.asyncio
+async def test_question_marker_count_rule_passes_when_close() -> None:
+    rule = QuestionMarkerCountRule()
+    blocks = [
+        DocumentBlock(
+            page_number=1,
+            block_type=BlockType.TEXT,
+            text="Câu 1. A  Câu 2. B",
+        )
+    ]
+    questions = [
+        StructuredQuestion(
+            sequence=1, stem="Câu 1", source_block_ids=[blocks[0].block_id]
+        ),
+        StructuredQuestion(
+            sequence=2, stem="Câu 2", source_block_ids=[blocks[0].block_id]
+        ),
+    ]
+    assert rule.validate(blocks, questions) == []
 
 
 @pytest.mark.asyncio
