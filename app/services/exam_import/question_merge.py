@@ -1,4 +1,4 @@
-"""Merge page-split essay / Đúng-Sai questions after per-page GPT resolve.
+"""Merge page-split essay / MCQ questions after per-page GPT resolve.
 
 Port of Math ``merge_split_essay_questions`` adapted to ``StructuredQuestion``.
 """
@@ -6,12 +6,30 @@ Port of Math ``merge_split_essay_questions`` adapted to ``StructuredQuestion``.
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
+from typing import Literal
+from uuid import UUID
 
-from app.schemas.exam_imports import StructuredQuestion
+from app.schemas.exam_imports import BlockType, QuestionChoice, StructuredQuestion
 
 _ITEM_START = re.compile(r"(?im)^\s*a\)\s")
 _HAS_CAU = re.compile(r"(?i)\bCâu\s+\d+")
 _HAS_ITEMS = re.compile(r"(?im)^\s*[a-d]\)\s")
+_CAU_NUM_RE = re.compile(r"(?i)\bCâu\s*(\d+)")
+_MCQ_LABELS = frozenset({"A", "B", "C", "D"})
+_MCQ_CHOICE_LABEL_RE = re.compile(r"(?i)^\s*([A-D])[\.\)]\s*")
+
+
+@dataclass(frozen=True, slots=True)
+class UnfinishedQuestion:
+    """Stem (and optional partial MCQ choices) carried to the next page for GPT."""
+
+    stem: str
+    kind: Literal["dung_sai", "mcq"] = "dung_sai"
+    choices: tuple[QuestionChoice, ...] = ()
+    source_block_ids: tuple[UUID, ...] = ()
+    sequence: int | None = None
+    image: str | None = None
 
 
 def stem_has_cau(content: str) -> bool:
@@ -36,6 +54,186 @@ def is_incomplete_dung_sai_stem(content: str) -> bool:
     if not text or not stem_has_cau(text):
         return False
     return not stem_has_items(text)
+
+
+def mcq_choice_labels(question: StructuredQuestion) -> set[str]:
+    labels: set[str] = set()
+    for choice in question.choices:
+        label = (choice.label or "").strip().upper()[:1]
+        if label in _MCQ_LABELS:
+            labels.add(label)
+    return labels
+
+
+def is_incomplete_mcq(question: StructuredQuestion) -> bool:
+    """MCQ with Câu stem but fewer than four A–D options (page-break split)."""
+    labels = mcq_choice_labels(question)
+    if not labels or labels >= _MCQ_LABELS:
+        return False
+    stem = (question.stem or "").strip()
+    if stem_has_cau(stem):
+        return True
+    return len(stem) > 12
+
+
+def is_orphan_mcq_choices(question: StructuredQuestion) -> bool:
+    """Next-page fragment: A–D options without a Câu header."""
+    labels = mcq_choice_labels(question)
+    if not labels:
+        return False
+    stem = (question.stem or "").strip()
+    if stem_has_cau(stem):
+        return False
+    if stem and not _MCQ_CHOICE_LABEL_RE.match(stem):
+        return False
+    return True
+
+
+def cau_number(stem: str) -> int | None:
+    match = _CAU_NUM_RE.search(stem or "")
+    return int(match.group(1)) if match else None
+
+
+def cau_numbers_in_blocks(blocks: list[DocumentBlock]) -> set[int]:
+    """Distinct Câu N markers found in TEXT blocks."""
+    numbers: set[int] = set()
+    for block in blocks:
+        if block.block_type != BlockType.TEXT:
+            continue
+        text = block.text or ""
+        for match in _CAU_NUM_RE.finditer(text):
+            numbers.add(int(match.group(1)))
+    return numbers
+
+
+def cau_numbers_in_questions(questions: list[StructuredQuestion]) -> set[int]:
+    numbers: set[int] = set()
+    for question in questions:
+        number = cau_number(question.stem or "")
+        if number is not None:
+            numbers.add(number)
+    return numbers
+
+
+def pages_for_cau_numbers(
+    blocks: list[DocumentBlock],
+    numbers: set[int],
+) -> set[int]:
+    pages: set[int] = set()
+    if not numbers:
+        return pages
+    for block in blocks:
+        if block.block_type != BlockType.TEXT:
+            continue
+        text = block.text or ""
+        for number in numbers:
+            if re.search(rf"(?i)\bCâu\s*{number}\b", text):
+                pages.add(block.page_number)
+    return pages
+
+
+def unfinished_from_last_question(
+    questions: list[StructuredQuestion],
+) -> UnfinishedQuestion | None:
+    if not questions:
+        return None
+    last = questions[-1]
+    if is_incomplete_mcq(last):
+        return UnfinishedQuestion(
+            stem=last.stem,
+            kind="mcq",
+            choices=tuple(last.choices),
+            source_block_ids=tuple(last.source_block_ids),
+            sequence=last.sequence,
+            image=last.image,
+        )
+    if is_incomplete_dung_sai_stem(last.stem):
+        return UnfinishedQuestion(
+            stem=last.stem,
+            kind="dung_sai",
+            source_block_ids=tuple(last.source_block_ids),
+            sequence=last.sequence,
+            image=last.image,
+        )
+    return None
+
+
+def _merge_choices(
+    left: list[QuestionChoice],
+    right: list[QuestionChoice],
+) -> list[QuestionChoice]:
+    by_label: dict[str, QuestionChoice] = {}
+    for choice in left + right:
+        label = (choice.label or "").strip().upper()[:1]
+        if label not in _MCQ_LABELS:
+            continue
+        existing = by_label.get(label)
+        if existing is None or len(choice.content or "") > len(existing.content or ""):
+            merged_ids = list(
+                dict.fromkeys(
+                    [*existing.source_block_ids, *choice.source_block_ids]
+                    if existing is not None
+                    else choice.source_block_ids
+                )
+            )
+            by_label[label] = choice.model_copy(
+                update={"label": label, "source_block_ids": merged_ids}
+            )
+    return [by_label[label] for label in ("A", "B", "C", "D") if label in by_label]
+
+
+def _should_merge_mcq_pair(
+    previous: StructuredQuestion,
+    current: StructuredQuestion,
+) -> bool:
+    if not is_incomplete_mcq(previous):
+        return False
+    if is_orphan_mcq_choices(current):
+        return True
+    prev_num = cau_number(previous.stem)
+    curr_num = cau_number(current.stem)
+    if prev_num is not None and prev_num == curr_num and mcq_choice_labels(current):
+        return True
+    return False
+
+
+def merge_split_mcq_questions(
+    questions: list[StructuredQuestion],
+) -> list[StructuredQuestion]:
+    """Merge MCQ choice fragments from the next page into an incomplete MCQ."""
+    if not questions:
+        return questions
+    out: list[StructuredQuestion] = []
+    for question in questions:
+        if out and _should_merge_mcq_pair(out[-1], question):
+            prev = out[-1]
+            merged_choices = _merge_choices(prev.choices, question.choices)
+            source_ids = list(
+                dict.fromkeys([*prev.source_block_ids, *question.source_block_ids])
+            )
+            answers = prev.answers or question.answers
+            answer = prev.answer or question.answer
+            out[-1] = prev.model_copy(
+                update={
+                    "stem": prev.stem or question.stem,
+                    "choices": merged_choices,
+                    "source_block_ids": source_ids,
+                    "image": prev.image or question.image,
+                    "answers": answers,
+                    "answer": answer,
+                    "question_type": prev.question_type or question.question_type,
+                }
+            )
+            continue
+        out.append(question)
+    return out
+
+
+def merge_split_questions(
+    questions: list[StructuredQuestion],
+) -> list[StructuredQuestion]:
+    """Merge page-split Đúng/Sai essays and cross-page MCQ fragments."""
+    return merge_split_mcq_questions(merge_split_essay_questions(questions))
 
 
 def merge_split_essay_questions(

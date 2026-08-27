@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import logging
+from collections.abc import Mapping
 from typing import Protocol
 
 from PIL import Image, UnidentifiedImageError
@@ -61,9 +62,15 @@ class Pix2TexFormulaExtractor:
         source: SourceDocument,
         preview: PreviewDocument,
         extraction: RawExtraction,
+        formula_crops_by_source_id: dict[str, bytes] | Mapping[str, bytes] | None = None,
     ) -> list[FormulaCandidateAssignment]:
-        """Produce Pix2Tex assignments keyed by extractor ``source_id``."""
+        """Produce Pix2Tex assignments keyed by extractor ``source_id``.
+
+        When ``formula_crops_by_source_id`` is provided (Math-like catalog),
+        those PNG bytes are preferred over re-cropping from the preview.
+        """
         del source
+        crop_map = dict(formula_crops_by_source_id or {})
         if preview.page_images and len(preview.page_images) != preview.page_count:
             logger.warning(
                 "Preview page_images count does not match page_count "
@@ -79,6 +86,7 @@ class Pix2TexFormulaExtractor:
         skipped_too_large = 0
         skipped_empty_latex = 0
         skipped_non_formula = 0
+        used_catalog_crop = 0
         used_pdf_crop = 0
         used_png_crop = 0
 
@@ -90,7 +98,7 @@ class Pix2TexFormulaExtractor:
             if _has_omml_candidate(block):
                 skipped_omml += 1
                 continue
-            if block.bbox is None:
+            if block.bbox is None and block.source_id not in crop_map:
                 skipped_no_bbox += 1
                 logger.warning(
                     "Skipping Pix2Tex missing bbox source_id=%s",
@@ -98,21 +106,26 @@ class Pix2TexFormulaExtractor:
                 )
                 continue
 
-            crop, from_pdf = await _resolve_formula_crop(preview, block)
-            if crop is None:
-                skipped_no_image += 1
-                logger.warning(
-                    "Skipping Pix2Tex missing image source_id=%s kind=%s "
-                    "page_number=%s",
-                    block.source_id,
-                    block.kind,
-                    block.page_number,
-                )
-                continue
-            if from_pdf:
-                used_pdf_crop += 1
+            catalog_crop = crop_map.get(block.source_id)
+            if catalog_crop:
+                crop, from_pdf = catalog_crop, False
+                used_catalog_crop += 1
             else:
-                used_png_crop += 1
+                crop, from_pdf = await _resolve_formula_crop(preview, block)
+                if crop is None:
+                    skipped_no_image += 1
+                    logger.warning(
+                        "Skipping Pix2Tex missing image source_id=%s kind=%s "
+                        "page_number=%s",
+                        block.source_id,
+                        block.kind,
+                        block.page_number,
+                    )
+                    continue
+                if from_pdf:
+                    used_pdf_crop += 1
+                else:
+                    used_png_crop += 1
             if _should_skip_weak_or_tiny_crop(block, crop):
                 skipped_no_bbox += 1
                 continue
@@ -138,7 +151,7 @@ class Pix2TexFormulaExtractor:
             "Pix2Tex formula extraction produced assignments=%s blocks=%s "
             "skipped_omml=%s skipped_no_image=%s skipped_no_bbox=%s "
             "skipped_too_large=%s skipped_empty_latex=%s skipped_non_formula=%s "
-            "pdf_crops=%s png_crops=%s",
+            "catalog_crops=%s pdf_crops=%s png_crops=%s",
             len(assignments),
             len(extraction.blocks),
             skipped_omml,
@@ -147,6 +160,7 @@ class Pix2TexFormulaExtractor:
             skipped_too_large,
             skipped_empty_latex,
             skipped_non_formula,
+            used_catalog_crop,
             used_pdf_crop,
             used_png_crop,
         )

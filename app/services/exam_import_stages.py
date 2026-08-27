@@ -91,6 +91,7 @@ class FormulaExtractor(Protocol):
         source: SourceDocument,
         preview: PreviewDocument,
         extraction: RawExtraction,
+        formula_crops_by_source_id: Mapping[str, bytes] | None = None,
     ) -> list[FormulaCandidateAssignment]: ...
 
 
@@ -111,6 +112,7 @@ class StructureResolver(Protocol):
         self,
         blocks: list[DocumentBlock],
         issues: list[ReviewIssue],
+        media_crops: list[Any] | None = None,
     ) -> list[StructuredQuestion]: ...
 
 
@@ -128,4 +130,5 @@ class ExamImportArtifactStore(Protocol):
         job: ExamImportRequested,
         preview: PreviewDocument,
         result: ExamImportResult,
+        media_crops: list[Any] | None = None,
     ) -> StoredExamImportArtifacts: ...

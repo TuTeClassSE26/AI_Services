@@ -54,6 +54,53 @@ _PLACEHOLDER_VALUES = frozenset({"", "[formula]", ":formula:"})
 _INVALID_LATEX = re.compile(
     r"\\v(?![a-zA-Z])|\\mathrm\{\\v\}|\\hat\{\\mathbf\{0\}\}|\\hat\{Q\}"
 )
+_OCR_GARBAGE_MATHRM = re.compile(
+    r"\\mathrm\s*\{([a-z]{4,})\}",
+    re.IGNORECASE,
+)
+_KNOWN_MATHRM_WORDS = frozenset(
+    {
+        "sin",
+        "cos",
+        "tan",
+        "cot",
+        "log",
+        "ln",
+        "lim",
+        "max",
+        "min",
+        "sup",
+        "inf",
+        "det",
+        "dim",
+        "ker",
+        "hom",
+        "gcd",
+        "lcm",
+        "mod",
+        "arg",
+        "deg",
+        "exp",
+        "abs",
+        "tr",
+        "diag",
+    }
+)
+_SEGMENT_HINTS = re.compile(
+    r"(?i)đoạn\s*thẳng|độ\s*dài|cạnh\s+|đường\s*cao|trung\s*tuyến|"
+    r"trung\s*điểm|chu\s*vi|diện\s*tích\s*tam\s*giác"
+)
+_VECTOR_HINTS = re.compile(
+    r"(?i)vectơ|vector|vectơ\s*chỉ\s*phương|tổng\s*vectơ|"
+    r"tứ\s*diện|trọng\s*tâm|vuông\s*góc|pháp\s*tuyến"
+)
+_SEGMENT_CMDS = frozenset({"overline", "bar", "underline"})
+_VECTOR_CMDS = frozenset({"overrightarrow", "overleftarrow", "vec"})
+_ACCENT_CMD = re.compile(
+    r"\\(overline|bar|underline|overrightarrow|overleftarrow|vec)(?![a-zA-Z])"
+)
+_UPPER_PAIR = re.compile(r"^[A-Z]{2,4}$")
+_LOWER_VEC_IDENT = re.compile(r"^[a-z](?:_\{[^{}]+\}|_\d+)?$")
 _POINTISH = re.compile(
     r"(?:\\(?:mathrm|mathbf|mathit|boldsymbol)\{)?([A-Za-z])\}?"
     r"(?:\\left)?\("
@@ -106,7 +153,182 @@ def looks_like_math_expression(latex: str | None) -> bool:
 
 
 def has_invalid_latex(latex: str | None) -> bool:
-    return bool(latex and _INVALID_LATEX.search(latex))
+    if not latex:
+        return False
+    if _INVALID_LATEX.search(latex):
+        return True
+    return looks_like_ocr_garbage(latex)
+
+
+def looks_like_ocr_garbage(latex: str | None) -> bool:
+    """Detect nested scriptstyle / nonsense \\mathrm words from bad Pix2Tex crops."""
+    if not latex:
+        return False
+    raw = latex.strip().strip("$")
+    if raw.count("\\scriptstyle") >= 2:
+        return True
+    nonsense = 0
+    for match in _OCR_GARBAGE_MATHRM.finditer(raw):
+        word = match.group(1).casefold()
+        if word not in _KNOWN_MATHRM_WORDS:
+            nonsense += 1
+    if nonsense >= 2:
+        return True
+    # Classic Pix dump: many nested mathrm + scriptstyle frac
+    if nonsense >= 1 and "\\scriptstyle" in raw and "\\frac" in raw:
+        return True
+    return False
+
+
+def math_structure_conflict(azure_latex: str | None, pix_latex: str | None) -> bool:
+    a = normalize_latex(azure_latex)
+    b = normalize_latex(pix_latex)
+    if not a or not b:
+        return False
+    if ("!" in a) != ("!" in b):
+        return True
+    da, db = set(re.findall(r"\d+", a)), set(re.findall(r"\d+", b))
+    if da != db and (da or db):
+        return True
+    if ("|" in a) != ("|" in b):
+        return True
+    if ("\\perp" in a or "perp" in a) != ("\\perp" in b or "perp" in b):
+        # SA\\perp SB vs SALSB
+        if re.search(r"[A-Z]{3,}", b) and "\\perp" in (azure_latex or ""):
+            return True
+        if re.search(r"[A-Z]{3,}", a) and "\\perp" in (pix_latex or ""):
+            return True
+    return False
+
+
+def _extract_braced(text: str, start: int) -> tuple[str | None, int]:
+    if start >= len(text) or text[start] != "{":
+        return None, start
+    depth = 0
+    for i, ch in enumerate(text[start:], start):
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start + 1 : i], i + 1
+    return None, start
+
+
+def _cmd_argument(text: str, after_cmd: int) -> tuple[str | None, int]:
+    j = after_cmd
+    while j < len(text) and text[j].isspace():
+        j += 1
+    if j < len(text) and text[j] == "{":
+        inner, end = _extract_braced(text, j)
+        if inner is None:
+            return None, after_cmd
+        return inner.strip(), end
+    return None, after_cmd
+
+
+def extract_accent_pairs(latex: str | None) -> list[tuple[str, str, str]]:
+    if not latex:
+        return []
+    found: list[tuple[str, str, str]] = []
+    for match in _ACCENT_CMD.finditer(latex):
+        arg, _end = _cmd_argument(latex, match.end())
+        if not arg or not _UPPER_PAIR.match(arg):
+            continue
+        cmd = match.group(1)
+        family = "segment" if cmd in _SEGMENT_CMDS else "vector"
+        found.append((family, cmd, arg))
+    for match in re.finditer(r"\\overset\{\\rightarrow\}\{([^{}]+)\}", latex):
+        ident = match.group(1).strip()
+        if _UPPER_PAIR.match(ident):
+            found.append(("vector", "overset_rightarrow", ident))
+    return found
+
+
+def uses_segment_on_pairs(latex: str | None) -> bool:
+    return any(fam == "segment" for fam, _cmd, _ident in extract_accent_pairs(latex))
+
+
+def uses_lower_segment_vector(latex: str | None) -> bool:
+    if not latex:
+        return False
+    for match in re.finditer(r"\\(overline|bar)(?![a-zA-Z])", latex):
+        arg, end = _cmd_argument(latex, match.end())
+        if arg and _LOWER_VEC_IDENT.match(arg):
+            return True
+        if arg and re.fullmatch(r"[a-z]", arg) and re.match(
+            r"_\{[^{}]+\}|_\d+", latex[end:]
+        ):
+            return True
+    return False
+
+
+def geometry_semantic_hint(paragraph: str | None, latex: str | None) -> str:
+    para = paragraph or ""
+    if _SEGMENT_HINTS.search(para):
+        return "segment"
+    if _VECTOR_HINTS.search(para):
+        return "vector"
+    compact = re.sub(r"\\[a-zA-Z]+", "", normalize_latex(latex))
+    compact = re.sub(r"[{}]", "", compact)
+    pairs = re.findall(r"[A-Z]{2}", compact)
+    if len(set(pairs)) >= 3 and "+" in compact:
+        return "vector"
+    return "unknown"
+
+
+def has_semantic_ambiguity(
+    azure_latex: str | None,
+    pix_latex: str | None,
+    hint: str,
+) -> bool:
+    fa = {fam for fam, _c, _i in extract_accent_pairs(azure_latex)}
+    fp = {fam for fam, _c, _i in extract_accent_pairs(pix_latex)}
+    used = fa | fp
+    if fa and fp and fa != fp:
+        return True
+    if hint == "vector" and "segment" in used:
+        return True
+    return False
+
+
+def rewrite_segment_pairs_to_vectors(latex: str) -> str:
+    out: list[str] = []
+    i = 0
+    while i < len(latex):
+        match = re.search(r"\\(overline|bar)(?![a-zA-Z])", latex[i:])
+        if not match:
+            out.append(latex[i:])
+            break
+        abs_start = i + match.start()
+        out.append(latex[i:abs_start])
+        after_cmd = i + match.end()
+        arg, end = _cmd_argument(latex, after_cmd)
+        if arg and _UPPER_PAIR.match(arg):
+            out.append(r"\overrightarrow{" + arg + "}")
+            i = end
+        elif arg and _LOWER_VEC_IDENT.match(arg):
+            out.append(r"\overset{\rightarrow}{" + arg + "}")
+            i = end
+        else:
+            out.append(match.group(0))
+            i = after_cmd
+    return "".join(out)
+
+
+def best_vector_rewrite(azure_latex: str | None, pix_latex: str | None) -> str | None:
+    for candidate in (azure_latex, pix_latex):
+        if not candidate:
+            continue
+        rewritten = rewrite_segment_pairs_to_vectors(candidate)
+        rewritten = re.sub(
+            r"\\overrightarrow\{([a-z](?:_\{[^{}]+\}|_\d+)?)\}",
+            r"\\overset{\\rightarrow}{\1}",
+            rewritten,
+        )
+        if rewritten != candidate:
+            return rewritten
+    return None
 
 
 def leading_math_letter(latex: str | None) -> str | None:
@@ -469,7 +691,7 @@ def resolve_formula_block(
             "formula_decision": "lock" if (ac or 0.0) >= conf_high else "needs_llm",
             "chosen_latex": azure_val if (ac or 0.0) >= conf_high else "",
             "chosen_source": "azure" if (ac or 0.0) >= conf_high else "none",
-            "formula_reason": "pix_invalid_latex",
+            "formula_reason": "pix_invalid_or_garbage",
         }
     if azure_bad and pix_bad:
         return {
@@ -479,27 +701,79 @@ def resolve_formula_block(
             "formula_reason": "both_invalid_latex",
         }
 
-    if identity_conflict(azure_val, pix_val):
+    semantic_hint = geometry_semantic_hint(nearest_text, pix_val or azure_val)
+    semantic_ambiguity = has_semantic_ambiguity(azure_val, pix_val, semantic_hint)
+    suggested = (
+        best_vector_rewrite(azure_val, pix_val) if semantic_hint == "vector" else None
+    )
+    lower_vec = uses_lower_segment_vector(azure_val) or uses_lower_segment_vector(
+        pix_val
+    )
+    if suggested and semantic_hint == "vector" and (
+        semantic_ambiguity
+        or uses_segment_on_pairs(azure_val)
+        or uses_segment_on_pairs(pix_val)
+        or lower_vec
+    ):
+        return {
+            "formula_decision": "lock",
+            "chosen_latex": suggested,
+            "chosen_source": "semantic",
+            "formula_reason": f"semantic_vector hint={semantic_hint}",
+            "semantic_hint": semantic_hint,
+            "suggested_latex": suggested,
+        }
+    if semantic_ambiguity:
+        return {
+            "formula_decision": "needs_llm",
+            "chosen_latex": suggested or "",
+            "chosen_source": "semantic" if suggested else "none",
+            "formula_reason": f"semantic_ambiguity hint={semantic_hint}",
+            "semantic_hint": semantic_hint,
+            "suggested_latex": suggested or "",
+        }
+
+    if identity_conflict(azure_val, pix_val) or math_structure_conflict(
+        azure_val, pix_val
+    ):
+        kind = (
+            "identity_conflict"
+            if identity_conflict(azure_val, pix_val)
+            else "math_structure_conflict"
+        )
         if prefer_azure_on_identity(azure_val, pix_val):
             return {
-                "formula_decision": "lock",
+                "formula_decision": "needs_llm",
                 "chosen_latex": azure_val,
                 "chosen_source": "azure",
-                "formula_reason": f"identity_conflict prefer_azure sim={sim:.2f}",
+                "formula_reason": f"{kind} prefer_azure sim={sim:.2f}",
+                "semantic_hint": semantic_hint,
             }
         return {
             "formula_decision": "needs_llm",
             "chosen_latex": "",
             "chosen_source": "none",
-            "formula_reason": f"identity_conflict sim={sim:.2f}",
+            "formula_reason": f"{kind} sim={sim:.2f}",
+            "semantic_hint": semantic_hint,
         }
 
     if sim >= similar_th:
         pick_azure = (ac or 0.0) >= (pc or 0.0)
+        chosen = azure_val if pick_azure else pix_val
+        source = "azure" if pick_azure else "pix2tex"
+        if looks_like_ocr_garbage(chosen):
+            return {
+                "formula_decision": "needs_llm",
+                "chosen_latex": azure_val if not looks_like_ocr_garbage(azure_val) else "",
+                "chosen_source": "azure"
+                if not looks_like_ocr_garbage(azure_val)
+                else "none",
+                "formula_reason": f"similar_but_garbage sim={sim:.2f}",
+            }
         return {
             "formula_decision": "lock",
-            "chosen_latex": azure_val if pick_azure else pix_val,
-            "chosen_source": "azure" if pick_azure else "pix2tex",
+            "chosen_latex": chosen,
+            "chosen_source": source,
             "formula_reason": f"similar={sim:.2f}; pick higher conf",
         }
 
@@ -513,6 +787,13 @@ def resolve_formula_block(
             "formula_reason": f"azure_high={ac_v:.2f} pix_low={pc_v:.2f}",
         }
     if pc_v >= conf_high and ac_v < conf_low:
+        if looks_like_ocr_garbage(pix_val):
+            return {
+                "formula_decision": "needs_llm",
+                "chosen_latex": azure_val,
+                "chosen_source": "azure",
+                "formula_reason": "pix_high_but_garbage prefer_azure",
+            }
         return {
             "formula_decision": "lock",
             "chosen_latex": pix_val,
@@ -525,6 +806,8 @@ def resolve_formula_block(
         "chosen_latex": "",
         "chosen_source": "none",
         "formula_reason": f"conflict sim={sim:.2f}",
+        "semantic_hint": semantic_hint,
+        "suggested_latex": suggested or "",
     }
 
 
@@ -536,6 +819,13 @@ def _single_source_decision(
     conf_high: float,
     conf_low: float,
 ) -> dict[str, str]:
+    if looks_like_ocr_garbage(latex):
+        return {
+            "formula_decision": "review",
+            "chosen_latex": "",
+            "chosen_source": "none",
+            "formula_reason": f"single {source} ocr_garbage",
+        }
     c = conf if conf is not None else 0.0
     if c >= conf_high:
         decision = "lock"

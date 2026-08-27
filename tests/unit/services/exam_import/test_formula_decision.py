@@ -152,7 +152,7 @@ def test_identity_conflict_prefers_azure_point_label() -> None:
         conf_low=0.5,
         similar_th=0.85,
     )
-    assert decision["formula_decision"] == "lock"
+    assert decision["formula_decision"] == "needs_llm"
     assert decision["chosen_source"] == "azure"
     assert decision["chosen_latex"] == "A(2;-3)"
     assert "identity_conflict" in decision["formula_reason"]
@@ -173,3 +173,39 @@ def test_invalid_pix_latex_prefers_azure() -> None:
     assert decision["formula_decision"] == "lock"
     assert decision["chosen_source"] == "azure"
     assert decision["chosen_latex"] == "x^2"
+
+
+def test_ocr_garbage_pix_does_not_lock() -> None:
+    junk = (
+        r"\scriptstyle{\frac{\scriptstyle{\mathrm{semmmm}}}"
+        r"{\scriptstyle{\mathrm{clan}}}}"
+    )
+    block = _formula(
+        Candidate(source=CandidateSource.AZURE, value=r"SA\perp SB", confidence=0.4),
+        Candidate(source=CandidateSource.PIX2TEX, value=junk, confidence=0.95),
+    )
+    decision = resolve_formula_block(
+        block,
+        nearest_text="Khẳng định nào sau đây là sai?",
+        conf_high=0.85,
+        conf_low=0.5,
+        similar_th=0.85,
+    )
+    assert decision["formula_decision"] != "lock" or decision["chosen_source"] != "pix2tex"
+    assert "semmmm" not in (decision.get("chosen_latex") or "")
+
+
+def test_single_source_garbage_goes_to_review() -> None:
+    junk = r"\scriptstyle{\mathrm{semmmm}}\scriptstyle{\mathrm{lisi}}"
+    block = _formula(
+        Candidate(source=CandidateSource.PIX2TEX, value=junk, confidence=0.99),
+    )
+    decision = resolve_formula_block(
+        block,
+        nearest_text="",
+        conf_high=0.85,
+        conf_low=0.5,
+        similar_th=0.85,
+    )
+    assert decision["formula_decision"] == "review"
+    assert decision["chosen_latex"] == ""

@@ -51,5 +51,17 @@ def build_result_key(
     return f"{_build_job_prefix(job_id, artifact_prefix)}/result.json"
 
 
+def build_crop_key(
+    job_id: UUID,
+    filename: str,
+    artifact_prefix: str = DEFAULT_ARTIFACT_PREFIX,
+) -> str:
+    """Return the idempotent key for one Math-style media crop PNG."""
+    safe_name = filename.strip().replace("\\", "/").split("/")[-1]
+    if not safe_name or safe_name in {".", ".."} or "/" in safe_name:
+        raise ValueError("crop filename must be a non-empty basename")
+    return f"{_build_job_prefix(job_id, artifact_prefix)}/crops/{safe_name}"
+
+
 def _build_job_prefix(job_id: UUID, artifact_prefix: str) -> str:
     return f"{validate_artifact_prefix(artifact_prefix)}/{job_id}"

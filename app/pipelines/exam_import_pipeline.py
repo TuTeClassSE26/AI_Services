@@ -1,10 +1,11 @@
-"""Deterministic orchestration for importing PDF/DOCX exams."""
+"""Deterministic orchestration for importing PDF/DOCX exams (Math-like order)."""
 
 import logging
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass
 from time import perf_counter
 from typing import TypeVar
+from uuid import UUID
 
 from app.schemas.exam_imports import (
     ExamImportRequested,
@@ -13,6 +14,7 @@ from app.schemas.exam_imports import (
     IssueSummary,
 )
 from app.services.exam_import.formula_decision import annotate_formula_decisions
+from app.services.exam_import.media_crop import CroppedMedia, crop_media_catalog
 from app.services.exam_import_stages import (
     DocumentExtractor,
     DocumentNormalizer,
@@ -39,7 +41,7 @@ class ExamImportPipelineResult:
 
 
 class ExamImportPipeline:
-    """Run provider-independent stages in a fixed, observable order."""
+    """Run stages in Math order: Azure → crop → Pix2Tex → rules → GPT → S3."""
 
     def __init__(
         self,
@@ -82,6 +84,7 @@ class ExamImportPipeline:
             self._preview_generator.generate(source),
         )
 
+        # Azure on canonical PDF only (DOCX already converted in preview).
         await self._report(on_progress, ExamImportStage.EXTRACTING, 30)
         extraction = await self._run_stage(
             job,
@@ -89,19 +92,39 @@ class ExamImportPipeline:
             self._document_extractor.extract(source, preview),
         )
 
-        await self._report(on_progress, ExamImportStage.PROCESSING_FORMULAS, 45)
+        # Normalize without Pix first so crop can use DocumentBlock bboxes.
+        await self._report(on_progress, ExamImportStage.NORMALIZING, 50)
+        blocks_for_crop = await self._run_stage(
+            job,
+            ExamImportStage.NORMALIZING,
+            self._normalizer.normalize(extraction, []),
+        )
+
+        await self._report(on_progress, ExamImportStage.PROCESSING_FORMULAS, 55)
+        media_crops = await self._run_stage(
+            job,
+            ExamImportStage.PROCESSING_FORMULAS,
+            crop_media_catalog(preview.pdf_content, blocks_for_crop),
+        )
+        formula_crop_map = _formula_crops_by_source_id(blocks_for_crop, media_crops)
+
         formula_candidates = await self._run_stage(
             job,
             ExamImportStage.PROCESSING_FORMULAS,
-            self._formula_extractor.extract(source, preview, extraction),
+            self._formula_extractor.extract(
+                source,
+                preview,
+                extraction,
+                formula_crops_by_source_id=formula_crop_map,
+            ),
         )
 
-        await self._report(on_progress, ExamImportStage.NORMALIZING, 55)
         blocks = await self._run_stage(
             job,
             ExamImportStage.NORMALIZING,
             self._normalizer.normalize(extraction, formula_candidates),
         )
+        _reapply_crop_filenames(blocks, media_crops)
         blocks = annotate_formula_decisions(blocks)
 
         await self._report(on_progress, ExamImportStage.EVALUATING_RISK, 65)
@@ -115,7 +138,11 @@ class ExamImportPipeline:
         questions = await self._run_stage(
             job,
             ExamImportStage.RESOLVING_STRUCTURE,
-            self._structure_resolver.resolve(blocks, pre_validation_issues),
+            self._structure_resolver.resolve(
+                blocks,
+                pre_validation_issues,
+                media_crops=media_crops,
+            ),
         )
 
         await self._report(on_progress, ExamImportStage.VALIDATING, 85)
@@ -136,7 +163,12 @@ class ExamImportPipeline:
         artifacts = await self._run_stage(
             job,
             ExamImportStage.SAVING_ARTIFACTS,
-            self._artifact_store.save(job, preview, result),
+            self._artifact_store.save(
+                job,
+                preview,
+                result,
+                media_crops=media_crops,
+            ),
         )
 
         return ExamImportPipelineResult(
@@ -185,3 +217,30 @@ class ExamImportPipeline:
             duration_ms,
         )
         return result
+
+
+def _formula_crops_by_source_id(
+    blocks: list,
+    media_crops: list[CroppedMedia],
+) -> Mapping[str, bytes]:
+    by_id: dict[UUID, str] = {}
+    for block in blocks:
+        source_id = (block.metadata or {}).get("source_id")
+        if isinstance(source_id, str) and source_id:
+            by_id[block.block_id] = source_id
+    out: dict[str, bytes] = {}
+    for crop in media_crops:
+        if crop.kind != "formula":
+            continue
+        source_id = by_id.get(crop.block_id)
+        if source_id:
+            out[source_id] = crop.png_bytes
+    return out
+
+
+def _reapply_crop_filenames(blocks: list, media_crops: list[CroppedMedia]) -> None:
+    names = {crop.block_id: crop.filename for crop in media_crops}
+    for block in blocks:
+        filename = names.get(block.block_id)
+        if filename:
+            block.metadata["crop_filename"] = filename

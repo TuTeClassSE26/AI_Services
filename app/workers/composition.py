@@ -28,7 +28,6 @@ from app.schemas.exam_imports import (
 from app.services.exam_import import DefaultPostValidator, LLMStructureResolver
 from app.services.exam_import.azure_layout_extractor import AzureLayoutExtractor
 from app.services.exam_import.document_normalizer import DefaultDocumentNormalizer
-from app.services.exam_import.docx_extractor import DocxExtractor
 from app.services.exam_import.exam_document_extractor import (
     ExamImportDocumentExtractor,
 )
@@ -124,8 +123,9 @@ class FakeFormulaExtractor:
         source: SourceDocument,
         preview: PreviewDocument,
         extraction: RawExtraction,
+        formula_crops_by_source_id: dict[str, bytes] | None = None,
     ) -> list[FormulaCandidateAssignment]:
-        del source, preview, extraction
+        del source, preview, extraction, formula_crops_by_source_id
         logger.info("FakeFormulaExtractor: processing formulas")
         return []
 
@@ -167,8 +167,9 @@ class FakeStructureResolver:
         self,
         blocks: list[DocumentBlock],
         issues: list[ReviewIssue],
+        media_crops: list[Any] | None = None,
     ) -> list[StructuredQuestion]:
-        del issues
+        del issues, media_crops
         logger.info(
             "FakeStructureResolver: resolving structure for %d blocks", len(blocks)
         )
@@ -197,8 +198,9 @@ class FakeArtifactStore:
         job: Any,
         preview: PreviewDocument,
         result: Any,
+        media_crops: list[Any] | None = None,
     ) -> StoredExamImportArtifacts:
-        del preview, result
+        del preview, result, media_crops
         job_id = getattr(job, "job_id", "test-job")
         logger.info("FakeArtifactStore: saving artifacts for job=%s", job_id)
         return StoredExamImportArtifacts(
@@ -290,9 +292,10 @@ def build_real_exam_import_pipeline(
             artifact_prefix=settings.exam_import_artifact_prefix,
         )
     azure_client = AzureDocumentClient(settings)
+    # DOCX → PDF in preview; Azure-only layout (OMML/DocxExtractor deferred).
     document_extractor = ExamImportDocumentExtractor(
         AzureLayoutExtractor(azure_client),
-        DocxExtractor(),
+        docx=None,
     )
     structure_resolver = LLMStructureResolver(
         client=OpenAIClient(settings),

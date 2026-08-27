@@ -222,6 +222,36 @@ class UnbalancedLatexRule:
         return not stack and (dollar_count % 2 == 0)
 
 
+class OcrGarbageLatexRule:
+    """Flag nested scriptstyle / nonsense mathrm even when rules locked a value."""
+
+    def evaluate_block(self, block: DocumentBlock) -> list[ReviewIssue]:
+        from app.services.exam_import.formula_decision import looks_like_ocr_garbage
+
+        if block.block_type != BlockType.FORMULA:
+            return []
+        chosen = (block.metadata or {}).get("chosen_latex") or ""
+        texts = [chosen, block.text or ""]
+        texts.extend(c.value for c in block.candidates)
+        for content in dict.fromkeys(t for t in texts if t):
+            if looks_like_ocr_garbage(content):
+                return [
+                    ReviewIssue(
+                        page_number=block.page_number,
+                        block_id=block.block_id,
+                        bbox=block.bbox,
+                        issue_type=ReviewIssueType.INVALID_LATEX,
+                        severity=RiskSeverity.HIGH,
+                        message="OCR garbage LaTeX (nested scriptstyle / nonsense mathrm)",
+                        candidates=block.candidates,
+                        metadata={"formula_decision": (block.metadata or {}).get(
+                            "formula_decision"
+                        )},
+                    )
+                ]
+        return []
+
+
 def get_default_risk_rules(
     confidence_threshold: float = 0.75,
 ) -> tuple[RiskRule, ...]:
@@ -231,4 +261,5 @@ def get_default_risk_rules(
         LowConfidenceRule(confidence_threshold=confidence_threshold),
         CandidateConflictRule(),
         UnbalancedLatexRule(),
+        OcrGarbageLatexRule(),
     )

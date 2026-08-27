@@ -242,7 +242,8 @@ async def test_prompt_payload_does_not_treat_first_candidate_as_content(
     parsed = json.loads(payload.split("\n\n", 1)[-1])
     formula_block = parsed["document_blocks"][0]
     assert formula_block["layout_text"] == azure_latex
-    assert formula_block["preferred_hint"] == pix2tex_latex
+    # Prefer Azure over Pix when both are real LaTeX (Math-like needs_llm hints).
+    assert formula_block["preferred_hint"] == azure_latex
     candidate_values = {item["value"] for item in formula_block["candidates"]}
     assert candidate_values == {azure_latex, pix2tex_latex}
 
@@ -450,6 +451,63 @@ async def test_resolve_permanent_error_propagates(mock_llm_client: AsyncMock) ->
 
 
 @pytest.mark.asyncio
+async def test_resolve_carries_unfinished_mcq_to_next_page(
+    mock_llm_client: AsyncMock,
+) -> None:
+    page1_id = uuid4()
+    page2_id = uuid4()
+    page1 = DocumentBlock(
+        block_id=page1_id,
+        page_number=2,
+        block_type=BlockType.TEXT,
+        text="Câu 9: Giá trị cực tiểu",
+    )
+    page2 = DocumentBlock(
+        block_id=page2_id,
+        page_number=3,
+        block_type=BlockType.TEXT,
+        text="B. 2  C. 3  D. 4",
+    )
+    mock_llm_client.create_structured_completion.side_effect = [
+        ExtractedQuestionsResponse(
+            questions=[
+                ExtractedQuestionItem(
+                    sequence=9,
+                    stem="Câu 9: Giá trị cực tiểu",
+                    choices=[
+                        QuestionChoice(label="A", content="1", source_block_ids=[page1_id])
+                    ],
+                    source_block_ids=[page1_id],
+                )
+            ]
+        ),
+        ExtractedQuestionsResponse(
+            questions=[
+                ExtractedQuestionItem(
+                    sequence=9,
+                    stem="B. 2",
+                    choices=[
+                        QuestionChoice(label="B", content="2", source_block_ids=[page2_id]),
+                        QuestionChoice(label="C", content="3", source_block_ids=[page2_id]),
+                        QuestionChoice(label="D", content="4", source_block_ids=[page2_id]),
+                    ],
+                    source_block_ids=[page2_id],
+                )
+            ]
+        ),
+    ]
+    resolver = LLMStructureResolver(client=mock_llm_client)
+    questions = await resolver.resolve(blocks=[page1, page2], issues=[])
+    assert len(questions) == 1
+    assert [c.label for c in questions[0].choices] == ["A", "B", "C", "D"]
+    second_payload = mock_llm_client.create_structured_completion.call_args_list[1].kwargs[
+        "messages"
+    ][1]["content"]
+    assert "unfinished_from_previous_page" in second_payload
+    assert "missing_choice_labels" in second_payload
+
+
+@pytest.mark.asyncio
 async def test_post_process_drops_ungrounded_hallucinated_question(
     mock_llm_client: AsyncMock,
 ) -> None:
@@ -529,6 +587,61 @@ async def test_post_process_dedupes_duplicate_sequence_over_split(
     assert questions[0].sequence == 1
     assert len(questions[0].source_block_ids) == 2
     assert len(questions[0].choices) == 1
+
+
+@pytest.mark.asyncio
+async def test_post_process_fills_formula_placeholder_in_choice(
+    mock_llm_client: AsyncMock,
+) -> None:
+    text_id = uuid4()
+    formula_id = uuid4()
+    latex = r"\overrightarrow{AG} = \frac{1}{3}\overrightarrow{AB} + \frac{1}{3}\overrightarrow{AC}"
+    mock_llm_client.create_structured_completion.return_value = (
+        ExtractedQuestionsResponse(
+            questions=[
+                ExtractedQuestionItem(
+                    sequence=3,
+                    stem="Cho tứ diện ABCD có G là trọng tâm tam giác BCD.",
+                    choices=[
+                        QuestionChoice(
+                            label="A",
+                            content=":formula:",
+                            source_block_ids=[formula_id],
+                        ),
+                    ],
+                    source_block_ids=[text_id, formula_id],
+                )
+            ]
+        )
+    )
+    blocks = [
+        DocumentBlock(
+            block_id=text_id,
+            page_number=1,
+            block_type=BlockType.TEXT,
+            text="Câu 3",
+        ),
+        DocumentBlock(
+            block_id=formula_id,
+            page_number=1,
+            block_type=BlockType.FORMULA,
+            text=":formula:",
+            candidates=[
+                Candidate(source="azure", value=latex, confidence=0.7),
+                Candidate(source="pix2tex", value=latex, confidence=0.6),
+            ],
+            metadata={
+                "formula_decision": "needs_llm",
+                "chosen_latex": latex,
+            },
+        ),
+    ]
+    questions = await LLMStructureResolver(client=mock_llm_client).resolve(
+        blocks=blocks, issues=[]
+    )
+    assert len(questions) == 1
+    assert ":formula:" not in questions[0].choices[0].content
+    assert "overrightarrow" in questions[0].choices[0].content
 
 
 @pytest.mark.asyncio
@@ -641,6 +754,29 @@ async def test_post_process_replaces_formula_placeholders_sequentially(
 
 
 @pytest.mark.asyncio
+async def test_single_page_skips_windowing_even_with_many_blocks(
+    mock_llm_client: AsyncMock,
+) -> None:
+    blocks = [
+        DocumentBlock(
+            page_number=1,
+            block_type=BlockType.TEXT,
+            text=f"Câu {index}. filler text",
+        )
+        for index in range(60)
+    ]
+    mock_llm_client.create_structured_completion.return_value = (
+        ExtractedQuestionsResponse(questions=[])
+    )
+    resolver = LLMStructureResolver(
+        client=mock_llm_client,
+        max_blocks_per_batch=50,
+    )
+    await resolver.resolve(blocks=blocks, issues=[])
+    assert mock_llm_client.create_structured_completion.call_count == 1
+
+
+@pytest.mark.asyncio
 async def test_resolve_by_pages_calls_gpt_once_per_page(
     mock_llm_client: AsyncMock,
 ) -> None:
@@ -673,7 +809,8 @@ async def test_resolve_by_pages_calls_gpt_once_per_page(
     first_payload = mock_llm_client.create_structured_completion.call_args_list[0].kwargs[
         "messages"
     ][1]["content"]
-    assert "unfinished_from_previous_page" not in first_payload
+    parsed = json.loads(first_payload.split("\n\n", 1)[-1])
+    assert "unfinished_from_previous_page" not in parsed
 
 
 @pytest.mark.asyncio
@@ -761,3 +898,112 @@ async def test_resolve_golden_fixture_blocks(mock_llm_client: AsyncMock) -> None
     assert resolved[0].sequence == 1
     assert len(resolved[0].choices) == 4
     assert mock_llm_client.create_structured_completion.call_count == 2
+
+
+@pytest.mark.asyncio
+async def test_resolve_assigns_question_image_from_media_crops(
+    mock_llm_client: AsyncMock,
+) -> None:
+    from app.schemas.exam_imports import BoundingBox
+    from app.services.exam_import.media_crop import CroppedMedia
+
+    text_id = uuid4()
+    table_id = uuid4()
+    mock_llm_client.create_structured_completion.return_value = (
+        ExtractedQuestionsResponse(
+            questions=[
+                ExtractedQuestionItem(
+                    sequence=1,
+                    stem="Theo bảng sau:",
+                    image="table_1.png",
+                    source_block_ids=[text_id, table_id],
+                )
+            ]
+        )
+    )
+    blocks = [
+        DocumentBlock(
+            block_id=text_id,
+            page_number=1,
+            block_type=BlockType.TEXT,
+            text="Câu 1: Theo bảng sau:",
+            bbox=BoundingBox(x=0.05, y=0.1, width=0.5, height=0.05),
+        ),
+        DocumentBlock(
+            block_id=table_id,
+            page_number=1,
+            block_type=BlockType.TABLE,
+            text="| a | b |",
+            bbox=BoundingBox(x=0.05, y=0.2, width=0.6, height=0.2),
+            metadata={"crop_filename": "table_1.png"},
+        ),
+    ]
+    crops = [
+        CroppedMedia(
+            filename="table_1.png",
+            kind="table",
+            page_number=1,
+            block_id=table_id,
+            png_bytes=b"\x89PNG",
+            nearest_text="Câu 1: Theo bảng sau:",
+            y0=0.2,
+        )
+    ]
+
+    questions = await LLMStructureResolver(client=mock_llm_client).resolve(
+        blocks=blocks,
+        issues=[],
+        media_crops=crops,
+    )
+
+    assert len(questions) == 1
+    assert questions[0].image == "table_1.png"
+
+    payload = mock_llm_client.create_structured_completion.call_args.kwargs[
+        "messages"
+    ][1]["content"]
+    from app.services.exam_import.llm_structure_resolver import _message_text_content
+
+    text = _message_text_content(payload)
+    assert "images_metadata" in text
+    assert "table_1.png" in text
+    assert "suggested_image" in text
+    assert isinstance(payload, list)
+    assert any(
+        isinstance(part, dict) and part.get("type") == "image_url" for part in payload
+    )
+
+
+@pytest.mark.asyncio
+async def test_resolve_drops_unknown_question_image(
+    mock_llm_client: AsyncMock,
+) -> None:
+    text_id = uuid4()
+    mock_llm_client.create_structured_completion.return_value = (
+        ExtractedQuestionsResponse(
+            questions=[
+                ExtractedQuestionItem(
+                    sequence=1,
+                    stem="Câu 1",
+                    image="fig_99.png",
+                    source_block_ids=[text_id],
+                )
+            ]
+        )
+    )
+    blocks = [
+        DocumentBlock(
+            block_id=text_id,
+            page_number=1,
+            block_type=BlockType.TEXT,
+            text="Câu 1",
+        )
+    ]
+
+    questions = await LLMStructureResolver(client=mock_llm_client).resolve(
+        blocks=blocks,
+        issues=[],
+        media_crops=[],
+    )
+
+    assert questions[0].image is None
