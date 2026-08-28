@@ -96,6 +96,97 @@ async def test_evaluate_low_confidence_candidate(
 
 
 @pytest.mark.asyncio
+async def test_evaluate_skips_conflict_when_formula_locked(
+    evaluator: RuleBasedRiskEvaluator,
+) -> None:
+    block = DocumentBlock(
+        page_number=1,
+        block_type=BlockType.FORMULA,
+        text="x^2",
+        candidates=[
+            Candidate(source="azure", value="x^2", confidence=0.9),
+            Candidate(source="pix2tex", value="x^{2}+1", confidence=None),
+        ],
+        metadata={
+            "formula_decision": "lock",
+            "chosen_latex": "x^2",
+            "chosen_source": "azure",
+        },
+    )
+    issues = await evaluator.evaluate([block])
+    assert not any(i.issue_type == ReviewIssueType.FORMULA_CONFLICT for i in issues)
+
+
+@pytest.mark.asyncio
+async def test_evaluate_skips_conflict_when_not_formula(
+    evaluator: RuleBasedRiskEvaluator,
+) -> None:
+    block = DocumentBlock(
+        page_number=1,
+        block_type=BlockType.FORMULA,
+        text="y",
+        candidates=[
+            Candidate(source="azure", value="y", confidence=0.9),
+            Candidate(source="pix2tex", value=r"\mathbf{y}", confidence=None),
+        ],
+        metadata={"formula_decision": "not_formula", "chosen_latex": "y"},
+    )
+    issues = await evaluator.evaluate([block])
+    assert not any(i.issue_type == ReviewIssueType.FORMULA_CONFLICT for i in issues)
+
+
+@pytest.mark.asyncio
+async def test_evaluate_formula_formatting_not_conflict(
+    evaluator: RuleBasedRiskEvaluator,
+) -> None:
+    block = DocumentBlock(
+        page_number=1,
+        block_type=BlockType.FORMULA,
+        text="x^2",
+        candidates=[
+            Candidate(source="azure", value="x^2", confidence=0.9),
+            Candidate(source="pix2tex", value="x^{2}", confidence=None),
+        ],
+    )
+    issues = await evaluator.evaluate([block])
+    assert not any(i.issue_type == ReviewIssueType.FORMULA_CONFLICT for i in issues)
+
+
+@pytest.mark.asyncio
+async def test_evaluate_placeholder_vs_real_latex_not_conflict(
+    evaluator: RuleBasedRiskEvaluator,
+) -> None:
+    block = DocumentBlock(
+        page_number=1,
+        block_type=BlockType.FORMULA,
+        text="[formula]",
+        candidates=[
+            Candidate(source="azure", value="[formula]", confidence=0.2),
+            Candidate(source="pix2tex", value=r"\frac{a}{b}", confidence=None),
+        ],
+    )
+    issues = await evaluator.evaluate([block])
+    assert not any(i.issue_type == ReviewIssueType.FORMULA_CONFLICT for i in issues)
+
+
+@pytest.mark.asyncio
+async def test_evaluate_real_latex_conflict_still_fires(
+    evaluator: RuleBasedRiskEvaluator,
+) -> None:
+    block = DocumentBlock(
+        page_number=1,
+        block_type=BlockType.FORMULA,
+        text="x^2",
+        candidates=[
+            Candidate(source="azure", value="x^2", confidence=0.9),
+            Candidate(source="pix2tex", value="x^{2}+1", confidence=None),
+        ],
+    )
+    issues = await evaluator.evaluate([block])
+    assert any(i.issue_type == ReviewIssueType.FORMULA_CONFLICT for i in issues)
+
+
+@pytest.mark.asyncio
 async def test_evaluate_formula_conflict_multi_source(
     evaluator: RuleBasedRiskEvaluator,
 ) -> None:

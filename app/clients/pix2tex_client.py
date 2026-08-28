@@ -5,13 +5,43 @@ from __future__ import annotations
 import asyncio
 import logging
 from collections.abc import Callable
+from dataclasses import dataclass
 
 from app.core.config import get_settings
 from app.core.exceptions import PermanentJobError, RetryableJobError
 
 logger = logging.getLogger(__name__)
 
-Recognizer = Callable[[bytes], str]
+
+@dataclass(frozen=True, slots=True)
+class FormulaOcrResult:
+    """LaTeX string plus optional mean token confidence from Pix2Tex."""
+
+    latex: str
+    confidence: float | None = None
+
+
+Recognizer = Callable[[bytes], str | FormulaOcrResult | tuple[str, float | None]]
+
+
+def normalize_recognizer_output(
+    raw: str | FormulaOcrResult | tuple[str, float | None] | None,
+) -> FormulaOcrResult:
+    """Normalize legacy str / tuple recognizers into ``FormulaOcrResult``."""
+    if raw is None:
+        return FormulaOcrResult(latex="", confidence=None)
+    if isinstance(raw, FormulaOcrResult):
+        return FormulaOcrResult(
+            latex=(raw.latex or "").strip(),
+            confidence=raw.confidence,
+        )
+    if isinstance(raw, tuple) and len(raw) == 2:
+        latex, confidence = raw
+        return FormulaOcrResult(
+            latex=str(latex or "").strip(),
+            confidence=float(confidence) if confidence is not None else None,
+        )
+    return FormulaOcrResult(latex=str(raw).strip(), confidence=None)
 
 
 class Pix2TexClient:
@@ -21,8 +51,8 @@ class Pix2TexClient:
     root inject a callable. Timeout wraps the entire recognize call.
 
     Args:
-        recognizer: Sync ``image_bytes -> latex`` callable. Missing means
-            Pix2Tex is not configured.
+        recognizer: Sync ``image_bytes -> latex`` callable (or result with
+            confidence). Missing means Pix2Tex is not configured.
         timeout_seconds: Maximum seconds for one recognition call.
     """
 
@@ -38,14 +68,14 @@ class Pix2TexClient:
         self._timeout_seconds = timeout_seconds
         self._max_image_bytes = settings.exam_import_pix2tex_max_image_bytes
 
-    async def recognize(self, image_bytes: bytes) -> str:
-        """Convert a formula image to LaTeX.
+    async def recognize(self, image_bytes: bytes) -> FormulaOcrResult:
+        """Convert a formula image to LaTeX (+ optional confidence).
 
         Args:
             image_bytes: Encoded page or crop image.
 
         Returns:
-            Stripped LaTeX, or an empty string when the model produced nothing.
+            ``FormulaOcrResult`` with stripped LaTeX (may be empty).
 
         Raises:
             PermanentJobError: Image is empty, too large, or no recognizer
@@ -68,7 +98,7 @@ class Pix2TexClient:
             raise PermanentJobError("Pix2Tex recognizer is not configured.")
 
         try:
-            latex = await asyncio.wait_for(
+            raw = await asyncio.wait_for(
                 asyncio.to_thread(self._recognizer, image_bytes),
                 timeout=self._timeout_seconds,
             )
@@ -89,12 +119,12 @@ class Pix2TexClient:
                 "Pix2Tex recognition failed transiently."
             ) from error
 
-        if latex is None:
-            return ""
-        stripped = str(latex).strip()
+        result = normalize_recognizer_output(raw)
         logger.info(
-            "Pix2Tex recognition succeeded image_bytes=%s latex_chars=%s",
+            "Pix2Tex recognition succeeded image_bytes=%s latex_chars=%s "
+            "confidence=%s",
             len(image_bytes),
-            len(stripped),
+            len(result.latex),
+            result.confidence,
         )
-        return stripped
+        return result

@@ -56,8 +56,8 @@ class FileSourceLoader:
 class MemoryArtifactStore(FakeArtifactStore):
     last_result: ExamImportResult | None = None
 
-    async def save(self, job, preview: PreviewDocument, result):
-        del preview
+    async def save(self, job, preview: PreviewDocument, result, media_crops=None):
+        del preview, media_crops
         self.last_result = result
         return StoredExamImportArtifacts(
             result=ObjectStorageReference(key=f"memory/{job.job_id}/result.json"),
@@ -77,7 +77,11 @@ def _source_type(path: Path) -> tuple[SourceDocumentType, str]:
 def _summarize(result: ExamImportResult) -> dict[str, Any]:
     block_kinds = Counter(b.block_type.value for b in result.blocks)
     formula_sources = Counter()
+    formula_decisions = Counter()
     for block in result.blocks:
+        decision = (block.metadata or {}).get("formula_decision")
+        if decision:
+            formula_decisions[str(decision)] += 1
         for candidate in block.candidates:
             if block.block_type.value == "formula" or candidate.source.value in {
                 "omml",
@@ -85,14 +89,26 @@ def _summarize(result: ExamImportResult) -> dict[str, Any]:
             }:
                 formula_sources[candidate.source.value] += 1
     issue_types = Counter(i.issue_type.value for i in result.review_issues)
+    garbage_hits = 0
     questions = []
     for q in result.questions:
+        stem = q.stem or ""
+        if "semmmm" in stem or stem.count("\\scriptstyle") >= 2:
+            garbage_hits += 1
+        for c in q.choices:
+            content = c.content or ""
+            if "semmmm" in content or content.count("\\scriptstyle") >= 2:
+                garbage_hits += 1
         questions.append(
             {
                 "sequence": q.sequence,
-                "stem": (q.stem or "")[:180],
+                "questionType": q.question_type,
+                "image": q.image,
+                "answers": list(q.answers or []),
+                "answer": q.answer,
+                "stem": stem[:500],
                 "choices": [
-                    f"{c.label}. {(c.content or '')[:80]}" for c in q.choices
+                    f"{c.label}. {(c.content or '')[:200]}" for c in q.choices
                 ],
             }
         )
@@ -100,8 +116,11 @@ def _summarize(result: ExamImportResult) -> dict[str, Any]:
         "blocks": len(result.blocks),
         "blockKinds": dict(block_kinds),
         "formulaCandidateSources": dict(formula_sources),
+        "formulaDecisions": dict(formula_decisions),
         "questions": len(result.questions),
         "questionSequences": [q.sequence for q in result.questions],
+        "questionsWithImage": sum(1 for q in result.questions if q.image),
+        "garbageLatexHits": garbage_hits,
         "reviewIssues": len(result.review_issues),
         "issueTypes": dict(issue_types),
         "questionPreview": questions,

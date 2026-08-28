@@ -127,6 +127,119 @@ async def test_save_happy_path_uploads_all_artifacts() -> None:
 
 
 @pytest.mark.asyncio
+async def test_save_uploads_media_crops_before_result() -> None:
+    from app.services.exam_import.media_crop import CroppedMedia
+
+    client = AsyncMock(spec=S3Uploader)
+    store = S3ExamImportArtifactStore(client)
+
+    job_id = UUID("53bca24f-26b3-413b-8711-a329e61b52c0")
+    job = _make_job(job_id=job_id)
+    preview = _make_preview(page_count=1, page_images=(b"img1",))
+    result = _make_result(document_id=job.document_id)
+    crops = [
+        CroppedMedia(
+            filename="table_1.png",
+            kind="table",
+            page_number=1,
+            block_id=uuid4(),
+            png_bytes=b"png-table",
+        ),
+        CroppedMedia(
+            filename="fig_1.png",
+            kind="figure",
+            page_number=1,
+            block_id=uuid4(),
+            png_bytes=b"png-fig",
+        ),
+    ]
+
+    await store.save(job, preview, result, media_crops=crops)
+
+    assert client.put_bytes.await_count == 5
+    client.put_bytes.assert_any_await(
+        f"imports/{job_id}/crops/table_1.png",
+        b"png-table",
+        "image/png",
+    )
+    client.put_bytes.assert_any_await(
+        f"imports/{job_id}/crops/fig_1.png",
+        b"png-fig",
+        "image/png",
+    )
+    # Crops land before result.json
+    keys = [c.args[0] for c in client.put_bytes.await_args_list]
+    assert keys.index(f"imports/{job_id}/crops/table_1.png") < keys.index(
+        f"imports/{job_id}/result.json"
+    )
+
+
+@pytest.mark.asyncio
+async def test_save_skips_formula_crops_by_default() -> None:
+    from app.services.exam_import.media_crop import CroppedMedia
+
+    client = AsyncMock(spec=S3Uploader)
+    store = S3ExamImportArtifactStore(client, keep_formula_crops=False)
+
+    job_id = UUID("53bca24f-26b3-413b-8711-a329e61b52c0")
+    job = _make_job(job_id=job_id)
+    preview = _make_preview(page_count=1, page_images=(b"img1",))
+    result = _make_result(document_id=job.document_id)
+    crops = [
+        CroppedMedia(
+            filename="fig_1.png",
+            kind="figure",
+            page_number=1,
+            block_id=uuid4(),
+            png_bytes=b"png-fig",
+        ),
+        CroppedMedia(
+            filename="formula_1.png",
+            kind="formula",
+            page_number=1,
+            block_id=uuid4(),
+            png_bytes=b"png-fml",
+        ),
+    ]
+
+    await store.save(job, preview, result, media_crops=crops)
+
+    keys = [c.args[0] for c in client.put_bytes.await_args_list]
+    assert f"imports/{job_id}/crops/fig_1.png" in keys
+    assert f"imports/{job_id}/crops/formula_1.png" not in keys
+
+
+@pytest.mark.asyncio
+async def test_save_keeps_formula_crops_when_enabled() -> None:
+    from app.services.exam_import.media_crop import CroppedMedia
+
+    client = AsyncMock(spec=S3Uploader)
+    store = S3ExamImportArtifactStore(client, keep_formula_crops=True)
+
+    job_id = UUID("53bca24f-26b3-413b-8711-a329e61b52c0")
+    job = _make_job(job_id=job_id)
+    preview = _make_preview(page_count=1, page_images=(b"img1",))
+    result = _make_result(document_id=job.document_id)
+    crops = [
+        CroppedMedia(
+            filename="formula_1.png",
+            kind="formula",
+            page_number=1,
+            block_id=uuid4(),
+            png_bytes=b"png-fml",
+        ),
+    ]
+
+    await store.save(job, preview, result, media_crops=crops)
+
+    client.put_bytes.assert_any_await(
+        f"imports/{job_id}/crops/formula_1.png",
+        b"png-fml",
+        "image/png",
+    )
+
+
+@pytest.mark.asyncio
 async def test_idempotent_retry_uses_same_deterministic_keys() -> None:
     client = AsyncMock(spec=S3Uploader)
     store = S3ExamImportArtifactStore(client)

@@ -101,5 +101,28 @@ async def test_pipeline_runs_stages_and_persists_result() -> None:
     assert outcome.result.questions == [question]
     assert outcome.issue_summary.medium == 1
     assert outcome.artifacts == artifacts
-    assert [stage for stage, _ in progress] == list(ExamImportStage)
-    artifact_store.save.assert_awaited_once_with(job, preview, outcome.result)
+    # Math-like order reports normalize before formulas (crop→pix), then risk→GPT.
+    assert [stage for stage, _ in progress] == [
+        ExamImportStage.DOWNLOADING,
+        ExamImportStage.GENERATING_PREVIEW,
+        ExamImportStage.EXTRACTING,
+        ExamImportStage.NORMALIZING,
+        ExamImportStage.PROCESSING_FORMULAS,
+        ExamImportStage.EVALUATING_RISK,
+        ExamImportStage.RESOLVING_STRUCTURE,
+        ExamImportStage.VALIDATING,
+        ExamImportStage.SAVING_ARTIFACTS,
+    ]
+    assert normalizer.normalize.await_count == 2
+    formula_extractor.extract.assert_awaited()
+    structure_resolver.resolve.assert_awaited_once_with(
+        [block],
+        [issue],
+        media_crops=[],
+    )
+    artifact_store.save.assert_awaited_once_with(
+        job,
+        preview,
+        outcome.result,
+        media_crops=[],
+    )

@@ -8,7 +8,6 @@ from dataclasses import dataclass
 
 from app.core.config import get_settings
 from app.schemas.exam_imports import BlockType, CandidateSource, SourceDocumentType
-from app.services.exam_import.docx_extractor import DocxExtractor
 from app.services.exam_import_stages import (
     DocumentExtractor,
     ExtractedBlock,
@@ -26,17 +25,15 @@ _TOKEN_RE = re.compile(r"[a-z0-9]+", re.IGNORECASE)
 
 
 class ExamImportDocumentExtractor:
-    """Use Azure layout for preview bbox; enrich DOCX formulas with OMML.
+    """Use Azure layout on the canonical PDF preview.
 
-    PDF jobs return Azure blocks unchanged. DOCX jobs keep Azure as the layout
-    source so every highlight uses canonical preview coordinates. OMML is
-    attached only when context on the same page is distinctive enough.
-    Matching assigns bbox only; OMML stays the primary formula candidate.
-    Reading order never matches on its own.
+    DOCX uploads are converted to PDF in the preview stage; the main pipeline
+    therefore runs Azure-only. Pass a ``docx`` extractor only when OMML merge
+    is explicitly re-enabled (currently unused in composition).
 
     Args:
         azure: Layout extractor for the canonical PDF preview.
-        docx: OOXML extractor; unused for PDF sources.
+        docx: Optional OOXML extractor for legacy OMML merge.
     """
 
     def __init__(
@@ -45,29 +42,31 @@ class ExamImportDocumentExtractor:
         docx: DocumentExtractor | None = None,
     ) -> None:
         self._azure = azure
-        self._docx = docx if docx is not None else DocxExtractor()
+        self._docx = docx
 
     async def extract(
         self,
         source: SourceDocument,
         preview: PreviewDocument,
     ) -> RawExtraction:
-        """Extract merged provider-neutral blocks.
+        """Extract provider-neutral blocks from the PDF preview.
 
         Args:
             source: Original upload (PDF or DOCX).
             preview: Canonical preview Azure reads for bbox.
 
         Returns:
-            RawExtraction whose formula blocks may carry OMML plus Azure
-            candidates in metadata.
+            RawExtraction from Azure. OMML merge runs only when ``docx`` was
+            injected and the source is DOCX.
         """
         azure_extraction = await self._azure.extract(source, preview)
-        if source.source_type != SourceDocumentType.DOCX:
+        if self._docx is None or source.source_type != SourceDocumentType.DOCX:
             logger.info(
-                "Document extraction used Azure only source_type=%s blocks=%s",
+                "Document extraction used Azure only source_type=%s blocks=%s "
+                "docx_merge=%s",
                 source.source_type,
                 len(azure_extraction.blocks),
+                False,
             )
             return azure_extraction
 

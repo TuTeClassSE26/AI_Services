@@ -68,6 +68,16 @@ class Settings(BaseSettings):
     )
     exam_import_omml_azure_min_score: float = Field(default=0.45, ge=0, le=1)
     exam_import_omml_azure_margin: float = Field(default=0.12, ge=0, le=1)
+    exam_import_formula_conf_high: float = Field(default=0.85, ge=0, le=1)
+    exam_import_formula_conf_low: float = Field(default=0.50, ge=0, le=1)
+    exam_import_formula_similar: float = Field(default=0.85, ge=0, le=1)
+    exam_import_keep_formula_crops: bool = Field(
+        default=False,
+        description=(
+            "When true, upload formula_*.png under imports/{jobId}/crops/. "
+            "Default false: only fig_/table_ crops are persisted (Math-like)."
+        ),
+    )
     openai_timeout_seconds: float = Field(default=60.0, gt=0)
     azure_document_intelligence_timeout_seconds: float = Field(default=60.0, gt=0)
 

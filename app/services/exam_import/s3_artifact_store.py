@@ -13,11 +13,13 @@ from app.schemas.exam_imports import (
 )
 from app.services.exam_import.artifact_keys import (
     DEFAULT_ARTIFACT_PREFIX,
+    build_crop_key,
     build_page_image_key,
     build_preview_key,
     build_result_key,
     validate_artifact_prefix,
 )
+from app.services.exam_import.media_crop import CroppedMedia
 from app.services.exam_import_stages import PreviewDocument, StoredExamImportArtifacts
 
 logger = logging.getLogger(__name__)
@@ -67,6 +69,7 @@ class S3ExamImportArtifactStore:
         s3_client: ObjectStorageUploader,
         *,
         artifact_prefix: str = DEFAULT_ARTIFACT_PREFIX,
+        keep_formula_crops: bool | None = None,
     ) -> None:
         self._uploader = s3_client
         try:
@@ -75,19 +78,27 @@ class S3ExamImportArtifactStore:
             raise PermanentJobError(
                 "Invalid artifact-store deployment configuration: artifact prefix"
             ) from error
+        if keep_formula_crops is None:
+            from app.core.config import get_settings
+
+            keep_formula_crops = get_settings().exam_import_keep_formula_crops
+        self._keep_formula_crops = bool(keep_formula_crops)
 
     async def save(
         self,
         job: ExamImportRequested,
         preview: PreviewDocument,
         result: ExamImportResult,
+        media_crops: list[CroppedMedia] | None = None,
     ) -> StoredExamImportArtifacts:
         """Validate, serialize once, upload sequentially, and return references."""
         started_at = time.monotonic()
+        crops = media_crops or []
         logger.info(
-            "exam_import_artifacts_save_started jobId=%s pageCount=%d",
+            "exam_import_artifacts_save_started jobId=%s pageCount=%d cropCount=%d",
             job.job_id,
             preview.page_count if preview is not None else 0,
+            len(crops),
         )
 
         _validate_preview_invariants(preview)
@@ -119,6 +130,28 @@ class S3ExamImportArtifactStore:
                 content=image_bytes,
                 content_type=_CONTENT_TYPE_PNG,
             )
+        uploaded_crop_bytes = 0
+        for crop in crops:
+            if crop.kind == "formula" and not self._keep_formula_crops:
+                logger.debug(
+                    "exam_import_formula_crop_skipped jobId=%s filename=%s",
+                    job.job_id,
+                    crop.filename,
+                )
+                continue
+            crop_key = build_crop_key(
+                job.job_id,
+                crop.filename,
+                self._artifact_prefix,
+            )
+            await self._upload_bytes(
+                job_id=job.job_id,
+                artifact_type=f"crop:{crop.filename}",
+                key=crop_key,
+                content=crop.png_bytes,
+                content_type=_CONTENT_TYPE_PNG,
+            )
+            uploaded_crop_bytes += len(crop.png_bytes)
         await self._upload_bytes(
             job_id=job.job_id,
             artifact_type="result",
@@ -130,14 +163,16 @@ class S3ExamImportArtifactStore:
         total_size = (
             len(preview.pdf_content)
             + sum(map(len, preview.page_images))
+            + uploaded_crop_bytes
             + len(result_json_bytes)
         )
         duration_ms = int((time.monotonic() - started_at) * 1000)
         logger.info(
             "exam_import_artifacts_save_completed jobId=%s pageCount=%d "
-            "totalSizeBytes=%d durationMs=%d",
+            "cropCount=%d totalSizeBytes=%d durationMs=%d",
             job.job_id,
             preview.page_count,
+            len(crops),
             total_size,
             duration_ms,
         )

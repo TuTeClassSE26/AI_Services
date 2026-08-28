@@ -17,6 +17,7 @@ from app.services.exam_import.s3_source_loader import (
     build_preview_key,
     build_result_key,
 )
+from app.services.exam_import.artifact_keys import build_crop_key
 
 
 def _make_job(
@@ -158,6 +159,9 @@ def test_artifact_keys_are_deterministic_for_same_job() -> None:
     assert build_preview_key(job_id) == f"imports/{job_id}/preview.pdf"
     assert build_result_key(job_id) == f"imports/{job_id}/result.json"
     assert build_page_image_key(job_id, 1) == f"imports/{job_id}/pages/0001.png"
+    assert build_crop_key(job_id, "table_1.png") == (
+        f"imports/{job_id}/crops/table_1.png"
+    )
     assert "original" not in build_preview_key(job_id)
     assert "original" not in build_result_key(job_id)
     assert "original" not in build_page_image_key(job_id, 1)
