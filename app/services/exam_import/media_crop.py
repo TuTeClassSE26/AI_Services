@@ -14,12 +14,15 @@ from uuid import UUID
 
 import pymupdf
 
-from app.schemas.exam_imports import BlockType, BoundingBox, DocumentBlock
+from app.schemas.exam_imports import BlockType, DocumentBlock
+from app.services.exam_import.azure_crop_geometry import (
+    clip_rect_from_inch_bbox,
+    resolve_inch_bbox_for_crop,
+)
 from app.services.exam_import.preview_generator import _PYMUPDF_EXECUTOR
 
 logger = logging.getLogger(__name__)
 
-_CROP_PADDING_RATIO = 0.06
 _MEDIA_MATRIX = pymupdf.Matrix(2, 2)
 
 MediaKind = Literal["figure", "table", "formula"]
@@ -52,24 +55,16 @@ class CroppedMedia:
 
 def _clip_bbox_to_page(
     page: pymupdf.Page,
-    bbox: BoundingBox,
+    block: DocumentBlock,
 ) -> pymupdf.Rect | None:
-    rect = page.rect
-    if rect.width <= 0 or rect.height <= 0:
-        return None
-    left = max(0.0, (bbox.x - _CROP_PADDING_RATIO) * rect.width)
-    top = max(0.0, (bbox.y - _CROP_PADDING_RATIO) * rect.height)
-    right = min(rect.width, (bbox.x + bbox.width + _CROP_PADDING_RATIO) * rect.width)
-    bottom = min(
-        rect.height,
-        (bbox.y + bbox.height + _CROP_PADDING_RATIO) * rect.height,
+    inch = resolve_inch_bbox_for_crop(
+        page=page,
+        metadata=block.metadata,
+        normalized=block.bbox,
     )
-    if right <= left or bottom <= top:
+    if inch is None:
         return None
-    clip = pymupdf.Rect(left, top, right, bottom)
-    if clip.is_empty or clip.width < 2 or clip.height < 2:
-        return None
-    return clip
+    return clip_rect_from_inch_bbox(page, inch)
 
 
 def _nearest_text(
@@ -109,19 +104,18 @@ def _nearest_text(
 
 def _crop_one(
     page: pymupdf.Page,
-    bbox: BoundingBox,
-    source_id: str,
+    block: DocumentBlock,
 ) -> bytes | None:
-    clip = _clip_bbox_to_page(page, bbox)
+    clip = _clip_bbox_to_page(page, block)
     if clip is None:
-        logger.warning("Media crop empty clip source_id=%s", source_id)
+        logger.warning("Media crop empty clip source_id=%s", block.metadata.get("source_id"))
         return None
     try:
         pixmap = page.get_pixmap(matrix=_MEDIA_MATRIX, clip=clip, alpha=False)
     except Exception as error:  # noqa: BLE001 — keep catalog resilient
         logger.warning(
             "Media crop pixmap failed source_id=%s error_type=%s",
-            source_id,
+            block.metadata.get("source_id"),
             type(error).__name__,
         )
         return None
@@ -182,7 +176,7 @@ def crop_media_catalog_sync(
                 )
                 continue
             page = document.load_page(page_index)
-            png_bytes = _crop_one(page, block.bbox, str(block.block_id))
+            png_bytes = _crop_one(page, block)
             if not png_bytes:
                 continue
 

@@ -18,6 +18,10 @@ from app.schemas.exam_imports import (
     Candidate,
     CandidateSource,
 )
+from app.services.exam_import.azure_crop_geometry import (
+    inch_bbox_to_page_image_pixels,
+    resolve_inch_bbox,
+)
 from app.services.exam_import.pdf_formula_crop import crop_formula_from_pdf
 from app.services.exam_import_stages import (
     ExtractedBlock,
@@ -29,7 +33,6 @@ from app.services.exam_import_stages import (
 
 logger = logging.getLogger(__name__)
 
-_CROP_PADDING_RATIO = 0.06
 _MIN_CROP_EDGE_PX = 8
 _MIN_CROP_AREA_PX = 64
 _WEAK_AZURE_CONFIDENCE = 0.25
@@ -225,13 +228,14 @@ async def _resolve_formula_crop(
             block.page_number,
             bbox,
             block.source_id,
+            metadata=block.metadata,
         )
         if pdf_crop:
             return pdf_crop, True
     page_image = _page_image(preview, block.page_number)
     if page_image is None:
         return None, False
-    png_crop = _crop_formula_image(page_image, bbox, block.source_id)
+    png_crop = _crop_formula_image(page_image, block, block.source_id)
     return png_crop, False
 
 
@@ -298,16 +302,21 @@ def _page_image(preview: PreviewDocument, page_number: int) -> bytes | None:
 
 def _crop_formula_image(
     page_png: bytes,
-    bbox: BoundingBox | None,
+    block: ExtractedBlock,
     source_id: str,
 ) -> bytes | None:
-    """Crop a formula region from a page PNG using a normalized bbox."""
+    """Crop a formula region from a page PNG using Azure inch bbox (Math-style)."""
+    bbox = block.bbox
     if bbox is None:
         logger.warning(
             "Skipping Pix2Tex missing bbox source_id=%s",
             source_id,
         )
         return None
+    metadata = block.metadata or {}
+    inch = resolve_inch_bbox(metadata=metadata, normalized=bbox)
+    page_width = metadata.get("azure_page_width")
+    page_height = metadata.get("azure_page_height")
     try:
         with Image.open(io.BytesIO(page_png)) as image:
             rgb = image.convert("RGB")
@@ -318,20 +327,27 @@ def _crop_formula_image(
                     source_id,
                 )
                 return None
-            left_n = max(0.0, bbox.x - _CROP_PADDING_RATIO)
-            top_n = max(0.0, bbox.y - _CROP_PADDING_RATIO)
-            right_n = min(1.0, bbox.x + bbox.width + _CROP_PADDING_RATIO)
-            bottom_n = min(1.0, bbox.y + bbox.height + _CROP_PADDING_RATIO)
-            left = int(left_n * width)
-            top = int(top_n * height)
-            right = min(width, max(left + 1, int(right_n * width)))
-            bottom = min(height, max(top + 1, int(bottom_n * height)))
-            if right <= left or bottom <= top:
+            if inch is not None and page_width and page_height:
+                pixels = inch_bbox_to_page_image_pixels(
+                    inch,
+                    width,
+                    height,
+                    page_width_inches=float(page_width),
+                    page_height_inches=float(page_height),
+                )
+            else:
+                left = int(bbox.x * width)
+                top = int(bbox.y * height)
+                right = min(width, max(left + 1, int((bbox.x + bbox.width) * width)))
+                bottom = min(height, max(top + 1, int((bbox.y + bbox.height) * height)))
+                pixels = (left, top, right, bottom)
+            if pixels is None:
                 logger.warning(
                     "Skipping Pix2Tex empty crop source_id=%s",
                     source_id,
                 )
                 return None
+            left, top, right, bottom = pixels
             cropped = rgb.crop((left, top, right, bottom))
             crop_w, crop_h = cropped.size
             if (

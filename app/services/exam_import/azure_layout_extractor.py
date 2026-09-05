@@ -13,10 +13,14 @@ from app.clients.azure_document_client import (
 from app.core.exceptions import PermanentJobError
 from app.schemas.exam_imports import (
     BlockType,
-    BoundingBox,
     Candidate,
     CandidateSource,
     SourceDocumentType,
+)
+from app.services.exam_import.azure_crop_geometry import (
+    azure_bbox_metadata,
+    normalize_polygon,
+    polygon_to_inch_bbox,
 )
 from app.services.exam_import_stages import (
     ExtractedBlock,
@@ -44,12 +48,18 @@ _PLACEHOLDER_TEXT = {
 class AzureLayoutAnalyzer(Protocol):
     """Minimal client surface required by AzureLayoutExtractor."""
 
-    async def analyze_layout(self, content: bytes) -> AzureLayoutResult: ...
+    async def analyze_layout(
+        self,
+        content: bytes,
+        *,
+        page_count: int | None = None,
+    ) -> AzureLayoutResult: ...
 
 
 class AzureLayoutExtractor:
     """Extract text, tables, figures, and formula regions from a PDF preview.
 
+    Uses Math-style Azure invocation (per-page layout via the injected client).
     Bounding boxes are normalized to the canonical preview page in the range
     0..1. Low-confidence Azure candidates are kept. Azure SDK types must not
     appear on this class's return value.
@@ -92,7 +102,10 @@ class AzureLayoutExtractor:
         if not preview.pdf_content or preview.page_count < 1:
             raise PermanentJobError("Canonical preview is empty.")
 
-        layout = await self._client.analyze_layout(preview.pdf_content)
+        layout = await self._client.analyze_layout(
+            preview.pdf_content,
+            page_count=preview.page_count,
+        )
         pages_by_number = {
             page.page_number: page
             for page in layout.pages
@@ -163,7 +176,16 @@ def _block_from_region(
         )
         return None
     block_type = _KIND_TO_BLOCK_TYPE[str(kind)]
-    bbox = normalize_polygon(flatten_polygon(polygon), page.width, page.height)
+    flat = flatten_polygon(polygon)
+    inch = polygon_to_inch_bbox(flat)
+    if inch is None:
+        logger.warning(
+            "Skipping Azure region with invalid polygon page_number=%s index=%s",
+            page_number,
+            index,
+        )
+        return None
+    bbox = normalize_polygon(flat, page.width, page.height)
     if bbox is None:
         logger.warning(
             "Skipping Azure region with invalid bbox page_number=%s index=%s",
@@ -186,45 +208,9 @@ def _block_from_region(
             value=candidate_value,
             confidence=confidence,
         ),
+        metadata=azure_bbox_metadata(
+            inch,
+            page_width=page.width,
+            page_height=page.height,
+        ),
     )
-
-
-def normalize_polygon(
-    polygon: tuple[float, ...],
-    page_width: float,
-    page_height: float,
-) -> BoundingBox | None:
-    """Convert an Azure polygon in page units to a normalized BoundingBox.
-
-    Args:
-        polygon: Flat ``x, y`` vertex list from Azure.
-        page_width: Azure page width in the same unit as the polygon.
-        page_height: Azure page height in the same unit as the polygon.
-
-    Returns:
-        A BoundingBox in 0..1, or None when geometry cannot be normalized.
-    """
-    if len(polygon) < 4 or page_width <= 0 or page_height <= 0:
-        return None
-    xs = polygon[0::2]
-    ys = polygon[1::2]
-    if not xs or not ys:
-        return None
-
-    x0 = min(xs) / page_width
-    y0 = min(ys) / page_height
-    x1 = max(xs) / page_width
-    y1 = max(ys) / page_height
-    x0 = min(max(x0, 0.0), 1.0)
-    y0 = min(max(y0, 0.0), 1.0)
-    x1 = min(max(x1, 0.0), 1.0)
-    y1 = min(max(y1, 0.0), 1.0)
-    width = min(x1 - x0, 1.0 - x0)
-    height = min(y1 - y0, 1.0 - y0)
-    if width <= 0 or height <= 0:
-        return None
-    try:
-        return BoundingBox(x=x0, y=y0, width=width, height=height)
-    except ValueError:
-        logger.warning("Normalized Azure bbox failed validation")
-        return None
