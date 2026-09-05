@@ -289,7 +289,7 @@ async def test_weak_azure_small_crop_is_skipped(
         candidate=Candidate(
             source=CandidateSource.AZURE, value="[formula]", confidence=0.1
         ),
-        bbox=BoundingBox(x=0.1, y=0.1, width=0.05, height=0.05),
+        bbox=BoundingBox(x=0.08, y=0.08, width=0.08, height=0.08),
     )
     with caplog.at_level("WARNING"):
         assignments = await extractor.extract(
@@ -403,7 +403,7 @@ async def test_extractor_then_normalizer_keeps_azure_and_pix2tex() -> None:
         Pix2TexClient(recognizer=lambda _image: r"2+2")
     ).extract(
         _source(),
-        _preview(page_images=(_page_png(),)),
+        _preview(page_images=(_page_png(width=200, height=200),)),
         RawExtraction(blocks=(block,)),
     )
     documents = await DefaultDocumentNormalizer().normalize(

@@ -1,4 +1,8 @@
-"""Thin Azure Document Intelligence client that never returns SDK types."""
+"""Thin Azure Document Intelligence client that never returns SDK types.
+
+Math parity: per-page ``prebuilt-layout`` with FORMULAS + MARKDOWN, using
+``AnalyzeDocumentRequest(bytes_source=...)`` and the ``pages`` filter.
+"""
 
 from __future__ import annotations
 
@@ -8,8 +12,13 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
 
+import pymupdf
 from azure.ai.documentintelligence.aio import DocumentIntelligenceClient
-from azure.ai.documentintelligence.models import DocumentAnalysisFeature
+from azure.ai.documentintelligence.models import (
+    AnalyzeDocumentRequest,
+    DocumentAnalysisFeature,
+    DocumentContentFormat,
+)
 from azure.core.credentials import AzureKeyCredential
 from azure.core.exceptions import (
     HttpResponseError,
@@ -70,14 +79,14 @@ class AzureLayoutResult:
 class AzureDocumentClient:
     """Call Azure Layout and map the SDK result to AzureLayoutResult.
 
-    Azure ``AnalyzeResult`` must not escape this module. Timeout, rate limits,
-    and network failures become ``RetryableJobError``. Unsupported or empty
-    credentials become ``PermanentJobError``.
+    Matches Math: one Azure call per PDF page (``pages="N"``), MARKDOWN content
+    format, and ``AnalyzeDocumentRequest(bytes_source=...)``. Azure
+    ``AnalyzeResult`` must not escape this module.
 
     Args:
         settings: Application settings containing Azure endpoint and key.
-        timeout_seconds: Maximum seconds for the entire Azure call, including
-            the initial request and polling.
+        timeout_seconds: Maximum seconds for each per-page Azure call,
+            including the initial request and polling.
         sdk_client: Optional injected async SDK client (tests only).
     """
 
@@ -102,14 +111,22 @@ class AzureDocumentClient:
             "Use AzureDocumentClient.analyze_layout for exam import"
         )
 
-    async def analyze_layout(self, content: bytes) -> AzureLayoutResult:
-        """Analyze a canonical PDF with prebuilt-layout.
+    async def analyze_layout(
+        self,
+        content: bytes,
+        *,
+        page_count: int | None = None,
+    ) -> AzureLayoutResult:
+        """Analyze a canonical PDF with prebuilt-layout (Math per-page style).
 
         Args:
             content: PDF bytes from the canonical preview.
+            page_count: Known preview page count. When omitted, counted via
+                PyMuPDF (same as Math ``count_pdf_pages``).
 
         Returns:
-            Pages and regions without Azure SDK types.
+            Pages and regions without Azure SDK types. Page numbers are the
+            real 1-based preview indices (Azure's single-page slice remapped).
 
         Raises:
             PermanentJobError: Empty content, missing credentials,
@@ -119,8 +136,28 @@ class AzureDocumentClient:
         if not content:
             raise PermanentJobError("Azure layout input is empty.")
 
+        resolved_count = page_count if page_count is not None else count_pdf_pages(content)
+        if resolved_count < 1:
+            raise PermanentJobError("Azure layout PDF has no pages.")
+
         try:
-            raw_result = await self._run_analyze(content)
+            if self._sdk_client is not None:
+                mapped = await self._analyze_per_page(
+                    self._sdk_client,
+                    content,
+                    resolved_count,
+                )
+            else:
+                endpoint, api_key = self._require_credentials()
+                async with DocumentIntelligenceClient(
+                    endpoint,
+                    AzureKeyCredential(api_key),
+                ) as sdk_client:
+                    mapped = await self._analyze_per_page(
+                        sdk_client,
+                        content,
+                        resolved_count,
+                    )
         except TimeoutError as error:
             raise RetryableJobError("Azure layout analysis timed out.") from error
         except HttpResponseError as error:
@@ -130,32 +167,56 @@ class AzureDocumentClient:
                 "Azure layout request failed transiently."
             ) from error
 
-        mapped = layout_result_from_analyze_result(raw_result)
         logger.info(
-            "Azure layout mapped pages=%s regions=%s",
+            "Azure layout mapped pages=%s regions=%s per_page_calls=%s",
             len(mapped.pages),
             len(mapped.regions),
+            resolved_count,
         )
         return mapped
 
-    async def _run_analyze(self, content: bytes) -> Any:
-        if self._sdk_client is not None:
-            return await self._poll_analyze(self._sdk_client, content)
+    async def _analyze_per_page(
+        self,
+        sdk_client: Any,
+        content: bytes,
+        page_count: int,
+    ) -> AzureLayoutResult:
+        page_layouts: list[tuple[int, AzureLayoutResult]] = []
+        for page_no in range(1, page_count + 1):
+            raw_result = await self._poll_analyze(
+                sdk_client,
+                content,
+                pages=str(page_no),
+            )
+            page_layouts.append(
+                (page_no, layout_result_from_analyze_result(raw_result))
+            )
+            logger.info(
+                "Azure layout page done page=%s/%s regions=%s",
+                page_no,
+                page_count,
+                len(page_layouts[-1][1].regions),
+            )
+        return merge_page_layouts(page_layouts)
 
-        endpoint, api_key = self._require_credentials()
-        async with DocumentIntelligenceClient(
-            endpoint,
-            AzureKeyCredential(api_key),
-        ) as sdk_client:
-            return await self._poll_analyze(sdk_client, content)
-
-    async def _poll_analyze(self, sdk_client: Any, content: bytes) -> Any:
+    async def _poll_analyze(
+        self,
+        sdk_client: Any,
+        content: bytes,
+        *,
+        pages: str | None = None,
+    ) -> Any:
         async def _analyze() -> Any:
+            kwargs: dict[str, Any] = {
+                "body": AnalyzeDocumentRequest(bytes_source=content),
+                "output_content_format": DocumentContentFormat.MARKDOWN,
+                "features": [DocumentAnalysisFeature.FORMULAS],
+            }
+            if pages:
+                kwargs["pages"] = pages
             poller = await sdk_client.begin_analyze_document(
                 _LAYOUT_MODEL_ID,
-                body=content,
-                content_type="application/pdf",
-                features=[DocumentAnalysisFeature.FORMULAS],
+                **kwargs,
             )
             return await poller.result()
 
@@ -165,6 +226,57 @@ class AzureDocumentClient:
         if not self._endpoint or not self._api_key:
             raise PermanentJobError("Azure Document Intelligence is not configured.")
         return self._endpoint, self._api_key
+
+
+def count_pdf_pages(content: bytes) -> int:
+    """Count PDF pages with PyMuPDF (Math ``count_pdf_pages`` equivalent)."""
+    try:
+        document = pymupdf.open(stream=content, filetype="pdf")
+    except Exception as error:  # noqa: BLE001
+        raise PermanentJobError("Azure layout PDF could not be opened.") from error
+    try:
+        return int(document.page_count)
+    finally:
+        document.close()
+
+
+def remap_layout_to_page(layout: AzureLayoutResult, page_no: int) -> AzureLayoutResult:
+    """Force all geometry onto ``page_no`` (Azure single-page slices often return 1)."""
+    if layout.pages:
+        first = layout.pages[0]
+        pages = (
+            AzureLayoutPage(
+                page_number=page_no,
+                width=first.width,
+                height=first.height,
+            ),
+        )
+    else:
+        pages = ()
+    regions = tuple(
+        AzureLayoutRegion(
+            kind=region.kind,
+            page_number=page_no,
+            text=region.text,
+            polygon=region.polygon,
+            confidence=region.confidence,
+        )
+        for region in layout.regions
+    )
+    return AzureLayoutResult(pages=pages, regions=regions)
+
+
+def merge_page_layouts(
+    page_layouts: Sequence[tuple[int, AzureLayoutResult]],
+) -> AzureLayoutResult:
+    """Merge per-page Azure results into one layout (Math ``_merge_layouts``)."""
+    pages: list[AzureLayoutPage] = []
+    regions: list[AzureLayoutRegion] = []
+    for page_no, layout in page_layouts:
+        remapped = remap_layout_to_page(layout, page_no)
+        pages.extend(remapped.pages)
+        regions.extend(remapped.regions)
+    return AzureLayoutResult(pages=tuple(pages), regions=tuple(regions))
 
 
 def layout_result_from_analyze_result(result: Any) -> AzureLayoutResult:

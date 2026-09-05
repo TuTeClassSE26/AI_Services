@@ -21,6 +21,10 @@ Repo đã có:
 
 `AzureDocumentClient.analyze` vẫn raise `NotImplementedError`; exam import dùng `analyze_layout`.
 
+Azure layout (Math parity): gọi `prebuilt-layout` **từng trang** (`pages="N"`),
+`AnalyzeDocumentRequest(bytes_source=...)`, `output_content_format=MARKDOWN`,
+`features=[FORMULAS]`, rồi merge + remap `page_number` về chỉ số trang preview thật.
+
 ## 2. Mục tiêu và nguyên tắc
 
 Luồng MVP:

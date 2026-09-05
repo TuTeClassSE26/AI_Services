@@ -1,24 +1,27 @@
-"""Crop formula regions from canonical preview PDF via PyMuPDF (2× matrix).
+"""Crop formula regions from canonical preview PDF via PyMuPDF (Math-style).
 
-All pymupdf work runs on the shared preview-generator executor.
+Azure inch bbox × 72 → PyMuPDF Rect, Matrix(2,2) pixmap. All pymupdf work runs
+on the shared preview-generator executor.
 """
 
 from __future__ import annotations
 
 import asyncio
 import logging
-from typing import TYPE_CHECKING
+from functools import partial
+from typing import Any
 
 import pymupdf
 
+from app.schemas.exam_imports import BoundingBox
+from app.services.exam_import.azure_crop_geometry import (
+    clip_rect_from_inch_bbox,
+    resolve_inch_bbox_for_crop,
+)
 from app.services.exam_import.preview_generator import _PYMUPDF_EXECUTOR
-
-if TYPE_CHECKING:
-    from app.schemas.exam_imports import BoundingBox
 
 logger = logging.getLogger(__name__)
 
-_CROP_PADDING_RATIO = 0.06
 _FORMULA_MATRIX = pymupdf.Matrix(2, 2)
 
 
@@ -27,8 +30,10 @@ def crop_formula_from_pdf_sync(
     page_number: int,
     bbox: BoundingBox,
     source_id: str,
+    *,
+    metadata: dict[str, Any] | None = None,
 ) -> bytes | None:
-    """Clip a normalized 0..1 bbox from a PDF page at Matrix(2,2).
+    """Clip an Azure inch bbox from a PDF page at Matrix(2,2) like Math.
 
     Must run on ``_PYMUPDF_EXECUTOR``.
     """
@@ -56,23 +61,24 @@ def crop_formula_from_pdf_sync(
             )
             return None
         page = document.load_page(index)
-        rect = page.rect
-        if rect.width <= 0 or rect.height <= 0:
-            return None
-        left = max(0.0, (bbox.x - _CROP_PADDING_RATIO) * rect.width)
-        top = max(0.0, (bbox.y - _CROP_PADDING_RATIO) * rect.height)
-        right = min(rect.width, (bbox.x + bbox.width + _CROP_PADDING_RATIO) * rect.width)
-        bottom = min(
-            rect.height,
-            (bbox.y + bbox.height + _CROP_PADDING_RATIO) * rect.height,
+        inch = resolve_inch_bbox_for_crop(
+            page=page,
+            metadata=metadata,
+            normalized=bbox,
         )
-        if right <= left or bottom <= top:
+        if inch is None:
+            logger.warning(
+                "Pix2Tex PDF missing inch bbox source_id=%s",
+                source_id,
+            )
+            return None
+        clip = clip_rect_from_inch_bbox(page, inch)
+        if clip is None:
             logger.warning(
                 "Pix2Tex PDF empty clip source_id=%s",
                 source_id,
             )
             return None
-        clip = pymupdf.Rect(left, top, right, bottom)
         pixmap = page.get_pixmap(matrix=_FORMULA_MATRIX, clip=clip, alpha=False)
         if pixmap.width < 1 or pixmap.height < 1:
             return None
@@ -93,14 +99,19 @@ async def crop_formula_from_pdf(
     page_number: int,
     bbox: BoundingBox,
     source_id: str,
+    *,
+    metadata: dict[str, Any] | None = None,
 ) -> bytes | None:
     """Async wrapper that serializes through the pymupdf executor."""
     loop = asyncio.get_running_loop()
     return await loop.run_in_executor(
         _PYMUPDF_EXECUTOR,
-        crop_formula_from_pdf_sync,
-        pdf_bytes,
-        page_number,
-        bbox,
-        source_id,
+        partial(
+            crop_formula_from_pdf_sync,
+            pdf_bytes,
+            page_number,
+            bbox,
+            source_id,
+            metadata=metadata,
+        ),
     )
