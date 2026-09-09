@@ -71,6 +71,35 @@ class Settings(BaseSettings):
     openai_timeout_seconds: float = Field(default=60.0, gt=0)
     azure_document_intelligence_timeout_seconds: float = Field(default=60.0, gt=0)
 
+    # PostgreSQL with pgvector for Knowledge Base & Reference RAG
+    postgres_dsn: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/tuteclass_ai"
+    voyage_api_key: str | None = None
+    embedding_model: str = "voyage-4"
+    embedding_version: str = "embed-v1"
+    embedding_dimension: int = Field(default=1024, ge=1)
+
+    # Essay Grading Pipeline Cost Guardrails
+    essay_max_llm_calls_per_submission: int = Field(default=2, ge=1)
+    essay_max_tokens_pipeline_b: int = Field(default=3000, ge=100)
+    essay_max_tokens_pipeline_c: int = Field(default=1500, ge=100)
+    essay_llm_circuit_breaker_enabled: bool = True
+    essay_llm_rate_limit_fallback_review: bool = True
+
+    # Essay Grading Evaluation & Release Thresholds
+    essay_eval_retrieval_recall_at_5_min: float = Field(default=0.85, ge=0.0, le=1.0)
+    essay_eval_method_coverage_min: float = Field(default=0.80, ge=0.0, le=1.0)
+    essay_eval_score_mae_max: float = Field(default=0.25, ge=0.0)
+    essay_eval_severe_overgrading_max: float = Field(default=0.03, ge=0.0, le=1.0)
+    essay_eval_severe_undergrading_max: float = Field(default=0.03, ge=0.0, le=1.0)
+
+    # Governance & Audit Retention
+    essay_audit_retention_days: int = Field(default=90, ge=1)
+
+    # RabbitMQ Essay Grading Queues
+    rabbitmq_essay_reference_queue: str = "ai.essay-reference.v1"
+    rabbitmq_essay_grading_queue: str = "ai.essay-grading.v1"
+    rabbitmq_essay_dead_letter_queue: str = "ai.essay.dead-letter.v1"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
