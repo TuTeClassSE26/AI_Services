@@ -51,5 +51,41 @@ def build_result_key(
     return f"{_build_job_prefix(job_id, artifact_prefix)}/result.json"
 
 
+def build_mathpix_mmd_key(
+    job_id: UUID,
+    artifact_prefix: str = DEFAULT_ARTIFACT_PREFIX,
+) -> str:
+    """Return the idempotent Mathpix MMD artifact key."""
+    return f"{_build_job_prefix(job_id, artifact_prefix)}/mathpix/result.mmd"
+
+
+def build_mathpix_lines_key(
+    job_id: UUID,
+    artifact_prefix: str = DEFAULT_ARTIFACT_PREFIX,
+) -> str:
+    """Return the idempotent Mathpix lines.json artifact key."""
+    return f"{_build_job_prefix(job_id, artifact_prefix)}/mathpix/lines.json"
+
+
+def build_mathpix_zip_key(
+    job_id: UUID,
+    artifact_prefix: str = DEFAULT_ARTIFACT_PREFIX,
+) -> str:
+    """Return the idempotent Mathpix mmd.zip artifact key."""
+    return f"{_build_job_prefix(job_id, artifact_prefix)}/mathpix/result.mmd.zip"
+
+
+def build_figure_key(
+    job_id: UUID,
+    filename: str,
+    artifact_prefix: str = DEFAULT_ARTIFACT_PREFIX,
+) -> str:
+    """Return the idempotent figure key under figures/."""
+    safe_name = filename.strip().replace("\\", "/").rsplit("/", 1)[-1]
+    if not safe_name or safe_name in {".", ".."}:
+        raise ValueError("figure filename must be a non-empty basename")
+    return f"{_build_job_prefix(job_id, artifact_prefix)}/figures/{safe_name}"
+
+
 def _build_job_prefix(job_id: UUID, artifact_prefix: str) -> str:
     return f"{validate_artifact_prefix(artifact_prefix)}/{job_id}"

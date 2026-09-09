@@ -53,10 +53,17 @@ def _require_provider_settings(settings: Settings) -> None:
     missing: list[str] = []
     if not settings.openai_api_key:
         missing.append("OPENAI_API_KEY")
-    if not settings.azure_document_intelligence_endpoint:
-        missing.append("AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT")
-    if not settings.azure_document_intelligence_api_key:
-        missing.append("AZURE_DOCUMENT_INTELLIGENCE_API_KEY")
+    provider = settings.exam_import_ocr_provider
+    if provider == "azure":
+        if not settings.azure_document_intelligence_endpoint:
+            missing.append("AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT")
+        if not settings.azure_document_intelligence_api_key:
+            missing.append("AZURE_DOCUMENT_INTELLIGENCE_API_KEY")
+    else:
+        if not settings.mathpix_app_id:
+            missing.append("MATHPIX_APP_ID")
+        if not settings.mathpix_app_key:
+            missing.append("MATHPIX_APP_KEY")
     if not settings.aws_access_key_id:
         missing.append("AWS_ACCESS_KEY_ID")
     if not settings.aws_secret_access_key:

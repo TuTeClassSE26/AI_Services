@@ -9,7 +9,7 @@ import pytest
 from app.clients.openai_client import OpenAIClient
 from app.core.config import Settings
 from app.core.exceptions import PermanentJobError, RetryableJobError
-from openai import APITimeoutError, RateLimitError
+from openai import APITimeoutError, BadRequestError, RateLimitError
 from pydantic import BaseModel
 
 
@@ -87,3 +87,72 @@ async def test_rate_limit_is_retryable() -> None:
             messages=[{"role": "user", "content": "parse"}],
             response_model=_SampleModel,
         )
+
+
+@pytest.mark.asyncio
+async def test_bad_request_is_permanent_and_keeps_provider_message() -> None:
+    api = MagicMock()
+    api.beta.chat.completions.parse = AsyncMock(
+        side_effect=BadRequestError(
+            message="Invalid schema for response_format",
+            response=MagicMock(status_code=400, headers={}),
+            body={
+                "error": {
+                    "message": "Invalid schema for response_format: additionalProperties",
+                    "type": "invalid_request_error",
+                    "param": "response_format",
+                    "code": "invalid_json_schema",
+                }
+            },
+        )
+    )
+    with patch("app.clients.openai_client.AsyncOpenAI", return_value=api):
+        client = OpenAIClient(_settings())
+    with pytest.raises(
+        PermanentJobError,
+        match="invalid_json_schema",
+    ) as raised:
+        await client.create_structured_completion(
+            messages=[{"role": "user", "content": "parse"}],
+            response_model=_SampleModel,
+        )
+    assert "Invalid schema for response_format" in str(raised.value)
+    assert "status=400" in str(raised.value)
+    assert "model=gpt-4o-mini" in str(raised.value)
+
+
+@pytest.mark.asyncio
+async def test_gpt5_structured_completion_omits_temperature() -> None:
+    parsed = _SampleModel(stem="Câu 1")
+    choice = SimpleNamespace(message=SimpleNamespace(parsed=parsed))
+    api = MagicMock()
+    api.beta.chat.completions.parse = AsyncMock(
+        return_value=SimpleNamespace(choices=[choice])
+    )
+    with patch("app.clients.openai_client.AsyncOpenAI", return_value=api):
+        client = OpenAIClient(_settings(openai_chat_model="gpt-5-mini"))
+    await client.create_structured_completion(
+        messages=[{"role": "user", "content": "parse"}],
+        response_model=_SampleModel,
+    )
+    kwargs = api.beta.chat.completions.parse.await_args.kwargs
+    assert kwargs["model"] == "gpt-5-mini"
+    assert "temperature" not in kwargs
+
+
+@pytest.mark.asyncio
+async def test_gpt51_structured_completion_keeps_temperature() -> None:
+    parsed = _SampleModel(stem="Câu 1")
+    choice = SimpleNamespace(message=SimpleNamespace(parsed=parsed))
+    api = MagicMock()
+    api.beta.chat.completions.parse = AsyncMock(
+        return_value=SimpleNamespace(choices=[choice])
+    )
+    with patch("app.clients.openai_client.AsyncOpenAI", return_value=api):
+        client = OpenAIClient(_settings(openai_chat_model="gpt-5.1-mini"))
+    await client.create_structured_completion(
+        messages=[{"role": "user", "content": "parse"}],
+        response_model=_SampleModel,
+    )
+    kwargs = api.beta.chat.completions.parse.await_args.kwargs
+    assert kwargs["temperature"] == 0.0

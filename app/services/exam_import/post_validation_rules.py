@@ -421,11 +421,48 @@ class PostValidationLatexRule:
         return None, None, None
 
 
-def get_default_post_validation_rules() -> tuple[PostValidationRule, ...]:
+class ForbiddenAnswerRule:
+    """Flag GPT-invented answers when answer-key extraction is disabled."""
+
+    def validate(
+        self,
+        blocks: list[DocumentBlock],
+        questions: list[StructuredQuestion],
+    ) -> list[ReviewIssue]:
+        del blocks
+        issues: list[ReviewIssue] = []
+        for question in questions:
+            if question.answer is None or not str(question.answer).strip():
+                continue
+            page_number = 1
+            block_id = question.source_block_ids[0] if question.source_block_ids else None
+            issues.append(
+                ReviewIssue(
+                    page_number=page_number,
+                    block_id=block_id,
+                    issue_type=ReviewIssueType.STRUCTURE_ANOMALY,
+                    severity=RiskSeverity.HIGH,
+                    message="Question answer must be empty because GPT must not solve the exam.",
+                    metadata={
+                        "question_id": str(question.question_id),
+                        "reason": "forbidden_answer_extraction",
+                    },
+                )
+            )
+        return issues
+
+
+def get_default_post_validation_rules(
+    *,
+    allow_answer_extraction: bool = False,
+) -> tuple[PostValidationRule, ...]:
     """Construct the standard tuple of post-validation rules."""
-    return (
+    rules: list[PostValidationRule] = [
         QuestionSequenceRule(),
         MissingChoiceRule(),
         MissingFigureRule(),
         PostValidationLatexRule(),
-    )
+    ]
+    if not allow_answer_extraction:
+        rules.append(ForbiddenAnswerRule())
+    return tuple(rules)

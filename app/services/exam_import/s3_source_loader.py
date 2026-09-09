@@ -21,16 +21,38 @@ __all__ = [
 ]
 
 _SOURCE_TYPE_BY_EXTENSION = {
-    ".docx": SourceDocumentType.DOCX,
     ".pdf": SourceDocumentType.PDF,
+    ".docx": SourceDocumentType.DOCX,
+    ".pptx": SourceDocumentType.PPTX,
+    ".doc": SourceDocumentType.DOC,
+    ".wpd": SourceDocumentType.WPD,
+    ".odt": SourceDocumentType.ODT,
 }
 _CONTENT_TYPES_BY_SOURCE_TYPE = {
+    SourceDocumentType.PDF: frozenset({"application/pdf"}),
     SourceDocumentType.DOCX: frozenset(
         {
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
         }
     ),
-    SourceDocumentType.PDF: frozenset({"application/pdf"}),
+    SourceDocumentType.PPTX: frozenset(
+        {
+            "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        }
+    ),
+    SourceDocumentType.DOC: frozenset({"application/msword"}),
+    SourceDocumentType.WPD: frozenset(
+        {
+            "application/vnd.wordperfect",
+            "application/wordperfect",
+            "application/x-wordperfect",
+        }
+    ),
+    SourceDocumentType.ODT: frozenset(
+        {
+            "application/vnd.oasis.opendocument.text",
+        }
+    ),
 }
 
 

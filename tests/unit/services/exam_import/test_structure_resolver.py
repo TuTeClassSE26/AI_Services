@@ -16,6 +16,7 @@ from app.schemas.exam_imports import (
     StructuredQuestion,
 )
 from app.services.exam_import.llm_structure_resolver import (
+    ExtractedChoice,
     ExtractedQuestionItem,
     ExtractedQuestionsResponse,
     LLMStructureResolver,
@@ -23,6 +24,7 @@ from app.services.exam_import.llm_structure_resolver import (
 from app.services.exam_import.openai_structure_resolver import (
     OpenAIStructureResolver,
 )
+from openai.lib._pydantic import to_strict_json_schema
 
 
 @pytest.fixture
@@ -92,16 +94,86 @@ async def test_resolve_single_choice_question_success(
     assert len(q.choices) == 2
     assert q.choices[0].label == "A"
     assert q.choices[0].content == "2x"
-    assert q.answer == "A"
+    assert q.answer is None
     assert b1_id in q.source_block_ids
 
-    # Verify model override and payload candidate metadata were passed
     mock_llm_client.create_structured_completion.assert_called_once()
+    messages = mock_llm_client.create_structured_completion.call_args.kwargs["messages"]
+    assert "Answer extraction is disabled" in messages[1]["content"]
+    assert "do not solve" in messages[0]["content"].lower() or "Do not solve" in messages[0]["content"]
     call_kwargs = mock_llm_client.create_structured_completion.call_args.kwargs
     assert call_kwargs["model"] == "gpt-4o"
     messages = call_kwargs["messages"]
     assert "candidates" in messages[1]["content"]
     assert "0.95" in messages[1]["content"]
+    assert "Answer extraction is disabled" in messages[1]["content"]
+    assert "Do not solve questions" in messages[0]["content"]
+    assert "`$...$`" in messages[0]["content"]
+    assert "[table:]" in messages[0]["content"]
+
+
+@pytest.mark.asyncio
+async def test_resolve_normalizes_tex_delimiters_and_markdown_image(
+    mock_llm_client: AsyncMock,
+) -> None:
+    mock_llm_client.create_structured_completion.return_value = (
+        ExtractedQuestionsResponse(
+            questions=[
+                ExtractedQuestionItem(
+                    sequence=2,
+                    stem=r"Cho hàm số \(y=f(x)\). ![](fig_001.png)",
+                    choices=[
+                        ExtractedChoice(
+                            label="A",
+                            content=r"\(x=2\)",
+                            source_block_ids=[],
+                        )
+                    ],
+                    source_block_ids=[],
+                )
+            ]
+        )
+    )
+    resolver = LLMStructureResolver(client=mock_llm_client)
+    questions = await resolver.resolve(
+        blocks=[
+            DocumentBlock(page_number=1, block_type=BlockType.TEXT, text="Câu 2"),
+        ],
+        issues=[],
+    )
+    assert questions[0].stem == "Cho hàm số $y=f(x)$. ![](fig_001.png)"
+    assert questions[0].image == "fig_001.png"
+    assert questions[0].choices[0].content == "$x=2$"
+
+
+@pytest.mark.asyncio
+async def test_resolve_keeps_answer_when_extraction_enabled(
+    mock_llm_client: AsyncMock,
+) -> None:
+    mock_llm_client.create_structured_completion.return_value = (
+        ExtractedQuestionsResponse(
+            questions=[
+                ExtractedQuestionItem(
+                    sequence=1,
+                    stem="Tính đạo hàm",
+                    choices=[],
+                    answer="A",
+                    source_block_ids=[],
+                )
+            ]
+        )
+    )
+    resolver = LLMStructureResolver(
+        client=mock_llm_client,
+        allow_answer_extraction=True,
+    )
+    questions = await resolver.resolve(
+        blocks=[
+            DocumentBlock(page_number=1, block_type=BlockType.TEXT, text="Câu 1"),
+        ],
+        issues=[],
+    )
+    assert questions[0].answer == "A"
 
 
 @pytest.mark.asyncio
@@ -138,7 +210,7 @@ async def test_prompt_payload_does_not_treat_first_candidate_as_content(
     assert "pix2tex" in payload
     assert "preferred_hint" in payload
     assert pix2tex_latex in payload
-    parsed = json.loads(payload.split("\n\n", 1)[-1])
+    parsed = json.loads(payload[payload.index("{") :])
     formula_block = parsed["document_blocks"][0]
     assert formula_block["layout_text"] == azure_latex
     assert formula_block["preferred_hint"] == pix2tex_latex
@@ -388,3 +460,24 @@ async def test_resolve_golden_fixture_blocks(mock_llm_client: AsyncMock) -> None
     assert len(resolved) == len(expected_questions)
     assert resolved[0].sequence == 1
     assert len(resolved[0].choices) == 4
+
+
+def test_extracted_questions_schema_is_openai_strict_compatible() -> None:
+    schema = to_strict_json_schema(ExtractedQuestionsResponse)
+    forbidden = {"format", "minLength", "maxLength", "minimum", "maximum", "pattern"}
+    found: set[str] = set()
+
+    def _walk(node: object) -> None:
+        if isinstance(node, dict):
+            found.update(key for key in node if key in forbidden)
+            for value in node.values():
+                _walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                _walk(value)
+
+    _walk(schema)
+    assert not found, f"OpenAI-incompatible schema keywords: {sorted(found)}"
+    properties = schema["$defs"]["ExtractedQuestionItem"]["properties"]
+    assert "source_block_ids" in properties
+    assert "sourceBlockIds" not in properties

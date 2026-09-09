@@ -13,11 +13,16 @@ from app.schemas.exam_imports import (
 )
 from app.services.exam_import.artifact_keys import (
     DEFAULT_ARTIFACT_PREFIX,
+    build_figure_key,
+    build_mathpix_lines_key,
+    build_mathpix_mmd_key,
+    build_mathpix_zip_key,
     build_page_image_key,
     build_preview_key,
     build_result_key,
     validate_artifact_prefix,
 )
+from app.services.exam_import.mathpix_processor import MathpixDocumentProcessor
 from app.services.exam_import_stages import PreviewDocument, StoredExamImportArtifacts
 
 logger = logging.getLogger(__name__)
@@ -25,6 +30,8 @@ logger = logging.getLogger(__name__)
 _CONTENT_TYPE_PDF = "application/pdf"
 _CONTENT_TYPE_PNG = "image/png"
 _CONTENT_TYPE_JSON = "application/json"
+_CONTENT_TYPE_MMD = "text/markdown"
+_CONTENT_TYPE_ZIP = "application/zip"
 
 
 class ObjectStorageUploader(Protocol):
@@ -67,8 +74,10 @@ class S3ExamImportArtifactStore:
         s3_client: ObjectStorageUploader,
         *,
         artifact_prefix: str = DEFAULT_ARTIFACT_PREFIX,
+        mathpix_processor: MathpixDocumentProcessor | None = None,
     ) -> None:
         self._uploader = s3_client
+        self._mathpix_processor = mathpix_processor
         try:
             self._artifact_prefix = validate_artifact_prefix(artifact_prefix)
         except ValueError as error:
@@ -126,6 +135,7 @@ class S3ExamImportArtifactStore:
             content=result_json_bytes,
             content_type=_CONTENT_TYPE_JSON,
         )
+        await self._save_mathpix_artifacts(job.job_id)
 
         total_size = (
             len(preview.pdf_content)
@@ -182,6 +192,42 @@ class S3ExamImportArtifactStore:
             key,
             len(content),
         )
+
+    async def _save_mathpix_artifacts(self, job_id: UUID) -> None:
+        result = (
+            self._mathpix_processor.result if self._mathpix_processor is not None else None
+        )
+        if result is None:
+            return
+        await self._upload_bytes(
+            job_id=job_id,
+            artifact_type="mathpixMmd",
+            key=build_mathpix_mmd_key(job_id, self._artifact_prefix),
+            content=result.mmd.encode("utf-8"),
+            content_type=_CONTENT_TYPE_MMD,
+        )
+        await self._upload_bytes(
+            job_id=job_id,
+            artifact_type="mathpixLines",
+            key=build_mathpix_lines_key(job_id, self._artifact_prefix),
+            content=result.lines_json,
+            content_type=_CONTENT_TYPE_JSON,
+        )
+        await self._upload_bytes(
+            job_id=job_id,
+            artifact_type="mathpixZip",
+            key=build_mathpix_zip_key(job_id, self._artifact_prefix),
+            content=result.mmd_zip,
+            content_type=_CONTENT_TYPE_ZIP,
+        )
+        for figure in result.figures:
+            await self._upload_bytes(
+                job_id=job_id,
+                artifact_type=f"figure:{figure.filename}",
+                key=build_figure_key(job_id, figure.filename, self._artifact_prefix),
+                content=figure.content,
+                content_type=figure.content_type,
+            )
 
 
 # Preserve the composition contract frozen for AI-H03.

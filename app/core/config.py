@@ -20,7 +20,15 @@ class Settings(BaseSettings):
     azure_document_intelligence_endpoint: str | None = None
     azure_document_intelligence_api_key: str | None = None
 
+    mathpix_app_id: str | None = None
+    mathpix_app_key: str | None = None
+    mathpix_api_url: str = "https://api.mathpix.com"
+    mathpix_timeout_seconds: float = Field(default=120.0, gt=0)
+    mathpix_poll_interval_seconds: float = Field(default=2.0, gt=0)
+
     exam_import_pipeline_mode: Literal["real", "fake"] = "real"
+    exam_import_ocr_provider: Literal["mathpix", "azure"] = "mathpix"
+    exam_import_llm_allow_answer_extraction: bool = False
 
     qdrant_url: str = "http://localhost:6333"
     qdrant_api_key: str | None = None

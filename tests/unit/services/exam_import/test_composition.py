@@ -15,6 +15,10 @@ from app.services.exam_import.exam_document_extractor import (
     ExamImportDocumentExtractor,
 )
 from app.services.exam_import.formula_extractor import Pix2TexFormulaExtractor
+from app.services.exam_import.hybrid_structure_resolver import HybridStructureResolver
+from app.services.exam_import.mathpix_layout_extractor import MathpixLayoutExtractor
+from app.services.exam_import.mathpix_preview_generator import MathpixPreviewGenerator
+from app.services.exam_import.noop_formula_extractor import NoOpFormulaExtractor
 from app.services.exam_import.preview_generator import PdfPreviewGenerator
 from app.services.exam_import.s3_artifact_store import S3ExamImportArtifactStore
 from app.workers.composition import (
@@ -69,8 +73,10 @@ def test_build_real_exam_import_pipeline_requires_settings_only() -> None:
     pipeline = build_real_exam_import_pipeline(settings)
 
     assert isinstance(pipeline, ExamImportPipeline)
-    assert isinstance(pipeline._document_extractor, ExamImportDocumentExtractor)
-    assert isinstance(pipeline._preview_generator, PdfPreviewGenerator)
+    assert isinstance(pipeline._document_extractor, MathpixLayoutExtractor)
+    assert isinstance(pipeline._preview_generator, MathpixPreviewGenerator)
+    assert isinstance(pipeline._formula_extractor, NoOpFormulaExtractor)
+    assert isinstance(pipeline._structure_resolver, HybridStructureResolver)
 
 
 def test_build_configured_exam_import_pipeline_uses_fake_mode() -> None:
@@ -96,11 +102,31 @@ def test_build_configured_exam_import_pipeline_real_mode_wires_real_adapters() -
 
     pipeline = build_configured_exam_import_pipeline(settings)
 
+    assert isinstance(pipeline._document_extractor, MathpixLayoutExtractor)
+    assert isinstance(pipeline._preview_generator, MathpixPreviewGenerator)
+    assert isinstance(pipeline._formula_extractor, NoOpFormulaExtractor)
+    assert isinstance(pipeline._normalizer, DefaultDocumentNormalizer)
+    assert isinstance(pipeline._artifact_store, S3ExamImportArtifactStore)
+    assert isinstance(pipeline._structure_resolver, HybridStructureResolver)
+
+
+def test_build_configured_exam_import_pipeline_azure_provider_wires_legacy_adapters() -> (
+    None
+):
+    settings = Settings(
+        _env_file=None,
+        openai_api_key="sk-test-fake-key",
+        azure_document_intelligence_endpoint="https://example.cognitiveservices.azure.com/",
+        azure_document_intelligence_api_key="fake-azure-key",
+        exam_import_pipeline_mode="real",
+        exam_import_ocr_provider="azure",
+    )
+
+    pipeline = build_configured_exam_import_pipeline(settings)
+
     assert isinstance(pipeline._document_extractor, ExamImportDocumentExtractor)
     assert isinstance(pipeline._preview_generator, PdfPreviewGenerator)
     assert isinstance(pipeline._formula_extractor, Pix2TexFormulaExtractor)
-    assert isinstance(pipeline._normalizer, DefaultDocumentNormalizer)
-    assert isinstance(pipeline._artifact_store, S3ExamImportArtifactStore)
 
 
 def test_build_real_exam_import_pipeline_instantiates_with_explicit_adapters() -> None:

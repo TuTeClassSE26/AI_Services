@@ -1,8 +1,8 @@
 """Stable stage boundaries for the exam import pipeline.
 
 Provider-specific implementations should live in separate modules and implement
-these protocols. The pipeline must not depend directly on Azure, Pix2Tex, or a
-specific LLM SDK.
+these protocols. The pipeline must not depend directly on Azure, Pix2Tex,
+Mathpix, or a specific LLM SDK.
 """
 
 from collections.abc import Mapping

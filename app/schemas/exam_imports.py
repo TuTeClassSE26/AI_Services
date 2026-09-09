@@ -19,6 +19,10 @@ EXAM_IMPORT_FAILED_ROUTING_KEY = "exam.import.failed.v1"
 class SourceDocumentType(StrEnum):
     PDF = "pdf"
     DOCX = "docx"
+    PPTX = "pptx"
+    DOC = "doc"
+    WPD = "wpd"
+    ODT = "odt"
 
 
 class BlockType(StrEnum):
@@ -29,6 +33,7 @@ class BlockType(StrEnum):
 
 
 class CandidateSource(StrEnum):
+    MATHPIX = "mathpix"
     AZURE = "azure"
     OMML = "omml"
     PIX2TEX = "pix2tex"
@@ -138,6 +143,7 @@ class StructuredQuestion(APIModel):
     stem: str = Field(min_length=1)
     choices: list[QuestionChoice] = Field(default_factory=list)
     answer: str | None = None
+    image: str | None = None
     source_block_ids: list[UUID] = Field(default_factory=list)
     metadata: dict[str, Any] = Field(default_factory=dict)
 

@@ -13,6 +13,7 @@ from app.schemas.exam_imports import (
     StructuredQuestion,
 )
 from app.services.exam_import.post_validation_rules import (
+    ForbiddenAnswerRule,
     MissingChoiceRule,
     MissingFigureRule,
     PostValidationLatexRule,
@@ -274,3 +275,15 @@ async def test_default_post_validator_e2e(sample_blocks: list[DocumentBlock]) ->
 
     issues = await validator.validate(sample_blocks, [valid_q])
     assert issues == []
+
+
+def test_forbidden_answer_rule_flags_solved_keys() -> None:
+    question = StructuredQuestion(
+        sequence=1,
+        stem="Câu 1",
+        answer="A",
+        source_block_ids=[],
+    )
+    issues = ForbiddenAnswerRule().validate([], [question])
+    assert len(issues) == 1
+    assert issues[0].metadata["reason"] == "forbidden_answer_extraction"
