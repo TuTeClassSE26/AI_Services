@@ -421,6 +421,115 @@ class PostValidationLatexRule:
         return None, None, None
 
 
+class FormulaPlaceholderRule:
+    """Flags stems/choices that still contain formula placeholders after structure resolve."""
+
+    PLACEHOLDER_RE = re.compile(r"(:formula:|\[formula\])", re.IGNORECASE)
+
+    def validate(
+        self,
+        blocks: list[DocumentBlock],
+        questions: list[StructuredQuestion],
+    ) -> list[ReviewIssue]:
+        issues: list[ReviewIssue] = []
+        for question in questions:
+            page_num, block_id, bbox = self._find_primary_location(question, blocks)
+            targets: list[tuple[str, str]] = [("stem", question.stem or "")]
+            for choice in question.choices:
+                targets.append((f"choice_{choice.label}", choice.content or ""))
+            for target, text in targets:
+                if not self.PLACEHOLDER_RE.search(text):
+                    continue
+                issues.append(
+                    ReviewIssue(
+                        page_number=page_num,
+                        block_id=block_id,
+                        bbox=bbox,
+                        issue_type=ReviewIssueType.STRUCTURE_ANOMALY,
+                        severity=RiskSeverity.HIGH,
+                        message=(
+                            f"Question {target} still contains formula placeholder "
+                            f"(:formula: / [formula])"
+                        ),
+                        metadata={
+                            "question_id": str(question.question_id),
+                            "target": target,
+                            "reason": "formula_placeholder",
+                        },
+                    )
+                )
+        return issues
+
+    @staticmethod
+    def _find_primary_location(
+        question: StructuredQuestion,
+        blocks: list[DocumentBlock],
+    ) -> tuple[int, UUID | None, BoundingBox | None]:
+        if question.source_block_ids:
+            first_id = question.source_block_ids[0]
+            for block in blocks:
+                if block.block_id == first_id:
+                    return block.page_number, block.block_id, block.bbox
+        if blocks:
+            return blocks[0].page_number, blocks[0].block_id, blocks[0].bbox
+        return 1, None, None
+
+
+class QuestionMarkerCountRule:
+    """Warn when resolved question count diverges from Câu/Question markers in text."""
+
+    MARKER_RE = re.compile(
+        r"(?:^|[\s\.\,\;\:\(\[\{])(?:Câu|Question|Bài)\s*(\d+)\b",
+        re.IGNORECASE,
+    )
+
+    def validate(
+        self,
+        blocks: list[DocumentBlock],
+        questions: list[StructuredQuestion],
+    ) -> list[ReviewIssue]:
+        marker_numbers: set[int] = set()
+        for block in blocks:
+            if block.block_type != BlockType.TEXT:
+                continue
+            text = block.text or ""
+            for match in self.MARKER_RE.finditer(f" {text}"):
+                marker_numbers.add(int(match.group(1)))
+
+        expected = len(marker_numbers)
+        actual = len(questions)
+        if expected == 0:
+            return []
+
+        delta = abs(actual - expected)
+        relative = delta / expected
+        if delta < 3 and relative <= 0.30:
+            return []
+
+        page_num = blocks[0].page_number if blocks else 1
+        block_id = blocks[0].block_id if blocks else None
+        bbox = blocks[0].bbox if blocks else None
+        return [
+            ReviewIssue(
+                page_number=page_num,
+                block_id=block_id,
+                bbox=bbox,
+                issue_type=ReviewIssueType.QUESTION_SEQUENCE_WARNING,
+                severity=RiskSeverity.HIGH,
+                message=(
+                    f"Resolved question count ({actual}) diverges from text markers "
+                    f"({expected})"
+                ),
+                metadata={
+                    "expected_from_markers": expected,
+                    "actual": actual,
+                    "marker_numbers": sorted(marker_numbers),
+                    "reason": "marker_count_mismatch",
+                },
+            )
+        ]
+
+
 def get_default_post_validation_rules() -> tuple[PostValidationRule, ...]:
     """Construct the standard tuple of post-validation rules."""
     return (
@@ -428,4 +537,6 @@ def get_default_post_validation_rules() -> tuple[PostValidationRule, ...]:
         MissingChoiceRule(),
         MissingFigureRule(),
         PostValidationLatexRule(),
+        FormulaPlaceholderRule(),
+        QuestionMarkerCountRule(),
     )

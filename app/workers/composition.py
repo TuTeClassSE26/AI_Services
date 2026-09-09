@@ -10,7 +10,7 @@ from uuid import uuid4
 
 from app.clients.azure_document_client import AzureDocumentClient
 from app.clients.openai_client import OpenAIClient
-from app.clients.pix2tex_client import Pix2TexClient
+from app.clients.pix2tex_client import FormulaOcrResult, Pix2TexClient
 from app.clients.s3_client import S3Client
 from app.core.config import Settings
 from app.pipelines.exam_import_pipeline import ExamImportPipeline
@@ -28,7 +28,6 @@ from app.schemas.exam_imports import (
 from app.services.exam_import import DefaultPostValidator, LLMStructureResolver
 from app.services.exam_import.azure_layout_extractor import AzureLayoutExtractor
 from app.services.exam_import.document_normalizer import DefaultDocumentNormalizer
-from app.services.exam_import.docx_extractor import DocxExtractor
 from app.services.exam_import.exam_document_extractor import (
     ExamImportDocumentExtractor,
 )
@@ -124,8 +123,9 @@ class FakeFormulaExtractor:
         source: SourceDocument,
         preview: PreviewDocument,
         extraction: RawExtraction,
+        formula_crops_by_source_id: dict[str, bytes] | None = None,
     ) -> list[FormulaCandidateAssignment]:
-        del source, preview, extraction
+        del source, preview, extraction, formula_crops_by_source_id
         logger.info("FakeFormulaExtractor: processing formulas")
         return []
 
@@ -167,8 +167,9 @@ class FakeStructureResolver:
         self,
         blocks: list[DocumentBlock],
         issues: list[ReviewIssue],
+        media_crops: list[Any] | None = None,
     ) -> list[StructuredQuestion]:
-        del issues
+        del issues, media_crops
         logger.info(
             "FakeStructureResolver: resolving structure for %d blocks", len(blocks)
         )
@@ -197,8 +198,9 @@ class FakeArtifactStore:
         job: Any,
         preview: PreviewDocument,
         result: Any,
+        media_crops: list[Any] | None = None,
     ) -> StoredExamImportArtifacts:
-        del preview, result
+        del preview, result, media_crops
         job_id = getattr(job, "job_id", "test-job")
         logger.info("FakeArtifactStore: saving artifacts for job=%s", job_id)
         return StoredExamImportArtifacts(
@@ -290,9 +292,10 @@ def build_real_exam_import_pipeline(
             artifact_prefix=settings.exam_import_artifact_prefix,
         )
     azure_client = AzureDocumentClient(settings)
+    # DOCX → PDF in preview; Azure-only layout (OMML/DocxExtractor deferred).
     document_extractor = ExamImportDocumentExtractor(
         AzureLayoutExtractor(azure_client),
-        DocxExtractor(),
+        docx=None,
     )
     structure_resolver = LLMStructureResolver(
         client=OpenAIClient(settings),
@@ -321,8 +324,14 @@ def build_real_exam_import_pipeline(
     )
 
 
-def _load_pix2tex_recognizer() -> Callable[[bytes], str] | None:
-    """Load LatexOCR if installed; otherwise leave Pix2Tex unconfigured."""
+def _load_pix2tex_recognizer() -> (
+    Callable[[bytes], str | FormulaOcrResult | tuple[str, float | None]] | None
+):
+    """Load LatexOCR if installed; otherwise leave Pix2Tex unconfigured.
+
+    Prefers greedy decode with mean token confidence (Math-style). Falls back
+    to ``model(image)`` with ``confidence=None`` if the confidence path fails.
+    """
     try:
         from pix2tex.cli import LatexOCR
 
@@ -336,13 +345,126 @@ def _load_pix2tex_recognizer() -> Callable[[bytes], str] | None:
 
     logger.info("Pix2Tex LatexOCR loaded")
 
-    def recognize(image_bytes: bytes) -> str:
+    def recognize(image_bytes: bytes) -> FormulaOcrResult:
         from PIL import Image
 
         image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
-        return str(model(image))
+        try:
+            latex, confidence = _recognize_with_confidence(model, image)
+            return FormulaOcrResult(latex=latex, confidence=confidence)
+        except Exception:
+            logger.warning(
+                "Pix2Tex confidence decode failed; falling back to default forward",
+                exc_info=True,
+            )
+            return FormulaOcrResult(latex=str(model(image)), confidence=None)
 
     return recognize
+
+
+def _recognize_with_confidence(ocr: Any, img: Any) -> tuple[str, float]:
+    """Greedy Pix2Tex decode returning LaTeX and mean max-token probability."""
+    import numpy as np
+    import torch
+    import torch.nn.functional as F
+    from pix2tex.cli import minmax_size
+    from pix2tex.dataset.transforms import test_transform
+    from pix2tex.utils import pad, post_process, token2str
+
+    tensor = _prepare_pix2tex_tensor(ocr, img, np=np, torch=torch, minmax_size=minmax_size, test_transform=test_transform, pad=pad)
+    with torch.no_grad():
+        model = ocr.model
+        decoder = model.decoder
+        args = model.args
+        device = tensor.device
+        temperature = float(args.get("temperature", 0.25) or 0.25)
+
+        start_tokens = torch.LongTensor([args.bos_token] * len(tensor))[:, None].to(
+            device
+        )
+        context = model.encoder(tensor)
+        eos_token = args.eos_token
+        seq_len = args.max_seq_len
+
+        was_training = decoder.net.training
+        decoder.net.eval()
+
+        out = start_tokens
+        _b, t = start_tokens.shape
+        mask = torch.full_like(out, True, dtype=torch.bool, device=device)
+        token_probs: list[float] = []
+
+        for _ in range(seq_len):
+            x = out[:, -decoder.max_seq_len :]
+            mask = mask[:, -decoder.max_seq_len :]
+            logits = decoder.net(x, mask=mask, context=context)[:, -1, :]
+            probs = F.softmax(logits / max(temperature, 1e-6), dim=-1)
+            max_prob, sample = probs.max(dim=-1)
+            token_probs.append(float(max_prob.mean().item()))
+            sample = sample.unsqueeze(-1)
+            out = torch.cat((out, sample), dim=-1)
+            mask = F.pad(mask, (0, 1), value=True)
+            if eos_token is not None and (
+                torch.cumsum(out == eos_token, 1)[:, -1] >= 1
+            ).all():
+                break
+
+        out = out[:, t:]
+        decoder.net.train(was_training)
+        conf = sum(token_probs) / len(token_probs) if token_probs else 0.0
+        conf = max(0.0, min(1.0, conf))
+        pred = post_process(token2str(out, ocr.tokenizer)[0])
+    latex = str(pred).strip() if pred is not None else ""
+    if latex.startswith("$$") and latex.endswith("$$"):
+        latex = latex[2:-2].strip()
+    elif latex.startswith("$") and latex.endswith("$"):
+        latex = latex[1:-1].strip()
+    return latex, conf
+
+
+def _prepare_pix2tex_tensor(
+    ocr: Any,
+    img: Any,
+    *,
+    np: Any,
+    torch: Any,
+    minmax_size: Any,
+    test_transform: Any,
+    pad: Any,
+) -> Any:
+    """Replicate LatexOCR preprocessing up to the model input tensor."""
+    from PIL import Image
+
+    img = minmax_size(pad(img), ocr.args.max_dimensions, ocr.args.min_dimensions)
+    if ocr.image_resizer is not None and not ocr.args.no_resize:
+        with torch.no_grad():
+            input_image = img.convert("RGB").copy()
+            r, w, h = 1, input_image.size[0], input_image.size[1]
+            for _ in range(10):
+                h = int(h * r)
+                img = pad(
+                    minmax_size(
+                        input_image.resize(
+                            (w, h),
+                            Image.Resampling.BILINEAR
+                            if r > 1
+                            else Image.Resampling.LANCZOS,
+                        ),
+                        ocr.args.max_dimensions,
+                        ocr.args.min_dimensions,
+                    )
+                )
+                t = test_transform(image=np.array(img.convert("RGB")))["image"][
+                    :1
+                ].unsqueeze(0)
+                w = (ocr.image_resizer(t.to(ocr.args.device)).argmax(-1).item() + 1) * 32
+                if w == img.size[0]:
+                    break
+                r = w / img.size[0]
+    else:
+        arr = np.array(pad(img).convert("RGB"))
+        t = test_transform(image=arr)["image"][:1].unsqueeze(0)
+    return t.to(ocr.args.device)
 
 
 def build_worker_runtime(

@@ -14,13 +14,15 @@ from app.clients.azure_document_client import (
     AzureLayoutResult,
     flatten_polygon,
     layout_result_from_analyze_result,
+    merge_page_layouts,
+    remap_layout_to_page,
 )
 from app.core.config import Settings
 from app.core.exceptions import PermanentJobError, RetryableJobError
 from app.schemas.exam_imports import BlockType, CandidateSource, SourceDocumentType
+from app.services.exam_import.azure_crop_geometry import normalize_polygon
 from app.services.exam_import.azure_layout_extractor import (
     AzureLayoutExtractor,
-    normalize_polygon,
 )
 from app.services.exam_import_stages import PreviewDocument, SourceDocument
 from azure.core.exceptions import HttpResponseError, ServiceRequestError
@@ -137,6 +139,9 @@ async def test_valid_layout_maps_to_raw_extraction() -> None:
     ]
     assert {block.page_number for block in result.blocks} == {1, 2}
     assert all(block.bbox is not None for block in result.blocks)
+    assert all(
+        "azure_bbox_inches" in block.metadata for block in result.blocks if block.bbox
+    )
     assert all(block.source_id.startswith("azure-") for block in result.blocks)
     assert all(block.candidate is not None for block in result.blocks)
     low_confidence = [
@@ -148,7 +153,10 @@ async def test_valid_layout_maps_to_raw_extraction() -> None:
     ]
     assert low_confidence
     assert all(type(block).__module__.startswith("app.") for block in result.blocks)
-    client.analyze_layout.assert_awaited_once_with(preview.pdf_content)
+    client.analyze_layout.assert_awaited_once_with(
+        preview.pdf_content,
+        page_count=preview.page_count,
+    )
 
 
 @pytest.mark.asyncio
@@ -286,7 +294,7 @@ async def test_client_maps_timeout_to_retryable() -> None:
     client = AzureDocumentClient(Settings(), sdk_client=sdk)
 
     with pytest.raises(RetryableJobError, match="timed out"):
-        await client.analyze_layout(b"%PDF-1.4")
+        await client.analyze_layout(b"%PDF-1.4", page_count=1)
 
 
 @pytest.mark.asyncio
@@ -299,7 +307,7 @@ async def test_client_maps_rate_limit_to_retryable() -> None:
     client = AzureDocumentClient(Settings(), sdk_client=sdk)
 
     with pytest.raises(RetryableJobError):
-        await client.analyze_layout(b"%PDF-1.4")
+        await client.analyze_layout(b"%PDF-1.4", page_count=1)
 
 
 @pytest.mark.asyncio
@@ -312,7 +320,7 @@ async def test_client_maps_unauthorized_to_permanent() -> None:
     client = AzureDocumentClient(Settings(), sdk_client=sdk)
 
     with pytest.raises(PermanentJobError):
-        await client.analyze_layout(b"%PDF-1.4")
+        await client.analyze_layout(b"%PDF-1.4", page_count=1)
 
 
 @pytest.mark.asyncio
@@ -324,7 +332,7 @@ async def test_client_maps_network_error_to_retryable() -> None:
     client = AzureDocumentClient(Settings(), sdk_client=sdk)
 
     with pytest.raises(RetryableJobError):
-        await client.analyze_layout(b"%PDF-1.4")
+        await client.analyze_layout(b"%PDF-1.4", page_count=1)
 
 
 @pytest.mark.asyncio
@@ -509,7 +517,7 @@ async def test_client_maps_payload_too_large_to_permanent() -> None:
     client = AzureDocumentClient(Settings(), sdk_client=sdk)
 
     with pytest.raises(PermanentJobError, match="too large"):
-        await client.analyze_layout(b"%PDF-1.4")
+        await client.analyze_layout(b"%PDF-1.4", page_count=1)
 
 
 @pytest.mark.asyncio
@@ -523,7 +531,7 @@ async def test_client_timeout_covers_initial_azure_request() -> None:
     client = AzureDocumentClient(Settings(), timeout_seconds=0.05, sdk_client=sdk)
 
     with pytest.raises(RetryableJobError, match="timed out"):
-        await client.analyze_layout(b"%PDF-1.4")
+        await client.analyze_layout(b"%PDF-1.4", page_count=1)
 
 
 def test_flatten_polygon_accepts_point_objects() -> None:
@@ -560,3 +568,83 @@ def test_layout_result_maps_point_style_polygons() -> None:
 
     assert len(mapped.regions) == 1
     assert mapped.regions[0].polygon == (1.0, 3.0, 4.0, 3.0, 4.0, 4.0, 1.0, 4.0)
+
+
+def test_remap_layout_forces_requested_page_number() -> None:
+    layout = AzureLayoutResult(
+        pages=(AzureLayoutPage(page_number=1, width=8.5, height=11.0),),
+        regions=(
+            AzureLayoutRegion(
+                kind="table",
+                page_number=1,
+                text="grid",
+                polygon=(1.0, 2.0, 3.0, 2.0, 3.0, 4.0, 1.0, 4.0),
+            ),
+        ),
+    )
+    remapped = remap_layout_to_page(layout, 3)
+    assert remapped.pages[0].page_number == 3
+    assert remapped.regions[0].page_number == 3
+    assert remapped.regions[0].polygon == layout.regions[0].polygon
+
+
+def test_merge_page_layouts_keeps_real_page_indices() -> None:
+    page1 = AzureLayoutResult(
+        pages=(AzureLayoutPage(page_number=1, width=8.5, height=11.0),),
+        regions=(
+            AzureLayoutRegion(
+                kind="text",
+                page_number=1,
+                text="A",
+                polygon=(0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0),
+            ),
+        ),
+    )
+    page2 = AzureLayoutResult(
+        pages=(AzureLayoutPage(page_number=1, width=8.5, height=11.0),),
+        regions=(
+            AzureLayoutRegion(
+                kind="text",
+                page_number=1,
+                text="B",
+                polygon=(0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0),
+            ),
+        ),
+    )
+    merged = merge_page_layouts([(1, page1), (2, page2)])
+    assert [page.page_number for page in merged.pages] == [1, 2]
+    assert [region.page_number for region in merged.regions] == [1, 2]
+    assert [region.text for region in merged.regions] == ["A", "B"]
+
+
+@pytest.mark.asyncio
+async def test_client_calls_azure_per_page_with_math_kwargs() -> None:
+    from azure.ai.documentintelligence.models import (
+        AnalyzeDocumentRequest,
+        DocumentContentFormat,
+    )
+
+    empty_result = SimpleNamespace(
+        pages=[SimpleNamespace(page_number=1, width=8.5, height=11.0, formulas=[])],
+        paragraphs=[],
+        tables=[],
+        figures=[],
+    )
+    poller = AsyncMock()
+    poller.result.return_value = empty_result
+    sdk = AsyncMock()
+    sdk.begin_analyze_document.return_value = poller
+    client = AzureDocumentClient(Settings(), sdk_client=sdk)
+
+    mapped = await client.analyze_layout(b"%PDF-1.4 stub", page_count=2)
+
+    assert len(mapped.pages) == 2
+    assert sdk.begin_analyze_document.await_count == 2
+    first_kwargs = sdk.begin_analyze_document.await_args_list[0].kwargs
+    second_kwargs = sdk.begin_analyze_document.await_args_list[1].kwargs
+    assert first_kwargs["pages"] == "1"
+    assert second_kwargs["pages"] == "2"
+    assert first_kwargs["output_content_format"] == DocumentContentFormat.MARKDOWN
+    assert isinstance(first_kwargs["body"], AnalyzeDocumentRequest)
+    assert first_kwargs["body"].bytes_source == b"%PDF-1.4 stub"
+

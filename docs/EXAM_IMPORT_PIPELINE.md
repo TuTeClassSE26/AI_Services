@@ -21,6 +21,10 @@ Repo đã có:
 
 `AzureDocumentClient.analyze` vẫn raise `NotImplementedError`; exam import dùng `analyze_layout`.
 
+Azure layout (Math parity): gọi `prebuilt-layout` **từng trang** (`pages="N"`),
+`AnalyzeDocumentRequest(bytes_source=...)`, `output_content_format=MARKDOWN`,
+`features=[FORMULAS]`, rồi merge + remap `page_number` về chỉ số trang preview thật.
+
 ## 2. Mục tiêu và nguyên tắc
 
 Luồng MVP:
@@ -133,6 +137,20 @@ Quy tắc xử lý message:
 
 ## 5. Pipeline stage contract
 
+Thứ tự **thực thi Math-like** (DOCX → PDF rồi xử lý thuần PDF):
+
+```text
+download → preview (DOCX→PDF) → Azure extract
+  → normalize (Azure blocks)
+  → crop fig/table/formula
+  → Pix2Tex trên formula crops
+  → normalize + formula_decision rules
+  → risk → GPT (tách câu / gắn image / sửa + đáp án) → validate
+  → S3: preview + pages + fig/table crops (+ formula nếu KEEP) + result.json
+```
+
+`DocxExtractor`/OMML merge **tạm không wire** (backlog). Progress enum vẫn dùng tên stage cũ; normalize có thể báo trước `processingFormulas` vì crop/Pix nằm trong nhóm formulas.
+
 Thứ tự nằm trong `app/pipelines/exam_import_pipeline.py`:
 
 ```text
@@ -194,6 +212,12 @@ stage còn lại.
 - `bbox`: tọa độ normalized so với canonical preview.
 - `candidates`: các dự đoán từ Azure/OMML/Pix2Tex/teacher.
 - `metadata`: chỉ dùng cho dữ liệu phụ, không thay thế field có contract rõ.
+  Ví dụ: `formula_decision`, `chosen_latex`, `crop_filename` (`fig_1.png` / …).
+
+### `StructuredQuestion`
+
+- `image` (optional): basename crop Math-style (`fig_N.png` / `table_N.png`) khi câu gắn hình/bảng.
+- Formula vẫn ưu tiên LaTeX trong `stem`; `formula_*.png` chủ yếu cho review/debug metadata.
 
 ### `Candidate`
 
@@ -216,10 +240,19 @@ Key đề xuất:
 imports/{jobId}/original-reference.json
 imports/{jobId}/preview.pdf
 imports/{jobId}/pages/0001.png
-imports/{jobId}/crops/{blockId}.png
+imports/{jobId}/crops/fig_1.png
+imports/{jobId}/crops/table_1.png
+imports/{jobId}/crops/formula_1.png
 imports/{jobId}/result.json
 imports/{jobId}/provider/azure.json
 ```
+
+Media crops are Math-style PNGs (`fig_N` / `table_N` / `formula_N`) produced from
+IMAGE/TABLE/FORMULA bboxes on `preview.pdf`. `StructuredQuestion.image` stores the
+basename (e.g. `table_1.png`); full object key is
+`imports/{jobId}/crops/{filename}`. **By default** (`EXAM_IMPORT_KEEP_FORMULA_CROPS=false`)
+only `fig_*` / `table_*` are uploaded; `formula_*` stay in-memory for Pix2Tex/GPT.
+Completion events still only require `preview.pdf` + `result.json` refs.
 
 `result.json` chứa `ExamImportResult`. Completion event chỉ chứa key tới result,
 preview và issue summary. Ghi lại cùng một key phải an toàn; nếu muốn giữ lịch sử
@@ -352,7 +385,21 @@ Integration test RabbitMQ phải xác minh ít nhất:
 - DOCX preview cần LibreOffice headless trong worker image (hoặc trên PATH nếu chạy host).
 - Pix2Tex chạy CPU, load lazy; thiếu package hoặc lỗi load model thì formula OCR `PermanentJobError`.
 - OMML không match Azure region thì `bbox=None` và `needs_review`.
-- GPT so candidate, không coi `candidates[0]` hay `preferred_hint` là ground truth; structure vẫn có thể sai.
-- Scan/handwriting kém hơn PDF text; fixture `sample_scan.pdf` là raster synthetic, không phải đề thi thật.
+- Nhiều đề Word cũ nhúng công thức dạng **OLE/WMF** (không phải OMML). `DocxExtractor` không chuyển OLE → LaTeX; sau LibreOffice convert, formula phụ thuộc Azure layout + Pix2Tex trên `preview.pdf`. Fixture `11_ktra-gt-chuong-i-ham-so-de-1_chinh sua.docx` thuộc nhóm này.
+- GPT structure: **theo trang** (port Math) — mỗi `page_number` một GPT call, mang `unfinished_from_previous_page` khi stem Đúng/Sai dở trang, rồi `merge_split_essay_questions` + renumber `sequence`. Trong trang quá dài mới window theo `max_blocks_per_batch`. Prompt cứng: một object / `Câu N`; PHẦN II giữ a–d cùng stem. Post-process: drop hallucinate / formula-only invented, dedupe sequence gần trùng, thay `:formula:`/`[formula]` **tuần tự** theo FORMULA `source_block_ids` (lock/`chosen_latex`); post-validate `FormulaPlaceholderRule` + `QuestionMarkerCountRule`.
+- **Media crops** (port Math): Azure → crop → Pix2Tex trên `formula_*` → rules → GPT. Upload S3 `fig_`/`table_`; `formula_*` mặc định không lưu (`EXAM_IMPORT_KEEP_FORMULA_CROPS`). GPT 3 việc: tách câu; gắn `image` fig/table (multimodal khi có hình); sửa chỗ chưa chắc + `questionType` mcq/essay + `answers[]` (nhiều đáp án đúng được).
+- **Formula decision**: geometry/vector + `math_structure_conflict` + **OCR garbage gate** (nested `\scriptstyle` / `\mathrm{semmmm}`) — không lock Pix junk.
+- DOCX: chỉ LibreOffice→PDF + Azure; OMML/`DocxExtractor` tạm tắt.
+- **Formula decision** (port Math): sau normalize gắn `metadata.formula_decision` = `lock` | `needs_llm` | `review` | `not_formula`; GPT nhận 3 bucket; thêm `has_invalid_latex` / `identity_conflict` / `prefer_azure_on_identity`. Risk bỏ `formulaConflict` khi đã `lock`/`not_formula`.
+- Pix2Tex: crop ưu tiên **PDF Matrix(2,2)** từ `preview.pdf_content` (fallback PNG trang 96 DPI); recognizer trả `FormulaOcrResult` (LaTeX + mean token confidence khi decode path chạy được).
+- Đo quality: `quality_exam_import_local.py` trên `detoan1trang.pdf` (kỳ vọng ~8 câu, giảm `:formula:` sót / conflict). Re-measure sau port này khi Docker Desktop bật + rebuild/cp worker.
+- Scan/handwriting kém hơn PDF text; fixture `sample_scan.pdf` / `detoan1trang.pdf` là raster, không phải OCR golden wording.
 - Default `pytest -q` bỏ qua `requires_broker` và `requires_providers`. Smoke thật tốn token và cần `.env`.
 - Log không được chứa file content, credential, hoặc presigned URL.
+- Schema `ExamImportResult` / message contracts: **Lâm** map theo `ai-services-integration-contract.md` (BE). Field optional mới: `questions[].image` (basename crop). Completed event **không** bắt buộc liệt kê crop keys.
+
+### Blockers còn lại cho team
+
+- **Lâm:** BE integration contract (RMQ topology, S3 keys `imports/{jobId}/...`, command/events, adapter `result.json` ↔ BE loader).
+- **Kiệt (sau):** OLE/WMF native không nằm MVP; cải thiện tiếp qua path preview→Azure→Pix2Tex + đo quality lại 2 đề thật.
+- **Huy/BE:** mapping `ExamImportResult` → Exam sau khi AI artifact + event xanh.

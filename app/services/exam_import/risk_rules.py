@@ -86,13 +86,30 @@ class LowConfidenceRule:
 class CandidateConflictRule:
     """Detects value disagreements among candidates from the same or multiple sources."""
 
+    _PLACEHOLDER_VALUES = frozenset(
+        {
+            "",
+            "[formula]",
+            ":formula:",
+        }
+    )
+
     def evaluate_block(self, block: DocumentBlock) -> list[ReviewIssue]:
+        decision = (block.metadata or {}).get("formula_decision")
+        if decision in {"lock", "not_formula"}:
+            return []
+
         if len(block.candidates) <= 1:
             return []
 
-        distinct_values = list(
-            dict.fromkeys(self._normalize_text(c.value) for c in block.candidates)
-        )
+        comparable = [
+            self._normalize_text(c.value)
+            for c in block.candidates
+            if not self._is_placeholder(c.value)
+        ]
+        # Drop empty after normalize (whitespace-only / braces-only noise).
+        comparable = [value for value in comparable if value]
+        distinct_values = list(dict.fromkeys(comparable))
         if len(distinct_values) <= 1:
             return []
 
@@ -104,7 +121,7 @@ class CandidateConflictRule:
         )
 
         if len(distinct_sources) > 1:
-            sources_str = ", ".join(distinct_sources)
+            sources_str = ", ".join(str(s) for s in distinct_sources)
             msg = (
                 f"Conflicting candidate values across multiple sources ({sources_str})"
             )
@@ -124,9 +141,23 @@ class CandidateConflictRule:
             )
         ]
 
+    @classmethod
+    def _is_placeholder(cls, text: str) -> bool:
+        stripped = (text or "").strip().casefold()
+        return stripped in cls._PLACEHOLDER_VALUES
+
     @staticmethod
     def _normalize_text(text: str) -> str:
-        return re.sub(r"\s+", "", text).strip()
+        """Normalize LaTeX/text for equality checks only (does not rewrite candidates)."""
+        value = re.sub(r"\s+", "", (text or "").strip())
+        # x^2 ≡ x^{2}; collapse single-token braces repeatedly.
+        previous = None
+        while previous != value:
+            previous = value
+            value = re.sub(r"\^\{([^{}]+)\}", r"^\1", value)
+            value = re.sub(r"_\{([^{}]+)\}", r"_\1", value)
+            value = re.sub(r"\{([^{}]+)\}", r"\1", value)
+        return value
 
 
 class UnbalancedLatexRule:
@@ -191,6 +222,36 @@ class UnbalancedLatexRule:
         return not stack and (dollar_count % 2 == 0)
 
 
+class OcrGarbageLatexRule:
+    """Flag nested scriptstyle / nonsense mathrm even when rules locked a value."""
+
+    def evaluate_block(self, block: DocumentBlock) -> list[ReviewIssue]:
+        from app.services.exam_import.formula_decision import looks_like_ocr_garbage
+
+        if block.block_type != BlockType.FORMULA:
+            return []
+        chosen = (block.metadata or {}).get("chosen_latex") or ""
+        texts = [chosen, block.text or ""]
+        texts.extend(c.value for c in block.candidates)
+        for content in dict.fromkeys(t for t in texts if t):
+            if looks_like_ocr_garbage(content):
+                return [
+                    ReviewIssue(
+                        page_number=block.page_number,
+                        block_id=block.block_id,
+                        bbox=block.bbox,
+                        issue_type=ReviewIssueType.INVALID_LATEX,
+                        severity=RiskSeverity.HIGH,
+                        message="OCR garbage LaTeX (nested scriptstyle / nonsense mathrm)",
+                        candidates=block.candidates,
+                        metadata={"formula_decision": (block.metadata or {}).get(
+                            "formula_decision"
+                        )},
+                    )
+                ]
+        return []
+
+
 def get_default_risk_rules(
     confidence_threshold: float = 0.75,
 ) -> tuple[RiskRule, ...]:
@@ -200,4 +261,5 @@ def get_default_risk_rules(
         LowConfidenceRule(confidence_threshold=confidence_threshold),
         CandidateConflictRule(),
         UnbalancedLatexRule(),
+        OcrGarbageLatexRule(),
     )

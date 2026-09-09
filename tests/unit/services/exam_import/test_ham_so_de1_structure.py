@@ -206,7 +206,11 @@ def test_docx_zip_has_ole_wmf_formulas_and_two_drawings() -> None:
 
 @pytest.mark.asyncio
 async def test_docx_extractor_finds_eighteen_stems_and_two_images() -> None:
-    """OOXML layer: stems + graph/BBT drawings; OLE formulas are not OMML yet."""
+    """OOXML layer: stems + graph/BBT drawings; OLE/WMF formulas are not OMML.
+
+    Formula content for this fixture is expected only after LibreOffice preview
+    → Azure layout → Pix2Tex (AI-04 known limitation).
+    """
     source = SourceDocument(
         _DOCX.read_bytes(),
         SourceDocumentType.DOCX,

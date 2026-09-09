@@ -5,7 +5,7 @@ from __future__ import annotations
 import time
 
 import pytest
-from app.clients.pix2tex_client import Pix2TexClient
+from app.clients.pix2tex_client import FormulaOcrResult, Pix2TexClient
 from app.core.config import get_settings
 from app.core.exceptions import PermanentJobError, RetryableJobError
 
@@ -48,7 +48,16 @@ async def test_timeout_is_retryable() -> None:
 @pytest.mark.asyncio
 async def test_strips_latex_and_maps_none_to_empty() -> None:
     client = Pix2TexClient(recognizer=lambda _image: "  \\frac{a}{b}  ")
-    assert await client.recognize(b"png") == r"\frac{a}{b}"
+    result = await client.recognize(b"png")
+    assert result.latex == r"\frac{a}{b}"
+    assert result.confidence is None
 
     empty_client = Pix2TexClient(recognizer=lambda _image: None)  # type: ignore[arg-type,return-value]
-    assert await empty_client.recognize(b"png") == ""
+    assert (await empty_client.recognize(b"png")).latex == ""
+
+
+@pytest.mark.asyncio
+async def test_tuple_recognizer_preserves_confidence() -> None:
+    client = Pix2TexClient(recognizer=lambda _image: (r"x^2", 0.91))
+    result = await client.recognize(b"png")
+    assert result == FormulaOcrResult(latex=r"x^2", confidence=0.91)
