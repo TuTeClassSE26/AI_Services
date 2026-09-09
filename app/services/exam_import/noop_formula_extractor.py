@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Mapping
 
 from app.services.exam_import_stages import (
     FormulaCandidateAssignment,
@@ -22,7 +23,8 @@ class NoOpFormulaExtractor:
         source: SourceDocument,
         preview: PreviewDocument,
         extraction: RawExtraction,
+        formula_crops_by_source_id: Mapping[str, bytes] | None = None,
     ) -> list[FormulaCandidateAssignment]:
-        del source, preview, extraction
+        del source, preview, extraction, formula_crops_by_source_id
         logger.info("NoOpFormulaExtractor: skipping formula OCR")
         return []

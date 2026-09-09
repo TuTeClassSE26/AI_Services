@@ -85,6 +85,13 @@ def sample_text_pdf_bytes() -> bytes:
 
 
 @pytest.fixture(scope="session")
+def sample_scan_pdf_bytes() -> bytes:
+    path = FIXTURE_DIR / "sample_scan.pdf"
+    assert path.exists(), f"Missing fixture: {path}"
+    return path.read_bytes()
+
+
+@pytest.fixture(scope="session")
 def detoan1trang_pdf_bytes() -> bytes:
     path = FIXTURE_DIR / "detoan1trang.pdf"
     assert path.exists(), f"Missing fixture: {path}"

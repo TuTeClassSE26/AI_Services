@@ -2,9 +2,12 @@
 
 import json
 import logging
+import re
+from collections import defaultdict
 from difflib import SequenceMatcher
-from typing import Any
+from typing import Any, Literal
 from uuid import UUID
+import base64
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -16,6 +19,7 @@ from app.core.exceptions import (
     RetryableJobError,
 )
 from app.schemas.exam_imports import (
+    BlockType,
     CandidateSource,
     DocumentBlock,
     QuestionChoice,
@@ -26,8 +30,33 @@ from app.services.exam_import.markdown_math import (
     first_markdown_image_filename,
     normalize_math_delimiters_outside_tables,
 )
+from app.services.exam_import.latex_postprocess import (
+    apply_latex_postprocess,
+    uncertain_text_from_blocks,
+)
+from app.services.exam_import.media_crop import CroppedMedia
+from app.services.exam_import.formula_decision import looks_like_ocr_garbage
+from app.services.exam_import.question_merge import (
+    UnfinishedQuestion,
+    cau_numbers_in_blocks,
+    cau_numbers_in_questions,
+    merge_split_questions,
+    pages_for_cau_numbers,
+    renumber_sequences,
+    unfinished_from_last_question,
+)
 
 logger = logging.getLogger(__name__)
+
+_FORMULA_PLACEHOLDER_RE = re.compile(
+    r"(:formula:|\[formula\])",
+    re.IGNORECASE,
+)
+_FORBIDDEN_FORMULA_TEXT_RE = re.compile(
+    r"(?i)(công thức không rõ|công thức bị thiếu|thiếu dữ liệu gốc|\(formula\)|\bcông thức không rõ\b)",
+)
+_QUESTION_MARKER_RE = re.compile(r"(?i)^(Câu|PHẦN)\s+")
+_CHOICE_LINE_RE = re.compile(r"(?i)^[A-D][\.\)]\s*")
 
 
 class _LlmStructuredModel(BaseModel):
@@ -62,7 +91,11 @@ class ExtractedQuestionItem(_LlmStructuredModel):
         description="The sequence/number of the question if present (e.g., 1 for 'Câu 1')",
     )
     stem: str = Field(
-        description="The main question text or statement, including any math/tables inline.",
+        description=(
+            "Full question content in document reading order: interleave plain text, "
+            "embedded $LaTeX$ formulas, and references to fig_/table_ images. "
+            "Never omit, summarize, or reorder blocks."
+        ),
     )
     choices: list[ExtractedChoice] = Field(
         default_factory=list,
@@ -71,9 +104,23 @@ class ExtractedQuestionItem(_LlmStructuredModel):
     answer: str | None = Field(
         default=None,
         description=(
-            "Always null. Do not solve the question or invent an answer key. "
-            "Only copy a printed answer-key label when the caller explicitly "
-            "enables answer extraction."
+            "Always null unless answer-key extraction is enabled. "
+            "Do not solve the question. Compat: comma-joined multi answers when enabled."
+        ),
+    )
+    answers: list[str] = Field(
+        default_factory=list,
+        description="MCQ correct option labels (one or many). Empty for essay.",
+    )
+    question_type: Literal["mcq", "essay"] | None = Field(
+        default=None,
+        description="mcq when A/B/C/D choices exist; essay for tự luận / chứng minh.",
+    )
+    image: str | None = Field(
+        default=None,
+        description=(
+            "Crop or Mathpix figure filename (fig_*.png / table_*.png) when the "
+            "stem refers to a figure or table; null otherwise."
         ),
     )
     source_block_ids: list[str] = Field(
@@ -119,17 +166,56 @@ class ExtractedQuestionsResponse(_LlmStructuredModel):
     )
 
 
-SYSTEM_PROMPT = """You are an expert exam structure parser for high school and university tests in Vietnam.
-Your task is to analyze a sequence of document blocks (which may contain text, mathematical formulas in LaTeX, tables, or image references) and resolve them into well-formed structured exam questions.
+SYSTEM_PROMPT = """You are an expert at converting Vietnamese/English Math exam pages into structured quizzes.
+
+You receive document blocks plus optional fig/table PNGs (multimodal for figures/tables only):
+1) document_blocks: OCR/layout text, formulas, tables in reading order
+2) images_metadata: fig_/table_ crop filenames — assign by context; formula_ crops are NOT question.image
+3) locked_formulas: LaTeX already decided — MUST use as-is in $...$
+4) needs_llm_formulas: conflicting / low-confidence formula CANDIDATES — first decide if each is actually math
+5) not_formulas: Azure false positives (letter inside Vietnamese word). Write as PLAIN TEXT, never as $LaTeX$
+6) uncertain_text: low-confidence OCR paragraphs — prefer clearer nearby text / locked LaTeX
+
+Azure may replace a detected formula with :formula: in nearest_paragraph.
+Example false positive: "Một trạm :formula: tế" + latex "y" → the word is "y tế", NOT a formula.
+
+Your job: extract questions. For math:
+- locked_formulas: copy latex EXACTLY into stem/choices. Do NOT rewrite.
+- not_formulas: restore plain word (replace :formula: with plain_letter). Do NOT wrap in $.
+- needs_llm_formulas: read nearest_text + azure + pix2tex.
+  If letter/syllable inside Vietnamese prose, treat like not_formulas (plain text).
+  If nearest_text looks like MCQ options (A. -1. B. 2.) and latex is A/B/C/D label, put label in choices; math is only the number/expression.
+  Prefer suggested_latex when provided. Choose azure, pix2tex, OR corrected LaTeX — not confidence alone.
+  When azure/pix disagree on point labels (A vs d) or N^* vs N^n, prefer plausible Azure uppercase/digit forms.
+- Do NOT invent visual details from figures; set image to matching fig_/table_ filename when stem refers to one.
+
+Output schema (strict JSON fields):
+- questions[].sequence: Câu number when visible
+- questions[].stem: Markdown + $LaTeX$ in block order
+- questions[].choices: [{label, content, source_block_ids}] for MCQ
+- questions[].question_type: "mcq" or "essay"
+- questions[].answers: correct MCQ label(s); empty for essay
+- questions[].answer: comma-joined answers or null for essay
+- questions[].image: fig_*.png / table_*.png or null
+- questions[].source_block_ids: every block used for that question
 
 Rules:
-1. Identify Question Boundaries: Look for markers such as 'Câu 1:', 'Câu 2.', 'Question 1:', 'Bài 1:', etc.
-2. Handle Multi-part & Page-Split Questions: Questions that span across multiple blocks or pages must be grouped into a single StructuredQuestion.
-3. Multiple Choice: Extract choices with labels 'A', 'B', 'C', 'D' (or 'A.', 'B.', etc.). LaTeX `\\begin{itemize}...\\item[A.]...\\end{itemize}` is a choice list — put those items in `choices`, never leave A–D in the stem. A later page that continues with `\\item[C.]` / `\\item[D.]` (no new `Câu N`) belongs to the open question. Preserve math delimiters `$...$` / `$$...$$` / `\\(...\\)` / `\\[...\\]`, LaTeX `tabular`, `<smiles>…</smiles>`, and `![](filename)` for figures. Never rewrite `$y=f(x)$` as `(y=f(x))`. Never convert LaTeX `tabular` or replace tables or images with `[table:]` or `[image:]` placeholders.
-4. Context & Images: If an image or table block belongs to a question stem or choice, include its block_id in `source_block_ids` and keep the markdown table or `![](filename)` in the stem/content.
-5. Candidates are alternatives, not ranked answers: never treat the first list item or `preferred_hint` as ground truth. Use review issues and compare every candidate. When one LaTeX value is required, prefer Mathpix, then OMML, then Pix2Tex, then Azure.
-6. Traceability: Every question and choice MUST track the exact `source_block_ids` (UUIDs) from which it was constructed.
-7. Do not solve questions. Do not compute, infer, or invent answer keys. Do not OCR a PDF or detect bounding boxes. Set `answer` to null unless answer-key extraction is enabled and the document text itself contains an explicit answer table for that question.
+- Extract ONLY questions on THIS page/chunk.
+- question_type="mcq" if A/B/C/D options exist; options ONLY in choices.
+- LaTeX `\\begin{itemize}...\\item[A.]...\\end{itemize}` is a choice list — put those items in `choices`, never leave A–D in the stem. A later page that continues with `\\item[C.]` / `\\item[D.]` (no new `Câu N`) belongs to the open question.
+- Preserve math delimiters `$...$` / `$$...$$` / `\\(...\\)` / `\\[...\\]`, LaTeX `tabular`, `<smiles>…</smiles>`, and `![](filename)` for figures. Never rewrite `$y=f(x)$` as `(y=f(x))`. Never convert LaTeX `tabular` or replace tables or images with `[table:]` or `[image:]` placeholders.
+- question_type="essay" for tự luận / chứng minh / đúng-sai without A–D; choices=[].
+- PHẦN II (Đúng/Sai): ONE question per "Câu N"; stem AND a)b)c)d) in same content — never split.
+- unfinished_from_previous_page: merge continuation into ONE question; no orphan a)b)c)d).
+- If page ends mid-stem without a)b)c)d), emit partial essay so next page can merge.
+- PHẦN III (trả lời ngắn): one object per "Câu N".
+- tables[].following_text MUST appear in stem AFTER table reference.
+- MCQ: if A/B/C use "$D=...$", choice D must use same leading symbol form.
+- NEVER modify locked_formulas. NEVER turn not_formulas into math.
+- Candidates are alternatives, not ranked answers. When one LaTeX value is required, prefer Mathpix, then Azure, then OMML, then Pix2Tex.
+- Exponents: $2^{x+3}$ NOT $2^x+3$. Lowercase vectors: $\\overset{\\rightarrow}{u}$. Uppercase: $\\overrightarrow{AB}$.
+- Do not solve questions or invent answer keys. Set `answer`/`answers` empty unless answer-key extraction is enabled.
+- Output JSON only.
 """
 
 _NO_SOLVE_PROMPT = (
@@ -145,7 +231,8 @@ _ALLOW_KEY_PROMPT = (
 class LLMStructureResolver:
     """Resolves exam document blocks into structured questions using an LLMClient.
 
-    Supports chunking & sliding window partitioning for long documents (> max_blocks_per_batch).
+    Primary path: GPT once per page with unfinished stem carry across pages.
+    Within a page that exceeds ``max_blocks_per_batch``, uses overlapping windows.
 
     Implements the ``StructureResolver`` protocol from ``app.services.exam_import_stages``.
 
@@ -175,6 +262,7 @@ class LLMStructureResolver:
         self,
         blocks: list[DocumentBlock],
         issues: list[ReviewIssue],
+        media_crops: list[CroppedMedia] | None = None,
     ) -> list[StructuredQuestion]:
         """Resolve document blocks and pre-validation issues into structured questions."""
         if not blocks:
@@ -183,47 +271,248 @@ class LLMStructureResolver:
             )
             return []
 
-        # If document is within single batch limit, resolve directly
-        if len(blocks) <= self._max_blocks_per_batch:
-            return await self._resolve_chunk(blocks, issues)
+        crops = media_crops or []
+        questions = await self._resolve_by_pages(blocks, issues, crops)
+        questions = merge_split_questions(questions)
+        questions = self._post_process_questions(questions, blocks)
+        questions = enrich_table_stems(questions, blocks, crops)
+        return renumber_sequences(questions)
 
-        # Scaled processing: Sliding window chunking across document blocks
+    async def _resolve_by_pages(
+        self,
+        blocks: list[DocumentBlock],
+        issues: list[ReviewIssue],
+        media_crops: list[CroppedMedia],
+    ) -> list[StructuredQuestion]:
+        """Run GPT once per page (or windowed within a large page), carry unfinished stems."""
+        by_page: dict[int, list[DocumentBlock]] = defaultdict(list)
+        for block in blocks:
+            by_page[block.page_number].append(block)
+
+        crops_by_page: dict[int, list[CroppedMedia]] = defaultdict(list)
+        for crop in media_crops:
+            crops_by_page[crop.page_number].append(crop)
+
+        page_numbers = sorted(by_page.keys())
         logger.info(
-            "Document has %d blocks; partitioning into batches of %d with %d overlap",
+            "Resolving structure by pages page_count=%s block_count=%s crop_count=%s",
+            len(page_numbers),
             len(blocks),
-            self._max_blocks_per_batch,
-            self._batch_overlap,
+            len(media_crops),
         )
-        return await self._resolve_windowed(blocks, issues)
+
+        all_questions: list[StructuredQuestion] = []
+        unfinished: UnfinishedQuestion | None = None
+
+        for page_no in page_numbers:
+            page_blocks = by_page[page_no]
+            page_crops = crops_by_page.get(page_no, [])
+            page_block_ids = {b.block_id for b in page_blocks}
+            page_issues = [i for i in issues if i.block_id in page_block_ids]
+
+            single_page_doc = len(page_numbers) == 1
+            page_has_cau_markers = any(
+                _QUESTION_MARKER_RE.search(block.text or "")
+                for block in page_blocks
+                if block.block_type == BlockType.TEXT
+            )
+            if (
+                len(page_blocks) <= self._max_blocks_per_batch
+                or (single_page_doc and page_has_cau_markers)
+            ):
+                page_questions = await self._resolve_chunk(
+                    page_blocks,
+                    page_issues,
+                    page_crops,
+                    unfinished_from_previous=unfinished,
+                )
+            else:
+                logger.info(
+                    "Page %s has %d blocks; windowing within page batch=%d overlap=%d",
+                    page_no,
+                    len(page_blocks),
+                    self._max_blocks_per_batch,
+                    self._batch_overlap,
+                )
+                page_questions = await self._resolve_windowed(
+                    page_blocks,
+                    page_issues,
+                    page_crops,
+                    unfinished_from_previous=unfinished,
+                )
+
+            all_questions.extend(page_questions)
+            unfinished = unfinished_from_last_question(page_questions)
+
+        return all_questions
+
+    async def _recover_underextracted_pages(
+        self,
+        blocks: list[DocumentBlock],
+        issues: list[ReviewIssue],
+        media_crops: list[CroppedMedia],
+        questions: list[StructuredQuestion],
+    ) -> list[StructuredQuestion]:
+        """Second GPT pass on tail pages when TEXT markers outnumber resolved questions."""
+        expected = cau_numbers_in_blocks(blocks)
+        found = cau_numbers_in_questions(questions)
+        missing = expected - found if expected else set()
+        tail_blocks = self._tail_blocks_after_last_question_page(blocks, questions)
+
+        if expected and len(questions) >= len(expected) and not tail_blocks:
+            return questions
+        if not missing and not tail_blocks:
+            return questions
+
+        recovery_blocks: list[DocumentBlock] = []
+        if missing:
+            recovery_pages = pages_for_cau_numbers(blocks, missing)
+            if recovery_pages:
+                min_page = min(recovery_pages)
+                recovery_blocks = [
+                    block for block in blocks if block.page_number >= min_page
+                ]
+        if not recovery_blocks:
+            recovery_blocks = tail_blocks
+        if not recovery_blocks:
+            return questions
+
+        block_ids = {block.block_id for block in recovery_blocks}
+        recovery_issues = [issue for issue in issues if issue.block_id in block_ids]
+        recovery_crops = [
+            crop for crop in media_crops if crop.block_id in block_ids
+        ]
+        logger.info(
+            "Structure recovery pass missing_cau=%s blocks=%s",
+            sorted(missing) if missing else "tail-pages",
+            len(recovery_blocks),
+        )
+
+        missing_hint = (
+            ", ".join(str(number) for number in sorted(missing))
+            if missing
+            else "remaining tail pages"
+        )
+        recovered = await self._resolve_chunk(
+            recovery_blocks,
+            recovery_issues,
+            recovery_crops,
+            unfinished_from_previous=unfinished_from_last_question(questions),
+            user_prefix_override=(
+                "RECOVERY PASS: prior per-page extraction missed Câu "
+                f"{missing_hint}. "
+                "Extract EVERY question from these blocks. "
+                "Do not re-emit questions already complete unless merging missing choices.\n\n"
+            ),
+        )
+        if not recovered:
+            return questions
+
+        combined = [*questions, *recovered]
+        return self._dedupe_by_sequence(combined)
+
+    @staticmethod
+    def _tail_blocks_after_last_question_page(
+        blocks: list[DocumentBlock],
+        questions: list[StructuredQuestion],
+    ) -> list[DocumentBlock]:
+        """Blocks on pages after the last page referenced by any resolved question."""
+        if not blocks or not questions:
+            return []
+        blocks_by_id = {block.block_id: block for block in blocks}
+        question_pages: set[int] = set()
+        for question in questions:
+            for block_id in question.source_block_ids:
+                block = blocks_by_id.get(block_id)
+                if block is not None:
+                    question_pages.add(block.page_number)
+        if not question_pages:
+            return []
+        max_question_page = max(question_pages)
+        max_document_page = max(block.page_number for block in blocks)
+        if max_question_page >= max_document_page:
+            return []
+        return [
+            block
+            for block in blocks
+            if block.page_number >= max_question_page
+        ]
 
     async def _resolve_chunk(
         self,
         blocks: list[DocumentBlock],
         issues: list[ReviewIssue],
+        media_crops: list[CroppedMedia],
+        *,
+        unfinished_from_previous: UnfinishedQuestion | None = None,
+        user_prefix_override: str | None = None,
     ) -> list[StructuredQuestion]:
         """Resolve a single batch of document blocks."""
-        prompt_payload = self._build_prompt_payload(blocks, issues)
+        prompt_payload = self._build_prompt_payload(
+            blocks,
+            issues,
+            media_crops,
+            unfinished_from_previous=unfinished_from_previous,
+        )
         policy = (
             _ALLOW_KEY_PROMPT if self._allow_answer_extraction else _NO_SOLVE_PROMPT
         )
+
+        user_prefix = user_prefix_override or (
+            "Convert this page/chunk into the quiz JSON schema. "
+            "Only questions on this page/chunk. "
+            "Use document_markdown for reading order and document_blocks for block_ids. "
+            "Use locked_formulas verbatim. Skip not_formulas (plain text). "
+            "For needs_llm_formulas, check context before treating as math. "
+            "Include tables[].following_text in stems. "
+            "Keep A–D choice symbol prefixes consistent (e.g. D=).\n\n"
+        )
+        if user_prefix_override is None:
+            expected = cau_numbers_in_blocks(blocks)
+            if expected:
+                user_prefix = (
+                    f"Extract ALL Câu {min(expected)}–{max(expected)} visible on this page/chunk. "
+                ) + user_prefix
+        if user_prefix_override is None and unfinished_from_previous is not None:
+            if unfinished_from_previous.kind == "mcq":
+                user_prefix = (
+                    "IMPORTANT: unfinished_from_previous_page is an MCQ that ended "
+                    "mid-page (stem and some A–D options on the prior page). "
+                    "Complete that SAME question using blocks on this page — append "
+                    "missing choices; do NOT start a duplicate Câu N.\n\n"
+                ) + user_prefix
+            else:
+                user_prefix = (
+                    "IMPORTANT: unfinished_from_previous_page contains a stem from the prior "
+                    "page that ended mid-question. Merge continuation into one question with "
+                    "that stem; do not emit orphan items starting with only a).\n\n"
+                ) + user_prefix
+
+        text_payload = f"{policy}\n\n{user_prefix}{prompt_payload}"
+        user_content: Any = text_payload
+        vision_parts = _vision_image_parts(media_crops)
+        if vision_parts:
+            user_content = [
+                {"type": "text", "text": text_payload},
+                *vision_parts,
+            ]
 
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
             {
                 "role": "user",
-                "content": (
-                    f"{policy}\n\n"
-                    "Parse the following exam blocks and issues into structured questions:"
-                    f"\n\n{prompt_payload}"
-                ),
+                "content": user_content,
             },
         ]
 
         logger.info(
-            "Resolving chunk with LLMClient block_count=%d issue_count=%d model=%s",
+            "Resolving chunk with LLMClient block_count=%d issue_count=%d model=%s "
+            "has_unfinished=%s crop_count=%s",
             len(blocks),
             len(issues),
             self._model_name or "default",
+            bool(unfinished_from_previous),
+            len(media_crops),
         )
 
         try:
@@ -250,15 +539,60 @@ class LLMStructureResolver:
                 f"Fatal processing error in structure resolver: {exc}"
             ) from exc
 
-        return [_to_structured_question(q, self._allow_answer_extraction) for q in response.questions]
+        valid_images = {
+            crop.filename
+            for crop in media_crops
+            if crop.kind in {"figure", "table"}
+        }
+        questions: list[StructuredQuestion] = []
+        for q in response.questions:
+            image = q.image
+            if image in ("", "null", "None"):
+                image = None
+            if image and image not in valid_images:
+                image = None
+            stem = (
+                normalize_math_delimiters_outside_tables((q.stem or "").strip())
+                or "(empty stem)"
+            )
+            if not image:
+                image = first_markdown_image_filename(stem)
+            answers = _normalize_answers(
+                q.answers, q.answer, q.question_type, q.choices
+            )
+            if not self._allow_answer_extraction:
+                answers = []
+            question_type = q.question_type
+            if question_type is None:
+                question_type = "mcq" if q.choices or answers else "essay"
+            if question_type == "essay":
+                answers = []
+            answer = ",".join(answers) if answers else None
+            questions.append(
+                StructuredQuestion(
+                    sequence=q.sequence if q.sequence and q.sequence >= 1 else None,
+                    stem=stem,
+                    choices=_to_question_choices(q.choices),
+                    answer=answer,
+                    answers=answers,
+                    question_type=question_type,
+                    image=image,
+                    source_block_ids=_to_uuids(q.source_block_ids),
+                )
+            )
+        return questions
 
     async def _resolve_windowed(
         self,
         blocks: list[DocumentBlock],
         issues: list[ReviewIssue],
+        media_crops: list[CroppedMedia],
+        *,
+        unfinished_from_previous: UnfinishedQuestion | None = None,
     ) -> list[StructuredQuestion]:
-        """Partition blocks into overlapping windows, resolve, and deduplicate questions."""
+        """Partition blocks into overlapping windows within one page."""
         all_questions: list[StructuredQuestion] = []
+        unfinished = unfinished_from_previous
 
         step = max(1, self._max_blocks_per_batch - self._batch_overlap)
         block_count = len(blocks)
@@ -268,17 +602,274 @@ class LLMStructureResolver:
             chunk_blocks = blocks[start_idx:end_idx]
             chunk_block_ids = {b.block_id for b in chunk_blocks}
             chunk_issues = [i for i in issues if i.block_id in chunk_block_ids]
+            chunk_crops = [
+                crop for crop in media_crops if crop.block_id in chunk_block_ids
+            ]
 
-            chunk_questions = await self._resolve_chunk(chunk_blocks, chunk_issues)
+            chunk_questions = await self._resolve_chunk(
+                chunk_blocks,
+                chunk_issues,
+                chunk_crops,
+                unfinished_from_previous=unfinished,
+            )
 
             for q in chunk_questions:
                 if not self._is_duplicate_question(q, all_questions):
                     all_questions.append(q)
 
+            unfinished = unfinished_from_last_question(chunk_questions)
+
             if end_idx >= block_count:
                 break
 
         return all_questions
+
+    @classmethod
+    def _post_process_questions(
+        cls,
+        questions: list[StructuredQuestion],
+        blocks: list[DocumentBlock],
+    ) -> list[StructuredQuestion]:
+        """Drop hallucinations, dedupe near-duplicate sequences, fill formula placeholders."""
+        known_ids = {b.block_id for b in blocks}
+        blocks_by_id = {b.block_id: b for b in blocks}
+
+        grounded: list[StructuredQuestion] = []
+        for question in questions:
+            valid_sources = [bid for bid in question.source_block_ids if bid in known_ids]
+            if not valid_sources:
+                logger.info(
+                    "Dropping question without grounded source_block_ids sequence=%s",
+                    question.sequence,
+                )
+                continue
+            filled = cls._replace_formula_placeholders(
+                question.model_copy(update={"source_block_ids": valid_sources}),
+                blocks_by_id,
+            )
+            grounded.append(filled)
+
+        deduped = cls._dedupe_by_sequence(grounded)
+        filtered = cls._filter_by_text_markers(deduped, blocks, blocks_by_id)
+        return apply_latex_postprocess(filtered, blocks)
+
+    @classmethod
+    def _filter_by_text_markers(
+        cls,
+        questions: list[StructuredQuestion],
+        blocks: list[DocumentBlock],
+        blocks_by_id: dict[UUID, DocumentBlock],
+    ) -> list[StructuredQuestion]:
+        """Drop formula-only invented questions when text-grounded ones exist.
+
+        Marker membership is not used to hard-drop (OCR may miss ``Câu N`` on
+        OLE-heavy DOCX); ``QuestionMarkerCountRule`` still warns in post-validate.
+        """
+        del blocks  # markers intentionally not used for hard filtering
+        with_text = [
+            q for q in questions if cls._has_text_source(q, blocks_by_id)
+        ]
+        if with_text and len(with_text) < len(questions):
+            logger.info(
+                "Filtered formula-only invented questions kept=%s dropped=%s",
+                len(with_text),
+                len(questions) - len(with_text),
+            )
+            return with_text
+        return questions
+
+    @staticmethod
+    def _has_text_source(
+        question: StructuredQuestion,
+        blocks_by_id: dict[UUID, DocumentBlock],
+    ) -> bool:
+        for block_id in question.source_block_ids:
+            block = blocks_by_id.get(block_id)
+            if block is not None and block.block_type == BlockType.TEXT:
+                return True
+        return False
+
+    @classmethod
+    def _replace_formula_placeholders(
+        cls,
+        question: StructuredQuestion,
+        blocks_by_id: dict[UUID, DocumentBlock],
+    ) -> StructuredQuestion:
+        hints = cls._formula_hints_for_question(question, blocks_by_id)
+        hint_iter = iter(hints)
+
+        def _next_hint(_match: re.Match[str]) -> str:
+            try:
+                return next(hint_iter)
+            except StopIteration:
+                return _match.group(0)
+
+        def _fill(text: str) -> str:
+            if not hints or not _FORMULA_PLACEHOLDER_RE.search(text):
+                return text
+            return _FORMULA_PLACEHOLDER_RE.sub(_next_hint, text)
+
+        # Stem first, then choices — matches typical reading / placeholder order.
+        filled_stem = _fill(question.stem)
+        new_choices = [
+            choice.model_copy(update={"content": _fill(choice.content)})
+            for choice in question.choices
+        ]
+        return question.model_copy(
+            update={"stem": filled_stem, "choices": new_choices}
+        )
+
+    @classmethod
+    def _scrub_forbidden_formula_text(
+        cls,
+        question: StructuredQuestion,
+        blocks_by_id: dict[UUID, DocumentBlock],
+    ) -> StructuredQuestion:
+        """Replace GPT 'formula unclear' placeholders with block LaTeX hints when available."""
+        hints = cls._formula_hints_for_question(question, blocks_by_id)
+        if not hints:
+            return question
+        hint_iter = iter(hints)
+
+        def _swap(text: str) -> str:
+            if not text or not _FORBIDDEN_FORMULA_TEXT_RE.search(text):
+                return text
+            stripped = text.strip()
+            inner = re.sub(r"^\(+|\)+$", "", stripped).strip()
+            if _FORBIDDEN_FORMULA_TEXT_RE.search(inner) and len(inner) <= 120:
+                try:
+                    return next(hint_iter)
+                except StopIteration:
+                    return text
+            try:
+                replacement = next(hint_iter)
+            except StopIteration:
+                return text
+            return _FORBIDDEN_FORMULA_TEXT_RE.sub(replacement, text, count=1)
+
+        return question.model_copy(
+            update={
+                "stem": _swap(question.stem),
+                "choices": [
+                    choice.model_copy(update={"content": _swap(choice.content or "")})
+                    for choice in question.choices
+                ],
+            }
+        )
+
+    @classmethod
+    def _formula_hints_for_question(
+        cls,
+        question: StructuredQuestion,
+        blocks_by_id: dict[UUID, DocumentBlock],
+    ) -> list[str]:
+        """Ordered replacement strings for successive :formula: placeholders."""
+        hints: list[str] = []
+        for block_id in question.source_block_ids:
+            block = blocks_by_id.get(block_id)
+            if block is None:
+                continue
+            formatted = cls._hint_from_block(block)
+            if formatted:
+                hints.append(formatted)
+        if hints:
+            return hints
+        # Fallback: any preferred candidate on sourced blocks (legacy single-hint path)
+        for block_id in question.source_block_ids:
+            block = blocks_by_id.get(block_id)
+            if block is None:
+                continue
+            raw = _preferred_formula_hint(block)
+            if raw and not _FORMULA_PLACEHOLDER_RE.fullmatch(raw.strip()):
+                hints.append(_format_math_hint(raw, plain=False))
+        return hints
+
+    @classmethod
+    def _hint_from_block(cls, block: DocumentBlock) -> str | None:
+        meta = block.metadata or {}
+        decision = meta.get("formula_decision")
+        chosen = (meta.get("chosen_latex") or "").strip()
+        if decision == "not_formula" and chosen:
+            return chosen
+        if decision == "lock" and chosen and not _FORMULA_PLACEHOLDER_RE.fullmatch(chosen):
+            if looks_like_ocr_garbage(chosen):
+                return None
+            return _format_math_hint(chosen, plain=False)
+        if block.block_type != BlockType.FORMULA and not block.candidates:
+            return None
+        if decision in {"needs_llm", "review", None}:
+            raw = chosen or _preferred_formula_hint(block)
+            if raw and looks_like_ocr_garbage(raw):
+                raw = _preferred_formula_hint(block, prefer_azure=True)
+            if raw and not _FORMULA_PLACEHOLDER_RE.fullmatch(raw.strip()):
+                if looks_like_ocr_garbage(raw):
+                    return None
+                return _format_math_hint(raw, plain=False)
+        return None
+
+    @classmethod
+    def _dedupe_by_sequence(
+        cls,
+        questions: list[StructuredQuestion],
+    ) -> list[StructuredQuestion]:
+        """Collapse near-duplicate questions that share sequence and content/sources."""
+        kept: list[StructuredQuestion] = []
+        for question in questions:
+            replaced = False
+            for index, existing in enumerate(kept):
+                if not cls._should_collapse_sequence_pair(question, existing):
+                    continue
+                kept[index] = cls._prefer_question(existing, question)
+                replaced = True
+                break
+            if not replaced:
+                kept.append(question)
+        return kept
+
+    @classmethod
+    def _should_collapse_sequence_pair(
+        cls,
+        left: StructuredQuestion,
+        right: StructuredQuestion,
+    ) -> bool:
+        if left.sequence is None or right.sequence is None:
+            return False
+        if left.sequence != right.sequence:
+            return False
+        left_sources = set(left.source_block_ids)
+        right_sources = set(right.source_block_ids)
+        if left_sources and right_sources:
+            shared = left_sources & right_sources
+            overlap = len(shared) / min(len(left_sources), len(right_sources))
+            if overlap >= 0.5:
+                # Same sequence + shared sources: collapse near-duplicate over-splits.
+                return cls._stems_near_duplicate(left.stem, right.stem)
+        # Distinct source sets (e.g. Phần I / Phần II both "Câu 1"): keep both
+        # unless stems are exactly the same after normalize.
+        return cls._normalize_stem(left.stem) == cls._normalize_stem(right.stem)
+
+    @classmethod
+    def _stems_near_duplicate(cls, left: str, right: str) -> bool:
+        left_n = cls._normalize_stem(left)
+        right_n = cls._normalize_stem(right)
+        if not left_n or not right_n:
+            return False
+        if left_n == right_n:
+            return True
+        return SequenceMatcher(None, left_n, right_n).ratio() >= 0.95
+
+    @staticmethod
+    def _prefer_question(
+        first: StructuredQuestion,
+        second: StructuredQuestion,
+    ) -> StructuredQuestion:
+        first_score = (len(first.source_block_ids), len(first.stem), len(first.choices))
+        second_score = (
+            len(second.source_block_ids),
+            len(second.stem),
+            len(second.choices),
+        )
+        return second if second_score > first_score else first
 
     @staticmethod
     def _is_duplicate_question(
@@ -323,8 +914,15 @@ class LLMStructureResolver:
         self,
         blocks: list[DocumentBlock],
         issues: list[ReviewIssue],
+        media_crops: list[CroppedMedia],
+        *,
+        unfinished_from_previous: UnfinishedQuestion | None = None,
     ) -> str:
         compact_blocks: list[dict[str, Any]] = []
+        locked_formulas: list[dict[str, Any]] = []
+        needs_llm_formulas: list[dict[str, Any]] = []
+        not_formulas: list[dict[str, Any]] = []
+
         for b in blocks:
             compact_blocks.append(
                 {
@@ -333,6 +931,8 @@ class LLMStructureResolver:
                     "type": b.block_type.value,
                     "layout_text": b.text,
                     "preferred_hint": _preferred_formula_hint(b),
+                    "formula_decision": (b.metadata or {}).get("formula_decision"),
+                    "crop_filename": (b.metadata or {}).get("crop_filename"),
                     "candidates": [
                         {
                             "source": c.source,
@@ -347,6 +947,49 @@ class LLMStructureResolver:
                     ],
                 }
             )
+            if b.block_type != BlockType.FORMULA:
+                continue
+            meta = b.metadata or {}
+            decision = meta.get("formula_decision")
+            nearest = meta.get("nearest_text") or ""
+            if decision == "lock":
+                locked_formulas.append(
+                    {
+                        "block_id": str(b.block_id),
+                        "latex": meta.get("chosen_latex") or "",
+                        "source": meta.get("chosen_source") or "none",
+                    }
+                )
+            elif decision == "not_formula":
+                not_formulas.append(
+                    {
+                        "block_id": str(b.block_id),
+                        "plain_letter": meta.get("chosen_latex") or "",
+                        "nearest_text": nearest,
+                    }
+                )
+            elif decision in {"needs_llm", "review", None}:
+                by_source: dict[str, str] = {}
+                for candidate in b.candidates:
+                    source = candidate.source
+                    key = source.value if hasattr(source, "value") else str(source)
+                    by_source.setdefault(key, candidate.value)
+                needs_llm_formulas.append(
+                    {
+                        "block_id": str(b.block_id),
+                        "azure": by_source.get("azure"),
+                        "pix2tex": by_source.get("pix2tex"),
+                        "omml": by_source.get("omml"),
+                        "nearest_text": nearest,
+                        "decision": decision or "needs_llm",
+                        "semantic_hint": meta.get("semantic_hint"),
+                        "suggested_latex": meta.get("suggested_latex"),
+                        "suspect_not_formula": meta.get("formula_reason", "").startswith(
+                            "false_positive"
+                        )
+                        or "suspect" in str(meta.get("formula_reason", "")),
+                    }
+                )
 
         compact_issues: list[dict[str, Any]] = [
             {
@@ -359,40 +1002,222 @@ class LLMStructureResolver:
             for i in issues
         ]
 
-        return json.dumps(
+        images_metadata = [
             {
-                "document_blocks": compact_blocks,
-                "pre_validation_issues": compact_issues,
-            },
+                "filename": crop.filename,
+                "kind": crop.kind,
+                "page": crop.page_number,
+                "y0": crop.y0,
+                "nearest_paragraph": crop.nearest_text,
+                "block_id": str(crop.block_id),
+            }
+            for crop in media_crops
+        ]
+
+        table_crops = sorted(
+            [crop for crop in media_crops if crop.kind == "table"],
+            key=lambda crop: (crop.page_number, crop.y0),
+        )
+        table_blocks = [
+            block
+            for block in blocks
+            if block.block_type == BlockType.TABLE and block.bbox is not None
+        ]
+        table_blocks.sort(
+            key=lambda block: (
+                block.page_number,
+                block.bbox.y if block.bbox else 0.0,
+            )
+        )
+        tables: list[dict[str, Any]] = []
+        for index, table_block in enumerate(table_blocks):
+            y0 = table_block.bbox.y if table_block.bbox else 0.0
+            suggested = (
+                table_crops[index].filename if index < len(table_crops) else None
+            )
+            if suggested is None:
+                suggested = (table_block.metadata or {}).get("crop_filename")
+            tables.append(
+                {
+                    "block_id": str(table_block.block_id),
+                    "page": table_block.page_number,
+                    "y0": y0,
+                    "content": table_block.text,
+                    "suggested_image": suggested,
+                    "following_text": _text_after_table(
+                        blocks,
+                        y0,
+                        table_block.page_number,
+                    ),
+                }
+            )
+
+        payload: dict[str, Any] = {
+            "document_markdown": _document_markdown_from_blocks(blocks),
+            "document_blocks": compact_blocks,
+            "locked_formulas": locked_formulas,
+            "needs_llm_formulas": needs_llm_formulas,
+            "not_formulas": not_formulas,
+            "uncertain_text": uncertain_text_from_blocks(blocks),
+            "images_metadata": images_metadata,
+            "tables": tables,
+            "pre_validation_issues": compact_issues,
+            "instructions": [
+                "document_markdown: primary reading-order OCR; use with document_blocks for source_block_ids.",
+                "locked_formulas: MUST embed latex exactly — do not rewrite.",
+                "not_formulas: write as plain Vietnamese text, never $math$.",
+                "needs_llm_formulas: FIRST decide is_formula from nearest_text; if not math, use plain text.",
+                "If suspect_choice_label: A/B/C/D next to a number is an MCQ label — do not put A inside $...$.",
+                "If semantic_ambiguity: canonicalize bar/overline vs overrightarrow from context; suggested_latex is preferred.",
+                "PHẦN II Đúng/Sai: one question per Câu, include a)b)c)d) in the same content — never split.",
+                "If unfinished_from_previous_page is set, merge continuation into one question with that stem.",
+                "tables[].following_text MUST be included in the stem when present (text under the table).",
+                "Keep MCQ leading equals consistent (D= / V= / u_n=) across A–D.",
+                "images_metadata: reference fig_/table_ filenames in question.image when relevant.",
+                "Use 2^{x+3} not 2^x+3 when writing new LaTeX.",
+                "Lowercase vectors: \\overset{\\rightarrow}{u} (not \\vec{u}).",
+                "Uppercase segment vectors: \\overrightarrow{AB}.",
+            ],
+        }
+        if unfinished_from_previous is not None:
+            if unfinished_from_previous.kind == "mcq":
+                labels = {
+                    (choice.label or "").strip().upper()[:1]
+                    for choice in unfinished_from_previous.choices
+                }
+                missing = sorted({"A", "B", "C", "D"} - labels)
+                payload["unfinished_from_previous_page"] = {
+                    "type": "mcq",
+                    "stem": unfinished_from_previous.stem,
+                    "sequence": unfinished_from_previous.sequence,
+                    "image": unfinished_from_previous.image,
+                    "choices": [
+                        {
+                            "label": choice.label,
+                            "content": choice.content,
+                        }
+                        for choice in unfinished_from_previous.choices
+                    ],
+                    "missing_choice_labels": missing,
+                }
+            else:
+                payload["unfinished_from_previous_page"] = unfinished_from_previous.stem
+
+        return json.dumps(
+            payload,
             ensure_ascii=False,
             indent=2,
         )
 
 
+def _document_markdown_from_blocks(blocks: list[DocumentBlock]) -> str:
+    """Reading-order OCR text (Math document_markdown parity)."""
+    ordered = sorted(
+        blocks,
+        key=lambda block: (
+            block.page_number,
+            block.bbox.y if block.bbox is not None else 0.0,
+            block.bbox.x if block.bbox is not None else 0.0,
+        ),
+    )
+    parts: list[str] = []
+    for block in ordered:
+        text = (block.text or "").strip()
+        if text and text not in {"[formula]", "[image]", "[table]", ":formula:"}:
+            parts.append(text)
+    return "\n".join(parts)[:80_000]
+
+
+def _text_after_table(
+    blocks: list[DocumentBlock],
+    table_y0: float,
+    page: int,
+) -> str:
+    """TEXT blocks sitting just under a table (often the real MCQ stem)."""
+    paras = [
+        block
+        for block in blocks
+        if block.page_number == page
+        and block.block_type == BlockType.TEXT
+        and block.bbox is not None
+        and block.bbox.y > table_y0
+    ]
+    paras.sort(key=lambda block: block.bbox.y if block.bbox else 0.0)
+    chunks: list[str] = []
+    for block in paras:
+        text = (block.text or "").strip()
+        if not text:
+            continue
+        if _QUESTION_MARKER_RE.match(text):
+            break
+        if _CHOICE_LINE_RE.match(text) and chunks:
+            break
+        if text.startswith("|") and text.count("|") >= 2:
+            continue
+        chunks.append(text)
+        if len(chunks) >= 3 or re.search(r"(?i)bằng\s*$|là\s*$|\?\s*$", text):
+            break
+        if block.bbox is not None and block.bbox.y > table_y0 + 0.25:
+            break
+    return " ".join(chunks).strip()
+
+
+def enrich_table_stems(
+    questions: list[StructuredQuestion],
+    blocks: list[DocumentBlock],
+    media_crops: list[CroppedMedia] | None = None,
+) -> list[StructuredQuestion]:
+    """Append OCR text under a table when the stem clearly ends before the question."""
+    del media_crops  # reserved for future filename→block mapping
+    table_blocks = [
+        block for block in blocks if block.block_type == BlockType.TABLE
+    ]
+    if not questions or not table_blocks:
+        return questions
+
+    out: list[StructuredQuestion] = []
+    for question in questions:
+        image = question.image or ""
+        if not image.startswith("table_"):
+            out.append(question)
+            continue
+        content = question.stem.rstrip()
+        needs = bool(
+            re.search(r"(?i)(sau|following)\s*:\s*$", content)
+            or (
+                re.search(r"(?i)ghép\s*nhóm", content)
+                and not re.search(r"(?i)khoảng\s*biến\s*thiên|bằng\s*$", content)
+            )
+        )
+        if not needs:
+            out.append(question)
+            continue
+        follow = ""
+        for table_block in table_blocks:
+            y0 = table_block.bbox.y if table_block.bbox else 0.0
+            candidate = _text_after_table(blocks, y0, table_block.page_number)
+            if candidate and re.search(
+                r"(?i)khoảng|biến\s*thiên|bằng|giá\s*trị", candidate
+            ):
+                follow = candidate
+                break
+            if candidate and not follow:
+                follow = candidate
+        if follow and follow not in content:
+            out.append(
+                question.model_copy(update={"stem": content + "\n\n" + follow})
+            )
+        else:
+            out.append(question)
+    return out
+
+
 _PREFERRED_CANDIDATE_SOURCES = (
     CandidateSource.MATHPIX,
+    CandidateSource.AZURE,
     CandidateSource.OMML,
     CandidateSource.PIX2TEX,
-    CandidateSource.AZURE,
 )
-
-
-def _to_structured_question(
-    item: ExtractedQuestionItem,
-    allow_answer_extraction: bool,
-) -> StructuredQuestion:
-    """Convert LLM output into the domain question contract."""
-    stem = (
-        normalize_math_delimiters_outside_tables(item.stem.strip()) or "(empty stem)"
-    )
-    return StructuredQuestion(
-        sequence=item.sequence if item.sequence and item.sequence >= 1 else None,
-        stem=stem,
-        choices=_to_question_choices(item.choices),
-        answer=item.answer if allow_answer_extraction else None,
-        image=first_markdown_image_filename(stem),
-        source_block_ids=_to_uuids(item.source_block_ids),
-    )
 
 
 def _to_question_choices(items: list[ExtractedChoice]) -> list[QuestionChoice]:
@@ -422,7 +1247,69 @@ def _to_uuids(values: list[str]) -> list[UUID]:
     return parsed
 
 
-def _preferred_formula_hint(block: DocumentBlock) -> str | None:
+def _vision_image_parts(media_crops: list[CroppedMedia]) -> list[dict[str, Any]]:
+    """Attach fig/table PNGs so GPT can fix OCR using visual context."""
+    parts: list[dict[str, Any]] = []
+    for crop in media_crops:
+        if crop.kind not in {"figure", "table"}:
+            continue
+        if not crop.png_bytes:
+            continue
+        b64 = base64.b64encode(crop.png_bytes).decode("ascii")
+        parts.append(
+            {
+                "type": "image_url",
+                "image_url": {
+                    "url": f"data:image/png;base64,{b64}",
+                    "detail": "low",
+                },
+            }
+        )
+        if len(parts) >= 4:
+            break
+    return parts
+
+
+def _normalize_answers(
+    answers: list[str] | None,
+    answer: str | None,
+    question_type: str | None,
+    choices: list[ExtractedChoice] | list[QuestionChoice],
+) -> list[str]:
+    if question_type == "essay":
+        return []
+    has_key = bool(answers) or bool((answer or "").strip())
+    if question_type is None and not choices and not has_key:
+        return []
+    cleaned: list[str] = []
+    for item in answers or []:
+        label = str(item).strip().upper()[:1]
+        if label and label.isalpha() and label not in cleaned:
+            cleaned.append(label)
+    if cleaned:
+        return cleaned
+    if answer:
+        for part in re.split(r"[,;/|\s]+", answer.strip()):
+            label = part.strip().upper()[:1]
+            if label and label.isalpha() and label not in cleaned:
+                cleaned.append(label)
+    return cleaned
+
+
+def _format_math_hint(raw: str, *, plain: bool) -> str:
+    text = raw.strip()
+    if plain or not text:
+        return text
+    if text.startswith("$") or text.startswith("\\("):
+        return text
+    return f"${text}$"
+
+
+def _preferred_formula_hint(
+    block: DocumentBlock,
+    *,
+    prefer_azure: bool = False,
+) -> str | None:
     """Layout-independent hint; not a ground-truth formula value."""
     values_by_source: dict[CandidateSource, str] = {}
     for candidate in block.candidates:
@@ -432,11 +1319,40 @@ def _preferred_formula_hint(block: DocumentBlock) -> str | None:
                 source = CandidateSource(source)
             except ValueError:
                 continue
+        value = (candidate.value or "").strip()
+        if not value or looks_like_ocr_garbage(value):
+            continue
+        if _FORMULA_PLACEHOLDER_RE.fullmatch(value):
+            continue
         values_by_source.setdefault(source, candidate.value)
-    for source in _PREFERRED_CANDIDATE_SOURCES:
+    order = (
+        (
+            CandidateSource.AZURE,
+            CandidateSource.OMML,
+            CandidateSource.PIX2TEX,
+        )
+        if prefer_azure
+        else _PREFERRED_CANDIDATE_SOURCES
+    )
+    for source in order:
         value = values_by_source.get(source)
         if value:
             return value
-    if block.text:
+    text = (block.text or "").strip()
+    if text and not looks_like_ocr_garbage(text) and not _FORMULA_PLACEHOLDER_RE.fullmatch(
+        text
+    ):
         return block.text
     return None
+
+
+def _message_text_content(content: Any) -> str:
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts: list[str] = []
+        for item in content:
+            if isinstance(item, dict) and item.get("type") == "text":
+                parts.append(str(item.get("text") or ""))
+        return "\n".join(parts)
+    return str(content)

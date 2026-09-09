@@ -30,6 +30,7 @@ class HybridStructureResolver:
         self,
         blocks: list[DocumentBlock],
         issues: list[ReviewIssue],
+        media_crops: list[object] | None = None,
     ) -> list[StructuredQuestion]:
         if not blocks:
             return []
@@ -37,7 +38,7 @@ class HybridStructureResolver:
         parsed = self._parser.parse(blocks)
         if not parsed.questions:
             logger.info("Deterministic parser found no questions; falling back to GPT")
-            return await self._resolve_with_llm(blocks, issues)
+            return await self._resolve_with_llm(blocks, issues, media_crops)
 
         if not parsed.ambiguous_questions and not parsed.unassigned_block_ids:
             logger.info(
@@ -59,19 +60,22 @@ class HybridStructureResolver:
             len(parsed.unassigned_block_ids),
             len(llm_blocks),
         )
-        llm_questions = await self._resolve_with_llm(llm_blocks, issues)
+        llm_questions = await self._resolve_with_llm(llm_blocks, issues, media_crops)
         return _merge_questions(parsed.certain_questions, llm_questions)
 
     async def _resolve_with_llm(
         self,
         blocks: list[DocumentBlock],
         issues: list[ReviewIssue],
+        media_crops: list[object] | None = None,
     ) -> list[StructuredQuestion]:
         if self._llm_resolver is None:
             return []
         if not blocks:
             return []
-        return await self._llm_resolver.resolve(blocks, issues)
+        return await self._llm_resolver.resolve(
+            blocks, issues, media_crops=media_crops
+        )
 
 
 def _blocks_for_llm(

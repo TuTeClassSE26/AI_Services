@@ -143,6 +143,8 @@ class StructuredQuestion(APIModel):
     stem: str = Field(min_length=1)
     choices: list[QuestionChoice] = Field(default_factory=list)
     answer: str | None = None
+    answers: list[str] = Field(default_factory=list)
+    question_type: Literal["mcq", "essay"] | None = None
     image: str | None = None
     source_block_ids: list[UUID] = Field(default_factory=list)
     metadata: dict[str, Any] = Field(default_factory=dict)
