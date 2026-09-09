@@ -24,3 +24,8 @@ Thumbs.db
 # Build output
 build/
 dist/
+logs/
+pytest-of-*/
+pytest-tmp/
+pytest-cache/
+*.tmp

@@ -72,11 +72,15 @@ class Settings(BaseSettings):
     azure_document_intelligence_timeout_seconds: float = Field(default=60.0, gt=0)
 
     # PostgreSQL with pgvector for Knowledge Base & Reference RAG
-    postgres_dsn: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/tuteclass_ai"
+    # Default points to backend compose pgvector service on localhost:5434
+    postgres_dsn: str = "postgresql://postgres:postgres@localhost:5434/tuteclass"
     voyage_api_key: str | None = None
     embedding_model: str = "voyage-4"
     embedding_version: str = "embed-v1"
     embedding_dimension: int = Field(default=1024, ge=1)
+    embedding_batch_size: int = Field(default=32, ge=1)
+    embedding_max_concurrency: int = Field(default=2, ge=1)
+    allow_mock_embedding: bool = False
 
     # Essay Grading Pipeline Cost Guardrails
     essay_max_llm_calls_per_submission: int = Field(default=2, ge=1)

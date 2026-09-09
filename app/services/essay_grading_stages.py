@@ -7,7 +7,9 @@ or provider details directly.
 
 from collections.abc import Sequence
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from typing import Any, Protocol
+import uuid
 
 from pydantic import Field
 
@@ -50,6 +52,43 @@ class QualityGateResult:
     quality_score: float
     violations: tuple[str, ...] = ()
     metadata: dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass(frozen=True, slots=True)
+class RejectedItemRecord:
+    """Details of an item/chunk rejected during ingestion for auditing and debugging."""
+
+    item_id: str
+    chunk_type: str
+    violations: tuple[str, ...]
+    raw_content_preview: str
+    metadata: dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass(frozen=True, slots=True)
+class DuplicateItemRecord:
+    """Details of a skipped duplicate item during ingestion."""
+
+    item_id: str
+    reason: str  # e.g., "DUPLICATE_SOLUTION_HASH"
+    matching_hash: str
+    canonical_parent_id: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class IngestReport:
+    """Comprehensive audit report returned by knowledge ingestion."""
+
+    document_id: str
+    accepted_chunks: tuple[KnowledgeChunk, ...]
+    rejected_items: tuple[RejectedItemRecord, ...] = ()
+    duplicate_items: tuple[DuplicateItemRecord, ...] = ()
+    total_parsed: int = 0
+    total_indexed: int = 0
+    execution_time_ms: float = 0.0
+    run_id: str = field(default_factory=lambda: str(uuid.uuid4()))
+    timestamp: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+
 
 
 @dataclass(frozen=True, slots=True)
@@ -161,8 +200,17 @@ class KnowledgeIngestionProtocol(Protocol):
     """Parses, chunks, verifies, embeds, and indexes knowledge documents."""
 
     async def ingest_document(
-        self, document: KnowledgeDocument, raw_text: str
+        self,
+        document: KnowledgeDocument,
+        raw_source: str | list[dict[str, Any]],
     ) -> list[KnowledgeChunk]: ...
+
+    async def ingest_with_report(
+        self,
+        document: KnowledgeDocument,
+        raw_source: str | list[dict[str, Any]],
+    ) -> IngestReport: ...
+
 
 
 class HybridDiversityRetrieverProtocol(Protocol):

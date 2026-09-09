@@ -111,7 +111,7 @@ class OpenAIClient:
         try:
             response = await client.beta.chat.completions.parse(
                 model=model or self._chat_model,
-                messages=messages,
+                messages=messages,  # type: ignore[arg-type]
                 response_format=response_model,
                 temperature=temperature,
             )
