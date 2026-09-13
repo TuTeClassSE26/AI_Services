@@ -57,6 +57,8 @@ class MathpixLine:
     polygon: tuple[float, ...]
     confidence: float | None
     conversion_output: bool
+    parent_id: str | None = None
+    column: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -359,6 +361,10 @@ def _map_line(raw_line: Any, page_number: int, index: int) -> MathpixLine | None
     text_display = _optional_text(raw_line.get("text_display"))
     polygon = _polygon_from_line(raw_line)
     conversion_output = raw_line.get("conversion_output")
+    parent_raw = raw_line.get("parent_id")
+    if parent_raw in (None, ""):
+        parent_raw = raw_line.get("parent")
+    parent_id = str(parent_raw).strip() if parent_raw not in (None, "") else None
     return MathpixLine(
         line_id=str(raw_line.get("id") or f"p{page_number}-l{index}"),
         page_number=page_number,
@@ -373,6 +379,8 @@ def _map_line(raw_line: Any, page_number: int, index: int) -> MathpixLine | None
             else raw_line.get("confidence")
         ),
         conversion_output=True if conversion_output is None else bool(conversion_output),
+        parent_id=parent_id,
+        column=_optional_int(raw_line.get("column")),
     )
 
 

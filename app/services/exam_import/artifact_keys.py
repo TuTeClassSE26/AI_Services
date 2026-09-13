@@ -51,6 +51,18 @@ def build_result_key(
     return f"{_build_job_prefix(job_id, artifact_prefix)}/result.json"
 
 
+def build_gpt_structure_batch_key(
+    job_id: UUID,
+    fingerprint: str,
+    artifact_prefix: str = DEFAULT_ARTIFACT_PREFIX,
+) -> str:
+    """Return the idempotent GPT structure-batch checkpoint key."""
+    safe = fingerprint.strip().lower()
+    if not safe or any(ch not in "0123456789abcdef" for ch in safe):
+        raise ValueError("fingerprint must be a non-empty hex digest")
+    return f"{_build_job_prefix(job_id, artifact_prefix)}/gpt-structure/{safe}.json"
+
+
 def build_mathpix_mmd_key(
     job_id: UUID,
     artifact_prefix: str = DEFAULT_ARTIFACT_PREFIX,

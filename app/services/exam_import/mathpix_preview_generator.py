@@ -1,15 +1,12 @@
 """Canonical preview for the Mathpix exam-import path.
 
-PDF sources keep the original bytes (same as ``PdfPreviewGenerator``).
-Office sources are not converted with LibreOffice; page images are built from
-Mathpix geometry so 0..1 bboxes stay aligned with the preview the FE shows.
+PDF sources keep the original bytes. Office sources are converted with
+LibreOffice so the teacher original pane matches the uploaded document.
 """
 
 from __future__ import annotations
 
-import asyncio
 import io
-import logging
 from collections.abc import Sequence
 
 import pymupdf
@@ -17,22 +14,20 @@ from PIL import Image, ImageDraw, ImageFont
 
 from app.clients.mathpix_client import MathpixDocumentResult, MathpixFigure, MathpixPage
 from app.core.exceptions import PermanentJobError
-from app.schemas.exam_imports import SourceDocumentType
 from app.services.exam_import.mathpix_processor import MathpixDocumentProcessor
 from app.services.exam_import.preview_generator import PdfPreviewGenerator
 from app.services.exam_import_stages import PreviewDocument, SourceDocument
-
-logger = logging.getLogger(__name__)
 
 _PAGE_IMAGE_NAMES = ("page", "pages")
 
 
 class MathpixPreviewGenerator:
-    """Produce a canonical preview that matches Mathpix page coordinates.
+    """Produce a canonical preview from the original uploaded file.
 
     Args:
-        processor: Shared Mathpix processor used for office-file geometry.
-        pdf_generator: PDF passthrough/renderer reused for ``SourceDocumentType.PDF``.
+        processor: Shared Mathpix processor (kept for composition; preview
+            no longer reconstructs pages from Mathpix text).
+        pdf_generator: PDF passthrough / LibreOffice converter.
     """
 
     def __init__(
@@ -44,12 +39,8 @@ class MathpixPreviewGenerator:
         self._pdf_generator = pdf_generator or PdfPreviewGenerator()
 
     async def generate(self, source: SourceDocument) -> PreviewDocument:
-        """Generate preview from the original PDF or from Mathpix page geometry."""
-        if source.source_type is SourceDocumentType.PDF:
-            return await self._pdf_generator.generate(source)
-
-        result = await self._processor.process(source)
-        return await asyncio.to_thread(build_preview_from_mathpix, result)
+        """Generate preview from the original PDF or a LibreOffice DOCX conversion."""
+        return await self._pdf_generator.generate(source)
 
 
 def build_preview_from_mathpix(result: MathpixDocumentResult) -> PreviewDocument:

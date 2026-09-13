@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from dataclasses import dataclass
 from typing import Any, TypeVar
 
 from openai import (
@@ -28,6 +29,114 @@ logger = logging.getLogger(__name__)
 
 T = TypeVar("T", bound=BaseModel)
 
+# USD per 1M tokens: (uncached input, cached input, output).
+_MODEL_USD_PER_MILLION: tuple[tuple[str, tuple[float, float, float]], ...] = (
+    ("gpt-5-mini", (0.25, 0.025, 2.00)),
+    ("gpt-4o-mini", (0.15, 0.075, 0.60)),
+    ("gpt-4o", (2.50, 1.25, 10.00)),
+)
+
+
+@dataclass(frozen=True, slots=True)
+class TokenUsage:
+    """Token counts from one OpenAI Chat Completions response."""
+
+    input_tokens: int = 0
+    output_tokens: int = 0
+    cached_tokens: int = 0
+    reasoning_tokens: int = 0
+
+    @property
+    def total_tokens(self) -> int:
+        return self.input_tokens + self.output_tokens
+
+    def __add__(self, other: TokenUsage) -> TokenUsage:
+        if not isinstance(other, TokenUsage):
+            return NotImplemented
+        return TokenUsage(
+            input_tokens=self.input_tokens + other.input_tokens,
+            output_tokens=self.output_tokens + other.output_tokens,
+            cached_tokens=self.cached_tokens + other.cached_tokens,
+            reasoning_tokens=self.reasoning_tokens + other.reasoning_tokens,
+        )
+
+
+def usage_from_response(response: Any) -> TokenUsage:
+    """Read prompt/completion/cached counts from an SDK response object."""
+    usage = getattr(response, "usage", None)
+    if usage is None:
+        return TokenUsage()
+    input_tokens = int(
+        getattr(usage, "prompt_tokens", None)
+        or getattr(usage, "input_tokens", None)
+        or 0
+    )
+    output_tokens = int(
+        getattr(usage, "completion_tokens", None)
+        or getattr(usage, "output_tokens", None)
+        or 0
+    )
+    prompt_details = getattr(usage, "prompt_tokens_details", None)
+    cached_tokens = int(getattr(prompt_details, "cached_tokens", 0) or 0)
+    completion_details = getattr(usage, "completion_tokens_details", None)
+    reasoning_tokens = int(getattr(completion_details, "reasoning_tokens", 0) or 0)
+    return TokenUsage(
+        input_tokens=input_tokens,
+        output_tokens=output_tokens,
+        cached_tokens=cached_tokens,
+        reasoning_tokens=reasoning_tokens,
+    )
+
+
+def estimate_cost_usd(model: str | None, usage: TokenUsage) -> float | None:
+    """Estimate USD cost from published per-million rates; None if model unknown."""
+    rates = _price_for_model(model)
+    if rates is None:
+        return None
+    input_rate, cached_rate, output_rate = rates
+    uncached = max(0, usage.input_tokens - usage.cached_tokens)
+    return (
+        uncached * input_rate
+        + usage.cached_tokens * cached_rate
+        + usage.output_tokens * output_rate
+    ) / 1_000_000
+
+
+def _price_for_model(model: str | None) -> tuple[float, float, float] | None:
+    if not model:
+        return None
+    name = model.strip().lower()
+    for prefix, rates in _MODEL_USD_PER_MILLION:
+        if name == prefix or name.startswith(f"{prefix}-"):
+            return rates
+    return None
+
+
+def log_token_usage(
+    *,
+    operation: str,
+    model: str | None,
+    usage: TokenUsage,
+    request_index: int | None = None,
+) -> None:
+    """Log billed tokens and an estimated USD cost for one or many requests."""
+    cost = estimate_cost_usd(model, usage)
+    cost_text = f"{cost:.6f}" if cost is not None else "unknown"
+    prefix = f"request_index={request_index} " if request_index is not None else ""
+    logger.info(
+        "OpenAI usage %soperation=%s model=%s input_tokens=%s output_tokens=%s "
+        "cached_tokens=%s reasoning_tokens=%s total_tokens=%s estimated_cost_usd=%s",
+        prefix,
+        operation,
+        model,
+        usage.input_tokens,
+        usage.output_tokens,
+        usage.cached_tokens,
+        usage.reasoning_tokens,
+        usage.total_tokens,
+        cost_text,
+    )
+
 
 class OpenAIClient:
     """Call OpenAI Chat Completions and map failures to job errors.
@@ -43,6 +152,7 @@ class OpenAIClient:
             settings.openai_embedding_model or "text-embedding-3-small"
         )
         self._timeout_seconds = settings.openai_timeout_seconds
+        self.last_usage = TokenUsage()
         self._client: AsyncOpenAI | None = None
         if self._api_key:
             self._client = AsyncOpenAI(
@@ -87,6 +197,7 @@ class OpenAIClient:
                 operation="chat_completion",
                 model=selected_model,
             ) from error
+        self._record_usage(response, operation="chat_completion", model=selected_model)
         content = response.choices[0].message.content if response.choices else None
         return content or ""
 
@@ -123,6 +234,7 @@ class OpenAIClient:
                     temperature=temperature,
                     messages=messages,
                     response_format=response_model,
+                    reasoning_effort="minimal",
                 )
             )
         except ValidationError as error:
@@ -136,10 +248,17 @@ class OpenAIClient:
                 model=selected_model,
             ) from error
 
+        self._record_usage(
+            response, operation="structured_completion", model=selected_model
+        )
         parsed = response.choices[0].message.parsed if response.choices else None
         if parsed is None:
             raise JobValidationError("OpenAI structured output was empty.")
         return parsed
+
+    def _record_usage(self, response: Any, *, operation: str, model: str) -> None:
+        self.last_usage = usage_from_response(response)
+        log_token_usage(operation=operation, model=model, usage=self.last_usage)
 
     async def create_embeddings(
         self,
@@ -188,12 +307,15 @@ def _completion_kwargs(
     *,
     model: str,
     temperature: float,
+    reasoning_effort: str | None = None,
     **kwargs: Any,
 ) -> dict[str, Any]:
-    """Build Chat Completions kwargs, omitting temperature when the model rejects it."""
-    params: dict[str, Any] = {"model": model, **kwargs}
+    """Build Chat Completions kwargs, omit params the model rejects."""
+    params: dict[str, Any] = {"model": model, "store": True, **kwargs}
     if _model_accepts_temperature(model):
         params["temperature"] = temperature
+    if reasoning_effort and _model_accepts_reasoning_effort(model):
+        params["reasoning_effort"] = reasoning_effort
     return params
 
 
@@ -205,6 +327,11 @@ def _model_accepts_temperature(model: str) -> bool:
     if name.startswith("gpt-5") and not name.startswith("gpt-5.1"):
         return False
     return True
+
+
+def _model_accepts_reasoning_effort(model: str) -> bool:
+    name = model.strip().lower()
+    return name.startswith(("gpt-5", "o1", "o3", "o4"))
 
 
 def _map_openai_error(

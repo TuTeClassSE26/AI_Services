@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-from app.clients.openai_client import OpenAIClient
+from app.clients.openai_client import OpenAIClient, TokenUsage, estimate_cost_usd, usage_from_response
 from app.core.config import Settings
 from app.core.exceptions import PermanentJobError, RetryableJobError
 from openai import APITimeoutError, BadRequestError, RateLimitError
@@ -138,6 +138,27 @@ async def test_gpt5_structured_completion_omits_temperature() -> None:
     kwargs = api.beta.chat.completions.parse.await_args.kwargs
     assert kwargs["model"] == "gpt-5-mini"
     assert "temperature" not in kwargs
+    assert kwargs["store"] is True
+    assert kwargs["reasoning_effort"] == "minimal"
+
+
+@pytest.mark.asyncio
+async def test_structured_completion_stores_response() -> None:
+    parsed = _SampleModel(stem="Câu 1")
+    choice = SimpleNamespace(message=SimpleNamespace(parsed=parsed))
+    api = MagicMock()
+    api.beta.chat.completions.parse = AsyncMock(
+        return_value=SimpleNamespace(choices=[choice])
+    )
+    with patch("app.clients.openai_client.AsyncOpenAI", return_value=api):
+        client = OpenAIClient(_settings())
+    await client.create_structured_completion(
+        messages=[{"role": "user", "content": "parse"}],
+        response_model=_SampleModel,
+    )
+    kwargs = api.beta.chat.completions.parse.await_args.kwargs
+    assert kwargs["store"] is True
+    assert "reasoning_effort" not in kwargs
 
 
 @pytest.mark.asyncio
@@ -156,3 +177,63 @@ async def test_gpt51_structured_completion_keeps_temperature() -> None:
     )
     kwargs = api.beta.chat.completions.parse.await_args.kwargs
     assert kwargs["temperature"] == 0.0
+    assert kwargs["store"] is True
+    assert kwargs["reasoning_effort"] == "minimal"
+
+
+def test_usage_from_response_reads_prompt_and_cached_tokens() -> None:
+    response = SimpleNamespace(
+        usage=SimpleNamespace(
+            prompt_tokens=1800,
+            completion_tokens=220,
+            prompt_tokens_details=SimpleNamespace(cached_tokens=1500),
+            completion_tokens_details=SimpleNamespace(reasoning_tokens=40),
+        )
+    )
+    usage = usage_from_response(response)
+    assert usage == TokenUsage(
+        input_tokens=1800,
+        output_tokens=220,
+        cached_tokens=1500,
+        reasoning_tokens=40,
+    )
+
+
+def test_estimate_cost_gpt5_mini_matches_published_rates() -> None:
+    usage = TokenUsage(input_tokens=20_000, output_tokens=2_000)
+    assert estimate_cost_usd("gpt-5-mini", usage) == pytest.approx(0.009)
+    cached = TokenUsage(input_tokens=20_000, output_tokens=0, cached_tokens=15_000)
+    assert estimate_cost_usd("gpt-5-mini", cached) == pytest.approx(0.001625)
+    assert estimate_cost_usd("unknown-model", usage) is None
+
+
+@pytest.mark.asyncio
+async def test_structured_completion_records_and_logs_usage(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    parsed = _SampleModel(stem="Câu 1")
+    choice = SimpleNamespace(message=SimpleNamespace(parsed=parsed))
+    api = MagicMock()
+    api.beta.chat.completions.parse = AsyncMock(
+        return_value=SimpleNamespace(
+            choices=[choice],
+            usage=SimpleNamespace(
+                prompt_tokens=100,
+                completion_tokens=12,
+                prompt_tokens_details=SimpleNamespace(cached_tokens=80),
+                completion_tokens_details=None,
+            ),
+        )
+    )
+    with patch("app.clients.openai_client.AsyncOpenAI", return_value=api):
+        client = OpenAIClient(_settings(openai_chat_model="gpt-5-mini"))
+    with caplog.at_level("INFO"):
+        await client.create_structured_completion(
+            messages=[{"role": "user", "content": "parse"}],
+            response_model=_SampleModel,
+        )
+    assert client.last_usage.input_tokens == 100
+    assert client.last_usage.output_tokens == 12
+    assert client.last_usage.cached_tokens == 80
+    assert "input_tokens=100" in caplog.text
+    assert "estimated_cost_usd=" in caplog.text

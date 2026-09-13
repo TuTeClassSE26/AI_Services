@@ -1,6 +1,7 @@
 """Unit tests for LLMStructureResolver and OpenAIStructureResolver."""
 
 import json
+import logging
 from pathlib import Path
 from unittest.mock import AsyncMock
 from uuid import uuid4
@@ -16,6 +17,8 @@ from app.schemas.exam_imports import (
     StructuredQuestion,
 )
 from app.services.exam_import.llm_structure_resolver import (
+    CutClassificationItem,
+    CutClassificationResponse,
     ExtractedChoice,
     ExtractedQuestionItem,
     ExtractedQuestionsResponse,
@@ -113,8 +116,8 @@ async def test_resolve_single_choice_question_success(
     call_kwargs = mock_llm_client.create_structured_completion.call_args.kwargs
     assert call_kwargs["model"] == "gpt-4o"
     messages = call_kwargs["messages"]
-    assert "candidates" in messages[1]["content"]
-    assert "0.95" in messages[1]["content"]
+    assert "Tính đạo hàm" in messages[1]["content"]
+    assert "A. 2x" in messages[1]["content"]
     assert "Answer extraction is disabled" in messages[1]["content"]
     assert "Do not solve questions" in messages[0]["content"]
     assert "`$...$`" in messages[0]["content"]
@@ -337,8 +340,9 @@ async def test_prompt_payload_does_not_treat_first_candidate_as_content(
     assert formula_block["layout_text"] == azure_latex
     # Prefer Azure over Pix when both are real LaTeX (Math-like needs_llm hints).
     assert formula_block["preferred_hint"] == azure_latex
-    candidate_values = {item["value"] for item in formula_block["candidates"]}
-    assert candidate_values == {azure_latex, pix2tex_latex}
+    needs = parsed["needs_llm_formulas"][0]
+    assert needs["azure"] == azure_latex
+    assert needs["pix2tex"] == pix2tex_latex
 
 
 @pytest.mark.asyncio
@@ -589,7 +593,10 @@ async def test_resolve_carries_unfinished_mcq_to_next_page(
             ]
         ),
     ]
-    resolver = LLMStructureResolver(client=mock_llm_client)
+    resolver = LLMStructureResolver(
+        client=mock_llm_client,
+        max_blocks_per_batch=1,
+    )
     questions = await resolver.resolve(blocks=[page1, page2], issues=[])
     assert len(questions) == 1
     assert [c.label for c in questions[0].choices] == ["A", "B", "C", "D"]
@@ -870,40 +877,74 @@ async def test_single_page_skips_windowing_even_with_many_blocks(
 
 
 @pytest.mark.asyncio
-async def test_resolve_by_pages_calls_gpt_once_per_page(
+async def test_resolve_packs_consecutive_pages_into_one_gpt_request(
     mock_llm_client: AsyncMock,
 ) -> None:
     page1 = DocumentBlock(page_number=1, block_type=BlockType.TEXT, text="Câu 1")
     page2 = DocumentBlock(page_number=2, block_type=BlockType.TEXT, text="Câu 2")
-    mock_llm_client.create_structured_completion.side_effect = [
+    mock_llm_client.create_structured_completion.return_value = (
         ExtractedQuestionsResponse(
             questions=[
                 ExtractedQuestionItem(
                     sequence=1,
                     stem="Câu 1 stem",
                     source_block_ids=[page1.block_id],
-                )
-            ]
-        ),
-        ExtractedQuestionsResponse(
-            questions=[
+                ),
                 ExtractedQuestionItem(
                     sequence=2,
                     stem="Câu 2 stem",
                     source_block_ids=[page2.block_id],
-                )
+                ),
             ]
-        ),
-    ]
+        )
+    )
     resolver = LLMStructureResolver(client=mock_llm_client)
     questions = await resolver.resolve(blocks=[page1, page2], issues=[])
-    assert mock_llm_client.create_structured_completion.call_count == 2
+    assert mock_llm_client.create_structured_completion.call_count == 1
     assert [q.sequence for q in questions] == [1, 2]
-    first_payload = mock_llm_client.create_structured_completion.call_args_list[0].kwargs[
+    payload = mock_llm_client.create_structured_completion.call_args.kwargs[
         "messages"
     ][1]["content"]
-    parsed = _user_payload_json(first_payload)
+    parsed = _user_payload_json(payload)
     assert "unfinished_from_previous_page" not in parsed
+    block_pages = {item["page"] for item in parsed["document_blocks"]}
+    assert block_pages == {1, 2}
+
+
+@pytest.mark.asyncio
+async def test_resolve_does_not_pack_pages_over_block_cap(
+    mock_llm_client: AsyncMock,
+) -> None:
+    page1 = [
+        DocumentBlock(page_number=1, block_type=BlockType.TEXT, text=f"P1 {i}")
+        for i in range(3)
+    ]
+    page2 = [
+        DocumentBlock(page_number=2, block_type=BlockType.TEXT, text=f"P2 {i}")
+        for i in range(3)
+    ]
+    mock_llm_client.create_structured_completion.side_effect = [
+        ExtractedQuestionsResponse(questions=[]),
+        ExtractedQuestionsResponse(questions=[]),
+    ]
+    resolver = LLMStructureResolver(
+        client=mock_llm_client,
+        max_blocks_per_batch=3,
+    )
+    await resolver.resolve(blocks=[*page1, *page2], issues=[])
+    assert mock_llm_client.create_structured_completion.call_count == 2
+    first_payload = _user_payload_json(
+        mock_llm_client.create_structured_completion.call_args_list[0].kwargs[
+            "messages"
+        ][1]["content"]
+    )
+    second_payload = _user_payload_json(
+        mock_llm_client.create_structured_completion.call_args_list[1].kwargs[
+            "messages"
+        ][1]["content"]
+    )
+    assert {item["page"] for item in first_payload["document_blocks"]} == {1}
+    assert {item["page"] for item in second_payload["document_blocks"]} == {2}
 
 
 @pytest.mark.asyncio
@@ -968,7 +1009,7 @@ async def test_resolve_golden_fixture_blocks(mock_llm_client: AsyncMock) -> None
         StructuredQuestion.model_validate(item) for item in expected_data
     ]
 
-    mock_llm_client.create_structured_completion.side_effect = [
+    mock_llm_client.create_structured_completion.return_value = (
         ExtractedQuestionsResponse(
             questions=[
                 ExtractedQuestionItem(
@@ -980,9 +1021,8 @@ async def test_resolve_golden_fixture_blocks(mock_llm_client: AsyncMock) -> None
                 )
                 for q in expected_questions
             ]
-        ),
-        ExtractedQuestionsResponse(questions=[]),
-    ]
+        )
+    )
 
     resolver = LLMStructureResolver(client=mock_llm_client)
     resolved = await resolver.resolve(blocks=blocks, issues=[])
@@ -990,7 +1030,7 @@ async def test_resolve_golden_fixture_blocks(mock_llm_client: AsyncMock) -> None
     assert len(resolved) == len(expected_questions)
     assert resolved[0].sequence == 1
     assert len(resolved[0].choices) == 4
-    assert mock_llm_client.create_structured_completion.call_count == 2
+    assert mock_llm_client.create_structured_completion.call_count == 1
 
 
 def test_extracted_questions_schema_is_openai_strict_compatible() -> None:
@@ -1082,10 +1122,9 @@ async def test_resolve_assigns_question_image_from_media_crops(
     assert "images_metadata" in text
     assert "table_1.png" in text
     assert "suggested_image" in text
-    assert isinstance(payload, list)
-    assert any(
-        isinstance(part, dict) and part.get("type") == "image_url" for part in payload
-    )
+    assert isinstance(payload, str)
+    assert "image_url" not in payload
+    assert "data:image/png" not in payload
 
 
 @pytest.mark.asyncio
@@ -1121,3 +1160,201 @@ async def test_resolve_drops_unknown_question_image(
     )
 
     assert questions[0].image is None
+
+
+def test_iter_page_batches_does_not_split_on_image_count() -> None:
+    from app.services.exam_import.llm_structure_resolver import iter_page_batches
+    from app.services.exam_import.media_crop import CroppedMedia
+
+    by_page = {
+        page: [
+            DocumentBlock(
+                page_number=page,
+                block_type=BlockType.TEXT,
+                text=f"Câu {page}",
+            )
+        ]
+        for page in (1, 2, 3)
+    }
+    crops_by_page = {
+        page: [
+            CroppedMedia(
+                filename=f"fig_{page}_{index}.png",
+                kind="figure",
+                page_number=page,
+                block_id=by_page[page][0].block_id,
+                png_bytes=b"png",
+            )
+            for index in range(5)
+        ]
+        for page in (1, 2, 3)
+    }
+    batches = iter_page_batches(
+        [1, 2, 3],
+        by_page,
+        crops_by_page,
+        max_blocks=50,
+    )
+    assert len(batches) == 1
+    assert [block.page_number for block in batches[0][0]] == [1, 2, 3]
+    assert len(batches[0][1]) == 15
+
+
+@pytest.mark.asyncio
+async def test_resolve_logs_token_totals_across_requests(caplog: pytest.LogCaptureFixture) -> None:
+    from app.clients.openai_client import TokenUsage
+
+    class _TrackingClient:
+        def __init__(self) -> None:
+            self.last_usage = TokenUsage()
+
+        async def create_structured_completion(self, **kwargs: object) -> ExtractedQuestionsResponse:
+            self.last_usage = TokenUsage(
+                input_tokens=2_000,
+                output_tokens=200,
+                cached_tokens=1_500,
+            )
+            return ExtractedQuestionsResponse(questions=[])
+
+    client = _TrackingClient()
+    blocks = [
+        DocumentBlock(page_number=1, block_type=BlockType.TEXT, text="Câu 1"),
+        DocumentBlock(page_number=2, block_type=BlockType.TEXT, text="Câu 2"),
+    ]
+    resolver = LLMStructureResolver(
+        client=client,
+        model_name="gpt-5-mini",
+        max_blocks_per_batch=1,
+    )
+    with caplog.at_level(logging.INFO):
+        await resolver.resolve(blocks=blocks, issues=[])
+    assert "GPT structure resolve TOTAL requests=2" in caplog.text
+    assert "input_tokens=4000" in caplog.text
+    assert "output_tokens=400" in caplog.text
+    assert "cached_tokens=3000" in caplog.text
+    assert "estimated_cost_usd=" in caplog.text
+
+
+@pytest.mark.asyncio
+async def test_oversized_page_is_windowed_at_default_batch_size(
+    mock_llm_client: AsyncMock,
+) -> None:
+    page1 = DocumentBlock(page_number=1, block_type=BlockType.TEXT, text="Câu 1")
+    page3 = [
+        DocumentBlock(page_number=3, block_type=BlockType.TEXT, text=f"Block {index}")
+        for index in range(48)
+    ]
+    mock_llm_client.create_structured_completion.side_effect = [
+        ExtractedQuestionsResponse(questions=[]),
+        ExtractedQuestionsResponse(questions=[]),
+        ExtractedQuestionsResponse(questions=[]),
+    ]
+    await LLMStructureResolver(client=mock_llm_client).resolve(
+        blocks=[page1, *page3],
+        issues=[],
+    )
+    assert mock_llm_client.create_structured_completion.call_count == 3
+
+
+@pytest.mark.asyncio
+async def test_checkpoint_skips_gpt_on_retry(mock_llm_client: AsyncMock) -> None:
+    from app.services.exam_import.gpt_batch_checkpoint import InMemoryGptBatchCheckpoint
+
+    job_id = uuid4()
+    block = DocumentBlock(page_number=1, block_type=BlockType.TEXT, text="Câu 1")
+    mock_llm_client.create_structured_completion.return_value = (
+        ExtractedQuestionsResponse(
+            questions=[
+                ExtractedQuestionItem(
+                    sequence=1,
+                    stem="Câu 1 stem",
+                    source_block_ids=[block.block_id],
+                )
+            ]
+        )
+    )
+    checkpoint = InMemoryGptBatchCheckpoint()
+    resolver = LLMStructureResolver(
+        client=mock_llm_client,
+        checkpoint=checkpoint,
+    )
+    first = await resolver.resolve(blocks=[block], issues=[], job_id=job_id)
+    second = await resolver.resolve(blocks=[block], issues=[], job_id=job_id)
+    assert mock_llm_client.create_structured_completion.call_count == 1
+    assert first[0].stem == second[0].stem == "Câu 1 stem"
+
+
+@pytest.mark.asyncio
+async def test_low_confidence_issues_are_not_sent_to_gpt(
+    mock_llm_client: AsyncMock,
+) -> None:
+    from app.schemas.exam_imports import ReviewIssue, ReviewIssueType, RiskSeverity
+
+    block = DocumentBlock(page_number=1, block_type=BlockType.TEXT, text="Câu 1")
+    mock_llm_client.create_structured_completion.return_value = (
+        ExtractedQuestionsResponse(questions=[])
+    )
+    issues = [
+        ReviewIssue(
+            page_number=1,
+            block_id=block.block_id,
+            issue_type=ReviewIssueType.LOW_CONFIDENCE,
+            severity=RiskSeverity.MEDIUM,
+            message="low ocr",
+        ),
+        ReviewIssue(
+            page_number=1,
+            block_id=block.block_id,
+            issue_type=ReviewIssueType.FORMULA_CONFLICT,
+            severity=RiskSeverity.HIGH,
+            message="azure vs pix",
+        ),
+    ]
+    await LLMStructureResolver(client=mock_llm_client).resolve(
+        blocks=[block], issues=issues
+    )
+    payload = _user_payload_json(
+        mock_llm_client.create_structured_completion.call_args.kwargs["messages"][1][
+            "content"
+        ]
+    )
+    assert payload["pre_validation_issues"] == []
+
+
+@pytest.mark.asyncio
+async def test_classify_cut_questions_keeps_parser_stem(
+    mock_llm_client: AsyncMock,
+) -> None:
+    original = StructuredQuestion(
+        sequence=7,
+        stem="Câu 7. Phát biểu nào sau đây đúng?",
+        question_type="essay",
+        choices=[],
+        source_block_ids=[],
+        metadata={"ambiguous": True, "ambiguous_reasons": ["unknown_structure"]},
+    )
+    mock_llm_client.create_structured_completion.return_value = (
+        CutClassificationResponse(
+            questions=[
+                CutClassificationItem(
+                    sequence=7,
+                    question_type="mcq",
+                    choices=[
+                        ExtractedChoice(label="A", content="Đúng"),
+                        ExtractedChoice(label="B", content="Sai"),
+                    ],
+                )
+            ]
+        )
+    )
+    resolver = LLMStructureResolver(client=mock_llm_client)
+    classified = await resolver.classify_cut_questions([original])
+    assert classified[0].stem == original.stem
+    assert classified[0].question_type == "mcq"
+    assert [choice.label for choice in classified[0].choices] == ["A", "B"]
+    payload = mock_llm_client.create_structured_completion.call_args.kwargs[
+        "messages"
+    ][1]["content"]
+    assert "already-cut" in payload
+    assert "document_blocks" not in payload
+    assert "needs_llm_formulas" not in payload

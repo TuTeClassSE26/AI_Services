@@ -398,7 +398,7 @@ async def test_extractor_does_not_regex_convert_tabular_when_mmd_lacks_table() -
 
 
 @pytest.mark.asyncio
-async def test_extractor_attaches_leftover_figure_to_unmatched_image_line() -> None:
+async def test_extractor_does_not_attach_leftover_figure_to_unmatched_image_line() -> None:
     lines = json.dumps(
         {
             "pages": [
@@ -456,5 +456,76 @@ async def test_extractor_attaches_leftover_figure_to_unmatched_image_line() -> N
     kinds = [block.kind for block in extraction.blocks]
     assert kinds == [BlockType.TEXT, BlockType.IMAGE, BlockType.TEXT]
     image = extraction.blocks[1]
-    assert image.text == f"![]({filename})"
+    assert image.metadata.get("figure_filename") is None
+    assert image.text in {None, "", "[image]"}
+    assert all(block.metadata.get("figure_filename") != filename for block in extraction.blocks)
     assert extraction.blocks[-1].text == "Câu 8. Cho f(x) liên tục"
+
+
+@pytest.mark.asyncio
+async def test_extractor_keeps_list_item_metadata_and_skips_false_wrappers() -> None:
+    lines = _page_lines(
+        {
+            "id": "wrap",
+            "type": "list",
+            "conversion_output": False,
+            "text": "",
+            "text_display": "",
+        },
+        {
+            "id": "a1",
+            "type": "list_item",
+            "parent_id": "wrap",
+            "column": 0,
+            "text": "(a) PVC là polymer",
+            "text_display": "(a) PVC là polymer",
+            "conversion_output": True,
+        },
+        {
+            "id": "mc",
+            "type": "multiple_choice_block",
+            "conversion_output": False,
+            "text": "",
+            "text_display": "",
+        },
+        {
+            "id": "chA",
+            "type": "text",
+            "parent_id": "mc",
+            "column": 1,
+            "text": "A. (a), (b), (c).",
+            "text_display": "A. (a), (b), (c).",
+            "conversion_output": True,
+        },
+    )
+    extraction = await _extract(lines, "")
+    kinds = [block.kind for block in extraction.blocks]
+    assert kinds == [BlockType.TEXT, BlockType.TEXT]
+    item, choice = extraction.blocks
+    assert item.metadata["mathpix_type"] == "list_item"
+    assert item.metadata["parent_id"] == "wrap"
+    assert item.metadata["parent_mathpix_type"] == "list"
+    assert item.metadata["column"] == 0
+    assert item.kind is BlockType.TEXT
+    assert choice.metadata["parent_id"] == "mc"
+    assert choice.metadata["parent_mathpix_type"] == "multiple_choice_block"
+    assert choice.metadata["column"] == 1
+
+
+@pytest.mark.asyncio
+async def test_extractor_omits_table_confidence_zero() -> None:
+    lines = _page_lines(
+        {
+            "id": "tbl",
+            "type": "table",
+            "text": "| A | B |\n| --- | --- |\n| 1 | 2 |",
+            "text_display": "| A | B |\n| --- | --- |\n| 1 | 2 |",
+            "confidence_rate": 0,
+        }
+    )
+    extraction = await _extract(lines, "| A | B |\n| --- | --- |\n| 1 | 2 |")
+    table = extraction.blocks[0]
+    assert table.kind is BlockType.TABLE
+    assert table.candidate is not None
+    assert table.candidate.confidence is None
+

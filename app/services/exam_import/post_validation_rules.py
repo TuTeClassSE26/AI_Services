@@ -13,6 +13,7 @@ from app.schemas.exam_imports import (
     RiskSeverity,
     StructuredQuestion,
 )
+from app.services.exam_import.question_merge import question_section_label
 
 
 class PostValidationRule(Protocol):
@@ -39,19 +40,23 @@ class QuestionSequenceRule:
         if not questions:
             return issues
 
-        seen_sequences: dict[int, list[StructuredQuestion]] = {}
-        ordered_sequences: list[int] = []
+        seen_sequences: dict[tuple[str, int], list[StructuredQuestion]] = {}
+        ordered_by_section: dict[str, list[int]] = {}
 
         for q in questions:
-            if q.sequence is not None:
-                seen_sequences.setdefault(q.sequence, []).append(q)
-                ordered_sequences.append(q.sequence)
+            if q.sequence is None:
+                continue
+            section = question_section_label(q)
+            key = (section, q.sequence)
+            seen_sequences.setdefault(key, []).append(q)
+            ordered_by_section.setdefault(section, []).append(q.sequence)
 
-        # 1. Check for duplicates
-        for seq, q_list in seen_sequences.items():
+        # 1. Check for duplicates within the same section
+        for (section, seq), q_list in seen_sequences.items():
             if len(q_list) > 1:
                 for q in q_list:
                     page_num, block_id, bbox = self._find_primary_location(q, blocks)
+                    label = f"{section} " if section else ""
                     issues.append(
                         ReviewIssue(
                             page_number=page_num,
@@ -59,29 +64,32 @@ class QuestionSequenceRule:
                             bbox=bbox,
                             issue_type=ReviewIssueType.QUESTION_SEQUENCE_WARNING,
                             severity=RiskSeverity.HIGH,
-                            message=f"Duplicate question sequence number: Câu {seq}",
+                            message=f"Duplicate question sequence number: {label}Câu {seq}",
                             metadata={
                                 "sequence": seq,
+                                "section": section or None,
                                 "question_id": str(q.question_id),
                                 "reason": "duplicate_sequence",
                             },
                         )
                     )
 
-        # 2. Check for missing sequence numbers (gaps)
-        if ordered_sequences:
-            unique_seqs = sorted(seen_sequences.keys())
+        # 2. Check for missing sequence numbers (gaps) within each section
+        for section, sequences in ordered_by_section.items():
+            unique_seqs = sorted(set(sequences))
+            if not unique_seqs:
+                continue
             min_seq = unique_seqs[0]
             max_seq = unique_seqs[-1]
             missing_seqs = set(range(min_seq, max_seq + 1)) - set(unique_seqs)
 
             for missing_seq in sorted(missing_seqs):
-                # Attach to location of preceding or succeeding question
                 ref_seq = (
-                    missing_seq - 1 if (missing_seq - 1) in seen_sequences else min_seq
+                    missing_seq - 1 if (section, missing_seq - 1) in seen_sequences else min_seq
                 )
-                ref_q = seen_sequences[ref_seq][0]
+                ref_q = seen_sequences[(section, ref_seq)][0]
                 page_num, block_id, bbox = self._find_primary_location(ref_q, blocks)
+                label = f"{section} " if section else ""
                 issues.append(
                     ReviewIssue(
                         page_number=page_num,
@@ -89,9 +97,14 @@ class QuestionSequenceRule:
                         bbox=bbox,
                         issue_type=ReviewIssueType.QUESTION_SEQUENCE_WARNING,
                         severity=RiskSeverity.MEDIUM,
-                        message=f"Missing question sequence number in series: Câu {missing_seq} is missing between Câu {min_seq} and Câu {max_seq}",
+                        message=(
+                            f"Missing question sequence number in series: "
+                            f"{label}Câu {missing_seq} is missing between "
+                            f"Câu {min_seq} and Câu {max_seq}"
+                        ),
                         metadata={
                             "missing_sequence": missing_seq,
+                            "section": section or None,
                             "reason": "gap_in_sequence",
                         },
                     )
@@ -115,9 +128,9 @@ class QuestionSequenceRule:
 
 
 class MissingChoiceRule:
-    """Detects multiple choice questions missing expected choices or labels (e.g. A, B, C, D).
+    """Detects multiple choice questions whose option content is empty.
 
-    Supports standard multiple-choice sets (e.g., A-D) or custom option sets (e.g. True/False).
+    2–8 option MCQs and True/False label sets are valid; missing C/D is not flagged.
     """
 
     TRUE_FALSE_LABELS = {"Đ", "S", "TRUE", "FALSE", "T", "F"}
@@ -138,10 +151,7 @@ class MissingChoiceRule:
                 continue
 
             page_num, block_id, bbox = self._find_primary_location(q, blocks)
-            raw_labels = [c.label.strip().rstrip(".") for c in q.choices]
-            labels = [lbl.upper() for lbl in raw_labels]
 
-            # Check for empty choice content
             for c in q.choices:
                 if not (c.content or "").strip():
                     choice_loc = self._find_choice_location(c.source_block_ids, blocks)
@@ -156,32 +166,6 @@ class MissingChoiceRule:
                             metadata={
                                 "question_id": str(q.question_id),
                                 "choice_label": c.label,
-                            },
-                        )
-                    )
-
-            # Skip standard A-D check if choices are True/False or Roman numerals
-            if set(labels).issubset(self.TRUE_FALSE_LABELS):
-                continue
-
-            # If question has a subset of standard A, B, C, D (e.g. 2 or 3 choices), flag missing options
-            if 0 < len(labels) < len(self._standard_labels):
-                if any(lbl in self._standard_labels for lbl in labels):
-                    missing_labels = [
-                        lbl for lbl in self._standard_labels if lbl not in labels
-                    ]
-                    issues.append(
-                        ReviewIssue(
-                            page_number=page_num,
-                            block_id=block_id,
-                            bbox=bbox,
-                            issue_type=ReviewIssueType.MISSING_CHOICE,
-                            severity=RiskSeverity.MEDIUM,
-                            message=f"Multiple choice question appears incomplete: found choices ({', '.join(labels)}), missing ({', '.join(missing_labels)})",
-                            metadata={
-                                "question_id": str(q.question_id),
-                                "existing_labels": labels,
-                                "missing_labels": missing_labels,
                             },
                         )
                     )
@@ -519,13 +503,13 @@ class QuestionMarkerCountRule:
         blocks: list[DocumentBlock],
         questions: list[StructuredQuestion],
     ) -> list[ReviewIssue]:
-        marker_numbers: set[int] = set()
+        marker_numbers: list[int] = []
         for block in blocks:
             if block.block_type != BlockType.TEXT:
                 continue
             text = block.text or ""
             for match in self.MARKER_RE.finditer(f" {text}"):
-                marker_numbers.add(int(match.group(1)))
+                marker_numbers.append(int(match.group(1)))
 
         expected = len(marker_numbers)
         actual = len(questions)
@@ -554,7 +538,7 @@ class QuestionMarkerCountRule:
                 metadata={
                     "expected_from_markers": expected,
                     "actual": actual,
-                    "marker_numbers": sorted(marker_numbers),
+                    "marker_numbers": sorted(set(marker_numbers)),
                     "reason": "marker_count_mismatch",
                 },
             )

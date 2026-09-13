@@ -36,6 +36,7 @@ from app.services.exam_import.exam_document_extractor import (
     ExamImportDocumentExtractor,
 )
 from app.services.exam_import.formula_extractor import Pix2TexFormulaExtractor
+from app.services.exam_import.gpt_batch_checkpoint import S3GptBatchCheckpoint
 from app.services.exam_import.hybrid_structure_resolver import HybridStructureResolver
 from app.services.exam_import.mathpix_layout_extractor import MathpixLayoutExtractor
 from app.services.exam_import.mathpix_preview_generator import MathpixPreviewGenerator
@@ -178,8 +179,9 @@ class FakeStructureResolver:
         blocks: list[DocumentBlock],
         issues: list[ReviewIssue],
         media_crops: list[Any] | None = None,
+        job_id: Any | None = None,
     ) -> list[StructuredQuestion]:
-        del issues, media_crops
+        del issues, media_crops, job_id
         logger.info(
             "FakeStructureResolver: resolving structure for %d blocks", len(blocks)
         )
@@ -290,6 +292,10 @@ def build_real_exam_import_pipeline(
             client=OpenAIClient(settings),
             model_name=settings.openai_chat_model,
             allow_answer_extraction=settings.exam_import_llm_allow_answer_extraction,
+            checkpoint=S3GptBatchCheckpoint(
+                s3_client,
+                artifact_prefix=settings.exam_import_artifact_prefix,
+            ),
         ),
     )
     post_validator = DefaultPostValidator(

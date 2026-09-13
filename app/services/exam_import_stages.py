@@ -8,6 +8,7 @@ Mathpix, or a specific LLM SDK.
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Any, Protocol
+from uuid import UUID
 
 from pydantic import Field
 
@@ -113,6 +114,7 @@ class StructureResolver(Protocol):
         blocks: list[DocumentBlock],
         issues: list[ReviewIssue],
         media_crops: list[Any] | None = None,
+        job_id: UUID | None = None,
     ) -> list[StructuredQuestion]: ...
 
 

@@ -7,6 +7,7 @@ from app.services.exam_import.markdown_math import (
     needs_stem_newline,
     normalize_math_delimiters,
     normalize_math_delimiters_outside_tables,
+    normalize_mathpix_list_markup,
     splice_mmd_tables_into_text,
     wrap_undelimited_formula,
 )
@@ -37,7 +38,26 @@ def test_markdown_image_and_first_filename() -> None:
 def test_needs_stem_newline_for_tables_and_images() -> None:
     assert needs_stem_newline("| A | B |\n| --- | --- |")
     assert needs_stem_newline("![](fig_001.png)")
+    assert needs_stem_newline("a) Hàm số M(t)")
+    assert needs_stem_newline("- Khi 10 ≤ t ≤ 20")
     assert not needs_stem_newline("Cho hàm số $y=f(x)$")
+
+
+def test_normalize_mathpix_list_markup_item_a_paren_and_bullets() -> None:
+    raw = (
+        r"Một trung tâm y tế."
+        r"\begin{itemize}"
+        r"\item[a)] Hàm số M(t). "
+        r"\item[b)] k=1,08. "
+        r"\item[-] Khi 10 ≤ t ≤ 20."
+        r"\end{itemize}"
+    )
+    cleaned = normalize_mathpix_list_markup(raw)
+    assert "\\item" not in cleaned
+    assert "itemize" not in cleaned.lower()
+    assert "a) Hàm số M(t)." in cleaned
+    assert "b) k=1,08." in cleaned
+    assert "- Khi 10 ≤ t ≤ 20." in cleaned
 
 
 def test_markdown_tables_from_mmd_copy_cells_verbatim() -> None:

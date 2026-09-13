@@ -15,7 +15,7 @@ Repo đã có:
 - Protocol cho từng stage để có thể triển khai và test độc lập.
 - RabbitMQ durable topology, publisher confirm, manual ACK, bounded retry và DLQ.
 - Handler phát progress, completion và terminal failure event.
-- Adapter thật đã được compose vào `WorkerRuntime`: S3 source/artifact, preview (PDF passthrough; office qua geometry Mathpix), Mathpix `/v3/pdf` (mặc định), parser deterministic + GPT chỉ ambiguity, post-validator. Azure Layout + OMML + Pix2Tex vẫn có sau `EXAM_IMPORT_OCR_PROVIDER=azure`.
+- Adapter thật đã được compose vào `WorkerRuntime`: S3 source/artifact, preview (PDF passthrough; DOCX qua LibreOffice), Mathpix `/v3/pdf` (mặc định), parser deterministic + GPT chỉ ambiguity, post-validator. Azure Layout + OMML + Pix2Tex vẫn có sau `EXAM_IMPORT_OCR_PROVIDER=azure`.
 - Worker mặc định `EXAM_IMPORT_PIPELINE_MODE=real` và `EXAM_IMPORT_OCR_PROVIDER=mathpix`. Mode `fake` chỉ dùng cho test messaging skeleton.
 - GPT không được giải đề: `EXAM_IMPORT_LLM_ALLOW_ANSWER_EXTRACTION=false` (mặc định) strip `answer`.
 - Unit test không gọi provider trả phí. Live RabbitMQ: `pytest -m requires_broker`. Smoke Mathpix/GPT/S3: `python scripts/smoke_exam_import.py`.

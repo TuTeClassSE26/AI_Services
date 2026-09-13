@@ -13,6 +13,7 @@ from app.schemas.exam_imports import (
 from app.services.exam_import.artifact_keys import (
     build_crop_key,
     build_figure_key,
+    build_gpt_structure_batch_key,
     build_mathpix_lines_key,
     build_mathpix_mmd_key,
     build_mathpix_zip_key,
@@ -185,6 +186,9 @@ def test_artifact_keys_are_deterministic_for_same_job() -> None:
     assert build_figure_key(job_id, "fig_001.png") == f"imports/{job_id}/figures/fig_001.png"
     assert build_crop_key(job_id, "table_1.png") == (
         f"imports/{job_id}/crops/table_1.png"
+    )
+    assert build_gpt_structure_batch_key(job_id, "ab" * 16) == (
+        f"imports/{job_id}/gpt-structure/{'ab' * 16}.json"
     )
     assert "original" not in build_preview_key(job_id)
     assert "original" not in build_result_key(job_id)

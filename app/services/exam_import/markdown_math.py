@@ -10,6 +10,12 @@ _MARKDOWN_IMAGE = re.compile(
     r"!\[[^\]]*]\(([^)\s]+)(?:\s+['\"][^'\"]*['\"])?\)"
 )
 _IMAGE_SUFFIXES = (".png", ".jpg", ".jpeg", ".webp", ".gif")
+_ITEMIZE_ENV = re.compile(r"\\(?:begin|end)\{itemize\}", re.IGNORECASE)
+_ITEM_BRACKET = re.compile(r"\\item\[([^\]]*)\]\s*")
+_ITEM_BARE = re.compile(r"\\item(?![A-Za-z])\s*")
+_ITEM_LETTER = re.compile(r"^\(?([A-Ha-h])\)?\.?$")
+_STEM_LIST_LINE = re.compile(r"^(?:(?:[a-h]\)|\([a-h]\))|[-*•])\s", re.IGNORECASE)
+_BULLET_INNERS = frozenset({"-", "–", "—", "*", "•"})
 
 
 def normalize_math_delimiters(text: str) -> str:
@@ -92,7 +98,38 @@ def needs_stem_newline(part: str) -> bool:
         or stripped.startswith("![")
         or stripped.startswith("$$")
         or stripped.startswith("\\begin{tabular}")
+        or is_stem_list_line(stripped)
     )
+
+
+def is_stem_list_line(part: str) -> bool:
+    """True for ``a)`` / ``(a)`` statements or markdown bullets in a stem."""
+    stripped = part.strip()
+    return bool(stripped) and bool(_STEM_LIST_LINE.match(stripped))
+
+
+def normalize_mathpix_list_markup(text: str) -> str:
+    """Turn leftover Mathpix ``\\item[...]`` markup into readable stem lines."""
+    if not text:
+        return text
+    if "\\item" not in text and "itemize" not in text.lower():
+        return text
+    cleaned = _ITEMIZE_ENV.sub("", text)
+
+    def _replace_item(match: re.Match[str]) -> str:
+        inner = match.group(1).strip()
+        letter = _ITEM_LETTER.match(inner)
+        if letter:
+            return f"\n{letter.group(1).lower()}) "
+        if inner in _BULLET_INNERS:
+            return "\n- "
+        return "\n- "
+
+    cleaned = _ITEM_BRACKET.sub(_replace_item, cleaned)
+    cleaned = _ITEM_BARE.sub("\n- ", cleaned)
+    cleaned = re.sub(r"[ \t]+\n", "\n", cleaned)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
+    return cleaned.strip()
 
 
 def looks_like_gfm_table(text: str) -> bool:

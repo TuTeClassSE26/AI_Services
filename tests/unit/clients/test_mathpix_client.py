@@ -182,3 +182,33 @@ def test_parse_lines_json_maps_region_polygon() -> None:
     pages = parse_lines_json(_lines_payload())
     assert pages[0].width == 100
     assert pages[0].lines[0].polygon[:2] == (10.0, 20.0)
+
+
+def test_parse_lines_json_maps_parent_id_and_column() -> None:
+    payload = json.dumps(
+        {
+            "pages": [
+                {
+                    "page": 1,
+                    "page_width": 100,
+                    "page_height": 200,
+                    "lines": [
+                        {
+                            "id": "child",
+                            "type": "list_item",
+                            "parent_id": "wrap",
+                            "column": 1,
+                            "text": "(a) PVC",
+                            "text_display": "(a) PVC",
+                        }
+                    ],
+                }
+            ]
+        }
+    ).encode("utf-8")
+    pages = parse_lines_json(payload)
+    line = pages[0].lines[0]
+    assert line.parent_id == "wrap"
+    assert line.column == 1
+    assert line.line_type == "list_item"
+

@@ -1,17 +1,18 @@
 """Provider-agnostic LLM structure resolver for exam import questions."""
 
 import json
+import hashlib
 import logging
 import re
 from collections import defaultdict
 from difflib import SequenceMatcher
 from typing import Any, Literal
 from uuid import UUID
-import base64
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.clients.base_llm import LLMClient
+from app.clients.openai_client import TokenUsage, estimate_cost_usd
 from app.core.exceptions import (
     ExternalServiceError,
     JobValidationError,
@@ -24,15 +25,16 @@ from app.schemas.exam_imports import (
     DocumentBlock,
     QuestionChoice,
     ReviewIssue,
+    ReviewIssueType,
     StructuredQuestion,
 )
+from app.services.exam_import.gpt_batch_checkpoint import GptBatchCheckpoint
 from app.services.exam_import.markdown_math import (
     first_markdown_image_filename,
     normalize_math_delimiters_outside_tables,
 )
 from app.services.exam_import.latex_postprocess import (
     apply_latex_postprocess,
-    uncertain_text_from_blocks,
 )
 from app.services.exam_import.media_crop import CroppedMedia
 from app.services.exam_import.formula_decision import looks_like_ocr_garbage
@@ -42,7 +44,7 @@ from app.services.exam_import.question_merge import (
     cau_numbers_in_questions,
     merge_split_questions,
     pages_for_cau_numbers,
-    renumber_sequences,
+    sort_questions_by_source_order,
     unfinished_from_last_question,
 )
 
@@ -166,9 +168,40 @@ class ExtractedQuestionsResponse(_LlmStructuredModel):
     )
 
 
+class CutClassificationItem(_LlmStructuredModel):
+    """GPT classification of one parser-cut question. Stem is not rewritten."""
+
+    sequence: int | None = Field(
+        default=None,
+        description="Câu number from the parser draft.",
+    )
+    question_type: Literal["mcq", "essay"] = Field(
+        description="mcq if A-H options exist or belong in choices; else essay.",
+    )
+    choices: list[ExtractedChoice] = Field(
+        default_factory=list,
+        description="A-H options when they were inside the stem; empty to keep parser choices.",
+    )
+
+
+class CutClassificationResponse(_LlmStructuredModel):
+    """Envelope for classifying already-cut questions."""
+
+    questions: list[CutClassificationItem] = Field(default_factory=list)
+
+
+_CLASSIFY_PROMPT = """You classify exam questions already cut by a parser.
+Do not rewrite stems. Do not extract new questions. Do not invent answers.
+question_type=mcq if A-H options exist or should be moved from the stem into choices.
+Otherwise question_type=essay.
+If A-D sit inside the stem as options, copy them into choices.
+Keep each sequence as given. JSON only.
+"""
+
+
 SYSTEM_PROMPT = """You are an expert at converting Vietnamese/English Math exam pages into structured quizzes.
 
-You receive document blocks plus optional fig/table PNGs (multimodal for figures/tables only):
+You receive document blocks and crop filenames (no images):
 1) document_blocks: OCR/layout text, formulas, tables in reading order
 2) images_metadata: fig_/table_ crop filenames — assign by context; formula_ crops are NOT question.image
 3) locked_formulas: LaTeX already decided — MUST use as-is in $...$
@@ -187,7 +220,7 @@ Your job: extract questions. For math:
   If nearest_text looks like MCQ options (A. -1. B. 2.) and latex is A/B/C/D label, put label in choices; math is only the number/expression.
   Prefer suggested_latex when provided. Choose azure, pix2tex, OR corrected LaTeX — not confidence alone.
   When azure/pix disagree on point labels (A vs d) or N^* vs N^n, prefer plausible Azure uppercase/digit forms.
-- Do NOT invent visual details from figures; set image to matching fig_/table_ filename when stem refers to one.
+- Do NOT invent visual details from figures. You are not shown the PNG. Set image to the matching fig_/table_ filename from images_metadata when the stem refers to one.
 
 Output schema (strict JSON fields):
 - questions[].sequence: Câu number when visible
@@ -228,11 +261,113 @@ _ALLOW_KEY_PROMPT = (
 )
 
 
+def iter_page_batches(
+    page_numbers: list[int],
+    by_page: dict[int, list[DocumentBlock]],
+    crops_by_page: dict[int, list[CroppedMedia]],
+    *,
+    max_blocks: int,
+) -> list[tuple[list[DocumentBlock], list[CroppedMedia]]]:
+    """Group consecutive pages until the block cap is hit.
+
+    An oversized page is emitted alone so the caller can window it.
+    Crop lists travel with the batch for filename metadata only — GPT does not
+    receive PNG bytes.
+    """
+    batches: list[tuple[list[DocumentBlock], list[CroppedMedia]]] = []
+    current_blocks: list[DocumentBlock] = []
+    current_crops: list[CroppedMedia] = []
+
+    def flush() -> None:
+        nonlocal current_blocks, current_crops
+        if current_blocks:
+            batches.append((current_blocks, current_crops))
+            current_blocks = []
+            current_crops = []
+
+    for page_no in page_numbers:
+        page_blocks = list(by_page[page_no])
+        page_crops = list(crops_by_page.get(page_no, []))
+        if not current_blocks:
+            current_blocks = page_blocks
+            current_crops = page_crops
+            if len(current_blocks) > max_blocks:
+                flush()
+            continue
+        if len(current_blocks) + len(page_blocks) <= max_blocks:
+            current_blocks.extend(page_blocks)
+            current_crops.extend(page_crops)
+            continue
+        flush()
+        current_blocks = page_blocks
+        current_crops = page_crops
+        if len(current_blocks) > max_blocks:
+            flush()
+
+    flush()
+    return batches
+
+
+_GPT_STRUCTURE_ISSUE_TYPES = frozenset(
+    {
+        ReviewIssueType.PAGE_BREAK_ANOMALY,
+        ReviewIssueType.QUESTION_SEQUENCE_WARNING,
+    }
+)
+
+
+def _structure_issues_for_gpt(issues: list[ReviewIssue]) -> list[ReviewIssue]:
+    """Keep only issues that affect question boundaries, not OCR/formula quality."""
+    return [issue for issue in issues if issue.issue_type in _GPT_STRUCTURE_ISSUE_TYPES]
+
+
+def _issue_type_counts(issues: list[ReviewIssue]) -> str:
+    counts: dict[str, int] = {}
+    for issue in issues:
+        key = issue.issue_type.value
+        counts[key] = counts.get(key, 0) + 1
+    if not counts:
+        return "-"
+    return ",".join(f"{name}:{count}" for name, count in sorted(counts.items()))
+
+
+def _batch_fingerprint(
+    *,
+    model: str | None,
+    blocks: list[DocumentBlock],
+    unfinished: UnfinishedQuestion | None,
+) -> str:
+    digest = hashlib.sha256()
+    digest.update((model or "").encode("utf-8"))
+    digest.update(b"\0")
+    if unfinished is not None:
+        digest.update(unfinished.kind.encode("utf-8"))
+        digest.update(b"\0")
+        digest.update((unfinished.stem or "").encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(str(unfinished.sequence or "").encode("utf-8"))
+    digest.update(b"\0")
+    for block in blocks:
+        digest.update(str(block.block_id).encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(str(block.page_number).encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(block.block_type.value.encode("utf-8"))
+        digest.update(b"\0")
+        digest.update((block.text or "").encode("utf-8"))
+        digest.update(b"\n")
+    return digest.hexdigest()[:32]
+
+
 class LLMStructureResolver:
     """Resolves exam document blocks into structured questions using an LLMClient.
 
-    Primary path: GPT once per page with unfinished stem carry across pages.
-    Within a page that exceeds ``max_blocks_per_batch``, uses overlapping windows.
+    Packs consecutive pages into one GPT request until ``max_blocks_per_batch``.
+    Crop filenames go in the JSON payload; PNG bytes are never sent. Unfinished
+    stems carry across batches. A single oversized page is windowed; default
+    overlap is 0 because unfinished carry already covers a split question.
+    Successful batches are checkpointed so a job retry skips GPT calls that
+    already completed.
 
     Implements the ``StructureResolver`` protocol from ``app.services.exam_import_stages``.
 
@@ -240,29 +375,36 @@ class LLMStructureResolver:
         client: Configured ``LLMClient`` instance.
         model_name: Optional override for the LLM model name.
         max_blocks_per_batch: Maximum blocks per batch sent to LLM.
-        batch_overlap: Number of overlapping blocks between adjacent batches.
+        batch_overlap: Overlapping blocks between adjacent windows of one page.
         allow_answer_extraction: When False, strip ``answer`` after parse.
+        checkpoint: Optional store for completed GPT batches.
     """
 
     def __init__(
         self,
         client: LLMClient,
         model_name: str | None = None,
-        max_blocks_per_batch: int = 50,
-        batch_overlap: int = 3,
+        max_blocks_per_batch: int = 24,
+        batch_overlap: int = 0,
         allow_answer_extraction: bool = False,
+        checkpoint: GptBatchCheckpoint | None = None,
     ) -> None:
         self._client = client
         self._model_name = model_name
         self._max_blocks_per_batch = max_blocks_per_batch
         self._batch_overlap = max(0, batch_overlap)
         self._allow_answer_extraction = allow_answer_extraction
+        self._checkpoint = checkpoint
+        self._job_id: UUID | None = None
+        self._gpt_request_count = 0
+        self._usage_total = TokenUsage()
 
     async def resolve(
         self,
         blocks: list[DocumentBlock],
         issues: list[ReviewIssue],
         media_crops: list[CroppedMedia] | None = None,
+        job_id: UUID | None = None,
     ) -> list[StructuredQuestion]:
         """Resolve document blocks and pre-validation issues into structured questions."""
         if not blocks:
@@ -272,11 +414,102 @@ class LLMStructureResolver:
             return []
 
         crops = media_crops or []
-        questions = await self._resolve_by_pages(blocks, issues, crops)
-        questions = merge_split_questions(questions)
-        questions = self._post_process_questions(questions, blocks)
-        questions = enrich_table_stems(questions, blocks, crops)
-        return renumber_sequences(questions)
+        self._job_id = job_id
+        self._reset_usage_totals()
+        try:
+            questions = await self._resolve_by_pages(blocks, issues, crops)
+            questions = merge_split_questions(questions)
+            questions = self._post_process_questions(questions, blocks)
+            questions = enrich_table_stems(questions, blocks, crops)
+            return sort_questions_by_source_order(questions, blocks)
+        finally:
+            self._log_usage_totals()
+
+    async def classify_cut_questions(
+        self,
+        questions: list[StructuredQuestion],
+        *,
+        job_id: UUID | None = None,
+    ) -> list[StructuredQuestion]:
+        """Classify parser-cut questions without re-extracting OCR blocks."""
+        if not questions:
+            return []
+        self._job_id = job_id
+        self._reset_usage_totals()
+        payload = {
+            "questions": [
+                {
+                    "sequence": question.sequence,
+                    "stem": question.stem,
+                    "choices": [
+                        {"label": choice.label, "content": choice.content}
+                        for choice in question.choices
+                    ],
+                    "reasons": (question.metadata or {}).get("ambiguous_reasons") or [],
+                    "section": ((question.metadata or {}).get("section") or {}),
+                }
+                for question in questions
+            ]
+        }
+        messages = [
+            {"role": "system", "content": _CLASSIFY_PROMPT},
+            {
+                "role": "user",
+                "content": (
+                    "Classify these already-cut questions. Keep stems. "
+                    f"{json.dumps(payload, ensure_ascii=False)}"
+                ),
+            },
+        ]
+        logger.info(
+            "Classifying cut questions with GPT count=%s model=%s",
+            len(questions),
+            self._model_name or "default",
+        )
+        try:
+            response = await self._client.create_structured_completion(
+                messages=messages,
+                response_model=CutClassificationResponse,
+                model=self._model_name,
+                temperature=0.0,
+            )
+            self._record_chunk_usage()
+        except (PermanentJobError, RetryableJobError, JobValidationError):
+            raise
+        except ExternalServiceError as exc:
+            raise RetryableJobError(f"LLM external service failure: {exc}") from exc
+        finally:
+            self._log_usage_totals()
+        return _apply_cut_classifications(questions, response.questions)
+
+    def _reset_usage_totals(self) -> None:
+        self._gpt_request_count = 0
+        self._usage_total = TokenUsage()
+
+    def _record_chunk_usage(self) -> None:
+        self._gpt_request_count += 1
+        usage = getattr(self._client, "last_usage", None)
+        if isinstance(usage, TokenUsage):
+            self._usage_total = self._usage_total + usage
+
+    def _log_usage_totals(self) -> None:
+        if self._gpt_request_count == 0:
+            return
+        cost = estimate_cost_usd(self._model_name, self._usage_total)
+        cost_text = f"{cost:.6f}" if cost is not None else "unknown"
+        logger.info(
+            "GPT structure resolve TOTAL requests=%s input_tokens=%s output_tokens=%s "
+            "cached_tokens=%s reasoning_tokens=%s total_tokens=%s estimated_cost_usd=%s "
+            "model=%s",
+            self._gpt_request_count,
+            self._usage_total.input_tokens,
+            self._usage_total.output_tokens,
+            self._usage_total.cached_tokens,
+            self._usage_total.reasoning_tokens,
+            self._usage_total.total_tokens,
+            cost_text,
+            self._model_name or "default",
+        )
 
     async def _resolve_by_pages(
         self,
@@ -284,7 +517,7 @@ class LLMStructureResolver:
         issues: list[ReviewIssue],
         media_crops: list[CroppedMedia],
     ) -> list[StructuredQuestion]:
-        """Run GPT once per page (or windowed within a large page), carry unfinished stems."""
+        """Pack consecutive pages into GPT batches; window only oversized pages."""
         by_page: dict[int, list[DocumentBlock]] = defaultdict(list)
         for block in blocks:
             by_page[block.page_number].append(block)
@@ -295,49 +528,61 @@ class LLMStructureResolver:
 
         page_numbers = sorted(by_page.keys())
         logger.info(
-            "Resolving structure by pages page_count=%s block_count=%s crop_count=%s",
+            "Resolving structure by page batches page_count=%s block_count=%s "
+            "crop_count=%s max_blocks_per_batch=%s overlap=%s",
             len(page_numbers),
             len(blocks),
             len(media_crops),
+            self._max_blocks_per_batch,
+            self._batch_overlap,
         )
 
         all_questions: list[StructuredQuestion] = []
         unfinished: UnfinishedQuestion | None = None
 
-        for page_no in page_numbers:
-            page_blocks = by_page[page_no]
-            page_crops = crops_by_page.get(page_no, [])
-            page_block_ids = {b.block_id for b in page_blocks}
-            page_issues = [i for i in issues if i.block_id in page_block_ids]
-
+        for batch_blocks, batch_crops in iter_page_batches(
+            page_numbers,
+            by_page,
+            crops_by_page,
+            max_blocks=self._max_blocks_per_batch,
+        ):
+            batch_ids = {block.block_id for block in batch_blocks}
+            batch_issues = [issue for issue in issues if issue.block_id in batch_ids]
+            pages_in_batch = sorted({block.page_number for block in batch_blocks})
             single_page_doc = len(page_numbers) == 1
             page_has_cau_markers = any(
                 _QUESTION_MARKER_RE.search(block.text or "")
-                for block in page_blocks
+                for block in batch_blocks
                 if block.block_type == BlockType.TEXT
             )
+            logger.info(
+                "GPT structure batch pages=%s block_count=%s crop_count=%s",
+                pages_in_batch,
+                len(batch_blocks),
+                len(batch_crops),
+            )
             if (
-                len(page_blocks) <= self._max_blocks_per_batch
+                len(batch_blocks) <= self._max_blocks_per_batch
                 or (single_page_doc and page_has_cau_markers)
             ):
                 page_questions = await self._resolve_chunk(
-                    page_blocks,
-                    page_issues,
-                    page_crops,
+                    batch_blocks,
+                    batch_issues,
+                    batch_crops,
                     unfinished_from_previous=unfinished,
                 )
             else:
                 logger.info(
-                    "Page %s has %d blocks; windowing within page batch=%d overlap=%d",
-                    page_no,
-                    len(page_blocks),
+                    "Windowing oversized page batch pages=%s blocks=%s batch=%s overlap=%s",
+                    pages_in_batch,
+                    len(batch_blocks),
                     self._max_blocks_per_batch,
                     self._batch_overlap,
                 )
                 page_questions = await self._resolve_windowed(
-                    page_blocks,
-                    page_issues,
-                    page_crops,
+                    batch_blocks,
+                    batch_issues,
+                    batch_crops,
                     unfinished_from_previous=unfinished,
                 )
 
@@ -448,9 +693,26 @@ class LLMStructureResolver:
         user_prefix_override: str | None = None,
     ) -> list[StructuredQuestion]:
         """Resolve a single batch of document blocks."""
+        structure_issues = _structure_issues_for_gpt(issues)
+        fingerprint = _batch_fingerprint(
+            model=self._model_name,
+            blocks=blocks,
+            unfinished=unfinished_from_previous,
+        )
+        cached = await self._load_checkpoint(fingerprint)
+        if cached is not None:
+            logger.info(
+                "GPT structure batch cache hit fingerprint=%s block_count=%s "
+                "questions=%s",
+                fingerprint,
+                len(blocks),
+                len(cached),
+            )
+            return cached
+
         prompt_payload = self._build_prompt_payload(
             blocks,
-            issues,
+            structure_issues,
             media_crops,
             unfinished_from_previous=unfinished_from_previous,
         )
@@ -461,7 +723,7 @@ class LLMStructureResolver:
         user_prefix = user_prefix_override or (
             "Convert this page/chunk into the quiz JSON schema. "
             "Only questions on this page/chunk. "
-            "Use document_markdown for reading order and document_blocks for block_ids. "
+            "Use document_blocks for reading order and block_ids. "
             "Use locked_formulas verbatim. Skip not_formulas (plain text). "
             "For needs_llm_formulas, check context before treating as math. "
             "Include tables[].following_text in stems. "
@@ -489,30 +751,26 @@ class LLMStructureResolver:
                 ) + user_prefix
 
         text_payload = f"{policy}\n\n{user_prefix}{prompt_payload}"
-        user_content: Any = text_payload
-        vision_parts = _vision_image_parts(media_crops)
-        if vision_parts:
-            user_content = [
-                {"type": "text", "text": text_payload},
-                *vision_parts,
-            ]
-
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
             {
                 "role": "user",
-                "content": user_content,
+                "content": text_payload,
             },
         ]
 
         logger.info(
-            "Resolving chunk with LLMClient block_count=%d issue_count=%d model=%s "
-            "has_unfinished=%s crop_count=%s",
+            "Resolving chunk with LLMClient block_count=%d gpt_issues=%d "
+            "skipped_issues=%d issue_types=%s model=%s has_unfinished=%s "
+            "crop_count=%s fingerprint=%s",
             len(blocks),
-            len(issues),
+            len(structure_issues),
+            len(issues) - len(structure_issues),
+            _issue_type_counts(issues),
             self._model_name or "default",
             bool(unfinished_from_previous),
             len(media_crops),
+            fingerprint,
         )
 
         try:
@@ -524,6 +782,7 @@ class LLMStructureResolver:
                     temperature=0.0,
                 )
             )
+            self._record_chunk_usage()
         except (PermanentJobError, RetryableJobError, JobValidationError):
             raise
         except ExternalServiceError as exc:
@@ -580,7 +839,39 @@ class LLMStructureResolver:
                     source_block_ids=_to_uuids(q.source_block_ids),
                 )
             )
+        await self._save_checkpoint(fingerprint, questions)
         return questions
+
+    async def _load_checkpoint(
+        self, fingerprint: str
+    ) -> list[StructuredQuestion] | None:
+        if self._checkpoint is None or self._job_id is None:
+            return None
+        try:
+            return await self._checkpoint.load(self._job_id, fingerprint)
+        except Exception:
+            logger.warning(
+                "GPT batch checkpoint load failed fingerprint=%s",
+                fingerprint,
+                exc_info=True,
+            )
+            return None
+
+    async def _save_checkpoint(
+        self,
+        fingerprint: str,
+        questions: list[StructuredQuestion],
+    ) -> None:
+        if self._checkpoint is None or self._job_id is None:
+            return
+        try:
+            await self._checkpoint.save(self._job_id, fingerprint, questions)
+        except Exception:
+            logger.warning(
+                "GPT batch checkpoint save failed fingerprint=%s",
+                fingerprint,
+                exc_info=True,
+            )
 
     async def _resolve_windowed(
         self,
@@ -590,7 +881,7 @@ class LLMStructureResolver:
         *,
         unfinished_from_previous: UnfinishedQuestion | None = None,
     ) -> list[StructuredQuestion]:
-        """Partition blocks into overlapping windows within one page."""
+        """Partition an oversized page into windows; overlap is optional."""
         all_questions: list[StructuredQuestion] = []
         unfinished = unfinished_from_previous
 
@@ -924,29 +1215,17 @@ class LLMStructureResolver:
         not_formulas: list[dict[str, Any]] = []
 
         for b in blocks:
-            compact_blocks.append(
-                {
-                    "block_id": str(b.block_id),
-                    "page": b.page_number,
-                    "type": b.block_type.value,
-                    "layout_text": b.text,
-                    "preferred_hint": _preferred_formula_hint(b),
-                    "formula_decision": (b.metadata or {}).get("formula_decision"),
-                    "crop_filename": (b.metadata or {}).get("crop_filename"),
-                    "candidates": [
-                        {
-                            "source": c.source,
-                            "value": c.value,
-                            "confidence": (
-                                round(c.confidence, 4)
-                                if c.confidence is not None
-                                else None
-                            ),
-                        }
-                        for c in b.candidates
-                    ],
-                }
-            )
+            compact: dict[str, Any] = {
+                "block_id": str(b.block_id),
+                "page": b.page_number,
+                "type": b.block_type.value,
+                "layout_text": b.text,
+                "crop_filename": (b.metadata or {}).get("crop_filename"),
+            }
+            if b.block_type == BlockType.FORMULA:
+                compact["preferred_hint"] = _preferred_formula_hint(b)
+                compact["formula_decision"] = (b.metadata or {}).get("formula_decision")
+            compact_blocks.append(compact)
             if b.block_type != BlockType.FORMULA:
                 continue
             meta = b.metadata or {}
@@ -1007,11 +1286,10 @@ class LLMStructureResolver:
                 "filename": crop.filename,
                 "kind": crop.kind,
                 "page": crop.page_number,
-                "y0": crop.y0,
-                "nearest_paragraph": crop.nearest_text,
                 "block_id": str(crop.block_id),
             }
             for crop in media_crops
+            if crop.kind in {"figure", "table"}
         ]
 
         table_crops = sorted(
@@ -1053,17 +1331,15 @@ class LLMStructureResolver:
             )
 
         payload: dict[str, Any] = {
-            "document_markdown": _document_markdown_from_blocks(blocks),
             "document_blocks": compact_blocks,
             "locked_formulas": locked_formulas,
             "needs_llm_formulas": needs_llm_formulas,
             "not_formulas": not_formulas,
-            "uncertain_text": uncertain_text_from_blocks(blocks),
             "images_metadata": images_metadata,
             "tables": tables,
             "pre_validation_issues": compact_issues,
             "instructions": [
-                "document_markdown: primary reading-order OCR; use with document_blocks for source_block_ids.",
+                "document_blocks: reading-order OCR; use layout_text and block_ids.",
                 "locked_formulas: MUST embed latex exactly — do not rewrite.",
                 "not_formulas: write as plain Vietnamese text, never $math$.",
                 "needs_llm_formulas: FIRST decide is_formula from nearest_text; if not math, use plain text.",
@@ -1111,17 +1387,9 @@ class LLMStructureResolver:
 
 
 def _document_markdown_from_blocks(blocks: list[DocumentBlock]) -> str:
-    """Reading-order OCR text (Math document_markdown parity)."""
-    ordered = sorted(
-        blocks,
-        key=lambda block: (
-            block.page_number,
-            block.bbox.y if block.bbox is not None else 0.0,
-            block.bbox.x if block.bbox is not None else 0.0,
-        ),
-    )
+    """Reading-order OCR text in extractor array order (do not sort by Y)."""
     parts: list[str] = []
-    for block in ordered:
+    for block in blocks:
         text = (block.text or "").strip()
         if text and text not in {"[formula]", "[image]", "[table]", ":formula:"}:
             parts.append(text)
@@ -1220,6 +1488,59 @@ _PREFERRED_CANDIDATE_SOURCES = (
 )
 
 
+def _apply_cut_classifications(
+    originals: list[StructuredQuestion],
+    items: list[CutClassificationItem],
+) -> list[StructuredQuestion]:
+    """Keep parser stems and block ids; apply GPT type and any recovered choices."""
+    applied: list[StructuredQuestion] = []
+    if len(items) == len(originals):
+        pairs = list(zip(originals, items, strict=True))
+    else:
+        by_sequence: dict[int, CutClassificationItem] = {}
+        leftover: list[CutClassificationItem] = []
+        for item in items:
+            if item.sequence is not None and item.sequence not in by_sequence:
+                by_sequence[item.sequence] = item
+            else:
+                leftover.append(item)
+        leftover_index = 0
+        pairs = []
+        for original in originals:
+            item: CutClassificationItem | None = None
+            if original.sequence is not None:
+                item = by_sequence.pop(original.sequence, None)
+            if item is None and leftover_index < len(leftover):
+                item = leftover[leftover_index]
+                leftover_index += 1
+            pairs.append((original, item))
+
+    for original, item in pairs:
+        if item is None:
+            applied.append(original)
+            continue
+        choices = original.choices
+        if item.choices:
+            recovered = _to_question_choices(item.choices)
+            if recovered:
+                choices = recovered
+        if item.question_type == "essay":
+            choices = []
+        metadata = dict(original.metadata or {})
+        metadata.pop("ambiguous", None)
+        metadata["classified_by"] = "gpt"
+        applied.append(
+            original.model_copy(
+                update={
+                    "question_type": item.question_type,
+                    "choices": choices,
+                    "metadata": metadata,
+                }
+            )
+        )
+    return applied
+
+
 def _to_question_choices(items: list[ExtractedChoice]) -> list[QuestionChoice]:
     choices: list[QuestionChoice] = []
     for item in items:
@@ -1245,29 +1566,6 @@ def _to_uuids(values: list[str]) -> list[UUID]:
         except (ValueError, TypeError):
             logger.warning("Ignoring invalid source_block_id from LLM")
     return parsed
-
-
-def _vision_image_parts(media_crops: list[CroppedMedia]) -> list[dict[str, Any]]:
-    """Attach fig/table PNGs so GPT can fix OCR using visual context."""
-    parts: list[dict[str, Any]] = []
-    for crop in media_crops:
-        if crop.kind not in {"figure", "table"}:
-            continue
-        if not crop.png_bytes:
-            continue
-        b64 = base64.b64encode(crop.png_bytes).decode("ascii")
-        parts.append(
-            {
-                "type": "image_url",
-                "image_url": {
-                    "url": f"data:image/png;base64,{b64}",
-                    "detail": "low",
-                },
-            }
-        )
-        if len(parts) >= 4:
-            break
-    return parts
 
 
 def _normalize_answers(
