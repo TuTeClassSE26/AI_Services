@@ -212,3 +212,70 @@ def test_parse_lines_json_maps_parent_id_and_column() -> None:
     assert line.column == 1
     assert line.line_type == "list_item"
 
+
+@pytest.mark.asyncio
+async def test_process_document_content_does_not_download_lines_json() -> None:
+    zip_bytes = _zip_bytes()
+    http_client = _FakeHttp(
+        {
+            ("POST", "https://api.mathpix.com/v3/pdf"): _FakeResponse(
+                200, json.dumps({"pdf_id": "pdf-2"}).encode()
+            ),
+            ("GET", "https://api.mathpix.com/v3/pdf/pdf-2"): _FakeResponse(
+                200, json.dumps({"status": "completed"}).encode()
+            ),
+            ("GET", "https://api.mathpix.com/v3/pdf/pdf-2.mmd"): _FakeResponse(
+                200, b"# body"
+            ),
+            ("GET", "https://api.mathpix.com/v3/pdf/pdf-2.mmd.zip"): _FakeResponse(
+                200, zip_bytes
+            ),
+        }
+    )
+    client = MathpixClient(_settings(), http_client=http_client)
+
+    result = await client.process_document_content(b"%PDF-1.4", "answer.pdf")
+
+    assert result.pdf_id == "pdf-2"
+    assert result.mmd == "# body"
+    assert result.figures[0].filename == "fig_001.png"
+    assert all("lines.json" not in url for _, url in http_client.calls)
+
+
+@pytest.mark.asyncio
+async def test_process_image_maps_line_data_and_latex() -> None:
+    body = {
+        "text": "AB = AC",
+        "latex_styled": "AB = AC",
+        "confidence": 0.88,
+        "line_data": [
+            {
+                "type": "text",
+                "text": "AB = AC",
+                "confidence": 0.9,
+                "cnt": [[1, 2], [10, 2], [10, 8], [1, 8]],
+            },
+            {
+                "type": "diagram",
+                "cnt": [[20, 20], [80, 20], [80, 70], [20, 70]],
+            },
+        ],
+    }
+    http_client = _FakeHttp(
+        {
+            ("POST", "https://api.mathpix.com/v3/text"): _FakeResponse(
+                200, json.dumps(body).encode()
+            )
+        }
+    )
+    client = MathpixClient(_settings(), http_client=http_client)
+
+    result = await client.process_image(b"\x89PNG\r\n\x1a\nimage", "image/png")
+
+    assert result.text == "AB = AC"
+    assert result.latex == "AB = AC"
+    assert result.confidence == 0.88
+    assert result.line_data[0].line_type == "text"
+    assert result.line_data[1].line_type == "diagram"
+    assert result.line_data[1].polygon[0] == (20.0, 20.0)
+

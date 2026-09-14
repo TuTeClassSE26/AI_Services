@@ -14,6 +14,7 @@ from app.clients.openai_client import OpenAIClient
 from app.clients.pix2tex_client import FormulaOcrResult, Pix2TexClient
 from app.clients.s3_client import S3Client
 from app.core.config import Settings
+from app.pipelines.content_processing_pipeline import ContentProcessingPipeline
 from app.pipelines.exam_import_pipeline import ExamImportPipeline
 from app.schemas.exam_imports import (
     BlockType,
@@ -26,10 +27,10 @@ from app.schemas.exam_imports import (
     SourceDocumentType,
     StructuredQuestion,
 )
+from app.services.content_processing.document_processor import DocumentProcessor
+from app.services.content_processing.image_processor import ImageProcessor
+from app.services.content_processing.s3_store import ContentProcessingStore
 from app.services.exam_import import DefaultPostValidator, LLMStructureResolver
-from app.services.exam_import.post_validation_rules import (
-    get_default_post_validation_rules,
-)
 from app.services.exam_import.azure_layout_extractor import AzureLayoutExtractor
 from app.services.exam_import.document_normalizer import DefaultDocumentNormalizer
 from app.services.exam_import.exam_document_extractor import (
@@ -42,6 +43,9 @@ from app.services.exam_import.mathpix_layout_extractor import MathpixLayoutExtra
 from app.services.exam_import.mathpix_preview_generator import MathpixPreviewGenerator
 from app.services.exam_import.mathpix_processor import MathpixDocumentProcessor
 from app.services.exam_import.noop_formula_extractor import NoOpFormulaExtractor
+from app.services.exam_import.post_validation_rules import (
+    get_default_post_validation_rules,
+)
 from app.services.exam_import.preview_generator import PdfPreviewGenerator
 from app.services.exam_import.question_parser import DeterministicQuestionParser
 from app.services.exam_import.rule_based_risk_evaluator import RuleBasedRiskEvaluator
@@ -64,6 +68,7 @@ from app.services.exam_import_stages import (
     StoredExamImportArtifacts,
     StructureResolver,
 )
+from app.workers.handlers.content_process_handler import ContentProcessHandler
 from app.workers.handlers.exam_import_handler import ExamImportHandler
 from app.workers.runtime import WorkerRuntime
 
@@ -581,12 +586,54 @@ def _prepare_pix2tex_tensor(
 def build_worker_runtime(
     settings: Settings,
     pipeline: ExamImportPipeline,
+    content_pipeline: ContentProcessingPipeline | None = None,
 ) -> WorkerRuntime:
-    """Compose the worker messaging runtime and register the exam import handler."""
+    """Compose the worker messaging runtime and register job handlers."""
     runtime = WorkerRuntime(settings)
     handler = ExamImportHandler(
         pipeline=pipeline,
         event_publisher=runtime.event_publisher,
     )
     runtime.register_exam_import_handler(handler)
+    resolved_content = content_pipeline or build_content_processing_pipeline(settings)
+    runtime.register_content_process_handler(
+        ContentProcessHandler(
+            pipeline=resolved_content,
+            event_publisher=runtime.event_publisher,
+        )
+    )
     return runtime
+
+
+def build_content_processing_pipeline(
+    settings: Settings,
+    *,
+    storage: object | None = None,
+    ocr: object | None = None,
+) -> ContentProcessingPipeline:
+    """Compose the content-processing pipeline with injected storage and OCR.
+
+    Args:
+        settings: Application settings (prefix, concurrency, crop padding).
+        storage: Optional object-storage double for tests. Defaults to S3Client.
+        ocr: Optional Mathpix double exposing ``process_image`` and
+            ``process_document_content``. Defaults to MathpixClient.
+    """
+    resolved_storage = storage if storage is not None else S3Client(settings)
+    resolved_ocr = ocr if ocr is not None else MathpixClient(settings)
+    store = ContentProcessingStore(
+        resolved_storage,  # type: ignore[arg-type]
+        bucket=settings.aws_s3_bucket,
+        artifact_prefix=settings.content_processing_artifact_prefix,
+    )
+    return ContentProcessingPipeline(
+        store=store,
+        image_processor=ImageProcessor(
+            resolved_ocr,
+            store.save_crop,
+            padding_px=settings.content_processing_crop_padding_px,
+        ),
+        document_processor=DocumentProcessor(resolved_ocr, store.save_figure),
+        max_concurrency=settings.content_processing_max_concurrency,
+        bucket=settings.aws_s3_bucket,
+    )

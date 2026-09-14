@@ -118,6 +118,15 @@ The versioned RabbitMQ contracts, deterministic pipeline boundaries, retry/DLQ
 topology, and team implementation guide for PDF/DOCX exam import are documented
 in [`docs/EXAM_IMPORT_PIPELINE.md`](docs/EXAM_IMPORT_PIPELINE.md).
 
+## Content processing (essay / sample solution)
+
+Normalizes student answers and teacher sample solutions (`text` + attachments)
+into `content/{jobId}/processed.json` for AI grading. Contract:
+[`docs/CONTENT_PROCESSING.md`](docs/CONTENT_PROCESSING.md). Production path is
+Backend → RabbitMQ `content.process.requested.v1`. Local HTTP debug
+(`CONTENT_PROCESSING_DEBUG=true`) is documented in that file, not a Frontend API.
+
+
 The five-day, three-member AI-only delivery plan is available in
 [`docs/EXAM_IMPORT_5_DAY_TEAM_PLAN.md`](docs/EXAM_IMPORT_5_DAY_TEAM_PLAN.md).
 

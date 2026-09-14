@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import base64
 import json
 import logging
 import zipfile
@@ -83,8 +84,39 @@ class MathpixDocumentResult:
     figures: tuple[MathpixFigure, ...]
 
 
+@dataclass(frozen=True, slots=True)
+class MathpixDocumentContentResult:
+    """Mathpix document output for content processing (no ``lines.json``)."""
+
+    pdf_id: str
+    mmd: str
+    mmd_zip: bytes
+    figures: tuple[MathpixFigure, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class MathpixImageLine:
+    """One ``line_data`` entry from Mathpix ``/v3/text``."""
+
+    line_type: str
+    text: str | None
+    latex: str | None
+    confidence: float | None
+    polygon: tuple[tuple[float, float], ...]
+
+
+@dataclass(frozen=True, slots=True)
+class MathpixImageResult:
+    """Provider-neutral Mathpix ``/v3/text`` output."""
+
+    text: str
+    latex: str | None
+    confidence: float | None
+    line_data: tuple[MathpixImageLine, ...]
+
+
 class MathpixClient:
-    """Call Mathpix ``/v3/pdf`` and map failures to job errors.
+    """Call Mathpix ``/v3/pdf`` and ``/v3/text`` and map failures to job errors.
 
     Raw httpx responses never leave this module. Timeout, rate limits, and
     network failures become ``RetryableJobError``. Missing credentials or
@@ -154,6 +186,86 @@ class MathpixClient:
             figures=figures,
         )
 
+    async def process_document_content(
+        self,
+        content: bytes,
+        file_name: str,
+    ) -> MathpixDocumentContentResult:
+        """Submit a document and download MMD plus extracted figures only.
+
+        Unlike ``process_document``, this path does not download ``lines.json``.
+        Use it for student-answer / teacher-reference files, not exam import.
+
+        Args:
+            content: Original PDF or office-document bytes.
+            file_name: Original file name used as the multipart filename.
+
+        Returns:
+            MMD text, zip bytes, and figures from ``mmd.zip``.
+
+        Raises:
+            PermanentJobError: Empty input, missing credentials, or rejected file.
+            RetryableJobError: Timeout, rate limit, or transient Mathpix error.
+        """
+        if not content:
+            raise PermanentJobError("Mathpix input is empty.")
+
+        pdf_id = await self.submit_pdf(content, file_name)
+        await self.wait_until_completed(pdf_id)
+        mmd = await self.download_mmd(pdf_id)
+        mmd_zip = await self.download_mmd_zip(pdf_id)
+        figures = extract_figures_from_zip(mmd_zip)
+        logger.info(
+            "Mathpix document content mapped pdf_id=%s figures=%s mmd_chars=%s",
+            pdf_id,
+            len(figures),
+            len(mmd),
+        )
+        return MathpixDocumentContentResult(
+            pdf_id=pdf_id,
+            mmd=mmd,
+            mmd_zip=mmd_zip,
+            figures=figures,
+        )
+
+    async def process_image(
+        self,
+        content: bytes,
+        content_type: str | None = None,
+    ) -> MathpixImageResult:
+        """OCR an image via Mathpix ``/v3/text`` with ``include_line_data``.
+
+        Args:
+            content: Original image bytes. Must not be empty.
+            content_type: MIME type used in the data URI (default image/jpeg).
+
+        Returns:
+            OCR text, optional LaTeX, overall confidence, and mapped line_data.
+
+        Raises:
+            PermanentJobError: Empty input, missing credentials, or rejected image.
+            RetryableJobError: Timeout, rate limit, or transient Mathpix error.
+        """
+        if not content:
+            raise PermanentJobError("Mathpix input is empty.")
+
+        mime = _image_mime(content_type, content)
+        payload = {
+            "src": f"data:{mime};base64,{base64.b64encode(content).decode('ascii')}",
+            "formats": ["text", "latex_styled"],
+            "include_line_data": True,
+        }
+        response = await self._request_json("POST", "/v3/text", json_body=payload)
+        result = _map_image_result(response)
+        logger.info(
+            "Mathpix image OCR text_chars=%s latex=%s confidence=%s line_data=%s",
+            len(result.text),
+            result.latex is not None,
+            result.confidence,
+            len(result.line_data),
+        )
+        return result
+
     async def submit_pdf(self, content: bytes, file_name: str) -> str:
         """POST ``/v3/pdf`` and return ``pdf_id``."""
         safe_name = _safe_filename(file_name)
@@ -212,8 +324,11 @@ class MathpixClient:
         path: str,
         *,
         files: dict[str, Any] | None = None,
+        json_body: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        content = await self._request_bytes(method, path, files=files)
+        content = await self._request_bytes(
+            method, path, files=files, json_body=json_body
+        )
         if not content:
             return {}
         try:
@@ -230,10 +345,13 @@ class MathpixClient:
         path: str,
         *,
         files: dict[str, Any] | None = None,
+        json_body: dict[str, Any] | None = None,
     ) -> bytes:
         url = f"{self._base_url}{path}"
         try:
-            response = await self._send(method, url, files=files)
+            response = await self._send(
+                method, url, files=files, json_body=json_body
+            )
         except httpx.TimeoutException as error:
             raise RetryableJobError("Mathpix request timed out.") from error
         except httpx.HTTPError as error:
@@ -246,25 +364,22 @@ class MathpixClient:
         url: str,
         *,
         files: dict[str, Any] | None = None,
+        json_body: dict[str, Any] | None = None,
     ) -> httpx.Response:
         headers = self._auth_headers()
         timeout = httpx.Timeout(self._timeout_seconds)
+        request_kwargs: dict[str, Any] = {
+            "headers": headers,
+            "timeout": timeout,
+        }
+        if json_body is not None:
+            request_kwargs["json"] = json_body
+        elif files is not None:
+            request_kwargs["files"] = files
         if self._http_client is not None:
-            return await self._http_client.request(
-                method,
-                url,
-                headers=headers,
-                files=files,
-                timeout=timeout,
-            )
+            return await self._http_client.request(method, url, **request_kwargs)
         async with httpx.AsyncClient(timeout=timeout) as client:
-            return await client.request(
-                method,
-                url,
-                headers=headers,
-                files=files,
-                timeout=timeout,
-            )
+            return await client.request(method, url, **request_kwargs)
 
 
 def parse_lines_json(lines_json: bytes) -> tuple[MathpixPage, ...]:
@@ -314,6 +429,119 @@ def parse_lines_json(lines_json: bytes) -> tuple[MathpixPage, ...]:
     if not pages:
         raise PermanentJobError("Mathpix lines.json contained no usable pages.")
     return tuple(pages)
+
+
+def _map_image_result(payload: dict[str, Any]) -> MathpixImageResult:
+    """Map a ``/v3/text`` JSON body to ``MathpixImageResult``."""
+    error = payload.get("error")
+    if isinstance(error, str) and error.strip():
+        raise PermanentJobError("Mathpix rejected the image.")
+
+    text = _optional_text(payload.get("text")) or ""
+    latex = _optional_text(
+        payload.get("latex_styled")
+        if payload.get("latex_styled") is not None
+        else payload.get("latex")
+    )
+    confidence = _optional_confidence(
+        payload.get("confidence")
+        if payload.get("confidence") is not None
+        else payload.get("confidence_rate")
+    )
+    raw_lines = payload.get("line_data")
+    lines: list[MathpixImageLine] = []
+    if isinstance(raw_lines, list):
+        for raw_line in raw_lines:
+            mapped = _map_image_line(raw_line)
+            if mapped is not None:
+                lines.append(mapped)
+    return MathpixImageResult(
+        text=text,
+        latex=latex,
+        confidence=confidence,
+        line_data=tuple(lines),
+    )
+
+
+def _map_image_line(raw_line: Any) -> MathpixImageLine | None:
+    if not isinstance(raw_line, dict):
+        return None
+    line_type = str(raw_line.get("type") or "text").strip() or "text"
+    text = _optional_text(raw_line.get("text"))
+    latex = _optional_text(
+        raw_line.get("latex_styled")
+        if raw_line.get("latex_styled") is not None
+        else raw_line.get("latex")
+    )
+    polygon = _cnt_to_points(raw_line.get("cnt"))
+    if not polygon:
+        polygon = _region_to_points(raw_line.get("region"))
+    return MathpixImageLine(
+        line_type=line_type,
+        text=text,
+        latex=latex,
+        confidence=_optional_confidence(
+            raw_line.get("confidence")
+            if raw_line.get("confidence") is not None
+            else raw_line.get("confidence_rate")
+        ),
+        polygon=polygon,
+    )
+
+
+def _cnt_to_points(cnt: Any) -> tuple[tuple[float, float], ...]:
+    if not isinstance(cnt, list) or not cnt:
+        return ()
+    points: list[tuple[float, float]] = []
+    for item in cnt:
+        if isinstance(item, (list, tuple)) and len(item) >= 2:
+            try:
+                points.append((float(item[0]), float(item[1])))
+            except (TypeError, ValueError):
+                return ()
+        else:
+            return ()
+    return tuple(points)
+
+
+def _region_to_points(region: Any) -> tuple[tuple[float, float], ...]:
+    if not isinstance(region, dict):
+        return ()
+    try:
+        x = float(region.get("top_left_x", region.get("x", 0)))
+        y = float(region.get("top_left_y", region.get("y", 0)))
+        width = float(region.get("width", 0))
+        height = float(region.get("height", 0))
+    except (TypeError, ValueError):
+        return ()
+    if width <= 0 or height <= 0:
+        return ()
+    return (
+        (x, y),
+        (x + width, y),
+        (x + width, y + height),
+        (x, y + height),
+    )
+
+
+def _image_mime(content_type: str | None, content: bytes) -> str:
+    declared = (content_type or "").split(";", 1)[0].strip().lower()
+    if declared in {
+        "image/png",
+        "image/jpeg",
+        "image/jpg",
+        "image/gif",
+        "image/webp",
+        "image/tiff",
+    }:
+        return "image/jpeg" if declared == "image/jpg" else declared
+    if content.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if content.startswith(b"GIF87a") or content.startswith(b"GIF89a"):
+        return "image/gif"
+    if content.startswith(b"RIFF") and b"WEBP" in content[:16]:
+        return "image/webp"
+    return "image/jpeg"
 
 
 def extract_figures_from_zip(mmd_zip: bytes) -> tuple[MathpixFigure, ...]:

@@ -3,6 +3,7 @@
 Tài liệu bắt buộc khi viết Python trong `AI_Services`: type hint, docstring, exception, logging, async, schema, timeout, và test trước khi push.
 
 Contract exam import: [EXAM_IMPORT_PIPELINE.md](EXAM_IMPORT_PIPELINE.md).  
+Contract content processing (bài làm / lời giải mẫu): [CONTENT_PROCESSING.md](CONTENT_PROCESSING.md).  
 Phân công triển khai: [EXAM_IMPORT_5_DAY_TEAM_PLAN.md](EXAM_IMPORT_5_DAY_TEAM_PLAN.md).
 
 **PR thiếu type hint/docstring ở public API, nuốt exception, `print()`, gọi provider thật trong unit test, hoặc chưa chạy test → chưa đạt review.**

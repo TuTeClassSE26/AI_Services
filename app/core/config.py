@@ -45,6 +45,10 @@ class Settings(BaseSettings):
     aws_s3_max_attempts: int = Field(default=3, ge=1)
 
     exam_import_artifact_prefix: str = Field(default="imports", min_length=1)
+    content_processing_artifact_prefix: str = Field(default="content", min_length=1)
+    content_processing_debug: bool = False
+    content_processing_max_concurrency: int = Field(default=3, ge=1)
+    content_processing_crop_padding_px: int = Field(default=12, ge=0)
 
     rabbitmq_url: str = "amqp://guest:guest@localhost:5672/"
     rabbitmq_command_exchange: str = "tuteclass.ai.commands"
@@ -53,6 +57,8 @@ class Settings(BaseSettings):
     rabbitmq_dead_letter_exchange: str = "tuteclass.ai.dead-letter"
     rabbitmq_exam_import_queue: str = "ai.exam-import.v1"
     rabbitmq_exam_import_retry_queue: str = "ai.exam-import.retry.v1"
+    rabbitmq_content_process_queue: str = "ai.content-process.v1"
+    rabbitmq_content_process_retry_queue: str = "ai.content-process.retry.v1"
     rabbitmq_dead_letter_queue: str = "ai.dead-letter.v1"
     rabbitmq_prefetch_count: int = Field(default=1, ge=1)
     rabbitmq_retry_delay_ms: int = Field(default=30_000, ge=1_000)

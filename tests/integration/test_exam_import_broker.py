@@ -65,6 +65,8 @@ def _isolated_settings(broker_url: str, *, max_retries: int) -> Settings:
         rabbitmq_dead_letter_exchange=f"tuteclass.ai.dead-letter.p0.{suffix}",
         rabbitmq_exam_import_queue=f"ai.exam-import.p0.{suffix}",
         rabbitmq_exam_import_retry_queue=f"ai.exam-import.retry.p0.{suffix}",
+        rabbitmq_content_process_queue=f"ai.content-process.p0.{suffix}",
+        rabbitmq_content_process_retry_queue=f"ai.content-process.retry.p0.{suffix}",
         rabbitmq_dead_letter_queue=f"ai.dead-letter.p0.{suffix}",
         rabbitmq_retry_delay_ms=1000,
         rabbitmq_max_retries=max_retries,
