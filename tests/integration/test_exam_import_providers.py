@@ -12,14 +12,19 @@ pytestmark = [pytest.mark.integration, pytest.mark.requires_providers]
 def _provider_env_ready() -> bool:
     required = (
         "OPENAI_API_KEY",
-        "AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT",
-        "AZURE_DOCUMENT_INTELLIGENCE_API_KEY",
         "AWS_ACCESS_KEY_ID",
         "AWS_SECRET_ACCESS_KEY",
         "AWS_REGION",
         "AWS_S3_BUCKET",
     )
-    return all(os.getenv(name) for name in required)
+    if not all(os.getenv(name) for name in required):
+        return False
+    if os.getenv("EXAM_IMPORT_OCR_PROVIDER", "mathpix") == "azure":
+        return bool(
+            os.getenv("AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT")
+            and os.getenv("AZURE_DOCUMENT_INTELLIGENCE_API_KEY")
+        )
+    return bool(os.getenv("MATHPIX_APP_ID") and os.getenv("MATHPIX_APP_KEY"))
 
 
 @pytest.mark.asyncio

@@ -12,6 +12,7 @@ from app.services.exam_import.openai_structure_resolver import (
     OpenAIStructureResolver,
 )
 from app.services.exam_import.post_validation_rules import (
+    ForbiddenAnswerRule,
     MissingChoiceRule,
     MissingFigureRule,
     PostValidationLatexRule,
@@ -34,6 +35,7 @@ __all__ = [
     "CandidateConflictRule",
     "DefaultPostValidator",
     "EmptyBlockAnomalyRule",
+    "ForbiddenAnswerRule",
     "LLMStructureResolver",
     "LowConfidenceRule",
     "MissingChoiceRule",

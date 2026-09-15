@@ -9,6 +9,7 @@ from app.core.config import get_settings
 from app.core.logging import configure_logging
 from app.workers.composition import (
     build_configured_exam_import_pipeline,
+    build_content_processing_pipeline,
     build_worker_runtime,
 )
 
@@ -22,7 +23,8 @@ async def main() -> None:
 
     logger.info("Initializing exam import pipeline and worker runtime...")
     pipeline = build_configured_exam_import_pipeline(settings)
-    runtime = build_worker_runtime(settings, pipeline)
+    content_pipeline = build_content_processing_pipeline(settings)
+    runtime = build_worker_runtime(settings, pipeline, content_pipeline)
 
     stop_event = asyncio.Event()
 
@@ -38,7 +40,7 @@ async def main() -> None:
     try:
         logger.info("Starting RabbitMQ worker runtime...")
         await runtime.start()
-        logger.info("Worker runtime is running and listening for exam import jobs.")
+        logger.info("Worker runtime is running and listening for AI jobs.")
 
         if sys.platform == "win32":
             # On Windows, poll until KeyboardInterrupt or stop_event is set

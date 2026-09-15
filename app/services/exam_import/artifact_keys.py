@@ -51,6 +51,54 @@ def build_result_key(
     return f"{_build_job_prefix(job_id, artifact_prefix)}/result.json"
 
 
+def build_gpt_structure_batch_key(
+    job_id: UUID,
+    fingerprint: str,
+    artifact_prefix: str = DEFAULT_ARTIFACT_PREFIX,
+) -> str:
+    """Return the idempotent GPT structure-batch checkpoint key."""
+    safe = fingerprint.strip().lower()
+    if not safe or any(ch not in "0123456789abcdef" for ch in safe):
+        raise ValueError("fingerprint must be a non-empty hex digest")
+    return f"{_build_job_prefix(job_id, artifact_prefix)}/gpt-structure/{safe}.json"
+
+
+def build_mathpix_mmd_key(
+    job_id: UUID,
+    artifact_prefix: str = DEFAULT_ARTIFACT_PREFIX,
+) -> str:
+    """Return the idempotent Mathpix MMD artifact key."""
+    return f"{_build_job_prefix(job_id, artifact_prefix)}/mathpix/result.mmd"
+
+
+def build_mathpix_lines_key(
+    job_id: UUID,
+    artifact_prefix: str = DEFAULT_ARTIFACT_PREFIX,
+) -> str:
+    """Return the idempotent Mathpix lines.json artifact key."""
+    return f"{_build_job_prefix(job_id, artifact_prefix)}/mathpix/lines.json"
+
+
+def build_mathpix_zip_key(
+    job_id: UUID,
+    artifact_prefix: str = DEFAULT_ARTIFACT_PREFIX,
+) -> str:
+    """Return the idempotent Mathpix mmd.zip artifact key."""
+    return f"{_build_job_prefix(job_id, artifact_prefix)}/mathpix/result.mmd.zip"
+
+
+def build_figure_key(
+    job_id: UUID,
+    filename: str,
+    artifact_prefix: str = DEFAULT_ARTIFACT_PREFIX,
+) -> str:
+    """Return the idempotent figure key under figures/ (Mathpix zip images)."""
+    safe_name = filename.strip().replace("\\", "/").rsplit("/", 1)[-1]
+    if not safe_name or safe_name in {".", ".."}:
+        raise ValueError("figure filename must be a non-empty basename")
+    return f"{_build_job_prefix(job_id, artifact_prefix)}/figures/{safe_name}"
+
+
 def build_crop_key(
     job_id: UUID,
     filename: str,

@@ -4,7 +4,13 @@ from __future__ import annotations
 
 from uuid import uuid4
 
-from app.schemas.exam_imports import QuestionChoice, StructuredQuestion
+from app.schemas.exam_imports import (
+    BlockType,
+    BoundingBox,
+    DocumentBlock,
+    QuestionChoice,
+    StructuredQuestion,
+)
 from app.services.exam_import.question_merge import (
     is_incomplete_dung_sai_stem,
     is_incomplete_mcq,
@@ -14,6 +20,7 @@ from app.services.exam_import.question_merge import (
     merge_split_mcq_questions,
     merge_split_questions,
     renumber_sequences,
+    sort_questions_by_source_order,
     unfinished_from_last_question,
 )
 
@@ -163,3 +170,79 @@ def test_merge_split_questions_runs_essay_then_mcq() -> None:
     assert len(merged) == 2
     assert "a) P đúng" in merged[0].stem
     assert [c.label for c in merged[1].choices] == ["A", "B", "C", "D"]
+
+
+def test_sort_questions_by_source_order_not_sequence() -> None:
+    first = uuid4()
+    second = uuid4()
+    third = uuid4()
+    blocks = [
+        DocumentBlock(
+            block_id=first,
+            page_number=1,
+            block_type=BlockType.TEXT,
+            bbox=BoundingBox(x=0.1, y=0.1, width=0.8, height=0.1),
+            text="PHẦN I Câu 1",
+        ),
+        DocumentBlock(
+            block_id=second,
+            page_number=2,
+            block_type=BlockType.TEXT,
+            bbox=BoundingBox(x=0.1, y=0.4, width=0.8, height=0.1),
+            text="PHẦN II Câu 1",
+        ),
+        DocumentBlock(
+            block_id=third,
+            page_number=3,
+            block_type=BlockType.TEXT,
+            bbox=BoundingBox(x=0.1, y=0.2, width=0.8, height=0.1),
+            text="PHẦN III Câu 1",
+        ),
+    ]
+    questions = [
+        StructuredQuestion(sequence=1, stem="III", source_block_ids=[third]),
+        StructuredQuestion(sequence=1, stem="I", source_block_ids=[first]),
+        StructuredQuestion(sequence=1, stem="II", source_block_ids=[second]),
+    ]
+    ordered = sort_questions_by_source_order(questions, blocks)
+    assert [q.stem for q in ordered] == ["I", "II", "III"]
+
+
+def test_sort_questions_uses_earliest_mathpix_block_not_id_list_order() -> None:
+    marker_i = uuid4()
+    marker_ii = uuid4()
+    extra = uuid4()
+    blocks = [
+        DocumentBlock(
+            block_id=marker_i,
+            page_number=1,
+            block_type=BlockType.TEXT,
+            text="Câu 1 PHẦN I",
+        ),
+        DocumentBlock(
+            block_id=marker_ii,
+            page_number=2,
+            block_type=BlockType.TEXT,
+            text="Câu 1 PHẦN II",
+        ),
+        DocumentBlock(
+            block_id=extra,
+            page_number=2,
+            block_type=BlockType.TEXT,
+            text="a) mệnh đề",
+        ),
+    ]
+    questions = [
+        StructuredQuestion(
+            sequence=1,
+            stem="II",
+            source_block_ids=[extra, marker_ii],
+        ),
+        StructuredQuestion(
+            sequence=1,
+            stem="I",
+            source_block_ids=[marker_i],
+        ),
+    ]
+    ordered = sort_questions_by_source_order(questions, blocks)
+    assert [q.stem for q in ordered] == ["I", "II"]

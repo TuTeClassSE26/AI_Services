@@ -12,6 +12,7 @@ from app.schemas.common import APIModel
 
 class JobType(StrEnum):
     EXAM_IMPORT = "ai.exam.import"
+    CONTENT_PROCESS = "ai.content.process"
     ESSAY_GRADING = "ai.essay.grading"
     DOCUMENT_PROCESS = "ai.document.process"
     EXERCISE_GENERATE = "ai.exercise.generate"

@@ -10,7 +10,12 @@ from dataclasses import dataclass
 from typing import Literal
 from uuid import UUID
 
-from app.schemas.exam_imports import BlockType, QuestionChoice, StructuredQuestion
+from app.schemas.exam_imports import (
+    BlockType,
+    DocumentBlock,
+    QuestionChoice,
+    StructuredQuestion,
+)
 
 _ITEM_START = re.compile(r"(?im)^\s*a\)\s")
 _HAS_CAU = re.compile(r"(?i)\bCâu\s+\d+")
@@ -284,6 +289,36 @@ def renumber_sequences(
         question.model_copy(update={"sequence": index})
         for index, question in enumerate(questions, start=1)
     ]
+
+
+def question_section_label(question: StructuredQuestion) -> str:
+    """Return ``metadata.section.label`` when present."""
+    section = (question.metadata or {}).get("section") or {}
+    if isinstance(section, dict):
+        return str(section.get("label") or "").strip()
+    return ""
+
+
+def sort_questions_by_source_order(
+    questions: list[StructuredQuestion],
+    blocks: list[DocumentBlock],
+) -> list[StructuredQuestion]:
+    """Put questions back into Mathpix/extractor ``blocks`` order.
+
+    ``sequence`` is only the printed Câu number inside a section. It is never
+    used as a sort key.
+    """
+    order = {block.block_id: index for index, block in enumerate(blocks)}
+
+    def key(question: StructuredQuestion) -> int:
+        indexes = [
+            order[block_id]
+            for block_id in question.source_block_ids
+            if block_id in order
+        ]
+        return min(indexes) if indexes else 10**9
+
+    return sorted(questions, key=key)
 
 
 def _looks_essay_like(question: StructuredQuestion) -> bool:

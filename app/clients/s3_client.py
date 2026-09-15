@@ -233,6 +233,35 @@ class S3Client:
         except Exception as error:
             _raise_mapped_error(error, s3_key=s3_key)
 
+    async def get_object_if_exists(self, s3_key: str) -> bytes | None:
+        """Download object bytes, or None when the key is missing."""
+        _validate_object_key(s3_key)
+        bucket = self._get_bucket_name()
+
+        def _sync_get() -> bytes:
+            response = self._get_boto_client().get_object(
+                Bucket=bucket,
+                Key=s3_key,
+            )
+            body = response["Body"]
+            try:
+                return cast(bytes, body.read())
+            finally:
+                body.close()
+
+        try:
+            return await asyncio.to_thread(_sync_get)
+        except ClientError as error:
+            details = error.response.get("Error", {})
+            code = str(details.get("Code") or "")
+            status = error.response.get("ResponseMetadata", {}).get("HTTPStatusCode")
+            if code in {"NoSuchKey", "NotFound", "404"} or status == 404:
+                return None
+            _raise_mapped_error(error, s3_key=s3_key)
+        except Exception as error:
+            _raise_mapped_error(error, s3_key=s3_key)
+        return None
+
     async def put_bytes(
         self,
         s3_key: str,

@@ -56,7 +56,7 @@ markers = [
     "integration: real-file integration test",
     "requires_libreoffice: test requires LibreOffice headless binary",
     "requires_broker: live RabbitMQ (fake pipeline, no paid providers)",
-    "requires_providers: live Azure, OpenAI, and S3 smoke",
+    "requires_providers: live Mathpix/Azure, OpenAI, and S3 smoke",
 ]
 
 [tool.black]
