@@ -104,28 +104,30 @@ Mục đích:
 - Giảm rủi ro chấm sai do AI hallucination.
 - Cho phép AI chỉ sinh phương pháp phụ thay vì thay thế đáp án chính.
 
-### 3.3. External Source Governance
+### 3.3. External Source Governance & Dynamic Score Scaling
 
-Nguồn ngoài như VietJack có giá trị kỹ thuật vì thường đã có cấu trúc môn/lớp/chương/bài/dạng/phương pháp/ví dụ. Nhưng production không được coi public web là ground truth mặc định.
+Nguồn ngoài như VietJack có giá trị kỹ thuật vì thường đã có cấu trúc môn/lớp/chương/bài/dạng/phương pháp/ví dụ. Nhưng production không được coi public web là ground truth mặc định và không gán điểm chết (fixed points).
 
-Luồng bắt buộc:
+Luồng quản trị & chắt lọc (Distillation Flow):
 
 ```text
 External source: VietJack / web
-  -> ingest
+  -> Ingest & Preserve: raw_problem + official_solution
   -> source_type = PUBLIC_WEB
   -> source_quality_rank = 4
   -> review_status = UNREVIEWED
-  -> quality gate + license gate
-  -> teacher/expert verification
+  -> AI Distillation: Extract Rubric Checkpoints with relative weight_ratio (sum = 1.0)
+  -> Dynamic Scaling: Step_Score = Question_Max_Score * weight_ratio
+  -> Quality gate + teacher/expert verification
   -> promote to INTERNAL_VERIFIED or TEACHER_APPROVED
   -> production RAG
 ```
 
 Mục đích:
 
-- Tách giá trị kỹ thuật khỏi rủi ro bản quyền.
-- Cho phép dùng nguồn ngoài để prototype/bootstrap.
+- Tách giá trị kỹ thuật khỏi rủi ro bản quyền, bảo toàn dữ liệu gốc `raw_problem` + `official_solution` để đối chiếu chéo.
+- Hỗ trợ **Trọng số động (Dynamic Weighting)**: Linh hoạt áp dụng cùng 1 bộ khung Rubric cho bất kỳ câu hỏi nào với thang điểm tùy biến (0.5đ, 1.0đ, 2.0đ).
+- Cho phép dùng nguồn ngoài để prototype/bootstrap 0đ chi phí.
 - Không để nguồn chưa kiểm định ảnh hưởng trực tiếp đến điểm học sinh.
 - Truy vết được ReferenceKnowledge nào phụ thuộc vào source nào.
 

@@ -91,6 +91,8 @@ class Settings(BaseSettings):
     embedding_batch_size: int = Field(default=32, ge=1)
     embedding_max_concurrency: int = Field(default=2, ge=1)
     allow_mock_embedding: bool = False
+    knowledge_base_auto_sync_on_startup: bool = True
+    knowledge_base_force_reindex: bool = False
 
     # Essay Grading Pipeline Cost Guardrails
     essay_max_llm_calls_per_submission: int = Field(default=2, ge=1)

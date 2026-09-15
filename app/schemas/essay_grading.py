@@ -7,12 +7,14 @@ Source of Truth:
 
 from datetime import UTC, datetime
 from enum import StrEnum
-from typing import Any
+from typing import Any, Literal
+from uuid import UUID, uuid4
 
 from pydantic import Field, model_validator
 
 from app.schemas.common import APIModel
 from app.schemas.exam_imports import BoundingBox
+from app.schemas.jobs import BaseJobMessage, JobType
 
 # ==========================================
 # 1. ENUMS & CONSTANTS
@@ -368,3 +370,68 @@ class TeacherGradingFeedback(APIModel):
     detected_method: str | None = None
     ocr_confidence: float = Field(default=1.0, ge=0.0, le=1.0)
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+# ==========================================
+# 6. RABBITMQ MESSAGING & QUEUE SCHEMAS
+# ==========================================
+
+ESSAY_GRADING_REQUESTED_ROUTING_KEY = "essay.grading.requested.v1"
+ESSAY_GRADING_COMPLETED_ROUTING_KEY = "essay.grading.completed.v1"
+ESSAY_GRADING_FAILED_ROUTING_KEY = "essay.grading.failed.v1"
+
+
+class EssayGradingRequested(BaseJobMessage):
+    """Command payload sent by C# Backend when student submits an essay answer."""
+
+    job_type: Literal[JobType.ESSAY_GRADING] = JobType.ESSAY_GRADING
+    submission_id: str = Field(min_length=1)
+    question_id: str = Field(min_length=1)
+    subject: str = Field(min_length=1)
+    grade: int | None = Field(default=None, ge=1, le=12)
+    max_possible_score: float = Field(default=1.0, gt=0.0)
+    topic: str | None = None
+    question_text: str | None = None
+    student_work: StudentWorkExtraction
+
+
+class EssayGradingCompleted(APIModel):
+    """Event payload published when grading evaluation succeeds, matching C# Backend contract."""
+
+    schema_version: int = Field(default=1)
+    event_id: UUID = Field(default_factory=uuid4)
+    job_id: UUID = Field(default_factory=uuid4)
+    attempt_id: UUID
+    question_id: UUID
+    score: float = Field(default=0.0)
+    feedback: str = Field(default="")
+    rubric_breakdown: str | None = None
+    step_alignment_details: str | None = None
+    occurred_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+    # Backward compatibility / python helpers
+    correlation_id: str | None = None
+    result: EssayGradingResult | None = None
+
+    @property
+    def submission_id(self) -> str:
+        return str(self.attempt_id)
+
+
+class EssayGradingFailed(APIModel):
+    """Event payload published when grading evaluation permanently fails."""
+
+    schema_version: int = Field(default=1)
+    event_id: UUID = Field(default_factory=uuid4)
+    job_id: UUID = Field(default_factory=uuid4)
+    attempt_id: UUID
+    question_id: UUID
+    error_code: str = Field(min_length=1)
+    error_message: str = Field(min_length=1)
+    occurred_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+    correlation_id: str | None = None
+
+    @property
+    def submission_id(self) -> str:
+        return str(self.attempt_id)

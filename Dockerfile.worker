@@ -27,5 +27,7 @@ RUN pip install --no-cache-dir \
     && pip install --no-cache-dir -r requirements-worker.txt
 
 COPY app ./app
+COPY config ./config
+COPY data ./data
 
 CMD ["python", "-m", "app.worker"]
