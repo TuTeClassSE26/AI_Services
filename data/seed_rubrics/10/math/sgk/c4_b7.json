@@ -1,0 +1,380 @@
+[
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C04_B07_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 7: Các khái niệm mở đầu",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-4-1-trang-50-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ cùng phương",
+        "vectơ cùng hướng",
+        "vectơ ngược hướng",
+        "vectơ không"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 7: Các khái niệm mở đầu. Bài toán yêu cầu xét bốn khẳng định về ba vectơ khác vectơ không, gồm quan hệ với vectơ không, quan hệ cùng phương và quan hệ cùng hướng. Phương pháp là vận dụng trực tiếp định nghĩa vectơ cùng phương, cùng hướng, ngược hướng và tính chất của vectơ không."
+    },
+    "raw_data": {
+      "raw_problem": "Cho ba vectơ $\\vec{a}$, $\\vec{b}$, $\\vec{c}$ đều khác $\\vec{0}$. Những khẳng định nào sau đây là đúng? a) $\\vec{a}$ và $\\vec{b}$ đều cùng hướng với $\\vec{0}$. b) Nếu $\\vec{b}$ không cùng hướng với $\\vec{a}$ thì $\\vec{b}$ ngược hướng với $\\vec{a}$. c) Nếu $\\vec{a}$ và $\\vec{b}$ đều cùng phương với $\\vec{c}$ thì $\\vec{a}$ và $\\vec{b}$ cùng phương. d) Nếu $\\vec{a}$ và $\\vec{b}$ đều cùng hướng với $\\vec{c}$ thì $\\vec{a}$ và $\\vec{b}$ cùng hướng.",
+      "official_solution": "a) Đúng. Mọi vectơ đều cùng phương và cùng hướng với vectơ $\\vec{0}$ theo quy ước về hướng của vectơ không. b) Sai. Nếu $\\vec{b}$ không cùng hướng với $\\vec{a}$ thì có thể xảy ra hai trường hợp: $\\vec{b}$ ngược hướng với $\\vec{a}$ hoặc $\\vec{b}$ không cùng phương với $\\vec{a}$. Vì vậy chưa thể kết luận $\\vec{b}$ ngược hướng với $\\vec{a}$. c) Đúng. Nếu $\\vec{a}$ và $\\vec{b}$ đều cùng phương với $\\vec{c}$ thì giá của $\\vec{a}$ và $\\vec{b}$ đều song song hoặc trùng với giá của $\\vec{c}$, do đó $\\vec{a}$ và $\\vec{b}$ cùng phương. d) Đúng. Nếu $\\vec{a}$ và $\\vec{b}$ đều cùng hướng với $\\vec{c}$ thì chúng có giá song song hoặc trùng nhau và cùng chiều với $\\vec{c}$, vì vậy $\\vec{a}$ và $\\vec{b}$ cùng hướng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân biệt và vận dụng các khái niệm vectơ cùng phương, cùng hướng, ngược hướng và tính chất của vectơ không.",
+      "final_answer": "$a)$ Đúng; $b)$ Sai; $c)$ Đúng; $d)$ Đúng.",
+      "strategy_steps": [
+        "Bước 1: Kiểm tra quan hệ giữa vectơ không và các vectơ đã cho.",
+        "Bước 2: Phân tích đầy đủ các khả năng khi hai vectơ không cùng hướng.",
+        "Bước 3: Dùng tính chất cùng phương với một vectơ thứ ba để suy ra quan hệ cùng phương.",
+        "Bước 4: Dùng tính chất cùng hướng với cùng một vectơ để suy ra hai vectơ cùng hướng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Kiểm tra quan hệ giữa các vectơ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra khẳng định a",
+              "expected_outcome": "Theo quy ước, vectơ không cùng phương và cùng hướng với mọi vectơ, nên khẳng định a) đúng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra khẳng định b",
+              "expected_outcome": "Khẳng định b) sai vì $\\vec{b}$ không cùng hướng với $\\vec{a}$ còn có thể do hai vectơ không cùng phương; do đó chưa đủ điều kiện để kết luận chúng ngược hướng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra khẳng định c",
+              "expected_outcome": "Nếu $\\vec{a}$ và $\\vec{b}$ đều cùng phương với $\\vec{c}$ thì giá của chúng song song hoặc trùng nhau, nên $\\vec{a}$ và $\\vec{b}$ cùng phương.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra khẳng định d",
+              "expected_outcome": "Nếu $\\vec{a}$ và $\\vec{b}$ đều cùng hướng với $\\vec{c}$ thì chúng có cùng phương và cùng chiều, nên $\\vec{a}$ và $\\vec{b}$ cùng hướng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm giữa không cùng hướng và ngược hướng.",
+        "Quên rằng hai vectơ không cùng hướng vẫn có thể không cùng phương.",
+        "Nhầm quan hệ cùng phương với quan hệ cùng hướng.",
+        "Xử lý sai quy ước về hướng của vectơ không."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C04_B07_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 7: Các khái niệm mở đầu",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-4-2-trang-50-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ cùng phương",
+        "vectơ ngược hướng",
+        "vectơ bằng nhau",
+        "Hình 4.12"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 7: Các khái niệm mở đầu. Dựa vào Hình 4.12, bài toán yêu cầu chỉ ra các cặp vectơ cùng phương, các cặp vectơ ngược hướng và các cặp vectơ bằng nhau. Phương pháp là quan sát giá, chiều và độ dài của các vectơ trong hình."
+    },
+    "raw_data": {
+      "raw_problem": "Trong Hình 4.12, hãy chỉ ra các vectơ cùng phương, các cặp vectơ ngược hướng và các cặp vectơ bằng nhau.",
+      "official_solution": "Quan sát Hình 4.12, các vectơ $\\vec{a}$, $\\vec{b}$, $\\vec{c}$ có giá song song với nhau. Các vectơ này có cùng độ dài, được xác định từ các cạnh huyền của các tam giác vuông có hai cạnh góc vuông tương ứng bằng 2 và 4. Do đó các cặp vectơ cùng phương là $\\vec{a}$ và $\\vec{b}$, $\\vec{a}$ và $\\vec{c}$, $\\vec{b}$ và $\\vec{c}$. Các cặp vectơ ngược hướng là $\\vec{a}$ và $\\vec{b}$, $\\vec{b}$ và $\\vec{c}$. Hai vectơ $\\vec{a}$ và $\\vec{c}$ cùng hướng và có độ dài bằng nhau nên $\\vec{a}=\\vec{c}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hai vectơ cùng phương khi giá của chúng song song hoặc trùng nhau; hai vectơ bằng nhau khi cùng hướng và cùng độ dài.",
+      "final_answer": "Các cặp cùng phương: $\\vec{a},\\vec{b}$; $\\vec{a},\\vec{c}$; $\\vec{b},\\vec{c}$. Các cặp ngược hướng: $\\vec{a},\\vec{b}$; $\\vec{b},\\vec{c}$. Cặp bằng nhau: $\\vec{a},\\vec{c}$.",
+      "strategy_steps": [
+        "Bước 1: Quan sát giá của ba vectơ để xác định các cặp cùng phương.",
+        "Bước 2: So sánh chiều của từng cặp vectơ để xác định các cặp ngược hướng.",
+        "Bước 3: So sánh đồng thời hướng và độ dài để xác định các cặp vectơ bằng nhau."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Quan sát phương, hướng và độ dài vectơ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định các cặp cùng phương",
+              "expected_outcome": "Ba vectơ $\\vec{a}$, $\\vec{b}$, $\\vec{c}$ có giá song song nên cả ba cặp $\\vec{a},\\vec{b}$; $\\vec{a},\\vec{c}$; $\\vec{b},\\vec{c}$ đều cùng phương.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định các cặp ngược hướng",
+              "expected_outcome": "So sánh chiều trên các giá song song, thu được các cặp ngược hướng là $\\vec{a},\\vec{b}$ và $\\vec{b},\\vec{c}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định cặp vectơ bằng nhau",
+              "expected_outcome": "$\\vec{a}$ và $\\vec{c}$ cùng hướng và có cùng độ dài nên $\\vec{a}=\\vec{c}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ dựa vào độ dài để kết luận hai vectơ bằng nhau.",
+        "Nhầm cùng phương với cùng hướng.",
+        "Bỏ sót một trong ba cặp vectơ cùng phương."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C04_B07_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 7: Các khái niệm mở đầu",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-4-3-trang-50-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hình bình hành",
+        "vectơ bằng nhau",
+        "vectơ BC",
+        "vectơ AD",
+        "chứng minh hai chiều"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 7: Các khái niệm mở đầu. Bài toán yêu cầu chứng minh tứ giác ABCD là hình bình hành khi và chỉ khi $\\overrightarrow{BC}=\\overrightarrow{AD}$. Phương pháp là chứng minh hai chiều: từ hình bình hành suy ra hai vectơ cùng hướng và cùng độ dài; chiều ngược lại dùng hai vectơ bằng nhau để suy ra một cặp cạnh đối song song và bằng nhau."
+    },
+    "raw_data": {
+      "raw_problem": "Chứng minh rằng tứ giác ABCD là một hình bình hành khi và chỉ khi $\\overrightarrow{BC}=\\overrightarrow{AD}$.",
+      "official_solution": "Chiều thuận: Giả sử ABCD là hình bình hành. Khi đó $AD \\parallel BC$ và $AD=BC$. Theo thứ tự các đỉnh của hình bình hành, $\\overrightarrow{AD}$ và $\\overrightarrow{BC}$ cùng hướng. Vì vậy hai vectơ cùng hướng và cùng độ dài, suy ra $\\overrightarrow{BC}=\\overrightarrow{AD}$. Chiều đảo: Giả sử $\\overrightarrow{BC}=\\overrightarrow{AD}$. Hai vectơ bằng nhau nên chúng cùng phương, cùng hướng và có cùng độ dài. Do đó $BC=AD$ và $BC \\parallel AD$. Hai đường thẳng $AD$ và $BC$ không thể trùng nhau vì khi đó bốn điểm A, B, C, D cùng thuộc một đường thẳng, trái với giả thiết ABCD là tứ giác. Vậy $AD \\parallel BC$ và $AD=BC$. Một tứ giác có một cặp cạnh đối song song và bằng nhau là hình bình hành. Suy ra ABCD là hình bình hành."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hai vectơ bằng nhau khi chúng cùng hướng và cùng độ dài; dấu hiệu nhận biết hình bình hành là một cặp cạnh đối vừa song song vừa bằng nhau.",
+      "final_answer": "$ABCD$ là hình bình hành $\\Leftrightarrow \\overrightarrow{BC}=\\overrightarrow{AD}$.",
+      "strategy_steps": [
+        "Bước 1: Chứng minh chiều thuận bằng tính chất của hình bình hành.",
+        "Bước 2: Từ giả thiết hai vectơ bằng nhau suy ra hai cạnh tương ứng song song và bằng nhau.",
+        "Bước 3: Áp dụng dấu hiệu nhận biết hình bình hành để kết luận chiều đảo.",
+        "Bước 4: Kết hợp hai chiều để hoàn tất chứng minh khi và chỉ khi."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Chứng minh tương đương bằng hai chiều",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh chiều thuận",
+              "expected_outcome": "Nếu ABCD là hình bình hành thì $AD \\parallel BC$, $AD=BC$ và hai vectơ $\\overrightarrow{AD}$, $\\overrightarrow{BC}$ cùng hướng, do đó $\\overrightarrow{BC}=\\overrightarrow{AD}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Khai thác giả thiết vectơ bằng nhau",
+              "expected_outcome": "Nếu $\\overrightarrow{BC}=\\overrightarrow{AD}$ thì $BC=AD$ và $BC \\parallel AD$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Loại trường hợp hai đường thẳng trùng nhau",
+              "expected_outcome": "Hai đường thẳng $AD$ và $BC$ không thể trùng nhau vì khi đó bốn điểm A, B, C, D cùng thẳng hàng, trái với ABCD là một tứ giác.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kết luận hình bình hành",
+              "expected_outcome": "$AD \\parallel BC$ và $AD=BC$ nên ABCD là hình bình hành theo dấu hiệu nhận biết.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm $\\overrightarrow{BC}$ với $\\overrightarrow{CB}$.",
+        "Chỉ chứng minh hai cạnh bằng nhau mà chưa chứng minh song song.",
+        "Chỉ chứng minh một chiều của mệnh đề khi và chỉ khi.",
+        "Không giải thích vì sao hai đường thẳng $AD$ và $BC$ không thể trùng nhau."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C04_B07_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 7: Các khái niệm mở đầu",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-4-4-trang-50-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hình vuông",
+        "vectơ bằng nhau",
+        "tập hợp vectơ",
+        "đường chéo hình vuông",
+        "trung điểm O"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 7: Các khái niệm mở đầu. Cho hình vuông ABCD có hai đường chéo cắt nhau tại O, bài toán yêu cầu liệt kê tất cả vectơ khác vectơ không có điểm đầu và điểm cuối thuộc A, B, C, D, O rồi chia thành các nhóm bằng nhau. Phương pháp là xét 20 vectơ có điểm đầu và cuối khác nhau, sau đó nhóm các vectơ có cùng hướng và cùng độ dài."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình vuông ABCD có hai đường chéo cắt nhau tại O. Hãy chỉ ra tập $S$ gồm tất cả các vectơ khác $\\vec{0}$, có điểm đầu và điểm cuối thuộc tập hợp $\\{A;B;C;D;O\\}$. Hãy chia tập $S$ thành các nhóm sao cho hai vectơ thuộc cùng một nhóm khi và chỉ khi chúng bằng nhau.",
+      "official_solution": "Từ 5 điểm $A,B,C,D,O$, chọn điểm đầu và điểm cuối khác nhau, ta có 20 vectơ khác $\\vec{0}$. Các vectơ bằng nhau được nhóm theo cùng hướng và cùng độ dài. Có các nhóm vectơ theo các cạnh của hình vuông: $\\overrightarrow{AB}=\\overrightarrow{DC}$, $\\overrightarrow{BA}=\\overrightarrow{CD}$, $\\overrightarrow{AD}=\\overrightarrow{BC}$, $\\overrightarrow{DA}=\\overrightarrow{CB}$. Có các nhóm theo hai đường chéo: $\\overrightarrow{AC}=\\overrightarrow{BD}$ và $\\overrightarrow{CA}=\\overrightarrow{DB}$. Vì O là giao điểm và là trung điểm của hai đường chéo, các nhóm còn lại là $\\overrightarrow{AO}=\\overrightarrow{OC}$, $\\overrightarrow{OA}=\\overrightarrow{CO}$, $\\overrightarrow{BO}=\\overrightarrow{OD}$ và $\\overrightarrow{OB}=\\overrightarrow{DO}$. Như vậy tập $S$ được chia thành 10 nhóm vectơ bằng nhau."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hai vectơ bằng nhau khi cùng hướng và cùng độ dài; trong hình vuông, các cạnh đối bằng nhau và song song, O là trung điểm của hai đường chéo.",
+      "final_answer": "$S$ gồm 20 vectơ khác $\\vec{0}$; có 10 nhóm vectơ bằng nhau: $\\{\\overrightarrow{AB},\\overrightarrow{DC}\\}$; $\\{\\overrightarrow{BA},\\overrightarrow{CD}\\}$; $\\{\\overrightarrow{AD},\\overrightarrow{BC}\\}$; $\\{\\overrightarrow{DA},\\overrightarrow{CB}\\}$; $\\{\\overrightarrow{AC},\\overrightarrow{BD}\\}$; $\\{\\overrightarrow{CA},\\overrightarrow{DB}\\}$; $\\{\\overrightarrow{AO},\\overrightarrow{OC}\\}$; $\\{\\overrightarrow{OA},\\overrightarrow{CO}\\}$; $\\{\\overrightarrow{BO},\\overrightarrow{OD}\\}$; $\\{\\overrightarrow{OB},\\overrightarrow{DO}\\}$.",
+      "strategy_steps": [
+        "Bước 1: Đếm tất cả các vectơ khác vectơ không được tạo bởi 5 điểm.",
+        "Bước 2: Nhóm các vectơ theo các cạnh đối của hình vuông.",
+        "Bước 3: Nhóm các vectơ theo hai đường chéo.",
+        "Bước 4: Sử dụng tính chất O là trung điểm của hai đường chéo để nhóm các vectơ có độ dài bằng nửa đường chéo.",
+        "Bước 5: Kiểm tra đủ 20 vectơ và không bỏ sót nhóm bằng nhau."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Liệt kê và phân nhóm vectơ bằng nhau",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định tập S",
+              "expected_outcome": "Với 5 điểm và điểm đầu khác điểm cuối, có $5\\cdot4=20$ vectơ khác $\\vec{0}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Nhóm vectơ theo cạnh hình vuông",
+              "expected_outcome": "Xác định đúng 4 nhóm: $\\overrightarrow{AB}=\\overrightarrow{DC}$; $\\overrightarrow{BA}=\\overrightarrow{CD}$; $\\overrightarrow{AD}=\\overrightarrow{BC}$; $\\overrightarrow{DA}=\\overrightarrow{CB}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Nhóm vectơ theo đường chéo",
+              "expected_outcome": "Xác định đúng 2 nhóm: $\\overrightarrow{AC}=\\overrightarrow{BD}$ và $\\overrightarrow{CA}=\\overrightarrow{DB}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Nhóm vectơ có điểm O",
+              "expected_outcome": "Do O là trung điểm của AC và BD, có $\\overrightarrow{AO}=\\overrightarrow{OC}$, $\\overrightarrow{OA}=\\overrightarrow{CO}$, $\\overrightarrow{BO}=\\overrightarrow{OD}$ và $\\overrightarrow{OB}=\\overrightarrow{DO}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Kiểm tra toàn bộ các nhóm",
+              "expected_outcome": "Có tổng cộng 10 nhóm, mỗi nhóm gồm 2 vectơ bằng nhau, bao quát đủ 20 vectơ khác $\\vec{0}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Bỏ sót các vectơ có điểm O.",
+        "Nhầm chiều của các vectơ trên cùng một đường thẳng.",
+        "Cho rằng $\\overrightarrow{AC}$ bằng $\\overrightarrow{CA}$.",
+        "Không kiểm tra tổng số 20 vectơ khác $\\vec{0}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C04_B07_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 7: Các khái niệm mở đầu",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-4-5-trang-50-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ tọa độ",
+        "OA",
+        "MN",
+        "chuyển động thẳng đều",
+        "vận tốc vectơ",
+        "tọa độ Oxy"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 7: Các khái niệm mở đầu. Trên mặt phẳng Oxy, với A(1;2), M(0;-1), N(3;5), bài toán yêu cầu xác định quan hệ giữa $\\overrightarrow{OA}$ và $\\overrightarrow{MN}$, sau đó xét chuyển động thẳng đều từ M với vận tốc biểu diễn bởi $\\overrightarrow{OA}$ để xác định vật có tới N hay không và thời gian cần thiết. Phương pháp là tính tọa độ vectơ, so sánh hướng và độ dài, rồi suy ra thời gian từ tỉ số độ dài."
+    },
+    "raw_data": {
+      "raw_problem": "Trên mặt phẳng tọa độ $Oxy$, hãy vẽ các vectơ $\\overrightarrow{OA}$, $\\overrightarrow{MN}$ với $A(1;2)$, $M(0;-1)$, $N(3;5)$. a) Chỉ ra mối quan hệ giữa hai vectơ trên. b) Một vật thể khởi hành từ M và chuyển động thẳng đều với vận tốc được biểu diễn bởi vectơ $\\overrightarrow{OA}$ (tính theo giờ). Hỏi vật thể đó có đi qua N hay không? Nếu có thì sau bao lâu vật sẽ tới N?",
+      "official_solution": "Ta có $\\overrightarrow{OA}=(1;2)$ và $\\overrightarrow{MN}=(3-0;5-(-1))=(3;6)=3(1;2)=3\\overrightarrow{OA}$. a) Vì $\\overrightarrow{MN}=3\\overrightarrow{OA}$ với hệ số dương nên hai vectơ cùng hướng; đồng thời $|\\overrightarrow{MN}|=3|\\overrightarrow{OA}|$. Có thể minh họa bằng cách dựng thêm các điểm $B(0;2)$ và $K(0;5)$ để nhận ra hai tam giác vuông tương ứng đồng dạng. b) Vì vận tốc của vật cùng hướng với $\\overrightarrow{MN}$ và $\\overrightarrow{MN}=3\\overrightarrow{OA}$ nên vật xuất phát từ M sẽ đi qua N. Mỗi giờ vật đi được quãng đường có vectơ vận tốc bằng $\\overrightarrow{OA}$, trong khi $\\overrightarrow{MN}$ dài gấp 3 lần $\\overrightarrow{OA}$. Do đó sau 3 giờ vật tới N."
+    },
+    "distilled_rubric": {
+      "core_concept": "Dùng tọa độ để biểu diễn vectơ và nhận biết quan hệ cùng hướng, cùng độ dài theo hệ số tỉ lệ dương.",
+      "final_answer": "$a)$ $\\overrightarrow{MN}=3\\overrightarrow{OA}$, nên hai vectơ cùng hướng và $|\\overrightarrow{MN}|=3|\\overrightarrow{OA}|$; $b)$ Vật đi qua N sau $3$ giờ.",
+      "strategy_steps": [
+        "Bước 1: Tính tọa độ $\\overrightarrow{OA}$.",
+        "Bước 2: Tính tọa độ $\\overrightarrow{MN}$.",
+        "Bước 3: So sánh hai vectơ để xác định quan hệ về hướng và độ dài.",
+        "Bước 4: Dùng tỉ số độ dài giữa $\\overrightarrow{MN}$ và vectơ vận tốc để xác định thời gian."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Dùng tọa độ vectơ để xác định quan hệ và thời gian chuyển động",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính vectơ OA",
+              "expected_outcome": "$\\overrightarrow{OA}=(1;2)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính vectơ MN",
+              "expected_outcome": "$\\overrightarrow{MN}=(3;6)=3\\overrightarrow{OA}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định quan hệ hai vectơ",
+              "expected_outcome": "Vì $\\overrightarrow{MN}=3\\overrightarrow{OA}$ với hệ số dương nên $\\overrightarrow{OA}$ và $\\overrightarrow{MN}$ cùng hướng; đồng thời $|\\overrightarrow{MN}|=3|\\overrightarrow{OA}|$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính thời gian đến N",
+              "expected_outcome": "Vật đi theo đúng hướng từ M đến N và quãng đường MN gấp 3 lần quãng đường biểu diễn bởi vận tốc $\\overrightarrow{OA}$ trong một giờ, nên vật tới N sau $3$ giờ.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai tọa độ $\\overrightarrow{MN}$.",
+        "Nhầm $\\overrightarrow{MN}$ với $\\overrightarrow{NM}$.",
+        "Không chú ý hệ số 3 là số dương nên hai vectơ cùng hướng.",
+        "Nhầm tỉ số độ dài 3 với thời gian 1/3 giờ."
+      ]
+    }
+  }
+]

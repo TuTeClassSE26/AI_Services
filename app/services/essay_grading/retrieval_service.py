@@ -275,8 +275,29 @@ class HybridRetrievalService:
 
             results.sort(key=lambda x: x.final_score, reverse=True)
             top_results = results[:top_k]
+            
             if top_results:
+                logger.info(
+                    "🎯 [RAG RETRIEVAL] Found %d matching rubrics for query='%s'",
+                    len(top_results),
+                    query_text[:80],
+                )
+                for idx, item in enumerate(top_results, start=1):
+                    logger.info(
+                        "   ├─ Top %d: Chunk=%s (Type=%s) | Final=%.4f (Vec=%.4f, Lex=%.4f, Meta=%.4f) | %d checkpoints",
+                        idx,
+                        item.chunk_id,
+                        item.chunk_type,
+                        item.final_score,
+                        item.vector_score,
+                        item.lexical_score,
+                        item.metadata_score,
+                        len(item.payload.checkpoints) if item.payload.checkpoints else 0,
+                    )
                 self._cache.set(cache_key, top_results)
+            else:
+                logger.warning("⚠️ [RAG RETRIEVAL] No matching rubrics found in Vector DB for query='%s'", query_text[:80])
+
             return top_results
 
         finally:

@@ -32,6 +32,7 @@ from app.services.content_processing.image_processor import ImageProcessor
 from app.services.content_processing.s3_store import ContentProcessingStore
 from app.services.essay_grading.llm_adjudicator import LLMAdjudicator
 from app.services.essay_grading.retrieval_service import HybridRetrievalService
+from app.services.essay_grading.rubric_generator import RubricGeneratorService
 from app.services.essay_grading.step_alignment_service import StepAlignmentService
 from app.services.exam_import import DefaultPostValidator, LLMStructureResolver
 from app.services.exam_import.azure_layout_extractor import AzureLayoutExtractor
@@ -607,11 +608,16 @@ def build_worker_runtime(
     llm_client = OpenAIClient(settings)
     adjudicator = LLMAdjudicator(llm_client=llm_client)
     step_alignment_service = StepAlignmentService(adjudicator=adjudicator)
+    rubric_generator = RubricGeneratorService(
+        retrieval_service=retrieval_service,
+        llm_client=llm_client,
+    )
 
     essay_handler = EssayGradingHandler(
         retrieval_service=retrieval_service,
         step_alignment_service=step_alignment_service,
         event_publisher=runtime.event_publisher,
+        rubric_generator=rubric_generator,
     )
     runtime.register_essay_grading_handler(essay_handler)
 

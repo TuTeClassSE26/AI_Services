@@ -22,6 +22,12 @@ async def main():
         help="Force re-embed and overwrite all chunks regardless of existing hashes",
     )
     parser.add_argument(
+        "--file",
+        type=str,
+        default=None,
+        help="Path to a single rubric JSON file to seed",
+    )
+    parser.add_argument(
         "--dir",
         type=str,
         default="data/seed_rubrics",
@@ -29,15 +35,17 @@ async def main():
     )
     args = parser.parse_args()
 
+    target_path = args.file if args.file else args.dir
+
     logger.info("=== Knowledge Base Admin Sync Tool ===")
-    logger.info("Target directory: %s", args.dir)
+    logger.info("Target path: %s", target_path)
     logger.info("Force reindex mode: %s", args.force)
 
     settings = get_settings()
     kb_service = KnowledgeBaseService(settings=settings)
 
     synced = await kb_service.sync_seed_rubrics(
-        seed_dir_path=args.dir,
+        seed_dir_path=target_path,
         force_reindex=args.force,
     )
     logger.info("=== Sync finished. Total chunks newly embedded/upserted: %d ===", synced)

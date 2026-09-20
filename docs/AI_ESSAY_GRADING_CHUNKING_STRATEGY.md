@@ -59,7 +59,9 @@ Tài liệu quy định quy trình xử lý dữ liệu từ VietJack theo mô h
 {
   "$schema_version": "1.0.0",
   "id": "TOAN_12_HAMSO_CUCTRI_001",
-  "metadata": {
+  "metadata": {\
+  \
+  \/6\
     "subject": "Toán",
     "grade": 12,
     "topic": "Hàm số và đồ thị",

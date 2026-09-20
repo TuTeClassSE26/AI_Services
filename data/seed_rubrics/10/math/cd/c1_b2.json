@@ -1,0 +1,653 @@
+[
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C01_B02_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 1: Hệ phương trình bậc nhất ba ẩn",
+      "sub_topic": "Bài 2: Ứng dụng hệ phương trình bậc nhất ba ẩn - Cân bằng cung cầu",
+      "difficulty_level": "Vận dụng",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-1-7-trang-20-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "cân bằng cung cầu",
+        "hàm cung",
+        "hàm cầu",
+        "hệ phương trình ba ẩn",
+        "giá cân bằng"
+      ],
+      "embedding_text": "Môn Toán 10, Chuyên đề 1, Bài 2 yêu cầu xác định giá cân bằng cung - cầu của ba mặt hàng từ các hàm cung và hàm cầu phụ thuộc vào ba mức giá x, y, z. Phương pháp then chốt là cho lượng cung bằng lượng cầu của từng mặt hàng, lập hệ ba phương trình bậc nhất rồi giải hệ."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm cung và hàm cầu của ba mặt hàng như sau: Q_{S1} = -4 + x; Q_{D1} = 70 - x - 2y - 6z; Q_{S2} = -3 + y; Q_{D2} = 76 - 3x - y - 4z; Q_{S3} = -6 + 3z; Q_{D3} = 70 - 2x - 3y - 2z. Hãy xác định giá cân bằng cung - cầu của ba mặt hàng.",
+      "official_solution": "Điều kiện cân bằng là lượng cung bằng lượng cầu đối với từng mặt hàng. Do đó lập hệ -4 + x = 70 - x - 2y - 6z; -3 + y = 76 - 3x - y - 4z; -6 + 3z = 70 - 2x - 3y - 2z. Thu gọn được hệ x + y + 3z = 37; 3x + 2y + 4z = 79; 2x + 3y + 5z = 76. Giải hệ thu được x = 15, y = 7, z = 5."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tại trạng thái cân bằng thị trường, lượng cung của mỗi mặt hàng bằng lượng cầu tương ứng.",
+      "final_answer": "$x = 15$, $y = 7$, $z = 5$.",
+      "strategy_steps": [
+        "Bước 1: Đặt điều kiện cung bằng cầu cho mặt hàng thứ nhất.",
+        "Bước 2: Đặt điều kiện cung bằng cầu cho mặt hàng thứ hai.",
+        "Bước 3: Đặt điều kiện cung bằng cầu cho mặt hàng thứ ba.",
+        "Bước 4: Thu gọn thành hệ phương trình bậc nhất ba ẩn.",
+        "Bước 5: Giải hệ và kết luận giá cân bằng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập hệ cân bằng cung cầu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập cân bằng mặt hàng 1",
+              "expected_outcome": "$-4+x=70-x-2y-6z$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thiết lập cân bằng mặt hàng 2",
+              "expected_outcome": "$-3+y=76-3x-y-4z$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Thiết lập cân bằng mặt hàng 3",
+              "expected_outcome": "$-6+3z=70-2x-3y-2z$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Thu gọn hệ",
+              "expected_outcome": "Thu được hệ $x+y+3z=37$, $3x+2y+4z=79$, $2x+3y+5z=76$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Giải hệ",
+              "expected_outcome": "Nghiệm của hệ là $x=15$, $y=7$, $z=5$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm điều kiện cân bằng cung cầu thành tổng cung bằng tổng cầu.",
+        "Sai dấu khi chuyển các biểu thức về cùng một vế.",
+        "Không giải đủ cả ba ẩn."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C01_B02_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 1: Hệ phương trình bậc nhất ba ẩn",
+      "sub_topic": "Bài 2: Ứng dụng hệ phương trình bậc nhất ba ẩn - Bài toán tuổi",
+      "difficulty_level": "Vận dụng",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-1-8-trang-20-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bài toán tuổi",
+        "hệ phương trình ba ẩn",
+        "tuổi hiện nay",
+        "lập hệ phương trình"
+      ],
+      "embedding_text": "Môn Toán 10, Chuyên đề 1, Bài 2 yêu cầu xác định tuổi hiện nay của Hà, Mai và Nam từ các quan hệ tuổi hiện tại, bảy năm trước và ba năm sau. Phương pháp then chốt là đặt ba ẩn là tuổi hiện nay, chuyển từng dữ kiện thành phương trình rồi giải hệ."
+    },
+    "raw_data": {
+      "raw_problem": "Em Hà so sánh tuổi của mình với chị Mai và anh Nam. Tuổi của anh Nam gấp ba lần tuổi của em Hà. Cách đây bảy năm tuổi của chị Mai bằng nửa số tuổi của anh Nam. Ba năm nữa tuổi của anh Nam bằng tổng số tuổi của chị Mai và em Hà. Hỏi tuổi của mỗi người là bao nhiêu?",
+      "official_solution": "Gọi tuổi hiện nay của Hà, Mai và Nam lần lượt là x, y, z. Từ các dữ kiện lập được hệ 3x - z = 0; 2y - z = 7; x + y - z = -3. Giải hệ thu được x = 13, y = 23, z = 39. Vậy tuổi hiện nay của Hà, Mai và Nam lần lượt là 13, 23 và 39 tuổi."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuyển các quan hệ tuổi ở những thời điểm khác nhau về các phương trình bậc nhất theo tuổi hiện tại.",
+      "final_answer": "Hà 13 tuổi; Mai 23 tuổi; Nam 39 tuổi.",
+      "strategy_steps": [
+        "Bước 1: Đặt x, y, z là tuổi hiện nay của Hà, Mai, Nam.",
+        "Bước 2: Chuyển quan hệ tuổi hiện tại thành phương trình.",
+        "Bước 3: Chuyển quan hệ bảy năm trước thành phương trình.",
+        "Bước 4: Chuyển quan hệ ba năm sau thành phương trình.",
+        "Bước 5: Giải hệ và kết luận."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập hệ phương trình từ quan hệ tuổi",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Lập phương trình thứ nhất",
+              "expected_outcome": "Nam gấp ba lần Hà nên $3x-z=0$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Lập phương trình thứ hai",
+              "expected_outcome": "Bảy năm trước, $y-7=\\frac{1}{2}(z-7)$ nên $2y-z=7$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Lập phương trình thứ ba",
+              "expected_outcome": "Ba năm nữa, $z+3=(x+3)+(y+3)$ nên $x+y-z=-3$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Giải hệ",
+              "expected_outcome": "Giải hệ thu được $x=13$, $y=23$, $z=39$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Kết luận",
+              "expected_outcome": "Hà 13 tuổi, Mai 23 tuổi và Nam 39 tuổi.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên trừ hoặc cộng số năm khi chuyển mốc thời gian.",
+        "Nhầm quan hệ 'gấp ba lần' với 'hơn ba tuổi'.",
+        "Sai dấu khi biến đổi phương trình tuổi."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C01_B02_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 1: Hệ phương trình bậc nhất ba ẩn",
+      "sub_topic": "Bài 2: Ứng dụng hệ phương trình bậc nhất ba ẩn - Bài toán đầu tư",
+      "difficulty_level": "Vận dụng",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-1-9-trang-20-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bài toán đầu tư",
+        "lãi suất",
+        "chứng khoán",
+        "vàng",
+        "tiết kiệm",
+        "hệ phương trình ba ẩn"
+      ],
+      "embedding_text": "Môn Toán 10, Chuyên đề 1, Bài 2 yêu cầu chia 330740 nghìn đồng vào chứng khoán, vàng và tiết kiệm với lãi suất lần lượt 4%, 5% và 6%, sao cho sau một năm ba khoản cả gốc và lãi bằng nhau. Phương pháp là đặt ba khoản đầu tư làm ẩn, lập hệ từ tổng vốn và điều kiện lợi nhuận bằng nhau."
+    },
+    "raw_data": {
+      "raw_problem": "Bác Việt có 330740 nghìn đồng, bác chia số tiền này thành ba phần và đem đầu tư vào ba hình thức: phần thứ nhất bác đầu tư vào chứng khoán với lãi thu được 4% một năm; phần thứ hai bác mua vàng thu lãi 5% một năm và phần thứ ba bác gửi tiết kiệm với lãi suất 6% một năm. Sau một năm, kể cả gốc và lãi bác thu được ba món tiền bằng nhau. Hỏi tổng số tiền cả gốc và lãi bác thu được sau một năm là bao nhiêu?",
+      "official_solution": "Gọi số tiền đầu tư vào chứng khoán, vàng và tiết kiệm lần lượt là x, y, z nghìn đồng. Ta có x+y+z=330740. Vì ba khoản sau một năm bằng nhau nên 1,04x=1,05y=1,06z, tương đương 104x-105y=0 và 105y-106z=0. Giải hệ được x=111300, y=110240, z=109200. Số tiền sau một năm ở mỗi khoản bằng 1,04x = 1,05y = 1,06z = 115752 nghìn đồng, nên tổng số tiền là 347256 nghìn đồng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tiền sau một năm bằng tiền gốc nhân với hệ số 1 cộng lãi suất; điều kiện ba khoản bằng nhau tạo ra hai phương trình độc lập.",
+      "final_answer": "Tổng số tiền cả gốc và lãi sau một năm là 347256 nghìn đồng, tức 347,256 triệu đồng.",
+      "strategy_steps": [
+        "Bước 1: Đặt ba khoản đầu tư làm ba ẩn.",
+        "Bước 2: Lập phương trình tổng vốn.",
+        "Bước 3: Lập hai phương trình biểu diễn ba khoản sau một năm bằng nhau.",
+        "Bước 4: Giải hệ tìm ba khoản đầu tư.",
+        "Bước 5: Tính khoản tiền sau một năm và nhân ba để được tổng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập hệ theo lãi suất",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đặt ẩn và tổng vốn",
+              "expected_outcome": "Đặt x, y, z là ba khoản đầu tư và có $x+y+z=330740$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thiết lập điều kiện lãi",
+              "expected_outcome": "Ba khoản sau một năm bằng nhau nên $1,04x=1,05y=1,06z$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Đưa về hệ tuyến tính",
+              "expected_outcome": "Có $104x-105y=0$ và $105y-106z=0$ cùng với phương trình tổng vốn.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tìm ba khoản đầu tư",
+              "expected_outcome": "Thu được $x=111300$, $y=110240$, $z=109200$ nghìn đồng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Tính tổng tiền sau một năm",
+              "expected_outcome": "Mỗi khoản sau một năm bằng $115752$ nghìn đồng, nên tổng là $347256$ nghìn đồng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng sai hệ số lãi suất.",
+        "Chỉ tính tiền lãi mà quên cộng tiền gốc.",
+        "Tính được một khoản sau một năm nhưng quên nhân với ba khoản."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C01_B02_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 1: Hệ phương trình bậc nhất ba ẩn",
+      "sub_topic": "Bài 2: Ứng dụng hệ phương trình bậc nhất ba ẩn - Bài toán vé cáp treo",
+      "difficulty_level": "Vận dụng",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-1-10-trang-20-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bài toán vé",
+        "cáp treo",
+        "hệ phương trình ba ẩn",
+        "doanh thu",
+        "lượt người"
+      ],
+      "embedding_text": "Môn Toán 10, Chuyên đề 1, Bài 2 yêu cầu tìm số vé đi lên, đi xuống và vé hai chiều dựa trên doanh thu và tổng lượt người theo từng chiều. Phương pháp then chốt là đặt số vé làm ba ẩn, lập phương trình doanh thu và hai phương trình số lượt người."
+    },
+    "raw_data": {
+      "raw_problem": "Một tuyến cáp treo có ba loại vé sau đây: vé đi lên giá 250 nghìn đồng; vé đi xuống giá 200 nghìn đồng và vé hai chiều giá 400 nghìn đồng. Một ngày nhà ga cáp treo thu được tổng số tiền là 251 triệu đồng. Tìm số vé bán ra mỗi loại, biết rằng nhân viên quản lí cáp treo đếm được 680 lượt người đi lên và 520 lượt người đi xuống.",
+      "official_solution": "Gọi số vé đi lên, đi xuống và hai chiều lần lượt là x, y, z. Từ doanh thu lập phương trình 250x+200y+400z=251000. Từ số lượt người đi lên và đi xuống lập x+z=680 và y+z=520. Giải hệ được x=220, y=60, z=460. Vậy số vé ba loại lần lượt là 220, 60 và 460."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mỗi vé hai chiều tạo ra một lượt đi lên và một lượt đi xuống; doanh thu được tính bằng giá vé nhân số vé.",
+      "final_answer": "Vé đi lên: 220; vé đi xuống: 60; vé hai chiều: 460.",
+      "strategy_steps": [
+        "Bước 1: Đặt số vé của ba loại làm ba ẩn.",
+        "Bước 2: Lập phương trình tổng doanh thu.",
+        "Bước 3: Lập phương trình tổng lượt đi lên.",
+        "Bước 4: Lập phương trình tổng lượt đi xuống.",
+        "Bước 5: Giải hệ và kiểm tra tổng doanh thu."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập hệ từ doanh thu và số lượt",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đặt ẩn",
+              "expected_outcome": "Đặt x, y, z lần lượt là số vé đi lên, đi xuống và hai chiều.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Lập phương trình doanh thu",
+              "expected_outcome": "$250x+200y+400z=251000$ khi tính tiền theo nghìn đồng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Lập phương trình lượt đi lên",
+              "expected_outcome": "$x+z=680$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Lập phương trình lượt đi xuống",
+              "expected_outcome": "$y+z=520$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Giải hệ",
+              "expected_outcome": "Thu được $x=220$, $y=60$, $z=460$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm vé hai chiều chỉ tạo một lượt đi.",
+        "Sai đơn vị giữa nghìn đồng và triệu đồng.",
+        "Nhầm số vé đi xuống với tổng lượt đi xuống."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C01_B02_011",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 1: Hệ phương trình bậc nhất ba ẩn",
+      "sub_topic": "Bài 2: Ứng dụng hệ phương trình bậc nhất ba ẩn - Bài toán trồng cây",
+      "difficulty_level": "Vận dụng",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-1-11-trang-20-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bài toán trồng cây",
+        "ba lớp 10",
+        "hệ phương trình ba ẩn",
+        "lập hệ"
+      ],
+      "embedding_text": "Môn Toán 10, Chuyên đề 1, Bài 2 yêu cầu tìm số học sinh của ba lớp 10A, 10B, 10C từ tổng số học sinh và tổng số cây xoan, bạch đàn mỗi lớp trồng được. Phương pháp là đặt số học sinh làm ba ẩn, lập ba phương trình từ ba tổng đã cho rồi giải hệ."
+    },
+    "raw_data": {
+      "raw_problem": "Ba lớp 10A, 10B, 10C của một trường trung học phổ thông gồm 128 em cùng tham gia lao động trồng cây. Tính trung bình, mỗi em lớp 10A trồng được 3 cây xoan và 4 cây bạch đàn; mỗi em lớp 10B trồng được 2 cây xoan và 5 cây bạch đàn; mỗi em lớp 10C trồng được 6 cây xoan. Cả ba lớp trồng được tổng cộng 476 cây xoan và 375 cây bạch đàn. Hỏi mỗi lớp có bao nhiêu em?",
+      "official_solution": "Gọi số học sinh ba lớp 10A, 10B, 10C lần lượt là x, y, z. Từ tổng số học sinh có x+y+z=128. Từ tổng số cây xoan có 3x+2y+6z=476. Từ tổng số cây bạch đàn có 4x+5y=375. Giải hệ được x=40, y=43, z=45. Vậy ba lớp lần lượt có 40, 43 và 45 học sinh."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mỗi lớp đóng góp số cây bằng số học sinh nhân số cây trung bình mỗi học sinh trồng.",
+      "final_answer": "10A có 40 học sinh; 10B có 43 học sinh; 10C có 45 học sinh.",
+      "strategy_steps": [
+        "Bước 1: Đặt số học sinh ba lớp là x, y, z.",
+        "Bước 2: Lập phương trình tổng số học sinh.",
+        "Bước 3: Lập phương trình tổng cây xoan.",
+        "Bước 4: Lập phương trình tổng cây bạch đàn.",
+        "Bước 5: Giải hệ và kết luận."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập hệ từ năng suất lao động",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đặt ẩn",
+              "expected_outcome": "Đặt x, y, z lần lượt là số học sinh lớp 10A, 10B, 10C.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Lập phương trình tổng học sinh",
+              "expected_outcome": "$x+y+z=128$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Lập phương trình cây xoan",
+              "expected_outcome": "$3x+2y+6z=476$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Lập phương trình cây bạch đàn",
+              "expected_outcome": "$4x+5y=375$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Giải hệ và kết luận",
+              "expected_outcome": "$x=40$, $y=43$, $z=45$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên rằng lớp 10C không có dữ kiện về số cây bạch đàn.",
+        "Nhầm hệ số cây xoan của lớp 10A hoặc 10B.",
+        "Tìm được nghiệm nhưng không kiểm tra tổng số học sinh."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C01_B02_012",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 1: Hệ phương trình bậc nhất ba ẩn",
+      "sub_topic": "Bài 2: Ứng dụng hệ phương trình bậc nhất ba ẩn - Cân bằng phương trình hóa học",
+      "difficulty_level": "Vận dụng",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-1-12-trang-20-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "cân bằng phương trình hóa học",
+        "methane",
+        "oxygen",
+        "hệ phương trình ba ẩn",
+        "bảo toàn nguyên tố"
+      ],
+      "embedding_text": "Môn Toán 10, Chuyên đề 1, Bài 2 ứng dụng hệ phương trình bậc nhất ba ẩn vào cân bằng phản ứng đốt cháy methane trong oxygen. Phương pháp then chốt là đặt các hệ số phản ứng, lập hệ theo số nguyên tử C, H, O ở hai vế, chuẩn hóa nghiệm nguyên tối giản."
+    },
+    "raw_data": {
+      "raw_problem": "Cân bằng phương trình phản ứng hoá học đốt cháy methane trong oxygen: CH4 + O2 → CO2 + H2O.",
+      "official_solution": "Giả sử x, y, z, t là các hệ số nguyên dương trong xCH4 + yO2 → zCO2 + tH2O. Bảo toàn số nguyên tử C, H, O tạo ra hệ. Đặt X = x/t, Y = y/t, Z = z/t, thu được X-Z=0, 2X-1=0, 2Y-2Z-1=0. Giải được X=1/2, Y=1, Z=1/2. Chọn t=2 suy ra x=1, y=2, z=1 và phương trình cân bằng là CH4 + 2O2 → CO2 + 2H2O."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cân bằng phản ứng hóa học bằng cách bảo toàn số nguyên tử của từng nguyên tố và giải hệ phương trình đối với các hệ số.",
+      "final_answer": "$CH_4+2O_2\\rightarrow CO_2+2H_2O$.",
+      "strategy_steps": [
+        "Bước 1: Đặt hệ số x, y, z, t cho bốn chất.",
+        "Bước 2: Lập các phương trình bảo toàn C, H và O.",
+        "Bước 3: Chuẩn hóa hệ bằng cách chọn một hệ số làm mẫu.",
+        "Bước 4: Giải hệ để tìm tỉ lệ các hệ số.",
+        "Bước 5: Chọn bộ số nguyên dương tối giản và viết phương trình cân bằng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Bảo toàn nguyên tố bằng hệ phương trình",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đặt hệ số phản ứng",
+              "expected_outcome": "Đặt $xCH_4+yO_2\\rightarrow zCO_2+tH_2O$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Lập hệ bảo toàn nguyên tố",
+              "expected_outcome": "Số nguyên tử C, H, O ở hai vế bằng nhau.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chuẩn hóa hệ",
+              "expected_outcome": "Đặt $X=\\frac{x}{t}$, $Y=\\frac{y}{t}$, $Z=\\frac{z}{t}$ để được $X-Z=0$, $2X-1=0$, $2Y-2Z-1=0$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tìm tỉ lệ hệ số",
+              "expected_outcome": "$X=\\frac{1}{2}$, $Y=1$, $Z=\\frac{1}{2}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Chuẩn hóa hệ số nguyên",
+              "expected_outcome": "Chọn $t=2$ thu được $x=1$, $y=2$, $z=1$ và phương trình $CH_4+2O_2\\rightarrow CO_2+2H_2O$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không bảo toàn đủ cả ba nguyên tố C, H, O.",
+        "Chọn hệ số chưa tối giản.",
+        "Nhầm hệ số của O2 với số nguyên tử oxygen."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C01_B02_013",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 1: Hệ phương trình bậc nhất ba ẩn",
+      "sub_topic": "Bài 2: Ứng dụng hệ phương trình bậc nhất ba ẩn - Mạch điện",
+      "difficulty_level": "Vận dụng",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-1-13-trang-20-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "mạch điện",
+        "cường độ dòng điện",
+        "định luật Kirchhoff",
+        "điện trở",
+        "hiệu điện thế",
+        "hệ phương trình"
+      ],
+      "embedding_text": "Môn Toán 10, Chuyên đề 1, Bài 2 ứng dụng hệ phương trình bậc nhất ba ẩn vào bài toán mạch điện. Bài yêu cầu tính điện trở R3 và hiệu điện thế U từ các dòng điện và điện trở đã biết; phương pháp là lập hệ từ quan hệ dòng điện và định luật Ohm."
+    },
+    "raw_data": {
+      "raw_problem": "Cho đoạn mạch như Hình 1.2. Gọi I là cường độ dòng điện của mạch chính, I1, I2 và I3 là cường độ dòng điện mạch rẽ. Cho biết R1 = 6 Ω, R2 = 8 Ω, I = 3 A và I3 = 2 A. Tính điện trở R3 và hiệu điện thế U giữa hai đầu đoạn mạch.",
+      "official_solution": "Từ sơ đồ mạch điện có I1+I3=I, R1I1+R2I2=U và R3I3=U. Với dữ kiện đã cho, I1+2=3, 6I1+8I2=U và 2R3=U. Do I1=I2 nên 14I1=U. Giải được I1=1 A và U=14 V, từ 2R3=U suy ra R3=7 Ω."
+    },
+    "distilled_rubric": {
+      "core_concept": "Kết hợp định luật nút và định luật Ohm để chuyển bài toán mạch điện thành hệ phương trình.",
+      "final_answer": "$R_3=7\\,\\Omega$, $U=14\\,V$.",
+      "strategy_steps": [
+        "Bước 1: Viết phương trình dòng điện tại nút.",
+        "Bước 2: Viết quan hệ hiệu điện thế trên các nhánh.",
+        "Bước 3: Dùng quan hệ I1 = I2 theo sơ đồ.",
+        "Bước 4: Giải hệ tìm I1 và U.",
+        "Bước 5: Tính R3 từ U = R3I3."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập hệ từ định luật mạch điện",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Lập phương trình dòng điện",
+              "expected_outcome": "$I_1+I_3=I$ và với dữ kiện $I=3$, $I_3=2$ suy ra $I_1=1\\,A$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Lập phương trình hiệu điện thế",
+              "expected_outcome": "$6I_1+8I_2=U$ và $2R_3=U$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Sử dụng quan hệ dòng điện",
+              "expected_outcome": "Vì $I_1=I_2=1\\,A$ nên $U=6+8=14\\,V$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính điện trở R3",
+              "expected_outcome": "$R_3I_3=U$ nên $2R_3=14$ và $R_3=7\\,\\Omega$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm dòng điện mạch chính với dòng điện mạch rẽ.",
+        "Dùng sai định luật Ohm.",
+        "Quên thay I3 = 2 A khi tính R3."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C01_B02_014",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 1: Hệ phương trình bậc nhất ba ẩn",
+      "sub_topic": "Bài 2: Ứng dụng hệ phương trình bậc nhất ba ẩn - Bài toán phối trộn phân bón",
+      "difficulty_level": "Vận dụng",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-1-14-trang-21-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phối trộn phân bón",
+        "tỉ lệ NPK",
+        "hệ phương trình ba ẩn",
+        "tỉ lệ phần trăm",
+        "ứng dụng hệ phương trình"
+      ],
+      "embedding_text": "Môn Toán 10, Chuyên đề 1, Bài 2 yêu cầu xác định tỉ lệ trộn ba loại phân có thành phần N, P, K khác nhau để tạo hỗn hợp có tỉ lệ N:P:K bằng 15:15:15. Phương pháp then chốt là đặt khối lượng từng loại phân làm ba ẩn, lập ba phương trình theo lượng N, P, K rồi giải hệ."
+    },
+    "raw_data": {
+      "raw_problem": "Mỗi giai đoạn phát triển của thực vật cần phân bón với tỉ lệ N, P, K nhất định. Bác An làm vườn muốn bón phân cho một cây cảnh có tỉ lệ N : P : K cân bằng nhau. Bác An có ba bao phân bón: Bao 1 có tỉ lệ N : P : K là 12 : 7 : 12. Bao 2 có tỉ lệ N : P : K là 6 : 30 : 25. Bao 3 có tỉ lệ N : P : K là 30 : 16 : 11. Hỏi phải trộn ba loại phân bón trên với tỉ lệ bao nhiêu để có hỗn hợp phân bón với tỉ lệ N : P : K là 15 : 15 : 15?",
+      "official_solution": "Giả sử cần trộn 1 kg hỗn hợp, khối lượng ba loại phân lần lượt là x, y, z. Lượng N, P, K lần lượt là 12%x+6%y+30%z; 7%x+30%y+16%z; 12%x+25%y+11%z. Vì hỗn hợp có tỉ lệ 15:15:15 nên lập hệ 12x+6y+30z=15; 7x+30y+16z=15; 12x+25y+11z=15. Giải hệ được x=0,5, y=0,25, z=0,25. Do đó tỉ lệ trộn là 0,5:0,25:0,25 = 2:1:1."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lượng từng chất dinh dưỡng trong hỗn hợp bằng tổng lượng chất đó do ba loại phân cung cấp.",
+      "final_answer": "Tỉ lệ ba loại phân cần trộn là $2:1:1$.",
+      "strategy_steps": [
+        "Bước 1: Chọn khối lượng hỗn hợp chuẩn là 1 kg.",
+        "Bước 2: Đặt x, y, z là khối lượng ba loại phân.",
+        "Bước 3: Lập phương trình theo hàm lượng N.",
+        "Bước 4: Lập phương trình theo hàm lượng P.",
+        "Bước 5: Lập phương trình theo hàm lượng K.",
+        "Bước 6: Giải hệ và rút gọn tỉ lệ."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập hệ theo thành phần dinh dưỡng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đặt khối lượng ba loại phân",
+              "expected_outcome": "Đặt x, y, z là khối lượng ba loại phân trong 1 kg hỗn hợp.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Lập phương trình N",
+              "expected_outcome": "$12x+6y+30z=15$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Lập phương trình P",
+              "expected_outcome": "$7x+30y+16z=15$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Lập phương trình K",
+              "expected_outcome": "$12x+25y+11z=15$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Giải hệ và rút gọn tỉ lệ",
+              "expected_outcome": "Thu được $x=0,5$, $y=0,25$, $z=0,25$, do đó $x:y:z=2:1:1$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm phần trăm thành số nguyên không chia cho 100.",
+        "Ghép sai thành phần N, P, K của từng bao phân.",
+        "Không rút gọn tỉ lệ cuối cùng về dạng tối giản."
+      ]
+    }
+  }
+]

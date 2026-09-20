@@ -198,6 +198,9 @@ class KeyStep(APIModel):
     deduction_rules: list[str] = Field(default_factory=list)
 
 
+from app.schemas.chunk import SemanticCheckpoint, SolutionMethod as ChunkSolutionMethod
+
+
 class SolutionMethod(APIModel):
     """A distinct valid solving method for a STEM problem."""
 
@@ -206,7 +209,8 @@ class SolutionMethod(APIModel):
     is_primary: bool = False
     is_teacher_provided: bool = False
     description: str | None = None
-    key_steps: list[KeyStep] = Field(min_length=1)
+    key_steps: list[KeyStep] = Field(default_factory=list)
+    checkpoints: list[SemanticCheckpoint] = Field(default_factory=list)
 
 
 class RubricItem(APIModel):
@@ -277,6 +281,17 @@ class StudentWorkExtraction(APIModel):
     steps: list[ExtractedStudentStep] = Field(min_length=1)
 
 
+class LessonContext(APIModel):
+    """Thông tin buổi học ánh xạ trực tiếp từ bảng public.Lessons của C# Backend."""
+
+    lesson_id: str | None = Field(default=None, description="UUID của buổi học (Lessons.LessonId)")
+    lesson_title: str | None = Field(default=None, description="Tên bài học (Lessons.Title)")
+    content_summary: str | None = Field(default=None, description="Tóm tắt kiến thức trọng tâm (Lessons.ContentSummary)")
+    teacher_note: str | None = Field(default=None, description="Ghi chú sư phạm của giáo viên (Lessons.TeacherNote)")
+    subject: str = Field(default="Toán", description="Môn học")
+    grade: int = Field(default=10, ge=1, le=12, description="Khối lớp")
+
+
 class StepEvaluation(APIModel):
     """AI evaluation and diagnosis for an individual student step."""
 
@@ -307,6 +322,21 @@ class EssayGradingResult(APIModel):
     step_evaluations: list[StepEvaluation] = Field(default_factory=list)
     review_status: ReviewRiskLevel = ReviewRiskLevel.LOW_RISK_READY_FOR_QUICK_APPROVAL
     teacher_review_reasons: list[str] = Field(default_factory=list)
+    
+    # Flags cảnh báo rủi ro (Human-in-the-loop)
+    is_auto_generated_rubric: bool = Field(
+        default=False, 
+        description="True nếu câu hỏi chưa có Barem gốc và AI phải tự động sinh Barem tạm thời",
+    )
+    warning_message: str | None = Field(
+        default=None, 
+        description="Thông báo cảnh báo hiển thị trên banner Frontend cho Giáo viên",
+    )
+    lesson_context: LessonContext | None = Field(
+        default=None, 
+        description="Ngữ cảnh bài học áp dụng được dùng để chấm",
+    )
+
     tier1_fully_resolved: bool = True
     llm_adjudication_used: bool = False
     token_usage: int = Field(default=0, ge=0)
@@ -387,11 +417,19 @@ class EssayGradingRequested(BaseJobMessage):
     job_type: Literal[JobType.ESSAY_GRADING] = JobType.ESSAY_GRADING
     submission_id: str = Field(min_length=1)
     question_id: str = Field(min_length=1)
-    subject: str = Field(min_length=1)
-    grade: int | None = Field(default=None, ge=1, le=12)
+    subject: str = Field(default="Toán", min_length=1)
+    grade: int | None = Field(default=10, ge=1, le=12)
     max_possible_score: float = Field(default=1.0, gt=0.0)
     topic: str | None = None
     question_text: str | None = None
+    reference_method: SolutionMethod | ChunkSolutionMethod | dict[str, Any] | None = Field(
+        default=None,
+        description="Custom rubric/method provided by teacher (if already configured, bypasses RAG)",
+    )
+    lesson_context: LessonContext | None = Field(
+        default=None,
+        description="Thông tin buổi học từ bảng Lessons",
+    )
     student_work: StudentWorkExtraction
 
 

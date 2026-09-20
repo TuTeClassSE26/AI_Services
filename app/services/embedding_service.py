@@ -1,5 +1,6 @@
 """Application-facing embedding service using Voyage AI and fallback providers."""
 
+import asyncio
 import logging
 from typing import List, Optional
 from app.clients.voyage_client import VoyageClient
@@ -20,10 +21,14 @@ class EmbeddingService:
         self,
         client: Optional[VoyageClient] = None,
         settings: Optional[Settings] = None,
+        batch_size: Optional[int] = None,
+        inter_batch_delay: float = 6.0,
     ) -> None:
         self.settings = settings or get_settings()
         self.client = client or VoyageClient(self.settings)
-        self.batch_size = self.settings.embedding_batch_size or 32
+        # An toàn cho mọi tier: mặc định 8 items / batch
+        self.batch_size = batch_size or min(self.settings.embedding_batch_size, 8)
+        self.inter_batch_delay = inter_batch_delay
 
     async def embed_texts(
         self,
@@ -41,16 +46,27 @@ class EmbeddingService:
             return []
 
         all_embeddings: List[List[float]] = []
+        total_batches = (len(texts) + self.batch_size - 1) // self.batch_size
 
-        for i in range(0, len(texts), self.batch_size):
+        for idx, i in enumerate(range(0, len(texts), self.batch_size), 1):
             batch = texts[i : i + self.batch_size]
-            logger.info(f"Embedding batch {i // self.batch_size + 1} ({len(batch)} items) using {self.settings.embedding_model}...")
+            logger.info(
+                "Embedding batch %d/%d (%d items) using %s...",
+                idx,
+                total_batches,
+                len(batch),
+                self.settings.embedding_model,
+            )
             
             embeddings = await self.client.create_embeddings(
                 texts=batch,
                 input_type=input_type,
             )
             all_embeddings.extend(embeddings)
+
+            # Delay nhẹ giữa các batch khi có nhiều batch để tránh vượt TPM/RPM
+            if idx < total_batches and self.inter_batch_delay > 0:
+                await asyncio.sleep(self.inter_batch_delay)
 
         return all_embeddings
 

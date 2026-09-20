@@ -76,6 +76,12 @@ class KnowledgeBaseService:
         conn = await self.get_connection()
         try:
             await self.ensure_unique_constraint(conn)
+            has_emb_col = await conn.fetchval("""
+                SELECT EXISTS (
+                    SELECT 1 FROM information_schema.columns 
+                    WHERE table_name = 'knowledge_chunks' AND column_name = 'Embedding'
+                );
+            """)
             success_count = 0
 
             async with conn.transaction():
@@ -90,45 +96,81 @@ class KnowledgeBaseService:
                     )
                     metadata_json = json.dumps(meta_dict, ensure_ascii=False)
 
-                    upsert_sql = """
-                    INSERT INTO knowledge_chunks (
-                        "Content",
-                        "Embedding",
-                        "ContentHash",
-                        "RawTextHash",
-                        "Metadata",
-                        "DocType",
-                        "Subject",
-                        "Grade",
-                        "IsVerified",
-                        "GovernanceStatus",
-                        "CreatedAt",
-                        "UpdatedAt"
-                    ) VALUES ($1, $2, $3, $4, $5::jsonb, $6, $7, $8, $9, $10, NOW(), NOW())
-                    ON CONFLICT ("ContentHash") DO UPDATE SET
-                        "Content" = EXCLUDED."Content",
-                        "Embedding" = EXCLUDED."Embedding",
-                        "Metadata" = EXCLUDED."Metadata",
-                        "DocType" = EXCLUDED."DocType",
-                        "Subject" = EXCLUDED."Subject",
-                        "Grade" = EXCLUDED."Grade",
-                        "UpdatedAt" = NOW()
-                    RETURNING "Id";
-                    """
-
-                    chunk_id = await conn.fetchval(
-                        upsert_sql,
-                        chunk.embedding_text,
-                        embedding,
-                        content_hash,
-                        raw_text_hash,
-                        metadata_json,
-                        chunk.chunk_type,
-                        chunk.payload.subject,
-                        chunk.payload.grade,
-                        True,
-                        "approved",
-                    )
+                    if has_emb_col:
+                        upsert_sql = """
+                        INSERT INTO knowledge_chunks (
+                            "Content",
+                            "Embedding",
+                            "ContentHash",
+                            "RawTextHash",
+                            "Metadata",
+                            "DocType",
+                            "Subject",
+                            "Grade",
+                            "IsVerified",
+                            "GovernanceStatus",
+                            "CreatedAt",
+                            "UpdatedAt"
+                        ) VALUES ($1, $2, $3, $4, $5::jsonb, $6, $7, $8, $9, $10, NOW(), NOW())
+                        ON CONFLICT ("ContentHash") DO UPDATE SET
+                            "Content" = EXCLUDED."Content",
+                            "Embedding" = EXCLUDED."Embedding",
+                            "Metadata" = EXCLUDED."Metadata",
+                            "DocType" = EXCLUDED."DocType",
+                            "Subject" = EXCLUDED."Subject",
+                            "Grade" = EXCLUDED."Grade",
+                            "UpdatedAt" = NOW()
+                        RETURNING "Id";
+                        """
+                        chunk_id = await conn.fetchval(
+                            upsert_sql,
+                            chunk.embedding_text,
+                            embedding,
+                            content_hash,
+                            raw_text_hash,
+                            metadata_json,
+                            chunk.chunk_type,
+                            chunk.payload.subject,
+                            chunk.payload.grade,
+                            True,
+                            "approved",
+                        )
+                    else:
+                        upsert_sql = """
+                        INSERT INTO knowledge_chunks (
+                            "Content",
+                            "ContentHash",
+                            "RawTextHash",
+                            "Metadata",
+                            "DocType",
+                            "Subject",
+                            "Grade",
+                            "IsVerified",
+                            "GovernanceStatus",
+                            "CreatedAt",
+                            "UpdatedAt"
+                        ) VALUES ($1, $2, $3, $4::jsonb, $5, $6, $7, $8, $9, NOW(), NOW())
+                        ON CONFLICT ("ContentHash") DO UPDATE SET
+                            "Content" = EXCLUDED."Content",
+                            "Metadata" = EXCLUDED."Metadata",
+                            "DocType" = EXCLUDED."DocType",
+                            "Subject" = EXCLUDED."Subject",
+                            "Grade" = EXCLUDED."Grade",
+                            "UpdatedAt" = NOW()
+                        RETURNING "Id";
+                        """
+                        chunk_id = await conn.fetchval(
+                            upsert_sql,
+                            chunk.embedding_text,
+                            content_hash,
+                            raw_text_hash,
+                            metadata_json,
+                            chunk.chunk_type,
+                            chunk.payload.subject,
+                            chunk.payload.grade,
+                            True,
+                            "approved",
+                        )
 
                     # Đồng bộ sang bảng knowledge_chunk_embeddings (multi-version storage)
                     if chunk_id:
@@ -209,17 +251,19 @@ class KnowledgeBaseService:
         Returns:
             Number of new or updated chunks indexed.
         """
-        seed_dir = Path(seed_dir_path)
-        if not seed_dir.exists():
-            logger.warning("Seed directory %s does not exist, skipping sync", seed_dir_path)
+        seed_path = Path(seed_dir_path)
+        if not seed_path.exists():
+            logger.warning("Seed path %s does not exist, skipping sync", seed_dir_path)
             return 0
 
-        # 1. Parse all seed files
+        # 1. Parse seed files (single file or entire directory)
         from app.services.essay_grading.chunking_service import ChunkingService
         chunker = ChunkingService()
         all_docs: list[DistilledRubricDocument] = []
 
-        for f in seed_dir.rglob("*.json"):
+        files = [seed_path] if seed_path.is_file() else sorted(seed_path.rglob("*.json"))
+
+        for f in files:
             try:
                 with open(f, "r", encoding="utf-8") as fp:
                     data = json.load(fp)

@@ -19,6 +19,24 @@ class ChunkingService:
     - Child Chunks (Method level step-by-step checkpoints)
     """
 
+    @staticmethod
+    def _format_topic_label(topic: str) -> str:
+        """Format topic label cleanly avoiding redundant prefixes like 'Chuyên đề: Chương 1'."""
+        topic_clean = topic.strip()
+        if topic_clean.lower().startswith(("chương", "chuyên đề", "chủ đề")):
+            return topic_clean
+        return f"Chương/Chủ đề: {topic_clean}"
+
+    @staticmethod
+    def _format_sub_topic_label(sub_topic: str | None) -> str | None:
+        """Format sub-topic/lesson label cleanly."""
+        if not sub_topic:
+            return None
+        sub_clean = sub_topic.strip()
+        if sub_clean.lower().startswith(("bài", "dạng bài", "chủ đề")):
+            return sub_clean
+        return f"Bài học: {sub_clean}"
+
     def synthesize_parent_embedding_text(self, doc: DistilledRubricDocument) -> str:
         """Synthesize rich context embedding text for the Parent Document."""
         meta = doc.metadata
@@ -26,10 +44,11 @@ class ChunkingService:
 
         parts = [
             f"Môn học: {meta.subject} {meta.grade}",
-            f"Chuyên đề: {meta.topic}",
+            self._format_topic_label(meta.topic),
         ]
-        if meta.sub_topic:
-            parts.append(f"Dạng bài: {meta.sub_topic}")
+        sub_label = self._format_sub_topic_label(meta.sub_topic)
+        if sub_label:
+            parts.append(sub_label)
 
         parts.extend(
             [
@@ -53,7 +72,7 @@ class ChunkingService:
 
         parts = [
             f"Môn học: {meta.subject} {meta.grade}",
-            f"Chuyên đề: {meta.topic}",
+            self._format_topic_label(meta.topic),
             f"Đề bài: {doc.raw_data.raw_problem}",
             f"Phương pháp: {method.method_name}",
         ]
