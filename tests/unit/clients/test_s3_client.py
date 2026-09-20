@@ -100,6 +100,17 @@ async def test_get_object_success_calls_boto3_get_object() -> None:
 
 
 @pytest.mark.asyncio
+async def test_get_object_if_exists_returns_none_for_missing_key() -> None:
+    mock_boto = MagicMock()
+    mock_boto.get_object.side_effect = _make_client_error("NoSuchKey", 404)
+    client = S3Client(_make_settings(), boto_client=mock_boto)
+
+    result = await client.get_object_if_exists("imports/job-123/figures/missing.png")
+
+    assert result is None
+
+
+@pytest.mark.asyncio
 async def test_unconfigured_bucket_raises_permanent_job_error() -> None:
     mock_boto = MagicMock()
     settings = _make_settings(bucket=None)

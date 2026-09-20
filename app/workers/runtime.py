@@ -13,8 +13,18 @@ from app.schemas.exam_imports import (
     EXAM_IMPORT_REQUESTED_ROUTING_KEY,
     ExamImportRequested,
 )
+from app.schemas.document_previews import (
+    DOCUMENT_PREVIEW_REQUESTED_ROUTING_KEY,
+    DocumentPreviewRequested,
+)
+from app.schemas.question_edits import (
+    QUESTION_EDIT_REQUESTED_ROUTING_KEY,
+    QuestionEditRequested,
+)
 from app.workers.handlers.content_process_handler import ContentProcessHandler
+from app.workers.handlers.document_preview_handler import DocumentPreviewHandler
 from app.workers.handlers.exam_import_handler import ExamImportHandler
+from app.workers.handlers.question_edit_handler import QuestionEditHandler
 
 
 class WorkerRuntime:
@@ -40,6 +50,18 @@ class WorkerRuntime:
             retry_exchange_name=settings.rabbitmq_retry_exchange,
             max_retries=settings.rabbitmq_max_retries,
         )
+        self._question_edit_consumer = MessageConsumer(
+            self._connection,
+            queue_name=settings.rabbitmq_question_edit_queue,
+            retry_exchange_name=settings.rabbitmq_retry_exchange,
+            max_retries=settings.rabbitmq_max_retries,
+        )
+        self._document_preview_consumer = MessageConsumer(
+            self._connection,
+            queue_name=settings.rabbitmq_document_preview_queue,
+            retry_exchange_name=settings.rabbitmq_retry_exchange,
+            max_retries=settings.rabbitmq_max_retries,
+        )
         self._started = False
 
     def register_exam_import_handler(self, handler: ExamImportHandler) -> None:
@@ -58,16 +80,36 @@ class WorkerRuntime:
             handler.handle_terminal_failure,
         )
 
+    def register_question_edit_handler(self, handler: QuestionEditHandler) -> None:
+        self._question_edit_consumer.register_handler(
+            QUESTION_EDIT_REQUESTED_ROUTING_KEY,
+            QuestionEditRequested,
+            handler.handle,
+            handler.handle_terminal_failure,
+        )
+
+    def register_document_preview_handler(self, handler: DocumentPreviewHandler) -> None:
+        self._document_preview_consumer.register_handler(
+            DOCUMENT_PREVIEW_REQUESTED_ROUTING_KEY,
+            DocumentPreviewRequested,
+            handler.handle,
+            handler.handle_terminal_failure,
+        )
+
     async def start(self) -> None:
         await self._connection.connect()
         await declare_topology(self._connection.channel, self._settings)
         await self._consumer.start()
         await self._content_consumer.start()
+        await self._question_edit_consumer.start()
+        await self._document_preview_consumer.start()
         self._started = True
 
     async def close(self) -> None:
         if self._started:
             await self._consumer.stop()
             await self._content_consumer.stop()
+            await self._question_edit_consumer.stop()
+            await self._document_preview_consumer.stop()
         await self._connection.close()
         self._started = False

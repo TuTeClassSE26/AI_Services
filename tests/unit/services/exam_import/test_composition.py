@@ -188,6 +188,7 @@ def test_build_worker_runtime_registers_handler() -> None:
     runtime = build_worker_runtime(settings, build_fake_exam_import_pipeline())
     assert runtime is not None
     assert runtime.event_publisher is not None
+    assert "question.edit.requested.v1" in runtime._question_edit_consumer._handlers
 
 
 def test_build_exam_import_pipeline_requires_explicit_adapters() -> None:

@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import logging
+from base64 import b64encode
 from dataclasses import dataclass
+from collections.abc import Sequence
 from typing import Any, TypeVar
 
 from openai import (
@@ -138,6 +140,29 @@ def log_token_usage(
     )
 
 
+def build_multimodal_user_content(
+    text: str,
+    images: Sequence[tuple[str, bytes]] = (),
+) -> list[dict[str, Any]]:
+    """Build Chat Completions user ``content`` with text plus vision data URLs.
+
+    Each image is ``(mime_type, bytes)``. Missing or empty bytes are skipped.
+    """
+    parts: list[dict[str, Any]] = [{"type": "text", "text": text}]
+    for mime_type, payload in images:
+        if not payload:
+            continue
+        media = mime_type.strip() or "image/png"
+        encoded = b64encode(payload).decode("ascii")
+        parts.append(
+            {
+                "type": "image_url",
+                "image_url": {"url": f"data:{media};base64,{encoded}"},
+            }
+        )
+    return parts
+
+
 class OpenAIClient:
     """Call OpenAI Chat Completions and map failures to job errors.
 
@@ -211,7 +236,8 @@ class OpenAIClient:
         """Create a structured completion validated against a Pydantic model.
 
         Args:
-            messages: List of chat messages (role and content).
+            messages: Chat messages. User ``content`` may be a string or a
+                multimodal list of text and ``image_url`` parts.
             response_model: Pydantic model class to validate the structured output against.
             model: Optional model name override.
             temperature: Sampling temperature. Defaults to 0.0.

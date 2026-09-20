@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-from app.clients.openai_client import OpenAIClient, TokenUsage, estimate_cost_usd, usage_from_response
+from app.clients.openai_client import OpenAIClient, TokenUsage, build_multimodal_user_content, estimate_cost_usd, usage_from_response
 from app.core.config import Settings
 from app.core.exceptions import PermanentJobError, RetryableJobError
 from openai import APITimeoutError, BadRequestError, RateLimitError
@@ -237,3 +237,11 @@ async def test_structured_completion_records_and_logs_usage(
     assert client.last_usage.cached_tokens == 80
     assert "input_tokens=100" in caplog.text
     assert "estimated_cost_usd=" in caplog.text
+
+
+def test_multimodal_user_content_embeds_image_data_url() -> None:
+    parts = build_multimodal_user_content("stem", [("image/png", b"abc")])
+    assert parts[0] == {"type": "text", "text": "stem"}
+    assert parts[1]["type"] == "image_url"
+    assert parts[1]["image_url"]["url"] == "data:image/png;base64,YWJj"
+

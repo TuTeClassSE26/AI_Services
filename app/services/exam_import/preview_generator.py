@@ -266,29 +266,49 @@ class PdfPreviewGenerator:
         with _temporary_workspace() as work_dir:
             return self._convert_and_render(source, work_dir)
 
+    async def convert_docx_to_pdf_bytes(self, content: bytes) -> bytes:
+        """Convert DOCX bytes to PDF without rendering page images.
+
+        Used by the document-preview worker so students can view Word
+        attachments in PDF.js. LibreOffice still runs off the event loop.
+        """
+        _validate_docx_container(content)
+        return await asyncio.to_thread(self._convert_docx_bytes_sync, content)
+
+    def _convert_docx_bytes_sync(self, content: bytes) -> bytes:
+        with _temporary_workspace() as work_dir:
+            return self._convert_docx_to_pdf(content, work_dir)
+
     def _convert_and_render(
         self,
         source: SourceDocument,
         work_dir: Path,
     ) -> PreviewDocument:
-        """Write DOCX bytes, call LibreOffice with an isolated profile, and render.
+        """Write DOCX bytes, call LibreOffice with an isolated profile, and render."""
+        pdf_bytes = self._convert_docx_to_pdf(source.content, work_dir)
 
-        Args:
-            source: DOCX source document.
-            work_dir: Isolated temporary directory for conversion workspace and
-                LibreOffice user-profile.
+        # One executor submission owns the complete pymupdf Document lifetime:
+        # open, validate, render, and close all happen on the same thread.
+        page_count, page_images = _PYMUPDF_EXECUTOR.submit(
+            _validate_and_render_pdf, pdf_bytes, self._limits
+        ).result()
 
-        Returns:
-            PreviewDocument derived from the converted PDF.
+        return PreviewDocument(
+            pdf_content=pdf_bytes,
+            page_count=page_count,
+            page_images=page_images,
+        )
+
+    def _convert_docx_to_pdf(self, content: bytes, work_dir: Path) -> bytes:
+        """Write DOCX bytes and return LibreOffice PDF output.
 
         Raises:
-            PermanentJobError: Output PDF is non-PDF, repaired, encrypted,
-                has zero pages, or exceeds resource limits.
+            PermanentJobError: Output PDF exceeds resource limits.
             RetryableJobError: Binary not found, timeout, no output, empty
                 output, or transient OS failure.
         """
         docx_path = work_dir / "source.docx"
-        docx_path.write_bytes(source.content)
+        docx_path.write_bytes(content)
 
         # Isolated per-job LibreOffice user profile inside work_dir.
         # Prevents concurrent jobs from corrupting each other's LO state.
@@ -399,17 +419,7 @@ class PdfPreviewGenerator:
                 f"hard limit of {self._limits.max_converted_pdf_bytes:,} bytes."
             )
 
-        # One executor submission owns the complete pymupdf Document lifetime:
-        # open, validate, render, and close all happen on the same thread.
-        page_count, page_images = _PYMUPDF_EXECUTOR.submit(
-            _validate_and_render_pdf, pdf_bytes, self._limits
-        ).result()
-
-        return PreviewDocument(
-            pdf_content=pdf_bytes,
-            page_count=page_count,
-            page_images=page_images,
-        )
+        return pdf_bytes
 
 
 # ---------------------------------------------------------------------------

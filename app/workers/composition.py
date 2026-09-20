@@ -47,6 +47,7 @@ from app.services.exam_import.post_validation_rules import (
     get_default_post_validation_rules,
 )
 from app.services.exam_import.preview_generator import PdfPreviewGenerator
+from app.services.exam_import.question_editor import QuestionEditor
 from app.services.exam_import.question_parser import DeterministicQuestionParser
 from app.services.exam_import.rule_based_risk_evaluator import RuleBasedRiskEvaluator
 from app.services.exam_import.s3_artifact_store import S3ExamImportArtifactStore
@@ -69,7 +70,9 @@ from app.services.exam_import_stages import (
     StructureResolver,
 )
 from app.workers.handlers.content_process_handler import ContentProcessHandler
+from app.workers.handlers.document_preview_handler import DocumentPreviewHandler
 from app.workers.handlers.exam_import_handler import ExamImportHandler
+from app.workers.handlers.question_edit_handler import QuestionEditHandler
 from app.workers.runtime import WorkerRuntime
 
 logger = logging.getLogger(__name__)
@@ -587,6 +590,7 @@ def build_worker_runtime(
     settings: Settings,
     pipeline: ExamImportPipeline,
     content_pipeline: ContentProcessingPipeline | None = None,
+    question_editor: QuestionEditor | None = None,
 ) -> WorkerRuntime:
     """Compose the worker messaging runtime and register job handlers."""
     runtime = WorkerRuntime(settings)
@@ -600,6 +604,22 @@ def build_worker_runtime(
         ContentProcessHandler(
             pipeline=resolved_content,
             event_publisher=runtime.event_publisher,
+        )
+    )
+    editor = question_editor or QuestionEditor(
+        S3Client(settings),
+        OpenAIClient(settings),
+    )
+    runtime.register_question_edit_handler(
+        QuestionEditHandler(
+            editor=editor,
+            event_publisher=runtime.event_publisher,
+        )
+    )
+    runtime.register_document_preview_handler(
+        DocumentPreviewHandler(
+            storage=S3Client(settings),
+            preview_generator=PdfPreviewGenerator(),
         )
     )
     return runtime
