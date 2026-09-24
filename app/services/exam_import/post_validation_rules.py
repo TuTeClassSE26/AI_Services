@@ -207,7 +207,7 @@ class MissingFigureRule:
         re.compile(
             r"bảng\s+(?:biến\s+thiên|số\s+liệu|dưới|bên|sau|trên|\d+)", re.IGNORECASE
         ),
-        re.compile(r"đồ\s+thị\s+(?:dưới|bên|sau|trên|hàm\s+số|\d+)", re.IGNORECASE),
+        re.compile(r"đồ\s+thị\s+(?:dưới|bên|sau|trên|\d+)", re.IGNORECASE),
         re.compile(r"figure\s+\d+|graph\s+\d+|diagram", re.IGNORECASE),
     ]
 
@@ -280,10 +280,18 @@ class MissingFigureRule:
         return 1, None, None
 
 
-class PostValidationLatexRule:
-    """Detects unbalanced brackets, braces, delimiters, and LaTeX environments (e.g. \\begin{matrix})."""
+def _question_latex_needs_review(text: str | None) -> bool:
+    """True when structured question text, not a raw OCR shard, has broken math."""
+    from app.services.exam_import.formula_decision import looks_like_ocr_garbage
+    from app.services.exam_import.latex_wellformedness import is_latex_well_formed
 
-    ENV_PATTERN = re.compile(r"\\(begin|end)\{([a-zA-Z0-9*]+)\}")
+    if not (text or "").strip():
+        return False
+    return looks_like_ocr_garbage(text) or not is_latex_well_formed(text)
+
+
+class PostValidationLatexRule:
+    """Detects unbalanced math delimiters/environments, tolerating Mathpix layout noise."""
 
     def validate(
         self,
@@ -296,7 +304,7 @@ class PostValidationLatexRule:
             page_num, block_id, bbox = self._find_primary_location(q, blocks)
 
             # Check question stem
-            if q.stem and not self.is_latex_well_formed(q.stem):
+            if _question_latex_needs_review(q.stem):
                 issues.append(
                     ReviewIssue(
                         page_number=page_num,
@@ -304,7 +312,7 @@ class PostValidationLatexRule:
                         bbox=bbox,
                         issue_type=ReviewIssueType.INVALID_LATEX,
                         severity=RiskSeverity.HIGH,
-                        message=f"Invalid LaTeX syntax or unbalanced delimiters/environments in question stem: {q.stem}",
+                        message="Invalid LaTeX syntax or unbalanced delimiters/environments in question stem",
                         metadata={
                             "question_id": str(q.question_id),
                             "target": "stem",
@@ -314,7 +322,7 @@ class PostValidationLatexRule:
 
             # Check choices
             for c in q.choices:
-                if c.content and not self.is_latex_well_formed(c.content):
+                if _question_latex_needs_review(c.content):
                     choice_loc = self._find_choice_location(c.source_block_ids, blocks)
                     issues.append(
                         ReviewIssue(
@@ -323,7 +331,7 @@ class PostValidationLatexRule:
                             bbox=choice_loc[2] or bbox,
                             issue_type=ReviewIssueType.INVALID_LATEX,
                             severity=RiskSeverity.HIGH,
-                            message=f"Invalid LaTeX syntax or unbalanced delimiters/environments in choice {c.label}: {c.content}",
+                            message=f"Invalid LaTeX syntax or unbalanced delimiters/environments in choice {c.label}",
                             metadata={
                                 "question_id": str(q.question_id),
                                 "target": f"choice_{c.label}",
@@ -335,48 +343,12 @@ class PostValidationLatexRule:
 
     @classmethod
     def is_latex_well_formed(cls, text: str) -> bool:
-        """Check whether LaTeX delimiters ({}, [], ()), math $, and \\begin/\\end environments are balanced."""
-        # 1. Validate \begin{env} and \end{env} pairing
-        env_stack: list[str] = []
-        for match in cls.ENV_PATTERN.finditer(text):
-            tag_type, env_name = match.groups()
-            if tag_type == "begin":
-                env_stack.append(env_name)
-            elif tag_type == "end":
-                if not env_stack or env_stack.pop() != env_name:
-                    return False
-        if env_stack:
-            return False
+        """Backward-compatible wrapper used by unit tests."""
+        from app.services.exam_import.latex_wellformedness import (
+            is_latex_well_formed as check,
+        )
 
-        # 2. Validate bracket pairs and dollar delimiters
-        stack: list[str] = []
-        pairs = {"{": "}", "[": "]", "(": ")"}
-        in_escape = False
-        dollar_count = 0
-
-        for char in text:
-            if in_escape:
-                in_escape = False
-                continue
-
-            if char == "\\":
-                in_escape = True
-                continue
-
-            if char == "$":
-                dollar_count += 1
-                continue
-
-            if char in pairs:
-                stack.append(char)
-            elif char in pairs.values():
-                if not stack:
-                    return False
-                top = stack.pop()
-                if pairs[top] != char:
-                    return False
-
-        return not stack and (dollar_count % 2 == 0)
+        return check(text)
 
     @staticmethod
     def _find_primary_location(

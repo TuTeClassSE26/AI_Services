@@ -12,6 +12,7 @@ from app.schemas.exam_imports import (
     ExamImportResult,
     ExamImportStage,
     IssueSummary,
+    ReviewIssueType,
 )
 from app.services.exam_import.formula_decision import annotate_formula_decisions
 from app.services.exam_import.media_crop import CroppedMedia, crop_media_catalog
@@ -154,7 +155,14 @@ class ExamImportPipeline:
             ExamImportStage.VALIDATING,
             self._post_validator.validate(blocks, questions),
         )
-        issues = [*pre_validation_issues, *post_validation_issues]
+        # Block-level invalid LaTeX stays on the structure-resolver prompt only.
+        # Teacher-facing issues are the structured questions (post-validation).
+        issues = [
+            issue
+            for issue in pre_validation_issues
+            if issue.issue_type != ReviewIssueType.INVALID_LATEX
+        ]
+        issues.extend(post_validation_issues)
         result = ExamImportResult(
             document_id=job.document_id,
             blocks=blocks,
