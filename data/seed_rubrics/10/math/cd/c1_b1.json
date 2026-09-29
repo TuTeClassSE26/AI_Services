@@ -1,0 +1,475 @@
+[
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C01_B01_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 1: Hệ phương trình bậc nhất ba ẩn",
+      "sub_topic": "Bài 1: Hệ phương trình bậc nhất ba ẩn - Nhận biết hệ và kiểm tra nghiệm",
+      "difficulty_level": "Nhận biết",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-1-1-trang-14-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hệ phương trình bậc nhất ba ẩn",
+        "kiểm tra nghiệm",
+        "bộ số nghiệm của hệ",
+        "phương trình chứa bình phương"
+      ],
+      "embedding_text": "Môn Toán 10, Chuyên đề 1, Bài 1 về hệ phương trình bậc nhất ba ẩn. Bài yêu cầu nhận diện hệ phương trình bậc nhất ba ẩn và kiểm tra bộ số (2; 0; -1) có phải nghiệm của hệ hay không. Phương pháp then chốt là kiểm tra bậc của từng ẩn và thay trực tiếp bộ số vào từng phương trình."
+    },
+    "raw_data": {
+      "raw_problem": "Xét hai hệ phương trình sau và xác định hệ nào là hệ phương trình bậc nhất ba ẩn; đồng thời kiểm tra bộ số (2; 0; -1) có phải nghiệm của hệ đó hay không. a) Hệ gồm các phương trình x - 2z = 4, 2x + y - z = 5, -3x + 2y = -6. b) Hệ gồm các phương trình x - 2y + 3z = 7, 2x - y^2 + z = 2, x + 2y = -1.",
+      "official_solution": "Tóm lược lời giải: a) Đây là hệ phương trình bậc nhất ba ẩn vì mỗi phương trình chỉ chứa các ẩn ở bậc nhất. Thay (x, y, z) = (2, 0, -1) vào ba phương trình lần lượt được 4 = 4, 5 = 5 và -6 = -6, nên bộ số đã cho là nghiệm. b) Hệ không phải hệ phương trình bậc nhất ba ẩn vì phương trình thứ hai chứa y^2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hệ phương trình bậc nhất ba ẩn là hệ trong đó mỗi phương trình có dạng tuyến tính theo ba ẩn x, y, z; một bộ số là nghiệm khi thay vào mọi phương trình đều cho đẳng thức đúng.",
+      "final_answer": "a) Là hệ phương trình bậc nhất ba ẩn và (2; 0; -1) là nghiệm. b) Không phải hệ phương trình bậc nhất ba ẩn.",
+      "strategy_steps": [
+        "Bước 1: Kiểm tra bậc của các ẩn trong từng phương trình.",
+        "Bước 2: Xác định hệ nào thỏa điều kiện bậc nhất ba ẩn.",
+        "Bước 3: Thay x = 2, y = 0, z = -1 vào từng phương trình của hệ phù hợp.",
+        "Bước 4: Kết luận bộ số có phải nghiệm của hệ hay không."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Nhận diện hệ bậc nhất và kiểm tra nghiệm trực tiếp",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra hệ a",
+              "expected_outcome": "Các biểu thức x - 2z, 2x + y - z và -3x + 2y đều tuyến tính theo x, y, z, nên hệ a) là hệ phương trình bậc nhất ba ẩn.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra bộ số ở hệ a",
+              "expected_outcome": "Thay (x, y, z) = (2, 0, -1) thu được 2 - 2(-1) = 4, 2(2) + 0 - (-1) = 5 và -3(2) + 2(0) = -6; tất cả đều đúng nên bộ số là nghiệm.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra hệ b",
+              "expected_outcome": "Phương trình thứ hai chứa y^2 nên bậc của ẩn y không phải bậc nhất; do đó hệ b) không phải hệ phương trình bậc nhất ba ẩn.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ nhìn số lượng ẩn mà không kiểm tra bậc của từng ẩn.",
+        "Chỉ kiểm tra một phương trình mà quên phải kiểm tra tất cả các phương trình khi xác nhận một bộ số là nghiệm."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C01_B01_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 1: Hệ phương trình bậc nhất ba ẩn",
+      "sub_topic": "Bài 1: Hệ phương trình bậc nhất ba ẩn - Giải hệ bằng biến đổi đại số",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-1-2-trang-14-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "giải hệ phương trình ba ẩn",
+        "hệ phương trình bậc nhất",
+        "khử ẩn",
+        "nghiệm của hệ"
+      ],
+      "embedding_text": "Môn Toán 10, Chuyên đề 1, Bài 1 yêu cầu giải hai hệ phương trình bậc nhất ba ẩn. Phương pháp then chốt là sử dụng phép thế hoặc khử ẩn để đưa hệ ba ẩn về hệ ít ẩn hơn rồi tìm nghiệm và kiểm tra lại."
+    },
+    "raw_data": {
+      "raw_problem": "Giải các hệ phương trình sau: a) Hệ gồm 2x - y - z = 20, x + y = -5, x = 10. b) Hệ gồm x - y - 3z = 20, x - z = 3, x + 3z = -7.",
+      "official_solution": "Tóm lược lời giải: a) Từ x = 10 và x + y = -5 suy ra y = -15. Thay vào phương trình đầu được z = 15. Vậy nghiệm là (10; -15; 15). b) Từ x - z = 3 suy ra x = z + 3. Thay vào hai phương trình còn lại rồi giải hệ theo z, thu được z = -5/2, x = 1/2 và y = -12. Vậy nghiệm là (1/2; -12; -5/2)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giải hệ phương trình bậc nhất ba ẩn bằng cách biểu diễn một ẩn theo ẩn khác, thay thế để giảm số ẩn, sau đó thế ngược để tìm các ẩn còn lại.",
+      "final_answer": "a) (x; y; z) = (10; -15; 15). b) (x; y; z) = (1/2; -12; -5/2).",
+      "strategy_steps": [
+        "Bước 1: Tận dụng phương trình đơn giản nhất để xác định hoặc biểu diễn một ẩn.",
+        "Bước 2: Thay giá trị hoặc biểu thức đó vào các phương trình còn lại.",
+        "Bước 3: Giải hệ hai ẩn thu được.",
+        "Bước 4: Thế ngược để tìm ẩn còn lại.",
+        "Bước 5: Kiểm tra nghiệm trong hệ ban đầu."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Khử ẩn bằng thế",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải ý a",
+              "expected_outcome": "Từ x = 10 và x + y = -5 suy ra y = -15; thay vào 2x - y - z = 20 thu được z = 15.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kết luận ý a",
+              "expected_outcome": "Nghiệm của hệ a) là (x; y; z) = (10; -15; 15).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải ý b",
+              "expected_outcome": "Từ x - z = 3 suy ra x = z + 3; kết hợp với hai phương trình còn lại để thu được z = -5/2, x = 1/2 và y = -12.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kết luận ý b",
+              "expected_outcome": "Nghiệm của hệ b) là (x; y; z) = (1/2; -12; -5/2).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Sai dấu khi chuyển vế.",
+        "Tìm được một hoặc hai ẩn nhưng không thế ngược để xác định đủ ba ẩn.",
+        "Không kiểm tra lại nghiệm trong hệ ban đầu."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C01_B01_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 1: Hệ phương trình bậc nhất ba ẩn",
+      "sub_topic": "Bài 1: Hệ phương trình bậc nhất ba ẩn - Phương pháp Gauss",
+      "difficulty_level": "Vận dụng",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-1-3-trang-14-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phương pháp Gauss",
+        "hệ phương trình ba ẩn",
+        "ma trận mở rộng",
+        "hệ có nghiệm duy nhất",
+        "hệ vô nghiệm",
+        "hệ vô số nghiệm"
+      ],
+      "embedding_text": "Môn Toán 10, Chuyên đề 1, Bài 1 yêu cầu giải sáu hệ phương trình bậc nhất ba ẩn bằng phương pháp Gauss và kiểm tra kết quả. Phương pháp then chốt là biến đổi sơ cấp ma trận mở rộng về dạng bậc thang hoặc dạng rút gọn để xác định nghiệm duy nhất, vô nghiệm hoặc vô số nghiệm."
+    },
+    "raw_data": {
+      "raw_problem": "Giải các hệ phương trình sau bằng phương pháp Gauss và kiểm tra kết quả bằng máy tính cầm tay: a) 2x - y - z = 2; x + y = 3; x - y + z = 2. b) 3x - y - z = 2; x + 2y + z = 5; -x + y = 2. c) x - 3y - z = -6; 2x - y + 2z = 6; 4x - 7y = -6. d) x - 3y - z = -6; 2x - y + 2z = 6; 4x - 7y = 3. e) 3x - y - 7z = 2; 4x - y + z = 11; -5x - y - 9z = -22. f) 2x - 3y - 4z = -2; 5x - y - 2z = 3; 7x - 4y - 6z = 1.",
+      "official_solution": "Tóm lược lời giải theo phương pháp Gauss: a) Biến đổi ma trận mở rộng về dạng đơn vị, thu được (x; y; z) = (2; 1; 1). b) Khử Gauss cho nghiệm (x; y; z) = (1; 3; -2). c) Hệ rút gọn còn hai phương trình độc lập với ba ẩn; đặt y tự do, thu được x = (24 - 7y)/5 và z = (18 - 5y)/5, nên hệ có vô số nghiệm. d) Dạng Gauss xuất hiện mâu thuẫn 0 = 1, nên hệ vô nghiệm. e) Khử Gauss cho (x; y; z) = (87/31; 1; 24/31). f) Hệ còn hai phương trình độc lập với ba ẩn; đặt z tự do, thu được x = (18z + 11)/13 và y = (16 - 16z)/13, nên hệ có vô số nghiệm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp Gauss dùng các phép biến đổi sơ cấp trên hàng của ma trận mở rộng để đưa hệ về dạng đơn giản, từ đó đọc nghiệm hoặc nhận biết mâu thuẫn.",
+      "final_answer": "a) (2; 1; 1). b) (1; 3; -2). c) Vô số nghiệm: x = (24 - 7y)/5, z = (18 - 5y)/5, y thuộc R. d) Vô nghiệm. e) (87/31; 1; 24/31). f) Vô số nghiệm: x = (18z + 11)/13, y = (16 - 16z)/13, z thuộc R.",
+      "strategy_steps": [
+        "Bước 1: Viết ma trận mở rộng tương ứng với từng hệ.",
+        "Bước 2: Dùng phép biến đổi sơ cấp đưa ma trận về dạng bậc thang.",
+        "Bước 3: Xét từng trường hợp để đọc nghiệm.",
+        "Bước 4: Nếu có hàng dạng 0 = 1 thì kết luận vô nghiệm.",
+        "Bước 5: Nếu còn biến tự do thì biểu diễn các ẩn theo biến tự do và kết luận vô số nghiệm.",
+        "Bước 6: Thế nghiệm vào hệ ban đầu để kiểm tra."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Khử Gauss",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải hệ a",
+              "expected_outcome": "Khử Gauss đưa hệ về x = 2, y = 1, z = 1.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải hệ b",
+              "expected_outcome": "Khử Gauss đưa hệ về x = 1, y = 3, z = -2.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải hệ c",
+              "expected_outcome": "Có một biến tự do; với y tự do, x = (24 - 7y)/5 và z = (18 - 5y)/5, nên hệ có vô số nghiệm.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Giải hệ d",
+              "expected_outcome": "Dạng rút gọn chứa mâu thuẫn 0 = 1, nên hệ vô nghiệm.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Giải hệ e",
+              "expected_outcome": "Khử Gauss cho x = 87/31, y = 1, z = 24/31.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Giải hệ f",
+              "expected_outcome": "Có một biến tự do; với z tự do, x = (18z + 11)/13 và y = (16 - 16z)/13, nên hệ có vô số nghiệm.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Sai dấu trong các phép biến đổi sơ cấp.",
+        "Nhầm hệ có biến tự do là hệ vô nghiệm.",
+        "Không nhận diện đúng hàng mâu thuẫn 0 = 1.",
+        "Quên nêu điều kiện của biến tự do khi biểu diễn tập nghiệm."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C01_B01_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 1: Hệ phương trình bậc nhất ba ẩn",
+      "sub_topic": "Bài 1: Hệ phương trình bậc nhất ba ẩn - Lập hệ từ bài toán thực tế",
+      "difficulty_level": "Vận dụng",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-1-4-trang-14-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lập hệ phương trình",
+        "bài toán tiền lương",
+        "hệ phương trình ba ẩn",
+        "bài toán thực tế"
+      ],
+      "embedding_text": "Môn Toán 10, Chuyên đề 1, Bài 1 yêu cầu mô hình hóa bài toán tiền lương của ba người bằng hệ phương trình bậc nhất ba ẩn. Phương pháp then chốt là đặt ba ẩn biểu diễn mức lương, chuyển từng dữ kiện thành một phương trình rồi giải hệ."
+    },
+    "raw_data": {
+      "raw_problem": "Ba người làm việc trong một công ty với các vị trí quản lí kho, quản lí văn phòng và tài xế xe tải. Tổng tiền lương hằng năm của quản lí kho và quản lí văn phòng là 164 triệu đồng; tổng tiền lương hằng năm của quản lí kho và tài xế là 156 triệu đồng; mỗi năm quản lí kho nhận nhiều hơn tài xế 8 triệu đồng. Hỏi lương hằng năm của mỗi người.",
+      "official_solution": "Tóm lược lời giải: Gọi x, y, z lần lượt là lương hằng năm của quản lí kho, quản lí văn phòng và tài xế, tính theo triệu đồng. Từ dữ kiện lập hệ x + y = 164, x + z = 156, x - z = 8. Giải hệ thu được x = 82, y = 82, z = 74. Vì vậy ba mức lương lần lượt là 82, 82 và 74 triệu đồng mỗi năm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô hình hóa bài toán thực tế bằng cách đặt ẩn và chuyển từng quan hệ trong đề bài thành một phương trình.",
+      "final_answer": "Quản lí kho: 82 triệu đồng/năm; quản lí văn phòng: 82 triệu đồng/năm; tài xế xe tải: 74 triệu đồng/năm.",
+      "strategy_steps": [
+        "Bước 1: Đặt ba ẩn đại diện cho ba mức lương.",
+        "Bước 2: Lập phương trình từ tổng lương của quản lí kho và quản lí văn phòng.",
+        "Bước 3: Lập phương trình từ tổng lương của quản lí kho và tài xế.",
+        "Bước 4: Lập phương trình từ chênh lệch lương giữa quản lí kho và tài xế.",
+        "Bước 5: Giải hệ và diễn giải kết quả theo ngữ cảnh."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập và giải hệ phương trình từ dữ kiện thực tế",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đặt ẩn",
+              "expected_outcome": "Đặt x, y, z lần lượt là lương hằng năm của quản lí kho, quản lí văn phòng và tài xế, đơn vị triệu đồng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Lập phương trình dữ kiện thứ nhất",
+              "expected_outcome": "Tổng lương của quản lí kho và quản lí văn phòng cho phương trình x + y = 164.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Lập phương trình dữ kiện thứ hai",
+              "expected_outcome": "Tổng lương của quản lí kho và tài xế cho phương trình x + z = 156.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Lập phương trình dữ kiện thứ ba",
+              "expected_outcome": "Quản lí kho nhận nhiều hơn tài xế 8 triệu đồng nên x - z = 8.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Giải hệ và kết luận",
+              "expected_outcome": "Giải hệ được x = 82, y = 82, z = 74; các mức lương lần lượt là 82, 82 và 74 triệu đồng/năm.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm đơn vị triệu đồng với đồng.",
+        "Đặt sai dấu trong quan hệ lương cao hơn 8 triệu đồng.",
+        "Lập thiếu một phương trình."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C01_B01_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 1: Hệ phương trình bậc nhất ba ẩn",
+      "sub_topic": "Bài 1: Hệ phương trình bậc nhất ba ẩn - Ứng dụng giải bài toán thực tế",
+      "difficulty_level": "Vận dụng",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-1-5-trang-14-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hệ phương trình ba ẩn",
+        "giá ô tô",
+        "lạm phát",
+        "phần trăm tăng giá",
+        "mô hình hóa"
+      ],
+      "embedding_text": "Môn Toán 10, Chuyên đề 1, Bài 1 yêu cầu tìm giá ban đầu của ba mẫu ô tô từ tổng giá năm trước, tổng giá sau khi tăng theo các tỉ lệ phần trăm và quan hệ chênh lệch giữa hai mẫu xe. Phương pháp then chốt là đặt ba ẩn theo đơn vị tỉ đồng, lập hệ ba phương trình rồi giải hệ."
+    },
+    "raw_data": {
+      "raw_problem": "Năm trước, ba mẫu xe ô tô của các hãng X, Y, Z có tổng giá 2,8 tỉ đồng. Năm nay, do lạm phát, để mua ba xe đó cần 3,018 tỉ đồng; giá xe hãng X tăng 8%, hãng Y tăng 5% và hãng Z tăng 12%. Biết năm trước giá xe hãng Y thấp hơn giá xe hãng X 200 triệu đồng. Hãy xác định giá của mỗi xe trong năm trước.",
+      "official_solution": "Tóm lược lời giải: Gọi x, y, z lần lượt là giá năm trước của xe X, Y, Z, tính theo tỉ đồng. Ta có x + y + z = 2,8; 1,08x + 1,05y + 1,12z = 3,018; x - y = 0,2. Giải hệ thu được x = 1,2, y = 1 và z = 0,6. Do đó giá năm trước của ba xe lần lượt là 1,2 tỉ đồng, 1 tỉ đồng và 0,6 tỉ đồng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuyển dữ kiện phần trăm tăng giá và chênh lệch giá thành hệ phương trình bậc nhất ba ẩn.",
+      "final_answer": "Giá năm trước: xe hãng X là 1,2 tỉ đồng; xe hãng Y là 1 tỉ đồng; xe hãng Z là 0,6 tỉ đồng.",
+      "strategy_steps": [
+        "Bước 1: Đặt x, y, z là giá năm trước của ba xe theo tỉ đồng.",
+        "Bước 2: Lập phương trình tổng giá năm trước.",
+        "Bước 3: Chuyển phần trăm tăng giá thành hệ số và lập phương trình tổng giá năm nay.",
+        "Bước 4: Lập phương trình chênh lệch giá giữa xe X và xe Y.",
+        "Bước 5: Giải hệ và đổi kết quả về đúng đơn vị tiền tệ."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Mô hình hóa bài toán phần trăm bằng hệ ba ẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đặt ẩn",
+              "expected_outcome": "Đặt x, y, z là giá năm trước của xe X, Y, Z, đơn vị tỉ đồng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Lập phương trình tổng giá năm trước",
+              "expected_outcome": "Tổng giá năm trước là 2,8 tỉ đồng nên x + y + z = 2,8.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Lập phương trình tổng giá năm nay",
+              "expected_outcome": "Sau khi tăng lần lượt 8%, 5%, 12%, tổng giá thỏa 1,08x + 1,05y + 1,12z = 3,018.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Lập phương trình chênh lệch",
+              "expected_outcome": "Giá xe Y thấp hơn xe X 0,2 tỉ đồng nên x - y = 0,2.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Giải hệ và kết luận",
+              "expected_outcome": "Giải hệ được x = 1,2, y = 1, z = 0,6, tức ba giá tương ứng là 1,2 tỉ; 1 tỉ; 0,6 tỉ đồng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đổi 8%, 5%, 12% thành sai hệ số.",
+        "Nhầm 200 triệu đồng thành 0,02 thay vì 0,2 tỉ đồng.",
+        "Quên nêu rõ đơn vị của các ẩn."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C01_B01_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 1: Hệ phương trình bậc nhất ba ẩn",
+      "sub_topic": "Bài 1: Hệ phương trình bậc nhất ba ẩn - Tính chất tập nghiệm",
+      "difficulty_level": "Vận dụng",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-1-6-trang-14-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hệ phương trình ba ẩn",
+        "hai nghiệm phân biệt",
+        "trung điểm hai nghiệm",
+        "vô số nghiệm",
+        "tập nghiệm"
+      ],
+      "embedding_text": "Môn Toán 10, Chuyên đề 1, Bài 1 yêu cầu chứng minh tính đóng của tập nghiệm của hệ phương trình bậc nhất ba ẩn đối với trung điểm của hai nghiệm phân biệt và dùng kết quả đó để chứng minh hệ có hai nghiệm phân biệt thì có vô số nghiệm. Phương pháp then chốt là cộng hai hệ thức nghiệm rồi chia hai và xây dựng nghiệm mới khác các nghiệm đã biết."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hệ ba phương trình bậc nhất ba ẩn: a1x + b1y + c1z = d1; a2x + b2y + c2z = d2; a3x + b3y + c3z = d3. a) Giả sử (x0; y0; z0) và (x1; y1; z1) là hai nghiệm phân biệt của hệ. Chứng minh rằng ((x0 + x1)/2; (y0 + y1)/2; (z0 + z1)/2) cũng là một nghiệm của hệ. b) Dùng kết quả câu a) để chứng minh rằng nếu hệ phương trình bậc nhất ba ẩn có hai nghiệm phân biệt thì hệ có vô số nghiệm.",
+      "official_solution": "Tóm lược lời giải: a) Vì hai bộ số đã cho đều là nghiệm nên mỗi phương trình của hệ đúng với cả hai bộ. Cộng hai đẳng thức tương ứng rồi chia hai cho thấy trung bình cộng từng tọa độ cũng thỏa cả ba phương trình. b) Nếu hệ chỉ có hữu hạn nghiệm phân biệt, chọn hai nghiệm có tọa độ x nhỏ nhất và áp dụng câu a) để tạo nghiệm trung gian có tọa độ x nằm giữa chúng, khác các nghiệm đã chọn. Điều này tạo thêm một nghiệm ngoài tập hữu hạn giả định, dẫn đến mâu thuẫn. Vì vậy hệ phải có vô số nghiệm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tập nghiệm của hệ phương trình bậc nhất ba ẩn có tính chất: trung điểm của hai nghiệm phân biệt cũng là nghiệm. Từ đó có thể tạo liên tiếp các nghiệm mới.",
+      "final_answer": "a) ((x0 + x1)/2; (y0 + y1)/2; (z0 + z1)/2) là nghiệm của hệ. b) Hệ có hai nghiệm phân biệt thì có vô số nghiệm.",
+      "strategy_steps": [
+        "Bước 1: Viết ba phương trình hệ đối với nghiệm thứ nhất.",
+        "Bước 2: Viết ba phương trình hệ đối với nghiệm thứ hai.",
+        "Bước 3: Cộng từng cặp đẳng thức rồi chia hai.",
+        "Bước 4: Nhận ra bộ trung điểm thỏa cả ba phương trình.",
+        "Bước 5: Giả sử hệ chỉ có hữu hạn nghiệm và tạo thêm một nghiệm mới.",
+        "Bước 6: Dùng mâu thuẫn để kết luận hệ có vô số nghiệm."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Chứng minh tính chất nghiệm và phản chứng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh ý a",
+              "expected_outcome": "Từ hai nghiệm, cộng các phương trình tương ứng và chia hai để thu được bộ ((x0 + x1)/2; (y0 + y1)/2; (z0 + z1)/2) thỏa cả ba phương trình.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giả sử hữu hạn nghiệm ở ý b",
+              "expected_outcome": "Giả sử hệ chỉ có hữu hạn nghiệm phân biệt và xét hai nghiệm có tọa độ x nhỏ nhất theo lập luận phản chứng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tạo nghiệm mới",
+              "expected_outcome": "Trung điểm của hai nghiệm được chọn là nghiệm mới và có tọa độ x khác các giá trị x đã có trong tập nghiệm hữu hạn giả định.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kết luận ý b",
+              "expected_outcome": "Xuất hiện thêm nghiệm ngoài số nghiệm hữu hạn giả định là mâu thuẫn; do đó hệ có vô số nghiệm.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ chứng minh trung điểm của hai nghiệm mà không chứng minh nó thỏa cả ba phương trình.",
+        "Không giải thích vì sao nghiệm mới khác các nghiệm đã có.",
+        "Dùng kết luận vô số nghiệm mà không chỉ ra mâu thuẫn với giả sử hữu hạn."
+      ]
+    }
+  }
+]

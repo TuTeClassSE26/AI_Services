@@ -258,7 +258,7 @@ class OpenAIClient:
                 **_completion_kwargs(
                     model=selected_model,
                     temperature=temperature,
-                    messages=messages,
+                    messages=messages,  # type: ignore[arg-type]
                     response_format=response_model,
                     reasoning_effort="minimal",
                 )

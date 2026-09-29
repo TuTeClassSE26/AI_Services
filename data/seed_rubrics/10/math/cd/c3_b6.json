@@ -1,0 +1,453 @@
+[
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C03_B06_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 3: Ba đường conic và ứng dụng",
+      "sub_topic": "Bài 6: Hypebol",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-3-7-trang-52-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hypebol",
+        "đỉnh hypebol",
+        "trục thực",
+        "trục ảo",
+        "tâm sai",
+        "đường chuẩn"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hypebol thuộc Chuyên đề 3: Ba đường conic và ứng dụng. Bài toán cho hypebol $\\frac{x^2}{9}-\\frac{y^2}{4}=1$ và yêu cầu xác định tọa độ các đỉnh, độ dài trục thực, trục ảo, tâm sai và phương trình các đường chuẩn. Phương pháp then chốt là xác định $a,b,c$ từ phương trình chính tắc rồi áp dụng các công thức đặc trưng của hypebol."
+    },
+    "raw_data": {
+      "raw_problem": "Trong mặt phẳng tọa độ, cho hypebol có phương trình chính tắc $\\frac{x^2}{9}-\\frac{y^2}{4}=1$. Xác định tọa độ các đỉnh, độ dài các trục, tâm sai và phương trình các đường chuẩn của hypebol.",
+      "official_solution": "Từ phương trình suy ra $a^2=9$, $b^2=4$, do đó $a=3$, $b=2$. Với hypebol, $c^2=a^2+b^2=9+4=13$, nên $c=\\sqrt{13}$. Các đỉnh là $A_1(-3,0)$ và $A_2(3,0)$. Độ dài trục thực là $2a=6$, độ dài trục ảo là $2b=4$. Tâm sai là $e=\\frac{c}{a}=\\frac{\\sqrt{13}}{3}$. Các đường chuẩn có phương trình $x=\\pm\\frac{a}{e}=\\pm\\frac{a^2}{c}=\\pm\\frac{9}{\\sqrt{13}}=\\pm\\frac{9\\sqrt{13}}{13}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Với hypebol chính tắc $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$, ta có $c^2=a^2+b^2$, tâm sai $e=\\frac{c}{a}$ và các đường chuẩn $x=\\pm\\frac{a}{e}=\\pm\\frac{a^2}{c}$.",
+      "final_answer": "Các đỉnh: $A_1(-3,0)$, $A_2(3,0)$; trục thực dài $6$, trục ảo dài $4$; $e=\\frac{\\sqrt{13}}{3}$; các đường chuẩn $x=\\pm\\frac{9\\sqrt{13}}{13}$.",
+      "strategy_steps": [
+        "Bước 1: Đọc $a^2$ và $b^2$ từ phương trình chính tắc.",
+        "Bước 2: Xác định $a,b$ và các đỉnh của hypebol.",
+        "Bước 3: Tính $c$ từ hệ thức $c^2=a^2+b^2$.",
+        "Bước 4: Tính tâm sai $e=\\frac{c}{a}$.",
+        "Bước 5: Dùng $x=\\pm\\frac{a^2}{c}$ để xác định hai đường chuẩn."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xác định các yếu tố của hypebol từ phương trình chính tắc",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định các đỉnh và độ dài trục",
+              "expected_outcome": "Từ $a=3$, $b=2$ suy ra các đỉnh $A_1(-3,0)$, $A_2(3,0)$, trục thực dài $6$ và trục ảo dài $4$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tâm sai",
+              "expected_outcome": "Từ $c^2=a^2+b^2=13$ suy ra $c=\\sqrt{13}$ và $e=\\frac{\\sqrt{13}}{3}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định các đường chuẩn",
+              "expected_outcome": "Dùng $x=\\pm\\frac{a^2}{c}$ để thu được $x=\\pm\\frac{9\\sqrt{13}}{13}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm hệ thức của hypebol thành $c^2=a^2-b^2$ như đối với elip.",
+        "Nhầm độ dài trục thực với bán trục thực.",
+        "Tính sai tâm sai do lấy ngược $a$ và $c$.",
+        "Nhầm công thức đường chuẩn của hypebol."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C03_B06_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 3: Ba đường conic và ứng dụng",
+      "sub_topic": "Bài 6: Hypebol",
+      "difficulty_level": "Vận dụng",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-3-8-trang-52-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hypebol",
+        "bán kính qua tiêu",
+        "tiêu điểm",
+        "phương trình chính tắc",
+        "khoảng cách đến tiêu điểm"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hypebol cho hypebol $\\frac{x^2}{9}-\\frac{y^2}{7}=1$ và điểm $M$ trên hypebol có hoành độ bằng $12$. Yêu cầu tính hai bán kính qua tiêu của $M$. Phương pháp then chốt là tính $c=\\sqrt{a^2+b^2}=4$ và sử dụng công thức $MF_1=\\left|a+\\frac{c}{a}x\\right|$, $MF_2=\\left|a-\\frac{c}{a}x\\right|$."
+    },
+    "raw_data": {
+      "raw_problem": "Trong mặt phẳng tọa độ, cho hypebol có phương trình chính tắc $\\frac{x^2}{9}-\\frac{y^2}{7}=1$. Tính các bán kính qua tiêu của một điểm $M$ thuộc hypebol và có hoành độ bằng $12$.",
+      "official_solution": "Ta có $a^2=9$, $b^2=7$, nên $a=3$, $b=\\sqrt{7}$ và $c=\\sqrt{a^2+b^2}=4$. Với điểm $M(x,y)$ trên hypebol, các bán kính qua tiêu được tính bởi $MF_1=\\left|a+\\frac{c}{a}x\\right|$ và $MF_2=\\left|a-\\frac{c}{a}x\\right|$. Với $x=12$, ta được $MF_1=\\left|3+\\frac{4}{3}\\cdot12\\right|=19$ và $MF_2=\\left|3-\\frac{4}{3}\\cdot12\\right|=13$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đối với hypebol $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$, nếu $M(x,y)$ thuộc hypebol thì bán kính qua hai tiêu có thể tính theo $MF_1=\\left|a+\\frac{c}{a}x\\right|$ và $MF_2=\\left|a-\\frac{c}{a}x\\right|$.",
+      "final_answer": "$MF_1=19$, $MF_2=13$.",
+      "strategy_steps": [
+        "Bước 1: Xác định $a,b$ từ phương trình.",
+        "Bước 2: Tính $c$ bằng hệ thức $c^2=a^2+b^2$.",
+        "Bước 3: Áp dụng công thức hai bán kính qua tiêu.",
+        "Bước 4: Thay $x=12$ và tính giá trị tuyệt đối."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính bán kính qua tiêu của hypebol",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định tham số hypebol",
+              "expected_outcome": "Từ phương trình suy ra $a=3$, $b=\\sqrt{7}$ và $c=4$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính bán kính qua tiêu thứ nhất",
+              "expected_outcome": "Thay $x=12$ vào $MF_1=\\left|3+\\frac{4}{3}x\\right|$ để được $MF_1=19$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính bán kính qua tiêu thứ hai",
+              "expected_outcome": "Thay $x=12$ vào $MF_2=\\left|3-\\frac{4}{3}x\\right|$ để được $MF_2=13$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng nhầm công thức $c^2=a^2-b^2$ của elip.",
+        "Quên lấy giá trị tuyệt đối khi tính bán kính qua tiêu.",
+        "Nhầm dấu giữa hai công thức $MF_1$ và $MF_2$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C03_B06_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 3: Ba đường conic và ứng dụng",
+      "sub_topic": "Bài 6: Hypebol",
+      "difficulty_level": "Vận dụng",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-3-9-trang-52-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hypebol",
+        "phương trình chính tắc",
+        "tiêu cự",
+        "đường tiệm cận",
+        "tâm sai"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hypebol yêu cầu lập phương trình chính tắc trong ba trường hợp: biết nửa trục thực và tiêu cự; biết tiêu cự và một đường tiệm cận; biết tâm sai và một điểm thuộc hypebol. Phương pháp then chốt là sử dụng $c^2=a^2+b^2$, đường tiệm cận $y=\\pm\\frac{b}{a}x$ và tâm sai $e=\\frac{c}{a}$."
+    },
+    "raw_data": {
+      "raw_problem": "Trong mặt phẳng tọa độ, hypebol $(H)$ có phương trình chính tắc. Lập phương trình chính tắc của $(H)$ trong mỗi trường hợp sau: a) $(H)$ có nửa trục thực bằng $4$, tiêu cự bằng $10$. b) $(H)$ có tiêu cự bằng $2\\sqrt{13}$, một đường tiệm cận là $y=\\frac{2}{3}x$. c) $(H)$ có tâm sai $e=\\sqrt{5}$ và đi qua điểm $(\\sqrt{10};6)$.",
+      "official_solution": "Gọi phương trình chính tắc của hypebol là $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$, với $a>0$, $b>0$. a) Nửa trục thực bằng $4$ nên $a=4$. Tiêu cự bằng $10$ nên $2c=10$, suy ra $c=5$. Do $c^2=a^2+b^2$, ta có $b^2=25-16=9$. Vì vậy phương trình là $\\frac{x^2}{16}-\\frac{y^2}{9}=1$. b) Từ $2c=2\\sqrt{13}$ suy ra $c=\\sqrt{13}$ và $a^2+b^2=13$. Đường tiệm cận $y=\\frac{2}{3}x$ cho $\\frac{b}{a}=\\frac{2}{3}$. Suy ra $a=3$, $b=2$, do đó phương trình là $\\frac{x^2}{9}-\\frac{y^2}{4}=1$. c) Từ $e=\\frac{c}{a}=\\sqrt{5}$ suy ra $c^2=5a^2$. Kết hợp $c^2=a^2+b^2$ được $b^2=4a^2$. Vì hypebol đi qua $(\\sqrt{10},6)$ nên $\\frac{10}{a^2}-\\frac{36}{b^2}=1$. Thay $b^2=4a^2$ được $\\frac{10}{a^2}-\\frac{9}{a^2}=1$, suy ra $a=1$, $b=2$. Phương trình là $x^2-\\frac{y^2}{4}=1$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Muốn lập phương trình chính tắc hypebol cần xác định $a,b$ bằng các hệ thức $c^2=a^2+b^2$, $e=\\frac{c}{a}$ và $y=\\pm\\frac{b}{a}x$.",
+      "final_answer": "$a)$ $\\frac{x^2}{16}-\\frac{y^2}{9}=1$; $b)$ $\\frac{x^2}{9}-\\frac{y^2}{4}=1$; $c)$ $x^2-\\frac{y^2}{4}=1$.",
+      "strategy_steps": [
+        "Bước 1: Đặt phương trình chính tắc $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$.",
+        "Bước 2: Với ý a, xác định $a,c$ rồi tính $b^2$.",
+        "Bước 3: Với ý b, kết hợp $c^2=a^2+b^2$ với hệ số góc đường tiệm cận để tìm $a,b$.",
+        "Bước 4: Với ý c, dùng tâm sai để thiết lập quan hệ giữa $a,b$, sau đó sử dụng điểm thuộc hypebol.",
+        "Bước 5: Viết phương trình chính tắc tương ứng cho từng trường hợp."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập phương trình chính tắc từ dữ kiện hình học",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Từ $a=4$, $c=5$ suy ra $b^2=9$ và phương trình $\\frac{x^2}{16}-\\frac{y^2}{9}=1$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Từ $c=\\sqrt{13}$ và $\\frac{b}{a}=\\frac{2}{3}$ suy ra $a=3$, $b=2$, nên phương trình $\\frac{x^2}{9}-\\frac{y^2}{4}=1$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "Từ $e=\\sqrt{5}$ suy ra $b^2=4a^2$; dùng điểm $(\\sqrt{10},6)$ suy ra $a=1$, $b=2$, nên phương trình $x^2-\\frac{y^2}{4}=1$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm tiêu cự $2c$ với $c$.",
+        "Nhầm hệ thức $c^2=a^2+b^2$.",
+        "Dùng sai hệ số góc của đường tiệm cận.",
+        "Không thay đúng tọa độ điểm đã cho vào phương trình hypebol."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C03_B06_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 3: Ba đường conic và ứng dụng",
+      "sub_topic": "Bài 6: Hypebol",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-3-10-trang-52-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hypebol vuông",
+        "tâm sai",
+        "đường tiệm cận",
+        "trục thực",
+        "trục ảo"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hypebol yêu cầu tìm tâm sai và phương trình hai đường tiệm cận của hypebol vuông, tức hypebol có độ dài trục thực bằng độ dài trục ảo. Phương pháp then chốt là suy ra $a=b$, từ đó $c=a\\sqrt{2}$, $e=\\sqrt{2}$ và hai đường tiệm cận là $y=\\pm x$."
+    },
+    "raw_data": {
+      "raw_problem": "Một hypebol mà độ dài trục thực bằng độ dài trục ảo được gọi là hypebol vuông. Tìm tâm sai và phương trình hai đường tiệm cận của hypebol vuông.",
+      "official_solution": "Gọi phương trình chính tắc của hypebol vuông là $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$, với $a>0$, $b>0$. Vì độ dài trục thực bằng độ dài trục ảo nên $2a=2b$, suy ra $a=b$. Khi đó $c=\\sqrt{a^2+b^2}=a\\sqrt{2}$. Tâm sai là $e=\\frac{c}{a}=\\sqrt{2}$. Hai đường tiệm cận là $y=\\pm\\frac{b}{a}x$, nên vì $a=b$ ta được $y=x$ và $y=-x$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hypebol vuông có $a=b$. Khi đó $c=a\\sqrt{2}$, tâm sai $e=\\sqrt{2}$ và hai đường tiệm cận có hệ số góc bằng $\\pm1$.",
+      "final_answer": "$e=\\sqrt{2}$; hai đường tiệm cận là $y=x$ và $y=-x$.",
+      "strategy_steps": [
+        "Bước 1: Chuyển điều kiện hai trục có độ dài bằng nhau thành $a=b$.",
+        "Bước 2: Tính $c$ từ $c^2=a^2+b^2$.",
+        "Bước 3: Tính tâm sai $e=\\frac{c}{a}$.",
+        "Bước 4: Dùng công thức đường tiệm cận $y=\\pm\\frac{b}{a}x$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Khai thác điều kiện hypebol vuông",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định quan hệ a và b",
+              "expected_outcome": "Từ $2a=2b$ suy ra $a=b$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tâm sai",
+              "expected_outcome": "Từ $c^2=a^2+b^2=2a^2$ suy ra $c=a\\sqrt{2}$ và $e=\\sqrt{2}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm hai đường tiệm cận",
+              "expected_outcome": "Vì $\\frac{b}{a}=1$, hai đường tiệm cận là $y=x$ và $y=-x$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm hypebol vuông với hypebol có tâm sai bằng $1$.",
+        "Quên rằng độ dài trục thực là $2a$ và trục ảo là $2b$.",
+        "Viết sai dấu của hai đường tiệm cận."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C03_B06_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 3: Ba đường conic và ứng dụng",
+      "sub_topic": "Bài 6: Hypebol",
+      "difficulty_level": "Vận dụng cao",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-3-11-trang-52-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hypebol",
+        "đường tiệm cận",
+        "khoảng cách từ điểm đến đường thẳng",
+        "tích khoảng cách",
+        "chứng minh hằng số"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hypebol yêu cầu chứng minh tích khoảng cách từ một điểm bất kỳ thuộc hypebol đến hai đường tiệm cận là một số không đổi. Phương pháp là viết công thức khoảng cách từ điểm đến hai đường thẳng, nhân hai biểu thức rồi dùng điều kiện điểm thuộc hypebol để biến đổi tích thành $\\frac{a^2b^2}{a^2+b^2}$."
+    },
+    "raw_data": {
+      "raw_problem": "Chứng minh rằng tích các khoảng cách từ một điểm bất kì thuộc hypebol đến hai đường tiệm cận của nó là một số không đổi.",
+      "official_solution": "Xét hypebol chính tắc $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$, với $a>0$, $b>0$. Hai đường tiệm cận là $d_1:y=-\\frac{b}{a}x$ và $d_2:y=\\frac{b}{a}x$. Lấy điểm $M(x_0,y_0)$ bất kỳ thuộc hypebol. Khi đó $d(M,d_1)=\\frac{\\left|\\frac{b}{a}x_0+y_0\\right|}{\\sqrt{\\left(\\frac{b}{a}\\right)^2+1}}$ và $d(M,d_2)=\\frac{\\left|\\frac{b}{a}x_0-y_0\\right|}{\\sqrt{\\left(\\frac{b}{a}\\right)^2+1}}$. Nhân hai khoảng cách, ta được $d(M,d_1)d(M,d_2)=\\frac{\\left|\\left(\\frac{b}{a}\\right)^2x_0^2-y_0^2\\right|}{\\left(\\frac{b}{a}\\right)^2+1}$. Vì $M$ thuộc hypebol nên $\\frac{x_0^2}{a^2}-\\frac{y_0^2}{b^2}=1$, tương đương $\\left(\\frac{b}{a}\\right)^2x_0^2-y_0^2=b^2$. Do đó $d(M,d_1)d(M,d_2)=\\frac{b^2}{\\left(\\frac{b}{a}\\right)^2+1}=\\frac{a^2b^2}{a^2+b^2}$, là một hằng số không phụ thuộc vào điểm $M$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tích khoảng cách từ điểm thuộc hypebol đến hai đường tiệm cận có giá trị không đổi bằng $\\frac{a^2b^2}{a^2+b^2}$.",
+      "final_answer": "$d(M,d_1)d(M,d_2)=\\frac{a^2b^2}{a^2+b^2}$, là một hằng số.",
+      "strategy_steps": [
+        "Bước 1: Viết phương trình hai đường tiệm cận của hypebol.",
+        "Bước 2: Viết công thức khoảng cách từ $M(x_0,y_0)$ đến từng đường tiệm cận.",
+        "Bước 3: Nhân hai khoảng cách và biến đổi tử số.",
+        "Bước 4: Dùng phương trình hypebol để thay biểu thức chứa $x_0,y_0$.",
+        "Bước 5: Rút gọn thành một biểu thức chỉ phụ thuộc vào $a,b$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Chứng minh tích khoảng cách không đổi",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định hai đường tiệm cận",
+              "expected_outcome": "Viết đúng $d_1:y=-\\frac{b}{a}x$ và $d_2:y=\\frac{b}{a}x$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Lập tích hai khoảng cách",
+              "expected_outcome": "Thu được $d(M,d_1)d(M,d_2)=\\frac{\\left|\\left(\\frac{b}{a}\\right)^2x_0^2-y_0^2\\right|}{\\left(\\frac{b}{a}\\right)^2+1}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Khai thác điều kiện M thuộc hypebol",
+              "expected_outcome": "Từ phương trình hypebol suy ra $\\left(\\frac{b}{a}\\right)^2x_0^2-y_0^2=b^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kết luận hằng số",
+              "expected_outcome": "Rút gọn được $d(M,d_1)d(M,d_2)=\\frac{a^2b^2}{a^2+b^2}$, không phụ thuộc vào $M$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Viết sai phương trình đường tiệm cận.",
+        "Dùng sai công thức khoảng cách từ điểm đến đường thẳng.",
+        "Không sử dụng điều kiện $M$ thuộc hypebol.",
+        "Rút gọn sai mẫu số $\\left(\\frac{b}{a}\\right)^2+1$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C03_B06_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 3: Ba đường conic và ứng dụng",
+      "sub_topic": "Bài 6: Hypebol",
+      "difficulty_level": "Vận dụng cao",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-3-12-trang-53-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định vị tàu thủy",
+        "tín hiệu vô tuyến",
+        "hypebol",
+        "hiệu khoảng cách",
+        "giao hai hypebol"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hypebol xét bài toán định vị tàu thủy bằng bốn trạm phát tín hiệu A, B, C, D cách đều 200 km. Bài toán yêu cầu tính hiệu khoảng cách ở hai cặp trạm, lập hai hypebol có các cặp trạm làm tiêu điểm, tìm tọa độ vị trí tàu và tính khoảng cách đến B, C. Phương pháp then chốt là chuyển chênh lệch thời gian thành hiệu khoảng cách, dùng định nghĩa hypebol và giải hệ hai phương trình."
+    },
+    "raw_data": {
+      "raw_problem": "Bốn trạm phát tín hiệu vô tuyến có vị trí A, B, C, D theo thứ tự đó thẳng hàng và cách đều với khoảng cách $200$ km. Tại một thời điểm, bốn trạm cùng phát tín hiệu với vận tốc $292000$ km/s. Một tàu thủy nhận được tín hiệu từ trạm C trước $0,0005$ s so với tín hiệu từ trạm B và nhận được tín hiệu từ trạm D sớm $0,001$ s so với tín hiệu từ trạm A. a) Tính hiệu các khoảng cách từ tàu đến các trạm B, C. b) Tính hiệu các khoảng cách từ tàu đến các trạm A, D. c) Chọn hệ trục tọa độ $Oxy$ như trong Hình 3.16, trong đó $1$ đơn vị trên mặt phẳng tọa độ ứng với $100$ km trên thực tế. Lập phương trình chính tắc của hai hypebol đi qua vị trí $M$ của tàu. Từ đó tính tọa độ của $M$, các số được làm tròn đến hàng đơn vị. d) Tính các khoảng cách từ tàu đến các trạm B, C, đáp số được làm tròn đến hàng đơn vị và tính theo đơn vị km.",
+      "official_solution": "Gọi vận tốc tín hiệu là $v=292000$ km/s và gọi $t_A,t_B,t_C,t_D$ lần lượt là thời gian tín hiệu truyền từ A, B, C, D đến tàu. a) Vì C nhận được trước B $0,0005$ s nên $t_B-t_C=0,0005$ s. Do đó $MB-MC=v(t_B-t_C)=292000\\cdot0,0005=146$ km. b) Vì D nhận được trước A $0,001$ s nên $t_A-t_D=0,001$ s. Do đó $MA-MD=v(t_A-t_D)=292000\\cdot0,001=292$ km. c) Theo tỉ lệ tọa độ, có $B(-100,0)$, $C(100,0)$, $A(-300,0)$, $D(300,0)$. Hypebol $(H_1)$ nhận B, C làm tiêu điểm có $2a_1=146$, nên $a_1=73$, $a_1^2=5329$, $c_1=100$. Suy ra $b_1^2=c_1^2-a_1^2=10000-5329=4671$, nên $H_1: \\frac{x^2}{5329}-\\frac{y^2}{4671}=1$. Hypebol $(H_2)$ nhận A, D làm tiêu điểm có $2a_2=292$, nên $a_2=146$, $a_2^2=21316$, $c_2=300$. Suy ra $b_2^2=c_2^2-a_2^2=90000-21316=68684$, nên $H_2: \\frac{x^2}{21316}-\\frac{y^2}{68684}=1$. Vị trí $M(x,y)$ thuộc cả hai hypebol nên giải hệ $\\frac{x^2}{5329}-\\frac{y^2}{4671}=1$ và $\\frac{x^2}{21316}-\\frac{y^2}{68684}=1$. Với vị trí theo hình vẽ có $x,y>0$, nghiệm được làm tròn là $M(165,139)$. d) Với $M(165,139)$ theo đơn vị tọa độ tương ứng $100$ km, khoảng cách đến B và C lần lượt là $MB=\\sqrt{(165+100)^2+139^2}\\approx299$ km và $MC=\\sqrt{(165-100)^2+139^2}\\approx153$ km."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiệu thời gian truyền tín hiệu nhân với vận tốc cho hiệu khoảng cách; tập hợp các điểm có hiệu khoảng cách không đổi tới hai tiêu điểm là một hypebol.",
+      "final_answer": "$a)$ $MB-MC=146$ km; $b)$ $MA-MD=292$ km; $c)$ $H_1:\\frac{x^2}{5329}-\\frac{y^2}{4671}=1$, $H_2:\\frac{x^2}{21316}-\\frac{y^2}{68684}=1$, $M\\approx(165,139)$; $d)$ $MB\\approx299$ km, $MC\\approx153$ km.",
+      "strategy_steps": [
+        "Bước 1: Đổi chênh lệch thời gian nhận tín hiệu thành hiệu khoảng cách bằng công thức $\\Delta s=v\\Delta t$.",
+        "Bước 2: Đặt các trạm lên trục $Ox$ theo tỉ lệ $100$ km ứng với một đơn vị.",
+        "Bước 3: Dùng hiệu khoảng cách để xác định nửa trục thực của hypebol nhận B, C làm tiêu điểm.",
+        "Bước 4: Dùng khoảng cách giữa hai tiêu điểm để xác định $c$ và tính $b^2=c^2-a^2$ cho hypebol thứ nhất.",
+        "Bước 5: Lặp lại quy trình cho hypebol nhận A, D làm tiêu điểm.",
+        "Bước 6: Giải hệ hai phương trình để tìm tọa độ giao điểm $M$.",
+        "Bước 7: Dùng công thức khoảng cách để tính $MB$ và $MC$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Định vị bằng giao của hai hypebol",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Từ chênh lệch thời gian $0,0005$ s suy ra $MB-MC=292000\\cdot0,0005=146$ km.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Từ chênh lệch thời gian $0,001$ s suy ra $MA-MD=292000\\cdot0,001=292$ km.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c phần hypebol thứ nhất",
+              "expected_outcome": "Với $B(-100,0)$, $C(100,0)$, có $a_1=73$, $c_1=100$, $b_1^2=4671$, nên $H_1:\\frac{x^2}{5329}-\\frac{y^2}{4671}=1$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý c phần hypebol thứ hai",
+              "expected_outcome": "Với $A(-300,0)$, $D(300,0)$, có $a_2=146$, $c_2=300$, $b_2^2=68684$, nên $H_2:\\frac{x^2}{21316}-\\frac{y^2}{68684}=1$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Kiểm tra ý c tọa độ tàu",
+              "expected_outcome": "Giải hệ hai phương trình của $H_1$ và $H_2$, chọn nghiệm phù hợp với vị trí trong hình, thu được $M\\approx(165,139)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Kiểm tra ý d",
+              "expected_outcome": "Dùng $M(165,139)$ và tọa độ $B(-100,0)$, $C(100,0)$ để tính $MB\\approx299$ km và $MC\\approx153$ km.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đổi sai chênh lệch thời gian thành hiệu khoảng cách.",
+        "Nhầm đơn vị tọa độ với đơn vị km thực tế.",
+        "Nhầm $2a$ với $a$ khi sử dụng hiệu khoảng cách đến hai tiêu điểm.",
+        "Tính sai $b^2=c^2-a^2$.",
+        "Chọn sai nghiệm của hệ tọa độ do không xét vị trí của tàu theo hình.",
+        "Quên nhân khoảng cách trong hệ tọa độ với $100$ km để đổi sang đơn vị thực tế."
+      ]
+    }
+  }
+]

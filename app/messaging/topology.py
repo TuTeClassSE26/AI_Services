@@ -166,6 +166,20 @@ async def declare_topology(
     )
     await dead_letter_queue.bind(dead_letter_exchange, routing_key="#")
 
+    # Essay Grading Queue & Retry
+    essay_grading_queue = await channel.declare_queue(
+        settings.rabbitmq_essay_grading_queue,
+        durable=True,
+        arguments={
+            "x-dead-letter-exchange": settings.rabbitmq_dead_letter_exchange,
+        },
+    )
+    for key in ("essay.grading.requested.v1", "ai.essay-grading.requested"):
+        await essay_grading_queue.bind(
+            command_exchange,
+            routing_key=key,
+        )
+
     return DeclaredTopology(
         command_exchange=command_exchange,
         event_exchange=event_exchange,

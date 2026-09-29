@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import io
 import logging
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from typing import Any
 from uuid import uuid4
 
@@ -30,6 +30,10 @@ from app.schemas.exam_imports import (
 from app.services.content_processing.document_processor import DocumentProcessor
 from app.services.content_processing.image_processor import ImageProcessor
 from app.services.content_processing.s3_store import ContentProcessingStore
+from app.services.essay_grading.llm_adjudicator import LLMAdjudicator
+from app.services.essay_grading.retrieval_service import HybridRetrievalService
+from app.services.essay_grading.rubric_generator import RubricGeneratorService
+from app.services.essay_grading.step_alignment_service import StepAlignmentService
 from app.services.exam_import import DefaultPostValidator, LLMStructureResolver
 from app.services.exam_import.azure_layout_extractor import AzureLayoutExtractor
 from app.services.exam_import.document_normalizer import DefaultDocumentNormalizer
@@ -71,6 +75,7 @@ from app.services.exam_import_stages import (
 )
 from app.workers.handlers.content_process_handler import ContentProcessHandler
 from app.workers.handlers.document_preview_handler import DocumentPreviewHandler
+from app.workers.handlers.essay_grading_handler import EssayGradingHandler
 from app.workers.handlers.exam_import_handler import ExamImportHandler
 from app.workers.handlers.question_edit_handler import QuestionEditHandler
 from app.workers.runtime import WorkerRuntime
@@ -142,7 +147,7 @@ class FakeFormulaExtractor:
         source: SourceDocument,
         preview: PreviewDocument,
         extraction: RawExtraction,
-        formula_crops_by_source_id: dict[str, bytes] | None = None,
+        formula_crops_by_source_id: Mapping[str, bytes] | None = None,
     ) -> list[FormulaCandidateAssignment]:
         del source, preview, extraction, formula_crops_by_source_id
         logger.info("FakeFormulaExtractor: processing formulas")
@@ -446,25 +451,24 @@ def _build_azure_exam_import_pipeline(
 def _load_pix2tex_recognizer() -> (
     Callable[[bytes], str | FormulaOcrResult | tuple[str, float | None]] | None
 ):
-    """Load LatexOCR if installed; otherwise leave Pix2Tex unconfigured.
-
-    Prefers greedy decode with mean token confidence (Math-style). Falls back
-    to ``model(image)`` with ``confidence=None`` if the confidence path fails.
-    """
-    try:
-        from pix2tex.cli import LatexOCR
-
-        model = LatexOCR()
-    except ImportError:
-        logger.warning("Pix2Tex package is not installed; formula OCR is unconfigured")
-        return None
-    except Exception:
-        logger.exception("Pix2Tex LatexOCR failed to load")
-        return None
-
-    logger.info("Pix2Tex LatexOCR loaded")
+    """Load LatexOCR lazily on first call if installed; otherwise leave Pix2Tex unconfigured."""
+    model_holder: list[Any] = []
 
     def recognize(image_bytes: bytes) -> FormulaOcrResult:
+        if not model_holder:
+            try:
+                from pix2tex.cli import LatexOCR  # type: ignore[import-not-found,import-untyped]
+                logger.info("Initializing Pix2Tex LatexOCR model on demand...")
+                model_holder.append(LatexOCR())
+                logger.info("Pix2Tex LatexOCR loaded successfully.")
+            except ImportError:
+                logger.warning("Pix2Tex package is not installed; formula OCR is unconfigured")
+                return FormulaOcrResult(latex="", confidence=None)
+            except Exception:
+                logger.exception("Pix2Tex LatexOCR failed to load")
+                return FormulaOcrResult(latex="", confidence=None)
+
+        model = model_holder[0]
         from PIL import Image
 
         image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
@@ -484,11 +488,11 @@ def _load_pix2tex_recognizer() -> (
 def _recognize_with_confidence(ocr: Any, img: Any) -> tuple[str, float]:
     """Greedy Pix2Tex decode returning LaTeX and mean max-token probability."""
     import numpy as np
-    import torch
-    import torch.nn.functional as F
-    from pix2tex.cli import minmax_size
-    from pix2tex.dataset.transforms import test_transform
-    from pix2tex.utils import pad, post_process, token2str
+    import torch  # type: ignore[import-not-found,import-untyped]
+    import torch.nn.functional as F  # type: ignore[import-not-found,import-untyped]
+    from pix2tex.cli import minmax_size  # type: ignore[import-not-found,import-untyped]
+    from pix2tex.dataset.transforms import test_transform  # type: ignore[import-not-found,import-untyped]
+    from pix2tex.utils import pad, post_process, token2str  # type: ignore[import-not-found,import-untyped]
 
     tensor = _prepare_pix2tex_tensor(ocr, img, np=np, torch=torch, minmax_size=minmax_size, test_transform=test_transform, pad=pad)
     with torch.no_grad():
@@ -559,6 +563,7 @@ def _prepare_pix2tex_tensor(
         with torch.no_grad():
             input_image = img.convert("RGB").copy()
             r, w, h = 1, input_image.size[0], input_image.size[1]
+            t = test_transform(image=np.array(input_image))["image"][:1].unsqueeze(0)
             for _ in range(10):
                 h = int(h * r)
                 img = pad(
@@ -592,13 +597,35 @@ def build_worker_runtime(
     content_pipeline: ContentProcessingPipeline | None = None,
     question_editor: QuestionEditor | None = None,
 ) -> WorkerRuntime:
-    """Compose the worker messaging runtime and register job handlers."""
+    """Compose the worker messaging runtime and register the exam import and essay grading handlers."""
     runtime = WorkerRuntime(settings)
-    handler = ExamImportHandler(
+
+    # 1. Register Exam Import Handler
+    exam_handler = ExamImportHandler(
         pipeline=pipeline,
         event_publisher=runtime.event_publisher,
     )
-    runtime.register_exam_import_handler(handler)
+    runtime.register_exam_import_handler(exam_handler)
+
+    # 2. Register Essay Grading Handler
+    retrieval_service = HybridRetrievalService(settings=settings)
+    llm_client = OpenAIClient(settings)
+    adjudicator = LLMAdjudicator(llm_client=llm_client)
+    step_alignment_service = StepAlignmentService(adjudicator=adjudicator)
+    rubric_generator = RubricGeneratorService(
+        retrieval_service=retrieval_service,
+        llm_client=llm_client,
+    )
+
+    essay_handler = EssayGradingHandler(
+        retrieval_service=retrieval_service,
+        step_alignment_service=step_alignment_service,
+        event_publisher=runtime.event_publisher,
+        rubric_generator=rubric_generator,
+    )
+    runtime.register_essay_grading_handler(essay_handler)
+
+    # 3. Register Content Process Handler
     resolved_content = content_pipeline or build_content_processing_pipeline(settings)
     runtime.register_content_process_handler(
         ContentProcessHandler(

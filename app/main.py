@@ -1,16 +1,36 @@
-"""FastAPI entry point for the synchronous AI API runtime."""
-
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+import logging
 from fastapi import FastAPI
 
 from app.api.v1.router import api_router
 from app.core.config import get_settings
 from app.core.logging import configure_logging
+from app.services.essay_grading.knowledge_base_service import KnowledgeBaseService
 
+logger = logging.getLogger(__name__)
 settings = get_settings()
 configure_logging(settings.app_env)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    """Execute startup and shutdown lifecycle hooks."""
+    if settings.knowledge_base_auto_sync_on_startup:
+        logger.info("Auto-sync knowledge base on startup is ENABLED")
+        try:
+            kb_service = KnowledgeBaseService(settings=settings)
+            await kb_service.sync_seed_rubrics()
+        except Exception as e:
+            logger.error("Failed to auto-sync knowledge base on startup: %s", e)
+    else:
+        logger.info("Auto-sync knowledge base on startup is DISABLED")
+    yield
+
 
 app = FastAPI(
     title=settings.app_name,
     version="0.1.0",
+    lifespan=lifespan,
 )
 app.include_router(api_router, prefix="/api/v1")

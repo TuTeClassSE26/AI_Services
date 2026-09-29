@@ -1,0 +1,429 @@
+[
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_12_C01_B01_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "topic": "Biến ngẫu nhiên rời rạc và các số đặc trưng",
+      "sub_topic": "Tính xác suất và các số đặc trưng của biến ngẫu nhiên rời rạc",
+      "difficulty_level": "Thông hiểu",
+      "source_url": "[https://vietjack.com/chuyen-de-toan-12/bai-1-1-trang-13-chuyen-de-toan-12-kntt.jsp](https://vietjack.com/chuyen-de-toan-12/bai-1-1-trang-13-chuyen-de-toan-12-kntt.jsp)",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "biến ngẫu nhiên rời rạc",
+        "bảng phân bố xác suất",
+        "xác suất biến cố đối",
+        "kì vọng",
+        "phương sai",
+        "độ lệch chuẩn"
+      ],
+      "embedding_text": "Môn: Toán 12. Chủ đề: Biến ngẫu nhiên rời rạc và các số đặc trưng. Đề bài cho số ca cấp cứu X vào tối thứ Bảy theo bảng phân bố xác suất, yêu cầu tính xác suất có ít nhất một ca, xác suất phải tăng cường bác sĩ và các số đặc trưng. Phương pháp cốt lõi là dùng biến cố đối, cộng xác suất và áp dụng công thức kì vọng, phương sai, độ lệch chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Bài 1.1 trang 13 Chuyên đề Toán 12: Giả sử số ca cấp cứu ở một bệnh viện vào tối thứ Bảy là một biến ngẫu nhiên rời rạc $X$ có bảng phân bố xác suất như sau:\n\n$\begin{array}{c|cccccc}X&0&1&2&3&4&5\\\\hline P(X=x)&0,12&0,28&0,31&0,19&0,08&0,02\\end{array}$\n\na) Tính xác suất để xảy ra ít nhất một ca cấp cứu ở bệnh viện đó vào tối thứ Bảy.\n\nb) Biết rằng nếu có hơn 3 ca cấp cứu thì bệnh viện phải tăng cường thêm bác sĩ trực. Tính xác suất phải tăng cường bác sĩ trực vào tối thứ Bảy ở bệnh viện đó.\n\nc) Tính $E(X)$, $V(X)$ và $\\sigma(X)$.",
+      "official_solution": "a) Gọi $E$ là biến cố: “Ít nhất một ca cấp cứu vào tối thứ Bảy”.\n\nBiến cố đối $\\overline{E}$ là biến cố: “Không có ca cấp cứu vào tối thứ Bảy”.\n\nVậy $P(\\overline{E})=P(X=0)=0,12$.\n\nDo đó $P(E)=1-P(\\overline{E})=1-0,12=0,88$.\n\nb) Gọi $B$ là biến cố: “Có hơn 3 ca cấp cứu vào tối thứ Bảy”.\n\nKhi đó $P(B)=P(X=4)+P(X=5)=0,08+0,02=0,1$.\n\nc) Ta có $E(X)=0\\cdot0,12+1\\cdot0,28+2\\cdot0,31+3\\cdot0,19+4\\cdot0,08+5\\cdot0,02=1,89$.\n\n$V(X)=0^{2}\\cdot0,12+1^{2}\\cdot0,28+2^{2}\\cdot0,31+3^{2}\\cdot0,19+4^{2}\\cdot0,08+5^{2}\\cdot0,02-1,89^{2}=1,4379$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Biến ngẫu nhiên rời rạc và các số đặc trưng: kì vọng, phương sai, độ lệch chuẩn.",
+      "final_answer": "a) $0,88$; b) $0,1$; c) $E(X)=1,89$, $V(X)=1,4379$, $\\sigma(X)=\\sqrt{1,4379}\\approx1,1991$.",
+      "strategy_steps": [
+        "Bước 1: Dùng biến cố đối để tính xác suất có ít nhất một ca cấp cứu.",
+        "Bước 2: Cộng các xác suất ứng với $X>3$.",
+        "Bước 3: Tính $E(X)=\\sum x_iP(X=x_i)$.",
+        "Bước 4: Tính $V(X)=\\sum x_i^2P(X=x_i)-[E(X)]^2$.",
+        "Bước 5: Tính $\\sigma(X)=\\sqrt{V(X)}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Dùng bảng phân bố xác suất",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định biến cố đối",
+              "expected_outcome": "$P(\\overline{E})=P(X=0)=0,12$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính xác suất ít nhất một ca",
+              "expected_outcome": "$P(E)=1-P(X=0)=0,88$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính xác suất phải tăng cường bác sĩ",
+              "expected_outcome": "$P(X>3)=P(X=4)+P(X=5)=0,1$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính kì vọng",
+              "expected_outcome": "$E(X)=1,89$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Tính phương sai",
+              "expected_outcome": "$V(X)=1,4379$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Tính độ lệch chuẩn",
+              "expected_outcome": "$\\sigma(X)=\\sqrt{1,4379}\\approx1,1991$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm “ít nhất một” với $X=1$ thay vì dùng biến cố đối $X=0$.",
+        "Nhầm “hơn 3” với $X\\ge3$ thay vì $X>3$.",
+        "Quên bình phương $x_i$ khi tính phương sai hoặc quên lấy căn khi tính độ lệch chuẩn."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_12_C01_B01_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "topic": "Biến ngẫu nhiên rời rạc và các số đặc trưng",
+      "sub_topic": "Tính xác suất và các số đặc trưng từ bảng phân bố",
+      "difficulty_level": "Thông hiểu",
+      "source_url": "[https://vietjack.com/chuyen-de-toan-12/bai-1-2-trang-13-chuyen-de-toan-12-kntt.jsp](https://vietjack.com/chuyen-de-toan-12/bai-1-2-trang-13-chuyen-de-toan-12-kntt.jsp)",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "biến ngẫu nhiên rời rạc",
+        "số cuộc điện thoại",
+        "ít nhất 2",
+        "nhiều nhất 3",
+        "kì vọng",
+        "phương sai"
+      ],
+      "embedding_text": "Môn: Toán 12. Chủ đề: Biến ngẫu nhiên rời rạc và các số đặc trưng. Đề bài cho số cuộc điện thoại X đến trung tâm cứu hộ từ 12 giờ đến 13 giờ theo bảng phân bố xác suất, yêu cầu tính xác suất ít nhất 2 cuộc, nhiều nhất 3 cuộc và các số đặc trưng. Phương pháp cốt lõi là dùng biến cố đối và cộng xác suất theo các giá trị của X, sau đó tính kì vọng và phương sai."
+    },
+    "raw_data": {
+      "raw_problem": "Bài 1.2 trang 13 Chuyên đề Toán 12: Số cuộc điện thoại gọi đến một trung tâm cứu hộ trong khoảng thời gian từ 12 giờ đến 13 giờ là một biến ngẫu nhiên rời rạc $X$ có bảng phân bố xác suất như sau:\n\n$\begin{array}{c|cccccc}X&0&1&2&3&4&5\\\\hline P(X=x)&0,25&0,2&0,15&0,15&0,13&0,12\\end{array}$\n\na) Tính xác suất để xảy ra ít nhất 2 cuộc gọi đến trung tâm cứu hộ đó.\n\nb) Tính xác suất để xảy ra nhiều nhất 3 cuộc gọi đến trung tâm cứu hộ đó.\n\nc) Tính $E(X)$, $V(X)$ và $\\sigma(X)$.",
+      "official_solution": "a) Gọi $E$ là biến cố: “Xảy ra ít nhất 2 cuộc gọi”.\n\nBiến cố đối $\\overline{E}$ là: “Xảy ra nhiều nhất 1 cuộc gọi”.\n\nKhi đó $P(\\overline{E})=P(X=0)+P(X=1)=0,25+0,2=0,45$.\n\nVậy $P(E)=1-P(\\overline{E})=1-0,45=0,55$.\n\nb) Gọi $B$ là biến cố: “Xảy ra nhiều nhất 3 cuộc gọi đến trung tâm cứu hộ đó”.\n\nKhi đó $P(B)=P(X=0)+P(X=1)+P(X=2)+P(X=3)$\n\n$=0,25+0,2+0,15+0,15=0,75$.\n\nc) $E(X)=0\\cdot0,25+1\\cdot0,2+2\\cdot0,15+3\\cdot0,15+4\\cdot0,13+5\\cdot0,12=2,07$.\n\n$V(X)=0^{2}\\cdot0,25+1^{2}\\cdot0,2+2^{2}\\cdot0,15+3^{2}\\cdot0,15+4^{2}\\cdot0,13+5^{2}\\cdot0,12-2,07^{2}=2,9451$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính xác suất của các khoảng giá trị của biến ngẫu nhiên rời rạc và tính các số đặc trưng.",
+      "final_answer": "a) $0,55$; b) $0,75$; c) $E(X)=2,07$, $V(X)=2,9451$, $\\sigma(X)=\\sqrt{2,9451}\\approx1,7161$.",
+      "strategy_steps": [
+        "Bước 1: Với biến cố “ít nhất 2”, dùng biến cố đối “nhiều nhất 1”.",
+        "Bước 2: Cộng các xác suất từ $X=0$ đến $X=3$ để tính xác suất nhiều nhất 3 cuộc gọi.",
+        "Bước 3: Tính kì vọng từ bảng phân bố.",
+        "Bước 4: Tính phương sai và độ lệch chuẩn."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Dùng bảng phân bố xác suất",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định biến cố đối",
+              "expected_outcome": "$P(\\overline{E})=P(X\\le1)=0,45$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính xác suất ít nhất 2 cuộc gọi",
+              "expected_outcome": "$P(X\\ge2)=1-P(X\\le1)=0,55$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính xác suất nhiều nhất 3 cuộc gọi",
+              "expected_outcome": "$P(X\\le3)=0,25+0,2+0,15+0,15=0,75$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính kì vọng",
+              "expected_outcome": "$E(X)=2,07$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Tính phương sai",
+              "expected_outcome": "$V(X)=2,9451$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Tính độ lệch chuẩn",
+              "expected_outcome": "$\\sigma(X)=\\sqrt{2,9451}\\approx1,7161$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm “ít nhất 2” với $X>2$ thay vì $X\\ge2$.",
+        "Nhầm “nhiều nhất 3” với $X<3$ thay vì $X\\le3$.",
+        "Sai phương sai do quên trừ $[E(X)]^2$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_12_C01_B01_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "topic": "Biến ngẫu nhiên rời rạc và các số đặc trưng",
+      "sub_topic": "Lập bảng phân bố xác suất bằng phương pháp đếm tổ hợp",
+      "difficulty_level": "Vận dụng",
+      "source_url": "[https://vietjack.com/chuyen-de-toan-12/bai-1-3-trang-13-chuyen-de-toan-12-kntt.jsp](https://vietjack.com/chuyen-de-toan-12/bai-1-3-trang-13-chuyen-de-toan-12-kntt.jsp)",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "biến ngẫu nhiên rời rạc",
+        "lấy 3 thẻ",
+        "thẻ đỏ",
+        "thẻ xanh",
+        "tổ hợp",
+        "phân bố xác suất",
+        "kì vọng"
+      ],
+      "embedding_text": "Môn: Toán 12. Chủ đề: Biến ngẫu nhiên rời rạc. Có 10 thẻ đỏ và 6 thẻ xanh, rút đồng thời 3 thẻ; X là số thẻ đỏ và Y là số điểm nhận được. Phương pháp cốt lõi là dùng tổ hợp để đếm số trường hợp thuận lợi, lập phân bố của X, tính E(X), rồi liên hệ $Y=24-3X$ để lập phân bố của Y."
+    },
+    "raw_data": {
+      "raw_problem": "Bài 1.3 trang 13 Chuyên đề Toán 12: Một túi gồm các tấm thẻ giống hệt nhau chỉ khác màu, trong đó có 10 tấm thẻ màu đỏ và 6 tấm thẻ màu xanh. Rút ngẫu nhiên đồng thời ra 3 tấm thẻ từ trong túi.\n\na) Gọi $X$ là số thẻ đỏ trong ba thẻ rút ra. Lập bảng phân bố xác suất của $X$. Tính $E(X)$.\n\nb) Giả sử rút mỗi tấm thẻ màu đỏ được 5 điểm và rút mỗi tấm thẻ màu xanh được 8 điểm. Gọi $Y$ là số điểm thu được sau khi rút 3 tấm thẻ từ trong túi. Lập bảng phân bố xác suất của $Y$.",
+      "official_solution": "a) Gọi $X$ là số thẻ đỏ trong ba thẻ rút ra.\n\nGiá trị của $X$ thuộc tập $\\{0;1;2;3\\}$. Ta đi tính $P(X=0)$, $P(X=1)$, $P(X=2)$, $P(X=3)$.\n\nSố kết quả có thể là $\binom{16}{3}=560$.\n\nBiến cố $\\{X=0\\}$ là: “Rút được 3 thẻ xanh”.\n\nSố kết quả thuận lợi cho biến cố $\\{X=0\\}$ là $\binom{6}{3}=20$.\n\nDo đó $P(X=0)=\frac{20}{560}=\frac{1}{28}$.\n\nBiến cố $\\{X=1\\}$: “Rút được 1 thẻ đỏ và 2 thẻ xanh”.\n\nSố kết quả thuận lợi cho biến cố $\\{X=1\\}$ là $\binom{10}{1}\binom{6}{2}=150$.\n\nDo đó $P(X=1)=\frac{150}{560}=\frac{15}{56}$.\n\nBiến cố $\\{X=2\\}$: “Rút được 2 thẻ đỏ và 1 thẻ xanh”.\n\nSố kết quả thuận lợi cho biến cố $\\{X=2\\}$ là $\binom{10}{2}\binom{6}{1}=270$.\n\nDo đó $P(X=2)=\frac{270}{560}=\frac{27}{56}$.\n\nBiến cố $\\{X=3\\}$: “Rút được 3 thẻ đỏ”.\n\nSố kết quả thuận lợi cho biến cố $\\{X=3\\}$ là $\binom{10}{3}=120$.\n\nDo đó $P(X=3)=\frac{120}{560}=\frac{3}{14}$.\n\nBảng phân bố xác suất của $X$ là\n\n$X$: $0,1,2,3$.\n\n$P$: $\frac{1}{28},\frac{15}{56},\frac{27}{56},\frac{3}{14}$.\n\nCó $E(X)=0\\cdot\frac{1}{28}+1\\cdot\frac{15}{56}+2\\cdot\frac{27}{56}+3\\cdot\frac{3}{14}=\frac{15}{8}=1,875$.\n\nb) Gọi $Y$ là số điểm thu được sau khi rút 3 tấm thẻ từ trong túi.\n\nKhi đó $Y$ sẽ nhận các giá trị trong tập $\\{24;21;18;15\\}$.\n\nTa có: $P(Y=24)=P(X=0)=\frac{2}{56}$;\n\n$P(Y=21)=P(X=1)=\frac{15}{56}$;\n\n$P(Y=18)=P(X=2)=\frac{27}{56}$;\n\n$P(Y=15)=P(X=3)=\frac{12}{56}$;\n\nTa có bảng phân bố xác suất của $Y$ là"
+    },
+    "distilled_rubric": {
+      "core_concept": "Lập phân bố xác suất của số thẻ đỏ bằng phương pháp đếm tổ hợp trong phép lấy mẫu không hoàn lại.",
+      "final_answer": "a) $P(X=0)=\frac{1}{28}$, $P(X=1)=\frac{15}{56}$, $P(X=2)=\frac{27}{56}$, $P(X=3)=\frac{3}{14}$, $E(X)=\frac{15}{8}=1,875$. b) $Y\\in\\{15,18,21,24\\}$ với xác suất tương ứng $\frac{12}{56},\frac{27}{56},\frac{15}{56},\frac{2}{56}$.",
+      "strategy_steps": [
+        "Bước 1: Xác định miền giá trị của $X$.",
+        "Bước 2: Tính số kết quả có thể bằng $\binom{16}{3}$.",
+        "Bước 3: Với $X=k$, đếm số cách chọn $k$ thẻ đỏ và $3-k$ thẻ xanh.",
+        "Bước 4: Tính $E(X)$ từ bảng phân bố.",
+        "Bước 5: Biểu diễn số điểm theo số thẻ đỏ và lập phân bố của $Y$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đếm tổ hợp",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Không gian mẫu",
+              "expected_outcome": "$\binom{16}{3}=560$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Phân bố của X",
+              "expected_outcome": "$P(X=k)=\frac{\binom{10}{k}\binom{6}{3-k}}{\binom{16}{3}}$, $k\\in\\{0,1,2,3\\}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính kì vọng",
+              "expected_outcome": "$E(X)=\frac{15}{8}=1,875$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Thiết lập biến Y",
+              "expected_outcome": "$Y=5X+8(3-X)=24-3X$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Lập phân bố của Y",
+              "expected_outcome": "$P(Y=24)=P(X=0)$, $P(Y=21)=P(X=1)$, $P(Y=18)=P(X=2)$, $P(Y=15)=P(X=3)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng chỉnh hợp thay vì tổ hợp trong phép rút đồng thời.",
+        "Quên nhân số cách chọn thẻ đỏ và thẻ xanh.",
+        "Không đổi đúng từ số thẻ đỏ $X$ sang số điểm $Y=24-3X$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_12_C01_B01_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "topic": "Biến ngẫu nhiên rời rạc và các số đặc trưng",
+      "sub_topic": "Phân bố số lần thành công trong hai phép thử độc lập",
+      "difficulty_level": "Thông hiểu",
+      "source_url": "[https://vietjack.com/chuyen-de-toan-12/bai-1-4-trang-13-chuyen-de-toan-12-kntt.jsp](https://vietjack.com/chuyen-de-toan-12/bai-1-4-trang-13-chuyen-de-toan-12-kntt.jsp)",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "xạ thủ",
+        "phép thử độc lập",
+        "xác suất bắn trúng",
+        "phân bố nhị thức",
+        "kì vọng",
+        "phương sai"
+      ],
+      "embedding_text": "Môn: Toán 12. Chủ đề: Biến ngẫu nhiên rời rạc. Hai xạ thủ An và Bình thực hiện hai phát bắn độc lập với xác suất trúng lần lượt là $0,4$ và $0,5$; X và Y là số phát trúng của mỗi người. Phương pháp cốt lõi là xét các trường hợp 0, 1, 2 phát trúng hoặc dùng công thức phân bố nhị thức, sau đó tính kì vọng và phương sai."
+    },
+    "raw_data": {
+      "raw_problem": "Bài 1.4 trang 13 Chuyên đề Toán 12: Hai xạ thủ An và Bình tập bắn một cách độc lập với nhau. Mỗi người thực hiện hai phát bắn một cách độc lập. Xác suất bắn trúng bia của An và của Bình trong mỗi phát bắn tương ứng là $0,4$ và $0,5$. Gọi $X$ là số phát bắn trúng bia của An, $Y$ là số phát bắn trúng bia của Bình.\n\na) Lập bảng phân bố xác suất của $X$, $Y$.\n\nb) Tính $E(X)$, $E(Y)$, $V(X)$, $V(Y)$.",
+      "official_solution": "Xác suất bắn trúng bia của An và của Bình trong mỗi phát bắn tương ứng là $0,4$ và $0,5$.\n\nNên xác suất bắn không trúng bia của An và Bình trong mỗi phát bắn tương ứng là $0,6$ và $0,5$.\n\na) Gọi $X$ là số phát bắn trúng bia của An.\n\nGiá trị của $X$ thuộc tập $\\{0;1;2\\}$.\n\nTa đi tính $P(X=0)$; $P(X=1)$; $P(X=2)$.\n\nBiến cố $\\{X=0\\}$: “Cả hai phát bắn đều trượt”.\n\nKhi đó $P(X=0)=0,6\\cdot0,6=0,36$.\n\nBiến cố $\\{X=1\\}$: “Có 1 phát bắn trúng bia”.\n\nKhi đó $P(X=1)=0,4\\cdot0,6+0,6\\cdot0,4=0,48$.\n\nBiến cố $\\{X=2\\}$: “Cả hai phát bắn đều trúng”.\n\nKhi đó $P(X=2)=0,4\\cdot0,4=0,16$.\n\n$Y$ là số phát bắn trúng bia của Bình.\n\nGiá trị của $Y$ thuộc tập $\\{0;1;2\\}$.\n\nTa đi tính $P(Y=0)$; $P(Y=1)$; $P(Y=2)$.\n\nBiến cố $\\{Y=0\\}$: “Cả hai phát bắn đều trượt”.\n\nKhi đó $P(Y=0)=0,5\\cdot0,5=0,25$.\n\nBiến cố $\\{Y=1\\}$: “Có 1 phát bắn trúng bia”.\n\nKhi đó $P(Y=1)=0,5\\cdot0,5+0,5\\cdot0,5=0,5$.\n\nBiến cố $\\{Y=2\\}$: “Cả hai phát bắn đều trúng”.\n\nKhi đó $P(Y=2)=0,5\\cdot0,5=0,25$.\n\nBảng phân bố xác suất của $X$ là\n\nBảng phân bố xác suất của $Y$ là\n\nb) $E(X)=0\\cdot0,36+1\\cdot0,48+2\\cdot0,16=0,8$.\n\n$V(X)=0^{2}\\cdot0,36+1^{2}\\cdot0,48+2^{2}\\cdot0,16-0,8^{2}=0,48$.\n\n$E(Y)=0\\cdot0,25+1\\cdot0,5+2\\cdot0,25=1$.\n\n$V(Y)=0^{2}\\cdot0,25+1^{2}\\cdot0,5+2^{2}\\cdot0,25-1^{2}=0,5$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân bố nhị thức trong hai phép thử độc lập với xác suất thành công không đổi.",
+      "final_answer": "An: $P(X=0)=0,36$, $P(X=1)=0,48$, $P(X=2)=0,16$, $E(X)=0,8$, $V(X)=0,48$. Bình: $P(Y=0)=0,25$, $P(Y=1)=0,5$, $P(Y=2)=0,25$, $E(Y)=1$, $V(Y)=0,5$.",
+      "strategy_steps": [
+        "Bước 1: Xác định xác suất trúng và trượt của mỗi xạ thủ.",
+        "Bước 2: Lập phân bố của số phát trúng đối với An.",
+        "Bước 3: Lập phân bố của số phát trúng đối với Bình.",
+        "Bước 4: Tính kì vọng và phương sai của từng biến."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xét các trường hợp số phát trúng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phân bố của X",
+              "expected_outcome": "$P(X=0)=0,36$, $P(X=1)=0,48$, $P(X=2)=0,16$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Phân bố của Y",
+              "expected_outcome": "$P(Y=0)=0,25$, $P(Y=1)=0,5$, $P(Y=2)=0,25$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính các số đặc trưng của X",
+              "expected_outcome": "$E(X)=0,8$, $V(X)=0,48$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính các số đặc trưng của Y",
+              "expected_outcome": "$E(Y)=1$, $V(Y)=0,5$",
+              "is_mandatory": true
+            }
+          ]
+        },
+        {
+          "method_id": "M02",
+          "method_name": "Dùng công thức phân bố nhị thức",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phân bố nhị thức của X",
+              "expected_outcome": "$P(X=k)=\binom{2}{k}(0,4)^k(0,6)^{2-k}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Phân bố nhị thức của Y",
+              "expected_outcome": "$P(Y=k)=\binom{2}{k}(0,5)^k(0,5)^{2-k}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên hai thứ tự của trường hợp đúng một phát trúng.",
+        "Nhầm xác suất trượt của An là $0,4$ thay vì $0,6$.",
+        "Tính phương sai mà quên trừ $[E(X)]^2$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_12_C01_B01_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "topic": "Biến ngẫu nhiên rời rạc và các số đặc trưng",
+      "sub_topic": "Lập bảng phân bố xác suất của tổng hai số khi lấy mẫu không hoàn lại",
+      "difficulty_level": "Vận dụng",
+      "source_url": "[https://vietjack.com/chuyen-de-toan-12/bai-1-5-trang-13-chuyen-de-toan-12-kntt.jsp](https://vietjack.com/chuyen-de-toan-12/bai-1-5-trang-13-chuyen-de-toan-12-kntt.jsp)",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "biến ngẫu nhiên rời rạc",
+        "quả cầu",
+        "tổng hai số",
+        "lấy đồng thời",
+        "tổ hợp",
+        "bảng phân bố xác suất"
+      ],
+      "embedding_text": "Môn: Toán 12. Chủ đề: Biến ngẫu nhiên rời rạc. Hộp có 4 quả ghi số 1, 3 quả ghi số 2, 2 quả ghi số 3 và 1 quả ghi số 4; lấy đồng thời hai quả và X là tổng hai số. Phương pháp cốt lõi là đếm tổng số cách chọn hai quả bằng tổ hợp và với từng giá trị của X liệt kê các cặp số tạo ra tổng đó."
+    },
+    "raw_data": {
+      "raw_problem": "Bài 1.5 trang 13 Chuyên đề Toán 12: Trong một chiếc hộp có 10 quả cầu có kích thước và khối lượng giống nhau, trong đó có 4 quả ghi số 1; 3 quả ghi số 2; 2 quả ghi số 3 và 1 quả ghi số 4. Lấy ngẫu nhiên đồng thời hai quả cầu rồi cộng hai số trên hai quả cầu với nhau. Gọi $X$ là kết quả thu được. Lập bảng phân bố xác suất của $X$.",
+      "official_solution": "Kí hiệu $A_{ij}$ là biến cố: “Chọn được quả cầu ghi số $i$ và quả cầu ghi số $j$”.\n\nGiá trị của $X$ thuộc tập $\\{2;3;4;5;6;7\\}$.\n\nTa có $P(X=2)=P(A_{11})=\frac{\binom{4}{2}}{\binom{10}{2}}=\frac{6}{45}=\frac{2}{15}$.\n\n$P(X=3)=P(A_{12})=\frac{4\\cdot3}{45}=\frac{12}{45}=\frac{4}{15}$.\n\n$P(X=4)=P(A_{13})+P(A_{22})=\frac{4\\cdot2+\binom{3}{2}}{45}=\frac{11}{45}$.\n\n$P(X=5)=P(A_{14})+P(A_{23})=\frac{4\\cdot1+3\\cdot2}{45}=\frac{10}{45}=\frac{2}{9}$.\n\n$P(X=6)=P(A_{24})+P(A_{33})=\frac{3\\cdot1+\binom{2}{2}}{45}=\frac{4}{45}$.\n\n$P(X=7)=P(A_{34})=\frac{2\\cdot1}{45}=\frac{2}{45}$.\n\nBảng phân bố xác suất của $X$ là"
+    },
+    "distilled_rubric": {
+      "core_concept": "Đếm tổ hợp khi lấy đồng thời hai quả cầu không hoàn lại và gom các trường hợp theo tổng hai số.",
+      "final_answer": "$P(X=2)=\frac{2}{15}$, $P(X=3)=\frac{4}{15}$, $P(X=4)=\frac{11}{45}$, $P(X=5)=\frac{2}{9}$, $P(X=6)=\frac{4}{45}$, $P(X=7)=\frac{2}{45}$.",
+      "strategy_steps": [
+        "Bước 1: Xác định miền giá trị $X\\in\\{2,3,4,5,6,7\\}$.",
+        "Bước 2: Tính tổng số cách chọn hai quả cầu $\binom{10}{2}=45$.",
+        "Bước 3: Với mỗi giá trị của X, liệt kê các cặp số tạo ra tổng tương ứng.",
+        "Bước 4: Đếm số trường hợp thuận lợi bằng tích hoặc tổ hợp.",
+        "Bước 5: Chia số trường hợp thuận lợi cho $45$ để thu được xác suất."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đếm trường hợp thuận lợi theo từng giá trị của X",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Không gian mẫu",
+              "expected_outcome": "$\binom{10}{2}=45$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính $P(X=2)$ và $P(X=3)$",
+              "expected_outcome": "$P(X=2)=\frac{\binom{4}{2}}{45}=\frac{2}{15}$; $P(X=3)=\frac{4\\cdot3}{45}=\frac{4}{15}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính $P(X=4)$ và $P(X=5)$",
+              "expected_outcome": "$P(X=4)=\frac{4\\cdot2+\binom{3}{2}}{45}=\frac{11}{45}$; $P(X=5)=\frac{4\\cdot1+3\\cdot2}{45}=\frac{2}{9}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính $P(X=6)$ và $P(X=7)$",
+              "expected_outcome": "$P(X=6)=\frac{3\\cdot1+\binom{2}{2}}{45}=\frac{4}{45}$; $P(X=7)=\frac{2\\cdot1}{45}=\frac{2}{45}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng $10^2$ thay vì $\binom{10}{2}$ vì lấy đồng thời hai quả cầu.",
+        "Bỏ sót trường hợp hai quả cầu có cùng số như $A_{11}$, $A_{22}$ hoặc $A_{33}$.",
+        "Bỏ sót một trong các cặp số tạo cùng một tổng, chẳng hạn $X=4$ gồm $(1,3)$ và $(2,2)$."
+      ]
+    }
+  }
+]

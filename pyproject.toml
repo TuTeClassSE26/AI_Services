@@ -26,6 +26,8 @@ dependencies = [
     "python-dotenv",
     "pymupdf",
     "pillow",
+    "asyncpg",
+    "pgvector",
 ]
 
 [project.optional-dependencies]
@@ -48,6 +50,7 @@ addopts = [
     "not requires_broker and not requires_providers",
 ]
 testpaths = ["tests"]
+pythonpath = ["."]
 asyncio_mode = "auto"
 markers = [
     "integration: real-file integration test",

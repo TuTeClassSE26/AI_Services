@@ -9,6 +9,10 @@ from app.schemas.content_processing import (
     CONTENT_PROCESS_REQUESTED_ROUTING_KEY,
     ContentProcessRequested,
 )
+from app.schemas.essay_grading import (
+    ESSAY_GRADING_REQUESTED_ROUTING_KEY,
+    EssayGradingRequested,
+)
 from app.schemas.exam_imports import (
     EXAM_IMPORT_REQUESTED_ROUTING_KEY,
     ExamImportRequested,
@@ -23,6 +27,7 @@ from app.schemas.question_edits import (
 )
 from app.workers.handlers.content_process_handler import ContentProcessHandler
 from app.workers.handlers.document_preview_handler import DocumentPreviewHandler
+from app.workers.handlers.essay_grading_handler import EssayGradingHandler
 from app.workers.handlers.exam_import_handler import ExamImportHandler
 from app.workers.handlers.question_edit_handler import QuestionEditHandler
 
@@ -38,9 +43,15 @@ class WorkerRuntime:
             settings.rabbitmq_event_exchange,
             app_id=settings.app_name,
         )
-        self._consumer = MessageConsumer(
+        self._exam_consumer = MessageConsumer(
             self._connection,
             queue_name=settings.rabbitmq_exam_import_queue,
+            retry_exchange_name=settings.rabbitmq_retry_exchange,
+            max_retries=settings.rabbitmq_max_retries,
+        )
+        self._essay_consumer = MessageConsumer(
+            self._connection,
+            queue_name=settings.rabbitmq_essay_grading_queue,
             retry_exchange_name=settings.rabbitmq_retry_exchange,
             max_retries=settings.rabbitmq_max_retries,
         )
@@ -65,14 +76,30 @@ class WorkerRuntime:
         self._started = False
 
     def register_exam_import_handler(self, handler: ExamImportHandler) -> None:
-        self._consumer.register_handler(
+        """Register the exam import command handler."""
+        self._exam_consumer.register_handler(
             EXAM_IMPORT_REQUESTED_ROUTING_KEY,
             ExamImportRequested,
             handler.handle,
             handler.handle_terminal_failure,
         )
 
+    def register_essay_grading_handler(self, handler: EssayGradingHandler) -> None:
+        """Register the essay grading command handler."""
+        for key in {
+            ESSAY_GRADING_REQUESTED_ROUTING_KEY,
+            "ai.essay-grading.requested",
+            "ai.essay-grading.requested.v1",
+        }:
+            self._essay_consumer.register_handler(
+                key,
+                EssayGradingRequested,
+                handler.handle,
+                handler.handle_terminal_failure,
+            )
+
     def register_content_process_handler(self, handler: ContentProcessHandler) -> None:
+        """Register the content process command handler."""
         self._content_consumer.register_handler(
             CONTENT_PROCESS_REQUESTED_ROUTING_KEY,
             ContentProcessRequested,
@@ -97,19 +124,24 @@ class WorkerRuntime:
         )
 
     async def start(self) -> None:
+        """Connect to RabbitMQ, declare topology, and start consumers."""
         await self._connection.connect()
         await declare_topology(self._connection.channel, self._settings)
-        await self._consumer.start()
+        await self._exam_consumer.start()
+        await self._essay_consumer.start()
         await self._content_consumer.start()
         await self._question_edit_consumer.start()
         await self._document_preview_consumer.start()
         self._started = True
 
     async def close(self) -> None:
+        """Stop consumers and close RabbitMQ connection."""
         if self._started:
-            await self._consumer.stop()
+            await self._exam_consumer.stop()
+            await self._essay_consumer.stop()
             await self._content_consumer.stop()
             await self._question_edit_consumer.stop()
             await self._document_preview_consumer.stop()
         await self._connection.close()
         self._started = False
+

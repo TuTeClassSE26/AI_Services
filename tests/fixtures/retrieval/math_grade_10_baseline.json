@@ -1,0 +1,99 @@
+{
+  "document": {
+    "id": "doc_math10_quad_ineq_v1",
+    "title": "Chuyên đề Bất phương trình bậc hai một ẩn và Hệ thức lượng Toán 10",
+    "source_type": "INTERNAL_VERIFIED",
+    "source_name": "TuteClass Math Editorial Team",
+    "source_quality_rank": 1,
+    "license": "INTERNAL_COPYRIGHT",
+    "allowed_usage": "PRODUCTION_ALLOWED",
+    "verified_by_teacher": true,
+    "review_status": "TEACHER_VERIFIED"
+  },
+  "items": [
+    {
+      "id": "chunk_m10_quad_001",
+      "parent_problem_id": "prob_m10_quad_001",
+      "subject": "Toán",
+      "grade": 10,
+      "curriculum": "standard",
+      "chapter": "Bất phương trình bậc hai một ẩn",
+      "lesson": "Dấu của tam thức bậc hai",
+      "topic": "Xét dấu và giải bất phương trình bậc 2",
+      "problem_type": "Giải bất phương trình bậc hai",
+      "method_name": "Phương pháp lập bảng xét dấu tam thức bậc hai",
+      "chunk_type": "WORKED_EXAMPLE",
+      "problem_statement": "Giải bất phương trình sau trên tập số thực: $2x^2 - 5x + 2 \\le 0$.",
+      "solution": "Bước 1: Xét tam thức bậc hai $f(x) = 2x^2 - 5x + 2$ có các hệ số $a = 2 > 0$, $b = -5$, $c = 2$.\nBước 2: Tính biệt thức $\\Delta = (-5)^2 - 4 \\cdot 2 \\cdot 2 = 25 - 16 = 9 > 0$.\nTam thức $f(x)$ có 2 nghiệm phân biệt: $x_1 = \\frac{5 - 3}{4} = \\frac{1}{2}$, $x_2 = \\frac{5 + 3}{4} = 2$.\nBước 3: Vì hệ số $a = 2 > 0$, áp dụng quy tắc 'trong trái ngoài cùng', $f(x) \\le 0 \\iff \\frac{1}{2} \\le x \\le 2$.\nBước 4: Kết luận tập nghiệm của bất phương trình là $S = \\left[\\frac{1}{2}; 2\\right]$.",
+      "solution_steps": [
+        "Tính hệ số a=2 > 0 và biệt thức Delta = 9 > 0",
+        "Tìm hai nghiệm phân biệt x1 = 1/2, x2 = 2",
+        "Áp dụng quy tắc xét dấu trong trái ngoài cùng",
+        "Kết luận tập nghiệm S = [1/2; 2]"
+      ],
+      "final_answer": "S = \\left[\\frac{1}{2}; 2\\right]"
+    },
+    {
+      "id": "chunk_m10_quad_002",
+      "parent_problem_id": "prob_m10_quad_002",
+      "subject": "Toán",
+      "grade": 10,
+      "curriculum": "standard",
+      "chapter": "Bất phương trình bậc hai một ẩn",
+      "lesson": "Dấu của tam thức bậc hai",
+      "topic": "Tìm tham số để tam thức bậc hai không đổi dấu",
+      "problem_type": "Tìm tham số m để bất phương trình nghiệm đúng với mọi x",
+      "method_name": "Điều kiện tam thức bậc hai mang dấu xác định với mọi x",
+      "applicable_conditions": "Tam thức bậc hai f(x) = ax^2 + bx + c có a khác 0",
+      "steps": [
+        "Xác định hệ số a và tính biệt thức Delta hoặc Delta phẩy",
+        "Thiết lập điều kiện: f(x) > 0 với mọi x thuộc R khi và chỉ khi a > 0 và Delta < 0",
+        "Giải hệ bất phương trình ẩn m để tìm khoảng giá trị thỏa mãn",
+        "Kết luận giá trị tham số m"
+      ],
+      "chunk_type": "METHOD",
+      "content": "Phương pháp: Để $f(x) = ax^2 + bx + c > 0, \\forall x \\in \\mathbb{R} \\iff \\begin{cases} a > 0 \\\\ \\Delta < 0 \\end{cases}$."
+    },
+    {
+      "id": "chunk_m10_trig_003",
+      "parent_problem_id": "prob_m10_trig_003",
+      "subject": "Toán",
+      "grade": 10,
+      "curriculum": "standard",
+      "chapter": "Hệ thức lượng trong tam giác",
+      "lesson": "Định lí côsin và định lí sin",
+      "topic": "Tính cạnh và góc trong tam giác",
+      "problem_type": "Tính độ dài cạnh bằng định lý Côsin",
+      "method_name": "Áp dụng định lí Côsin trong tam giác",
+      "chunk_type": "WORKED_EXAMPLE",
+      "problem_statement": "Cho tam giác $ABC$ có $AB = 5$, $AC = 8$ và góc $\\widehat{A} = 60^\\circ$. Tính độ dài cạnh $BC$ và bán kính đường tròn ngoại tiếp $R$ của tam giác $ABC$.",
+      "solution": "Bước 1: Áp dụng định lí Côsin cho tam giác $ABC$ tại đỉnh $A$:\n$BC^2 = AB^2 + AC^2 - 2 \\cdot AB \\cdot AC \\cdot \\cos A$.\nBước 2: Thay số ta được: $BC^2 = 5^2 + 8^2 - 2 \\cdot 5 \\cdot 8 \\cdot \\cos 60^\\circ = 25 + 64 - 80 \\cdot \\frac{1}{2} = 89 - 40 = 49$.\nSuy ra $BC = \\sqrt{49} = 7$.\nBước 3: Áp dụng định lí Sin: $\\frac{BC}{\\sin A} = 2R \\implies R = \\frac{BC}{2 \\sin A}$.\nThay số: $R = \\frac{7}{2 \\cdot \\sin 60^\\circ} = \\frac{7}{2 \\cdot \\frac{\\sqrt{3}}{2}} = \\frac{7}{\\sqrt{3}} = \\frac{7\\sqrt{3}}{3}$.\nBước 4: Kết luận $BC = 7$ và $R = \\frac{7\\sqrt{3}}{3}$.",
+      "solution_steps": [
+        "Áp dụng định lí Cosin: BC^2 = AB^2 + AC^2 - 2*AB*AC*cos(A)",
+        "Tính toán BC^2 = 49 suy ra BC = 7",
+        "Áp dụng định lí Sin: R = BC / (2*sin(A))",
+        "Tính toán R = (7*sqrt(3))/3"
+      ],
+      "final_answer": "BC = 7, R = \\frac{7\\sqrt{3}}{3}"
+    },
+    {
+      "id": "chunk_m10_err_004",
+      "parent_problem_id": "prob_m10_quad_001",
+      "subject": "Toán",
+      "grade": 10,
+      "curriculum": "standard",
+      "chapter": "Bất phương trình bậc hai một ẩn",
+      "lesson": "Dấu của tam thức bậc hai",
+      "topic": "Lỗi sai thường gặp khi giải bất phương trình bậc 2",
+      "problem_type": "Nhận diện lỗi đảo dấu nghiệm",
+      "method_name": "Phân tích và khắc phục sai lầm xét dấu",
+      "chunk_type": "COMMON_ERROR",
+      "error_code": "ERR_QUAD_SIGN_INVERSION",
+      "bad_step_example": "Học sinh kết luận nghiệm nằm ngoài khoảng [1; 2] vì nhầm tưởng dấu >= 0 luôn lấy ngoài khoảng",
+      "deduction_rule": "Trừ 0.5 điểm do sai quy tắc xét dấu tam thức bậc hai khi hệ số a âm",
+      "deduction_points": 0.5,
+      "problem_statement": "Phân tích lỗi sai khi giải bất phương trình $-x^2 + 3x - 2 \\ge 0$.",
+      "solution": "Lỗi sai phổ biến: Học sinh tìm nghiệm $x_1 = 1, x_2 = 2$ rồi vội kết luận nghiệm nằm ngoài khoảng $[1; 2]$ vì thấy dấu bất phương trình là $\\ge 0$.\nNguyên nhân: Quên không chú ý dấu của hệ số $a = -1 < 0$. Khi $a < 0$, tam thức mang dấu dương (+) ở trong khoảng hai nghiệm (trái dấu với $a$) và mang dấu âm (-) ở ngoài khoảng hai nghiệm.\nLời giải đúng: Vì $a = -1 < 0$, tam thức $-x^2 + 3x - 2 \\ge 0 \\iff 1 \\le x \\le 2$. Tập nghiệm đúng là $S = [1; 2]$."
+    }
+  ]
+}

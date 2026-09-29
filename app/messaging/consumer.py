@@ -3,9 +3,10 @@
 import logging
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
+from typing import Any, TypeVar
 
-from aio_pika import DeliveryMode, IncomingMessage, Message
-from aio_pika.abc import AbstractRobustExchange, AbstractRobustQueue
+from aio_pika import DeliveryMode, Message
+from aio_pika.abc import AbstractExchange, AbstractIncomingMessage, AbstractQueue
 from pydantic import ValidationError
 
 from app.core.exceptions import JobValidationError, PermanentJobError
@@ -14,8 +15,10 @@ from app.schemas.jobs import BaseJobMessage
 
 logger = logging.getLogger(__name__)
 
-JobHandler = Callable[[BaseJobMessage], Awaitable[None]]
-FailureHandler = Callable[[BaseJobMessage, Exception], Awaitable[None]]
+TJobMessage = TypeVar("TJobMessage", bound=BaseJobMessage)
+
+JobHandler = Callable[[Any], Awaitable[None]]
+FailureHandler = Callable[[Any, Exception], Awaitable[None]]
 
 
 @dataclass(frozen=True, slots=True)
@@ -40,16 +43,16 @@ class MessageConsumer:
         self._retry_exchange_name = retry_exchange_name
         self._max_retries = max_retries
         self._handlers: dict[str, HandlerRegistration] = {}
-        self._queue: AbstractRobustQueue | None = None
-        self._retry_exchange: AbstractRobustExchange | None = None
+        self._queue: AbstractQueue | None = None
+        self._retry_exchange: AbstractExchange | None = None
         self._consumer_tag: str | None = None
 
     def register_handler(
         self,
         routing_key: str,
-        message_model: type[BaseJobMessage],
-        handler: JobHandler,
-        failure_handler: FailureHandler | None = None,
+        message_model: type[TJobMessage],
+        handler: Callable[[TJobMessage], Awaitable[None]],
+        failure_handler: Callable[[TJobMessage, Exception], Awaitable[None]] | None = None,
     ) -> None:
         if routing_key in self._handlers:
             raise ValueError(f"handler already registered for {routing_key}")
@@ -74,8 +77,8 @@ class MessageConsumer:
             await self._queue.cancel(self._consumer_tag)
         self._consumer_tag = None
 
-    async def _handle_message(self, message: IncomingMessage) -> None:
-        routing_key = message.routing_key
+    async def _handle_message(self, message: AbstractIncomingMessage) -> None:
+        routing_key = message.routing_key or ""
         registration = self._handlers.get(routing_key)
         if registration is None:
             logger.error("No handler registered routing_key=%s", routing_key)
@@ -120,7 +123,7 @@ class MessageConsumer:
 
     async def _publish_retry(
         self,
-        incoming: IncomingMessage,
+        incoming: AbstractIncomingMessage,
         retry_count: int,
     ) -> None:
         if self._retry_exchange is None:
@@ -140,17 +143,19 @@ class MessageConsumer:
                 app_id=incoming.app_id,
                 headers=headers,
             ),
-            routing_key=incoming.routing_key,
+            routing_key=incoming.routing_key or "",
             mandatory=True,
         )
 
     @staticmethod
-    def _retry_count(message: IncomingMessage) -> int:
+    def _retry_count(message: AbstractIncomingMessage) -> int:
         raw_count = (message.headers or {}).get("x-retry-count", 0)
-        try:
-            return max(0, int(raw_count))
-        except (TypeError, ValueError):
-            return 0
+        if isinstance(raw_count, (int, float, str)):
+            try:
+                return max(0, int(raw_count))
+            except (TypeError, ValueError):
+                return 0
+        return 0
 
     @staticmethod
     async def _terminal_failure(

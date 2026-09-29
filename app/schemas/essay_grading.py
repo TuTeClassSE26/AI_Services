@@ -1,0 +1,475 @@
+"""Data schemas and contracts for AI Essay Grading & RAG Pipeline.
+
+Source of Truth:
+- docs/TuteClass_AI_Essay_Grading_RAG_Pipeline.md
+- docs/AI_ESSAY_GRADING_MASTER_IMPLEMENTATION_PLAN.md
+"""
+
+from datetime import UTC, datetime
+from enum import StrEnum
+from typing import Any, Literal
+from uuid import UUID, uuid4
+
+from pydantic import Field, model_validator
+
+from app.schemas.common import APIModel
+from app.schemas.exam_imports import BoundingBox
+from app.schemas.jobs import BaseJobMessage, JobType
+
+# ==========================================
+# 1. ENUMS & CONSTANTS
+# ==========================================
+
+
+class SourceType(StrEnum):
+    """Origin of a knowledge document or solution."""
+
+    MINISTRY_TEXTBOOK = "MINISTRY_TEXTBOOK"
+    TEACHER_APPROVED = "TEACHER_APPROVED"
+    INTERNAL_VERIFIED = "INTERNAL_VERIFIED"
+    PUBLIC_WEB = "PUBLIC_WEB"
+    SYNTHETIC = "SYNTHETIC"
+
+
+class AllowedUsage(StrEnum):
+    """Governance and license permissions for knowledge chunks and documents."""
+
+    UNKNOWN = "UNKNOWN"
+    RESEARCH_ONLY = "RESEARCH_ONLY"
+    INTERNAL_EVAL_ONLY = "INTERNAL_EVAL_ONLY"
+    PRODUCTION_ALLOWED = "PRODUCTION_ALLOWED"
+    REJECTED = "REJECTED"
+
+
+class ReviewStatus(StrEnum):
+    """Review and verification status for curated knowledge and documents."""
+
+    UNREVIEWED = "UNREVIEWED"
+    PENDING_TEACHER_REVIEW = "PENDING_TEACHER_REVIEW"
+    TEACHER_VERIFIED = "TEACHER_VERIFIED"
+    FLAGGED = "FLAGGED"
+    REJECTED = "REJECTED"
+
+
+class ChunkType(StrEnum):
+    """Semantic purpose of a knowledge chunk."""
+
+    METHOD = "METHOD"
+    WORKED_EXAMPLE = "WORKED_EXAMPLE"
+    CONCEPT = "CONCEPT"
+    COMMON_ERROR = "COMMON_ERROR"
+    RUBRIC_TEMPLATE = "RUBRIC_TEMPLATE"
+    EXCEPTION_CASE = "EXCEPTION_CASE"
+
+
+class ReferenceStatus(StrEnum):
+    """State machine lifecycle for ReferenceKnowledge."""
+
+    PENDING = "PENDING"
+    CLASSIFYING = "CLASSIFYING"
+    RETRIEVING = "RETRIEVING"
+    GENERATING = "GENERATING"
+    VERIFYING = "VERIFYING"
+    COMPLETED = "COMPLETED"
+    FAILED = "FAILED"
+    SUPERSEDED = "SUPERSEDED"
+
+
+class StepEvaluationStatus(StrEnum):
+    """Step correctness evaluation classification."""
+
+    CORRECT = "CORRECT"
+    CALCULATION_ERROR = "CALCULATION_ERROR"
+    LOGIC_ERROR = "LOGIC_ERROR"
+    CONSEQUENTIAL_ERROR = "CONSEQUENTIAL_ERROR"
+    SKIPPED = "SKIPPED"
+    AMBIGUOUS = "AMBIGUOUS"
+    OCR_UNCERTAIN = "OCR_UNCERTAIN"
+
+
+class ReviewRiskLevel(StrEnum):
+    """Risk tier determined by the AI grading evaluator."""
+
+    LOW_RISK_READY_FOR_QUICK_APPROVAL = "LOW_RISK_READY_FOR_QUICK_APPROVAL"
+    MEDIUM_RISK_REVIEW_RECOMMENDED = "MEDIUM_RISK_REVIEW_RECOMMENDED"
+    HIGH_RISK_MANDATORY_REVIEW = "HIGH_RISK_MANDATORY_REVIEW"
+
+
+class VerifierType(StrEnum):
+    """Verifier engine used to check reasoning or calculations."""
+
+    DETERMINISTIC_ALGEBRA = "DETERMINISTIC_ALGEBRA"
+    DETERMINISTIC_UNIT = "DETERMINISTIC_UNIT"
+    DETERMINISTIC_CHEMICAL = "DETERMINISTIC_CHEMICAL"
+    LLM_ADJUDICATOR = "LLM_ADJUDICATOR"
+    NONE = "NONE"
+
+
+# ==========================================
+# 2. KNOWLEDGE BASE & GOVERNANCE SCHEMAS
+# ==========================================
+
+
+class KnowledgeDocument(APIModel):
+    """Raw document metadata before semantic chunking and ingestion."""
+
+    id: str = Field(min_length=1)
+    title: str = Field(min_length=1)
+    source_type: SourceType = SourceType.PUBLIC_WEB
+    source_name: str = Field(min_length=1)
+    source_url: str | None = None
+    source_quality_rank: int = Field(default=4, ge=1, le=5)
+    license: str = "UNKNOWN"
+    allowed_usage: AllowedUsage = AllowedUsage.UNKNOWN
+    parser_version: str = "parser-v1"
+    normalizer_version: str = "norm-v1"
+    verified_by_teacher: bool = False
+    review_status: ReviewStatus = ReviewStatus.UNREVIEWED
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+    @model_validator(mode="after")
+    def validate_governance_rules(self) -> "KnowledgeDocument":
+        """Enforce that unverified public web documents cannot be marked PRODUCTION_ALLOWED."""
+        if (
+            self.source_type == SourceType.PUBLIC_WEB
+            and self.allowed_usage == AllowedUsage.PRODUCTION_ALLOWED
+        ):
+            if not self.verified_by_teacher or self.review_status != ReviewStatus.TEACHER_VERIFIED:
+                raise ValueError(
+                    "PUBLIC_WEB documents require both verified_by_teacher=True and "
+                    "review_status=TEACHER_VERIFIED to be PRODUCTION_ALLOWED."
+                )
+        return self
+
+
+class KnowledgeChunk(APIModel):
+    """Indexed knowledge item retrieved for grounding reference generation."""
+
+    id: str = Field(min_length=1)
+    document_id: str = Field(min_length=1)
+    parent_problem_id: str | None = None
+    subject: str = Field(min_length=1)
+    grade: int = Field(ge=1, le=12)
+    curriculum: str = "standard"
+    chapter: str | None = None
+    lesson: str | None = None
+    topic: str | None = None
+    problem_type: str = Field(min_length=1)
+    method_name: str | None = None
+    chunk_type: ChunkType
+    content: str = Field(min_length=1)
+    embedding_text: str = Field(min_length=1)
+    content_hash: str = Field(min_length=1)
+    normalized_problem_hash: str | None = None
+    normalized_solution_hash: str | None = None
+    embedding_model: str | None = None
+    embedding_version: str | None = None
+    quality_score: float = Field(default=1.0, ge=0.0, le=1.0)
+    review_status: ReviewStatus = ReviewStatus.UNREVIEWED
+    allowed_usage: AllowedUsage = AllowedUsage.UNKNOWN
+
+    @model_validator(mode="after")
+    def validate_chunk_governance(self) -> "KnowledgeChunk":
+        """Enforce that chunks cannot be marked PRODUCTION_ALLOWED if unreviewed or rejected."""
+        if self.allowed_usage == AllowedUsage.PRODUCTION_ALLOWED:
+            if self.review_status != ReviewStatus.TEACHER_VERIFIED:
+                raise ValueError(
+                    f"KnowledgeChunk cannot be PRODUCTION_ALLOWED with review_status={self.review_status}. "
+                    "Must be TEACHER_VERIFIED."
+                )
+        return self
+
+
+# ==========================================
+# 3. REFERENCE KNOWLEDGE & RUBRIC SCHEMAS
+# ==========================================
+
+
+class KeyStep(APIModel):
+    """A required logical step within a reference solution method."""
+
+    step_id: str = Field(min_length=1)
+    step_index: int = Field(ge=1)
+    description: str = Field(min_length=1)
+    mathematical_expression: str | None = None
+    expected_result: str | None = None
+    points: float = Field(ge=0.0)
+    is_mandatory: bool = True
+    deduction_rules: list[str] = Field(default_factory=list)
+
+
+from app.schemas.chunk import SemanticCheckpoint, SolutionMethod as ChunkSolutionMethod
+
+
+class SolutionMethod(APIModel):
+    """A distinct valid solving method for a STEM problem."""
+
+    method_id: str = Field(min_length=1)
+    method_name: str = Field(min_length=1)
+    is_primary: bool = False
+    is_teacher_provided: bool = False
+    description: str | None = None
+    key_steps: list[KeyStep] = Field(default_factory=list)
+    checkpoints: list[SemanticCheckpoint] = Field(default_factory=list)
+
+
+class RubricItem(APIModel):
+    """Granular grading rubric criteria."""
+
+    rubric_id: str = Field(min_length=1)
+    key_step_id: str = Field(min_length=1)
+    criterion: str = Field(min_length=1)
+    max_score: float = Field(ge=0.0)
+    partial_credit_allowed: bool = True
+
+
+class CommonErrorPattern(APIModel):
+    """Cataloged typical mistake pattern for diagnosing student step errors."""
+
+    error_code: str = Field(min_length=1)
+    error_name: str = Field(min_length=1)
+    description: str = Field(min_length=1)
+    bad_step_example: str | None = None
+    deduction_points: float = Field(default=0.0, ge=0.0)
+    feedback_template: str = Field(min_length=1)
+
+
+class ReferenceKnowledge(APIModel):
+    """Immutable, versioned reference solution pack for a published question."""
+
+    id: str = Field(min_length=1)
+    idempotency_key: str = Field(min_length=1)
+    question_id: str = Field(min_length=1)
+    question_content_hash: str = Field(min_length=1)
+    syllabus_version: str = "2024-standard"
+    rubric_policy_version: str = "rubric-v1"
+    version: int = Field(default=1, ge=1)
+    status: ReferenceStatus = ReferenceStatus.COMPLETED
+    teacher_solution_id: str | None = None
+    retrieved_chunk_ids: list[str] = Field(default_factory=list)
+    solution_methods: list[SolutionMethod] = Field(min_length=1)
+    rubrics: list[RubricItem] = Field(default_factory=list)
+    expected_final_answers: list[str] = Field(min_length=1)
+    common_errors: list[CommonErrorPattern] = Field(default_factory=list)
+    prompt_version: str = "prompt-ref-v1"
+    model_name: str = "gpt-4o-mini"
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+# ==========================================
+# 4. STUDENT WORK EXTRACTION & GRADING SCHEMAS
+# ==========================================
+
+
+class ExtractedStudentStep(APIModel):
+    """One extracted line/step from the student's handwritten or typed submission."""
+
+    step_index: int = Field(ge=1)
+    raw_text: str = Field(min_length=1)
+    latex_content: str | None = None
+    confidence: float = Field(default=1.0, ge=0.0, le=1.0)
+    bbox: BoundingBox | None = None
+    page_number: int = Field(default=1, ge=1)
+
+
+class StudentWorkExtraction(APIModel):
+    """Parsed student answer prior to alignment and grading."""
+
+    submission_id: str = Field(min_length=1)
+    question_id: str = Field(min_length=1)
+    overall_ocr_confidence: float = Field(default=1.0, ge=0.0, le=1.0)
+    steps: list[ExtractedStudentStep] = Field(min_length=1)
+
+
+class LessonContext(APIModel):
+    """Thông tin buổi học ánh xạ trực tiếp từ bảng public.Lessons của C# Backend."""
+
+    lesson_id: str | None = Field(default=None, description="UUID của buổi học (Lessons.LessonId)")
+    lesson_title: str | None = Field(default=None, description="Tên bài học (Lessons.Title)")
+    content_summary: str | None = Field(default=None, description="Tóm tắt kiến thức trọng tâm (Lessons.ContentSummary)")
+    teacher_note: str | None = Field(default=None, description="Ghi chú sư phạm của giáo viên (Lessons.TeacherNote)")
+    subject: str = Field(default="Toán", description="Môn học")
+    grade: int = Field(default=10, ge=1, le=12, description="Khối lớp")
+
+
+class StepEvaluation(APIModel):
+    """AI evaluation and diagnosis for an individual student step."""
+
+    step_index: int = Field(ge=1)
+    matched_key_step_id: str | None = None
+    status: StepEvaluationStatus
+    is_first_meaningful_error: bool = False
+    consequential_error: bool = False
+    deduction: float = Field(default=0.0, ge=0.0)
+    feedback: str = Field(min_length=1)
+    verifier_type: VerifierType = VerifierType.NONE
+    evidence: str | None = None
+    confidence: float = Field(default=1.0, ge=0.0, le=1.0)
+
+
+class EssayGradingResult(APIModel):
+    """Complete evaluation output proposed by AI for teacher review."""
+
+    submission_id: str = Field(min_length=1)
+    question_id: str = Field(min_length=1)
+    reference_id: str = Field(min_length=1)
+    reference_version: int = Field(ge=1)
+    detected_method_id: str | None = None
+    detected_method_name: str | None = None
+    method_match_confidence: float = Field(default=1.0, ge=0.0, le=1.0)
+    max_possible_score: float = Field(ge=0.0)
+    suggested_score: float = Field(ge=0.0)
+    step_evaluations: list[StepEvaluation] = Field(default_factory=list)
+    review_status: ReviewRiskLevel = ReviewRiskLevel.LOW_RISK_READY_FOR_QUICK_APPROVAL
+    teacher_review_reasons: list[str] = Field(default_factory=list)
+    
+    # Flags cảnh báo rủi ro (Human-in-the-loop)
+    is_auto_generated_rubric: bool = Field(
+        default=False, 
+        description="True nếu câu hỏi chưa có Barem gốc và AI phải tự động sinh Barem tạm thời",
+    )
+    warning_message: str | None = Field(
+        default=None, 
+        description="Thông báo cảnh báo hiển thị trên banner Frontend cho Giáo viên",
+    )
+    lesson_context: LessonContext | None = Field(
+        default=None, 
+        description="Ngữ cảnh bài học áp dụng được dùng để chấm",
+    )
+
+    tier1_fully_resolved: bool = True
+    llm_adjudication_used: bool = False
+    token_usage: int = Field(default=0, ge=0)
+    estimated_cost_usd: float = Field(default=0.0, ge=0.0)
+    latency_ms: int = Field(default=0, ge=0)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+    @model_validator(mode="after")
+    def validate_score_cap(self) -> "EssayGradingResult":
+        """Enforce the critical invariant: suggested_score cannot exceed max_possible_score."""
+        if self.suggested_score > self.max_possible_score:
+            raise ValueError(
+                f"suggested_score ({self.suggested_score}) cannot exceed max_possible_score ({self.max_possible_score})."
+            )
+        return self
+
+
+# ==========================================
+# 5. AUDIT REPLAY & TEACHER FEEDBACK SCHEMAS
+# ==========================================
+
+
+class GradingAuditTrace(APIModel):
+    """PII-masked replay trace documenting why a specific score was suggested."""
+
+    replay_id: str = Field(min_length=1)
+    submission_id: str = Field(min_length=1)
+    question_id: str = Field(min_length=1)
+    reference_id: str = Field(min_length=1)
+    reference_version: int = Field(ge=1)
+    retrieved_chunk_ids: list[str] = Field(default_factory=list)
+    chunk_versions: dict[str, str] = Field(default_factory=dict)
+    selected_context_snapshot_hash: str = Field(min_length=1)
+    verifier_results: list[dict[str, Any]] = Field(default_factory=list)
+    llm_adjudicator_reason: str | None = None
+    prompt_version: str = "prompt-grade-v1"
+    model_name: str = "gpt-4o-mini"
+    tier_resolved: str = "TIER_1_DETERMINISTIC"
+    token_cost: int = Field(default=0, ge=0)
+    latency_ms: int = Field(default=0, ge=0)
+    masked_student_identifier: str = Field(min_length=1)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+class TeacherGradingFeedback(APIModel):
+    """Record of teacher review/overrides used for continuous benchmark eval."""
+
+    id: str = Field(min_length=1)
+    submission_id: str = Field(min_length=1)
+    question_id: str = Field(min_length=1)
+    reference_version: int = Field(ge=1)
+    ai_suggested_score: float = Field(ge=0.0)
+    teacher_final_score: float = Field(ge=0.0)
+    score_delta: float = 0.0
+    teacher_correction_reason: str | None = None
+    changed_steps: list[int] = Field(default_factory=list)
+    subject: str = Field(min_length=1)
+    grade: int = Field(ge=1, le=12)
+    topic: str | None = None
+    problem_type: str | None = None
+    detected_method: str | None = None
+    ocr_confidence: float = Field(default=1.0, ge=0.0, le=1.0)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+# ==========================================
+# 6. RABBITMQ MESSAGING & QUEUE SCHEMAS
+# ==========================================
+
+ESSAY_GRADING_REQUESTED_ROUTING_KEY = "essay.grading.requested.v1"
+ESSAY_GRADING_COMPLETED_ROUTING_KEY = "essay.grading.completed.v1"
+ESSAY_GRADING_FAILED_ROUTING_KEY = "essay.grading.failed.v1"
+
+
+class EssayGradingRequested(BaseJobMessage):
+    """Command payload sent by C# Backend when student submits an essay answer."""
+
+    job_type: Literal[JobType.ESSAY_GRADING] = JobType.ESSAY_GRADING
+    submission_id: str = Field(min_length=1)
+    question_id: str = Field(min_length=1)
+    subject: str = Field(default="Toán", min_length=1)
+    grade: int | None = Field(default=10, ge=1, le=12)
+    max_possible_score: float = Field(default=1.0, gt=0.0)
+    topic: str | None = None
+    question_text: str | None = None
+    reference_method: SolutionMethod | ChunkSolutionMethod | dict[str, Any] | None = Field(
+        default=None,
+        description="Custom rubric/method provided by teacher (if already configured, bypasses RAG)",
+    )
+    lesson_context: LessonContext | None = Field(
+        default=None,
+        description="Thông tin buổi học từ bảng Lessons",
+    )
+    student_work: StudentWorkExtraction
+
+
+class EssayGradingCompleted(APIModel):
+    """Event payload published when grading evaluation succeeds, matching C# Backend contract."""
+
+    schema_version: int = Field(default=1)
+    event_id: UUID = Field(default_factory=uuid4)
+    job_id: UUID = Field(default_factory=uuid4)
+    attempt_id: UUID
+    question_id: UUID
+    score: float = Field(default=0.0)
+    feedback: str = Field(default="")
+    rubric_breakdown: str | None = None
+    step_alignment_details: str | None = None
+    occurred_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+    # Backward compatibility / python helpers
+    correlation_id: str | None = None
+    result: EssayGradingResult | None = None
+
+    @property
+    def submission_id(self) -> str:
+        return str(self.attempt_id)
+
+
+class EssayGradingFailed(APIModel):
+    """Event payload published when grading evaluation permanently fails."""
+
+    schema_version: int = Field(default=1)
+    event_id: UUID = Field(default_factory=uuid4)
+    job_id: UUID = Field(default_factory=uuid4)
+    attempt_id: UUID
+    question_id: UUID
+    error_code: str = Field(min_length=1)
+    error_message: str = Field(min_length=1)
+    occurred_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+    correlation_id: str | None = None
+
+    @property
+    def submission_id(self) -> str:
+        return str(self.attempt_id)
