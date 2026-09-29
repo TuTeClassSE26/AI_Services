@@ -11,6 +11,10 @@ from aio_pika.abc import (
 
 from app.core.config import Settings
 from app.schemas.content_processing import CONTENT_PROCESS_REQUESTED_ROUTING_KEY
+from app.schemas.essay_grading import (
+    ESSAY_GRADING_REQUESTED_ROUTING_KEY,
+    RUBRIC_BATCH_GENERATION_REQUESTED_ROUTING_KEY,
+)
 from app.schemas.exam_imports import EXAM_IMPORT_REQUESTED_ROUTING_KEY
 
 
@@ -24,6 +28,8 @@ class DeclaredTopology:
     exam_import_retry_queue: AbstractRobustQueue
     content_process_queue: AbstractRobustQueue
     content_process_retry_queue: AbstractRobustQueue
+    essay_grading_queue: AbstractRobustQueue
+    essay_grading_retry_queue: AbstractRobustQueue
     dead_letter_queue: AbstractRobustQueue
 
 
@@ -118,9 +124,34 @@ async def declare_topology(
             "x-dead-letter-exchange": settings.rabbitmq_dead_letter_exchange,
         },
     )
-    for key in ("essay.grading.requested.v1", "ai.essay-grading.requested"):
+    essay_grading_keys = (
+        ESSAY_GRADING_REQUESTED_ROUTING_KEY,
+        "ai.essay-grading.requested",
+        "ai.essay-grading.requested.v1",
+        RUBRIC_BATCH_GENERATION_REQUESTED_ROUTING_KEY,
+        "ai.rubric.generate.batch",
+        "essay-grading-rubric-batch",
+        "submission.grading.requested.v1",
+        "ai.submission-grading.requested",
+        "submission-grading-batch",
+    )
+    for key in essay_grading_keys:
         await essay_grading_queue.bind(
             command_exchange,
+            routing_key=key,
+        )
+
+    essay_grading_retry_queue = await channel.declare_queue(
+        settings.rabbitmq_essay_grading_retry_queue,
+        durable=True,
+        arguments={
+            "x-message-ttl": settings.rabbitmq_retry_delay_ms,
+            "x-dead-letter-exchange": settings.rabbitmq_command_exchange,
+        },
+    )
+    for key in essay_grading_keys:
+        await essay_grading_retry_queue.bind(
+            retry_exchange,
             routing_key=key,
         )
 
@@ -133,5 +164,7 @@ async def declare_topology(
         exam_import_retry_queue=exam_import_retry_queue,
         content_process_queue=content_process_queue,
         content_process_retry_queue=content_process_retry_queue,
+        essay_grading_queue=essay_grading_queue,
+        essay_grading_retry_queue=essay_grading_retry_queue,
         dead_letter_queue=dead_letter_queue,
     )

@@ -14,8 +14,18 @@ api_router.include_router(
     tags=["essay-grading"],
 )
 api_router.include_router(
+    essay_grading.router,
+    prefix="/essay_grading",
+    tags=["essay-grading"],
+)
+api_router.include_router(
     content_processing.router,
     prefix="/content-processing",
+    tags=["content-processing"],
+)
+api_router.include_router(
+    content_processing.router,
+    prefix="/content_processing",
     tags=["content-processing"],
 )
 

@@ -66,6 +66,48 @@ MATH_GRADE_10_TAXONOMY: dict[str, list[str]] = {
     ],
 }
 
+MATH_GRADE_11_TAXONOMY: dict[str, list[str]] = {
+    "Hàm số lượng giác và phương trình lượng giác": [
+        "Khảo sát hàm số lượng giác",
+        "Giải phương trình lượng giác cơ bản và nâng cao",
+    ],
+    "Dãy số, cấp số cộng và cấp số nhân": [
+        "Dãy số và tính chất",
+        "Cấp số cộng",
+        "Cấp số nhân",
+    ],
+    "Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm": [
+        "Số trung bình, mốt, trung vị của mẫu số liệu ghép nhóm",
+        "Tứ phân vị của mẫu số liệu ghép nhóm",
+    ],
+    "Xác suất": [
+        "Biến cố hợp, biến cố giao, biến cố độc lập",
+        "Công thức cộng và công thức nhân xác suất",
+    ],
+}
+
+MATH_GRADE_12_TAXONOMY: dict[str, list[str]] = {
+    "Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số": [
+        "Tính đơn điệu và cực trị của hàm số",
+        "Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+        "Tiệm cận của đồ thị hàm số",
+    ],
+    "Vectơ và hệ tọa độ trong không gian": [
+        "Vectơ trong không gian",
+        "Hệ tọa độ Oxyz",
+        "Biểu diễn tọa độ điểm và vectơ trong không gian",
+    ],
+    "Các số đặc trưng đo độ phân tán của mẫu số liệu ghép nhóm": [
+        "Khoảng biến thiên và khoảng tứ phân vị của mẫu số liệu ghép nhóm",
+        "Phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm",
+    ],
+    "Biến ngẫu nhiên rời rạc và các số đặc trưng": [
+        "Biến ngẫu nhiên rời rạc và bảng phân bố xác suất",
+        "Các số đặc trưng của biến ngẫu nhiên rời rạc (Kỳ vọng, Phương sai, Độ lệch chuẩn)",
+        "Tính xác suất và các số đặc trưng trong bài toán thực tế thống kê",
+    ],
+}
+
 # Synonyms & alias normalization for fuzzy matching
 PROBLEM_TYPE_ALIASES: dict[str, str] = {
     "giai bat phuong trinh bac hai": "Giải bất phương trình bậc hai",
@@ -111,6 +153,36 @@ class MathTaxonomyResolver:
             return True
         normalized = problem_type.strip().lower()
         return normalized in GENERIC_DISALLOWED_PROBLEM_TYPES
+
+    def deduce_topic(self, raw_problem: str, grade: int = 10, current_topic: str | None = None) -> str:
+        """Deduce a precise canonical topic from problem text if topic is generic/missing."""
+        if current_topic and current_topic.strip() not in ("", "Tổng hợp", "Chưa xác định", "General", "Khác"):
+            return current_topic.strip()
+
+        problem_lower = raw_problem.lower()
+
+        # Keywords matching for Statistics & Discrete Random Variables
+        if any(w in problem_lower for w in ["biến ngẫu nhiên", "kỳ vọng", "phân bố xác suất", "kỳ vọng e(", "phương sai v("]):
+            return "Biến ngẫu nhiên rời rạc và các số đặc trưng"
+
+        if any(w in problem_lower for w in ["thời gian sử dụng", "thống kê", "số trung bình", "trung vị", "mốt", "phương sai", "độ lệch chuẩn", "bảng", "mẫu số liệu"]):
+            if grade == 12 or "biến ngẫu nhiên" in problem_lower:
+                return "Biến ngẫu nhiên rời rạc và các số đặc trưng"
+            elif grade == 11:
+                return "Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm"
+            else:
+                return "Các số đặc trưng đo xu thế trung tâm và độ phân tán"
+
+        if any(w in problem_lower for w in ["xác suất", "biến cố"]):
+            return "Xác suất"
+
+        if any(w in problem_lower for w in ["tam thức", "bất phương trình bậc hai", "xét dấu"]):
+            return "Bất phương trình bậc hai một ẩn"
+
+        if any(w in problem_lower for w in ["vectơ", "tọa độ"]):
+            return "Vectơ và các phép toán"
+
+        return current_topic.strip() if current_topic else "Biến ngẫu nhiên rời rạc và các số đặc trưng"
 
     def resolve(
         self,
@@ -159,13 +231,16 @@ class MathTaxonomyResolver:
 
         # Resolve topic & canonical existence
         resolved_topic = topic
-        if grade == 10:
-            canonical_topics = MATH_GRADE_10_TAXONOMY
-            # If topic not given, attempt finding topic containing this problem_type
-            if not resolved_topic and candidate_pt:
-                for t_name, pt_list in canonical_topics.items():
-                    if any(candidate_pt.lower() in p.lower() or p.lower() in candidate_pt.lower() for p in pt_list):
-                        resolved_topic = t_name
-                        break
+        canonical_topics = MATH_GRADE_10_TAXONOMY
+        if grade == 11:
+            canonical_topics = MATH_GRADE_11_TAXONOMY
+        elif grade == 12:
+            canonical_topics = MATH_GRADE_12_TAXONOMY
+
+        if not resolved_topic and candidate_pt:
+            for t_name, pt_list in canonical_topics.items():
+                if any(candidate_pt.lower() in p.lower() or p.lower() in candidate_pt.lower() for p in pt_list):
+                    resolved_topic = t_name
+                    break
 
         return True, resolved_topic, candidate_pt, errors

@@ -57,12 +57,8 @@ def fake_rubric_item() -> RetrievalResultItem:
 
 
 @pytest.mark.asyncio
-async def test_essay_grading_handler_happy_path(fake_rubric_item: RetrievalResultItem):
-    # Mock services
-    retrieval_mock = AsyncMock()
-    retrieval_mock.retrieve_reference_rubrics.return_value = [fake_rubric_item]
-
-    step_alignment_mock = AsyncMock()
+async def test_essay_grading_handler_happy_path():
+    pipeline_mock = AsyncMock()
     from app.schemas.essay_grading import EssayGradingResult, StepEvaluation
 
     mock_result = EssayGradingResult(
@@ -82,13 +78,11 @@ async def test_essay_grading_handler_happy_path(fake_rubric_item: RetrievalResul
         ],
         review_status=ReviewRiskLevel.LOW_RISK_READY_FOR_QUICK_APPROVAL,
     )
-    step_alignment_mock.evaluate_steps_tiered.return_value = mock_result
-    step_alignment_mock.evaluate_steps_with_llm.return_value = mock_result
+    pipeline_mock.grade_single_question.return_value = mock_result
 
     publisher_mock = AsyncMock()
     handler = EssayGradingHandler(
-        retrieval_service=retrieval_mock,
-        step_alignment_service=step_alignment_mock,
+        pipeline=pipeline_mock,
         event_publisher=publisher_mock,
     )
 
@@ -114,22 +108,21 @@ async def test_essay_grading_handler_happy_path(fake_rubric_item: RetrievalResul
     await handler.handle(job)
 
     # Assert
+    pipeline_mock.grade_single_question.assert_called_once()
     publisher_mock.publish.assert_called_once()
     routing_key, event = publisher_mock.publish.call_args[0]
     assert routing_key == ESSAY_GRADING_COMPLETED_ROUTING_KEY
     assert event.job_id == job_id
-    assert event.result.suggested_score == 1.0
+    assert event.score == 1.0
 
 
 @pytest.mark.asyncio
 async def test_essay_grading_handler_terminal_failure():
-    retrieval_mock = AsyncMock()
-    step_alignment_mock = MagicMock()
+    pipeline_mock = AsyncMock()
     publisher_mock = AsyncMock()
 
     handler = EssayGradingHandler(
-        retrieval_service=retrieval_mock,
-        step_alignment_service=step_alignment_mock,
+        pipeline=pipeline_mock,
         event_publisher=publisher_mock,
     )
 
@@ -161,162 +154,6 @@ async def test_essay_grading_handler_terminal_failure():
     assert event.job_id == job_id
     assert event.error_code == "RuntimeError"
     assert event.error_message == "Critical failure"
-
-
-@pytest.mark.asyncio
-async def test_essay_grading_handler_with_teacher_provided_rubric():
-    retrieval_mock = AsyncMock()
-    step_alignment_mock = AsyncMock()
-    publisher_mock = AsyncMock()
-
-    from app.schemas.chunk import SemanticCheckpoint, SolutionMethod
-    from app.schemas.essay_grading import EssayGradingResult, StepEvaluation
-
-    mock_result = EssayGradingResult(
-        submission_id="SUB_TEACHER_01",
-        question_id="Q_TEACHER_01",
-        reference_id="M_TEACHER",
-        reference_version=1,
-        max_possible_score=2.0,
-        suggested_score=2.0,
-        step_evaluations=[
-            StepEvaluation(
-                step_index=1,
-                status=StepEvaluationStatus.CORRECT,
-                deduction=0.0,
-                feedback="Chính xác",
-            )
-        ],
-        review_status=ReviewRiskLevel.LOW_RISK_READY_FOR_QUICK_APPROVAL,
-    )
-    step_alignment_mock.evaluate_steps_tiered.return_value = mock_result
-
-    handler = EssayGradingHandler(
-        retrieval_service=retrieval_mock,
-        step_alignment_service=step_alignment_mock,
-        event_publisher=publisher_mock,
-    )
-
-    from uuid import uuid4
-
-    job = EssayGradingRequested(
-        job_id=uuid4(),
-        correlation_id="CORR_TEACHER",
-        submission_id="SUB_TEACHER_01",
-        question_id="Q_TEACHER_01",
-        subject="Toán",
-        grade=10,
-        max_possible_score=2.0,
-        reference_method=SolutionMethod(
-            method_id="M_TEACHER",
-            method_name="Barem riêng của GV",
-            checkpoints=[
-                SemanticCheckpoint(
-                    step_order=1,
-                    name="Bước 1",
-                    expected_outcome="x = 1",
-                    is_mandatory=True,
-                )
-            ],
-        ),
-        student_work=StudentWorkExtraction(
-            submission_id="SUB_TEACHER_01",
-            question_id="Q_TEACHER_01",
-            steps=[ExtractedStudentStep(step_index=1, raw_text="x = 1")],
-        ),
-    )
-
-    await handler.handle(job)
-
-    # Retrieval should be bypassed
-    retrieval_mock.retrieve_reference_rubrics.assert_not_called()
-    publisher_mock.publish.assert_called_once()
-    routing_key, event = publisher_mock.publish.call_args[0]
-    assert routing_key == ESSAY_GRADING_COMPLETED_ROUTING_KEY
-    assert event.score == 2.0
-
-
-@pytest.mark.asyncio
-async def test_essay_grading_handler_dynamic_rubric_generation_fallback():
-    retrieval_mock = AsyncMock()
-    retrieval_mock.retrieve_reference_rubrics.return_value = []  # No exact RAG match
-
-    rubric_gen_mock = AsyncMock()
-    from app.schemas.chunk import SemanticCheckpoint, SolutionMethod
-    from app.services.essay_grading.rubric_generator import GeneratedRubricResult
-
-    gen_result = GeneratedRubricResult(
-        question_id="Q_DYNAMIC_01",
-        raw_problem="Đề bài tổng hợp",
-        solution_method=SolutionMethod(
-            method_id="M_SYNTH",
-            method_name="Phương pháp tổng hợp",
-            checkpoints=[
-                SemanticCheckpoint(
-                    step_order=1,
-                    name="Bước 1",
-                    expected_outcome="y = 2x",
-                    is_mandatory=True,
-                )
-            ],
-        ),
-    )
-    rubric_gen_mock.generate_rubric_for_question.return_value = gen_result
-
-    step_alignment_mock = AsyncMock()
-    from app.schemas.essay_grading import EssayGradingResult, StepEvaluation
-
-    mock_result = EssayGradingResult(
-        submission_id="SUB_DYN_01",
-        question_id="Q_DYNAMIC_01",
-        reference_id="M_SYNTH",
-        reference_version=1,
-        max_possible_score=1.0,
-        suggested_score=1.0,
-        step_evaluations=[
-            StepEvaluation(
-                step_index=1,
-                status=StepEvaluationStatus.CORRECT,
-                deduction=0.0,
-                feedback="Đúng",
-            )
-        ],
-        review_status=ReviewRiskLevel.LOW_RISK_READY_FOR_QUICK_APPROVAL,
-    )
-    step_alignment_mock.evaluate_steps_tiered.return_value = mock_result
-
-    publisher_mock = AsyncMock()
-    handler = EssayGradingHandler(
-        retrieval_service=retrieval_mock,
-        step_alignment_service=step_alignment_mock,
-        event_publisher=publisher_mock,
-        rubric_generator=rubric_gen_mock,
-    )
-
-    from uuid import uuid4
-
-    job = EssayGradingRequested(
-        job_id=uuid4(),
-        correlation_id="CORR_DYN",
-        submission_id="SUB_DYN_01",
-        question_id="Q_DYNAMIC_01",
-        subject="Toán",
-        grade=10,
-        max_possible_score=1.0,
-        student_work=StudentWorkExtraction(
-            submission_id="SUB_DYN_01",
-            question_id="Q_DYNAMIC_01",
-            steps=[ExtractedStudentStep(step_index=1, raw_text="y = 2x")],
-        ),
-    )
-
-    await handler.handle(job)
-
-    rubric_gen_mock.generate_rubric_for_question.assert_called_once()
-    publisher_mock.publish.assert_called_once()
-    routing_key, event = publisher_mock.publish.call_args[0]
-    assert routing_key == ESSAY_GRADING_COMPLETED_ROUTING_KEY
-    assert event.result.is_auto_generated_rubric is True
 
 
 def test_rubric_cache_lru_and_ttl():
@@ -366,3 +203,101 @@ async def test_step_alignment_tiered_fast_path():
     assert result.suggested_score == 2.0
     assert result.tier1_fully_resolved is True
     assert result.llm_adjudication_used is False
+
+
+@pytest.mark.asyncio
+async def test_batch_rubric_generation_handler_contract():
+    from uuid import uuid4
+    from app.schemas.essay_grading import (
+        BatchRubricGenerationRequested,
+        BatchRubricQuestionItem,
+        RUBRIC_BATCH_GENERATION_COMPLETED_ROUTING_KEY,
+    )
+    from app.services.essay_grading.rubric_generator import GeneratedRubricResult
+    from app.schemas.chunk import SolutionMethod, SemanticCheckpoint
+
+    batch_job_id = str(uuid4())
+    question_id = str(uuid4())
+
+    job = BatchRubricGenerationRequested(
+        batch_job_id=batch_job_id,
+        questions=[
+            BatchRubricQuestionItem(
+                question_id=question_id,
+                question_content="Cho phương trình x^2 - 4x + 2 = 0. Giải phương trình.",
+                max_score=10.0,
+                subject="Toán",
+                grade=10,
+                topic="Phương trình bậc hai",
+            )
+        ],
+    )
+
+    mock_generator = AsyncMock()
+    mock_generator.generate_rubrics_batch.return_value = [
+        GeneratedRubricResult(
+            question_id=question_id,
+            raw_problem="Cho phương trình x^2 - 4x + 2 = 0.",
+            rubric_id=str(uuid4()),
+            is_official=False,
+            core_concept="Giải phương trình bậc hai",
+            final_answer="x = 2 ± √2",
+            strategy_steps=["Tính Delta", "Suy ra nghiệm"],
+            common_pitfalls=["Nhầm dấu"],
+            solution_method=SolutionMethod(
+                method_id="M01",
+                method_name="Biệt thức Delta",
+                is_primary=True,
+                checkpoints=[
+                    SemanticCheckpoint(step_order=1, name="Biệt thức", expected_outcome="Delta=8", criteria="Tính đúng Delta", max_score=4.0),
+                    SemanticCheckpoint(step_order=2, name="Nghiệm", expected_outcome="x=2±√2", criteria="Rút gọn đúng", max_score=6.0),
+                ],
+            ),
+            methods=[
+                SolutionMethod(
+                    method_id="M01",
+                    method_name="Biệt thức Delta",
+                    is_primary=True,
+                    checkpoints=[
+                        SemanticCheckpoint(step_order=1, name="Biệt thức", expected_outcome="Delta=8", criteria="Tính đúng Delta", max_score=4.0),
+                        SemanticCheckpoint(step_order=2, name="Nghiệm", expected_outcome="x=2±√2", criteria="Rút gọn đúng", max_score=6.0),
+                    ],
+                )
+            ],
+        )
+    ]
+
+    publisher_mock = AsyncMock()
+    handler = EssayGradingHandler(
+        pipeline=AsyncMock(),
+        event_publisher=publisher_mock,
+        rubric_generator=mock_generator,
+    )
+
+    # Act
+    await handler.handle_batch_rubric_generation(job)
+
+    # Assert
+    publisher_mock.publish.assert_called_once()
+    routing_key, event = publisher_mock.publish.call_args[0]
+    assert routing_key == RUBRIC_BATCH_GENERATION_COMPLETED_ROUTING_KEY
+
+    event_payload = event.model_dump(mode="json")
+    assert "eventId" in event_payload
+    assert event_payload["status"] == "COMPLETED"
+    assert len(event_payload["rubrics"]) == 1
+
+    rubric_item = event_payload["rubrics"][0]
+    assert rubric_item["questionId"] == question_id
+    assert "rubricId" in rubric_item
+    assert rubric_item["isOfficial"] is False
+    assert rubric_item["coreConcept"] == "Giải phương trình bậc hai"
+    assert rubric_item["finalAnswer"] == "x = 2 ± √2"
+    assert len(rubric_item["methods"]) == 1
+
+    cps = rubric_item["methods"][0]["checkpoints"]
+    assert len(cps) == 2
+    assert cps[0]["stepOrder"] == 1
+    assert cps[0]["criteria"] == "Tính đúng Delta"
+    assert cps[0]["maxScore"] == 4.0
+

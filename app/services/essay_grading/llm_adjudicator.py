@@ -69,9 +69,17 @@ class LLMAdjudicationResponse(APIModel):
         True,
         description="Học sinh có đi đúng hướng theo phương pháp này không",
     )
+    is_valid_alternative_solution: bool = Field(
+        False,
+        description="True nếu học sinh trình bày CÁCH GIẢI KHÁC Barem chuẩn nhưng HOÀN TOÀN ĐÚNG VÀ CHẶT CHẼ",
+    )
+    alternative_solution_explanation: str | None = Field(
+        None,
+        description="Mô tả tóm tắt phương pháp/cách giải khác hợp lệ của học sinh",
+    )
     reasoning_summary: str = Field(
         ...,
-        description="Tóm tắt tổng quan về ưu/nhược điểm trong chuỗi lập luận của học sinh",
+        description="Lời nhận xét tổng quan mang phong cách sư phạm (như giáo viên nhận xét, khen ngợi hoặc nhắc nhở học sinh).",
     )
 
 
@@ -101,11 +109,23 @@ class LLMAdjudicator:
             "2. XÁC ĐỊNH LỖI ĐẦU TIÊN (is_first_meaningful_error):\n"
             "   - Đánh dấu is_first_meaningful_error=True DUY NHẤT cho mốc ĐẦU TIÊN mà học sinh bị sai (CALCULATION_ERROR, LOGIC_ERROR) hoặc bị thiếu (SKIPPED). Các mốc sau đó BẮT BUỘC đặt is_first_meaningful_error=False.\n"
             "3. FEEDBACK SƯ PHẠM:\n"
-            "   - Ngắn gọn, chuẩn xác, mang tính xây dựng sư phạm.\n"
-            "   - Nếu mốc làm đúng: Nhận xét ngắn gọn học sinh đã làm đúng mốc nào.\n"
-            "   - Nếu mốc là lỗi dây chuyền: Nêu rõ công thức bước này đúng theo số liệu sai trước đó.\n"
-            "   - Nếu mốc làm sai hoặc thiếu: Nêu rõ học sinh nhầm lẫn hoặc bỏ sót điều gì và kết quả đúng là bao nhiêu.\n"
-            "4. ĐẦY ĐỦ: BẮT BUỘC trả về đúng số lượng decisions tương ứng với tất cả các mốc trong Barem (checkpoint_step_order từ 1 đến N)."
+            "   - Ở từng mốc (feedback): Ngắn gọn, đi thẳng vào vấn đề. Nếu sai/thiếu, BẮT BUỘC chỉ rõ sai ở chi tiết toán học nào (VD: 'Sai dấu - thành + khi chuyển vế').\n"
+            "   - Ở tổng quan (reasoning_summary): Nhận xét trực tiếp, NGẮN GỌN (tối đa 1-2 câu). Nếu làm đúng: Nhận xét súc tích. Nếu có lỗi: BẮT BUỘC chỉ đích danh bản chất toán học của lỗi sai (VD: 'Sai dấu khi khai triển hằng đẳng thức ở bước 2' hoặc 'Quên nhân hệ số 2 khi tính đạo hàm'). TUYỆT ĐỐI KHÔNG nói chung chung kiểu 'Sai ở bước 2'. Phải nêu rõ sai cái gì để học sinh biết.\n"
+            "4. ĐẦY ĐỦ: BẮT BUỘC trả về đúng số lượng decisions tương ứng với tất cả các mốc trong Barem (checkpoint_step_order từ 1 đến N).\n"
+            "5. QUY TẮC CHẤM CÁCH GIẢI KHÁC / SÁNG TẠO (ALTERNATIVE SOLUTION RULE):\n"
+            "   - Theo Quy chế Khảo thí Quốc gia: Nếu học sinh trình bày CÁCH GIẢI KHÁC HOÀN TOÀN so với Barem chuẩn (ví dụ: dùng phương pháp hình học thuần túy thay vì tọa độ Oxyz, dùng bất đẳng thức / hàm số / sơ đồ khác Barem):\n"
+            "   - Bạn BẮT BUỘC thẩm định xem bài làm theo cách giải khác đó có ĐÚNG BẢN CHẤT TOÁN HỌC, ĐỦ ĐIỀU KIỆN VÀ LẬP LUẬN CHẶT CHẼ ra đáp số đúng hay không.\n"
+            "   - Nếu cách giải khác này HOÀN TOÀN ĐÚNG VÀ CHẶT CHẼ: BẮT BUỘC đặt `is_valid_alternative_solution = True`, ghi rõ mô tả cách giải khác vào `alternative_solution_explanation`. Đồng thời đối với các mốc Barem chuẩn, hãy gán status='CORRECT' cho tất cả các mốc tương đương để học sinh nhận ĐIỂM TỐI ĐA của câu đó.\n"
+            "   - TUYỆT ĐỐI KHÔNG trừ điểm hay đánh giá sai học sinh chỉ vì học sinh làm theo cách giải khác Barem chuẩn.\n"
+            "6. QUY TẮC TRÌNH TỰ & TÍNH PHỤ THUỘC LOGIC (NON-SEQUENTIAL ORDER & LOGICAL DEPENDENCY RULE):\n"
+            "   - ĐỐI VỚI CÁC BƯỚC ĐỘC LẬP: Học sinh có thể làm trước hay làm sau (ví dụ: đặt điều kiện xác định ở cuối bài, hoặc tính mốt trước trung vị). Bạn BẮT BUỘC phải quét tìm bằng chứng (student_evidence) trong TOÀN BỘ bài làm và cho điểm mốc đó nếu bản chất toán học đúng.\n"
+            "   - ĐỐI VỚI CÁC BƯỚC CÓ TÍNH PHỤ THUỘC LOGIC (Bước B bắt buộc phải dựa vào kết quả/điều kiện nền tảng của Bước A):\n"
+            "     + Nếu Học sinh tự dưng sử dụng kết quả của Bước A ở Bước B, nhưng Bước A HOÀN TOÀN CHƯA ĐƯỢC TÍNH TOÁN / CHƯA ĐƯỢC CHỨNG MINH ở bất kỳ đâu trong bài làm (công nhận kết quả vô căn cứ) -> BẮT BUỘC đánh giá Bước B là 'LOGIC_ERROR' (lỗi ngụy biện / dùng kết quả chưa chứng minh) và đánh giá Bước A là 'SKIPPED'.\n"
+            "     + Nếu Học sinh có trình bày Bước A trong bài làm và tạo nền tảng logic hợp lý cho Bước B (dù thứ tự viết có thể linh hoạt) -> Đánh giá status='CORRECT' bình thường.\n"
+            "7. QUY TẮC ĐỊNH DẠNG TOÁN HỌC (LATEX) TUYỆT ĐỐI NGHIÊM NGẶT:\n"
+            "   - TẤT CẢ biểu thức toán học, biến số, phân số phải được bao bọc bởi cặp dấu $...$ (VD: $x = 2$, $\\\\frac{1}{2}$, $\\\\Delta$).\n"
+            "   - VÌ ĐẦU RA LÀ JSON, BẠN BẮT BUỘC PHẢI ESCAPE DẤU BACKSLASH (\\) bằng 2 dấu backslash (\\\\). Tuyệt đối không để lỗi syntax JSON. Ví dụ: BẮT BUỘC viết '\\\\frac' thay vì '\\frac', '\\\\sqrt' thay vì '\\sqrt'.\n"
+            "   - BẮT BUỘC đóng mở ngoặc nhọn `{}` đầy đủ trong các lệnh LaTeX (VD: viết đúng $\\\\frac{1}{2}$, CẤM viết sai cú pháp như $\\\\frac 1 2$ hay $\\\\frac{1}2$).\n"
         )
 
         checkpoints_text = "\n".join(
@@ -113,6 +133,14 @@ class LLMAdjudicator:
                 f"- Mốc {cp.step_order} [{cp.name}]: Kỳ vọng đạt được -> {cp.expected_outcome} (Bắt buộc: {cp.is_mandatory})"
                 for cp in method.checkpoints
             ]
+        )
+
+        # Merge system instructions with Static context (Problem & Checkpoints Barem)
+        # OpenAI automatically caches this prefix across batch calls (>1024 tokens)
+        full_system_prompt = (
+            f"{system_prompt}\n\n"
+            f"=== ĐỀ BÀI GỐC CHUNG ===\n{raw_problem}\n\n"
+            f"=== BAREM CHUẨN - CÁC MỐC CẦN ĐẠT ({method.method_name}) ===\n{checkpoints_text}\n"
         )
 
         student_work_text = "\n".join(
@@ -123,14 +151,12 @@ class LLMAdjudicator:
         )
 
         user_prompt = (
-            f"### ĐỀ BÀI GỐC:\n{raw_problem}\n\n"
-            f"### BAREM CHUẨN - CÁC MỐC CẦN ĐẠT ({method.method_name}):\n{checkpoints_text}\n\n"
-            f"### TOÀN BỘ BÀI LÀM CỦA HỌC SINH:\n{student_work_text}\n\n"
-            "Hãy đối chiếu bài làm của học sinh với từng mốc trong Barem trên và đưa ra đánh giá cho tất cả các mốc."
+            f"=== TOÀN BỘ BÀI LÀM CỦA HỌC SINH CẦN CHẤM ===\n{student_work_text if student_work_text else '[Học sinh không có bài làm]'}\n\n"
+            "Hãy đối chiếu bài làm của học sinh ở trên với từng mốc trong Barem chuẩn (đã cung cấp ở System Prompt) và đưa ra đánh giá cho tất cả các mốc."
         )
 
         return [
-            {"role": "system", "content": system_prompt},
+            {"role": "system", "content": full_system_prompt},
             {"role": "user", "content": user_prompt},
         ]
 
@@ -149,9 +175,13 @@ class LLMAdjudicator:
             len(student_steps),
         )
 
+        from app.core.config import get_settings
+        selected_model = get_settings().openai_chat_model
+
         response = await self._llm.create_structured_completion(
             messages=messages,
             response_model=LLMAdjudicationResponse,
             temperature=0.0,
+            model=selected_model,
         )
         return response

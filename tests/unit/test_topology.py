@@ -1,0 +1,68 @@
+"""Unit tests for RabbitMQ topology declarations."""
+
+from unittest.mock import AsyncMock
+
+import pytest
+from app.core.config import Settings
+from app.messaging.topology import declare_topology
+from app.schemas.essay_grading import RUBRIC_BATCH_GENERATION_REQUESTED_ROUTING_KEY
+
+
+@pytest.mark.asyncio
+async def test_declare_topology_binds_rubric_generate_batch() -> None:
+    settings = Settings()
+
+    # Mock channel and exchanges
+    mock_channel = AsyncMock()
+
+    mock_command_exchange = AsyncMock(name="command_exchange")
+    mock_event_exchange = AsyncMock(name="event_exchange")
+    mock_retry_exchange = AsyncMock(name="retry_exchange")
+    mock_dl_exchange = AsyncMock(name="dead_letter_exchange")
+
+    mock_channel.declare_exchange.side_effect = [
+        mock_command_exchange,
+        mock_event_exchange,
+        mock_retry_exchange,
+        mock_dl_exchange,
+    ]
+
+    mock_exam_import_queue = AsyncMock(name="exam_import_queue")
+    mock_exam_import_retry_queue = AsyncMock(name="exam_import_retry_queue")
+    mock_content_process_queue = AsyncMock(name="content_process_queue")
+    mock_content_process_retry_queue = AsyncMock(name="content_process_retry_queue")
+    mock_dl_queue = AsyncMock(name="dl_queue")
+    mock_essay_grading_queue = AsyncMock(name="essay_grading_queue")
+    mock_essay_grading_retry_queue = AsyncMock(name="essay_grading_retry_queue")
+
+    mock_channel.declare_queue.side_effect = [
+        mock_exam_import_queue,
+        mock_exam_import_retry_queue,
+        mock_content_process_queue,
+        mock_content_process_retry_queue,
+        mock_dl_queue,
+        mock_essay_grading_queue,
+        mock_essay_grading_retry_queue,
+    ]
+
+    # Execute declare_topology
+    topology = await declare_topology(mock_channel, settings)
+
+    assert topology.essay_grading_queue == mock_essay_grading_queue
+    assert topology.essay_grading_retry_queue == mock_essay_grading_retry_queue
+
+    # Extract routing keys passed to bind
+    bound_routing_keys = [
+        c.kwargs.get("routing_key") if "routing_key" in c.kwargs else (c[1].get("routing_key") if len(c) > 1 and isinstance(c[1], dict) else None)
+        for c in mock_essay_grading_queue.bind.call_args_list
+    ]
+
+    assert RUBRIC_BATCH_GENERATION_REQUESTED_ROUTING_KEY in bound_routing_keys
+    assert "rubric.generate.batch" in bound_routing_keys
+    assert "ai.rubric.generate.batch" in bound_routing_keys
+
+    retry_bound_keys = [
+        c.kwargs.get("routing_key") if "routing_key" in c.kwargs else (c[1].get("routing_key") if len(c) > 1 and isinstance(c[1], dict) else None)
+        for c in mock_essay_grading_retry_queue.bind.call_args_list
+    ]
+    assert "rubric.generate.batch" in retry_bound_keys

@@ -15,6 +15,7 @@ from app.clients.base_llm import LLMClient
 from app.schemas.chunk import SemanticCheckpoint, SolutionMethod
 from app.schemas.common import APIModel
 from app.services.essay_grading.retrieval_service import HybridRetrievalService, RetrievalResultItem
+from app.services.essay_grading.step_alignment_service import StepAlignmentService
 from app.core.config import get_settings
 
 logger = logging.getLogger(__name__)
@@ -25,11 +26,14 @@ class GeneratedRubricResult(APIModel):
 
     question_id: str
     raw_problem: str
+    rubric_id: str | None = None
+    is_official: bool = False
     matched_chunk_id: str | None = None
     similarity_score: float = 0.0
     core_concept: str = ""
     final_answer: str = ""
     solution_method: SolutionMethod
+    methods: list[SolutionMethod] = Field(default_factory=list)
     strategy_steps: list[str] = Field(default_factory=list)
     common_pitfalls: list[str] = Field(default_factory=list)
 
@@ -60,13 +64,16 @@ class RubricGeneratorService:
         self,
         raw_problem: str,
         question_id: str = "custom_q",
-        subject: str = "Toán",
-        grade: int = 10,
+        subject: str | None = None,
+        grade: int | None = None,
         topic: str | None = None,
         lesson_context: Any | None = None,
+        teacher_feedback: str | None = None,
+        current_rubric: Any | None = None,
+        max_score: float = 1.0,
     ) -> GeneratedRubricResult:
         """Generate a complete rubric for a problem text using RAG context and LessonContext."""
-        logger.info("Generating Rubric for question_id=%s, subject=%s, grade=%d", question_id, subject, grade)
+        logger.info("Generating Rubric for question_id=%s, subject=%s, grade=%s", question_id, subject, grade)
 
         # 1. RAG Retrieval: Tìm kiếm các chunk bài tập / barem tương đồng nhất
         context_prefix = []
@@ -111,9 +118,11 @@ class RubricGeneratorService:
             matched_chunk_id = best_match.chunk_id
             similarity_score = best_match.final_score
             
-            # Nếu bài toán gần như trùng khớp hoàn toàn (Similarity rất cao >= 0.88), dùng ngay barem đã seed
-            if similarity_score >= 0.88 and best_match.payload.checkpoints:
-                logger.info("Exact/High similarity RAG match (score=%.4f). Reusing seeded rubric.", similarity_score)
+            # Nếu bài toán gần như trùng khớp hoàn toàn (Similarity rất cao >= threshold bypass) VÀ KHÔNG CÓ FEEDBACK CỦA GV, dùng ngay barem đã seed
+            bypass_threshold = get_settings().rag_rubric_bypass_similarity_threshold
+            if similarity_score >= bypass_threshold and best_match.payload.checkpoints and not teacher_feedback:
+                logger.info("Exact/High similarity RAG match (score=%.4f >= %.2f). Reusing seeded rubric.", similarity_score, bypass_threshold)
+                matched_checkpoints = self._apply_dynamic_step_scores(best_match.payload.checkpoints, max_score)
                 return GeneratedRubricResult(
                     question_id=question_id,
                     raw_problem=raw_problem,
@@ -125,7 +134,7 @@ class RubricGeneratorService:
                         method_id=best_match.payload.method_id or "M01",
                         method_name=best_match.payload.method_name or "Phương pháp chuẩn SGK",
                         is_primary=True,
-                        checkpoints=best_match.payload.checkpoints,
+                        checkpoints=matched_checkpoints,
                     ),
                     strategy_steps=best_match.payload.strategy_steps or [],
                     common_pitfalls=best_match.payload.common_pitfalls or [],
@@ -153,6 +162,9 @@ TRI THỨC THAM KHẢO TỪ SGK/CHUYÊN ĐỀ (ĐỘ TƯƠNG ĐỒNG: {similarit
             if teacher_note:
                 lesson_prompt_extra += f"- Ghi chú sư phạm của Giáo viên: {teacher_note}\n"
 
+        if teacher_feedback:
+            lesson_prompt_extra += f"\nYÊU CẦU ĐIỀU CHỈNH TỪ GIÁO VIÊN:\n{teacher_feedback}\n"
+
         # 2. LLM Synthesis Prompt
         system_prompt = (
             "Bạn là Chuyên gia Khảo thí và Thiết kế Barem Toán học Trung học Phổ thông (Chương trình GDPT 2018).\n"
@@ -161,7 +173,10 @@ TRI THỨC THAM KHẢO TỪ SGK/CHUYÊN ĐỀ (ĐỘ TƯƠNG ĐỒNG: {similarit
             "QUY TẮC THIẾT KẾ BAREM:\n"
             "1. Chia nhỏ barem thành các bước logic độc lập (3 - 6 bước).\n"
             "2. KHÔNG hardcode điểm số cụ thể (để hệ thống tự chia điểm động theo max_score).\n"
-            "3. Mỗi checkpoint cần có: step_order (1, 2, 3..), name (tên bước ngắn gọn), expected_outcome (kết quả/công thức bắt buộc của bước đó bọc trong LaTeX $...$), is_mandatory (true/false).\n"
+            "3. Phân tách RÕ RÀNG 2 trường dữ liệu cho từng checkpoint:\n"
+            "   - `name`: Tên/Tiêu đề ngắn gọn của bước làm (Ví dụ: 'Phương trình tham số đường thẳng AB', 'Điều kiện xác định của phương trình').\n"
+            "   - `expected_outcome`: BẮT BUỘC chứa nội dung lời giải chi tiết, công thức biến đổi toán học, phương trình hoặc đáp số cụ thể của bước đó, bọc trong LaTeX $...$ nếu có (Ví dụ: '$\\ell(t) = A + t\\overrightarrow{AB} = (120+60t, -50+80t)$ với $t=0$ tại 7h'). KHÔNG ĐƯỢC để trống hoặc chỉ ghi chung chung như 'Đúng'.\n"
+            "   - `is_mandatory`: true/false chỉ định bước bắt buộc.\n"
             "4. Định dạng đáp án cuối cùng dạng $a)$, $b)$, $c)$...\n"
         )
 
@@ -183,6 +198,13 @@ Hãy phân tích, giải chi tiết và trả về JSON theo đúng định dạ
                 response_model=LLMRubricSynthesisOutput,
             )
 
+            scaled_checkpoints = self._apply_dynamic_step_scores(llm_result.checkpoints, max_score)
+            primary_m = SolutionMethod(
+                method_id="M01",
+                method_name=llm_result.method_name,
+                is_primary=True,
+                checkpoints=scaled_checkpoints,
+            )
             return GeneratedRubricResult(
                 question_id=question_id,
                 raw_problem=raw_problem,
@@ -190,18 +212,26 @@ Hãy phân tích, giải chi tiết và trả về JSON theo đúng định dạ
                 similarity_score=similarity_score,
                 core_concept=llm_result.core_concept,
                 final_answer=llm_result.final_answer,
-                solution_method=SolutionMethod(
-                    method_id="M01",
-                    method_name=llm_result.method_name,
-                    is_primary=True,
-                    checkpoints=llm_result.checkpoints,
-                ),
+                solution_method=primary_m,
+                methods=[primary_m],
                 strategy_steps=llm_result.strategy_steps,
                 common_pitfalls=llm_result.common_pitfalls,
             )
         except Exception as e:
             logger.exception("Error in LLM rubric synthesis for question_id=%s: %s", question_id, e)
             # Fallback nếu LLM gặp sự cố
+            fallback_cps = [
+                SemanticCheckpoint(step_order=1, name="Điều kiện / Đặt vấn đề", expected_outcome="Biểu thức hoặc điều kiện xác định của bài toán", is_mandatory=True),
+                SemanticCheckpoint(step_order=2, name="Biến đổi & Tính toán", expected_outcome="Các bước biến đổi toán học và tính toán trung gian", is_mandatory=True),
+                SemanticCheckpoint(step_order=3, name="Kết luận đáp số", expected_outcome="Đáp số cuối cùng của bài toán", is_mandatory=True),
+            ]
+            scaled_fallback_cps = self._apply_dynamic_step_scores(fallback_cps, max_score)
+            fallback_m = SolutionMethod(
+                method_id="FALLBACK_M01",
+                method_name="Barem chuẩn",
+                is_primary=True,
+                checkpoints=scaled_fallback_cps,
+            )
             return GeneratedRubricResult(
                 question_id=question_id,
                 raw_problem=raw_problem,
@@ -209,19 +239,25 @@ Hãy phân tích, giải chi tiết và trả về JSON theo đúng định dạ
                 similarity_score=similarity_score,
                 core_concept="Thiết lập điều kiện, biến đổi phương trình và kết luận nghiệm.",
                 final_answer="Đang cập nhật",
-                solution_method=SolutionMethod(
-                    method_id="FALLBACK_M01",
-                    method_name="Barem chuẩn",
-                    is_primary=True,
-                    checkpoints=[
-                        SemanticCheckpoint(step_order=1, name="Điều kiện / Đặt vấn đề", expected_outcome="Đúng", is_mandatory=True),
-                        SemanticCheckpoint(step_order=2, name="Biến đổi & Tính toán", expected_outcome="Đúng", is_mandatory=True),
-                        SemanticCheckpoint(step_order=3, name="Kết luận đáp số", expected_outcome="Đúng", is_mandatory=True),
-                    ],
-                ),
+                solution_method=fallback_m,
+                methods=[fallback_m],
                 strategy_steps=[],
                 common_pitfalls=[],
             )
+
+    @staticmethod
+    def _apply_dynamic_step_scores(
+        checkpoints: list[SemanticCheckpoint],
+        max_score: float,
+    ) -> list[SemanticCheckpoint]:
+        """Calculates and assigns dynamic max_score for each checkpoint in the generated rubric."""
+        if not checkpoints:
+            return checkpoints
+        step_scores = StepAlignmentService.calculate_step_max_scores(checkpoints, max_score)
+        for idx, cp in enumerate(checkpoints):
+            if idx < len(step_scores):
+                cp.max_score = step_scores[idx]
+        return checkpoints
 
     async def save_rubric_to_database(self, question_id: str, rubric_result: GeneratedRubricResult) -> bool:
         """Lưu Barem (Rubric JSON) trực tiếp vào bảng AssignmentQuestions hoặc Knowledge Base để tái sử dụng."""
@@ -246,3 +282,31 @@ Hãy phân tích, giải chi tiết và trả về JSON theo đúng định dạ
         except Exception as e:
             logger.warning("Could not persist rubric to database for question_id=%s: %s", question_id, e)
             return False
+
+    async def generate_rubrics_batch(
+        self,
+        items: list[dict[str, Any]],
+    ) -> list[GeneratedRubricResult]:
+        """Generate rubrics for multiple questions sequentially or in parallel."""
+        logger.info("Starting batch rubric generation for %d questions...", len(items))
+        results = []
+        for idx, item in enumerate(items):
+            max_score = float(item.get("max_score") or 1.0)
+            grade_val = item.get("grade")
+            grade = int(grade_val) if grade_val is not None else None
+            res = await self.generate_rubric_for_question(
+                raw_problem=item.get("raw_problem", ""),
+                question_id=item.get("question_id", f"q_{idx}"),
+                subject=item.get("subject"),
+                grade=grade,
+                topic=item.get("topic"),
+                lesson_context=item.get("lesson_context"),
+                max_score=max_score,
+            )
+            results.append(res)
+        logger.info(
+            "Completed batch rubric generation (%d rubrics):\n%s",
+            len(results),
+            json.dumps([r.model_dump(mode="json", by_alias=True) for r in results], ensure_ascii=False, indent=2),
+        )
+        return results

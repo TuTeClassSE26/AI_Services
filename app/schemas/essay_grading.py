@@ -5,13 +5,17 @@ Source of Truth:
 - docs/AI_ESSAY_GRADING_MASTER_IMPLEMENTATION_PLAN.md
 """
 
+import json
 from datetime import UTC, datetime
 from enum import StrEnum
 from typing import Any, Literal
 from uuid import UUID, uuid4
 
-from pydantic import Field, model_validator
+from pydantic import AliasChoices, Field, field_validator, model_validator
 
+from app.core.config import get_settings
+from app.schemas.chunk import SemanticCheckpoint
+from app.schemas.chunk import SolutionMethod as ChunkSolutionMethod
 from app.schemas.common import APIModel
 from app.schemas.exam_imports import BoundingBox
 from app.schemas.jobs import BaseJobMessage, JobType
@@ -198,9 +202,6 @@ class KeyStep(APIModel):
     deduction_rules: list[str] = Field(default_factory=list)
 
 
-from app.schemas.chunk import SemanticCheckpoint, SolutionMethod as ChunkSolutionMethod
-
-
 class SolutionMethod(APIModel):
     """A distinct valid solving method for a STEM problem."""
 
@@ -252,7 +253,7 @@ class ReferenceKnowledge(APIModel):
     expected_final_answers: list[str] = Field(min_length=1)
     common_errors: list[CommonErrorPattern] = Field(default_factory=list)
     prompt_version: str = "prompt-ref-v1"
-    model_name: str = "gpt-4o-mini"
+    model_name: str = Field(default_factory=lambda: get_settings().openai_chat_model)
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
 
@@ -265,7 +266,7 @@ class ExtractedStudentStep(APIModel):
     """One extracted line/step from the student's handwritten or typed submission."""
 
     step_index: int = Field(ge=1)
-    raw_text: str = Field(min_length=1)
+    raw_text: str = Field(default="", min_length=0)
     latex_content: str | None = None
     confidence: float = Field(default=1.0, ge=0.0, le=1.0)
     bbox: BoundingBox | None = None
@@ -284,12 +285,41 @@ class StudentWorkExtraction(APIModel):
 class LessonContext(APIModel):
     """Thông tin buổi học ánh xạ trực tiếp từ bảng public.Lessons của C# Backend."""
 
-    lesson_id: str | None = Field(default=None, description="UUID của buổi học (Lessons.LessonId)")
-    lesson_title: str | None = Field(default=None, description="Tên bài học (Lessons.Title)")
-    content_summary: str | None = Field(default=None, description="Tóm tắt kiến thức trọng tâm (Lessons.ContentSummary)")
-    teacher_note: str | None = Field(default=None, description="Ghi chú sư phạm của giáo viên (Lessons.TeacherNote)")
-    subject: str = Field(default="Toán", description="Môn học")
-    grade: int = Field(default=10, ge=1, le=12, description="Khối lớp")
+    lesson_id: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("lesson_id", "lessonId", "sessionId", "session_id", "id"),
+        description="UUID của buổi học (Lessons.LessonId)",
+    )
+    lesson_title: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("lesson_title", "lessonTitle", "title", "Title", "name"),
+        description="Tên bài học (Lessons.Title)",
+    )
+    chapter: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("chapter", "chapter_title", "chapterTitle", "ChapterTitle"),
+        description="Tên chương học",
+    )
+    content_summary: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("content_summary", "contentSummary", "learning_objectives", "learningObjectives", "description", "Description"),
+        description="Tóm tắt kiến thức trọng tâm (Lessons.ContentSummary)",
+    )
+    teacher_note: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("teacher_note", "teacherNote", "TeacherNote", "note"),
+        description="Ghi chú sư phạm của giáo viên (Lessons.TeacherNote)",
+    )
+    subject: str = Field(
+        default="Toán",
+        validation_alias=AliasChoices("subject", "subject_name", "subjectName"),
+        description="Môn học",
+    )
+    grade: int = Field(
+        default=10,
+        validation_alias=AliasChoices("grade", "grade_level", "gradeLevel", "grade_number"),
+        description="Khối lớp",
+    )
 
 
 class StepEvaluation(APIModel):
@@ -316,25 +346,33 @@ class EssayGradingResult(APIModel):
     reference_version: int = Field(ge=1)
     detected_method_id: str | None = None
     detected_method_name: str | None = None
+    detected_alternative_method: bool = Field(
+        default=False,
+        description="True nếu học sinh giải theo cách khác Barem chuẩn nhưng hoàn toàn đúng và chặt chẽ",
+    )
     method_match_confidence: float = Field(default=1.0, ge=0.0, le=1.0)
     max_possible_score: float = Field(ge=0.0)
     suggested_score: float = Field(ge=0.0)
     step_evaluations: list[StepEvaluation] = Field(default_factory=list)
     review_status: ReviewRiskLevel = ReviewRiskLevel.LOW_RISK_READY_FOR_QUICK_APPROVAL
     teacher_review_reasons: list[str] = Field(default_factory=list)
-    
+
     # Flags cảnh báo rủi ro (Human-in-the-loop)
     is_auto_generated_rubric: bool = Field(
-        default=False, 
+        default=False,
         description="True nếu câu hỏi chưa có Barem gốc và AI phải tự động sinh Barem tạm thời",
     )
     warning_message: str | None = Field(
-        default=None, 
+        default=None,
         description="Thông báo cảnh báo hiển thị trên banner Frontend cho Giáo viên",
     )
     lesson_context: LessonContext | None = Field(
-        default=None, 
+        default=None,
         description="Ngữ cảnh bài học áp dụng được dùng để chấm",
+    )
+    overall_feedback: str | None = Field(
+        default=None,
+        description="Nhận xét tổng quan của AI mang phong cách sư phạm",
     )
 
     tier1_fully_resolved: bool = True
@@ -373,7 +411,7 @@ class GradingAuditTrace(APIModel):
     verifier_results: list[dict[str, Any]] = Field(default_factory=list)
     llm_adjudicator_reason: str | None = None
     prompt_version: str = "prompt-grade-v1"
-    model_name: str = "gpt-4o-mini"
+    model_name: str = Field(default_factory=lambda: get_settings().openai_chat_model)
     tier_resolved: str = "TIER_1_DETERMINISTIC"
     token_cost: int = Field(default=0, ge=0)
     latency_ms: int = Field(default=0, ge=0)
@@ -415,22 +453,53 @@ class EssayGradingRequested(BaseJobMessage):
     """Command payload sent by C# Backend when student submits an essay answer."""
 
     job_type: Literal[JobType.ESSAY_GRADING] = JobType.ESSAY_GRADING
-    submission_id: str = Field(min_length=1)
-    question_id: str = Field(min_length=1)
+    submission_id: str = Field(
+        ...,
+        validation_alias=AliasChoices("submission_id", "submissionId", "attempt_id", "attemptId"),
+        min_length=1,
+    )
+    question_id: str = Field(
+        ...,
+        validation_alias=AliasChoices("question_id", "questionId"),
+        min_length=1,
+    )
     subject: str = Field(default="Toán", min_length=1)
     grade: int | None = Field(default=10, ge=1, le=12)
-    max_possible_score: float = Field(default=1.0, gt=0.0)
+    max_possible_score: float = Field(
+        default=1.0,
+        validation_alias=AliasChoices("max_possible_score", "maxPossibleScore", "maxScore"),
+        gt=0.0,
+    )
     topic: str | None = None
-    question_text: str | None = None
-    reference_method: SolutionMethod | ChunkSolutionMethod | dict[str, Any] | None = Field(
+    question_text: str | None = Field(
         default=None,
+        validation_alias=AliasChoices("question_text", "questionText", "rawProblem", "raw_problem"),
+    )
+    reference_method: SolutionMethod | ChunkSolutionMethod | dict[str, Any] | str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("reference_method", "referenceMethod", "rubric"),
         description="Custom rubric/method provided by teacher (if already configured, bypasses RAG)",
     )
+
+    @field_validator("reference_method", mode="before")
+    @classmethod
+    def _parse_reference_method_str(cls, val: Any) -> Any:
+        """Parse JSON string into dict if C# Backend sends double-encoded JSON string for rubric."""
+        if isinstance(val, str) and val.strip().startswith("{"):
+            try:
+                return json.loads(val)
+            except Exception:
+                return val
+        return val
     lesson_context: LessonContext | None = Field(
         default=None,
+        validation_alias=AliasChoices("lesson_context", "lessonContext"),
         description="Thông tin buổi học từ bảng Lessons",
     )
-    student_work: StudentWorkExtraction
+    student_work: StudentWorkExtraction = Field(
+        ...,
+        validation_alias=AliasChoices("student_work", "studentWork", "studentAnswer", "student_answer"),
+    )
 
 
 class EssayGradingCompleted(APIModel):
@@ -473,3 +542,226 @@ class EssayGradingFailed(APIModel):
     @property
     def submission_id(self) -> str:
         return str(self.attempt_id)
+
+
+# ==========================================
+# 5. WHOLE SUBMISSION BATCH GRADING SCHEMAS
+# ==========================================
+
+SUBMISSION_GRADING_REQUESTED_ROUTING_KEY = "submission.grading.requested.v1"
+SUBMISSION_GRADING_COMPLETED_ROUTING_KEY = "submission.grading.completed.v1"
+SUBMISSION_GRADING_FAILED_ROUTING_KEY = "submission.grading.failed.v1"
+
+
+class SubmissionGradingFailed(APIModel):
+    """Event published when an entire student submission batch fails to grade."""
+
+    schema_version: int = Field(default=1)
+    event_id: UUID = Field(default_factory=uuid4)
+    job_id: UUID = Field(default_factory=uuid4)
+    submission_id: UUID
+    student_id: str | None = None
+    error_code: str = Field(min_length=1)
+    error_message: str = Field(min_length=1)
+    occurred_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+class SubmissionQuestionAnswer(APIModel):
+    """Single question item inside a full student submission."""
+
+    question_id: str = Field(
+        ...,
+        validation_alias=AliasChoices("question_id", "questionId", "id"),
+    )
+    question_text: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("question_text", "questionText", "rawProblem", "raw_problem"),
+    )
+    max_possible_score: float = Field(
+        default=1.0,
+        validation_alias=AliasChoices("max_possible_score", "maxPossibleScore", "maxScore"),
+        gt=0.0,
+    )
+    reference_method: SolutionMethod | ChunkSolutionMethod | dict[str, Any] | str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("reference_method", "referenceMethod", "rubric"),
+    )
+
+    @field_validator("reference_method", mode="before")
+    @classmethod
+    def _parse_reference_method_str(cls, val: Any) -> Any:
+        """Parse JSON string into dict if C# Backend sends double-encoded JSON string for rubric."""
+        if isinstance(val, str) and val.strip().startswith("{"):
+            try:
+                return json.loads(val)
+            except Exception:
+                return val
+        return val
+    student_work: StudentWorkExtraction = Field(
+        ...,
+        validation_alias=AliasChoices("student_work", "studentWork", "studentAnswer", "student_answer"),
+    )
+
+
+class SubmissionGradingRequested(BaseJobMessage):
+    """Command payload sent by C# Backend for a full student submission (containing N questions)."""
+
+    job_type: Literal[JobType.ESSAY_GRADING] = JobType.ESSAY_GRADING
+    submission_id: str = Field(
+        ...,
+        validation_alias=AliasChoices("submission_id", "submissionId", "attempt_id", "attemptId"),
+        min_length=1,
+    )
+    student_id: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("student_id", "studentId"),
+    )
+    assignment_id: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("assignment_id", "assignmentId"),
+    )
+    subject: str = Field(default="Toán", min_length=1)
+    grade: int | None = Field(default=10, ge=1, le=12)
+    topic: str | None = None
+    lesson_context: LessonContext | None = Field(
+        default=None,
+        validation_alias=AliasChoices("lesson_context", "lessonContext"),
+    )
+    questions: list[SubmissionQuestionAnswer] = Field(
+        ...,
+        validation_alias=AliasChoices("questions", "answers", "essayQuestions"),
+        min_length=1,
+    )
+
+
+class QuestionGradingDetail(APIModel):
+    """Grading result for a single question within a submission batch."""
+
+    question_id: UUID
+    score: float = Field(default=0.0)
+    max_possible_score: float = Field(default=1.0)
+    feedback: str = Field(default="")
+    rubric_breakdown: str | None = None
+    step_alignment_details: str | None = None
+
+
+class SubmissionGradingCompleted(APIModel):
+    """Event published when an entire student submission (all N questions) finishes grading."""
+
+    schema_version: int = Field(default=1)
+    event_id: UUID = Field(default_factory=uuid4)
+    job_id: UUID = Field(default_factory=uuid4)
+    submission_id: UUID
+    student_id: str | None = None
+    total_score: float = Field(default=0.0)
+    total_max_score: float = Field(default=0.0)
+    graded_questions: list[QuestionGradingDetail] = Field(default_factory=list)
+    overall_feedback: str | None = None
+    occurred_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+# ==========================================
+# 6. BATCH RUBRIC GENERATION RABBITMQ SCHEMAS
+# ==========================================
+
+RUBRIC_BATCH_GENERATION_REQUESTED_ROUTING_KEY = "rubric.generate.batch"
+RUBRIC_BATCH_GENERATION_COMPLETED_ROUTING_KEY = "rubric.generate.batch.completed"
+RUBRIC_BATCH_GENERATION_FAILED_ROUTING_KEY = "rubric.generate.batch.failed"
+
+
+class BatchRubricQuestionItem(APIModel):
+    """Question item within a BatchRubricGenerationRequested message."""
+
+    question_id: str = Field(
+        ...,
+        validation_alias=AliasChoices("question_id", "questionId", "id", "question_code"),
+    )
+    question_content: str = Field(
+        ...,
+        validation_alias=AliasChoices("question_content", "questionContent", "content", "raw_problem", "rawProblem", "problem_text"),
+    )
+    max_score: float = Field(
+        default=1.0,
+        validation_alias=AliasChoices("max_score", "maxScore"),
+    )
+    subject: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("subject", "subjectName", "subject_name"),
+    )
+    grade_level: int | None = Field(
+        default=None,
+        validation_alias=AliasChoices("grade_level", "gradeLevel", "grade", "grade_number"),
+    )
+    chapter_title: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("chapter_title", "chapterTitle", "topic", "chapter"),
+    )
+    lesson_title: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("lesson_title", "lessonTitle"),
+    )
+    session_info: LessonContext | None = Field(
+        default=None,
+        validation_alias=AliasChoices("session_info", "sessionInfo", "lesson_context", "lessonContext"),
+    )
+
+
+class BatchRubricGenerationRequested(BaseJobMessage):
+    """Command payload received from RabbitMQ when C# Backend publishes a batch rubric generation job."""
+
+    job_type: JobType = JobType.ESSAY_GRADING
+    batch_job_id: str = Field(
+        ...,
+        validation_alias=AliasChoices("batch_job_id", "batchJobId", "batch_id", "batchId"),
+    )
+    job_id: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("job_id", "jobId"),
+    )
+    assignment_id: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("assignment_id", "assignmentId"),
+    )
+    subject: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("subject", "subjectName", "subject_name"),
+    )
+    grade_level: int | None = Field(
+        default=None,
+        validation_alias=AliasChoices("grade_level", "gradeLevel", "grade", "grade_number"),
+    )
+    topic: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("topic", "chapter_title", "chapterTitle", "chapter"),
+    )
+    lesson_context: LessonContext | None = Field(
+        default=None,
+        validation_alias=AliasChoices("lesson_context", "lessonContext", "session_info", "sessionInfo"),
+    )
+    questions: list[BatchRubricQuestionItem] = Field(..., min_length=1)
+
+
+class BatchRubricGenerationCompleted(APIModel):
+    """Event payload published to RabbitMQ when batch rubric generation completes."""
+
+    event_id: UUID = Field(default_factory=uuid4)
+    batch_job_id: UUID
+    job_id: UUID | None = None
+    assignment_id: UUID | None = None
+    status: str = "COMPLETED"
+    total_count: int
+    success_count: int
+    rubrics: list[dict[str, Any]] = Field(default_factory=list)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+class BatchRubricGenerationFailed(APIModel):
+    """Event payload published to RabbitMQ when batch rubric generation fails."""
+
+    batch_job_id: UUID
+    job_id: UUID | None = None
+    assignment_id: UUID | None = None
+    status: str = "FAILED"
+    error_code: str
+    error_message: str
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))

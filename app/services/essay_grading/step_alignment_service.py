@@ -67,37 +67,10 @@ class StepAlignmentService:
         submission_id: str = "SUB_DEMO",
         question_id: str = "Q_DEMO",
     ) -> EssayGradingResult:
-        """2-Tier Cascading Engine: Tier 1 fast-path if confident, fallback to Tier 2 LLM."""
-        # 1. Chạy Tier 1 (Deterministic mathematical & exact outcome matching)
-        tier1_result = self.evaluate_steps(
-            student_steps=student_steps,
-            reference_method=reference_method,
-            max_possible_score=max_possible_score,
-            submission_id=submission_id,
-            question_id=question_id,
-        )
-
-        # 2. Điều kiện Fast-Path: Học sinh làm đúng 100% tất cả các bước chuẩn
-        all_steps_correct = (
-            len(tier1_result.step_evaluations) == len(reference_method.checkpoints)
-            and all(step.status == StepEvaluationStatus.CORRECT for step in tier1_result.step_evaluations)
-            and tier1_result.suggested_score == max_possible_score
-        )
-
-        if all_steps_correct:
-            logger.info(
-                "Tier 1 Deterministic Fast-Path MATCHED for submission=%s question=%s (Score: %.2f/%.2f) - Skipped LLM (0 tokens)",
-                submission_id,
-                question_id,
-                tier1_result.suggested_score,
-                max_possible_score,
-            )
-            return tier1_result
-
-        # 3. Nếu Tier 1 phát hiện có lỗi sai (CALCULATION_ERROR), thiếu bước (SKIPPED), hoặc không chắc chắn -> Kích hoạt Tier 2 (LLM Adjudicator)
+        """Always route essay grading to Tier 2 LLM Adjudicator for deep pedagogical and mathematical logic reasoning."""
         if self._adjudicator:
             logger.info(
-                "Tier 1 detected discrepancy/errors for submission=%s question=%s. Escalating to Tier 2 LLM Adjudicator...",
+                "Routing submission=%s question=%s directly to Tier 2 LLM Adjudicator for deep logic verification...",
                 submission_id,
                 question_id,
             )
@@ -110,7 +83,14 @@ class StepAlignmentService:
                 question_id=question_id,
             )
 
-        return tier1_result
+        logger.warning("LLM Adjudicator not configured! Falling back to Tier 1 deterministic alignment.")
+        return self.evaluate_steps(
+            student_steps=student_steps,
+            reference_method=reference_method,
+            max_possible_score=max_possible_score,
+            submission_id=submission_id,
+            question_id=question_id,
+        )
 
     async def evaluate_steps_with_llm(
         self,
@@ -176,20 +156,14 @@ class StepAlignmentService:
                 or decision.consequential_error
             )
 
-            # Pedagogical Auto-Correction: If a previous step already had a meaningful error,
-            # subsequent calculation errors are consequential carry-over errors from that initial mistake.
-            if has_error and decision.status == StepEvaluationStatus.CALCULATION_ERROR:
-                is_consequential = True
-
             if decision.status == StepEvaluationStatus.CORRECT:
                 earned_score += step_score_cap
                 deduction = 0.0
                 is_first_error = False
                 consequential = False
             elif is_consequential:
-                # Lỗi dây chuyền: không trừ điểm bước này theo chuẩn sư phạm STEM
-                deduction = 0.0
-                earned_score += step_score_cap
+                # Lỗi dây chuyền: trừ 100% điểm bước này do đáp số/kết quả mốc này bị sai theo
+                deduction = step_score_cap
                 is_first_error = False
                 consequential = True
                 has_error = True
@@ -207,12 +181,16 @@ class StepAlignmentService:
                     is_first_meaningful_error=is_first_error,
                     consequential_error=consequential,
                     deduction=deduction,
-                    feedback=decision.feedback if not is_consequential else f"{decision.feedback} (Lỗi dây chuyền do kết quả trước đó, châm chước không trừ điểm)",
+                    feedback=decision.feedback if not is_consequential else f"{decision.feedback} (Lỗi dây chuyền do kết quả trước đó chưa đúng)",
                     evidence=decision.student_evidence,
                     verifier_type=VerifierType.LLM_ADJUDICATOR,
                     confidence=decision.confidence,
                 )
             )
+
+        is_alt_method = bool(getattr(llm_response, "is_valid_alternative_solution", False))
+        if is_alt_method and not has_error:
+            earned_score = max_possible_score
 
         earned_score = max(0.0, min(earned_score, max_possible_score))
         risk_level = (
@@ -221,22 +199,53 @@ class StepAlignmentService:
             else ReviewRiskLevel.MEDIUM_RISK_REVIEW_RECOMMENDED
         )
 
-        return EssayGradingResult(
+        review_reasons = []
+        if is_alt_method:
+            alt_desc = getattr(llm_response, "alternative_solution_explanation", None) or "Cách giải sáng tạo/khác Barem nhưng lập luận hoàn toàn đúng và chặt chẽ"
+            review_reasons.append(f"💡 {alt_desc}")
+        if has_error:
+            review_reasons.append(llm_response.reasoning_summary)
+
+        final_result = EssayGradingResult(
             submission_id=submission_id,
             question_id=question_id,
             reference_id=reference_method.method_id,
             reference_version=1,
             detected_method_id=reference_method.method_id,
             detected_method_name=reference_method.method_name,
-            method_match_confidence=1.0 if llm_response.overall_method_matched else 0.7,
+            detected_alternative_method=is_alt_method,
+            method_match_confidence=1.0 if (llm_response.overall_method_matched or is_alt_method) else 0.7,
             max_possible_score=max_possible_score,
             suggested_score=round(earned_score, 2),
             step_evaluations=step_evaluations,
             review_status=risk_level,
-            teacher_review_reasons=[llm_response.reasoning_summary] if has_error else [],
+            teacher_review_reasons=review_reasons,
             tier1_fully_resolved=False,
             llm_adjudication_used=True,
+            overall_feedback=llm_response.reasoning_summary,
         )
+
+        # Print beautiful summary audit log
+        logger.info("\n" + "=" * 20 + " [EVALUATION RESULT SUMMARY] " + "=" * 20)
+        logger.info("📌 Submission ID : %s | Question ID: %s", submission_id, question_id)
+        logger.info("🎯 Score         : %.2f / %.2f", final_result.suggested_score, max_possible_score)
+        logger.info("📊 Risk Level    : %s", final_result.review_status.value)
+        logger.info("📋 Step Details  :")
+        for se in step_evaluations:
+            status_icon = "✅" if se.status == StepEvaluationStatus.CORRECT else ("🔄" if se.consequential_error else "❌")
+            logger.info(
+                "   [%s Step %d] Status=%s | Deduction=%.2f | Feedback: %s",
+                status_icon,
+                se.step_index,
+                se.status.value,
+                se.deduction,
+                se.feedback,
+            )
+        if llm_response.reasoning_summary:
+            logger.info("💡 AI Summary    : %s", llm_response.reasoning_summary)
+        logger.info("=" * 67)
+
+        return final_result
 
     def evaluate_steps(
         self,
@@ -328,13 +337,12 @@ class StepAlignmentService:
                         status=StepEvaluationStatus.CONSEQUENTIAL_ERROR,
                         is_first_meaningful_error=False,
                         consequential_error=True,
-                        deduction=0.0,
+                        deduction=step_score_cap,
                         feedback=f"Sai dây chuyền do kết quả trước đó chưa đúng tại mốc: {cp.name}",
                         verifier_type=VerifierType.DETERMINISTIC_ALGEBRA,
                         confidence=0.85,
                     )
                 )
-                earned_score += step_score_cap
 
         earned_score = max(0.0, min(earned_score, max_possible_score))
         risk_level = (
@@ -358,4 +366,5 @@ class StepAlignmentService:
             teacher_review_reasons=["Cần duyệt vì có bước sai"] if first_error_found else [],
             tier1_fully_resolved=True,
             llm_adjudication_used=False,
+            overall_feedback="Hoàn thành xuất sắc toàn bộ các bước giải." if earned_score == max_possible_score else "Bài làm có bước bị sai hoặc thiếu, vui lòng kiểm tra lại chi tiết từng bước.",
         )

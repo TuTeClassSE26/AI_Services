@@ -49,5 +49,5 @@ class MessagePublisher:
                 headers={"schema-version": schema_version},
             ),
             routing_key=routing_key,
-            mandatory=True,
+            mandatory=False,
         )

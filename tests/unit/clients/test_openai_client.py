@@ -237,3 +237,47 @@ async def test_structured_completion_records_and_logs_usage(
     assert client.last_usage.cached_tokens == 80
     assert "input_tokens=100" in caplog.text
     assert "estimated_cost_usd=" in caplog.text
+
+
+@pytest.mark.asyncio
+async def test_openai_batch_api_methods() -> None:
+    api = MagicMock()
+    api.files.create = AsyncMock(return_value=SimpleNamespace(id="file-input-123"))
+    api.batches.create = AsyncMock(return_value=SimpleNamespace(id="batch-123", status="validating"))
+    api.batches.retrieve = AsyncMock(
+        return_value=SimpleNamespace(
+            status="completed",
+            output_file_id="file-output-456",
+            error_file_id=None,
+            request_counts=SimpleNamespace(completed=1, total=1),
+        )
+    )
+
+    mock_file_content = MagicMock()
+    mock_file_content.read = AsyncMock(
+        return_value=b'{"custom_id": "req_1", "response": {"body": {"choices": [{"message": {"content": "{\\"result\\": \\"ok\\"}"}}]}}}\n'
+    )
+    api.files.content = AsyncMock(return_value=mock_file_content)
+
+    with patch("app.clients.openai_client.AsyncOpenAI", return_value=api):
+        client = OpenAIClient(_settings())
+
+    # 1. Test create_batch_job
+    batch_id = await client.create_batch_job(
+        requests=[
+            {"custom_id": "req_1", "messages": [{"role": "user", "content": "hello"}], "response_model": _SampleModel}
+        ]
+    )
+    assert batch_id == "batch-123"
+    api.files.create.assert_called_once()
+    api.batches.create.assert_called_once()
+
+    # 2. Test poll_batch_job_status
+    status_info = await client.poll_batch_job_status("batch-123")
+    assert status_info["status"] == "completed"
+    assert status_info["output_file_id"] == "file-output-456"
+
+    # 3. Test retrieve_batch_results
+    results = await client.retrieve_batch_results("file-output-456")
+    assert results["req_1"] == '{"result": "ok"}'
+
