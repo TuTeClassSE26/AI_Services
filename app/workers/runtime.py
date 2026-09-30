@@ -12,6 +12,7 @@ from app.schemas.content_processing import (
 from app.schemas.essay_grading import (
     ESSAY_GRADING_REQUESTED_ROUTING_KEY,
     EssayGradingRequested,
+    SubmissionGradingRequested,
 )
 from app.schemas.exam_imports import (
     EXAM_IMPORT_REQUESTED_ROUTING_KEY,
@@ -65,7 +66,6 @@ class WorkerRuntime:
     def register_essay_grading_handler(self, handler: EssayGradingHandler) -> None:
         """Register the essay grading and batch rubric generation command handlers."""
         for key in {
-            ESSAY_GRADING_REQUESTED_ROUTING_KEY,
             "ai.essay-grading.requested",
             "ai.essay-grading.requested.v1",
         }:
@@ -95,9 +95,9 @@ class WorkerRuntime:
 
         from app.schemas.essay_grading import (
             SUBMISSION_GRADING_REQUESTED_ROUTING_KEY,
-            SubmissionGradingRequested,
         )
         for key in {
+            ESSAY_GRADING_REQUESTED_ROUTING_KEY,
             SUBMISSION_GRADING_REQUESTED_ROUTING_KEY,
             "submission.grading.requested.v1",
             "ai.submission-grading.requested",

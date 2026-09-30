@@ -1,11 +1,17 @@
 """Unit tests for RabbitMQ topology declarations."""
 
 from unittest.mock import AsyncMock
+from unittest.mock import MagicMock
 
 import pytest
 from app.core.config import Settings
 from app.messaging.topology import declare_topology
-from app.schemas.essay_grading import RUBRIC_BATCH_GENERATION_REQUESTED_ROUTING_KEY
+from app.schemas.essay_grading import (
+    ESSAY_GRADING_REQUESTED_ROUTING_KEY,
+    RUBRIC_BATCH_GENERATION_REQUESTED_ROUTING_KEY,
+    SubmissionGradingRequested,
+)
+from app.workers.runtime import WorkerRuntime
 
 
 @pytest.mark.asyncio
@@ -66,3 +72,15 @@ async def test_declare_topology_binds_rubric_generate_batch() -> None:
         for c in mock_essay_grading_retry_queue.bind.call_args_list
     ]
     assert "rubric.generate.batch" in retry_bound_keys
+
+
+def test_worker_runtime_routes_legacy_essay_key_to_submission_batch_handler() -> None:
+    runtime = WorkerRuntime(Settings())
+    handler = MagicMock()
+
+    runtime.register_essay_grading_handler(handler)
+
+    registration = runtime._essay_consumer._handlers[ESSAY_GRADING_REQUESTED_ROUTING_KEY]
+    assert registration.message_model is SubmissionGradingRequested
+    assert registration.handler == handler.handle_submission_batch
+    assert registration.failure_handler == handler.handle_submission_batch_terminal_failure

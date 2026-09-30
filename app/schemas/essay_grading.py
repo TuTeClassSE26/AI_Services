@@ -606,7 +606,7 @@ class SubmissionQuestionAnswer(APIModel):
 class SubmissionGradingRequested(BaseJobMessage):
     """Command payload sent by C# Backend for a full student submission (containing N questions)."""
 
-    job_type: Literal[JobType.ESSAY_GRADING] = JobType.ESSAY_GRADING
+    job_type: Literal[JobType.SUBMISSION_GRADING, JobType.ESSAY_GRADING] = JobType.SUBMISSION_GRADING
     submission_id: str = Field(
         ...,
         validation_alias=AliasChoices("submission_id", "submissionId", "attempt_id", "attemptId"),

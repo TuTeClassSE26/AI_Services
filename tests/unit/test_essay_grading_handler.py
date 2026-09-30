@@ -10,8 +10,11 @@ from app.schemas.essay_grading import (
     EssayGradingRequested,
     ExtractedStudentStep,
     ReviewRiskLevel,
+    SUBMISSION_GRADING_COMPLETED_ROUTING_KEY,
     StepEvaluationStatus,
     StudentWorkExtraction,
+    SubmissionGradingRequested,
+    SubmissionQuestionAnswer,
 )
 from app.services.essay_grading.retrieval_service import RetrievalResultItem
 from app.workers.handlers.essay_grading_handler import EssayGradingHandler
@@ -154,6 +157,151 @@ async def test_essay_grading_handler_terminal_failure():
     assert event.job_id == job_id
     assert event.error_code == "RuntimeError"
     assert event.error_message == "Critical failure"
+
+
+@pytest.mark.asyncio
+async def test_submission_batch_handler_publishes_completed_event_for_multiple_questions():
+    from uuid import uuid4
+
+    from app.schemas.essay_grading import EssayGradingResult, StepEvaluation
+
+    submission_id = uuid4()
+    question_id_1 = uuid4()
+    question_id_2 = uuid4()
+
+    pipeline_mock = AsyncMock()
+    pipeline_mock.grade_submission_batch.return_value = [
+        EssayGradingResult(
+            submission_id=str(submission_id),
+            question_id=str(question_id_1),
+            reference_id="REF_Q1",
+            reference_version=1,
+            max_possible_score=4.0,
+            suggested_score=3.5,
+            step_evaluations=[
+                StepEvaluation(
+                    step_index=1,
+                    status=StepEvaluationStatus.CORRECT,
+                    deduction=0.0,
+                    feedback="Đúng",
+                )
+            ],
+            overall_feedback="Câu 1 ổn",
+        ),
+        EssayGradingResult(
+            submission_id=str(submission_id),
+            question_id=str(question_id_2),
+            reference_id="REF_Q2",
+            reference_version=1,
+            max_possible_score=6.0,
+            suggested_score=5.0,
+            step_evaluations=[
+                StepEvaluation(
+                    step_index=1,
+                    status=StepEvaluationStatus.LOGIC_ERROR,
+                    deduction=1.0,
+                    feedback="Thiếu kết luận",
+                )
+            ],
+            overall_feedback="Câu 2 thiếu kết luận",
+        ),
+    ]
+
+    publisher_mock = AsyncMock()
+    handler = EssayGradingHandler(
+        pipeline=pipeline_mock,
+        event_publisher=publisher_mock,
+    )
+
+    job_id = uuid4()
+    job = SubmissionGradingRequested(
+        job_id=job_id,
+        submissionId=str(submission_id),
+        studentId="student-01",
+        assignmentId="assignment-01",
+        questions=[
+            SubmissionQuestionAnswer(
+                questionId=str(question_id_1),
+                questionText="Tính tích phân.",
+                maxScore=4.0,
+                studentAnswer=StudentWorkExtraction(
+                    submission_id=str(submission_id),
+                    question_id=str(question_id_1),
+                    steps=[ExtractedStudentStep(step_index=1, raw_text="Lời giải câu 1")],
+                ),
+            ),
+            SubmissionQuestionAnswer(
+                questionId=str(question_id_2),
+                questionText="Giải phương trình.",
+                maxScore=6.0,
+                studentAnswer=StudentWorkExtraction(
+                    submission_id=str(submission_id),
+                    question_id=str(question_id_2),
+                    steps=[ExtractedStudentStep(step_index=1, raw_text="Lời giải câu 2")],
+                ),
+            ),
+        ],
+    )
+
+    await handler.handle_submission_batch(job)
+
+    pipeline_mock.grade_submission_batch.assert_awaited_once()
+    grading_inputs = pipeline_mock.grade_submission_batch.call_args.args[0]
+    assert [item.question_id for item in grading_inputs] == [
+        str(question_id_1),
+        str(question_id_2),
+    ]
+
+    publisher_mock.publish.assert_awaited_once()
+    routing_key, event = publisher_mock.publish.call_args.args
+    assert routing_key == SUBMISSION_GRADING_COMPLETED_ROUTING_KEY
+    assert event.job_id == job_id
+    assert event.submission_id == submission_id
+    assert event.student_id == "student-01"
+    assert event.total_score == 8.5
+    assert event.total_max_score == 10.0
+
+    event_payload = event.model_dump(mode="json")
+    assert event_payload["submissionId"] == str(submission_id)
+    assert event_payload["totalScore"] == 8.5
+    assert event_payload["totalMaxScore"] == 10.0
+    assert len(event_payload["gradedQuestions"]) == 2
+    assert event_payload["gradedQuestions"][0]["questionId"] == str(question_id_1)
+    assert event_payload["gradedQuestions"][1]["questionId"] == str(question_id_2)
+
+
+def test_submission_grading_requested_accepts_backend_submission_level_payload():
+    from uuid import uuid4
+
+    assignment_id = uuid4()
+    submission_id = uuid4()
+    question_id = uuid4()
+
+    job = SubmissionGradingRequested.model_validate(
+        {
+            "job_type": "ai.submission.grading",
+            "assignment_id": str(assignment_id),
+            "submission_id": str(submission_id),
+            "questions": [
+                {
+                    "question_id": str(question_id),
+                    "question_text": "Giải phương trình x + 1 = 2.",
+                    "max_possible_score": 2.0,
+                    "student_work": {
+                        "submission_id": str(submission_id),
+                        "question_id": str(question_id),
+                        "steps": [{"step_index": 1, "raw_text": "x = 1"}],
+                    },
+                }
+            ],
+        }
+    )
+
+    assert job.job_type == "ai.submission.grading"
+    assert job.assignment_id == str(assignment_id)
+    assert job.submission_id == str(submission_id)
+    assert len(job.questions) == 1
+    assert job.questions[0].question_id == str(question_id)
 
 
 def test_rubric_cache_lru_and_ttl():
