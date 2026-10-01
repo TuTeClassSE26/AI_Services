@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     app_name: str = "tuteclass-ai-services"
 
     openai_api_key: str | None = None
-    openai_chat_model: str | None = None
+    openai_chat_model: str = "gpt-4o-mini"
     openai_embedding_model: str | None = None
 
     azure_document_intelligence_endpoint: str | None = None
@@ -126,12 +126,20 @@ class Settings(BaseSettings):
     essay_eval_severe_overgrading_max: float = Field(default=0.03, ge=0.0, le=1.0)
     essay_eval_severe_undergrading_max: float = Field(default=0.03, ge=0.0, le=1.0)
 
+    # RAG Direct Reuse Threshold (Bypass LLM call if high similarity)
+    rag_rubric_bypass_similarity_threshold: float = Field(default=0.80, ge=0.0, le=1.0)
+    use_openai_batch_for_rubrics: bool = Field(
+        default=True,
+        description="When true, use 50% discounted OpenAI Batch API for batch rubric generation",
+    )
+
     # Governance & Audit Retention
     essay_audit_retention_days: int = Field(default=90, ge=1)
 
     # RabbitMQ Essay Grading Queues
     rabbitmq_essay_reference_queue: str = "ai.essay-reference.v1"
     rabbitmq_essay_grading_queue: str = "ai.essay-grading.v1"
+    rabbitmq_essay_grading_retry_queue: str = "ai.essay-grading.retry.v1"
     rabbitmq_essay_dead_letter_queue: str = "ai.essay.dead-letter.v1"
 
     assignment_generation_max_questions: int = Field(default=20, ge=1)

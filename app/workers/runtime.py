@@ -20,6 +20,7 @@ from app.schemas.document_previews import (
 from app.schemas.essay_grading import (
     ESSAY_GRADING_REQUESTED_ROUTING_KEY,
     EssayGradingRequested,
+    SubmissionGradingRequested,
 )
 from app.schemas.exam_imports import (
     EXAM_IMPORT_REQUESTED_ROUTING_KEY,
@@ -98,9 +99,8 @@ class WorkerRuntime:
         )
 
     def register_essay_grading_handler(self, handler: EssayGradingHandler) -> None:
-        """Register the essay grading command handler."""
+        """Register the essay grading and batch rubric generation command handlers."""
         for key in {
-            ESSAY_GRADING_REQUESTED_ROUTING_KEY,
             "ai.essay-grading.requested",
             "ai.essay-grading.requested.v1",
         }:
@@ -109,6 +109,40 @@ class WorkerRuntime:
                 EssayGradingRequested,
                 handler.handle,
                 handler.handle_terminal_failure,
+            )
+
+        from app.schemas.essay_grading import (
+            RUBRIC_BATCH_GENERATION_REQUESTED_ROUTING_KEY,
+            BatchRubricGenerationRequested,
+        )
+        for key in {
+            RUBRIC_BATCH_GENERATION_REQUESTED_ROUTING_KEY,
+            "ai.rubric.generate.batch",
+            "essay-grading-rubric-batch",
+            "rubric.generate.batch",
+        }:
+            self._essay_consumer.register_handler(
+                key,
+                BatchRubricGenerationRequested,
+                handler.handle_batch_rubric_generation,
+                handler.handle_batch_terminal_failure,
+            )
+
+        from app.schemas.essay_grading import (
+            SUBMISSION_GRADING_REQUESTED_ROUTING_KEY,
+        )
+        for key in {
+            ESSAY_GRADING_REQUESTED_ROUTING_KEY,
+            SUBMISSION_GRADING_REQUESTED_ROUTING_KEY,
+            "submission.grading.requested.v1",
+            "ai.submission-grading.requested",
+            "submission-grading-batch",
+        }:
+            self._essay_consumer.register_handler(
+                key,
+                SubmissionGradingRequested,
+                handler.handle_submission_batch,
+                handler.handle_submission_batch_terminal_failure,
             )
 
     def register_content_process_handler(self, handler: ContentProcessHandler) -> None:

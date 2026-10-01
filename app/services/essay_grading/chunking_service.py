@@ -112,9 +112,13 @@ class ChunkingService:
         parent_embedding_text = self.synthesize_parent_embedding_text(doc)
         parent_search_text = self.synthesize_search_text(doc)
 
-        all_checkpoints = []
-        for m in doc.distilled_rubric.methods:
-            all_checkpoints.extend(m.checkpoints)
+        # PARENT_DOC: Chỉ dùng checkpoints của phương pháp chính (is_primary=True)
+        # CHILD_METHOD chunks sẽ lưu chi tiết từng phương pháp riêng.
+        primary_method = next(
+            (m for m in doc.distilled_rubric.methods if m.is_primary),
+            doc.distilled_rubric.methods[0] if doc.distilled_rubric.methods else None,
+        )
+        parent_checkpoints = primary_method.checkpoints if primary_method else []
 
         parent_payload = ChunkPayload(
             doc_id=doc.id,
@@ -129,7 +133,8 @@ class ChunkingService:
             core_concept=doc.distilled_rubric.core_concept,
             final_answer=doc.distilled_rubric.final_answer,
             raw_problem=doc.raw_data.raw_problem,
-            checkpoints=all_checkpoints,
+            checkpoints=parent_checkpoints,
+            strategy_steps=doc.distilled_rubric.strategy_steps,
             common_pitfalls=doc.distilled_rubric.common_pitfalls,
             keywords=doc.search_context.keywords,
             source_quality_rank=doc.metadata.source_quality_rank,
@@ -170,6 +175,7 @@ class ChunkingService:
                 final_answer=doc.distilled_rubric.final_answer,
                 raw_problem=doc.raw_data.raw_problem,
                 checkpoints=method.checkpoints,
+                strategy_steps=doc.distilled_rubric.strategy_steps,
                 common_pitfalls=doc.distilled_rubric.common_pitfalls,
                 keywords=doc.search_context.keywords,
                 source_quality_rank=doc.metadata.source_quality_rank,
@@ -190,13 +196,21 @@ class ChunkingService:
                 )
             )
 
-        logger.info(
+        logger.debug(
             "Chunked document %s into %d chunks (1 Parent, %d Children)",
             doc.id,
             len(chunks),
             len(doc.distilled_rubric.methods),
         )
         return chunks
+
+    def chunk_rubric_document(
+        self, doc_or_docs: DistilledRubricDocument | list[DistilledRubricDocument]
+    ) -> list[KnowledgeChunk]:
+        """Alias method for chunking one or multiple DistilledRubricDocument instances."""
+        if isinstance(doc_or_docs, list):
+            return self.split_documents(doc_or_docs)
+        return self.split_document(doc_or_docs)
 
     def split_documents(self, docs: list[DistilledRubricDocument]) -> list[KnowledgeChunk]:
         """Split a sequence of DistilledRubricDocument instances."""

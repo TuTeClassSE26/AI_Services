@@ -15,6 +15,7 @@ class JobType(StrEnum):
     CONTENT_PROCESS = "ai.content.process"
     QUESTION_EDIT = "ai.question.edit"
     ESSAY_GRADING = "ai.essay.grading"
+    SUBMISSION_GRADING = "ai.submission.grading"
     DOCUMENT_PROCESS = "ai.document.process"
     EXERCISE_GENERATE = "ai.exercise.generate"
     ASSIGNMENT_GENERATE = "ai.assignment.generate"

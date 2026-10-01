@@ -235,6 +235,66 @@ class KnowledgeBaseService:
         finally:
             await conn.close()
 
+    async def delete_chunks_by_question_id(self, conn: asyncpg.Connection, question_id: str) -> int:
+        """Delete all knowledge chunks associated with a specific question_id or doc_id from pgvector."""
+        if not question_id:
+            return 0
+
+        result = await conn.execute(
+            """
+            DELETE FROM knowledge_chunks 
+            WHERE "Metadata"->>'question_id' = $1 
+               OR "Metadata"->>'doc_id' = $1;
+            """,
+            str(question_id),
+        )
+        try:
+            deleted_count = int(result.split()[-1])
+        except Exception:
+            deleted_count = 0
+        logger.info("Deleted %d existing chunks for question_id=%s from knowledge_chunks", deleted_count, question_id)
+        return deleted_count
+
+    async def ingest_official_rubric(
+        self,
+        doc: DistilledRubricDocument,
+    ) -> int:
+        """Chunk, embed, and ingest/overwrite an official verified rubric into pgvector.
+
+        Only rubrics with is_official=True should be passed to this method.
+        Existing chunks matching doc.id / doc.question_id will be deleted first to prevent duplicate/stale chunks.
+        """
+        from app.services.essay_grading.chunking_service import ChunkingService
+
+        doc_id = getattr(doc, "id", None) or getattr(doc, "question_id", "")
+        chunker = ChunkingService()
+        chunks = chunker.chunk_rubric_document(doc)
+        if not chunks:
+            logger.warning("No chunks generated for question_id=%s", doc_id)
+            return 0
+
+        # Step 1: Delete stale chunks for this question_id if any exist
+        conn = await self.get_connection()
+        try:
+            await self.ensure_unique_constraint(conn)
+            await self.delete_chunks_by_question_id(conn, doc_id)
+        finally:
+            await conn.close()
+
+        # Step 2: Embed chunks using Voyage AI / EmbeddingService
+        embed_service = EmbeddingService(settings=self.settings)
+        texts_to_embed = [c.embedding_text for c in chunks]
+        embeddings = await embed_service.embed_texts(texts_to_embed, input_type="document")
+
+        # Step 3: Upsert into PostgreSQL pgvector
+        inserted_count = await self.upsert_chunks(chunks, embeddings)
+        logger.info(
+            "Successfully ingested official rubric question_id=%s with %d chunks into pgvector",
+            doc_id,
+            inserted_count,
+        )
+        return inserted_count
+
     async def sync_seed_rubrics(
         self,
         seed_dir_path: str = "data/seed_rubrics",

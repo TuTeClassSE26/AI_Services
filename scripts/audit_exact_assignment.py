@@ -83,7 +83,7 @@ async def main():
                 query_text=query_text,
                 subject="Toán",
                 grade=10,
-                top_k=5,
+                top_k=3,
             )
 
             if not results:

@@ -16,6 +16,8 @@ services:
       - 1.1.1.1
     ports:
       - "8000:8000"
+    volumes:
+      - ./app:/app/app
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
@@ -35,6 +37,7 @@ services:
       - 1.1.1.1
     shm_size: "1gb"
     volumes:
+      - ./app:/app/app
       - pix2tex_cache:/root/.cache
     extra_hosts:
       - "host.docker.internal:host-gateway"

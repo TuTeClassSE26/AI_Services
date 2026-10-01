@@ -138,7 +138,7 @@ def map_retrieval_rows(
         results.append(
             RetrievalResultItem(
                 chunk_id=str(row["Id"]),
-                doc_id=str(meta_dict.get("doc_id") or ""),
+                doc_id=str(meta_dict.get("doc_id") or meta_dict.get("docId") or ""),
                 chunk_type=row["DocType"],
                 final_score=round(final_score, 4),
                 vector_score=round(vector_score, 4),
@@ -221,7 +221,7 @@ class HybridRetrievalService:
         cache_key = f"{subject}:{grade}:{topic}:{doc_type}:{top_k}:{query_text.strip()}"
         cached_result = self._cache.get(cache_key)
         if cached_result is not None:
-            logger.info("Rubric cache HIT for query='%s'", cache_key)
+            logger.debug("Rubric cache HIT for query='%s'", cache_key)
             return cached_result
 
         query_vector = None
@@ -234,10 +234,112 @@ class HybridRetrievalService:
             )
 
         conn = await self.get_db_connection()
-
         try:
-            if query_vector is not None:
-                sql = """
+            top_results = await self._retrieve_rubrics_with_vector(
+                conn=conn,
+                query_text=query_text,
+                query_vector=query_vector,
+                subject=subject,
+                grade=grade,
+                topic=topic,
+                doc_type=doc_type,
+                top_k=top_k,
+            )
+            if top_results:
+                self._cache.set(cache_key, top_results)
+            return top_results
+        finally:
+            await conn.close()
+
+    async def retrieve_reference_rubrics_batch(
+        self,
+        requests: list[dict[str, Any]],
+    ) -> list[list[RetrievalResultItem]]:
+        """Search several rubrics with one Voyage embedding request."""
+        if not requests:
+            return []
+
+        results_by_index: list[list[RetrievalResultItem] | None] = [None] * len(requests)
+        uncached_indices: list[int] = []
+        uncached_texts: list[str] = []
+
+        for idx, req in enumerate(requests):
+            query_text = (req.get("query_text") or "").strip()
+            if not query_text:
+                results_by_index[idx] = []
+                continue
+
+            subject = req.get("subject")
+            grade = req.get("grade")
+            topic = req.get("topic")
+            doc_type = req.get("doc_type")
+            top_k = req.get("top_k", 3)
+            cache_key = f"{subject}:{grade}:{topic}:{doc_type}:{top_k}:{query_text}"
+            cached_result = self._cache.get(cache_key)
+            if cached_result is not None:
+                results_by_index[idx] = cached_result
+            else:
+                uncached_indices.append(idx)
+                uncached_texts.append(query_text)
+
+        vectors_by_uncached_idx: list[list[float] | None] = [None] * len(uncached_texts)
+        if uncached_texts:
+            try:
+                embeddings = await self.embedding_service.embed_texts(
+                    uncached_texts,
+                    input_type="query",
+                )
+                for uncached_idx, embedding in enumerate(embeddings):
+                    vectors_by_uncached_idx[uncached_idx] = embedding
+            except Exception as error:
+                logger.warning(
+                    "Batch embedding failed (%s). Falling back to lexical search.",
+                    error,
+                )
+
+        conn = await self.get_db_connection()
+        try:
+            for uncached_pos, original_idx in enumerate(uncached_indices):
+                req = requests[original_idx]
+                query_text = (req.get("query_text") or "").strip()
+                subject = req.get("subject")
+                grade = req.get("grade")
+                topic = req.get("topic")
+                doc_type = req.get("doc_type")
+                top_k = req.get("top_k", 3)
+                items = await self._retrieve_rubrics_with_vector(
+                    conn=conn,
+                    query_text=query_text,
+                    query_vector=vectors_by_uncached_idx[uncached_pos],
+                    subject=subject,
+                    grade=grade,
+                    topic=topic,
+                    doc_type=doc_type,
+                    top_k=top_k,
+                )
+                cache_key = f"{subject}:{grade}:{topic}:{doc_type}:{top_k}:{query_text}"
+                if items:
+                    self._cache.set(cache_key, items)
+                results_by_index[original_idx] = items
+        finally:
+            await conn.close()
+
+        return [result if result is not None else [] for result in results_by_index]
+
+    async def _retrieve_rubrics_with_vector(
+        self,
+        conn: asyncpg.Connection,
+        query_text: str,
+        query_vector: list[float] | None,
+        subject: str | None,
+        grade: int | None,
+        topic: str | None,
+        doc_type: str | None,
+        top_k: int,
+    ) -> list[RetrievalResultItem]:
+        """Run the topic-filtered hybrid query for one already embedded text."""
+        if query_vector is not None:
+            sql = """
                 WITH vector_matches AS (
                     SELECT
                         kc."Id",
@@ -271,17 +373,17 @@ class HybridRetrievalService:
                 ORDER BY vec_score DESC
                 LIMIT $6;
                 """
-                rows = await conn.fetch(
-                    sql,
-                    query_vector,
-                    subject,
-                    grade,
-                    doc_type,
-                    topic,
-                    top_k,
-                )
-            else:
-                sql = """
+            rows = await conn.fetch(
+                sql,
+                query_vector,
+                subject,
+                grade,
+                doc_type,
+                topic,
+                top_k,
+            )
+        else:
+            sql = """
                 SELECT
                     kc."Id",
                     kc."Content",
@@ -298,46 +400,31 @@ class HybridRetrievalService:
                     AND ($4::varchar IS NULL OR kc."Metadata"->>'topic' ILIKE '%' || $4 || '%')
                 LIMIT 50;
                 """
-                rows = await conn.fetch(
-                    sql,
-                    subject,
-                    grade,
-                    doc_type,
-                    topic,
-                )
-
-            top_results = map_retrieval_rows(
-                rows,
-                query_text=query_text,
-                subject=subject,
-                query_vector=query_vector,
-                weights=self.weights,
-                top_k=top_k,
+            rows = await conn.fetch(
+                sql,
+                subject,
+                grade,
+                doc_type,
+                topic,
             )
 
-            if top_results:
-                logger.info(
-                    "🎯 [RAG RETRIEVAL] Found %d matching rubrics for query='%s'",
-                    len(top_results),
-                    query_text[:80],
-                )
-                for idx, item in enumerate(top_results, start=1):
-                    logger.info(
-                        "   ├─ Top %d: Chunk=%s (Type=%s) | Final=%.4f (Vec=%.4f, Lex=%.4f, Meta=%.4f) | %d checkpoints",
-                        idx,
-                        item.chunk_id,
-                        item.chunk_type,
-                        item.final_score,
-                        item.vector_score,
-                        item.lexical_score,
-                        item.metadata_score,
-                        len(item.payload.checkpoints) if item.payload.checkpoints else 0,
-                    )
-                self._cache.set(cache_key, top_results)
-            else:
-                logger.warning("⚠️ [RAG RETRIEVAL] No matching rubrics found in Vector DB for query='%s'", query_text[:80])
-
-            return top_results
-
-        finally:
-            await conn.close()
+        top_results = map_retrieval_rows(
+            rows,
+            query_text=query_text,
+            subject=subject,
+            query_vector=query_vector,
+            weights=self.weights,
+            top_k=top_k,
+        )
+        if top_results:
+            logger.info(
+                "Found %d matching rubrics for query='%s'",
+                len(top_results),
+                query_text[:80],
+            )
+        else:
+            logger.warning(
+                "No matching rubrics found for query='%s'",
+                query_text[:80],
+            )
+        return top_results

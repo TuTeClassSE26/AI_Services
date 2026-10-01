@@ -15,6 +15,7 @@ from app.clients.pix2tex_client import FormulaOcrResult, Pix2TexClient
 from app.clients.s3_client import S3Client
 from app.core.config import Settings
 from app.pipelines.content_processing_pipeline import ContentProcessingPipeline
+from app.pipelines.essay_grading_pipeline import EssayGradingPipeline
 from app.pipelines.exam_import_pipeline import ExamImportPipeline
 from app.schemas.exam_imports import (
     BlockType,
@@ -595,13 +596,39 @@ def _prepare_pix2tex_tensor(
     return t.to(ocr.args.device)
 
 
+def build_essay_grading_pipeline(
+    settings: Settings,
+    *,
+    retrieval_service: HybridRetrievalService | None = None,
+    llm_client: OpenAIClient | None = None,
+    adjudicator: LLMAdjudicator | None = None,
+    step_alignment_service: StepAlignmentService | None = None,
+    rubric_generator: RubricGeneratorService | None = None,
+) -> EssayGradingPipeline:
+    """Compose the deterministic multi-tier essay grading pipeline."""
+    resolved_retrieval = retrieval_service or HybridRetrievalService(settings=settings)
+    resolved_llm = llm_client or OpenAIClient(settings=settings)
+    resolved_adjudicator = adjudicator or LLMAdjudicator(llm_client=resolved_llm)
+    resolved_alignment = step_alignment_service or StepAlignmentService(adjudicator=resolved_adjudicator)
+    resolved_rubric_generator = rubric_generator or RubricGeneratorService(
+        retrieval_service=resolved_retrieval,
+        llm_client=resolved_llm,
+    )
+    return EssayGradingPipeline(
+        step_alignment_service=resolved_alignment,
+        retrieval_service=resolved_retrieval,
+        rubric_generator=resolved_rubric_generator,
+    )
+
+
 def build_worker_runtime(
     settings: Settings,
     pipeline: ExamImportPipeline,
     content_pipeline: ContentProcessingPipeline | None = None,
     question_editor: QuestionEditor | None = None,
+    essay_pipeline: EssayGradingPipeline | None = None,
 ) -> WorkerRuntime:
-    """Compose the worker messaging runtime and register the exam import and essay grading handlers."""
+    """Compose the worker messaging runtime and register all domain handlers."""
     runtime = WorkerRuntime(settings)
 
     # 1. Register Exam Import Handler
@@ -612,29 +639,15 @@ def build_worker_runtime(
     runtime.register_exam_import_handler(exam_handler)
 
     # 2. Register Essay Grading Handler
-    retrieval_service = HybridRetrievalService(settings=settings)
-    llm_client = OpenAIClient(settings)
-    adjudicator = LLMAdjudicator(llm_client=llm_client)
-    step_alignment_service = StepAlignmentService(adjudicator=adjudicator)
-    rubric_generator = RubricGeneratorService(
-        retrieval_service=retrieval_service,
-        llm_client=llm_client,
-    )
-
+    resolved_essay_pipeline = essay_pipeline or build_essay_grading_pipeline(settings)
     essay_handler = EssayGradingHandler(
-        retrieval_service=retrieval_service,
-        step_alignment_service=step_alignment_service,
+        pipeline=resolved_essay_pipeline,
         event_publisher=runtime.event_publisher,
-        rubric_generator=rubric_generator,
+        rubric_generator=resolved_essay_pipeline.rubric_generator,
     )
     runtime.register_essay_grading_handler(essay_handler)
 
-    assignment_pipeline = AssignmentGenerationPipeline(
-        settings=settings,
-        retrieval=retrieval_service,
-        llm=llm_client,
-        rubric_generator=rubric_generator,
-    )
+    assignment_pipeline = build_assignment_generation_pipeline(settings)
     runtime.register_assignment_generation_handler(
         AssignmentGenerationHandler(
             pipeline=assignment_pipeline,
