@@ -8,10 +8,13 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import time
 from collections import OrderedDict
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
+
 import asyncpg
 import yaml
 from pgvector.asyncpg import register_vector
@@ -73,6 +76,83 @@ class ContextBudgetConfig(BaseModel):
     common_error_ratio: float = 0.20
 
 
+def payload_is_usable(payload: ChunkPayload) -> bool:
+    """Keep a chunk that can teach a method, a concept, or a common error."""
+    if payload.checkpoints:
+        return True
+    if (payload.method_name or "").strip():
+        return True
+    if payload.core_concept.strip():
+        return True
+    return any(item.strip() for item in payload.common_pitfalls)
+
+
+def map_retrieval_rows(
+    rows: Sequence[Mapping[str, Any]],
+    *,
+    query_text: str,
+    subject: str | None,
+    query_vector: list[float] | None,
+    weights: RetrievalWeights,
+    top_k: int,
+) -> list[RetrievalResultItem]:
+    """Turn database rows into ranked retrieval items.
+
+    ``chunk_id`` is the Postgres row id. ``metadata.doc_id`` stays the parent
+    problem id so two methods of one problem are not collapsed.
+    """
+    query_words = set(re.findall(r"\w+", query_text.lower()))
+    results: list[RetrievalResultItem] = []
+    for row in rows:
+        meta_dict = row["Metadata"]
+        if isinstance(meta_dict, str):
+            try:
+                meta_dict = json.loads(meta_dict)
+            except json.JSONDecodeError:
+                continue
+        if not isinstance(meta_dict, dict):
+            continue
+
+        try:
+            payload = ChunkPayload(**meta_dict)
+        except Exception:
+            continue
+        if not payload_is_usable(payload):
+            continue
+
+        vector_score = float(row["vec_score"])
+        searchable_text = (
+            f"{row['Content']} {payload.raw_problem} {payload.method_name} "
+            f"{payload.final_answer}"
+        ).lower()
+        content_words = set(re.findall(r"\w+", searchable_text))
+        overlap = query_words.intersection(content_words)
+        lexical_score = len(overlap) / max(len(query_words), 1)
+        metadata_score = 1.0 if subject and row["Subject"] == subject else 0.8
+        vector_weight = weights.vector_weight if query_vector else 0.0
+        final_score = (
+            vector_weight * vector_score
+            + weights.lexical_weight * lexical_score
+            + weights.metadata_weight * metadata_score
+        )
+        results.append(
+            RetrievalResultItem(
+                chunk_id=str(row["Id"]),
+                doc_id=str(meta_dict.get("doc_id") or ""),
+                chunk_type=row["DocType"],
+                final_score=round(final_score, 4),
+                vector_score=round(vector_score, 4),
+                lexical_score=round(lexical_score, 4),
+                metadata_score=round(metadata_score, 4),
+                payload=payload,
+                raw_content=row["Content"],
+            )
+        )
+
+    results.sort(key=lambda item: item.final_score, reverse=True)
+    return results[:top_k]
+
+
 class RetrievalResultItem(BaseModel):
     """Một kết quả trả về từ Retrieval Engine kèm điểm số phân rã để audit."""
 
@@ -110,7 +190,7 @@ class HybridRetrievalService:
             return RetrievalWeights(), ContextBudgetConfig()
 
         try:
-            with open(path, "r", encoding="utf-8") as fp:
+            with open(path, encoding="utf-8") as fp:
                 data = yaml.safe_load(fp) or {}
                 hybrid_cfg = data.get("hybrid_scoring", {})
                 budget_cfg = data.get("context_budget", {})
@@ -159,7 +239,7 @@ class HybridRetrievalService:
             if query_vector is not None:
                 sql = """
                 WITH vector_matches AS (
-                    SELECT 
+                    SELECT
                         kc."Id",
                         kc."Content",
                         kc."DocType",
@@ -169,7 +249,7 @@ class HybridRetrievalService:
                         kc."ContentHash",
                         1 - (kce."Embedding" <=> $1) AS vec_score
                     FROM knowledge_chunks kc
-                    INNER JOIN knowledge_chunk_embeddings kce 
+                    INNER JOIN knowledge_chunk_embeddings kce
                         ON kc."Id" = kce."KnowledgeChunkId"
                     WHERE 1=1
                         AND ($2::varchar IS NULL OR kc."Subject" = $2)
@@ -179,7 +259,7 @@ class HybridRetrievalService:
                     ORDER BY kce."Embedding" <=> $1
                     LIMIT 15
                 )
-                SELECT 
+                SELECT
                     "Id",
                     "Content",
                     "DocType",
@@ -202,7 +282,7 @@ class HybridRetrievalService:
                 )
             else:
                 sql = """
-                SELECT 
+                SELECT
                     kc."Id",
                     kc."Content",
                     kc."DocType",
@@ -215,6 +295,7 @@ class HybridRetrievalService:
                     AND ($1::varchar IS NULL OR kc."Subject" = $1)
                     AND ($2::integer IS NULL OR kc."Grade" = $2)
                     AND ($3::varchar IS NULL OR kc."DocType" = $3)
+                    AND ($4::varchar IS NULL OR kc."Metadata"->>'topic' ILIKE '%' || $4 || '%')
                 LIMIT 50;
                 """
                 rows = await conn.fetch(
@@ -222,60 +303,18 @@ class HybridRetrievalService:
                     subject,
                     grade,
                     doc_type,
+                    topic,
                 )
 
-            results: list[RetrievalResultItem] = []
-            import re
-            query_words = set(re.findall(r"\w+", query_text.lower()))
+            top_results = map_retrieval_rows(
+                rows,
+                query_text=query_text,
+                subject=subject,
+                query_vector=query_vector,
+                weights=self.weights,
+                top_k=top_k,
+            )
 
-            for row in rows:
-                meta_dict = row["Metadata"]
-                if isinstance(meta_dict, str):
-                    try:
-                        meta_dict = json.loads(meta_dict)
-                    except Exception:
-                        continue
-
-                try:
-                    payload = ChunkPayload(**meta_dict)
-                except Exception:
-                    continue
-
-                if not payload.checkpoints:
-                    continue
-
-                v_score = float(row["vec_score"])
-
-                searchable_text = f"{row['Content']} {payload.raw_problem} {payload.method_name} {payload.final_answer}".lower()
-                content_words = set(re.findall(r"\w+", searchable_text))
-                intersection = query_words.intersection(content_words)
-                l_score = len(intersection) / max(len(query_words), 1)
-
-                m_score = 1.0 if (subject and row["Subject"] == subject) else 0.8
-
-                final_score = (
-                    (self.weights.vector_weight * v_score if query_vector else 0.0)
-                    + self.weights.lexical_weight * l_score
-                    + self.weights.metadata_weight * m_score
-                )
-
-                results.append(
-                    RetrievalResultItem(
-                        chunk_id=meta_dict.get("doc_id", str(row["Id"])),
-                        doc_id=meta_dict.get("doc_id", ""),
-                        chunk_type=row["DocType"],
-                        final_score=round(final_score, 4),
-                        vector_score=round(v_score, 4),
-                        lexical_score=round(l_score, 4),
-                        metadata_score=round(m_score, 4),
-                        payload=payload,
-                        raw_content=row["Content"],
-                    )
-                )
-
-            results.sort(key=lambda x: x.final_score, reverse=True)
-            top_results = results[:top_k]
-            
             if top_results:
                 logger.info(
                     "🎯 [RAG RETRIEVAL] Found %d matching rubrics for query='%s'",

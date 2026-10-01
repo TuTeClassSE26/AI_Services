@@ -28,6 +28,7 @@ dependencies = [
     "pillow",
     "asyncpg",
     "pgvector",
+    "sympy",
 ]
 
 [project.optional-dependencies]

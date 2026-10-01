@@ -134,6 +134,13 @@ class Settings(BaseSettings):
     rabbitmq_essay_grading_queue: str = "ai.essay-grading.v1"
     rabbitmq_essay_dead_letter_queue: str = "ai.essay.dead-letter.v1"
 
+    assignment_generation_max_questions: int = Field(default=20, ge=1)
+    assignment_generation_max_retries_per_question: int = Field(default=2, ge=0)
+    assignment_generation_concurrency: int = Field(default=3, ge=1)
+    assignment_generation_include_solution: bool = True
+    rabbitmq_assignment_generation_queue: str = "ai.assignment-generation.v1"
+    rabbitmq_assignment_generation_retry_queue: str = "ai.assignment-generation.retry.v1"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
