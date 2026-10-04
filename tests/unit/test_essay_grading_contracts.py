@@ -1,6 +1,7 @@
 """Unit tests for AI Essay Grading Pydantic schemas, contracts, and stage protocols."""
 
 import pytest
+from app.api.v1.essay_grading import IngestOfficialRubricRequest
 from app.schemas.essay_grading import (
     AllowedUsage,
     ChunkType,
@@ -244,6 +245,48 @@ def test_teacher_grading_feedback_model() -> None:
     )
     assert feedback.score_delta == 0.25
     assert feedback.changed_steps == [1]
+
+
+def test_ingest_official_rubric_accepts_frontend_camel_case_nested_methods() -> None:
+    """Official rubric ingest accepts the payload shape emitted by the worker/frontend."""
+    request = IngestOfficialRubricRequest.model_validate(
+        {
+            "questionId": "q-current",
+            "rawProblem": "Tìm $x$",
+            "isOfficial": True,
+            "subject": "Toán",
+            "grade": None,
+            "rubric": {
+                "rubricId": "rubric-1",
+                "questionId": "q-stale",
+                "coreConcept": "Điều kiện vuông góc",
+                "finalAnswer": "$x=6$",
+                "strategySteps": ["Đặt ẩn", "Giải phương trình"],
+                "commonPitfalls": ["Sai dấu"],
+                "methods": [
+                    {
+                        "methodId": "M01",
+                        "methodName": "Cách giải chính",
+                        "isPrimary": True,
+                        "steps": [
+                            {
+                                "stepNumber": 1,
+                                "description": "Đặt ẩn",
+                                "solutionKey": "$C(x;0)$",
+                                "criteria": "Đúng dạng tọa độ",
+                            }
+                        ],
+                    }
+                ],
+            },
+        }
+    )
+
+    assert request.question_id == "q-current"
+    assert request.rubric.core_concept == "Điều kiện vuông góc"
+    assert request.rubric.final_answer == "$x=6$"
+    assert request.rubric.checkpoints[0].step_order == 1
+    assert request.rubric.checkpoints[0].expected_outcome == "$C(x;0)$"
 
 
 def test_public_web_production_allowed_blocked_without_teacher_verification() -> None:

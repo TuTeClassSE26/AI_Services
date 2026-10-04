@@ -5,19 +5,16 @@ to verify student steps against reference checkpoints, detecting calculation
 errors, logic gaps, and carry-over/consequential errors.
 """
 
-import json
 import logging
-from typing import Any
-from pydantic import BaseModel, Field
+
+from pydantic import Field
 
 from app.clients.base_llm import LLMClient
-from app.schemas.chunk import SemanticCheckpoint, SolutionMethod
+from app.schemas.chunk import SolutionMethod
 from app.schemas.common import APIModel
 from app.schemas.essay_grading import (
     ExtractedStudentStep,
-    StepEvaluation,
     StepEvaluationStatus,
-    VerifierType,
 )
 
 logger = logging.getLogger(__name__)
@@ -58,8 +55,26 @@ class LLMStepDecision(APIModel):
     )
 
 
+class AlternativeStepAllocation(APIModel):
+    """Explicit scoring criteria for a fully valid alternative proof; never positional rubric matches."""
+
+    student_step_index: int = Field(ge=1)
+    step_name: str = Field(
+        min_length=1,
+        description="Tên ngắn gọn của thao tác trong cách giải thực tế, không phải nhận xét đúng/sai",
+    )
+    relative_weight: float = Field(gt=0.0, le=1.0)
+    feedback: str = Field(min_length=1)
+    student_evidence: str = Field(min_length=1)
+    confidence: float = Field(default=1.0, ge=0.0, le=1.0)
+
+
 class LLMAdjudicationResponse(APIModel):
     """Complete structured response from LLM Adjudicator."""
+
+    alternative_step_allocations: list[AlternativeStepAllocation] = Field(
+        default_factory=list
+    )
 
     decisions: list[LLMStepDecision] = Field(
         default_factory=list,
@@ -128,6 +143,17 @@ class LLMAdjudicator:
             "   - BẮT BUỘC đóng mở ngoặc nhọn `{}` đầy đủ trong các lệnh LaTeX (VD: viết đúng $\\\\frac{1}{2}$, CẤM viết sai cú pháp như $\\\\frac 1 2$ hay $\\\\frac{1}2$).\n"
         )
 
+        system_prompt += (
+            "\nKhông ghép dòng bài làm với mốc barem theo số thứ tự. "
+            "Nếu is_valid_alternative_solution=true, trả alternative_step_allocations theo các bước thực tế "
+            "của cách giải đó: student_step_index phải có trong bài làm, mỗi bước một lần, "
+            "relative_weight có tổng bằng 1, step_name là tên thao tác ngắn gọn (ví dụ: Đặt điều kiện xác định), "
+            "feedback nêu tiêu chí được điểm, student_evidence trích bài làm. "
+            "Không dùng các mốc barem gốc để giả lập bước của cách giải khác. "
+            "Nếu chưa xác định được phân bổ đáng tin cậy, trả danh sách rỗng. "
+            "Nếu không phải cách giải khác hoàn toàn đúng, trả alternative_step_allocations rỗng.\n"
+        )
+
         checkpoints_text = "\n".join(
             [
                 f"- Mốc {cp.step_order} [{cp.name}]: Kỳ vọng đạt được -> {cp.expected_outcome} (Bắt buộc: {cp.is_mandatory})"
@@ -144,10 +170,7 @@ class LLMAdjudicator:
         )
 
         student_work_text = "\n".join(
-            [
-                f"[Dòng {s.step_index}] {s.raw_text}"
-                for s in student_steps
-            ]
+            [f"[Dòng {s.step_index}] {s.raw_text}" for s in student_steps]
         )
 
         user_prompt = (
@@ -176,6 +199,7 @@ class LLMAdjudicator:
         )
 
         from app.core.config import get_settings
+
         selected_model = get_settings().openai_chat_model
 
         response = await self._llm.create_structured_completion(

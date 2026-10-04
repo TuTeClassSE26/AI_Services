@@ -135,6 +135,10 @@ async def declare_topology(
         "ai.submission-grading.requested",
         "submission-grading-batch",
     )
+    # Remove legacy broad bindings retained by durable queues across upgrades.
+    # Worker commands must not receive grading completion/failure events.
+    await essay_grading_queue.unbind(command_exchange, routing_key="essay.grading.#")
+    await essay_grading_queue.unbind(event_exchange, routing_key="essay.grading.#")
     for key in essay_grading_keys:
         await essay_grading_queue.bind(
             command_exchange,

@@ -3,11 +3,11 @@
 import json
 import logging
 from typing import Any
-from uuid import UUID, uuid4
+from uuid import UUID, uuid5
 
+from app.core.exceptions import PermanentJobError
 from app.messaging.publisher import MessagePublisher
 from app.pipelines.essay_grading_pipeline import EssayGradingInput, EssayGradingPipeline
-from app.services.essay_grading.rubric_generator import RubricGeneratorService
 from app.schemas.essay_grading import (
     ESSAY_GRADING_COMPLETED_ROUTING_KEY,
     ESSAY_GRADING_FAILED_ROUTING_KEY,
@@ -27,6 +27,7 @@ from app.schemas.essay_grading import (
     SubmissionGradingFailed,
     SubmissionGradingRequested,
 )
+from app.services.essay_grading.rubric_generator import RubricGeneratorService
 
 logger = logging.getLogger(__name__)
 
@@ -46,12 +47,12 @@ class EssayGradingHandler:
 
     async def handle(self, job: EssayGradingRequested) -> None:
         """Process an essay grading job end-to-end via pipeline."""
+        self._validate_ids(job, ("job_id", "submission_id", "question_id"))
         logger.info(
-            "Processing essay grading job=%s submission=%s question=%s | reference_method incoming=%s",
+            "Essay grading started job_id=%s submission_id=%s question_id=%s",
             job.job_id,
             job.submission_id,
             job.question_id,
-            job.reference_method,
         )
 
         student_steps = []
@@ -83,19 +84,29 @@ class EssayGradingHandler:
         step_breakdown = [
             {
                 "step_index": se.step_index,
+                "step_name": se.step_name,
                 "status": se.status.value,
                 "deduction": se.deduction,
+                "awarded_score": se.awarded_score,
+                "max_score": se.max_score,
+                "matched_key_step_id": se.matched_key_step_id,
+                "matched_method_id": se.matched_method_id,
                 "feedback": se.feedback,
             }
             for se in result.step_evaluations
         ]
 
         completed_event = EssayGradingCompleted(
+            event_id=uuid5(
+                self._to_uuid(job.job_id), ESSAY_GRADING_COMPLETED_ROUTING_KEY
+            ),
             job_id=job_uuid,
             attempt_id=attempt_uuid,
             question_id=question_uuid,
             score=result.suggested_score,
-            feedback=result.overall_feedback or result.warning_message or "Đã hoàn thành chấm tự luận",
+            feedback=result.overall_feedback
+            or result.warning_message
+            or "Đã hoàn thành chấm tự luận",
             rubric_breakdown=json.dumps(step_breakdown, ensure_ascii=False),
             step_alignment_details=json.dumps(
                 result.model_dump(mode="json"), ensure_ascii=False
@@ -107,18 +118,16 @@ class EssayGradingHandler:
             completed_event,
         )
         logger.info(
-            "Published EssayGradingCompleted for job=%s (submission=%s, question=%s):\nScore: %.2f/%.2f | Risk: %s\nEvent Output:\n%s",
+            "Grading completed job_id=%s submission_id=%s",
             job.job_id,
             job.submission_id,
-            job.question_id,
-            result.suggested_score,
-            result.max_possible_score,
-            result.review_status.value,
-            json.dumps(completed_event.model_dump(mode="json"), ensure_ascii=False, indent=2),
         )
 
     async def handle_submission_batch(self, job: SubmissionGradingRequested) -> None:
         """Process an entire student submission (all N questions) in parallel via asyncio.gather."""
+        self._validate_ids(job, ("job_id", "submission_id"))
+        for question in job.questions:
+            self._validate_ids(question, ("question_id",))
         logger.info(
             "Processing full submission batch job=%s submission=%s (total %d questions)",
             job.job_id,
@@ -131,7 +140,11 @@ class EssayGradingHandler:
                 submission_id=job.submission_id,
                 question_id=q.question_id,
                 raw_problem=q.question_text or "",
-                student_steps=q.student_work.steps if q.student_work and q.student_work.steps else [],
+                student_steps=(
+                    q.student_work.steps
+                    if q.student_work and q.student_work.steps
+                    else []
+                ),
                 max_possible_score=q.max_possible_score,
                 reference_method=q.reference_method,
                 lesson_context=job.lesson_context,
@@ -143,7 +156,9 @@ class EssayGradingHandler:
         ]
 
         # Execute all questions in parallel via Pipeline (Async Tasks)
-        results: list[EssayGradingResult] = await self._pipeline.grade_submission_batch(grading_inputs)
+        results: list[EssayGradingResult] = await self._pipeline.grade_submission_batch(
+            grading_inputs
+        )
 
         graded_details: list[QuestionGradingDetail] = []
         total_score = 0.0
@@ -153,25 +168,47 @@ class EssayGradingHandler:
             step_breakdown = [
                 {
                     "step_index": se.step_index,
+                    "step_name": se.step_name,
                     "status": se.status.value,
                     "deduction": se.deduction,
+                    "awarded_score": se.awarded_score,
+                    "max_score": se.max_score,
+                    "matched_key_step_id": se.matched_key_step_id,
+                    "matched_method_id": se.matched_method_id,
                     "feedback": se.feedback,
                 }
                 for se in res.step_evaluations
             ]
+            step_evals_json = [
+                se.model_dump(mode="json") for se in res.step_evaluations
+            ]
             q_detail = QuestionGradingDetail(
                 question_id=self._to_uuid(q_input.question_id),
                 score=res.suggested_score,
+                suggested_score=res.suggested_score,
                 max_possible_score=q_input.max_possible_score,
+                max_score=q_input.max_possible_score,
                 feedback=res.overall_feedback or res.warning_message or "Đã hoàn thành",
                 rubric_breakdown=json.dumps(step_breakdown, ensure_ascii=False),
-                step_alignment_details=json.dumps(res.model_dump(mode="json"), ensure_ascii=False),
+                step_alignment_details=json.dumps(
+                    res.model_dump(mode="json"), ensure_ascii=False
+                ),
+                review_status=(
+                    res.review_status.value
+                    if hasattr(res.review_status, "value")
+                    else str(res.review_status)
+                ),
+                teacher_review_reasons=res.teacher_review_reasons or [],
+                step_evaluations=step_evals_json,
             )
             graded_details.append(q_detail)
             total_score += res.suggested_score
             total_max_score += q_input.max_possible_score
 
         completed_event = SubmissionGradingCompleted(
+            event_id=uuid5(
+                self._to_uuid(job.job_id), SUBMISSION_GRADING_COMPLETED_ROUTING_KEY
+            ),
             job_id=self._to_uuid(job.job_id),
             submission_id=self._to_uuid(job.submission_id),
             student_id=job.student_id,
@@ -186,10 +223,9 @@ class EssayGradingHandler:
             completed_event,
         )
         logger.info(
-            "Published SubmissionGradingCompleted for submission=%s (Total score: %.2f/%.2f)",
+            "Grading completed job_id=%s submission_id=%s",
+            job.job_id,
             job.submission_id,
-            completed_event.total_score,
-            completed_event.total_max_score,
         )
 
     async def handle_batch_rubric_generation(
@@ -197,23 +233,21 @@ class EssayGradingHandler:
         job: BatchRubricGenerationRequested,
     ) -> None:
         """Process a batch rubric generation job from RabbitMQ."""
+        self._validate_ids(job, ("batch_job_id",))
+        for field in ("job_id", "assignment_id"):
+            if getattr(job, field) is not None:
+                self._to_uuid(getattr(job, field))
+        for question in job.questions:
+            self._validate_ids(question, ("question_id",))
         logger.info(
             "Processing RabbitMQ batch rubric generation job=%s (total %d questions)",
             job.batch_job_id,
             len(job.questions),
         )
 
-        if not self._rubric_generator:
-            from app.clients.openai_client import OpenAIClient
-            from app.core.config import get_settings
-            from app.services.essay_grading.retrieval_service import HybridRetrievalService
-
-            settings = get_settings()
-            retrieval_service = HybridRetrievalService(settings=settings)
-            llm_client = OpenAIClient(settings=settings)
-            self._rubric_generator = RubricGeneratorService(
-                retrieval_service=retrieval_service,
-                llm_client=llm_client,
+        if self._rubric_generator is None:
+            raise PermanentJobError(
+                "Rubric generator must be injected by the composition root"
             )
 
         batch_items = [
@@ -223,8 +257,13 @@ class EssayGradingHandler:
                 "subject": q.subject or job.subject,
                 "grade": q.grade_level or job.grade_level,
                 "topic": q.chapter_title or q.lesson_title or job.topic,
-                "lesson_context": q.session_info or ({"lesson_title": q.lesson_title} if q.lesson_title else None) or job.lesson_context,
+                "lesson_context": q.session_info
+                or ({"lesson_title": q.lesson_title} if q.lesson_title else None)
+                or job.lesson_context,
                 "max_score": q.max_score,
+                "teacher_feedback": q.teacher_feedback,
+                "current_rubric": q.current_rubric,
+                "raw_solution": q.raw_solution or q.existing_solution_key,
             }
             for q in job.questions
         ]
@@ -232,17 +271,22 @@ class EssayGradingHandler:
         rubrics_output = [r.model_dump(mode="json", by_alias=True) for r in res_list]
 
         logger.info(
-            "Generated batch rubrics for batch_job_id=%s (%d questions):\n%s",
+            "Rubrics generated batch_job_id=%s count=%s",
             job.batch_job_id,
             len(rubrics_output),
-            json.dumps(rubrics_output, ensure_ascii=False, indent=2),
         )
 
         batch_uuid = self._to_uuid(job.batch_job_id)
         job_uuid = self._to_uuid(job.job_id) if job.job_id else None
-        assignment_uuid = self._to_uuid(job.assignment_id) if job.assignment_id else None
+        assignment_uuid = (
+            self._to_uuid(job.assignment_id) if job.assignment_id else None
+        )
 
         completed_event = BatchRubricGenerationCompleted(
+            event_id=uuid5(
+                self._to_uuid(job.batch_job_id),
+                RUBRIC_BATCH_GENERATION_COMPLETED_ROUTING_KEY,
+            ),
             batch_job_id=batch_uuid,
             job_id=job_uuid,
             assignment_id=assignment_uuid,
@@ -279,6 +323,7 @@ class EssayGradingHandler:
         question_uuid = self._to_uuid(getattr(job, "question_id", None))
 
         failed_event = EssayGradingFailed(
+            event_id=uuid5(self._to_uuid(job.job_id), ESSAY_GRADING_FAILED_ROUTING_KEY),
             job_id=job_uuid,
             correlation_id=getattr(job, "correlation_id", None),
             attempt_id=attempt_uuid,
@@ -304,8 +349,16 @@ class EssayGradingHandler:
         )
 
         batch_uuid = self._to_uuid(getattr(job, "batch_job_id", None))
-        job_uuid = self._to_uuid(getattr(job, "job_id", None)) if getattr(job, "job_id", None) else None
-        assignment_uuid = self._to_uuid(getattr(job, "assignment_id", None)) if getattr(job, "assignment_id", None) else None
+        job_uuid = (
+            self._to_uuid(getattr(job, "job_id", None))
+            if getattr(job, "job_id", None)
+            else None
+        )
+        assignment_uuid = (
+            self._to_uuid(getattr(job, "assignment_id", None))
+            if getattr(job, "assignment_id", None)
+            else None
+        )
 
         failed_event = BatchRubricGenerationFailed(
             batch_job_id=batch_uuid,
@@ -337,6 +390,9 @@ class EssayGradingHandler:
         submission_uuid = self._to_uuid(getattr(job, "submission_id", None))
 
         failed_event = SubmissionGradingFailed(
+            event_id=uuid5(
+                self._to_uuid(job.job_id), SUBMISSION_GRADING_FAILED_ROUTING_KEY
+            ),
             job_id=job_uuid,
             submission_id=submission_uuid,
             student_id=getattr(job, "student_id", None),
@@ -348,14 +404,23 @@ class EssayGradingHandler:
             failed_event,
         )
 
+    @classmethod
+    def _validate_ids(cls, job: Any, fields: tuple[str, ...]) -> None:
+        for field in fields:
+            try:
+                cls._to_uuid(getattr(job, field, None))
+            except PermanentJobError as error:
+                raise PermanentJobError(
+                    f"Invalid {field}: {getattr(job, field, None)!r}"
+                ) from error
+
     @staticmethod
     def _to_uuid(val: Any) -> UUID:
-        """Safely coerce any value to a UUID."""
-        if isinstance(val, UUID):
-            return val
-        if not val:
-            return uuid4()
+        """Reject missing, malformed and empty entity/request identities."""
         try:
-            return UUID(str(val))
-        except Exception:
-            return uuid4()
+            parsed = val if isinstance(val, UUID) else UUID(str(val))
+        except (ValueError, TypeError, AttributeError) as error:
+            raise PermanentJobError(f"Invalid UUID: {val!r}") from error
+        if parsed.int == 0:
+            raise PermanentJobError("Empty UUID is not a valid identity")
+        return parsed

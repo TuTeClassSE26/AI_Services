@@ -277,3 +277,5 @@ Use `EXAM_IMPORT_PIPELINE_MODE=fake` for messaging skeleton tests without provid
 | `Pix2Tex package is not installed` | You are not on `Dockerfile.worker`, or `pip install pix2tex` was skipped |
 | `Pix2Tex recognizer is not configured` | Model failed to load; see worker traceback on startup |
 | S3 `PermanentJobError` | Bucket, region, credentials, and object key on the command |
+
+Essay HTTP contracts live in `app/schemas/essay_grading_http.py`; routes inject dependencies and delegate to `app/services/essay_grading/http_use_cases.py`. Student image OCR is handled by `student_ocr_service.py` with the provider-neutral `app/schemas/student_ocr.py` contract. Provider failures do not generate placeholder rubrics. See `docs/ESSAY_GRADING_RUBRIC_FRONTEND_BACKEND_CONTRACT.md` for transport and OCR integration requirements.

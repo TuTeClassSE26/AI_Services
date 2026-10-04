@@ -159,3 +159,44 @@ async def test_exhausted_retry_publishes_failure_and_dead_letters() -> None:
     failure_handler.assert_awaited_once()
     message.reject.assert_awaited_once_with(requeue=False)
     message.ack.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_retry_header_advances_and_exhausted_message_is_not_republished():
+    consumer = create_consumer(max_retries=2)
+    consumer._retry_exchange = AsyncMock()
+    job = create_job()
+    handler = AsyncMock(side_effect=TimeoutError("provider timeout"))
+    failure = AsyncMock()
+    consumer.register_handler(
+        EXAM_IMPORT_REQUESTED_ROUTING_KEY, ExamImportRequested, handler, failure
+    )
+    first = create_message(job, {"x-retry-count": 1})
+    await consumer._handle_message(first)
+    retried = consumer._retry_exchange.publish.await_args.args[0]
+    assert retried.headers["x-retry-count"] == 2
+    assert retried.body == first.body
+    consumer._retry_exchange.publish.reset_mock()
+    final = create_message(job, dict(retried.headers))
+    await consumer._handle_message(final)
+    consumer._retry_exchange.publish.assert_not_awaited()
+    failure.assert_awaited_once()
+    final.reject.assert_awaited_once_with(requeue=False)
+
+
+@pytest.mark.asyncio
+async def test_completed_duplicate_is_acked_but_changed_command_runs():
+    consumer = create_consumer()
+    handler = AsyncMock()
+    consumer.register_handler(
+        EXAM_IMPORT_REQUESTED_ROUTING_KEY, ExamImportRequested, handler
+    )
+    job = create_job()
+    await consumer._handle_message(create_message(job))
+    duplicate = create_message(job, {"x-retry-count": 2})
+    await consumer._handle_message(duplicate)
+    duplicate.ack.assert_awaited_once()
+    assert handler.await_count == 1
+    changed = job.model_copy(update={"original_file_name": "changed.pdf"})
+    await consumer._handle_message(create_message(changed))
+    assert handler.await_count == 2
