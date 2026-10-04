@@ -1,6 +1,7 @@
 """Hierarchical Semantic Chunking Service for STEM Distilled Rubrics."""
 
 import logging
+
 from app.schemas.chunk import (
     ChunkPayload,
     DistilledRubricDocument,
@@ -212,7 +213,9 @@ class ChunkingService:
             return self.split_documents(doc_or_docs)
         return self.split_document(doc_or_docs)
 
-    def split_documents(self, docs: list[DistilledRubricDocument]) -> list[KnowledgeChunk]:
+    def split_documents(
+        self, docs: list[DistilledRubricDocument]
+    ) -> list[KnowledgeChunk]:
         """Split a sequence of DistilledRubricDocument instances."""
         all_chunks: list[KnowledgeChunk] = []
         for doc in docs:

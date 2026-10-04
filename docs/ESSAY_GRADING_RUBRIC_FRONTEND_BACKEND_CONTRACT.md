@@ -4,7 +4,295 @@ Backend contract for frontend flows around rubric generation, official rubric co
 
 AI grading output and receiver/display rules verified against this AI service on 2026-10-04: see [AI service output → backend → frontend](#ai-service-output--backend--frontend-2026-10-04). Backend implementation claims elsewhere in this document retain their dated evidence; this update verifies the AI producer, not a deployed C# receiver.
 
+## AI teacher-reference extraction and rubric inputs (2026-10-04)
+
+Implemented in **AI Services**. Backend upload, authorization, approved-solution
+persistence and batch integration are described separately in
+[Backend teacher-reference integration](#backend-teacher-reference-integration-2026-10-04).
+Source contracts: `app/schemas/teacher_reference.py`,
+`app/schemas/essay_grading_http.py`, and `app/schemas/essay_grading.py`.
+
+### Internal extraction API
+
+Backend calls `POST /api/v1/essay-grading/extract-teacher-reference`.
+The `/api/v1/essay_grading/` alias is also supported. This synchronous endpoint
+is available without the content-processing debug flag and requires no student
+submission, `attemptId`, or `studentAnswer`.
+
+This is an internal AI endpoint, not a new public Backend/frontend API. Backend
+must authenticate the teacher and authorize the assignment, question, and every
+source object before calling it. AI Services has no teacher ownership database
+and cannot perform those checks. Follow the existing internal-service network
+boundary; frontend must not call this endpoint directly.
+
+```json
+{
+  "jobId": "c9285c06-c62d-4b01-a7b6-2d98720e8801",
+  "assignmentId": "c9285c06-c62d-4b01-a7b6-2d98720e8802",
+  "questionId": "c9285c06-c62d-4b01-a7b6-2d98720e8803",
+  "referenceVersion": 2,
+  "teacherReference": {
+    "text": "Teacher notes or existing solution text",
+    "attachments": [{
+      "attachmentId": "c9285c06-c62d-4b01-a7b6-2d98720e8804",
+      "orderIndex": 0,
+      "kind": "pdf",
+      "source": {"key": "teacher-references/question/revision-2/answer.pdf"},
+      "fileName": "answer.pdf",
+      "contentType": "application/pdf"
+    }]
+  }
+}
+```
+
+- Both camelCase and snake_case are accepted. IDs must be nonzero UUIDs;
+  `referenceVersion` must be at least 1. Text or at least one attachment is required.
+- Attachment kinds: `image`, `pdf`, `docx`. IDs and `orderIndex` values must be
+  unique. Attachments are processed and composed in ascending `orderIndex` order.
+- Sources use durable object keys, not signed URLs or file bytes. The service
+  reads from its configured S3 bucket; an explicitly different bucket is rejected.
+  Backend remains responsible for upload size, file validation, and ownership.
+- Images reuse Mathpix image OCR; PDF/DOCX reuse document MMD and figure extraction.
+  Document OCR may poll the provider: configure an appropriate internal HTTP timeout.
+- Each source revision must use immutable object keys and a fresh `jobId`.
+  `etag` is metadata, not a conditional-read guarantee in this pipeline.
+
+Response fields: `schemaVersion`, `jobId`, `assignmentId`, `questionId`,
+`referenceVersion`, `status`, `teacherReference`, `rawSolution`, and `processed`.
+`teacherReference` contains original text and processed attachments with `mmd`,
+`figures`, `status`, and any OCR error details. `processed` points to the durable
+`{content_processing_artifact_prefix}/{jobId}/teacher-reference.json` artifact
+(default prefix `content`). The artifact has the same fields except `processed`.
+
+| Outcome | HTTP/status | Generation handling |
+| :--- | :--- | :--- |
+| All attachments have usable MMD, or nonempty text only | 200 / `ready` | `rawSolution` combines text then attachment MMD, separated by blank lines. Still requires teacher review and approval. |
+| Any OCR failure, missing source, or empty attachment content | 200 / `reviewRequired` | `rawSolution` is null. Partial text and per-file outcomes remain available for review; do not automatically generate from partial output. |
+| Invalid request shape | 422 | Correct input; no extraction. |
+| Invalid storage scope | 400 | Correct object references. |
+| Transient storage failure | 503 | Retry the unchanged revision. |
+| Unexpected processing failure | 500 | Reconcile and retry as appropriate. |
+
+`ready` means extraction completed, **not** that the teacher approved the answer
+or that a rubric was saved. Before accepting any result, Backend must compare its
+question/version/job against the currently active reference. Replacing or deleting
+an attachment must increment the reference version and invalidate the approved
+solution/OCR association; a late old response must never reactivate that association.
+AI Services only echoes the supplied version and does not maintain the active
+question version. This extraction endpoint does not auto-generate a rubric.
+
+### Generation integration (existing contracts preserved)
+
+After teacher approval, Backend stores the approved text separately from the rubric
+and sends it as `rawSolution` / `raw_solution` on single generation and **each batch
+question**. HTTP batch and RabbitMQ `rubric.generate.batch` already support
+`rawSolution`, `existingSolutionKey`, `currentRubric`, and `teacherFeedback` on
+individual question items. Sending these fields only on the batch envelope does
+not populate question inputs.
+
+`existingSolutionKey` is a legacy **text** fallback: AI uses
+`raw_solution or existing_solution_key`. It does not resolve an object key, URL,
+attachment ID, or OCR artifact. Use `rawSolution` for approved extracted text;
+do not place file links in `finalAnswer` to trigger OCR.
+
+Teacher solution, current rubric, and feedback are included in the generation
+prompt and disable direct high-similarity RAG reuse. The prompt prioritizes the
+teacher solution over RAG examples while retaining mathematical checks. These
+instructions do not guarantee provider adherence; teacher review is still required.
+
+### Backend teacher-reference integration (2026-10-04)
+
+Implemented in backend source: [reference workflow](../src/TuteClass.Application/Services/EssayGrading/EssayGradingService.TeacherReferences.cs),
+[public endpoints](../src/TuteClass.API/Controllers/EssayGradingController.cs), and
+[AI HTTP client](../src/TuteClass.Infrastructure/ExternalServices/Ai/EssayGradingAiClient.cs).
+This source implementation does not establish deployed frontend, AI/provider, S3,
+or database integration acceptance.
+
+All routes below require a Teacher JWT and ownership of the persisted assignment
+and active essay question. Their base is
+`/api/v1/assignments/{assignmentId}/questions/{questionId}/teacher-reference`.
+An import job ID is never accepted as an assignment ID. In import review, first
+Save draft, then use its returned canonical assignment/question mapping for these
+routes. Import batch generation remains scoped by the actual import `jobId`; it
+loads approved references from the linked saved assignment by question identity.
+An import without a saved draft can still generate a batch without teacher references.
+
+| Method / suffix | Request | Result |
+| :--- | :--- | :--- |
+| `GET` base | No body | Current `TeacherReferenceState`; absent reference has version 0, empty job UUID, `status: empty`. |
+| `POST /attachments` | Multipart `file`, integer `expectedVersion` | Upload and append one source; returns the new reference revision. |
+| `PUT` base | `{ "expectedVersion": 1, "text": "Teacher notes", "attachmentIds": ["existing-attachment-uuid"] }` | Replace text and retain/reorder the listed active attachments. Omitted attachment IDs are removed from the active reference. |
+| `POST /extract` | `{ "expectedVersion": 2 }` | Synchronous extraction result persisted as `ready` or `reviewRequired`; neither approves the answer. |
+| `POST /approve` | `{ "expectedVersion": 2, "jobId": "current-extraction-uuid", "rawSolution": "Reviewed solution" }` | Explicitly approve nonempty reviewed/corrected text from the current extraction. |
+
+`TeacherReferenceState` returns `referenceVersion`, `jobId`, original `text`,
+`attachments`, `status`, `approvedSolution`, `extraction`, and `extractionStartedAt`.
+Attachments retain server-generated `attachmentId`, `orderIndex`, `kind`,
+`source.key`, sanitized `fileName`, and `contentType`. `extraction` is the complete
+AI extraction envelope including partial MMD, figures, per-file errors and the
+processed artifact pointer. `approvedSolution` is stored separately from both
+OCR output and rubric JSON in `AssignmentQuestions.TeacherReferenceJson`.
+
+Uploads accept PNG/JPEG/WEBP/PDF/DOCX up to 5 MB per file. Backend checks extensions
+and file signatures (DOCX must contain the expected OOXML document entries),
+limits streamed bytes, chooses the content type, and stores immutable keys under
+`teacher-references/{assignmentId}/{questionId}/revision-{version}/{attachmentId}.{ext}`.
+Clients cannot supply arbitrary object keys or foreign attachment IDs. Configure
+Backend `ObjectStorage:BucketName` to the same bucket AI Services reads. The existing
+AI HTTP timeout (`AiService:TimeoutSeconds`, default 300 seconds) also applies to extraction.
+
+Each successful source upload/edit/removal/reorder increments `referenceVersion`,
+assigns a fresh extraction `jobId`, and clears approved text and the OCR association.
+Changing a source does not overwrite the saved rubric or delete retained original
+objects/artifacts. A concurrent revision returns 409; reload with GET before retrying.
+Writes use a database compare-and-swap against the entire active reference JSON,
+so late OCR success/error handling cannot replace a newer source or approval.
+Backend validates the returned schema version, question/assignment/job/version,
+status and raw-solution nullability before accepting extraction.
+
+Extraction failure preserves the original sources, persists `extractionFailed`,
+and leaves approved text null; retry with the current `expectedVersion`. An active
+extraction returns 409 on duplicate calls; one left in `extracting` for at least
+15 minutes can be retried after a process interruption. Review/correct the current
+`ready` or `reviewRequired` output and call approve explicitly. Partial OCR output
+is never automatically used for rubric generation.
+
+Single generation and regeneration reload active approved text from the database
+and prefer it over client `rawSolution`. An active nonempty unapproved reference
+returns 400. With multiple assignment questions, `questionId` is required when
+managed references exist. Source changes during the AI call return 409 rather than
+returning an obsolete draft. Clearing a managed reference suppresses client
+`rawSolution` and `existingSolutionKey`, so deleted OCR text cannot return through
+the legacy fallback. Standalone requests without managed reference data
+retain the existing `rawSolution` / legacy text fallback behavior.
+
+Both assignment and import batch publishers send `rawSolution`, `existingSolutionKey`,
+`currentRubric`, and `teacherFeedback` on each question. Approved text comes from
+the persisted reference; current rubric comes from the scoped question. The current
+public batch input has no per-question feedback or legacy solution input, so those
+two fields are null. Any selected nonempty unapproved reference rejects the batch
+before queueing. Backend snapshots include the reference JSON and canonical
+assignment association; completion reconciliation checks the current reference
+alongside content, score and rubric before applying results.
+
+Deployment requires migration `20261004103501_AddTeacherReferenceToAssignmentQuestion`.
+It adds one nullable text column; existing questions continue to use the legacy
+generation path until a managed reference is created. No public endpoint sends
+file links in `finalAnswer` to request extraction.
+
+Verification for this integration: backend build/test compilation succeeded;
+the full test run with `SKIP_POSTGRES_TESTS=1` passed 1,026 tests and skipped 56
+PostgreSQL tests. Added coverage checks reference ownership, source validation,
+explicit approval of ready/partial output, revision invalidation, late OCR and
+single-generation responses, assignment/import batch inputs, stale batch completion,
+and actual AI HTTP request/response serialization. Migration SQL was generated
+for review; it adds only `TeacherReferenceJson`. Subsequently, on 2026-10-04,
+`dotnet ef database update --project src/TuteClass.Infrastructure --startup-project src/TuteClass.API`
+successfully applied `20261004103501_AddTeacherReferenceToAssignmentQuestion` to
+the configured database: EF executed the column addition and inserted its migration
+history record. Limited live evidence is recorded below; it does not establish
+full workflow or batch integration acceptance.
+
+### Persistence: attaching files versus regenerating a rubric
+
+| Action | Durable result | Rubric effect |
+| :--- | :--- | :--- |
+| Select a local file before upload | Browser-local pending file only | None. Selecting a file alone does not prove server persistence. |
+| Successful `POST /attachments` | Original bytes in object storage and active attachment/reference revision in `AssignmentQuestions.TeacherReferenceJson` | Existing saved rubric is retained; approved solution and OCR association are invalidated. |
+| Successful `PUT` reference | Text and selected attachment order persisted in the question reference JSON | Existing saved rubric is retained; a new reference revision requires extraction/approval. |
+| Successful `POST /extract` | AI artifact in object storage; extraction envelope/status persisted in question reference JSON | No rubric generated or saved. |
+| Successful `POST /approve` | Reviewed `approvedSolution` persisted in question reference JSON | No rubric generated or saved. |
+| Single `generate-rubric`, including regeneration | Generated rubric returned as a draft; this service method does not persist rubric content | Frontend must call the create/update rubric API to save the draft. |
+| Successful rubric `POST` / `PUT` | Rubric persisted through the rubric save workflow | Official confirmation remains a separate operation. |
+
+Reload the reference with its question-scoped GET to verify attachment IDs,
+revision, extraction and approved solution survived a page reload. Verify rubric
+persistence through the rubric read API after save; an AI generation response or
+generated `rubricId` alone is not proof that a rubric row was saved. Frontend may
+combine preparation, generation and save in a UI action; the actual successful
+HTTP calls determine which data was persisted.
+
+### Limited live verification (2026-10-04, 18:44 Asia/Bangkok)
+
+Local container logs show one image-reference upload, extraction and explicit
+approval, followed by single rubric generation, all returning HTTP 200. Reference
+job `16a187ea-5cef-43f1-a692-8757bf48f171`, version 1, belongs to assignment
+`520d126c-1a4b-46bc-9542-d3486939c233`, question
+`decc38a2-457e-4b6d-a966-628634c9a086`. The stored
+`content/{jobId}/teacher-reference.json` was read back and contained 888 characters
+of OCR MMD with `status: ready`. Backend generation logs reported six steps,
+10 total points and `IsOfficial=false`; generation took approximately 11.7 seconds.
+This observation does not prove a subsequent rubric save or page-reload acceptance.
+
+Observed limitations: OCR confidence was 0.0, but extraction remained `ready`.
+The current readiness check requires successful, nonempty attachment MMD; it
+does not enforce a confidence threshold or verify sample counts in the solution.
+The OCR table contained eight visible values while its prose stated `n=10`;
+the original image still needs visual comparison before attributing this to OCR.
+Single generation logged `questionId=custom_q`, indicating the outbound AI request
+did not carry the canonical question identity under a supported field name.
+Backend logs and the returned final answer matched the extracted solution, but
+the outbound solution payload/prompt was not recorded; exact transmission of the
+approved text was not independently proven for this request. No live PDF/DOCX,
+stale-version, or reference-bearing batch run was verified by this observation.
+
+## Frontend teacher-reference integration (2026-10-04)
+
+Preview handling: `teacher-reference-{attachmentId}.{ext}` and pending local markers are attachment identifiers, not public URLs. Without a resolved preview URL, editors and rendered previews show a filename and omit image requests/download links. They must never request these markers relative to the current frontend route. Available preview mappings remain usable; private previews after reload still require an authorized backend download contract.
+
+Updated UI decision: **keep the existing standard-answer editor and Generate/Regenerate buttons**. There is no separate Save draft for OCR button, prerequisite alert, reference editor, or OCR review/approval action. The earlier separate reference UI is superseded by this workflow. Draft saving and reference preparation run inside the existing AI action.
+
+Implemented in [rubricTeacherReference.ts](../src/features/grading/services/rubricTeacherReference.ts), [useRubricEditor.ts](../src/features/grading/hooks/useRubricEditor.ts), [RubricEditor](../src/features/grading/components/rubric/RubricEditor.tsx), [RubricEditorDialogs](../src/features/grading/components/rubric/RubricEditorDialogs.tsx), and [AssignmentEditorScreen](../src/features/assignments/components/teacher/editor/AssignmentEditorScreen.tsx). Public reference transport remains in [teacherReference.api.ts](../src/features/grading/api/teacherReference.api.ts).
+
+### Existing UI actions and input composition
+
+- File attachment controls remain in the standard-answer editor and regeneration feedback editor. Text-only, file-only and text plus files are supported. Image replacement uses the same rubric attachment handler; question/choice editors retain their ordinary media handler.
+- Selecting a file keeps its bytes and preview in the browser session. Clicking the existing AI button automatically resolves the persisted question, uploads pending sources, extracts their content and uses the actual combined solution. Pending files must be selected again if the page reloads before this processing; a cached local filename is not a durable upload. Once uploaded/prepared, answer markers use the backend attachment ID. Same-session previews remain available after marker replacement. Restored markers can be used for OCR from saved backend sources; private storage downloads/previews after reload require a separate authorized download contract.
+- Authored answer text is sent as reference `text`; answer and feedback file attachments form the ordered source list. Backend extraction combines authored text and recognized file content into `rawSolution`. Feedback text remains `teacherFeedback`, so refinement instructions and the combined solution reach the same generation prompt without sending file links as recognized text.
+- Standalone text-only generation without persisted reference context sends the actual text as client `rawSolution`. For managed references, backend reloads approved persisted text and prefers it over client hints. `existingSolutionKey` remains legacy text, not a storage key or URL.
+
+### Automatic HTTP preparation
+
+1. In import review, await saving question/score edits, then call `PUT /api/exam-imports/{jobId}/draft` without a body to obtain the canonical assignment and `sourceQuestionId -> questionId` mapping. This is automatic; no extra teacher click is required. Missing mapping or failed draft saving stops the AI action. Persisted assignment editors use their trusted assignment/question context directly.
+2. GET current state from `/api/v1/assignments/{assignmentId}/questions/{questionId}/teacher-reference`. Upload pending sources using multipart `/attachments` with the current `expectedVersion`. Upload accepts nonempty PNG/JPEG/WEBP/PDF/DOCX up to 5 MB; backend signature, ownership and storage checks remain authoritative.
+3. PUT the current answer text and retained/reordered `attachmentIds` if they differ. Removing/replacing sources invalidates old approved text and OCR association. Keep source revision/job separate from rubric identity.
+4. Reuse unchanged approved content. Otherwise call `/extract` with `expectedVersion` and a 330-second client timeout. A complete `ready` result with real nonempty `rawSolution` is accepted through `/approve` with its current revision/job **inside the teacher's requested generation action**, then used for generation. There is no separate OCR approval UI. This replaces the earlier frontend requirement for manual OCR review; the backend still requires the approval HTTP operation.
+5. Call the existing generate-rubric endpoint with canonical assignment/question, the current rubric for regeneration, actual `rawSolution`, and plain refinement text. Rubric content remains a draft for teacher review; automatic acceptance of extraction does not save or confirm an official rubric.
+
+`reviewRequired`, empty/malformed output, provider failures and revision conflicts stop generation and expose the actual error while retaining the input. Partial output is never automatically approved or substituted with fabricated steps. Another explicit AI click starts with GET reconciliation; failed writes are not automatically replayed or routed through student/internal OCR APIs. Late extraction after a scope change cannot approve or generate for the new question. Backend compare-and-swap and generation snapshot guards remain authoritative for other clients.
+
+### Batch and persistence
+
+Batch performs the same automatic preparation for each selected question before queueing. It saves resolved attachment markers before recording the rubric baseline, so marker replacement cannot masquerade as generated completion. Import batch retains the real import `jobId`, null `assignmentId` and import question IDs, including imports linked to a saved draft. Assignment batch retains canonical assignment scope. The public batch body still contains no per-question OCR text; backend reads each approved persisted reference and composes the worker inputs.
+
+Existing rubric provenance is preserved: regeneration updates the known persisted rubric target when saved. Import-local rubric persistence remains in the import editing flow; canonical reference context does not convert a generated/local rubric ID into a saved one. Rubric Save, official confirmation and optional regrading remain separate from OCR preparation.
+
+Legacy file links from the previous generic figure/local-upload path cannot be treated as recognized solution text. If they do not identify an active managed source and the original bytes are unavailable, ask the teacher to attach the original file again instead of attempting an arbitrary storage URL or inventing OCR output.
+
+### Verification
+
+Local verification for this revised workflow: **83 tests passed across 10 files** (`rubric-reference-preparation`, `rubric-save-contract`, `rubric-batch-editor`, `assignment-rich-editor`, `question-editor-ai`, `teacher-reference-api`, `batch-rubric-contract`, `rubric-editor-review-update`, `rubric-draft-reconciliation`, and `rubric-batch-snapshot-state`). Coverage includes text-only/file-only/combined input, regeneration attachments, canonical context resolution without extra UI actions, source invalidation, partial/provider failure, obsolete extraction, preview aliases, and preparation-before-batch ordering. `npm run build` and `npm run lint` passed. Real Teacher JWT delivery, S3/provider OCR, database reload and deployed single/batch integration remain runtime acceptance checks; source and mocked tests do not establish those guarantees.
+
 ## Scope
+
+### Empty student work protection (2026-10-04)
+
+Backend assignment batch queries now load student-answer attachments alongside
+answer text, so active image sources can be OCRed by `EssayAnswerInput` before
+queueing. The shared resolver rejects an answer with no usable text or image OCR
+instead of creating a blank grading step. OCR failures do not silently become
+empty successful inputs.
+
+AI's shared grading pipeline rejects an absent or whitespace-only `raw_text`
+across all student steps before retrieval, rubric generation or adjudication.
+Batch inputs are all checked before any question is scheduled. HTTP grading maps
+this validation failure to 400; RabbitMQ treats it as a permanent job failure,
+using the existing terminal-failure event contract rather than a grade result.
+Confidence 1.0 and a nonempty steps array do not make blank text usable.
+
+Existing scores produced from blank batch payloads are not repaired by this
+change. Deploy both services and rerun grading with the actual extracted answer;
+teacher-approved scores remain subject to the existing grading protection rules.
 
 This document covers:
 
@@ -2510,3 +2798,29 @@ Validation: 32 tests passed across `student-ocr-contract`, `student-ocr-submit-s
 ### AI coding standards reconciliation (2026-10-04)
 
 HTTP request/response schemas are separated from routes, and HTTP orchestration delegates to essay use cases with FastAPI-injected dependencies. OCR extraction uses an injected provider and preserves failures and zero confidence. Rubric generation no longer returns a fabricated generic rubric after provider failure; arithmetic validation that still fails after one correction raises a terminal grading validation error. Worker rubric generation requires a dependency from its composition root. Production grading logs retain IDs and counts instead of full rubric/result payloads or student scores. Public HTTP failures use generic messages rather than provider exception text. These changes do not implement the pending frontend/student OCR corrections in Flow 5B.
+
+
+### AI failure and knowledge-index boundaries (2026-10-04)
+
+Rubric synthesis failures propagate to the HTTP/worker boundary; grading does
+not substitute generic checkpoints after a provider failure. Supplied malformed
+or unusable reference rubrics are rejected rather than silently regenerated.
+Transient rubric-generation dependencies return HTTP 503; validation remains
+HTTP 400. The message consumer retains bounded retry/DLQ ownership.
+
+Essay RAG accesses only the knowledge index on the configured pgvector database.
+Backend migrations own its schema and must install
+`uq_knowledge_chunks_content_hash`; AI runtime does not execute DDL. Embedding
+clients are injected by composition roots. Retrieval uses lexical token overlap,
+cosine similarity, source quality, and method-diversity/duplicate reranking;
+reserved context-budget/hierarchical-fallback settings are documented in README.
+
+
+### Atomic official rubric index replacement (2026-10-04)
+
+AI ingestion matches `docId` / `questionId` as well as legacy `doc_id` /
+`question_id` metadata when replacing a reference. Embedding completes before
+storage mutation. Deletion and chunk/vector upsert share one connection and
+transaction, serialized per document with a transaction-scoped advisory lock.
+A write failure rolls back the index replacement. This does not make Backend
+business writes and AI ingestion one distributed transaction.

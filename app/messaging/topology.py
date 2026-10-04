@@ -4,9 +4,9 @@ from dataclasses import dataclass
 
 from aio_pika import ExchangeType
 from aio_pika.abc import (
-    AbstractRobustChannel,
-    AbstractRobustExchange,
-    AbstractRobustQueue,
+    AbstractChannel,
+    AbstractExchange,
+    AbstractQueue,
 )
 
 from app.core.config import Settings
@@ -20,21 +20,23 @@ from app.schemas.exam_imports import EXAM_IMPORT_REQUESTED_ROUTING_KEY
 
 @dataclass(frozen=True, slots=True)
 class DeclaredTopology:
-    command_exchange: AbstractRobustExchange
-    event_exchange: AbstractRobustExchange
-    retry_exchange: AbstractRobustExchange
-    dead_letter_exchange: AbstractRobustExchange
-    exam_import_queue: AbstractRobustQueue
-    exam_import_retry_queue: AbstractRobustQueue
-    content_process_queue: AbstractRobustQueue
-    content_process_retry_queue: AbstractRobustQueue
-    essay_grading_queue: AbstractRobustQueue
-    essay_grading_retry_queue: AbstractRobustQueue
-    dead_letter_queue: AbstractRobustQueue
+    """Durable exchanges and queues returned after topology declaration."""
+
+    command_exchange: AbstractExchange
+    event_exchange: AbstractExchange
+    retry_exchange: AbstractExchange
+    dead_letter_exchange: AbstractExchange
+    exam_import_queue: AbstractQueue
+    exam_import_retry_queue: AbstractQueue
+    content_process_queue: AbstractQueue
+    content_process_retry_queue: AbstractQueue
+    essay_grading_queue: AbstractQueue
+    essay_grading_retry_queue: AbstractQueue
+    dead_letter_queue: AbstractQueue
 
 
 async def declare_topology(
-    channel: AbstractRobustChannel,
+    channel: AbstractChannel,
     settings: Settings,
 ) -> DeclaredTopology:
     """Declare exchanges, bindings, retry delay queue, and dead-letter queue."""

@@ -13,9 +13,20 @@ FastAPI runtime (`ai-api`) and an asynchronous RabbitMQ worker runtime
 ```
 
 The .NET Backend owns users, classes, assignments, scores, authorization,
-business logic, chat history, and AI job state. AI Services does not connect to
-the Backend PostgreSQL database; it exchanges synchronous data over internal HTTP
-and asynchronous jobs through RabbitMQ.
+business logic, chat history, and AI job state. AI Services exchanges business data over internal HTTP and RabbitMQ. Essay RAG
+is an explicit exception: it reads/writes the `knowledge_chunks` and
+`knowledge_chunk_embeddings` index through `POSTGRES_DSN`, currently on the Backend
+pgvector database. Backend owns schema migrations; AI Services must not alter
+schema or write business tables. Deploy the `uq_knowledge_chunks_content_hash`
+unique constraint migration before knowledge ingestion.
+
+Teacher answer files can be extracted independently of student attempts through
+the internal `POST /api/v1/essay-grading/extract-teacher-reference` endpoint.
+It accepts durable image/PDF/DOCX object references and returns a versioned OCR
+draft plus its stored artifact. Backend authorizes the sources, obtains teacher
+approval, and sends the approved text as `rawSolution` for single or batch rubric
+generation. See the [essay grading contract](docs/ESSAY_GRADING_RUBRIC_FRONTEND_BACKEND_CONTRACT.md#ai-teacher-reference-extraction-and-rubric-inputs-2026-10-04)
+for request fields, partial failures, and stale-result handling.
 
 ## AI architecture
 
@@ -279,3 +290,12 @@ Use `EXAM_IMPORT_PIPELINE_MODE=fake` for messaging skeleton tests without provid
 | S3 `PermanentJobError` | Bucket, region, credentials, and object key on the command |
 
 Essay HTTP contracts live in `app/schemas/essay_grading_http.py`; routes inject dependencies and delegate to `app/services/essay_grading/http_use_cases.py`. Student image OCR is handled by `student_ocr_service.py` with the provider-neutral `app/schemas/student_ocr.py` contract. Provider failures do not generate placeholder rubrics. See `docs/ESSAY_GRADING_RUBRIC_FRONTEND_BACKEND_CONTRACT.md` for transport and OCR integration requirements.
+
+Retrieval uses cosine similarity plus lexical token overlap (not BM25), source
+quality, and greedy method-diversity/duplicate reranking over a bounded candidate
+pool. `context_budget` and `metadata_filter` in `config/retrieval.yaml` reserve
+future context allocation and hierarchical filtering; they are not runtime
+guarantees. Embedding transient failures allow lexical retrieval; invalid provider
+credentials fail explicitly. Rubric synthesis failures propagate to HTTP/worker
+handling and never produce generic checkpoints. Runtime validation logs contain
+request metadata only.

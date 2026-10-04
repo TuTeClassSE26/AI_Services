@@ -135,6 +135,40 @@ async def test_rubric_generator_calls_llm_when_similarity_below_threshold(
     mock_llm_client.create_structured_completion.assert_awaited_once()
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "field", ["raw_solution", "current_rubric", "teacher_feedback"]
+)
+async def test_teacher_input_disables_high_similarity_bypass_and_reaches_prompt(
+    mock_retrieval_service, mock_llm_client, sample_match_item, field
+):
+    mock_retrieval_service.retrieve_reference_rubrics.return_value = [sample_match_item]
+    mock_llm_client.create_structured_completion.return_value = (
+        LLMRubricSynthesisOutput(
+            core_concept="Equation",
+            final_answer="x = -2",
+            strategy_steps=[],
+            method_name="Teacher method",
+            common_pitfalls=[],
+            checkpoints=[
+                SemanticCheckpoint(
+                    step_order=1, name="Solve", expected_outcome="x = -2"
+                )
+            ],
+        )
+    )
+    marker = "TEACHER_REFERENCE_MARKER"
+    value = {"finalAnswer": marker} if field == "current_rubric" else marker
+    service = RubricGeneratorService(mock_retrieval_service, mock_llm_client)
+    await service.generate_rubric_for_question(
+        raw_problem="2x + 4 = 0", **{field: value}
+    )
+    mock_llm_client.create_structured_completion.assert_awaited_once()
+    messages = mock_llm_client.create_structured_completion.call_args.kwargs["messages"]
+    assert marker in messages[1]["content"]
+    assert "ưu tiên dùng lời giải đó" in messages[0]["content"]
+
+
 def test_sanitize_latex_text_repairs_json_control_chars_and_missing_backslashes():
     from app.services.essay_grading.rubric_generator import sanitize_latex_text
 

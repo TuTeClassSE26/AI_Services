@@ -18,6 +18,33 @@ from app.services.essay_grading.rubric_generator import GeneratedRubricResult
 from app.services.essay_grading.step_alignment_service import StepAlignmentService
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "steps", [[], [ExtractedStudentStep(step_index=1, raw_text=" \n ", confidence=1.0)]]
+)
+@pytest.mark.parametrize("batch", [False, True])
+async def test_empty_student_work_never_calls_providers(steps, batch):
+    from app.core.exceptions import GradingValidationError
+
+    alignment, retrieval, generator = AsyncMock(), AsyncMock(), AsyncMock()
+    pipeline = EssayGradingPipeline(alignment, retrieval, generator)
+    empty = EssayGradingInput("submission", "question", "Problem", steps)
+    valid = EssayGradingInput(
+        "other",
+        "question",
+        "Problem",
+        [ExtractedStudentStep(step_index=1, raw_text="x=2", confidence=1.0)],
+    )
+    with pytest.raises(GradingValidationError, match="Student work is empty"):
+        if batch:
+            await pipeline.grade_submission_batch([valid, empty])
+        else:
+            await pipeline.grade_single_question(empty)
+    alignment.evaluate_steps_tiered.assert_not_called()
+    retrieval.retrieve_reference_rubrics.assert_not_called()
+    generator.generate_rubric_for_question.assert_not_called()
+
+
 @pytest.fixture
 def mock_step_alignment_service():
     service = MagicMock()

@@ -6,7 +6,12 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-from app.clients.openai_client import OpenAIClient, TokenUsage, estimate_cost_usd, usage_from_response
+from app.clients.openai_client import (
+    OpenAIClient,
+    TokenUsage,
+    estimate_cost_usd,
+    usage_from_response,
+)
 from app.core.config import Settings
 from app.core.exceptions import PermanentJobError, RetryableJobError
 from openai import APITimeoutError, BadRequestError, RateLimitError
@@ -243,7 +248,9 @@ async def test_structured_completion_records_and_logs_usage(
 async def test_openai_batch_api_methods() -> None:
     api = MagicMock()
     api.files.create = AsyncMock(return_value=SimpleNamespace(id="file-input-123"))
-    api.batches.create = AsyncMock(return_value=SimpleNamespace(id="batch-123", status="validating"))
+    api.batches.create = AsyncMock(
+        return_value=SimpleNamespace(id="batch-123", status="validating")
+    )
     api.batches.retrieve = AsyncMock(
         return_value=SimpleNamespace(
             status="completed",
@@ -265,7 +272,11 @@ async def test_openai_batch_api_methods() -> None:
     # 1. Test create_batch_job
     batch_id = await client.create_batch_job(
         requests=[
-            {"custom_id": "req_1", "messages": [{"role": "user", "content": "hello"}], "response_model": _SampleModel}
+            {
+                "custom_id": "req_1",
+                "messages": [{"role": "user", "content": "hello"}],
+                "response_model": _SampleModel,
+            }
         ]
     )
     assert batch_id == "batch-123"
@@ -280,4 +291,3 @@ async def test_openai_batch_api_methods() -> None:
     # 3. Test retrieve_batch_results
     results = await client.retrieve_batch_results("file-output-456")
     assert results["req_1"] == '{"result": "ok"}'
-

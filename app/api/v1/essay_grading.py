@@ -9,7 +9,13 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from app.clients.mathpix_client import MathpixClient
 from app.clients.openai_client import OpenAIClient
 from app.core.config import get_settings
-from app.core.exceptions import JobValidationError
+from app.core.exceptions import (
+    GradingValidationError,
+    JobValidationError,
+    PermanentJobError,
+    RetryableJobError,
+)
+from app.pipelines.content_processing_pipeline import ContentProcessingPipeline
 from app.pipelines.essay_grading_pipeline import EssayGradingPipeline
 from app.schemas.essay_grading_http import (
     BatchGenerateRubricsRequest as BatchGenerateRubricsRequest,
@@ -47,12 +53,20 @@ from app.schemas.essay_grading_http import (
 from app.schemas.essay_grading_http import (
     validate_entity_uuid as validate_entity_uuid,
 )
+from app.schemas.teacher_reference import (
+    ExtractTeacherReferenceRequest,
+    ExtractTeacherReferenceResponse,
+)
 from app.services.essay_grading import http_use_cases as use_cases
 from app.services.essay_grading.knowledge_base_service import KnowledgeBaseService
 from app.services.essay_grading.retrieval_service import HybridRetrievalService
 from app.services.essay_grading.rubric_generator import (
     GeneratedRubricResult,
     RubricGeneratorService,
+)
+from app.workers.composition import (
+    build_knowledge_base_service,
+    build_retrieval_service,
 )
 
 logger = logging.getLogger(__name__)
@@ -64,9 +78,17 @@ async def _execute_use_case(operation: Awaitable[ResultT], identity: str) -> Res
     """Map orchestration failures at the HTTP boundary without exposing payloads."""
     try:
         return await operation
-    except JobValidationError as error:
+    except (JobValidationError, GradingValidationError) as error:
         raise HTTPException(
             status_code=400, detail="Invalid essay grading input"
+        ) from error
+    except RetryableJobError as error:
+        raise HTTPException(
+            status_code=503, detail="AI dependency temporarily unavailable"
+        ) from error
+    except PermanentJobError as error:
+        raise HTTPException(
+            status_code=400, detail="AI request cannot be processed"
         ) from error
     except Exception as error:
         logger.exception("Essay HTTP operation failed entity_id=%s", identity)
@@ -76,14 +98,48 @@ async def _execute_use_case(operation: Awaitable[ResultT], identity: str) -> Res
 router = APIRouter()
 
 
+def get_reference_pipeline() -> ContentProcessingPipeline:
+    """Reuse image/document processors and durable storage for teacher OCR."""
+    from app.workers.composition import build_content_processing_pipeline
+
+    return build_content_processing_pipeline(get_settings())
+
+
+@router.post(
+    "/extract-teacher-reference", response_model=ExtractTeacherReferenceResponse
+)
+async def extract_teacher_reference(
+    request: ExtractTeacherReferenceRequest,
+    pipeline: Annotated[ContentProcessingPipeline, Depends(get_reference_pipeline)],
+) -> ExtractTeacherReferenceResponse:
+    """Internal Backend API; caller must authorize question and object ownership."""
+    try:
+        return await pipeline.extract_teacher_reference(request)
+    except PermanentJobError as error:
+        raise HTTPException(
+            status_code=400, detail="Invalid teacher reference"
+        ) from error
+    except RetryableJobError as error:
+        raise HTTPException(
+            status_code=503, detail="Teacher reference storage unavailable"
+        ) from error
+    except Exception as error:
+        logger.exception(
+            "Teacher reference extraction failed job_id=%s", request.job_id
+        )
+        raise HTTPException(
+            status_code=500, detail="Teacher reference extraction failed"
+        ) from error
+
+
 def get_retrieval_service() -> HybridRetrievalService:
     """Compose retrieval for HTTP use cases."""
-    return HybridRetrievalService(settings=get_settings())
+    return build_retrieval_service(get_settings())
 
 
 def get_knowledge_base_service() -> KnowledgeBaseService:
     """Compose ingestion for HTTP use cases."""
-    return KnowledgeBaseService(settings=get_settings())
+    return build_knowledge_base_service(get_settings())
 
 
 def get_mathpix_client() -> MathpixClient:
@@ -95,7 +151,7 @@ def get_rubric_generator() -> RubricGeneratorService:
     """Compose the rubric generator for an HTTP request."""
     settings = get_settings()
     return RubricGeneratorService(
-        retrieval_service=HybridRetrievalService(settings=settings),
+        retrieval_service=build_retrieval_service(settings),
         llm_client=OpenAIClient(settings=settings),
     )
 

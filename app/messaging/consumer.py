@@ -14,11 +14,11 @@ from pydantic import ValidationError
 
 from app.core.exceptions import JobValidationError, PermanentJobError
 from app.messaging.rabbitmq import RabbitMQConnection
-from app.schemas.jobs import BaseJobMessage
+from app.schemas.jobs import JobMessageEnvelope
 
 logger = logging.getLogger(__name__)
 
-TJobMessage = TypeVar("TJobMessage", bound=BaseJobMessage)
+TJobMessage = TypeVar("TJobMessage", bound=JobMessageEnvelope)
 
 JobHandler = Callable[[Any], Awaitable[None]]
 FailureHandler = Callable[[Any, Exception], Awaitable[None]]
@@ -26,7 +26,9 @@ FailureHandler = Callable[[Any, Exception], Awaitable[None]]
 
 @dataclass(frozen=True, slots=True)
 class HandlerRegistration:
-    message_model: type[BaseJobMessage]
+    """Validated message model and callbacks associated with one routing key."""
+
+    message_model: type[JobMessageEnvelope]
     handler: JobHandler
     failure_handler: FailureHandler | None = None
 
@@ -200,7 +202,7 @@ class MessageConsumer:
     @staticmethod
     async def _terminal_failure(
         registration: HandlerRegistration,
-        job: BaseJobMessage,
+        job: JobMessageEnvelope,
         error: Exception,
     ) -> None:
         logger.error(

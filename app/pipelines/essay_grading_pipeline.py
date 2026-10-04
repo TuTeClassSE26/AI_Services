@@ -5,6 +5,9 @@ import logging
 from dataclasses import dataclass
 from typing import Any
 
+from pydantic import ValidationError
+
+from app.core.exceptions import GradingValidationError
 from app.schemas.chunk import SemanticCheckpoint, SolutionMethod
 from app.schemas.essay_grading import (
     EssayGradingResult,
@@ -17,7 +20,6 @@ from app.schemas.essay_grading import (
 )
 from app.services.essay_grading.retrieval_service import HybridRetrievalService
 from app.services.essay_grading.rubric_generator import (
-    GeneratedRubricResult,
     RubricGeneratorService,
 )
 from app.services.essay_grading.step_alignment_service import StepAlignmentService
@@ -78,6 +80,7 @@ class EssayGradingPipeline:
             PermanentJobError: If the input data is structurally invalid.
             RetryableJobError: If external services fail transiently.
         """
+        self._validate_student_work(grading_input)
         logger.info(
             "Running EssayGradingPipeline for submission=%s, question=%s",
             grading_input.submission_id,
@@ -85,6 +88,8 @@ class EssayGradingPipeline:
         )
 
         ref_method = self._extract_solution_method(grading_input.reference_method)
+        if grading_input.reference_method is not None and ref_method is None:
+            raise GradingValidationError("Reference rubric has no usable checkpoints")
         is_auto_generated = False
         warning_msg = None
 
@@ -125,27 +130,22 @@ class EssayGradingPipeline:
                 "Stage 1: No teacher rubric found. Triggering Fallback RAG + LLM Rubric Generation for question=%s",
                 grading_input.question_id,
             )
-            try:
-                generated_rubric: GeneratedRubricResult = (
-                    await self._rubric_generator.generate_rubric_for_question(
-                        raw_problem=grading_input.raw_problem,
-                        question_id=grading_input.question_id,
-                        subject=grading_input.subject,
-                        grade=grading_input.grade,
-                        topic=grading_input.topic,
-                        lesson_context=grading_input.lesson_context,
-                        max_score=grading_input.max_possible_score,
-                    )
+            generated_rubric = (
+                await self._rubric_generator.generate_rubric_for_question(
+                    raw_problem=grading_input.raw_problem,
+                    question_id=grading_input.question_id,
+                    subject=grading_input.subject,
+                    grade=grading_input.grade,
+                    topic=grading_input.topic,
+                    lesson_context=grading_input.lesson_context,
+                    max_score=grading_input.max_possible_score,
                 )
-                ref_method = generated_rubric.solution_method
-
-                # Temporary grading references do not mutate backend-owned rubrics.
-            except Exception as e:
-                logger.warning(
-                    "Stage 1 fallback rubric synthesis failed: %s. Using default checkpoints.",
-                    e,
+            )
+            ref_method = generated_rubric.solution_method
+            if not ref_method.checkpoints:
+                raise GradingValidationError(
+                    "Generated rubric has no usable checkpoints"
                 )
-                ref_method = self._get_default_fallback_method()
 
         # Stage 2: Step Alignment & Multi-Tier Verification (Deterministic + LLM Adjudication)
         logger.info(
@@ -186,10 +186,8 @@ class EssayGradingPipeline:
             )
 
         logger.info(
-            "EssayGradingPipeline finished for question=%s: Score=%.2f/%.2f, Risk=%s",
+            "EssayGradingPipeline finished question_id=%s review_status=%s",
             grading_input.question_id,
-            grading_result.suggested_score,
-            grading_input.max_possible_score,
             grading_result.review_status,
         )
         return grading_result
@@ -215,12 +213,23 @@ class EssayGradingPipeline:
         )
         semaphore = asyncio.Semaphore(max_concurrency)
 
+        # Validate the entire batch before any provider calls are scheduled.
+        for grading_input in grading_inputs:
+            self._validate_student_work(grading_input)
+
         async def _grade_with_sem(inp: EssayGradingInput) -> EssayGradingResult:
             async with semaphore:
                 return await self.grade_single_question(inp)
 
         tasks = [_grade_with_sem(inp) for inp in grading_inputs]
         return await asyncio.gather(*tasks)
+
+    @staticmethod
+    def _validate_student_work(grading_input: EssayGradingInput) -> None:
+        if not any(step.raw_text.strip() for step in grading_input.student_steps):
+            raise GradingValidationError(
+                "Student work is empty; extract the answer before grading"
+            )
 
     @staticmethod
     def _extract_solution_method(raw_ref: Any) -> SolutionMethod | None:
@@ -235,14 +244,14 @@ class EssayGradingPipeline:
         if isinstance(raw_ref, str) and raw_ref.strip().startswith("{"):
             try:
                 raw_ref = json.loads(raw_ref)
-            except Exception:
-                pass
+            except (ValueError, TypeError, ValidationError) as error:
+                raise GradingValidationError("Invalid reference rubric") from error
 
         if hasattr(raw_ref, "model_dump"):
             try:
                 raw_ref = raw_ref.model_dump()
-            except Exception:
-                pass
+            except (ValueError, TypeError, ValidationError) as error:
+                raise GradingValidationError("Invalid reference rubric") from error
 
         if isinstance(raw_ref, dict):
             # A full rubric may contain several methods. Prefer the explicit primary.
@@ -261,8 +270,8 @@ class EssayGradingPipeline:
                 val_method = SolutionMethod.model_validate(raw_ref)
                 if val_method.checkpoints:
                     return val_method
-            except Exception:
-                pass
+            except ValidationError:
+                logger.debug("Reference rubric requires Backend DTO mapping")
 
             # Flexible mapper for C# Backend Rubric Dto formats (including RubricDto with steps)
             method_id = (
@@ -334,7 +343,11 @@ class EssayGradingPipeline:
                         or 0.0
                     )
                     rel_weight = (
-                        float(item.get("relativeWeight") or item.get("relative_weight"))
+                        float(
+                            item["relativeWeight"]
+                            if item.get("relativeWeight") is not None
+                            else item["relative_weight"]
+                        )
                         if (
                             item.get("relativeWeight") is not None
                             or item.get("relative_weight") is not None
@@ -368,32 +381,3 @@ class EssayGradingPipeline:
                 )
 
         return None
-
-    @staticmethod
-    def _get_default_fallback_method() -> SolutionMethod:
-        """Fallback method when no RAG match and synthesis fails."""
-        return SolutionMethod(
-            method_id="DEFAULT_FALLBACK_METHOD",
-            method_name="Phương pháp chuẩn",
-            is_primary=True,
-            checkpoints=[
-                SemanticCheckpoint(
-                    step_order=1,
-                    name="Biến đổi ban đầu & Điều kiện",
-                    expected_outcome="Thiết lập phương trình hoặc đạo hàm đúng",
-                    is_mandatory=True,
-                ),
-                SemanticCheckpoint(
-                    step_order=2,
-                    name="Tính toán nghiệm / Biến đổi đại số",
-                    expected_outcome="Tìm được các giá trị nghiệm trung gian",
-                    is_mandatory=True,
-                ),
-                SemanticCheckpoint(
-                    step_order=3,
-                    name="Kiểm tra điều kiện & Kết luận",
-                    expected_outcome="Kết luận đáp số chính xác",
-                    is_mandatory=True,
-                ),
-            ],
-        )

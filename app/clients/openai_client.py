@@ -50,6 +50,7 @@ class TokenUsage:
 
     @property
     def total_tokens(self) -> int:
+        """Return the combined prompt and completion token count."""
         return self.input_tokens + self.output_tokens
 
     def __add__(self, other: TokenUsage) -> TokenUsage:
@@ -234,7 +235,7 @@ class OpenAIClient:
                 **_completion_kwargs(
                     model=selected_model,
                     temperature=temperature,
-                    messages=messages,  # type: ignore[arg-type]
+                    messages=messages,
                     response_format=response_model,
                     reasoning_effort="minimal",
                 )
@@ -358,7 +359,9 @@ class OpenAIClient:
                 completion_window="24h",
                 metadata={"job_type": "batch_rubric_generation"},
             )
-            logger.info("Created OpenAI Batch batch_id=%s status=%s", batch.id, batch.status)
+            logger.info(
+                "Created OpenAI Batch batch_id=%s status=%s", batch.id, batch.status
+            )
             return batch.id
         except Exception as error:
             raise _map_openai_error(
@@ -377,8 +380,16 @@ class OpenAIClient:
                 "status": batch.status,
                 "output_file_id": getattr(batch, "output_file_id", None),
                 "error_file_id": getattr(batch, "error_file_id", None),
-                "completed_count": batch.request_counts.completed if getattr(batch, "request_counts", None) else 0,
-                "total_count": batch.request_counts.total if getattr(batch, "request_counts", None) else 0,
+                "completed_count": (
+                    batch.request_counts.completed
+                    if batch.request_counts is not None
+                    else 0
+                ),
+                "total_count": (
+                    batch.request_counts.total
+                    if batch.request_counts is not None
+                    else 0
+                ),
             }
         except Exception as error:
             raise _map_openai_error(
@@ -394,13 +405,17 @@ class OpenAIClient:
             content_resp = await client.files.content(output_file_id)
             if hasattr(content_resp, "text") and isinstance(content_resp.text, str):
                 text_content = content_resp.text
-            elif hasattr(content_resp, "content") and isinstance(content_resp.content, bytes):
+            elif hasattr(content_resp, "content") and isinstance(
+                content_resp.content, bytes
+            ):
                 text_content = content_resp.content.decode("utf-8")
             elif hasattr(content_resp, "read"):
                 raw = content_resp.read()
                 if inspect.isawaitable(raw):
                     raw = await raw
-                text_content = raw.decode("utf-8") if isinstance(raw, bytes) else str(raw)
+                text_content = (
+                    raw.decode("utf-8") if isinstance(raw, bytes) else str(raw)
+                )
             else:
                 text_content = str(content_resp)
 
@@ -432,7 +447,9 @@ class OpenAIClient:
             content_resp = await client.files.content(error_file_id)
             if hasattr(content_resp, "text") and isinstance(content_resp.text, str):
                 return content_resp.text
-            elif hasattr(content_resp, "content") and isinstance(content_resp.content, bytes):
+            elif hasattr(content_resp, "content") and isinstance(
+                content_resp.content, bytes
+            ):
                 return content_resp.content.decode("utf-8")
             elif hasattr(content_resp, "read"):
                 raw = content_resp.read()
@@ -441,7 +458,11 @@ class OpenAIClient:
                 return raw.decode("utf-8") if isinstance(raw, bytes) else str(raw)
             return str(content_resp)
         except Exception as error:
-            logger.warning("Failed to retrieve OpenAI Batch error file %s: %s", error_file_id, error)
+            logger.warning(
+                "Failed to retrieve OpenAI Batch error file %s: %s",
+                error_file_id,
+                error,
+            )
             return str(error)
 
     def _require_client(self) -> AsyncOpenAI:

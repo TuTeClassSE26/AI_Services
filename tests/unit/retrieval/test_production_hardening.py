@@ -7,23 +7,37 @@
 
 import json
 from pathlib import Path
-from unittest.mock import AsyncMock, patch
+from unittest.mock import patch
+
 import httpx
 import pytest
-
 from app.core.config import Settings
 from app.retrieval.audit_log import IngestionAuditLogger
-from app.retrieval.embedding_client import OpenAIEmbeddingClient, VoyageEmbeddingClient, create_embedding_client
+from app.retrieval.embedding_client import (
+    OpenAIEmbeddingClient,
+    VoyageEmbeddingClient,
+    create_embedding_client,
+)
 from app.retrieval.knowledge_ingest_service import KnowledgeIngestService
 from app.retrieval.quality_gate import KnowledgeQualityGate
 from app.retrieval.semantic_chunk_parser import SemanticChunkParser
-from app.schemas.essay_grading import AllowedUsage, ChunkType, KnowledgeChunk, KnowledgeDocument, ReviewStatus
-from app.services.essay_grading_stages import DuplicateItemRecord, IngestReport, RejectedItemRecord
+from app.schemas.essay_grading import (
+    AllowedUsage,
+    ChunkType,
+    KnowledgeChunk,
+    KnowledgeDocument,
+    ReviewStatus,
+)
+from app.services.essay_grading_stages import (
+    DuplicateItemRecord,
+    IngestReport,
+    RejectedItemRecord,
+)
 
 
 def test_ingestion_audit_logger(tmp_path: Path) -> None:
     logger = IngestionAuditLogger(log_dir=tmp_path)
-    
+
     chunk = KnowledgeChunk(
         id="chunk_audit_1",
         document_id="doc_audit",
@@ -60,7 +74,7 @@ def test_ingestion_audit_logger(tmp_path: Path) -> None:
     log_file = logger.log_report(report)
     assert log_file.exists()
 
-    with open(log_file, "r", encoding="utf-8") as f:
+    with open(log_file, encoding="utf-8") as f:
         line = f.readline()
         data = json.loads(line)
 
@@ -84,7 +98,11 @@ async def test_voyage_embedding_client_success() -> None:
     }
 
     with patch("httpx.AsyncClient.post") as mock_post:
-        mock_response = httpx.Response(200, json=mock_resp, request=httpx.Request("POST", "https://api.voyageai.com/v1/embeddings"))
+        mock_response = httpx.Response(
+            200,
+            json=mock_resp,
+            request=httpx.Request("POST", "https://api.voyageai.com/v1/embeddings"),
+        )
         mock_post.return_value = mock_response
 
         vectors = await client.embed_many(["text 1", "text 2"])
@@ -103,7 +121,11 @@ async def test_openai_embedding_client_success() -> None:
     }
 
     with patch("httpx.AsyncClient.post") as mock_post:
-        mock_response = httpx.Response(200, json=mock_resp, request=httpx.Request("POST", "https://api.openai.com/v1/embeddings"))
+        mock_response = httpx.Response(
+            200,
+            json=mock_resp,
+            request=httpx.Request("POST", "https://api.openai.com/v1/embeddings"),
+        )
         mock_post.return_value = mock_response
 
         vec = await client.embed_single("sample text")
@@ -145,7 +167,9 @@ def test_semantic_parser_no_fake_defaults() -> None:
 @pytest.mark.asyncio
 async def test_embedding_client_chunked_batching() -> None:
     # Test batching logic when texts exceed batch_size
-    client = VoyageEmbeddingClient(api_key="test_key", dimension=2, batch_size=2, max_concurrency=2)
+    client = VoyageEmbeddingClient(
+        api_key="test_key", dimension=2, batch_size=2, max_concurrency=2
+    )
     texts = ["text 1", "text 2", "text 3", "text 4", "text 5"]
 
     mock_resp_1 = {"data": [{"embedding": [0.1, 0.2]}, {"embedding": [0.3, 0.4]}]}
@@ -153,9 +177,21 @@ async def test_embedding_client_chunked_batching() -> None:
     mock_resp_3 = {"data": [{"embedding": [0.9, 1.0]}]}
 
     responses = [
-        httpx.Response(200, json=mock_resp_1, request=httpx.Request("POST", "https://api.voyageai.com/v1/embeddings")),
-        httpx.Response(200, json=mock_resp_2, request=httpx.Request("POST", "https://api.voyageai.com/v1/embeddings")),
-        httpx.Response(200, json=mock_resp_3, request=httpx.Request("POST", "https://api.voyageai.com/v1/embeddings")),
+        httpx.Response(
+            200,
+            json=mock_resp_1,
+            request=httpx.Request("POST", "https://api.voyageai.com/v1/embeddings"),
+        ),
+        httpx.Response(
+            200,
+            json=mock_resp_2,
+            request=httpx.Request("POST", "https://api.voyageai.com/v1/embeddings"),
+        ),
+        httpx.Response(
+            200,
+            json=mock_resp_3,
+            request=httpx.Request("POST", "https://api.voyageai.com/v1/embeddings"),
+        ),
     ]
 
     with patch("httpx.AsyncClient.post", side_effect=responses):
@@ -189,13 +225,18 @@ def test_quality_gate_rejects_common_error_without_problem_type() -> None:
         review_status=ReviewStatus.TEACHER_VERIFIED,
         allowed_usage=AllowedUsage.PRODUCTION_ALLOWED,
     )
-    res = qg.evaluate_chunk(chunk, doc, {"error_code": "ERR_01", "bad_step_example": "x = 2", "deduction_rule": "-0.5"})
+    res = qg.evaluate_chunk(
+        chunk,
+        doc,
+        {"error_code": "ERR_01", "bad_step_example": "x = 2", "deduction_rule": "-0.5"},
+    )
     assert not res.is_passed
     assert any("problem_type" in v for v in res.violations)
 
 
 def test_math_taxonomy_resolver() -> None:
     from app.retrieval.taxonomy_resolver import MathTaxonomyResolver
+
     resolver = MathTaxonomyResolver()
 
     # 1. Reject generic problem types
@@ -223,6 +264,7 @@ def test_math_taxonomy_resolver() -> None:
 @pytest.mark.asyncio
 async def test_skip_reembedding_optimization() -> None:
     from app.retrieval.embedding_repository import InMemoryEmbeddingRepository
+
     settings = Settings(
         allow_mock_embedding=True,
         embedding_model="voyage-4",
@@ -271,7 +313,6 @@ async def test_skip_reembedding_optimization() -> None:
     # Check vector stored
     rec = await repo.get_chunk("chunk_opt_1")
     assert rec is not None
-    orig_vec = rec.vector.values
 
     # Second ingest: should reuse existing content_hash vector
     rep2 = await service.ingest_with_report(doc, [item])
@@ -310,5 +351,3 @@ def test_create_embedding_repository_factory() -> None:
     )
     repo_fallback = create_embedding_repository(settings_empty)
     assert isinstance(repo_fallback, InMemoryEmbeddingRepository)
-
-

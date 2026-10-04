@@ -23,6 +23,11 @@ from app.schemas.content_processing import (
     SourceAttachment,
 )
 from app.schemas.exam_imports import ObjectStorageReference
+from app.schemas.teacher_reference import (
+    ExtractedTeacherReference,
+    ExtractTeacherReferenceRequest,
+    ExtractTeacherReferenceResponse,
+)
 from app.services.content_processing.document_processor import DocumentProcessor
 from app.services.content_processing.image_processor import ImageProcessor
 from app.services.content_processing.s3_store import ContentProcessingStore
@@ -109,7 +114,11 @@ class ContentProcessingPipeline:
             "Content processing completed job_id=%s key=%s ready=%s ocr_failed=%s",
             job.job_id,
             processed_ref.key,
-            sum(1 for item in summaries if item.status == AttachmentProcessingStatus.READY),
+            sum(
+                1
+                for item in summaries
+                if item.status == AttachmentProcessingStatus.READY
+            ),
             sum(
                 1
                 for item in summaries
@@ -120,6 +129,48 @@ class ContentProcessingPipeline:
             processed=processed,
             processed_ref=processed_ref,
             attachment_summaries=summaries,
+        )
+
+    async def extract_teacher_reference(
+        self, request: ExtractTeacherReferenceRequest
+    ) -> ExtractTeacherReferenceResponse:
+        """Extract an authorized reference without creating a student attempt.
+
+        Only complete OCR drafts expose generation-ready text. Backend must
+        compare the echoed revision and obtain teacher approval before saving it.
+        """
+        for attachment in request.teacher_reference.attachments:
+            if attachment.source.bucket not in (None, self._bucket):
+                raise PermanentJobError(
+                    "Attachment bucket does not match configured storage"
+                )
+        teacher = await self._process_answer(
+            request.job_id, AttachmentRole.TEACHER, request.teacher_reference
+        )
+        ready = all(
+            item.status == AttachmentProcessingStatus.READY
+            and item.mmd
+            and item.mmd.strip()
+            for item in teacher.attachments
+        )
+        parts = [teacher.text.strip()] + [
+            item.mmd.strip()
+            for item in teacher.attachments
+            if item.mmd and item.mmd.strip()
+        ]
+        raw_solution = "\n\n".join(part for part in parts if part) if ready else None
+        content = ExtractedTeacherReference(
+            job_id=request.job_id,
+            assignment_id=request.assignment_id,
+            question_id=request.question_id,
+            reference_version=request.reference_version,
+            status="ready" if ready else "reviewRequired",
+            teacher_reference=teacher,
+            raw_solution=raw_solution,
+        )
+        processed = await self._store.save_teacher_reference(content)
+        return ExtractTeacherReferenceResponse(
+            **content.model_dump(), processed=processed
         )
 
     async def load_processed(self, job_id: UUID) -> ProcessedContent | None:

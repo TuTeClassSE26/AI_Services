@@ -28,6 +28,8 @@ dependencies = [
     "pillow",
     "asyncpg",
     "pgvector",
+    "pyyaml",
+    "numpy",
 ]
 
 [project.optional-dependencies]
@@ -78,8 +80,11 @@ src = ["app", "tests"]
 exclude = [".venv", "venv"]
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "UP", "B"]
+select = ["E", "F", "W", "I", "UP", "B", "D100", "D101", "D102", "D103"]
 ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["D"]
 
 [tool.mypy]
 python_version = "3.11"
@@ -95,3 +100,10 @@ explicit_package_bases = true
 init_forbid_extra = true
 init_typed = true
 warn_required_dynamic_aliases = true
+
+# NumPy ships Python 3.12-only stub syntax in the installed environment.
+# Keep the application target at 3.11 without parsing third-party NumPy stubs.
+[[tool.mypy.overrides]]
+module = ["numpy", "numpy.*", "torch", "torch.*", "pix2tex.*"]
+follow_imports = "skip"
+follow_imports_for_stubs = true

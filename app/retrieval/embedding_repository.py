@@ -36,37 +36,53 @@ class EmbeddingRepositoryProtocol(Protocol):
     """Abstract protocol for vector embedding storage (In-Memory, PostgreSQL/pgvector)."""
 
     @property
-    def target_model(self) -> str: ...
+    def target_model(self) -> str:
+        """Return the embedding model required by this repository."""
+        ...
 
     @property
-    def target_version(self) -> str: ...
+    def target_version(self) -> str:
+        """Return the embedding version required by this repository."""
+        ...
 
     @property
-    def dimension(self) -> int: ...
+    def dimension(self) -> int:
+        """Return the vector dimension required by this repository."""
+        ...
 
     async def save_chunk(
         self,
         chunk: KnowledgeChunk,
         vector: EmbeddingVector,
         metadata: dict[str, Any] | None = None,
-    ) -> None: ...
+    ) -> None:
+        """Persist the chunk, embedding, and auxiliary metadata after vector validation."""
+        ...
 
-    async def get_chunk(self, chunk_id: str) -> StoredChunkRecord | None: ...
+    async def get_chunk(self, chunk_id: str) -> StoredChunkRecord | None:
+        """Return the stored chunk and vector, or None when absent."""
+        ...
 
     async def list_chunks(
         self,
         subject: str | None = None,
         grade: int | None = None,
         problem_type: str | None = None,
-    ) -> list[StoredChunkRecord]: ...
+    ) -> list[StoredChunkRecord]:
+        """Return stored chunks matching optional metadata filters."""
+        ...
 
     async def find_by_normalized_problem_hash(
         self, problem_hash: str
-    ) -> list[StoredChunkRecord]: ...
+    ) -> list[StoredChunkRecord]:
+        """Return chunks sharing the canonical problem hash."""
+        ...
 
     async def find_by_normalized_solution_hash(
         self, solution_hash: str
-    ) -> list[StoredChunkRecord]: ...
+    ) -> list[StoredChunkRecord]:
+        """Return chunks sharing the canonical solution hash."""
+        ...
 
     async def find_existing_hashes(
         self,
@@ -84,7 +100,9 @@ class EmbeddingRepositoryProtocol(Protocol):
         """Batch lookup for existing content hashes to skip re-embedding."""
         ...
 
-    async def delete_chunk(self, chunk_id: str) -> bool: ...
+    async def delete_chunk(self, chunk_id: str) -> bool:
+        """Delete the chunk and its associated embedding records."""
+        ...
 
     async def bulk_save(
         self,
@@ -92,7 +110,9 @@ class EmbeddingRepositoryProtocol(Protocol):
             tuple[KnowledgeChunk, EmbeddingVector]
             | tuple[KnowledgeChunk, EmbeddingVector, dict[str, Any]]
         ],
-    ) -> int: ...
+    ) -> int:
+        """Persist supplied chunks and vectors; return the number saved."""
+        ...
 
 
 class InMemoryEmbeddingRepository:
@@ -109,14 +129,17 @@ class InMemoryEmbeddingRepository:
 
     @property
     def target_model(self) -> str:
+        """Return the embedding model required by this repository."""
         return self._target_model
 
     @property
     def target_version(self) -> str:
+        """Return the embedding version required by this repository."""
         return self._target_version
 
     @property
     def dimension(self) -> int:
+        """Return the vector dimension required by this repository."""
         return self._dimension
 
     def _validate_vector_provenance(self, vector: EmbeddingVector) -> None:
@@ -270,10 +293,10 @@ class InMemoryEmbeddingRepository:
         count = 0
         for item in chunks_with_vectors:
             if len(item) == 3:
-                chunk, vector, meta = item  # type: ignore[misc]
+                chunk, vector, meta = item
                 await self.save_chunk(chunk, vector, metadata=meta)
             else:
-                chunk, vector = item  # type: ignore[misc]
+                chunk, vector = item
                 await self.save_chunk(chunk, vector)
             count += 1
         return count
@@ -306,14 +329,17 @@ class PgVectorEmbeddingRepository:
 
     @property
     def target_model(self) -> str:
+        """Return the embedding model required by this repository."""
         return self._target_model
 
     @property
     def target_version(self) -> str:
+        """Return the embedding version required by this repository."""
         return self._target_version
 
     @property
     def dimension(self) -> int:
+        """Return the vector dimension required by this repository."""
         return self._dimension
 
     async def get_pool(self) -> "asyncpg.Pool":
@@ -395,7 +421,7 @@ class PgVectorEmbeddingRepository:
             else:
                 try:
                     vec_values = tuple(float(x) for x in raw_vec)
-                except Exception:
+                except (ValueError, TypeError):
                     vec_values = tuple()
         else:
             vec_values = tuple()
@@ -457,7 +483,7 @@ class PgVectorEmbeddingRepository:
 
         try:
             allowed_usage = AllowedUsage(gov_status_str)
-        except Exception:
+        except (ValueError, TypeError):
             allowed_usage = AllowedUsage.UNKNOWN
 
         chunk = KnowledgeChunk(
@@ -786,9 +812,9 @@ class PgVectorEmbeddingRepository:
             async with conn.transaction():
                 for item in chunks_with_vectors:
                     if len(item) == 3:
-                        chunk, vec, custom_meta = item  # type: ignore[misc]
+                        chunk, vec, custom_meta = item
                     else:
-                        chunk, vec = item  # type: ignore[misc]
+                        chunk, vec = item
                         custom_meta = None
 
                     vec_data = np.array(vec.values, dtype=np.float32)

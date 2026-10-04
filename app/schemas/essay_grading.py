@@ -18,7 +18,7 @@ from app.schemas.chunk import SemanticCheckpoint
 from app.schemas.chunk import SolutionMethod as ChunkSolutionMethod
 from app.schemas.common import APIModel
 from app.schemas.exam_imports import BoundingBox
-from app.schemas.jobs import BaseJobMessage, JobType
+from app.schemas.jobs import BaseJobMessage, JobMessageEnvelope, JobType
 
 # ==========================================
 # 1. ENUMS & CONSTANTS
@@ -365,7 +365,11 @@ class StepEvaluation(APIModel):
         """Validate paired step allocations and reject out-of-range awards."""
         if (self.awarded_score is None) != (self.max_score is None):
             raise ValueError("awarded_score and max_score must both be present or null")
-        if self.awarded_score is not None and self.awarded_score > self.max_score:
+        if (
+            self.awarded_score is not None
+            and self.max_score is not None
+            and self.awarded_score > self.max_score
+        ):
             raise ValueError("awarded_score cannot exceed max_score")
         return self
 
@@ -529,8 +533,8 @@ class EssayGradingRequested(BaseJobMessage):
         if isinstance(val, str) and val.strip().startswith("{"):
             try:
                 return json.loads(val)
-            except Exception:
-                return val
+            except json.JSONDecodeError as error:
+                raise ValueError("Invalid reference rubric JSON") from error
         return val
 
     lesson_context: LessonContext | None = Field(
@@ -646,8 +650,8 @@ class SubmissionQuestionAnswer(APIModel):
         if isinstance(val, str) and val.strip().startswith("{"):
             try:
                 return json.loads(val)
-            except Exception:
-                return val
+            except json.JSONDecodeError as error:
+                raise ValueError("Invalid reference rubric JSON") from error
         return val
 
     student_work: StudentWorkExtraction = Field(
@@ -789,7 +793,7 @@ class BatchRubricQuestionItem(APIModel):
     )
 
 
-class BatchRubricGenerationRequested(BaseJobMessage):
+class BatchRubricGenerationRequested(JobMessageEnvelope):
     """Command payload received from RabbitMQ when C# Backend publishes a batch rubric generation job."""
 
     job_type: JobType = JobType.ESSAY_GRADING

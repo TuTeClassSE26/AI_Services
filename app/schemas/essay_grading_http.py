@@ -496,7 +496,11 @@ class SingleQuestionGradingRequest(APIModel):
                     or 0.0
                 )
                 rel_wt = (
-                    float(cp.get("relative_weight") or cp.get("relativeWeight"))
+                    float(
+                        cp["relative_weight"]
+                        if cp.get("relative_weight") is not None
+                        else cp["relativeWeight"]
+                    )
                     if (
                         cp.get("relative_weight") is not None
                         or cp.get("relativeWeight") is not None

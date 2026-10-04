@@ -11,12 +11,16 @@ from app.schemas.jobs import BaseJobMessage, JobType
 
 
 class ExerciseDifficulty(StrEnum):
+    """Difficulty levels available for generated exercises."""
+
     EASY = "easy"
     MEDIUM = "medium"
     HARD = "hard"
 
 
 class ExerciseGenerationJob(BaseJobMessage):
+    """Queue command specifying exercise topic, level, and quantity."""
+
     job_type: Literal[JobType.EXERCISE_GENERATE] = JobType.EXERCISE_GENERATE
     document_ids: list[UUID] = Field(min_length=1)
     count: int = Field(default=5, ge=1, le=50)
@@ -24,6 +28,8 @@ class ExerciseGenerationJob(BaseJobMessage):
 
 
 class GeneratedExercise(APIModel):
+    """Generated question content and its expected answer."""
+
     question: str
     answer: str
     explanation: str | None = None

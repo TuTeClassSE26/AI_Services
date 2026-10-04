@@ -4,10 +4,13 @@ import hashlib
 import json
 import logging
 from pathlib import Path
-from typing import Any
+
 import asyncpg
 from pgvector.asyncpg import register_vector
+from pydantic import ValidationError
+
 from app.core.config import Settings, get_settings
+from app.core.exceptions import JobValidationError
 from app.schemas.chunk import DistilledRubricDocument, KnowledgeChunk
 from app.services.embedding_service import EmbeddingService
 
@@ -20,14 +23,21 @@ class KnowledgeBaseService:
     Directly compatible with C# Backend schema (TuteClass.Domain.Entities.Ai.KnowledgeChunk).
     """
 
-    def __init__(self, settings: Settings | None = None) -> None:
+    def __init__(
+        self, embedding_service: EmbeddingService, settings: Settings | None = None
+    ) -> None:
         self.settings = settings or get_settings()
         self.dsn = self.settings.postgres_dsn
+        self.embedding_service = embedding_service
 
     async def get_connection(self) -> asyncpg.Connection:
         """Initialize connection and register pgvector extension type."""
-        conn = await asyncpg.connect(self.dsn)
-        await register_vector(conn)
+        conn = await asyncpg.connect(self.dsn, command_timeout=30.0)
+        try:
+            await register_vector(conn)
+        except (asyncpg.PostgresError, OSError, ValueError):
+            await conn.close()
+            raise
         return conn
 
     @staticmethod
@@ -36,33 +46,42 @@ class KnowledgeBaseService:
         return hashlib.sha256(text.strip().encode("utf-8")).hexdigest()
 
     async def ensure_unique_constraint(self, conn: asyncpg.Connection) -> None:
-        """Ensure ContentHash unique constraint exists for safe ON CONFLICT upsert."""
-        await conn.execute("""
-            DO $$
-            BEGIN
-                IF NOT EXISTS (
-                    SELECT 1 FROM pg_constraint WHERE conname = 'uq_knowledge_chunks_content_hash'
-                ) THEN
-                    ALTER TABLE knowledge_chunks ADD CONSTRAINT uq_knowledge_chunks_content_hash UNIQUE ("ContentHash");
-                END IF;
-            END $$;
-        """)
+        """Require the index constraint installed by a Backend-owned migration.
+
+        Raises:
+            JobValidationError: The knowledge schema has not been migrated.
+        """
+        exists = await conn.fetchval(
+            "SELECT EXISTS (SELECT 1 FROM pg_constraint "
+            "WHERE conname = 'uq_knowledge_chunks_content_hash' "
+            "AND conrelid = 'knowledge_chunks'::regclass)"
+        )
+        if not exists:
+            raise JobValidationError(
+                "Knowledge index requires the ContentHash unique constraint migration"
+            )
 
     async def get_existing_content_hashes(self, conn: asyncpg.Connection) -> set[str]:
         """Fetch all existing ContentHash values currently indexed in the database."""
-        rows = await conn.fetch('SELECT "ContentHash" FROM knowledge_chunks WHERE "ContentHash" IS NOT NULL;')
+        rows = await conn.fetch(
+            'SELECT "ContentHash" FROM knowledge_chunks WHERE "ContentHash" IS NOT NULL;'
+        )
         return {r["ContentHash"] for r in rows}
 
     async def upsert_chunks(
         self,
         chunks: list[KnowledgeChunk],
         embeddings: list[list[float]],
+        *,
+        connection: asyncpg.Connection | None = None,
     ) -> int:
         """Upsert a list of chunks and their embedding vectors into knowledge_chunks.
 
         Args:
             chunks: List of KnowledgeChunk items to save.
-            embeddings: Corresponding 1024-dim vectors.
+            embeddings: Corresponding vectors in the configured dimension.
+            connection: Caller-owned connection for atomic replacement. If omitted,
+                this method owns and closes its connection.
 
         Returns:
             Number of successfully inserted or updated records.
@@ -73,19 +92,19 @@ class KnowledgeBaseService:
         if not chunks:
             return 0
 
-        conn = await self.get_connection()
+        conn = connection if connection is not None else await self.get_connection()
         try:
             await self.ensure_unique_constraint(conn)
             has_emb_col = await conn.fetchval("""
                 SELECT EXISTS (
-                    SELECT 1 FROM information_schema.columns 
+                    SELECT 1 FROM information_schema.columns
                     WHERE table_name = 'knowledge_chunks' AND column_name = 'Embedding'
                 );
             """)
             success_count = 0
 
             async with conn.transaction():
-                for chunk, embedding in zip(chunks, embeddings):
+                for chunk, embedding in zip(chunks, embeddings, strict=True):
                     content_hash = self.compute_sha256(chunk.embedding_text)
                     raw_text_hash = self.compute_sha256(chunk.payload.raw_problem)
 
@@ -233,26 +252,35 @@ class KnowledgeBaseService:
             return success_count
 
         finally:
-            await conn.close()
+            if connection is None:
+                await conn.close()
 
-    async def delete_chunks_by_question_id(self, conn: asyncpg.Connection, question_id: str) -> int:
+    async def delete_chunks_by_question_id(
+        self, conn: asyncpg.Connection, question_id: str
+    ) -> int:
         """Delete all knowledge chunks associated with a specific question_id or doc_id from pgvector."""
         if not question_id:
             return 0
 
         result = await conn.execute(
             """
-            DELETE FROM knowledge_chunks 
-            WHERE "Metadata"->>'question_id' = $1 
+            DELETE FROM knowledge_chunks
+            WHERE "Metadata"->>'questionId' = $1
+               OR "Metadata"->>'docId' = $1
+               OR "Metadata"->>'question_id' = $1
                OR "Metadata"->>'doc_id' = $1;
             """,
             str(question_id),
         )
         try:
             deleted_count = int(result.split()[-1])
-        except Exception:
-            deleted_count = 0
-        logger.info("Deleted %d existing chunks for question_id=%s from knowledge_chunks", deleted_count, question_id)
+        except (ValueError, IndexError) as error:
+            raise JobValidationError("Invalid knowledge index delete result") from error
+        logger.info(
+            "Deleted %d existing chunks for question_id=%s from knowledge_chunks",
+            deleted_count,
+            question_id,
+        )
         return deleted_count
 
     async def ingest_official_rubric(
@@ -261,33 +289,43 @@ class KnowledgeBaseService:
     ) -> int:
         """Chunk, embed, and ingest/overwrite an official verified rubric into pgvector.
 
-        Only rubrics with is_official=True should be passed to this method.
-        Existing chunks matching doc.id / doc.question_id will be deleted first to prevent duplicate/stale chunks.
+        The caller must authorize the official rubric. Embedding finishes before
+        any deletion. Replacement is serialized per document and committed in one
+        transaction, so a storage failure preserves the previous index.
+
+        Raises:
+            JobValidationError: Embeddings or knowledge schema are invalid.
+            asyncpg.PostgresError: Storage failed; replacement is rolled back.
         """
         from app.services.essay_grading.chunking_service import ChunkingService
 
-        doc_id = getattr(doc, "id", None) or getattr(doc, "question_id", "")
+        doc_id = doc.id
         chunker = ChunkingService()
         chunks = chunker.chunk_rubric_document(doc)
         if not chunks:
             logger.warning("No chunks generated for question_id=%s", doc_id)
             return 0
 
-        # Step 1: Delete stale chunks for this question_id if any exist
+        texts_to_embed = [chunk.embedding_text for chunk in chunks]
+        embeddings = await self.embedding_service.embed_texts(
+            texts_to_embed, input_type="document"
+        )
+        if len(embeddings) != len(chunks):
+            raise JobValidationError(
+                "Embedding batch size does not match knowledge chunks"
+            )
+
         conn = await self.get_connection()
         try:
-            await self.ensure_unique_constraint(conn)
-            await self.delete_chunks_by_question_id(conn, doc_id)
+            async with conn.transaction():
+                await self.ensure_unique_constraint(conn)
+                await conn.execute("SELECT pg_advisory_xact_lock(hashtext($1))", doc_id)
+                await self.delete_chunks_by_question_id(conn, doc_id)
+                inserted_count = await self.upsert_chunks(
+                    chunks, embeddings, connection=conn
+                )
         finally:
             await conn.close()
-
-        # Step 2: Embed chunks using Voyage AI / EmbeddingService
-        embed_service = EmbeddingService(settings=self.settings)
-        texts_to_embed = [c.embedding_text for c in chunks]
-        embeddings = await embed_service.embed_texts(texts_to_embed, input_type="document")
-
-        # Step 3: Upsert into PostgreSQL pgvector
-        inserted_count = await self.upsert_chunks(chunks, embeddings)
         logger.info(
             "Successfully ingested official rubric question_id=%s with %d chunks into pgvector",
             doc_id,
@@ -318,22 +356,25 @@ class KnowledgeBaseService:
 
         # 1. Parse seed files (single file or entire directory)
         from app.services.essay_grading.chunking_service import ChunkingService
+
         chunker = ChunkingService()
         all_docs: list[DistilledRubricDocument] = []
 
-        files = [seed_path] if seed_path.is_file() else sorted(seed_path.rglob("*.json"))
+        files = (
+            [seed_path] if seed_path.is_file() else sorted(seed_path.rglob("*.json"))
+        )
 
         for f in files:
             try:
-                with open(f, "r", encoding="utf-8") as fp:
+                with open(f, encoding="utf-8") as fp:
                     data = json.load(fp)
                     if isinstance(data, list):
                         for item in data:
                             all_docs.append(DistilledRubricDocument(**item))
                     elif isinstance(data, dict):
                         all_docs.append(DistilledRubricDocument(**data))
-            except Exception as e:
-                logger.error("Failed to parse seed rubric file %s: %s", f, e)
+            except (OSError, ValueError, TypeError, ValidationError) as error:
+                raise JobValidationError("Invalid seed rubric file") from error
 
         if not all_docs:
             logger.info("No rubric documents found in %s", seed_dir_path)
@@ -348,18 +389,27 @@ class KnowledgeBaseService:
         )
 
         # 3. Check for existing ContentHash in PostgreSQL
-        is_force = force_reindex if force_reindex is not None else self.settings.knowledge_base_force_reindex
+        is_force = (
+            force_reindex
+            if force_reindex is not None
+            else self.settings.knowledge_base_force_reindex
+        )
         chunks_to_embed: list[KnowledgeChunk] = []
 
         if is_force:
-            logger.warning("Force reindex is ENABLED. Re-embedding all %d chunks", len(all_chunks))
+            logger.warning(
+                "Force reindex is ENABLED. Re-embedding all %d chunks", len(all_chunks)
+            )
             chunks_to_embed = all_chunks
         else:
             conn = await self.get_connection()
             try:
                 await self.ensure_unique_constraint(conn)
                 existing_hashes = await self.get_existing_content_hashes(conn)
-                logger.info("Found %d existing content hashes in PostgreSQL", len(existing_hashes))
+                logger.info(
+                    "Found %d existing content hashes in PostgreSQL",
+                    len(existing_hashes),
+                )
 
                 for c in all_chunks:
                     c_hash = self.compute_sha256(c.embedding_text)
@@ -377,9 +427,10 @@ class KnowledgeBaseService:
             "Detected %d new or modified chunks. Requesting Voyage AI embeddings...",
             len(chunks_to_embed),
         )
-        embed_service = EmbeddingService(settings=self.settings)
         texts_to_embed = [c.embedding_text for c in chunks_to_embed]
-        embeddings = await embed_service.embed_texts(texts_to_embed, input_type="document")
+        embeddings = await self.embedding_service.embed_texts(
+            texts_to_embed, input_type="document"
+        )
 
         inserted = await self.upsert_chunks(chunks_to_embed, embeddings)
         logger.info("Successfully synced %d new chunks to PostgreSQL", inserted)

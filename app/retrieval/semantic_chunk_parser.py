@@ -9,6 +9,7 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
+from app.core.exceptions import JobValidationError
 from app.schemas.essay_grading import ChunkType
 
 
@@ -36,8 +37,8 @@ class SemanticChunkParser:
                 if isinstance(parsed, dict):
                     # Check if dictionary contains sections or items
                     return parsed.get("sections") or parsed.get("items") or [parsed]
-            except Exception:
-                pass
+            except json.JSONDecodeError as error:
+                raise JobValidationError("Invalid structured knowledge JSON") from error
 
         # Semantic Section Parser for Structured Markdown / Text (METHOD, WORKED_EXAMPLE, COMMON_ERROR)
         items: list[dict[str, Any]] = []
@@ -62,10 +63,16 @@ class SemanticChunkParser:
         is_error = "TYPE: COMMON_ERROR" in sec_clean or "Lỗi thường gặp:" in sec_clean
 
         if is_method:
-            method_name_match = re.search(r"(?:Phương pháp|Method):\s*([^\n]+)", sec_clean)
-            method_name = method_name_match.group(1).strip() if method_name_match else None
+            method_name_match = re.search(
+                r"(?:Phương pháp|Method):\s*([^\n]+)", sec_clean
+            )
+            method_name = (
+                method_name_match.group(1).strip() if method_name_match else None
+            )
 
-            cond_match = re.search(r"(?:Điều kiện|Applicable Conditions):\s*([^\n]+)", sec_clean)
+            cond_match = re.search(
+                r"(?:Điều kiện|Applicable Conditions):\s*([^\n]+)", sec_clean
+            )
             conditions = cond_match.group(1).strip() if cond_match else None
 
             # Extract numbered steps: 1. ..., 2. ...
@@ -75,7 +82,10 @@ class SemanticChunkParser:
                 raw_lines = [
                     s.strip()
                     for s in sec_clean.split("\n")
-                    if s.strip() and not s.startswith("#") and not s.startswith("Điều kiện:") and not s.startswith("Phương pháp:")
+                    if s.strip()
+                    and not s.startswith("#")
+                    and not s.startswith("Điều kiện:")
+                    and not s.startswith("Phương pháp:")
                 ]
                 steps = raw_lines if raw_lines else []
 
@@ -113,11 +123,20 @@ class SemanticChunkParser:
                 source_segment=sec_clean,
             )
         elif is_error:
-            prob_type_match = re.search(r"(?:##\s*(?:Lỗi thường gặp|Lỗi sai|Common Error|Dạng bài|Problem Type):\s*([^\n]+)|(?:Dạng bài|Problem Type):\s*([^\n]+))", sec_clean)
+            prob_type_match = re.search(
+                r"(?:##\s*(?:Lỗi thường gặp|Lỗi sai|Common Error|Dạng bài|Problem Type):\s*([^\n]+)|(?:Dạng bài|Problem Type):\s*([^\n]+))",
+                sec_clean,
+            )
             problem_type = None
             if prob_type_match:
-                extracted = (prob_type_match.group(1) or prob_type_match.group(2) or "").strip()
-                if extracted and not extracted.lower().startswith("lỗi sai") and not extracted.lower().startswith("lỗi thường gặp"):
+                extracted = (
+                    prob_type_match.group(1) or prob_type_match.group(2) or ""
+                ).strip()
+                if (
+                    extracted
+                    and not extracted.lower().startswith("lỗi sai")
+                    and not extracted.lower().startswith("lỗi thường gặp")
+                ):
                     problem_type = extracted
                 elif extracted:
                     problem_type = extracted
@@ -129,7 +148,9 @@ class SemanticChunkParser:
             bad_step = bad_match.group(1).strip() if bad_match else None
 
             deduct_match = re.search(r"(?:Trừ điểm|Deduction):\s*([^\n]+)", sec_clean)
-            deduction_rule = deduct_match.group(1).strip() if deduct_match else "-0.5 điểm"
+            deduction_rule = (
+                deduct_match.group(1).strip() if deduct_match else "-0.5 điểm"
+            )
 
             missing_fields = []
             if not err_code:
@@ -165,24 +186,38 @@ class SemanticChunkParser:
             )
         else:
             # WORKED_EXAMPLE parsing
-            prob_type_match = re.search(r"(?:##\s*(?:Bài toán|Dạng bài|Problem Type):\s*([^\n]+)|(?:Dạng bài|Problem Type):\s*([^\n]+))", sec_clean)
+            prob_type_match = re.search(
+                r"(?:##\s*(?:Bài toán|Dạng bài|Problem Type):\s*([^\n]+)|(?:Dạng bài|Problem Type):\s*([^\n]+))",
+                sec_clean,
+            )
             problem_type = None
             if prob_type_match:
-                problem_type = (prob_type_match.group(1) or prob_type_match.group(2) or "").strip() or None
+                problem_type = (
+                    prob_type_match.group(1) or prob_type_match.group(2) or ""
+                ).strip() or None
 
-            prob_match = re.search(r"(?:Đề bài|Problem|Bài toán):\s*([^\n]+)", sec_clean)
+            prob_match = re.search(
+                r"(?:Đề bài|Problem|Bài toán):\s*([^\n]+)", sec_clean
+            )
             prob_stmt = prob_match.group(1).strip() if prob_match else None
 
-            ans_match = re.search(r"(?:Đáp án|Kết luận|Final Answer):\s*([^\n]+)", sec_clean)
+            ans_match = re.search(
+                r"(?:Đáp án|Kết luận|Final Answer):\s*([^\n]+)", sec_clean
+            )
             final_ans = ans_match.group(1).strip() if ans_match else None
 
             # Extract solution lines (e.g. 1. step, - step, or lines after problem)
-            steps = re.findall(r"^\s*(?:\d+\.|\-|\*)\s*(.+)$", sec_clean, flags=re.MULTILINE)
+            steps = re.findall(
+                r"^\s*(?:\d+\.|\-|\*)\s*(.+)$", sec_clean, flags=re.MULTILINE
+            )
             if not steps:
                 raw_lines = [
                     s.strip()
                     for s in sec_clean.split("\n")
-                    if s.strip() and not s.startswith("#") and not s.startswith("Đề bài:") and not s.startswith("Đáp án:")
+                    if s.strip()
+                    and not s.startswith("#")
+                    and not s.startswith("Đề bài:")
+                    and not s.startswith("Đáp án:")
                 ]
                 steps = raw_lines if raw_lines else []
 
@@ -221,4 +256,3 @@ class SemanticChunkParser:
                 confidence=min(1.0, confidence),
                 source_segment=sec_clean,
             )
-

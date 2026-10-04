@@ -12,7 +12,6 @@ Responsible for:
 import hashlib
 import re
 import time
-import uuid
 from typing import Any, Protocol
 
 from app.core.config import Settings
@@ -20,7 +19,7 @@ from app.retrieval.audit_log import IngestionAuditLogger
 from app.retrieval.embedding_repository import EmbeddingRepository
 from app.retrieval.quality_gate import KnowledgeQualityGate
 from app.retrieval.semantic_chunk_parser import SemanticChunkParser
-from app.retrieval.taxonomy_resolver import MathTaxonomyResolver, TAXONOMY_VERSION
+from app.retrieval.taxonomy_resolver import MathTaxonomyResolver
 from app.schemas.essay_grading import (
     ChunkType,
     KnowledgeChunk,
@@ -37,9 +36,13 @@ from app.services.essay_grading_stages import (
 class EmbeddingClientProtocol(Protocol):
     """Abstract interface for embedding generation."""
 
-    async def embed_single(self, text: str) -> list[float]: ...
+    async def embed_single(self, text: str) -> list[float]:
+        """Return one vector in the configured model dimension."""
+        ...
 
-    async def embed_many(self, texts: list[str]) -> list[list[float]]: ...
+    async def embed_many(self, texts: list[str]) -> list[list[float]]:
+        """Return vectors in input order; propagate typed provider failures."""
+        ...
 
 
 class KnowledgeIngestService:
@@ -113,19 +116,27 @@ class KnowledgeIngestService:
                 parts.append(f"Đáp án: {self.normalize_text(final_answer)}")
         elif chunk_type == ChunkType.METHOD:
             if applicable_conditions:
-                parts.append(f"Điều kiện áp dụng: {self.normalize_text(applicable_conditions)}")
+                parts.append(
+                    f"Điều kiện áp dụng: {self.normalize_text(applicable_conditions)}"
+                )
             if solution_steps:
                 steps_str = " -> ".join(self.normalize_text(s) for s in solution_steps)
                 parts.append(f"Quy trình thực hiện: {steps_str}")
             if core_content:
-                parts.append(f"Nội dung phương pháp: {self.normalize_text(core_content)}")
+                parts.append(
+                    f"Nội dung phương pháp: {self.normalize_text(core_content)}"
+                )
         elif chunk_type == ChunkType.COMMON_ERROR:
             if error_code:
                 parts.append(f"Mã lỗi: {error_code}")
             if bad_step_example:
-                parts.append(f"Bước sai phổ biến: {self.normalize_text(bad_step_example)}")
+                parts.append(
+                    f"Bước sai phổ biến: {self.normalize_text(bad_step_example)}"
+                )
             if core_content:
-                parts.append(f"Phân tích lỗi sai và cách sửa: {self.normalize_text(core_content)}")
+                parts.append(
+                    f"Phân tích lỗi sai và cách sửa: {self.normalize_text(core_content)}"
+                )
         else:
             parts.append(f"Nội dung: {self.normalize_text(core_content)}")
 
@@ -140,51 +151,75 @@ class KnowledgeIngestService:
 
         Validates mandatory fields (subject, grade, problem_type) rather than silently inventing defaults.
         """
-        chunk_id = str(raw_item.get("id") or f"{document.id}_chunk_{raw_item.get('index', 0)}")
-        
+        chunk_id = str(
+            raw_item.get("id") or f"{document.id}_chunk_{raw_item.get('index', 0)}"
+        )
+
         # Subject & Grade resolution: item > document.metadata > deduce from document title > fallback
         doc_meta = getattr(document, "metadata", {}) or {}
         subject_raw = raw_item.get("subject") or doc_meta.get("subject")
         if not subject_raw:
             # Check document title or default to Toán if documented as math
-            if "Toán" in document.title or "Đại số" in document.title or "Hình học" in document.title:
+            if (
+                "Toán" in document.title
+                or "Đại số" in document.title
+                or "Hình học" in document.title
+            ):
                 subject_raw = "Toán"
             else:
-                raise ValueError(f"Missing mandatory field 'subject' in chunk {chunk_id}.")
+                raise ValueError(
+                    f"Missing mandatory field 'subject' in chunk {chunk_id}."
+                )
         subject = str(subject_raw).strip()
 
-        grade_raw = raw_item.get("grade") if raw_item.get("grade") is not None else doc_meta.get("grade")
+        grade_raw = (
+            raw_item.get("grade")
+            if raw_item.get("grade") is not None
+            else doc_meta.get("grade")
+        )
         if grade_raw is None:
             # Check if grade is in document title e.g. "10", "11", "12"
             grade_match = re.search(r"\b(1[0-2]|[1-9])\b", document.title)
             if grade_match:
                 grade_raw = int(grade_match.group(1))
             else:
-                raise ValueError(f"Missing mandatory field 'grade' in chunk {chunk_id}.")
+                raise ValueError(
+                    f"Missing mandatory field 'grade' in chunk {chunk_id}."
+                )
         try:
             grade = int(grade_raw)
         except (ValueError, TypeError) as exc:
-            raise ValueError(f"Invalid 'grade' value {grade_raw} in chunk {chunk_id}.") from exc
+            raise ValueError(
+                f"Invalid 'grade' value {grade_raw} in chunk {chunk_id}."
+            ) from exc
 
         chunk_type = ChunkType(raw_item.get("chunk_type", ChunkType.WORKED_EXAMPLE))
         method_name = raw_item.get("method_name")
-        
+
         problem_type_raw = (
             raw_item.get("problem_type")
             or doc_meta.get("problem_type")
-            or (f"Phương pháp: {method_name}" if chunk_type == ChunkType.METHOD and method_name else None)
+            or (
+                f"Phương pháp: {method_name}"
+                if chunk_type == ChunkType.METHOD and method_name
+                else None
+            )
         )
-        
+
         # Resolve topic & problem_type against canonical taxonomy
-        is_tax_valid, resolved_topic, resolved_problem_type, tax_errors = self._taxonomy_resolver.resolve(
-            subject=subject,
-            grade=grade,
-            topic=raw_item.get("topic") or doc_meta.get("topic"),
-            problem_type=problem_type_raw,
-            method_name=method_name,
+        is_tax_valid, resolved_topic, resolved_problem_type, tax_errors = (
+            self._taxonomy_resolver.resolve(
+                subject=subject,
+                grade=grade,
+                topic=raw_item.get("topic") or doc_meta.get("topic"),
+                problem_type=problem_type_raw,
+                method_name=method_name,
+            )
         )
         if not is_tax_valid or not resolved_problem_type:
-            raise ValueError(f"Taxonomy validation failed in chunk {chunk_id}: {'; '.join(tax_errors)}")
+            raise ValueError(
+                f"Taxonomy validation failed in chunk {chunk_id}: {'; '.join(tax_errors)}"
+            )
 
         problem_type = resolved_problem_type
         topic = resolved_topic
@@ -195,13 +230,17 @@ class KnowledgeIngestService:
         chunk_type = ChunkType(raw_item.get("chunk_type", ChunkType.WORKED_EXAMPLE))
 
         content = str(raw_item.get("content", ""))
-        problem_statement = str(raw_item.get("problem_statement") or raw_item.get("problem", ""))
+        problem_statement = str(
+            raw_item.get("problem_statement") or raw_item.get("problem", "")
+        )
         solution_content = str(raw_item.get("solution") or content)
 
         raw_source_text = content or (problem_statement + "\n" + solution_content)
         raw_text_hash = hashlib.sha256(raw_source_text.encode("utf-8")).hexdigest()
 
-        content_hash = self.compute_hash(content or (problem_statement + " " + solution_content))
+        content_hash = self.compute_hash(
+            content or (problem_statement + " " + solution_content)
+        )
         prob_hash = self.compute_hash(problem_statement) if problem_statement else None
         sol_hash = self.compute_hash(solution_content) if solution_content else None
 
@@ -256,7 +295,11 @@ class KnowledgeIngestService:
         enriched_raw_item["raw_text_hash"] = raw_text_hash
         if problem_statement and "problem_statement" not in enriched_raw_item:
             enriched_raw_item["problem_statement"] = problem_statement
-        if solution_content and "solution" not in enriched_raw_item and "solution_steps" not in enriched_raw_item:
+        if (
+            solution_content
+            and "solution" not in enriched_raw_item
+            and "solution_steps" not in enriched_raw_item
+        ):
             enriched_raw_item["solution"] = solution_content
 
         return chunk, enriched_raw_item
@@ -301,7 +344,10 @@ class KnowledgeIngestService:
             except ValueError as val_err:
                 rejected_items.append(
                     RejectedItemRecord(
-                        item_id=str(raw_item.get("id") or f"{document.id}_chunk_{raw_item.get('index', 0)}"),
+                        item_id=str(
+                            raw_item.get("id")
+                            or f"{document.id}_chunk_{raw_item.get('index', 0)}"
+                        ),
                         chunk_type=str(raw_item.get("chunk_type", "UNKNOWN")),
                         violations=(str(val_err),),
                         raw_content_preview=str(raw_item.get("content", ""))[:200],
@@ -344,7 +390,9 @@ class KnowledgeIngestService:
             prob_hashes_to_check, sol_hashes_to_check
         )
 
-        seen_composite_keys: dict[str, str | None] = {}  # composite_key -> parent_problem_id
+        seen_composite_keys: dict[str, str | None] = (
+            {}
+        )  # composite_key -> parent_problem_id
         seen_problem_hashes: dict[str, str] = {}  # hash -> canonical_parent_id
         valid_candidate_pairs: list[tuple[KnowledgeChunk, dict[str, Any]]] = []
 
@@ -368,14 +416,17 @@ class KnowledgeIngestService:
                 sol_hash = chunk.normalized_solution_hash
                 if (
                     sol_hash in existing_sols
-                    and existing_sols[sol_hash].chunk.normalized_problem_hash == chunk.normalized_problem_hash
+                    and existing_sols[sol_hash].chunk.normalized_problem_hash
+                    == chunk.normalized_problem_hash
                 ):
                     duplicate_items.append(
                         DuplicateItemRecord(
                             item_id=chunk.id,
                             reason="DUPLICATE_COMPOSITE_KEY",
                             matching_hash=composite_key,
-                            canonical_parent_id=existing_sols[sol_hash].chunk.parent_problem_id,
+                            canonical_parent_id=existing_sols[
+                                sol_hash
+                            ].chunk.parent_problem_id,
                         )
                     )
                     continue
@@ -386,30 +437,43 @@ class KnowledgeIngestService:
             if chunk.normalized_problem_hash and chunk.parent_problem_id:
                 prob_hash = chunk.normalized_problem_hash
                 if prob_hash in seen_problem_hashes:
-                    chunk = chunk.model_copy(update={"parent_problem_id": seen_problem_hashes[prob_hash]})
+                    chunk = chunk.model_copy(
+                        update={"parent_problem_id": seen_problem_hashes[prob_hash]}
+                    )
                 elif prob_hash in existing_probs:
-                    canonical_parent_id = existing_probs[prob_hash].chunk.parent_problem_id
+                    canonical_parent_id = existing_probs[
+                        prob_hash
+                    ].chunk.parent_problem_id
                     if canonical_parent_id:
-                        chunk = chunk.model_copy(update={"parent_problem_id": canonical_parent_id})
+                        chunk = chunk.model_copy(
+                            update={"parent_problem_id": canonical_parent_id}
+                        )
                         seen_problem_hashes[prob_hash] = canonical_parent_id
                 else:
-                    seen_problem_hashes[prob_hash] = chunk.parent_problem_id
+                    seen_problem_hashes[prob_hash] = chunk.parent_problem_id or ""
 
             valid_candidate_pairs.append((chunk, raw_meta))
 
         # 3. Batch Embedding Generation with Reuse of Existing Vectors & Fail-Fast Guardrail
         if valid_candidate_pairs:
-            content_hashes_to_check = [pair[0].content_hash for pair in valid_candidate_pairs]
+            content_hashes_to_check = [
+                pair[0].content_hash for pair in valid_candidate_pairs
+            ]
             existing_content_recs: dict[str, Any] = {}
             if hasattr(self._embedding_repo, "find_existing_content_hashes"):
-                existing_content_recs = await self._embedding_repo.find_existing_content_hashes(
-                    content_hashes_to_check, embedding_version=self._settings.embedding_version
+                existing_content_recs = (
+                    await self._embedding_repo.find_existing_content_hashes(
+                        content_hashes_to_check,
+                        embedding_version=self._settings.embedding_version,
+                    )
                 )
 
             # Separate items needing new embeddings vs reusable
             needed_texts: list[str] = []
             needed_indices: list[int] = []
-            vectors_list: list[tuple[float, ...] | None] = [None] * len(valid_candidate_pairs)
+            vectors_list: list[tuple[float, ...] | None] = [None] * len(
+                valid_candidate_pairs
+            )
 
             for idx, pair in enumerate(valid_candidate_pairs):
                 c_hash = pair[0].content_hash
@@ -428,10 +492,14 @@ class KnowledgeIngestService:
                             raise ValueError(
                                 f"Embedding client returned {len(raw_vecs)} vectors for {len(needed_texts)} texts."
                             )
-                        for target_idx, raw_v in zip(needed_indices, raw_vecs, strict=True):
+                        for target_idx, raw_v in zip(
+                            needed_indices, raw_vecs, strict=True
+                        ):
                             vectors_list[target_idx] = tuple(raw_v)
                     else:
-                        for target_idx, text in zip(needed_indices, needed_texts, strict=True):
+                        for target_idx, text in zip(
+                            needed_indices, needed_texts, strict=True
+                        ):
                             raw_v = await self._embedding_client.embed_single(text)
                             vectors_list[target_idx] = tuple(raw_v)
                 else:
@@ -441,14 +509,23 @@ class KnowledgeIngestService:
                             "Cannot generate embeddings in production mode."
                         )
                     # Deterministic pseudo-embedding for testing/local offline execution
-                    for target_idx, text in zip(needed_indices, needed_texts, strict=True):
-                        seed = int(hashlib.md5(text.encode("utf-8")).hexdigest()[:8], 16)
+                    for target_idx, text in zip(
+                        needed_indices, needed_texts, strict=True
+                    ):
+                        seed = int(
+                            hashlib.md5(text.encode("utf-8")).hexdigest()[:8], 16
+                        )
                         dim = self._settings.embedding_dimension
-                        vec = tuple(float(((seed * (i + 1)) % 1000) / 1000.0) for i in range(dim))
+                        vec = tuple(
+                            float(((seed * (i + 1)) % 1000) / 1000.0)
+                            for i in range(dim)
+                        )
                         vectors_list[target_idx] = vec
 
             # 4. Strict Dimension Validation & Transactional Bulk Save
-            chunks_to_bulk_save: list[tuple[KnowledgeChunk, EmbeddingVector, dict[str, Any]]] = []
+            chunks_to_bulk_save: list[
+                tuple[KnowledgeChunk, EmbeddingVector, dict[str, Any]]
+            ] = []
             for (candidate_chunk, raw_meta), vec_values in zip(
                 valid_candidate_pairs, vectors_list, strict=True
             ):
@@ -464,7 +541,9 @@ class KnowledgeIngestService:
                     model_version=self._settings.embedding_version,
                     dimension=self._settings.embedding_dimension,
                 )
-                chunks_to_bulk_save.append((candidate_chunk, embedding_vector, raw_meta))
+                chunks_to_bulk_save.append(
+                    (candidate_chunk, embedding_vector, raw_meta)
+                )
                 accepted_chunks.append(candidate_chunk)
 
             await self._embedding_repo.bulk_save(chunks_to_bulk_save)
@@ -486,7 +565,6 @@ class KnowledgeIngestService:
 
         return report
 
-
     async def ingest_document(
         self,
         document: KnowledgeDocument,
@@ -495,4 +573,3 @@ class KnowledgeIngestService:
         """Backward-compatible ingest entrypoint returning list of accepted chunks."""
         report = await self.ingest_with_report(document, raw_items)
         return list(report.accepted_chunks)
-

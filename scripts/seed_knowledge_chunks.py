@@ -8,14 +8,18 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app.core.config import get_settings
-from app.services.essay_grading.knowledge_base_service import KnowledgeBaseService
+from app.workers.composition import build_knowledge_base_service
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s"
+)
 logger = logging.getLogger("seed_knowledge_chunks")
 
 
 async def main():
-    parser = argparse.ArgumentParser(description="Seed and Sync Knowledge Chunks into PostgreSQL")
+    parser = argparse.ArgumentParser(
+        description="Seed and Sync Knowledge Chunks into PostgreSQL"
+    )
     parser.add_argument(
         "--force",
         action="store_true",
@@ -42,13 +46,15 @@ async def main():
     logger.info("Force reindex mode: %s", args.force)
 
     settings = get_settings()
-    kb_service = KnowledgeBaseService(settings=settings)
+    kb_service = build_knowledge_base_service(settings)
 
     synced = await kb_service.sync_seed_rubrics(
         seed_dir_path=target_path,
         force_reindex=args.force,
     )
-    logger.info("=== Sync finished. Total chunks newly embedded/upserted: %d ===", synced)
+    logger.info(
+        "=== Sync finished. Total chunks newly embedded/upserted: %d ===", synced
+    )
 
 
 if __name__ == "__main__":

@@ -52,6 +52,12 @@ Không gom OCR → LLM → normalize → validate → persistence vào một fil
 
 AI Services **không** có database nghiệp vụ. Persistence exam import là artifact S3 (`result.json`, `preview.pdf`) + event, không ghi Postgres Backend.
 
+Ngoại lệ tích hợp RAG tự luận: AI được đọc/ghi index `knowledge_chunks` và
+`knowledge_chunk_embeddings` qua `POSTGRES_DSN` trên pgvector hiện tại.
+Backend sở hữu migration; AI không thực hiện DDL hoặc ghi bảng nghiệp vụ.
+Migration phải tạo unique constraint `uq_knowledge_chunks_content_hash` trước
+khi ingest. Provider embedding cũng phải được inject từ composition root.
+
 ### Dependency injection
 
 Azure, OpenAI, Qdrant, S3, RabbitMQ được tạo ở composition root (`app/worker.py` / `WorkerRuntime`) rồi **inject** vào pipeline và handler. Cấm `AzureDocumentClient()` / `OpenAI()` bên trong stage. HTTP dùng FastAPI `Depends` khi có route; worker dùng constructor injection.
@@ -381,3 +387,19 @@ Không parse text tự do (`Question 1:\nA...\nAnswer: B`). Structure resolver p
 | Phân công, fixture, DoD | [EXAM_IMPORT_5_DAY_TEAM_PLAN.md](EXAM_IMPORT_5_DAY_TEAM_PLAN.md) |
 | Module, runtime, local setup | [README.md](../README.md) |
 | Quy tắc code (file này) | `docs/CODING_STANDARDS.md` |
+
+
+### Automated review checks
+
+Run `python -m ruff check app tests` and `python -m mypy app` together with
+pytest before review. Ruff checks public module/class/function docstrings in
+`app/`; test functions are exempt from docstring rules. Mypy targets Python 3.11.
+NumPy, Torch, and Pix2Tex third-party imports are not traversed by mypy because
+installed stubs may require a newer Python syntax; application annotations still
+remain checked.
+
+Official rubric index replacement must match camelCase metadata and historical
+snake_case aliases. Generate embeddings before mutating storage, then delete old
+chunks and upsert the new chunks/vectors on one connection in one transaction.
+Serialize concurrent replacement of the same document with a transaction-scoped
+lock. Failure rolls back the replacement and preserves the previous index.

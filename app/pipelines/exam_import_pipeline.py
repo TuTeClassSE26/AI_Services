@@ -36,6 +36,8 @@ logger = logging.getLogger(__name__)
 
 @dataclass(frozen=True, slots=True)
 class ExamImportPipelineResult:
+    """Validated exam content and its persisted artifact references."""
+
     result: ExamImportResult
     artifacts: StoredExamImportArtifacts
     issue_summary: IssueSummary
@@ -71,6 +73,19 @@ class ExamImportPipeline:
         job: ExamImportRequested,
         on_progress: ProgressCallback | None = None,
     ) -> ExamImportPipelineResult:
+        """Extract, validate, and store exam artifacts while publishing progress.
+
+        Args:
+            job: Versioned command identifying the immutable source object.
+            on_progress: Optional callback notified after stage transitions.
+
+        Returns:
+            Validated exam result and persisted artifact references.
+
+        Raises:
+            PermanentJobError: Source or output invariants are invalid.
+            RetryableJobError: A dependency cannot complete a stage temporarily.
+        """
         await self._report(on_progress, ExamImportStage.DOWNLOADING, 5)
         source = await self._run_stage(
             job,
