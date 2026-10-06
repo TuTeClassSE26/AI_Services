@@ -375,15 +375,6 @@ async def evaluate_submission_questions(
                         confidence=1.0,
                     )
                 )
-        else:
-            extracted_steps = [
-                ExtractedStudentStep(
-                    step_index=1,
-                    raw_text="Không có bài làm",
-                    confidence=0.0,
-                )
-            ]
-
         grading_inputs.append(
             EssayGradingInput(
                 submission_id=request.submission_id,

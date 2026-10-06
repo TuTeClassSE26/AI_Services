@@ -13,8 +13,13 @@ from app.clients.openai_client import (
     usage_from_response,
 )
 from app.core.config import Settings
-from app.core.exceptions import PermanentJobError, RetryableJobError
-from openai import APITimeoutError, BadRequestError, RateLimitError
+from app.core.exceptions import JobValidationError, PermanentJobError, RetryableJobError
+from openai import (
+    APITimeoutError,
+    BadRequestError,
+    LengthFinishReasonError,
+    RateLimitError,
+)
 from pydantic import BaseModel
 
 
@@ -30,6 +35,38 @@ def _settings(**overrides: object) -> Settings:
     }
     values.update(overrides)
     return Settings(**values)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("recover", [True, False])
+async def test_truncated_output_gets_only_one_correction(recover: bool) -> None:
+    completion = SimpleNamespace(usage=None)
+    truncated = LengthFinishReasonError(completion=completion)
+    parsed = _SampleModel(stem="Complete")
+    success = SimpleNamespace(
+        choices=[SimpleNamespace(message=SimpleNamespace(parsed=parsed))]
+    )
+    api = MagicMock()
+    api.beta.chat.completions.parse = AsyncMock(
+        side_effect=[truncated, success if recover else truncated]
+    )
+    with patch("app.clients.openai_client.AsyncOpenAI", return_value=api):
+        client = OpenAIClient(_settings())
+    messages = [{"role": "user", "content": "Grade all checkpoints"}]
+    if recover:
+        result = await client.create_structured_completion(
+            messages=messages, response_model=_SampleModel
+        )
+        assert result == parsed
+    else:
+        with pytest.raises(JobValidationError, match="after one correction"):
+            await client.create_structured_completion(
+                messages=messages, response_model=_SampleModel
+            )
+    assert api.beta.chat.completions.parse.await_count == 2
+    correction = api.beta.chat.completions.parse.call_args.kwargs["messages"]
+    assert len(correction) == 2
+    assert len(messages) == 1
 
 
 @pytest.mark.asyncio

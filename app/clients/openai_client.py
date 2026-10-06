@@ -15,6 +15,7 @@ from openai import (
     AsyncOpenAI,
     AuthenticationError,
     BadRequestError,
+    LengthFinishReasonError,
     RateLimitError,
 )
 from pydantic import BaseModel, ValidationError
@@ -231,15 +232,45 @@ class OpenAIClient:
         client = self._require_client()
         selected_model = model or self._chat_model
         try:
-            response = await client.beta.chat.completions.parse(
-                **_completion_kwargs(
-                    model=selected_model,
-                    temperature=temperature,
-                    messages=messages,
-                    response_format=response_model,
-                    reasoning_effort="minimal",
-                )
+            completion_kwargs = _completion_kwargs(
+                model=selected_model,
+                temperature=temperature,
+                messages=messages,
+                response_format=response_model,
+                reasoning_effort="minimal",
             )
+            output_budget = getattr(response_model, "completion_token_budget", None)
+            if output_budget is not None:
+                completion_kwargs["max_completion_tokens"] = output_budget
+            for attempt in range(2):
+                try:
+                    response = await client.beta.chat.completions.parse(
+                        **completion_kwargs
+                    )
+                    break
+                except LengthFinishReasonError as error:
+                    self._record_usage(
+                        error.completion,
+                        operation="structured_completion_truncated",
+                        model=selected_model,
+                    )
+                    if attempt == 1:
+                        raise JobValidationError(
+                            "OpenAI structured output remained truncated after one correction."
+                        ) from error
+                    logger.warning(
+                        "Structured output truncated; requesting one concise correction model=%s",
+                        selected_model,
+                    )
+                    completion_kwargs["messages"] = [
+                        *messages,
+                        {
+                            "role": "user",
+                            "content": "The previous response exceeded the output limit. Return a complete concise JSON object matching the schema. Include every required decision exactly once. Keep each feedback to one short sentence and evidence to a brief excerpt. Do not repeat the problem or entire solution. Do not invent missing evidence or omit required decisions.",
+                        },
+                    ]
+        except JobValidationError:
+            raise
         except ValidationError as error:
             raise JobValidationError(
                 "OpenAI structured output failed schema validation."

@@ -1,5 +1,59 @@
 # Essay Grading & Rubric Contract
 
+### Frontend contract reconciliation (2026-10-06)
+
+Teacher single, submission and assignment batch API calls no longer reopen
+`TEACHER_CONFIRMED` answers before requesting AI evaluation. They send the
+documented bodyless grading requests; backend protection of the teacher's final
+decision remains authoritative, and accepting a new suggestion requires an
+explicit teacher decision.
+
+Essay/rubric adapters use the documented public routes without replaying a 404
+against undeclared fallback routes. Lost polling jobs reach the existing bounded
+durable reconciliation path. The generic Teacher OCR adapter uses the public
+content-processing route directly; student OCR retains its separate scoped route.
+
+Rubric create/update conflicts refetch and present the current server steps while
+retaining local edits. Loading the server version or keeping the local edit against
+the resolved canonical target is explicit and does not save/confirm automatically.
+Failed reload leaves local content intact. Confirmation-only retry reconciles
+rubric and grading first, blocks on reconciliation failure, and does not replay a
+confirmation if the canonical rubric is already official. Without a returned
+operation ID, an uncertain regrade remains unknown rather than being requeued.
+
+Local verification: **149 tests passed across 17 files**, with the rubric save
+suite rerun after the failed-reload correction; production build, lint and
+`git diff --check` passed. Build reports the existing large-chunk warning.
+Coverage includes grading decision protection, 404 route behavior,
+create-conflict reconciliation, failed reload, nonofficial confirmation retry,
+already-committed confirmation, and unavailable reconciliation, alongside existing
+reference, batch, feedback and student OCR regressions. Deployed Teacher/Student
+JWT, database, SignalR, S3 and provider integration acceptance remains unverified.
+
+### AI truncated grading output handling (2026-10-06)
+
+AI adjudication requests budget at most 8192 completion tokens and asks for concise
+feedback and relevant evidence excerpts without changing the grading response schema.
+The OpenAI structured-output client retries a length-truncated response exactly once
+with the original input plus a concise-output correction instruction. Truncated JSON
+is never accepted as a grade. A second truncation raises `JobValidationError`, which
+the worker handles through its existing terminal failure callback and dead-letter
+handling; submission failures retain `submission.grading.failed.v1`.
+Provider timeout/connection failures retain bounded transient retries. These changes
+do not repair Backend queue bindings or change command/event routing keys.
+Validation: 23 local client, handler and topology tests passed, including recovery
+after truncation and terminal failure after the second truncated response. Live
+provider grading acceptance remains unverified.
+
+Runaway evidence protection (2026-10-06): adjudication evidence and per-step
+feedback are limited to 600 characters, including alternative allocations.
+Prompt copies of student work omit empty LaTeX text/formatting commands while
+retaining the original answer. `CORRECT` decisions carrying first-error or
+consequential-error flags fail schema validation instead of becoming grades.
+These restrictions preserve public field names. The focused local suite passed
+105 tests, including six new regressions; deployment and live acceptance of
+these restrictions remain unverified.
+
 Backend contract for frontend flows around rubric generation, official rubric confirmation, single-answer grading, submission grading, and async batch grading.
 
 AI grading output and receiver/display rules verified against this AI service on 2026-10-04: see [AI service output → backend → frontend](#ai-service-output--backend--frontend-2026-10-04). Backend implementation claims elsewhere in this document retain their dated evidence; this update verifies the AI producer, not a deployed C# receiver.
@@ -175,7 +229,7 @@ before queueing. Backend snapshots include the reference JSON and canonical
 assignment association; completion reconciliation checks the current reference
 alongside content, score and rubric before applying results.
 
-Deployment requires migration `20261004103501_AddTeacherReferenceToAssignmentQuestion`.
+Deployment requires migration `20261004160159_AddTeacherReferenceToAssignmentQuestion`.
 It adds one nullable text column; existing questions continue to use the legacy
 generation path until a managed reference is created. No public endpoint sends
 file links in `finalAnswer` to request extraction.
@@ -289,6 +343,14 @@ Batch inputs are all checked before any question is scheduled. HTTP grading maps
 this validation failure to 400; RabbitMQ treats it as a permanent job failure,
 using the existing terminal-failure event contract rather than a grade result.
 Confidence 1.0 and a nonempty steps array do not make blank text usable.
+
+HTTP submission orchestration no longer inserts a synthetic `Không có bài làm`
+step when an answer is missing (2026-10-06). Missing, empty and whitespace-only
+answers now reach the shared batch validation unchanged and return HTTP 400
+before any question is graded, including valid questions in the same batch.
+Regression coverage exercises both HTTP route aliases. The focused AI contract,
+grading, teacher-reference, transport and client suite passed 132 tests locally;
+live provider and cross-service acceptance remain unverified.
 
 Existing scores produced from blank batch payloads are not repaired by this
 change. Deploy both services and rerun grading with the actual extracted answer;
@@ -637,8 +699,8 @@ Validation for this follow-up: all 18 `teacher-assignment-grading` tests passed 
 
 Open frontend acceptance items and backend dependencies:
 
-- A save 409 is surfaced with edits retained, but the current editor does not automatically refetch/present the existing target as a dedicated create-conflict workflow.
-- The current confirm-failure path retains the saved ID and offers confirmation-only retry, but does not refetch rubric/grading in that catch path before retrying an ambiguous network/500 or post-commit queue failure. Repeated successful confirm/regrade is not guaranteed idempotent.
+- A save 409 (or missing PUT target) now refetches the existing rubric and retains local edits. The conflict notice exposes the server steps and explicit choices to load the server version or keep the local edit against the resolved persisted target. Neither choice saves or confirms automatically; a failed server reload retains the local content.
+- Confirmation-only retry now refetches both rubric and grading before sending another mutation. Failed reconciliation blocks retry. If the canonical rubric is already official, it does not repeat confirmation or queueing; requested regrading remains unknown without an operation ID. A nonofficial canonical target permits confirmation-only retry with the retained regrade choice. Repeated successful confirm/regrade is still not guaranteed idempotent.
 - In-memory provenance is lost on serialization/reload. A restored generated GUID or cloned object must not be promoted to persisted solely from ID shape; this needs explicit recovery coverage.
 - Current rubric scope matching permits events without a batch ID. The local request token protects a refetch that started before a replacement operation, but cannot prove that an incoming ID-less event belongs to the newer operation. Missing reliable event identity remains a reconciliation limitation.
 - Count-only fingerprint reconciliation can neither distinguish identical new output nor reliably attribute every changed evaluation to one run. Avoid overlapping mutations, retain unknown state where evidence is insufficient, and agree durable operation/revision evidence with backend.
@@ -1663,7 +1725,7 @@ Response uses `OcrProcessResultDto`: `extractedText`, `studentSteps`, `confidenc
 POST /api/v1/content_processing/ocr-student-answer
 ```
 
-Public alias: `POST /api/content-processing/ocr-student-answer`. The frontend's initial `/api/v1/essay_grading/ocr-student-answer` call is not a route declared by the inspected backend controller; its 404 fallback targets the route above. A Student JWT cannot use the Teacher-only fallback.
+Public alias: `POST /api/content-processing/ocr-student-answer`. As of the frontend reconciliation on 2026-10-06, the generic Teacher adapter calls `/api/v1/content_processing/ocr-student-answer` directly. The undeclared initial route and its 404 fallback have been removed. A Student JWT cannot use this Teacher-only endpoint; active student OCR uses the scoped persisted-attachment route.
 
 Public request uses backend DTO fields:
 
@@ -1734,7 +1796,7 @@ Source inspection found the following unresolved behavior. These findings are no
 - The inspected student component calls the Teacher-only OCR controller. Backend now implements the scoped Student attachment OCR route above; frontend must integrate it. The generic controller remains Teacher-only. Source implementation does not establish deployed availability.
 - Selecting an image currently stores it in local component state without updating the answer. Successful OCR also stays local until the explicit insert action calls `onChange`. An image preview or OCR success message does not establish durable answer persistence. Before submission, persist the intended text or attachment through the student answer workflow; if insertion remains explicit, clearly require it before treating OCR text as submitted work.
 - Preserve actual extracted text and optional formulas when applying OCR. Do not append literal `(undefined)` or duplicate a formula already present in the text. Clear obsolete OCR results when another image is selected and ignore responses for an obsolete image/question.
-- Backend source now propagates OCR failures in teacher single-question, submission, batch and freeform evaluation. Single/submission/batch use both genuine text and saved image attachments, ignore the legacy missing-answer placeholder, and reject empty raw OCR text before grading. Generic OCR rejects empty recognition. A failed extraction must remain distinguishable from a legitimately blank answer; existing blank-answer behavior is unchanged.
+- Backend source now propagates OCR failures in teacher single-question, submission, batch and freeform evaluation. Single/submission/batch use both genuine text and saved image attachments, ignore the legacy missing-answer placeholder, and reject empty raw OCR text before grading. Generic OCR rejects empty recognition. Failed extraction returns an availability error; genuinely blank answers are rejected with HTTP 400 before grading or queueing.
 
 Runtime evidence limit: the inspected logs for the affected run contained no OCR requests. The latest affected answer was stored as `(Học sinh chưa nhập bài làm)` and both single/batch grading returned zero. This proves the grader received missing-answer content; it does not prove a Mathpix/provider failure or establish which upload action the student performed. The frontend fallback and authorization mismatch are source findings.
 
@@ -2257,7 +2319,7 @@ Payload:
       "max_possible_score": 10,
       "max_score": 10,
       "feedback": "Thiếu nghiệm âm",
-      "rubric_breakdown": "[{\"step_index\":1,\"status\":\"passed\",\"deduction\":0}]",
+      "rubric_breakdown": "[{\"step_index\":1,\"status\":\"CORRECT\",\"deduction\":0}]",
       "step_alignment_details": "{\"method\":\"factorization\"}",
       "review_status": "MEDIUM_RISK_REVIEW_RECOMMENDED",
       "teacher_review_reasons": ["Thiếu nghiệm âm"],
@@ -2265,7 +2327,7 @@ Payload:
         {
           "stepIndex": 1,
           "matchedKeyStepId": "step-1",
-          "status": "passed",
+          "status": "CORRECT",
           "isFirstMeaningfulError": false,
           "consequentialError": false,
           "deduction": 0,
@@ -2374,7 +2436,7 @@ Completed payload:
   "questionId": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
   "score": 6,
   "feedback": "Thiếu nghiệm âm",
-  "rubricBreakdown": "[{\"step_index\":1,\"status\":\"passed\"}]",
+  "rubricBreakdown": "[{\"step_index\":1,\"status\":\"CORRECT\"}]",
   "stepAlignmentDetails": "{\"method\":\"factorization\"}",
   "occurredAt": "2026-10-01T10:00:00Z"
 }
@@ -2779,7 +2841,7 @@ No request body is required. Upload the image first via `POST /api/student/attem
 
 Frontend must remove fabricated OCR steps/success notifications. After reviewing/inserting actual OCR output, persist `answerText` with `PUT /api/student/attempts/{attemptId}/answers/{questionId}` and await saving before submit. A browser-local image is not a persisted attachment. OCR preview is not answer persistence. Backend cannot recover an image never uploaded or text never saved by the client.
 
-Teacher single, submission and class batch grading now combine genuine answer text with OCR from every non-deleted saved image attachment, even when text exists. The legacy `(H?c sinh ch?a nh?p b?i l?m)` placeholder is treated as missing text. Text-only and image-only answers are supported; identical extracted text is included once. Derived grading input does not overwrite existing authored text. OCR exceptions and empty raw OCR text stop those grading requests before evaluating that image. The generic OCR service rejects empty recognition with 503; its freeform evaluator propagates OCR failures. Existing genuinely blank answers without images retain their existing blank-answer grading behavior. An OCR failure does not establish a zero score or authorize fabricated placeholder solution steps. Batch preparation failure aborts the request; it does not imply all previously tracked entities were graded.
+Teacher single, submission and class batch grading now combine genuine answer text with OCR from every non-deleted saved image attachment, even when text exists. The legacy `(H?c sinh ch?a nh?p b?i l?m)` placeholder is treated as missing text. Text-only and image-only answers are supported; identical extracted text is included once. Derived grading input does not overwrite existing authored text. OCR exceptions and empty raw OCR text stop those grading requests before evaluating that image. The generic OCR service rejects empty recognition with 503; its freeform evaluator propagates OCR failures. Genuinely blank answers without images are rejected with HTTP 400 before grading or queueing. An OCR failure does not establish a zero score or authorize fabricated placeholder solution steps. Batch preparation failure aborts the request; it does not imply all previously tracked entities were graded.
 
 These are source changes requiring deployment and frontend integration. The backend validation run passed 402 related tests excluding PostgreSQL, including added ownership, closed-attempt and OCR-failure regressions. This does not prove that the frontend has removed fake OCR or now saves before submitting, nor that Mathpix failed in the earlier runtime incident.
 
@@ -2824,3 +2886,23 @@ storage mutation. Deletion and chunk/vector upsert share one connection and
 transaction, serialized per document with a transaction-scoped advisory lock.
 A write failure rolls back the index replacement. This does not make Backend
 business writes and AI ingestion one distributed transaction.
+
+
+### Backend contract reconciliation (2026-10-06)
+
+Current backend rejects missing, empty, whitespace-only and legacy placeholder
+answers without usable image OCR with HTTP 400 before grading or committing batch
+outbox messages. This supersedes older blank-answer behavior descriptions.
+OCR failure or empty recognition remains an availability error, not a zero grade.
+Batch commands use `job_type: ai.essay.grading`, one message per eligible attempt.
+
+Deploy `20261006050527_AddKnowledgeChunkContentHashUniqueIndex` after the existing
+migrations. It replaces the nonunique content-hash index with
+`uq_knowledge_chunks_content_hash`. Existing non-null duplicate hashes must be
+reconciled before applying it; the migration does not delete duplicates.
+EF CLI generated the migration, designer and snapshot. The migration was then
+adjusted to add the missing baseline `ExamImportQuestionCorrections.Rubric` column
+only when absent and preserve it on rollback because existing databases may
+already contain it. The active teacher-reference migration is
+`20261004160159_AddTeacherReferenceToAssignmentQuestion`; references to
+`20261004103501` in historical runtime evidence are not current deployment instructions.

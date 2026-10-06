@@ -195,7 +195,7 @@ class EssayGradingPipeline:
     async def grade_submission_batch(
         self,
         grading_inputs: list[EssayGradingInput],
-        max_concurrency: int = 3,
+        max_concurrency: int = 5,
     ) -> list[EssayGradingResult]:
         """Evaluate all essay questions of a submission in parallel with concurrency limit.
 

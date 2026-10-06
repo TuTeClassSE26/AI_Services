@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Awaitable, Callable
+from typing import Protocol
 from uuid import UUID
 
 from app.clients.mathpix_client import MathpixImageLine, MathpixImageResult
@@ -30,6 +31,16 @@ DIAGRAM_LINE_TYPES = frozenset({"diagram", "chart"})
 CropUploader = Callable[[UUID, AttachmentRole, UUID, str, bytes], Awaitable[ObjectStorageReference]]
 
 
+class ImageOcrClient(Protocol):
+    """Image OCR dependency returning markdown and diagram geometry."""
+
+    async def process_image(
+        self, content: bytes, content_type: str | None = None
+    ) -> MathpixImageResult:
+        """Process an image attachment."""
+        ...
+
+
 class ImageProcessor:
     """OCR one image attachment into markdown plus cropped diagram figures.
 
@@ -41,7 +52,7 @@ class ImageProcessor:
 
     def __init__(
         self,
-        ocr: object,
+        ocr: ImageOcrClient,
         upload_crop: CropUploader,
         *,
         padding_px: int = 12,
