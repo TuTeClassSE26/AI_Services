@@ -161,9 +161,14 @@ class CandidateConflictRule:
 
 
 class UnbalancedLatexRule:
-    """Detects unbalanced brackets, braces, and math delimiters in formulas/LaTeX."""
+    """Detects unbalanced math braces/delimiters, tolerating Mathpix layout noise."""
 
     def evaluate_block(self, block: DocumentBlock) -> list[ReviewIssue]:
+        from app.services.exam_import.latex_wellformedness import (
+            is_latex_well_formed,
+            is_layout_only_fragment,
+        )
+
         texts_to_check: list[str] = []
 
         if block.block_type == BlockType.FORMULA and block.text:
@@ -175,7 +180,9 @@ class UnbalancedLatexRule:
 
         # Use dict.fromkeys for deterministic insertion order
         for content in dict.fromkeys(texts_to_check):
-            if not self._is_latex_balanced(content):
+            if is_layout_only_fragment(content):
+                continue
+            if not is_latex_well_formed(content):
                 return [
                     ReviewIssue(
                         page_number=block.page_number,
@@ -189,37 +196,6 @@ class UnbalancedLatexRule:
                 ]
 
         return []
-
-    @staticmethod
-    def _is_latex_balanced(text: str) -> bool:
-        stack: list[str] = []
-        pairs = {"{": "}", "[": "]", "(": ")"}
-        in_escape = False
-
-        dollar_count = 0
-        for char in text:
-            if in_escape:
-                in_escape = False
-                continue
-
-            if char == "\\":
-                in_escape = True
-                continue
-
-            if char == "$":
-                dollar_count += 1
-                continue
-
-            if char in pairs:
-                stack.append(char)
-            elif char in pairs.values():
-                if not stack:
-                    return False
-                top = stack.pop()
-                if pairs[top] != char:
-                    return False
-
-        return not stack and (dollar_count % 2 == 0)
 
 
 class OcrGarbageLatexRule:

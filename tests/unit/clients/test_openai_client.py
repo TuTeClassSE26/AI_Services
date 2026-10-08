@@ -9,6 +9,7 @@ import pytest
 from app.clients.openai_client import (
     OpenAIClient,
     TokenUsage,
+    build_multimodal_user_content,
     estimate_cost_usd,
     usage_from_response,
 )
@@ -328,3 +329,10 @@ async def test_openai_batch_api_methods() -> None:
     # 3. Test retrieve_batch_results
     results = await client.retrieve_batch_results("file-output-456")
     assert results["req_1"] == '{"result": "ok"}'
+
+
+def test_multimodal_user_content_embeds_image_data_url() -> None:
+    parts = build_multimodal_user_content("stem", [("image/png", b"abc")])
+    assert parts[0] == {"type": "text", "text": "stem"}
+    assert parts[1]["type"] == "image_url"
+    assert parts[1]["image_url"]["url"] == "data:image/png;base64,YWJj"

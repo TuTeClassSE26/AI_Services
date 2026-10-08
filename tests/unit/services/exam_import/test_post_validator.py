@@ -224,6 +224,30 @@ async def test_missing_figure_rule_detects_unlinked_visual_reference() -> None:
     assert issues[0].bbox == bbox
 
 
+def test_missing_figure_rule_ignores_do_thi_ham_so_without_a_figure_pointer() -> None:
+    rule = MissingFigureRule()
+    block_id = uuid4()
+    blocks = [
+        DocumentBlock(
+            block_id=block_id,
+            page_number=1,
+            block_type=BlockType.TEXT,
+            text="Khảo sát đồ thị hàm số",
+        )
+    ]
+    question = StructuredQuestion(
+        sequence=1,
+        stem="Khảo sát và vẽ đồ thị hàm số $y = x^3 - 3x$.",
+        choices=[
+            QuestionChoice(label="A", content="1"),
+            QuestionChoice(label="B", content="2"),
+        ],
+        source_block_ids=[block_id],
+    )
+
+    assert rule.validate(blocks, [question]) == []
+
+
 @pytest.mark.asyncio
 async def test_missing_figure_rule_passes_when_image_is_linked() -> None:
     rule = MissingFigureRule()
@@ -294,6 +318,39 @@ async def test_post_validation_latex_rule_detects_unbalanced_math_and_environmen
 
     assert len(issues) == 2
     assert all(i.issue_type == ReviewIssueType.INVALID_LATEX for i in issues)
+
+
+def test_post_validation_latex_ignores_title_shards_outside_questions() -> None:
+    rule = PostValidationLatexRule()
+    title_id = uuid4()
+    question_id = uuid4()
+    blocks = [
+        DocumentBlock(
+            block_id=title_id,
+            page_number=1,
+            block_type=BlockType.FORMULA,
+            text=r"\title{ THỬ SÚC TRƯỚC KÌ THI 2019",
+        ),
+        DocumentBlock(
+            block_id=question_id,
+            page_number=1,
+            block_type=BlockType.TEXT,
+            text="Cho hàm số y = f(x).",
+        ),
+    ]
+    question = StructuredQuestion(
+        sequence=1,
+        stem="Cho hàm số y = f(x).",
+        choices=[
+            QuestionChoice(label="A", content="0"),
+            QuestionChoice(label="B", content="1"),
+            QuestionChoice(label="C", content="2"),
+            QuestionChoice(label="D", content="4"),
+        ],
+        source_block_ids=[question_id],
+    )
+
+    assert rule.validate(blocks, [question]) == []
 
 
 @pytest.mark.asyncio

@@ -59,6 +59,10 @@ class Settings(BaseSettings):
     rabbitmq_exam_import_retry_queue: str = "ai.exam-import.retry.v1"
     rabbitmq_content_process_queue: str = "ai.content-process.v1"
     rabbitmq_content_process_retry_queue: str = "ai.content-process.retry.v1"
+    rabbitmq_question_edit_queue: str = "ai.question-edit.v1"
+    rabbitmq_question_edit_retry_queue: str = "ai.question-edit.retry.v1"
+    rabbitmq_document_preview_queue: str = "ai.document-preview.v1"
+    rabbitmq_document_preview_retry_queue: str = "ai.document-preview.retry.v1"
     rabbitmq_dead_letter_queue: str = "ai.dead-letter.v1"
     rabbitmq_prefetch_count: int = Field(default=1, ge=1)
     rabbitmq_retry_delay_ms: int = Field(default=30_000, ge=1_000)

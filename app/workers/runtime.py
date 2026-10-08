@@ -9,6 +9,10 @@ from app.schemas.content_processing import (
     CONTENT_PROCESS_REQUESTED_ROUTING_KEY,
     ContentProcessRequested,
 )
+from app.schemas.document_previews import (
+    DOCUMENT_PREVIEW_REQUESTED_ROUTING_KEY,
+    DocumentPreviewRequested,
+)
 from app.schemas.essay_grading import (
     ESSAY_GRADING_REQUESTED_ROUTING_KEY,
     EssayGradingRequested,
@@ -18,9 +22,15 @@ from app.schemas.exam_imports import (
     EXAM_IMPORT_REQUESTED_ROUTING_KEY,
     ExamImportRequested,
 )
+from app.schemas.question_edits import (
+    QUESTION_EDIT_REQUESTED_ROUTING_KEY,
+    QuestionEditRequested,
+)
 from app.workers.handlers.content_process_handler import ContentProcessHandler
+from app.workers.handlers.document_preview_handler import DocumentPreviewHandler
 from app.workers.handlers.essay_grading_handler import EssayGradingHandler
 from app.workers.handlers.exam_import_handler import ExamImportHandler
+from app.workers.handlers.question_edit_handler import QuestionEditHandler
 
 
 class WorkerRuntime:
@@ -49,6 +59,18 @@ class WorkerRuntime:
         self._content_consumer = MessageConsumer(
             self._connection,
             queue_name=settings.rabbitmq_content_process_queue,
+            retry_exchange_name=settings.rabbitmq_retry_exchange,
+            max_retries=settings.rabbitmq_max_retries,
+        )
+        self._question_edit_consumer = MessageConsumer(
+            self._connection,
+            queue_name=settings.rabbitmq_question_edit_queue,
+            retry_exchange_name=settings.rabbitmq_retry_exchange,
+            max_retries=settings.rabbitmq_max_retries,
+        )
+        self._document_preview_consumer = MessageConsumer(
+            self._connection,
+            queue_name=settings.rabbitmq_document_preview_queue,
             retry_exchange_name=settings.rabbitmq_retry_exchange,
             max_retries=settings.rabbitmq_max_retries,
         )
@@ -119,6 +141,24 @@ class WorkerRuntime:
             handler.handle_terminal_failure,
         )
 
+    def register_question_edit_handler(self, handler: QuestionEditHandler) -> None:
+        """Register the question edit command handler."""
+        self._question_edit_consumer.register_handler(
+            QUESTION_EDIT_REQUESTED_ROUTING_KEY,
+            QuestionEditRequested,
+            handler.handle,
+            handler.handle_terminal_failure,
+        )
+
+    def register_document_preview_handler(self, handler: DocumentPreviewHandler) -> None:
+        """Register the document preview command handler."""
+        self._document_preview_consumer.register_handler(
+            DOCUMENT_PREVIEW_REQUESTED_ROUTING_KEY,
+            DocumentPreviewRequested,
+            handler.handle,
+            handler.handle_terminal_failure,
+        )
+
     async def start(self) -> None:
         """Connect to RabbitMQ, declare topology, and start consumers."""
         await self._connection.connect()
@@ -126,6 +166,8 @@ class WorkerRuntime:
         await self._exam_consumer.start()
         await self._essay_consumer.start()
         await self._content_consumer.start()
+        await self._question_edit_consumer.start()
+        await self._document_preview_consumer.start()
         self._started = True
 
     async def close(self) -> None:
@@ -134,6 +176,8 @@ class WorkerRuntime:
             await self._exam_consumer.stop()
             await self._essay_consumer.stop()
             await self._content_consumer.stop()
+            await self._question_edit_consumer.stop()
+            await self._document_preview_consumer.stop()
         await self._connection.close()
         self._started = False
 
