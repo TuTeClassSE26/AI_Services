@@ -6,10 +6,21 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-from app.clients.openai_client import OpenAIClient, TokenUsage, build_multimodal_user_content, estimate_cost_usd, usage_from_response
+from app.clients.openai_client import (
+    OpenAIClient,
+    TokenUsage,
+    build_multimodal_user_content,
+    estimate_cost_usd,
+    usage_from_response,
+)
 from app.core.config import Settings
-from app.core.exceptions import PermanentJobError, RetryableJobError
-from openai import APITimeoutError, BadRequestError, RateLimitError
+from app.core.exceptions import JobValidationError, PermanentJobError, RetryableJobError
+from openai import (
+    APITimeoutError,
+    BadRequestError,
+    LengthFinishReasonError,
+    RateLimitError,
+)
 from pydantic import BaseModel
 
 
@@ -25,6 +36,38 @@ def _settings(**overrides: object) -> Settings:
     }
     values.update(overrides)
     return Settings(**values)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("recover", [True, False])
+async def test_truncated_output_gets_only_one_correction(recover: bool) -> None:
+    completion = SimpleNamespace(usage=None)
+    truncated = LengthFinishReasonError(completion=completion)
+    parsed = _SampleModel(stem="Complete")
+    success = SimpleNamespace(
+        choices=[SimpleNamespace(message=SimpleNamespace(parsed=parsed))]
+    )
+    api = MagicMock()
+    api.beta.chat.completions.parse = AsyncMock(
+        side_effect=[truncated, success if recover else truncated]
+    )
+    with patch("app.clients.openai_client.AsyncOpenAI", return_value=api):
+        client = OpenAIClient(_settings())
+    messages = [{"role": "user", "content": "Grade all checkpoints"}]
+    if recover:
+        result = await client.create_structured_completion(
+            messages=messages, response_model=_SampleModel
+        )
+        assert result == parsed
+    else:
+        with pytest.raises(JobValidationError, match="after one correction"):
+            await client.create_structured_completion(
+                messages=messages, response_model=_SampleModel
+            )
+    assert api.beta.chat.completions.parse.await_count == 2
+    correction = api.beta.chat.completions.parse.call_args.kwargs["messages"]
+    assert len(correction) == 2
+    assert len(messages) == 1
 
 
 @pytest.mark.asyncio
@@ -239,9 +282,57 @@ async def test_structured_completion_records_and_logs_usage(
     assert "estimated_cost_usd=" in caplog.text
 
 
+@pytest.mark.asyncio
+async def test_openai_batch_api_methods() -> None:
+    api = MagicMock()
+    api.files.create = AsyncMock(return_value=SimpleNamespace(id="file-input-123"))
+    api.batches.create = AsyncMock(
+        return_value=SimpleNamespace(id="batch-123", status="validating")
+    )
+    api.batches.retrieve = AsyncMock(
+        return_value=SimpleNamespace(
+            status="completed",
+            output_file_id="file-output-456",
+            error_file_id=None,
+            request_counts=SimpleNamespace(completed=1, total=1),
+        )
+    )
+
+    mock_file_content = MagicMock()
+    mock_file_content.read = AsyncMock(
+        return_value=b'{"custom_id": "req_1", "response": {"body": {"choices": [{"message": {"content": "{\\"result\\": \\"ok\\"}"}}]}}}\n'
+    )
+    api.files.content = AsyncMock(return_value=mock_file_content)
+
+    with patch("app.clients.openai_client.AsyncOpenAI", return_value=api):
+        client = OpenAIClient(_settings())
+
+    # 1. Test create_batch_job
+    batch_id = await client.create_batch_job(
+        requests=[
+            {
+                "custom_id": "req_1",
+                "messages": [{"role": "user", "content": "hello"}],
+                "response_model": _SampleModel,
+            }
+        ]
+    )
+    assert batch_id == "batch-123"
+    api.files.create.assert_called_once()
+    api.batches.create.assert_called_once()
+
+    # 2. Test poll_batch_job_status
+    status_info = await client.poll_batch_job_status("batch-123")
+    assert status_info["status"] == "completed"
+    assert status_info["output_file_id"] == "file-output-456"
+
+    # 3. Test retrieve_batch_results
+    results = await client.retrieve_batch_results("file-output-456")
+    assert results["req_1"] == '{"result": "ok"}'
+
+
 def test_multimodal_user_content_embeds_image_data_url() -> None:
     parts = build_multimodal_user_content("stem", [("image/png", b"abc")])
     assert parts[0] == {"type": "text", "text": "stem"}
     assert parts[1]["type"] == "image_url"
     assert parts[1]["image_url"]["url"] == "data:image/png;base64,YWJj"
-

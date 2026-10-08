@@ -21,17 +21,23 @@ CONTENT_PROCESS_FAILED_ROUTING_KEY = "content.process.failed.v1"
 
 
 class AttachmentKind(StrEnum):
+    """Supported text, image, PDF, and DOCX attachment formats."""
+
     IMAGE = "image"
     PDF = "pdf"
     DOCX = "docx"
 
 
 class AttachmentRole(StrEnum):
+    """Whether an attachment belongs to student work or a teacher reference."""
+
     STUDENT = "student"
     TEACHER = "teacher"
 
 
 class AttachmentProcessingStatus(StrEnum):
+    """Recognition outcome distinguishing success from partial failure."""
+
     READY = "ready"
     OCR_FAILED = "ocrFailed"
 
@@ -126,6 +132,8 @@ class AttachmentSummary(APIModel):
 
 
 class BaseContentProcessEvent(APIModel):
+    """Versioned identity and timing shared by content-processing events."""
+
     schema_version: Literal[1] = 1
     event_id: UUID = Field(default_factory=uuid4)
     job_id: UUID

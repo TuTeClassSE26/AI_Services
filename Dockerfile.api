@@ -19,6 +19,8 @@ CMD ["python", "-m", "pytest", "tests/unit"]
 FROM base AS final
 
 COPY app ./app
+COPY config ./config
+COPY data ./data
 
 EXPOSE 8000
 

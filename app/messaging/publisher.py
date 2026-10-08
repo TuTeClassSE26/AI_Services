@@ -22,9 +22,18 @@ class MessagePublisher:
         self._app_id = app_id
 
     async def publish(self, routing_key: str, message: BaseModel) -> None:
+        """Serialize the event contract and publish it to RabbitMQ."""
         channel = self._connection.channel
         exchange = await channel.get_exchange(self._exchange_name)
-        payload = message.model_dump_json(by_alias=True).encode("utf-8")
+        # Receiver DTOs differ by event family; keep all other contracts camelCase.
+        snake_case_events = {
+            "submission.grading.completed.v1",
+            "submission.grading.failed.v1",
+            "rubric.generate.batch.failed",
+        }
+        payload = message.model_dump_json(
+            by_alias=routing_key not in snake_case_events
+        ).encode("utf-8")
         schema_version = getattr(message, "schema_version", 1)
         message_id = getattr(message, "message_id", None) or getattr(
             message,
@@ -49,5 +58,5 @@ class MessagePublisher:
                 headers={"schema-version": schema_version},
             ),
             routing_key=routing_key,
-            mandatory=True,
+            mandatory=False,
         )

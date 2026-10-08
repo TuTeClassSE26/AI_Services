@@ -9,13 +9,18 @@ from app.schemas.content_processing import (
     CONTENT_PROCESS_REQUESTED_ROUTING_KEY,
     ContentProcessRequested,
 )
-from app.schemas.exam_imports import (
-    EXAM_IMPORT_REQUESTED_ROUTING_KEY,
-    ExamImportRequested,
-)
 from app.schemas.document_previews import (
     DOCUMENT_PREVIEW_REQUESTED_ROUTING_KEY,
     DocumentPreviewRequested,
+)
+from app.schemas.essay_grading import (
+    ESSAY_GRADING_REQUESTED_ROUTING_KEY,
+    EssayGradingRequested,
+    SubmissionGradingRequested,
+)
+from app.schemas.exam_imports import (
+    EXAM_IMPORT_REQUESTED_ROUTING_KEY,
+    ExamImportRequested,
 )
 from app.schemas.question_edits import (
     QUESTION_EDIT_REQUESTED_ROUTING_KEY,
@@ -23,6 +28,7 @@ from app.schemas.question_edits import (
 )
 from app.workers.handlers.content_process_handler import ContentProcessHandler
 from app.workers.handlers.document_preview_handler import DocumentPreviewHandler
+from app.workers.handlers.essay_grading_handler import EssayGradingHandler
 from app.workers.handlers.exam_import_handler import ExamImportHandler
 from app.workers.handlers.question_edit_handler import QuestionEditHandler
 
@@ -38,9 +44,15 @@ class WorkerRuntime:
             settings.rabbitmq_event_exchange,
             app_id=settings.app_name,
         )
-        self._consumer = MessageConsumer(
+        self._exam_consumer = MessageConsumer(
             self._connection,
             queue_name=settings.rabbitmq_exam_import_queue,
+            retry_exchange_name=settings.rabbitmq_retry_exchange,
+            max_retries=settings.rabbitmq_max_retries,
+        )
+        self._essay_consumer = MessageConsumer(
+            self._connection,
+            queue_name=settings.rabbitmq_essay_grading_queue,
             retry_exchange_name=settings.rabbitmq_retry_exchange,
             max_retries=settings.rabbitmq_max_retries,
         )
@@ -65,14 +77,63 @@ class WorkerRuntime:
         self._started = False
 
     def register_exam_import_handler(self, handler: ExamImportHandler) -> None:
-        self._consumer.register_handler(
+        """Register the exam import command handler."""
+        self._exam_consumer.register_handler(
             EXAM_IMPORT_REQUESTED_ROUTING_KEY,
             ExamImportRequested,
             handler.handle,
             handler.handle_terminal_failure,
         )
 
+    def register_essay_grading_handler(self, handler: EssayGradingHandler) -> None:
+        """Register the essay grading and batch rubric generation command handlers."""
+        for key in {
+            "ai.essay-grading.requested",
+            "ai.essay-grading.requested.v1",
+        }:
+            self._essay_consumer.register_handler(
+                key,
+                EssayGradingRequested,
+                handler.handle,
+                handler.handle_terminal_failure,
+            )
+
+        from app.schemas.essay_grading import (
+            RUBRIC_BATCH_GENERATION_REQUESTED_ROUTING_KEY,
+            BatchRubricGenerationRequested,
+        )
+        for key in {
+            RUBRIC_BATCH_GENERATION_REQUESTED_ROUTING_KEY,
+            "ai.rubric.generate.batch",
+            "essay-grading-rubric-batch",
+            "rubric.generate.batch",
+        }:
+            self._essay_consumer.register_handler(
+                key,
+                BatchRubricGenerationRequested,
+                handler.handle_batch_rubric_generation,
+                handler.handle_batch_terminal_failure,
+            )
+
+        from app.schemas.essay_grading import (
+            SUBMISSION_GRADING_REQUESTED_ROUTING_KEY,
+        )
+        for key in {
+            ESSAY_GRADING_REQUESTED_ROUTING_KEY,
+            SUBMISSION_GRADING_REQUESTED_ROUTING_KEY,
+            "submission.grading.requested.v1",
+            "ai.submission-grading.requested",
+            "submission-grading-batch",
+        }:
+            self._essay_consumer.register_handler(
+                key,
+                SubmissionGradingRequested,
+                handler.handle_submission_batch,
+                handler.handle_submission_batch_terminal_failure,
+            )
+
     def register_content_process_handler(self, handler: ContentProcessHandler) -> None:
+        """Register the content process command handler."""
         self._content_consumer.register_handler(
             CONTENT_PROCESS_REQUESTED_ROUTING_KEY,
             ContentProcessRequested,
@@ -81,6 +142,7 @@ class WorkerRuntime:
         )
 
     def register_question_edit_handler(self, handler: QuestionEditHandler) -> None:
+        """Register the question edit command handler."""
         self._question_edit_consumer.register_handler(
             QUESTION_EDIT_REQUESTED_ROUTING_KEY,
             QuestionEditRequested,
@@ -89,6 +151,7 @@ class WorkerRuntime:
         )
 
     def register_document_preview_handler(self, handler: DocumentPreviewHandler) -> None:
+        """Register the document preview command handler."""
         self._document_preview_consumer.register_handler(
             DOCUMENT_PREVIEW_REQUESTED_ROUTING_KEY,
             DocumentPreviewRequested,
@@ -97,19 +160,24 @@ class WorkerRuntime:
         )
 
     async def start(self) -> None:
+        """Connect to RabbitMQ, declare topology, and start consumers."""
         await self._connection.connect()
         await declare_topology(self._connection.channel, self._settings)
-        await self._consumer.start()
+        await self._exam_consumer.start()
+        await self._essay_consumer.start()
         await self._content_consumer.start()
         await self._question_edit_consumer.start()
         await self._document_preview_consumer.start()
         self._started = True
 
     async def close(self) -> None:
+        """Stop consumers and close RabbitMQ connection."""
         if self._started:
-            await self._consumer.stop()
+            await self._exam_consumer.stop()
+            await self._essay_consumer.stop()
             await self._content_consumer.stop()
             await self._question_edit_consumer.stop()
             await self._document_preview_consumer.stop()
         await self._connection.close()
         self._started = False
+

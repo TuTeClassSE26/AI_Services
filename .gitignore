@@ -8,6 +8,19 @@ __pycache__/
 .coverage
 htmlcov/
 
+# Logs, test artifacts, and caches
+log/
+logs/
+*.log
+pytest*/
+.pytest*/
+cache/
+caches/
+.cache/
+*_cache/
+*-cache/
+.tmp/
+
 # Environments and secrets
 .venv/
 venv/
@@ -24,3 +37,9 @@ Thumbs.db
 # Build output
 build/
 dist/
+logs/
+scratch/
+pytest-of-*/
+pytest-tmp/
+pytest-cache/
+*.tmp

@@ -1,0 +1,11 @@
+== Seed toàn bộ thư mục seed_rubrics vào Vector DB (Knowledge Base)
+$env:PYTHONPATH="."; python scripts/seed_knowledge_chunks.py
+
+== Seed 1 file cụ thể
+python scripts/seed_knowledge_chunks.py --file data/seed_rubrics/10/math/sgk/c1_b1.json
+
+== Force re-index (ghi đè lại vector embeddings)
+python scripts/seed_knowledge_chunks.py --file data/seed_rubrics/10/math/sgk/c1_b1.json --force
+
+== Audit RAG Top 5 cho 1 đề thi cụ thể theo assignment_id (ghi log ra logs/rag_verification_audit.log)
+$env:PYTHONPATH="."; python scripts/audit_exact_assignment.py

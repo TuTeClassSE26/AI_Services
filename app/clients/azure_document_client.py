@@ -136,7 +136,9 @@ class AzureDocumentClient:
         if not content:
             raise PermanentJobError("Azure layout input is empty.")
 
-        resolved_count = page_count if page_count is not None else count_pdf_pages(content)
+        resolved_count = (
+            page_count if page_count is not None else count_pdf_pages(content)
+        )
         if resolved_count < 1:
             raise PermanentJobError("Azure layout PDF has no pages.")
 
@@ -244,7 +246,7 @@ def remap_layout_to_page(layout: AzureLayoutResult, page_no: int) -> AzureLayout
     """Force all geometry onto ``page_no`` (Azure single-page slices often return 1)."""
     if layout.pages:
         first = layout.pages[0]
-        pages = (
+        pages: tuple[AzureLayoutPage, ...] = (
             AzureLayoutPage(
                 page_number=page_no,
                 width=first.width,

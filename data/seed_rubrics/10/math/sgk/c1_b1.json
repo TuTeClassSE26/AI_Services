@@ -1,0 +1,512 @@
+[
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C01_B01_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 1: Mệnh đề",
+      "difficulty_level": "Nhận biết",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-1-1-trang-11-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "mệnh đề",
+        "câu khẳng định",
+        "câu hỏi",
+        "câu yêu cầu",
+        "xác định tính đúng sai"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 1: Mệnh đề. Bài toán yêu cầu nhận diện bốn câu đã cho và xác định câu nào là mệnh đề dựa trên khả năng xác định tính đúng hoặc sai. Phương pháp then chốt là phân biệt câu khẳng định có giá trị đúng sai với câu hỏi, câu yêu cầu và câu chưa xác định được giá trị đúng sai."
+    },
+    "raw_data": {
+      "raw_problem": "Trong các câu sau, câu nào là mệnh đề? a) Trung Quốc là nước đông dân nhất thế giới; b) Bạn học trường nào? c) Không được làm việc riêng trong giờ học; d) Tôi sẽ sút bóng trúng xà ngang.",
+      "official_solution": "a) Câu nói về Trung Quốc là một mệnh đề vì có thể xác định được tính đúng hoặc sai. b) Câu hỏi về trường học không xác định được tính đúng sai nên không phải là mệnh đề. c) Câu yêu cầu không xác định được tính đúng sai nên không phải là mệnh đề. d) Câu dự đoán về việc sút bóng trúng xà ngang chưa xác định được tính đúng sai tại thời điểm phát biểu nên không phải là mệnh đề."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mệnh đề là một câu khẳng định mà ta xác định được câu đó đúng hoặc sai.",
+      "final_answer": "$a)$ Là mệnh đề; $b)$ Không là mệnh đề; $c)$ Không là mệnh đề; $d)$ Không là mệnh đề.",
+      "strategy_steps": [
+        "Bước 1: Xét câu a và kiểm tra khả năng xác định tính đúng sai.",
+        "Bước 2: Xét câu b và nhận diện đây là câu hỏi.",
+        "Bước 3: Xét câu c và nhận diện đây là câu yêu cầu.",
+        "Bước 4: Xét câu d và kiểm tra khả năng xác định tính đúng sai tại thời điểm phát biểu."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Nhận diện mệnh đề theo tính đúng sai",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Câu a là câu khẳng định và có thể xác định tính đúng hoặc sai, nên a) là mệnh đề.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Câu b là câu hỏi, không có giá trị đúng hoặc sai, nên b) không là mệnh đề.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "Câu c mang tính yêu cầu, không xác định được tính đúng hoặc sai, nên c) không là mệnh đề.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý d",
+              "expected_outcome": "Câu d là dự đoán về một hành động chưa xảy ra nên tại thời điểm phát biểu chưa xác định được tính đúng hoặc sai; do đó d) không là mệnh đề.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm câu hỏi với mệnh đề.",
+        "Nhầm câu yêu cầu với mệnh đề.",
+        "Cho rằng mọi câu khẳng định đều là mệnh đề mà không xét khả năng xác định tính đúng sai."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C01_B01_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 1: Mệnh đề",
+      "difficulty_level": "Nhận biết",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-1-2-trang-11-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "mệnh đề đúng sai",
+        "số pi",
+        "phương trình bậc nhất",
+        "số 0",
+        "hợp số"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 1: Mệnh đề. Bài toán yêu cầu xác định tính đúng sai của bốn mệnh đề về so sánh $\\pi$ với $\\frac{10}{3}$, sự tồn tại nghiệm của phương trình $3x+7=0$, số cộng với chính nó bằng 0 và tính hợp số của 2022. Phương pháp là so sánh số thực, giải phương trình, đưa ra phần tử tồn tại và kiểm tra tính chia hết."
+    },
+    "raw_data": {
+      "raw_problem": "Xác định tính đúng sai của mỗi mệnh đề sau: a) $\\pi > \\frac{10}{3}$; b) Phương trình $3x + 7 = 0$ có nghiệm; c) Có ít nhất một số cộng với chính nó bằng $0$; d) $2022$ là hợp số.",
+      "official_solution": "a) Vì $\\pi \\approx 3,14$ còn $\\frac{10}{3} \\approx 3,33$ nên $\\pi < \\frac{10}{3}$; do đó a) sai. b) Từ $3x+7=0$ suy ra $x=-\\frac{7}{3}$, nên phương trình có nghiệm và b) đúng. c) Chọn $0$, ta có $0+0=0$, nên tồn tại số thỏa mãn và c) đúng. d) $2022$ có chữ số tận cùng là $2$ nên chia hết cho $2$, đồng thời $2$ khác $2022$ và $1$ khác $2022$; vì vậy $2022$ là hợp số và d) đúng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định tính đúng sai bằng cách kiểm tra trực tiếp điều kiện của từng mệnh đề.",
+      "final_answer": "$a)$ Sai; $b)$ Đúng; $c)$ Đúng; $d)$ Đúng.",
+      "strategy_steps": [
+        "Bước 1: So sánh $\\pi$ với $\\frac{10}{3}$.",
+        "Bước 2: Giải phương trình $3x+7=0$.",
+        "Bước 3: Tìm một số thỏa mãn điều kiện ở ý c.",
+        "Bước 4: Kiểm tra 2022 có ước khác 1 và chính nó hay không."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Kiểm tra trực tiếp tính đúng sai",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "$\\pi \\approx 3,14 < \\frac{10}{3} \\approx 3,33$, nên mệnh đề a) sai.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "$3x+7=0 \\Leftrightarrow x=-\\frac{7}{3}$, nên phương trình có nghiệm và mệnh đề b) đúng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "Chọn $n=0$ hoặc số $0$: $0+0=0$, nên tồn tại số thỏa mãn và mệnh đề c) đúng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý d",
+              "expected_outcome": "$2022$ chia hết cho $2$, với $2$ là ước khác $1$ và $2022$, nên $2022$ là hợp số. Mệnh đề d) đúng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "So sánh sai $\\pi$ với $\\frac{10}{3}$.",
+        "Không giải phương trình để kiểm tra sự tồn tại nghiệm.",
+        "Không đưa ra số cụ thể để chứng minh mệnh đề tồn tại.",
+        "Nhầm hợp số với số nguyên tố."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C01_B01_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 1: Mệnh đề",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-1-3-trang-11-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "mệnh đề tương đương",
+        "tam giác vuông",
+        "tổng ba góc tam giác",
+        "điều kiện cần và đủ"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 1: Mệnh đề. Bài toán yêu cầu phát biểu mệnh đề tương đương giữa việc tam giác ABC là tam giác vuông và việc một góc bằng tổng hai góc còn lại, rồi xác định tính đúng sai. Phương pháp là chứng minh cả hai chiều bằng tổng ba góc của tam giác."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hai câu sau: P: “Tam giác ABC là tam giác vuông”; Q: “Tam giác ABC có một góc bằng tổng hai góc còn lại”. Hãy phát biểu mệnh đề tương đương $P \\Leftrightarrow Q$ và xác định tính đúng sai của mệnh đề này.",
+      "official_solution": "Mệnh đề $P \\Leftrightarrow Q$ được phát biểu là: “Tam giác ABC là tam giác vuông khi và chỉ khi tam giác ABC có một góc bằng tổng hai góc còn lại”. Nếu tam giác ABC vuông tại A thì $\\widehat{A}=90^\\circ$ và do tổng ba góc bằng $180^\\circ$ nên $\\widehat{B}+\\widehat{C}=90^\\circ$, suy ra $\\widehat{A}=\\widehat{B}+\\widehat{C}$. Ngược lại, nếu $\\widehat{A}=\\widehat{B}+\\widehat{C}$ thì $\\widehat{A}+\\widehat{B}+\\widehat{C}=180^\\circ$ suy ra $2\\widehat{A}=180^\\circ$, nên $\\widehat{A}=90^\\circ$. Do đó tam giác ABC vuông tại A. Mệnh đề tương đương là đúng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mệnh đề $P \\Leftrightarrow Q$ đúng khi cả $P \\Rightarrow Q$ và $Q \\Rightarrow P$ đều đúng.",
+      "final_answer": "$a)$ Phát biểu: “Tam giác ABC là tam giác vuông khi và chỉ khi tam giác ABC có một góc bằng tổng hai góc còn lại”; $b)$ Mệnh đề đúng.",
+      "strategy_steps": [
+        "Bước 1: Chuyển $P \\Leftrightarrow Q$ thành phát biểu “P khi và chỉ khi Q”.",
+        "Bước 2: Chứng minh $P \\Rightarrow Q$.",
+        "Bước 3: Chứng minh $Q \\Rightarrow P$.",
+        "Bước 4: Kết luận mệnh đề tương đương đúng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Chứng minh hai chiều của mệnh đề tương đương",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phát biểu mệnh đề tương đương",
+              "expected_outcome": "Phát biểu được: “Tam giác ABC là tam giác vuông khi và chỉ khi tam giác ABC có một góc bằng tổng hai góc còn lại”.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh chiều thuận",
+              "expected_outcome": "Giả sử tam giác ABC vuông tại A. Khi đó $\\widehat{A}=90^\\circ$ và $\\widehat{B}+\\widehat{C}=90^\\circ$, suy ra $\\widehat{A}=\\widehat{B}+\\widehat{C}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chứng minh chiều đảo",
+              "expected_outcome": "Giả sử $\\widehat{A}=\\widehat{B}+\\widehat{C}$. Kết hợp $\\widehat{A}+\\widehat{B}+\\widehat{C}=180^\\circ$ suy ra $2\\widehat{A}=180^\\circ$, nên $\\widehat{A}=90^\\circ$ và tam giác ABC vuông.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kết luận",
+              "expected_outcome": "Cả hai chiều đều đúng nên $P \\Leftrightarrow Q$ đúng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ chứng minh một chiều nhưng kết luận mệnh đề tương đương đúng.",
+        "Quên sử dụng tổng ba góc của tam giác bằng $180^\\circ$.",
+        "Không chỉ ra góc nào bằng tổng hai góc còn lại."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C01_B01_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 1: Mệnh đề",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-1-4-trang-11-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "mệnh đề đảo",
+        "chia hết cho 5",
+        "chữ số tận cùng",
+        "đường chéo tứ giác",
+        "hình chữ nhật"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 1: Mệnh đề. Bài toán yêu cầu lập mệnh đề đảo của hai mệnh đề về số tự nhiên chia hết cho 5 và hình chữ nhật có hai đường chéo bằng nhau, sau đó xác định tính đúng sai. Phương pháp là đổi vị trí giả thiết và kết luận rồi dùng phản ví dụ hoặc tính chất hình học để bác bỏ mệnh đề đảo."
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu mệnh đề đảo của mỗi mệnh đề sau và xác định tính đúng sai của chúng. P: “Nếu số tự nhiên $n$ có chữ số tận cùng là $5$ thì $n$ chia hết cho $5$”. Q: “Nếu tứ giác ABCD là hình chữ nhật thì tứ giác ABCD có hai đường chéo bằng nhau”.",
+      "official_solution": "Mệnh đề đảo của P là: “Nếu số tự nhiên $n$ chia hết cho $5$ thì $n$ có chữ số tận cùng là $5$”. Chọn $n=10$: $10$ chia hết cho $5$ nhưng chữ số tận cùng của $10$ là $0$, không phải $5$. Vì vậy mệnh đề đảo của P sai. Mệnh đề đảo của Q là: “Nếu tứ giác ABCD có hai đường chéo bằng nhau thì tứ giác ABCD là hình chữ nhật”. Một tứ giác có hai đường chéo bằng nhau chưa chắc là hình chữ nhật, chẳng hạn hình thang cân có hai đường chéo bằng nhau nhưng không phải hình chữ nhật. Vì vậy mệnh đề đảo của Q sai."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mệnh đề đảo của “Nếu P thì Q” là “Nếu Q thì P”; mệnh đề đảo phải được kiểm tra độc lập về tính đúng sai.",
+      "final_answer": "$a)$ Mệnh đề đảo của P sai; $b)$ Mệnh đề đảo của Q sai.",
+      "strategy_steps": [
+        "Bước 1: Đổi giả thiết và kết luận của P.",
+        "Bước 2: Dùng phản ví dụ để bác bỏ mệnh đề đảo của P.",
+        "Bước 3: Đổi giả thiết và kết luận của Q.",
+        "Bước 4: Dùng tính chất của tứ giác để bác bỏ mệnh đề đảo của Q."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập mệnh đề đảo và kiểm tra bằng phản ví dụ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Lập mệnh đề đảo của P",
+              "expected_outcome": "Viết được: “Nếu số tự nhiên $n$ chia hết cho $5$ thì $n$ có chữ số tận cùng là $5$”.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Bác bỏ mệnh đề đảo của P",
+              "expected_outcome": "Chọn $n=10$. Khi đó $10$ chia hết cho $5$ nhưng chữ số tận cùng là $0$, không phải $5$. Đây là phản ví dụ nên mệnh đề đảo của P sai.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Lập mệnh đề đảo của Q",
+              "expected_outcome": "Viết được: “Nếu tứ giác ABCD có hai đường chéo bằng nhau thì tứ giác ABCD là hình chữ nhật”.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Bác bỏ mệnh đề đảo của Q",
+              "expected_outcome": "Hình thang cân có hai đường chéo bằng nhau nhưng không nhất thiết là hình chữ nhật, nên mệnh đề đảo của Q sai.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đúng vị trí giả thiết và kết luận.",
+        "Nhầm mệnh đề đảo với mệnh đề phủ định.",
+        "Kết luận hình chữ nhật chỉ từ điều kiện hai đường chéo bằng nhau.",
+        "Bác bỏ mệnh đề bằng lập luận chung chung mà không đưa ra phản ví dụ hoặc tính chất hình học cụ thể."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C01_B01_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 1: Mệnh đề",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-1-5-trang-11-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "mệnh đề kéo theo",
+        "mệnh đề đảo",
+        "bình phương",
+        "số thực",
+        "phản ví dụ"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 1: Mệnh đề. Với hai số thực $a,b$, bài toán yêu cầu phát biểu mệnh đề $P \\Rightarrow Q$, phát biểu mệnh đề đảo và xác định tính đúng sai. Phương pháp là dùng phản ví dụ $a=-2,b=-4$ cho chiều thuận và tính chất bình phương của hai số dương cho chiều đảo."
+    },
+    "raw_data": {
+      "raw_problem": "Với hai số thực $a$ và $b$, xét các mệnh đề P: “$a^2 < b^2$” và Q: “$0 < a < b$”. a) Hãy phát biểu mệnh đề $P \\Rightarrow Q$. b) Hãy phát biểu mệnh đề đảo của mệnh đề ở câu a. c) Xác định tính đúng sai của mỗi mệnh đề ở câu a và câu b.",
+      "official_solution": "a) Mệnh đề $P \\Rightarrow Q$ là: “Nếu $a^2 < b^2$ thì $0<a<b$”. b) Mệnh đề đảo là: “Nếu $0<a<b$ thì $a^2<b^2$”. c) Mệnh đề ở ý a sai. Chọn $a=-2$, $b=-4$, khi đó $a^2=4$ và $b^2=16$ nên $a^2<b^2$, nhưng $0<a<b$ không đúng. Đây là phản ví dụ. Mệnh đề ở ý b đúng vì từ $0<a<b$ suy ra khi bình phương hai vế vẫn giữ được thứ tự, nên $a^2<b^2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mệnh đề kéo theo $P \\Rightarrow Q$ có thể bị bác bỏ bằng một trường hợp P đúng nhưng Q sai. Mệnh đề đảo của $P \\Rightarrow Q$ là $Q \\Rightarrow P$.",
+      "final_answer": "$a)$ “Nếu $a^2 < b^2$ thì $0<a<b$”; $b)$ “Nếu $0<a<b$ thì $a^2<b^2$”; $c)$ Mệnh đề ở ý a sai, mệnh đề ở ý b đúng.",
+      "strategy_steps": [
+        "Bước 1: Phát biểu $P \\Rightarrow Q$.",
+        "Bước 2: Đảo vị trí P và Q để lập mệnh đề đảo.",
+        "Bước 3: Tìm phản ví dụ chứng minh mệnh đề thuận sai.",
+        "Bước 4: Chứng minh mệnh đề đảo đúng từ điều kiện $0<a<b$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích mệnh đề kéo theo và mệnh đề đảo",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phát biểu ý a",
+              "expected_outcome": "Viết được: “Nếu $a^2<b^2$ thì $0<a<b$”.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Phát biểu ý b",
+              "expected_outcome": "Viết được mệnh đề đảo: “Nếu $0<a<b$ thì $a^2<b^2$”.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Bác bỏ mệnh đề ở ý a",
+              "expected_outcome": "Chọn $a=-2,b=-4$. Khi đó $a^2=4<b^2=16$ nhưng $0<a<b$ sai. Đây là phản ví dụ cụ thể nên mệnh đề ở ý a sai.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Chứng minh mệnh đề ở ý b",
+              "expected_outcome": "Từ $0<a<b$ suy ra $a,b$ đều dương; bình phương bảo toàn thứ tự nên $a^2<b^2$. Vì vậy mệnh đề ở ý b đúng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho rằng $a^2<b^2$ luôn suy ra $a<b$.",
+        "Bỏ qua dấu của $a$ và $b$.",
+        "Không đưa phản ví dụ khi kết luận mệnh đề thuận sai."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C01_B01_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 1: Mệnh đề",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-1-6-trang-11-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "mệnh đề phủ định",
+        "lượng từ tồn tại",
+        "lượng từ với mọi",
+        "chia hết",
+        "số tự nhiên"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 1: Mệnh đề. Bài toán xét mệnh đề tồn tại một số tự nhiên $n$ chia hết cho $n+1$, yêu cầu xác định tính đúng sai và tìm mệnh đề phủ định. Phương pháp là đưa ra $n=0$ để chứng minh mệnh đề tồn tại đúng và đổi $\\exists$ thành $\\forall$ khi lập phủ định."
+    },
+    "raw_data": {
+      "raw_problem": "Xác định tính đúng sai của mệnh đề sau và tìm mệnh đề phủ định của nó. Q: “$\\exists n \\in \\mathbb{N}$, $n$ chia hết cho $n+1$”.",
+      "official_solution": "Chọn $n=0$. Khi đó $n+1=1$ và $0$ chia hết cho $1$, nên mệnh đề Q đúng. Mệnh đề phủ định của Q là: “$\\forall n \\in \\mathbb{N}$, $n$ không chia hết cho $n+1$”. Mệnh đề phủ định này sai vì $n=0$ là một phản ví dụ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phủ định của mệnh đề tồn tại có dạng $\\exists x \\in A, P(x)$ là mệnh đề $\\forall x \\in A, \\neg P(x)$.",
+      "final_answer": "$a)$ Q đúng; $b)$ Mệnh đề phủ định là “$\\forall n \\in \\mathbb{N}$, $n$ không chia hết cho $n+1$” và mệnh đề phủ định sai.",
+      "strategy_steps": [
+        "Bước 1: Nhận diện lượng từ tồn tại trong Q.",
+        "Bước 2: Tìm một số tự nhiên thỏa mãn điều kiện.",
+        "Bước 3: Kết luận Q đúng.",
+        "Bước 4: Phủ định lượng từ và điều kiện để lập mệnh đề phủ định.",
+        "Bước 5: Dùng $n=0$ làm phản ví dụ cho mệnh đề phủ định."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Kiểm tra mệnh đề tồn tại và lập phủ định",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra mệnh đề Q",
+              "expected_outcome": "Chọn $n=0$, khi đó $n+1=1$ và $0$ chia hết cho $1$, nên Q đúng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Lập mệnh đề phủ định",
+              "expected_outcome": "Đổi $\\exists$ thành $\\forall$ và phủ định điều kiện chia hết để được “$\\forall n \\in \\mathbb{N}$, $n$ không chia hết cho $n+1$”.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra mệnh đề phủ định",
+              "expected_outcome": "$n=0$ là phản ví dụ vì $0$ chia hết cho $1$, nên mệnh đề phủ định sai.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Phủ định $\\exists$ nhưng không đổi thành $\\forall$.",
+        "Không phủ định điều kiện “chia hết”.",
+        "Quên kiểm tra mệnh đề phủ định bằng phản ví dụ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C01_B01_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 1: Mệnh đề",
+      "difficulty_level": "Nhận biết",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-1-7-trang-11-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lượng từ",
+        "ký hiệu forall",
+        "ký hiệu exists",
+        "số tự nhiên",
+        "số thực",
+        "bình phương"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 1: Mệnh đề. Bài toán yêu cầu dùng ký hiệu $\\forall$ và $\\exists$ để viết hai mệnh đề về bình phương của mọi số tự nhiên và sự tồn tại một số thực có tổng với chính nó bằng 0. Phương pháp là nhận diện từ khóa “mọi” và “có một”, xác định miền của biến rồi biểu diễn điều kiện bằng công thức."
+    },
+    "raw_data": {
+      "raw_problem": "Dùng kí hiệu $\\forall,\\exists$ để viết các mệnh đề sau: P: “Mọi số tự nhiên đều có bình phương lớn hơn hoặc bằng chính nó”; Q: “Có một số thực cộng với chính nó bằng 0”.",
+      "official_solution": "Mệnh đề P được viết bằng ký hiệu: $\\forall n \\in \\mathbb{N}, n^2 \\ge n$. Mệnh đề Q được viết bằng ký hiệu: $\\exists x \\in \\mathbb{R}, x+x=0$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ký hiệu $\\forall$ biểu diễn “mọi”, còn ký hiệu $\\exists$ biểu diễn “có ít nhất một”.",
+      "final_answer": "$a)$ $P: \\forall n \\in \\mathbb{N}, n^2 \\ge n$; $b)$ $Q: \\exists x \\in \\mathbb{R}, x+x=0$.",
+      "strategy_steps": [
+        "Bước 1: Xác định từ “mọi” trong P tương ứng với $\\forall$.",
+        "Bước 2: Xác định biến của P thuộc $\\mathbb{N}$ và viết điều kiện $n^2 \\ge n$.",
+        "Bước 3: Xác định cụm “có một” trong Q tương ứng với $\\exists$.",
+        "Bước 4: Xác định biến của Q thuộc $\\mathbb{R}$ và viết điều kiện $x+x=0$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Biểu diễn mệnh đề bằng lượng từ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Viết ý P",
+              "expected_outcome": "Từ “mọi số tự nhiên” dùng $\\forall$ và viết $\\forall n \\in \\mathbb{N}, n^2 \\ge n$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết ý Q",
+              "expected_outcome": "Từ “có một số thực” dùng $\\exists$ và viết $\\exists x \\in \\mathbb{R}, x+x=0$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm $\\forall$ với $\\exists$.",
+        "Dùng sai tập xác định của biến.",
+        "Viết thiếu điều kiện toán học đi kèm lượng từ."
+      ]
+    }
+  }
+]

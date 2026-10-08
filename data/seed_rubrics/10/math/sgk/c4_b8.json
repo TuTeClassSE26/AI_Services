@@ -1,0 +1,358 @@
+[
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C04_B08_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 8: Tổng và hiệu của hai vectơ",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-4-6-trang-54-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tổng các vectơ",
+        "quy tắc ba điểm",
+        "hiệu hai vectơ",
+        "đẳng thức vectơ"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 8: Tổng và hiệu của hai vectơ. Bài toán cho bốn điểm A, B, C, D và yêu cầu chứng minh hai đẳng thức vectơ: tổng bốn vectơ liên tiếp bằng vectơ không và hai hiệu vectơ cùng bằng vectơ DC. Phương pháp then chốt là áp dụng quy tắc ba điểm và quy tắc hiệu của vectơ."
+    },
+    "raw_data": {
+      "raw_problem": "Cho bốn điểm $A, B, C, D$. Chứng minh rằng: a) $\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CD} + \\overrightarrow{DA} = \\overrightarrow{0}$; b) $\\overrightarrow{AC} - \\overrightarrow{AD} = \\overrightarrow{BC} - \\overrightarrow{BD}$.",
+      "official_solution": "a) Nhóm các vectơ theo quy tắc ba điểm: $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$ và $\\overrightarrow{CD} + \\overrightarrow{DA} = \\overrightarrow{CA}$. Do đó $\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CD} + \\overrightarrow{DA} = \\overrightarrow{AC} + \\overrightarrow{CA} = \\overrightarrow{AA} = \\overrightarrow{0}$. b) Theo quy tắc hiệu, $\\overrightarrow{AC} - \\overrightarrow{AD} = \\overrightarrow{DC}$. Đồng thời $\\overrightarrow{BC} - \\overrightarrow{BD} = \\overrightarrow{DC}$. Vì cả hai vế đều bằng $\\overrightarrow{DC}$ nên $\\overrightarrow{AC} - \\overrightarrow{AD} = \\overrightarrow{BC} - \\overrightarrow{BD}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vận dụng quy tắc ba điểm $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$ và quy tắc hiệu $\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CB}$ để biến đổi các đẳng thức vectơ.",
+      "final_answer": "$a)$ $\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CD} + \\overrightarrow{DA} = \\overrightarrow{0}$; $b)$ $\\overrightarrow{AC} - \\overrightarrow{AD} = \\overrightarrow{BC} - \\overrightarrow{BD} = \\overrightarrow{DC}$.",
+      "strategy_steps": [
+        "Bước 1: Nhóm $\\overrightarrow{AB} + \\overrightarrow{BC}$ và $\\overrightarrow{CD} + \\overrightarrow{DA}$ rồi áp dụng quy tắc ba điểm để chứng minh ý a.",
+        "Bước 2: Biến đổi $\\overrightarrow{AC} - \\overrightarrow{AD}$ thành $\\overrightarrow{DC}$ bằng quy tắc hiệu.",
+        "Bước 3: Biến đổi $\\overrightarrow{BC} - \\overrightarrow{BD}$ thành $\\overrightarrow{DC}$ và suy ra hai vế bằng nhau."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng quy tắc ba điểm và quy tắc hiệu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$ và $\\overrightarrow{CD} + \\overrightarrow{DA} = \\overrightarrow{CA}$, do đó tổng bằng $\\overrightarrow{AC} + \\overrightarrow{CA} = \\overrightarrow{0}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Theo quy tắc hiệu, $\\overrightarrow{AC} - \\overrightarrow{AD} = \\overrightarrow{DC}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Hoàn tất ý b",
+              "expected_outcome": "$\\overrightarrow{BC} - \\overrightarrow{BD} = \\overrightarrow{DC}$, nên $\\overrightarrow{AC} - \\overrightarrow{AD} = \\overrightarrow{BC} - \\overrightarrow{BD}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đổi sai thứ tự điểm khi áp dụng quy tắc hiệu.",
+        "Nhầm $\\overrightarrow{CA}$ với $\\overrightarrow{AC}$.",
+        "Không nhận ra $\\overrightarrow{AC} + \\overrightarrow{CA} = \\overrightarrow{0}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C04_B08_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 8: Tổng và hiệu của hai vectơ",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-4-7-trang-54-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hình bình hành",
+        "quy tắc hình bình hành",
+        "tìm điểm M",
+        "vectơ đối nhau"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 8: Tổng và hiệu của hai vectơ. Cho hình bình hành ABCD, tìm điểm M thỏa mãn $\\overrightarrow{BM} = \\overrightarrow{AB} + \\overrightarrow{AD}$ và xác định quan hệ giữa $\\overrightarrow{CD}$ và $\\overrightarrow{CM}$. Phương pháp là dùng quy tắc hình bình hành để nhận ra $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$, sau đó dựng hình bình hành ACMB và so sánh các vectơ."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình bình hành $ABCD$. Hãy tìm điểm $M$ để $\\overrightarrow{BM} = \\overrightarrow{AB} + \\overrightarrow{AD}$. Tìm mối quan hệ giữa hai vectơ $\\overrightarrow{CD}$ và $\\overrightarrow{CM}$.",
+      "official_solution": "Theo quy tắc hình bình hành, $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$. Vì cần $\\overrightarrow{BM} = \\overrightarrow{AC}$ nên tứ giác $ACMB$ là hình bình hành. Suy ra $\\overrightarrow{CM} = \\overrightarrow{AB}$. Trong hình bình hành $ABCD$, ta có $\\overrightarrow{DC} = \\overrightarrow{AB}$. Do đó $\\overrightarrow{CM} = \\overrightarrow{DC} = -\\overrightarrow{CD}$. Vậy $\\overrightarrow{CD}$ và $\\overrightarrow{CM}$ là hai vectơ đối nhau."
+    },
+    "distilled_rubric": {
+      "core_concept": "Dùng quy tắc hình bình hành để biểu diễn tổng hai vectơ có chung gốc, sau đó nhận dạng một hình bình hành mới để xác định vị trí điểm M.",
+      "final_answer": "$M$ là điểm sao cho $ACMB$ là hình bình hành; $\\overrightarrow{CM} = \\overrightarrow{DC} = -\\overrightarrow{CD}$, nên $\\overrightarrow{CD}$ và $\\overrightarrow{CM}$ đối nhau.",
+      "strategy_steps": [
+        "Bước 1: Áp dụng quy tắc hình bình hành cho $ABCD$ để được $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$.",
+        "Bước 2: Từ $\\overrightarrow{BM} = \\overrightarrow{AC}$ suy ra $ACMB$ là hình bình hành và xác định vị trí của M.",
+        "Bước 3: Sử dụng tính chất các cạnh đối của hình bình hành để tìm $\\overrightarrow{CM}$.",
+        "Bước 4: So sánh $\\overrightarrow{CM}$ với $\\overrightarrow{CD}$ và kết luận chúng đối nhau."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Dựng điểm bằng quy tắc hình bình hành",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định tổng vectơ",
+              "expected_outcome": "$\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$ theo quy tắc hình bình hành.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm điểm M",
+              "expected_outcome": "$\\overrightarrow{BM} = \\overrightarrow{AC}$ nên $ACMB$ là hình bình hành; đây là căn cứ xác định điểm $M$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định quan hệ vectơ",
+              "expected_outcome": "$\\overrightarrow{CM} = \\overrightarrow{AB} = \\overrightarrow{DC} = -\\overrightarrow{CD}$, nên $\\overrightarrow{CM}$ và $\\overrightarrow{CD}$ đối nhau.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm đường chéo hoặc thứ tự đỉnh khi áp dụng quy tắc hình bình hành.",
+        "Kết luận $\\overrightarrow{CM} = \\overrightarrow{CD}$ thay vì $\\overrightarrow{CM} = -\\overrightarrow{CD}$.",
+        "Không dùng đúng thứ tự điểm khi xác định vectơ của hai cạnh đối."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C04_B08_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 8: Tổng và hiệu của hai vectơ",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-4-8-trang-54-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tam giác đều",
+        "độ dài tổng vectơ",
+        "độ dài hiệu vectơ",
+        "quy tắc hiệu",
+        "hình bình hành"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 8: Tổng và hiệu của hai vectơ. Cho tam giác đều ABC cạnh a, tính độ dài $\\overrightarrow{AB} - \\overrightarrow{AC}$ và $\\overrightarrow{AB} + \\overrightarrow{AC}$. Phương pháp là dùng quy tắc hiệu cho vectơ thứ nhất và dựng hình bình hành ABDC để tính độ dài vectơ tổng."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác đều $ABC$ có cạnh bằng $a$. Tính độ dài các vectơ $\\overrightarrow{AB} - \\overrightarrow{AC}$ và $\\overrightarrow{AB} + \\overrightarrow{AC}$.",
+      "official_solution": "Theo quy tắc hiệu, $\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CB}$. Vì $CB = a$ nên $\\left|\\overrightarrow{AB} - \\overrightarrow{AC}\\right| = a$. Với tổng, dựng hình bình hành $ABDC$ sao cho $\\overrightarrow{AC} = \\overrightarrow{BD}$. Khi đó $\\overrightarrow{AB} + \\overrightarrow{AC} = \\overrightarrow{AB} + \\overrightarrow{BD} = \\overrightarrow{AD}$, nên độ dài tổng bằng $AD$. Vì $ABDC$ là hình thoi có cạnh $a$, đường chéo $AD$ thỏa $AD = 2a\\sin 60^\\circ = a\\sqrt{3}$. Do đó $\\left|\\overrightarrow{AB} + \\overrightarrow{AC}\\right| = a\\sqrt{3}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Biến hiệu hai vectơ thành một vectơ bằng quy tắc hiệu và biến tổng hai vectơ thành đường chéo hình bình hành; sau đó sử dụng hình học của tam giác đều.",
+      "final_answer": "$\\left|\\overrightarrow{AB} - \\overrightarrow{AC}\\right| = a$; $\\left|\\overrightarrow{AB} + \\overrightarrow{AC}\\right| = a\\sqrt{3}$.",
+      "strategy_steps": [
+        "Bước 1: Áp dụng quy tắc hiệu để biến $\\overrightarrow{AB} - \\overrightarrow{AC}$ thành $\\overrightarrow{CB}$.",
+        "Bước 2: Suy ra độ dài của hiệu bằng độ dài cạnh tam giác đều.",
+        "Bước 3: Dựng hình bình hành $ABDC$ để biểu diễn tổng $\\overrightarrow{AB} + \\overrightarrow{AC}$ thành $\\overrightarrow{AD}$.",
+        "Bước 4: Tính đường chéo $AD$ của hình thoi $ABDC$ bằng lượng giác trong tam giác đều."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Quy tắc hiệu và quy tắc hình bình hành",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính độ dài hiệu vectơ",
+              "expected_outcome": "$\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CB}$ nên $\\left|\\overrightarrow{AB} - \\overrightarrow{AC}\\right| = CB = a$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Biểu diễn tổng vectơ",
+              "expected_outcome": "Dựng hình bình hành $ABDC$ để có $\\overrightarrow{AB} + \\overrightarrow{AC} = \\overrightarrow{AD}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính độ dài tổng vectơ",
+              "expected_outcome": "$ABDC$ là hình thoi cạnh $a$ và $AD = 2a\\sin 60^\\circ = a\\sqrt{3}$, nên $\\left|\\overrightarrow{AB} + \\overrightarrow{AC}\\right| = a\\sqrt{3}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm $\\overrightarrow{AB} - \\overrightarrow{AC}$ với $\\overrightarrow{BC}$ thay vì $\\overrightarrow{CB}$.",
+        "Dựng sai hình bình hành khi biểu diễn tổng hai vectơ.",
+        "Nhầm độ dài đường chéo của hình thoi với độ dài cạnh $a$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C04_B08_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 8: Tổng và hiệu của hai vectơ",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-4-9-trang-54-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hợp lực",
+        "hai lực",
+        "quy tắc hình bình hành",
+        "định lí côsin",
+        "vectơ lực"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 8: Tổng và hiệu của hai vectơ. Bài toán biểu diễn hai lực có độ lớn $3$ N và $2$ N cùng tác động lên một vật, với góc giữa hai lực là $60^\\circ$, và yêu cầu tính độ lớn hợp lực. Phương pháp là dùng quy tắc hình bình hành để biểu diễn hợp lực rồi áp dụng định lí côsin."
+    },
+    "raw_data": {
+      "raw_problem": "Hình 4.19 biểu diễn hai lực $\\overrightarrow{F_1}, \\overrightarrow{F_2}$ cùng tác động lên một vật, cho $\\left|\\overrightarrow{F_1}\\right| = 3\\,\\mathrm{N}$, $\\left|\\overrightarrow{F_2}\\right| = 2\\,\\mathrm{N}$ và góc giữa hai lực bằng $60^\\circ$. Tính độ lớn của hợp lực.",
+      "official_solution": "Dựng hình bình hành biểu diễn hai lực $\\overrightarrow{F_1}$ và $\\overrightarrow{F_2}$. Theo quy tắc hình bình hành, hợp lực được biểu diễn bởi đường chéo $\\overrightarrow{AC}$ của hình bình hành. Xét tam giác $ADC$, có $AD = 3\\,\\mathrm{N}$, $DC = 2\\,\\mathrm{N}$ và góc $D = 60^\\circ$. Theo định lí côsin, $AC^2 = AD^2 + DC^2 - 2AD\\cdot DC\\cos 60^\\circ = 3^2 + 2^2 - 2\\cdot3\\cdot2\\cdot\\frac{1}{2} = 7$. Vì độ lớn hợp lực bằng $AC$, nên hợp lực có độ lớn $\\sqrt{7}\\,\\mathrm{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hợp lực của hai lực được biểu diễn bằng đường chéo hình bình hành dựng trên hai vectơ lực; độ lớn đường chéo được tính bằng định lí côsin.",
+      "final_answer": "Độ lớn của hợp lực là $\\sqrt{7}\\,\\mathrm{N}$.",
+      "strategy_steps": [
+        "Bước 1: Dựng hình bình hành có hai cạnh biểu diễn hai lực $\\overrightarrow{F_1}$ và $\\overrightarrow{F_2}$.",
+        "Bước 2: Xác định đường chéo biểu diễn hợp lực.",
+        "Bước 3: Áp dụng định lí côsin với hai cạnh có độ dài $3$ N và $2$ N và góc $60^\\circ$.",
+        "Bước 4: Tính căn bậc hai và kết luận độ lớn hợp lực."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Quy tắc hình bình hành kết hợp định lí côsin",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Biểu diễn hợp lực",
+              "expected_outcome": "Dùng quy tắc hình bình hành để hợp lực được biểu diễn bởi đường chéo $AC$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Áp dụng định lí côsin",
+              "expected_outcome": "$AC^2 = 3^2 + 2^2 - 2\\cdot3\\cdot2\\cos 60^\\circ = 7$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kết luận độ lớn hợp lực",
+              "expected_outcome": "$AC = \\sqrt{7}\\,\\mathrm{N}$ vì $AC$ biểu diễn hợp lực.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nhận ra hợp lực là đường chéo của hình bình hành.",
+        "Dùng sai dấu trong định lí côsin.",
+        "Quên lấy căn bậc hai sau khi tính $AC^2$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C04_B08_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 8: Tổng và hiệu của hai vectơ",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-4-10-trang-54-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "vận tốc tàu",
+        "vận tốc dòng nước",
+        "tổng vectơ vận tốc",
+        "định lí Thales",
+        "chuyển động qua sông"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 8: Tổng và hiệu của hai vectơ. Hai tàu có cùng độ lớn vận tốc riêng và cùng tạo với bờ một góc nhọn, nhưng một tàu hướng xuôi dòng và một tàu hướng ngược dòng; cần xác định tàu nào sang bờ bên kia trước. Phương pháp là biểu diễn vận tốc thực tế bằng tổng vectơ vận tốc riêng và vận tốc dòng nước, sau đó dùng định lí Thales để chứng minh thời gian qua sông của hai tàu bằng nhau."
+    },
+    "raw_data": {
+      "raw_problem": "Hai con tàu xuất phát cùng lúc từ bờ bên này sang bờ bên kia của dòng sông với vận tốc riêng không đổi và có độ lớn bằng nhau. Hai tàu luôn giữ hướng lái sao cho chúng tạo với bờ cùng một góc nhọn, nhưng một tàu hướng xuống hạ lưu và một tàu hướng lên thượng nguồn. Vận tốc dòng nước là đáng kể, các yếu tố bên ngoài khác không ảnh hưởng tới vận tốc của các tàu. Hỏi tàu nào sang bờ bên kia trước?",
+      "official_solution": "Gọi hai bờ sông là hai đường thẳng song song $d_1,d_2$. Tàu 1 đi từ $A\\in d_1$ theo hướng xuống hạ lưu và tàu 2 đi từ $A'\\in d_1$ theo hướng lên thượng nguồn; hai hướng lái tạo với bờ cùng góc $\\alpha$. Gọi $\\overrightarrow{v_1},\\overrightarrow{v_2}$ là vận tốc riêng của hai tàu và $\\overrightarrow{v_n}$ là vận tốc dòng nước. Vận tốc thực tế của mỗi tàu bằng tổng vận tốc riêng và vận tốc dòng nước. Dựng các điểm phụ để biểu diễn hai tổng vectơ vận tốc; khi đó hướng chuyển động thực tế của tàu 1 là $\\overrightarrow{AC}$ và của tàu 2 là $\\overrightarrow{A'C'}$. Gọi $N,N'$ lần lượt là các điểm mà hai tàu gặp bờ $d_2$. Thời gian qua sông tương ứng là $t_1 = \\frac{AN}{AC}$ và $t_2 = \\frac{A'N'}{A'C'}$. Do hai vận tốc riêng có cùng độ lớn, hai hướng lái tạo cùng góc với bờ và vận tốc dòng nước như nhau, các điểm phụ tạo thành các đoạn thẳng song song với hai bờ. Áp dụng định lí Thales cho các tam giác tương ứng suy ra $\\frac{AN}{AC} = \\frac{A'N'}{A'C'}$, tức $t_1 = t_2$. Vì vậy hai tàu sang bờ bên kia cùng một lúc."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vận tốc thực tế của tàu là tổng của vận tốc riêng và vận tốc dòng nước. Khi hai tàu có vận tốc riêng cùng độ lớn và cùng tạo một góc với bờ nhưng theo hai hướng đối nhau, định lí Thales cho thấy tỉ số quãng đường theo hướng chuyển động trên độ dài vận tốc thực tế của hai tàu bằng nhau.",
+      "final_answer": "$t_1 = t_2$, nên hai tàu sang bờ bên kia cùng một lúc.",
+      "strategy_steps": [
+        "Bước 1: Mô hình hóa hai bờ sông bằng hai đường thẳng song song.",
+        "Bước 2: Biểu diễn vận tốc thực tế của mỗi tàu bằng tổng vectơ giữa vận tốc riêng và vận tốc dòng nước.",
+        "Bước 3: Xác định hướng chuyển động thực tế và điểm gặp bờ bên kia của mỗi tàu.",
+        "Bước 4: Biểu diễn thời gian qua sông dưới dạng tỉ số giữa quãng đường và độ lớn vận tốc thực tế.",
+        "Bước 5: Dùng định lí Thales để chứng minh hai tỉ số thời gian bằng nhau và kết luận."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tổng vectơ vận tốc và định lí Thales",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Biểu diễn vận tốc thực tế",
+              "expected_outcome": "Vận tốc thực tế của mỗi tàu được xác định bằng tổng vectơ vận tốc riêng của tàu và vận tốc dòng nước.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định thời gian tàu 1",
+              "expected_outcome": "Nếu tàu 1 đi theo $\\overrightarrow{AC}$ và gặp bờ tại $N$ thì $t_1 = \\frac{AN}{AC}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định thời gian tàu 2",
+              "expected_outcome": "Nếu tàu 2 đi theo $\\overrightarrow{A'C'}$ và gặp bờ tại $N'$ thì $t_2 = \\frac{A'N'}{A'C'}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "So sánh hai thời gian",
+              "expected_outcome": "Do các cấu hình vectơ vận tốc tương ứng tạo các đường song song với hai bờ, định lí Thales cho $\\frac{AN}{AC} = \\frac{A'N'}{A'C'}$, suy ra $t_1 = t_2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Kết luận",
+              "expected_outcome": "Hai tàu có cùng thời gian qua sông nên không có tàu nào đến trước; chúng sang bờ bên kia cùng một lúc.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ xét vận tốc riêng mà bỏ qua vận tốc dòng nước.",
+        "Nhầm vận tốc riêng với vận tốc thực tế của tàu.",
+        "Cho rằng tàu xuôi dòng luôn sang trước mà không xét thành phần vận tốc vuông góc với bờ.",
+        "Không chứng minh được sự bằng nhau của hai thời gian bằng quan hệ hình học tương ứng."
+      ]
+    }
+  }
+]

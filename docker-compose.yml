@@ -8,13 +8,16 @@ services:
       - path: .env
         required: false
     environment:
-      QDRANT_URL: http://qdrant:6333
+      PYTHONUNBUFFERED: "1"
       RABBITMQ_URL: ${AI_RABBITMQ_URL:-amqp://guest:guest@host.docker.internal:5672/}
+      POSTGRES_DSN: postgresql://postgres:12345678@host.docker.internal:5434/TuteClassDb
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
     ports:
       - "8000:8000"
-    depends_on:
-      qdrant:
-        condition: service_started
+    volumes:
+      - ./app:/app/app
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
@@ -24,42 +27,20 @@ services:
       dockerfile: Dockerfile.worker
     env_file: *ai-env-files
     environment:
-      QDRANT_URL: http://qdrant:6333
+      PYTHONUNBUFFERED: "1"
       RABBITMQ_URL: ${AI_RABBITMQ_URL:-amqp://guest:guest@host.docker.internal:5672/}
+      POSTGRES_DSN: postgresql://postgres:12345678@host.docker.internal:5434/TuteClassDb
       # Default fake so local Compose does not burn Azure/GPT unless .env says real.
       EXAM_IMPORT_PIPELINE_MODE: ${EXAM_IMPORT_PIPELINE_MODE:-fake}
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
     shm_size: "1gb"
     volumes:
+      - ./app:/app/app
       - pix2tex_cache:/root/.cache
-    depends_on:
-      qdrant:
-        condition: service_started
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
-  rabbitmq:
-    image: rabbitmq:4-management
-    profiles:
-      - local-rabbitmq
-    ports:
-      - "${RABBITMQ_HOST_PORT:-5673}:5672"
-      - "${RABBITMQ_MANAGEMENT_HOST_PORT:-15673}:15672"
-    healthcheck:
-      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-    volumes:
-      - rabbitmq_data:/var/lib/rabbitmq
-
-  qdrant:
-    image: qdrant/qdrant:v1.14.1
-    ports:
-      - "6333:6333"
-    volumes:
-      - qdrant_data:/qdrant/storage
-
 volumes:
-  rabbitmq_data:
-  qdrant_data:
   pix2tex_cache:

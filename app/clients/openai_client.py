@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import inspect
+import json
 import logging
 from base64 import b64encode
 from dataclasses import dataclass
@@ -15,6 +17,7 @@ from openai import (
     AsyncOpenAI,
     AuthenticationError,
     BadRequestError,
+    LengthFinishReasonError,
     RateLimitError,
 )
 from pydantic import BaseModel, ValidationError
@@ -50,6 +53,7 @@ class TokenUsage:
 
     @property
     def total_tokens(self) -> int:
+        """Return the combined prompt and completion token count."""
         return self.input_tokens + self.output_tokens
 
     def __add__(self, other: TokenUsage) -> TokenUsage:
@@ -172,7 +176,7 @@ class OpenAIClient:
 
     def __init__(self, settings: Settings) -> None:
         self._api_key = settings.openai_api_key
-        self._chat_model = settings.openai_chat_model or "gpt-4o-mini"
+        self._chat_model = settings.openai_chat_model
         self._embedding_model = (
             settings.openai_embedding_model or "text-embedding-3-small"
         )
@@ -254,15 +258,45 @@ class OpenAIClient:
         client = self._require_client()
         selected_model = model or self._chat_model
         try:
-            response = await client.beta.chat.completions.parse(
-                **_completion_kwargs(
-                    model=selected_model,
-                    temperature=temperature,
-                    messages=messages,
-                    response_format=response_model,
-                    reasoning_effort="minimal",
-                )
+            completion_kwargs = _completion_kwargs(
+                model=selected_model,
+                temperature=temperature,
+                messages=messages,
+                response_format=response_model,
+                reasoning_effort="minimal",
             )
+            output_budget = getattr(response_model, "completion_token_budget", None)
+            if output_budget is not None:
+                completion_kwargs["max_completion_tokens"] = output_budget
+            for attempt in range(2):
+                try:
+                    response = await client.beta.chat.completions.parse(
+                        **completion_kwargs
+                    )
+                    break
+                except LengthFinishReasonError as error:
+                    self._record_usage(
+                        error.completion,
+                        operation="structured_completion_truncated",
+                        model=selected_model,
+                    )
+                    if attempt == 1:
+                        raise JobValidationError(
+                            "OpenAI structured output remained truncated after one correction."
+                        ) from error
+                    logger.warning(
+                        "Structured output truncated; requesting one concise correction model=%s",
+                        selected_model,
+                    )
+                    completion_kwargs["messages"] = [
+                        *messages,
+                        {
+                            "role": "user",
+                            "content": "The previous response exceeded the output limit. Return a complete concise JSON object matching the schema. Include every required decision exactly once. Keep each feedback to one short sentence and evidence to a brief excerpt. Do not repeat the problem or entire solution. Do not invent missing evidence or omit required decisions.",
+                        },
+                    ]
+        except JobValidationError:
+            raise
         except ValidationError as error:
             raise JobValidationError(
                 "OpenAI structured output failed schema validation."
@@ -317,6 +351,176 @@ class OpenAIClient:
                 model=model or self._embedding_model,
             ) from error
         return [item.embedding for item in response.data]
+
+    async def create_batch_job(
+        self,
+        requests: list[dict[str, Any]],
+        model: str | None = None,
+    ) -> str:
+        """Upload a .jsonl file and launch an OpenAI Batch Job for 50% discount.
+
+        Args:
+            requests: List of dicts with keys: 'custom_id', 'messages', and optional 'response_model'
+            model: Optional model override.
+
+        Returns:
+            The batch_id string (e.g. 'batch_abc123').
+        """
+        client = self._require_client()
+        selected_model = model or self._chat_model
+
+        jsonl_lines: list[str] = []
+        for req in requests:
+            custom_id = str(req.get("custom_id") or "req_1")
+            messages = req.get("messages", [])
+            resp_model = req.get("response_model")
+
+            body: dict[str, Any] = {
+                "model": selected_model,
+                "messages": messages,
+            }
+            if resp_model and hasattr(resp_model, "model_json_schema"):
+                body["response_format"] = {
+                    "type": "json_schema",
+                    "json_schema": {
+                        "name": resp_model.__name__,
+                        "schema": resp_model.model_json_schema(),
+                        "strict": True,
+                    },
+                }
+
+            line_obj = {
+                "custom_id": custom_id,
+                "method": "POST",
+                "url": "/v1/chat/completions",
+                "body": body,
+            }
+            jsonl_lines.append(json.dumps(line_obj, ensure_ascii=False))
+
+        file_bytes = "\n".join(jsonl_lines).encode("utf-8")
+
+        try:
+            uploaded_file = await client.files.create(
+                file=("batch_requests.jsonl", file_bytes, "application/jsonl"),
+                purpose="batch",
+            )
+            logger.info(
+                "Uploaded OpenAI Batch file_id=%s (%d requests)",
+                uploaded_file.id,
+                len(requests),
+            )
+
+            batch = await client.batches.create(
+                input_file_id=uploaded_file.id,
+                endpoint="/v1/chat/completions",
+                completion_window="24h",
+                metadata={"job_type": "batch_rubric_generation"},
+            )
+            logger.info(
+                "Created OpenAI Batch batch_id=%s status=%s", batch.id, batch.status
+            )
+            return batch.id
+        except Exception as error:
+            raise _map_openai_error(
+                error, operation="create_batch_job", model=selected_model
+            ) from error
+
+    async def poll_batch_job_status(self, batch_id: str) -> dict[str, Any]:
+        """Query OpenAI API for the status of a Batch Job.
+
+        Returns dict with status, output_file_id, completed_count, total_count.
+        """
+        client = self._require_client()
+        try:
+            batch = await client.batches.retrieve(batch_id)
+            return {
+                "status": batch.status,
+                "output_file_id": getattr(batch, "output_file_id", None),
+                "error_file_id": getattr(batch, "error_file_id", None),
+                "completed_count": (
+                    batch.request_counts.completed
+                    if batch.request_counts is not None
+                    else 0
+                ),
+                "total_count": (
+                    batch.request_counts.total
+                    if batch.request_counts is not None
+                    else 0
+                ),
+            }
+        except Exception as error:
+            raise _map_openai_error(
+                error, operation="poll_batch_job_status", model=self._chat_model
+            ) from error
+
+    async def retrieve_batch_results(self, output_file_id: str) -> dict[str, str]:
+        """Download output file from OpenAI Batch API and return map custom_id -> raw_json_text."""
+        if not output_file_id:
+            raise PermanentJobError("OpenAI Batch output_file_id is empty or None.")
+        client = self._require_client()
+        try:
+            content_resp = await client.files.content(output_file_id)
+            if hasattr(content_resp, "text") and isinstance(content_resp.text, str):
+                text_content = content_resp.text
+            elif hasattr(content_resp, "content") and isinstance(
+                content_resp.content, bytes
+            ):
+                text_content = content_resp.content.decode("utf-8")
+            elif hasattr(content_resp, "read"):
+                raw = content_resp.read()
+                if inspect.isawaitable(raw):
+                    raw = await raw
+                text_content = (
+                    raw.decode("utf-8") if isinstance(raw, bytes) else str(raw)
+                )
+            else:
+                text_content = str(content_resp)
+
+            text_lines = text_content.splitlines()
+
+            results: dict[str, str] = {}
+            for line in text_lines:
+                if not line.strip():
+                    continue
+                item = json.loads(line)
+                custom_id = item.get("custom_id")
+                response_body = item.get("response", {}).get("body", {})
+                choices = response_body.get("choices", [])
+                if choices and custom_id:
+                    msg_content = choices[0].get("message", {}).get("content", "")
+                    results[custom_id] = msg_content or ""
+            return results
+        except Exception as error:
+            raise _map_openai_error(
+                error, operation="retrieve_batch_results", model=self._chat_model
+            ) from error
+
+    async def retrieve_batch_errors(self, error_file_id: str) -> str:
+        """Download error file from OpenAI Batch API and return raw error contents."""
+        if not error_file_id:
+            return ""
+        client = self._require_client()
+        try:
+            content_resp = await client.files.content(error_file_id)
+            if hasattr(content_resp, "text") and isinstance(content_resp.text, str):
+                return content_resp.text
+            elif hasattr(content_resp, "content") and isinstance(
+                content_resp.content, bytes
+            ):
+                return content_resp.content.decode("utf-8")
+            elif hasattr(content_resp, "read"):
+                raw = content_resp.read()
+                if inspect.isawaitable(raw):
+                    raw = await raw
+                return raw.decode("utf-8") if isinstance(raw, bytes) else str(raw)
+            return str(content_resp)
+        except Exception as error:
+            logger.warning(
+                "Failed to retrieve OpenAI Batch error file %s: %s",
+                error_file_id,
+                error,
+            )
+            return str(error)
 
     def _require_client(self) -> AsyncOpenAI:
         if self._client is None or not self._api_key:

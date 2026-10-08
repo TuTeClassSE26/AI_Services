@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     app_name: str = "tuteclass-ai-services"
 
     openai_api_key: str | None = None
-    openai_chat_model: str | None = None
+    openai_chat_model: str = "gpt-4o-mini"
     openai_embedding_model: str | None = None
 
     azure_document_intelligence_endpoint: str | None = None
@@ -98,6 +98,49 @@ class Settings(BaseSettings):
     )
     openai_timeout_seconds: float = Field(default=90.0, gt=0)
     azure_document_intelligence_timeout_seconds: float = Field(default=60.0, gt=0)
+
+    # PostgreSQL with pgvector for Knowledge Base & Reference RAG
+    # Default points to backend compose pgvector service on localhost:5434
+    postgres_dsn: str = "postgresql://postgres:postgres@localhost:5434/tuteclass"
+    voyage_api_key: str | None = None
+    embedding_model: str = "voyage-4"
+    embedding_version: str = "embed-v1"
+    embedding_dimension: int = Field(default=1024, ge=1)
+    embedding_batch_size: int = Field(default=32, ge=1)
+    embedding_max_concurrency: int = Field(default=2, ge=1)
+    allow_mock_embedding: bool = False
+    knowledge_base_auto_sync_on_startup: bool = True
+    knowledge_base_force_reindex: bool = False
+
+    # Essay Grading Pipeline Cost Guardrails
+    essay_max_llm_calls_per_submission: int = Field(default=2, ge=1)
+    essay_max_tokens_pipeline_b: int = Field(default=3000, ge=100)
+    essay_max_tokens_pipeline_c: int = Field(default=1500, ge=100)
+    essay_llm_circuit_breaker_enabled: bool = True
+    essay_llm_rate_limit_fallback_review: bool = True
+
+    # Essay Grading Evaluation & Release Thresholds
+    essay_eval_retrieval_recall_at_5_min: float = Field(default=0.85, ge=0.0, le=1.0)
+    essay_eval_method_coverage_min: float = Field(default=0.80, ge=0.0, le=1.0)
+    essay_eval_score_mae_max: float = Field(default=0.25, ge=0.0)
+    essay_eval_severe_overgrading_max: float = Field(default=0.03, ge=0.0, le=1.0)
+    essay_eval_severe_undergrading_max: float = Field(default=0.03, ge=0.0, le=1.0)
+
+    # RAG Direct Reuse Threshold (Bypass LLM call if high similarity)
+    rag_rubric_bypass_similarity_threshold: float = Field(default=0.80, ge=0.0, le=1.0)
+    use_openai_batch_for_rubrics: bool = Field(
+        default=True,
+        description="When true, use 50% discounted OpenAI Batch API for batch rubric generation",
+    )
+
+    # Governance & Audit Retention
+    essay_audit_retention_days: int = Field(default=90, ge=1)
+
+    # RabbitMQ Essay Grading Queues
+    rabbitmq_essay_reference_queue: str = "ai.essay-reference.v1"
+    rabbitmq_essay_grading_queue: str = "ai.essay-grading.v1"
+    rabbitmq_essay_grading_retry_queue: str = "ai.essay-grading.retry.v1"
+    rabbitmq_essay_dead_letter_queue: str = "ai.essay.dead-letter.v1"
 
     model_config = SettingsConfigDict(
         env_file=".env",

@@ -1,0 +1,300 @@
+[
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C03_B07_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 3: Ba đường conic và ứng dụng",
+      "sub_topic": "Bài 7: Parabol",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-3-13-trang-56-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "parabol",
+        "phương trình chính tắc",
+        "tiêu điểm",
+        "đường chuẩn",
+        "bán kính qua tiêu"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 7: Parabol, thuộc Chuyên đề 3: Ba đường conic và ứng dụng. Bài toán yêu cầu xác định tiêu điểm, đường chuẩn của parabol có phương trình y^2 = 12x và tính bán kính qua tiêu của điểm thuộc parabol có hoành độ bằng 5. Phương pháp then chốt là đưa phương trình về dạng y^2 = 2px, xác định p, tiêu điểm, đường chuẩn và sử dụng công thức MF = x + p/2."
+    },
+    "raw_data": {
+      "raw_problem": "Cho parabol có phương trình $y^{2}=12x$. Tìm tiêu điểm và đường chuẩn của parabol. Tính bán kính qua tiêu của điểm $M$ thuộc parabol và có hoành độ bằng $5$.",
+      "official_solution": "Viết phương trình parabol dưới dạng $y^{2}=2px$, suy ra $2p=12$ nên $p=6$. Do đó tiêu điểm là $F\\left(3;0\\right)$ và đường chuẩn có phương trình $x=-3$. Với điểm $M$ thuộc parabol có hoành độ $x=5$, bán kính qua tiêu được tính bởi $MF=x+\\frac{p}{2}=5+3=8$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Với parabol chính tắc $y^{2}=2px$ với $p>0$, tiêu điểm là $F\\left(\\frac{p}{2};0\\right)$, đường chuẩn là $x=-\\frac{p}{2}$ và bán kính qua tiêu của điểm $M(x;y)$ là $MF=x+\\frac{p}{2}$.",
+      "final_answer": "$p=6$; tiêu điểm $F\\left(3;0\\right)$; đường chuẩn $x=-3$; với $x_M=5$ thì $MF=8$.",
+      "strategy_steps": [
+        "Bước 1: So sánh phương trình đã cho với dạng chính tắc $y^{2}=2px$ để xác định $p$.",
+        "Bước 2: Sử dụng $p$ để xác định tọa độ tiêu điểm và phương trình đường chuẩn.",
+        "Bước 3: Áp dụng công thức bán kính qua tiêu $MF=x+\\frac{p}{2}$ cho điểm có hoành độ bằng $5$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xác định các yếu tố của parabol từ phương trình chính tắc",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định tham số p",
+              "expected_outcome": "Đưa $y^{2}=12x$ về $y^{2}=2px$, từ đó $2p=12$ và $p=6$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định tiêu điểm và đường chuẩn",
+              "expected_outcome": "Từ $p=6$, suy ra tiêu điểm $F\\left(3;0\\right)$ và đường chuẩn $x=-3$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính bán kính qua tiêu",
+              "expected_outcome": "Với $x_M=5$, áp dụng $MF=x+\\frac{p}{2}$ để được $MF=5+3=8$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm $p$ với tọa độ tiêu điểm.",
+        "Nhầm dấu của phương trình đường chuẩn đối với parabol mở về phía dương của trục Ox.",
+        "Quên thay hoành độ $x=5$ vào công thức bán kính qua tiêu."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C03_B07_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 3: Ba đường conic và ứng dụng",
+      "sub_topic": "Bài 7: Parabol",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-3-14-trang-56-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "parabol chính tắc",
+        "điểm thuộc parabol",
+        "bán kính qua tiêu",
+        "khoảng cách tiêu điểm đường chuẩn"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 7: Parabol, Chuyên đề 3: Ba đường conic và ứng dụng. Bài toán xét parabol chính tắc đi qua điểm M(3; 3√2), yêu cầu tính bán kính qua tiêu tại M và khoảng cách từ tiêu điểm đến đường chuẩn. Phương pháp là đặt phương trình y^2 = 2px, thay tọa độ M để tìm p rồi dùng các công thức liên quan đến tiêu điểm và đường chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Trong mặt phẳng tọa độ $Oxy$, parabol $(P)$ có phương trình chính tắc và đi qua điểm $M\\left(3;3\\sqrt{2}\\right)$. Tìm bán kính qua tiêu của điểm $M$ và khoảng cách từ tiêu điểm tới đường chuẩn của $(P)$.",
+      "official_solution": "Gọi phương trình chính tắc của $(P)$ là $y^{2}=2px$ với $p>0$. Vì $M\\left(3;3\\sqrt{2}\\right)$ thuộc $(P)$ nên $\\left(3\\sqrt{2}\\right)^{2}=2p\\cdot3$, suy ra $18=6p$ và $p=3$. Bán kính qua tiêu của $M$ là $MF=x_M+\\frac{p}{2}=3+\\frac{3}{2}=\\frac{9}{2}$. Khoảng cách từ tiêu điểm đến đường chuẩn bằng $p$, do đó bằng $3$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Với parabol $y^{2}=2px$, cần xác định $p$ từ một điểm thuộc parabol; sau đó dùng $MF=x+\\frac{p}{2}$ và khoảng cách từ tiêu điểm đến đường chuẩn bằng $p$.",
+      "final_answer": "$p=3$; bán kính qua tiêu của $M$ là $\\frac{9}{2}$; khoảng cách từ tiêu điểm tới đường chuẩn là $3$.",
+      "strategy_steps": [
+        "Bước 1: Đặt phương trình chính tắc của parabol là $y^{2}=2px$ với $p>0$.",
+        "Bước 2: Thay tọa độ $M\\left(3;3\\sqrt{2}\\right)$ vào phương trình để tìm $p$.",
+        "Bước 3: Tính bán kính qua tiêu của $M$.",
+        "Bước 4: Sử dụng khoảng cách từ tiêu điểm đến đường chuẩn bằng $p$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xác định tham số parabol từ điểm thuộc parabol",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập phương trình chính tắc",
+              "expected_outcome": "Đặt $(P):y^{2}=2px$ với $p>0$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm tham số p từ điểm M",
+              "expected_outcome": "Thay $M\\left(3;3\\sqrt{2}\\right)$ vào phương trình: $18=6p$, suy ra $p=3$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính bán kính qua tiêu",
+              "expected_outcome": "Dùng $MF=x_M+\\frac{p}{2}$, suy ra $MF=3+\\frac{3}{2}=\\frac{9}{2}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính khoảng cách từ tiêu điểm đến đường chuẩn",
+              "expected_outcome": "Khoảng cách từ tiêu điểm đến đường chuẩn bằng $p=3$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên điều kiện $p>0$ khi đặt phương trình chính tắc.",
+        "Tính sai $(3\\sqrt{2})^{2}$.",
+        "Nhầm bán kính qua tiêu với hoành độ của tiêu điểm.",
+        "Nhầm khoảng cách từ tiêu điểm đến đường chuẩn là $p/2$ thay vì $p$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C03_B07_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 3: Ba đường conic và ứng dụng",
+      "sub_topic": "Bài 7: Parabol",
+      "difficulty_level": "Vận dụng",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-3-15-trang-56-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "parabol",
+        "đèn có bát đáy parabol",
+        "tiêu điểm",
+        "dây tóc bóng đèn",
+        "khoảng cách từ tiêu điểm đến đỉnh"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 7: Parabol, Chuyên đề 3: Ba đường conic và ứng dụng. Bài toán mô hình hóa bát đèn có đáy parabol, trong đó dây tóc được đặt tại tiêu điểm; từ kích thước hình học xác định tham số p và khoảng cách từ tiêu điểm đến đỉnh. Phương pháp là lập hệ trục tại đỉnh, viết y^2 = 2px và thay tọa độ một điểm trên miệng bát."
+    },
+    "raw_data": {
+      "raw_problem": "Xét một đèn có bát đáy parabol với kích thước được thể hiện trên Hình 3.20. Dây tóc bóng đèn được đặt tại vị trí tiêu điểm. Tính khoảng cách từ dây tóc tới đỉnh bát đáy.",
+      "official_solution": "Chọn hệ trục tọa độ sao cho gốc tọa độ trùng với đỉnh bát đáy và trục $Ox$ đi qua dây tóc, tức tiêu điểm. Gọi phương trình chính tắc của parabol là $y^{2}=2px$ với $p>0$. Theo kích thước trên hình, tại $x=20$ thì $y=15$ hoặc $y=-15$. Do đó $15^{2}=2p\\cdot20$, suy ra $p=5,625$. Khoảng cách từ tiêu điểm đến đỉnh bằng $\\frac{p}{2}=2,8125$ cm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách từ đỉnh đến tiêu điểm của parabol $y^{2}=2px$ là $\\frac{p}{2}$. Có thể xác định $p$ bằng cách thay tọa độ một điểm trên miệng bát vào phương trình parabol.",
+      "final_answer": "$p=5,625$; khoảng cách từ dây tóc, tức tiêu điểm, tới đỉnh bát đáy là $2,8125$ cm.",
+      "strategy_steps": [
+        "Bước 1: Chọn hệ trục có gốc tại đỉnh bát và trục Ox đi qua tiêu điểm.",
+        "Bước 2: Đặt phương trình bát parabol là $y^{2}=2px$.",
+        "Bước 3: Dùng kích thước hình để lấy điểm có tọa độ $\\left(20;15\\right)$ trên parabol và tìm $p$.",
+        "Bước 4: Tính khoảng cách từ đỉnh đến tiêu điểm bằng $\\frac{p}{2}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Mô hình hóa kích thước thực tế bằng phương trình parabol",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập hệ trục và phương trình",
+              "expected_outcome": "Đặt gốc tọa độ tại đỉnh bát, trục $Ox$ đi qua tiêu điểm và viết $y^{2}=2px$ với $p>0$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định tham số p từ kích thước bát",
+              "expected_outcome": "Sử dụng điểm $\\left(20;15\\right)$ trên parabol: $15^{2}=2p\\cdot20$, suy ra $p=5,625$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính khoảng cách từ tiêu điểm tới đỉnh",
+              "expected_outcome": "Vì tiêu điểm có hoành độ $\\frac{p}{2}$ nên khoảng cách cần tìm là $\\frac{5,625}{2}=2,8125$ cm.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đặt sai vị trí gốc tọa độ hoặc trục Ox.",
+        "Nhầm kích thước miệng bát thành tọa độ $y=30$ thay vì bán kính $y=15$.",
+        "Nhầm khoảng cách từ đỉnh đến tiêu điểm là $p$ thay vì $\\frac{p}{2}$.",
+        "Quên đổi đơn vị hoặc ghi thiếu đơn vị cm."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_CD_C03_B07_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chuyên đề 3: Ba đường conic và ứng dụng",
+      "sub_topic": "Bài 7: Parabol",
+      "difficulty_level": "Vận dụng",
+      "source_type": "Chuyên đề học tập",
+      "source_url": "https://vietjack.com/chuyen-de-toan-10/bai-3-16-trang-56-chuyen-de-toan-10-kntt.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "anten parabol",
+        "tiêu điểm",
+        "đường kính miệng anten",
+        "khoảng cách đến đỉnh",
+        "phương trình parabol"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 7: Parabol, Chuyên đề 3: Ba đường conic và ứng dụng. Bài toán mô hình hóa anten vệ tinh có miệng đường kính 240 cm, đầu thu tại tiêu điểm và khoảng cách từ đầu thu đến miệng anten là 130 cm; cần tìm khoảng cách từ đầu thu đến đỉnh anten. Phương pháp là đặt phương trình y^2 = 2px, biểu diễn tọa độ mép anten theo p rồi giải phương trình để xác định p và tiêu cự."
+    },
+    "raw_data": {
+      "raw_problem": "Anten vệ tinh parabol ở Hình 3.21 có đầu thu đặt tại tiêu điểm, đường kính miệng anten là $240$ cm, khoảng cách từ vị trí đặt đầu thu tới miệng anten là $130$ cm. Tính khoảng cách từ vị trí đặt đầu thu tới đỉnh anten.",
+      "official_solution": "Chọn hệ trục tọa độ sao cho gốc tọa độ trùng với đỉnh anten và trục $Ox$ đi qua đầu thu. Gọi phương trình chính tắc của parabol là $y^{2}=2px$ với $p>0$. Vì đường kính miệng anten là $240$ cm nên tại mép anten có $y=120$ hoặc $y=-120$. Đầu thu ở tiêu điểm có hoành độ $\\frac{p}{2}$; do khoảng cách từ đầu thu tới miệng anten theo trục $Ox$ là $130$ cm nên mép anten có hoành độ $\\frac{p}{2}+130$. Thay vào phương trình được $120^{2}=2p\\left(\\frac{p}{2}+130\\right)$. Giải phương trình với $p>0$ được $p=-130+10\\sqrt{313}\\approx46,92$. Khoảng cách từ đầu thu tới đỉnh anten là $\\frac{p}{2}\\approx23,46$ cm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trong parabol $y^{2}=2px$, tiêu điểm có tọa độ $\\left(\\frac{p}{2};0\\right)$. Với anten có đường kính miệng đã biết và khoảng cách từ tiêu điểm đến mặt phẳng miệng đã biết, có thể lập phương trình theo tọa độ mép anten để tìm $p$.",
+      "final_answer": "$p=-130+10\\sqrt{313}\\approx46,92$; khoảng cách từ đầu thu tại tiêu điểm tới đỉnh anten là $\\frac{p}{2}\\approx23,46$ cm.",
+      "strategy_steps": [
+        "Bước 1: Đặt hệ trục có gốc tại đỉnh anten và trục Ox đi qua đầu thu.",
+        "Bước 2: Viết phương trình chính tắc $y^{2}=2px$ và xác định tọa độ tiêu điểm.",
+        "Bước 3: Từ đường kính miệng anten xác định $y=120$ tại mép anten.",
+        "Bước 4: Dùng khoảng cách 130 cm từ tiêu điểm đến miệng anten để biểu diễn hoành độ mép anten là $\\frac{p}{2}+130$.",
+        "Bước 5: Thay vào phương trình parabol, giải phương trình theo $p$ và chọn nghiệm dương.",
+        "Bước 6: Tính khoảng cách từ tiêu điểm đến đỉnh bằng $\\frac{p}{2}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Mô hình hóa anten vệ tinh bằng parabol",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập phương trình parabol và tiêu điểm",
+              "expected_outcome": "Đặt $(P):y^{2}=2px$ với $p>0$, tiêu điểm là $F\\left(\\frac{p}{2};0\\right)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định tọa độ mép anten",
+              "expected_outcome": "Đường kính miệng anten bằng $240$ cm nên bán kính bằng $120$ cm, do đó tại mép anten có $y=120$ hoặc $y=-120$; hoành độ mép anten là $\\frac{p}{2}+130$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Lập phương trình xác định p",
+              "expected_outcome": "Thay tọa độ mép anten vào parabol: $120^{2}=2p\\left(\\frac{p}{2}+130\\right)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Giải phương trình và chọn nghiệm phù hợp",
+              "expected_outcome": "Nghiệm phù hợp với $p>0$ là $p=-130+10\\sqrt{313}\\approx46,92$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Tính khoảng cách từ đầu thu tới đỉnh",
+              "expected_outcome": "Đầu thu ở tiêu điểm nên khoảng cách tới đỉnh là $\\frac{p}{2}\\approx23,46$ cm.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng đường kính $240$ cm trực tiếp làm tọa độ $y$ thay vì bán kính $120$ cm.",
+        "Quên rằng tiêu điểm cách đỉnh một đoạn $\\frac{p}{2}$.",
+        "Biểu diễn sai hoành độ của mép anten.",
+        "Chọn nghiệm âm của phương trình tìm $p$ dù điều kiện $p>0$.",
+        "Làm tròn quá sớm khiến kết quả cuối cùng sai lệch."
+      ]
+    }
+  }
+]

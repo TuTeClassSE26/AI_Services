@@ -2,14 +2,30 @@
 
 from fastapi import APIRouter
 
-from app.api.v1 import analysis, chat, content_processing, health
+from app.api.v1 import analysis, chat, content_processing, essay_grading, health
 
 api_router = APIRouter()
 api_router.include_router(health.router, tags=["health"])
 api_router.include_router(chat.router, prefix="/chat", tags=["chat"])
 api_router.include_router(analysis.router, prefix="/analysis", tags=["analysis"])
 api_router.include_router(
+    essay_grading.router,
+    prefix="/essay-grading",
+    tags=["essay-grading"],
+)
+api_router.include_router(
+    essay_grading.router,
+    prefix="/essay_grading",
+    tags=["essay-grading"],
+)
+api_router.include_router(
     content_processing.router,
     prefix="/content-processing",
     tags=["content-processing"],
 )
+api_router.include_router(
+    content_processing.router,
+    prefix="/content_processing",
+    tags=["content-processing"],
+)
+
