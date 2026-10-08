@@ -10,7 +10,10 @@ from aio_pika.abc import (
 )
 
 from app.core.config import Settings
+from app.schemas.content_processing import CONTENT_PROCESS_REQUESTED_ROUTING_KEY
 from app.schemas.exam_imports import EXAM_IMPORT_REQUESTED_ROUTING_KEY
+from app.schemas.document_previews import DOCUMENT_PREVIEW_REQUESTED_ROUTING_KEY
+from app.schemas.question_edits import QUESTION_EDIT_REQUESTED_ROUTING_KEY
 
 
 @dataclass(frozen=True, slots=True)
@@ -21,6 +24,12 @@ class DeclaredTopology:
     dead_letter_exchange: AbstractRobustExchange
     exam_import_queue: AbstractRobustQueue
     exam_import_retry_queue: AbstractRobustQueue
+    content_process_queue: AbstractRobustQueue
+    content_process_retry_queue: AbstractRobustQueue
+    question_edit_queue: AbstractRobustQueue
+    question_edit_retry_queue: AbstractRobustQueue
+    document_preview_queue: AbstractRobustQueue
+    document_preview_retry_queue: AbstractRobustQueue
     dead_letter_queue: AbstractRobustQueue
 
 
@@ -76,6 +85,81 @@ async def declare_topology(
         routing_key=EXAM_IMPORT_REQUESTED_ROUTING_KEY,
     )
 
+    content_process_queue = await channel.declare_queue(
+        settings.rabbitmq_content_process_queue,
+        durable=True,
+        arguments={
+            "x-dead-letter-exchange": settings.rabbitmq_dead_letter_exchange,
+        },
+    )
+    await content_process_queue.bind(
+        command_exchange,
+        routing_key=CONTENT_PROCESS_REQUESTED_ROUTING_KEY,
+    )
+
+    content_process_retry_queue = await channel.declare_queue(
+        settings.rabbitmq_content_process_retry_queue,
+        durable=True,
+        arguments={
+            "x-message-ttl": settings.rabbitmq_retry_delay_ms,
+            "x-dead-letter-exchange": settings.rabbitmq_command_exchange,
+        },
+    )
+    await content_process_retry_queue.bind(
+        retry_exchange,
+        routing_key=CONTENT_PROCESS_REQUESTED_ROUTING_KEY,
+    )
+
+    question_edit_queue = await channel.declare_queue(
+        settings.rabbitmq_question_edit_queue,
+        durable=True,
+        arguments={
+            "x-dead-letter-exchange": settings.rabbitmq_dead_letter_exchange,
+        },
+    )
+    await question_edit_queue.bind(
+        command_exchange,
+        routing_key=QUESTION_EDIT_REQUESTED_ROUTING_KEY,
+    )
+
+    question_edit_retry_queue = await channel.declare_queue(
+        settings.rabbitmq_question_edit_retry_queue,
+        durable=True,
+        arguments={
+            "x-message-ttl": settings.rabbitmq_retry_delay_ms,
+            "x-dead-letter-exchange": settings.rabbitmq_command_exchange,
+        },
+    )
+    await question_edit_retry_queue.bind(
+        retry_exchange,
+        routing_key=QUESTION_EDIT_REQUESTED_ROUTING_KEY,
+    )
+
+    document_preview_queue = await channel.declare_queue(
+        settings.rabbitmq_document_preview_queue,
+        durable=True,
+        arguments={
+            "x-dead-letter-exchange": settings.rabbitmq_dead_letter_exchange,
+        },
+    )
+    await document_preview_queue.bind(
+        command_exchange,
+        routing_key=DOCUMENT_PREVIEW_REQUESTED_ROUTING_KEY,
+    )
+
+    document_preview_retry_queue = await channel.declare_queue(
+        settings.rabbitmq_document_preview_retry_queue,
+        durable=True,
+        arguments={
+            "x-message-ttl": settings.rabbitmq_retry_delay_ms,
+            "x-dead-letter-exchange": settings.rabbitmq_command_exchange,
+        },
+    )
+    await document_preview_retry_queue.bind(
+        retry_exchange,
+        routing_key=DOCUMENT_PREVIEW_REQUESTED_ROUTING_KEY,
+    )
+
     dead_letter_queue = await channel.declare_queue(
         settings.rabbitmq_dead_letter_queue,
         durable=True,
@@ -89,5 +173,11 @@ async def declare_topology(
         dead_letter_exchange=dead_letter_exchange,
         exam_import_queue=exam_import_queue,
         exam_import_retry_queue=exam_import_retry_queue,
+        content_process_queue=content_process_queue,
+        content_process_retry_queue=content_process_retry_queue,
+        question_edit_queue=question_edit_queue,
+        question_edit_retry_queue=question_edit_retry_queue,
+        document_preview_queue=document_preview_queue,
+        document_preview_retry_queue=document_preview_retry_queue,
         dead_letter_queue=dead_letter_queue,
     )

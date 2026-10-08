@@ -118,6 +118,15 @@ The versioned RabbitMQ contracts, deterministic pipeline boundaries, retry/DLQ
 topology, and team implementation guide for PDF/DOCX exam import are documented
 in [`docs/EXAM_IMPORT_PIPELINE.md`](docs/EXAM_IMPORT_PIPELINE.md).
 
+## Content processing (essay / sample solution)
+
+Normalizes student answers and teacher sample solutions (`text` + attachments)
+into `content/{jobId}/processed.json` for AI grading. Contract:
+[`docs/CONTENT_PROCESSING.md`](docs/CONTENT_PROCESSING.md). Production path is
+Backend → RabbitMQ `content.process.requested.v1`. Local HTTP debug
+(`CONTENT_PROCESSING_DEBUG=true`) is documented in that file, not a Frontend API.
+
+
 The five-day, three-member AI-only delivery plan is available in
 [`docs/EXAM_IMPORT_5_DAY_TEAM_PLAN.md`](docs/EXAM_IMPORT_5_DAY_TEAM_PLAN.md).
 
@@ -140,17 +149,24 @@ Live Azure/GPT/S3 smoke (worker must already be running):
 python scripts/smoke_exam_import.py
 ```
 
-## Exam import with real Azure, GPT, and Pix2Tex
+## Exam import with Mathpix (default) or Azure fallback
 
-With `EXAM_IMPORT_PIPELINE_MODE=real`, the worker calls:
+With `EXAM_IMPORT_PIPELINE_MODE=real`, the worker default OCR is **Mathpix**
+(`EXAM_IMPORT_OCR_PROVIDER=mathpix`). Azure + Pix2Tex remain available behind
+`EXAM_IMPORT_OCR_PROVIDER=azure` for benchmark comparison. Do not delete that path
+until 20–50 real exams are measured.
 
 | Provider | Used for | Env vars you fill |
 |---|---|---|
-| Azure Document Intelligence | Layout, text, tables, formula regions, bbox | `AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT`, `AZURE_DOCUMENT_INTELLIGENCE_API_KEY` |
-| OpenAI | Question structure (GPT structured output) | `OPENAI_API_KEY`, `OPENAI_CHAT_MODEL` |
-| Pix2Tex | LaTeX from formula image crops | Installed in the **worker image**; no API key |
-| S3 | Source PDF/DOCX + preview/result artifacts | `AWS_*` |
+| Mathpix `/v3/pdf` | Layout, text, formulas, tables, figures, bbox | `MATHPIX_APP_ID`, `MATHPIX_APP_KEY` |
+| OpenAI | Ambiguous question structure only (GPT structured output) | `OPENAI_API_KEY`, `OPENAI_CHAT_MODEL` |
+| Azure Document Intelligence | Fallback OCR when `EXAM_IMPORT_OCR_PROVIDER=azure` | `AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT`, `AZURE_DOCUMENT_INTELLIGENCE_API_KEY` |
+| Pix2Tex | Fallback formula OCR on the Azure path | Installed in the **worker image**; no API key |
+| S3 | Source file + preview/result + Mathpix artifacts | `AWS_*` |
 | RabbitMQ | Import commands and progress/completed events | `RABBITMQ_URL` (Compose overrides this to the `rabbitmq` service) |
+
+GPT must not solve the exam. `EXAM_IMPORT_LLM_ALLOW_ANSWER_EXTRACTION=false`
+(default) strips `StructuredQuestion.answer` even if the model returns a key.
 
 Compose defaults the worker to **fake** when `EXAM_IMPORT_PIPELINE_MODE` is unset
 (`${EXAM_IMPORT_PIPELINE_MODE:-fake}`). Set `real` in `.env` only when you
@@ -169,21 +185,25 @@ Minimum for a real exam-import job (RabbitMQ + S3 path):
 
 ```env
 EXAM_IMPORT_PIPELINE_MODE=real
+EXAM_IMPORT_OCR_PROVIDER=mathpix
+EXAM_IMPORT_LLM_ALLOW_ANSWER_EXTRACTION=false
 OPENAI_API_KEY=sk-...
 OPENAI_CHAT_MODEL=gpt-4o-mini
-AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT=https://YOUR_RESOURCE.cognitiveservices.azure.com/
-AZURE_DOCUMENT_INTELLIGENCE_API_KEY=...
+MATHPIX_APP_ID=...
+MATHPIX_APP_KEY=...
 AWS_ACCESS_KEY_ID=...
 AWS_SECRET_ACCESS_KEY=...
 AWS_REGION=ap-southeast-1
 AWS_S3_BUCKET=...
 ```
 
-Azure endpoint must be the **Document Intelligence / Cognitive Services** resource URL, not a browser portal link.
+Mathpix credentials come from https://accounts.mathpix.com (app_id + app_key).
 
 ### 2. Run with Docker (recommended)
 
-The worker image installs LibreOffice (DOCX → PDF) and **CPU PyTorch + Pix2Tex**. First build is large and slow. First formula OCR downloads model weights into the `pix2tex_cache` volume.
+The worker image still installs LibreOffice and Pix2Tex for the Azure fallback path.
+Mathpix jobs send the original PDF/DOCX/PPTX/DOC/WPD/ODT bytes to `/v3/pdf` and do
+not convert with LibreOffice on the default path.
 
 ```bash
 docker compose up --build
@@ -191,14 +211,13 @@ docker compose up --build
 
 - API health: `http://localhost:8000/api/v1/health`
 - RabbitMQ UI: `http://localhost:15672` (guest/guest)
-- With `EXAM_IMPORT_PIPELINE_MODE=real` and keys set, worker logs should include
-  `azure_configured=True openai_configured=True pix2tex_configured=True`
-  after Pix2Tex loads.
+- With `EXAM_IMPORT_PIPELINE_MODE=real` and Mathpix keys set, worker logs should include
+  `ocr_provider=mathpix mathpix_configured=True openai_configured=True`
 
-#### Quality check without S3 (Azure + GPT + Pix2Tex on a local file)
+#### Quality check without S3 (Mathpix + GPT on a local file)
 
 ```bash
-# .env must have EXAM_IMPORT_PIPELINE_MODE=real and Azure/OpenAI keys
+# .env must have EXAM_IMPORT_PIPELINE_MODE=real and Mathpix/OpenAI keys
 docker compose up -d ai-worker
 docker cp scripts/quality_exam_import_local.py ai_services-ai-worker-1:/tmp/quality_exam_import_local.py
 docker cp path/to/exam.pdf ai_services-ai-worker-1:/tmp/exam.pdf
@@ -253,6 +272,7 @@ Use `EXAM_IMPORT_PIPELINE_MODE=fake` for messaging skeleton tests without provid
 | Log / error | What to check |
 |---|---|
 | `OpenAI API key is not configured` | `OPENAI_API_KEY` in `.env`, then recreate containers |
+| `Mathpix is not configured` | `MATHPIX_APP_ID` and `MATHPIX_APP_KEY` in `.env`, then recreate containers |
 | `Azure Document Intelligence is not configured` | Endpoint + key; no trailing path required |
 | `Pix2Tex package is not installed` | You are not on `Dockerfile.worker`, or `pip install pix2tex` was skipped |
 | `Pix2Tex recognizer is not configured` | Model failed to load; see worker traceback on startup |

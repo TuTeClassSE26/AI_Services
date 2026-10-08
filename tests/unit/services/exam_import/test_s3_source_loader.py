@@ -10,14 +10,21 @@ from app.schemas.exam_imports import (
     ObjectStorageReference,
     SourceDocumentType,
 )
-from app.services.exam_import.s3_source_loader import (
-    S3Downloader,
-    S3SourceLoader,
+from app.services.exam_import.artifact_keys import (
+    build_crop_key,
+    build_figure_key,
+    build_gpt_structure_batch_key,
+    build_mathpix_lines_key,
+    build_mathpix_mmd_key,
+    build_mathpix_zip_key,
     build_page_image_key,
     build_preview_key,
     build_result_key,
 )
-from app.services.exam_import.artifact_keys import build_crop_key
+from app.services.exam_import.s3_source_loader import (
+    S3Downloader,
+    S3SourceLoader,
+)
 
 
 def _make_job(
@@ -49,6 +56,20 @@ def _make_job(
             SourceDocumentType.DOCX,
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             b"docx-bytes",
+        ),
+        (
+            "slides.pptx",
+            SourceDocumentType.PPTX,
+            "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            b"pptx-bytes",
+        ),
+        ("legacy.doc", SourceDocumentType.DOC, "application/msword", b"doc-bytes"),
+        ("paper.wpd", SourceDocumentType.WPD, "application/vnd.wordperfect", b"wpd"),
+        (
+            "notes.odt",
+            SourceDocumentType.ODT,
+            "application/vnd.oasis.opendocument.text",
+            b"odt-bytes",
         ),
     ],
 )
@@ -159,8 +180,15 @@ def test_artifact_keys_are_deterministic_for_same_job() -> None:
     assert build_preview_key(job_id) == f"imports/{job_id}/preview.pdf"
     assert build_result_key(job_id) == f"imports/{job_id}/result.json"
     assert build_page_image_key(job_id, 1) == f"imports/{job_id}/pages/0001.png"
+    assert build_mathpix_mmd_key(job_id) == f"imports/{job_id}/mathpix/result.mmd"
+    assert build_mathpix_lines_key(job_id) == f"imports/{job_id}/mathpix/lines.json"
+    assert build_mathpix_zip_key(job_id) == f"imports/{job_id}/mathpix/result.mmd.zip"
+    assert build_figure_key(job_id, "fig_001.png") == f"imports/{job_id}/figures/fig_001.png"
     assert build_crop_key(job_id, "table_1.png") == (
         f"imports/{job_id}/crops/table_1.png"
+    )
+    assert build_gpt_structure_batch_key(job_id, "ab" * 16) == (
+        f"imports/{job_id}/gpt-structure/{'ab' * 16}.json"
     )
     assert "original" not in build_preview_key(job_id)
     assert "original" not in build_result_key(job_id)

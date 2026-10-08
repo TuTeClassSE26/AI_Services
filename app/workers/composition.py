@@ -9,10 +9,12 @@ from typing import Any
 from uuid import uuid4
 
 from app.clients.azure_document_client import AzureDocumentClient
+from app.clients.mathpix_client import MathpixClient
 from app.clients.openai_client import OpenAIClient
 from app.clients.pix2tex_client import FormulaOcrResult, Pix2TexClient
 from app.clients.s3_client import S3Client
 from app.core.config import Settings
+from app.pipelines.content_processing_pipeline import ContentProcessingPipeline
 from app.pipelines.exam_import_pipeline import ExamImportPipeline
 from app.schemas.exam_imports import (
     BlockType,
@@ -25,6 +27,9 @@ from app.schemas.exam_imports import (
     SourceDocumentType,
     StructuredQuestion,
 )
+from app.services.content_processing.document_processor import DocumentProcessor
+from app.services.content_processing.image_processor import ImageProcessor
+from app.services.content_processing.s3_store import ContentProcessingStore
 from app.services.exam_import import DefaultPostValidator, LLMStructureResolver
 from app.services.exam_import.azure_layout_extractor import AzureLayoutExtractor
 from app.services.exam_import.document_normalizer import DefaultDocumentNormalizer
@@ -32,7 +37,18 @@ from app.services.exam_import.exam_document_extractor import (
     ExamImportDocumentExtractor,
 )
 from app.services.exam_import.formula_extractor import Pix2TexFormulaExtractor
+from app.services.exam_import.gpt_batch_checkpoint import S3GptBatchCheckpoint
+from app.services.exam_import.hybrid_structure_resolver import HybridStructureResolver
+from app.services.exam_import.mathpix_layout_extractor import MathpixLayoutExtractor
+from app.services.exam_import.mathpix_preview_generator import MathpixPreviewGenerator
+from app.services.exam_import.mathpix_processor import MathpixDocumentProcessor
+from app.services.exam_import.noop_formula_extractor import NoOpFormulaExtractor
+from app.services.exam_import.post_validation_rules import (
+    get_default_post_validation_rules,
+)
 from app.services.exam_import.preview_generator import PdfPreviewGenerator
+from app.services.exam_import.question_editor import QuestionEditor
+from app.services.exam_import.question_parser import DeterministicQuestionParser
 from app.services.exam_import.rule_based_risk_evaluator import RuleBasedRiskEvaluator
 from app.services.exam_import.s3_artifact_store import S3ExamImportArtifactStore
 from app.services.exam_import.s3_source_loader import S3SourceLoader
@@ -53,7 +69,10 @@ from app.services.exam_import_stages import (
     StoredExamImportArtifacts,
     StructureResolver,
 )
+from app.workers.handlers.content_process_handler import ContentProcessHandler
+from app.workers.handlers.document_preview_handler import DocumentPreviewHandler
 from app.workers.handlers.exam_import_handler import ExamImportHandler
+from app.workers.handlers.question_edit_handler import QuestionEditHandler
 from app.workers.runtime import WorkerRuntime
 
 logger = logging.getLogger(__name__)
@@ -168,8 +187,9 @@ class FakeStructureResolver:
         blocks: list[DocumentBlock],
         issues: list[ReviewIssue],
         media_crops: list[Any] | None = None,
+        job_id: Any | None = None,
     ) -> list[StructuredQuestion]:
-        del issues, media_crops
+        del issues, media_crops, job_id
         logger.info(
             "FakeStructureResolver: resolving structure for %d blocks", len(blocks)
         )
@@ -184,7 +204,7 @@ class FakeStructureResolver:
                     QuestionChoice(label="C", content="4", source_block_ids=block_ids),
                     QuestionChoice(label="D", content="5", source_block_ids=block_ids),
                 ],
-                answer="A",
+                answer=None,
                 source_block_ids=block_ids,
             )
         ]
@@ -271,6 +291,111 @@ def build_real_exam_import_pipeline(
     """Compose an ExamImportPipeline using real Huy/Kiệt/Lâm adapters."""
     s3_client = S3Client(settings)
     source_loader = S3SourceLoader(s3_client)
+    resolved_normalizer = (
+        normalizer if normalizer is not None else DefaultDocumentNormalizer()
+    )
+    structure_resolver = HybridStructureResolver(
+        parser=DeterministicQuestionParser(),
+        llm_resolver=LLMStructureResolver(
+            client=OpenAIClient(settings),
+            model_name=settings.openai_chat_model,
+            allow_answer_extraction=settings.exam_import_llm_allow_answer_extraction,
+            checkpoint=S3GptBatchCheckpoint(
+                s3_client,
+                artifact_prefix=settings.exam_import_artifact_prefix,
+            ),
+        ),
+    )
+    post_validator = DefaultPostValidator(
+        rules=get_default_post_validation_rules(
+            allow_answer_extraction=settings.exam_import_llm_allow_answer_extraction
+        )
+    )
+    if settings.exam_import_ocr_provider == "azure":
+        return _build_azure_exam_import_pipeline(
+            settings,
+            s3_client=s3_client,
+            source_loader=source_loader,
+            preview_generator=preview_generator,
+            formula_extractor=formula_extractor,
+            normalizer=resolved_normalizer,
+            artifact_store=artifact_store,
+            structure_resolver=structure_resolver,
+            post_validator=post_validator,
+        )
+    return _build_mathpix_exam_import_pipeline(
+        settings,
+        s3_client=s3_client,
+        source_loader=source_loader,
+        preview_generator=preview_generator,
+        formula_extractor=formula_extractor,
+        normalizer=resolved_normalizer,
+        artifact_store=artifact_store,
+        structure_resolver=structure_resolver,
+        post_validator=post_validator,
+    )
+
+
+def _build_mathpix_exam_import_pipeline(
+    settings: Settings,
+    *,
+    s3_client: S3Client,
+    source_loader: S3SourceLoader,
+    preview_generator: PreviewGenerator | None,
+    formula_extractor: FormulaExtractor | None,
+    normalizer: DocumentNormalizer,
+    artifact_store: ExamImportArtifactStore | None,
+    structure_resolver: StructureResolver,
+    post_validator: PostValidator,
+) -> ExamImportPipeline:
+    processor = MathpixDocumentProcessor(MathpixClient(settings))
+    resolved_preview = (
+        preview_generator
+        if preview_generator is not None
+        else MathpixPreviewGenerator(processor)
+    )
+    resolved_formula = (
+        formula_extractor if formula_extractor is not None else NoOpFormulaExtractor()
+    )
+    resolved_artifact_store = artifact_store
+    if resolved_artifact_store is None:
+        resolved_artifact_store = S3ExamImportArtifactStore(
+            s3_client,
+            artifact_prefix=settings.exam_import_artifact_prefix,
+            mathpix_processor=processor,
+        )
+    logger.info(
+        "Exam import real pipeline ocr_provider=mathpix mathpix_configured=%s "
+        "openai_configured=%s allow_answer_extraction=%s",
+        bool(settings.mathpix_app_id and settings.mathpix_app_key),
+        bool(settings.openai_api_key),
+        settings.exam_import_llm_allow_answer_extraction,
+    )
+    return build_exam_import_pipeline(
+        source_loader=source_loader,
+        preview_generator=resolved_preview,
+        document_extractor=MathpixLayoutExtractor(processor),
+        formula_extractor=resolved_formula,
+        normalizer=normalizer,
+        risk_evaluator=RuleBasedRiskEvaluator(),
+        structure_resolver=structure_resolver,
+        post_validator=post_validator,
+        artifact_store=resolved_artifact_store,
+    )
+
+
+def _build_azure_exam_import_pipeline(
+    settings: Settings,
+    *,
+    s3_client: S3Client,
+    source_loader: S3SourceLoader,
+    preview_generator: PreviewGenerator | None,
+    formula_extractor: FormulaExtractor | None,
+    normalizer: DocumentNormalizer,
+    artifact_store: ExamImportArtifactStore | None,
+    structure_resolver: StructureResolver,
+    post_validator: PostValidator,
+) -> ExamImportPipeline:
     resolved_preview = (
         preview_generator if preview_generator is not None else PdfPreviewGenerator()
     )
@@ -281,9 +406,6 @@ def build_real_exam_import_pipeline(
         formula_extractor
         if formula_extractor is not None
         else Pix2TexFormulaExtractor(Pix2TexClient(recognizer=pix2tex_recognizer))
-    )
-    resolved_normalizer = (
-        normalizer if normalizer is not None else DefaultDocumentNormalizer()
     )
     resolved_artifact_store = artifact_store
     if resolved_artifact_store is None:
@@ -297,29 +419,26 @@ def build_real_exam_import_pipeline(
         AzureLayoutExtractor(azure_client),
         docx=None,
     )
-    structure_resolver = LLMStructureResolver(
-        client=OpenAIClient(settings),
-        model_name=settings.openai_chat_model,
-    )
     logger.info(
-        "Exam import real pipeline azure_configured=%s openai_configured=%s "
-        "pix2tex_configured=%s",
+        "Exam import real pipeline ocr_provider=azure azure_configured=%s "
+        "openai_configured=%s pix2tex_configured=%s allow_answer_extraction=%s",
         bool(
             settings.azure_document_intelligence_endpoint
             and settings.azure_document_intelligence_api_key
         ),
         bool(settings.openai_api_key),
         pix2tex_recognizer is not None or formula_extractor is not None,
+        settings.exam_import_llm_allow_answer_extraction,
     )
     return build_exam_import_pipeline(
         source_loader=source_loader,
         preview_generator=resolved_preview,
         document_extractor=document_extractor,
         formula_extractor=resolved_formula,
-        normalizer=resolved_normalizer,
+        normalizer=normalizer,
         risk_evaluator=RuleBasedRiskEvaluator(),
         structure_resolver=structure_resolver,
-        post_validator=DefaultPostValidator(),
+        post_validator=post_validator,
         artifact_store=resolved_artifact_store,
     )
 
@@ -470,12 +589,71 @@ def _prepare_pix2tex_tensor(
 def build_worker_runtime(
     settings: Settings,
     pipeline: ExamImportPipeline,
+    content_pipeline: ContentProcessingPipeline | None = None,
+    question_editor: QuestionEditor | None = None,
 ) -> WorkerRuntime:
-    """Compose the worker messaging runtime and register the exam import handler."""
+    """Compose the worker messaging runtime and register job handlers."""
     runtime = WorkerRuntime(settings)
     handler = ExamImportHandler(
         pipeline=pipeline,
         event_publisher=runtime.event_publisher,
     )
     runtime.register_exam_import_handler(handler)
+    resolved_content = content_pipeline or build_content_processing_pipeline(settings)
+    runtime.register_content_process_handler(
+        ContentProcessHandler(
+            pipeline=resolved_content,
+            event_publisher=runtime.event_publisher,
+        )
+    )
+    editor = question_editor or QuestionEditor(
+        S3Client(settings),
+        OpenAIClient(settings),
+    )
+    runtime.register_question_edit_handler(
+        QuestionEditHandler(
+            editor=editor,
+            event_publisher=runtime.event_publisher,
+        )
+    )
+    runtime.register_document_preview_handler(
+        DocumentPreviewHandler(
+            storage=S3Client(settings),
+            preview_generator=PdfPreviewGenerator(),
+        )
+    )
     return runtime
+
+
+def build_content_processing_pipeline(
+    settings: Settings,
+    *,
+    storage: object | None = None,
+    ocr: object | None = None,
+) -> ContentProcessingPipeline:
+    """Compose the content-processing pipeline with injected storage and OCR.
+
+    Args:
+        settings: Application settings (prefix, concurrency, crop padding).
+        storage: Optional object-storage double for tests. Defaults to S3Client.
+        ocr: Optional Mathpix double exposing ``process_image`` and
+            ``process_document_content``. Defaults to MathpixClient.
+    """
+    resolved_storage = storage if storage is not None else S3Client(settings)
+    resolved_ocr = ocr if ocr is not None else MathpixClient(settings)
+    store = ContentProcessingStore(
+        resolved_storage,  # type: ignore[arg-type]
+        bucket=settings.aws_s3_bucket,
+        artifact_prefix=settings.content_processing_artifact_prefix,
+    )
+    return ContentProcessingPipeline(
+        store=store,
+        image_processor=ImageProcessor(
+            resolved_ocr,
+            store.save_crop,
+            padding_px=settings.content_processing_crop_padding_px,
+        ),
+        document_processor=DocumentProcessor(resolved_ocr, store.save_figure),
+        max_concurrency=settings.content_processing_max_concurrency,
+        bucket=settings.aws_s3_bucket,
+    )

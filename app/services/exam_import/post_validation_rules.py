@@ -13,6 +13,7 @@ from app.schemas.exam_imports import (
     RiskSeverity,
     StructuredQuestion,
 )
+from app.services.exam_import.question_merge import question_section_label
 
 
 class PostValidationRule(Protocol):
@@ -39,19 +40,23 @@ class QuestionSequenceRule:
         if not questions:
             return issues
 
-        seen_sequences: dict[int, list[StructuredQuestion]] = {}
-        ordered_sequences: list[int] = []
+        seen_sequences: dict[tuple[str, int], list[StructuredQuestion]] = {}
+        ordered_by_section: dict[str, list[int]] = {}
 
         for q in questions:
-            if q.sequence is not None:
-                seen_sequences.setdefault(q.sequence, []).append(q)
-                ordered_sequences.append(q.sequence)
+            if q.sequence is None:
+                continue
+            section = question_section_label(q)
+            key = (section, q.sequence)
+            seen_sequences.setdefault(key, []).append(q)
+            ordered_by_section.setdefault(section, []).append(q.sequence)
 
-        # 1. Check for duplicates
-        for seq, q_list in seen_sequences.items():
+        # 1. Check for duplicates within the same section
+        for (section, seq), q_list in seen_sequences.items():
             if len(q_list) > 1:
                 for q in q_list:
                     page_num, block_id, bbox = self._find_primary_location(q, blocks)
+                    label = f"{section} " if section else ""
                     issues.append(
                         ReviewIssue(
                             page_number=page_num,
@@ -59,29 +64,32 @@ class QuestionSequenceRule:
                             bbox=bbox,
                             issue_type=ReviewIssueType.QUESTION_SEQUENCE_WARNING,
                             severity=RiskSeverity.HIGH,
-                            message=f"Duplicate question sequence number: Câu {seq}",
+                            message=f"Duplicate question sequence number: {label}Câu {seq}",
                             metadata={
                                 "sequence": seq,
+                                "section": section or None,
                                 "question_id": str(q.question_id),
                                 "reason": "duplicate_sequence",
                             },
                         )
                     )
 
-        # 2. Check for missing sequence numbers (gaps)
-        if ordered_sequences:
-            unique_seqs = sorted(seen_sequences.keys())
+        # 2. Check for missing sequence numbers (gaps) within each section
+        for section, sequences in ordered_by_section.items():
+            unique_seqs = sorted(set(sequences))
+            if not unique_seqs:
+                continue
             min_seq = unique_seqs[0]
             max_seq = unique_seqs[-1]
             missing_seqs = set(range(min_seq, max_seq + 1)) - set(unique_seqs)
 
             for missing_seq in sorted(missing_seqs):
-                # Attach to location of preceding or succeeding question
                 ref_seq = (
-                    missing_seq - 1 if (missing_seq - 1) in seen_sequences else min_seq
+                    missing_seq - 1 if (section, missing_seq - 1) in seen_sequences else min_seq
                 )
-                ref_q = seen_sequences[ref_seq][0]
+                ref_q = seen_sequences[(section, ref_seq)][0]
                 page_num, block_id, bbox = self._find_primary_location(ref_q, blocks)
+                label = f"{section} " if section else ""
                 issues.append(
                     ReviewIssue(
                         page_number=page_num,
@@ -89,9 +97,14 @@ class QuestionSequenceRule:
                         bbox=bbox,
                         issue_type=ReviewIssueType.QUESTION_SEQUENCE_WARNING,
                         severity=RiskSeverity.MEDIUM,
-                        message=f"Missing question sequence number in series: Câu {missing_seq} is missing between Câu {min_seq} and Câu {max_seq}",
+                        message=(
+                            f"Missing question sequence number in series: "
+                            f"{label}Câu {missing_seq} is missing between "
+                            f"Câu {min_seq} and Câu {max_seq}"
+                        ),
                         metadata={
                             "missing_sequence": missing_seq,
+                            "section": section or None,
                             "reason": "gap_in_sequence",
                         },
                     )
@@ -115,9 +128,9 @@ class QuestionSequenceRule:
 
 
 class MissingChoiceRule:
-    """Detects multiple choice questions missing expected choices or labels (e.g. A, B, C, D).
+    """Detects multiple choice questions whose option content is empty.
 
-    Supports standard multiple-choice sets (e.g., A-D) or custom option sets (e.g. True/False).
+    2–8 option MCQs and True/False label sets are valid; missing C/D is not flagged.
     """
 
     TRUE_FALSE_LABELS = {"Đ", "S", "TRUE", "FALSE", "T", "F"}
@@ -138,10 +151,7 @@ class MissingChoiceRule:
                 continue
 
             page_num, block_id, bbox = self._find_primary_location(q, blocks)
-            raw_labels = [c.label.strip().rstrip(".") for c in q.choices]
-            labels = [lbl.upper() for lbl in raw_labels]
 
-            # Check for empty choice content
             for c in q.choices:
                 if not (c.content or "").strip():
                     choice_loc = self._find_choice_location(c.source_block_ids, blocks)
@@ -156,32 +166,6 @@ class MissingChoiceRule:
                             metadata={
                                 "question_id": str(q.question_id),
                                 "choice_label": c.label,
-                            },
-                        )
-                    )
-
-            # Skip standard A-D check if choices are True/False or Roman numerals
-            if set(labels).issubset(self.TRUE_FALSE_LABELS):
-                continue
-
-            # If question has a subset of standard A, B, C, D (e.g. 2 or 3 choices), flag missing options
-            if 0 < len(labels) < len(self._standard_labels):
-                if any(lbl in self._standard_labels for lbl in labels):
-                    missing_labels = [
-                        lbl for lbl in self._standard_labels if lbl not in labels
-                    ]
-                    issues.append(
-                        ReviewIssue(
-                            page_number=page_num,
-                            block_id=block_id,
-                            bbox=bbox,
-                            issue_type=ReviewIssueType.MISSING_CHOICE,
-                            severity=RiskSeverity.MEDIUM,
-                            message=f"Multiple choice question appears incomplete: found choices ({', '.join(labels)}), missing ({', '.join(missing_labels)})",
-                            metadata={
-                                "question_id": str(q.question_id),
-                                "existing_labels": labels,
-                                "missing_labels": missing_labels,
                             },
                         )
                     )
@@ -223,7 +207,7 @@ class MissingFigureRule:
         re.compile(
             r"bảng\s+(?:biến\s+thiên|số\s+liệu|dưới|bên|sau|trên|\d+)", re.IGNORECASE
         ),
-        re.compile(r"đồ\s+thị\s+(?:dưới|bên|sau|trên|hàm\s+số|\d+)", re.IGNORECASE),
+        re.compile(r"đồ\s+thị\s+(?:dưới|bên|sau|trên|\d+)", re.IGNORECASE),
         re.compile(r"figure\s+\d+|graph\s+\d+|diagram", re.IGNORECASE),
     ]
 
@@ -296,10 +280,18 @@ class MissingFigureRule:
         return 1, None, None
 
 
-class PostValidationLatexRule:
-    """Detects unbalanced brackets, braces, delimiters, and LaTeX environments (e.g. \\begin{matrix})."""
+def _question_latex_needs_review(text: str | None) -> bool:
+    """True when structured question text, not a raw OCR shard, has broken math."""
+    from app.services.exam_import.formula_decision import looks_like_ocr_garbage
+    from app.services.exam_import.latex_wellformedness import is_latex_well_formed
 
-    ENV_PATTERN = re.compile(r"\\(begin|end)\{([a-zA-Z0-9*]+)\}")
+    if not (text or "").strip():
+        return False
+    return looks_like_ocr_garbage(text) or not is_latex_well_formed(text)
+
+
+class PostValidationLatexRule:
+    """Detects unbalanced math delimiters/environments, tolerating Mathpix layout noise."""
 
     def validate(
         self,
@@ -312,7 +304,7 @@ class PostValidationLatexRule:
             page_num, block_id, bbox = self._find_primary_location(q, blocks)
 
             # Check question stem
-            if q.stem and not self.is_latex_well_formed(q.stem):
+            if _question_latex_needs_review(q.stem):
                 issues.append(
                     ReviewIssue(
                         page_number=page_num,
@@ -320,7 +312,7 @@ class PostValidationLatexRule:
                         bbox=bbox,
                         issue_type=ReviewIssueType.INVALID_LATEX,
                         severity=RiskSeverity.HIGH,
-                        message=f"Invalid LaTeX syntax or unbalanced delimiters/environments in question stem: {q.stem}",
+                        message="Invalid LaTeX syntax or unbalanced delimiters/environments in question stem",
                         metadata={
                             "question_id": str(q.question_id),
                             "target": "stem",
@@ -330,7 +322,7 @@ class PostValidationLatexRule:
 
             # Check choices
             for c in q.choices:
-                if c.content and not self.is_latex_well_formed(c.content):
+                if _question_latex_needs_review(c.content):
                     choice_loc = self._find_choice_location(c.source_block_ids, blocks)
                     issues.append(
                         ReviewIssue(
@@ -339,7 +331,7 @@ class PostValidationLatexRule:
                             bbox=choice_loc[2] or bbox,
                             issue_type=ReviewIssueType.INVALID_LATEX,
                             severity=RiskSeverity.HIGH,
-                            message=f"Invalid LaTeX syntax or unbalanced delimiters/environments in choice {c.label}: {c.content}",
+                            message=f"Invalid LaTeX syntax or unbalanced delimiters/environments in choice {c.label}",
                             metadata={
                                 "question_id": str(q.question_id),
                                 "target": f"choice_{c.label}",
@@ -351,48 +343,12 @@ class PostValidationLatexRule:
 
     @classmethod
     def is_latex_well_formed(cls, text: str) -> bool:
-        """Check whether LaTeX delimiters ({}, [], ()), math $, and \\begin/\\end environments are balanced."""
-        # 1. Validate \begin{env} and \end{env} pairing
-        env_stack: list[str] = []
-        for match in cls.ENV_PATTERN.finditer(text):
-            tag_type, env_name = match.groups()
-            if tag_type == "begin":
-                env_stack.append(env_name)
-            elif tag_type == "end":
-                if not env_stack or env_stack.pop() != env_name:
-                    return False
-        if env_stack:
-            return False
+        """Backward-compatible wrapper used by unit tests."""
+        from app.services.exam_import.latex_wellformedness import (
+            is_latex_well_formed as check,
+        )
 
-        # 2. Validate bracket pairs and dollar delimiters
-        stack: list[str] = []
-        pairs = {"{": "}", "[": "]", "(": ")"}
-        in_escape = False
-        dollar_count = 0
-
-        for char in text:
-            if in_escape:
-                in_escape = False
-                continue
-
-            if char == "\\":
-                in_escape = True
-                continue
-
-            if char == "$":
-                dollar_count += 1
-                continue
-
-            if char in pairs:
-                stack.append(char)
-            elif char in pairs.values():
-                if not stack:
-                    return False
-                top = stack.pop()
-                if pairs[top] != char:
-                    return False
-
-        return not stack and (dollar_count % 2 == 0)
+        return check(text)
 
     @staticmethod
     def _find_primary_location(
@@ -419,6 +375,37 @@ class PostValidationLatexRule:
                 if b.block_id == target_id:
                     return b.page_number, b.block_id, b.bbox
         return None, None, None
+
+
+class ForbiddenAnswerRule:
+    """Flag GPT-invented answers when answer-key extraction is disabled."""
+
+    def validate(
+        self,
+        blocks: list[DocumentBlock],
+        questions: list[StructuredQuestion],
+    ) -> list[ReviewIssue]:
+        del blocks
+        issues: list[ReviewIssue] = []
+        for question in questions:
+            if question.answer is None or not str(question.answer).strip():
+                continue
+            page_number = 1
+            block_id = question.source_block_ids[0] if question.source_block_ids else None
+            issues.append(
+                ReviewIssue(
+                    page_number=page_number,
+                    block_id=block_id,
+                    issue_type=ReviewIssueType.STRUCTURE_ANOMALY,
+                    severity=RiskSeverity.HIGH,
+                    message="Question answer must be empty because GPT must not solve the exam.",
+                    metadata={
+                        "question_id": str(question.question_id),
+                        "reason": "forbidden_answer_extraction",
+                    },
+                )
+            )
+        return issues
 
 
 class FormulaPlaceholderRule:
@@ -488,13 +475,13 @@ class QuestionMarkerCountRule:
         blocks: list[DocumentBlock],
         questions: list[StructuredQuestion],
     ) -> list[ReviewIssue]:
-        marker_numbers: set[int] = set()
+        marker_numbers: list[int] = []
         for block in blocks:
             if block.block_type != BlockType.TEXT:
                 continue
             text = block.text or ""
             for match in self.MARKER_RE.finditer(f" {text}"):
-                marker_numbers.add(int(match.group(1)))
+                marker_numbers.append(int(match.group(1)))
 
         expected = len(marker_numbers)
         actual = len(questions)
@@ -523,20 +510,26 @@ class QuestionMarkerCountRule:
                 metadata={
                     "expected_from_markers": expected,
                     "actual": actual,
-                    "marker_numbers": sorted(marker_numbers),
+                    "marker_numbers": sorted(set(marker_numbers)),
                     "reason": "marker_count_mismatch",
                 },
             )
         ]
 
 
-def get_default_post_validation_rules() -> tuple[PostValidationRule, ...]:
+def get_default_post_validation_rules(
+    *,
+    allow_answer_extraction: bool = False,
+) -> tuple[PostValidationRule, ...]:
     """Construct the standard tuple of post-validation rules."""
-    return (
+    rules: list[PostValidationRule] = [
         QuestionSequenceRule(),
         MissingChoiceRule(),
         MissingFigureRule(),
         PostValidationLatexRule(),
         FormulaPlaceholderRule(),
         QuestionMarkerCountRule(),
-    )
+    ]
+    if not allow_answer_extraction:
+        rules.append(ForbiddenAnswerRule())
+    return tuple(rules)

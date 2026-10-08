@@ -15,9 +15,10 @@ Repo đã có:
 - Protocol cho từng stage để có thể triển khai và test độc lập.
 - RabbitMQ durable topology, publisher confirm, manual ACK, bounded retry và DLQ.
 - Handler phát progress, completion và terminal failure event.
-- Adapter thật đã được compose vào `WorkerRuntime`: S3 source/artifact, PDF/DOCX preview (LibreOffice), Azure layout, OMML, Pix2Tex, `DefaultDocumentNormalizer`, rule risk, GPT structured resolver, post-validator.
-- Worker mặc định `EXAM_IMPORT_PIPELINE_MODE=real`. Mode `fake` chỉ dùng cho test messaging skeleton.
-- Unit test không gọi provider trả phí. Live RabbitMQ: `pytest -m requires_broker`. Smoke Azure/GPT/S3: `python scripts/smoke_exam_import.py`.
+- Adapter thật đã được compose vào `WorkerRuntime`: S3 source/artifact, preview (PDF passthrough; DOCX qua LibreOffice), Mathpix `/v3/pdf` (mặc định), parser deterministic + GPT chỉ ambiguity, post-validator. Azure Layout + OMML + Pix2Tex vẫn có sau `EXAM_IMPORT_OCR_PROVIDER=azure`.
+- Worker mặc định `EXAM_IMPORT_PIPELINE_MODE=real` và `EXAM_IMPORT_OCR_PROVIDER=mathpix`. Mode `fake` chỉ dùng cho test messaging skeleton.
+- GPT không được giải đề: `EXAM_IMPORT_LLM_ALLOW_ANSWER_EXTRACTION=false` (mặc định) strip `answer`.
+- Unit test không gọi provider trả phí. Live RabbitMQ: `pytest -m requires_broker`. Smoke Mathpix/GPT/S3: `python scripts/smoke_exam_import.py`.
 
 `AzureDocumentClient.analyze` vẫn raise `NotImplementedError`; exam import dùng `analyze_layout`.
 
@@ -47,7 +48,7 @@ Các nguyên tắc bắt buộc:
 3. BBox trong model trung gian được normalize về `0..1`.
 4. RabbitMQ chỉ mang metadata và object reference, không mang PDF, ảnh hoặc toàn
    bộ `DocumentBlock[]`.
-5. Azure, Pix2Tex và OpenAI chỉ xuất dữ liệu qua stage interface; pipeline không
+5. Azure, Pix2Tex, Mathpix và OpenAI chỉ xuất dữ liệu qua stage interface; pipeline không
    import SDK của provider.
 6. Job có thể được giao nhiều lần. Mọi side effect phải idempotent theo `jobId`.
 7. Chỉ BE được chuyển workflow từ `reviewRequired` sang `verified/published`.
@@ -171,10 +172,15 @@ Implementation provider phải tạo ở file riêng, ví dụ:
 ```text
 app/services/exam_import/
 ├── s3_source_loader.py
-├── libreoffice_preview_generator.py
-├── azure_layout_extractor.py
-├── omml_formula_extractor.py
-├── pix2tex_formula_extractor.py
+├── mathpix_layout_extractor.py
+├── mathpix_preview_generator.py
+├── noop_formula_extractor.py
+├── question_parser.py
+├── hybrid_structure_resolver.py
+├── azure_layout_extractor.py          # fallback EXAM_IMPORT_OCR_PROVIDER=azure
+├── libreoffice_preview_generator.py  # Azure path
+├── omml_formula_extractor.py         # Azure path
+├── pix2tex_formula_extractor.py      # Azure path
 ├── default_document_normalizer.py
 ├── rule_based_risk_evaluator.py
 ├── openai_structure_resolver.py
@@ -240,6 +246,10 @@ Key đề xuất:
 imports/{jobId}/original-reference.json
 imports/{jobId}/preview.pdf
 imports/{jobId}/pages/0001.png
+imports/{jobId}/mathpix/result.mmd
+imports/{jobId}/mathpix/lines.json
+imports/{jobId}/mathpix/result.mmd.zip
+imports/{jobId}/figures/fig_001.png
 imports/{jobId}/crops/fig_1.png
 imports/{jobId}/crops/table_1.png
 imports/{jobId}/crops/formula_1.png

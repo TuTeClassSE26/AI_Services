@@ -1,6 +1,7 @@
-"""Run real Azure/GPT/Pix2Tex quality check without S3 or RabbitMQ.
+"""Run real Mathpix/GPT quality check without S3 or RabbitMQ.
 
-Used from the worker container (LibreOffice + Pix2Tex). Does not print secrets.
+Azure + Pix2Tex still work when EXAM_IMPORT_OCR_PROVIDER=azure.
+Used from the worker container. Does not print secrets.
 
     python scripts/quality_exam_import_local.py path/to/file.pdf
 """
@@ -39,9 +40,27 @@ from app.workers.composition import (  # noqa: E402
     build_real_exam_import_pipeline,
 )
 
-_DOCX_TYPE = (
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-)
+_CONTENT_TYPES = {
+    ".pdf": (SourceDocumentType.PDF, "application/pdf"),
+    ".docx": (
+        SourceDocumentType.DOCX,
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ),
+    ".pptx": (
+        SourceDocumentType.PPTX,
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    ),
+    ".doc": (SourceDocumentType.DOC, "application/msword"),
+    ".wpd": (SourceDocumentType.WPD, "application/vnd.wordperfect"),
+    ".odt": (SourceDocumentType.ODT, "application/vnd.oasis.opendocument.text"),
+}
+
+
+def _source_type(path: Path) -> tuple[SourceDocumentType, str]:
+    mapped = _CONTENT_TYPES.get(path.suffix.lower())
+    if mapped is None:
+        raise SystemExit(f"Unsupported file type: {path.suffix}")
+    return mapped
 
 
 class FileSourceLoader:
@@ -65,15 +84,6 @@ class MemoryArtifactStore(FakeArtifactStore):
         )
 
 
-def _source_type(path: Path) -> tuple[SourceDocumentType, str]:
-    suffix = path.suffix.lower()
-    if suffix == ".pdf":
-        return SourceDocumentType.PDF, "application/pdf"
-    if suffix == ".docx":
-        return SourceDocumentType.DOCX, _DOCX_TYPE
-    raise SystemExit(f"Unsupported file type: {path.suffix}")
-
-
 def _summarize(result: ExamImportResult) -> dict[str, Any]:
     block_kinds = Counter(b.block_type.value for b in result.blocks)
     formula_sources = Counter()
@@ -83,11 +93,12 @@ def _summarize(result: ExamImportResult) -> dict[str, Any]:
         if decision:
             formula_decisions[str(decision)] += 1
         for candidate in block.candidates:
-            if block.block_type.value == "formula" or candidate.source.value in {
+            if block.block_type.value == "formula" or str(candidate.source) in {
                 "omml",
                 "pix2tex",
+                "mathpix",
             }:
-                formula_sources[candidate.source.value] += 1
+                formula_sources[str(candidate.source)] += 1
     issue_types = Counter(i.issue_type.value for i in result.review_issues)
     garbage_hits = 0
     questions = []

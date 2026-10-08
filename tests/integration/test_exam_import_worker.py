@@ -367,14 +367,17 @@ async def test_worker_runtime_lifecycle(test_settings: Settings) -> None:
         runtime = build_worker_runtime(test_settings, pipeline)
 
         runtime._consumer = AsyncMock()
+        runtime._content_consumer = AsyncMock()
 
         await runtime.start()
         mock_conn.connect.assert_awaited_once()
         mock_decl.assert_awaited_once()
         runtime._consumer.start.assert_awaited_once()
+        runtime._content_consumer.start.assert_awaited_once()
 
         await runtime.close()
         runtime._consumer.stop.assert_awaited_once()
+        runtime._content_consumer.stop.assert_awaited_once()
         mock_conn.close.assert_awaited_once()
 
 

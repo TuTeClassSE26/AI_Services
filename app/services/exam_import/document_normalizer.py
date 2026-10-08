@@ -21,9 +21,10 @@ logger = logging.getLogger(__name__)
 
 _BLOCK_ID_NAMESPACE = UUID("6ba7b811-9dad-11d1-80b4-00c04fd430c8")
 _CANDIDATE_SOURCE_ORDER = {
-    CandidateSource.OMML: 0,
-    CandidateSource.PIX2TEX: 1,
-    CandidateSource.AZURE: 2,
+    CandidateSource.MATHPIX: 0,
+    CandidateSource.OMML: 1,
+    CandidateSource.PIX2TEX: 2,
+    CandidateSource.AZURE: 3,
 }
 
 
@@ -31,8 +32,8 @@ class DefaultDocumentNormalizer:
     """Map RawExtraction plus formula OCR into provider-neutral DocumentBlock[].
 
     ``block_id`` is uuid5 of the extractor ``source_id`` so the same input
-    yields the same id. All candidates are kept. Display order is OMML,
-    then Pix2Tex, then Azure, then any other source.
+    yields the same id. All candidates are kept. Display order is Mathpix,
+    then OMML, then Pix2Tex, then Azure, then any other source.
     """
 
     async def normalize(

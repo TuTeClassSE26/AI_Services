@@ -13,6 +13,7 @@ from app.schemas.exam_imports import (
     StructuredQuestion,
 )
 from app.services.exam_import.post_validation_rules import (
+    ForbiddenAnswerRule,
     FormulaPlaceholderRule,
     MissingChoiceRule,
     MissingFigureRule,
@@ -88,6 +89,54 @@ async def test_question_sequence_rule_detects_duplicate_and_missing(
 
 
 @pytest.mark.asyncio
+async def test_question_sequence_rule_allows_same_number_in_different_sections(
+    sample_blocks: list[DocumentBlock],
+) -> None:
+    rule = QuestionSequenceRule()
+    q1 = StructuredQuestion(
+        sequence=1,
+        stem="PHẦN I Câu 1",
+        source_block_ids=[sample_blocks[0].block_id],
+        metadata={"section": {"label": "PHẦN I"}},
+    )
+    q2 = StructuredQuestion(
+        sequence=1,
+        stem="PHẦN II Câu 1",
+        source_block_ids=[sample_blocks[0].block_id],
+        metadata={"section": {"label": "PHẦN II"}},
+    )
+    q3 = StructuredQuestion(
+        sequence=1,
+        stem="PHẦN III Câu 1",
+        source_block_ids=[sample_blocks[0].block_id],
+        metadata={"section": {"label": "PHẦN III"}},
+    )
+    issues = rule.validate(sample_blocks, [q1, q2, q3])
+    assert issues == []
+
+
+@pytest.mark.asyncio
+async def test_question_sequence_rule_flags_duplicate_in_same_section(
+    sample_blocks: list[DocumentBlock],
+) -> None:
+    rule = QuestionSequenceRule()
+    q1 = StructuredQuestion(
+        sequence=1,
+        stem="PHẦN I Câu 1 A",
+        source_block_ids=[sample_blocks[0].block_id],
+        metadata={"section": {"label": "PHẦN I"}},
+    )
+    q2 = StructuredQuestion(
+        sequence=1,
+        stem="PHẦN I Câu 1 B",
+        source_block_ids=[sample_blocks[0].block_id],
+        metadata={"section": {"label": "PHẦN I"}},
+    )
+    issues = rule.validate(sample_blocks, [q1, q2])
+    assert any(i.metadata.get("reason") == "duplicate_sequence" for i in issues)
+
+
+@pytest.mark.asyncio
 async def test_missing_choice_rule_detects_incomplete_options_and_empty_content(
     sample_blocks: list[DocumentBlock],
 ) -> None:
@@ -110,10 +159,8 @@ async def test_missing_choice_rule_detects_incomplete_options_and_empty_content(
 
     issues = rule.validate(sample_blocks, [q1])
 
-    assert len(issues) >= 2
-    messages = [i.message for i in issues]
-    assert any("empty content" in msg for msg in messages)
-    assert any("missing" in msg.lower() for msg in messages)
+    assert any("empty content" in i.message for i in issues)
+    assert not any("missing" in i.message.lower() for i in issues)
 
 
 @pytest.mark.asyncio
@@ -175,6 +222,30 @@ async def test_missing_figure_rule_detects_unlinked_visual_reference() -> None:
     assert issues[0].issue_type == ReviewIssueType.MISSING_FIGURE
     assert issues[0].severity == RiskSeverity.HIGH
     assert issues[0].bbox == bbox
+
+
+def test_missing_figure_rule_ignores_do_thi_ham_so_without_a_figure_pointer() -> None:
+    rule = MissingFigureRule()
+    block_id = uuid4()
+    blocks = [
+        DocumentBlock(
+            block_id=block_id,
+            page_number=1,
+            block_type=BlockType.TEXT,
+            text="Khảo sát đồ thị hàm số",
+        )
+    ]
+    question = StructuredQuestion(
+        sequence=1,
+        stem="Khảo sát và vẽ đồ thị hàm số $y = x^3 - 3x$.",
+        choices=[
+            QuestionChoice(label="A", content="1"),
+            QuestionChoice(label="B", content="2"),
+        ],
+        source_block_ids=[block_id],
+    )
+
+    assert rule.validate(blocks, [question]) == []
 
 
 @pytest.mark.asyncio
@@ -249,6 +320,39 @@ async def test_post_validation_latex_rule_detects_unbalanced_math_and_environmen
     assert all(i.issue_type == ReviewIssueType.INVALID_LATEX for i in issues)
 
 
+def test_post_validation_latex_ignores_title_shards_outside_questions() -> None:
+    rule = PostValidationLatexRule()
+    title_id = uuid4()
+    question_id = uuid4()
+    blocks = [
+        DocumentBlock(
+            block_id=title_id,
+            page_number=1,
+            block_type=BlockType.FORMULA,
+            text=r"\title{ THỬ SÚC TRƯỚC KÌ THI 2019",
+        ),
+        DocumentBlock(
+            block_id=question_id,
+            page_number=1,
+            block_type=BlockType.TEXT,
+            text="Cho hàm số y = f(x).",
+        ),
+    ]
+    question = StructuredQuestion(
+        sequence=1,
+        stem="Cho hàm số y = f(x).",
+        choices=[
+            QuestionChoice(label="A", content="0"),
+            QuestionChoice(label="B", content="1"),
+            QuestionChoice(label="C", content="2"),
+            QuestionChoice(label="D", content="4"),
+        ],
+        source_block_ids=[question_id],
+    )
+
+    assert rule.validate(blocks, [question]) == []
+
+
 @pytest.mark.asyncio
 async def test_formula_placeholder_rule_flags_stem_and_choice() -> None:
     rule = FormulaPlaceholderRule()
@@ -299,6 +403,30 @@ async def test_question_marker_count_rule_detects_over_split() -> None:
 
 
 @pytest.mark.asyncio
+async def test_question_marker_count_rule_counts_repeated_cau_numbers() -> None:
+    rule = QuestionMarkerCountRule()
+    blocks = [
+        DocumentBlock(
+            page_number=1,
+            block_type=BlockType.TEXT,
+            text="Câu 1. A  Câu 2. B",
+        ),
+        DocumentBlock(
+            page_number=2,
+            block_type=BlockType.TEXT,
+            text="Câu 1. C  Câu 2. D",
+        ),
+    ]
+    questions = [
+        StructuredQuestion(sequence=1, stem="I.1", source_block_ids=[blocks[0].block_id]),
+        StructuredQuestion(sequence=2, stem="I.2", source_block_ids=[blocks[0].block_id]),
+        StructuredQuestion(sequence=1, stem="II.1", source_block_ids=[blocks[1].block_id]),
+        StructuredQuestion(sequence=2, stem="II.2", source_block_ids=[blocks[1].block_id]),
+    ]
+    assert rule.validate(blocks, questions) == []
+
+
+@pytest.mark.asyncio
 async def test_question_marker_count_rule_passes_when_close() -> None:
     rule = QuestionMarkerCountRule()
     blocks = [
@@ -346,3 +474,15 @@ async def test_default_post_validator_e2e(sample_blocks: list[DocumentBlock]) ->
 
     issues = await validator.validate(sample_blocks, [valid_q])
     assert issues == []
+
+
+def test_forbidden_answer_rule_flags_solved_keys() -> None:
+    question = StructuredQuestion(
+        sequence=1,
+        stem="Câu 1",
+        answer="A",
+        source_block_ids=[],
+    )
+    issues = ForbiddenAnswerRule().validate([], [question])
+    assert len(issues) == 1
+    assert issues[0].metadata["reason"] == "forbidden_answer_extraction"

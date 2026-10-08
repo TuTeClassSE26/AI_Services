@@ -471,3 +471,38 @@ async def test_serialization_failure_is_permanent_and_preflighted() -> None:
         await store.save(job, _make_preview(), result)
 
     client.put_bytes.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_save_uploads_cached_mathpix_artifacts() -> None:
+    from app.clients.mathpix_client import MathpixDocumentResult, MathpixFigure
+
+    class _Processor:
+        result = MathpixDocumentResult(
+            pdf_id="pdf-1",
+            mmd="# exam",
+            lines_json=b'{"pages":[]}',
+            mmd_zip=b"PK",
+            pages=(),
+            figures=(
+                MathpixFigure(
+                    filename="fig_001.png",
+                    content=b"png",
+                    content_type="image/png",
+                ),
+            ),
+        )
+
+    client = AsyncMock(spec=S3Uploader)
+    store = S3ExamImportArtifactStore(client, mathpix_processor=_Processor())
+    job = _make_job()
+    preview = _make_preview(page_count=1, page_images=(b"img1",))
+    result = _make_result(document_id=job.document_id)
+
+    await store.save(job, preview, result)
+
+    uploaded_keys = [item.args[0] for item in client.put_bytes.await_args_list]
+    assert f"imports/{job.job_id}/mathpix/result.mmd" in uploaded_keys
+    assert f"imports/{job.job_id}/mathpix/lines.json" in uploaded_keys
+    assert f"imports/{job.job_id}/mathpix/result.mmd.zip" in uploaded_keys
+    assert f"imports/{job.job_id}/figures/fig_001.png" in uploaded_keys
