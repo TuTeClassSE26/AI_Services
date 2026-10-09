@@ -31,7 +31,7 @@ def test_classify_true_false_and_essay() -> None:
         classify_cut_question(
             section_kind="true_false", choice_count=0, substatement_count=4
         )
-        is InternalQuestionKind.ESSAY
+        is InternalQuestionKind.TRUE_FALSE
     )
     assert (
         classify_cut_question(
@@ -44,7 +44,7 @@ def test_classify_true_false_and_essay() -> None:
                 "Không thể tạo ra hiện tượng giao thoa.",
             ],
         )
-        is InternalQuestionKind.ESSAY
+        is InternalQuestionKind.TRUE_FALSE
     )
     assert (
         classify_cut_question(
@@ -74,7 +74,7 @@ def test_classify_true_false_and_essay() -> None:
                 "(b), (c), (d).",
             ],
         )
-        is InternalQuestionKind.TRUE_FALSE
+        is InternalQuestionKind.MCQ
     )
     assert (
         classify_cut_question(
@@ -91,12 +91,34 @@ def test_classify_true_false_and_essay() -> None:
     )
 
 
+def test_true_false_section_keeps_cho_stem_and_essay_tasks_stay_essay() -> None:
+    assert (
+        classify_cut_question(
+            section_kind="true_false",
+            choice_count=0,
+            substatement_count=0,
+            stem="Cho các phát biểu sau về ăn mòn kim loại.",
+        )
+        is InternalQuestionKind.TRUE_FALSE
+    )
+    assert (
+        classify_cut_question(
+            section_kind="true_false",
+            choice_count=0,
+            substatement_count=4,
+            stem="Cho hàm số y = f(x).",
+            sub_texts=["Tính đạo hàm.", "Vẽ đồ thị."],
+        )
+        is InternalQuestionKind.ESSAY
+    )
+
+
 def test_classify_unknown_and_public_mapping() -> None:
     assert (
         classify_cut_question(section_kind=None, choice_count=0, substatement_count=4)
-        is InternalQuestionKind.ESSAY
+        is InternalQuestionKind.TRUE_FALSE
     )
-    assert public_question_type(InternalQuestionKind.TRUE_FALSE) == "mcq"
+    assert public_question_type(InternalQuestionKind.TRUE_FALSE) == "true_false"
     assert public_question_type(InternalQuestionKind.MCQ) == "mcq"
     assert public_question_type(InternalQuestionKind.ESSAY) == "essay"
     assert public_question_type(InternalQuestionKind.UNKNOWN) is None

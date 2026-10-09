@@ -20,6 +20,7 @@ class JobType(StrEnum):
     QUESTION_EDIT = "ai.question.edit"
     DOCUMENT_PROCESS = "ai.document.process"
     EXERCISE_GENERATE = "ai.exercise.generate"
+    ASSIGNMENT_GENERATE = "ai.assignment.generate"
     STUDENT_ANALYZE = "ai.student.analyze"
     LEARNING_PATH_GENERATE = "ai.learning_path.generate"
     DOCUMENT_SUMMARIZE = "ai.document.summarize"

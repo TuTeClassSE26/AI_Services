@@ -15,7 +15,13 @@ class Settings(BaseSettings):
 
     openai_api_key: str | None = None
     openai_chat_model: str = "gpt-4o-mini"
+    # Assignment generation only. Exam import, question edit, and essay grading
+    # keep openai_chat_model.
+    openai_assignment_chat_model: str = "gpt-5.4"
     openai_embedding_model: str | None = None
+    # Optional override for reasoning models (gpt-5*, o-series). Leave empty to auto-pick
+    # a value compatible with OPENAI_CHAT_MODEL (e.g. minimal vs none).
+    openai_reasoning_effort: str | None = None
 
     azure_document_intelligence_endpoint: str | None = None
     azure_document_intelligence_api_key: str | None = None
@@ -141,6 +147,19 @@ class Settings(BaseSettings):
     rabbitmq_essay_grading_queue: str = "ai.essay-grading.v1"
     rabbitmq_essay_grading_retry_queue: str = "ai.essay-grading.retry.v1"
     rabbitmq_essay_dead_letter_queue: str = "ai.essay.dead-letter.v1"
+
+    assignment_generation_max_questions: int = Field(default=20, ge=1)
+    assignment_generation_max_retries_per_question: int = Field(default=2, ge=0)
+    assignment_generation_concurrency: int = Field(default=3, ge=1)
+    assignment_generation_include_solution: bool = True
+    # SymPy/rule checker — off by default; prefer LLM independent verify.
+    assignment_generation_enable_checker: bool = False
+    assignment_generation_enable_llm_verifier: bool = True
+    # Local JSON dump of LLM turns + final questions (worker/API disk; no FE).
+    assignment_generation_debug: bool = False
+    assignment_generation_debug_dir: str = "debug/assignment_generation"
+    rabbitmq_assignment_generation_queue: str = "ai.assignment-generation.v1"
+    rabbitmq_assignment_generation_retry_queue: str = "ai.assignment-generation.retry.v1"
 
     model_config = SettingsConfigDict(
         env_file=".env",

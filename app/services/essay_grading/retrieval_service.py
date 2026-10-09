@@ -11,6 +11,7 @@ import logging
 import re
 import time
 from collections import OrderedDict
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -26,6 +27,14 @@ from app.schemas.common import APIModel
 from app.services.embedding_service import EmbeddingService
 
 logger = logging.getLogger(__name__)
+
+
+def tokenize_topic_filters(topic: str | None) -> list[str] | None:
+    """Split a teacher topic string into filter tokens for Metadata.topic matching."""
+    if topic is None:
+        return None
+    parts = [part.strip() for part in re.split(r"[,;]", topic) if part.strip()]
+    return parts or None
 
 
 class RubricCache:
@@ -80,6 +89,119 @@ class ContextBudgetConfig(BaseModel):
     method_ratio: float = 0.40
     worked_example_ratio: float = 0.40
     common_error_ratio: float = 0.20
+
+
+def payload_is_usable(payload: ChunkPayload) -> bool:
+    """Keep a chunk that can teach a method, a concept, or a common error."""
+    if payload.checkpoints:
+        return True
+    if (payload.method_name or "").strip():
+        return True
+    if payload.core_concept.strip():
+        return True
+    return any(item.strip() for item in payload.common_pitfalls)
+
+
+def map_retrieval_rows(
+    rows: Sequence[Mapping[str, Any]],
+    *,
+    query_text: str,
+    subject: str | None,
+    query_vector: list[float] | None,
+    weights: RetrievalWeights,
+    top_k: int,
+    topic: str | None = None,
+) -> list[RetrievalResultItem]:
+    """Turn database rows into ranked retrieval items.
+
+    ``chunk_id`` is the Postgres row id. ``metadata.doc_id`` stays the parent
+    problem id so two methods of one problem are not collapsed.
+    """
+    query_words = set(re.findall(r"\w+", query_text.lower()))
+    candidates: list[RetrievalResultItem] = []
+    for row in rows:
+        meta_dict = row["Metadata"]
+        if isinstance(meta_dict, str):
+            try:
+                meta_dict = json.loads(meta_dict)
+            except json.JSONDecodeError:
+                logger.warning("Invalid chunk JSON chunk_id=%s", row["Id"])
+                continue
+        if not isinstance(meta_dict, dict):
+            logger.warning("Invalid chunk metadata chunk_id=%s", row["Id"])
+            continue
+
+        try:
+            payload = ChunkPayload(**meta_dict)
+        except (ValidationError, TypeError):
+            logger.warning("Invalid chunk metadata chunk_id=%s", row["Id"])
+            continue
+        if not payload_is_usable(payload):
+            continue
+
+        vector_score = float(row["vec_score"])
+        searchable_text = (
+            f"{row['Content']} {payload.raw_problem} {payload.method_name} "
+            f"{payload.final_answer}"
+        ).lower()
+        content_words = set(re.findall(r"\w+", searchable_text))
+        overlap = query_words.intersection(content_words)
+        lexical_score = len(overlap) / max(len(query_words), 1)
+        metadata_score = 0.8
+        if subject and row["Subject"] == subject:
+            metadata_score += 0.1
+        if topic and topic.lower() in (payload.topic or "").lower():
+            metadata_score += 0.1
+        metadata_score = min(metadata_score, 1.0)
+        vector_weight = weights.vector_weight if query_vector else 0.0
+        final_score = (
+            vector_weight * vector_score
+            + weights.lexical_weight * lexical_score
+            + weights.metadata_weight * metadata_score
+            + weights.source_quality_weight * (1.0 / max(payload.source_quality_rank, 1))
+        )
+        candidates.append(
+            RetrievalResultItem(
+                chunk_id=str(row["Id"]),
+                doc_id=str(meta_dict.get("doc_id") or meta_dict.get("docId") or ""),
+                chunk_type=row["DocType"],
+                final_score=round(final_score, 4),
+                vector_score=round(vector_score, 4),
+                lexical_score=round(lexical_score, 4),
+                metadata_score=round(metadata_score, 4),
+                payload=payload,
+                raw_content=row["Content"],
+            )
+        )
+
+    ranked: list[RetrievalResultItem] = []
+    seen_methods: set[str] = set()
+    seen_content: set[str] = set()
+    remaining = candidates
+    while remaining and len(ranked) < top_k:
+
+        def selection_score(item: RetrievalResultItem) -> float:
+            method = item.payload.method_name or item.payload.method_id or ""
+            content = " ".join(item.raw_content.lower().split())
+            diversity = (
+                weights.method_diversity_weight
+                if method and method not in seen_methods
+                else 0.0
+            )
+            penalty = (
+                weights.duplicate_penalty_weight if content in seen_content else 0.0
+            )
+            return item.final_score + diversity - penalty
+
+        best = max(remaining, key=selection_score)
+        remaining.remove(best)
+        ranked.append(best)
+        seen_methods.add(best.payload.method_name or best.payload.method_id or "")
+        seen_content.add(" ".join(best.raw_content.lower().split()))
+
+    if ranked:
+        logger.info("Rubric retrieval completed result_count=%d", len(ranked))
+    return ranked
 
 
 class RetrievalRequest(APIModel):
@@ -205,7 +327,7 @@ class HybridRetrievalService:
         self,
         requests: list[dict[str, Any]],
     ) -> list[list[RetrievalResultItem]]:
-        """Batch search reference rubrics for multiple queries in a SINGLE Voyage embedding request."""
+        """Search several rubrics with one Voyage embedding request."""
         if not requests:
             return []
 
@@ -222,7 +344,6 @@ class HybridRetrievalService:
         uncached_indices: list[int] = []
         uncached_texts: list[str] = []
 
-        # 1. Check cache for each request
         for idx, req in enumerate(requests):
             query_text = (req.get("query_text") or "").strip()
             if not query_text:
@@ -234,7 +355,6 @@ class HybridRetrievalService:
             topic = req.get("topic")
             doc_type = req.get("doc_type")
             top_k = req.get("top_k", 3)
-
             cache_key = f"{subject}:{grade}:{topic}:{doc_type}:{top_k}:{query_text}"
             cached_result = self._cache.get(cache_key)
             if cached_result is not None:
@@ -251,27 +371,22 @@ class HybridRetrievalService:
         vectors_by_uncached_idx: list[list[float] | None] = [None] * len(uncached_texts)
         if uncached_texts:
             try:
-                logger.info(
-                    "⚡ [BATCH EMBEDDING] Requesting Voyage AI embeddings for %d batch queries in 1 API call...",
-                    len(uncached_texts),
-                )
                 embeddings = await self.embedding_service.embed_texts(
                     uncached_texts,
                     input_type="query",
                 )
                 if len(embeddings) != len(uncached_texts):
                     raise RetryableJobError("Embedding batch size mismatch")
-                for u_idx, emb in enumerate(embeddings):
-                    vectors_by_uncached_idx[u_idx] = emb
+                for uncached_idx, embedding in enumerate(embeddings):
+                    vectors_by_uncached_idx[uncached_idx] = embedding
             except RetryableJobError:
                 logger.warning(
                     "Batch embedding unavailable; using lexical retrieval",
                 )
 
-        # 3. Query pgvector / lexical search for each item
         conn = await self.get_db_connection()
         try:
-            for u_pos, original_idx in enumerate(uncached_indices):
+            for uncached_pos, original_idx in enumerate(uncached_indices):
                 req = requests[original_idx]
                 query_text = (req.get("query_text") or "").strip()
                 subject = req.get("subject")
@@ -279,13 +394,10 @@ class HybridRetrievalService:
                 topic = req.get("topic")
                 doc_type = req.get("doc_type")
                 top_k = req.get("top_k", 3)
-
-                query_vector = vectors_by_uncached_idx[u_pos]
-
                 items = await self._retrieve_rubrics_with_vector(
                     conn=conn,
                     query_text=query_text,
-                    query_vector=query_vector,
+                    query_vector=vectors_by_uncached_idx[uncached_pos],
                     subject=subject,
                     grade=grade,
                     topic=topic,
@@ -299,7 +411,7 @@ class HybridRetrievalService:
         finally:
             await conn.close()
 
-        return [res if res is not None else [] for res in results_by_index]
+        return [result if result is not None else [] for result in results_by_index]
 
     async def _retrieve_rubrics_with_vector(
         self,
@@ -312,10 +424,65 @@ class HybridRetrievalService:
         doc_type: str | None,
         top_k: int,
     ) -> list[RetrievalResultItem]:
-        """Internal SQL execution and hybrid scoring given a pre-computed query vector."""
+        """Run the topic-filtered hybrid query for one already embedded text."""
+        topic_tokens = tokenize_topic_filters(topic)
         if query_vector is not None:
             sql = """
-            WITH vector_matches AS (
+                WITH vector_matches AS (
+                    SELECT
+                        kc."Id",
+                        kc."Content",
+                        kc."DocType",
+                        kc."Subject",
+                        kc."Grade",
+                        kc."Metadata",
+                        kc."ContentHash",
+                        1 - (kce."Embedding" <=> $1) AS vec_score
+                    FROM knowledge_chunks kc
+                    INNER JOIN knowledge_chunk_embeddings kce
+                        ON kc."Id" = kce."KnowledgeChunkId"
+                    WHERE 1=1
+                        AND ($2::varchar IS NULL OR kc."Subject" = $2)
+                        AND ($3::integer IS NULL OR kc."Grade" = $3)
+                        AND ($4::varchar IS NULL OR kc."DocType" = $4)
+                        AND (
+                            $5::text[] IS NULL
+                            OR EXISTS (
+                                SELECT 1
+                                FROM unnest($5::text[]) AS tok(token)
+                                WHERE length(trim(tok.token)) > 0
+                                  AND (
+                                    kc."Metadata"->>'topic' ILIKE '%' || tok.token || '%'
+                                    OR tok.token ILIKE '%' || coalesce(kc."Metadata"->>'topic', '') || '%'
+                                  )
+                            )
+                        )
+                    ORDER BY kce."Embedding" <=> $1
+                    LIMIT 40
+                )
+                SELECT
+                    "Id",
+                    "Content",
+                    "DocType",
+                    "Subject",
+                    "Grade",
+                    "Metadata",
+                    vec_score
+                FROM vector_matches
+                ORDER BY vec_score DESC
+                LIMIT $6;
+                """
+            rows = await conn.fetch(
+                sql,
+                query_vector,
+                subject,
+                grade,
+                doc_type,
+                topic_tokens,
+                top_k,
+            )
+        else:
+            sql = """
                 SELECT
                     kc."Id",
                     kc."Content",
@@ -323,147 +490,41 @@ class HybridRetrievalService:
                     kc."Subject",
                     kc."Grade",
                     kc."Metadata",
-                    kc."ContentHash",
-                    1 - (kce."Embedding" <=> $1) AS vec_score
+                    0.0 AS vec_score
                 FROM knowledge_chunks kc
-                INNER JOIN knowledge_chunk_embeddings kce
-                    ON kc."Id" = kce."KnowledgeChunkId"
-                WHERE 1=1
-                    AND ($2::varchar IS NULL OR kc."Subject" = $2)
-                    AND ($3::integer IS NULL OR kc."Grade" = $3)
-                    AND ($4::varchar IS NULL OR kc."DocType" = $4)
-                ORDER BY kce."Embedding" <=> $1
-                LIMIT 50
-            )
-            SELECT
-                "Id",
-                "Content",
-                "DocType",
-                "Subject",
-                "Grade",
-                "Metadata",
-                vec_score
-            FROM vector_matches
-            ORDER BY vec_score DESC
-            LIMIT 50;
-            """
-            rows = await conn.fetch(
-                sql,
-                query_vector,
-                subject,
-                grade,
-                doc_type,
-            )
-        else:
-            sql = """
-            SELECT
-                kc."Id",
-                kc."Content",
-                kc."DocType",
-                kc."Subject",
-                kc."Grade",
-                kc."Metadata",
-                0.0 AS vec_score
-            FROM knowledge_chunks kc
-            WHERE kc."DocType" IN ('PARENT_DOC', 'CHILD_METHOD')
-                AND ($1::varchar IS NULL OR kc."Subject" = $1)
-                AND ($2::integer IS NULL OR kc."Grade" = $2)
-                AND ($3::varchar IS NULL OR kc."DocType" = $3)
-            ORDER BY kc."Id"
-            LIMIT 50;
-            """
+                WHERE kc."DocType" IN ('PARENT_DOC', 'CHILD_METHOD')
+                    AND ($1::varchar IS NULL OR kc."Subject" = $1)
+                    AND ($2::integer IS NULL OR kc."Grade" = $2)
+                    AND ($3::varchar IS NULL OR kc."DocType" = $3)
+                    AND (
+                        $4::text[] IS NULL
+                        OR EXISTS (
+                            SELECT 1
+                            FROM unnest($4::text[]) AS tok(token)
+                            WHERE length(trim(tok.token)) > 0
+                              AND (
+                                kc."Metadata"->>'topic' ILIKE '%' || tok.token || '%'
+                                OR tok.token ILIKE '%' || coalesce(kc."Metadata"->>'topic', '') || '%'
+                              )
+                        )
+                    )
+                ORDER BY kc."Id"
+                LIMIT 50;
+                """
             rows = await conn.fetch(
                 sql,
                 subject,
                 grade,
                 doc_type,
+                topic_tokens,
             )
 
-        results: list[RetrievalResultItem] = []
-        query_words = set(re.findall(r"\w+", query_text.lower()))
-
-        for row in rows:
-            meta_dict = row["Metadata"]
-            if isinstance(meta_dict, str):
-                try:
-                    meta_dict = json.loads(meta_dict)
-                except json.JSONDecodeError:
-                    logger.warning("Invalid chunk JSON chunk_id=%s", row["Id"])
-                    continue
-
-            try:
-                payload = ChunkPayload(**meta_dict)
-            except (ValidationError, TypeError):
-                logger.warning("Invalid chunk metadata chunk_id=%s", row["Id"])
-                continue
-
-            if not payload.checkpoints:
-                continue
-
-            v_score = float(row["vec_score"])
-
-            searchable_text = f"{row['Content']} {payload.raw_problem} {payload.method_name} {payload.final_answer}".lower()
-            content_words = set(re.findall(r"\w+", searchable_text))
-            intersection = query_words.intersection(content_words)
-            l_score = len(intersection) / max(len(query_words), 1)
-
-            m_score = 0.8
-            if subject and row["Subject"] == subject:
-                m_score += 0.1
-            if topic and topic.lower() in payload.topic.lower():
-                m_score += 0.1
-            m_score = min(m_score, 1.0)
-
-            final_score = (
-                (self.weights.vector_weight * v_score if query_vector else 0.0)
-                + self.weights.lexical_weight * l_score
-                + self.weights.metadata_weight * m_score
-                + self.weights.source_quality_weight
-                * (1.0 / max(payload.source_quality_rank, 1))
-            )
-
-            results.append(
-                RetrievalResultItem(
-                    chunk_id=str(row["Id"]),
-                    doc_id=payload.doc_id,
-                    chunk_type=row["DocType"],
-                    final_score=round(final_score, 4),
-                    vector_score=round(v_score, 4),
-                    lexical_score=round(l_score, 4),
-                    metadata_score=round(m_score, 4),
-                    payload=payload,
-                    raw_content=row["Content"],
-                )
-            )
-
-        # Greedy reranking rewards distinct methods and penalizes repeated content.
-        top_results: list[RetrievalResultItem] = []
-        seen_methods: set[str] = set()
-        seen_content: set[str] = set()
-        while results and len(top_results) < top_k:
-
-            def selection_score(item: RetrievalResultItem) -> float:
-                method = item.payload.method_name or item.payload.method_id or ""
-                content = " ".join(item.raw_content.lower().split())
-                return (
-                    item.final_score
-                    + (
-                        self.weights.method_diversity_weight
-                        if method and method not in seen_methods
-                        else 0.0
-                    )
-                    - (
-                        self.weights.duplicate_penalty_weight
-                        if content in seen_content
-                        else 0.0
-                    )
-                )
-
-            best = max(results, key=selection_score)
-            results.remove(best)
-            top_results.append(best)
-            seen_methods.add(best.payload.method_name or best.payload.method_id or "")
-            seen_content.add(" ".join(best.raw_content.lower().split()))
-
-        logger.info("Rubric retrieval completed result_count=%d", len(top_results))
-        return top_results
+        return map_retrieval_rows(
+            rows,
+            query_text=query_text,
+            subject=subject,
+            query_vector=query_vector,
+            weights=self.weights,
+            top_k=top_k,
+            topic=topic,
+        )

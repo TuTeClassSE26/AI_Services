@@ -29,6 +29,7 @@ from app.schemas.exam_imports import (
     SourceDocumentType,
     StructuredQuestion,
 )
+from app.services.assignment_generation.pipeline import AssignmentGenerationPipeline
 from app.services.content_processing.document_processor import (
     DocumentOcrClient,
     DocumentProcessor,
@@ -82,6 +83,9 @@ from app.services.exam_import_stages import (
     SourceDocument,
     StoredExamImportArtifacts,
     StructureResolver,
+)
+from app.workers.handlers.assignment_generation_handler import (
+    AssignmentGenerationHandler,
 )
 from app.workers.handlers.content_process_handler import ContentProcessHandler
 from app.workers.handlers.document_preview_handler import DocumentPreviewHandler
@@ -704,6 +708,14 @@ def build_worker_runtime(
     )
     runtime.register_essay_grading_handler(essay_handler)
 
+    assignment_pipeline = build_assignment_generation_pipeline(settings)
+    runtime.register_assignment_generation_handler(
+        AssignmentGenerationHandler(
+            pipeline=assignment_pipeline,
+            event_publisher=runtime.event_publisher,
+        )
+    )
+
     # 3. Register Content Process Handler
     resolved_content = content_pipeline or build_content_processing_pipeline(settings)
     runtime.register_content_process_handler(
@@ -729,6 +741,25 @@ def build_worker_runtime(
         )
     )
     return runtime
+
+
+def build_assignment_generation_pipeline(
+    settings: Settings,
+) -> AssignmentGenerationPipeline:
+    """Compose assignment generation with the shared retrieval and rubric services."""
+    assignment_model = settings.openai_assignment_chat_model.strip() or settings.openai_chat_model
+    assignment_settings = settings.model_copy(update={"openai_chat_model": assignment_model})
+    retrieval_service = build_retrieval_service(settings)
+    llm_client = OpenAIClient(assignment_settings)
+    return AssignmentGenerationPipeline(
+        settings=assignment_settings,
+        retrieval=retrieval_service,
+        llm=llm_client,
+        rubric_generator=RubricGeneratorService(
+            retrieval_service=retrieval_service,
+            llm_client=llm_client,
+        ),
+    )
 
 
 class ContentOcrClient(ImageOcrClient, DocumentOcrClient, Protocol):

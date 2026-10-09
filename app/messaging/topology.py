@@ -10,6 +10,9 @@ from aio_pika.abc import (
 )
 
 from app.core.config import Settings
+from app.schemas.assignment_generation import (
+    ASSIGNMENT_GENERATION_REQUESTED_ROUTING_KEY,
+)
 from app.schemas.content_processing import CONTENT_PROCESS_REQUESTED_ROUTING_KEY
 from app.schemas.document_previews import DOCUMENT_PREVIEW_REQUESTED_ROUTING_KEY
 from app.schemas.essay_grading import (
@@ -38,6 +41,8 @@ class DeclaredTopology:
     question_edit_retry_queue: AbstractQueue
     document_preview_queue: AbstractQueue
     document_preview_retry_queue: AbstractQueue
+    assignment_generation_queue: AbstractQueue
+    assignment_generation_retry_queue: AbstractQueue
     dead_letter_queue: AbstractQueue
 
 
@@ -168,6 +173,31 @@ async def declare_topology(
         routing_key=DOCUMENT_PREVIEW_REQUESTED_ROUTING_KEY,
     )
 
+    assignment_generation_queue = await channel.declare_queue(
+        settings.rabbitmq_assignment_generation_queue,
+        durable=True,
+        arguments={
+            "x-dead-letter-exchange": settings.rabbitmq_dead_letter_exchange,
+        },
+    )
+    await assignment_generation_queue.bind(
+        command_exchange,
+        routing_key=ASSIGNMENT_GENERATION_REQUESTED_ROUTING_KEY,
+    )
+
+    assignment_generation_retry_queue = await channel.declare_queue(
+        settings.rabbitmq_assignment_generation_retry_queue,
+        durable=True,
+        arguments={
+            "x-message-ttl": settings.rabbitmq_retry_delay_ms,
+            "x-dead-letter-exchange": settings.rabbitmq_command_exchange,
+        },
+    )
+    await assignment_generation_retry_queue.bind(
+        retry_exchange,
+        routing_key=ASSIGNMENT_GENERATION_REQUESTED_ROUTING_KEY,
+    )
+
     dead_letter_queue = await channel.declare_queue(
         settings.rabbitmq_dead_letter_queue,
         durable=True,
@@ -232,5 +262,7 @@ async def declare_topology(
         question_edit_retry_queue=question_edit_retry_queue,
         document_preview_queue=document_preview_queue,
         document_preview_retry_queue=document_preview_retry_queue,
+        assignment_generation_queue=assignment_generation_queue,
+        assignment_generation_retry_queue=assignment_generation_retry_queue,
         dead_letter_queue=dead_letter_queue,
     )

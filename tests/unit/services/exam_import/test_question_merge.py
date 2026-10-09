@@ -50,7 +50,10 @@ def test_merge_orphan_items_into_incomplete_stem() -> None:
     merged = merge_split_essay_questions(questions)
     assert len(merged) == 1
     assert "Câu 3" in merged[0].stem
-    assert "a) P đúng" in merged[0].stem
+    assert merged[0].question_type == "true_false"
+    assert [item.id for item in merged[0].statements] == ["a", "b"]
+    assert merged[0].statements[0].content == "P đúng"
+    assert "a)" not in merged[0].stem
     assert prev_id in merged[0].source_block_ids
     assert next_id in merged[0].source_block_ids
 
@@ -70,7 +73,9 @@ def test_merge_prefers_complete_rebuild() -> None:
     ]
     merged = merge_split_essay_questions(questions)
     assert len(merged) == 1
-    assert "a) P" in merged[0].stem
+    assert merged[0].question_type == "true_false"
+    assert [item.content for item in merged[0].statements] == ["P", "Q"]
+    assert "a)" not in merged[0].stem
 
 
 def test_renumber_sequences() -> None:
@@ -168,7 +173,8 @@ def test_merge_split_questions_runs_essay_then_mcq() -> None:
     ]
     merged = merge_split_questions(questions)
     assert len(merged) == 2
-    assert "a) P đúng" in merged[0].stem
+    assert merged[0].question_type == "true_false"
+    assert [item.content for item in merged[0].statements] == ["P đúng", "Q sai"]
     assert [c.label for c in merged[1].choices] == ["A", "B", "C", "D"]
 
 

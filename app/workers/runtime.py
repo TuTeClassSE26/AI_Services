@@ -5,6 +5,10 @@ from app.messaging.consumer import MessageConsumer
 from app.messaging.publisher import MessagePublisher
 from app.messaging.rabbitmq import RabbitMQConnection
 from app.messaging.topology import declare_topology
+from app.schemas.assignment_generation import (
+    ASSIGNMENT_GENERATION_REQUESTED_ROUTING_KEY,
+    AssignmentGenerationRequested,
+)
 from app.schemas.content_processing import (
     CONTENT_PROCESS_REQUESTED_ROUTING_KEY,
     ContentProcessRequested,
@@ -25,6 +29,9 @@ from app.schemas.exam_imports import (
 from app.schemas.question_edits import (
     QUESTION_EDIT_REQUESTED_ROUTING_KEY,
     QuestionEditRequested,
+)
+from app.workers.handlers.assignment_generation_handler import (
+    AssignmentGenerationHandler,
 )
 from app.workers.handlers.content_process_handler import ContentProcessHandler
 from app.workers.handlers.document_preview_handler import DocumentPreviewHandler
@@ -71,6 +78,12 @@ class WorkerRuntime:
         self._document_preview_consumer = MessageConsumer(
             self._connection,
             queue_name=settings.rabbitmq_document_preview_queue,
+            retry_exchange_name=settings.rabbitmq_retry_exchange,
+            max_retries=settings.rabbitmq_max_retries,
+        )
+        self._assignment_generation_consumer = MessageConsumer(
+            self._connection,
+            queue_name=settings.rabbitmq_assignment_generation_queue,
             retry_exchange_name=settings.rabbitmq_retry_exchange,
             max_retries=settings.rabbitmq_max_retries,
         )
@@ -159,6 +172,18 @@ class WorkerRuntime:
             handler.handle_terminal_failure,
         )
 
+    def register_assignment_generation_handler(
+        self,
+        handler: AssignmentGenerationHandler,
+    ) -> None:
+        """Register the assignment generation command handler."""
+        self._assignment_generation_consumer.register_handler(
+            ASSIGNMENT_GENERATION_REQUESTED_ROUTING_KEY,
+            AssignmentGenerationRequested,
+            handler.handle,
+            handler.handle_terminal_failure,
+        )
+
     async def start(self) -> None:
         """Connect to RabbitMQ, declare topology, and start consumers."""
         await self._connection.connect()
@@ -168,6 +193,7 @@ class WorkerRuntime:
         await self._content_consumer.start()
         await self._question_edit_consumer.start()
         await self._document_preview_consumer.start()
+        await self._assignment_generation_consumer.start()
         self._started = True
 
     async def close(self) -> None:
@@ -178,6 +204,7 @@ class WorkerRuntime:
             await self._content_consumer.stop()
             await self._question_edit_consumer.stop()
             await self._document_preview_consumer.stop()
+            await self._assignment_generation_consumer.stop()
         await self._connection.close()
         self._started = False
 

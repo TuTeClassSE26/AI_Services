@@ -160,6 +160,15 @@ class QuestionChoice(APIModel):
     source_block_ids: list[UUID] = Field(default_factory=list)
 
 
+class QuestionStatement(APIModel):
+    """One đúng/sai claim judged on its own. ``is_correct`` is set only from a printed key."""
+
+    id: str = Field(min_length=1, max_length=4)
+    content: str = Field(min_length=1)
+    is_correct: bool | None = None
+    source_block_ids: list[UUID] = Field(default_factory=list)
+
+
 class StructuredQuestion(APIModel):
     """Parsed question content, type, and source provenance."""
 
@@ -167,9 +176,10 @@ class StructuredQuestion(APIModel):
     sequence: int | None = Field(default=None, ge=1)
     stem: str = Field(min_length=1)
     choices: list[QuestionChoice] = Field(default_factory=list)
+    statements: list[QuestionStatement] = Field(default_factory=list)
     answer: str | None = None
     answers: list[str] = Field(default_factory=list)
-    question_type: Literal["mcq", "essay"] | None = None
+    question_type: Literal["mcq", "essay", "true_false"] | None = None
     image: str | None = None
     source_block_ids: list[UUID] = Field(default_factory=list)
     metadata: dict[str, Any] = Field(default_factory=dict)

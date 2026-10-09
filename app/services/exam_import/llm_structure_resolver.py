@@ -24,6 +24,7 @@ from app.schemas.exam_imports import (
     CandidateSource,
     DocumentBlock,
     QuestionChoice,
+    QuestionStatement,
     ReviewIssue,
     ReviewIssueType,
     StructuredQuestion,
@@ -37,6 +38,7 @@ from app.services.exam_import.latex_postprocess import (
     apply_latex_postprocess,
 )
 from app.services.exam_import.media_crop import CroppedMedia
+from app.services.exam_import.question_merge import split_stem_statements
 from app.services.exam_import.formula_decision import looks_like_ocr_garbage
 from app.services.exam_import.question_merge import (
     UnfinishedQuestion,
@@ -85,6 +87,28 @@ class ExtractedChoice(_LlmStructuredModel):
         return [str(item) for item in value]
 
 
+class ExtractedStatement(_LlmStructuredModel):
+    """One đúng/sai statement. Do not solve it."""
+
+    id: str = Field(description="Statement label such as a, b, c, or d.")
+    content: str = Field(description="Statement text, including inline LaTeX.")
+    is_correct: bool | None = Field(
+        default=None,
+        description="Printed Đúng/Sai key only. Null unless the page prints the key.",
+    )
+    source_block_ids: list[str] = Field(
+        default_factory=list,
+        description="Document block IDs that contributed to this statement.",
+    )
+
+    @field_validator("source_block_ids", mode="before")
+    @classmethod
+    def _stringify_block_ids(cls, value: Any) -> list[str]:
+        if not value:
+            return []
+        return [str(item) for item in value]
+
+
 class ExtractedQuestionItem(_LlmStructuredModel):
     """Internal model for structured question extraction from LLM."""
 
@@ -114,9 +138,19 @@ class ExtractedQuestionItem(_LlmStructuredModel):
         default_factory=list,
         description="MCQ correct option labels (one or many). Empty for essay.",
     )
-    question_type: Literal["mcq", "essay"] | None = Field(
+    statements: list[ExtractedStatement] = Field(
+        default_factory=list,
+        description=(
+            "Đúng/sai claims labeled a–h. Empty for mcq and essay. "
+            "Do not copy these lines into the stem."
+        ),
+    )
+    question_type: Literal["mcq", "essay", "true_false"] | None = Field(
         default=None,
-        description="mcq when A/B/C/D choices exist; essay for tự luận / chứng minh.",
+        description=(
+            "mcq when A/B/C/D choices exist; true_false for đúng/sai statements "
+            "without an A–D layer; essay for tự luận / chứng minh."
+        ),
     )
     image: str | None = Field(
         default=None,
@@ -175,8 +209,11 @@ class CutClassificationItem(_LlmStructuredModel):
         default=None,
         description="Câu number from the parser draft.",
     )
-    question_type: Literal["mcq", "essay"] = Field(
-        description="mcq if A-H options exist or belong in choices; else essay.",
+    question_type: Literal["mcq", "essay", "true_false"] = Field(
+        description=(
+            "mcq if A-H options exist; true_false for đúng/sai a)–d) claims "
+            "without A–D; essay for tính/chứng minh/biện luận."
+        ),
     )
     choices: list[ExtractedChoice] = Field(
         default_factory=list,
@@ -193,7 +230,8 @@ class CutClassificationResponse(_LlmStructuredModel):
 _CLASSIFY_PROMPT = """You classify exam questions already cut by a parser.
 Do not rewrite stems. Do not extract new questions. Do not invent answers.
 question_type=mcq if A-H options exist or should be moved from the stem into choices.
-Otherwise question_type=essay.
+question_type=true_false when a)–d) are claims to mark Đúng or Sai and there is no A–D layer.
+question_type=essay for tự luận tasks (tính, chứng minh, biện luận, vẽ).
 If A-D sit inside the stem as options, copy them into choices.
 Keep each sequence as given. JSON only.
 """
@@ -226,8 +264,9 @@ Output schema (strict JSON fields):
 - questions[].sequence: Câu number when visible
 - questions[].stem: Markdown + $LaTeX$ in block order
 - questions[].choices: [{label, content, source_block_ids}] for MCQ
-- questions[].question_type: "mcq" or "essay"
-- questions[].answers: correct MCQ label(s); empty for essay
+- questions[].question_type: "mcq", "true_false", or "essay"
+- questions[].statements: for true_false only, [{id, content}] with id a–h. Do not solve. is_correct null unless the page prints Đúng/Sai.
+- questions[].answers: correct MCQ label(s); empty for essay and true_false
 - questions[].answer: comma-joined answers or null for essay
 - questions[].image: fig_*.png / table_*.png or null
 - questions[].source_block_ids: every block used for that question
@@ -237,8 +276,9 @@ Rules:
 - question_type="mcq" if A/B/C/D options exist; options ONLY in choices.
 - LaTeX `\\begin{itemize}...\\item[A.]...\\end{itemize}` is a choice list — put those items in `choices`, never leave A–D in the stem. A later page that continues with `\\item[C.]` / `\\item[D.]` (no new `Câu N`) belongs to the open question.
 - Preserve math delimiters `$...$` / `$$...$$` / `\\(...\\)` / `\\[...\\]`, LaTeX `tabular`, `<smiles>…</smiles>`, and `![](filename)` for figures. Never rewrite `$y=f(x)$` as `(y=f(x))`. Never convert LaTeX `tabular` or replace tables or images with `[table:]` or `[image:]` placeholders.
-- question_type="essay" for tự luận / chứng minh / đúng-sai without A–D; choices=[].
-- PHẦN II (Đúng/Sai): ONE question per "Câu N"; stem AND a)b)c)d) in same content — never split.
+- question_type="true_false" for đúng/sai claims without A–D. Put each a)–h) line in statements, not in the stem and not in choices.
+- question_type="essay" for tự luận / chứng minh / biện luận / vẽ. Essay sub-tasks stay in the stem. choices=[].
+- PHẦN II (Đúng/Sai): ONE question per "Câu N". Stem is the situation. a)b)c)d) are statements — never split them into extra questions and never leave them only inside the stem.
 - unfinished_from_previous_page: merge continuation into ONE question; no orphan a)b)c)d).
 - If page ends mid-stem without a)b)c)d), emit partial essay so next page can merge.
 - PHẦN III (trả lời ngắn): one object per "Câu N".
@@ -823,15 +863,33 @@ class LLMStructureResolver:
                 answers = []
             question_type = q.question_type
             if question_type is None:
-                question_type = "mcq" if q.choices or answers else "essay"
-            if question_type == "essay":
+                if q.statements:
+                    question_type = "true_false"
+                else:
+                    question_type = "mcq" if q.choices or answers else "essay"
+            if question_type in {"essay", "true_false"}:
                 answers = []
             answer = ",".join(answers) if answers else None
+            statements = _to_question_statements(q.statements)
+            if question_type == "true_false" and not statements:
+                lifted_stem, lifted = split_stem_statements(stem)
+                if lifted:
+                    stem = lifted_stem or stem
+                    statements = lifted
+            if question_type == "true_false":
+                choices: list[QuestionChoice] = []
+            else:
+                choices = _to_question_choices(q.choices)
+            if not self._allow_answer_extraction:
+                statements = [
+                    item.model_copy(update={"is_correct": None}) for item in statements
+                ]
             questions.append(
                 StructuredQuestion(
                     sequence=q.sequence if q.sequence and q.sequence >= 1 else None,
                     stem=stem,
-                    choices=_to_question_choices(q.choices),
+                    choices=choices,
+                    statements=statements,
                     answer=answer,
                     answers=answers,
                     question_type=question_type,
@@ -1524,8 +1582,18 @@ def _apply_cut_classifications(
             recovered = _to_question_choices(item.choices)
             if recovered:
                 choices = recovered
+        statements = list(original.statements)
+        stem = original.stem
         if item.question_type == "essay":
             choices = []
+            statements = []
+        if item.question_type == "true_false":
+            choices = []
+            if not statements:
+                lifted_stem, lifted = split_stem_statements(stem)
+                if lifted:
+                    stem = lifted_stem or stem
+                    statements = lifted
         metadata = dict(original.metadata or {})
         metadata.pop("ambiguous", None)
         metadata["classified_by"] = "gpt"
@@ -1534,11 +1602,31 @@ def _apply_cut_classifications(
                 update={
                     "question_type": item.question_type,
                     "choices": choices,
+                    "statements": statements,
+                    "stem": stem,
                     "metadata": metadata,
                 }
             )
         )
     return applied
+
+
+def _to_question_statements(items: list[ExtractedStatement]) -> list[QuestionStatement]:
+    statements: list[QuestionStatement] = []
+    for item in items:
+        label = item.id.strip().lower()[:1]
+        content = normalize_math_delimiters_outside_tables(item.content.strip())
+        if not label or not content:
+            continue
+        statements.append(
+            QuestionStatement(
+                id=label,
+                content=content,
+                is_correct=item.is_correct,
+                source_block_ids=_to_uuids(item.source_block_ids),
+            )
+        )
+    return statements
 
 
 def _to_question_choices(items: list[ExtractedChoice]) -> list[QuestionChoice]:
@@ -1574,7 +1662,7 @@ def _normalize_answers(
     question_type: str | None,
     choices: list[ExtractedChoice] | list[QuestionChoice],
 ) -> list[str]:
-    if question_type == "essay":
+    if question_type in {"essay", "true_false"}:
         return []
     has_key = bool(answers) or bool((answer or "").strip())
     if question_type is None and not choices and not has_key:

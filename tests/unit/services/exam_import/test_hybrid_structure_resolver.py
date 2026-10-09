@@ -467,8 +467,9 @@ async def test_hybrid_skips_gpt_for_instructions_and_true_false() -> None:
     llm.classify_cut_questions.assert_not_called()
     llm.resolve.assert_not_called()
     assert len(questions) == 2
-    assert questions[0].question_type == "essay"
+    assert questions[0].question_type == "true_false"
     assert questions[0].choices == []
+    assert [item.id for item in questions[0].statements] == ["a", "b", "c", "d"]
     assert questions[1].question_type == "essay"
     assert "Sử dụng các thông tin" not in questions[1].stem
     assert "khung dây dẫn phẳng" in questions[1].stem

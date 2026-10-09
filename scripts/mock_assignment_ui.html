@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tạo bài tập</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; font: 16px/1.5 "Segoe UI", sans-serif; background: #f4f1ea; color: #1c1915; }
+    main { max-width: 880px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    p.lead { margin: 0 0 24px; color: #5c564c; }
+    form, article { background: #fffdf8; border: 1px solid #e4ddd0; border-radius: 12px; padding: 20px; }
+    form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #5c564c; }
+    input, select { font: inherit; color: inherit; border: 1px solid #d9d0c3; border-radius: 8px; padding: 8px 10px; background: #fff; }
+    .actions { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; }
+    button { font: inherit; font-weight: 650; color: #fffdf8; background: #8f3d2c; border: 0; border-radius: 8px; padding: 10px 18px; cursor: pointer; }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    #status { color: #5c564c; }
+    #paper { display: grid; gap: 16px; margin-top: 20px; }
+    article h2 { margin: 0 0 8px; font-size: 18px; }
+    .badge { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 650; }
+    .passed { background: #e5f2e4; color: #1d6b32; }
+    .needs_review { background: #fdecc8; color: #8a5a00; }
+    .reasons, .meta { color: #5c564c; font-size: 14px; }
+    ol { margin: 8px 0; padding-left: 1.2em; }
+    li.key { font-weight: 650; }
+    details { margin-top: 8px; }
+    pre { white-space: pre-wrap; font: 14px/1.45 ui-monospace, Consolas, monospace; }
+    .error { color: #8f1d1d; }
+    @media (max-width: 720px) { form { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Tạo bài tập</h1>
+    <p class="lead">Form này đóng vai giáo viên. Tiến trình local đóng vai Backend và chuyển yêu cầu sang AI đang chạy ở cổng 8000. Tạo một đề thường mất vài phút.</p>
+    <form id="form">
+      <label>Môn<input name="subject" value="Toán" required /></label>
+      <label>Lớp<input name="grade" type="number" min="1" max="12" value="10" required /></label>
+      <label>Độ khó
+        <select name="difficulty">
+          <option value="easy">Dễ</option>
+          <option value="medium" selected>Trung bình</option>
+          <option value="hard">Khó</option>
+        </select>
+      </label>
+      <label>Chương<input name="chapter" value="Chương 2" required /></label>
+      <label>Chủ đề<input name="topic" value="Chương 2" required /></label>
+      <label>Điểm mỗi câu<input name="score" type="number" min="0.5" step="0.5" value="1" required /></label>
+      <label>Trắc nghiệm<input name="mcq" type="number" min="0" value="2" required /></label>
+      <label>Đúng/sai<input name="trueFalse" type="number" min="0" value="0" required /></label>
+      <label>Tự luận<input name="essay" type="number" min="0" value="1" required /></label>
+      <div class="actions">
+        <button type="submit">Tạo bài tập</button>
+        <span id="status"></span>
+      </div>
+    </form>
+    <section id="paper"></section>
+  </main>
+  <script>
+    const form = document.querySelector("#form");
+    const statusNode = document.querySelector("#status");
+    const paper = document.querySelector("#paper");
+    const button = form.querySelector("button");
+
+    function field(item, camel, snake) {
+      if (item[camel] !== undefined && item[camel] !== null) return item[camel];
+      return item[snake];
+    }
+
+    function payloadFromForm(data) {
+      const mcq = Number(data.get("mcq"));
+      const trueFalse = Number(data.get("trueFalse"));
+      const essay = Number(data.get("essay"));
+      const count = mcq + trueFalse + essay;
+      const level = data.get("difficulty");
+      const difficulty = { easy: 0, medium: 0, hard: 0 };
+      difficulty[level] = 1;
+      return {
+        subject: data.get("subject"),
+        grade: Number(data.get("grade")),
+        chapter: data.get("chapter"),
+        topics: [data.get("topic")],
+        questionCount: count,
+        questionDistribution: { mcq, trueFalse, essay },
+        difficultyDistribution: difficulty,
+        totalScore: count * Number(data.get("score")),
+      };
+    }
+
+    function choiceList(item) {
+      const choices = item.choices;
+      if (!Array.isArray(choices)) return "";
+      const labels = field(item, "correctLabels", "correct_labels") || [];
+      const model = field(item, "modelAnswer", "model_answer") || "";
+      const items = choices.map((choice) => {
+        const label = String(choice.label || "");
+        const marked = labels.includes(label) ? " key" : "";
+        return `<li class="${marked.trim()}"><strong>${label}.</strong> ${choice.content || ""}</li>`;
+      }).join("");
+      return `<ol>${items}</ol><p class="meta">Key đã kiểm: ${labels.join(", ") || "(trống)"}. Model chọn: ${model || "(trống)"}.</p>`;
+    }
+
+    function statementList(item) {
+      const statements = item.statements;
+      if (!Array.isArray(statements)) return "";
+      const items = statements.map((statement) => {
+        const verdict = field(statement, "isCorrect", "is_correct");
+        const model = field(statement, "modelIsCorrect", "model_is_correct");
+        return `<li><strong>${statement.id}.</strong> ${statement.content || ""} <span class="meta">(đã kiểm: ${verdict}, model: ${model})</span></li>`;
+      }).join("");
+      return `<ol>${items}</ol>`;
+    }
+
+    function essayBlock(item) {
+      const method = field(item, "solutionMethod", "solution_method");
+      if (!method || typeof method !== "object") return "";
+      const checkpoints = Array.isArray(method.checkpoints) ? method.checkpoints : [];
+      const rows = checkpoints.map((checkpoint) => {
+        const order = field(checkpoint, "stepOrder", "step_order");
+        const outcome = field(checkpoint, "expectedOutcome", "expected_outcome") || "";
+        return `<li><strong>${order}. ${checkpoint.name || ""}</strong><br />${outcome}</li>`;
+      }).join("");
+      const answer = field(item, "finalAnswer", "final_answer") || "(trống)";
+      const name = field(method, "methodName", "method_name") || "";
+      return `<p class="meta">${name} · ${checkpoints.length} mốc</p><p>Đáp án cuối: ${answer}</p><ol>${rows}</ol>`;
+    }
+
+    function renderQuestion(item) {
+      const status = field(item, "verificationStatus", "verification_status") || "";
+      const reasons = field(item, "rejectReasons", "reject_reasons") || [];
+      const chunks = field(item, "retrievedChunkIds", "retrieved_chunk_ids") || [];
+      const kind = field(item, "questionType", "question_type") || "";
+      const solution = item.solution ? `<details><summary>Lời giải model</summary><pre>${item.solution}</pre></details>` : "";
+      const reasonText = reasons.length ? `<p class="reasons">Xem lại: ${reasons.join("; ")}</p>` : "";
+      const chunkText = chunks.length ? `<p class="meta">Chunk: ${chunks.join(", ")}</p>` : `<p class="meta">Không có chunk.</p>`;
+      return `<article>
+        <h2>Câu ${item.sequence} · ${kind}<span class="badge ${status}">${status}</span></h2>
+        <p>${item.stem || ""}</p>
+        ${reasonText}
+        ${choiceList(item)}
+        ${statementList(item)}
+        ${essayBlock(item)}
+        ${chunkText}
+        ${solution}
+      </article>`;
+    }
+
+    function typeset() {
+      if (!window.renderMathInElement) return;
+      window.renderMathInElement(paper, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\\[", right: "\\]", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false },
+        ],
+        throwOnError: false,
+      });
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const payload = payloadFromForm(new FormData(form));
+      if (payload.questionCount < 1) {
+        statusNode.textContent = "Cần ít nhất một câu.";
+        statusNode.className = "error";
+        return;
+      }
+      button.disabled = true;
+      statusNode.className = "";
+      statusNode.textContent = "Đang tạo đề. Có thể mất vài phút.";
+      paper.replaceChildren();
+      try {
+        const response = await fetch("/api/assignments", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const body = await response.json();
+        if (!response.ok) {
+          const detail = body.detail || body.message || JSON.stringify(body);
+          throw new Error(typeof detail === "string" ? detail : JSON.stringify(detail));
+        }
+        const questions = Array.isArray(body.questions) ? body.questions : [];
+        paper.innerHTML = questions.map(renderQuestion).join("");
+        typeset();
+        statusNode.textContent = `Đã tạo ${questions.length} câu.`;
+      } catch (error) {
+        statusNode.textContent = error.message || "Không tạo được đề.";
+        statusNode.className = "error";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

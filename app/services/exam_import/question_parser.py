@@ -11,6 +11,7 @@ from app.schemas.exam_imports import (
     BlockType,
     DocumentBlock,
     QuestionChoice,
+    QuestionStatement,
     StructuredQuestion,
 )
 from app.services.exam_import.markdown_math import (
@@ -187,8 +188,9 @@ class ParsedQuestionDraft:
     section_kind: str | None = None
     page_numbers: list[int] = field(default_factory=list)
     last_kind: OpenKind = "text"
-    question_type: Literal["mcq", "essay"] | None = None
+    question_type: Literal["mcq", "essay", "true_false"] | None = None
     choices: list[QuestionChoice] = field(default_factory=list)
+    statements: list[QuestionStatement] = field(default_factory=list)
     has_list_item: bool = False
     has_multiple_choice_parent: bool = False
 
@@ -242,10 +244,22 @@ class ParsedQuestionDraft:
             )
             for choice in self.choices
         ]
+        statements = [
+            QuestionStatement(
+                id=statement.id,
+                content=normalize_math_delimiters_outside_tables(
+                    normalize_mathpix_list_markup(statement.content)
+                ),
+                is_correct=statement.is_correct,
+                source_block_ids=list(statement.source_block_ids),
+            )
+            for statement in self.statements
+        ]
         return StructuredQuestion(
             sequence=self.sequence,
             stem=stem,
             choices=choices,
+            statements=statements,
             answer=None,
             image=first_markdown_image_filename(stem),
             source_block_ids=list(self.source_block_ids),
@@ -764,8 +778,9 @@ def _classify_and_materialize(draft: ParsedQuestionDraft) -> None:
         return
     if kind is InternalQuestionKind.TRUE_FALSE:
         draft.question_type = public_question_type(kind)
-        draft.choices = [_candidate_to_choice(item) for item in draft.choice_candidates]
-        draft.body = _body_with_formatted_subs(draft.body)
+        draft.choices = []
+        draft.statements = _statements_from_subs(sub_parts)
+        draft.body = [part for part in draft.body if part.kind != "sub"]
         return
     if kind is InternalQuestionKind.ESSAY:
         draft.question_type = public_question_type(kind)
@@ -797,6 +812,43 @@ def _body_with_formatted_subs(parts: list[BodyPart]) -> list[BodyPart]:
         else:
             rendered.append(part)
     return rendered
+
+
+_PRINTED_VERDICT = re.compile(
+    r"^(?P<body>.+?)\s*[|\-–—]\s*(?P<verdict>đúng|sai|Đ|S)\s*$",
+    re.IGNORECASE,
+)
+
+
+def _statements_from_subs(parts: list[BodyPart]) -> list[QuestionStatement]:
+    statements: list[QuestionStatement] = []
+    for part in parts:
+        content, verdict = _split_printed_verdict(part.text.strip())
+        if not content:
+            content = "…"
+        statements.append(
+            QuestionStatement(
+                id=part.label,
+                content=content,
+                is_correct=verdict,
+                source_block_ids=list(part.source_block_ids),
+            )
+        )
+    return statements
+
+
+def _split_printed_verdict(content: str) -> tuple[str, bool | None]:
+    """Split a trailing printed Đúng/Sai marker. Do not infer a key from the claim."""
+    match = _PRINTED_VERDICT.match(content)
+    if match is None:
+        return content, None
+    word = match.group("verdict").casefold()
+    body = match.group("body").strip()
+    if word in {"đúng", "đ"}:
+        return body, True
+    if word in {"sai", "s"}:
+        return body, False
+    return content, None
 
 
 def _format_substatement(label: str, content: str) -> str:
@@ -861,6 +913,28 @@ def _consume_body_line(
         _append_substatement(draft, label, content, block)
         return
 
+    inline = _split_inline_statements(line)
+    if inline is not None:
+        draft.add_block(block)
+        assigned.add(block.block_id)
+        prefix = line[: _INLINE_STATEMENT.search(line).start()].strip()
+        if prefix:
+            draft.body.append(
+                BodyPart(kind="text", text=prefix, source_block_ids=[block.block_id])
+            )
+            draft.last_kind = "text"
+        for label, content in inline:
+            _append_substatement(draft, label, content, block)
+        return
+
+    table_statement = _parse_table_statement(line)
+    if table_statement is not None:
+        label, content = table_statement
+        draft.add_block(block)
+        assigned.add(block.block_id)
+        _append_substatement(draft, label, content, block)
+        return
+
     draft.add_block(block)
     assigned.add(block.block_id)
     if _should_continue_open_marker(draft, block):
@@ -868,6 +942,49 @@ def _consume_body_line(
         return
     draft.body.append(BodyPart(kind="text", text=line, source_block_ids=[block.block_id]))
     draft.last_kind = "text"
+
+
+_INLINE_STATEMENT = re.compile(
+    r"(?:(?<=^)|(?<=\s))(?:\(([a-h])\)|([a-h])\))\s+",
+)
+_VERDICT_HEADER = re.compile(r"đúng|sai", re.IGNORECASE)
+
+
+def _split_inline_statements(line: str) -> list[tuple[str, str]] | None:
+    """Split one line that contains at least two a) b) claims."""
+    matches = list(_INLINE_STATEMENT.finditer(line or ""))
+    if len(matches) < 2:
+        return None
+    parts: list[tuple[str, str]] = []
+    for index, match in enumerate(matches):
+        label = (match.group(1) or match.group(2) or "").lower()
+        start = match.end()
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(line)
+        content = line[start:end].strip(" \t.;")
+        parts.append((label, content))
+    return parts
+
+
+def _parse_table_statement(line: str) -> tuple[str, str] | None:
+    """Read an a) claim from a markdown row, including a Đúng/Sai column."""
+    text = (line or "").strip()
+    if not text.startswith("|"):
+        return None
+    cells = [cell.strip() for cell in text.strip("|").split("|")]
+    if not cells:
+        return None
+    parsed = _parse_substatement_line(cells[0])
+    if parsed is None:
+        return None
+    label, content = parsed
+    extras = [
+        cell
+        for cell in cells[1:]
+        if cell and _VERDICT_HEADER.fullmatch(cell) is None
+    ]
+    if not content and extras:
+        content = extras[0]
+    return label, content
 
 
 def _parse_substatement_line(line: str) -> tuple[str, str] | None:
@@ -1166,6 +1283,8 @@ def _section_kind_from_chrome(text: str) -> str | None:
         return None
     if "đúng" in compact and "sai" in compact:
         return "true_false"
+    if "mỗi ý" in compact and "đúng" in compact:
+        return "true_false"
     if "chỉ chọn một phương án" in compact:
         return "mcq"
     if "tự luận" in compact:
@@ -1178,7 +1297,8 @@ def _section_kind_from_chrome(text: str) -> str | None:
 def _heading_with_chrome_kind(
     heading: HeadingCandidate, text: str
 ) -> HeadingCandidate:
-    kind = heading.kind or _section_kind_from_chrome(text)
+    chrome = _section_kind_from_chrome(text)
+    kind = "true_false" if chrome == "true_false" else (heading.kind or chrome)
     if kind == heading.kind:
         return heading
     return HeadingCandidate(

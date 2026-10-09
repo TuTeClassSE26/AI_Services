@@ -1,0 +1,304 @@
+[
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C07_B19_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 19: Phương trình đường thẳng",
+      "difficulty_level": "Nhận biết",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình tổng quát",
+        "đường thẳng",
+        "ax+by+c=0"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 7, Bài 19. Nhận biết phương trình tổng quát của đường thẳng."
+    },
+    "raw_data": {
+      "raw_problem": "Phương trình nào sau đây là phương trình tổng quát của một đường thẳng trong mặt phẳng? a) $2x-3y+1=0$; b) $x^2+y^2=1$; c) $y=x^2$.",
+      "official_solution": "a) Dạng $ax+by+c=0$ với $(a;b)\\ne(0;0)$ là phương trình đường thẳng. b) Là đường tròn. c) Là parabol."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình tổng quát của đường thẳng là $ax+by+c=0$ với $a^2+b^2\\ne 0$.",
+      "final_answer": "$a)$ Đường thẳng; $b)$ Không; $c)$ Không.",
+      "strategy_steps": [
+        "Bước 1: Nhắc dạng tổng quát.",
+        "Bước 2: Đối chiếu từng phương trình."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đối chiếu dạng tổng quát",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Ý a",
+              "expected_outcome": "$2x-3y+1=0$ là đường thẳng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Ý b",
+              "expected_outcome": "$x^2+y^2=1$ là đường tròn.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Ý c",
+              "expected_outcome": "$y=x^2$ là parabol.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm phương trình bậc hai với đường thẳng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C07_B19_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 19: Phương trình đường thẳng",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "điểm thuộc đường thẳng",
+        "thay tọa độ"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 7, Bài 19. Kiểm tra điểm thuộc đường thẳng và viết phương trình qua hai điểm."
+    },
+    "raw_data": {
+      "raw_problem": "Cho đường thẳng $\\Delta: 3x-y+2=0$. a) Điểm $A(0;2)$ có thuộc $\\Delta$ không? b) Tìm giao điểm của $\\Delta$ với trục Ox.",
+      "official_solution": "a) $3\\cdot 0-2+2=0$ nên $A$ thuộc $\\Delta$. b) Giao Ox khi $y=0$: $3x+2=0\\Leftrightarrow x=-\\dfrac{2}{3}$, điểm $\\left(-\\dfrac{2}{3};0\\right)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điểm thuộc đường thẳng khi tọa độ thỏa phương trình; giao Ox khi $y=0$.",
+      "final_answer": "$a)$ Có; $b)$ $\\left(-\\dfrac{2}{3};0\\right)$.",
+      "strategy_steps": [
+        "Bước 1: Thay tọa độ điểm vào phương trình.",
+        "Bước 2: Cho y=0 để tìm giao Ox."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Thay tọa độ vào phương trình",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra A",
+              "expected_outcome": "$3\\cdot 0-2+2=0$ nên A thuộc đường thẳng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giao Ox",
+              "expected_outcome": "Giao Ox là $\\left(-\\dfrac{2}{3};0\\right)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm dấu khi thay tọa độ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C07_B19_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 19: Phương trình đường thẳng",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ pháp tuyến",
+        "hệ số góc",
+        "phương trình đường thẳng"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 7, Bài 19. Xác định vectơ pháp tuyến và hệ số góc từ phương trình tổng quát."
+    },
+    "raw_data": {
+      "raw_problem": "Cho đường thẳng $d: 2x+4y-3=0$. a) Chỉ ra một vectơ pháp tuyến của $d$. b) Viết phương trình theo hệ số góc (nếu có).",
+      "official_solution": "a) $\\vec{n}=(2;4)$ hoặc $\\vec{n}=(1;2)$. b) $4y=-2x+3\\Leftrightarrow y=-\\dfrac{1}{2}x+\\dfrac{3}{4}$, hệ số góc $k=-\\dfrac{1}{2}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Với $ax+by+c=0$, $\\vec{n}=(a;b)$ là pháp tuyến; nếu $b\\ne 0$ thì $y=-\\dfrac{a}{b}x-\\dfrac{c}{b}$.",
+      "final_answer": "$a)$ $\\vec{n}=(2;4)$; $b)$ $y=-\\dfrac{1}{2}x+\\dfrac{3}{4}$.",
+      "strategy_steps": [
+        "Bước 1: Đọc hệ số a,b làm pháp tuyến.",
+        "Bước 2: Giải theo y để lấy hệ số góc."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đọc pháp tuyến và đổi dạng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Pháp tuyến",
+              "expected_outcome": "$\\vec{n}=(2;4)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Hệ số góc",
+              "expected_outcome": "$k=-\\dfrac{1}{2}$, phương trình $y=-\\dfrac{1}{2}x+\\dfrac{3}{4}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy nhầm vectơ chỉ phương làm pháp tuyến."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C07_B19_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 19: Phương trình đường thẳng",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "đường thẳng qua hai điểm",
+        "phương trình tham số",
+        "tổng quát"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 7, Bài 19. Viết phương trình đường thẳng đi qua hai điểm cho trước."
+    },
+    "raw_data": {
+      "raw_problem": "Viết phương trình tổng quát của đường thẳng đi qua $A(1;2)$ và $B(3;-2)$.",
+      "official_solution": "Vectơ chỉ phương $\\overrightarrow{AB}=(2;-4)$. Pháp tuyến có thể lấy $\\vec{n}=(2;1)$ vì $2\\cdot 2+1\\cdot(-4)=0$. Phương trình: $2(x-1)+1(y-2)=0\\Leftrightarrow 2x+y-4=0$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đường thẳng qua hai điểm có chỉ phương $\\overrightarrow{AB}$; phương trình lập từ điểm và pháp tuyến vuông góc với chỉ phương.",
+      "final_answer": "$2x+y-4=0$.",
+      "strategy_steps": [
+        "Bước 1: Tìm vectơ chỉ phương.",
+        "Bước 2: Chọn pháp tuyến vuông góc.",
+        "Bước 3: Viết phương trình qua một điểm."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Chỉ phương và pháp tuyến",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Vectơ AB",
+              "expected_outcome": "$\\overrightarrow{AB}=(2;-4)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Phương trình",
+              "expected_outcome": "Nhận $2x+y-4=0$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra",
+              "expected_outcome": "A và B đều thỏa phương trình.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng nhầm pháp tuyến không vuông góc với AB."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C07_B19_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 19: Phương trình đường thẳng",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "khoảng cách từ điểm đến đường thẳng",
+        "công thức khoảng cách"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 7, Bài 19. Tính khoảng cách từ một điểm đến đường thẳng."
+    },
+    "raw_data": {
+      "raw_problem": "Tính khoảng cách từ điểm $M(1;-1)$ đến đường thẳng $3x-4y+5=0$.",
+      "official_solution": "$d(M,\\Delta)=\\dfrac{|3\\cdot 1-4\\cdot(-1)+5|}{\\sqrt{3^2+(-4)^2}}=\\dfrac{|3+4+5|}{5}=\\dfrac{12}{5}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách từ $M(x_0;y_0)$ đến $ax+by+c=0$ là $\\dfrac{|ax_0+by_0+c|}{\\sqrt{a^2+b^2}}$.",
+      "final_answer": "$\\dfrac{12}{5}$.",
+      "strategy_steps": [
+        "Bước 1: Thay tọa độ vào tử số tuyệt đối.",
+        "Bước 2: Chia cho chuẩn pháp tuyến."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Công thức khoảng cách",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tử",
+              "expected_outcome": "$|3-4(-1)+5|=12$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính mẫu",
+              "expected_outcome": "$\\sqrt{9+16}=5$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kết luận",
+              "expected_outcome": "$d=\\dfrac{12}{5}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên dấu绝对值 ở tử số."
+      ]
+    }
+  }
+]

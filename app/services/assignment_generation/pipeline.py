@@ -1,0 +1,782 @@
+"""Run blueprint allocation, then generate and verify questions in kind batches."""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+import uuid
+from collections import OrderedDict
+from collections.abc import Awaitable, Callable
+
+from app.core.config import Settings
+from app.schemas.assignment_generation import (
+    AssignmentGenerationResult,
+    GeneratedEssay,
+    GeneratedMcq,
+    GeneratedTrueFalse,
+    McqChoice,
+    McqDraft,
+    QuestionBlueprint,
+    QuestionKind,
+    TeacherRequest,
+    TrueFalseDraft,
+    TrueFalseDraftWithSolution,
+    TrueFalseStatement,
+    VerificationStatus,
+)
+from app.services.assignment_generation.blueprint import BlueprintError, build_blueprint
+from app.services.assignment_generation.context_builder import (
+    GenerationContext,
+    build_generation_context,
+)
+from app.services.assignment_generation.debug_trace import (
+    AssignmentGenDebugTrace,
+    TracingStructuredLLM,
+)
+from app.services.assignment_generation.generators import (
+    RetryConstraints,
+    StructuredLLM,
+    generate_essay_stem,
+    generate_essay_stem_batch,
+    generate_mcq_batch,
+    generate_mcq_draft,
+    generate_true_false_batch,
+    generate_true_false_draft,
+)
+from app.services.assignment_generation.pattern_fingerprint import (
+    PATTERN_DRIFT,
+    fingerprints_similar,
+    normalize_pattern_text,
+    pattern_fingerprint,
+    pick_locked_concept,
+)
+from app.services.assignment_generation.quality_gate import (
+    FORM_REASONS,
+    check_question_quality,
+    flag_in_assignment_duplicates,
+    flag_in_assignment_pattern_collisions,
+)
+from app.services.assignment_generation.verification_cascade import (
+    verify_essay_cascade,
+    verify_mcq_cascade,
+    verify_true_false_cascade,
+)
+from app.services.assignment_generation.verifiers import (
+    accept_essay_unchecked,
+    accept_mcq_unchecked,
+    accept_true_false_unchecked,
+    unverified_essay,
+)
+from app.services.essay_grading.rubric_generator import RubricGeneratorService
+
+logger = logging.getLogger(__name__)
+
+ProgressCallback = Callable[[int, int], Awaitable[None]]
+GeneratedItem = GeneratedMcq | GeneratedTrueFalse | GeneratedEssay
+OPENAI_PROMPT_REJECTED = "openai_prompt_rejected"
+
+
+def is_openai_prompt_rejected(error: BaseException) -> bool:
+    """True when OpenAI refused the prompt (policy / invalid_prompt)."""
+    text = str(error).lower()
+    return "invalid_prompt" in text or "usage policy" in text
+
+
+class AssignmentGenerationPipeline:
+    """Compose verified questions, writing each kind in one LLM batch."""
+
+    def __init__(
+        self,
+        settings: Settings,
+        retrieval: object,
+        llm: StructuredLLM,
+        rubric_generator: RubricGeneratorService,
+    ) -> None:
+        self._settings = settings
+        self._retrieval = retrieval
+        self._llm = llm
+        self._rubric_generator = rubric_generator
+        self._trace: AssignmentGenDebugTrace | None = None
+        self._active_llm: StructuredLLM = llm
+
+    async def run(
+        self,
+        request: TeacherRequest,
+        *,
+        on_progress: ProgressCallback | None = None,
+        job_id: str | None = None,
+    ) -> AssignmentGenerationResult:
+        if request.question_count > self._settings.assignment_generation_max_questions:
+            raise BlueprintError(
+                "question_count exceeds assignment_generation_max_questions"
+            )
+        resolved_job_id = job_id or f"preview-{uuid.uuid4().hex[:12]}"
+        trace = AssignmentGenDebugTrace.maybe_create(
+            self._settings, job_id=resolved_job_id
+        )
+        original_llm = self._llm
+        original_rubric_llm = getattr(self._rubric_generator, "_llm_client", None)
+        self._trace = trace
+        if trace is not None:
+            wrapped = TracingStructuredLLM(original_llm, trace)
+            self._active_llm = wrapped
+            if original_rubric_llm is not None:
+                self._rubric_generator._llm_client = wrapped  # noqa: SLF001
+        else:
+            self._active_llm = original_llm
+
+        try:
+            result = await self._run_inner(request, on_progress=on_progress)
+            if trace is not None:
+                trace.set_final_questions(result.questions)
+            return result
+        except Exception as error:
+            if trace is not None:
+                trace.set_error(error)
+            raise
+        finally:
+            self._active_llm = original_llm
+            if original_rubric_llm is not None:
+                self._rubric_generator._llm_client = original_rubric_llm  # noqa: SLF001
+            if trace is not None:
+                trace.flush()
+            self._trace = None
+
+    async def _run_inner(
+        self,
+        request: TeacherRequest,
+        *,
+        on_progress: ProgressCallback | None = None,
+    ) -> AssignmentGenerationResult:
+        blueprints = build_blueprint(request)
+        total = len(blueprints)
+        if on_progress is not None:
+            await on_progress(0, total)
+
+        groups: OrderedDict[QuestionKind, list[QuestionBlueprint]] = OrderedDict()
+        for slot in blueprints:
+            groups.setdefault(slot.question_type, []).append(slot)
+
+        used_chunk_ids: set[str] = set()
+        questions: list[GeneratedItem] = []
+        completed = 0
+
+        for slots in groups.values():
+            self._set_trace_phase("batch_generate")
+            context = await build_generation_context(
+                self._retrieval,
+                request,
+                slots[0],
+                exclude_chunk_ids=set(used_chunk_ids),
+            )
+            used_chunk_ids.update(context.chunk_ids)
+            try:
+                batch_questions = await self._generate_kind_batch(
+                    request, slots, context
+                )
+            except Exception as error:
+                if not is_openai_prompt_rejected(error):
+                    raise
+                logger.warning(
+                    "OpenAI prompt rejected for %s batch; keeping prior questions "
+                    "and marking %s slot(s) for review: %s",
+                    slots[0].question_type.value,
+                    len(slots),
+                    error,
+                )
+                batch_questions = {
+                    slot.sequence: _placeholder_question(slot, context.chunk_ids)
+                    for slot in slots
+                }
+            repaired = await self._repair_failed(
+                request,
+                slots,
+                batch_questions,
+                used_chunk_ids,
+                kept_questions=questions,
+            )
+            questions.extend(repaired)
+            completed += len(slots)
+            if on_progress is not None:
+                await on_progress(completed, total)
+
+        questions.sort(key=lambda question: question.sequence)
+        flag_in_assignment_duplicates(questions)
+        flag_in_assignment_pattern_collisions(questions)
+        return AssignmentGenerationResult(questions=questions)
+
+    def _set_trace_phase(self, phase: str, sequence: int | None = None) -> None:
+        llm = self._active_llm
+        if isinstance(llm, TracingStructuredLLM):
+            llm.phase = phase
+            llm.sequence = sequence
+
+    async def _generate_kind_batch(
+        self,
+        request: TeacherRequest,
+        slots: list[QuestionBlueprint],
+        context: GenerationContext,
+    ) -> dict[int, GeneratedItem]:
+        include_solution = self._settings.assignment_generation_include_solution
+        kind = slots[0].question_type
+        by_sequence: dict[int, GeneratedItem] = {}
+        self._set_trace_phase(f"batch_{kind.value}")
+
+        if kind == QuestionKind.MCQ:
+            drafts = await generate_mcq_batch(
+                self._active_llm,
+                slots,
+                context,
+                include_solution=include_solution,
+            )
+            for slot in slots:
+                draft = drafts.get(slot.sequence)
+                if draft is None:
+                    continue
+                self._set_trace_phase("verify_mcq", slot.sequence)
+                try:
+                    by_sequence[slot.sequence] = await self._finalize_mcq(
+                        slot, draft, context
+                    )
+                except Exception as error:
+                    if not is_openai_prompt_rejected(error):
+                        raise
+                    logger.warning(
+                        "OpenAI prompt rejected on MCQ review sequence=%s; "
+                        "keeping draft: %s",
+                        slot.sequence,
+                        error,
+                    )
+                    by_sequence[slot.sequence] = _mcq_from_draft_needs_review(
+                        slot, draft, context.chunk_ids, OPENAI_PROMPT_REJECTED
+                    )
+            return by_sequence
+
+        if kind == QuestionKind.TRUE_FALSE:
+            drafts = await generate_true_false_batch(
+                self._active_llm,
+                slots,
+                context,
+                include_solution=include_solution,
+            )
+            for slot in slots:
+                draft = drafts.get(slot.sequence)
+                if draft is None:
+                    continue
+                self._set_trace_phase("verify_true_false", slot.sequence)
+                try:
+                    by_sequence[slot.sequence] = await self._finalize_true_false(
+                        slot, draft, context
+                    )
+                except Exception as error:
+                    if not is_openai_prompt_rejected(error):
+                        raise
+                    logger.warning(
+                        "OpenAI prompt rejected on TRUE_FALSE review sequence=%s; "
+                        "keeping draft: %s",
+                        slot.sequence,
+                        error,
+                    )
+                    question = accept_true_false_unchecked(
+                        slot, draft, context.chunk_ids
+                    )
+                    by_sequence[slot.sequence] = question.model_copy(
+                        update={
+                            "verification_status": VerificationStatus.NEEDS_REVIEW,
+                            "reject_reasons": [OPENAI_PROMPT_REJECTED],
+                        }
+                    )
+            return by_sequence
+
+        stems = await generate_essay_stem_batch(self._active_llm, slots, context)
+
+        async def build_essay(slot: QuestionBlueprint) -> GeneratedEssay | None:
+            draft = stems.get(slot.sequence)
+            if draft is None:
+                return None
+            self._set_trace_phase("rubric_essay", slot.sequence)
+            try:
+                essay = await self._generate_essay(
+                    request,
+                    slot,
+                    draft.stem,
+                    context.chunk_ids,
+                    reference_text=context.prompt_text or "",
+                )
+            except Exception as error:
+                if not is_openai_prompt_rejected(error):
+                    raise
+                logger.warning(
+                    "OpenAI prompt rejected on essay sequence=%s; "
+                    "keeping stem without rubric: %s",
+                    slot.sequence,
+                    error,
+                )
+                return unverified_essay(
+                    slot,
+                    draft.stem,
+                    OPENAI_PROMPT_REJECTED,
+                    context.chunk_ids,
+                )
+            return self._apply_form_gate(essay, context.source_problems)
+
+        essays = await asyncio.gather(*(build_essay(slot) for slot in slots))
+        for slot, essay in zip(slots, essays, strict=True):
+            if essay is None:
+                continue
+            by_sequence[slot.sequence] = essay
+        return by_sequence
+
+    async def _repair_failed(
+        self,
+        request: TeacherRequest,
+        slots: list[QuestionBlueprint],
+        batch_questions: dict[int, GeneratedItem],
+        used_chunk_ids: set[str],
+        *,
+        kept_questions: list[GeneratedItem],
+    ) -> list[GeneratedItem]:
+        max_retries = self._settings.assignment_generation_max_retries_per_question
+        verifier_on = (
+            self._settings.assignment_generation_enable_llm_verifier
+            or self._settings.assignment_generation_enable_checker
+        )
+        repaired: list[GeneratedItem] = []
+        for slot in slots:
+            question = batch_questions.get(slot.sequence)
+            needs_full = question is None
+            needs_retry = (
+                verifier_on
+                and question is not None
+                and question.verification_status != VerificationStatus.PASSED
+                and _should_retry(question)
+                and max_retries > 0
+            )
+            if not needs_full and not needs_retry:
+                if question is None:
+                    repaired.append(
+                        _placeholder_question(slot, chunk_ids=list(used_chunk_ids))
+                    )
+                else:
+                    repaired.append(question)
+                continue
+
+            context = await build_generation_context(
+                self._retrieval,
+                request,
+                slot,
+                exclude_chunk_ids=set(used_chunk_ids),
+            )
+            used_chunk_ids.update(context.chunk_ids)
+            attempts = max_retries + 1 if needs_full else max_retries
+            peers = [*kept_questions, *repaired]
+            peers.extend(
+                item
+                for seq, item in batch_questions.items()
+                if seq != slot.sequence
+                and item.verification_status == VerificationStatus.PASSED
+            )
+            constraints = _build_retry_constraints(
+                context,
+                initial=question,
+                peers=peers,
+            )
+            self._set_trace_phase("retry", slot.sequence)
+            try:
+                repaired.append(
+                    await self._generate_with_retry(
+                        request,
+                        slot,
+                        context,
+                        attempts=attempts,
+                        initial_best=question,
+                        constraints=constraints,
+                    )
+                )
+            except Exception as error:
+                if not is_openai_prompt_rejected(error):
+                    raise
+                logger.warning(
+                    "OpenAI prompt rejected during repair sequence=%s; "
+                    "keeping best attempt: %s",
+                    slot.sequence,
+                    error,
+                )
+                if question is not None:
+                    reasons = list(question.reject_reasons)
+                    if OPENAI_PROMPT_REJECTED not in reasons:
+                        reasons.append(OPENAI_PROMPT_REJECTED)
+                    repaired.append(
+                        question.model_copy(
+                            update={
+                                "verification_status": VerificationStatus.NEEDS_REVIEW,
+                                "reject_reasons": reasons,
+                            }
+                        )
+                    )
+                else:
+                    repaired.append(
+                        _placeholder_question(slot, context.chunk_ids)
+                    )
+        return repaired
+
+    async def _generate_with_retry(
+        self,
+        request: TeacherRequest,
+        blueprint: QuestionBlueprint,
+        context: GenerationContext,
+        *,
+        attempts: int | None = None,
+        initial_best: GeneratedItem | None = None,
+        constraints: RetryConstraints | None = None,
+    ) -> GeneratedItem:
+        total_attempts = (
+            attempts
+            if attempts is not None
+            else self._settings.assignment_generation_max_retries_per_question + 1
+        )
+        best = initial_best
+        for _ in range(max(total_attempts, 0)):
+            question = await self._generate_once(
+                request, blueprint, context, constraints=constraints
+            )
+            question = _apply_pattern_lock(question, constraints)
+            if question.verification_status == VerificationStatus.PASSED:
+                return question
+            if best is None or _is_better_attempt(question, best, constraints):
+                best = question
+            if not _should_retry(question):
+                break
+        if best is None:
+            raise BlueprintError(f"question {blueprint.sequence} was not generated")
+        return best
+
+    async def _generate_once(
+        self,
+        request: TeacherRequest,
+        blueprint: QuestionBlueprint,
+        context: GenerationContext,
+        *,
+        constraints: RetryConstraints | None = None,
+    ) -> GeneratedItem:
+        include_solution = self._settings.assignment_generation_include_solution
+        self._set_trace_phase("retry_generate", blueprint.sequence)
+        if blueprint.question_type == QuestionKind.MCQ:
+            draft = await generate_mcq_draft(
+                self._active_llm,
+                blueprint,
+                context,
+                include_solution=include_solution,
+                constraints=constraints,
+            )
+            self._set_trace_phase("retry_verify_mcq", blueprint.sequence)
+            return await self._finalize_mcq(blueprint, draft, context)
+        if blueprint.question_type == QuestionKind.TRUE_FALSE:
+            draft = await generate_true_false_draft(
+                self._active_llm,
+                blueprint,
+                context,
+                include_solution=include_solution,
+                constraints=constraints,
+            )
+            self._set_trace_phase("retry_verify_true_false", blueprint.sequence)
+            return await self._finalize_true_false(blueprint, draft, context)
+
+        draft = await generate_essay_stem(
+            self._active_llm, blueprint, context, constraints=constraints
+        )
+        self._set_trace_phase("retry_rubric_essay", blueprint.sequence)
+        question = await self._generate_essay(
+            request,
+            blueprint,
+            draft.stem,
+            context.chunk_ids,
+            reference_text=context.prompt_text or "",
+        )
+        return self._apply_form_gate(question, context.source_problems)
+
+    async def _finalize_mcq(
+        self,
+        blueprint: QuestionBlueprint,
+        draft: McqDraft,
+        context: GenerationContext,
+    ) -> GeneratedMcq:
+        llm_on = self._settings.assignment_generation_enable_llm_verifier
+        sympy_on = self._settings.assignment_generation_enable_checker
+        if llm_on or sympy_on:
+            question = await verify_mcq_cascade(
+                self._active_llm,
+                blueprint,
+                draft,
+                context.chunk_ids,
+                use_llm=llm_on,
+                use_sympy=sympy_on,
+                reference_text=context.prompt_text or "",
+            )
+        else:
+            question = accept_mcq_unchecked(blueprint, draft, context.chunk_ids)
+        return self._apply_form_gate(question, context.source_problems)
+
+    async def _finalize_true_false(
+        self,
+        blueprint: QuestionBlueprint,
+        draft: TrueFalseDraft | TrueFalseDraftWithSolution,
+        context: GenerationContext,
+    ) -> GeneratedTrueFalse:
+        llm_on = self._settings.assignment_generation_enable_llm_verifier
+        sympy_on = self._settings.assignment_generation_enable_checker
+        if llm_on or sympy_on:
+            question = await verify_true_false_cascade(
+                self._active_llm,
+                blueprint,
+                draft,
+                context.chunk_ids,
+                use_llm=llm_on,
+                use_sympy=sympy_on,
+            )
+        else:
+            question = accept_true_false_unchecked(blueprint, draft, context.chunk_ids)
+        return self._apply_form_gate(question, context.source_problems)
+
+    def _apply_form_gate(
+        self,
+        question: GeneratedItem,
+        source_problems: list[str],
+    ) -> GeneratedItem:
+        quality_reasons = _form_reasons(question, source_problems)
+        if quality_reasons:
+            question.verification_status = VerificationStatus.NEEDS_REVIEW
+            for reason in quality_reasons:
+                if reason not in question.reject_reasons:
+                    question.reject_reasons.append(reason)
+        return question
+
+    async def _generate_essay(
+        self,
+        request: TeacherRequest,
+        blueprint: QuestionBlueprint,
+        stem: str,
+        chunk_ids: list[str],
+        *,
+        reference_text: str = "",
+    ) -> GeneratedEssay:
+        try:
+            rubric = await self._rubric_generator.generate_rubric_for_question(
+                raw_problem=stem,
+                question_id=f"generated-{blueprint.sequence}",
+                subject=request.subject,
+                grade=request.grade,
+                topic=blueprint.topic,
+                lesson_context=request.lesson_context,
+            )
+        except Exception as error:
+            logger.warning(
+                "Essay reference generation failed for sequence=%s: %s",
+                blueprint.sequence,
+                error,
+            )
+            return unverified_essay(
+                blueprint,
+                stem,
+                str(error) or "reference generation failed",
+                chunk_ids,
+            )
+        llm_on = self._settings.assignment_generation_enable_llm_verifier
+        sympy_on = self._settings.assignment_generation_enable_checker
+        if llm_on or sympy_on:
+            return await verify_essay_cascade(
+                self._active_llm,
+                blueprint,
+                stem,
+                rubric,
+                chunk_ids,
+                use_llm=llm_on,
+                use_sympy=sympy_on,
+                reference_text=reference_text,
+            )
+        return accept_essay_unchecked(blueprint, stem, rubric, chunk_ids)
+
+
+def _build_retry_constraints(
+    context: GenerationContext,
+    *,
+    initial: GeneratedItem | None,
+    peers: list[GeneratedItem],
+) -> RetryConstraints:
+    avoid = tuple(
+        pattern_fingerprint(item.stem)
+        for item in peers
+        if pattern_fingerprint(item.stem)
+    )
+    preferred_stem = initial.stem if initial is not None else None
+    locked_concept = pick_locked_concept(
+        context.prompt_text,
+        preferred_stem=preferred_stem,
+        avoid_fingerprints=list(avoid),
+    )
+    locked_fingerprint = (
+        pattern_fingerprint(preferred_stem)
+        if preferred_stem
+        else normalize_pattern_text(locked_concept)[:180]
+    )
+    reasons = tuple(initial.reject_reasons) if initial is not None else ()
+    return RetryConstraints(
+        locked_concept=locked_concept,
+        locked_fingerprint=locked_fingerprint,
+        avoid_patterns=avoid,
+        prior_reject_reasons=reasons,
+    )
+
+
+def _apply_pattern_lock(
+    question: GeneratedItem,
+    constraints: RetryConstraints | None,
+) -> GeneratedItem:
+    """Flag only when the rewrite collapses onto another item's pattern."""
+    if constraints is None or not constraints.avoid_patterns:
+        return question
+    actual = pattern_fingerprint(question.stem)
+    if not actual:
+        return question
+    if any(
+        fingerprints_similar(actual, avoided) for avoided in constraints.avoid_patterns
+    ):
+        question.verification_status = VerificationStatus.NEEDS_REVIEW
+        if PATTERN_DRIFT not in question.reject_reasons:
+            question.reject_reasons.append(PATTERN_DRIFT)
+    return question
+
+
+def _should_retry(question: GeneratedItem) -> bool:
+    """Retry only form defects — review_and_fix already corrects math in one shot."""
+    return any(reason in FORM_REASONS for reason in question.reject_reasons)
+
+
+def _form_defect_count(question: GeneratedItem) -> int:
+    return sum(1 for reason in question.reject_reasons if reason in FORM_REASONS)
+
+
+def _is_better_attempt(
+    candidate: GeneratedItem,
+    current: GeneratedItem,
+    constraints: RetryConstraints | None = None,
+) -> bool:
+    """Prefer a checked key, then fewer form defects, then avoid peer collapse."""
+    candidate_key = _has_checked_key(candidate)
+    current_key = _has_checked_key(current)
+    if candidate_key != current_key:
+        return candidate_key
+    cand_defects = _form_defect_count(candidate)
+    cur_defects = _form_defect_count(current)
+    if cand_defects != cur_defects:
+        return cand_defects < cur_defects
+    if constraints is not None and constraints.avoid_patterns:
+        cand_peer = _collapses_to_peer(candidate, constraints)
+        cur_peer = _collapses_to_peer(current, constraints)
+        if cand_peer != cur_peer:
+            return not cand_peer
+    if constraints is not None and constraints.locked_fingerprint:
+        cand_ok = _matches_lock(candidate, constraints)
+        cur_ok = _matches_lock(current, constraints)
+        if cand_ok != cur_ok:
+            return cand_ok
+    return False
+
+
+def _collapses_to_peer(
+    question: GeneratedItem, constraints: RetryConstraints
+) -> bool:
+    fingerprint = pattern_fingerprint(question.stem)
+    if not fingerprint:
+        return False
+    return any(
+        fingerprints_similar(fingerprint, avoided)
+        for avoided in constraints.avoid_patterns
+    )
+
+
+def _matches_lock(question: GeneratedItem, constraints: RetryConstraints) -> bool:
+    fingerprint = pattern_fingerprint(question.stem)
+    if not fingerprint or not constraints.locked_fingerprint:
+        return False
+    return fingerprints_similar(fingerprint, constraints.locked_fingerprint)
+
+
+def _has_checked_key(question: GeneratedItem) -> bool:
+    return isinstance(question, GeneratedMcq) and bool(question.correct_labels)
+
+
+def _form_reasons(question: GeneratedItem, source_problems: list[str]) -> list[str]:
+    if isinstance(question, GeneratedMcq):
+        return check_question_quality(
+            question.stem,
+            source_problems,
+            parts=[choice.content for choice in question.choices],
+            labels=[choice.label for choice in question.choices],
+            expected_part_count=4,
+        )
+    if isinstance(question, GeneratedTrueFalse):
+        return check_question_quality(
+            question.stem,
+            source_problems,
+            parts=[statement.content for statement in question.statements],
+            labels=[statement.id for statement in question.statements],
+        )
+    return check_question_quality(question.stem, source_problems)
+
+
+def _mcq_from_draft_needs_review(
+    blueprint: QuestionBlueprint,
+    draft: McqDraft,
+    chunk_ids: list[str],
+    reason: str,
+) -> GeneratedMcq:
+    question = accept_mcq_unchecked(blueprint, draft, chunk_ids)
+    return question.model_copy(
+        update={
+            "verification_status": VerificationStatus.NEEDS_REVIEW,
+            "reject_reasons": [reason],
+        }
+    )
+
+
+def _placeholder_question(
+    blueprint: QuestionBlueprint,
+    chunk_ids: list[str],
+) -> GeneratedItem:
+    """Minimal review item when generation was blocked by OpenAI policy."""
+    stem = (
+        f"(Chưa tạo được câu {blueprint.sequence} — OpenAI từ chối prompt. "
+        "Giáo viên vui lòng viết lại hoặc tạo lại đề.)"
+    )
+    if blueprint.question_type == QuestionKind.MCQ:
+        return GeneratedMcq(
+            sequence=blueprint.sequence,
+            stem=stem,
+            choices=[
+                McqChoice(label=label, content="(trống)")
+                for label in ("A", "B", "C", "D")
+            ],
+            correct_labels=[],
+            difficulty=blueprint.difficulty,
+            score=blueprint.score,
+            verification_status=VerificationStatus.NEEDS_REVIEW,
+            reject_reasons=[OPENAI_PROMPT_REJECTED],
+            retrieved_chunk_ids=list(chunk_ids),
+        )
+    if blueprint.question_type == QuestionKind.TRUE_FALSE:
+        return GeneratedTrueFalse(
+            sequence=blueprint.sequence,
+            stem=stem,
+            statements=[
+                TrueFalseStatement(
+                    id="s1", content="(trống)", is_correct=None, model_is_correct=None
+                )
+            ],
+            difficulty=blueprint.difficulty,
+            score=blueprint.score,
+            verification_status=VerificationStatus.NEEDS_REVIEW,
+            reject_reasons=[OPENAI_PROMPT_REJECTED],
+            retrieved_chunk_ids=list(chunk_ids),
+        )
+    return unverified_essay(blueprint, stem, OPENAI_PROMPT_REJECTED, chunk_ids)

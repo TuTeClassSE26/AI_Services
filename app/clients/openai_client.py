@@ -177,6 +177,11 @@ class OpenAIClient:
     def __init__(self, settings: Settings) -> None:
         self._api_key = settings.openai_api_key
         self._chat_model = settings.openai_chat_model
+        self._reasoning_effort_override = (
+            settings.openai_reasoning_effort.strip()
+            if settings.openai_reasoning_effort
+            else None
+        )
         self._embedding_model = (
             settings.openai_embedding_model or "text-embedding-3-small"
         )
@@ -261,9 +266,12 @@ class OpenAIClient:
             completion_kwargs = _completion_kwargs(
                 model=selected_model,
                 temperature=temperature,
-                messages=messages,
+                messages=messages,  # type: ignore[arg-type]
                 response_format=response_model,
-                reasoning_effort="minimal",
+                reasoning_effort=_resolve_reasoning_effort(
+                    selected_model,
+                    override=self._reasoning_effort_override,
+                ),
             )
             output_budget = getattr(response_model, "completion_token_budget", None)
             if output_budget is not None:
@@ -562,6 +570,31 @@ def _model_accepts_temperature(model: str) -> bool:
 def _model_accepts_reasoning_effort(model: str) -> bool:
     name = model.strip().lower()
     return name.startswith(("gpt-5", "o1", "o3", "o4"))
+
+
+def _reasoning_rejects_minimal(model: str) -> bool:
+    """Newer GPT-5.x snapshots reject reasoning_effort=minimal (use none/low/...)."""
+    name = model.strip().lower()
+    if name.startswith("gpt-5.1"):
+        return False
+    # gpt-5.2+, gpt-5.4-mini, etc.
+    return name.startswith("gpt-5.")
+
+
+def _resolve_reasoning_effort(model: str, *, override: str | None = None) -> str | None:
+    """Pick a reasoning_effort compatible with the model.
+
+    Env override (OPENAI_REASONING_EFFORT) wins when the model accepts the param,
+    except ``minimal`` is remapped to ``none`` on models that reject it.
+    """
+    if not _model_accepts_reasoning_effort(model):
+        return None
+    chosen = (override or "").strip().lower() or None
+    if chosen is None:
+        return "none" if _reasoning_rejects_minimal(model) else "minimal"
+    if chosen == "minimal" and _reasoning_rejects_minimal(model):
+        return "none"
+    return chosen
 
 
 def _map_openai_error(

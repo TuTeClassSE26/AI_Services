@@ -11,6 +11,8 @@ services:
       PYTHONUNBUFFERED: "1"
       RABBITMQ_URL: ${AI_RABBITMQ_URL:-amqp://guest:guest@host.docker.internal:5672/}
       POSTGRES_DSN: postgresql://postgres:12345678@host.docker.internal:5434/TuteClassDb
+      ASSIGNMENT_GENERATION_DEBUG: ${ASSIGNMENT_GENERATION_DEBUG:-false}
+      ASSIGNMENT_GENERATION_DEBUG_DIR: ${ASSIGNMENT_GENERATION_DEBUG_DIR:-debug/assignment_generation}
     dns:
       - 8.8.8.8
       - 1.1.1.1
@@ -18,6 +20,7 @@ services:
       - "8000:8000"
     volumes:
       - ./app:/app/app
+      - ./debug:/app/debug
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
@@ -32,12 +35,16 @@ services:
       POSTGRES_DSN: postgresql://postgres:12345678@host.docker.internal:5434/TuteClassDb
       # Default fake so local Compose does not burn Azure/GPT unless .env says real.
       EXAM_IMPORT_PIPELINE_MODE: ${EXAM_IMPORT_PIPELINE_MODE:-fake}
+      # Explicit so .env.example (false) cannot override a true in host .env via env_file order.
+      ASSIGNMENT_GENERATION_DEBUG: ${ASSIGNMENT_GENERATION_DEBUG:-false}
+      ASSIGNMENT_GENERATION_DEBUG_DIR: ${ASSIGNMENT_GENERATION_DEBUG_DIR:-debug/assignment_generation}
     dns:
       - 8.8.8.8
       - 1.1.1.1
     shm_size: "1gb"
     volumes:
       - ./app:/app/app
+      - ./debug:/app/debug
       - pix2tex_cache:/root/.cache
     extra_hosts:
       - "host.docker.internal:host-gateway"

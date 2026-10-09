@@ -63,10 +63,11 @@ def test_parser_keeps_true_false_as_one_question() -> None:
     assert len(parsed.questions) == 1
     question = parsed.questions[0]
     assert question.sequence == 1
-    assert question.question_type == "essay"
+    assert question.question_type == "true_false"
     assert question.choices == []
-    assert "a) f(x) > 0" in question.stem
-    assert "b) f'(x) < 0" in question.stem
+    assert [item.id for item in question.statements] == ["a", "b", "c", "d"]
+    assert "f(x) > 0" in question.statements[0].content
+    assert "a)" not in question.stem
     assert "Xét các mệnh đề sau" in question.stem
 
 
@@ -476,9 +477,10 @@ def test_parser_substatements_without_section_or_choices_are_essay() -> None:
     parsed = DeterministicQuestionParser().parse(blocks)
     assert parsed.ambiguous_questions == ()
     question = parsed.certain_questions[0]
-    assert question.question_type == "essay"
+    assert question.question_type == "true_false"
     assert question.choices == []
-    assert "a) f(x) > 0" in question.stem
+    assert [item.id for item in question.statements] == ["a", "b", "c", "d"]
+    assert "a)" not in question.stem
 
 
 def test_document_markdown_keeps_extractor_array_order() -> None:
@@ -550,8 +552,10 @@ def test_parser_part_ii_true_false_english() -> None:
     parsed = DeterministicQuestionParser().parse(blocks)
     assert len(parsed.questions) == 1
     question = parsed.questions[0]
-    assert question.question_type == "essay"
+    assert question.question_type == "true_false"
     assert question.choices == []
+    assert [item.id for item in question.statements] == ["a", "b", "c", "d"]
+    assert "a)" not in question.stem
 
 
 def test_parser_part_ii_multiple_choice_english() -> None:
@@ -620,9 +624,68 @@ def test_parser_cau_with_substatements_without_choices_is_essay() -> None:
     assert parsed.ambiguous_questions == ()
     question = parsed.certain_questions[0]
     assert question.sequence == 1
-    assert question.question_type == "essay"
+    assert question.question_type == "true_false"
     assert question.choices == []
-    assert "a) PVC là polymer." in question.stem
+    assert question.statements[0].content.startswith("PVC là polymer")
+    assert "a)" not in question.stem
+
+
+def test_parser_phan_ii_dung_split_across_lines_is_true_false() -> None:
+    """Chemistry PHẦN II puts 'sai' on the next line and 'trả lời từ câu' on the first."""
+    blocks = [
+        _block(
+            "PHẦN II. Thí sinh trả lời từ câu 1 đến câu 4. "
+            "Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng"
+        ),
+        _block("hoặc sai.", metadata={"mathpix_subtype": "continues_line_space"}),
+        _block("Câu 1. Cho quá trình thu hồi kim loại đồng bằng điện phân."),
+        _block(r"\item[-] Cân để xác định khối lượng ban đầu."),
+        _block(r"\item[a)] Đồng xu được nối với cực dương."),
+        _block(r"\item[b)] Giá trị của $m_{1}$ lớn hơn 2,55."),
+        _block(r"\item[c)] Ở cực dương xảy ra quá trình khử."),
+        _block(r"\item[d)] Giả thuyết ban đầu là đúng."),
+        _block(r"\end{itemize}"),
+    ]
+    parsed = DeterministicQuestionParser().parse(blocks)
+    assert len(parsed.questions) == 1
+    question = parsed.questions[0]
+    assert question.question_type == "true_false"
+    assert question.choices == []
+    assert [item.id for item in question.statements] == ["a", "b", "c", "d"]
+    assert question.statements[0].content.startswith("Đồng xu")
+    assert "a)" not in question.stem
+    assert "hoặc sai" not in question.stem
+    assert "Cân để xác định" in question.stem
+    assert (question.metadata.get("section") or {}).get("kind") == "true_false"
+
+
+def test_parser_lifts_inline_and_table_true_false_claims() -> None:
+    blocks = [
+        _block("PHẦN II. Trong mỗi ý a), b), c), d) thí sinh chọn đúng hoặc sai."),
+        _block(
+            "Câu 1. Cho các phát biểu sau: a) PVC là polymer. b) PE là chất dẻo. "
+            "c) Cao su lưu hóa có lưu huỳnh. d) Tơ nilon là tơ thiên nhiên."
+        ),
+        _block("Câu 2. Cho bảng sau."),
+        _block("| | Đúng | Sai |"),
+        _block("| a) Ancol etylic tác dụng với Na | | |"),
+        _block("| b) Phenol làm quỳ tím hóa đỏ | | |"),
+        _block("| c) Anilin là bazơ yếu | | |"),
+        _block("| d) Este bị thủy phân trong môi trường kiềm | | |"),
+    ]
+    parsed = DeterministicQuestionParser().parse(blocks)
+    assert [question.question_type for question in parsed.questions] == [
+        "true_false",
+        "true_false",
+    ]
+    first, second = parsed.questions
+    assert [item.id for item in first.statements] == ["a", "b", "c", "d"]
+    assert first.statements[0].content.startswith("PVC là polymer")
+    assert "a)" not in first.stem
+    assert "Cho các phát biểu sau" in first.stem
+    assert [item.id for item in second.statements] == ["a", "b", "c", "d"]
+    assert second.statements[1].content.startswith("Phenol")
+    assert "Đúng" not in second.statements[0].content
 
 
 def test_parser_essay_subtasks_are_not_copied_into_choices() -> None:
@@ -644,8 +707,7 @@ def test_parser_essay_subtasks_are_not_copied_into_choices() -> None:
 def test_parser_result_json_phan_ii_cau_1_to_4_are_essay() -> None:
     """Câu 13–16 on the paper = PHẦN II Câu 1–4 in result.json.
 
-    a)–d) are statements/sub-parts, not answer choices. Without an A–D
-    evaluation layer they must stay in the stem as essay.
+    a)–d) are đúng/sai claims, not answer choices and not essay sub-tasks.
     """
     blocks = [
         _block(
@@ -728,19 +790,19 @@ def test_parser_result_json_phan_ii_cau_1_to_4_are_essay() -> None:
     assert [question.sequence for question in questions] == [1, 2, 3, 4]
     assert parsed.ambiguous_questions == ()
     for question in questions:
-        assert question.question_type == "essay"
+        assert question.question_type == "true_false"
         assert question.choices == []
-        assert "a)" in question.stem
-        assert "d)" in question.stem
+        assert [item.id for item in question.statements] == ["a", "b", "c", "d"]
+        assert "a)" not in question.stem
     assert "10000 liều vắc-xin" in questions[0].stem
-    assert "Hàm số $M(t)$ có dạng" in questions[0].stem
-    assert "567 liều/ngày" in questions[0].stem
+    assert "Hàm số $M(t)$ có dạng" in questions[0].statements[0].content
+    assert "567 liều/ngày" in questions[0].statements[3].content
     assert "nhóm trưởng" in questions[1].stem
-    assert "\\frac{550}{2023}" in questions[1].stem
+    assert "550" in questions[1].statements[3].content
     assert "khối cầu bán kính 800 m" in questions[2].stem
-    assert "không quá 12 phút" in questions[2].stem
+    assert "không quá 12 phút" in questions[2].statements[3].content
     assert "y=\\frac{x+2}{x-1}" in questions[3].stem
-    assert "4 \\sqrt{3}" in questions[3].stem
+    assert "4 \\sqrt{3}" in questions[3].statements[3].content
     joined = " ".join(choice.content for question in questions for choice in question.choices)
     assert "Hàm số $M(t)$ có dạng" not in joined
     assert "nghịch biến" not in joined
@@ -856,12 +918,13 @@ def test_parser_normalizes_item_a_paren_true_false_in_stem() -> None:
     assert "\\item" not in question.stem
     assert "\\begin{itemize}" not in question.stem
     assert "\\end{itemize}" not in question.stem
-    assert "a) Hàm số M(t) đồng biến." in question.stem
-    assert "b) k=1,08." in question.stem
-    assert "c) Sau 20 ngày." in question.stem
-    assert "\na)" in question.stem or question.stem.index("a)") < question.stem.index("b)")
+    assert [item.id for item in question.statements] == ["a", "b", "c", "d"]
+    assert "Hàm số M(t) đồng biến." in question.statements[0].content
+    assert "k=1,08." in question.statements[1].content
+    assert "Sau 20 ngày." in question.statements[2].content
+    assert "a)" not in question.stem
     assert question.choices == []
-    assert question.question_type == "essay"
+    assert question.question_type == "true_false"
 
 
 def test_parser_item_dash_stays_bullet_in_essay_stem() -> None:
@@ -925,9 +988,10 @@ def test_parser_drops_section_instructions_and_footer() -> None:
     assert [question.sequence for question in parsed.questions] == [1, 1]
     first, second = parsed.questions
     assert first.question_type == "mcq"
-    assert second.question_type == "essay"
+    assert second.question_type == "true_false"
     assert second.choices == []
-    assert "a) Sóng điện từ là sóng ngang." in second.stem
+    assert second.statements[0].content.startswith("Sóng điện từ là sóng ngang")
+    assert "a)" not in second.stem
     assert (second.metadata.get("section") or {}).get("kind") == "true_false"
 
 

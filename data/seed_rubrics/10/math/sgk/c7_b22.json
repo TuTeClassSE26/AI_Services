@@ -1,0 +1,300 @@
+[
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C07_B22_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 22: Ba đường conic",
+      "difficulty_level": "Nhận biết",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "elip",
+        "hypebol",
+        "parabol",
+        "conic"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 7, Bài 22. Nhận dạng ba đường conic từ phương trình chính tắc."
+    },
+    "raw_data": {
+      "raw_problem": "Nhận dạng các đường cong: a) $\\dfrac{x^2}{9}+\\dfrac{y^2}{4}=1$; b) $\\dfrac{x^2}{9}-\\dfrac{y^2}{4}=1$; c) $y^2=8x$.",
+      "official_solution": "a) Elip. b) Hypebol. c) Parabol."
+    },
+    "distilled_rubric": {
+      "core_concept": "Elip có dạng $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1$; hypebol có hiệu hai tỉ số bằng 1; parabol có một biến bậc hai và một biến bậc nhất.",
+      "final_answer": "$a)$ Elip; $b)$ Hypebol; $c)$ Parabol.",
+      "strategy_steps": [
+        "Bước 1: Đối chiếu dạng chính tắc.",
+        "Bước 2: Kết luận từng đường."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đối chiếu dạng chính tắc",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Ý a",
+              "expected_outcome": "Dạng tổng hai tỉ số bằng 1 nên là elip.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Ý b",
+              "expected_outcome": "Dạng hiệu hai tỉ số bằng 1 nên là hypebol.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Ý c",
+              "expected_outcome": "$y^2=2px$ nên là parabol.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm elip với hypebol khi dấu giữa hai hạng tử."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C07_B22_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 22: Ba đường conic",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "elip",
+        "tiêu điểm",
+        "đỉnh"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 7, Bài 22. Với elip chính tắc, xác định a,b,c và tiêu điểm."
+    },
+    "raw_data": {
+      "raw_problem": "Cho elip $\\dfrac{x^2}{25}+\\dfrac{y^2}{9}=1$. Tìm $a$, $b$, $c$ và tọa độ các tiêu điểm.",
+      "official_solution": "$a^2=25\\Rightarrow a=5$, $b^2=9\\Rightarrow b=3$, $c=\\sqrt{a^2-b^2}=4$. Tiêu điểm $F_1(-4;0)$, $F_2(4;0)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Với elip $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1$ ($a>b>0$), $c=\\sqrt{a^2-b^2}$ và tiêu điểm $(\\pm c;0)$.",
+      "final_answer": "$a=5$, $b=3$, $c=4$; tiêu điểm $(\\pm 4;0)$.",
+      "strategy_steps": [
+        "Bước 1: Đọc a^2, b^2.",
+        "Bước 2: Tính c.",
+        "Bước 3: Viết tiêu điểm."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Công thức tiêu điểm elip",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đọc a,b",
+              "expected_outcome": "$a=5$, $b=3$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính c",
+              "expected_outcome": "$c=4$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tiêu điểm",
+              "expected_outcome": "$F(\\pm 4;0)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy $c=\\sqrt{a^2+b^2}$ như hypebol."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C07_B22_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 22: Ba đường conic",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "parabol",
+        "tham số p",
+        "tiêu điểm"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 7, Bài 22. Xác định tham số tiêu của parabol y^2=2px."
+    },
+    "raw_data": {
+      "raw_problem": "Cho parabol $y^2=12x$. Tìm tham số $p$ và tọa độ tiêu điểm.",
+      "official_solution": "$y^2=2px$ với $2p=12\\Rightarrow p=6$. Tiêu điểm $F\\left(\\dfrac{p}{2};0\\right)=(3;0)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Parabol $y^2=2px$ có tiêu điểm $\\left(\\dfrac{p}{2};0\\right)$ và đường chuẩn $x=-\\dfrac{p}{2}$.",
+      "final_answer": "$p=6$, tiêu điểm $(3;0)$.",
+      "strategy_steps": [
+        "Bước 1: Đồng nhất với y^2=2px.",
+        "Bước 2: Tính tiêu điểm."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đọc tham số p",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm p",
+              "expected_outcome": "$2p=12\\Rightarrow p=6$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tiêu điểm",
+              "expected_outcome": "$F(3;0)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm tiêu điểm thành (p;0) thay vì (p/2;0)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C07_B22_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 22: Ba đường conic",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "hypebol",
+        "tiêu điểm",
+        "a b c"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 7, Bài 22. Với hypebol chính tắc, tính a,b,c và tiêu điểm."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hypebol $\\dfrac{x^2}{16}-\\dfrac{y^2}{9}=1$. Tìm $a$, $b$, $c$ và các tiêu điểm.",
+      "official_solution": "$a=4$, $b=3$, $c=\\sqrt{a^2+b^2}=5$. Tiêu điểm $F(\\pm 5;0)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Với hypebol $\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1$, $c=\\sqrt{a^2+b^2}$ và tiêu điểm $(\\pm c;0)$.",
+      "final_answer": "$a=4$, $b=3$, $c=5$; tiêu điểm $(\\pm 5;0)$.",
+      "strategy_steps": [
+        "Bước 1: Đọc a,b.",
+        "Bước 2: Tính c=sqrt(a^2+b^2)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Công thức tiêu điểm hypebol",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "a,b",
+              "expected_outcome": "$a=4$, $b=3$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "c và tiêu điểm",
+              "expected_outcome": "$c=5$, $F(\\pm 5;0)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng c=sqrt(a^2-b^2) như elip."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C07_B22_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 22: Ba đường conic",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "điểm thuộc elip",
+        "thay tọa độ"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 7, Bài 22. Kiểm tra điểm thuộc elip và tìm giao với trục."
+    },
+    "raw_data": {
+      "raw_problem": "Cho elip $\\dfrac{x^2}{9}+\\dfrac{y^2}{4}=1$. a) Điểm $M(0;2)$ có thuộc elip không? b) Tìm các đỉnh trên trục Ox.",
+      "official_solution": "a) $\\dfrac{0}{9}+\\dfrac{4}{4}=1$ nên $M$ thuộc elip. b) Cho $y=0$: $\\dfrac{x^2}{9}=1\\Rightarrow x=\\pm 3$. Đỉnh $(\\pm 3;0)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điểm thuộc conic khi tọa độ thỏa phương trình; đỉnh trên Ox của elip là $(\\pm a;0)$.",
+      "final_answer": "$a)$ Có; $b)$ $(3;0)$ và $(-3;0)$.",
+      "strategy_steps": [
+        "Bước 1: Thay điểm vào phương trình.",
+        "Bước 2: Cho y=0 để tìm đỉnh trên Ox."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Thay tọa độ và cắt trục",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra M",
+              "expected_outcome": "Thay được vế trái bằng 1 nên M thuộc elip.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Đỉnh Ox",
+              "expected_outcome": "Các đỉnh là $(\\pm 3;0)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm đỉnh với tiêu điểm."
+      ]
+    }
+  }
+]

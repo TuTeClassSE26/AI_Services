@@ -304,15 +304,14 @@ class RubricGeneratorService:
                     ],
                 )
 
-            # Nếu bài toán biến thể hoặc tương tự, đưa toàn bộ tri thức RAG vào context để LLM thích ứng
+            # High similarity keeps sample structure. The prompt still forbids copying its numbers.
             if similarity_score >= FULL_RAG_CONTEXT_MIN_SIMILARITY:
                 rag_context_text = f"""
 TRI THỨC THAM KHẢO TỪ SGK/CHUYÊN ĐỀ (ĐỘ TƯƠNG ĐỒNG: {similarity_score:.2f}):
 - Mã tri thức: {best_match.chunk_id}
 - Bài toán mẫu liên quan: {best_match.payload.raw_problem}
 - Khái niệm trọng tâm: {best_match.payload.core_concept}
-- Đáp án mẫu: {best_match.payload.final_answer}
-- Các mốc barem mẫu:
+- Các mốc barem mẫu (chỉ tham khảo cấu trúc bước; KHÔNG chép số/đáp án mẫu):
 {json.dumps([cp.model_dump() for cp in best_match.payload.checkpoints], ensure_ascii=False, indent=2)}
 """
             else:
@@ -374,10 +373,11 @@ TRI THỨC THAM KHẢO TỪ SGK/CHUYÊN ĐỀ (ĐỘ TƯƠNG ĐỒNG THẤP: {si
             "   - `expected_outcome`: BẮT BUỘC chứa nội dung lời giải chi tiết, công thức biến đổi toán học, phương trình hoặc đáp số cụ thể của bước đó, bọc trong LaTeX $...$ nếu có (Ví dụ: '$\\ell(t) = A + t\\overrightarrow{AB} = (120+60t, -50+80t)$ với $t=0$ tại 7h'). KHÔNG ĐƯỢC để trống hoặc chỉ ghi chung chung như 'Đúng'.\n"
             "   - `is_mandatory`: true/false chỉ định bước bắt buộc.\n"
             "4. Định dạng đáp án cuối cùng dạng $a)$, $b)$, $c)$...\n"
-            "5. QUY TẮC ESCAPE LATEX TRONG JSON:\n"
+            "5. Phải giải lại ĐỀ BÀI hiện tại; cấm dùng số liệu hoặc đáp án từ bài mẫu RAG.\n"
+            "6. QUY TẮC ESCAPE LATEX TRONG JSON:\n"
             "   - Khi viết bất kỳ lệnh LaTeX nào (như \\overrightarrow, \\frac, \\rightarrow, \\left, \\right, \\begin, \\text, v.v.), BẮT BUỘC dùng 2 dấu gạch chéo ngược `\\\\` trong JSON (Ví dụ: `\\\\overrightarrow{OA}`, `\\\\frac{-1}{2}`, `\\\\rightarrow`). Tuyệt đối không viết 1 dấu gạch chéo `\\` vì sẽ làm hỏng chuỗi escape trong JSON.\n"
             "   - BẮT BUỘC bọc mọi công thức toán học và ký hiệu LaTeX trong cặp dấu `$ ... $`.\n"
-            "6. TỰ KIỂM TRA SỐ HỌC: với độ dài vectơ/tọa độ, phải tính từng bình phương và căn cuối cùng. Ví dụ nếu có $\\sqrt{(3\\sqrt{2})^2+(-3\\sqrt{2})^2}$ thì radicand là $18+18=36$, kết quả là $6$.\n"
+            "7. TỰ KIỂM TRA SỐ HỌC: với độ dài vectơ/tọa độ, phải tính từng bình phương và căn cuối cùng. Ví dụ nếu có $\\sqrt{(3\\sqrt{2})^2+(-3\\sqrt{2})^2}$ thì radicand là $18+18=36$, kết quả là $6$.\n"
         )
 
         user_prompt = f"""
@@ -386,7 +386,7 @@ TRI THỨC THAM KHẢO TỪ SGK/CHUYÊN ĐỀ (ĐỘ TƯƠNG ĐỒNG THẤP: {si
 {lesson_prompt_extra}
 {rag_context_text}
 
-Hãy phân tích, giải chi tiết và trả về JSON theo đúng định dạng được yêu cầu.
+Hãy phân tích, giải chi tiết đề hiện tại (không chép đáp án mẫu) và trả về JSON theo đúng định dạng được yêu cầu.
 """
 
         llm_result: LLMRubricSynthesisOutput = (

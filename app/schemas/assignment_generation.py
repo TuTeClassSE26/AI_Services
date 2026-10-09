@@ -1,0 +1,270 @@
+"""Contracts for AI assignment generation jobs and verified question payloads."""
+
+from enum import StrEnum
+from typing import Annotated, Literal
+
+from pydantic import Field, model_validator
+
+from app.schemas.chunk import SolutionMethod
+from app.schemas.common import APIModel
+from app.schemas.essay_grading import LessonContext
+from app.schemas.jobs import BaseJobMessage, JobType
+
+ASSIGNMENT_GENERATION_REQUESTED_ROUTING_KEY = "ai.assignment.generate.requested"
+ASSIGNMENT_GENERATION_PROGRESS_ROUTING_KEY = "ai.assignment.generate.progress"
+ASSIGNMENT_GENERATION_COMPLETED_ROUTING_KEY = "ai.assignment.generate.completed"
+ASSIGNMENT_GENERATION_FAILED_ROUTING_KEY = "ai.assignment.generate.failed"
+
+
+class QuestionKind(StrEnum):
+    MCQ = "mcq"
+    TRUE_FALSE = "true_false"
+    ESSAY = "essay"
+
+
+class Difficulty(StrEnum):
+    EASY = "easy"
+    MEDIUM = "medium"
+    HARD = "hard"
+
+
+class VerificationStatus(StrEnum):
+    PASSED = "passed"
+    NEEDS_REVIEW = "needs_review"
+
+
+class QuestionDistribution(APIModel):
+    mcq: int = Field(ge=0)
+    true_false: int = Field(ge=0)
+    essay: int = Field(ge=0)
+
+
+class DifficultyDistribution(APIModel):
+    easy: float = Field(ge=0, le=1)
+    medium: float = Field(ge=0, le=1)
+    hard: float = Field(ge=0, le=1)
+
+    @model_validator(mode="after")
+    def weights_sum_to_one(self) -> "DifficultyDistribution":
+        total = self.easy + self.medium + self.hard
+        if abs(total - 1.0) > 1e-4:
+            raise ValueError("difficulty distribution must sum to 1")
+        return self
+
+
+class TeacherRequest(APIModel):
+    """Structured request from the teacher. Counts and scores are not free text."""
+
+    subject: str = Field(min_length=1)
+    grade: int = Field(ge=1, le=12)
+    chapter: str | None = None
+    topics: list[str] = Field(min_length=1)
+    question_count: int = Field(ge=1, le=50)
+    question_distribution: QuestionDistribution
+    difficulty_distribution: DifficultyDistribution
+    total_score: float = Field(gt=0)
+    lesson_context: LessonContext | None = None
+
+    @model_validator(mode="after")
+    def distribution_matches_count(self) -> "TeacherRequest":
+        allocated = (
+            self.question_distribution.mcq
+            + self.question_distribution.true_false
+            + self.question_distribution.essay
+        )
+        if allocated != self.question_count:
+            raise ValueError(
+                "question distribution must add up to question_count"
+            )
+        return self
+
+
+class QuestionBlueprint(APIModel):
+    sequence: int = Field(ge=1)
+    question_type: QuestionKind
+    topic: str = Field(min_length=1)
+    difficulty: Difficulty
+    score: float = Field(gt=0)
+    requires_visual: bool = False
+
+
+class McqChoice(APIModel):
+    label: str = Field(min_length=1, max_length=4)
+    content: str = Field(min_length=1)
+
+
+class McqDraft(APIModel):
+    """Generator output without a model answer."""
+
+    stem: str = Field(min_length=1)
+    choices: list[McqChoice] = Field(min_length=2)
+
+
+class McqDraftWithSolution(McqDraft):
+    """Generator output plus an unverified solution and label."""
+
+    solution: str = Field(min_length=1)
+    model_answer: str = Field(min_length=1, max_length=4)
+
+
+class SequencedMcqDraft(McqDraft):
+    """One MCQ inside a batch writer response."""
+
+    sequence: int = Field(ge=1)
+
+
+class SequencedMcqDraftWithSolution(McqDraftWithSolution):
+    """One MCQ with solution inside a batch writer response."""
+
+    sequence: int = Field(ge=1)
+
+
+class McqBatchDraft(APIModel):
+    """Batch writer output for several MCQ slots."""
+
+    items: list[SequencedMcqDraft] = Field(min_length=1)
+
+
+class McqBatchDraftWithSolution(APIModel):
+    """Batch writer output for several MCQ slots with solutions."""
+
+    items: list[SequencedMcqDraftWithSolution] = Field(min_length=1)
+
+
+class TrueFalseStatementDraft(APIModel):
+    id: str = Field(min_length=1)
+    content: str = Field(min_length=1)
+
+
+class TrueFalseStatementDraftWithVerdict(TrueFalseStatementDraft):
+    """One statement plus the model's unverified verdict."""
+
+    model_is_correct: bool
+
+
+class TrueFalseDraft(APIModel):
+    """Generator output. Truth values are intentionally absent."""
+
+    stem: str = Field(min_length=1)
+    statements: list[TrueFalseStatementDraft] = Field(min_length=1)
+
+
+class TrueFalseDraftWithSolution(APIModel):
+    """Generator output plus an unverified solution and per-statement verdicts."""
+
+    stem: str = Field(min_length=1)
+    solution: str = Field(min_length=1)
+    statements: list[TrueFalseStatementDraftWithVerdict] = Field(min_length=1)
+
+
+class SequencedTrueFalseDraft(TrueFalseDraft):
+    """One true/false item inside a batch writer response."""
+
+    sequence: int = Field(ge=1)
+
+
+class SequencedTrueFalseDraftWithSolution(TrueFalseDraftWithSolution):
+    """One true/false item with solution inside a batch writer response."""
+
+    sequence: int = Field(ge=1)
+
+
+class TrueFalseBatchDraft(APIModel):
+    """Batch writer output for several true/false slots."""
+
+    items: list[SequencedTrueFalseDraft] = Field(min_length=1)
+
+
+class TrueFalseBatchDraftWithSolution(APIModel):
+    """Batch writer output for several true/false slots with solutions."""
+
+    items: list[SequencedTrueFalseDraftWithSolution] = Field(min_length=1)
+
+
+class EssayDraft(APIModel):
+    """Generator output. The reference solution is produced later."""
+
+    stem: str = Field(min_length=1)
+
+
+class SequencedEssayDraft(EssayDraft):
+    """One essay stem inside a batch writer response."""
+
+    sequence: int = Field(ge=1)
+
+
+class EssayBatchDraft(APIModel):
+    """Batch writer output for several essay stems."""
+
+    items: list[SequencedEssayDraft] = Field(min_length=1)
+
+
+class TrueFalseStatement(APIModel):
+    id: str = Field(min_length=1)
+    content: str = Field(min_length=1)
+    is_correct: bool | None = None
+    model_is_correct: bool | None = None
+
+
+class GeneratedQuestionBase(APIModel):
+    sequence: int = Field(ge=1)
+    stem: str = Field(min_length=1)
+    difficulty: Difficulty
+    score: float = Field(gt=0)
+    verification_status: VerificationStatus
+    reject_reasons: list[str] = Field(default_factory=list)
+    retrieved_chunk_ids: list[str] = Field(default_factory=list)
+
+
+class GeneratedMcq(GeneratedQuestionBase):
+    question_type: Literal[QuestionKind.MCQ] = QuestionKind.MCQ
+    choices: list[McqChoice]
+    correct_labels: list[str] = Field(default_factory=list)
+    solution: str = ""
+    model_answer: str = ""
+
+
+class GeneratedTrueFalse(GeneratedQuestionBase):
+    question_type: Literal[QuestionKind.TRUE_FALSE] = QuestionKind.TRUE_FALSE
+    statements: list[TrueFalseStatement]
+    solution: str = ""
+
+
+class GeneratedEssay(GeneratedQuestionBase):
+    question_type: Literal[QuestionKind.ESSAY] = QuestionKind.ESSAY
+    solution_method: SolutionMethod
+    final_answer: str = ""
+    common_pitfalls: list[str] = Field(default_factory=list)
+
+
+GeneratedQuestion = Annotated[
+    GeneratedMcq | GeneratedTrueFalse | GeneratedEssay,
+    Field(discriminator="question_type"),
+]
+
+
+class AssignmentGenerationResult(APIModel):
+    questions: list[GeneratedQuestion]
+
+
+class AssignmentGenerationRequested(BaseJobMessage):
+    job_type: Literal[JobType.ASSIGNMENT_GENERATE] = JobType.ASSIGNMENT_GENERATE
+    request: TeacherRequest
+
+
+class AssignmentGenerationProgress(BaseJobMessage):
+    job_type: Literal[JobType.ASSIGNMENT_GENERATE] = JobType.ASSIGNMENT_GENERATE
+    completed_questions: int = Field(ge=0)
+    total_questions: int = Field(ge=1)
+    stage: str = Field(min_length=1)
+
+
+class AssignmentGenerationCompleted(BaseJobMessage):
+    job_type: Literal[JobType.ASSIGNMENT_GENERATE] = JobType.ASSIGNMENT_GENERATE
+    questions: list[GeneratedQuestion]
+
+
+class AssignmentGenerationFailed(BaseJobMessage):
+    job_type: Literal[JobType.ASSIGNMENT_GENERATE] = JobType.ASSIGNMENT_GENERATE
+    error_code: str = Field(min_length=1)
+    error_message: str = Field(min_length=1)
