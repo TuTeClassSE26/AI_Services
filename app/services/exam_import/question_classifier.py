@@ -82,6 +82,7 @@ def classify_cut_question(
     has_mcq_choices = _MCQ_MIN_CHOICES <= choice_count <= _MCQ_MAX_CHOICES
     has_subs = substatement_count >= _SUB_MIN
     essay_section = section_kind in {"essay", "short_answer"}
+    true_false_section = section_kind == "true_false"
     stem_essay = has_essay_evidence(stem)
     essay_tasks = _subs_are_essay_tasks(sub_texts)
 
@@ -89,9 +90,13 @@ def classify_cut_question(
         return InternalQuestionKind.MCQ
     if has_list_item and has_multiple_choice_parent:
         return InternalQuestionKind.MCQ
+    if has_subs and essay_tasks:
+        return InternalQuestionKind.ESSAY
     if has_subs:
-        if essay_section or essay_tasks:
+        if essay_section and not true_false_section:
             return InternalQuestionKind.ESSAY
+        return InternalQuestionKind.TRUE_FALSE
+    if true_false_section:
         return InternalQuestionKind.TRUE_FALSE
     if essay_section or stem_essay:
         return InternalQuestionKind.ESSAY

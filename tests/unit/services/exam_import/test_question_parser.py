@@ -630,6 +630,64 @@ def test_parser_cau_with_substatements_without_choices_is_essay() -> None:
     assert "a)" not in question.stem
 
 
+def test_parser_phan_ii_dung_split_across_lines_is_true_false() -> None:
+    """Chemistry PHẦN II puts 'sai' on the next line and 'trả lời từ câu' on the first."""
+    blocks = [
+        _block(
+            "PHẦN II. Thí sinh trả lời từ câu 1 đến câu 4. "
+            "Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng"
+        ),
+        _block("hoặc sai.", metadata={"mathpix_subtype": "continues_line_space"}),
+        _block("Câu 1. Cho quá trình thu hồi kim loại đồng bằng điện phân."),
+        _block(r"\item[-] Cân để xác định khối lượng ban đầu."),
+        _block(r"\item[a)] Đồng xu được nối với cực dương."),
+        _block(r"\item[b)] Giá trị của $m_{1}$ lớn hơn 2,55."),
+        _block(r"\item[c)] Ở cực dương xảy ra quá trình khử."),
+        _block(r"\item[d)] Giả thuyết ban đầu là đúng."),
+        _block(r"\end{itemize}"),
+    ]
+    parsed = DeterministicQuestionParser().parse(blocks)
+    assert len(parsed.questions) == 1
+    question = parsed.questions[0]
+    assert question.question_type == "true_false"
+    assert question.choices == []
+    assert [item.id for item in question.statements] == ["a", "b", "c", "d"]
+    assert question.statements[0].content.startswith("Đồng xu")
+    assert "a)" not in question.stem
+    assert "hoặc sai" not in question.stem
+    assert "Cân để xác định" in question.stem
+    assert (question.metadata.get("section") or {}).get("kind") == "true_false"
+
+
+def test_parser_lifts_inline_and_table_true_false_claims() -> None:
+    blocks = [
+        _block("PHẦN II. Trong mỗi ý a), b), c), d) thí sinh chọn đúng hoặc sai."),
+        _block(
+            "Câu 1. Cho các phát biểu sau: a) PVC là polymer. b) PE là chất dẻo. "
+            "c) Cao su lưu hóa có lưu huỳnh. d) Tơ nilon là tơ thiên nhiên."
+        ),
+        _block("Câu 2. Cho bảng sau."),
+        _block("| | Đúng | Sai |"),
+        _block("| a) Ancol etylic tác dụng với Na | | |"),
+        _block("| b) Phenol làm quỳ tím hóa đỏ | | |"),
+        _block("| c) Anilin là bazơ yếu | | |"),
+        _block("| d) Este bị thủy phân trong môi trường kiềm | | |"),
+    ]
+    parsed = DeterministicQuestionParser().parse(blocks)
+    assert [question.question_type for question in parsed.questions] == [
+        "true_false",
+        "true_false",
+    ]
+    first, second = parsed.questions
+    assert [item.id for item in first.statements] == ["a", "b", "c", "d"]
+    assert first.statements[0].content.startswith("PVC là polymer")
+    assert "a)" not in first.stem
+    assert "Cho các phát biểu sau" in first.stem
+    assert [item.id for item in second.statements] == ["a", "b", "c", "d"]
+    assert second.statements[1].content.startswith("Phenol")
+    assert "Đúng" not in second.statements[0].content
+
+
 def test_parser_essay_subtasks_are_not_copied_into_choices() -> None:
     blocks = [
         _block("Câu 13. Cho hàm số y = f(x)."),

@@ -913,6 +913,28 @@ def _consume_body_line(
         _append_substatement(draft, label, content, block)
         return
 
+    inline = _split_inline_statements(line)
+    if inline is not None:
+        draft.add_block(block)
+        assigned.add(block.block_id)
+        prefix = line[: _INLINE_STATEMENT.search(line).start()].strip()
+        if prefix:
+            draft.body.append(
+                BodyPart(kind="text", text=prefix, source_block_ids=[block.block_id])
+            )
+            draft.last_kind = "text"
+        for label, content in inline:
+            _append_substatement(draft, label, content, block)
+        return
+
+    table_statement = _parse_table_statement(line)
+    if table_statement is not None:
+        label, content = table_statement
+        draft.add_block(block)
+        assigned.add(block.block_id)
+        _append_substatement(draft, label, content, block)
+        return
+
     draft.add_block(block)
     assigned.add(block.block_id)
     if _should_continue_open_marker(draft, block):
@@ -920,6 +942,49 @@ def _consume_body_line(
         return
     draft.body.append(BodyPart(kind="text", text=line, source_block_ids=[block.block_id]))
     draft.last_kind = "text"
+
+
+_INLINE_STATEMENT = re.compile(
+    r"(?:(?<=^)|(?<=\s))(?:\(([a-h])\)|([a-h])\))\s+",
+)
+_VERDICT_HEADER = re.compile(r"đúng|sai", re.IGNORECASE)
+
+
+def _split_inline_statements(line: str) -> list[tuple[str, str]] | None:
+    """Split one line that contains at least two a) b) claims."""
+    matches = list(_INLINE_STATEMENT.finditer(line or ""))
+    if len(matches) < 2:
+        return None
+    parts: list[tuple[str, str]] = []
+    for index, match in enumerate(matches):
+        label = (match.group(1) or match.group(2) or "").lower()
+        start = match.end()
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(line)
+        content = line[start:end].strip(" \t.;")
+        parts.append((label, content))
+    return parts
+
+
+def _parse_table_statement(line: str) -> tuple[str, str] | None:
+    """Read an a) claim from a markdown row, including a Đúng/Sai column."""
+    text = (line or "").strip()
+    if not text.startswith("|"):
+        return None
+    cells = [cell.strip() for cell in text.strip("|").split("|")]
+    if not cells:
+        return None
+    parsed = _parse_substatement_line(cells[0])
+    if parsed is None:
+        return None
+    label, content = parsed
+    extras = [
+        cell
+        for cell in cells[1:]
+        if cell and _VERDICT_HEADER.fullmatch(cell) is None
+    ]
+    if not content and extras:
+        content = extras[0]
+    return label, content
 
 
 def _parse_substatement_line(line: str) -> tuple[str, str] | None:
@@ -1218,6 +1283,8 @@ def _section_kind_from_chrome(text: str) -> str | None:
         return None
     if "đúng" in compact and "sai" in compact:
         return "true_false"
+    if "mỗi ý" in compact and "đúng" in compact:
+        return "true_false"
     if "chỉ chọn một phương án" in compact:
         return "mcq"
     if "tự luận" in compact:
@@ -1230,7 +1297,8 @@ def _section_kind_from_chrome(text: str) -> str | None:
 def _heading_with_chrome_kind(
     heading: HeadingCandidate, text: str
 ) -> HeadingCandidate:
-    kind = heading.kind or _section_kind_from_chrome(text)
+    chrome = _section_kind_from_chrome(text)
+    kind = "true_false" if chrome == "true_false" else (heading.kind or chrome)
     if kind == heading.kind:
         return heading
     return HeadingCandidate(

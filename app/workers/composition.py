@@ -747,10 +747,12 @@ def build_assignment_generation_pipeline(
     settings: Settings,
 ) -> AssignmentGenerationPipeline:
     """Compose assignment generation with the shared retrieval and rubric services."""
-    retrieval_service = HybridRetrievalService(settings=settings)
-    llm_client = OpenAIClient(settings)
+    assignment_model = settings.openai_assignment_chat_model.strip() or settings.openai_chat_model
+    assignment_settings = settings.model_copy(update={"openai_chat_model": assignment_model})
+    retrieval_service = build_retrieval_service(settings)
+    llm_client = OpenAIClient(assignment_settings)
     return AssignmentGenerationPipeline(
-        settings=settings,
+        settings=assignment_settings,
         retrieval=retrieval_service,
         llm=llm_client,
         rubric_generator=RubricGeneratorService(

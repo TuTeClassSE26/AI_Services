@@ -91,6 +91,28 @@ def test_classify_true_false_and_essay() -> None:
     )
 
 
+def test_true_false_section_keeps_cho_stem_and_essay_tasks_stay_essay() -> None:
+    assert (
+        classify_cut_question(
+            section_kind="true_false",
+            choice_count=0,
+            substatement_count=0,
+            stem="Cho các phát biểu sau về ăn mòn kim loại.",
+        )
+        is InternalQuestionKind.TRUE_FALSE
+    )
+    assert (
+        classify_cut_question(
+            section_kind="true_false",
+            choice_count=0,
+            substatement_count=4,
+            stem="Cho hàm số y = f(x).",
+            sub_texts=["Tính đạo hàm.", "Vẽ đồ thị."],
+        )
+        is InternalQuestionKind.ESSAY
+    )
+
+
 def test_classify_unknown_and_public_mapping() -> None:
     assert (
         classify_cut_question(section_kind=None, choice_count=0, substatement_count=4)

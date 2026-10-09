@@ -15,6 +15,9 @@ class Settings(BaseSettings):
 
     openai_api_key: str | None = None
     openai_chat_model: str = "gpt-4o-mini"
+    # Assignment generation only. Exam import, question edit, and essay grading
+    # keep openai_chat_model.
+    openai_assignment_chat_model: str = "gpt-5.4"
     openai_embedding_model: str | None = None
     # Optional override for reasoning models (gpt-5*, o-series). Leave empty to auto-pick
     # a value compatible with OPENAI_CHAT_MODEL (e.g. minimal vs none).
