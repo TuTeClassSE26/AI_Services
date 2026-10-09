@@ -17,6 +17,8 @@ EXAM_IMPORT_FAILED_ROUTING_KEY = "exam.import.failed.v1"
 
 
 class SourceDocumentType(StrEnum):
+    """Source formats supported by the exam-import contract."""
+
     PDF = "pdf"
     DOCX = "docx"
     PPTX = "pptx"
@@ -26,6 +28,8 @@ class SourceDocumentType(StrEnum):
 
 
 class BlockType(StrEnum):
+    """Semantic categories for normalized document blocks."""
+
     TEXT = "text"
     FORMULA = "formula"
     IMAGE = "image"
@@ -33,6 +37,8 @@ class BlockType(StrEnum):
 
 
 class CandidateSource(StrEnum):
+    """Provider or technique that produced an extraction candidate."""
+
     MATHPIX = "mathpix"
     AZURE = "azure"
     OMML = "omml"
@@ -41,6 +47,8 @@ class CandidateSource(StrEnum):
 
 
 class RiskSeverity(StrEnum):
+    """Review severity used to prioritize extraction issues."""
+
     LOW = "low"
     MEDIUM = "medium"
     HIGH = "high"
@@ -48,12 +56,16 @@ class RiskSeverity(StrEnum):
 
 
 class ReviewIssueStatus(StrEnum):
+    """Resolution state of an issue awaiting teacher review."""
+
     UNVERIFIED = "unverified"
     VERIFIED = "verified"
     REJECTED = "rejected"
 
 
 class ReviewIssueType(StrEnum):
+    """Typed extraction and structure problems requiring review."""
+
     LOW_CONFIDENCE = "lowConfidence"
     IDENTITY_CONFLICT = "identityConflict"
     FORMULA_CONFLICT = "formulaConflict"
@@ -66,6 +78,8 @@ class ReviewIssueType(StrEnum):
 
 
 class ExamImportStage(StrEnum):
+    """Ordered stages reported in import progress events."""
+
     DOWNLOADING = "downloading"
     GENERATING_PREVIEW = "generatingPreview"
     EXTRACTING = "extracting"
@@ -96,12 +110,15 @@ class BoundingBox(APIModel):
 
     @model_validator(mode="after")
     def validate_page_bounds(self) -> "BoundingBox":
+        """Reject inverted or out-of-range normalized page coordinates."""
         if self.x + self.width > 1 or self.y + self.height > 1:
             raise ValueError("bounding box must stay inside the normalized page")
         return self
 
 
 class Candidate(APIModel):
+    """Alternative text or formula interpretation with provider confidence."""
+
     source: CandidateSource | str
     value: str = Field(min_length=1)
     confidence: float | None = Field(default=None, ge=0, le=1)
@@ -109,6 +126,8 @@ class Candidate(APIModel):
 
 
 class DocumentBlock(APIModel):
+    """Stable source block with normalized geometry and extraction candidates."""
+
     block_id: UUID = Field(default_factory=uuid4)
     page_number: int = Field(ge=1)
     block_type: BlockType
@@ -119,6 +138,8 @@ class DocumentBlock(APIModel):
 
 
 class ReviewIssue(APIModel):
+    """Detected risk linked to source blocks for teacher review."""
+
     issue_id: UUID = Field(default_factory=uuid4)
     page_number: int = Field(ge=1)
     issue_type: ReviewIssueType
@@ -132,6 +153,8 @@ class ReviewIssue(APIModel):
 
 
 class QuestionChoice(APIModel):
+    """Answer option and its source-block provenance."""
+
     label: str = Field(min_length=1)
     content: str = Field(min_length=1)
     source_block_ids: list[UUID] = Field(default_factory=list)
@@ -147,6 +170,8 @@ class QuestionStatement(APIModel):
 
 
 class StructuredQuestion(APIModel):
+    """Parsed question content, type, and source provenance."""
+
     question_id: UUID = Field(default_factory=uuid4)
     sequence: int | None = Field(default=None, ge=1)
     stem: str = Field(min_length=1)
@@ -161,6 +186,8 @@ class StructuredQuestion(APIModel):
 
 
 class ExamImportRequested(BaseJobMessage):
+    """Versioned queue command referencing an immutable source object."""
+
     job_type: Literal[JobType.EXAM_IMPORT] = JobType.EXAM_IMPORT
     document_id: UUID
     tenant_id: UUID
@@ -170,6 +197,8 @@ class ExamImportRequested(BaseJobMessage):
 
 
 class ExamImportResult(APIModel):
+    """Validated questions and review issues persisted as an import artifact."""
+
     document_id: UUID
     blocks: list[DocumentBlock] = Field(default_factory=list)
     questions: list[StructuredQuestion] = Field(default_factory=list)
@@ -178,6 +207,8 @@ class ExamImportResult(APIModel):
 
 
 class IssueSummary(APIModel):
+    """Counts of unresolved review issues grouped by severity."""
+
     low: int = Field(default=0, ge=0)
     medium: int = Field(default=0, ge=0)
     high: int = Field(default=0, ge=0)
@@ -185,6 +216,7 @@ class IssueSummary(APIModel):
 
     @classmethod
     def from_issues(cls, issues: list[ReviewIssue]) -> "IssueSummary":
+        """Count unresolved issues by severity without modifying the issues."""
         counts = {severity: 0 for severity in RiskSeverity}
         for issue in issues:
             counts[issue.severity] += 1
@@ -197,6 +229,8 @@ class IssueSummary(APIModel):
 
 
 class BaseExamImportEvent(APIModel):
+    """Versioned job and event identity shared by import notifications."""
+
     schema_version: Literal[1] = 1
     event_id: UUID = Field(default_factory=uuid4)
     job_id: UUID
@@ -206,11 +240,15 @@ class BaseExamImportEvent(APIModel):
 
 
 class ExamImportProgressed(BaseExamImportEvent):
+    """Stage and progress percentage reported while an import runs."""
+
     stage: ExamImportStage
     progress_percent: int | None = Field(default=None, ge=0, le=100)
 
 
 class ExamImportCompleted(BaseExamImportEvent):
+    """Terminal success event referencing stored result and preview artifacts."""
+
     status: Literal["reviewRequired"] = "reviewRequired"
     result: ObjectStorageReference
     preview: ObjectStorageReference
@@ -218,6 +256,8 @@ class ExamImportCompleted(BaseExamImportEvent):
 
 
 class ExamImportFailed(BaseExamImportEvent):
+    """Terminal import failure with a typed code and safe description."""
+
     status: Literal["failed"] = "failed"
     error_code: str = Field(min_length=1)
     error_message: str = Field(min_length=1)

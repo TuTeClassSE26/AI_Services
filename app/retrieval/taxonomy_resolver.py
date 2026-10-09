@@ -9,7 +9,6 @@ Provides normalized mapping for:
 """
 
 import logging
-from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -145,6 +144,7 @@ class MathTaxonomyResolver:
 
     @property
     def taxonomy_version(self) -> str:
+        """Return the taxonomy version used for metadata normalization."""
         return self._taxonomy_version
 
     def is_generic_disallowed(self, problem_type: str | None) -> bool:
@@ -154,18 +154,48 @@ class MathTaxonomyResolver:
         normalized = problem_type.strip().lower()
         return normalized in GENERIC_DISALLOWED_PROBLEM_TYPES
 
-    def deduce_topic(self, raw_problem: str, grade: int = 10, current_topic: str | None = None) -> str:
+    def deduce_topic(
+        self, raw_problem: str, grade: int = 10, current_topic: str | None = None
+    ) -> str:
         """Deduce a precise canonical topic from problem text if topic is generic/missing."""
-        if current_topic and current_topic.strip() not in ("", "Tổng hợp", "Chưa xác định", "General", "Khác"):
+        if current_topic and current_topic.strip() not in (
+            "",
+            "Tổng hợp",
+            "Chưa xác định",
+            "General",
+            "Khác",
+        ):
             return current_topic.strip()
 
         problem_lower = raw_problem.lower()
 
         # Keywords matching for Statistics & Discrete Random Variables
-        if any(w in problem_lower for w in ["biến ngẫu nhiên", "kỳ vọng", "phân bố xác suất", "kỳ vọng e(", "phương sai v("]):
+        if any(
+            w in problem_lower
+            for w in [
+                "biến ngẫu nhiên",
+                "kỳ vọng",
+                "phân bố xác suất",
+                "kỳ vọng e(",
+                "phương sai v(",
+            ]
+        ):
             return "Biến ngẫu nhiên rời rạc và các số đặc trưng"
 
-        if any(w in problem_lower for w in ["thời gian sử dụng", "thống kê", "số trung bình", "trung vị", "mốt", "phương sai", "độ lệch chuẩn", "bảng", "mẫu số liệu"]):
+        if any(
+            w in problem_lower
+            for w in [
+                "thời gian sử dụng",
+                "thống kê",
+                "số trung bình",
+                "trung vị",
+                "mốt",
+                "phương sai",
+                "độ lệch chuẩn",
+                "bảng",
+                "mẫu số liệu",
+            ]
+        ):
             if grade == 12 or "biến ngẫu nhiên" in problem_lower:
                 return "Biến ngẫu nhiên rời rạc và các số đặc trưng"
             elif grade == 11:
@@ -176,13 +206,20 @@ class MathTaxonomyResolver:
         if any(w in problem_lower for w in ["xác suất", "biến cố"]):
             return "Xác suất"
 
-        if any(w in problem_lower for w in ["tam thức", "bất phương trình bậc hai", "xét dấu"]):
+        if any(
+            w in problem_lower
+            for w in ["tam thức", "bất phương trình bậc hai", "xét dấu"]
+        ):
             return "Bất phương trình bậc hai một ẩn"
 
         if any(w in problem_lower for w in ["vectơ", "tọa độ"]):
             return "Vectơ và các phép toán"
 
-        return current_topic.strip() if current_topic else "Biến ngẫu nhiên rời rạc và các số đặc trưng"
+        return (
+            current_topic.strip()
+            if current_topic
+            else "Biến ngẫu nhiên rời rạc và các số đặc trưng"
+        )
 
     def resolve(
         self,
@@ -201,13 +238,17 @@ class MathTaxonomyResolver:
         if subject.strip() != "Toán":
             # For non-math or general subjects, check only non-emptiness
             if not problem_type or self.is_generic_disallowed(problem_type):
-                errors.append(f"Subject '{subject}' has invalid or generic problem_type: {problem_type}.")
+                errors.append(
+                    f"Subject '{subject}' has invalid or generic problem_type: {problem_type}."
+                )
                 return False, topic, None, errors
             return True, topic, problem_type.strip(), []
 
         # Validate math grade
         if grade not in (10, 11, 12):
-            errors.append(f"Grade {grade} is outside supported high school math range (10, 11, 12).")
+            errors.append(
+                f"Grade {grade} is outside supported high school math range (10, 11, 12)."
+            )
             return False, topic, None, errors
 
         # Problem type resolution
@@ -239,7 +280,11 @@ class MathTaxonomyResolver:
 
         if not resolved_topic and candidate_pt:
             for t_name, pt_list in canonical_topics.items():
-                if any(candidate_pt.lower() in p.lower() or p.lower() in candidate_pt.lower() for p in pt_list):
+                if any(
+                    candidate_pt.lower() in p.lower()
+                    or p.lower() in candidate_pt.lower()
+                    for p in pt_list
+                ):
                     resolved_topic = t_name
                     break
 

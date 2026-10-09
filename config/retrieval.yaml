@@ -1,6 +1,6 @@
 # config/retrieval.yaml
 # Retrieval and Context Budget Configurations for AI Essay Grading RAG Pipeline
-# Governed by docs/AI_ESSAY_GRADING_MASTER_IMPLEMENTATION_PLAN.md
+# Runtime semantics: README.md (Retrieval). Lexical scoring is token overlap.
 
 hybrid_scoring:
   metadata_weight: 0.25
@@ -10,12 +10,14 @@ hybrid_scoring:
   method_diversity_weight: 0.10
   duplicate_penalty_weight: 0.20
 
+# Reserved context allocation settings; not enforced by the current rubric generator.
 context_budget:
   max_tokens: 2500
   method_ratio: 0.40
   worked_example_ratio: 0.40
   common_error_ratio: 0.20
 
+# Reserved hierarchical fallback settings; current retrieval filters subject/grade/doc_type.
 metadata_filter:
   soft_fallback_confidence_threshold: 0.80
   fallback_order:

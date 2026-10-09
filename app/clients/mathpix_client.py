@@ -21,7 +21,9 @@ logger = logging.getLogger(__name__)
 
 _RETRYABLE_STATUS_CODES = frozenset({408, 429, 500, 502, 503, 504})
 _PERMANENT_STATUS_CODES = frozenset({400, 401, 403, 404, 409, 413, 415, 422})
-_IMAGE_EXTENSIONS = frozenset({".png", ".jpg", ".jpeg", ".gif", ".webp", ".tif", ".tiff"})
+_IMAGE_EXTENSIONS = frozenset(
+    {".png", ".jpg", ".jpeg", ".gif", ".webp", ".tif", ".tiff"}
+)
 _COMPLETED_STATUS = "completed"
 _ERROR_STATUSES = frozenset({"error", "failed"})
 _PERMANENT_ERROR_MARKERS = (
@@ -349,9 +351,7 @@ class MathpixClient:
     ) -> bytes:
         url = f"{self._base_url}{path}"
         try:
-            response = await self._send(
-                method, url, files=files, json_body=json_body
-            )
+            response = await self._send(method, url, files=files, json_body=json_body)
         except httpx.TimeoutException as error:
             raise RetryableJobError("Mathpix request timed out.") from error
         except httpx.HTTPError as error:
@@ -400,7 +400,9 @@ def parse_lines_json(lines_json: bytes) -> tuple[MathpixPage, ...]:
         if not isinstance(raw_page, dict):
             continue
         page_number = _optional_int(
-            raw_page.get("page") if raw_page.get("page") is not None else raw_page.get("page_number")
+            raw_page.get("page")
+            if raw_page.get("page") is not None
+            else raw_page.get("page_number")
         )
         width = _optional_float(raw_page.get("page_width"))
         height = _optional_float(raw_page.get("page_height"))
@@ -508,8 +510,12 @@ def _region_to_points(region: Any) -> tuple[tuple[float, float], ...]:
     if not isinstance(region, dict):
         return ()
     try:
-        x = float(region.get("top_left_x", region.get("x", 0)))
-        y = float(region.get("top_left_y", region.get("y", 0)))
+        x = float(
+            region["top_left_x"] if "top_left_x" in region else region.get("x", 0)
+        )
+        y = float(
+            region["top_left_y"] if "top_left_y" in region else region.get("y", 0)
+        )
         width = float(region.get("width", 0))
         height = float(region.get("height", 0))
     except (TypeError, ValueError):
@@ -606,7 +612,9 @@ def _map_line(raw_line: Any, page_number: int, index: int) -> MathpixLine | None
             if raw_line.get("confidence_rate") is not None
             else raw_line.get("confidence")
         ),
-        conversion_output=True if conversion_output is None else bool(conversion_output),
+        conversion_output=(
+            True if conversion_output is None else bool(conversion_output)
+        ),
         parent_id=parent_id,
         column=_optional_int(raw_line.get("column")),
     )
@@ -632,8 +640,12 @@ def _polygon_from_line(raw_line: dict[str, Any]) -> tuple[float, ...]:
     region = raw_line.get("region")
     if isinstance(region, dict):
         try:
-            x = float(region.get("top_left_x", region.get("x", 0)))
-            y = float(region.get("top_left_y", region.get("y", 0)))
+            x = float(
+                region["top_left_x"] if "top_left_x" in region else region.get("x", 0)
+            )
+            y = float(
+                region["top_left_y"] if "top_left_y" in region else region.get("y", 0)
+            )
             width = float(region.get("width", 0))
             height = float(region.get("height", 0))
         except (TypeError, ValueError):
@@ -658,7 +670,9 @@ def _read_success_body(response: httpx.Response) -> bytes:
     return response.content or b""
 
 
-def _map_processing_error(payload: dict[str, Any]) -> PermanentJobError | RetryableJobError:
+def _map_processing_error(
+    payload: dict[str, Any],
+) -> PermanentJobError | RetryableJobError:
     message = str(payload.get("error") or payload.get("error_info") or "").lower()
     if any(marker in message for marker in _PERMANENT_ERROR_MARKERS):
         return PermanentJobError("Mathpix rejected the document.")

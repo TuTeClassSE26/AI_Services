@@ -5,11 +5,11 @@ must implement these protocols. Business logic must not import LLM SDKs
 or provider details directly.
 """
 
+import uuid
 from collections.abc import Sequence
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any, Protocol
-import uuid
 
 from pydantic import Field
 
@@ -87,8 +87,7 @@ class IngestReport:
     total_indexed: int = 0
     execution_time_ms: float = 0.0
     run_id: str = field(default_factory=lambda: str(uuid.uuid4()))
-    timestamp: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
-
+    timestamp: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
 
 
 @dataclass(frozen=True, slots=True)
@@ -118,7 +117,9 @@ class EmbeddingVector:
                 f"EmbeddingVector length ({len(self.values)}) does not match declared dimension ({self.dimension})."
             )
         if self.dimension <= 0:
-            raise ValueError(f"EmbeddingVector dimension must be positive, got {self.dimension}.")
+            raise ValueError(
+                f"EmbeddingVector dimension must be positive, got {self.dimension}."
+            )
 
 
 @dataclass(frozen=True, slots=True)
@@ -183,17 +184,23 @@ class VerificationOutcome(APIModel):
 class QueryClassifierProtocol(Protocol):
     """Categorizes question text into subject, topic, and problem type."""
 
-    async def classify(self, question_text: str) -> QueryClassification: ...
+    async def classify(self, question_text: str) -> QueryClassification:
+        """Classify problem metadata and return the versioned taxonomy decision."""
+        ...
 
 
 class KnowledgeQualityGateProtocol(Protocol):
     """Validates chunks against strict quality and licensing criteria before indexing."""
 
-    async def evaluate_document(self, document: KnowledgeDocument) -> QualityGateResult: ...
+    async def evaluate_document(self, document: KnowledgeDocument) -> QualityGateResult:
+        """Return document governance and source-quality validation results."""
+        ...
 
     async def evaluate_chunk(
         self, chunk: KnowledgeChunk, document: KnowledgeDocument
-    ) -> QualityGateResult: ...
+    ) -> QualityGateResult:
+        """Return chunk completeness and quality validation results."""
+        ...
 
 
 class KnowledgeIngestionProtocol(Protocol):
@@ -203,14 +210,17 @@ class KnowledgeIngestionProtocol(Protocol):
         self,
         document: KnowledgeDocument,
         raw_source: str | list[dict[str, Any]],
-    ) -> list[KnowledgeChunk]: ...
+    ) -> list[KnowledgeChunk]:
+        """Validate, chunk, embed, and persist the knowledge document."""
+        ...
 
     async def ingest_with_report(
         self,
         document: KnowledgeDocument,
         raw_source: str | list[dict[str, Any]],
-    ) -> IngestReport: ...
-
+    ) -> IngestReport:
+        """Persist acceptable knowledge chunks and return a validation report."""
+        ...
 
 
 class HybridDiversityRetrieverProtocol(Protocol):
@@ -222,7 +232,9 @@ class HybridDiversityRetrieverProtocol(Protocol):
         query_vector: EmbeddingVector,
         classification: QueryClassification,
         top_k: int = 5,
-    ) -> list[ScoredChunk]: ...
+    ) -> list[ScoredChunk]:
+        """Return relevant chunks under metadata and governance constraints."""
+        ...
 
 
 class ContextBudgetBuilderProtocol(Protocol):
@@ -230,7 +242,9 @@ class ContextBudgetBuilderProtocol(Protocol):
 
     def build_context(
         self, scored_chunks: Sequence[ScoredChunk], max_tokens: int
-    ) -> ContextBudgetResult: ...
+    ) -> ContextBudgetResult:
+        """Allocate retrieved evidence into the configured context budget."""
+        ...
 
 
 class LLMReferenceResolverProtocol(Protocol):
@@ -241,7 +255,9 @@ class LLMReferenceResolverProtocol(Protocol):
         question: StructuredQuestion,
         context: ContextBudgetResult | None = None,
         teacher_solution: str | None = None,
-    ) -> ReferenceKnowledge: ...
+    ) -> ReferenceKnowledge:
+        """Select the rubric or solution paths applicable to this submission."""
+        ...
 
 
 # ==========================================
@@ -254,7 +270,9 @@ class StudentWorkExtractorProtocol(Protocol):
 
     async def extract(
         self, submission_id: str, question_id: str, image_bytes_list: Sequence[bytes]
-    ) -> StudentWorkExtraction: ...
+    ) -> StudentWorkExtraction:
+        """Return extracted content while preserving source provenance."""
+        ...
 
 
 class SolutionPathMatcherProtocol(Protocol):
@@ -264,7 +282,9 @@ class SolutionPathMatcherProtocol(Protocol):
         self,
         extraction: StudentWorkExtraction,
         reference: ReferenceKnowledge,
-    ) -> MethodMatchResult: ...
+    ) -> MethodMatchResult:
+        """Match extracted work to a supported solution path without assigning points."""
+        ...
 
 
 class StepAlignerProtocol(Protocol):
@@ -275,7 +295,9 @@ class StepAlignerProtocol(Protocol):
         extraction: StudentWorkExtraction,
         reference: ReferenceKnowledge,
         matched_method: MethodMatchResult,
-    ) -> list[StepAlignment]: ...
+    ) -> list[StepAlignment]:
+        """Associate student steps with semantic checkpoints and evidence."""
+        ...
 
 
 class VerifierPluginProtocol(Protocol):
@@ -286,7 +308,9 @@ class VerifierPluginProtocol(Protocol):
         previous_expression: str | None,
         current_expression: str,
         expected_expression: str | None,
-    ) -> VerificationOutcome: ...
+    ) -> VerificationOutcome:
+        """Verify one aligned step and return evidence and confidence."""
+        ...
 
 
 class VerifierRouterProtocol(Protocol):
@@ -297,7 +321,9 @@ class VerifierRouterProtocol(Protocol):
         extraction: StudentWorkExtraction,
         reference: ReferenceKnowledge,
         alignments: Sequence[StepAlignment],
-    ) -> list[StepEvaluation]: ...
+    ) -> list[StepEvaluation]:
+        """Choose a verifier tier and return the step verification result."""
+        ...
 
 
 class LLMAdjudicatorProtocol(Protocol):
@@ -308,7 +334,9 @@ class LLMAdjudicatorProtocol(Protocol):
         step_text: str,
         expected_step_desc: str,
         context_notes: str,
-    ) -> StepEvaluation: ...
+    ) -> StepEvaluation:
+        """Resolve ambiguous step evidence through the injected model."""
+        ...
 
 
 class DeterministicRubricScorerProtocol(Protocol):
@@ -320,7 +348,9 @@ class DeterministicRubricScorerProtocol(Protocol):
         method: MethodMatchResult,
         step_evaluations: Sequence[StepEvaluation],
         ocr_confidence: float,
-    ) -> EssayGradingResult: ...
+    ) -> EssayGradingResult:
+        """Allocate points from verified evidence under the question score cap."""
+        ...
 
 
 class RiskEvaluatorProtocol(Protocol):
@@ -331,10 +361,14 @@ class RiskEvaluatorProtocol(Protocol):
         grading_result: EssayGradingResult,
         ocr_confidence: float,
         llm_used: bool,
-    ) -> ReviewRiskLevel: ...
+    ) -> ReviewRiskLevel:
+        """Return review risk and reasons for the proposed grading result."""
+        ...
 
 
 class AuditTraceStoreProtocol(Protocol):
     """Stores PII-masked audit traces for replayability and governance."""
 
-    async def save_trace(self, trace: GradingAuditTrace) -> None: ...
+    async def save_trace(self, trace: GradingAuditTrace) -> None:
+        """Persist the grading audit trace without changing teacher-confirmed scores."""
+        ...

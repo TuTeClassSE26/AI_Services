@@ -1,6 +1,9 @@
 """Typed RabbitMQ consumer with bounded retry and dead-letter handling."""
 
+import hashlib
 import logging
+import time
+from collections import OrderedDict
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from typing import Any, TypeVar
@@ -11,11 +14,11 @@ from pydantic import ValidationError
 
 from app.core.exceptions import JobValidationError, PermanentJobError
 from app.messaging.rabbitmq import RabbitMQConnection
-from app.schemas.jobs import BaseJobMessage
+from app.schemas.jobs import JobMessageEnvelope
 
 logger = logging.getLogger(__name__)
 
-TJobMessage = TypeVar("TJobMessage", bound=BaseJobMessage)
+TJobMessage = TypeVar("TJobMessage", bound=JobMessageEnvelope)
 
 JobHandler = Callable[[Any], Awaitable[None]]
 FailureHandler = Callable[[Any, Exception], Awaitable[None]]
@@ -23,7 +26,9 @@ FailureHandler = Callable[[Any, Exception], Awaitable[None]]
 
 @dataclass(frozen=True, slots=True)
 class HandlerRegistration:
-    message_model: type[BaseJobMessage]
+    """Validated message model and callbacks associated with one routing key."""
+
+    message_model: type[JobMessageEnvelope]
     handler: JobHandler
     failure_handler: FailureHandler | None = None
 
@@ -46,14 +51,18 @@ class MessageConsumer:
         self._queue: AbstractQueue | None = None
         self._retry_exchange: AbstractExchange | None = None
         self._consumer_tag: str | None = None
+        self._completed_deliveries: OrderedDict[str, float] = OrderedDict()
 
     def register_handler(
         self,
         routing_key: str,
         message_model: type[TJobMessage],
         handler: Callable[[TJobMessage], Awaitable[None]],
-        failure_handler: Callable[[TJobMessage, Exception], Awaitable[None]] | None = None,
+        failure_handler: (
+            Callable[[TJobMessage, Exception], Awaitable[None]] | None
+        ) = None,
     ) -> None:
+        """Register the typed job handler and terminal failure callback."""
         if routing_key in self._handlers:
             raise ValueError(f"handler already registered for {routing_key}")
         self._handlers[routing_key] = HandlerRegistration(
@@ -63,6 +72,7 @@ class MessageConsumer:
         )
 
     async def start(self) -> None:
+        """Declare the queue and start consuming registered jobs."""
         channel = self._connection.channel
         self._queue = await channel.get_queue(self._queue_name)
         self._retry_exchange = await channel.get_exchange(self._retry_exchange_name)
@@ -73,6 +83,7 @@ class MessageConsumer:
         logger.info("RabbitMQ consumer started queue=%s", self._queue_name)
 
     async def stop(self) -> None:
+        """Stop consuming jobs and release the consumer registration."""
         if self._queue is not None and self._consumer_tag is not None:
             await self._queue.cancel(self._consumer_tag)
         self._consumer_tag = None
@@ -96,7 +107,35 @@ class MessageConsumer:
             await message.reject(requeue=False)
             return
 
+        # Compare the complete command bytes, not job ID alone: changed input must run.
+        delivery_key = hashlib.sha256(
+            routing_key.encode() + b"\0" + message.body
+        ).hexdigest()
+        now = time.monotonic()
+        while self._completed_deliveries:
+            oldest_key, completed_at = next(iter(self._completed_deliveries.items()))
+            if now - completed_at < 1800:
+                break
+            self._completed_deliveries.pop(oldest_key)
+        if delivery_key in self._completed_deliveries:
+            await message.ack()
+            logger.info(
+                "Duplicate completed delivery acknowledged job_id=%s message_id=%s routing_key=%s",
+                job.job_id,
+                message.message_id,
+                routing_key,
+            )
+            return
+
         try:
+            logger.info(
+                "Processing delivery job_id=%s message_id=%s routing_key=%s retry_count=%s redelivered=%s",
+                job.job_id,
+                message.message_id,
+                routing_key,
+                self._retry_count(message),
+                getattr(message, "redelivered", False),
+            )
             await registration.handler(job)
         except (JobValidationError, PermanentJobError) as error:
             await self._terminal_failure(registration, job, error)
@@ -117,6 +156,9 @@ class MessageConsumer:
                 await message.reject(requeue=False)
         else:
             await message.ack()
+            self._completed_deliveries[delivery_key] = time.monotonic()
+            if len(self._completed_deliveries) > 1024:
+                self._completed_deliveries.popitem(last=False)
             logger.info(
                 "Job completed job_id=%s routing_key=%s", job.job_id, routing_key
             )
@@ -160,7 +202,7 @@ class MessageConsumer:
     @staticmethod
     async def _terminal_failure(
         registration: HandlerRegistration,
-        job: BaseJobMessage,
+        job: JobMessageEnvelope,
         error: Exception,
     ) -> None:
         logger.error(

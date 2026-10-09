@@ -1,9 +1,17 @@
 """Unit tests for PgVectorEmbeddingRepository using mocked asyncpg connection pool."""
 
 from unittest.mock import AsyncMock, MagicMock
+
 import pytest
-from app.retrieval.embedding_repository import PgVectorEmbeddingRepository, StoredChunkRecord
-from app.schemas.essay_grading import AllowedUsage, ChunkType, KnowledgeChunk, ReviewStatus
+from app.retrieval.embedding_repository import (
+    PgVectorEmbeddingRepository,
+)
+from app.schemas.essay_grading import (
+    AllowedUsage,
+    ChunkType,
+    KnowledgeChunk,
+    ReviewStatus,
+)
 from app.services.essay_grading_stages import EmbeddingVector
 
 
@@ -11,19 +19,19 @@ from app.services.essay_grading_stages import EmbeddingVector
 def mock_pool() -> MagicMock:
     pool = MagicMock()
     conn = AsyncMock()
-    
+
     # Setup async context manager for pool.acquire()
     acquire_ctx = MagicMock()
     acquire_ctx.__aenter__ = AsyncMock(return_value=conn)
     acquire_ctx.__aexit__ = AsyncMock(return_value=None)
     pool.acquire = MagicMock(return_value=acquire_ctx)
-    
+
     # Setup async context manager for conn.transaction()
     tx_ctx = MagicMock()
     tx_ctx.__aenter__ = AsyncMock(return_value=None)
     tx_ctx.__aexit__ = AsyncMock(return_value=None)
     conn.transaction = MagicMock(return_value=tx_ctx)
-    
+
     return pool
 
 
@@ -77,7 +85,7 @@ async def test_pgvector_save_chunk_executes_upsert(
     sample_vector: EmbeddingVector,
 ) -> None:
     await pg_repo.save_chunk(sample_chunk, sample_vector)
-    
+
     conn = mock_pool.acquire.return_value.__aenter__.return_value
     assert conn.execute.called
     args = conn.execute.call_args[0]
@@ -96,7 +104,7 @@ async def test_pgvector_bulk_save_in_transaction(
 ) -> None:
     count = await pg_repo.bulk_save([(sample_chunk, sample_vector)])
     assert count == 1
-    
+
     conn = mock_pool.acquire.return_value.__aenter__.return_value
     assert conn.transaction.called
     assert conn.execute.called

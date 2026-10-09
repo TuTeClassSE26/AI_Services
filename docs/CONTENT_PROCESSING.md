@@ -7,6 +7,12 @@
   `processed.json` trên S3 để AI Grading đọc. OCR (Mathpix) chỉ là một bước trong
   processor, không phải tên service.
 
+  Luồng đáp án giáo viên độc lập với bài nộp dùng API nội bộ
+  `POST /api/v1/essay-grading/extract-teacher-reference`, tái sử dụng cùng processor
+  nhưng lưu `teacher-reference.json` và không yêu cầu `attemptId`/`studentAnswer`.
+  Xem [contract trích xuất đáp án và tạo barem](ESSAY_GRADING_RUBRIC_FRONTEND_BACKEND_CONTRACT.md#ai-teacher-reference-extraction-and-rubric-inputs-2026-10-04)
+  cho phiên bản nguồn, trạng thái OCR một phần và trách nhiệm duyệt/lưu của Backend.
+
   VIP / gói cước: Backend quyết định có hiện nút “Nhờ AI chấm” hay không. AI
   Services nhận job thì chạy, không kiểm tra gói.
 

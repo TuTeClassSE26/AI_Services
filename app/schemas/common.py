@@ -32,10 +32,14 @@ class APIModel(BaseModel):
 
 
 class HealthResponse(APIModel):
+    """Process readiness information returned by the health endpoint."""
+
     status: str
     service: str
 
 
 class ErrorResponse(APIModel):
+    """Sanitized error description exposed at an API boundary."""
+
     code: str
     message: str

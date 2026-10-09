@@ -15,6 +15,8 @@ from app.schemas.exam_imports import (
 
 
 class ExamImportHandler:
+    """Run imports and publish progress, completion, or terminal failure events."""
+
     def __init__(
         self,
         pipeline: ExamImportPipeline,
@@ -24,6 +26,8 @@ class ExamImportHandler:
         self._event_publisher = event_publisher
 
     async def handle(self, job: ExamImportRequested) -> None:
+        """Run the injected pipeline; propagate failures to the consumer."""
+
         async def publish_progress(stage: ExamImportStage, percent: int) -> None:
             await self._event_publisher.publish(
                 EXAM_IMPORT_PROGRESS_ROUTING_KEY,
@@ -54,6 +58,7 @@ class ExamImportHandler:
         job: ExamImportRequested,
         error: Exception,
     ) -> None:
+        """Publish the terminal failed event after retries are exhausted."""
         await self._event_publisher.publish(
             EXAM_IMPORT_FAILED_ROUTING_KEY,
             ExamImportFailed(

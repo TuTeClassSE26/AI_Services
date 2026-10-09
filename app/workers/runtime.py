@@ -155,6 +155,7 @@ class WorkerRuntime:
         )
 
     def register_question_edit_handler(self, handler: QuestionEditHandler) -> None:
+        """Register the question edit command handler."""
         self._question_edit_consumer.register_handler(
             QUESTION_EDIT_REQUESTED_ROUTING_KEY,
             QuestionEditRequested,
@@ -163,6 +164,7 @@ class WorkerRuntime:
         )
 
     def register_document_preview_handler(self, handler: DocumentPreviewHandler) -> None:
+        """Register the document preview command handler."""
         self._document_preview_consumer.register_handler(
             DOCUMENT_PREVIEW_REQUESTED_ROUTING_KEY,
             DocumentPreviewRequested,

@@ -442,6 +442,5 @@ async def test_worker_handle_duplicate_job_id_is_idempotent(
     completed_events = [
         msg for rk, msg in published_messages if rk == EXAM_IMPORT_COMPLETED_ROUTING_KEY
     ]
-    assert len(completed_events) == 2
+    assert len(completed_events) == 1
     assert completed_events[0].job_id == job.job_id
-    assert completed_events[1].job_id == job.job_id

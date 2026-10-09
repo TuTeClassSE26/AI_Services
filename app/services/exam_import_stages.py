@@ -29,6 +29,8 @@ from app.schemas.exam_imports import (
 
 @dataclass(frozen=True, slots=True)
 class SourceDocument:
+    """Original source bytes and metadata; callers must preserve the original."""
+
     content: bytes
     source_type: SourceDocumentType
     file_name: str
@@ -36,6 +38,8 @@ class SourceDocument:
 
 @dataclass(frozen=True, slots=True)
 class PreviewDocument:
+    """Canonical preview bytes and page geometry used for highlighting."""
+
     pdf_content: bytes
     page_count: int
     page_images: tuple[bytes, ...] = ()
@@ -55,82 +59,124 @@ class ExtractedBlock(APIModel):
 
 @dataclass(frozen=True, slots=True)
 class RawExtraction:
+    """Provider-neutral blocks and page metadata before normalization."""
+
     blocks: tuple[ExtractedBlock, ...]
     metadata: Mapping[str, Any] = field(default_factory=dict)
 
 
 class FormulaCandidateAssignment(APIModel):
+    """Formula candidates associated with one stable source block."""
+
     source_block_id: str = Field(min_length=1)
     candidate: Candidate
 
 
 @dataclass(frozen=True, slots=True)
 class StoredExamImportArtifacts:
+    """Durable result and preview references produced by artifact storage."""
+
     result: ObjectStorageReference
     preview: ObjectStorageReference
 
 
 class ExamSourceLoader(Protocol):
-    async def load(self, job: ExamImportRequested) -> SourceDocument: ...
+    """Contract for loading an immutable exam source from object storage."""
+
+    async def load(self, job: ExamImportRequested) -> SourceDocument:
+        """Load immutable source bytes and metadata; propagate typed storage failures."""
+        ...
 
 
 class PreviewGenerator(Protocol):
-    async def generate(self, source: SourceDocument) -> PreviewDocument: ...
+    """Contract for producing the canonical preview used by downstream geometry."""
+
+    async def generate(self, source: SourceDocument) -> PreviewDocument:
+        """Produce canonical preview bytes and page metadata from the source."""
+        ...
 
 
 class DocumentExtractor(Protocol):
+    """Contract for mapping OCR output into provider-neutral blocks."""
+
     async def extract(
         self,
         source: SourceDocument,
         preview: PreviewDocument,
-    ) -> RawExtraction: ...
+    ) -> RawExtraction:
+        """Return extracted content while preserving source provenance."""
+        ...
 
 
 class FormulaExtractor(Protocol):
+    """Contract for attaching formula candidates without dropping OCR alternatives."""
+
     async def extract(
         self,
         source: SourceDocument,
         preview: PreviewDocument,
         extraction: RawExtraction,
         formula_crops_by_source_id: Mapping[str, bytes] | None = None,
-    ) -> list[FormulaCandidateAssignment]: ...
+    ) -> list[FormulaCandidateAssignment]:
+        """Return extracted content while preserving source provenance."""
+        ...
 
 
 class DocumentNormalizer(Protocol):
+    """Contract for stable IDs, page geometry, and normalized document blocks."""
+
     async def normalize(
         self,
         extraction: RawExtraction,
         formula_candidates: list[FormulaCandidateAssignment],
-    ) -> list[DocumentBlock]: ...
+    ) -> list[DocumentBlock]:
+        """Normalize IDs, candidates, and coordinates without dropping uncertain content."""
+        ...
 
 
 class RiskEvaluator(Protocol):
-    async def evaluate(self, blocks: list[DocumentBlock]) -> list[ReviewIssue]: ...
+    """Contract for detecting review risks in normalized blocks."""
+
+    async def evaluate(self, blocks: list[DocumentBlock]) -> list[ReviewIssue]:
+        """Return review issues detected in the normalized document blocks."""
+        ...
 
 
 class StructureResolver(Protocol):
+    """Contract for resolving blocks into questions with source provenance."""
+
     async def resolve(
         self,
         blocks: list[DocumentBlock],
         issues: list[ReviewIssue],
         media_crops: list[Any] | None = None,
         job_id: UUID | None = None,
-    ) -> list[StructuredQuestion]: ...
+    ) -> list[StructuredQuestion]:
+        """Resolve blocks into questions while preserving unresolved review issues."""
+        ...
 
 
 class PostValidator(Protocol):
+    """Contract for detecting issues after question structure resolution."""
+
     async def validate(
         self,
         blocks: list[DocumentBlock],
         questions: list[StructuredQuestion],
-    ) -> list[ReviewIssue]: ...
+    ) -> list[ReviewIssue]:
+        """Return review issues for rule violations; preserve the source blocks."""
+        ...
 
 
 class ExamImportArtifactStore(Protocol):
+    """Contract for persisting artifacts without changing the source object."""
+
     async def save(
         self,
         job: ExamImportRequested,
         preview: PreviewDocument,
         result: ExamImportResult,
         media_crops: list[Any] | None = None,
-    ) -> StoredExamImportArtifacts: ...
+    ) -> StoredExamImportArtifacts:
+        """Persist result and preview artifacts under the job identity; preserve the original."""
+        ...

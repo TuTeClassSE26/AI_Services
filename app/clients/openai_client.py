@@ -17,6 +17,7 @@ from openai import (
     AsyncOpenAI,
     AuthenticationError,
     BadRequestError,
+    LengthFinishReasonError,
     RateLimitError,
 )
 from pydantic import BaseModel, ValidationError
@@ -52,6 +53,7 @@ class TokenUsage:
 
     @property
     def total_tokens(self) -> int:
+        """Return the combined prompt and completion token count."""
         return self.input_tokens + self.output_tokens
 
     def __add__(self, other: TokenUsage) -> TokenUsage:
@@ -261,18 +263,48 @@ class OpenAIClient:
         client = self._require_client()
         selected_model = model or self._chat_model
         try:
-            response = await client.beta.chat.completions.parse(
-                **_completion_kwargs(
-                    model=selected_model,
-                    temperature=temperature,
-                    messages=messages,  # type: ignore[arg-type]
-                    response_format=response_model,
-                    reasoning_effort=_resolve_reasoning_effort(
-                        selected_model,
-                        override=self._reasoning_effort_override,
-                    ),
-                )
+            completion_kwargs = _completion_kwargs(
+                model=selected_model,
+                temperature=temperature,
+                messages=messages,  # type: ignore[arg-type]
+                response_format=response_model,
+                reasoning_effort=_resolve_reasoning_effort(
+                    selected_model,
+                    override=self._reasoning_effort_override,
+                ),
             )
+            output_budget = getattr(response_model, "completion_token_budget", None)
+            if output_budget is not None:
+                completion_kwargs["max_completion_tokens"] = output_budget
+            for attempt in range(2):
+                try:
+                    response = await client.beta.chat.completions.parse(
+                        **completion_kwargs
+                    )
+                    break
+                except LengthFinishReasonError as error:
+                    self._record_usage(
+                        error.completion,
+                        operation="structured_completion_truncated",
+                        model=selected_model,
+                    )
+                    if attempt == 1:
+                        raise JobValidationError(
+                            "OpenAI structured output remained truncated after one correction."
+                        ) from error
+                    logger.warning(
+                        "Structured output truncated; requesting one concise correction model=%s",
+                        selected_model,
+                    )
+                    completion_kwargs["messages"] = [
+                        *messages,
+                        {
+                            "role": "user",
+                            "content": "The previous response exceeded the output limit. Return a complete concise JSON object matching the schema. Include every required decision exactly once. Keep each feedback to one short sentence and evidence to a brief excerpt. Do not repeat the problem or entire solution. Do not invent missing evidence or omit required decisions.",
+                        },
+                    ]
+        except JobValidationError:
+            raise
         except ValidationError as error:
             raise JobValidationError(
                 "OpenAI structured output failed schema validation."
@@ -392,7 +424,9 @@ class OpenAIClient:
                 completion_window="24h",
                 metadata={"job_type": "batch_rubric_generation"},
             )
-            logger.info("Created OpenAI Batch batch_id=%s status=%s", batch.id, batch.status)
+            logger.info(
+                "Created OpenAI Batch batch_id=%s status=%s", batch.id, batch.status
+            )
             return batch.id
         except Exception as error:
             raise _map_openai_error(
@@ -411,8 +445,16 @@ class OpenAIClient:
                 "status": batch.status,
                 "output_file_id": getattr(batch, "output_file_id", None),
                 "error_file_id": getattr(batch, "error_file_id", None),
-                "completed_count": batch.request_counts.completed if getattr(batch, "request_counts", None) else 0,
-                "total_count": batch.request_counts.total if getattr(batch, "request_counts", None) else 0,
+                "completed_count": (
+                    batch.request_counts.completed
+                    if batch.request_counts is not None
+                    else 0
+                ),
+                "total_count": (
+                    batch.request_counts.total
+                    if batch.request_counts is not None
+                    else 0
+                ),
             }
         except Exception as error:
             raise _map_openai_error(
@@ -428,13 +470,17 @@ class OpenAIClient:
             content_resp = await client.files.content(output_file_id)
             if hasattr(content_resp, "text") and isinstance(content_resp.text, str):
                 text_content = content_resp.text
-            elif hasattr(content_resp, "content") and isinstance(content_resp.content, bytes):
+            elif hasattr(content_resp, "content") and isinstance(
+                content_resp.content, bytes
+            ):
                 text_content = content_resp.content.decode("utf-8")
             elif hasattr(content_resp, "read"):
                 raw = content_resp.read()
                 if inspect.isawaitable(raw):
                     raw = await raw
-                text_content = raw.decode("utf-8") if isinstance(raw, bytes) else str(raw)
+                text_content = (
+                    raw.decode("utf-8") if isinstance(raw, bytes) else str(raw)
+                )
             else:
                 text_content = str(content_resp)
 
@@ -466,7 +512,9 @@ class OpenAIClient:
             content_resp = await client.files.content(error_file_id)
             if hasattr(content_resp, "text") and isinstance(content_resp.text, str):
                 return content_resp.text
-            elif hasattr(content_resp, "content") and isinstance(content_resp.content, bytes):
+            elif hasattr(content_resp, "content") and isinstance(
+                content_resp.content, bytes
+            ):
                 return content_resp.content.decode("utf-8")
             elif hasattr(content_resp, "read"):
                 raw = content_resp.read()
@@ -475,7 +523,11 @@ class OpenAIClient:
                 return raw.decode("utf-8") if isinstance(raw, bytes) else str(raw)
             return str(content_resp)
         except Exception as error:
-            logger.warning("Failed to retrieve OpenAI Batch error file %s: %s", error_file_id, error)
+            logger.warning(
+                "Failed to retrieve OpenAI Batch error file %s: %s",
+                error_file_id,
+                error,
+            )
             return str(error)
 
     def _require_client(self) -> AsyncOpenAI:

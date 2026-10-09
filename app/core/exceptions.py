@@ -25,3 +25,11 @@ PermanentJobError = PermanentJobError
 RetryableJobError = RetryableJobError
 JobValidationError = JobValidationError
 ExternalServiceError = ExternalServiceError
+
+
+class GradingConfigurationError(AIServiceError, RuntimeError):
+    """Raised when essay grading dependencies are unavailable."""
+
+
+class GradingValidationError(PermanentJobError, ValueError):
+    """Raised when grading allocations or rubric invariants are invalid."""

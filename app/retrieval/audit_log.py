@@ -4,9 +4,9 @@ Persists ingestion execution reports, rejected items, and duplicate records
 into structured JSONL files for governance, observability, and review.
 """
 
-from datetime import datetime, timezone
 import json
 import logging
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -29,16 +29,21 @@ class IngestionAuditLogger:
             self._log_dir.mkdir(parents=True, exist_ok=True)
         except Exception as exc:
             if self._strict:
-                raise IOError(f"Failed to create ingestion audit log directory {self._log_dir}: {exc}") from exc
+                raise OSError(
+                    f"Failed to create ingestion audit log directory {self._log_dir}: {exc}"
+                ) from exc
             logger.error("Failed to create audit log directory: %s", exc)
 
     @property
     def log_dir(self) -> Path:
+        """Return the directory containing grading audit records."""
         return self._log_dir
 
     def log_report(self, report: IngestReport) -> Path:
         """Persist an IngestReport and all rejected/duplicate items to a JSONL audit file."""
-        log_file = self._log_dir / f"ingest_audit_{datetime.now(timezone.utc).strftime('%Y%m%d')}.jsonl"
+        log_file = (
+            self._log_dir / f"ingest_audit_{datetime.now(UTC).strftime('%Y%m%d')}.jsonl"
+        )
 
         record: dict[str, Any] = {
             "run_id": report.run_id,
@@ -77,6 +82,8 @@ class IngestionAuditLogger:
         except Exception as exc:
             logger.error("Failed to write ingestion audit record: %s", exc)
             if self._strict:
-                raise IOError(f"Failed to write ingestion audit trail to {log_file}: {exc}") from exc
+                raise OSError(
+                    f"Failed to write ingestion audit trail to {log_file}: {exc}"
+                ) from exc
 
         return log_file

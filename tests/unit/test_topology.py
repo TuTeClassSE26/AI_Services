@@ -1,7 +1,6 @@
 """Unit tests for RabbitMQ topology declarations."""
 
-from unittest.mock import AsyncMock
-from unittest.mock import MagicMock
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 from app.core.config import Settings
@@ -68,10 +67,24 @@ async def test_declare_topology_binds_rubric_generate_batch() -> None:
 
     assert topology.essay_grading_queue == mock_essay_grading_queue
     assert topology.essay_grading_retry_queue == mock_essay_grading_retry_queue
+    mock_essay_grading_queue.unbind.assert_any_await(
+        mock_command_exchange, routing_key="essay.grading.#"
+    )
+    mock_essay_grading_queue.unbind.assert_any_await(
+        mock_event_exchange, routing_key="essay.grading.#"
+    )
 
     # Extract routing keys passed to bind
     bound_routing_keys = [
-        c.kwargs.get("routing_key") if "routing_key" in c.kwargs else (c[1].get("routing_key") if len(c) > 1 and isinstance(c[1], dict) else None)
+        (
+            c.kwargs.get("routing_key")
+            if "routing_key" in c.kwargs
+            else (
+                c[1].get("routing_key")
+                if len(c) > 1 and isinstance(c[1], dict)
+                else None
+            )
+        )
         for c in mock_essay_grading_queue.bind.call_args_list
     ]
 
@@ -80,7 +93,15 @@ async def test_declare_topology_binds_rubric_generate_batch() -> None:
     assert "ai.rubric.generate.batch" in bound_routing_keys
 
     retry_bound_keys = [
-        c.kwargs.get("routing_key") if "routing_key" in c.kwargs else (c[1].get("routing_key") if len(c) > 1 and isinstance(c[1], dict) else None)
+        (
+            c.kwargs.get("routing_key")
+            if "routing_key" in c.kwargs
+            else (
+                c[1].get("routing_key")
+                if len(c) > 1 and isinstance(c[1], dict)
+                else None
+            )
+        )
         for c in mock_essay_grading_retry_queue.bind.call_args_list
     ]
     assert "rubric.generate.batch" in retry_bound_keys
@@ -92,7 +113,11 @@ def test_worker_runtime_routes_legacy_essay_key_to_submission_batch_handler() ->
 
     runtime.register_essay_grading_handler(handler)
 
-    registration = runtime._essay_consumer._handlers[ESSAY_GRADING_REQUESTED_ROUTING_KEY]
+    registration = runtime._essay_consumer._handlers[
+        ESSAY_GRADING_REQUESTED_ROUTING_KEY
+    ]
     assert registration.message_model is SubmissionGradingRequested
     assert registration.handler == handler.handle_submission_batch
-    assert registration.failure_handler == handler.handle_submission_batch_terminal_failure
+    assert (
+        registration.failure_handler == handler.handle_submission_batch_terminal_failure
+    )

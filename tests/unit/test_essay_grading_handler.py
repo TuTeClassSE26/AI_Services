@@ -1,16 +1,17 @@
 """Unit tests for EssayGradingHandler in the worker pipeline."""
 
-import pytest
-from unittest.mock import AsyncMock, MagicMock
+import json
+from unittest.mock import AsyncMock
 
+import pytest
 from app.schemas.chunk import ChunkPayload, SemanticCheckpoint
 from app.schemas.essay_grading import (
     ESSAY_GRADING_COMPLETED_ROUTING_KEY,
     ESSAY_GRADING_FAILED_ROUTING_KEY,
+    SUBMISSION_GRADING_COMPLETED_ROUTING_KEY,
     EssayGradingRequested,
     ExtractedStudentStep,
     ReviewRiskLevel,
-    SUBMISSION_GRADING_COMPLETED_ROUTING_KEY,
     StepEvaluationStatus,
     StudentWorkExtraction,
     SubmissionGradingRequested,
@@ -65,8 +66,8 @@ async def test_essay_grading_handler_happy_path():
     from app.schemas.essay_grading import EssayGradingResult, StepEvaluation
 
     mock_result = EssayGradingResult(
-        submission_id="SUB_TEST_01",
-        question_id="Q_TEST_01",
+        submission_id="11111111-1111-1111-1111-111111111111",
+        question_id="22222222-2222-2222-2222-222222222222",
         reference_id="TOAN_12_C01_B01_001",
         reference_version=1,
         max_possible_score=1.0,
@@ -74,6 +75,7 @@ async def test_essay_grading_handler_happy_path():
         step_evaluations=[
             StepEvaluation(
                 step_index=1,
+                step_name="Solve equation",
                 status=StepEvaluationStatus.CORRECT,
                 deduction=0.0,
                 feedback="Đúng",
@@ -95,14 +97,14 @@ async def test_essay_grading_handler_happy_path():
     job = EssayGradingRequested(
         job_id=job_id,
         correlation_id="CORR_01",
-        submission_id="SUB_TEST_01",
-        question_id="Q_TEST_01",
+        submission_id="11111111-1111-1111-1111-111111111111",
+        question_id="22222222-2222-2222-2222-222222222222",
         subject="Toán",
         grade=12,
         max_possible_score=1.0,
         student_work=StudentWorkExtraction(
-            submission_id="SUB_TEST_01",
-            question_id="Q_TEST_01",
+            submission_id="11111111-1111-1111-1111-111111111111",
+            question_id="22222222-2222-2222-2222-222222222222",
             steps=[ExtractedStudentStep(step_index=1, raw_text="P(E) = 0.88")],
         ),
     )
@@ -117,6 +119,11 @@ async def test_essay_grading_handler_happy_path():
     assert routing_key == ESSAY_GRADING_COMPLETED_ROUTING_KEY
     assert event.job_id == job_id
     assert event.score == 1.0
+    assert json.loads(event.rubric_breakdown)[0]["step_name"] == "Solve equation"
+    assert (
+        json.loads(event.step_alignment_details)["stepEvaluations"][0]["stepName"]
+        == "Solve equation"
+    )
 
 
 @pytest.mark.asyncio
@@ -135,14 +142,14 @@ async def test_essay_grading_handler_terminal_failure():
     job = EssayGradingRequested(
         job_id=job_id,
         correlation_id="CORR_01",
-        submission_id="SUB_TEST_01",
-        question_id="Q_TEST_01",
+        submission_id="11111111-1111-1111-1111-111111111111",
+        question_id="22222222-2222-2222-2222-222222222222",
         subject="Toán",
         grade=12,
         max_possible_score=1.0,
         student_work=StudentWorkExtraction(
-            submission_id="SUB_TEST_01",
-            question_id="Q_TEST_01",
+            submission_id="11111111-1111-1111-1111-111111111111",
+            question_id="22222222-2222-2222-2222-222222222222",
             steps=[ExtractedStudentStep(step_index=1, raw_text="Test")],
         ),
     )
@@ -227,7 +234,9 @@ async def test_submission_batch_handler_publishes_completed_event_for_multiple_q
                 studentAnswer=StudentWorkExtraction(
                     submission_id=str(submission_id),
                     question_id=str(question_id_1),
-                    steps=[ExtractedStudentStep(step_index=1, raw_text="Lời giải câu 1")],
+                    steps=[
+                        ExtractedStudentStep(step_index=1, raw_text="Lời giải câu 1")
+                    ],
                 ),
             ),
             SubmissionQuestionAnswer(
@@ -237,7 +246,9 @@ async def test_submission_batch_handler_publishes_completed_event_for_multiple_q
                 studentAnswer=StudentWorkExtraction(
                     submission_id=str(submission_id),
                     question_id=str(question_id_2),
-                    steps=[ExtractedStudentStep(step_index=1, raw_text="Lời giải câu 2")],
+                    steps=[
+                        ExtractedStudentStep(step_index=1, raw_text="Lời giải câu 2")
+                    ],
                 ),
             ),
         ],
@@ -322,7 +333,7 @@ def test_rubric_cache_lru_and_ttl():
 
 @pytest.mark.asyncio
 async def test_step_alignment_tiered_fast_path():
-    from app.schemas.chunk import SolutionMethod, SemanticCheckpoint
+    from app.schemas.chunk import SemanticCheckpoint, SolutionMethod
     from app.services.essay_grading.step_alignment_service import StepAlignmentService
 
     method = SolutionMethod(
@@ -338,31 +349,32 @@ async def test_step_alignment_tiered_fast_path():
         ],
     )
     student_steps = [
-        ExtractedStudentStep(step_index=1, raw_text="Ta có x = 2", latex_content="x = 2")
+        ExtractedStudentStep(
+            step_index=1, raw_text="Ta có x = 2", latex_content="x = 2"
+        )
     ]
 
     service = StepAlignmentService(adjudicator=None)
-    result = await service.evaluate_steps_tiered(
-        raw_problem="Giải pt",
-        student_steps=student_steps,
-        reference_method=method,
-        max_possible_score=2.0,
-    )
-    assert result.suggested_score == 2.0
-    assert result.tier1_fully_resolved is True
-    assert result.llm_adjudication_used is False
+    with pytest.raises(RuntimeError, match="positional"):
+        await service.evaluate_steps_tiered(
+            raw_problem="Solve",
+            student_steps=student_steps,
+            reference_method=method,
+            max_possible_score=2.0,
+        )
 
 
 @pytest.mark.asyncio
 async def test_batch_rubric_generation_handler_contract():
     from uuid import uuid4
+
+    from app.schemas.chunk import SemanticCheckpoint, SolutionMethod
     from app.schemas.essay_grading import (
+        RUBRIC_BATCH_GENERATION_COMPLETED_ROUTING_KEY,
         BatchRubricGenerationRequested,
         BatchRubricQuestionItem,
-        RUBRIC_BATCH_GENERATION_COMPLETED_ROUTING_KEY,
     )
     from app.services.essay_grading.rubric_generator import GeneratedRubricResult
-    from app.schemas.chunk import SolutionMethod, SemanticCheckpoint
 
     batch_job_id = str(uuid4())
     question_id = str(uuid4())
@@ -397,8 +409,20 @@ async def test_batch_rubric_generation_handler_contract():
                 method_name="Biệt thức Delta",
                 is_primary=True,
                 checkpoints=[
-                    SemanticCheckpoint(step_order=1, name="Biệt thức", expected_outcome="Delta=8", criteria="Tính đúng Delta", max_score=4.0),
-                    SemanticCheckpoint(step_order=2, name="Nghiệm", expected_outcome="x=2±√2", criteria="Rút gọn đúng", max_score=6.0),
+                    SemanticCheckpoint(
+                        step_order=1,
+                        name="Biệt thức",
+                        expected_outcome="Delta=8",
+                        criteria="Tính đúng Delta",
+                        max_score=4.0,
+                    ),
+                    SemanticCheckpoint(
+                        step_order=2,
+                        name="Nghiệm",
+                        expected_outcome="x=2±√2",
+                        criteria="Rút gọn đúng",
+                        max_score=6.0,
+                    ),
                 ],
             ),
             methods=[
@@ -407,8 +431,20 @@ async def test_batch_rubric_generation_handler_contract():
                     method_name="Biệt thức Delta",
                     is_primary=True,
                     checkpoints=[
-                        SemanticCheckpoint(step_order=1, name="Biệt thức", expected_outcome="Delta=8", criteria="Tính đúng Delta", max_score=4.0),
-                        SemanticCheckpoint(step_order=2, name="Nghiệm", expected_outcome="x=2±√2", criteria="Rút gọn đúng", max_score=6.0),
+                        SemanticCheckpoint(
+                            step_order=1,
+                            name="Biệt thức",
+                            expected_outcome="Delta=8",
+                            criteria="Tính đúng Delta",
+                            max_score=4.0,
+                        ),
+                        SemanticCheckpoint(
+                            step_order=2,
+                            name="Nghiệm",
+                            expected_outcome="x=2±√2",
+                            criteria="Rút gọn đúng",
+                            max_score=6.0,
+                        ),
                     ],
                 )
             ],
@@ -448,4 +484,3 @@ async def test_batch_rubric_generation_handler_contract():
     assert cps[0]["stepOrder"] == 1
     assert cps[0]["criteria"] == "Tính đúng Delta"
     assert cps[0]["maxScore"] == 4.0
-

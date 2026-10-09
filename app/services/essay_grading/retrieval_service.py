@@ -1,6 +1,6 @@
 """Hybrid Knowledge Retrieval Service for STEM Essay Grading.
 
-Combines Vector Cosine Similarity (pgvector) + BM25/Lexical Search
+Combines Vector Cosine Similarity (pgvector) + lexical token overlap
 governed by weights and thresholds configured in config/retrieval.yaml.
 """
 
@@ -18,10 +18,12 @@ from typing import Any
 import asyncpg
 import yaml
 from pgvector.asyncpg import register_vector
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
 from app.core.config import Settings, get_settings
+from app.core.exceptions import JobValidationError, RetryableJobError
 from app.schemas.chunk import ChunkPayload
+from app.schemas.common import APIModel
 from app.services.embedding_service import EmbeddingService
 
 logger = logging.getLogger(__name__)
@@ -41,9 +43,12 @@ class RubricCache:
     def __init__(self, maxsize: int = 128, ttl_seconds: float = 300.0) -> None:
         self._maxsize = maxsize
         self._ttl = ttl_seconds
-        self._cache: OrderedDict[str, tuple[float, list[RetrievalResultItem]]] = OrderedDict()
+        self._cache: OrderedDict[str, tuple[float, list[RetrievalResultItem]]] = (
+            OrderedDict()
+        )
 
     def get(self, key: str) -> list[RetrievalResultItem] | None:
+        """Return an unexpired entry and refresh its LRU position."""
         if key not in self._cache:
             return None
         created_at, val = self._cache[key]
@@ -54,6 +59,7 @@ class RubricCache:
         return val
 
     def set(self, key: str, value: list[RetrievalResultItem]) -> None:
+        """Store an entry, evicting the oldest when capacity is reached."""
         if key in self._cache:
             del self._cache[key]
         elif len(self._cache) >= self._maxsize:
@@ -61,6 +67,7 @@ class RubricCache:
         self._cache[key] = (time.time(), value)
 
     def clear(self) -> None:
+        """Invalidate all cached rubrics."""
         self._cache.clear()
 
 
@@ -103,6 +110,7 @@ def map_retrieval_rows(
     query_vector: list[float] | None,
     weights: RetrievalWeights,
     top_k: int,
+    topic: str | None = None,
 ) -> list[RetrievalResultItem]:
     """Turn database rows into ranked retrieval items.
 
@@ -110,20 +118,23 @@ def map_retrieval_rows(
     problem id so two methods of one problem are not collapsed.
     """
     query_words = set(re.findall(r"\w+", query_text.lower()))
-    results: list[RetrievalResultItem] = []
+    candidates: list[RetrievalResultItem] = []
     for row in rows:
         meta_dict = row["Metadata"]
         if isinstance(meta_dict, str):
             try:
                 meta_dict = json.loads(meta_dict)
             except json.JSONDecodeError:
+                logger.warning("Invalid chunk JSON chunk_id=%s", row["Id"])
                 continue
         if not isinstance(meta_dict, dict):
+            logger.warning("Invalid chunk metadata chunk_id=%s", row["Id"])
             continue
 
         try:
             payload = ChunkPayload(**meta_dict)
-        except Exception:
+        except (ValidationError, TypeError):
+            logger.warning("Invalid chunk metadata chunk_id=%s", row["Id"])
             continue
         if not payload_is_usable(payload):
             continue
@@ -136,14 +147,20 @@ def map_retrieval_rows(
         content_words = set(re.findall(r"\w+", searchable_text))
         overlap = query_words.intersection(content_words)
         lexical_score = len(overlap) / max(len(query_words), 1)
-        metadata_score = 1.0 if subject and row["Subject"] == subject else 0.8
+        metadata_score = 0.8
+        if subject and row["Subject"] == subject:
+            metadata_score += 0.1
+        if topic and topic.lower() in (payload.topic or "").lower():
+            metadata_score += 0.1
+        metadata_score = min(metadata_score, 1.0)
         vector_weight = weights.vector_weight if query_vector else 0.0
         final_score = (
             vector_weight * vector_score
             + weights.lexical_weight * lexical_score
             + weights.metadata_weight * metadata_score
+            + weights.source_quality_weight * (1.0 / max(payload.source_quality_rank, 1))
         )
-        results.append(
+        candidates.append(
             RetrievalResultItem(
                 chunk_id=str(row["Id"]),
                 doc_id=str(meta_dict.get("doc_id") or meta_dict.get("docId") or ""),
@@ -157,11 +174,48 @@ def map_retrieval_rows(
             )
         )
 
-    results.sort(key=lambda item: item.final_score, reverse=True)
-    return results[:top_k]
+    ranked: list[RetrievalResultItem] = []
+    seen_methods: set[str] = set()
+    seen_content: set[str] = set()
+    remaining = candidates
+    while remaining and len(ranked) < top_k:
+
+        def selection_score(item: RetrievalResultItem) -> float:
+            method = item.payload.method_name or item.payload.method_id or ""
+            content = " ".join(item.raw_content.lower().split())
+            diversity = (
+                weights.method_diversity_weight
+                if method and method not in seen_methods
+                else 0.0
+            )
+            penalty = (
+                weights.duplicate_penalty_weight if content in seen_content else 0.0
+            )
+            return item.final_score + diversity - penalty
+
+        best = max(remaining, key=selection_score)
+        remaining.remove(best)
+        ranked.append(best)
+        seen_methods.add(best.payload.method_name or best.payload.method_id or "")
+        seen_content.add(" ".join(best.raw_content.lower().split()))
+
+    if ranked:
+        logger.info("Rubric retrieval completed result_count=%d", len(ranked))
+    return ranked
 
 
-class RetrievalResultItem(BaseModel):
+class RetrievalRequest(APIModel):
+    """Validated batch retrieval inputs; accepts existing snake_case dictionaries."""
+
+    query_text: str
+    subject: str | None = None
+    grade: int | None = None
+    topic: str | None = None
+    doc_type: str | None = None
+    top_k: int = 3
+
+
+class RetrievalResultItem(APIModel):
     """Một kết quả trả về từ Retrieval Engine kèm điểm số phân rã để audit."""
 
     chunk_id: str
@@ -180,13 +234,13 @@ class HybridRetrievalService:
 
     def __init__(
         self,
+        embedding_service: EmbeddingService,
         settings: Settings | None = None,
-        embedding_service: EmbeddingService | None = None,
         config_path: str = "config/retrieval.yaml",
         cache_ttl_seconds: float = 300.0,
     ) -> None:
         self.settings = settings or get_settings()
-        self.embedding_service = embedding_service or EmbeddingService(settings=self.settings)
+        self.embedding_service = embedding_service
         self.weights, self.budget = self._load_config(config_path)
         self._cache = RubricCache(maxsize=128, ttl_seconds=cache_ttl_seconds)
 
@@ -203,14 +257,23 @@ class HybridRetrievalService:
                 hybrid_cfg = data.get("hybrid_scoring", {})
                 budget_cfg = data.get("context_budget", {})
                 return RetrievalWeights(**hybrid_cfg), ContextBudgetConfig(**budget_cfg)
-        except Exception as e:
-            logger.error("Error loading %s: %s, using default weights", path_str, e)
-            return RetrievalWeights(), ContextBudgetConfig()
+        except (
+            OSError,
+            yaml.YAMLError,
+            ValidationError,
+            TypeError,
+            AttributeError,
+        ) as error:
+            raise JobValidationError("Invalid retrieval configuration") from error
 
     async def get_db_connection(self) -> asyncpg.Connection:
         """Get an asyncpg connection with vector support."""
-        conn = await asyncpg.connect(self.settings.postgres_dsn)
-        await register_vector(conn)
+        conn = await asyncpg.connect(self.settings.postgres_dsn, command_timeout=30.0)
+        try:
+            await register_vector(conn)
+        except (asyncpg.PostgresError, OSError, ValueError):
+            await conn.close()
+            raise
         return conn
 
     async def retrieve_reference_rubrics(
@@ -223,22 +286,23 @@ class HybridRetrievalService:
         top_k: int = 3,
     ) -> list[RetrievalResultItem]:
         """Search reference rubrics matching query text and metadata constraints."""
+        if top_k <= 0:
+            raise JobValidationError("top_k must be positive")
         if not query_text.strip():
             return []
 
         cache_key = f"{subject}:{grade}:{topic}:{doc_type}:{top_k}:{query_text.strip()}"
         cached_result = self._cache.get(cache_key)
         if cached_result is not None:
-            logger.debug("Rubric cache HIT for query='%s'", cache_key)
+            logger.debug("Rubric cache hit")
             return cached_result
 
         query_vector = None
         try:
             query_vector = await self.embedding_service.embed_query(query_text)
-        except Exception as e:
+        except RetryableJobError:
             logger.warning(
-                "Embedding service unavailable/rate-limited (%s). Falling back to resilient PostgreSQL lexical search.",
-                e,
+                "Embedding unavailable; using lexical retrieval",
             )
 
         conn = await self.get_db_connection()
@@ -267,7 +331,16 @@ class HybridRetrievalService:
         if not requests:
             return []
 
-        results_by_index: list[list[RetrievalResultItem] | None] = [None] * len(requests)
+        requests = [
+            RetrievalRequest.model_validate(request).model_dump(by_alias=False)
+            for request in requests
+        ]
+        if any(request["top_k"] <= 0 for request in requests):
+            raise JobValidationError("top_k must be positive")
+
+        results_by_index: list[list[RetrievalResultItem] | None] = [None] * len(
+            requests
+        )
         uncached_indices: list[int] = []
         uncached_texts: list[str] = []
 
@@ -285,11 +358,16 @@ class HybridRetrievalService:
             cache_key = f"{subject}:{grade}:{topic}:{doc_type}:{top_k}:{query_text}"
             cached_result = self._cache.get(cache_key)
             if cached_result is not None:
+                logger.debug("Rubric cache hit batch_index=%d", idx)
                 results_by_index[idx] = cached_result
             else:
                 uncached_indices.append(idx)
                 uncached_texts.append(query_text)
 
+        if not uncached_indices:
+            return [result or [] for result in results_by_index]
+
+        # 2. Batch embed all uncached queries in ONE Voyage AI HTTP call!
         vectors_by_uncached_idx: list[list[float] | None] = [None] * len(uncached_texts)
         if uncached_texts:
             try:
@@ -297,12 +375,13 @@ class HybridRetrievalService:
                     uncached_texts,
                     input_type="query",
                 )
+                if len(embeddings) != len(uncached_texts):
+                    raise RetryableJobError("Embedding batch size mismatch")
                 for uncached_idx, embedding in enumerate(embeddings):
                     vectors_by_uncached_idx[uncached_idx] = embedding
-            except Exception as error:
+            except RetryableJobError:
                 logger.warning(
-                    "Batch embedding failed (%s). Falling back to lexical search.",
-                    error,
+                    "Batch embedding unavailable; using lexical retrieval",
                 )
 
         conn = await self.get_db_connection()
@@ -429,6 +508,7 @@ class HybridRetrievalService:
                               )
                         )
                     )
+                ORDER BY kc."Id"
                 LIMIT 50;
                 """
             rows = await conn.fetch(
@@ -439,23 +519,12 @@ class HybridRetrievalService:
                 topic_tokens,
             )
 
-        top_results = map_retrieval_rows(
+        return map_retrieval_rows(
             rows,
             query_text=query_text,
             subject=subject,
             query_vector=query_vector,
             weights=self.weights,
             top_k=top_k,
+            topic=topic,
         )
-        if top_results:
-            logger.info(
-                "Found %d matching rubrics for query='%s'",
-                len(top_results),
-                query_text[:80],
-            )
-        else:
-            logger.warning(
-                "No matching rubrics found for query='%s'",
-                query_text[:80],
-            )
-        return top_results

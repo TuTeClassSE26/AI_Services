@@ -7,6 +7,7 @@ from datetime import datetime
 from pathlib import Path
 import asyncpg
 
+from app.clients.voyage_client import VoyageClient
 from app.core.config import get_settings
 from app.services.embedding_service import EmbeddingService
 from app.services.essay_grading.retrieval_service import HybridRetrievalService
@@ -15,11 +16,15 @@ LOG_DIR = Path("logs")
 LOG_DIR.mkdir(exist_ok=True)
 LOG_FILE = LOG_DIR / "rag_verification_audit.log"
 
-file_handler = logging.FileHandler(LOG_FILE, encoding="utf-8", mode="w") # Ghi đè file log cho sạch
+file_handler = logging.FileHandler(
+    LOG_FILE, encoding="utf-8", mode="w"
+)  # Ghi đè file log cho sạch
 file_handler.setFormatter(logging.Formatter("%(asctime)s [%(levelname)s] %(message)s"))
 
 console_handler = logging.StreamHandler(sys.stdout)
-console_handler.setFormatter(logging.Formatter("%(asctime)s [%(levelname)s] %(message)s"))
+console_handler.setFormatter(
+    logging.Formatter("%(asctime)s [%(levelname)s] %(message)s")
+)
 
 logger = logging.getLogger("EXACT_ASSIGNMENT_RAG")
 logger.setLevel(logging.INFO)
@@ -47,7 +52,9 @@ async def main():
         )
 
         if not assignment_row:
-            logger.error("Không tìm thấy AssignmentId = %s trong database!", TARGET_ASSIGNMENT_ID)
+            logger.error(
+                "Không tìm thấy AssignmentId = %s trong database!", TARGET_ASSIGNMENT_ID
+            )
             return
 
         logger.info("Tiêu đề đề thi : %s", assignment_row["Title"])
@@ -65,8 +72,12 @@ async def main():
 
         logger.info("Số câu tự luận (ESSAY) trong đề: %d câu\n", len(questions))
 
-        embedding_service = EmbeddingService(settings=settings)
-        retrieval_service = HybridRetrievalService(settings=settings, embedding_service=embedding_service)
+        embedding_service = EmbeddingService(
+            client=VoyageClient(settings), settings=settings
+        )
+        retrieval_service = HybridRetrievalService(
+            settings=settings, embedding_service=embedding_service
+        )
 
         for q in questions:
             q_id = str(q["QuestionId"])
@@ -75,7 +86,9 @@ async def main():
             score = float(q["Score"])
 
             logger.info("-" * 90)
-            logger.info("📝 CÂU %d (QuestionId: %s | MaxScore: %.2fđ)", order_idx, q_id, score)
+            logger.info(
+                "📝 CÂU %d (QuestionId: %s | MaxScore: %.2fđ)", order_idx, q_id, score
+            )
             logger.info("   [Nội dung đề bài]:\n%s", content)
 
             query_text = f"Môn: Toán - Lớp 10. Đề bài: {content}"
@@ -90,7 +103,9 @@ async def main():
                 logger.warning("   ❌ Không tìm thấy chunk RAG nào trong Vector DB!")
                 continue
 
-            logger.info("   🎯 [DANH SÁCH TOP %d CHUNKS LIÊN QUAN TÌM THẤY]:", len(results))
+            logger.info(
+                "   🎯 [DANH SÁCH TOP %d CHUNKS LIÊN QUAN TÌM THẤY]:", len(results)
+            )
             for idx, item in enumerate(results, 1):
                 chunk_id = item.chunk_id
                 chapter_name = "Toán 10"
@@ -103,20 +118,42 @@ async def main():
                 elif "_C04_" in chunk_id or "_C4_" in chunk_id:
                     chapter_name = "Chương 4: Vectơ & Các phép toán vectơ"
                 elif "_C05_" in chunk_id or "_C5_" in chunk_id:
-                    chapter_name = "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm"
+                    chapter_name = (
+                        "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm"
+                    )
 
                 prefix = "   TOP 1 (Tốt nhất)" if idx == 1 else f"   TOP {idx}"
-                logger.info("   ┌─ %s: Mã [%s] | %s | Loại: %s", prefix, item.chunk_id, chapter_name, item.chunk_type)
-                logger.info("   │  ├─ Điểm tương đồng: Final=%.4f (Vector=%.4f, Từ khóa=%.4f, Meta=%.2f)", item.final_score, item.vector_score, item.lexical_score, item.metadata_score)
+                logger.info(
+                    "   ┌─ %s: Mã [%s] | %s | Loại: %s",
+                    prefix,
+                    item.chunk_id,
+                    chapter_name,
+                    item.chunk_type,
+                )
+                logger.info(
+                    "   │  ├─ Điểm tương đồng: Final=%.4f (Vector=%.4f, Từ khóa=%.4f, Meta=%.2f)",
+                    item.final_score,
+                    item.vector_score,
+                    item.lexical_score,
+                    item.metadata_score,
+                )
                 logger.info("   │  ├─ Khái niệm      : %s", item.payload.core_concept)
                 logger.info("   │  ├─ Đáp án mẫu SGK : %s", item.payload.final_answer)
-                logger.info("   │  └─ Barem mẫu      : %d bước checkpoints", len(item.payload.checkpoints))
+                logger.info(
+                    "   │  └─ Barem mẫu      : %d bước checkpoints",
+                    len(item.payload.checkpoints),
+                )
                 if idx == 1:
                     for cp in item.payload.checkpoints:
-                        logger.info("   │     * [Bước %d] %s -> %s", cp.step_order, cp.name, cp.expected_outcome)
+                        logger.info(
+                            "   │     * [Bước %d] %s -> %s",
+                            cp.step_order,
+                            cp.name,
+                            cp.expected_outcome,
+                        )
                 logger.info("   └" + "─" * 70)
-            
-            await asyncio.sleep(2.5) # Tránh dính Voyage rate limit
+
+            await asyncio.sleep(2.5)  # Tránh dính Voyage rate limit
 
     finally:
         await conn.close()

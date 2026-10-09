@@ -5,7 +5,7 @@ from __future__ import annotations
 import io
 import logging
 from collections.abc import Callable, Mapping
-from typing import Any
+from typing import Any, Protocol
 from uuid import uuid4
 
 from app.clients.azure_document_client import AzureDocumentClient
@@ -13,6 +13,7 @@ from app.clients.mathpix_client import MathpixClient
 from app.clients.openai_client import OpenAIClient
 from app.clients.pix2tex_client import FormulaOcrResult, Pix2TexClient
 from app.clients.s3_client import S3Client
+from app.clients.voyage_client import VoyageClient
 from app.core.config import Settings
 from app.pipelines.content_processing_pipeline import ContentProcessingPipeline
 from app.pipelines.essay_grading_pipeline import EssayGradingPipeline
@@ -29,9 +30,17 @@ from app.schemas.exam_imports import (
     StructuredQuestion,
 )
 from app.services.assignment_generation.pipeline import AssignmentGenerationPipeline
-from app.services.content_processing.document_processor import DocumentProcessor
-from app.services.content_processing.image_processor import ImageProcessor
+from app.services.content_processing.document_processor import (
+    DocumentOcrClient,
+    DocumentProcessor,
+)
+from app.services.content_processing.image_processor import (
+    ImageOcrClient,
+    ImageProcessor,
+)
 from app.services.content_processing.s3_store import ContentProcessingStore
+from app.services.embedding_service import EmbeddingService
+from app.services.essay_grading.knowledge_base_service import KnowledgeBaseService
 from app.services.essay_grading.llm_adjudicator import LLMAdjudicator
 from app.services.essay_grading.retrieval_service import HybridRetrievalService
 from app.services.essay_grading.rubric_generator import RubricGeneratorService
@@ -92,6 +101,7 @@ class FakeSourceLoader:
     """Fake source loader returning synthetic source document."""
 
     async def load(self, job: Any) -> SourceDocument:
+        """Return a synthetic source for messaging tests without downloading an object."""
         logger.info(
             "FakeSourceLoader: loading document for job=%s",
             getattr(job, "job_id", "unknown"),
@@ -107,6 +117,7 @@ class FakePreviewGenerator:
     """Fake preview generator returning synthetic preview document."""
 
     async def generate(self, source: SourceDocument) -> PreviewDocument:
+        """Return a synthetic preview without calling conversion providers."""
         logger.info(
             "FakePreviewGenerator: generating preview for file=%s", source.file_name
         )
@@ -125,6 +136,7 @@ class FakeDocumentExtractor:
         source: SourceDocument,
         preview: PreviewDocument,
     ) -> RawExtraction:
+        """Return extracted content while preserving source provenance."""
         del source, preview
         logger.info("FakeDocumentExtractor: extracting blocks from source")
         return RawExtraction(
@@ -154,6 +166,7 @@ class FakeFormulaExtractor:
         extraction: RawExtraction,
         formula_crops_by_source_id: Mapping[str, bytes] | None = None,
     ) -> list[FormulaCandidateAssignment]:
+        """Return extracted content while preserving source provenance."""
         del source, preview, extraction, formula_crops_by_source_id
         logger.info("FakeFormulaExtractor: processing formulas")
         return []
@@ -167,6 +180,7 @@ class FakeDocumentNormalizer:
         extraction: RawExtraction,
         formula_candidates: list[FormulaCandidateAssignment],
     ) -> list[DocumentBlock]:
+        """Normalize IDs, candidates, and coordinates without dropping uncertain content."""
         del formula_candidates
         logger.info(
             "FakeDocumentNormalizer: normalizing %d blocks", len(extraction.blocks)
@@ -199,6 +213,7 @@ class FakeStructureResolver:
         media_crops: list[Any] | None = None,
         job_id: Any | None = None,
     ) -> list[StructuredQuestion]:
+        """Resolve blocks into questions while preserving unresolved review issues."""
         del issues, media_crops, job_id
         logger.info(
             "FakeStructureResolver: resolving structure for %d blocks", len(blocks)
@@ -230,6 +245,7 @@ class FakeArtifactStore:
         result: Any,
         media_crops: list[Any] | None = None,
     ) -> StoredExamImportArtifacts:
+        """Return synthetic artifact references without uploading objects."""
         del preview, result, media_crops
         job_id = getattr(job, "job_id", "test-job")
         logger.info("FakeArtifactStore: saving artifacts for job=%s", job_id)
@@ -462,12 +478,17 @@ def _load_pix2tex_recognizer() -> (
     def recognize(image_bytes: bytes) -> FormulaOcrResult:
         if not model_holder:
             try:
-                from pix2tex.cli import LatexOCR  # type: ignore[import-not-found,import-untyped]
+                from pix2tex.cli import (
+                    LatexOCR,
+                )
+
                 logger.info("Initializing Pix2Tex LatexOCR model on demand...")
                 model_holder.append(LatexOCR())
                 logger.info("Pix2Tex LatexOCR loaded successfully.")
             except ImportError:
-                logger.warning("Pix2Tex package is not installed; formula OCR is unconfigured")
+                logger.warning(
+                    "Pix2Tex package is not installed; formula OCR is unconfigured"
+                )
                 return FormulaOcrResult(latex="", confidence=None)
             except Exception:
                 logger.exception("Pix2Tex LatexOCR failed to load")
@@ -493,13 +514,27 @@ def _load_pix2tex_recognizer() -> (
 def _recognize_with_confidence(ocr: Any, img: Any) -> tuple[str, float]:
     """Greedy Pix2Tex decode returning LaTeX and mean max-token probability."""
     import numpy as np
-    import torch  # type: ignore[import-not-found,import-untyped]
-    import torch.nn.functional as F  # type: ignore[import-not-found,import-untyped]
-    from pix2tex.cli import minmax_size  # type: ignore[import-not-found,import-untyped]
-    from pix2tex.dataset.transforms import test_transform  # type: ignore[import-not-found,import-untyped]
-    from pix2tex.utils import pad, post_process, token2str  # type: ignore[import-not-found,import-untyped]
+    import torch
+    import torch.nn.functional as F
+    from pix2tex.cli import minmax_size
+    from pix2tex.dataset.transforms import (
+        test_transform,
+    )
+    from pix2tex.utils import (
+        pad,
+        post_process,
+        token2str,
+    )
 
-    tensor = _prepare_pix2tex_tensor(ocr, img, np=np, torch=torch, minmax_size=minmax_size, test_transform=test_transform, pad=pad)
+    tensor = _prepare_pix2tex_tensor(
+        ocr,
+        img,
+        np=np,
+        torch=torch,
+        minmax_size=minmax_size,
+        test_transform=test_transform,
+        pad=pad,
+    )
     with torch.no_grad():
         model = ocr.model
         decoder = model.decoder
@@ -532,9 +567,10 @@ def _recognize_with_confidence(ocr: Any, img: Any) -> tuple[str, float]:
             sample = sample.unsqueeze(-1)
             out = torch.cat((out, sample), dim=-1)
             mask = F.pad(mask, (0, 1), value=True)
-            if eos_token is not None and (
-                torch.cumsum(out == eos_token, 1)[:, -1] >= 1
-            ).all():
+            if (
+                eos_token is not None
+                and (torch.cumsum(out == eos_token, 1)[:, -1] >= 1).all()
+            ):
                 break
 
         out = out[:, t:]
@@ -575,9 +611,11 @@ def _prepare_pix2tex_tensor(
                     minmax_size(
                         input_image.resize(
                             (w, h),
-                            Image.Resampling.BILINEAR
-                            if r > 1
-                            else Image.Resampling.LANCZOS,
+                            (
+                                Image.Resampling.BILINEAR
+                                if r > 1
+                                else Image.Resampling.LANCZOS
+                            ),
                         ),
                         ocr.args.max_dimensions,
                         ocr.args.min_dimensions,
@@ -586,7 +624,9 @@ def _prepare_pix2tex_tensor(
                 t = test_transform(image=np.array(img.convert("RGB")))["image"][
                     :1
                 ].unsqueeze(0)
-                w = (ocr.image_resizer(t.to(ocr.args.device)).argmax(-1).item() + 1) * 32
+                w = (
+                    ocr.image_resizer(t.to(ocr.args.device)).argmax(-1).item() + 1
+                ) * 32
                 if w == img.size[0]:
                     break
                 r = w / img.size[0]
@@ -594,6 +634,25 @@ def _prepare_pix2tex_tensor(
         arr = np.array(pad(img).convert("RGB"))
         t = test_transform(image=arr)["image"][:1].unsqueeze(0)
     return t.to(ocr.args.device)
+
+
+def build_embedding_service(settings: Settings) -> EmbeddingService:
+    """Inject the timeout-configured embedding provider into the service."""
+    return EmbeddingService(client=VoyageClient(settings), settings=settings)
+
+
+def build_retrieval_service(settings: Settings) -> HybridRetrievalService:
+    """Compose retrieval with an explicit embedding dependency."""
+    return HybridRetrievalService(
+        embedding_service=build_embedding_service(settings), settings=settings
+    )
+
+
+def build_knowledge_base_service(settings: Settings) -> KnowledgeBaseService:
+    """Compose the AI knowledge index and its embedding dependency."""
+    return KnowledgeBaseService(
+        embedding_service=build_embedding_service(settings), settings=settings
+    )
 
 
 def build_essay_grading_pipeline(
@@ -606,10 +665,12 @@ def build_essay_grading_pipeline(
     rubric_generator: RubricGeneratorService | None = None,
 ) -> EssayGradingPipeline:
     """Compose the deterministic multi-tier essay grading pipeline."""
-    resolved_retrieval = retrieval_service or HybridRetrievalService(settings=settings)
+    resolved_retrieval = retrieval_service or build_retrieval_service(settings)
     resolved_llm = llm_client or OpenAIClient(settings=settings)
     resolved_adjudicator = adjudicator or LLMAdjudicator(llm_client=resolved_llm)
-    resolved_alignment = step_alignment_service or StepAlignmentService(adjudicator=resolved_adjudicator)
+    resolved_alignment = step_alignment_service or StepAlignmentService(
+        adjudicator=resolved_adjudicator
+    )
     resolved_rubric_generator = rubric_generator or RubricGeneratorService(
         retrieval_service=resolved_retrieval,
         llm_client=resolved_llm,
@@ -625,8 +686,8 @@ def build_worker_runtime(
     settings: Settings,
     pipeline: ExamImportPipeline,
     content_pipeline: ContentProcessingPipeline | None = None,
-    question_editor: QuestionEditor | None = None,
     essay_pipeline: EssayGradingPipeline | None = None,
+    question_editor: QuestionEditor | None = None,
 ) -> WorkerRuntime:
     """Compose the worker messaging runtime and register all domain handlers."""
     runtime = WorkerRuntime(settings)
@@ -699,11 +760,15 @@ def build_assignment_generation_pipeline(
     )
 
 
+class ContentOcrClient(ImageOcrClient, DocumentOcrClient, Protocol):
+    """Combined image/document OCR dependency for content processing."""
+
+
 def build_content_processing_pipeline(
     settings: Settings,
     *,
     storage: object | None = None,
-    ocr: object | None = None,
+    ocr: ContentOcrClient | None = None,
 ) -> ContentProcessingPipeline:
     """Compose the content-processing pipeline with injected storage and OCR.
 

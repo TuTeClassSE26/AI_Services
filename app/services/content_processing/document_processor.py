@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Awaitable, Callable
-from typing import Literal
+from typing import Literal, Protocol
 from uuid import UUID
 
 from app.clients.mathpix_client import MathpixDocumentContentResult, MathpixFigure
@@ -27,6 +27,16 @@ FigureUploader = Callable[
 ]
 
 
+class DocumentOcrClient(Protocol):
+    """Document OCR dependency returning markdown and extracted figures."""
+
+    async def process_document_content(
+        self, content: bytes, file_name: str
+    ) -> MathpixDocumentContentResult:
+        """Process a PDF or DOCX attachment."""
+        ...
+
+
 class DocumentProcessor:
     """Convert one PDF/DOCX attachment into MMD plus extracted figures.
 
@@ -38,7 +48,7 @@ class DocumentProcessor:
         upload_figure: Persist extracted figure bytes.
     """
 
-    def __init__(self, ocr: object, upload_figure: FigureUploader) -> None:
+    def __init__(self, ocr: DocumentOcrClient, upload_figure: FigureUploader) -> None:
         self._ocr = ocr
         self._upload_figure = upload_figure
 

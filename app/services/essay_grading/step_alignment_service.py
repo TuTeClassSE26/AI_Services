@@ -1,6 +1,9 @@
 """Step Alignment and Dynamic Score Scaling Service for STEM Essay Grading."""
 
 import logging
+import re
+
+from app.core.exceptions import GradingConfigurationError, GradingValidationError
 from app.schemas.chunk import SemanticCheckpoint, SolutionMethod
 from app.schemas.essay_grading import (
     EssayGradingResult,
@@ -10,9 +13,33 @@ from app.schemas.essay_grading import (
     StepEvaluationStatus,
     VerifierType,
 )
-from app.services.essay_grading.llm_adjudicator import LLMAdjudicationResponse, LLMAdjudicator
+from app.services.essay_grading.llm_adjudicator import (
+    LLMAdjudicationResponse,
+    LLMAdjudicator,
+)
 
 logger = logging.getLogger(__name__)
+
+
+def _sanitize_latex_text(text: str | None) -> str | None:
+    """Repair common JSON escape damage in LLM feedback before logging/publishing."""
+    if not text:
+        return text
+
+    text = text.replace("\r", "\\r")
+    text = text.replace("\f", "\\f")
+    text = text.replace("\b", "\\b")
+    text = text.replace("\v", "\\v")
+    text = re.sub(r"\t(ext|heta|an|imes|riangle|au)", r"\\t\1", text)
+    text = re.sub(r"(?<!\\)\s+ext\{", r" \\text{", text)
+    text = re.sub(r"(?<!\\)\bext\{", r"\\text{", text)
+    text = re.sub(r"(?i)(vect[ơo]\s+)ar\{", r"\1\\vec{", text)
+    text = re.sub(r"(?<!\\)\bar\{", r"\\bar{", text)
+    text = re.sub(r"(?<!\\)\bvec\{", r"\\vec{", text)
+    text = re.sub(r"(?<!\\)\boverrightarrow\{", r"\\overrightarrow{", text)
+    text = re.sub(r"(?<!\\)\bfrac\{", r"\\frac{", text)
+    text = re.sub(r"(?<!\\)\brightarrow\b", r"\\rightarrow", text)
+    return text
 
 
 class StepAlignmentService:
@@ -38,9 +65,20 @@ class StepAlignmentService:
         total_steps = len(checkpoints)
         step_scores: list[float] = []
 
+        has_custom_scores = any(cp.max_score > 0.0 for cp in checkpoints)
         has_custom_weights = any(cp.relative_weight is not None for cp in checkpoints)
 
-        if has_custom_weights:
+        if has_custom_scores:
+            checkpoint_sum = sum(cp.max_score for cp in checkpoints)
+            if checkpoint_sum > 0:
+                scale_factor = max_possible_score / checkpoint_sum
+                step_scores = [
+                    round(cp.max_score * scale_factor, 2) for cp in checkpoints
+                ]
+            else:
+                equal_score = round(max_possible_score / total_steps, 2)
+                step_scores = [equal_score] * total_steps
+        elif has_custom_weights:
             for cp in checkpoints:
                 weight = (
                     cp.relative_weight
@@ -53,7 +91,7 @@ class StepAlignmentService:
             step_scores = [equal_score] * total_steps
 
         diff = max_possible_score - sum(step_scores)
-        if step_scores:
+        if step_scores and abs(diff) > 1e-4:
             step_scores[-1] = round(step_scores[-1] + diff, 2)
 
         return step_scores
@@ -83,13 +121,8 @@ class StepAlignmentService:
                 question_id=question_id,
             )
 
-        logger.warning("LLM Adjudicator not configured! Falling back to Tier 1 deterministic alignment.")
-        return self.evaluate_steps(
-            student_steps=student_steps,
-            reference_method=reference_method,
-            max_possible_score=max_possible_score,
-            submission_id=submission_id,
-            question_id=question_id,
+        raise GradingConfigurationError(
+            "LLMAdjudicator is required; positional matching cannot safely grade student work."
         )
 
     async def evaluate_steps_with_llm(
@@ -101,270 +134,168 @@ class StepAlignmentService:
         submission_id: str = "SUB_DEMO",
         question_id: str = "Q_DEMO",
     ) -> EssayGradingResult:
-        """Deep evaluate student steps using LLM Adjudicator."""
+        """Deep pedagogical evaluation using LLM Adjudicator with dynamic score scaling."""
         if not self._adjudicator:
-            logger.warning("LLM Adjudicator is not configured, falling back to deterministic alignment")
-            return self.evaluate_steps(
-                student_steps=student_steps,
-                reference_method=reference_method,
-                max_possible_score=max_possible_score,
-                submission_id=submission_id,
-                question_id=question_id,
-            )
+            raise GradingConfigurationError("LLMAdjudicator is not configured.")
 
-        checkpoints = reference_method.checkpoints
-        step_max_scores = self.calculate_step_max_scores(checkpoints, max_possible_score)
-
-        # 1. Gọi LLM Adjudicator thẩm định
-        llm_response: LLMAdjudicationResponse = await self._adjudicator.adjudicate(
-            raw_problem=raw_problem,
-            method=reference_method,
-            student_steps=student_steps,
+        checkpoints = reference_method.checkpoints or []
+        step_max_scores = self.calculate_step_max_scores(
+            checkpoints, max_possible_score
         )
 
-        step_evaluations: list[StepEvaluation] = []
-        earned_score = 0.0
-        has_error = False
+        llm_response: LLMAdjudicationResponse = await self._adjudicator.adjudicate(
+            raw_problem=raw_problem,
+            student_steps=student_steps,
+            method=reference_method,
+        )
 
-        # 2. Map decisions từ LLM sang StepEvaluation DTOs kèm Dynamic Score
-        decision_map = {d.checkpoint_step_order: d for d in llm_response.decisions}
-
-        for idx, cp in enumerate(checkpoints):
-            step_score_cap = step_max_scores[idx] if idx < len(step_max_scores) else 0.0
-            step_num = idx + 1
-            decision = decision_map.get(cp.step_order)
-
-            if not decision:
-                step_evaluations.append(
-                    StepEvaluation(
-                        step_index=step_num,
-                        matched_key_step_id=f"{reference_method.method_id}_STEP_{cp.step_order}",
-                        status=StepEvaluationStatus.SKIPPED,
-                        is_first_meaningful_error=(not has_error),
-                        consequential_error=has_error,
-                        deduction=step_score_cap,
-                        feedback=f"Học sinh bỏ sót bước: {cp.name}",
-                        verifier_type=VerifierType.LLM_ADJUDICATOR,
-                        confidence=0.90,
-                    )
-                )
-                has_error = True
-                continue
-
-            is_consequential = (
-                decision.status == StepEvaluationStatus.CONSEQUENTIAL_ERROR
-                or decision.consequential_error
+        # The adjudicator classifies checkpoints; scoring remains deterministic here.
+        orders = [cp.step_order for cp in checkpoints]
+        decisions = {
+            decision.checkpoint_step_order: decision
+            for decision in llm_response.decisions
+        }
+        if len(set(orders)) != len(orders):
+            raise GradingValidationError("Rubric checkpoint orders must be unique")
+        if not llm_response.is_valid_alternative_solution and (
+            set(decisions) != set(orders)
+            or len(decisions) != len(llm_response.decisions)
+        ):
+            raise GradingValidationError(
+                "Adjudicator decisions must cover each rubric checkpoint exactly once"
             )
 
-            if decision.status == StepEvaluationStatus.CORRECT:
-                earned_score += step_score_cap
-                deduction = 0.0
-                is_first_error = False
-                consequential = False
-            elif is_consequential:
-                # Lỗi dây chuyền: trừ 100% điểm bước này do đáp số/kết quả mốc này bị sai theo
-                deduction = step_score_cap
-                is_first_error = False
-                consequential = True
-                has_error = True
-            else:
-                deduction = step_score_cap
-                is_first_error = not has_error
-                consequential = False
-                has_error = True
-
+        step_evaluations: list[StepEvaluation] = []
+        first_error_seen = False
+        uncertain = False
+        alternative = llm_response.is_valid_alternative_solution
+        for idx, cp in enumerate([] if alternative else checkpoints):
+            decision = decisions[cp.step_order]
+            status = StepEvaluationStatus.CORRECT if alternative else decision.status
+            consequential = status == StepEvaluationStatus.CONSEQUENTIAL_ERROR
+            penalized = status not in (
+                StepEvaluationStatus.CORRECT,
+                StepEvaluationStatus.CONSEQUENTIAL_ERROR,
+            )
+            deduction = step_max_scores[idx] if penalized else 0.0
+            first_error = penalized and not first_error_seen
+            first_error_seen = first_error_seen or penalized
+            uncertain = (
+                uncertain
+                or decision.confidence < 0.8
+                or status
+                in (
+                    StepEvaluationStatus.AMBIGUOUS,
+                    StepEvaluationStatus.OCR_UNCERTAIN,
+                )
+            )
             step_evaluations.append(
                 StepEvaluation(
-                    step_index=step_num,
-                    matched_key_step_id=f"{reference_method.method_id}_STEP_{cp.step_order}",
-                    status=decision.status if not is_consequential else StepEvaluationStatus.CONSEQUENTIAL_ERROR,
-                    is_first_meaningful_error=is_first_error,
+                    step_index=idx + 1,
+                    step_name=cp.name,
+                    matched_key_step_id=f"checkpoint_{cp.step_order}",
+                    matched_method_id=reference_method.method_id,
+                    awarded_score=round(step_max_scores[idx] - deduction, 2),
+                    max_score=step_max_scores[idx],
+                    status=status,
+                    is_first_meaningful_error=first_error,
                     consequential_error=consequential,
                     deduction=deduction,
-                    feedback=decision.feedback if not is_consequential else f"{decision.feedback} (Lỗi dây chuyền do kết quả trước đó chưa đúng)",
-                    evidence=decision.student_evidence,
+                    feedback=_sanitize_latex_text(decision.feedback) or "",
                     verifier_type=VerifierType.LLM_ADJUDICATOR,
+                    evidence=_sanitize_latex_text(decision.student_evidence),
                     confidence=decision.confidence,
                 )
             )
 
-        is_alt_method = bool(getattr(llm_response, "is_valid_alternative_solution", False))
-        if is_alt_method and not has_error:
-            earned_score = max_possible_score
-
-        earned_score = max(0.0, min(earned_score, max_possible_score))
-        risk_level = (
-            ReviewRiskLevel.LOW_RISK_READY_FOR_QUICK_APPROVAL
-            if earned_score == max_possible_score
-            else ReviewRiskLevel.MEDIUM_RISK_REVIEW_RECOMMENDED
-        )
-
-        review_reasons = []
-        if is_alt_method:
-            alt_desc = getattr(llm_response, "alternative_solution_explanation", None) or "Cách giải sáng tạo/khác Barem nhưng lập luận hoàn toàn đúng và chặt chẽ"
-            review_reasons.append(f"💡 {alt_desc}")
-        if has_error:
-            review_reasons.append(llm_response.reasoning_summary)
-
-        final_result = EssayGradingResult(
-            submission_id=submission_id,
-            question_id=question_id,
-            reference_id=reference_method.method_id,
-            reference_version=1,
-            detected_method_id=reference_method.method_id,
-            detected_method_name=reference_method.method_name,
-            detected_alternative_method=is_alt_method,
-            method_match_confidence=1.0 if (llm_response.overall_method_matched or is_alt_method) else 0.7,
-            max_possible_score=max_possible_score,
-            suggested_score=round(earned_score, 2),
-            step_evaluations=step_evaluations,
-            review_status=risk_level,
-            teacher_review_reasons=review_reasons,
-            tier1_fully_resolved=False,
-            llm_adjudication_used=True,
-            overall_feedback=llm_response.reasoning_summary,
-        )
-
-        # Print beautiful summary audit log
-        logger.info("\n" + "=" * 20 + " [EVALUATION RESULT SUMMARY] " + "=" * 20)
-        logger.info("📌 Submission ID : %s | Question ID: %s", submission_id, question_id)
-        logger.info("🎯 Score         : %.2f / %.2f", final_result.suggested_score, max_possible_score)
-        logger.info("📊 Risk Level    : %s", final_result.review_status.value)
-        logger.info("📋 Step Details  :")
-        for se in step_evaluations:
-            status_icon = "✅" if se.status == StepEvaluationStatus.CORRECT else ("🔄" if se.consequential_error else "❌")
-            logger.info(
-                "   [%s Step %d] Status=%s | Deduction=%.2f | Feedback: %s",
-                status_icon,
-                se.step_index,
-                se.status.value,
-                se.deduction,
-                se.feedback,
-            )
-        if llm_response.reasoning_summary:
-            logger.info("💡 AI Summary    : %s", llm_response.reasoning_summary)
-        logger.info("=" * 67)
-
-        return final_result
-
-    def evaluate_steps(
-        self,
-        student_steps: list[ExtractedStudentStep],
-        reference_method: SolutionMethod,
-        max_possible_score: float,
-        submission_id: str = "SUB_DEMO",
-        question_id: str = "Q_DEMO",
-    ) -> EssayGradingResult:
-        """Fast evaluate student steps using deterministic rule matching (Tier 1)."""
-        checkpoints = reference_method.checkpoints
-        step_max_scores = self.calculate_step_max_scores(checkpoints, max_possible_score)
-
-        step_evaluations: list[StepEvaluation] = []
-        earned_score = 0.0
-        first_error_found = False
-
-        for idx, cp in enumerate(checkpoints):
-            step_score_cap = step_max_scores[idx] if idx < len(step_max_scores) else 0.0
-            student_step = student_steps[idx] if idx < len(student_steps) else None
-
-            if not student_step:
-                step_evaluations.append(
-                    StepEvaluation(
-                        step_index=idx + 1,
-                        matched_key_step_id=f"{reference_method.method_id}_STEP_{cp.step_order}",
-                        status=StepEvaluationStatus.SKIPPED,
-                        is_first_meaningful_error=(not first_error_found),
-                        consequential_error=first_error_found,
-                        deduction=step_score_cap,
-                        feedback=f"Thiếu bước bắt buộc: {cp.name} ({cp.expected_outcome})",
-                        verifier_type=VerifierType.DETERMINISTIC_ALGEBRA,
-                        confidence=0.95,
+        if alternative:
+            allocations = llm_response.alternative_step_allocations
+            indices = [a.student_step_index for a in allocations]
+            if len(indices) != len(set(indices)) or not set(indices).issubset(
+                {s.step_index for s in student_steps}
+            ):
+                raise GradingValidationError(
+                    "Alternative allocation must reference unique existing student steps"
+                )
+            if (
+                allocations
+                and abs(sum(a.relative_weight for a in allocations) - 1.0) > 1e-6
+            ):
+                raise GradingValidationError(
+                    "Alternative allocation weights must sum to 1"
+                )
+            remaining = round(max_possible_score, 2)
+            for idx, allocation in enumerate(allocations):
+                points = (
+                    remaining
+                    if idx == len(allocations) - 1
+                    else min(
+                        remaining,
+                        round(max_possible_score * allocation.relative_weight, 2),
                     )
                 )
-                first_error_found = True
-                continue
-
-            content = f"{student_step.raw_text} {student_step.latex_content or ''}".lower()
-            content_clean = content.replace(" ", "").replace(",", ".")
-
-            expected_clean = cp.expected_outcome.replace("$", "").lower()
-            # Trích xuất các số hoặc biểu thức mấu chốt sau dấu =
-            expected_parts = [p.strip().replace(" ", "").replace(",", ".") for p in expected_clean.split("=") if p.strip()]
-            final_target = expected_parts[-1] if expected_parts else ""
-
-            # Check xem giá trị kỳ vọng có xuất hiện trong bài làm của học sinh không
-            is_correct = False
-            if final_target and final_target in content_clean:
-                is_correct = True
-            elif any(part in content_clean for part in expected_parts if len(part) >= 2):
-                is_correct = True
-
-            if is_correct and not first_error_found:
-                earned_score += step_score_cap
+                remaining = round(remaining - points, 2)
+                uncertain = uncertain or allocation.confidence < 0.8
                 step_evaluations.append(
                     StepEvaluation(
-                        step_index=idx + 1,
-                        matched_key_step_id=f"{reference_method.method_id}_STEP_{cp.step_order}",
+                        step_index=allocation.student_step_index,
+                        step_name=_sanitize_latex_text(allocation.step_name),
                         status=StepEvaluationStatus.CORRECT,
-                        is_first_meaningful_error=False,
-                        consequential_error=False,
+                        awarded_score=points,
+                        max_score=points,
                         deduction=0.0,
-                        feedback=f"Đạt mốc: {cp.name}",
-                        verifier_type=VerifierType.DETERMINISTIC_ALGEBRA,
-                        confidence=0.95,
-                    )
-                )
-            elif not first_error_found:
-                first_error_found = True
-                step_evaluations.append(
-                    StepEvaluation(
-                        step_index=idx + 1,
-                        matched_key_step_id=f"{reference_method.method_id}_STEP_{cp.step_order}",
-                        status=StepEvaluationStatus.CALCULATION_ERROR,
-                        is_first_meaningful_error=True,
-                        consequential_error=False,
-                        deduction=step_score_cap,
-                        feedback=f"Sai kết quả tại mốc: {cp.name}. Kỳ vọng: {cp.expected_outcome}",
-                        verifier_type=VerifierType.DETERMINISTIC_ALGEBRA,
-                        confidence=0.90,
-                    )
-                )
-            else:
-                step_evaluations.append(
-                    StepEvaluation(
-                        step_index=idx + 1,
-                        matched_key_step_id=f"{reference_method.method_id}_STEP_{cp.step_order}",
-                        status=StepEvaluationStatus.CONSEQUENTIAL_ERROR,
-                        is_first_meaningful_error=False,
-                        consequential_error=True,
-                        deduction=step_score_cap,
-                        feedback=f"Sai dây chuyền do kết quả trước đó chưa đúng tại mốc: {cp.name}",
-                        verifier_type=VerifierType.DETERMINISTIC_ALGEBRA,
-                        confidence=0.85,
+                        feedback=_sanitize_latex_text(allocation.feedback) or "",
+                        evidence=_sanitize_latex_text(allocation.student_evidence),
+                        confidence=allocation.confidence,
+                        verifier_type=VerifierType.LLM_ADJUDICATOR,
                     )
                 )
 
-        earned_score = max(0.0, min(earned_score, max_possible_score))
-        risk_level = (
-            ReviewRiskLevel.LOW_RISK_READY_FOR_QUICK_APPROVAL
-            if earned_score == max_possible_score
-            else ReviewRiskLevel.MEDIUM_RISK_REVIEW_RECOMMENDED
+        suggested_score = max(
+            0.0, max_possible_score - sum(step.deduction for step in step_evaluations)
         )
+        risk_level = ReviewRiskLevel.LOW_RISK_READY_FOR_QUICK_APPROVAL
+        review_reasons = []
+        if uncertain:
+            risk_level = ReviewRiskLevel.HIGH_RISK_MANDATORY_REVIEW
+            review_reasons.append(
+                "AI chưa chắc chắn về bằng chứng hoặc tính đúng đắn của bài làm."
+            )
+        elif alternative or not llm_response.overall_method_matched:
+            risk_level = ReviewRiskLevel.MEDIUM_RISK_REVIEW_RECOMMENDED
+            review_reasons.append(
+                "Cần giáo viên kiểm tra cách giải khác hoặc mức độ khớp barem."
+            )
 
         return EssayGradingResult(
             submission_id=submission_id,
             question_id=question_id,
             reference_id=reference_method.method_id,
             reference_version=1,
-            detected_method_id=reference_method.method_id,
-            detected_method_name=reference_method.method_name,
-            method_match_confidence=0.95,
+            detected_method_id=(
+                None
+                if alternative or not llm_response.overall_method_matched
+                else reference_method.method_id
+            ),
+            detected_method_name=(
+                llm_response.alternative_solution_explanation
+                if alternative
+                else (
+                    reference_method.method_name
+                    if llm_response.overall_method_matched
+                    else None
+                )
+            ),
+            detected_alternative_method=alternative,
+            method_match_confidence=min(
+                (d.confidence for d in llm_response.decisions), default=0.0
+            ),
             max_possible_score=max_possible_score,
-            suggested_score=round(earned_score, 2),
+            suggested_score=round(suggested_score, 2),
             step_evaluations=step_evaluations,
             review_status=risk_level,
-            teacher_review_reasons=["Cần duyệt vì có bước sai"] if first_error_found else [],
-            tier1_fully_resolved=True,
-            llm_adjudication_used=False,
-            overall_feedback="Hoàn thành xuất sắc toàn bộ các bước giải." if earned_score == max_possible_score else "Bài làm có bước bị sai hoặc thiếu, vui lòng kiểm tra lại chi tiết từng bước.",
+            teacher_review_reasons=review_reasons,
+            overall_feedback=_sanitize_latex_text(llm_response.reasoning_summary),
+            tier1_fully_resolved=False,
+            llm_adjudication_used=True,
         )

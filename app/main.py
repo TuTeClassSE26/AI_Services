@@ -1,6 +1,9 @@
+"""FastAPI runtime and safe validation error handling."""
+
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-import logging
+
 from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -8,7 +11,7 @@ from fastapi.responses import JSONResponse
 from app.api.v1.router import api_router
 from app.core.config import get_settings
 from app.core.logging import configure_logging
-from app.services.essay_grading.knowledge_base_service import KnowledgeBaseService
+from app.workers.composition import build_knowledge_base_service
 
 logger = logging.getLogger(__name__)
 settings = get_settings()
@@ -21,7 +24,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     if settings.knowledge_base_auto_sync_on_startup:
         logger.info("Auto-sync knowledge base on startup is ENABLED")
         try:
-            kb_service = KnowledgeBaseService(settings=settings)
+            kb_service = build_knowledge_base_service(settings)
             await kb_service.sync_seed_rubrics()
         except Exception as e:
             logger.error("Failed to auto-sync knowledge base on startup: %s", e)
@@ -38,20 +41,24 @@ app = FastAPI(
 
 
 @app.exception_handler(RequestValidationError)
-async def validation_exception_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
-    """Log full Pydantic validation errors to help debug 422 responses."""
-    logger.error(
-        "422 Validation Error on %s %s\nErrors: %s\nBody: %s",
+async def validation_exception_handler(
+    request: Request, exc: RequestValidationError
+) -> JSONResponse:
+    """Return validation locations without logging or echoing submitted content."""
+    errors = [
+        {"loc": error["loc"], "type": error["type"], "msg": "Invalid input"}
+        for error in exc.errors()
+    ]
+    logger.warning(
+        "Request validation failed method=%s path=%s error_count=%d",
         request.method,
         request.url.path,
-        exc.errors(),
-        exc.body,
+        len(errors),
     )
     return JSONResponse(
         status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-        content={"detail": exc.errors(), "body": str(exc.body)[:500]},
+        content={"detail": errors},
     )
 
 
 app.include_router(api_router, prefix="/api/v1")
-
