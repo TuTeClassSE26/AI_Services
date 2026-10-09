@@ -27,6 +27,14 @@ from app.services.embedding_service import EmbeddingService
 logger = logging.getLogger(__name__)
 
 
+def tokenize_topic_filters(topic: str | None) -> list[str] | None:
+    """Split a teacher topic string into filter tokens for Metadata.topic matching."""
+    if topic is None:
+        return None
+    parts = [part.strip() for part in re.split(r"[,;]", topic) if part.strip()]
+    return parts or None
+
+
 class RubricCache:
     """In-memory LRU cache with TTL for reference rubrics to avoid redundant embeddings."""
 
@@ -338,6 +346,7 @@ class HybridRetrievalService:
         top_k: int,
     ) -> list[RetrievalResultItem]:
         """Run the topic-filtered hybrid query for one already embedded text."""
+        topic_tokens = tokenize_topic_filters(topic)
         if query_vector is not None:
             sql = """
                 WITH vector_matches AS (
@@ -357,9 +366,20 @@ class HybridRetrievalService:
                         AND ($2::varchar IS NULL OR kc."Subject" = $2)
                         AND ($3::integer IS NULL OR kc."Grade" = $3)
                         AND ($4::varchar IS NULL OR kc."DocType" = $4)
-                        AND ($5::varchar IS NULL OR kc."Metadata"->>'topic' ILIKE '%' || $5 || '%')
+                        AND (
+                            $5::text[] IS NULL
+                            OR EXISTS (
+                                SELECT 1
+                                FROM unnest($5::text[]) AS tok(token)
+                                WHERE length(trim(tok.token)) > 0
+                                  AND (
+                                    kc."Metadata"->>'topic' ILIKE '%' || tok.token || '%'
+                                    OR tok.token ILIKE '%' || coalesce(kc."Metadata"->>'topic', '') || '%'
+                                  )
+                            )
+                        )
                     ORDER BY kce."Embedding" <=> $1
-                    LIMIT 15
+                    LIMIT 40
                 )
                 SELECT
                     "Id",
@@ -379,7 +399,7 @@ class HybridRetrievalService:
                 subject,
                 grade,
                 doc_type,
-                topic,
+                topic_tokens,
                 top_k,
             )
         else:
@@ -397,7 +417,18 @@ class HybridRetrievalService:
                     AND ($1::varchar IS NULL OR kc."Subject" = $1)
                     AND ($2::integer IS NULL OR kc."Grade" = $2)
                     AND ($3::varchar IS NULL OR kc."DocType" = $3)
-                    AND ($4::varchar IS NULL OR kc."Metadata"->>'topic' ILIKE '%' || $4 || '%')
+                    AND (
+                        $4::text[] IS NULL
+                        OR EXISTS (
+                            SELECT 1
+                            FROM unnest($4::text[]) AS tok(token)
+                            WHERE length(trim(tok.token)) > 0
+                              AND (
+                                kc."Metadata"->>'topic' ILIKE '%' || tok.token || '%'
+                                OR tok.token ILIKE '%' || coalesce(kc."Metadata"->>'topic', '') || '%'
+                              )
+                        )
+                    )
                 LIMIT 50;
                 """
             rows = await conn.fetch(
@@ -405,7 +436,7 @@ class HybridRetrievalService:
                 subject,
                 grade,
                 doc_type,
-                topic,
+                topic_tokens,
             )
 
         top_results = map_retrieval_rows(

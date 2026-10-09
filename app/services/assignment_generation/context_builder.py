@@ -1,4 +1,4 @@
-"""Build generation context from retrieved rubrics without copying sample problems."""
+"""Build generation context from retrieved rubrics, including sample problems."""
 
 from __future__ import annotations
 
@@ -6,9 +6,14 @@ import logging
 from dataclasses import dataclass, field
 
 from app.schemas.assignment_generation import QuestionBlueprint, TeacherRequest
-from app.services.essay_grading.retrieval_service import RetrievalResultItem
+from app.services.essay_grading.retrieval_service import (
+    RetrievalResultItem,
+    tokenize_topic_filters,
+)
 
 logger = logging.getLogger(__name__)
+
+_PROMPT_CHUNK_COUNT = 10
 
 
 @dataclass(frozen=True, slots=True)
@@ -26,16 +31,20 @@ async def build_generation_context(
     blueprint: QuestionBlueprint,
     exclude_chunk_ids: set[str] | None = None,
 ) -> GenerationContext:
-    """Retrieve reference rubrics and keep method, concept, and error text only."""
+    """Retrieve at least ten chunks, then attach each one to the writer prompt."""
     query = _query_text(request, blueprint)
     try:
-        items = await retrieval.retrieve_reference_rubrics(  # type: ignore[attr-defined]
-            query_text=query,
-            subject=request.subject,
-            grade=request.grade,
-            topic=blueprint.topic,
-            top_k=5,
-        )
+        tokens = tokenize_topic_filters(blueprint.topic) or []
+        if len(tokens) > 1:
+            per_token: list[list[RetrievalResultItem]] = []
+            for token in tokens:
+                per_token.append(await _retrieve_chunks(retrieval, query, request, token))
+            items = _round_robin_merge(per_token)
+        else:
+            items = await _retrieve_chunks(retrieval, query, request, blueprint.topic)
+        if blueprint.topic and len(items) < _PROMPT_CHUNK_COUNT:
+            broader = await _retrieve_chunks(retrieval, query, request, None)
+            items = _merge_chunks(items, broader)
     except Exception:
         logger.warning(
             "Assignment generation retrieval failed for topic=%s",
@@ -51,31 +60,25 @@ def select_generation_context(
     *,
     exclude_chunk_ids: set[str] | None = None,
 ) -> GenerationContext:
-    """Pick at most two distinct methods and one common error.
+    """Attach up to ten chunks. Unused chunks come first, then already used ones.
 
-    ``raw_problem`` and checkpoint outcomes stay out of the prompt. Chunk ids
-    already used by another question in the same paper are skipped.
+    Checkpoint outcomes and the sample final answer stay out of the prompt.
+    Prefer distinct doc_id values so PARENT/CHILD duplicates do not fill the budget.
     """
     excluded = exclude_chunk_ids or set()
-    available = [item for item in items if item.chunk_id not in excluded]
-    methods = _distinct_methods(available)
-    chosen = methods[:2]
-    error_line, error_chunk_id = _first_common_error(available, chosen)
+    unused = [item for item in items if item.chunk_id not in excluded]
+    used = [item for item in items if item.chunk_id in excluded]
+    chosen = _diversify_by_doc_id(unused + used, _PROMPT_CHUNK_COUNT)
 
     lines: list[str] = []
     chunk_ids: list[str] = []
-    for index, item in enumerate(chosen, start=1):
+    for item in chosen:
         chunk_ids.append(item.chunk_id)
-        label = "Method" if index == 1 else "Alternate method"
-        lines.extend(_method_lines(item, label))
-    if error_line:
-        if error_chunk_id and error_chunk_id not in chunk_ids:
-            chunk_ids.append(error_chunk_id)
-        lines.append(f"Common error: {error_line}")
+        lines.extend(_chunk_lines(item))
 
     source_problems = [
         item.payload.raw_problem.strip()
-        for item in available
+        for item in chosen
         if item.payload.raw_problem and item.payload.raw_problem.strip()
     ]
     return GenerationContext(
@@ -83,6 +86,81 @@ def select_generation_context(
         prompt_text="\n".join(lines),
         source_problems=source_problems,
     )
+
+
+async def _retrieve_chunks(
+    retrieval: object,
+    query: str,
+    request: TeacherRequest,
+    topic: str | None,
+) -> list[RetrievalResultItem]:
+    items = await retrieval.retrieve_reference_rubrics(  # type: ignore[attr-defined]
+        query_text=query,
+        subject=request.subject,
+        grade=request.grade,
+        topic=topic,
+        top_k=_PROMPT_CHUNK_COUNT,
+    )
+    if not isinstance(items, list):
+        return []
+    return items
+
+
+def _merge_chunks(
+    primary: list[RetrievalResultItem],
+    extra: list[RetrievalResultItem],
+) -> list[RetrievalResultItem]:
+    seen = {item.chunk_id for item in primary}
+    merged = list(primary)
+    for item in extra:
+        if item.chunk_id in seen:
+            continue
+        merged.append(item)
+        seen.add(item.chunk_id)
+        if len(merged) >= _PROMPT_CHUNK_COUNT:
+            break
+    return merged
+
+
+def _round_robin_merge(groups: list[list[RetrievalResultItem]]) -> list[RetrievalResultItem]:
+    """Interleave per-topic hits so one theme cannot dominate the top_k list."""
+    merged: list[RetrievalResultItem] = []
+    seen: set[str] = set()
+    index = 0
+    while len(merged) < _PROMPT_CHUNK_COUNT:
+        progressed = False
+        for group in groups:
+            if index >= len(group):
+                continue
+            item = group[index]
+            progressed = True
+            if item.chunk_id in seen:
+                continue
+            merged.append(item)
+            seen.add(item.chunk_id)
+            if len(merged) >= _PROMPT_CHUNK_COUNT:
+                break
+        if not progressed:
+            break
+        index += 1
+    return merged
+
+
+def _diversify_by_doc_id(
+    items: list[RetrievalResultItem],
+    limit: int,
+) -> list[RetrievalResultItem]:
+    first_pass: list[RetrievalResultItem] = []
+    rest: list[RetrievalResultItem] = []
+    seen_docs: set[str] = set()
+    for item in items:
+        doc_key = (item.doc_id or "").strip() or item.chunk_id
+        if doc_key not in seen_docs:
+            first_pass.append(item)
+            seen_docs.add(doc_key)
+        else:
+            rest.append(item)
+    return (first_pass + rest)[:limit]
 
 
 def _query_text(request: TeacherRequest, blueprint: QuestionBlueprint) -> str:
@@ -98,40 +176,20 @@ def _query_text(request: TeacherRequest, blueprint: QuestionBlueprint) -> str:
     return ". ".join(parts)
 
 
-def _distinct_methods(items: list[RetrievalResultItem]) -> list[RetrievalResultItem]:
-    preferred = [
-        item
-        for item in items
-        if item.chunk_type == "CHILD_METHOD" or item.payload.method_id
-    ]
-    pool = preferred or list(items)
-    chosen: list[RetrievalResultItem] = []
-    seen: set[str] = set()
-    for item in pool:
-        key = item.payload.method_id or item.chunk_id
-        if key in seen:
-            continue
-        seen.add(key)
-        chosen.append(item)
-    return chosen
-
-
-def _first_common_error(
-    items: list[RetrievalResultItem],
-    chosen_methods: list[RetrievalResultItem],
-) -> tuple[str | None, str | None]:
-    ordered = [*chosen_methods, *[item for item in items if item not in chosen_methods]]
-    for item in ordered:
-        for pitfall in item.payload.common_pitfalls:
-            text = pitfall.strip()
-            if text:
-                return text, item.chunk_id
-    return None, None
-
-
-def _method_lines(item: RetrievalResultItem, label: str) -> list[str]:
+def _chunk_lines(item: RetrievalResultItem) -> list[str]:
     payload = item.payload
-    lines = [f"{label}: {payload.method_name or payload.method_id or item.chunk_id}"]
+    lines = [
+        f"Chunk: {item.chunk_id}",
+        f"Method: {payload.method_name or payload.method_id or item.chunk_id}",
+    ]
     if payload.core_concept:
         lines.append(f"Concept: {payload.core_concept}")
+    problem = (payload.raw_problem or "").strip()
+    if problem:
+        lines.append(f"Sample problem: {problem}")
+    for pitfall in payload.common_pitfalls:
+        text = pitfall.strip()
+        if text:
+            lines.append(f"Common error: {text}")
+            break
     return lines

@@ -95,7 +95,7 @@ def test_empty_chunk_is_dropped() -> None:
     assert mapped == []
 
 
-def test_generation_prompt_omits_raw_problem() -> None:
+def test_generation_prompt_includes_sample_problem() -> None:
     item = RetrievalResultItem(
         chunk_id="row-1",
         doc_id="DOC-1",
@@ -110,7 +110,7 @@ def test_generation_prompt_omits_raw_problem() -> None:
 
     context = select_generation_context([item])
 
-    assert "SECRET PROBLEM" not in context.prompt_text
+    assert "SECRET PROBLEM" in context.prompt_text
     assert "Delta" in context.prompt_text
     assert context.source_problems == ["SECRET PROBLEM"]
 

@@ -68,6 +68,66 @@ _OPPOSITE = {">": "<", "<": ">", ">=": "<=", "<=": ">="}
 _RELATION_TOLERANCE = 1e-6
 
 
+def accept_mcq_unchecked(
+    blueprint: QuestionBlueprint,
+    draft: McqDraft,
+    chunk_ids: list[str],
+) -> GeneratedMcq:
+    """Skip SymPy checkers; trust model_answer when present."""
+    answer = _model_answer(draft)
+    correct = [answer] if answer else []
+    return _mcq(blueprint, draft, chunk_ids, correct, [])
+
+
+def accept_true_false_unchecked(
+    blueprint: QuestionBlueprint,
+    draft: TrueFalseDraft | TrueFalseDraftWithSolution,
+    chunk_ids: list[str],
+) -> GeneratedTrueFalse:
+    """No statement checker ran. Keep model verdicts and require teacher review."""
+    statements = [
+        TrueFalseStatement(
+            id=statement.id,
+            content=statement.content,
+            is_correct=getattr(statement, "model_is_correct", None),
+            model_is_correct=getattr(statement, "model_is_correct", None),
+        )
+        for statement in draft.statements
+    ]
+    return GeneratedTrueFalse(
+        sequence=blueprint.sequence,
+        stem=draft.stem,
+        statements=statements,
+        solution=_model_solution(draft),
+        difficulty=blueprint.difficulty,
+        score=blueprint.score,
+        verification_status=VerificationStatus.NEEDS_REVIEW,
+        reject_reasons=[NO_COMPATIBLE_CHECKER],
+        retrieved_chunk_ids=list(chunk_ids),
+    )
+
+
+def accept_essay_unchecked(
+    blueprint: QuestionBlueprint,
+    stem: str,
+    rubric: GeneratedRubricResult,
+    chunk_ids: list[str],
+) -> GeneratedEssay:
+    """Skip essay reference gate; keep the generated rubric as-is."""
+    return GeneratedEssay(
+        sequence=blueprint.sequence,
+        stem=stem,
+        solution_method=rubric.solution_method,
+        final_answer=rubric.final_answer,
+        common_pitfalls=list(rubric.common_pitfalls),
+        difficulty=blueprint.difficulty,
+        score=blueprint.score,
+        verification_status=VerificationStatus.PASSED,
+        reject_reasons=[],
+        retrieved_chunk_ids=list(chunk_ids),
+    )
+
+
 def verify_mcq(
     blueprint: QuestionBlueprint,
     draft: McqDraft,

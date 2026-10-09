@@ -16,6 +16,9 @@ class Settings(BaseSettings):
     openai_api_key: str | None = None
     openai_chat_model: str = "gpt-4o-mini"
     openai_embedding_model: str | None = None
+    # Optional override for reasoning models (gpt-5*, o-series). Leave empty to auto-pick
+    # a value compatible with OPENAI_CHAT_MODEL (e.g. minimal vs none).
+    openai_reasoning_effort: str | None = None
 
     azure_document_intelligence_endpoint: str | None = None
     azure_document_intelligence_api_key: str | None = None
@@ -146,6 +149,12 @@ class Settings(BaseSettings):
     assignment_generation_max_retries_per_question: int = Field(default=2, ge=0)
     assignment_generation_concurrency: int = Field(default=3, ge=1)
     assignment_generation_include_solution: bool = True
+    # SymPy/rule checker — off by default; prefer LLM independent verify.
+    assignment_generation_enable_checker: bool = False
+    assignment_generation_enable_llm_verifier: bool = True
+    # Local JSON dump of LLM turns + final questions (worker/API disk; no FE).
+    assignment_generation_debug: bool = False
+    assignment_generation_debug_dir: str = "debug/assignment_generation"
     rabbitmq_assignment_generation_queue: str = "ai.assignment-generation.v1"
     rabbitmq_assignment_generation_retry_queue: str = "ai.assignment-generation.retry.v1"
 

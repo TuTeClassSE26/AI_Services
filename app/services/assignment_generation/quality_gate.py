@@ -11,11 +11,21 @@ from app.schemas.assignment_generation import (
     GeneratedTrueFalse,
     VerificationStatus,
 )
+from app.services.assignment_generation.pattern_fingerprint import (
+    PATTERN_DRIFT,
+    SAME_PROBLEM_PATTERN,
+    pattern_fingerprint,
+    patterns_similar,
+)
 
 GeneratedItem = GeneratedMcq | GeneratedTrueFalse | GeneratedEssay
 NO_COMPATIBLE_CHECKER = "no compatible checker"
 _NEAR_COPY_THRESHOLD = 0.9
-_TASK = re.compile(r"(\?|chọn|tìm|giải|xác định)", re.IGNORECASE)
+_TASK = re.compile(
+    r"(\?|chọn|tìm|giải|xác định|viết|kiểm tra|chứng minh|xác nhận|tính|"
+    r"cho biết|có thuộc|quan hệ)",
+    re.IGNORECASE,
+)
 _PADDING = re.compile(r"(\\text\{\s*\}\s*){3,}|[ \t]{12,}")
 _FAKE_RELATION = re.compile(r"(.+?)(\\(?:rightarrow|notin))(.+)", re.DOTALL)
 _ALGEBRAIC = re.compile(r"\d|[+\-]|\\frac")
@@ -35,6 +45,12 @@ FORM_REASONS = {
     FORMULA_PADDING,
     FAKE_RELATION,
     OPTIONS_INVALID,
+    SAME_PROBLEM_PATTERN,
+    PATTERN_DRIFT,
+    # Must match llm_review_fix constants (no import — avoid cycle).
+    "essay_stem_invalid",
+    "multiple_valid_choices",
+    "missing_correct_choice",
 }
 
 
@@ -76,6 +92,22 @@ def flag_in_assignment_duplicates(questions: list[GeneratedItem]) -> None:
                 if reason not in question.reject_reasons:
                     question.reject_reasons.append(reason)
                 break
+
+
+def flag_in_assignment_pattern_collisions(questions: list[GeneratedItem]) -> None:
+    """Mark later items that share the same survey pattern as an earlier item."""
+    seen: list[GeneratedItem] = []
+    for question in questions:
+        fingerprint = pattern_fingerprint(question.stem)
+        if not fingerprint:
+            continue
+        collided = any(patterns_similar(question.stem, earlier.stem) for earlier in seen)
+        if collided:
+            question.verification_status = VerificationStatus.NEEDS_REVIEW
+            if SAME_PROBLEM_PATTERN not in question.reject_reasons:
+                question.reject_reasons.append(SAME_PROBLEM_PATTERN)
+        else:
+            seen.append(question)
 
 
 def _options_are_invalid(

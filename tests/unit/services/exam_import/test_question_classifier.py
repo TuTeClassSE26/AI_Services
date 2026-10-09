@@ -31,7 +31,7 @@ def test_classify_true_false_and_essay() -> None:
         classify_cut_question(
             section_kind="true_false", choice_count=0, substatement_count=4
         )
-        is InternalQuestionKind.ESSAY
+        is InternalQuestionKind.TRUE_FALSE
     )
     assert (
         classify_cut_question(
@@ -44,7 +44,7 @@ def test_classify_true_false_and_essay() -> None:
                 "Không thể tạo ra hiện tượng giao thoa.",
             ],
         )
-        is InternalQuestionKind.ESSAY
+        is InternalQuestionKind.TRUE_FALSE
     )
     assert (
         classify_cut_question(
@@ -74,7 +74,7 @@ def test_classify_true_false_and_essay() -> None:
                 "(b), (c), (d).",
             ],
         )
-        is InternalQuestionKind.TRUE_FALSE
+        is InternalQuestionKind.MCQ
     )
     assert (
         classify_cut_question(
@@ -94,9 +94,9 @@ def test_classify_true_false_and_essay() -> None:
 def test_classify_unknown_and_public_mapping() -> None:
     assert (
         classify_cut_question(section_kind=None, choice_count=0, substatement_count=4)
-        is InternalQuestionKind.ESSAY
+        is InternalQuestionKind.TRUE_FALSE
     )
-    assert public_question_type(InternalQuestionKind.TRUE_FALSE) == "mcq"
+    assert public_question_type(InternalQuestionKind.TRUE_FALSE) == "true_false"
     assert public_question_type(InternalQuestionKind.MCQ) == "mcq"
     assert public_question_type(InternalQuestionKind.ESSAY) == "essay"
     assert public_question_type(InternalQuestionKind.UNKNOWN) is None

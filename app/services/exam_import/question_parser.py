@@ -11,6 +11,7 @@ from app.schemas.exam_imports import (
     BlockType,
     DocumentBlock,
     QuestionChoice,
+    QuestionStatement,
     StructuredQuestion,
 )
 from app.services.exam_import.markdown_math import (
@@ -187,8 +188,9 @@ class ParsedQuestionDraft:
     section_kind: str | None = None
     page_numbers: list[int] = field(default_factory=list)
     last_kind: OpenKind = "text"
-    question_type: Literal["mcq", "essay"] | None = None
+    question_type: Literal["mcq", "essay", "true_false"] | None = None
     choices: list[QuestionChoice] = field(default_factory=list)
+    statements: list[QuestionStatement] = field(default_factory=list)
     has_list_item: bool = False
     has_multiple_choice_parent: bool = False
 
@@ -242,10 +244,22 @@ class ParsedQuestionDraft:
             )
             for choice in self.choices
         ]
+        statements = [
+            QuestionStatement(
+                id=statement.id,
+                content=normalize_math_delimiters_outside_tables(
+                    normalize_mathpix_list_markup(statement.content)
+                ),
+                is_correct=statement.is_correct,
+                source_block_ids=list(statement.source_block_ids),
+            )
+            for statement in self.statements
+        ]
         return StructuredQuestion(
             sequence=self.sequence,
             stem=stem,
             choices=choices,
+            statements=statements,
             answer=None,
             image=first_markdown_image_filename(stem),
             source_block_ids=list(self.source_block_ids),
@@ -764,8 +778,9 @@ def _classify_and_materialize(draft: ParsedQuestionDraft) -> None:
         return
     if kind is InternalQuestionKind.TRUE_FALSE:
         draft.question_type = public_question_type(kind)
-        draft.choices = [_candidate_to_choice(item) for item in draft.choice_candidates]
-        draft.body = _body_with_formatted_subs(draft.body)
+        draft.choices = []
+        draft.statements = _statements_from_subs(sub_parts)
+        draft.body = [part for part in draft.body if part.kind != "sub"]
         return
     if kind is InternalQuestionKind.ESSAY:
         draft.question_type = public_question_type(kind)
@@ -797,6 +812,43 @@ def _body_with_formatted_subs(parts: list[BodyPart]) -> list[BodyPart]:
         else:
             rendered.append(part)
     return rendered
+
+
+_PRINTED_VERDICT = re.compile(
+    r"^(?P<body>.+?)\s*[|\-–—]\s*(?P<verdict>đúng|sai|Đ|S)\s*$",
+    re.IGNORECASE,
+)
+
+
+def _statements_from_subs(parts: list[BodyPart]) -> list[QuestionStatement]:
+    statements: list[QuestionStatement] = []
+    for part in parts:
+        content, verdict = _split_printed_verdict(part.text.strip())
+        if not content:
+            content = "…"
+        statements.append(
+            QuestionStatement(
+                id=part.label,
+                content=content,
+                is_correct=verdict,
+                source_block_ids=list(part.source_block_ids),
+            )
+        )
+    return statements
+
+
+def _split_printed_verdict(content: str) -> tuple[str, bool | None]:
+    """Split a trailing printed Đúng/Sai marker. Do not infer a key from the claim."""
+    match = _PRINTED_VERDICT.match(content)
+    if match is None:
+        return content, None
+    word = match.group("verdict").casefold()
+    body = match.group("body").strip()
+    if word in {"đúng", "đ"}:
+        return body, True
+    if word in {"sai", "s"}:
+        return body, False
+    return content, None
 
 
 def _format_substatement(label: str, content: str) -> str:

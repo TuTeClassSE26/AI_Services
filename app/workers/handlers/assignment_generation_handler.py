@@ -38,7 +38,11 @@ class AssignmentGenerationHandler:
                 ),
             )
 
-        result = await self._pipeline.run(job.request, on_progress=on_progress)
+        result = await self._pipeline.run(
+            job.request,
+            on_progress=on_progress,
+            job_id=job.job_id,
+        )
         await self._event_publisher.publish(
             ASSIGNMENT_GENERATION_COMPLETED_ROUTING_KEY,
             AssignmentGenerationCompleted(

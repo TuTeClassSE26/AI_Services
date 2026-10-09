@@ -107,6 +107,30 @@ class McqDraftWithSolution(McqDraft):
     model_answer: str = Field(min_length=1, max_length=4)
 
 
+class SequencedMcqDraft(McqDraft):
+    """One MCQ inside a batch writer response."""
+
+    sequence: int = Field(ge=1)
+
+
+class SequencedMcqDraftWithSolution(McqDraftWithSolution):
+    """One MCQ with solution inside a batch writer response."""
+
+    sequence: int = Field(ge=1)
+
+
+class McqBatchDraft(APIModel):
+    """Batch writer output for several MCQ slots."""
+
+    items: list[SequencedMcqDraft] = Field(min_length=1)
+
+
+class McqBatchDraftWithSolution(APIModel):
+    """Batch writer output for several MCQ slots with solutions."""
+
+    items: list[SequencedMcqDraftWithSolution] = Field(min_length=1)
+
+
 class TrueFalseStatementDraft(APIModel):
     id: str = Field(min_length=1)
     content: str = Field(min_length=1)
@@ -133,10 +157,46 @@ class TrueFalseDraftWithSolution(APIModel):
     statements: list[TrueFalseStatementDraftWithVerdict] = Field(min_length=1)
 
 
+class SequencedTrueFalseDraft(TrueFalseDraft):
+    """One true/false item inside a batch writer response."""
+
+    sequence: int = Field(ge=1)
+
+
+class SequencedTrueFalseDraftWithSolution(TrueFalseDraftWithSolution):
+    """One true/false item with solution inside a batch writer response."""
+
+    sequence: int = Field(ge=1)
+
+
+class TrueFalseBatchDraft(APIModel):
+    """Batch writer output for several true/false slots."""
+
+    items: list[SequencedTrueFalseDraft] = Field(min_length=1)
+
+
+class TrueFalseBatchDraftWithSolution(APIModel):
+    """Batch writer output for several true/false slots with solutions."""
+
+    items: list[SequencedTrueFalseDraftWithSolution] = Field(min_length=1)
+
+
 class EssayDraft(APIModel):
     """Generator output. The reference solution is produced later."""
 
     stem: str = Field(min_length=1)
+
+
+class SequencedEssayDraft(EssayDraft):
+    """One essay stem inside a batch writer response."""
+
+    sequence: int = Field(ge=1)
+
+
+class EssayBatchDraft(APIModel):
+    """Batch writer output for several essay stems."""
+
+    items: list[SequencedEssayDraft] = Field(min_length=1)
 
 
 class TrueFalseStatement(APIModel):

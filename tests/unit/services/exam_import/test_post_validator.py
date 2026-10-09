@@ -8,6 +8,7 @@ from app.schemas.exam_imports import (
     BoundingBox,
     DocumentBlock,
     QuestionChoice,
+    QuestionStatement,
     ReviewIssueType,
     RiskSeverity,
     StructuredQuestion,
@@ -20,6 +21,7 @@ from app.services.exam_import.post_validation_rules import (
     PostValidationLatexRule,
     QuestionMarkerCountRule,
     QuestionSequenceRule,
+    TruncatedStatementRule,
 )
 from app.services.exam_import.post_validator import DefaultPostValidator
 
@@ -186,6 +188,24 @@ async def test_missing_choice_rule_handles_true_false_questions(
     issues = rule.validate(sample_blocks, [q_tf])
     # True / False should not require C, D choices
     assert len(issues) == 0
+
+
+def test_truncated_statement_rule_flags_cut_off_claims(
+    sample_blocks: list[DocumentBlock],
+) -> None:
+    rule = TruncatedStatementRule()
+    question = StructuredQuestion(
+        sequence=1,
+        stem="Câu 1. Điện phân đồng xu.",
+        question_type="true_false",
+        statements=[
+            QuestionStatement(id="a", content="Cân đồng xu trước khi điện phân."),
+            QuestionStatement(id="b", content="-Nối đồng xu với"),
+        ],
+        source_block_ids=[sample_blocks[0].block_id],
+    )
+    issues = rule.validate(sample_blocks, [question])
+    assert any(issue.metadata.get("reason") == "truncated_statement" for issue in issues)
 
 
 @pytest.mark.asyncio

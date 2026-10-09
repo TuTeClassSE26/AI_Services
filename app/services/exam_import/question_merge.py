@@ -14,12 +14,14 @@ from app.schemas.exam_imports import (
     BlockType,
     DocumentBlock,
     QuestionChoice,
+    QuestionStatement,
     StructuredQuestion,
 )
 
 _ITEM_START = re.compile(r"(?im)^\s*a\)\s")
 _HAS_CAU = re.compile(r"(?i)\bCâu\s+\d+")
 _HAS_ITEMS = re.compile(r"(?im)^\s*[a-d]\)\s")
+_STATEMENT_LINE = re.compile(r"(?i)^\s*(?:\(([a-h])\)|([a-h])\))\s*(.*)$")
 _CAU_NUM_RE = re.compile(r"(?i)\bCâu\s*(\d+)")
 _MCQ_LABELS = frozenset({"A", "B", "C", "D"})
 _MCQ_CHOICE_LABEL_RE = re.compile(r"(?i)^\s*([A-D])[\.\)]\s*")
@@ -59,6 +61,53 @@ def is_incomplete_dung_sai_stem(content: str) -> bool:
     if not text or not stem_has_cau(text):
         return False
     return not stem_has_items(text)
+
+
+def is_incomplete_dung_sai_question(question: StructuredQuestion) -> bool:
+    """True when a đúng/sai item still lacks its statement list."""
+    if question.statements:
+        return False
+    return is_incomplete_dung_sai_stem(question.stem)
+
+
+def split_stem_statements(stem: str) -> tuple[str, list[QuestionStatement]]:
+    """Lift ``a)`` lines out of a stem into statement objects."""
+    head: list[str] = []
+    statements: list[QuestionStatement] = []
+    for raw_line in (stem or "").splitlines():
+        match = _STATEMENT_LINE.match(raw_line.strip())
+        if match:
+            label = (match.group(1) or match.group(2) or "").lower()
+            content = (match.group(3) or "").strip() or "…"
+            statements.append(QuestionStatement(id=label, content=content))
+            continue
+        if statements and raw_line.strip():
+            last = statements[-1]
+            statements[-1] = last.model_copy(
+                update={"content": f"{last.content} {raw_line.strip()}".strip()}
+            )
+            continue
+        head.append(raw_line)
+    return "\n".join(head).strip(), statements
+
+
+def _merge_statements(
+    left: list[QuestionStatement],
+    right: list[QuestionStatement],
+) -> list[QuestionStatement]:
+    by_id: dict[str, QuestionStatement] = {}
+    order: list[str] = []
+    for statement in [*left, *right]:
+        label = statement.id.strip().lower()
+        if label not in by_id:
+            order.append(label)
+            by_id[label] = statement.model_copy(update={"id": label})
+            continue
+        existing = by_id[label]
+        longer = statement if len(statement.content) > len(existing.content) else existing
+        ids = list(dict.fromkeys([*existing.source_block_ids, *statement.source_block_ids]))
+        by_id[label] = longer.model_copy(update={"id": label, "source_block_ids": ids})
+    return [by_id[label] for label in order]
 
 
 def mcq_choice_labels(question: StructuredQuestion) -> set[str]:
@@ -152,7 +201,7 @@ def unfinished_from_last_question(
             sequence=last.sequence,
             image=last.image,
         )
-    if is_incomplete_dung_sai_stem(last.stem):
+    if is_incomplete_dung_sai_question(last):
         return UnfinishedQuestion(
             stem=last.stem,
             kind="dung_sai",
@@ -251,28 +300,42 @@ def merge_split_essay_questions(
     for question in questions:
         if out and _looks_essay_like(out[-1]) and _looks_essay_like(question):
             prev = out[-1]
-            if is_incomplete_dung_sai_stem(prev.stem):
-                if is_orphan_items(question.stem):
-                    merged_stem = prev.stem.rstrip() + "\n\n" + question.stem.lstrip()
+            if is_incomplete_dung_sai_question(prev):
+                if is_orphan_items(question.stem) or question.statements:
                     source_ids = list(
                         dict.fromkeys([*prev.source_block_ids, *question.source_block_ids])
                     )
+                    _, orphan_statements = split_stem_statements(question.stem)
+                    statements = _merge_statements(
+                        list(prev.statements),
+                        list(question.statements) or orphan_statements,
+                    )
                     out[-1] = prev.model_copy(
                         update={
-                            "stem": merged_stem,
+                            "stem": prev.stem,
+                            "statements": statements,
+                            "question_type": "true_false" if statements else prev.question_type,
                             "source_block_ids": source_ids,
-                            "choices": prev.choices or question.choices,
+                            "choices": [],
                             "answer": prev.answer or question.answer,
                         }
                     )
                     continue
-                if stem_has_cau(question.stem) and stem_has_items(question.stem):
+                if stem_has_cau(question.stem) and (
+                    stem_has_items(question.stem) or question.statements
+                ):
                     source_ids = list(
                         dict.fromkeys([*prev.source_block_ids, *question.source_block_ids])
                     )
+                    stem, lifted = split_stem_statements(question.stem)
+                    statements = question.statements or lifted
                     out[-1] = question.model_copy(
                         update={
+                            "stem": stem or question.stem,
+                            "statements": statements,
+                            "question_type": "true_false" if statements else question.question_type,
                             "source_block_ids": source_ids or question.source_block_ids,
+                            "choices": [] if statements else question.choices,
                             "answer": question.answer or prev.answer,
                         }
                     )

@@ -181,6 +181,47 @@ async def test_gpt51_structured_completion_keeps_temperature() -> None:
     assert kwargs["reasoning_effort"] == "minimal"
 
 
+@pytest.mark.asyncio
+async def test_gpt54_structured_completion_uses_none_reasoning_effort() -> None:
+    parsed = _SampleModel(stem="Câu 1")
+    choice = SimpleNamespace(message=SimpleNamespace(parsed=parsed))
+    api = MagicMock()
+    api.beta.chat.completions.parse = AsyncMock(
+        return_value=SimpleNamespace(choices=[choice])
+    )
+    with patch("app.clients.openai_client.AsyncOpenAI", return_value=api):
+        client = OpenAIClient(_settings(openai_chat_model="gpt-5.4-mini"))
+    await client.create_structured_completion(
+        messages=[{"role": "user", "content": "parse"}],
+        response_model=_SampleModel,
+    )
+    kwargs = api.beta.chat.completions.parse.await_args.kwargs
+    assert kwargs["reasoning_effort"] == "none"
+
+
+@pytest.mark.asyncio
+async def test_reasoning_effort_env_override_is_applied() -> None:
+    parsed = _SampleModel(stem="Câu 1")
+    choice = SimpleNamespace(message=SimpleNamespace(parsed=parsed))
+    api = MagicMock()
+    api.beta.chat.completions.parse = AsyncMock(
+        return_value=SimpleNamespace(choices=[choice])
+    )
+    with patch("app.clients.openai_client.AsyncOpenAI", return_value=api):
+        client = OpenAIClient(
+            _settings(
+                openai_chat_model="gpt-5.4-mini",
+                openai_reasoning_effort="low",
+            )
+        )
+    await client.create_structured_completion(
+        messages=[{"role": "user", "content": "parse"}],
+        response_model=_SampleModel,
+    )
+    kwargs = api.beta.chat.completions.parse.await_args.kwargs
+    assert kwargs["reasoning_effort"] == "low"
+
+
 def test_usage_from_response_reads_prompt_and_cached_tokens() -> None:
     response = SimpleNamespace(
         usage=SimpleNamespace(

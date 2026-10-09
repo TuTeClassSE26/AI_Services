@@ -10,7 +10,7 @@ from pydantic import AliasChoices, Field, field_validator
 from app.clients.openai_client import OpenAIClient
 from app.core.config import get_settings
 from app.pipelines.essay_grading_pipeline import EssayGradingInput
-from app.schemas.chunk import SolutionMethod
+from app.schemas.chunk import DistilledRubric, SolutionMethod
 from app.schemas.common import APIModel
 from app.schemas.essay_grading import (
     EssayGradingResult,
@@ -254,11 +254,25 @@ class IngestOfficialRubricRequest(APIModel):
         validation_alias=AliasChoices("is_official", "isOfficial"),
         description="Xác nhận barem chuẩn chính thức",
     )
-    rubric: LLMRubricSynthesisOutput = Field(
+    # Backend gửi DistilledRubric (camelCase + methods[]), không phải LLMRubricSynthesisOutput (checkpoints phẳng).
+    rubric: DistilledRubric = Field(
         ...,
         validation_alias=AliasChoices("rubric", "rubric_data", "rubricData", "generated_rubric"),
         description="Cấu trúc barem đầy đủ (core_concept, final_answer, strategy_steps, methods)",
     )
+
+    @field_validator("official_solution", mode="before")
+    @classmethod
+    def coerce_null_official_solution(cls, value: Any) -> Any:
+        """C# PostAsJsonAsync gửi null; Pydantic không áp default khi key có mặt với null."""
+        return "" if value is None else value
+
+    @field_validator("topic", mode="before")
+    @classmethod
+    def coerce_null_topic(cls, value: Any) -> Any:
+        if value is None or (isinstance(value, str) and not value.strip()):
+            return "Tổng hợp"
+        return value
 
     @field_validator("rubric", mode="before")
     @classmethod

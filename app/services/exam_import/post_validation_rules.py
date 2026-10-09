@@ -517,6 +517,79 @@ class QuestionMarkerCountRule:
         ]
 
 
+def statement_needs_review(content: str) -> bool:
+    """True when a đúng/sai claim is empty, a placeholder, or starts mid-sentence."""
+    text = (content or "").strip()
+    if text in {"", "…", "-", "–", "—"}:
+        return True
+    return text.startswith(("-", "–", "—"))
+
+
+class TruncatedStatementRule:
+    """Flag đúng/sai items whose claims are missing or cut off."""
+
+    def validate(
+        self,
+        blocks: list[DocumentBlock],
+        questions: list[StructuredQuestion],
+    ) -> list[ReviewIssue]:
+        issues: list[ReviewIssue] = []
+        for question in questions:
+            if question.question_type != "true_false":
+                continue
+            page_num, block_id, bbox = self._find_primary_location(question, blocks)
+            if len(question.statements) < 2:
+                issues.append(
+                    ReviewIssue(
+                        page_number=page_num,
+                        block_id=block_id,
+                        bbox=bbox,
+                        issue_type=ReviewIssueType.STRUCTURE_ANOMALY,
+                        severity=RiskSeverity.HIGH,
+                        message="True/false question is missing its statements.",
+                        metadata={
+                            "question_id": str(question.question_id),
+                            "reason": "missing_statements",
+                        },
+                    )
+                )
+            seen: set[str] = set()
+            for statement in question.statements:
+                label = statement.id.strip().lower()
+                if not label or label in seen or statement_needs_review(statement.content):
+                    issues.append(
+                        ReviewIssue(
+                            page_number=page_num,
+                            block_id=block_id,
+                            bbox=bbox,
+                            issue_type=ReviewIssueType.STRUCTURE_ANOMALY,
+                            severity=RiskSeverity.MEDIUM,
+                            message=f"Statement '{statement.id}' is truncated or missing a label.",
+                            metadata={
+                                "question_id": str(question.question_id),
+                                "statement_id": statement.id,
+                                "reason": "truncated_statement",
+                            },
+                        )
+                    )
+                seen.add(label)
+        return issues
+
+    @staticmethod
+    def _find_primary_location(
+        question: StructuredQuestion,
+        blocks: list[DocumentBlock],
+    ) -> tuple[int, UUID | None, BoundingBox | None]:
+        if question.source_block_ids:
+            first_id = question.source_block_ids[0]
+            for block in blocks:
+                if block.block_id == first_id:
+                    return block.page_number, block.block_id, block.bbox
+        if blocks:
+            return blocks[0].page_number, blocks[0].block_id, blocks[0].bbox
+        return 1, None, None
+
+
 def get_default_post_validation_rules(
     *,
     allow_answer_extraction: bool = False,
@@ -529,6 +602,7 @@ def get_default_post_validation_rules(
         PostValidationLatexRule(),
         FormulaPlaceholderRule(),
         QuestionMarkerCountRule(),
+        TruncatedStatementRule(),
     ]
     if not allow_answer_extraction:
         rules.append(ForbiddenAnswerRule())

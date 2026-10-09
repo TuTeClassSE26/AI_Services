@@ -2,15 +2,23 @@
 
 import pytest
 from app.core.config import Settings
+from app.core.exceptions import PermanentJobError
 from app.schemas.assignment_generation import (
     Difficulty,
     DifficultyDistribution,
+    EssayBatchDraft,
+    EssayDraft,
     GeneratedMcq,
+    McqBatchDraft,
+    McqBatchDraftWithSolution,
     McqChoice,
     McqDraft,
     McqDraftWithSolution,
     QuestionDistribution,
     QuestionKind,
+    SequencedEssayDraft,
+    SequencedMcqDraft,
+    SequencedMcqDraftWithSolution,
     TeacherRequest,
     TrueFalseDraft,
     TrueFalseStatementDraft,
@@ -26,17 +34,23 @@ from app.services.assignment_generation.context_builder import (
     GenerationContext,
     select_generation_context,
 )
-from app.services.assignment_generation.generators import _messages
-from app.services.assignment_generation.pipeline import AssignmentGenerationPipeline
+from app.services.assignment_generation.generators import _batch_messages, _messages
+from app.services.assignment_generation.llm_review_fix import McqReviewFixResult
+from app.services.assignment_generation.pipeline import (
+    OPENAI_PROMPT_REJECTED,
+    AssignmentGenerationPipeline,
+)
+from app.services.assignment_generation.quality_gate import NO_COMPATIBLE_CHECKER
 from app.services.assignment_generation.verifiers import (
+    accept_true_false_unchecked,
     check_essay_reference,
     verify_essay,
     verify_mcq,
     verify_true_false,
 )
-from app.services.essay_grading.retrieval_service import RetrievalResultItem
+from app.services.essay_grading.retrieval_service import RetrievalResultItem, tokenize_topic_filters
 from app.services.essay_grading.rubric_generator import GeneratedRubricResult
-from pydantic import ValidationError
+from pydantic import BaseModel, ValidationError
 
 
 def _request(**overrides: object) -> TeacherRequest:
@@ -144,7 +158,7 @@ def test_difficulty_distribution_must_sum_to_one() -> None:
         DifficultyDistribution(easy=0.5, medium=0.5, hard=0.5)
 
 
-def test_context_keeps_methods_and_omits_sample_problem() -> None:
+def test_context_keeps_methods_and_sample_problem() -> None:
     context = select_generation_context(
         [
             _item("c1", "M01", "Delta", "SECRET PROBLEM ONE", ["sai dấu"]),
@@ -155,10 +169,75 @@ def test_context_keeps_methods_and_omits_sample_problem() -> None:
     assert "Delta" in context.prompt_text
     assert "Phân tích nhân tử" in context.prompt_text
     assert "sai dấu" in context.prompt_text
-    assert "SECRET PROBLEM" not in context.prompt_text
+    assert "SECRET PROBLEM ONE" in context.prompt_text
+    assert "SECRET PROBLEM TWO" in context.prompt_text
     assert "OUTCOME 2x + 3y > 6" not in context.prompt_text
+    assert "x=2 hoặc x=3" not in context.prompt_text
     assert context.source_problems == ["SECRET PROBLEM ONE", "SECRET PROBLEM TWO"]
     assert context.chunk_ids == ["c1", "c2"]
+
+
+def test_batch_messages_include_concept_diversity_hints() -> None:
+    slot = _blueprint_slot()
+    context = GenerationContext(
+        chunk_ids=["c1"],
+        prompt_text="Chunk: c1\nMethod: M01\nConcept: Parabol mở xuống\nSample problem: Đề A",
+        source_problems=["Đề A"],
+    )
+    user = _batch_messages("system", [slot, slot.model_copy(update={"sequence": 2})], context)[1]["content"]
+    assert isinstance(user, str)
+    assert "Gợi ý phân tán dạng bài" in user
+    assert "Parabol mở xuống" in user
+
+
+def test_tokenize_topic_filters_splits_comma_topics() -> None:
+    assert tokenize_topic_filters(
+        "Hàm số, đồ thị, Phương pháp tọa độ trong mặt phẳng, Đại số tổ hợp"
+    ) == [
+        "Hàm số",
+        "đồ thị",
+        "Phương pháp tọa độ trong mặt phẳng",
+        "Đại số tổ hợp",
+    ]
+    assert tokenize_topic_filters(None) is None
+    assert tokenize_topic_filters("   ") is None
+
+
+def test_context_prefers_distinct_doc_ids() -> None:
+    items = [
+        _item("c1", "M01", "A", "Đề 1", [], doc_id="doc-a"),
+        _item("c2", "M02", "B", "Đề 2", [], doc_id="doc-a"),
+        _item("c3", "M03", "C", "Đề 3", [], doc_id="doc-b"),
+        _item("c4", "M04", "D", "Đề 4", [], doc_id="doc-c"),
+    ]
+
+    context = select_generation_context(items)
+
+    assert context.chunk_ids == ["c1", "c3", "c4", "c2"]
+
+
+def test_context_keeps_only_the_first_ten_chunks() -> None:
+    items = [
+        _item(f"c{index}", f"M{index}", f"Cách {index}", f"Đề {index}", ["lỗi"])
+        for index in range(1, 13)
+    ]
+
+    context = select_generation_context(items)
+
+    assert context.chunk_ids == [f"c{index}" for index in range(1, 11)]
+    assert "Đề 10" in context.prompt_text
+    assert "Đề 11" not in context.prompt_text
+
+
+def test_context_fills_used_chunks_when_unused_are_below_ten() -> None:
+    items = [
+        _item(f"c{index}", f"M{index}", f"Cách {index}", f"Đề {index}", [])
+        for index in range(1, 13)
+    ]
+
+    context = select_generation_context(items, exclude_chunk_ids={f"c{index}" for index in range(1, 9)})
+
+    assert context.chunk_ids == ["c9", "c10", "c11", "c12", "c1", "c2", "c3", "c4", "c5", "c6"]
 
 
 def test_mcq_verifier_selects_the_solved_choice() -> None:
@@ -595,6 +674,24 @@ def test_true_false_verifier_checks_viete() -> None:
     assert [statement.is_correct for statement in result.statements] == [True, False, True]
 
 
+def test_unchecked_true_false_needs_review() -> None:
+    result = accept_true_false_unchecked(
+        _blueprint_slot().model_copy(update={"question_type": QuestionKind.TRUE_FALSE}),
+        TrueFalseDraft(
+            stem="Cho các phát biểu sau.",
+            statements=[
+                TrueFalseStatementDraft(id="a", content="Mệnh đề a đúng."),
+                TrueFalseStatementDraft(id="b", content="Mệnh đề b sai."),
+            ],
+        ),
+        [],
+    )
+
+    assert result.verification_status == VerificationStatus.NEEDS_REVIEW
+    assert NO_COMPATIBLE_CHECKER in result.reject_reasons
+    assert [statement.is_correct for statement in result.statements] == [None, None]
+
+
 def test_essay_reference_keeps_checkpoints() -> None:
     method = SolutionMethod(
         method_id="M01",
@@ -628,12 +725,15 @@ def test_essay_reference_without_checkpoints_needs_review() -> None:
 
 
 @pytest.mark.asyncio
-async def test_pipeline_regenerates_a_failed_question_once() -> None:
+async def test_pipeline_does_not_retry_checker_misses() -> None:
+    """Solver/checker rejects no longer burn regenerate calls — only form gates retry."""
     llm = _FailingLLM()
     settings = Settings(
         _env_file=None,
         assignment_generation_max_retries_per_question=1,
         assignment_generation_concurrency=1,
+        assignment_generation_enable_checker=True,
+        assignment_generation_enable_llm_verifier=False,
     )
     pipeline = AssignmentGenerationPipeline(
         settings=settings,
@@ -651,8 +751,136 @@ async def test_pipeline_regenerates_a_failed_question_once() -> None:
         )
     )
 
-    assert llm.calls == 2
+    assert llm.calls == 1
     assert result.questions[0].verification_status == VerificationStatus.NEEDS_REVIEW
+
+
+@pytest.mark.asyncio
+async def test_pipeline_keeps_mcq_when_essay_prompt_rejected() -> None:
+    """invalid_prompt on essay batch must not discard already-built MCQs."""
+    choices = [
+        McqChoice(label=label, content=content)
+        for label, content in zip("ABCD", ["1", "2", "3", "4"], strict=True)
+    ]
+    llm = _ScriptedLLM(
+        [
+            McqBatchDraftWithSolution(
+                items=[
+                    SequencedMcqDraftWithSolution(
+                        sequence=1,
+                        stem="Tìm giao điểm của hai đường thẳng?",
+                        choices=choices,
+                        solution="Nghiệm (1;1).",
+                        model_answer="A",
+                    )
+                ]
+            ),
+            McqReviewFixResult(
+                is_correct=True,
+                stem="Tìm giao điểm của hai đường thẳng?",
+                choices=choices,
+                solution="Nghiệm (1;1).",
+                model_answer="A",
+                valid_choice_labels=["A"],
+                notes="ok",
+            ),
+            PermanentJobError(
+                "OpenAI rejected the request (model=gpt-5-mini BadRequestError "
+                "status=400 code=invalid_prompt Invalid prompt: usage policy)"
+            ),
+        ]
+    )
+    pipeline = AssignmentGenerationPipeline(
+        settings=Settings(
+            _env_file=None,
+            assignment_generation_max_retries_per_question=0,
+            assignment_generation_concurrency=1,
+            assignment_generation_include_solution=True,
+            assignment_generation_enable_checker=False,
+            assignment_generation_enable_llm_verifier=True,
+        ),
+        retrieval=_EmptyRetrieval(),
+        llm=llm,
+        rubric_generator=_UnusedRubric(),  # type: ignore[arg-type]
+    )
+    result = await pipeline.run(
+        _request(
+            question_count=2,
+            question_distribution={"mcq": 1, "true_false": 0, "essay": 1},
+            difficulty_distribution={"easy": 1, "medium": 0, "hard": 0},
+            total_score=2,
+        )
+    )
+
+    assert len(result.questions) == 2
+    mcq = next(q for q in result.questions if q.question_type == QuestionKind.MCQ)
+    essay = next(q for q in result.questions if q.question_type == QuestionKind.ESSAY)
+    assert mcq.verification_status == VerificationStatus.PASSED
+    assert mcq.correct_labels == ["A"]
+    assert essay.verification_status == VerificationStatus.NEEDS_REVIEW
+    assert OPENAI_PROMPT_REJECTED in essay.reject_reasons
+
+
+@pytest.mark.asyncio
+async def test_checker_off_does_not_retry_form_gate_defects() -> None:
+    """Form defects stay NEEDS_REVIEW for teachers; no extra LLM rewrites."""
+    sample = "Cho hàm số y=-x^2+6x-5. Hãy cho biết parabol mở lên hay mở xuống?"
+    llm = _ScriptedLLM(
+        [
+            McqBatchDraft(
+                items=[
+                    SequencedMcqDraft(
+                        sequence=1,
+                        stem=sample,
+                        choices=[
+                            McqChoice(label=label, content=content)
+                            for label, content in zip(
+                                "ABCD", ["Mở lên", "Mở xuống", "Không xác định", "Đường thẳng"],
+                                strict=True,
+                            )
+                        ],
+                    )
+                ]
+            ),
+            # Would be used if repair wrongly retried
+            McqDraft(
+                stem="Chọn mô tả đúng sau khi sửa?",
+                choices=[
+                    McqChoice(label=label, content=content)
+                    for label, content in zip(
+                        "ABCD", ["Một", "Hai", "Ba", "Bốn"], strict=True
+                    )
+                ],
+            ),
+        ]
+    )
+    pipeline = AssignmentGenerationPipeline(
+        settings=Settings(
+            _env_file=None,
+            assignment_generation_max_retries_per_question=2,
+            assignment_generation_concurrency=1,
+            assignment_generation_include_solution=False,
+            assignment_generation_enable_checker=False,
+            assignment_generation_enable_llm_verifier=False,
+        ),
+        retrieval=_ChunkRetrieval(
+            [_item("c1", "M01", "Parabol", sample, ["nhầm chiều mở"])]
+        ),
+        llm=llm,
+        rubric_generator=_UnusedRubric(),  # type: ignore[arg-type]
+    )
+    result = await pipeline.run(
+        _request(
+            question_count=1,
+            question_distribution={"mcq": 1, "true_false": 0, "essay": 0},
+            difficulty_distribution={"easy": 1, "medium": 0, "hard": 0},
+            total_score=1,
+        )
+    )
+
+    assert llm.calls == 1
+    assert result.questions[0].verification_status == VerificationStatus.NEEDS_REVIEW
+    assert "stem is too close to a retrieved sample problem" in result.questions[0].reject_reasons
 
 
 @pytest.mark.asyncio
@@ -680,7 +908,7 @@ async def test_classification_item_is_not_retried() -> None:
 
 
 @pytest.mark.asyncio
-async def test_pipeline_keeps_the_cleaner_attempt() -> None:
+async def test_pipeline_keeps_checker_miss_without_retry() -> None:
     llm = _ScriptedLLM(
         [
             _solved_draft(
@@ -693,7 +921,7 @@ async def test_pipeline_keeps_the_cleaner_attempt() -> None:
     result = await _run_mcq(llm, retries=1, include_solution=False)
     question = result.questions[0]
 
-    assert llm.calls == 2
+    assert llm.calls == 1
     assert isinstance(question, GeneratedMcq)
     assert question.stem.startswith("Giải phương trình")
     assert "no unique choice matches the solved roots" in question.reject_reasons
@@ -745,12 +973,12 @@ async def test_include_solution_off_omits_model_answer_fields() -> None:
     await _run_mcq(llm, retries=0, include_solution=False)
 
     assert llm.calls == 1
-    assert llm.response_models == [McqDraft]
+    assert llm.response_models == [McqBatchDraft]
     assert "model_answer" not in llm.system_prompts[0]
 
 
 @pytest.mark.asyncio
-async def test_pipeline_prefers_attempt_with_checked_key() -> None:
+async def test_pipeline_does_not_retry_model_answer_disagreement() -> None:
     llm = _ScriptedLLM(
         [
             _solved_draft(
@@ -776,14 +1004,13 @@ async def test_pipeline_prefers_attempt_with_checked_key() -> None:
     question = result.questions[0]
     assert isinstance(question, GeneratedMcq)
 
-    assert llm.calls == 2
-    assert question.correct_labels == ["A"]
-    assert question.model_answer == "B"
-    assert "model answer disagrees with checked key" in question.reject_reasons
+    assert llm.calls == 1
+    assert question.verification_status == VerificationStatus.NEEDS_REVIEW
+    assert question.reject_reasons
 
 
 @pytest.mark.asyncio
-async def test_second_question_does_not_reuse_chunk_ids() -> None:
+async def test_later_question_reuses_chunks_when_the_bank_is_below_ten() -> None:
     retrieval = _ChunkRetrieval(
         [
             _item("c1", "M01", "Delta", "Đề mẫu một", ["sai dấu"]),
@@ -793,8 +1020,30 @@ async def test_second_question_does_not_reuse_chunk_ids() -> None:
     )
     llm = _ScriptedLLM(
         [
-            _solved_draft("Chọn mô tả đúng của câu một?", ["Một", "Hai", "Ba", "Bốn"]),
-            _solved_draft("Chọn mô tả đúng của câu hai?", ["Năm", "Sáu", "Bảy", "Tám"]),
+            McqBatchDraft(
+                items=[
+                    SequencedMcqDraft(
+                        sequence=1,
+                        stem="Chọn mô tả đúng của câu một?",
+                        choices=[
+                            McqChoice(label=label, content=content)
+                            for label, content in zip(
+                                "ABCD", ["Một", "Hai", "Ba", "Bốn"], strict=True
+                            )
+                        ],
+                    ),
+                    SequencedMcqDraft(
+                        sequence=2,
+                        stem="Chọn mô tả đúng của câu hai?",
+                        choices=[
+                            McqChoice(label=label, content=content)
+                            for label, content in zip(
+                                "ABCD", ["Năm", "Sáu", "Bảy", "Tám"], strict=True
+                            )
+                        ],
+                    ),
+                ]
+            )
         ]
     )
     pipeline = AssignmentGenerationPipeline(
@@ -803,6 +1052,8 @@ async def test_second_question_does_not_reuse_chunk_ids() -> None:
             assignment_generation_max_retries_per_question=0,
             assignment_generation_concurrency=1,
             assignment_generation_include_solution=False,
+            assignment_generation_enable_checker=True,
+            assignment_generation_enable_llm_verifier=False,
         ),
         retrieval=retrieval,
         llm=llm,
@@ -817,10 +1068,165 @@ async def test_second_question_does_not_reuse_chunk_ids() -> None:
         )
     )
 
-    assert result.questions[0].retrieved_chunk_ids == ["c1", "c2"]
-    assert "c1" not in result.questions[1].retrieved_chunk_ids
-    assert "c2" not in result.questions[1].retrieved_chunk_ids
-    assert result.questions[1].retrieved_chunk_ids == ["c3"]
+    assert llm.calls == 1
+    assert result.questions[0].retrieved_chunk_ids == ["c1", "c2", "c3"]
+    assert result.questions[1].retrieved_chunk_ids == ["c1", "c2", "c3"]
+
+
+@pytest.mark.asyncio
+async def test_two_mcq_slots_use_one_batch_writer_call() -> None:
+    llm = _ScriptedLLM(
+        [
+            McqBatchDraftWithSolution(
+                items=[
+                    SequencedMcqDraftWithSolution(
+                        sequence=1,
+                        stem="Chọn mô tả đúng của câu một?",
+                        choices=[
+                            McqChoice(label=label, content=content)
+                            for label, content in zip(
+                                "ABCD", ["Một", "Hai", "Ba", "Bốn"], strict=True
+                            )
+                        ],
+                        solution="Một.",
+                        model_answer="A",
+                    ),
+                    SequencedMcqDraftWithSolution(
+                        sequence=2,
+                        stem="Chọn mô tả đúng của câu hai?",
+                        choices=[
+                            McqChoice(label=label, content=content)
+                            for label, content in zip(
+                                "ABCD", ["Năm", "Sáu", "Bảy", "Tám"], strict=True
+                            )
+                        ],
+                        solution="Năm.",
+                        model_answer="A",
+                    ),
+                ]
+            )
+        ]
+    )
+    result = await _run_mcq_count(llm, count=2, retries=0, include_solution=True)
+
+    assert llm.calls == 1
+    assert llm.response_models[0] is McqBatchDraftWithSolution
+    assert len(result.questions) == 2
+    assert result.questions[0].stem.endswith("một?")
+    assert result.questions[1].stem.endswith("hai?")
+
+
+@pytest.mark.asyncio
+async def test_batch_missing_item_is_repaired_with_single_call() -> None:
+    llm = _ScriptedLLM(
+        [
+            McqBatchDraftWithSolution(
+                items=[
+                    SequencedMcqDraftWithSolution(
+                        sequence=1,
+                        stem="Chọn mô tả đúng của câu một?",
+                        choices=[
+                            McqChoice(label=label, content=content)
+                            for label, content in zip(
+                                "ABCD", ["Một", "Hai", "Ba", "Bốn"], strict=True
+                            )
+                        ],
+                        solution="Một.",
+                        model_answer="A",
+                    )
+                ]
+            ),
+            _solved_draft(
+                "Chọn mô tả đúng của câu hai?",
+                ["Năm", "Sáu", "Bảy", "Tám"],
+                model_answer="A",
+            ),
+        ]
+    )
+    result = await _run_mcq_count(llm, count=2, retries=0, include_solution=True)
+
+    assert llm.calls == 2
+    assert llm.response_models[0] is McqBatchDraftWithSolution
+    assert llm.response_models[1] is McqDraftWithSolution
+    assert result.questions[1].stem.endswith("hai?")
+
+
+@pytest.mark.asyncio
+async def test_batch_failed_item_is_retried_with_single_call() -> None:
+    llm = _ScriptedLLM(
+        [
+            McqBatchDraftWithSolution(
+                items=[
+                    SequencedMcqDraftWithSolution(
+                        sequence=1,
+                        stem="Chọn bất phương trình đúng?",
+                        choices=[
+                            McqChoice(label="A", content="$x + 1 \\rightarrow 2$"),
+                            McqChoice(label="B", content="Ba"),
+                            McqChoice(label="C", content="Bốn"),
+                            McqChoice(label="D", content="Năm"),
+                        ],
+                        solution="Dấu nối không phải quan hệ.",
+                        model_answer="A",
+                    )
+                ]
+            ),
+            _solved_draft(
+                "Chọn mô tả đúng?",
+                ["Bậc nhất", "Bậc hai", "Bậc ba", "Bậc bốn"],
+                model_answer="A",
+            ),
+        ]
+    )
+    result = await _run_mcq(llm, retries=1, include_solution=True)
+    question = result.questions[0]
+    assert isinstance(question, GeneratedMcq)
+
+    assert llm.calls == 2
+    assert llm.response_models[0] is McqBatchDraftWithSolution
+    assert llm.response_models[1] is McqDraftWithSolution
+    assert question.stem == "Chọn mô tả đúng?"
+
+
+@pytest.mark.asyncio
+async def test_essay_batch_uses_one_stem_call_and_per_item_rubric() -> None:
+    llm = _ScriptedLLM(
+        [
+            EssayBatchDraft(
+                items=[
+                    SequencedEssayDraft(sequence=1, stem="Giải phương trình $x^2=1$."),
+                    SequencedEssayDraft(sequence=2, stem="Giải phương trình $x^2=4$."),
+                ]
+            )
+        ]
+    )
+    rubric = _CountingRubric()
+    pipeline = AssignmentGenerationPipeline(
+        settings=Settings(
+            _env_file=None,
+            assignment_generation_max_retries_per_question=0,
+            assignment_generation_concurrency=1,
+            assignment_generation_include_solution=False,
+            assignment_generation_enable_checker=True,
+            assignment_generation_enable_llm_verifier=False,
+        ),
+        retrieval=_EmptyRetrieval(),
+        llm=llm,
+        rubric_generator=rubric,  # type: ignore[arg-type]
+    )
+    result = await pipeline.run(
+        _request(
+            question_count=2,
+            question_distribution={"mcq": 0, "true_false": 0, "essay": 2},
+            difficulty_distribution={"easy": 1, "medium": 0, "hard": 0},
+            total_score=2,
+        )
+    )
+
+    assert llm.calls == 1
+    assert llm.response_models[0] is EssayBatchDraft
+    assert rubric.calls == 2
+    assert len(result.questions) == 2
 
 
 def test_generated_essay_exposes_solution_checkpoints() -> None:
@@ -848,6 +1254,38 @@ def test_generated_essay_exposes_solution_checkpoints() -> None:
     assert generated.verification_status == VerificationStatus.PASSED
 
 
+def _wrap_for_response_model(draft: BaseModel, response_model: type[BaseModel]) -> BaseModel:
+    if isinstance(draft, response_model):
+        return draft
+    if response_model is McqBatchDraftWithSolution and isinstance(draft, McqDraftWithSolution):
+        return McqBatchDraftWithSolution(
+            items=[
+                SequencedMcqDraftWithSolution(
+                    sequence=1,
+                    stem=draft.stem,
+                    choices=draft.choices,
+                    solution=draft.solution,
+                    model_answer=draft.model_answer,
+                )
+            ]
+        )
+    if response_model is McqBatchDraft and isinstance(draft, McqDraft):
+        return McqBatchDraft(
+            items=[
+                SequencedMcqDraft(
+                    sequence=1,
+                    stem=draft.stem,
+                    choices=draft.choices,
+                )
+            ]
+        )
+    if response_model is EssayBatchDraft and isinstance(draft, EssayDraft):
+        return EssayBatchDraft(items=[SequencedEssayDraft(sequence=1, stem=draft.stem)])
+    raise AssertionError(
+        f"scripted draft type {type(draft).__name__} does not match {response_model.__name__}"
+    )
+
+
 class _FailingLLM:
     def __init__(self) -> None:
         self.calls = 0
@@ -855,14 +1293,13 @@ class _FailingLLM:
     async def create_structured_completion(
         self,
         messages: list[dict[str, object]],
-        response_model: type[McqDraft],
+        response_model: type[BaseModel],
         model: str | None = None,
         temperature: float = 0.0,
-    ) -> McqDraft:
+    ) -> BaseModel:
         del messages, model, temperature
         self.calls += 1
-        assert response_model is McqDraftWithSolution
-        return McqDraftWithSolution(
+        draft = McqDraftWithSolution(
             stem="Tính giá trị của biểu thức sau.",
             choices=[
                 McqChoice(label="A", content="1"),
@@ -873,22 +1310,23 @@ class _FailingLLM:
             solution="Chưa đủ dữ kiện.",
             model_answer="A",
         )
+        return _wrap_for_response_model(draft, response_model)
 
 
 class _ScriptedLLM:
-    def __init__(self, drafts: list[McqDraft]) -> None:
+    def __init__(self, drafts: list[BaseModel | BaseException]) -> None:
         self._drafts = drafts
         self.calls = 0
-        self.response_models: list[type[McqDraft]] = []
+        self.response_models: list[type[BaseModel]] = []
         self.system_prompts: list[str] = []
 
     async def create_structured_completion(
         self,
         messages: list[dict[str, object]],
-        response_model: type[McqDraft],
+        response_model: type[BaseModel],
         model: str | None = None,
         temperature: float = 0.0,
-    ) -> McqDraft:
+    ) -> BaseModel:
         del model, temperature
         self.calls += 1
         self.response_models.append(response_model)
@@ -896,8 +1334,9 @@ class _ScriptedLLM:
         assert isinstance(system, str)
         self.system_prompts.append(system)
         draft = self._drafts[min(self.calls, len(self._drafts)) - 1]
-        assert isinstance(draft, response_model)
-        return draft
+        if isinstance(draft, BaseException):
+            raise draft
+        return _wrap_for_response_model(draft, response_model)
 
 
 class _ChunkRetrieval:
@@ -931,12 +1370,24 @@ def _solved_draft(
 
 
 async def _run_mcq(llm: object, *, retries: int, include_solution: bool):
+    return await _run_mcq_count(llm, count=1, retries=retries, include_solution=include_solution)
+
+
+async def _run_mcq_count(
+    llm: object,
+    *,
+    count: int,
+    retries: int,
+    include_solution: bool,
+):
     pipeline = AssignmentGenerationPipeline(
         settings=Settings(
             _env_file=None,
             assignment_generation_max_retries_per_question=retries,
             assignment_generation_concurrency=1,
             assignment_generation_include_solution=include_solution,
+            assignment_generation_enable_checker=True,
+            assignment_generation_enable_llm_verifier=False,
         ),
         retrieval=_EmptyRetrieval(),
         llm=llm,  # type: ignore[arg-type]
@@ -944,10 +1395,10 @@ async def _run_mcq(llm: object, *, retries: int, include_solution: bool):
     )
     return await pipeline.run(
         _request(
-            question_count=1,
-            question_distribution={"mcq": 1, "true_false": 0, "essay": 0},
+            question_count=count,
+            question_distribution={"mcq": count, "true_false": 0, "essay": 0},
             difficulty_distribution={"easy": 1, "medium": 0, "hard": 0},
-            total_score=1,
+            total_score=float(count),
         )
     )
 
@@ -964,16 +1415,46 @@ class _UnusedRubric:
         raise AssertionError("essay rubric should not run for an MCQ slot")
 
 
+class _CountingRubric:
+    def __init__(self) -> None:
+        self.calls = 0
+
+    async def generate_rubric_for_question(self, **kwargs: object) -> GeneratedRubricResult:
+        self.calls += 1
+        raw_problem = str(kwargs.get("raw_problem") or "")
+        question_id = str(kwargs.get("question_id") or f"q{self.calls}")
+        method = SolutionMethod(
+            method_id="M01",
+            method_name="Phương pháp chuẩn",
+            checkpoints=[
+                SemanticCheckpoint(
+                    step_order=1,
+                    name="Bước 1",
+                    expected_outcome="Hoàn thành bước chính",
+                    relative_weight=1.0,
+                )
+            ],
+        )
+        return GeneratedRubricResult(
+            question_id=question_id,
+            raw_problem=raw_problem,
+            solution_method=method,
+            final_answer="Đáp án mẫu",
+        )
+
+
 def _item(
     chunk_id: str,
     method_id: str,
     method_name: str,
     raw_problem: str,
     pitfalls: list[str],
+    *,
+    doc_id: str = "doc-1",
 ) -> RetrievalResultItem:
     return RetrievalResultItem(
         chunk_id=chunk_id,
-        doc_id="doc-1",
+        doc_id=doc_id,
         chunk_type="CHILD_METHOD",
         final_score=0.9,
         vector_score=0.8,
@@ -981,7 +1462,7 @@ def _item(
         metadata_score=0.6,
         raw_content=method_name,
         payload=ChunkPayload(
-            doc_id="doc-1",
+            doc_id=doc_id,
             chunk_type="CHILD_METHOD",
             subject="Toán",
             grade=10,
