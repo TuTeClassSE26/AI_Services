@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 
 from app.schemas.assignment_generation import McqChoice, McqDraft, McqDraftWithSolution
 from app.schemas.common import APIModel
+
 LLM_REVIEW_FIX_FAILED = "llm_review_fix_failed"
 ESSAY_STEM_INVALID = "essay_stem_invalid"
 MULTIPLE_VALID_CHOICES = "multiple_valid_choices"
@@ -22,6 +23,7 @@ def _model_answer(draft: McqDraft) -> str:
 def _model_solution(draft: object) -> str:
     solution = getattr(draft, "solution", "") or ""
     return solution.strip()
+
 
 _REFERENCE_MAX_CHARS = 3000
 
@@ -74,13 +76,17 @@ Keep notes under 120 characters.
 
 
 class StructuredLLM(Protocol):
+    """Protocol for model calls returning structured responses."""
+
     async def create_structured_completion(
         self,
         messages: list[dict[str, object]],
         response_model: type[BaseModel],
         model: str | None = None,
         temperature: float = 0.0,
-    ) -> BaseModel: ...
+    ) -> BaseModel:
+        """Request a completion parsed into the specified response model."""
+        ...
 
 
 class McqReviewFixResult(APIModel):

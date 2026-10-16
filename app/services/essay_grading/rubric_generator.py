@@ -69,7 +69,9 @@ def sanitize_checkpoint(cp: SemanticCheckpoint) -> SemanticCheckpoint:
     """Sanitize LaTeX in all text fields of a SemanticCheckpoint."""
     cp.name = sanitize_latex_text(cp.name) or ""
     cp.expected_outcome = sanitize_latex_text(cp.expected_outcome) or ""
-    if hasattr(cp, "detailed_explanation") and cp.detailed_explanation:
+    if cp.criteria:
+        cp.criteria = sanitize_latex_text(cp.criteria) or ""
+    if cp.detailed_explanation:
         cp.detailed_explanation = sanitize_latex_text(cp.detailed_explanation)
     return cp
 

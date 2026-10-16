@@ -21,6 +21,7 @@ from app.schemas.essay_grading import (
 )
 from app.schemas.exam_imports import EXAM_IMPORT_REQUESTED_ROUTING_KEY
 from app.schemas.question_edits import QUESTION_EDIT_REQUESTED_ROUTING_KEY
+from app.schemas.stem_visual import VISUAL_GENERATE_REQUESTED_ROUTING_KEY
 
 
 @dataclass(frozen=True, slots=True)
@@ -43,6 +44,8 @@ class DeclaredTopology:
     document_preview_retry_queue: AbstractQueue
     assignment_generation_queue: AbstractQueue
     assignment_generation_retry_queue: AbstractQueue
+    visual_generate_queue: AbstractQueue
+    visual_generate_retry_queue: AbstractQueue
     dead_letter_queue: AbstractQueue
 
 
@@ -247,6 +250,32 @@ async def declare_topology(
             routing_key=key,
         )
 
+    # STEM Visual Generation Queue & Retry
+    visual_generate_queue = await channel.declare_queue(
+        settings.rabbitmq_visual_generate_queue,
+        durable=True,
+        arguments={
+            "x-dead-letter-exchange": settings.rabbitmq_dead_letter_exchange,
+        },
+    )
+    await visual_generate_queue.bind(
+        command_exchange,
+        routing_key=VISUAL_GENERATE_REQUESTED_ROUTING_KEY,
+    )
+
+    visual_generate_retry_queue = await channel.declare_queue(
+        settings.rabbitmq_visual_generate_retry_queue,
+        durable=True,
+        arguments={
+            "x-message-ttl": settings.rabbitmq_retry_delay_ms,
+            "x-dead-letter-exchange": settings.rabbitmq_command_exchange,
+        },
+    )
+    await visual_generate_retry_queue.bind(
+        retry_exchange,
+        routing_key=VISUAL_GENERATE_REQUESTED_ROUTING_KEY,
+    )
+
     return DeclaredTopology(
         command_exchange=command_exchange,
         event_exchange=event_exchange,
@@ -264,5 +293,7 @@ async def declare_topology(
         document_preview_retry_queue=document_preview_retry_queue,
         assignment_generation_queue=assignment_generation_queue,
         assignment_generation_retry_queue=assignment_generation_retry_queue,
+        visual_generate_queue=visual_generate_queue,
+        visual_generate_retry_queue=visual_generate_retry_queue,
         dead_letter_queue=dead_letter_queue,
     )

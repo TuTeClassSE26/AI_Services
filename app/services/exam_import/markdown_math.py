@@ -6,9 +6,7 @@ import re
 
 _INLINE_PAREN = re.compile(r"\\\((.+?)\\\)", re.DOTALL)
 _DISPLAY_BRACKET = re.compile(r"\\\[(.+?)\\\]", re.DOTALL)
-_MARKDOWN_IMAGE = re.compile(
-    r"!\[[^\]]*]\(([^)\s]+)(?:\s+['\"][^'\"]*['\"])?\)"
-)
+_MARKDOWN_IMAGE = re.compile(r"!\[[^\]]*]\(([^)\s]+)(?:\s+['\"][^'\"]*['\"])?\)")
 _IMAGE_SUFFIXES = (".png", ".jpg", ".jpeg", ".webp", ".gif")
 _ITEMIZE_ENV = re.compile(r"\\(?:begin|end)\{itemize\}", re.IGNORECASE)
 _ITEM_BRACKET = re.compile(r"\\item\[([^\]]*)\]\s*")
@@ -154,8 +152,10 @@ def markdown_tables_from_mmd(mmd: str) -> list[str]:
     while index < len(lines):
         current = lines[index].rstrip()
         nxt = lines[index + 1].rstrip() if index + 1 < len(lines) else ""
-        if current.lstrip().startswith("|") and nxt.lstrip().startswith("|") and looks_like_gfm_table(
-            f"{current}\n{nxt}"
+        if (
+            current.lstrip().startswith("|")
+            and nxt.lstrip().startswith("|")
+            and looks_like_gfm_table(f"{current}\n{nxt}")
         ):
             chunk = [current.strip(), nxt.strip()]
             index += 2
@@ -173,7 +173,7 @@ _TABULAR_ENV = re.compile(r"\\begin\{tabular\}.*?\\end\{tabular\}", re.DOTALL)
 
 def contains_latex_tabular(text: str | None) -> bool:
     """True when layout text still carries a LaTeX tabular environment."""
-    return bool(text) and "\\begin{tabular}" in text
+    return text is not None and "\\begin{tabular}" in text
 
 
 def splice_mmd_tables_into_text(

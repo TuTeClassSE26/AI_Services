@@ -6,8 +6,6 @@ import uuid
 from pathlib import Path
 
 import pytest
-from pydantic import BaseModel
-
 from app.core.config import Settings
 from app.schemas.assignment_generation import (
     Difficulty,
@@ -19,10 +17,13 @@ from app.schemas.assignment_generation import (
 from app.services.assignment_generation import llm_independent_verifier as verifier_mod
 from app.services.assignment_generation.debug_trace import (
     AssignmentGenDebugTrace,
-    _safe_job_filename,
     TracingStructuredLLM,
+    _safe_job_filename,
 )
-from app.services.assignment_generation.generators import RetryConstraints, _constraint_block
+from app.services.assignment_generation.generators import (
+    RetryConstraints,
+    _constraint_block,
+)
 from app.services.assignment_generation.llm_independent_verifier import (
     _ESSAY_SYSTEM,
     _SYSTEM,
@@ -37,6 +38,7 @@ from app.services.assignment_generation.quality_gate import (
     check_question_quality,
     flag_in_assignment_pattern_collisions,
 )
+from pydantic import BaseModel
 
 
 def _mcq(stem: str, sequence: int = 1) -> GeneratedMcq:

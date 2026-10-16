@@ -3,8 +3,6 @@
 from __future__ import annotations
 
 import pytest
-from pydantic import BaseModel
-
 from app.schemas.assignment_generation import (
     DifficultyDistribution,
     McqChoice,
@@ -30,6 +28,7 @@ from app.services.assignment_generation.verification_cascade import (
     verify_mcq_cascade,
 )
 from app.services.essay_grading.rubric_generator import GeneratedRubricResult
+from pydantic import BaseModel
 
 
 def _mcq_slot():
@@ -284,9 +283,7 @@ async def test_essay_review_fix_corrects_final_answer() -> None:
             method_id="M01",
             method_name="Cách chính",
             checkpoints=[
-                SemanticCheckpoint(
-                    step_order=1, name="Bước 1", expected_outcome="p=8"
-                ),
+                SemanticCheckpoint(step_order=1, name="Bước 1", expected_outcome="p=8"),
             ],
         ),
         common_pitfalls=[],
@@ -436,9 +433,7 @@ async def test_mcq_review_passes_reference_text_and_parabola_focus() -> None:
             notes="VN form",
         )
     )
-    reference = (
-        "Parabol $y^2=2px$ có tiêu điểm $F(p/2;0)$, đường chuẩn $x=-p/2$."
-    )
+    reference = "Parabol $y^2=2px$ có tiêu điểm $F(p/2;0)$, đường chuẩn $x=-p/2$."
     result = await verify_mcq_cascade(
         llm,
         _mcq_slot(),

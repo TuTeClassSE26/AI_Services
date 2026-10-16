@@ -4,7 +4,12 @@ from unittest.mock import AsyncMock
 from uuid import uuid4
 
 import pytest
-from app.schemas.exam_imports import BlockType, Candidate, DocumentBlock, StructuredQuestion
+from app.schemas.exam_imports import (
+    BlockType,
+    Candidate,
+    DocumentBlock,
+    StructuredQuestion,
+)
 from app.services.exam_import.hybrid_structure_resolver import HybridStructureResolver
 from app.services.exam_import.llm_structure_resolver import LLMStructureResolver
 
@@ -58,7 +63,9 @@ async def test_hybrid_skips_gpt_when_parser_is_certain() -> None:
 async def test_hybrid_calls_gpt_only_for_ambiguous_blocks() -> None:
     llm = AsyncMock(spec=LLMStructureResolver)
     llm.resolve.return_value = [
-        StructuredQuestion(sequence=1, stem="Ambiguous stem", choices=[], source_block_ids=[])
+        StructuredQuestion(
+            sequence=1, stem="Ambiguous stem", choices=[], source_block_ids=[]
+        )
     ]
     blocks = [
         DocumentBlock(
@@ -405,7 +412,9 @@ async def test_hybrid_skips_gpt_for_instructions_and_true_false() -> None:
             page_number=1,
             block_type=BlockType.TEXT,
             text="Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.",
-            candidates=[Candidate(source="mathpix", value="instruction", confidence=0.95)],
+            candidates=[
+                Candidate(source="mathpix", value="instruction", confidence=0.95)
+            ],
         ),
         DocumentBlock(
             page_number=1,
@@ -459,7 +468,9 @@ async def test_hybrid_skips_gpt_for_instructions_and_true_false() -> None:
             page_number=1,
             block_type=BlockType.TEXT,
             text="Câu 1. Suất điện động cảm ứng trong khung dây là x. Tìm x.",
-            candidates=[Candidate(source="mathpix", value="Câu 1 essay", confidence=0.95)],
+            candidates=[
+                Candidate(source="mathpix", value="Câu 1 essay", confidence=0.95)
+            ],
         ),
     ]
     resolver = HybridStructureResolver(llm_resolver=llm)
@@ -522,7 +533,9 @@ async def test_hybrid_skips_gpt_for_shared_table_questions_17_and_18() -> None:
                 "Sử dụng thông tin ở bảng dưới đây để trả lời các câu 17 – 18: "
                 "Cho bảng giá trị thế điện cực chuẩn của một số hệ oxi hóa khử:"
             ),
-            candidates=[Candidate(source="mathpix", value="shared 17-18", confidence=0.95)],
+            candidates=[
+                Candidate(source="mathpix", value="shared 17-18", confidence=0.95)
+            ],
         ),
         DocumentBlock(
             page_number=1,
@@ -600,5 +613,3 @@ async def test_hybrid_skips_gpt_for_shared_table_questions_17_and_18() -> None:
     assert "thế điện cực" in questions[1].stem
     assert "thế điện cực" in questions[2].stem
     assert "Sử dụng thông tin" not in questions[1].stem
-
-

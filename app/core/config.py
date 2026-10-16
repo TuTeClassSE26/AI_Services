@@ -159,7 +159,16 @@ class Settings(BaseSettings):
     assignment_generation_debug: bool = False
     assignment_generation_debug_dir: str = "debug/assignment_generation"
     rabbitmq_assignment_generation_queue: str = "ai.assignment-generation.v1"
-    rabbitmq_assignment_generation_retry_queue: str = "ai.assignment-generation.retry.v1"
+    rabbitmq_assignment_generation_retry_queue: str = (
+        "ai.assignment-generation.retry.v1"
+    )
+    rabbitmq_visual_generate_queue: str = "ai.visual-generate.v1"
+    stem_visual_v2_enabled: bool = False
+    stem_visual_storage_profile: str = "stem-private-v1"
+    stem_visual_renderer_image: str = ""
+    stem_visual_renderer_version: str = "1"
+    stem_visual_config_version: str = "1"
+    rabbitmq_visual_generate_retry_queue: str = "ai.visual-generate.retry.v1"
 
     model_config = SettingsConfigDict(
         env_file=".env",

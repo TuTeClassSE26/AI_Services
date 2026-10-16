@@ -48,7 +48,10 @@ from app.services.assignment_generation.verifiers import (
     verify_mcq,
     verify_true_false,
 )
-from app.services.essay_grading.retrieval_service import RetrievalResultItem, tokenize_topic_filters
+from app.services.essay_grading.retrieval_service import (
+    RetrievalResultItem,
+    tokenize_topic_filters,
+)
 from app.services.essay_grading.rubric_generator import GeneratedRubricResult
 from pydantic import BaseModel, ValidationError
 
@@ -184,7 +187,9 @@ def test_batch_messages_include_concept_diversity_hints() -> None:
         prompt_text="Chunk: c1\nMethod: M01\nConcept: Parabol mở xuống\nSample problem: Đề A",
         source_problems=["Đề A"],
     )
-    user = _batch_messages("system", [slot, slot.model_copy(update={"sequence": 2})], context)[1]["content"]
+    user = _batch_messages(
+        "system", [slot, slot.model_copy(update={"sequence": 2})], context
+    )[1]["content"]
     assert isinstance(user, str)
     assert "Gợi ý phân tán dạng bài" in user
     assert "Parabol mở xuống" in user
@@ -235,9 +240,22 @@ def test_context_fills_used_chunks_when_unused_are_below_ten() -> None:
         for index in range(1, 13)
     ]
 
-    context = select_generation_context(items, exclude_chunk_ids={f"c{index}" for index in range(1, 9)})
+    context = select_generation_context(
+        items, exclude_chunk_ids={f"c{index}" for index in range(1, 9)}
+    )
 
-    assert context.chunk_ids == ["c9", "c10", "c11", "c12", "c1", "c2", "c3", "c4", "c5", "c6"]
+    assert context.chunk_ids == [
+        "c9",
+        "c10",
+        "c11",
+        "c12",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+    ]
 
 
 def test_mcq_verifier_selects_the_solved_choice() -> None:
@@ -514,10 +532,22 @@ def test_quadratic_term_stays_without_a_checker() -> None:
                 r"Hãy xác định xem đây có phải là một hệ bất phương trình bậc nhất hai ẩn không?"
             ),
             choices=[
-                McqChoice(label="A", content="Có, vì mỗi biểu thức chỉ chứa các biến bậc nhất."),
-                McqChoice(label="B", content=r"Không, vì bất phương trình (2) chứa hạng tử $y^2$ là bậc hai."),
-                McqChoice(label="C", content="Có, vì chỉ cần bất phương trình (1) là bậc nhất là đủ."),
-                McqChoice(label="D", content="Không, vì bất phương trình (1) có số hằng số nên không phải bậc nhất."),
+                McqChoice(
+                    label="A",
+                    content="Có, vì mỗi biểu thức chỉ chứa các biến bậc nhất.",
+                ),
+                McqChoice(
+                    label="B",
+                    content=r"Không, vì bất phương trình (2) chứa hạng tử $y^2$ là bậc hai.",
+                ),
+                McqChoice(
+                    label="C",
+                    content="Có, vì chỉ cần bất phương trình (1) là bậc nhất là đủ.",
+                ),
+                McqChoice(
+                    label="D",
+                    content="Không, vì bất phương trình (1) có số hằng số nên không phải bậc nhất.",
+                ),
             ],
             solution="Hạng tử bậc hai.",
             model_answer="B",
@@ -639,9 +669,7 @@ def test_strict_line_may_exclude_its_own_boundary() -> None:
             SemanticCheckpoint(
                 step_order=1,
                 name="Đường 1",
-                expected_outcome=(
-                    r"$2x + 3y > 6$. Không lấy biên $2x + 3y = 6$."
-                ),
+                expected_outcome=(r"$2x + 3y > 6$. Không lấy biên $2x + 3y = 6$."),
             ),
             SemanticCheckpoint(
                 step_order=2,
@@ -671,7 +699,11 @@ def test_true_false_verifier_checks_viete() -> None:
     )
 
     assert result.verification_status == VerificationStatus.PASSED
-    assert [statement.is_correct for statement in result.statements] == [True, False, True]
+    assert [statement.is_correct for statement in result.statements] == [
+        True,
+        False,
+        True,
+    ]
 
 
 def test_unchecked_true_false_needs_review() -> None:
@@ -835,7 +867,8 @@ async def test_checker_off_does_not_retry_form_gate_defects() -> None:
                         choices=[
                             McqChoice(label=label, content=content)
                             for label, content in zip(
-                                "ABCD", ["Mở lên", "Mở xuống", "Không xác định", "Đường thẳng"],
+                                "ABCD",
+                                ["Mở lên", "Mở xuống", "Không xác định", "Đường thẳng"],
                                 strict=True,
                             )
                         ],
@@ -880,7 +913,10 @@ async def test_checker_off_does_not_retry_form_gate_defects() -> None:
 
     assert llm.calls == 1
     assert result.questions[0].verification_status == VerificationStatus.NEEDS_REVIEW
-    assert "stem is too close to a retrieved sample problem" in result.questions[0].reject_reasons
+    assert (
+        "stem is too close to a retrieved sample problem"
+        in result.questions[0].reject_reasons
+    )
 
 
 @pytest.mark.asyncio
@@ -952,7 +988,9 @@ async def test_fake_relation_is_retried() -> None:
     assert llm.calls == 2
     assert question.stem == "Chọn mô tả đúng?"
     assert question.correct_labels == []
-    assert "formula uses a non-relation between expressions" not in question.reject_reasons
+    assert (
+        "formula uses a non-relation between expressions" not in question.reject_reasons
+    )
 
 
 @pytest.mark.asyncio
@@ -1248,16 +1286,22 @@ def test_generated_essay_exposes_solution_checkpoints() -> None:
         solution_method=method,
         final_answer="x=2 hoặc x=3",
     )
-    generated = verify_essay(_blueprint_slot(), "Giải phương trình x^2 - 5x + 6 = 0.", rubric, ["c1"])
+    generated = verify_essay(
+        _blueprint_slot(), "Giải phương trình x^2 - 5x + 6 = 0.", rubric, ["c1"]
+    )
 
     assert generated.solution_method.checkpoints
     assert generated.verification_status == VerificationStatus.PASSED
 
 
-def _wrap_for_response_model(draft: BaseModel, response_model: type[BaseModel]) -> BaseModel:
+def _wrap_for_response_model(
+    draft: BaseModel, response_model: type[BaseModel]
+) -> BaseModel:
     if isinstance(draft, response_model):
         return draft
-    if response_model is McqBatchDraftWithSolution and isinstance(draft, McqDraftWithSolution):
+    if response_model is McqBatchDraftWithSolution and isinstance(
+        draft, McqDraftWithSolution
+    ):
         return McqBatchDraftWithSolution(
             items=[
                 SequencedMcqDraftWithSolution(
@@ -1343,7 +1387,9 @@ class _ChunkRetrieval:
     def __init__(self, items: list[RetrievalResultItem]) -> None:
         self._items = items
 
-    async def retrieve_reference_rubrics(self, **kwargs: object) -> list[RetrievalResultItem]:
+    async def retrieve_reference_rubrics(
+        self, **kwargs: object
+    ) -> list[RetrievalResultItem]:
         del kwargs
         return list(self._items)
 
@@ -1370,7 +1416,9 @@ def _solved_draft(
 
 
 async def _run_mcq(llm: object, *, retries: int, include_solution: bool):
-    return await _run_mcq_count(llm, count=1, retries=retries, include_solution=include_solution)
+    return await _run_mcq_count(
+        llm, count=1, retries=retries, include_solution=include_solution
+    )
 
 
 async def _run_mcq_count(
@@ -1404,13 +1452,17 @@ async def _run_mcq_count(
 
 
 class _EmptyRetrieval:
-    async def retrieve_reference_rubrics(self, **kwargs: object) -> list[RetrievalResultItem]:
+    async def retrieve_reference_rubrics(
+        self, **kwargs: object
+    ) -> list[RetrievalResultItem]:
         del kwargs
         return []
 
 
 class _UnusedRubric:
-    async def generate_rubric_for_question(self, **kwargs: object) -> GeneratedRubricResult:
+    async def generate_rubric_for_question(
+        self, **kwargs: object
+    ) -> GeneratedRubricResult:
         del kwargs
         raise AssertionError("essay rubric should not run for an MCQ slot")
 
@@ -1419,7 +1471,9 @@ class _CountingRubric:
     def __init__(self) -> None:
         self.calls = 0
 
-    async def generate_rubric_for_question(self, **kwargs: object) -> GeneratedRubricResult:
+    async def generate_rubric_for_question(
+        self, **kwargs: object
+    ) -> GeneratedRubricResult:
         self.calls += 1
         raw_problem = str(kwargs.get("raw_problem") or "")
         question_id = str(kwargs.get("question_id") or f"q{self.calls}")

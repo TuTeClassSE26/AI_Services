@@ -41,10 +41,14 @@ async def test_declare_topology_binds_rubric_generate_batch() -> None:
     mock_document_preview_queue = AsyncMock(name="document_preview_queue")
     mock_document_preview_retry_queue = AsyncMock(name="document_preview_retry_queue")
     mock_assignment_generation_queue = AsyncMock(name="assignment_generation_queue")
-    mock_assignment_generation_retry_queue = AsyncMock(name="assignment_generation_retry_queue")
+    mock_assignment_generation_retry_queue = AsyncMock(
+        name="assignment_generation_retry_queue"
+    )
     mock_dl_queue = AsyncMock(name="dl_queue")
     mock_essay_grading_queue = AsyncMock(name="essay_grading_queue")
     mock_essay_grading_retry_queue = AsyncMock(name="essay_grading_retry_queue")
+    mock_visual_generate_queue = AsyncMock(name="visual_generate_queue")
+    mock_visual_generate_retry_queue = AsyncMock(name="visual_generate_retry_queue")
 
     mock_channel.declare_queue.side_effect = [
         mock_exam_import_queue,
@@ -60,6 +64,8 @@ async def test_declare_topology_binds_rubric_generate_batch() -> None:
         mock_dl_queue,
         mock_essay_grading_queue,
         mock_essay_grading_retry_queue,
+        mock_visual_generate_queue,
+        mock_visual_generate_retry_queue,
     ]
 
     # Execute declare_topology

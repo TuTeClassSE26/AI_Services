@@ -25,6 +25,7 @@ class NoOpFormulaExtractor:
         extraction: RawExtraction,
         formula_crops_by_source_id: Mapping[str, bytes] | None = None,
     ) -> list[FormulaCandidateAssignment]:
+        """Extract formula candidates from a document block."""
         del source, preview, extraction, formula_crops_by_source_id
         logger.info("NoOpFormulaExtractor: skipping formula OCR")
         return []

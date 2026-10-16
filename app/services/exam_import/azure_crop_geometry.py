@@ -104,6 +104,7 @@ def azure_bbox_metadata(
 
 
 def inch_bbox_from_metadata(metadata: dict[str, Any] | None) -> InchBBox | None:
+    """Convert crop metadata into a bounding box in inches."""
     if not metadata:
         return None
     raw = metadata.get(_AZURE_BBOX_INCHES_KEY)
@@ -203,7 +204,9 @@ def clip_rect_from_inch_bbox(page: pymupdf.Page, inch: InchBBox) -> pymupdf.Rect
     return clip
 
 
-def clip_rect_from_page_points(page: pymupdf.Page, inch: InchBBox) -> pymupdf.Rect | None:
+def clip_rect_from_page_points(
+    page: pymupdf.Page, inch: InchBBox
+) -> pymupdf.Rect | None:
     """Alias for clip_rect_from_inch_bbox (Azure inch → PDF points)."""
     return clip_rect_from_inch_bbox(page, inch)
 

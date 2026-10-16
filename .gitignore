@@ -9,6 +9,7 @@ __pycache__/
 htmlcov/
 
 # Logs, test artifacts, and caches
+/artifacts/
 log/
 logs/
 *.log
@@ -35,6 +36,10 @@ venv/
 Thumbs.db
 
 # Build output
+[Bb]in/
+[Oo]bj/
+**/bin/
+**/obj/
 build/
 dist/
 logs/

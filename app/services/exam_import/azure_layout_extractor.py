@@ -53,7 +53,9 @@ class AzureLayoutAnalyzer(Protocol):
         content: bytes,
         *,
         page_count: int | None = None,
-    ) -> AzureLayoutResult: ...
+    ) -> AzureLayoutResult:
+        """Analyze document pages and return their layout blocks."""
+        ...
 
 
 class AzureLayoutExtractor:

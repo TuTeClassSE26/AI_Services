@@ -13,6 +13,7 @@ from app.schemas.exam_imports import (
     StructuredQuestion,
 )
 from app.services.exam_import.llm_structure_resolver import LLMStructureResolver
+from app.services.exam_import.media_crop import CroppedMedia
 from app.services.exam_import.question_merge import (
     question_section_label,
     sort_questions_by_source_order,
@@ -46,9 +47,10 @@ class HybridStructureResolver:
         self,
         blocks: list[DocumentBlock],
         issues: list[ReviewIssue],
-        media_crops: list[object] | None = None,
+        media_crops: list[CroppedMedia] | None = None,
         job_id: UUID | None = None,
     ) -> list[StructuredQuestion]:
+        """Resolve the document structure from available extraction evidence."""
         if not blocks:
             return []
 
@@ -126,7 +128,7 @@ class HybridStructureResolver:
         self,
         blocks: list[DocumentBlock],
         issues: list[ReviewIssue],
-        media_crops: list[object] | None = None,
+        media_crops: list[CroppedMedia] | None = None,
         job_id: UUID | None = None,
     ) -> list[StructuredQuestion]:
         if self._llm_resolver is None:

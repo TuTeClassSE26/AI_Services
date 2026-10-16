@@ -1,12 +1,12 @@
 """Unit tests for Mathpix-aware LaTeX well-formedness helpers."""
 
+from app.schemas.exam_imports import BlockType, Candidate, DocumentBlock
 from app.services.exam_import.latex_wellformedness import (
     is_latex_well_formed,
     is_layout_only_fragment,
 )
 from app.services.exam_import.post_validation_rules import PostValidationLatexRule
 from app.services.exam_import.risk_rules import UnbalancedLatexRule
-from app.schemas.exam_imports import BlockType, Candidate, DocumentBlock
 
 
 def test_allows_mathpix_itemize_fragments() -> None:
@@ -41,7 +41,9 @@ def test_allows_tabular_stem_and_markdown_image() -> None:
 
 
 def test_allows_vietnamese_parentheses_and_score_headers() -> None:
-    assert is_latex_well_formed(r"(( 1,0 điểm) Trong mặt phẳng tọa độ Oxy, cho $A(2 ; 3)$.")
+    assert is_latex_well_formed(
+        r"(( 1,0 điểm) Trong mặt phẳng tọa độ Oxy, cho $A(2 ; 3)$."
+    )
     assert is_latex_well_formed(r"0,5 điểm) Cho tam giác $A B C$ biết góc $B=30^{0}$.")
     assert is_latex_well_formed(r"$\mathrm{mm})$ : $120 ; 150 ; 180 ; 200 ; 250$")
 

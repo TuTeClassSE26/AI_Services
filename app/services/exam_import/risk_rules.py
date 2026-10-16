@@ -31,6 +31,7 @@ class EmptyBlockAnomalyRule:
     """Detects empty or anomalous document blocks missing text and candidates."""
 
     def evaluate_block(self, block: DocumentBlock) -> list[ReviewIssue]:
+        """Assess a document block for this import risk."""
         has_text = bool((block.text or "").strip())
         has_candidates = bool(block.candidates)
 
@@ -63,6 +64,7 @@ class LowConfidenceRule:
         self._confidence_threshold = confidence_threshold
 
     def evaluate_block(self, block: DocumentBlock) -> list[ReviewIssue]:
+        """Assess a document block for this import risk."""
         low_conf_candidates = [
             c
             for c in block.candidates
@@ -95,6 +97,7 @@ class CandidateConflictRule:
     )
 
     def evaluate_block(self, block: DocumentBlock) -> list[ReviewIssue]:
+        """Assess a document block for this import risk."""
         decision = (block.metadata or {}).get("formula_decision")
         if decision in {"lock", "not_formula"}:
             return []
@@ -164,6 +167,7 @@ class UnbalancedLatexRule:
     """Detects unbalanced math braces/delimiters, tolerating Mathpix layout noise."""
 
     def evaluate_block(self, block: DocumentBlock) -> list[ReviewIssue]:
+        """Assess a document block for this import risk."""
         from app.services.exam_import.latex_wellformedness import (
             is_latex_well_formed,
             is_layout_only_fragment,
@@ -202,6 +206,7 @@ class OcrGarbageLatexRule:
     """Flag nested scriptstyle / nonsense mathrm even when rules locked a value."""
 
     def evaluate_block(self, block: DocumentBlock) -> list[ReviewIssue]:
+        """Assess a document block for this import risk."""
         from app.services.exam_import.formula_decision import looks_like_ocr_garbage
 
         if block.block_type != BlockType.FORMULA:
@@ -220,9 +225,11 @@ class OcrGarbageLatexRule:
                         severity=RiskSeverity.HIGH,
                         message="OCR garbage LaTeX (nested scriptstyle / nonsense mathrm)",
                         candidates=block.candidates,
-                        metadata={"formula_decision": (block.metadata or {}).get(
-                            "formula_decision"
-                        )},
+                        metadata={
+                            "formula_decision": (block.metadata or {}).get(
+                                "formula_decision"
+                            )
+                        },
                     )
                 ]
         return []

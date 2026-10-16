@@ -17,35 +17,46 @@ ASSIGNMENT_GENERATION_FAILED_ROUTING_KEY = "ai.assignment.generate.failed"
 
 
 class QuestionKind(StrEnum):
+    """Enumerate question kind values."""
+
     MCQ = "mcq"
     TRUE_FALSE = "true_false"
     ESSAY = "essay"
 
 
 class Difficulty(StrEnum):
+    """Represent difficulty data."""
+
     EASY = "easy"
     MEDIUM = "medium"
     HARD = "hard"
 
 
 class VerificationStatus(StrEnum):
+    """Enumerate verification status values."""
+
     PASSED = "passed"
     NEEDS_REVIEW = "needs_review"
 
 
 class QuestionDistribution(APIModel):
+    """Represent question distribution data."""
+
     mcq: int = Field(ge=0)
     true_false: int = Field(ge=0)
     essay: int = Field(ge=0)
 
 
 class DifficultyDistribution(APIModel):
+    """Represent difficulty distribution data."""
+
     easy: float = Field(ge=0, le=1)
     medium: float = Field(ge=0, le=1)
     hard: float = Field(ge=0, le=1)
 
     @model_validator(mode="after")
     def weights_sum_to_one(self) -> "DifficultyDistribution":
+        """Ensure requested difficulty weights sum to one."""
         total = self.easy + self.medium + self.hard
         if abs(total - 1.0) > 1e-4:
             raise ValueError("difficulty distribution must sum to 1")
@@ -67,19 +78,20 @@ class TeacherRequest(APIModel):
 
     @model_validator(mode="after")
     def distribution_matches_count(self) -> "TeacherRequest":
+        """Ensure requested difficulty counts match the question count."""
         allocated = (
             self.question_distribution.mcq
             + self.question_distribution.true_false
             + self.question_distribution.essay
         )
         if allocated != self.question_count:
-            raise ValueError(
-                "question distribution must add up to question_count"
-            )
+            raise ValueError("question distribution must add up to question_count")
         return self
 
 
 class QuestionBlueprint(APIModel):
+    """Represent question blueprint data."""
+
     sequence: int = Field(ge=1)
     question_type: QuestionKind
     topic: str = Field(min_length=1)
@@ -89,6 +101,8 @@ class QuestionBlueprint(APIModel):
 
 
 class McqChoice(APIModel):
+    """Represent mcq choice data."""
+
     label: str = Field(min_length=1, max_length=4)
     content: str = Field(min_length=1)
 
@@ -132,6 +146,8 @@ class McqBatchDraftWithSolution(APIModel):
 
 
 class TrueFalseStatementDraft(APIModel):
+    """Represent true false statement draft data."""
+
     id: str = Field(min_length=1)
     content: str = Field(min_length=1)
 
@@ -200,6 +216,8 @@ class EssayBatchDraft(APIModel):
 
 
 class TrueFalseStatement(APIModel):
+    """Represent true false statement data."""
+
     id: str = Field(min_length=1)
     content: str = Field(min_length=1)
     is_correct: bool | None = None
@@ -207,6 +225,8 @@ class TrueFalseStatement(APIModel):
 
 
 class GeneratedQuestionBase(APIModel):
+    """Represent generated question base data."""
+
     sequence: int = Field(ge=1)
     stem: str = Field(min_length=1)
     difficulty: Difficulty
@@ -217,6 +237,8 @@ class GeneratedQuestionBase(APIModel):
 
 
 class GeneratedMcq(GeneratedQuestionBase):
+    """Represent generated mcq data."""
+
     question_type: Literal[QuestionKind.MCQ] = QuestionKind.MCQ
     choices: list[McqChoice]
     correct_labels: list[str] = Field(default_factory=list)
@@ -225,12 +247,16 @@ class GeneratedMcq(GeneratedQuestionBase):
 
 
 class GeneratedTrueFalse(GeneratedQuestionBase):
+    """Represent generated true false data."""
+
     question_type: Literal[QuestionKind.TRUE_FALSE] = QuestionKind.TRUE_FALSE
     statements: list[TrueFalseStatement]
     solution: str = ""
 
 
 class GeneratedEssay(GeneratedQuestionBase):
+    """Represent generated essay data."""
+
     question_type: Literal[QuestionKind.ESSAY] = QuestionKind.ESSAY
     solution_method: SolutionMethod
     final_answer: str = ""
@@ -244,15 +270,21 @@ GeneratedQuestion = Annotated[
 
 
 class AssignmentGenerationResult(APIModel):
+    """Represent assignment generation result data."""
+
     questions: list[GeneratedQuestion]
 
 
 class AssignmentGenerationRequested(BaseJobMessage):
+    """Represent assignment generation requested data."""
+
     job_type: Literal[JobType.ASSIGNMENT_GENERATE] = JobType.ASSIGNMENT_GENERATE
     request: TeacherRequest
 
 
 class AssignmentGenerationProgress(BaseJobMessage):
+    """Represent assignment generation progress data."""
+
     job_type: Literal[JobType.ASSIGNMENT_GENERATE] = JobType.ASSIGNMENT_GENERATE
     completed_questions: int = Field(ge=0)
     total_questions: int = Field(ge=1)
@@ -260,11 +292,15 @@ class AssignmentGenerationProgress(BaseJobMessage):
 
 
 class AssignmentGenerationCompleted(BaseJobMessage):
+    """Represent assignment generation completed data."""
+
     job_type: Literal[JobType.ASSIGNMENT_GENERATE] = JobType.ASSIGNMENT_GENERATE
     questions: list[GeneratedQuestion]
 
 
 class AssignmentGenerationFailed(BaseJobMessage):
+    """Represent assignment generation failed data."""
+
     job_type: Literal[JobType.ASSIGNMENT_GENERATE] = JobType.ASSIGNMENT_GENERATE
     error_code: str = Field(min_length=1)
     error_message: str = Field(min_length=1)

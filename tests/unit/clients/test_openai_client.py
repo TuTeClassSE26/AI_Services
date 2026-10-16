@@ -38,6 +38,12 @@ def _settings(**overrides: object) -> Settings:
     return Settings(**values)
 
 
+def test_sdk_retries_are_disabled_in_favor_of_job_retry() -> None:
+    with patch("app.clients.openai_client.AsyncOpenAI") as sdk:
+        OpenAIClient(_settings())
+    assert sdk.call_args.kwargs["max_retries"] == 0
+
+
 @pytest.mark.asyncio
 @pytest.mark.parametrize("recover", [True, False])
 async def test_truncated_output_gets_only_one_correction(recover: bool) -> None:
@@ -130,6 +136,28 @@ async def test_rate_limit_is_retryable() -> None:
             messages=[{"role": "user", "content": "parse"}],
             response_model=_SampleModel,
         )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("code", ["credit_balance_exhausted", "insufficient_quota"])
+async def test_exhausted_quota_is_permanent(code: str) -> None:
+    api = MagicMock()
+    api.beta.chat.completions.parse = AsyncMock(
+        side_effect=RateLimitError(
+            message="You have no credits remaining.",
+            response=MagicMock(status_code=429, headers={}),
+            body={"error": {"code": code, "message": "You have no credits remaining."}},
+        )
+    )
+    with patch("app.clients.openai_client.AsyncOpenAI", return_value=api):
+        client = OpenAIClient(_settings())
+    with pytest.raises(PermanentJobError, match="quota is exhausted") as raised:
+        await client.create_structured_completion(
+            messages=[{"role": "user", "content": "parse"}],
+            response_model=_SampleModel,
+        )
+    assert code in str(raised.value)
+    assert api.beta.chat.completions.parse.await_count == 1
 
 
 @pytest.mark.asyncio

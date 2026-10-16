@@ -41,9 +41,7 @@ _PRODUCT_ROOTS = re.compile(
     re.IGNORECASE,
 )
 _WEIGHT_TOLERANCE = 0.05
-_POINT = re.compile(
-    r"\(\s*(-?\d+(?:[.,]\d+)?)\s*[,;]\s*(-?\d+(?:[.,]\d+)?)\s*\)"
-)
+_POINT = re.compile(r"\(\s*(-?\d+(?:[.,]\d+)?)\s*[,;]\s*(-?\d+(?:[.,]\d+)?)\s*\)")
 _RELATION = re.compile(r"<=|>=|<|>")
 _MATH_ATOM = r"[0-9xyXY\*\+\-\.\(\)/]+"
 _MATH_CHAIN = rf"{_MATH_ATOM}(?:\s*[+\-*/]\s*{_MATH_ATOM})*"
@@ -156,7 +154,9 @@ def verify_mcq(
 
     parsed_choices: list[tuple[str, frozenset[float] | None]] = []
     for choice in draft.choices:
-        parsed_choices.append((choice.label.strip().upper(), _parse_choice_roots(choice.content)))
+        parsed_choices.append(
+            (choice.label.strip().upper(), _parse_choice_roots(choice.content))
+        )
     if any(roots is None for _, roots in parsed_choices):
         reasons.append("a choice could not be parsed")
         return _mcq(blueprint, draft, chunk_ids, correct, reasons)
@@ -206,7 +206,9 @@ def verify_true_false(
                 model_is_correct=getattr(statement, "model_is_correct", None),
             )
         )
-    status = VerificationStatus.PASSED if not reasons else VerificationStatus.NEEDS_REVIEW
+    status = (
+        VerificationStatus.PASSED if not reasons else VerificationStatus.NEEDS_REVIEW
+    )
     return GeneratedTrueFalse(
         sequence=blueprint.sequence,
         stem=draft.stem,
@@ -253,10 +255,14 @@ def check_essay_reference(
     weights: list[float] = []
     for checkpoint in method.checkpoints:
         if not checkpoint.expected_outcome.strip():
-            reasons.append(f"checkpoint {checkpoint.step_order} is missing expected_outcome")
+            reasons.append(
+                f"checkpoint {checkpoint.step_order} is missing expected_outcome"
+            )
         if checkpoint.relative_weight is not None:
             if not 0.0 <= checkpoint.relative_weight <= 1.0:
-                reasons.append(f"checkpoint {checkpoint.step_order} has an invalid weight")
+                reasons.append(
+                    f"checkpoint {checkpoint.step_order} has an invalid weight"
+                )
             else:
                 weights.append(checkpoint.relative_weight)
     if weights and len(weights) == len(method.checkpoints):
@@ -265,7 +271,9 @@ def check_essay_reference(
     if not final_answer.strip():
         reasons.append("missing final answer")
     reasons.extend(_half_plane_issues(method, final_answer))
-    status = VerificationStatus.PASSED if not reasons else VerificationStatus.NEEDS_REVIEW
+    status = (
+        VerificationStatus.PASSED if not reasons else VerificationStatus.NEEDS_REVIEW
+    )
     return status, reasons
 
 
@@ -300,7 +308,9 @@ def _mcq(
     correct: list[str],
     reasons: list[str],
 ) -> GeneratedMcq:
-    status = VerificationStatus.PASSED if not reasons else VerificationStatus.NEEDS_REVIEW
+    status = (
+        VerificationStatus.PASSED if not reasons else VerificationStatus.NEEDS_REVIEW
+    )
     return GeneratedMcq(
         sequence=blueprint.sequence,
         stem=draft.stem,
@@ -345,7 +355,8 @@ def _verify_point_inequalities(
     matches = [
         choice.label.strip().upper()
         for choice, point in zip(draft.choices, points, strict=True)
-        if point is not None and all(_satisfies(diff, op, point) for diff, op in constraints)
+        if point is not None
+        and all(_satisfies(diff, op, point) for diff, op in constraints)
     ]
     return _finish_region_choice(
         blueprint,
@@ -458,11 +469,11 @@ def _choice_regions(content: str) -> list[tuple[tuple[str, ...], str]] | None:
     regions: list[tuple[tuple[str, ...], str]] = []
     clauses = [part for part in re.split(r"\s+và\s+", source) if part.strip()]
     for clause in clauses:
-        side = _stated_side(clause)
+        clause_side = _stated_side(clause)
         keys = _equation_keys(clause)
-        if side is None or not keys:
+        if clause_side is None or not keys:
             return None
-        regions.extend((key, side) for key in keys)
+        regions.extend((key, clause_side) for key in keys)
     return regions or None
 
 
@@ -517,8 +528,12 @@ def _constraint_sides(source: str) -> list[tuple[str, str, str]]:
     sides: list[tuple[str, str, str]] = []
     for index, relation in enumerate(relations):
         lhs = _trim_clause(_edge_math(source[: relation.start()], trailing=True))
-        next_start = relations[index + 1].start() if index + 1 < len(relations) else len(source)
-        rhs = _trim_clause(_edge_math(source[relation.end() : next_start], trailing=False))
+        next_start = (
+            relations[index + 1].start() if index + 1 < len(relations) else len(source)
+        )
+        rhs = _trim_clause(
+            _edge_math(source[relation.end() : next_start], trailing=False)
+        )
         if lhs and rhs:
             sides.append((lhs, relation.group(), rhs))
     return sides
@@ -565,7 +580,7 @@ def _fold_constant_powers(text: str) -> str:
 
 def _region_key(diff: object, op: str) -> tuple[tuple[str, ...], str] | None:
     try:
-        polynomial = Poly(together(diff), _X, _Y)  # type: ignore[arg-type]
+        polynomial = Poly(together(diff), _X, _Y)
         primitive = polynomial.primitive()[1]
     except Exception:
         return None
@@ -808,7 +823,9 @@ def _quadratic_coefficients(text: str) -> tuple[float, float, float] | None:
     return leading, linear, constant
 
 
-def _viete_verdict(content: str, coefficients: tuple[float, float, float]) -> bool | None:
+def _viete_verdict(
+    content: str, coefficients: tuple[float, float, float]
+) -> bool | None:
     leading, linear, constant = coefficients
     root_sum = -linear / leading
     root_product = constant / leading
@@ -859,4 +876,3 @@ def _prepare_math(text: str) -> str:
     prepared = prepared.replace("\\cdot", "*").replace("\\times", "*")
     prepared = prepared.replace("{", "").replace("}", "")
     return prepared
-

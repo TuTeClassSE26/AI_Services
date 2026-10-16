@@ -5,7 +5,12 @@ from __future__ import annotations
 import re
 from collections import Counter
 
-from app.schemas.exam_imports import BlockType, DocumentBlock, QuestionChoice, StructuredQuestion
+from app.schemas.exam_imports import (
+    BlockType,
+    DocumentBlock,
+    QuestionChoice,
+    StructuredQuestion,
+)
 from app.services.exam_import.formula_decision import (
     all_placeholder_neighbors,
     looks_like_ocr_garbage,
@@ -20,9 +25,7 @@ _WRAPPED_SINGLE_LETTER = re.compile(
 _BARE_EXPONENT = re.compile(
     r"(?<!\{)(\d+)\^([A-Za-z0-9])\s*([+\-])\s*(-?\d+|[A-Za-z])(?!\})"
 )
-_LEADING_EQ = re.compile(
-    r"^([A-Za-z]|[A-Za-z]_\{[^}]+\}|[A-Za-z]_\d+)\s*=\s*"
-)
+_LEADING_EQ = re.compile(r"^([A-Za-z]|[A-Za-z]_\{[^}]+\}|[A-Za-z]_\d+)\s*=\s*")
 _CHOICE_MATH = re.compile(
     r"^([A-D])\.\s*\$(.+)\$\s*\.?$",
     re.DOTALL,
@@ -338,18 +341,20 @@ def _normalize_mcq_choice_equals(
             math_only = re.match(r"^\$(.+)\$$", text, re.DOTALL)
             if math_only:
                 math = math_only.group(1).strip().rstrip(".")
-                lead = _LEADING_EQ.match(math)
-                if lead:
-                    parsed.append((label, text, lead.group(1), math[lead.end() :]))
+                lead_match = _LEADING_EQ.match(math)
+                if lead_match:
+                    parsed.append(
+                        (label, text, lead_match.group(1), math[lead_match.end() :])
+                    )
                 else:
                     parsed.append((label, text, None, math))
             else:
                 parsed.append((label, text, None, ""))
             continue
         math = match.group(2).strip().rstrip(".")
-        lead = _LEADING_EQ.match(math)
-        if lead:
-            parsed.append((label, text, lead.group(1), math[lead.end() :]))
+        lead_match = _LEADING_EQ.match(math)
+        if lead_match:
+            parsed.append((label, text, lead_match.group(1), math[lead_match.end() :]))
         else:
             parsed.append((label, text, None, math))
 

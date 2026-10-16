@@ -6,7 +6,7 @@ import json
 import logging
 import re
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -20,7 +20,7 @@ _DEFAULT_MAX_CHARS = 12_000
 
 
 def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def _truncate(text: str, max_chars: int = _DEFAULT_MAX_CHARS) -> str:
@@ -71,6 +71,7 @@ class AssignmentGenDebugTrace:
         *,
         job_id: Any,
     ) -> AssignmentGenDebugTrace | None:
+        """Create a trace recorder when debug tracing is enabled."""
         if not settings.assignment_generation_debug:
             return None
         debug_dir = Path(settings.assignment_generation_debug_dir)
@@ -95,6 +96,7 @@ class AssignmentGenDebugTrace:
         output_tokens: int = 0,
         extra: dict[str, Any] | None = None,
     ) -> None:
+        """Record one model exchange in the debug trace."""
         if not self.enabled:
             return
         system = ""
@@ -113,9 +115,11 @@ class AssignmentGenDebugTrace:
             "sequence": sequence,
             "system": system,
             "user": user,
-            "assistant": _truncate(response.model_dump_json(by_alias=True))
-            if response is not None
-            else None,
+            "assistant": (
+                _truncate(response.model_dump_json(by_alias=True))
+                if response is not None
+                else None
+            ),
             "input_tokens": input_tokens,
             "output_tokens": output_tokens,
         }
@@ -126,6 +130,7 @@ class AssignmentGenDebugTrace:
         self._output_tokens += output_tokens
 
     def set_final_questions(self, questions: list[Any]) -> None:
+        """Attach the final questions to the debug trace."""
         payload: list[dict[str, Any]] = []
         for question in questions:
             if hasattr(question, "model_dump"):
@@ -135,9 +140,11 @@ class AssignmentGenDebugTrace:
         self.final_questions = payload
 
     def set_error(self, error: Exception | str) -> None:
+        """Attach a terminal error to the debug trace."""
         self.error = str(error)
 
     def flush(self) -> Path | None:
+        """Persist the collected debug trace."""
         if not self.enabled:
             return None
         try:
@@ -175,13 +182,17 @@ class AssignmentGenDebugTrace:
 
 
 class StructuredLLM(Protocol):
+    """Protocol for model calls returning structured responses."""
+
     async def create_structured_completion(
         self,
         messages: list[dict[str, object]],
         response_model: type[BaseModel],
         model: str | None = None,
         temperature: float = 0.0,
-    ) -> BaseModel: ...
+    ) -> BaseModel:
+        """Request a completion parsed into the specified response model."""
+        ...
 
 
 class TracingStructuredLLM:
@@ -207,6 +218,7 @@ class TracingStructuredLLM:
         model: str | None = None,
         temperature: float = 0.0,
     ) -> BaseModel:
+        """Request a completion parsed into the specified response model."""
         result = await self._inner.create_structured_completion(
             messages,
             response_model,

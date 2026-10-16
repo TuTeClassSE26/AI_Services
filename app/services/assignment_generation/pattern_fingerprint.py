@@ -33,7 +33,10 @@ def pattern_fingerprint(stem: str) -> str:
     return normalized[:180]
 
 
-def patterns_similar(left: str, right: str, *, threshold: float = _PATTERN_SIMILARITY) -> bool:
+def patterns_similar(
+    left: str, right: str, *, threshold: float = _PATTERN_SIMILARITY
+) -> bool:
+    """Compare normalized question patterns for similarity."""
     a = pattern_fingerprint(left)
     b = pattern_fingerprint(right)
     if not a or not b:
@@ -49,6 +52,7 @@ def fingerprints_similar(
     *,
     threshold: float = _PATTERN_SIMILARITY,
 ) -> bool:
+    """Compare two question fingerprints for similarity."""
     if not left_fp or not right_fp:
         return False
     if left_fp == right_fp:
@@ -57,6 +61,7 @@ def fingerprints_similar(
 
 
 def concepts_from_prompt(prompt_text: str, *, limit: int = 8) -> list[str]:
+    """Extract concept cues from a question prompt."""
     concepts: list[str] = []
     seen: set[str] = set()
     for line in (prompt_text or "").splitlines():
@@ -73,6 +78,7 @@ def concepts_from_prompt(prompt_text: str, *, limit: int = 8) -> list[str]:
 
 
 def methods_from_prompt(prompt_text: str, *, limit: int = 8) -> list[str]:
+    """Extract solution method cues from a question prompt."""
     methods: list[str] = []
     seen: set[str] = set()
     for line in (prompt_text or "").splitlines():

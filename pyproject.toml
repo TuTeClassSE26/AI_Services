@@ -46,6 +46,9 @@ dev = [
 [tool.setuptools.packages.find]
 include = ["app*"]
 
+[tool.setuptools.package-data]
+"app.services.stem_visual" = ["assets/*"]
+
 [tool.pytest.ini_options]
 addopts = [
     "-q",
@@ -108,3 +111,8 @@ warn_required_dynamic_aliases = true
 module = ["numpy", "numpy.*", "torch", "torch.*", "pix2tex.*"]
 follow_imports = "skip"
 follow_imports_for_stubs = true
+
+[tool.pyright]
+include = ["app"]
+exclude = [".venv", "venv"]
+reportIncompatibleVariableOverride = false

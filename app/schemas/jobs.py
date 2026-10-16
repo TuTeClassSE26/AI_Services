@@ -21,6 +21,7 @@ class JobType(StrEnum):
     DOCUMENT_PROCESS = "ai.document.process"
     EXERCISE_GENERATE = "ai.exercise.generate"
     ASSIGNMENT_GENERATE = "ai.assignment.generate"
+    VISUAL_GENERATE = "ai.visual.generate"
     STUDENT_ANALYZE = "ai.student.analyze"
     LEARNING_PATH_GENERATE = "ai.learning_path.generate"
     DOCUMENT_SUMMARIZE = "ai.document.summarize"
