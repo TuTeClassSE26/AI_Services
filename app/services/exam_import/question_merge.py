@@ -40,10 +40,12 @@ class UnfinishedQuestion:
 
 
 def stem_has_cau(content: str) -> bool:
+    """Check whether the stem contains a numbered question marker."""
     return bool(_HAS_CAU.search(content or ""))
 
 
 def stem_has_items(content: str) -> bool:
+    """Check whether the stem contains subquestion markers."""
     return bool(_HAS_ITEMS.search(content or ""))
 
 
@@ -104,13 +106,18 @@ def _merge_statements(
             by_id[label] = statement.model_copy(update={"id": label})
             continue
         existing = by_id[label]
-        longer = statement if len(statement.content) > len(existing.content) else existing
-        ids = list(dict.fromkeys([*existing.source_block_ids, *statement.source_block_ids]))
+        longer = (
+            statement if len(statement.content) > len(existing.content) else existing
+        )
+        ids = list(
+            dict.fromkeys([*existing.source_block_ids, *statement.source_block_ids])
+        )
         by_id[label] = longer.model_copy(update={"id": label, "source_block_ids": ids})
     return [by_id[label] for label in order]
 
 
 def mcq_choice_labels(question: StructuredQuestion) -> set[str]:
+    """Extract labels from multiple choice options."""
     labels: set[str] = set()
     for choice in question.choices:
         label = (choice.label or "").strip().upper()[:1]
@@ -144,6 +151,7 @@ def is_orphan_mcq_choices(question: StructuredQuestion) -> bool:
 
 
 def cau_number(stem: str) -> int | None:
+    """Extract the numbered question index from a stem."""
     match = _CAU_NUM_RE.search(stem or "")
     return int(match.group(1)) if match else None
 
@@ -161,6 +169,7 @@ def cau_numbers_in_blocks(blocks: list[DocumentBlock]) -> set[int]:
 
 
 def cau_numbers_in_questions(questions: list[StructuredQuestion]) -> set[int]:
+    """Collect numbered question indices from parsed questions."""
     numbers: set[int] = set()
     for question in questions:
         number = cau_number(question.stem or "")
@@ -173,6 +182,7 @@ def pages_for_cau_numbers(
     blocks: list[DocumentBlock],
     numbers: set[int],
 ) -> set[int]:
+    """Map numbered questions to their source pages."""
     pages: set[int] = set()
     if not numbers:
         return pages
@@ -189,6 +199,7 @@ def pages_for_cau_numbers(
 def unfinished_from_last_question(
     questions: list[StructuredQuestion],
 ) -> UnfinishedQuestion | None:
+    """Detect whether the final parsed question is incomplete."""
     if not questions:
         return None
     last = questions[-1]
@@ -303,7 +314,9 @@ def merge_split_essay_questions(
             if is_incomplete_dung_sai_question(prev):
                 if is_orphan_items(question.stem) or question.statements:
                     source_ids = list(
-                        dict.fromkeys([*prev.source_block_ids, *question.source_block_ids])
+                        dict.fromkeys(
+                            [*prev.source_block_ids, *question.source_block_ids]
+                        )
                     )
                     _, orphan_statements = split_stem_statements(question.stem)
                     statements = _merge_statements(
@@ -314,7 +327,9 @@ def merge_split_essay_questions(
                         update={
                             "stem": prev.stem,
                             "statements": statements,
-                            "question_type": "true_false" if statements else prev.question_type,
+                            "question_type": (
+                                "true_false" if statements else prev.question_type
+                            ),
                             "source_block_ids": source_ids,
                             "choices": [],
                             "answer": prev.answer or question.answer,
@@ -325,7 +340,9 @@ def merge_split_essay_questions(
                     stem_has_items(question.stem) or question.statements
                 ):
                     source_ids = list(
-                        dict.fromkeys([*prev.source_block_ids, *question.source_block_ids])
+                        dict.fromkeys(
+                            [*prev.source_block_ids, *question.source_block_ids]
+                        )
                     )
                     stem, lifted = split_stem_statements(question.stem)
                     statements = question.statements or lifted
@@ -333,7 +350,9 @@ def merge_split_essay_questions(
                         update={
                             "stem": stem or question.stem,
                             "statements": statements,
-                            "question_type": "true_false" if statements else question.question_type,
+                            "question_type": (
+                                "true_false" if statements else question.question_type
+                            ),
                             "source_block_ids": source_ids or question.source_block_ids,
                             "choices": [] if statements else question.choices,
                             "answer": question.answer or prev.answer,

@@ -118,9 +118,7 @@ _SECTION_INSTRUCTION = re.compile(
     r")"
 )
 _EXAM_END = re.compile(r"(?i)(?:^|\n)\s*hết\b")
-_CONTEXTUAL_CAU = re.compile(
-    r"(?i)(?:cho|từ|và|đến|tới|sau|các|trả lời|cho câu)\s+$"
-)
+_CONTEXTUAL_CAU = re.compile(r"(?i)(?:cho|từ|và|đến|tới|sau|các|trả lời|cho câu)\s+$")
 _RANGE_BEFORE_CAU = re.compile(r"(?:\d+)\s*[–\-−]\s*$")
 _SHARED_PREFIX = re.compile(
     r"(?i)(?:các câu|trả lời|cho câu|sử dụng|dựa vào|dựa trên|căn cứ)\s.{0,60}$"
@@ -145,6 +143,8 @@ class _PendingShared:
 
 @dataclass(frozen=True, slots=True)
 class HeadingCandidate:
+    """Represent heading candidate data."""
+
     label: str
     title: str
     purpose: str | None
@@ -161,6 +161,8 @@ class _Event:
 
 @dataclass
 class MarkerCandidate:
+    """Represent marker candidate data."""
+
     label: str
     content: str
     source_block_ids: list[UUID] = field(default_factory=list)
@@ -168,6 +170,8 @@ class MarkerCandidate:
 
 @dataclass
 class BodyPart:
+    """Represent body part data."""
+
     kind: Literal["text", "sub"]
     text: str = ""
     label: str = ""
@@ -176,6 +180,8 @@ class BodyPart:
 
 @dataclass
 class ParsedQuestionDraft:
+    """Represent parsed question draft data."""
+
     sequence: int | None
     body: list[BodyPart] = field(default_factory=list)
     choice_candidates: list[MarkerCandidate] = field(default_factory=list)
@@ -195,6 +201,7 @@ class ParsedQuestionDraft:
     has_multiple_choice_parent: bool = False
 
     def add_block(self, block: DocumentBlock) -> None:
+        """Append a source block to the current parsed question."""
         if block.block_id not in self.source_block_ids:
             self.source_block_ids.append(block.block_id)
         if block.page_number not in self.page_numbers:
@@ -204,19 +211,24 @@ class ParsedQuestionDraft:
         mathpix_type = str(block.metadata.get("mathpix_type") or "").strip().lower()
         if mathpix_type == "list_item":
             self.has_list_item = True
-        parent_type = str(block.metadata.get("parent_mathpix_type") or "").strip().lower()
+        parent_type = (
+            str(block.metadata.get("parent_mathpix_type") or "").strip().lower()
+        )
         if parent_type == "multiple_choice_block":
             self.has_multiple_choice_parent = True
 
     def mark_ambiguous(self, reason: str) -> None:
+        """Record why the parsed question is ambiguous."""
         self.ambiguous = True
         if reason not in self.reasons:
             self.reasons.append(reason)
 
     def stem(self) -> str:
+        """Assemble the question stem from parsed body parts."""
         return _join_stem_parts([part.text for part in self.body if part.text.strip()])
 
     def to_structured(self) -> StructuredQuestion | None:
+        """Convert the draft into the structured question schema."""
         stem = normalize_math_delimiters_outside_tables(
             normalize_mathpix_list_markup(self.stem())
         )
@@ -227,7 +239,12 @@ class ParsedQuestionDraft:
         if self.ambiguous:
             metadata["ambiguous"] = True
             metadata["ambiguous_reasons"] = list(self.reasons)
-        if self.section_label or self.section_title or self.section_purpose or self.section_kind:
+        if (
+            self.section_label
+            or self.section_title
+            or self.section_purpose
+            or self.section_kind
+        ):
             metadata["section"] = {
                 "label": self.section_label,
                 "title": self.section_title,
@@ -270,6 +287,8 @@ class ParsedQuestionDraft:
 
 @dataclass(frozen=True, slots=True)
 class ParseResult:
+    """Represent parse result data."""
+
     questions: tuple[StructuredQuestion, ...]
     ambiguous_questions: tuple[StructuredQuestion, ...]
     certain_questions: tuple[StructuredQuestion, ...]
@@ -280,6 +299,7 @@ class DeterministicQuestionParser:
     """Cut each question fully, then classify MCQ / TF / essay / UNKNOWN."""
 
     def parse(self, blocks: list[DocumentBlock]) -> ParseResult:
+        """Parse document blocks into question drafts."""
         events = _events_from_blocks(blocks)
         has_explicit = _has_explicit_question_marker(events)
         drafts: list[ParsedQuestionDraft] = []
@@ -431,9 +451,7 @@ class DeterministicQuestionParser:
             question for question in questions if question.metadata.get("ambiguous")
         )
         certain = tuple(
-            question
-            for question in questions
-            if not question.metadata.get("ambiguous")
+            question for question in questions if not question.metadata.get("ambiguous")
         )
         pending_ids = {visual.block_id for visual in pending_visuals}
         unassigned = tuple(
@@ -572,8 +590,7 @@ def _events_from_blocks(blocks: list[DocumentBlock]) -> list[_Event]:
 
 def _has_explicit_question_marker(events: list[_Event]) -> bool:
     return any(
-        event.kind == "line" and _QUESTION_MARKER.match(event.text)
-        for event in events
+        event.kind == "line" and _QUESTION_MARKER.match(event.text) for event in events
     )
 
 
@@ -719,7 +736,11 @@ def _numbered_run_rests(events: list[_Event], index: int, seq: int) -> list[str]
         if _match_heading(event.text) is not None or _QUESTION_MARKER.match(event.text):
             break
         numbered = _NUMBERED_Q.match(event.text)
-        if numbered and not _STEP_PREFIX.match(event.text) and int(numbered.group(1)) == expected:
+        if (
+            numbered
+            and not _STEP_PREFIX.match(event.text)
+            and int(numbered.group(1)) == expected
+        ):
             rests.append(numbered.group(2).strip())
             expected += 1
             continue
@@ -917,7 +938,8 @@ def _consume_body_line(
     if inline is not None:
         draft.add_block(block)
         assigned.add(block.block_id)
-        prefix = line[: _INLINE_STATEMENT.search(line).start()].strip()
+        statement_match = _INLINE_STATEMENT.search(line)
+        prefix = line[: statement_match.start()].strip() if statement_match else ""
         if prefix:
             draft.body.append(
                 BodyPart(kind="text", text=prefix, source_block_ids=[block.block_id])
@@ -940,7 +962,9 @@ def _consume_body_line(
     if _should_continue_open_marker(draft, block):
         _append_to_open(draft, line, block)
         return
-    draft.body.append(BodyPart(kind="text", text=line, source_block_ids=[block.block_id]))
+    draft.body.append(
+        BodyPart(kind="text", text=line, source_block_ids=[block.block_id])
+    )
     draft.last_kind = "text"
 
 
@@ -978,9 +1002,7 @@ def _parse_table_statement(line: str) -> tuple[str, str] | None:
         return None
     label, content = parsed
     extras = [
-        cell
-        for cell in cells[1:]
-        if cell and _VERDICT_HEADER.fullmatch(cell) is None
+        cell for cell in cells[1:] if cell and _VERDICT_HEADER.fullmatch(cell) is None
     ]
     if not content and extras:
         content = extras[0]
@@ -1040,7 +1062,9 @@ def _is_orphan_marker(line: str) -> bool:
     return False
 
 
-def _should_continue_open_marker(draft: ParsedQuestionDraft, block: DocumentBlock) -> bool:
+def _should_continue_open_marker(
+    draft: ParsedQuestionDraft, block: DocumentBlock
+) -> bool:
     subtype = str(block.metadata.get("mathpix_subtype") or "").strip().lower()
     if subtype in _CONTINUATION_SUBTYPES:
         return draft.last_kind in {"sub", "choice", "text"}
@@ -1050,7 +1074,9 @@ def _should_continue_open_marker(draft: ParsedQuestionDraft, block: DocumentBloc
     return draft.last_kind == "choice"
 
 
-def _append_to_open(draft: ParsedQuestionDraft, line: str, block: DocumentBlock) -> None:
+def _append_to_open(
+    draft: ParsedQuestionDraft, line: str, block: DocumentBlock
+) -> None:
     if draft.last_kind == "choice" and draft.choice_candidates:
         last = draft.choice_candidates[-1]
         last.content = _join_content(last.content, line)
@@ -1060,14 +1086,20 @@ def _append_to_open(draft: ParsedQuestionDraft, line: str, block: DocumentBlock)
         for part in reversed(draft.body):
             if part.kind == "sub":
                 part.text = _join_content(part.text, line)
-                part.source_block_ids = _merge_ids(part.source_block_ids, block.block_id)
+                part.source_block_ids = _merge_ids(
+                    part.source_block_ids, block.block_id
+                )
                 return
     if draft.body and draft.body[-1].kind == "text":
-        last = draft.body[-1]
-        last.text = _join_content(last.text, line)
-        last.source_block_ids = _merge_ids(last.source_block_ids, block.block_id)
+        last_part = draft.body[-1]
+        last_part.text = _join_content(last_part.text, line)
+        last_part.source_block_ids = _merge_ids(
+            last_part.source_block_ids, block.block_id
+        )
         return
-    draft.body.append(BodyPart(kind="text", text=line, source_block_ids=[block.block_id]))
+    draft.body.append(
+        BodyPart(kind="text", text=line, source_block_ids=[block.block_id])
+    )
     draft.last_kind = "text"
 
 
@@ -1080,7 +1112,9 @@ def _append_choice(
     if any(choice.label.upper() == label.upper() for choice in draft.choice_candidates):
         return
     draft.choice_candidates.append(
-        MarkerCandidate(label=label, content=content.strip(), source_block_ids=[block.block_id])
+        MarkerCandidate(
+            label=label, content=content.strip(), source_block_ids=[block.block_id]
+        )
     )
     draft.last_kind = "choice"
 
@@ -1294,9 +1328,7 @@ def _section_kind_from_chrome(text: str) -> str | None:
     return None
 
 
-def _heading_with_chrome_kind(
-    heading: HeadingCandidate, text: str
-) -> HeadingCandidate:
+def _heading_with_chrome_kind(heading: HeadingCandidate, text: str) -> HeadingCandidate:
     chrome = _section_kind_from_chrome(text)
     kind = "true_false" if chrome == "true_false" else (heading.kind or chrome)
     if kind == heading.kind:
@@ -1410,4 +1442,3 @@ def _apply_and_consume_shared(
     if pending.applied >= pending.sequences:
         return None
     return pending
-

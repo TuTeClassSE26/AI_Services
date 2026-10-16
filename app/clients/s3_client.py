@@ -212,6 +212,32 @@ class S3Client:
             )
         return bucket
 
+    async def put_object_if_absent(
+        self, s3_key: str, content: bytes, content_type: str
+    ) -> bool:
+        """Create immutable bytes conditionally; return false for an existing object."""
+        _validate_object_key(s3_key)
+
+        def create() -> bool:
+            try:
+                self._get_boto_client().put_object(
+                    Bucket=self._get_bucket_name(),
+                    Key=s3_key,
+                    Body=content,
+                    ContentType=content_type,
+                    IfNoneMatch="*",
+                )
+                return True
+            except ClientError as error:
+                if (
+                    error.response.get("ResponseMetadata", {}).get("HTTPStatusCode")
+                    == 412
+                ):
+                    return False
+                _raise_mapped_error(error, s3_key=s3_key)
+
+        return await asyncio.to_thread(create)
+
     async def get_object(self, s3_key: str) -> bytes:
         """Download an S3 object's bytes without blocking the event loop."""
         _validate_object_key(s3_key)

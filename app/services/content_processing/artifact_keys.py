@@ -38,6 +38,14 @@ def build_processed_key(
     return f"{_job_prefix(job_id, artifact_prefix)}/processed.json"
 
 
+def build_teacher_reference_key(
+    job_id: UUID,
+    artifact_prefix: str = DEFAULT_ARTIFACT_PREFIX,
+) -> str:
+    """Return the idempotent teacher-reference JSON key."""
+    return f"{_job_prefix(job_id, artifact_prefix)}/teacher-reference.json"
+
+
 def build_crop_key(
     job_id: UUID,
     role: AttachmentRole | str,

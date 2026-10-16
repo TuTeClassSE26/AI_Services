@@ -84,6 +84,10 @@ from app.services.exam_import_stages import (
     StoredExamImportArtifacts,
     StructureResolver,
 )
+from app.services.stem_visual.pipeline import StemVisualPipeline
+from app.services.stem_visual.production import ProductionVisualExecutor
+from app.services.stem_visual.shared_store import SharedVisualStore
+from app.services.stem_visual.tikz_renderer import TikzSvgRenderer
 from app.workers.handlers.assignment_generation_handler import (
     AssignmentGenerationHandler,
 )
@@ -92,6 +96,7 @@ from app.workers.handlers.document_preview_handler import DocumentPreviewHandler
 from app.workers.handlers.essay_grading_handler import EssayGradingHandler
 from app.workers.handlers.exam_import_handler import ExamImportHandler
 from app.workers.handlers.question_edit_handler import QuestionEditHandler
+from app.workers.handlers.visual_generation_handler import VisualGenerationHandler
 from app.workers.runtime import WorkerRuntime
 
 logger = logging.getLogger(__name__)
@@ -716,6 +721,25 @@ def build_worker_runtime(
         )
     )
 
+    visual_pipeline = StemVisualPipeline()
+    visual_executor = None
+    if settings.stem_visual_v2_enabled:
+        visual_executor = ProductionVisualExecutor(
+            SharedVisualStore(
+                S3Client(settings), profile=settings.stem_visual_storage_profile
+            ),
+            TikzSvgRenderer(settings.stem_visual_renderer_image),
+            renderer_version=settings.stem_visual_renderer_version,
+            config_version=settings.stem_visual_config_version,
+        )
+    runtime.register_visual_generation_handler(
+        VisualGenerationHandler(
+            pipeline=visual_pipeline,
+            event_publisher=runtime.event_publisher,
+            v2_executor=visual_executor,
+        )
+    )
+
     # 3. Register Content Process Handler
     resolved_content = content_pipeline or build_content_processing_pipeline(settings)
     runtime.register_content_process_handler(
@@ -747,8 +771,12 @@ def build_assignment_generation_pipeline(
     settings: Settings,
 ) -> AssignmentGenerationPipeline:
     """Compose assignment generation with the shared retrieval and rubric services."""
-    assignment_model = settings.openai_assignment_chat_model.strip() or settings.openai_chat_model
-    assignment_settings = settings.model_copy(update={"openai_chat_model": assignment_model})
+    assignment_model = (
+        settings.openai_assignment_chat_model.strip() or settings.openai_chat_model
+    )
+    assignment_settings = settings.model_copy(
+        update={"openai_chat_model": assignment_model}
+    )
     retrieval_service = build_retrieval_service(settings)
     llm_client = OpenAIClient(assignment_settings)
     return AssignmentGenerationPipeline(

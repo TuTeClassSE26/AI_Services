@@ -102,8 +102,7 @@ _ACCENT_CMD = re.compile(
 _UPPER_PAIR = re.compile(r"^[A-Z]{2,4}$")
 _LOWER_VEC_IDENT = re.compile(r"^[a-z](?:_\{[^{}]+\}|_\d+)?$")
 _POINTISH = re.compile(
-    r"(?:\\(?:mathrm|mathbf|mathit|boldsymbol)\{)?([A-Za-z])\}?"
-    r"(?:\\left)?\("
+    r"(?:\\(?:mathrm|mathbf|mathit|boldsymbol)\{)?([A-Za-z])\}?" r"(?:\\left)?\("
 )
 _LEADING_LETTER = re.compile(
     r"^(?:\\scriptstyle)?"
@@ -132,6 +131,7 @@ def normalize_latex(raw: str | None) -> str:
 
 
 def similarity_ratio(a: str, b: str) -> float:
+    """Measure normalized text similarity between formula candidates."""
     if not a and not b:
         return 1.0
     if not a or not b:
@@ -140,6 +140,7 @@ def similarity_ratio(a: str, b: str) -> float:
 
 
 def looks_like_math_expression(latex: str | None) -> bool:
+    """Identify text with the structure of a math expression."""
     if not latex or not latex.strip():
         return False
     raw = latex.strip().strip("$")
@@ -153,6 +154,7 @@ def looks_like_math_expression(latex: str | None) -> bool:
 
 
 def has_invalid_latex(latex: str | None) -> bool:
+    """Detect malformed LaTeX in a formula candidate."""
     if not latex:
         return False
     if _INVALID_LATEX.search(latex):
@@ -181,6 +183,7 @@ def looks_like_ocr_garbage(latex: str | None) -> bool:
 
 
 def math_structure_conflict(azure_latex: str | None, pix_latex: str | None) -> bool:
+    """Detect incompatible mathematical structure between candidates."""
     a = normalize_latex(azure_latex)
     b = normalize_latex(pix_latex)
     if not a or not b:
@@ -228,6 +231,7 @@ def _cmd_argument(text: str, after_cmd: int) -> tuple[str | None, int]:
 
 
 def extract_accent_pairs(latex: str | None) -> list[tuple[str, str, str]]:
+    """Find letter pairs carrying vector or segment accents."""
     if not latex:
         return []
     found: list[tuple[str, str, str]] = []
@@ -246,24 +250,29 @@ def extract_accent_pairs(latex: str | None) -> list[tuple[str, str, str]]:
 
 
 def uses_segment_on_pairs(latex: str | None) -> bool:
+    """Check whether named pairs use segment notation."""
     return any(fam == "segment" for fam, _cmd, _ident in extract_accent_pairs(latex))
 
 
 def uses_lower_segment_vector(latex: str | None) -> bool:
+    """Check whether lowercase segment vectors appear."""
     if not latex:
         return False
     for match in re.finditer(r"\\(overline|bar)(?![a-zA-Z])", latex):
         arg, end = _cmd_argument(latex, match.end())
         if arg and _LOWER_VEC_IDENT.match(arg):
             return True
-        if arg and re.fullmatch(r"[a-z]", arg) and re.match(
-            r"_\{[^{}]+\}|_\d+", latex[end:]
+        if (
+            arg
+            and re.fullmatch(r"[a-z]", arg)
+            and re.match(r"_\{[^{}]+\}|_\d+", latex[end:])
         ):
             return True
     return False
 
 
 def geometry_semantic_hint(paragraph: str | None, latex: str | None) -> str:
+    """Identify geometric context for formula interpretation."""
     para = paragraph or ""
     if _SEGMENT_HINTS.search(para):
         return "segment"
@@ -282,6 +291,7 @@ def has_semantic_ambiguity(
     pix_latex: str | None,
     hint: str,
 ) -> bool:
+    """Detect ambiguous segment and vector notation."""
     fa = {fam for fam, _c, _i in extract_accent_pairs(azure_latex)}
     fp = {fam for fam, _c, _i in extract_accent_pairs(pix_latex)}
     used = fa | fp
@@ -293,6 +303,7 @@ def has_semantic_ambiguity(
 
 
 def rewrite_segment_pairs_to_vectors(latex: str) -> str:
+    """Rewrite geometric segment pairs as vectors when supported."""
     out: list[str] = []
     i = 0
     while i < len(latex):
@@ -317,6 +328,7 @@ def rewrite_segment_pairs_to_vectors(latex: str) -> str:
 
 
 def best_vector_rewrite(azure_latex: str | None, pix_latex: str | None) -> str | None:
+    """Choose the strongest vector notation rewrite."""
     for candidate in (azure_latex, pix_latex):
         if not candidate:
             continue
@@ -332,6 +344,7 @@ def best_vector_rewrite(azure_latex: str | None, pix_latex: str | None) -> str |
 
 
 def leading_math_letter(latex: str | None) -> str | None:
+    """Extract the first mathematical letter from text."""
     if not latex:
         return None
     compact = re.sub(r"\s+", "", latex.strip().strip("$"))
@@ -341,6 +354,7 @@ def leading_math_letter(latex: str | None) -> str | None:
 
 
 def looks_like_named_point(latex: str | None) -> bool:
+    """Identify notation that names a geometric point."""
     if not latex:
         return False
     compact = re.sub(r"\s+", "", latex.strip().strip("$"))
@@ -412,6 +426,7 @@ def prefer_azure_on_identity(
 
 
 def single_plain_letter(latex: str | None) -> str | None:
+    """Return a lone unaccented letter when present."""
     if not latex or looks_like_math_expression(latex):
         return None
     text = re.sub(r"\s+", "", latex.strip().strip("$"))
@@ -432,6 +447,7 @@ def _looks_math_token(tok: str) -> bool:
 
 
 def all_placeholder_neighbors(paragraph: str | None) -> list[tuple[str, str]]:
+    """Find all neighboring formula placeholder tokens."""
     para = paragraph or ""
     out: list[tuple[str, str]] = []
     for match in _PLACEHOLDER_RE.finditer(para):
@@ -475,6 +491,7 @@ def false_positive_letter(
 
 
 def mcq_option_context(paragraph: str | None) -> bool:
+    """Identify whether text belongs to a multiple choice option."""
     para = paragraph or ""
     labels = {m.group(1).upper() for m in _OPTION_LABEL.finditer(" " + para)}
     if len(labels) >= 2:
@@ -483,6 +500,7 @@ def mcq_option_context(paragraph: str | None) -> bool:
 
 
 def strip_leading_choice_label(latex: str | None) -> tuple[str | None, str]:
+    """Remove a leading multiple choice option label."""
     raw = (latex or "").strip()
     if not raw:
         return None, ""
@@ -495,6 +513,7 @@ def strip_leading_choice_label(latex: str | None) -> tuple[str | None, str]:
 
 
 def is_simple_choice_value(rest: str) -> bool:
+    """Check whether an option contains a simple answer value."""
     text = (rest or "").strip().strip("$")
     if not text or len(text) > 48:
         return False
@@ -509,6 +528,7 @@ def apply_mcq_label_strip(
     pix_latex: str | None,
     nearest_paragraph: str | None,
 ) -> dict[str, str] | None:
+    """Remove option labels from parsed multiple choice values."""
     if not mcq_option_context(nearest_paragraph):
         return None
     a_lab, a_rest = strip_leading_choice_label(azure_latex)
@@ -567,9 +587,7 @@ def nearest_text_for_block(
     if not same_page:
         return ""
     try:
-        index = next(
-            i for i, b in enumerate(blocks) if b.block_id == block.block_id
-        )
+        index = next(i for i, b in enumerate(blocks) if b.block_id == block.block_id)
     except StopIteration:
         index = 0
     before = [
@@ -709,11 +727,15 @@ def resolve_formula_block(
     lower_vec = uses_lower_segment_vector(azure_val) or uses_lower_segment_vector(
         pix_val
     )
-    if suggested and semantic_hint == "vector" and (
-        semantic_ambiguity
-        or uses_segment_on_pairs(azure_val)
-        or uses_segment_on_pairs(pix_val)
-        or lower_vec
+    if (
+        suggested
+        and semantic_hint == "vector"
+        and (
+            semantic_ambiguity
+            or uses_segment_on_pairs(azure_val)
+            or uses_segment_on_pairs(pix_val)
+            or lower_vec
+        )
     ):
         return {
             "formula_decision": "lock",
@@ -764,10 +786,12 @@ def resolve_formula_block(
         if looks_like_ocr_garbage(chosen):
             return {
                 "formula_decision": "needs_llm",
-                "chosen_latex": azure_val if not looks_like_ocr_garbage(azure_val) else "",
-                "chosen_source": "azure"
-                if not looks_like_ocr_garbage(azure_val)
-                else "none",
+                "chosen_latex": (
+                    azure_val if not looks_like_ocr_garbage(azure_val) else ""
+                ),
+                "chosen_source": (
+                    "azure" if not looks_like_ocr_garbage(azure_val) else "none"
+                ),
                 "formula_reason": f"similar_but_garbage sim={sim:.2f}",
             }
         return {

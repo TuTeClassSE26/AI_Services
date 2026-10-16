@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from enum import Enum
+from enum import StrEnum
 from typing import Literal
 
 _MCQ_MIN_CHOICES = 2
@@ -26,7 +26,7 @@ _ESSAY_SUBTASK = re.compile(
 )
 
 
-class InternalQuestionKind(str, Enum):
+class InternalQuestionKind(StrEnum):
     """Internal structure before the public ``mcq`` | ``true_false`` | ``essay`` contract."""
 
     MCQ = "mcq"

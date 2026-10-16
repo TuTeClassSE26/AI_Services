@@ -1,7 +1,7 @@
 """Provider-agnostic LLM structure resolver for exam import questions."""
 
-import json
 import hashlib
+import json
 import logging
 import re
 from collections import defaultdict
@@ -29,17 +29,16 @@ from app.schemas.exam_imports import (
     ReviewIssueType,
     StructuredQuestion,
 )
+from app.services.exam_import.formula_decision import looks_like_ocr_garbage
 from app.services.exam_import.gpt_batch_checkpoint import GptBatchCheckpoint
+from app.services.exam_import.latex_postprocess import (
+    apply_latex_postprocess,
+)
 from app.services.exam_import.markdown_math import (
     first_markdown_image_filename,
     normalize_math_delimiters_outside_tables,
 )
-from app.services.exam_import.latex_postprocess import (
-    apply_latex_postprocess,
-)
 from app.services.exam_import.media_crop import CroppedMedia
-from app.services.exam_import.question_merge import split_stem_statements
-from app.services.exam_import.formula_decision import looks_like_ocr_garbage
 from app.services.exam_import.question_merge import (
     UnfinishedQuestion,
     cau_numbers_in_blocks,
@@ -47,6 +46,7 @@ from app.services.exam_import.question_merge import (
     merge_split_questions,
     pages_for_cau_numbers,
     sort_questions_by_source_order,
+    split_stem_statements,
     unfinished_from_last_question,
 )
 
@@ -601,9 +601,8 @@ class LLMStructureResolver:
                 len(batch_blocks),
                 len(batch_crops),
             )
-            if (
-                len(batch_blocks) <= self._max_blocks_per_batch
-                or (single_page_doc and page_has_cau_markers)
+            if len(batch_blocks) <= self._max_blocks_per_batch or (
+                single_page_doc and page_has_cau_markers
             ):
                 page_questions = await self._resolve_chunk(
                     batch_blocks,
@@ -664,9 +663,7 @@ class LLMStructureResolver:
 
         block_ids = {block.block_id for block in recovery_blocks}
         recovery_issues = [issue for issue in issues if issue.block_id in block_ids]
-        recovery_crops = [
-            crop for crop in media_crops if crop.block_id in block_ids
-        ]
+        recovery_crops = [crop for crop in media_crops if crop.block_id in block_ids]
         logger.info(
             "Structure recovery pass missing_cau=%s blocks=%s",
             sorted(missing) if missing else "tail-pages",
@@ -717,11 +714,7 @@ class LLMStructureResolver:
         max_document_page = max(block.page_number for block in blocks)
         if max_question_page >= max_document_page:
             return []
-        return [
-            block
-            for block in blocks
-            if block.page_number >= max_question_page
-        ]
+        return [block for block in blocks if block.page_number >= max_question_page]
 
     async def _resolve_chunk(
         self,
@@ -839,9 +832,7 @@ class LLMStructureResolver:
             ) from exc
 
         valid_images = {
-            crop.filename
-            for crop in media_crops
-            if crop.kind in {"figure", "table"}
+            crop.filename for crop in media_crops if crop.kind in {"figure", "table"}
         }
         questions: list[StructuredQuestion] = []
         for q in response.questions:
@@ -985,7 +976,9 @@ class LLMStructureResolver:
 
         grounded: list[StructuredQuestion] = []
         for question in questions:
-            valid_sources = [bid for bid in question.source_block_ids if bid in known_ids]
+            valid_sources = [
+                bid for bid in question.source_block_ids if bid in known_ids
+            ]
             if not valid_sources:
                 logger.info(
                     "Dropping question without grounded source_block_ids sequence=%s",
@@ -1015,9 +1008,7 @@ class LLMStructureResolver:
         OLE-heavy DOCX); ``QuestionMarkerCountRule`` still warns in post-validate.
         """
         del blocks  # markers intentionally not used for hard filtering
-        with_text = [
-            q for q in questions if cls._has_text_source(q, blocks_by_id)
-        ]
+        with_text = [q for q in questions if cls._has_text_source(q, blocks_by_id)]
         if with_text and len(with_text) < len(questions):
             logger.info(
                 "Filtered formula-only invented questions kept=%s dropped=%s",
@@ -1064,9 +1055,7 @@ class LLMStructureResolver:
             choice.model_copy(update={"content": _fill(choice.content)})
             for choice in question.choices
         ]
-        return question.model_copy(
-            update={"stem": filled_stem, "choices": new_choices}
-        )
+        return question.model_copy(update={"stem": filled_stem, "choices": new_choices})
 
     @classmethod
     def _scrub_forbidden_formula_text(
@@ -1140,7 +1129,11 @@ class LLMStructureResolver:
         chosen = (meta.get("chosen_latex") or "").strip()
         if decision == "not_formula" and chosen:
             return chosen
-        if decision == "lock" and chosen and not _FORMULA_PLACEHOLDER_RE.fullmatch(chosen):
+        if (
+            decision == "lock"
+            and chosen
+            and not _FORMULA_PLACEHOLDER_RE.fullmatch(chosen)
+        ):
             if looks_like_ocr_garbage(chosen):
                 return None
             return _format_math_hint(chosen, plain=False)
@@ -1321,9 +1314,9 @@ class LLMStructureResolver:
                         "decision": decision or "needs_llm",
                         "semantic_hint": meta.get("semantic_hint"),
                         "suggested_latex": meta.get("suggested_latex"),
-                        "suspect_not_formula": meta.get("formula_reason", "").startswith(
-                            "false_positive"
-                        )
+                        "suspect_not_formula": meta.get(
+                            "formula_reason", ""
+                        ).startswith("false_positive")
                         or "suspect" in str(meta.get("formula_reason", "")),
                     }
                 )
@@ -1495,9 +1488,7 @@ def enrich_table_stems(
 ) -> list[StructuredQuestion]:
     """Append OCR text under a table when the stem clearly ends before the question."""
     del media_crops  # reserved for future filename→block mapping
-    table_blocks = [
-        block for block in blocks if block.block_type == BlockType.TABLE
-    ]
+    table_blocks = [block for block in blocks if block.block_type == BlockType.TABLE]
     if not questions or not table_blocks:
         return questions
 
@@ -1530,9 +1521,7 @@ def enrich_table_stems(
             if candidate and not follow:
                 follow = candidate
         if follow and follow not in content:
-            out.append(
-                question.model_copy(update={"stem": content + "\n\n" + follow})
-            )
+            out.append(question.model_copy(update={"stem": content + "\n\n" + follow}))
         else:
             out.append(question)
     return out
@@ -1552,26 +1541,27 @@ def _apply_cut_classifications(
 ) -> list[StructuredQuestion]:
     """Keep parser stems and block ids; apply GPT type and any recovered choices."""
     applied: list[StructuredQuestion] = []
+    pairs: list[tuple[StructuredQuestion, CutClassificationItem | None]]
     if len(items) == len(originals):
-        pairs = list(zip(originals, items, strict=True))
+        pairs = [(orig, item) for orig, item in zip(originals, items, strict=True)]
     else:
         by_sequence: dict[int, CutClassificationItem] = {}
         leftover: list[CutClassificationItem] = []
-        for item in items:
-            if item.sequence is not None and item.sequence not in by_sequence:
-                by_sequence[item.sequence] = item
+        for c_item in items:
+            if c_item.sequence is not None and c_item.sequence not in by_sequence:
+                by_sequence[c_item.sequence] = c_item
             else:
-                leftover.append(item)
+                leftover.append(c_item)
         leftover_index = 0
         pairs = []
         for original in originals:
-            item: CutClassificationItem | None = None
+            selected_item: CutClassificationItem | None = None
             if original.sequence is not None:
-                item = by_sequence.pop(original.sequence, None)
-            if item is None and leftover_index < len(leftover):
-                item = leftover[leftover_index]
+                selected_item = by_sequence.pop(original.sequence, None)
+            if selected_item is None and leftover_index < len(leftover):
+                selected_item = leftover[leftover_index]
                 leftover_index += 1
-            pairs.append((original, item))
+            pairs.append((original, selected_item))
 
     for original, item in pairs:
         if item is None:
@@ -1721,12 +1711,14 @@ def _preferred_formula_hint(
         else _PREFERRED_CANDIDATE_SOURCES
     )
     for source in order:
-        value = values_by_source.get(source)
-        if value:
-            return value
+        selected_value = values_by_source.get(source)
+        if selected_value:
+            return selected_value
     text = (block.text or "").strip()
-    if text and not looks_like_ocr_garbage(text) and not _FORMULA_PLACEHOLDER_RE.fullmatch(
+    if (
         text
+        and not looks_like_ocr_garbage(text)
+        and not _FORMULA_PLACEHOLDER_RE.fullmatch(text)
     ):
         return block.text
     return None

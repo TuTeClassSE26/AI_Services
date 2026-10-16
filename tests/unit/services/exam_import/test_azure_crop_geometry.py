@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import pymupdf
 import pytest
-
 from app.schemas.exam_imports import BoundingBox
 from app.services.exam_import.azure_crop_geometry import (
     INCH_TO_POINT,

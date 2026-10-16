@@ -49,7 +49,9 @@ class ObjectStorageUploader(Protocol):
         content: bytes,
         content_type: str,
         /,
-    ) -> None: ...
+    ) -> None:
+        """Store bytes under the requested artifact key."""
+        ...
 
 
 class S3Uploader(Protocol):
@@ -60,7 +62,9 @@ class S3Uploader(Protocol):
         s3_key: str,
         content: bytes,
         content_type: str,
-    ) -> None: ...
+    ) -> None:
+        """Store bytes under the requested artifact key."""
+        ...
 
 
 class S3ExamImportArtifactStore:
@@ -230,7 +234,9 @@ class S3ExamImportArtifactStore:
 
     async def _save_mathpix_artifacts(self, job_id: UUID) -> None:
         result = (
-            self._mathpix_processor.result if self._mathpix_processor is not None else None
+            self._mathpix_processor.result
+            if self._mathpix_processor is not None
+            else None
         )
         if result is None:
             return

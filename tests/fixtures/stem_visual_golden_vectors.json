@@ -1,0 +1,185 @@
+[
+  {
+    "name": "mcq-vietnamese",
+    "input": {
+      "backendQuestionId": "22222222-2222-2222-2222-222222222222",
+      "choices": [
+        {
+          "content": "3",
+          "label": "A"
+        },
+        {
+          "content": "4",
+          "label": "B"
+        }
+      ],
+      "correctLabels": [
+        "B"
+      ],
+      "finalAnswer": "",
+      "jobId": "11111111-1111-1111-1111-111111111111",
+      "questionType": "mcq",
+      "questionVersion": 1,
+      "rejectReasons": [],
+      "sequence": 7,
+      "solution": "C?nh b?ng 4.\nKi?m tra \"??p ?n\" <??ng>.",
+      "solutionMethod": null,
+      "statements": [],
+      "stem": "Cho tam gi?c ABC vu?ng t?i A. T?nh c?nh BC?",
+      "verificationStatus": "passed"
+    },
+    "canonical": "{\"backendQuestionId\":\"22222222-2222-2222-2222-222222222222\",\"choices\":[{\"content\":\"3\",\"label\":\"A\"},{\"content\":\"4\",\"label\":\"B\"}],\"correctLabels\":[\"B\"],\"finalAnswer\":\"\",\"jobId\":\"11111111-1111-1111-1111-111111111111\",\"questionType\":\"mcq\",\"questionVersion\":1,\"rejectReasons\":[],\"sequence\":7,\"solution\":\"C?nh b?ng 4.\\nKi?m tra \\\"??p ?n\\\" <??ng>.\",\"solutionMethod\":null,\"statements\":[],\"stem\":\"Cho tam gi?c ABC vu?ng t?i A. T?nh c?nh BC?\",\"verificationStatus\":\"passed\"}",
+    "sha256": "b30a3a526c5c894b777e7636122ba1d9559a0d3a6fcd8cf0d4fadde724fb5b32"
+  },
+  {
+    "name": "tf-null-verdict",
+    "input": {
+      "backendQuestionId": "22222222-2222-2222-2222-222222222222",
+      "choices": [],
+      "correctLabels": [],
+      "finalAnswer": "",
+      "jobId": "11111111-1111-1111-1111-111111111111",
+      "questionType": "true_false",
+      "questionVersion": 1,
+      "rejectReasons": [],
+      "sequence": 7,
+      "solution": "X?t t?ng m?nh ??.",
+      "solutionMethod": null,
+      "statements": [
+        {
+          "content": "AB vu?ng g?c AC",
+          "id": "a",
+          "isCorrect": true,
+          "modelIsCorrect": null
+        }
+      ],
+      "stem": "??nh gi? m?nh ?? sau.",
+      "verificationStatus": "passed"
+    },
+    "canonical": "{\"backendQuestionId\":\"22222222-2222-2222-2222-222222222222\",\"choices\":[],\"correctLabels\":[],\"finalAnswer\":\"\",\"jobId\":\"11111111-1111-1111-1111-111111111111\",\"questionType\":\"true_false\",\"questionVersion\":1,\"rejectReasons\":[],\"sequence\":7,\"solution\":\"X?t t?ng m?nh ??.\",\"solutionMethod\":null,\"statements\":[{\"content\":\"AB vu?ng g?c AC\",\"id\":\"a\",\"isCorrect\":true,\"modelIsCorrect\":null}],\"stem\":\"??nh gi? m?nh ?? sau.\",\"verificationStatus\":\"passed\"}",
+    "sha256": "8e93904d17710c59468d7ebcda885160b1f85bdb39cd50aaf8d4e6b35975dbd7"
+  },
+  {
+    "name": "essay-decimal-reference",
+    "input": {
+      "backendQuestionId": "22222222-2222-2222-2222-222222222222",
+      "choices": [],
+      "correctLabels": [],
+      "finalAnswer": "4",
+      "jobId": "11111111-1111-1111-1111-111111111111",
+      "questionType": "essay",
+      "questionVersion": 1,
+      "rejectReasons": [],
+      "sequence": 7,
+      "solution": "",
+      "solutionMethod": {
+        "checkpoints": [
+          {
+            "criteria": "",
+            "expectedOutcome": "BC = 4",
+            "isMandatory": true,
+            "maxScore": 1.5,
+            "name": "?p d?ng ??nh l?",
+            "relativeWeight": null,
+            "stepOrder": 1
+          }
+        ],
+        "isPrimary": true,
+        "methodId": "M01",
+        "methodName": "C?ch gi?i ch?nh"
+      },
+      "statements": [],
+      "stem": "Cho tam gi?c ABC vu?ng t?i A. T?nh c?nh BC?",
+      "verificationStatus": "passed"
+    },
+    "canonical": "{\"backendQuestionId\":\"22222222-2222-2222-2222-222222222222\",\"choices\":[],\"correctLabels\":[],\"finalAnswer\":\"4\",\"jobId\":\"11111111-1111-1111-1111-111111111111\",\"questionType\":\"essay\",\"questionVersion\":1,\"rejectReasons\":[],\"sequence\":7,\"solution\":\"\",\"solutionMethod\":{\"checkpoints\":[{\"criteria\":\"\",\"expectedOutcome\":\"BC = 4\",\"isMandatory\":true,\"maxScore\":1.5,\"name\":\"?p d?ng ??nh l?\",\"relativeWeight\":null,\"stepOrder\":1}],\"isPrimary\":true,\"methodId\":\"M01\",\"methodName\":\"C?ch gi?i ch?nh\"},\"statements\":[],\"stem\":\"Cho tam gi?c ABC vu?ng t?i A. T?nh c?nh BC?\",\"verificationStatus\":\"passed\"}",
+    "sha256": "2b46e28ee9cb698d8d0e24a0d66e988e5f664d5c43b2d14d5026cd56b83ff159"
+  },
+  {
+    "name": "essay-reference-changed",
+    "input": {
+      "backendQuestionId": "22222222-2222-2222-2222-222222222222",
+      "choices": [],
+      "correctLabels": [],
+      "finalAnswer": "4",
+      "jobId": "11111111-1111-1111-1111-111111111111",
+      "questionType": "essay",
+      "questionVersion": 1,
+      "rejectReasons": [],
+      "sequence": 7,
+      "solution": "",
+      "solutionMethod": {
+        "checkpoints": [
+          {
+            "criteria": "",
+            "expectedOutcome": "BC = 4",
+            "isMandatory": true,
+            "maxScore": 1.5,
+            "name": "?p d?ng ??nh l?",
+            "relativeWeight": null,
+            "stepOrder": 1
+          }
+        ],
+        "isPrimary": true,
+        "methodId": "M01",
+        "methodName": "C?ch gi?i m?i"
+      },
+      "statements": [],
+      "stem": "Cho tam gi?c ABC vu?ng t?i A. T?nh c?nh BC?",
+      "verificationStatus": "passed"
+    },
+    "canonical": "{\"backendQuestionId\":\"22222222-2222-2222-2222-222222222222\",\"choices\":[],\"correctLabels\":[],\"finalAnswer\":\"4\",\"jobId\":\"11111111-1111-1111-1111-111111111111\",\"questionType\":\"essay\",\"questionVersion\":1,\"rejectReasons\":[],\"sequence\":7,\"solution\":\"\",\"solutionMethod\":{\"checkpoints\":[{\"criteria\":\"\",\"expectedOutcome\":\"BC = 4\",\"isMandatory\":true,\"maxScore\":1.5,\"name\":\"?p d?ng ??nh l?\",\"relativeWeight\":null,\"stepOrder\":1}],\"isPrimary\":true,\"methodId\":\"M01\",\"methodName\":\"C?ch gi?i m?i\"},\"statements\":[],\"stem\":\"Cho tam gi?c ABC vu?ng t?i A. T?nh c?nh BC?\",\"verificationStatus\":\"passed\"}",
+    "sha256": "7593dc265eb851885275ed8d92c93c8841b1a2fb248c8006929e52a3cc1ec21b"
+  },
+  {
+    "name": "mcq-needs-review",
+    "input": {
+      "backendQuestionId": "22222222-2222-2222-2222-222222222222",
+      "choices": [
+        {
+          "content": "3",
+          "label": "A"
+        },
+        {
+          "content": "4",
+          "label": "B"
+        }
+      ],
+      "correctLabels": [
+        "B"
+      ],
+      "finalAnswer": "",
+      "jobId": "11111111-1111-1111-1111-111111111111",
+      "questionType": "mcq",
+      "questionVersion": 1,
+      "rejectReasons": [
+        "llm_verifier_unsure"
+      ],
+      "sequence": 7,
+      "solution": "C?nh b?ng 4.\nKi?m tra \"??p ?n\" <??ng>.",
+      "solutionMethod": null,
+      "statements": [],
+      "stem": "Cho tam gi?c ABC vu?ng t?i A. T?nh c?nh BC?",
+      "verificationStatus": "needs_review"
+    },
+    "canonical": "{\"backendQuestionId\":\"22222222-2222-2222-2222-222222222222\",\"choices\":[{\"content\":\"3\",\"label\":\"A\"},{\"content\":\"4\",\"label\":\"B\"}],\"correctLabels\":[\"B\"],\"finalAnswer\":\"\",\"jobId\":\"11111111-1111-1111-1111-111111111111\",\"questionType\":\"mcq\",\"questionVersion\":1,\"rejectReasons\":[\"llm_verifier_unsure\"],\"sequence\":7,\"solution\":\"C?nh b?ng 4.\\nKi?m tra \\\"??p ?n\\\" <??ng>.\",\"solutionMethod\":null,\"statements\":[],\"stem\":\"Cho tam gi?c ABC vu?ng t?i A. T?nh c?nh BC?\",\"verificationStatus\":\"needs_review\"}",
+    "sha256": "cd836486c6003989f402852d2218cc3bf4dc382bcbbe87826274230942e3b1dd"
+  },
+  {
+    "name": "unicode-null-number-defaults",
+    "input": {
+      "array": [
+        true,
+        false,
+        2
+      ],
+      "empty": {},
+      "fraction": 1e-28,
+      "null": null,
+      "text": "Ti?ng Vi?t / ??    ",
+      "zero": 0
+    },
+    "canonical": "{\"array\":[true,false,2],\"empty\":{},\"fraction\":0.0000000000000000000000000001,\"null\":null,\"text\":\"Ti?ng Vi?t / ??    \",\"zero\":0}",
+    "sha256": "21ca90b4ff7e734f095594e37ac7bec0502f6ff873ee2cc06463b035f56daf1e"
+  }
+]

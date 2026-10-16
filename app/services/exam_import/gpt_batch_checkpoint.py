@@ -17,6 +17,18 @@ from app.services.exam_import.artifact_keys import (
 logger = logging.getLogger(__name__)
 
 
+class CheckpointStorage(Protocol):
+    """Read and write checkpoint bytes through object storage."""
+
+    async def get_object(self, s3_key: str) -> bytes:
+        """Fetch checkpoint bytes for an existing key."""
+        ...
+
+    async def put_bytes(self, s3_key: str, content: bytes, content_type: str) -> None:
+        """Persist checkpoint bytes under the given key."""
+        ...
+
+
 class GptBatchCheckpoint(Protocol):
     """Load/save structured questions for one GPT batch fingerprint."""
 
@@ -24,14 +36,18 @@ class GptBatchCheckpoint(Protocol):
         self,
         job_id: UUID,
         fingerprint: str,
-    ) -> list[StructuredQuestion] | None: ...
+    ) -> list[StructuredQuestion] | None:
+        """Load a saved batch checkpoint when one exists."""
+        ...
 
     async def save(
         self,
         job_id: UUID,
         fingerprint: str,
         questions: list[StructuredQuestion],
-    ) -> None: ...
+    ) -> None:
+        """Persist the current batch checkpoint."""
+        ...
 
 
 class InMemoryGptBatchCheckpoint:
@@ -45,6 +61,7 @@ class InMemoryGptBatchCheckpoint:
         job_id: UUID,
         fingerprint: str,
     ) -> list[StructuredQuestion] | None:
+        """Load a saved batch checkpoint when one exists."""
         cached = self._items.get((str(job_id), fingerprint))
         if cached is None:
             return None
@@ -56,6 +73,7 @@ class InMemoryGptBatchCheckpoint:
         fingerprint: str,
         questions: list[StructuredQuestion],
     ) -> None:
+        """Persist the current batch checkpoint."""
         self._items[(str(job_id), fingerprint)] = list(questions)
 
 
@@ -64,7 +82,7 @@ class S3GptBatchCheckpoint:
 
     def __init__(
         self,
-        s3_client: object,
+        s3_client: CheckpointStorage,
         *,
         artifact_prefix: str = DEFAULT_ARTIFACT_PREFIX,
     ) -> None:
@@ -76,6 +94,7 @@ class S3GptBatchCheckpoint:
         job_id: UUID,
         fingerprint: str,
     ) -> list[StructuredQuestion] | None:
+        """Load a saved batch checkpoint when one exists."""
         key = build_gpt_structure_batch_key(
             job_id, fingerprint, artifact_prefix=self._artifact_prefix
         )
@@ -104,9 +123,7 @@ class S3GptBatchCheckpoint:
                 return None
             return [StructuredQuestion.model_validate(item) for item in items]
         except (UnicodeDecodeError, json.JSONDecodeError, ValueError):
-            logger.warning(
-                "GPT batch checkpoint corrupt job_id=%s key=%s", job_id, key
-            )
+            logger.warning("GPT batch checkpoint corrupt job_id=%s key=%s", job_id, key)
             return None
 
     async def save(
@@ -115,15 +132,12 @@ class S3GptBatchCheckpoint:
         fingerprint: str,
         questions: list[StructuredQuestion],
     ) -> None:
+        """Persist the current batch checkpoint."""
         key = build_gpt_structure_batch_key(
             job_id, fingerprint, artifact_prefix=self._artifact_prefix
         )
         body = json.dumps(
-            {
-                "questions": [
-                    question.model_dump(mode="json") for question in questions
-                ]
-            },
+            {"questions": [question.model_dump(mode="json") for question in questions]},
             ensure_ascii=False,
         ).encode("utf-8")
         try:

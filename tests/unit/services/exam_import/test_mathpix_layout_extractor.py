@@ -17,7 +17,11 @@ from app.core.exceptions import PermanentJobError
 from app.schemas.exam_imports import BlockType, CandidateSource, SourceDocumentType
 from app.services.exam_import.mathpix_layout_extractor import MathpixLayoutExtractor
 from app.services.exam_import.noop_formula_extractor import NoOpFormulaExtractor
-from app.services.exam_import_stages import PreviewDocument, RawExtraction, SourceDocument
+from app.services.exam_import_stages import (
+    PreviewDocument,
+    RawExtraction,
+    SourceDocument,
+)
 
 
 def _lines_json() -> bytes:
@@ -141,7 +145,10 @@ async def test_mathpix_extractor_maps_types_and_normalized_bbox() -> None:
     assert "[table" not in table.text
     assert image.metadata["figure_filename"] == "fig_001.png"
     assert image.text == "![](fig_001.png)"
-    assert all(block.metadata.get("figure_filename") != "extra.jpg" for block in extraction.blocks)
+    assert all(
+        block.metadata.get("figure_filename") != "extra.jpg"
+        for block in extraction.blocks
+    )
     processor.process.assert_awaited_once()
 
 
@@ -236,11 +243,7 @@ _SMILES_GFM = (
 
 @pytest.mark.asyncio
 async def test_extractor_prefers_mmd_markdown_table_over_latex_tabular() -> None:
-    mmd = (
-        "Câu 1. Bảng ghép nhóm sau:\n\n"
-        f"{_MATH_GFM}\n\n"
-        "Mốt thuộc nhóm nào?"
-    )
+    mmd = "Câu 1. Bảng ghép nhóm sau:\n\n" f"{_MATH_GFM}\n\n" "Mốt thuộc nhóm nào?"
     lines = _page_lines(
         {
             "id": "t1",
@@ -398,7 +401,9 @@ async def test_extractor_does_not_regex_convert_tabular_when_mmd_lacks_table() -
 
 
 @pytest.mark.asyncio
-async def test_extractor_does_not_attach_leftover_figure_to_unmatched_image_line() -> None:
+async def test_extractor_does_not_attach_leftover_figure_to_unmatched_image_line() -> (
+    None
+):
     lines = json.dumps(
         {
             "pages": [
@@ -458,7 +463,9 @@ async def test_extractor_does_not_attach_leftover_figure_to_unmatched_image_line
     image = extraction.blocks[1]
     assert image.metadata.get("figure_filename") is None
     assert image.text in {None, "", "[image]"}
-    assert all(block.metadata.get("figure_filename") != filename for block in extraction.blocks)
+    assert all(
+        block.metadata.get("figure_filename") != filename for block in extraction.blocks
+    )
     assert extraction.blocks[-1].text == "Câu 8. Cho f(x) liên tục"
 
 
@@ -528,4 +535,3 @@ async def test_extractor_omits_table_confidence_zero() -> None:
     assert table.kind is BlockType.TABLE
     assert table.candidate is not None
     assert table.candidate.confidence is None
-

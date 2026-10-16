@@ -177,6 +177,12 @@ class ContentProcessingPipeline:
         """Return stored processed JSON for ``job_id``, if present."""
         return await self._store.load_processed(job_id)
 
+    async def load_teacher_reference(
+        self, job_id: UUID
+    ) -> ExtractedTeacherReference | None:
+        """Return stored teacher reference JSON for ``job_id``, if present."""
+        return await self._store.load_teacher_reference(job_id)
+
     async def _process_answer(
         self,
         job_id: UUID,

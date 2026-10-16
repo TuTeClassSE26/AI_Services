@@ -26,6 +26,8 @@ class AssignmentGenerationHandler:
         self._event_publisher = event_publisher
 
     async def handle(self, job: AssignmentGenerationRequested) -> None:
+        """Process an assignment generation job."""
+
         async def on_progress(completed: int, total: int) -> None:
             await self._event_publisher.publish(
                 ASSIGNMENT_GENERATION_PROGRESS_ROUTING_KEY,
@@ -41,7 +43,7 @@ class AssignmentGenerationHandler:
         result = await self._pipeline.run(
             job.request,
             on_progress=on_progress,
-            job_id=job.job_id,
+            job_id=str(job.job_id),
         )
         await self._event_publisher.publish(
             ASSIGNMENT_GENERATION_COMPLETED_ROUTING_KEY,
@@ -57,6 +59,7 @@ class AssignmentGenerationHandler:
         job: BaseJobMessage,
         error: Exception,
     ) -> None:
+        """Publish the terminal result for a failed job."""
         if not isinstance(job, AssignmentGenerationRequested):
             return
         await self._event_publisher.publish(

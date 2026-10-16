@@ -24,6 +24,7 @@ from app.schemas.content_processing import (
     SourceAttachment,
 )
 from app.schemas.exam_imports import ObjectStorageReference
+from app.schemas.teacher_reference import ExtractTeacherReferenceRequest
 from app.services.content_processing.image_processor import compose_mmd_with_figures
 from app.services.content_processing.memory_store import InMemoryObjectStorage
 from app.workers.composition import build_content_processing_pipeline
@@ -207,7 +208,9 @@ async def test_image_with_handwriting_and_diagram_crops_from_original() -> None:
         )
     )
 
-    outcome = await _pipeline(storage, ocr).run(_job(text="xem hinh", attachments=[attachment]))
+    outcome = await _pipeline(storage, ocr).run(
+        _job(text="xem hinh", attachments=[attachment])
+    )
     image = outcome.processed.student.attachments[0]
     assert isinstance(image, ProcessedFileAttachment)
     assert image.kind == "image"
@@ -327,7 +330,9 @@ async def test_mathpix_timeout_on_one_image_marks_ocr_failed_keeps_others() -> N
         )
     )
 
-    outcome = await _pipeline(storage, ocr).run(_job(text="van giu", attachments=[image, pdf]))
+    outcome = await _pipeline(storage, ocr).run(
+        _job(text="van giu", attachments=[image, pdf])
+    )
     image_out, pdf_out = outcome.processed.student.attachments
     assert image_out.status == AttachmentProcessingStatus.OCR_FAILED
     assert image_out.original.key == "answers/bad.png"
@@ -336,7 +341,9 @@ async def test_mathpix_timeout_on_one_image_marks_ocr_failed_keeps_others() -> N
     assert pdf_out.mmd == "ok mmd"
     assert outcome.processed.student.text == "van giu"
     assert outcome.processed_ref.key.endswith("processed.json")
-    statuses = {item.attachment_id: item.status for item in outcome.attachment_summaries}
+    statuses = {
+        item.attachment_id: item.status for item in outcome.attachment_summaries
+    }
     assert statuses[image.attachment_id] == AttachmentProcessingStatus.OCR_FAILED
     assert statuses[pdf.attachment_id] == AttachmentProcessingStatus.READY
 
@@ -354,3 +361,32 @@ def test_compose_mmd_appends_missing_figure_tags() -> None:
     already = "Tam giac ABC\n\n![](diagram_01.png)"
     assert compose_mmd_with_figures(already, figures) == already
     assert compose_mmd_with_figures("", figures) == "![](diagram_01.png)"
+
+
+@pytest.mark.asyncio
+async def test_extract_teacher_reference_persists_artifact_and_loads() -> None:
+    storage = InMemoryObjectStorage()
+    ocr = ScriptedOcr()
+    pipeline = _pipeline(storage, ocr)
+
+    job_id = uuid4()
+    assignment_id = uuid4()
+    question_id = uuid4()
+    req = ExtractTeacherReferenceRequest(
+        job_id=job_id,
+        assignment_id=assignment_id,
+        question_id=question_id,
+        reference_version=1,
+        teacher_reference=SourceAnswer(text="Lời giải mẫu chuẩn", attachments=[]),
+    )
+
+    res = await pipeline.extract_teacher_reference(req)
+    assert res.status == "ready"
+    assert res.raw_solution == "Lời giải mẫu chuẩn"
+    assert res.processed.key == f"content/{job_id}/teacher-reference.json"
+
+    loaded = await pipeline.load_teacher_reference(job_id)
+    assert loaded is not None
+    assert loaded.job_id == job_id
+    assert loaded.raw_solution == "Lời giải mẫu chuẩn"
+    assert loaded.reference_version == 1

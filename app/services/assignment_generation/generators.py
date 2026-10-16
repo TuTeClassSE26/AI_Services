@@ -39,13 +39,17 @@ class RetryConstraints:
 
 
 class StructuredLLM(Protocol):
+    """Protocol for model calls returning structured responses."""
+
     async def create_structured_completion(
         self,
         messages: list[dict[str, object]],
         response_model: type[BaseModel],
         model: str | None = None,
         temperature: float = 0.0,
-    ) -> BaseModel: ...
+    ) -> BaseModel:
+        """Request a completion parsed into the specified response model."""
+        ...
 
 
 _SHARED_RULES = """Do not copy a sample problem. Change the numbers and the reasoning structure.
@@ -143,6 +147,7 @@ async def generate_mcq_draft(
     include_solution: bool,
     constraints: RetryConstraints | None = None,
 ) -> McqDraft:
+    """Generate mcq draft."""
     response_model = McqDraftWithSolution if include_solution else McqDraft
     system_prompt = _MCQ_SYSTEM_WITH_SOLUTION if include_solution else _MCQ_SYSTEM
     parsed = await llm.create_structured_completion(
@@ -162,6 +167,7 @@ async def generate_mcq_batch(
     *,
     include_solution: bool,
 ) -> dict[int, McqDraft]:
+    """Generate mcq batch."""
     if not blueprints:
         return {}
     response_model = McqBatchDraftWithSolution if include_solution else McqBatchDraft
@@ -186,8 +192,11 @@ async def generate_true_false_draft(
     include_solution: bool,
     constraints: RetryConstraints | None = None,
 ) -> TrueFalseDraft | TrueFalseDraftWithSolution:
+    """Generate true false draft."""
     response_model = TrueFalseDraftWithSolution if include_solution else TrueFalseDraft
-    system_prompt = _TRUE_FALSE_SYSTEM_WITH_SOLUTION if include_solution else _TRUE_FALSE_SYSTEM
+    system_prompt = (
+        _TRUE_FALSE_SYSTEM_WITH_SOLUTION if include_solution else _TRUE_FALSE_SYSTEM
+    )
     parsed = await llm.create_structured_completion(
         messages=_messages(system_prompt, blueprint, context, constraints=constraints),
         response_model=response_model,
@@ -205,6 +214,7 @@ async def generate_true_false_batch(
     *,
     include_solution: bool,
 ) -> dict[int, TrueFalseDraft | TrueFalseDraftWithSolution]:
+    """Generate true false batch."""
     if not blueprints:
         return {}
     response_model = (
@@ -232,6 +242,7 @@ async def generate_essay_stem(
     *,
     constraints: RetryConstraints | None = None,
 ) -> EssayDraft:
+    """Generate essay stem."""
     parsed = await llm.create_structured_completion(
         messages=_messages(_ESSAY_SYSTEM, blueprint, context, constraints=constraints),
         response_model=EssayDraft,
@@ -247,6 +258,7 @@ async def generate_essay_stem_batch(
     blueprints: list[QuestionBlueprint],
     context: GenerationContext,
 ) -> dict[int, EssayDraft]:
+    """Generate essay stem batch."""
     if not blueprints:
         return {}
     parsed = await llm.create_structured_completion(

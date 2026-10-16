@@ -30,6 +30,10 @@ from app.schemas.question_edits import (
     QUESTION_EDIT_REQUESTED_ROUTING_KEY,
     QuestionEditRequested,
 )
+from app.schemas.stem_visual import (
+    VISUAL_GENERATE_REQUESTED_ROUTING_KEY,
+    VisualGenerationRequested,
+)
 from app.workers.handlers.assignment_generation_handler import (
     AssignmentGenerationHandler,
 )
@@ -38,6 +42,7 @@ from app.workers.handlers.document_preview_handler import DocumentPreviewHandler
 from app.workers.handlers.essay_grading_handler import EssayGradingHandler
 from app.workers.handlers.exam_import_handler import ExamImportHandler
 from app.workers.handlers.question_edit_handler import QuestionEditHandler
+from app.workers.handlers.visual_generation_handler import VisualGenerationHandler
 
 
 class WorkerRuntime:
@@ -87,6 +92,12 @@ class WorkerRuntime:
             retry_exchange_name=settings.rabbitmq_retry_exchange,
             max_retries=settings.rabbitmq_max_retries,
         )
+        self._visual_generate_consumer = MessageConsumer(
+            self._connection,
+            queue_name=settings.rabbitmq_visual_generate_queue,
+            retry_exchange_name=settings.rabbitmq_retry_exchange,
+            max_retries=settings.rabbitmq_max_retries,
+        )
         self._started = False
 
     def register_exam_import_handler(self, handler: ExamImportHandler) -> None:
@@ -115,6 +126,7 @@ class WorkerRuntime:
             RUBRIC_BATCH_GENERATION_REQUESTED_ROUTING_KEY,
             BatchRubricGenerationRequested,
         )
+
         for key in {
             RUBRIC_BATCH_GENERATION_REQUESTED_ROUTING_KEY,
             "ai.rubric.generate.batch",
@@ -131,6 +143,7 @@ class WorkerRuntime:
         from app.schemas.essay_grading import (
             SUBMISSION_GRADING_REQUESTED_ROUTING_KEY,
         )
+
         for key in {
             ESSAY_GRADING_REQUESTED_ROUTING_KEY,
             SUBMISSION_GRADING_REQUESTED_ROUTING_KEY,
@@ -163,7 +176,9 @@ class WorkerRuntime:
             handler.handle_terminal_failure,
         )
 
-    def register_document_preview_handler(self, handler: DocumentPreviewHandler) -> None:
+    def register_document_preview_handler(
+        self, handler: DocumentPreviewHandler
+    ) -> None:
         """Register the document preview command handler."""
         self._document_preview_consumer.register_handler(
             DOCUMENT_PREVIEW_REQUESTED_ROUTING_KEY,
@@ -184,6 +199,18 @@ class WorkerRuntime:
             handler.handle_terminal_failure,
         )
 
+    def register_visual_generation_handler(
+        self,
+        handler: VisualGenerationHandler,
+    ) -> None:
+        """Register the STEM visual generation command handler."""
+        self._visual_generate_consumer.register_handler(
+            VISUAL_GENERATE_REQUESTED_ROUTING_KEY,
+            VisualGenerationRequested,
+            handler.handle,
+            handler.handle_terminal_failure,
+        )
+
     async def start(self) -> None:
         """Connect to RabbitMQ, declare topology, and start consumers."""
         await self._connection.connect()
@@ -194,6 +221,7 @@ class WorkerRuntime:
         await self._question_edit_consumer.start()
         await self._document_preview_consumer.start()
         await self._assignment_generation_consumer.start()
+        await self._visual_generate_consumer.start()
         self._started = True
 
     async def close(self) -> None:
@@ -205,6 +233,6 @@ class WorkerRuntime:
             await self._question_edit_consumer.stop()
             await self._document_preview_consumer.stop()
             await self._assignment_generation_consumer.stop()
+            await self._visual_generate_consumer.stop()
         await self._connection.close()
         self._started = False
-

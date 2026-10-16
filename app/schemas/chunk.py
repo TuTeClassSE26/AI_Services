@@ -87,6 +87,9 @@ class SemanticCheckpoint(APIModel):
         ),
     )
     criteria: str = Field("", description="Tiêu chí chấm chi tiết của bước")
+    detailed_explanation: str | None = Field(
+        None, description="Giải thích chi tiết các bước biến đổi nếu có"
+    )
     max_score: float = Field(0.0, ge=0.0, description="Điểm tối đa của bước đó")
     is_mandatory: bool = Field(True, description="Bước bắt buộc phải có hay bước phụ")
     relative_weight: float | None = Field(

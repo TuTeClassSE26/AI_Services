@@ -7,6 +7,7 @@ import logging
 import uuid
 from collections import OrderedDict
 from collections.abc import Awaitable, Callable
+from typing import TypeVar
 
 from app.core.config import Settings
 from app.schemas.assignment_generation import (
@@ -73,6 +74,7 @@ logger = logging.getLogger(__name__)
 
 ProgressCallback = Callable[[int, int], Awaitable[None]]
 GeneratedItem = GeneratedMcq | GeneratedTrueFalse | GeneratedEssay
+_TItem = TypeVar("_TItem", bound=GeneratedItem)
 OPENAI_PROMPT_REJECTED = "openai_prompt_rejected"
 
 
@@ -106,6 +108,7 @@ class AssignmentGenerationPipeline:
         on_progress: ProgressCallback | None = None,
         job_id: str | None = None,
     ) -> AssignmentGenerationResult:
+        """Run assignment generation and report its result."""
         if request.question_count > self._settings.assignment_generation_max_questions:
             raise BlueprintError(
                 "question_count exceeds assignment_generation_max_questions"
@@ -121,7 +124,7 @@ class AssignmentGenerationPipeline:
             wrapped = TracingStructuredLLM(original_llm, trace)
             self._active_llm = wrapped
             if original_rubric_llm is not None:
-                self._rubric_generator._llm_client = wrapped  # noqa: SLF001
+                self._rubric_generator._llm_client = wrapped  # type: ignore[assignment]
         else:
             self._active_llm = original_llm
 
@@ -137,7 +140,7 @@ class AssignmentGenerationPipeline:
         finally:
             self._active_llm = original_llm
             if original_rubric_llm is not None:
-                self._rubric_generator._llm_client = original_rubric_llm  # noqa: SLF001
+                self._rubric_generator._llm_client = original_rubric_llm
             if trace is not None:
                 trace.flush()
             self._trace = None
@@ -223,20 +226,20 @@ class AssignmentGenerationPipeline:
         self._set_trace_phase(f"batch_{kind.value}")
 
         if kind == QuestionKind.MCQ:
-            drafts = await generate_mcq_batch(
+            mcq_drafts = await generate_mcq_batch(
                 self._active_llm,
                 slots,
                 context,
                 include_solution=include_solution,
             )
             for slot in slots:
-                draft = drafts.get(slot.sequence)
-                if draft is None:
+                mcq_draft = mcq_drafts.get(slot.sequence)
+                if mcq_draft is None:
                     continue
                 self._set_trace_phase("verify_mcq", slot.sequence)
                 try:
                     by_sequence[slot.sequence] = await self._finalize_mcq(
-                        slot, draft, context
+                        slot, mcq_draft, context
                     )
                 except Exception as error:
                     if not is_openai_prompt_rejected(error):
@@ -248,25 +251,25 @@ class AssignmentGenerationPipeline:
                         error,
                     )
                     by_sequence[slot.sequence] = _mcq_from_draft_needs_review(
-                        slot, draft, context.chunk_ids, OPENAI_PROMPT_REJECTED
+                        slot, mcq_draft, context.chunk_ids, OPENAI_PROMPT_REJECTED
                     )
             return by_sequence
 
         if kind == QuestionKind.TRUE_FALSE:
-            drafts = await generate_true_false_batch(
+            tf_drafts = await generate_true_false_batch(
                 self._active_llm,
                 slots,
                 context,
                 include_solution=include_solution,
             )
             for slot in slots:
-                draft = drafts.get(slot.sequence)
-                if draft is None:
+                tf_draft = tf_drafts.get(slot.sequence)
+                if tf_draft is None:
                     continue
                 self._set_trace_phase("verify_true_false", slot.sequence)
                 try:
                     by_sequence[slot.sequence] = await self._finalize_true_false(
-                        slot, draft, context
+                        slot, tf_draft, context
                     )
                 except Exception as error:
                     if not is_openai_prompt_rejected(error):
@@ -278,7 +281,7 @@ class AssignmentGenerationPipeline:
                         error,
                     )
                     question = accept_true_false_unchecked(
-                        slot, draft, context.chunk_ids
+                        slot, tf_draft, context.chunk_ids
                     )
                     by_sequence[slot.sequence] = question.model_copy(
                         update={
@@ -415,9 +418,7 @@ class AssignmentGenerationPipeline:
                         )
                     )
                 else:
-                    repaired.append(
-                        _placeholder_question(slot, context.chunk_ids)
-                    )
+                    repaired.append(_placeholder_question(slot, context.chunk_ids))
         return repaired
 
     async def _generate_with_retry(
@@ -462,7 +463,7 @@ class AssignmentGenerationPipeline:
         include_solution = self._settings.assignment_generation_include_solution
         self._set_trace_phase("retry_generate", blueprint.sequence)
         if blueprint.question_type == QuestionKind.MCQ:
-            draft = await generate_mcq_draft(
+            mcq_draft = await generate_mcq_draft(
                 self._active_llm,
                 blueprint,
                 context,
@@ -470,9 +471,9 @@ class AssignmentGenerationPipeline:
                 constraints=constraints,
             )
             self._set_trace_phase("retry_verify_mcq", blueprint.sequence)
-            return await self._finalize_mcq(blueprint, draft, context)
+            return await self._finalize_mcq(blueprint, mcq_draft, context)
         if blueprint.question_type == QuestionKind.TRUE_FALSE:
-            draft = await generate_true_false_draft(
+            tf_draft = await generate_true_false_draft(
                 self._active_llm,
                 blueprint,
                 context,
@@ -480,16 +481,16 @@ class AssignmentGenerationPipeline:
                 constraints=constraints,
             )
             self._set_trace_phase("retry_verify_true_false", blueprint.sequence)
-            return await self._finalize_true_false(blueprint, draft, context)
+            return await self._finalize_true_false(blueprint, tf_draft, context)
 
-        draft = await generate_essay_stem(
+        essay_draft = await generate_essay_stem(
             self._active_llm, blueprint, context, constraints=constraints
         )
         self._set_trace_phase("retry_rubric_essay", blueprint.sequence)
         question = await self._generate_essay(
             request,
             blueprint,
-            draft.stem,
+            essay_draft.stem,
             context.chunk_ids,
             reference_text=context.prompt_text or "",
         )
@@ -540,9 +541,9 @@ class AssignmentGenerationPipeline:
 
     def _apply_form_gate(
         self,
-        question: GeneratedItem,
+        question: _TItem,
         source_problems: list[str],
-    ) -> GeneratedItem:
+    ) -> _TItem:
         quality_reasons = _form_reasons(question, source_problems)
         if quality_reasons:
             question.verification_status = VerificationStatus.NEEDS_REVIEW
@@ -683,9 +684,7 @@ def _is_better_attempt(
     return False
 
 
-def _collapses_to_peer(
-    question: GeneratedItem, constraints: RetryConstraints
-) -> bool:
+def _collapses_to_peer(question: GeneratedItem, constraints: RetryConstraints) -> bool:
     fingerprint = pattern_fingerprint(question.stem)
     if not fingerprint:
         return False

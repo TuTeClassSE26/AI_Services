@@ -21,10 +21,12 @@ class PixelRect:
 
     @property
     def width(self) -> int:
+        """Return the image width in pixels."""
         return max(0, self.x1 - self.x0)
 
     @property
     def height(self) -> int:
+        """Return the image height in pixels."""
         return max(0, self.y1 - self.y0)
 
 

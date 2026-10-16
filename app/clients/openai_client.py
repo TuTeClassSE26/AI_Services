@@ -6,8 +6,8 @@ import inspect
 import json
 import logging
 from base64 import b64encode
-from dataclasses import dataclass
 from collections.abc import Sequence
+from dataclasses import dataclass
 from typing import Any, TypeVar
 
 from openai import (
@@ -192,6 +192,7 @@ class OpenAIClient:
             self._client = AsyncOpenAI(
                 api_key=self._api_key,
                 timeout=self._timeout_seconds,
+                max_retries=0,  # The job consumer owns transient retries.
             )
 
     async def create_chat_completion(
@@ -266,7 +267,7 @@ class OpenAIClient:
             completion_kwargs = _completion_kwargs(
                 model=selected_model,
                 temperature=temperature,
-                messages=messages,  # type: ignore[arg-type]
+                messages=messages,
                 response_format=response_model,
                 reasoning_effort=_resolve_reasoning_effort(
                     selected_model,
@@ -610,6 +611,11 @@ def _map_openai_error(
         summary = f"model={model} {summary}"
     if isinstance(error, AuthenticationError | BadRequestError):
         return PermanentJobError(f"OpenAI rejected the request ({summary})")
+    if isinstance(error, APIStatusError) and _openai_error_code(error) in {
+        "insufficient_quota",
+        "credit_balance_exhausted",
+    }:
+        return PermanentJobError(f"OpenAI quota is exhausted ({summary})")
     if isinstance(
         error,
         RateLimitError | APITimeoutError | APIConnectionError,

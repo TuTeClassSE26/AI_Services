@@ -36,6 +36,7 @@ class QuestionSequenceRule:
         blocks: list[DocumentBlock],
         questions: list[StructuredQuestion],
     ) -> list[ReviewIssue]:
+        """Validate question sequence rule constraints."""
         issues: list[ReviewIssue] = []
         if not questions:
             return issues
@@ -85,7 +86,9 @@ class QuestionSequenceRule:
 
             for missing_seq in sorted(missing_seqs):
                 ref_seq = (
-                    missing_seq - 1 if (section, missing_seq - 1) in seen_sequences else min_seq
+                    missing_seq - 1
+                    if (section, missing_seq - 1) in seen_sequences
+                    else min_seq
                 )
                 ref_q = seen_sequences[(section, ref_seq)][0]
                 page_num, block_id, bbox = self._find_primary_location(ref_q, blocks)
@@ -143,6 +146,7 @@ class MissingChoiceRule:
         blocks: list[DocumentBlock],
         questions: list[StructuredQuestion],
     ) -> list[ReviewIssue]:
+        """Validate missing choice rule constraints."""
         issues: list[ReviewIssue] = []
 
         for q in questions:
@@ -216,6 +220,7 @@ class MissingFigureRule:
         blocks: list[DocumentBlock],
         questions: list[StructuredQuestion],
     ) -> list[ReviewIssue]:
+        """Validate missing figure rule constraints."""
         issues: list[ReviewIssue] = []
         block_map = {b.block_id: b for b in blocks}
 
@@ -285,7 +290,7 @@ def _question_latex_needs_review(text: str | None) -> bool:
     from app.services.exam_import.formula_decision import looks_like_ocr_garbage
     from app.services.exam_import.latex_wellformedness import is_latex_well_formed
 
-    if not (text or "").strip():
+    if text is None or not text.strip():
         return False
     return looks_like_ocr_garbage(text) or not is_latex_well_formed(text)
 
@@ -298,6 +303,7 @@ class PostValidationLatexRule:
         blocks: list[DocumentBlock],
         questions: list[StructuredQuestion],
     ) -> list[ReviewIssue]:
+        """Validate post validation latex rule constraints."""
         issues: list[ReviewIssue] = []
 
         for q in questions:
@@ -385,13 +391,16 @@ class ForbiddenAnswerRule:
         blocks: list[DocumentBlock],
         questions: list[StructuredQuestion],
     ) -> list[ReviewIssue]:
+        """Validate forbidden answer rule constraints."""
         del blocks
         issues: list[ReviewIssue] = []
         for question in questions:
             if question.answer is None or not str(question.answer).strip():
                 continue
             page_number = 1
-            block_id = question.source_block_ids[0] if question.source_block_ids else None
+            block_id = (
+                question.source_block_ids[0] if question.source_block_ids else None
+            )
             issues.append(
                 ReviewIssue(
                     page_number=page_number,
@@ -418,6 +427,7 @@ class FormulaPlaceholderRule:
         blocks: list[DocumentBlock],
         questions: list[StructuredQuestion],
     ) -> list[ReviewIssue]:
+        """Validate formula placeholder rule constraints."""
         issues: list[ReviewIssue] = []
         for question in questions:
             page_num, block_id, bbox = self._find_primary_location(question, blocks)
@@ -475,6 +485,7 @@ class QuestionMarkerCountRule:
         blocks: list[DocumentBlock],
         questions: list[StructuredQuestion],
     ) -> list[ReviewIssue]:
+        """Validate question marker count rule constraints."""
         marker_numbers: list[int] = []
         for block in blocks:
             if block.block_type != BlockType.TEXT:
@@ -533,6 +544,7 @@ class TruncatedStatementRule:
         blocks: list[DocumentBlock],
         questions: list[StructuredQuestion],
     ) -> list[ReviewIssue]:
+        """Validate truncated statement rule constraints."""
         issues: list[ReviewIssue] = []
         for question in questions:
             if question.question_type != "true_false":
@@ -556,7 +568,11 @@ class TruncatedStatementRule:
             seen: set[str] = set()
             for statement in question.statements:
                 label = statement.id.strip().lower()
-                if not label or label in seen or statement_needs_review(statement.content):
+                if (
+                    not label
+                    or label in seen
+                    or statement_needs_review(statement.content)
+                ):
                     issues.append(
                         ReviewIssue(
                             page_number=page_num,

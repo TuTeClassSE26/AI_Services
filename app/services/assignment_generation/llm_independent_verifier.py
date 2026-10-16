@@ -39,13 +39,17 @@ Never reuse or assume a teacher/model answer beyond the final_answer field provi
 
 
 class StructuredLLM(Protocol):
+    """Protocol for model calls returning structured responses."""
+
     async def create_structured_completion(
         self,
         messages: list[dict[str, object]],
         response_model: type[BaseModel],
         model: str | None = None,
         temperature: float = 0.0,
-    ) -> BaseModel: ...
+    ) -> BaseModel:
+        """Request a completion parsed into the specified response model."""
+        ...
 
 
 class McqIndependentSolveResult(APIModel):
@@ -57,12 +61,16 @@ class McqIndependentSolveResult(APIModel):
 
 
 class TrueFalseStatementVerdict(APIModel):
+    """Represent true false statement verdict data."""
+
     id: str = Field(min_length=1)
     is_correct: bool | None = None
     unsure: bool = False
 
 
 class TrueFalseIndependentSolveResult(APIModel):
+    """Represent true false independent solve result data."""
+
     statements: list[TrueFalseStatementVerdict] = Field(default_factory=list)
     unsure: bool = False
     notes: str = ""

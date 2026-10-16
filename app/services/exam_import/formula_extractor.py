@@ -14,7 +14,6 @@ from app.core.config import get_settings
 from app.core.exceptions import PermanentJobError, RetryableJobError
 from app.schemas.exam_imports import (
     BlockType,
-    BoundingBox,
     Candidate,
     CandidateSource,
 )
@@ -42,7 +41,9 @@ _SMALL_CROP_AREA_FOR_WEAK = 400
 class FormulaImageRecognizer(Protocol):
     """Minimal client surface required by Pix2TexFormulaExtractor."""
 
-    async def recognize(self, image_bytes: bytes) -> FormulaOcrResult: ...
+    async def recognize(self, image_bytes: bytes) -> FormulaOcrResult:
+        """Recognize formula text from an image crop."""
+        ...
 
 
 class Pix2TexFormulaExtractor:
@@ -65,7 +66,9 @@ class Pix2TexFormulaExtractor:
         source: SourceDocument,
         preview: PreviewDocument,
         extraction: RawExtraction,
-        formula_crops_by_source_id: dict[str, bytes] | Mapping[str, bytes] | None = None,
+        formula_crops_by_source_id: (
+            dict[str, bytes] | Mapping[str, bytes] | None
+        ) = None,
     ) -> list[FormulaCandidateAssignment]:
         """Produce Pix2Tex assignments keyed by extractor ``source_id``.
 
@@ -114,8 +117,8 @@ class Pix2TexFormulaExtractor:
                 crop, from_pdf = catalog_crop, False
                 used_catalog_crop += 1
             else:
-                crop, from_pdf = await _resolve_formula_crop(preview, block)
-                if crop is None:
+                resolved_crop, from_pdf = await _resolve_formula_crop(preview, block)
+                if resolved_crop is None:
                     skipped_no_image += 1
                     logger.warning(
                         "Skipping Pix2Tex missing image source_id=%s kind=%s "
@@ -125,6 +128,7 @@ class Pix2TexFormulaExtractor:
                         block.page_number,
                     )
                     continue
+                crop = resolved_crop
                 if from_pdf:
                     used_pdf_crop += 1
                 else:
