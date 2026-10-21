@@ -294,12 +294,29 @@ def _messages(
         "Kiến thức tham khảo (không được chép đề mẫu):\n"
         f"{context.prompt_text or 'Không có mục tri thức phù hợp.'}\n"
         f"{_constraint_block(constraints)}"
+        f"{_figure_block(blueprint)}"
         f"{_REGION_HINT}"
     )
     return [
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": user},
     ]
+
+
+def _figure_block(blueprint: QuestionBlueprint) -> str:
+    if not blueprint.figure_source:
+        return ""
+    return (
+        "Câu này đi kèm một hình vẽ. Học sinh chỉ nhìn thấy hình, không thấy đoạn dữ kiện sau:\n"
+        f"Dữ kiện của hình: {blueprint.figure_source}\n"
+        "- Đề bài phải yêu cầu học sinh đọc dữ kiện từ hình, ví dụ "
+        "'Cho hàm số y = f(x) có bảng biến thiên như hình bên' hoặc 'Quan sát hình vẽ bên'.\n"
+        "- Không chép công thức, hệ số, tọa độ, độ dài, khoảng hay bất phương trình của hình "
+        "vào đề bài, các phương án, các mệnh đề hay lời giải.\n"
+        "- Lời giải viết theo cách đọc từ hình, ví dụ 'Từ đồ thị, parabol mở lên và có đỉnh "
+        "tại x = 3', không viết lại công thức của hình.\n"
+        "- Lời giải và đáp án phải đúng theo dữ kiện của hình.\n"
+    )
 
 
 def _constraint_block(constraints: RetryConstraints | None) -> str:

@@ -8,6 +8,7 @@ from app.schemas.assignment_generation import (
     QuestionKind,
     TeacherRequest,
 )
+from app.services.assignment_generation.visual_affinity import assign_visual_roles
 
 
 class BlueprintError(ValueError):
@@ -27,6 +28,23 @@ def build_blueprint(request: TeacherRequest) -> list[QuestionBlueprint]:
             "question distribution must add up to question_count"
         )
 
+    if request.question_plan:
+        if len(request.question_plan) != request.question_count:
+            raise BlueprintError("question plan length must equal question_count")
+        scores = _allocate_scores(request.question_count, request.total_score)
+        planned = [
+            QuestionBlueprint(
+                sequence=index + 1,
+                question_type=item.question_type,
+                topic=item.topic.strip(),
+                difficulty=item.difficulty,
+                score=scores[index],
+                requires_visual=False,
+            )
+            for index, item in enumerate(request.question_plan)
+        ]
+        return assign_visual_roles(planned, request.subject, request.grade)
+
     kinds = (
         [QuestionKind.MCQ] * distribution.mcq
         + [QuestionKind.TRUE_FALSE] * distribution.true_false
@@ -43,7 +61,7 @@ def build_blueprint(request: TeacherRequest) -> list[QuestionBlueprint]:
     if not topics:
         raise BlueprintError("at least one topic is required")
 
-    return [
+    slots = [
         QuestionBlueprint(
             sequence=index + 1,
             question_type=kinds[index],
@@ -54,6 +72,7 @@ def build_blueprint(request: TeacherRequest) -> list[QuestionBlueprint]:
         )
         for index in range(request.question_count)
     ]
+    return assign_visual_roles(slots, request.subject, request.grade)
 
 
 def _assign_difficulties(

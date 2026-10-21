@@ -8,6 +8,10 @@ from pydantic import BaseModel, Field
 
 from app.schemas.assignment_generation import McqChoice, McqDraft, McqDraftWithSolution
 from app.schemas.common import APIModel
+from app.services.assignment_generation.figure_first import (
+    FIGURE_DATA_MARKER,
+    split_figure_data,
+)
 
 LLM_REVIEW_FIX_FAILED = "llm_review_fix_failed"
 ESSAY_STEM_INVALID = "essay_stem_invalid"
@@ -51,6 +55,8 @@ missing correct option), set is_correct=false and return a corrected item:
   contain only that one label; model_answer must match it.
 - Never pick a "nearest" wrong option; change the choices so the true answer appears.
 - solution must briefly justify the correct choice.
+If hidden figure data is provided, use it only to check the math. Never copy its
+formulas, coefficients, or coordinates into stem, choices, or solution.
 Keep notes under 120 characters.
 """
 
@@ -110,6 +116,14 @@ class EssayReviewFixResult(APIModel):
     notes: str = ""
 
 
+def _student_stem_and_hidden(stem: str) -> tuple[str, str]:
+    student = split_figure_data(stem)
+    hidden = ""
+    if FIGURE_DATA_MARKER in stem:
+        hidden = stem.split(FIGURE_DATA_MARKER, 1)[1].strip()
+    return student, hidden
+
+
 def _clip_reference(reference_text: str) -> str:
     text = (reference_text or "").strip()
     if len(text) <= _REFERENCE_MAX_CHARS:
@@ -144,13 +158,25 @@ async def review_and_fix_mcq(
         if reference
         else ""
     )
+    student_stem, hidden_figure = _student_stem_and_hidden(draft.stem)
+    hidden_block = ""
+    if hidden_figure:
+        hidden_block = (
+            "\nHidden figure data (checking only; the student sees a drawing, not this text). "
+            "Do not copy formulas, coefficients, coordinates, lengths, or intervals from this "
+            "block into stem, choices, or solution. Write the solution by reading the graph, "
+            "for example 'Từ đồ thị, parabol mở lên và có đỉnh tại x = 3'.\n"
+            f"{hidden_figure}\n\n"
+        )
     user = (
         "Review this MCQ. Return is_correct=true if already fine, otherwise return "
         "the corrected full item (stem, four choices, solution, model_answer). "
         "Always fill valid_choice_labels with every mathematically valid choice.\n\n"
-        f"Stem:\n{draft.stem}\n\nChoices:\n{choice_lines}\n\n"
+        f"Stem:\n{student_stem}\n\n"
+        f"{hidden_block}"
+        f"Choices:\n{choice_lines}\n\n"
         f"Claimed model_answer: {model_answer}\n"
-        f"Claimed solution:\n{solution}"
+        f"Claimed solution:\n{split_figure_data(solution)}"
         f"{reference_block}"
     )
     result = await llm.create_structured_completion(
@@ -176,12 +202,27 @@ async def review_and_fix_mcq(
     elif len(valid) == 0 or label not in valid:
         reasons.append(MISSING_CORRECT_CHOICE)
 
-    fixed = McqDraftWithSolution(
-        stem=result.stem.strip() or draft.stem,
-        choices=choices,
-        solution=(result.solution or solution or "Correct.").strip(),
-        model_answer=label,
-    )
+    if result.is_correct:
+        draft_choices = [
+            McqChoice(label=choice.label.strip().upper(), content=choice.content.strip())
+            for choice in draft.choices
+            if choice.content.strip()
+        ]
+        fixed = McqDraftWithSolution(
+            stem=student_stem,
+            choices=draft_choices or choices,
+            solution=split_figure_data(solution) or (result.solution or "Correct.").strip(),
+            model_answer=label,
+        )
+    else:
+        fixed = McqDraftWithSolution(
+            stem=split_figure_data(result.stem.strip() or draft.stem),
+            choices=choices,
+            solution=split_figure_data(
+                (result.solution or solution or "Correct.").strip()
+            ),
+            model_answer=label,
+        )
     if reasons:
         return fixed, reasons
     return fixed, []

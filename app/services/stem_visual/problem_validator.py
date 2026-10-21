@@ -165,7 +165,7 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                 parse_function_graph_evidence,
             )
 
-            evidence = parse_function_graph_evidence(snapshot.stem)
+            evidence = parse_function_graph_evidence(snapshot.visual_source)
             if (
                 evidence.match_status.value != "SUPPORTED"
                 or candidate_data.function_coefficients
@@ -192,7 +192,7 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                 parse_coordinate_evidence,
             )
 
-            coord_ev = parse_coordinate_evidence(snapshot.stem)
+            coord_ev = parse_coordinate_evidence(snapshot.visual_source)
             if (
                 coord_ev.match_status.value != "SUPPORTED"
                 or candidate_data.coordinate_points != coord_ev.points
@@ -206,7 +206,7 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                 parse_linear_region_evidence,
             )
 
-            lr_ev = parse_linear_region_evidence(snapshot.stem)
+            lr_ev = parse_linear_region_evidence(snapshot.visual_source)
             if (
                 lr_ev.match_status.value != "SUPPORTED"
                 or candidate_data.linear_region
@@ -218,7 +218,7 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                 parse_linear_system_evidence,
             )
 
-            ls_ev = parse_linear_system_evidence(snapshot.stem)
+            ls_ev = parse_linear_system_evidence(snapshot.visual_source)
             if (
                 ls_ev.match_status.value != "SUPPORTED"
                 or candidate_data.linear_system != ls_ev.inequalities
@@ -229,7 +229,7 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                 parse_arbitrary_section,
             )
 
-            as_ev = parse_arbitrary_section(snapshot.stem)
+            as_ev = parse_arbitrary_section(snapshot.visual_source)
             if (
                 as_ev.match_status.value != "SUPPORTED"
                 or candidate_data.arbitrary_section != as_ev.data
@@ -238,7 +238,7 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
         elif candidate_data.domain == "math.rational_sign":
             from app.services.stem_visual.templates.advanced import parse_rational_sign
 
-            rs_ev = parse_rational_sign(snapshot.stem)
+            rs_ev = parse_rational_sign(snapshot.visual_source)
             if (
                 rs_ev.match_status.value != "SUPPORTED"
                 or candidate_data.rational_sign != rs_ev.coefficients
@@ -247,7 +247,7 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
         elif candidate_data.domain == "math.piecewise_graph":
             from app.services.stem_visual.templates.advanced import parse_piecewise
 
-            pw_ev = parse_piecewise(snapshot.stem)
+            pw_ev = parse_piecewise(snapshot.visual_source)
             if (
                 pw_ev.match_status.value != "SUPPORTED"
                 or candidate_data.piecewise_data != pw_ev.data
@@ -258,7 +258,7 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                 parse_transformed_conic,
             )
 
-            tc_ev = parse_transformed_conic(snapshot.stem)
+            tc_ev = parse_transformed_conic(snapshot.visual_source)
             if (
                 tc_ev.match_status.value != "SUPPORTED"
                 or candidate_data.transformed_conic != tc_ev.data
@@ -269,7 +269,7 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                 parse_line_circle_evidence,
             )
 
-            line_circle_evidence = parse_line_circle_evidence(snapshot.stem)
+            line_circle_evidence = parse_line_circle_evidence(snapshot.visual_source)
             if (
                 line_circle_evidence.match_status.value != "SUPPORTED"
                 or candidate_data.line_circle_data
@@ -283,7 +283,7 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                 parse_number_line_evidence,
             )
 
-            number_line_evidence = parse_number_line_evidence(snapshot.stem)
+            number_line_evidence = parse_number_line_evidence(snapshot.visual_source)
             if (
                 number_line_evidence.match_status.value != "SUPPORTED"
                 or candidate_data.number_line_data
@@ -299,7 +299,7 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                 parse_spatial_relations_evidence,
             )
 
-            spatial_evidence = parse_spatial_relations_evidence(snapshot.stem)
+            spatial_evidence = parse_spatial_relations_evidence(snapshot.visual_source)
             if (
                 spatial_evidence.match_status.value != "SUPPORTED"
                 or candidate_data.spatial_relation_data
@@ -317,7 +317,7 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
         elif candidate_data.domain == "math.conic":
             from app.services.stem_visual.templates.conic import parse_conic_evidence
 
-            conic_ev = parse_conic_evidence(snapshot.stem)
+            conic_ev = parse_conic_evidence(snapshot.visual_source)
             if (
                 conic_ev.match_status.value != "SUPPORTED"
                 or candidate_data.conic_data != (conic_ev.kind, *conic_ev.parameters)
@@ -330,7 +330,7 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                 parse_extended_graph_evidence,
             )
 
-            eg_ev = parse_extended_graph_evidence(snapshot.stem)
+            eg_ev = parse_extended_graph_evidence(snapshot.visual_source)
             if (
                 eg_ev.match_status.value != "SUPPORTED"
                 or candidate_data.graph_expression != eg_ev.expression
@@ -344,7 +344,7 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                 parse_sign_table_evidence,
             )
 
-            st_ev = parse_sign_table_evidence(snapshot.stem)
+            st_ev = parse_sign_table_evidence(snapshot.visual_source)
             if (
                 st_ev.match_status.value != "SUPPORTED"
                 or candidate_data.sign_quadratic != st_ev.coefficients
@@ -360,7 +360,7 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                 parse_tetrahedron_section_evidence,
             )
 
-            ts_ev = parse_tetrahedron_section_evidence(snapshot.stem)
+            ts_ev = parse_tetrahedron_section_evidence(snapshot.visual_source)
             if (
                 ts_ev.match_status.value != "SUPPORTED"
                 or candidate_data.section_data != (*ts_ev.vertices, *ts_ev.midpoints)
@@ -371,7 +371,7 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                 parse_schematic_evidence,
             )
 
-            sch_ev = parse_schematic_evidence(snapshot.stem)
+            sch_ev = parse_schematic_evidence(snapshot.visual_source)
             if (
                 sch_ev.match_status.value != "SUPPORTED"
                 or candidate_data.schematic_kind != sch_ev.kind
@@ -382,7 +382,7 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                 parse_round_schematic_evidence,
             )
 
-            rsch_ev = parse_round_schematic_evidence(snapshot.stem)
+            rsch_ev = parse_round_schematic_evidence(snapshot.visual_source)
             if (
                 rsch_ev.match_status.value != "SUPPORTED"
                 or candidate_data.schematic_kind != rsch_ev.kind
@@ -618,7 +618,7 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                     )
 
         # 5. Cross-Verification of Geometric Facts against Snapshot Stem
-        stem = snapshot.stem
+        stem = snapshot.visual_source
         for c in candidate_data.constraints:
             if isinstance(c, LengthConstraint) and c.source == "given":
                 target_rev = c.target[::-1] if len(c.target) == 2 else c.target

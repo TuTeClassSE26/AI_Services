@@ -78,7 +78,7 @@ class RuleBasedProblemExtractor(ProblemExtractorProtocol):
         snapshot: FinalQuestionSnapshot,
     ) -> ProblemExtractionResult:
         """Extract candidate ProblemData containing objects, constraints, and unknowns."""
-        stem = snapshot.stem
+        stem = snapshot.visual_source
 
         # Try supported templates in priority order
         evidence: AnyParsedEvidence = parse_right_triangle_evidence(stem)

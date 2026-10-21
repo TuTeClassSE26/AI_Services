@@ -24,6 +24,7 @@ from app.schemas.assignment_generation import (
     TrueFalseDraftWithSolution,
     TrueFalseStatement,
     VerificationStatus,
+    VisualRole,
 )
 from app.services.assignment_generation.blueprint import BlueprintError, build_blueprint
 from app.services.assignment_generation.context_builder import (
@@ -33,6 +34,15 @@ from app.services.assignment_generation.context_builder import (
 from app.services.assignment_generation.debug_trace import (
     AssignmentGenDebugTrace,
     TracingStructuredLLM,
+)
+from app.services.assignment_generation.figure_first import (
+    accepts_figure_question,
+    demote_figure_question_to_text,
+    figure_domain,
+    generate_figure_source,
+    salvage_figure_question,
+    split_figure_data,
+    with_figure_data,
 )
 from app.services.assignment_generation.generators import (
     RetryConstraints,
@@ -68,6 +78,10 @@ from app.services.assignment_generation.verifiers import (
     accept_true_false_unchecked,
     unverified_essay,
 )
+from app.services.assignment_generation.visual_affinity import (
+    FIGURE_FAMILIES,
+    pick_example,
+)
 from app.services.essay_grading.rubric_generator import RubricGeneratorService
 
 logger = logging.getLogger(__name__)
@@ -75,7 +89,9 @@ logger = logging.getLogger(__name__)
 ProgressCallback = Callable[[int, int], Awaitable[None]]
 GeneratedItem = GeneratedMcq | GeneratedTrueFalse | GeneratedEssay
 _TItem = TypeVar("_TItem", bound=GeneratedItem)
+_TDraft = TypeVar("_TDraft", McqDraft, TrueFalseDraft, TrueFalseDraftWithSolution)
 OPENAI_PROMPT_REJECTED = "openai_prompt_rejected"
+FIGURE_ATTEMPTS = 2
 
 
 def is_openai_prompt_rejected(error: BaseException) -> bool:
@@ -156,13 +172,29 @@ class AssignmentGenerationPipeline:
         if on_progress is not None:
             await on_progress(0, total)
 
-        groups: OrderedDict[QuestionKind, list[QuestionBlueprint]] = OrderedDict()
-        for slot in blueprints:
-            groups.setdefault(slot.question_type, []).append(slot)
-
         used_chunk_ids: set[str] = set()
         questions: list[GeneratedItem] = []
         completed = 0
+
+        text_slots: list[QuestionBlueprint] = []
+        for slot in blueprints:
+            if slot.visual_role != VisualRole.DATA:
+                text_slots.append(slot)
+                continue
+            figure_question = await self._generate_figure_question(
+                request, slot, used_chunk_ids
+            )
+            if figure_question is None:
+                text_slots.append(_without_figure(slot))
+                continue
+            questions.append(figure_question)
+            completed += 1
+            if on_progress is not None:
+                await on_progress(completed, total)
+
+        groups: OrderedDict[QuestionKind, list[QuestionBlueprint]] = OrderedDict()
+        for slot in text_slots:
+            groups.setdefault(slot.question_type, []).append(slot)
 
         for slots in groups.values():
             self._set_trace_phase("batch_generate")
@@ -207,6 +239,65 @@ class AssignmentGenerationPipeline:
         flag_in_assignment_duplicates(questions)
         flag_in_assignment_pattern_collisions(questions)
         return AssignmentGenerationResult(questions=questions)
+
+    async def _generate_figure_question(
+        self,
+        request: TeacherRequest,
+        slot: QuestionBlueprint,
+        used_chunk_ids: set[str],
+    ) -> GeneratedItem | None:
+        """Write figure data first, then a stem that reads it from the figure."""
+        family = FIGURE_FAMILIES.get(slot.visual_family or "")
+        if family is None:
+            return None
+        context = await build_generation_context(
+            self._retrieval,
+            request,
+            slot,
+            exclude_chunk_ids=set(used_chunk_ids),
+        )
+        example = pick_example(family, slot.topic)
+        parsed_source: str | None = None
+        previous_failed: str | None = None
+        last_question: GeneratedItem | None = None
+        for _ in range(FIGURE_ATTEMPTS):
+            self._set_trace_phase("figure_source", slot.sequence)
+            try:
+                if parsed_source is None:
+                    figure_source = await generate_figure_source(
+                        self._active_llm,
+                        slot,
+                        context,
+                        family,
+                        example=example,
+                        previous_failed=previous_failed,
+                    )
+                    if (
+                        await figure_domain(figure_source, slot.question_type)
+                        not in family.domains
+                    ):
+                        previous_failed = figure_source
+                        continue
+                    parsed_source = figure_source
+                figure_slot = slot.model_copy(update={"figure_source": parsed_source})
+                question = await self._generate_once(request, figure_slot, context)
+            except Exception as error:
+                logger.warning(
+                    "Figure-first generation failed for sequence=%s; "
+                    "falling back to a text question: %s",
+                    slot.sequence,
+                    error,
+                )
+                return None
+            question = salvage_figure_question(question, parsed_source)
+            last_question = question
+            if accepts_figure_question(question, parsed_source):
+                used_chunk_ids.update(context.chunk_ids)
+                return question
+        if last_question is not None and parsed_source is not None:
+            used_chunk_ids.update(context.chunk_ids)
+            return demote_figure_question_to_text(last_question, parsed_source)
+        return None
 
     def _set_trace_phase(self, phase: str, sequence: int | None = None) -> None:
         llm = self._active_llm
@@ -504,6 +595,7 @@ class AssignmentGenerationPipeline:
     ) -> GeneratedMcq:
         llm_on = self._settings.assignment_generation_enable_llm_verifier
         sympy_on = self._settings.assignment_generation_enable_checker
+        draft = _draft_with_figure_data(draft, blueprint)
         if llm_on or sympy_on:
             question = await verify_mcq_cascade(
                 self._active_llm,
@@ -516,6 +608,7 @@ class AssignmentGenerationPipeline:
             )
         else:
             question = accept_mcq_unchecked(blueprint, draft, context.chunk_ids)
+        question = _attach_figure(question, blueprint)
         return self._apply_form_gate(question, context.source_problems)
 
     async def _finalize_true_false(
@@ -526,6 +619,7 @@ class AssignmentGenerationPipeline:
     ) -> GeneratedTrueFalse:
         llm_on = self._settings.assignment_generation_enable_llm_verifier
         sympy_on = self._settings.assignment_generation_enable_checker
+        draft = _draft_with_figure_data(draft, blueprint)
         if llm_on or sympy_on:
             question = await verify_true_false_cascade(
                 self._active_llm,
@@ -537,6 +631,7 @@ class AssignmentGenerationPipeline:
             )
         else:
             question = accept_true_false_unchecked(blueprint, draft, context.chunk_ids)
+        question = _attach_figure(question, blueprint)
         return self._apply_form_gate(question, context.source_problems)
 
     def _apply_form_gate(
@@ -560,6 +655,26 @@ class AssignmentGenerationPipeline:
         chunk_ids: list[str],
         *,
         reference_text: str = "",
+    ) -> GeneratedEssay:
+        if blueprint.figure_source:
+            stem = with_figure_data(stem, blueprint.figure_source)
+        question = await self._verify_essay(
+            request,
+            blueprint,
+            stem,
+            chunk_ids,
+            reference_text=reference_text,
+        )
+        return _attach_figure(question, blueprint)
+
+    async def _verify_essay(
+        self,
+        request: TeacherRequest,
+        blueprint: QuestionBlueprint,
+        stem: str,
+        chunk_ids: list[str],
+        *,
+        reference_text: str,
     ) -> GeneratedEssay:
         try:
             rubric = await self._rubric_generator.generate_rubric_for_question(
@@ -596,6 +711,37 @@ class AssignmentGenerationPipeline:
                 reference_text=reference_text,
             )
         return accept_essay_unchecked(blueprint, stem, rubric, chunk_ids)
+
+
+def _without_figure(slot: QuestionBlueprint) -> QuestionBlueprint:
+    return slot.model_copy(
+        update={
+            "visual_role": VisualRole.NONE,
+            "visual_family": None,
+            "figure_source": None,
+            "requires_visual": False,
+        }
+    )
+
+
+def _draft_with_figure_data(draft: _TDraft, blueprint: QuestionBlueprint) -> _TDraft:
+    if not blueprint.figure_source:
+        return draft
+    return draft.model_copy(
+        update={"stem": with_figure_data(draft.stem, blueprint.figure_source)}
+    )
+
+
+def _attach_figure(question: _TItem, blueprint: QuestionBlueprint) -> _TItem:
+    if not blueprint.figure_source:
+        return question
+    return question.model_copy(
+        update={
+            "stem": split_figure_data(question.stem),
+            "figure_source": blueprint.figure_source,
+            "visual_role": VisualRole.DATA,
+        }
+    )
 
 
 def _build_retry_constraints(

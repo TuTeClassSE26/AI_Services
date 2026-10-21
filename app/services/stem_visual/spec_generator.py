@@ -175,6 +175,55 @@ def _quadratic_graph_sign_scaffold(
     return elements
 
 
+def _quadratic_graph_view(
+    a: float,
+    b: float,
+    c: float,
+    *,
+    width: float = 800.0,
+    height: float = 600.0,
+    margin: float = 50.0,
+) -> tuple[float, float, float, float, float, float, float]:
+    """Fit origin and vertex into the 800x600 viewport.
+
+    Returns ``ox, oy, scale, xlow, xhigh, ylow, yhigh`` for
+    ``(ox + x * scale, oy - y * scale)``.
+    """
+    vertex_x = -b / (2 * a)
+    vertex_y = a * vertex_x * vertex_x + b * vertex_x + c
+    arm = 2.5
+    xlow = min(-1.0, vertex_x - arm)
+    xhigh = max(1.0, vertex_x + arm)
+    samples = (
+        0.0,
+        vertex_y,
+        c,
+        a * xlow * xlow + b * xlow + c,
+        a * xhigh * xhigh + b * xhigh + c,
+    )
+    ylow = min(samples)
+    yhigh = max(samples)
+    max_span = 12.0
+    if yhigh - ylow > max_span:
+        ylow = min(0.0, vertex_y) - 1.0
+        yhigh = ylow + max_span
+        if max(0.0, vertex_y) + 0.5 > yhigh:
+            yhigh = max(0.0, vertex_y) + 1.0
+            ylow = yhigh - max_span
+    ylow -= 0.4
+    yhigh += 0.4
+    if yhigh <= ylow:
+        yhigh = ylow + 2.0
+    scale = min(
+        (width - 2 * margin) / (xhigh - xlow),
+        (height - 2 * margin) / (yhigh - ylow),
+        80.0,
+    )
+    ox = margin + (0.0 - xlow) * scale
+    oy = margin + (yhigh - 0.0) * scale
+    return ox, oy, scale, xlow, xhigh, ylow, yhigh
+
+
 class RuleBasedSpecGenerator(SpecGeneratorProtocol):
     """Deterministic generator for High School STEM visual layouts."""
 
@@ -2713,8 +2762,9 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                     and problem_data.graph_function_type == "quadratic"
                 )
                 a, b, c = problem_data.function_coefficients or (0.0, 0.0, 0.0)
-                ox, oy, scale = 330.0, 420.0, 60.0
-                xlow, xhigh, ylow, yhigh = -3.5, 6.0, -2.0, 5.8
+                ox, oy, scale, xlow, xhigh, ylow, yhigh = _quadratic_graph_view(
+                    a, b, c
+                )
 
                 def graph_canvas(x: float, y: float) -> tuple[float, float]:
                     return (round(ox + scale * x, 2), round(oy - scale * y, 2))
@@ -2817,7 +2867,14 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                             points=tuple(graph_points),
                         )
                     )
-                elements.append(LabelElement(id="lbl_parabola", x=558, y=90, text="P"))
+                label_x = min(xhigh - 0.35, vertex_x + 1.6)
+                label_y = min(yhigh - 0.25, a * label_x * label_x + b * label_x + c)
+                if not (ylow <= label_y <= yhigh):
+                    label_y = yhigh - 0.25
+                lbl_px, lbl_py = graph_canvas(label_x, label_y)
+                elements.append(
+                    LabelElement(id="lbl_parabola", x=lbl_px, y=lbl_py, text="P")
+                )
 
                 if problem_data.graph_given_line is not None:
                     line_slope, line_intercept = problem_data.graph_given_line

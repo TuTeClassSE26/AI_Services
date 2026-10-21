@@ -98,11 +98,15 @@ class DefaultNeedAssessor(NeedAssessorProtocol):
         request: TeacherRequest | None = None,
     ) -> NeedAssessmentResult:
         """Evaluate G0 & G2 need assessment for a question snapshot."""
-        stem = snapshot.stem
+        stem = snapshot.visual_source
         stem_lower = stem.lower()
 
         # Check for explicit figure references in stem
-        has_figure_ref = references_provided_visual(stem) or requests_visual(stem)
+        has_figure_ref = (
+            snapshot.carries_figure_data
+            or references_provided_visual(snapshot.stem)
+            or requests_visual(snapshot.stem)
+        )
 
         # Check for unsupported scope keywords
         has_unsupported_scope = any(
