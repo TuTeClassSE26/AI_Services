@@ -581,6 +581,18 @@ class FinalQuestionSnapshot(StrictStemModel):
     teacher_verification: TeacherVerification | None = None
     reject_reasons: tuple[str, ...] = Field(default_factory=tuple)
     snapshot_hash: str = Field(min_length=1)
+    figure_source: str | None = None
+    visual_role: str = "none"
+
+    @property
+    def carries_figure_data(self) -> bool:
+        """True when the figure holds data that the stem deliberately omits."""
+        return self.visual_role == "data" and bool((self.figure_source or "").strip())
+
+    @property
+    def visual_source(self) -> str:
+        """Text the templates parse: hidden figure data, else the stem."""
+        return (self.figure_source or "").strip() if self.carries_figure_data else self.stem
 
 
 class VisualResultManifest(StrictStemModel):

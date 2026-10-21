@@ -63,6 +63,14 @@ class DifficultyDistribution(APIModel):
         return self
 
 
+class PlannedQuestion(APIModel):
+    """One question slot bound to a topic, type, and difficulty."""
+
+    topic: str = Field(min_length=1)
+    question_type: QuestionKind
+    difficulty: Difficulty
+
+
 class TeacherRequest(APIModel):
     """Structured request from the teacher. Counts and scores are not free text."""
 
@@ -75,6 +83,7 @@ class TeacherRequest(APIModel):
     difficulty_distribution: DifficultyDistribution
     total_score: float = Field(gt=0)
     lesson_context: LessonContext | None = None
+    question_plan: list[PlannedQuestion] | None = None
 
     @model_validator(mode="after")
     def distribution_matches_count(self) -> "TeacherRequest":
@@ -86,7 +95,32 @@ class TeacherRequest(APIModel):
         )
         if allocated != self.question_count:
             raise ValueError("question distribution must add up to question_count")
+        plan = self.question_plan
+        if not plan:
+            return self
+        if len(plan) != self.question_count:
+            raise ValueError("question plan length must equal question_count")
+        counts = {
+            QuestionKind.MCQ: 0,
+            QuestionKind.TRUE_FALSE: 0,
+            QuestionKind.ESSAY: 0,
+        }
+        for item in plan:
+            counts[item.question_type] += 1
+        if (
+            counts[QuestionKind.MCQ] != self.question_distribution.mcq
+            or counts[QuestionKind.TRUE_FALSE] != self.question_distribution.true_false
+            or counts[QuestionKind.ESSAY] != self.question_distribution.essay
+        ):
+            raise ValueError("question plan must match question distribution")
         return self
+
+
+class VisualRole(StrEnum):
+    """Whether a figure carries data the student needs to solve the item."""
+
+    NONE = "none"
+    DATA = "data"
 
 
 class QuestionBlueprint(APIModel):
@@ -98,6 +132,15 @@ class QuestionBlueprint(APIModel):
     difficulty: Difficulty
     score: float = Field(gt=0)
     requires_visual: bool = False
+    visual_role: VisualRole = VisualRole.NONE
+    visual_family: str | None = None
+    figure_source: str | None = None
+
+
+class FigureSourceDraft(APIModel):
+    """Hidden figure data written before the student-facing stem."""
+
+    figure_source: str = Field(min_length=1)
 
 
 class McqChoice(APIModel):
@@ -234,6 +277,8 @@ class GeneratedQuestionBase(APIModel):
     verification_status: VerificationStatus
     reject_reasons: list[str] = Field(default_factory=list)
     retrieved_chunk_ids: list[str] = Field(default_factory=list)
+    visual_role: VisualRole = VisualRole.NONE
+    figure_source: str | None = None
 
 
 class GeneratedMcq(GeneratedQuestionBase):

@@ -48,6 +48,9 @@ def compute_canonical_snapshot_hash(snapshot: FinalQuestionSnapshot) -> str:
         "solution": snapshot.solution,
         "verificationStatus": str(snapshot.verification_status),
     }
+    if snapshot.figure_source is not None or snapshot.visual_role != "none":
+        canonical_payload["figureSource"] = snapshot.figure_source
+        canonical_payload["visualRole"] = snapshot.visual_role
     if snapshot.teacher_verification is not None:
         canonical_payload["teacherVerification"] = (
             snapshot.teacher_verification.model_dump(by_alias=True, mode="json")
@@ -206,18 +209,30 @@ def map_generated_question_to_snapshot(
 ) -> FinalQuestionSnapshot:
     """Polymorphic mapper converting any GeneratedQuestion variant to FinalQuestionSnapshot."""
     if isinstance(question, GeneratedMcq):
-        return map_generated_mcq_to_snapshot(
+        snapshot = map_generated_mcq_to_snapshot(
             question, job_id, question_version, backend_question_id
         )
-    if isinstance(question, GeneratedTrueFalse):
-        return map_generated_true_false_to_snapshot(
+    elif isinstance(question, GeneratedTrueFalse):
+        snapshot = map_generated_true_false_to_snapshot(
             question, job_id, question_version, backend_question_id
         )
-    if isinstance(question, GeneratedEssay):
-        return map_generated_essay_to_snapshot(
+    elif isinstance(question, GeneratedEssay):
+        snapshot = map_generated_essay_to_snapshot(
             question, job_id, question_version, backend_question_id
         )
-    raise TypeError(f"Unsupported question model type: {type(question)}")
+    else:
+        raise TypeError(f"Unsupported question model type: {type(question)}")
+    if question.figure_source is None and question.visual_role.value == "none":
+        return snapshot
+    with_figure = snapshot.model_copy(
+        update={
+            "figure_source": question.figure_source,
+            "visual_role": question.visual_role.value,
+        }
+    )
+    return with_figure.model_copy(
+        update={"snapshot_hash": compute_canonical_snapshot_hash(with_figure)}
+    )
 
 
 def map_generated_questions_to_snapshots(

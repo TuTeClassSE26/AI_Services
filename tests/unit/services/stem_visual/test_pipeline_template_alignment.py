@@ -8,6 +8,7 @@ from app.schemas.stem_visual import (
     VisualStatus,
 )
 from app.services.stem_visual.pipeline import StemVisualPipeline
+from app.services.stem_visual.snapshot_adapter import compute_canonical_snapshot_hash
 from app.services.stem_visual.strict_svg_verifier import StrictTriangleSvgVerifier
 from app.services.stem_visual.tikz_renderer import TikzSvgRenderer
 
@@ -44,6 +45,60 @@ async def test_graph_samples_use_question_coefficients():
     points = {e.id: e for e in result.spec.elements if isinstance(e, PointElement)}
     assert points["p_I"].x > points["p_O"].x
     assert points["p_I"].y > points["p_O"].y  # f(2) = -1
+    assert 0 <= points["p_I"].x <= 800
+    assert 0 <= points["p_I"].y <= 600
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "stem",
+    [
+        "Cho parabol (P): y = x^2 - 6x + 5. Tìm tọa độ đỉnh I của parabol.",
+        "Cho parabol (P): y = 2x^2 - 6x + 1. Tìm tọa độ đỉnh I của parabol.",
+    ],
+)
+async def test_deep_vertex_parabola_stays_inside_viewport(stem: str) -> None:
+    result = await StemVisualPipeline().run_pipeline(
+        make_snapshot(stem), policy=VisualPolicy.REQUIRED
+    )
+    assert result.status == VisualStatus.SPEC_GENERATED, (
+        result.reason,
+        result.error_code,
+        result.detail_code,
+        result.findings,
+    )
+    points = {e.id: e for e in result.spec.elements if isinstance(e, PointElement)}
+    assert 0 <= points["p_I"].x <= 800
+    assert 0 <= points["p_I"].y <= 600
+    assert 0 <= points["p_O"].x <= 800
+    assert 0 <= points["p_O"].y <= 600
+
+
+@pytest.mark.asyncio
+async def test_hidden_figure_source_parabola_stays_inside_viewport() -> None:
+    draft = make_snapshot(
+        "Quan sát hình vẽ bên là đồ thị của một parabol. "
+        "Hãy chọn khẳng định đúng về tính đơn điệu của hàm số đã cho."
+    )
+    snapshot = draft.model_copy(
+        update={
+            "figure_source": "Cho parabol (P): y = x^2 - 6x + 5.",
+            "visual_role": "data",
+        }
+    )
+    snapshot = snapshot.model_copy(
+        update={"snapshot_hash": compute_canonical_snapshot_hash(snapshot)}
+    )
+    result = await StemVisualPipeline().run_pipeline(
+        snapshot, policy=VisualPolicy.REQUIRED
+    )
+    assert result.status == VisualStatus.SPEC_GENERATED, (
+        result.reason,
+        result.findings,
+    )
+    points = {e.id: e for e in result.spec.elements if isinstance(e, PointElement)}
+    assert 0 <= points["p_I"].x <= 800
+    assert 0 <= points["p_I"].y <= 600
 
 
 @pytest.mark.asyncio

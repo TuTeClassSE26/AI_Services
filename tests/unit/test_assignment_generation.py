@@ -139,6 +139,41 @@ def test_blueprint_uses_largest_remainder_for_cents() -> None:
     assert round(sum(slot.score for slot in slots), 2) == 10
 
 
+def test_blueprint_follows_question_plan_for_each_topic() -> None:
+    slots = build_blueprint(
+        _request(
+            topics=["Hàm số", "Vectơ"],
+            question_count=3,
+            question_distribution={"mcq": 2, "true_false": 0, "essay": 1},
+            difficulty_distribution={"easy": 1 / 3, "medium": 2 / 3, "hard": 0},
+            question_plan=[
+                {"topic": "Hàm số", "questionType": "mcq", "difficulty": "easy"},
+                {"topic": "Hàm số", "questionType": "mcq", "difficulty": "medium"},
+                {"topic": "Vectơ", "questionType": "essay", "difficulty": "medium"},
+            ],
+        )
+    )
+
+    assert [(slot.topic, slot.question_type, slot.difficulty) for slot in slots] == [
+        ("Hàm số", QuestionKind.MCQ, Difficulty.EASY),
+        ("Hàm số", QuestionKind.MCQ, Difficulty.MEDIUM),
+        ("Vectơ", QuestionKind.ESSAY, Difficulty.MEDIUM),
+    ]
+    assert round(sum(slot.score for slot in slots), 2) == 10
+
+
+def test_question_plan_must_match_distribution() -> None:
+    with pytest.raises(ValidationError):
+        _request(
+            question_count=1,
+            question_distribution={"mcq": 1, "true_false": 0, "essay": 0},
+            difficulty_distribution={"easy": 1, "medium": 0, "hard": 0},
+            question_plan=[
+                {"topic": "Hàm số", "questionType": "essay", "difficulty": "easy"},
+            ],
+        )
+
+
 def test_blueprint_rejects_a_count_mismatch() -> None:
     request = TeacherRequest.model_construct(
         subject="Toán",
@@ -150,6 +185,7 @@ def test_blueprint_rejects_a_count_mismatch() -> None:
         difficulty_distribution=DifficultyDistribution(easy=0.3, medium=0.5, hard=0.2),
         total_score=10,
         lesson_context=None,
+        question_plan=None,
     )
 
     with pytest.raises(BlueprintError):

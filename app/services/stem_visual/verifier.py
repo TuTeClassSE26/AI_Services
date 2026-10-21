@@ -166,12 +166,12 @@ class DefaultVisualVerifier(VisualVerifierProtocol):
         for c in problem_data.constraints:
             if isinstance(c, LengthConstraint) and c.source == "given":
                 val_str = f"{int(c.value) if c.value.is_integer() else c.value}"
-                if val_str not in snapshot.stem:
+                if val_str not in snapshot.visual_source:
                     g8_findings.append(
                         f"G8 Consistency failure: given constraint '{c.id}' quantity '{val_str}' not found in question stem"
                     )
             elif isinstance(c, RightAngleConstraint) and c.source == "given":
-                if c.vertex not in snapshot.stem:
+                if c.vertex not in snapshot.visual_source:
                     g8_findings.append(
                         f"G8 Consistency failure: right angle vertex '{c.vertex}' not found in question stem"
                     )

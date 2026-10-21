@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass
 
@@ -137,6 +138,7 @@ def verify_mcq(
     equation_match = _equation_match(draft.stem)
     if equation_match is None:
         for checker in (
+            _verify_parabola_graph_choices,
             _verify_point_inequalities,
             _verify_rearranged_inequalities,
             _verify_half_plane_choices,
@@ -337,6 +339,147 @@ def _model_solution(draft: object) -> str:
 def _model_answer(draft: McqDraft) -> str:
     answer = getattr(draft, "model_answer", "") or ""
     return answer.strip().upper()
+
+
+_QUAD_RHS = re.compile(r"(?:y|f\s*\(\s*x\s*\))\s*=\s*([^\n.;]+)", re.IGNORECASE)
+_INF_BOUND = re.compile(r"^[+\-]?inf$", re.IGNORECASE)
+_MONOTONE = re.compile(
+    r"(đồng\s+biến|nghịch\s+biến)",
+    re.IGNORECASE,
+)
+
+
+def _figure_payload(text: str) -> str:
+    marker = "Dữ kiện trong hình"
+    if marker in text:
+        return text.split(marker, 1)[1]
+    return text
+
+
+def _parabola_coefficients(text: str) -> tuple[float, float, float] | None:
+    """Read y = ax^2 + bx + c from hidden figure data or the stem."""
+    payload = _figure_payload(text).replace("^", "**")
+    match = _QUAD_RHS.search(payload)
+    if match is None:
+        return None
+    try:
+        expression = parse_expr(
+            match.group(1),
+            transformations=_TRANSFORMS,
+            local_dict={"x": _X, "y": _Y},
+        )
+        poly = Poly(together(expression), _X)
+        if poly.degree() != 2:
+            return None
+        a = float(poly.coeff_monomial(_X**2))
+        b = float(poly.coeff_monomial(_X))
+        c = float(poly.coeff_monomial(S.One))
+    except Exception:
+        return None
+    if abs(a) < 1e-9:
+        return None
+    return a, b, c
+
+
+def _parse_interval_bound(token: str) -> float | None:
+    cleaned = token.replace("−", "-").replace("–", "-").replace("∞", "inf").strip()
+    if _INF_BOUND.match(cleaned):
+        return float("inf") if not cleaned.startswith("-") else float("-inf")
+    try:
+        return float(cleaned.replace(",", "."))
+    except ValueError:
+        return None
+
+
+def _interval_bounds(text: str) -> list[tuple[float, float]]:
+    bounds: list[tuple[float, float]] = []
+    compact = text.replace("−", "-").replace("–", "-").replace("∞", "inf")
+    for match in re.finditer(
+        r"[\(\[]\s*([^;,)\]\s]+)\s*[;,]\s*([^;,)\]\s]+)\s*[\)\]]",
+        compact,
+    ):
+        left = _parse_interval_bound(match.group(1))
+        right = _parse_interval_bound(match.group(2))
+        if left is None or right is None:
+            continue
+        bounds.append((left, right))
+    return bounds
+
+
+def _near(left: float, right: float) -> bool:
+    if math.isinf(left) or math.isinf(right):
+        return left == right
+    return abs(left - right) <= 1e-6
+
+
+def _parabola_choice_matches(
+    content: str, a: float, vertex_x: float, vertex_y: float
+) -> bool | None:
+    point = _POINT.search(content)
+    mentions_vertex = bool(re.search(r"đỉnh", content, re.IGNORECASE))
+    if point is not None and (mentions_vertex or not _MONOTONE.search(content)):
+        px = float(point.group(1).replace(",", "."))
+        py = float(point.group(2).replace(",", "."))
+        return _near(px, vertex_x) and _near(py, vertex_y)
+
+    directions = [token.casefold() for token in _MONOTONE.findall(content)]
+    intervals = _interval_bounds(content)
+    if len(directions) >= 2 and len(intervals) >= 2:
+        first, second = directions[0], directions[1]
+        left, right = intervals[0], intervals[1]
+        opens_up = a > 0
+        decrease_then_increase = "nghịch" in first and "đồng" in second
+        increase_then_decrease = "đồng" in first and "nghịch" in second
+        if opens_up and decrease_then_increase:
+            return (
+                _near(left[0], float("-inf"))
+                and _near(left[1], vertex_x)
+                and _near(right[0], vertex_x)
+                and _near(right[1], float("inf"))
+            )
+        if not opens_up and increase_then_decrease:
+            return (
+                _near(left[0], float("-inf"))
+                and _near(left[1], vertex_x)
+                and _near(right[0], vertex_x)
+                and _near(right[1], float("inf"))
+            )
+        return False
+    return None
+
+
+def _verify_parabola_graph_choices(
+    blueprint: QuestionBlueprint,
+    draft: McqDraft,
+    chunk_ids: list[str],
+) -> GeneratedMcq | None:
+    """Grade vertex and monotonicity items against a quadratic in the figure data."""
+    coefficients = _parabola_coefficients(draft.stem)
+    if coefficients is None:
+        return None
+    a, b, c = coefficients
+    vertex_x = -b / (2 * a)
+    vertex_y = a * vertex_x * vertex_x + b * vertex_x + c
+    verdicts = [
+        _parabola_choice_matches(choice.content, a, vertex_x, vertex_y)
+        for choice in draft.choices
+    ]
+    if all(verdict is None for verdict in verdicts):
+        return None
+    matches = [
+        choice.label.strip().upper()
+        for choice, verdict in zip(draft.choices, verdicts, strict=True)
+        if verdict
+    ]
+    if len(matches) == 1:
+        return _mcq(blueprint, draft, chunk_ids, matches, [])
+    return _mcq(
+        blueprint,
+        draft,
+        chunk_ids,
+        [],
+        ["no unique parabola graph choice"],
+    )
 
 
 def _verify_point_inequalities(
