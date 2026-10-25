@@ -26,6 +26,15 @@ def parse_round_schematic_evidence(stem: str) -> ParsedRoundSchematicEvidence:
     """Parse round schematic figure evidence from problem stem."""
     # Imported Markdown may preserve doubled LaTeX backslashes.
     stem = stem.replace("\\\\", "\\")
+    if (
+        re.search(r"vòng\s+quay", stem, re.I)
+        and re.search(r"4\s+cung\s+bằng\s+nhau", stem, re.I)
+        and re.search(r"đánh\s+số\s+1\s*,\s*2\s*,\s*3\s*,\s*4", stem, re.I)
+    ):
+        return ParsedRoundSchematicEvidence(
+            match_status=TemplateMatchStatus.SUPPORTED,
+            kind="spinner_four_equal_sectors",
+        )
     if re.search(r"vòng\s+quay", stem, re.I) and re.search(r"cabin", stem, re.I):
         clean = re.sub(r"\s+", " ", stem.replace("$", ""))
         patterns = (
@@ -56,13 +65,22 @@ def parse_round_schematic_evidence(stem: str) -> ParsedRoundSchematicEvidence:
             kind="ferris_wheel_motion",
             wheel_data=(radius, center_height, period, duration, phase),
         )
-    unit_circle = bool(re.search(r"đường\s+tròn\s+lượng\s+giác", stem, re.I))
+    unit_circle = bool(
+        re.search(
+            r"đường\s+tròn\s+lượng\s+giác|(?:nửa\s+)?đường\s+tròn\s+đơn\s+vị|bán\s+kính\s*\$?[A-Z]{2}\$?.*(?:\\sin|\\cos|hình\s+chiếu)|(?:\\sin|\\cos).*(?:bán\s+kính|hình\s+chiếu)|(?:\\alpha|alpha|α)\s*=\s*\d+.*(?:\\sin|\\cos|bán\s+kính)",
+            stem,
+            re.I,
+        )
+    )
     if re.search(r"\bOxyz\b", stem, re.I) or (
         re.search(r"\bOxy\b", stem, re.I) and not unit_circle
     ):
         return ParsedRoundSchematicEvidence()
     for kind, pattern in (
-        ("unit_circle", r"đường\s+tròn\s+lượng\s+giác"),
+        (
+            "unit_circle",
+            r"đường\s+tròn\s+lượng\s+giác|(?:nửa\s+)?đường\s+tròn\s+đơn\s+vị|bán\s+kính\s*\$?[A-Z]{2}\$?.*(?:\\sin|\\cos|hình\s+chiếu)|(?:\\sin|\\cos).*(?:bán\s+kính|hình\s+chiếu)|(?:\\alpha|alpha|α)\s*=\s*\d+.*(?:\\sin|\\cos|bán\s+kính)",
+        ),
         ("cylinder", r"(?:hình|khối)\s+trụ"),
         ("cone", r"(?:hình|khối)\s+nón"),
         ("sphere", r"(?:mặt|hình|khối)\s+cầu"),
@@ -81,6 +99,12 @@ def parse_round_schematic_evidence(stem: str) -> ParsedRoundSchematicEvidence:
                             kind="unit_circle_equation_chord",
                         )
                     return ParsedRoundSchematicEvidence()
+                if re.search(r"\\sin\s*x\s*=\s*(?:\\frac\s*\{?1\}?\s*\{?2\}?|1/2|0\.5)", stem):
+                    return ParsedRoundSchematicEvidence(
+                        match_status=TemplateMatchStatus.SUPPORTED,
+                        kind="unit_circle_sine_equation",
+                        angle_degrees=(30.0, 150.0),
+                    )
                 if (
                     re.search(r"(?:alpha|α)\s*(?:<|&lt;)", stem, re.I)
                     and re.search(r"tiếp\s+tuyến", stem, re.I)
@@ -99,19 +123,19 @@ def parse_round_schematic_evidence(stem: str) -> ParsedRoundSchematicEvidence:
                     re.search(r"hình\s+chiếu|tiếp\s+tuyến|dây\s+cung", stem, re.I)
                 )
                 angle_text = re.sub(
-                    r"([+-]?)\s*\\frac\s*\{\s*(\d*)\s*\\pi\s*\}\s*\{\s*(\d+)\s*\}",
+                    r"([+-]?)\s*\\frac\s*\{?\s*(\d*)\s*\\pi\s*\}?\s*\{?\s*(\d+)\s*\}?",
                     r"\1\2π/\3",
                     stem,
                 ).replace(r"\pi", "π")
-                if construction:
-                    named_angles = list(
-                        re.finditer(
-                            r"\\?(alpha|beta|gamma|delta|α|β|γ|δ)\s*=\s*"
-                            r"([+-]?\d*)\s*π(?:\s*/\s*(\d+))?",
-                            angle_text,
-                            re.I,
-                        )
+                named_angles = list(
+                    re.finditer(
+                        r"\\?(alpha|beta|gamma|delta|α|β|γ|δ)\s*=\s*"
+                        r"([+-]?\d*)\s*π(?:\s*/\s*(\d+))?",
+                        angle_text,
+                        re.I,
                     )
+                )
+                if construction and len(named_angles) == 4:
                     expected_names = ("alpha", "beta", "gamma", "delta")
                     greek_names = {
                         "α": "alpha",
@@ -120,31 +144,37 @@ def parse_round_schematic_evidence(stem: str) -> ParsedRoundSchematicEvidence:
                         "δ": "delta",
                     }
                     if (
-                        len(named_angles) != 4
-                        or tuple(
+                        tuple(
                             greek_names.get(match[1].lower(), match[1].lower())
                             for match in named_angles
                         )
-                        != expected_names
+                        == expected_names
                     ):
-                        return ParsedRoundSchematicEvidence()
-                    construction_angles: list[float] = []
-                    for match in named_angles:
-                        raw = match[2]
-                        numerator = (
-                            -1 if raw == "-" else 1 if raw in ("", "+") else int(raw)
-                        )
-                        denominator = int(match[3] or "1")
-                        if denominator == 0:
-                            return ParsedRoundSchematicEvidence()
-                        construction_angles.append(180 * numerator / denominator)
-                    if tuple(construction_angles) != (150.0, -210.0, 510.0, 240.0):
-                        return ParsedRoundSchematicEvidence()
-                    return ParsedRoundSchematicEvidence(
-                        match_status=TemplateMatchStatus.SUPPORTED,
-                        kind="unit_circle_construction",
-                        angle_degrees=tuple(construction_angles),
-                    )
+                        construction_angles: list[float] = []
+                        valid = True
+                        for match in named_angles:
+                            raw = match[2]
+                            numerator = (
+                                -1
+                                if raw == "-"
+                                else 1 if raw in ("", "+") else int(raw)
+                            )
+                            denominator = int(match[3] or "1")
+                            if denominator == 0:
+                                valid = False
+                                break
+                            construction_angles.append(180 * numerator / denominator)
+                        if valid and tuple(construction_angles) == (
+                            150.0,
+                            -210.0,
+                            510.0,
+                            240.0,
+                        ):
+                            return ParsedRoundSchematicEvidence(
+                                match_status=TemplateMatchStatus.SUPPORTED,
+                                kind="unit_circle_construction",
+                                angle_degrees=tuple(construction_angles),
+                            )
                 explicit_angles = []
                 for angle_token in re.finditer(
                     r"(?<![\w])([+-]?\d*)\s*π(?:\s*/\s*(\d+))?", angle_text
@@ -168,8 +198,32 @@ def parse_round_schematic_evidence(stem: str) -> ParsedRoundSchematicEvidence:
                         kind=kind,
                         angle_degrees=angle_degrees,
                     )
+                if len(explicit_angles) == 1:
+                    angle_degrees = explicit_angles[0]
+                degree_angles = [
+                    float(token.replace(",", "."))
+                    for token in re.findall(
+                        r"(?<![\w])([+-]?\d+(?:[.,]\d+)?)\s*(?:°|độ|\^\s*\{?\\circ\}?)",
+                        angle_text,
+                        re.I,
+                    )
+                ]
+                if len(degree_angles) > 1:
+                    if len(degree_angles) > 6 or any(
+                        abs(value) > 1080 for value in degree_angles
+                    ):
+                        return ParsedRoundSchematicEvidence()
+                    if re.search(r"(?:\\alpha|alpha|α)\s*\+\s*(?:\\beta|beta|β)", angle_text, re.I) and len(degree_angles) == 2:
+                        degree_angles.append(sum(degree_angles))
+                    return ParsedRoundSchematicEvidence(
+                        match_status=TemplateMatchStatus.SUPPORTED,
+                        kind=kind,
+                        angle_degrees=tuple(degree_angles),
+                    )
+                if len(degree_angles) == 1:
+                    angle_degrees = degree_angles[0]
                 angle_match = re.search(
-                    r"(?:góc(?:\s+lượng\s+giác)?\s*(?:[αa]|alpha)?\s*(?:=|bằng|là)?\s*|(?:alpha|α)\s*=\s*)"
+                    r"(?:góc(?:\s+lượng\s+giác)?\s*(?:[αa]|alpha|\\alpha)?\s*(?:=|bằng|là)?\s*|(?:\\alpha|alpha|α)\s*=\s*)"
                     r"([+-]?\d+(?:[.,]\d+)?)\s*(?:°|độ|\^\s*\{?\\circ\}?)",
                     angle_text,
                     re.I,
@@ -201,7 +255,18 @@ def parse_round_schematic_evidence(stem: str) -> ParsedRoundSchematicEvidence:
                         angle_degrees = 180 * coefficient / denominator
             return ParsedRoundSchematicEvidence(
                 match_status=TemplateMatchStatus.SUPPORTED,
-                kind=kind,
+                kind=(
+                    "unit_semicircle_projection"
+                    if kind == "unit_circle"
+                    and re.search(r"nửa\s+đường\s+tròn\s+đơn\s+vị", stem, re.I)
+                    and isinstance(angle_degrees, float)
+                    else
+                    "unit_circle_projection"
+                    if kind == "unit_circle"
+                    and isinstance(angle_degrees, float)
+                    and re.search(r"hình\s+chiếu\s*\$?H\b", stem, re.I)
+                    else kind
+                ),
                 angle_degrees=angle_degrees,
             )
     return ParsedRoundSchematicEvidence()

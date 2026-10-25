@@ -83,6 +83,14 @@ from app.services.stem_visual.templates.variation_table import (
     VariationColumn,
     parse_variation_table_evidence,
 )
+from app.services.stem_visual.templates.venn import (
+    ParsedVennEvidence,
+    parse_venn_evidence,
+)
+from app.services.stem_visual.templates.venn_cardinality import (
+    ParsedVennCardinalityEvidence,
+    parse_venn_cardinality_evidence,
+)
 
 AnyParsedEvidence = (
     ParsedTemplateEvidence
@@ -97,6 +105,8 @@ AnyParsedEvidence = (
     | ParsedLinearSystemEvidence
     | ParsedLineCircleEvidence
     | ParsedNumberLineEvidence
+    | ParsedVennEvidence
+    | ParsedVennCardinalityEvidence
     | ParsedSpatialRelationsEvidence
     | ParsedSchematicEvidence
     | ParsedRoundSchematicEvidence
@@ -122,6 +132,8 @@ __all__ = [
     "ParsedLinearSystemEvidence",
     "ParsedLineCircleEvidence",
     "ParsedNumberLineEvidence",
+    "ParsedVennEvidence",
+    "ParsedVennCardinalityEvidence",
     "ParsedSpatialRelationsEvidence",
     "ParsedSchematicEvidence",
     "ParsedRoundSchematicEvidence",
@@ -150,6 +162,8 @@ __all__ = [
     "parse_linear_system_evidence",
     "parse_line_circle_evidence",
     "parse_number_line_evidence",
+    "parse_venn_evidence",
+    "parse_venn_cardinality_evidence",
     "parse_spatial_relations_evidence",
     "parse_schematic_evidence",
     "parse_round_schematic_evidence",

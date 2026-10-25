@@ -79,6 +79,8 @@ Mỗi `topic` được bỏ dấu rồi so với các luật (nên "tọa độ"
 | miền nghiệm, bất phương trình bậc nhất hai ẩn | `linear_region` |
 | Oxy, mặt phẳng tọa độ, tọa độ điểm/vectơ | `coordinate_plane` |
 | trục số | `number_line` |
+| nửa khoảng, tập hợp số, các khoảng | `number_line` |
+| sơ đồ Venn | `venn_diagram` |
 | parabol, hàm số bậc hai | `function_graph` |
 | giải tam giác, hệ thức lượng, định lí sin/côsin | `general_triangle` |
 
@@ -136,6 +138,12 @@ Mỗi nhóm gồm các domain `ProblemData` mà nhóm chấp nhận, và các c�
 | `coordinate_plane` | `math.coordinate_plane`, `math.vector_coordinate`, `math.line_circle`, `math.conic`, `math.transformed_conic` | Trong mặt phẳng Oxy, cho các điểm A(1; 2), B(4; 6), C(5; 1). |
 | `linear_region` | `math.linear_region`, `math.linear_system` | Cho miền nghiệm của bất phương trình x + 2y ≤ 4. |
 | `number_line` | `math.number_line` | Biểu diễn tập hợp [-2; 3) trên trục số. |
+| `venn_diagram` | `math.venn` | Sơ đồ Venn gồm 2 tập hợp A, B; tô vùng A∩B. |
+| `venn_cardinality` | `math.venn_cardinality` | Sơ đồ Venn hai tập hợp: `|U|=42, |A|=23, |B|=19, |A∩B|=8`. |
+
+Mẫu `number_line_v1` hiện nhận tối đa bốn khoảng/đoạn hữu hạn hoặc vô hạn, vẽ chấm đặc/rỗng theo dấu ngoặc và mũi tên cho đầu vô hạn. Với hai tập `A`, `B`, mẫu có thể vẽ thêm kết quả `A∩B`, `A∪B`, `A-B`, `B-A` hoặc phần bù `A^c`/`B^c`. Mẫu `venn_diagram_v1` nhận 2–3 tập `A`, `B`, `C` và tô vùng được chỉ định bằng giao, hợp, hiệu hoặc phần bù. Cả hai mẫu đòi hỏi dữ kiện dạng tường minh; biểu thức tùy ý ngoài phạm vi này sẽ không được nhận.
+
+Mẫu `venn_cardinality_v1` nhận **hai tập** với đủ bốn số liệu `|U|`, `|A|`, `|B|`, `|A∩B|` nhất quán, hoặc cách diễn đạt số học sinh tương ứng. Hình chỉ ghi các số liệu đã cho ở hàng chú giải; không điền số từng vùng hay tô sẵn đáp án. Chưa hỗ trợ ba tập có lực lượng, dữ kiện thiếu/mâu thuẫn hoặc biểu thức lực lượng tổng quát.
 | `general_triangle` | `math.geometry2d` | Cho tam giác ABC có AB = 5 cm, AC = 7 cm và góc A = 60 độ. |
 
 Pytest `test_family_examples_parse_to_their_template` đảm bảo mọi câu ví dụ đều được extractor đọc ra đúng domain của nhóm.

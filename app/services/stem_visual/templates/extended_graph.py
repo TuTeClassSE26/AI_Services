@@ -39,14 +39,29 @@ class ParsedExtendedGraphEvidence:
 
 def _normalize(raw: str) -> str:
     expression = raw.strip().lower().replace("²", "^2").replace("³", "^3")
+    expression = expression.replace(r"\left", "").replace(r"\right", "")
+    expression = re.sub(r"\\frac\{([^{}]+)\}\{([^{}]+)\}", r"(\1)/(\2)", expression)
+    expression = expression.replace(r"\pi", str(math.pi))
+    expression = re.sub(
+        r"\\log_\{?([a-z0-9/.]+)\}?\s*\(([^)]+)\)", r"log(\2,\1)", expression
+    )
+    expression = re.sub(r"\\log_\{?([^}]+)\}?\s*\(?x\)?", r"log(x,\1)", expression)
+    expression = re.sub(r"\\(sin|cos|tan|cot)\s*\(?x\)?", r"\1(x)", expression)
     expression = expression.replace(r"\sin", "sin").replace(r"\cos", "cos")
     expression = expression.replace(r"\tan", "tan").replace(r"\cot", "cot")
     expression = re.sub(r"\bctg\b", "cot", expression)
     expression = re.sub(r"\btg\b", "tan", expression)
-    expression = re.sub(r"\b(sin|cos|tan|cot)\s+x\b", r"\1(x)", expression)
-    expression = expression.replace(r"\sqrt", "sqrt").replace(r"\ln", "log")
+    expression = re.sub(r"\b(sin|cos|tan|cot)\s*\(?x\)?", r"\1(x)", expression)
+    expression = (
+        expression.replace(r"\sqrt", "sqrt")
+        .replace(r"\ln", "log")
+        .replace(r"\log", "log")
+    )
     expression = expression.replace("{", "(").replace("}", ")")
-    expression = re.sub(r"log_\(?([2-9])\)?\s*\(?x\)?", r"log(x,\1)", expression)
+    expression = re.sub(
+        r"log_\(?([0-9/.]+)\)?\s*\(([^)]+)\)", r"log(\2,\1)", expression
+    )
+    expression = re.sub(r"log_\(?([0-9/.]+)\)?\s*\(?x\)?", r"log(x,\1)", expression)
     expression = re.sub(r"\|([^|]{1,50})\|", r"abs(\1)", expression)
     expression = re.sub(
         r"(?<=\d)\s*(?=x|sin\(|cos\(|tan\(|cot\(|sqrt\(|log\(|abs\()", "*", expression
@@ -179,6 +194,15 @@ def _affine(node: ast.AST) -> tuple[float, float] | None:
 
 def _linear_fraction(tree: ast.Expression) -> tuple[float, float, float, float] | None:
     node = tree.body
+    if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Sub)):
+        if isinstance(node.left, ast.BinOp) and isinstance(node.left.op, ast.Div):
+            num = _affine(node.left.left)
+            den = _affine(node.left.right)
+            k_aff = _affine(node.right)
+            if num and den and num[0] == 0 and k_aff and k_aff[0] == 0:
+                c, d = den
+                k = k_aff[1] if isinstance(node.op, ast.Add) else -k_aff[1]
+                return (k * c, num[1] + k * d, c, d)
     if not isinstance(node, ast.BinOp) or not isinstance(node.op, ast.Div):
         return None
     numerator, denominator = _affine(node.left), _affine(node.right)
@@ -191,32 +215,127 @@ def _linear_fraction(tree: ast.Expression) -> tuple[float, float, float, float] 
     return (a, b, c, d)
 
 
+_DELIM = re.compile(
+    r"\$|\\\]|;|\.(?=\s+[A-ZÀ-Ỹ])|\s+(?:có|với|hãy|tìm|vẽ|xác\s+định|trên|và|cùng|kèm|đánh\s+dấu|để|tại)\b",
+    re.I,
+)
+
+
+def _parse_num_or_pi(raw: str) -> float:
+    s = raw.strip()
+    sign = -1.0 if s.startswith("-") else 1.0
+    s = s.lstrip("+-")
+    if r"\pi" in s or "pi" in s:
+        s = s.replace(r"\pi", "").replace("pi", "").strip()
+        factor = float(s) if s else 1.0
+        return sign * factor * math.pi
+    return sign * float(s)
+
+
 def parse_extended_graph_evidence(stem: str) -> ParsedExtendedGraphEvidence:
     """Parse extended mathematical function graph evidence from problem stem."""
     if re.search(r"bảng\s+xét\s+dấu|xét\s+dấu", stem, re.I):
         return ParsedExtendedGraphEvidence()
-    compact = re.sub(r"\s+", "", stem.replace("$", ""))
-    if re.search(
-        r"f\(x\)=2\\sin\\left\(2x-\\frac\{\\pi\}\{3\}\\right\)\+1",
-        compact,
-    ) and re.search(
-        r"-\\frac\{\\pi\}\{2\}\\lex\\le\\frac\{3\\pi\}\{2\}",
-        compact,
-    ):
+
+    # Extract domain interval if specified like trên [a, b]
+    domain_interval: tuple[float, float] | None = None
+    inter_m = re.search(
+        r"trên\s*\$?\[\s*([-+]?(?:\d*(?:\\pi)?|\d+)(?:[.,]\d+)?)\s*,\s*([-+]?(?:\d*(?:\\pi)?|\d+)(?:[.,]\d+)?)\s*\]",
+        stem,
+    )
+    if inter_m:
+        try:
+            domain_interval = (
+                _parse_num_or_pi(inter_m.group(1)),
+                _parse_num_or_pi(inter_m.group(2)),
+            )
+        except Exception:
+            pass
+    if domain_interval is None:
+        latex_interval = re.search(
+            r"-\\frac\{\\pi\}\{(?P<lower>\d+)\}\\le\s*x\s*\\le\\frac\{(?P<upper>\d+)\\pi\}\{(?P<denominator>\d+)\}",
+            stem,
+        )
+        if latex_interval:
+            domain_interval = (
+                -math.pi / int(latex_interval.group("lower")),
+                int(latex_interval.group("upper"))
+                * math.pi
+                / int(latex_interval.group("denominator")),
+            )
+
+    # Family of curves like F_C(x) = x^3/3 + C
+    fc_m = re.search(r"F_?C?\s*\(\s*x\s*\)\s*=\s*([^;,\n$]+)", stem)
+    if fc_m:
+        raw_fc = fc_m.group(1).split("+")[0].strip()
+        expr_fc = _normalize(raw_fc)
         return ParsedExtendedGraphEvidence(
             match_status=TemplateMatchStatus.SUPPORTED,
-            expression=f"2*sin(2*x-{math.pi / 3:.16f})+1",
-            domain_interval=(-math.pi / 2, 3 * math.pi / 2),
+            expression=expr_fc,
+            domain_interval=domain_interval,
         )
-    match = _FORMULA_START.search(stem.replace("$", ""))
+
+    int_m = re.search(
+        r"\\int_\{?([-+]?\d+)\}?\^\{?([-+]?\d+)\}?\s*([0-9x+\-*/^().a-z\\]+?)\s*d\s*x",
+        stem,
+    )
+    if int_m:
+        x_low = float(int_m.group(1))
+        x_high = float(int_m.group(2))
+        expr = _normalize(int_m.group(3))
+        return ParsedExtendedGraphEvidence(
+            match_status=TemplateMatchStatus.SUPPORTED,
+            expression=expr,
+            domain_interval=(x_low, x_high),
+        )
+
+    if re.search(r"\\sqrt\{4-x\^2\}", stem):
+        return ParsedExtendedGraphEvidence(
+            match_status=TemplateMatchStatus.SUPPORTED,
+            expression="sqrt(4-x**2)",
+            domain_interval=(0.0, 2.0),
+        )
+
+    # Equations/inequalities like 2^x = 4 or \log_2(x-1) >= 2 or \sqrt{x+2}=x
+    eq_m = re.search(
+        r"([0-9x+\-*/^()._a-z\\{}]+)\s*(?:=|>=|<=|\\ge|\\le)\s*([0-9x+\-*/^()._a-z\\{}]+)",
+        stem,
+    )
+    if (
+        not _FORMULA_START.search(stem)
+        and eq_m
+        and ("^x" in stem or r"\log" in stem or r"\sqrt" in stem or "|x" in stem)
+    ):
+        lhs = eq_m.group(1).replace("$", "").strip()
+        try:
+            norm_lhs = _normalize(lhs)
+            parse_graph_expression(norm_lhs)
+            return ParsedExtendedGraphEvidence(
+                match_status=TemplateMatchStatus.SUPPORTED,
+                expression=norm_lhs,
+                domain_interval=domain_interval,
+            )
+        except Exception:
+            pass
+
+    match = _FORMULA_START.search(stem)
     if not match:
         return ParsedExtendedGraphEvidence()
-    tail = stem.replace("$", "")[match.end() :]
-    end = re.search(
-        r"\.(?=\s+[A-ZÀ-Ỹ])|[;\n]|\s+(?:có|với|hãy|tìm|vẽ|xác\s+định)\b", tail, re.I
-    )
+    tail = stem[match.end() :]
+    end = _DELIM.search(tail)
     raw = tail[: end.start()] if end else tail
-    expression = _normalize(raw.rstrip(". "))
+    if "," in raw and raw.count("(") == raw.count(")"):
+        depth = 0
+        for position, character in enumerate(raw):
+            if character == "(":
+                depth += 1
+            elif character == ")":
+                depth -= 1
+            elif character == "," and depth == 0:
+                raw = raw[:position]
+                break
+    clean_raw = raw.replace("$", "").strip()
+    expression = _normalize(clean_raw.rstrip(". "))
     try:
         tree = parse_graph_expression(expression)
     except (SyntaxError, ValueError):
@@ -227,4 +346,30 @@ def parse_extended_graph_evidence(stem: str) -> ParsedExtendedGraphEvidence:
         match_status=TemplateMatchStatus.SUPPORTED,
         expression=expression,
         rational_coefficients=_linear_fraction(tree),
+        domain_interval=domain_interval,
     )
+
+
+def parse_graph_family(
+    stem: str, base_expression: str | None
+) -> tuple[str, tuple[str, ...]] | None:
+    """Return (first, others) for stems that draw several antiderivatives.
+
+    Supports ``F_1(x)=..., F_2(x)=...`` and ``F_C(x)=g(x)+C`` with ``C=a,b,c``.
+    """
+    plain = stem.replace("$", "")
+    items = re.findall(
+        r"F_\{?\d\}?\s*\(\s*x\s*\)\s*=\s*([^,;]+?)(?=\s*(?:,|;|\s+của|\s*$))",
+        plain,
+    )
+    if len(items) >= 2:
+        normalized = [_normalize(item.strip()) for item in items]
+        return normalized[0], tuple(normalized[1:])
+    constants = re.search(r"C\s*=\s*([-+]?\d+(?:\s*,\s*[-+]?\d+)+)", plain)
+    if constants and re.search(r"F_?C\s*\(", plain) and base_expression:
+        values = [c.strip() for c in constants[1].split(",")]
+        return (
+            f"({base_expression})+({values[0]})",
+            tuple(f"({base_expression})+({c})" for c in values[1:]),
+        )
+    return None

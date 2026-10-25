@@ -1,6 +1,6 @@
 # STEM Math Visual — Đặc tả toàn diện kiến trúc, quy chuẩn SGK, template, hợp đồng tích hợp và nghiệm thu
 
-Ngày cập nhật: **16/10/2026**. Trạng thái: **Tài liệu hợp nhất chính thức (Consolidated Master Document)**.
+Ngày cập nhật: **23/10/2026**. Trạng thái: **Tài liệu hợp nhất chính thức (Consolidated Master Document)**.
 
 > [!NOTE]
 > Tài liệu này hợp nhất toàn bộ 5 tài liệu thành viên của phân hệ STEM Visual:
@@ -32,8 +32,13 @@ Teacher review quyết định candidate nào được dùng. AI-service chỉ p
 
 ### 2.1 Kiến trúc triển khai hiện hành
 
+**Quyết định hợp đồng FIG-01 — câu có hình chứa dữ kiện:** Luồng `AI_FIGURE_DATA_QUESTIONS` hiện chọn một số slot ngay tại blueprint, tạo `figureSource` trước rồi tạo câu hỏi đọc dữ kiện từ hình. Đây là nhánh tạo câu hỏi đã triển khai; CORE-01 bên dưới áp dụng cho **visual job sau khi câu hỏi đã chốt**, không phủ định nhánh figure-first này. `visualRole=data` có nghĩa hình là nguồn dữ kiện bắt buộc; `visualRole=none` là câu thường. Chi tiết cú pháp, fallback và giới hạn nằm trong `AI_FIGURE_DATA_QUESTIONS.md`.
+
 ```text
-Question Generation hiện tại
+Blueprint Toán → chọn slot phù hợp trong hạn mức 10–30%
+  → tạo figureSource → tạo/kiểm tra câu hỏi đọc hình
+  → nếu không đạt: chuyển thành câu thường, giữ số câu
+Question Generation hoàn tất
   → mọi verification, retry và final assignment quality gates
   → immutable final question snapshot
   → Backend cấp identity/version, policy và operation identity
@@ -45,7 +50,11 @@ Question Generation hiện tại
   → Teacher Approval → Backend Publish Gate
 ```
 
-**CORE-01:** Giữ nguyên generator/reviewer/RAG/rubric và events Assignment v1. Visual không gọi lại upstream để repair, không thay stem/choices/statements/reference hoặc grading status. Snapshot adapter nhận final `GeneratedMcq`, `GeneratedTrueFalse`, `GeneratedEssay`; context visual chỉ chứa metadata cần thiết như locale/options, không cần TeacherRequest để quyết định capability.
+Hạn mức 10–30% là **số slot được thử** khi có chủ đề phù hợp, không là cam kết tỷ lệ SVG cuối. Câu không khớp topic, `figureSource` không parse được, câu không qua verification/kiểm tra lộ dữ kiện hoặc visual job thất bại đều có thể làm số hình hiển thị thấp hơn mức này, kể cả bằng 0. Backend đặt policy `required` cho câu `data`; thiếu hình đã duyệt thì không publish câu phụ thuộc hình. Không đếm visual `UNSUPPORTED`, `FAILED` hoặc chưa duyệt như hình đã tạo.
+
+Routing hiện chỉ chạy cho môn Toán từ lớp 6: `topic` từ yêu cầu cần đạt/mục kiến thức được so từ khóa để chọn family. Bảng biến thiên, bảng xét dấu và đồ thị là nhóm ưu tiên; trục số, tập hợp số, nửa khoảng, sơ đồ Venn và một số hình học là nhóm tùy chọn trừ khi topic yêu cầu đọc hình. Với N câu, số slot tối thiểu là `ceil(0.1N)`, tối đa `max(1, floor(0.3N))`; chỉ lấy slot thật sự khớp family, không ép câu không phù hợp thành câu có hình. Từ “tập hợp” chung hoặc bài toán lực lượng tập chưa tự bảo đảm match Venn/cardinality.
+
+**CORE-01:** Visual job độc lập không gọi lại upstream để repair, không thay stem/choices/statements/reference hoặc grading status. Nhánh figure-first của Question Generation tạo câu có `visualRole`/`figureSource` trước khi final quality gates; events Assignment v1 giữ routing/schema version hiện hành và mang hai trường này theo hợp đồng đã triển khai. Snapshot adapter nhận final `GeneratedMcq`, `GeneratedTrueFalse`, `GeneratedEssay`; context visual chỉ chứa metadata cần thiết như locale/options, không cần TeacherRequest để quyết định capability.
 
 **CORE-02:** Reference được bảo toàn cho audit/teacher preview, không là nguồn givens cho student visual. V1 không độc lập chấm lại toàn bộ reference. Upstream reference sai dù status passed là limitation phải công bố; không được tuyên bố full question/reference correctness từ visual gates.
 
@@ -72,6 +81,8 @@ Bảng accepted templates chính thức cho Toán THPT (đồng bộ giữa AI-S
 | `solid_geometry_v1` | 1 | `solid_geometry` (`math.solid_geometry`) | Hình học không gian: chóp ($S.ABCD, S.ABC$), tứ diện, lăng trụ, hình hộp/lập phương, phân biệt nét liền và nét đứt (`stroke-dasharray="6,4"`) | Production accepted |
 | `function_graph_v1` | 1 | `function_graph` (`math.function_graph`) | Đồ thị hàm số bậc nhất ($y=ax+b$) và parabol bậc hai ($y=ax^2+bx+c$), hệ trục $Ox, Oy$, đỉnh $I$, đường dóng nét đứt | Production accepted |
 | `variation_table_v1` | 1 | `variation_table` (`math.variation_table`) | Bảng biến thiên 3 dòng chuẩn SGK ($x, y', y$ với điểm tới hạn, dấu đạo hàm $+/ -/ 0$, mũi tên biến thiên $\nearrow, \searrow$) | Production accepted |
+
+**Bổ sung hiện hành của nhánh figure-first, chưa được nâng thành production acceptance theo CAP-01/OUT-05:** `number_line_v1` (`math.number_line`), `venn_diagram_v1` (`math.venn`) và `venn_cardinality_v1` (`math.venn_cardinality`) có parser, spec và mục `AcceptedTemplates` ở Backend. Các mẫu này chỉ nhận grammar tường minh; cấu hình cho phép và test cục bộ không chứng minh teacher review hay tính đúng cho mọi câu. G3 bỏ hàng kết quả trục số/vùng tô Venn khi câu thường yêu cầu học sinh tạo kết quả; chỉ giữ chúng khi `figureSource` mang dữ kiện hình. Venn lực lượng hai tập đã có một ca kiểm SVG không lộ đáp án, vẫn cần bộ fixture độc lập và nghiệm thu tích hợp trước khi coi là accepted.
 
 | Capability | Supported Templates | Mở rộng sau nghiệm thu | Ngoài release này |
 |---|---|---|---|
@@ -115,6 +126,8 @@ OFF legacy mapping là quyết định cần chốt trước thay event semantic
 **DEC-02:** Không trả `NOT_REQUIRED` chỉ vì thiếu keywords hình học 2D. Ví dụ “Cho đồ thị…”, “Cho bảng biến thiên…”, “Cho tứ diện…” phải đi qua capability/dependency classification trước.
 
 **DEC-03:** Phân biệt “Cho bảng biến thiên…” (provided data có thể required), “Lập bảng biến thiên…” (requested answer), “Vẽ đồ thị…” và “Dựa vào đồ thị…”. Với câu tìm nghiệm/cực trị/tiệm cận, đường cong hoặc arrows có thể tự tiết lộ đáp án dù không có numeric annotation; template phải quy định permitted exposure. Không chỉ blacklist final answer digits.
+
+**DEC-04 — nguồn dữ kiện hình:** Với `visualRole=data`, G2–G3 và kiểm tra ngữ nghĩa đọc `snapshot.visual_source = figureSource`; `stem` là nội dung học sinh thấy và phải nhắc tới hình nhưng không chép dữ kiện ẩn. `figureSource` nằm trong snapshot/hash và chỉ dành cho service/giáo viên. Với câu thường, `visual_source = stem`. `figureSource` có đủ dữ kiện để vẽ **không** đồng nghĩa mọi dữ kiện hoặc kết quả suy ra từ nó đều được phép hiển thị. G9 phải xét câu hỏi yêu cầu tìm gì trước khi phát hình. Không lấy reference/đáp án làm nguồn vẽ.
 
 ---
 
@@ -254,13 +267,92 @@ Taxonomy G1–G10 và 64 ca nghiệm thu mục tiêu nằm tại Mục 16 (Ma tr
 
 ### 8.2. Bảng Ma Trận Bao Phủ Theo Chuyên Đề Toán THPT
 
+#### 8.2.1. Ma trận mở rộng G01–G12 và trạng thái nghiệm thu
+
+G01–G12 dưới đây là **bộ mã phạm vi mới do sản phẩm đề xuất**, không phải G1–G10 trong `taxonomy.py` hoặc các gate G0–G12. Chưa đổi wire/audit taxonomy sang bộ mã này. `GAP` nghĩa là còn biến thể chưa triển khai hoặc chưa có bằng chứng qua toàn bộ G2–G9; `UNVERIFIED` nghĩa là có code mẫu nhưng thiếu bộ fixture độc lập và kiểm thử negative. Không suy `PASS` từ tên parser, Backend allowlist hoặc số test tổng.
+
+| Mã | Phạm vi cần đạt | Code hiện có / khoảng trống chính | Trạng thái toàn nhóm |
+|---|---|---|---|
+| G01 | Trục số, tập hợp, khoảng/đoạn, bất phương trình một ẩn, giao/hợp/hiệu, chấm đặc/rỗng | `number_line_v1` có khoảng hữu hạn/vô hạn và phép toán hai khoảng tường minh; bất phương trình một ẩn tổng quát, nhiều tập và điểm kết quả đơn chưa được nghiệm thu | GAP |
+| G02 | Tam giác, tứ giác, đa giác, đường cao/phân giác/trung tuyến, đường tròn | Có triangle/schematic/round templates; phép dựng đa giác và quan hệ phẳng tổng quát còn thiếu | GAP |
+| G03 | Vectơ 2D, cộng vectơ, hình bình hành, hình chiếu, góc | Có `vector_coordinate_v1`; chưa đủ các phép dựng vectơ theo mọi biến thể | GAP |
+| G04 | Đường thẳng, parabol, bậc 3/4, phân thức, mũ/log/lượng giác | Có `function_graph_v1`, `extended_graph_v1`, `piecewise_graph_v1`; cần fixture và oracle riêng cho từng family/miền xác định/leakage | GAP |
+| G05 | Đường tròn, elip, hypebol, parabol, tiêu điểm/tiếp tuyến | Có conic/line-circle templates; tiêu điểm, tiếp tuyến và mọi biến đổi chưa đầy đủ | GAP |
+| G06 | Giao nửa mặt phẳng, đa giác miền nghiệm, miền tích phân, tô vùng | Có `linear_region_v1`, `linear_system_v1`; miền tích phân và diện tích phi tuyến chưa có | GAP |
+| G07 | Tứ diện, chóp, lăng trụ, hộp, thiết diện, giao tuyến | Có solid/section templates cho cấu hình tường minh; thiết diện/giao tuyến tổng quát thiếu | GAP |
+| G08 | Song song/vuông góc 3D, góc nhị diện, hình chiếu, khoảng cách | Có `pyramid_relations_v1` cho vài cấu hình; góc nhị diện/khoảng cách và quan hệ tổng quát thiếu | GAP |
+| G09 | Điểm, vectơ, đường/mặt/mặt cầu Oxyz | Có `coordinate_space_v1` cho dữ kiện tường minh; quan hệ và giao cắt Oxyz tổng quát thiếu | GAP |
+| G10 | Trụ, nón, nón cụt, cầu, chỏm cầu, khối do quay miền phẳng | Có round schematic cho trụ/nón/cầu; nón cụt, chỏm cầu, khối quay và khối ghép thiếu | GAP |
+| G11 | Lưới, hình lặp/ghép theo quy luật, đa giác, sơ đồ cây | Chưa có template riêng được nối đủ G2–G9 | GAP |
+| G12 | Đường tròn lượng giác, bảng biến thiên/xét dấu, sơ đồ Venn | Có round/variation/sign/Venn templates và Venn lực lượng **hai tập đủ bốn dữ kiện**; ba tập có lực lượng, dữ kiện thiếu và nhiều vùng trong một câu còn thiếu | GAP |
+
+Để chuyển **một biến thể** sang PASS: công bố grammar và exposure, có fixture dương và âm độc lập, kiểm `ProblemData`, `VisualSpec` và actual SVG qua G7–G9, kiểm visual job và Backend binding/approval, ghi revision và lệnh/kết quả thực tế. Chỉ chuyển **cả nhóm** sang PASS khi mọi biến thể trong cột phạm vi cần đạt có evidence tương ứng. Ma trận này là backlog nghiệm thu, chưa phải chứng nhận đã triển khai toàn bộ G01–G12.
+
+**Evidence cục bộ ngày 23/10/2026, working tree chưa đóng revision:** `python -m pytest tests/unit/services/stem_visual/test_expanded_visual_families.py tests/unit/test_figure_first.py -q` → 84 passed; Ruff trên các file STEM Visual thay đổi → passed. Có ca dương/âm kiểm việc câu thường không nhận hàng kết quả trục số hoặc vùng tô Venn, trong khi `visualRole=data` vẫn giữ dữ kiện hình. Ca Venn lực lượng 42/23/19/8 kiểm spec chỉ có số đã cho, TikZ/Trusted SVG output và G7–G9 cục bộ; dữ kiện mâu thuẫn, thiếu hoặc lặp số lực lượng bị từ chối. Đây là evidence cho **một số biến thể** G01/G12, chưa có broker/Backend/Frontend acceptance hoặc PASS của toàn nhóm. Các nhóm G02–G11 chưa được nghiệm thu bởi lần chạy này.
+
+**Đối chiếu catalog KNTT:** [acceptance_catalog.md](acceptance_catalog.md) là fixture độc lập 158 ca L1/L3 cho lớp 10–12, không thay ma trận G01–G12 hay taxonomy 64 ca. `python -m tools.acceptance_catalog_eval` đọc riêng *Đề LaTeX* và kỳ vọng có hình, không nạp Expected/Oracle vào pipeline. Chạy cục bộ ngày 23/10/2026 sau sửa grammar/đơn vị: 52 `SPEC_GENERATED`, 4 `NOT_REQUIRED`, 102 `UNSUPPORTED`, 0 `FAILED`. Với image `tuteclass-stem-tex:local` theo immutable ID, 52 spec qua TikZ/dvisvgm và G7–G9 cục bộ; `renderer_actual` ghi engine thực tế từng ca. Báo cáo JSON trong `artifacts/acceptance_catalog_tikz_eval.json` có fingerprint catalog/evaluator/file set chính và mã từng ca. Kết quả chỉ là triage: 56 `UNVERIFIED`, 102 `GAP`, **0 ca được ghi PASS**. Các ca trục số `T10-C01-B02-L1/L3`, tam giác SAS `T10-C03-B06-L1` và một phần hình hộp `T11-C07-B26-L3` có oracle unit độc lập; vẫn cần oracle/layout đầy đủ cho các ca khác, âm tính, nhiều lần chạy, visual job và Backend/Frontend review trước khi nâng trạng thái. Ca trung điểm/trọng tâm `T10-C04-B09-L3` được chuyển đúng sang `UNSUPPORTED`; hai ca không gian `T11-C07-B26-L3`, `T11-C07-B27-L3` qua G3/G5 sau khi bỏ đơn vị `cm` tự thêm, nhưng chưa được nghiệm thu 3D.
+
+#### 8.2.2. Ba lớp đóng nghiệm thu theo catalog
+
+Catalog 158 ca là tập chốt cho lần nghiệm thu này. `UNSUPPORTED`, `FAILED` và `UNVERIFIED` là ba hàng việc riêng, không được nâng PASS nhờ tăng số ca `SPEC_GENERATED`. Mỗi thay đổi phải giữ nguyên stem/reference upstream, tuân exposure và ghi trạng thái từng `test_id` trên cùng fingerprint code/catalog/renderer.
+
+| Lớp | Việc phải làm | Điều kiện đóng |
+|---|---|---|
+| 1 — `UNSUPPORTED` | Phân nhóm theo primitive/grammar; triển khai template versioned qua G2–G9, Backend allowlist và negative fixtures. Đề ngoài grammar công bố vẫn trả `UNSUPPORTED`; không ép nhận bằng keyword hoặc hình chung. | Từng ca trong phạm vi catalog có template đúng dữ kiện/intent và output được kiểm; ca không cần hình được quyết định theo AUTO. |
+| 2 — `FAILED` | Sửa root cause ở stage sở hữu, phân biệt unsupported form với dữ kiện thật sự invalid. Không tự thêm đơn vị, điểm, quan hệ hoặc đổi số để qua gate. | Reproduction cũ có outcome đúng và positive/negative family tests; G3, G5, G7–G9 và renderer chạy lại. |
+| 3 — `UNVERIFIED` | Oracle độc lập theo từng ca cho dữ kiện, hình học/đồ thị/bảng/miền, nét, nhãn, tính không lộ đáp án; kiểm TikZ source/compile và actual SVG, chạy lặp, teacher review và binding/publish. | Chỉ ca có revision, artifact, oracle kết quả, reviewer và bằng chứng tích hợp mới PASS; `SPEC_GENERATED`/G7–G9 chung là chưa đủ. |
+
+Các ca `T10-C01-B02-L1/L3` có oracle cục bộ cho khoảng và điểm đặc/rỗng. `T10-C04-B09-L3` là tam giác thường có trung điểm/trọng tâm: right-triangle parser phải trả `UNSUPPORTED` cho đến khi có template tương ứng. `T11-C07-B26-L3` và `T11-C07-B27-L3` có độ dài không ghi đơn vị: G3/G5 không được tự gắn `cm`; spec thành công vẫn phải kiểm đường chéo/đường cao và quan hệ 3D theo oracle. Các trạng thái và số lượng cuối cùng cập nhật sau lần chạy lại với image TeX ghim ID, không dùng số của baseline trước sửa làm nghiệm thu.
+
+#### 8.2.3. Đối chiếu bằng chứng mới nhất và ý nghĩa của `PASS` cục bộ (23/10/2026)
+
+Baseline 52 `SPEC_GENERATED`/102 `UNSUPPORTED` ở mục 8.2.1 và trong `acceptance_catalog.md` là kết quả của lần chạy cũ. Report hiện có `artifacts/acceptance_catalog_eval.json` đọc đủ 158 ca: 154 `SPEC_GENERATED`, 4 `NOT_REQUIRED`, không có `UNSUPPORTED`/`FAILED`; 158 dòng ghi `PASS`. SHA-256 của catalog và evaluator trong report này khớp file hiện tại. Có 158 record trong `acceptance_reviews.json`, mỗi record nêu reviewer, revision, ngày và đường dẫn oracle test. Đây là tiến bộ về routing và bao phủ fixture cục bộ, không tự sửa trạng thái ma trận G01–G12 hoặc taxonomy 64 ca.
+
+**Giới hạn quan trọng của report:** 154/154 hình trong report mới dùng `native_svg_fallback`. `apply_reviews()` nâng `UNVERIFIED` thành `PASS` khi bốn trường review không rỗng và file oracle tồn tại; hàm đó không chạy oracle, không đối chiếu assertion theo từng `test_id`, không kiểm artifact đã lưu hay phê duyệt giáo viên/Backend. Một số record dùng reviewer `teacher-review-ci` và cùng file oracle cho nhiều ca. Vì vậy `PASS` ở đây là **nhãn của evaluator cục bộ theo điều kiện hiện tại**, chưa phải nghiệm thu sản phẩm theo mục 8.2.2. Không diễn giải nó thành 158 hình đã được duyệt.
+
+Report `artifacts/acceptance_catalog_tikz_eval.json` xác nhận 52 spec chạy `tikz_dvisvgm` ở baseline cũ, nhưng SHA-256 evaluator và các file triển khai trong report đó khác working tree hiện tại. Không được ghép 52 lần render TikZ cũ với 154 spec/158 `PASS` mới để tuyên bố 154 ca đã qua TikZ. Muốn đóng gate hiện hành, chạy lại `python -m tools.acceptance_catalog_eval --require-tikz --require-no-gaps` với `STEM_TEST_RENDERER_IMAGE` ghim immutable image ID, lưu report và actual SVG/TikZ theo cùng fingerprint; kiểm oracle độc lập từng ca, negative fixtures, leakage, nhiều lần chạy và luồng binding/review/publish. Bốn ca `NOT_REQUIRED` phải được kiểm theo policy `AUTO`, không tính là hình đã render.
+
+`AI_FIGURE_DATA_QUESTIONS.md` mô tả nhánh question generation có `visualRole=data` và `figureSource`, quota slot 10–30%, retry/fallback sang câu thường. Catalog evaluator chỉ dựng synthetic MCQ từ *Đề LaTeX* rồi chạy visual pipeline; nó không tạo câu qua nhánh figure-first, không chấm đáp án/reference và không chứng minh quota hình thực tế. Với câu `data`, vẫn phải bảo toàn `figureSource` trong snapshot/hash, kiểm stem không lộ dữ kiện và chặn publish khi thiếu hình được duyệt. Các parser mới, kể cả `piecewise_graph_v1`, chỉ chứng minh grammar được thử trên một số fixture; cần kết quả theo template/role trước khi nâng bảng capability ở mục 3 thành production accepted.
+
+**Lần chạy bổ sung cùng ngày:** Docker image `sha256:6926a6ad98513b710c3b10d2af9338c877653f1f590e86b8c88b8ae3b166fdac` đã render 154/154 ca cần hình qua `tikz_dvisvgm`; 4 ca trả `NOT_REQUIRED`. Report `artifacts/acceptance_catalog_tikz_current.json` và thư mục `artifacts/acceptance_catalog_tikz_current/<test_id>/` chứa SVG/TikZ cùng SHA-256 từng ca. Sau khi siết review gate, report ghi **158 `UNVERIFIED`**, không còn nâng `PASS` chỉ vì record và file oracle tồn tại. Bộ test catalog/acceptance cục bộ pass. Đây là bằng chứng render và structural gates, chưa là chứng nhận semantic oracle từng ca hoặc luồng teacher approval/publish. Điều kiện đóng còn lại: kết quả oracle gắn đúng từng ca và artifact, kiểm negative/leakage, reviewer phê duyệt hình/câu thật, rồi chạy end-to-end figure-first → visual job → Backend/Frontend publish gate trên cùng revision.
+
+#### 8.2.4. Hợp đồng nghiệm thu hình theo từng ca và lộ trình đóng (24/10/2026)
+
+**Mục tiêu cuối:** kiểm đủ 158 ca của catalog hiện tại, không ép 158 `PASS`. Mỗi ca phải có kết luận truy vết được: `PASS` nếu đáp ứng hợp đồng, `GAP` nếu phát hiện thiếu/sai hoặc nhánh cục bộ chưa hoàn tất, `UNVERIFIED` khi thiếu chứng cứ. `NOT_REQUIRED` là **trạng thái pipeline**, không phải lời chứng nhận hình đã đúng. Không đổi state machine của evaluator thành `FAIL`/`BLOCKED` trong đợt này. Hình có SVG và qua compile/G7–G9 mới đạt technical validity, chưa đạt mathematical correctness hoặc SGK/pedagogical compliance.
+
+**Bốn lớp chứng cứ, tuyệt đối không trộn input với đáp án:**
+
+1. **Fixture** là ca trong `acceptance_catalog.md`; evaluator chỉ đưa `request` vào snapshot giả và dùng `figure_expectation` để chọn policy. `case_sha256` hiện là SHA-256 của JSON chuẩn hóa gồm `test_id`, `request`, `figure_expectation`, `expected_output`, `oracle`; nó **không** phải hash riêng của đề. Sửa bất kỳ trường nào làm review cũ mất hiệu lực. `catalog_sha256` là hash toàn file; `implementation_file_sha256` là tập fingerprint code, không thay thế revision triển khai.
+2. **Visual Contract** là file riêng `docs/acceptance_visual_contracts.json`, khóa bằng `test_id` và version, không sửa fixture. Mỗi ca ghi `visual_role` (`none` hoặc `data`), `expected_status`, và các điều kiện có ID duy nhất thuộc `must_render`, `must_hold`, `must_not_reveal`. `must_render` kiểm đối tượng/nhãn/nét thực sự phải có trong SVG; `must_hold` kiểm quan hệ trong mô hình/spec dù không cần chú thích đáp án; `must_not_reveal` kiểm điều cấm giao cho học sinh. Contract của ca `NOT_REQUIRED` vẫn phải có điều kiện xác minh lý do không cần hình và không phát SVG. `contract_sha256` là hash bản ghi JSON chuẩn hóa của ca, độc lập với `case_sha256` và `svg_sha256`.
+3. **Oracle** là cách kiểm độc lập từng điều kiện: phép tính/toạ độ, kiểm spec/TikZ/SVG gốc và kiểm thủ công phần SGK khó tự động hóa. `Expected Output`/`Oracle` trong catalog chỉ là nguồn soạn contract, không tự là kết quả chạy oracle. Không đưa contract, oracle hoặc kết luận cần chứng minh vào `visual_source`. Với bài yêu cầu học sinh vẽ/chứng minh, hình oracle đầy đủ có thể bị exposure cấm phát; với `visualRole=data`, dữ kiện hình nằm ở `figureSource`, không lấy reference/đáp án làm nguồn vẽ. `must_not_reveal` không cho phép vẽ sai quan hệ thật.
+4. **Review Evidence** gắn đúng `test_id`, `case_sha256`, `contract_sha256`, `svg_sha256` (nếu có SVG), revision và reviewer. Mỗi rule phải có kết quả `PASS`/`FAIL`, phương pháp và ghi chú có thể kiểm tra lại trên artifact gốc. Một finding sai hình gắn SHA-256 SVG; output đổi thì finding stale và phải kiểm lại. Approval trong review record không được tự suy ra từ việc tồn tại file oracle hay manifest; evaluator không chạy phép chứng minh toán học thay người duyệt.
+
+**Gate:** ca không có contract, contract chưa đủ ba loại điều kiện phù hợp, hash contract sai, thiếu evidence cho một rule, rule `FAIL`, manifest không khớp fixture/SVG, hoặc chưa có phê duyệt tường minh đều **không thể lên `PASS`**. `GAP` đã xác nhận không được review record nâng ngược thành `PASS` nếu chưa sửa output và xác minh lại. Chỉ dùng `PASS` cục bộ sau khi đầy đủ bằng chứng trên; `PASS` cục bộ vẫn **khác** approval của câu hỏi và SVG trong Backend/Frontend. `--require-no-gaps` tiếp tục là gate nghiêm ngặt: mọi ca phải `PASS`, không dùng nó làm chỉ số tiến độ giai đoạn pilot.
+
+**Triển khai theo chiều sâu nhưng không giảm phạm vi cuối:**
+
+| Giai đoạn | Phạm vi | Điều kiện rời giai đoạn |
+|---|---|---|
+| Chuẩn hóa | Schema contract, canonical hash, review gate, negative tests cho hash/rule/stale artifact | Một ca có thể đánh giá từ fixture đến quyết định và không thể PASS bằng evidence thiếu hoặc cũ. |
+| Pilot 10–15 ca | Chọn ca có/không hình, `GAP`/`UNVERIFIED`, hình không gian, đồ thị, trục số, lượng giác, leakage; số lượng là đề xuất, không phải quota | Từng ca có contract, oracle kiểm thực sự, actual SVG, evidence từng rule và kết luận; lỗi renderer được phân về stage gốc. |
+| Mở rộng theo family | Đi từ lỗi dữ kiện/thiếu đối tượng/leakage tới 3D, đồ thị, lượng giác, vectơ, sơ đồ/thống kê/Venn | Mỗi biến thể được tuyên bố hỗ trợ có fixture dương/âm, kiểm quan hệ, nét/nhãn, exposure và lý do chưa hỗ trợ nếu còn thiếu. |
+| Toàn catalog | Cả 158 ca, bao gồm mọi `UNVERIFIED`; thêm L2/chủ đề mới với ID và hash mới, không sửa ngầm baseline | Mỗi ca có kết luận gắn contract/fixture/artifact/reviewer; thống kê coverage và tồn đọng rõ ràng. |
+| Tích hợp AI Question Generation | Snapshot thật qua figure-first hoặc câu thường → visual job → binding/review/publish | Câu `data` không publish nếu thiếu approved SVG; câu thường không nhận hình lộ đáp án; hash và artifact qua các dịch vụ khớp nhau. |
+
+**Quy tắc chẩn đoán:** ảnh ghép chỉ giúp chọn ca cần điều tra; xác nhận trên SVG gốc, spec/source TikZ và dữ kiện đề. Nếu hình thiếu M/N/đoạn nối, truy ngược G2 trích dữ kiện → G3 spec → template → TikZ/SVG → G7–G9, bổ sung reproduction dương/âm rồi sửa stage sở hữu, không vá ảnh tổng hợp. Nếu quy tắc SGK chưa rõ, giữ `UNVERIFIED`, không tự chế thêm nét/đường phụ hoặc cho `PASS` theo cảm tính. Không sửa dữ kiện bài để làm renderer qua gate.
+
+**Tiến độ triển khai contract, không phải tiến độ nghiệm thu:** `acceptance_visual_contracts.json` có đủ 158 ID, gồm 15 bản `reviewed` ở pilot đa family và 143 bản `draft`. Draft chuyển *Expected Output/Oracle* thành rule có cấu trúc để lập hàng việc; không được hiểu là đã soạn xong visual oracle độc lập, không được duyệt chỉ vì đủ ba field. Bản `reviewed` mới được phép đi tới bước kiểm evidence; ngay cả các bản đó chưa có oracle result và teacher approval hợp lệ, nên chưa PASS. Gate từ chối `draft` dù manifest khai `PASS`. Trước khi đổi một draft sang `reviewed`, người duyệt phải: đối chiếu lại đề gốc và mục tiêu học tập; phân tách `must_render` theo từng đối tượng bắt buộc, `must_hold` theo quan hệ đo được, `must_not_reveal` theo chính câu hỏi; xác định artifact đang kiểm là hình năng lực nội bộ hay SVG giao học sinh; ghi phương pháp kiểm độc lập và trường hợp âm; rà quy ước SGK theo family; tăng `version` và chạy lại hash/evidence. Tất cả ca còn `UNVERIFIED`/`GAP` đều nằm trong phạm vi đóng cuối, không chỉ các finding đã biết.
+
+**Lần chạy TikZ trên contract inventory hiện tại:** dùng image immutable `sha256:6926a6ad98513b710c3b10d2af9338c877653f1f590e86b8c88b8ae3b166fdac`, report `artifacts/acceptance_contract_full_tikz.json`, artifact `artifacts/acceptance_contract_full_tikz/<test_id>/`. Có 154 `SPEC_GENERATED` chạy đúng `tikz_dvisvgm`, 4 `NOT_REQUIRED`; 25 `GAP` khớp finding SVG, 133 `UNVERIFIED`, **0 `PASS`**. Cả 158 record vẫn thiếu `oracle_result`, `artifact_manifest` đã duyệt, `review_decision` và `contract_sha256` trong review record; 143 còn `draft_visual_contract`. Hai finding Pascal cũ trở thành stale vì SVG đổi; không được tự nâng PASS chỉ từ G7–G9. Report này giữ output theo exact hash nhưng không chứng minh 133 ca còn lại đúng. Không trộn artifact lần chạy này với report native fallback hoặc lần chạy TikZ cũ khi phê duyệt. Report còn lưu hash của catalog, contract, finding/review file, toàn bộ mã STEM Visual và immutable renderer image ID.
+
 | Nhóm chuyên đề | Các mẫu đã hỗ trợ kiểm thử | Phạm vi đang tiếp tục phát triển |
 | :--- | :--- | :--- |
 | **Hình học phẳng & Vectơ** | • Tam giác vuông (biết 2 cạnh góc vuông hoặc cạnh huyền + 1 cạnh).<br>• Tam giác thường dạng $c-g-c$ (SAS - biết 2 cạnh kề và góc xen giữa).<br>• Tứ giác ước lệ (hình bình hành, hình thoi, hình chữ nhật, hình vuông, hình thang).<br>• Vectơ cơ bản trên cạnh và quy tắc hình bình hành. | Bài toán quỹ tích phức tạp, các phép dựng hình nâng cao với đường tròn, chứng minh đẳng thức vectơ tổng quát. |
 | **Hình học tọa độ Oxy** | • Biểu diễn hệ trục tọa độ với các điểm cụ thể $A(x_A; y_A), B(x_B; y_B)...$<br>• Vectơ $\vec{AB}$ nối hai điểm tọa độ.<br>• Đường Conic chính tắc: Elip $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$, Hypebol $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$.<br>• Conic tịnh tiến theo vectơ $\vec{v}(h; k)$ hoặc quay một góc cụ thể. | Phương trình đường cong tổng quát chứa tích chéo $xy$, tiếp tuyến conic, bài toán cực trị tọa độ nhiều bước. |
 | **Đồ thị hàm số & Giải tích** | • Hàm bậc nhất $y = ax + b$, bậc hai parabol $y = ax^2 + bx + c$.<br>• Hàm phân thức bậc nhất $y = \frac{ax+b}{cx+d}$, hàm đa thức bậc 3, 4.<br>• Hàm lượng giác cơ bản ($\sin x, \cos x, \tan x, \cot x$), hàm căn thức, $\ln x, \log_a x$.<br>• Hàm ghép/phân nhánh (Piecewise) với 2 nhánh phân tách tại 1 điểm mốc. | Tự động ghi tiếp tuyến, giao điểm, tiệm cận; hàm số ghép $\ge 3$ nhánh, hàm phân thức bậc cao, tô màu tích phân diện tích hình phẳng / thể tích khối tròn xoay. |
 | **Bảng biến thiên & Bảng xét dấu** | • Bảng biến thiên tam thức bậc 2 (dạng đỉnh parabol, chiều mũi tên $\pm\infty$; điểm neo dựng bảng không hiện thành chấm).<br>• Bảng xét dấu tam thức bậc 2 ($f(x) = ax^2 + bx + c$).<br>• Bảng xét dấu phân thức hữu tỉ bậc nhất trên bậc nhất ($f(x) = \frac{ax+b}{cx+d}$). | Bảng biến thiên hàm phân thức bậc hai trên bậc nhất, bảng biến thiên đạo hàm bậc ba tổng quát. |
-| **Trục số & dãy số** | • Một hoặc hai khoảng hữu hạn tường minh, có biên mở/đóng; tập điểm hữu hạn; dãy $u_n$ bằng biểu thức số học an toàn; các điểm $M_n(n;u_n)$ với 5 số hạng đầu trên Oxy. | Tự vẽ kết quả phép giao/hợp khi đề yêu cầu tìm; dãy truy hồi, khoảng vô hạn, giới hạn và các biểu thức ngoài grammar. |
+| **Trục số & dãy số** | • Tối đa bốn khoảng/đoạn tường minh, có biên mở/đóng và đầu vô hạn; tập điểm hữu hạn; dãy $u_n$ bằng biểu thức số học an toàn; các điểm $M_n(n;u_n)$ với 5 số hạng đầu trên Oxy. | Kết quả giao/hợp/hiệu/phần bù chỉ được vẽ khi đã là dữ kiện hình qua `figureSource`, không phải đáp án câu thường yêu cầu tìm. Chưa có semantic/leakage acceptance trên SVG; dãy truy hồi, bất phương trình tổng quát và biểu thức ngoài grammar chưa hỗ trợ. |
+| **Sơ đồ Venn** | • Hai hoặc ba tập `A`, `B`, `C` với một vùng giao/hợp/hiệu/phần bù được chỉ định tường minh; hai tập với bốn lực lượng `|U|, |A|, |B|, |A∩B|` nhất quán. | Chưa nhận ba tập có lực lượng hoặc thiếu dữ kiện; không tạo nhiều vùng kết quả từ một câu và không tô sẵn vùng mà học sinh phải xác định. |
 | **Bất phương trình & Miền nghiệm** | • Nửa mặt phẳng biểu diễn miền nghiệm của bất phương trình bậc nhất 2 ẩn ($ax + by \le c$).<br>• Hệ 2 đến 4 bất phương trình bậc nhất 2 ẩn (vẽ các đường biên và gạch bỏ miền không thuộc nghiệm). | Miền nghiệm phi tuyến (chứa parabol, đường tròn), bài toán tối ưu quy hoạch tuyến tính tìm giá trị lớn nhất/nhỏ nhất tại đỉnh. |
 | **Hình học không gian & Oxyz** | • Khung dây hình chóp ($S.ABCD, S.ABC$).<br>• Lăng trụ tam giác $ABC.A'B'C'$, hình hộp chữ nhật / hình lập phương.<br>• Thiết diện hình tứ diện cắt bởi mặt phẳng đi qua 3 trung điểm cạnh.<br>• Hình chóp với M, N là trung điểm SA, SB; SA vuông góc đáy; tam giác ABC vuông tại A và độ dài SA, AB tường minh.<br>• Tọa độ điểm trong không gian $Oxyz$. | Các quan hệ song song/vuông góc tổng quát, góc nhị diện, khoảng cách, hình chiếu tùy ý, thiết diện tổng quát và khối đa diện phức tạp. |
 | **Khối tròn xoay & Lượng giác** | • Mô hình ước lệ: Khối nón, khối trụ, khối cầu (vẽ đường sinh, đáy elip và nét khuất).<br>• Đường tròn lượng giác đơn vị với một hoặc nhiều góc tường minh dạng độ hoặc bội hữu tỉ của $\pi$. | Điểm nghiệm suy ra từ phương trình lượng giác, góc tổng quát $\alpha + k2\pi$, hình khai triển và thiết diện khối tròn xoay. |
@@ -345,8 +437,16 @@ Hệ thống quản lý từng loại hình vẽ thông qua một định danh m
 - **Giới hạn cụ thể**: Phân thức bậc cao hơn và các cấu hình parabol có đối tượng phụ ngoài grammar tường minh vẫn cần template riêng.
 
 ##### 8.`number_line_v1` (Trục số, tập hợp và dãy số)
-- **Cú pháp nhận diện**: Một hoặc hai khoảng hữu hạn như `A = [-2; 3)`, `B = (1; 5]`; danh sách điểm số tường minh; hoặc $u_n$ xác định bằng biểu thức số học đơn giản. Dạng $M_n(n;u_n)$ vẽ 5 điểm đầu trên Oxy.
-- **Hình xuất ra**: Khoảng A/B trên hai hàng với biên mở/đóng; các điểm dãy trên trục số hoặc Oxy. Phép giao, hợp, giới hạn và số hạng được hỏi không được điền dưới dạng đáp án.
+- **Cú pháp nhận diện**: Tối đa bốn khoảng/đoạn với đầu mút số hữu hạn hoặc $\pm\infty$, như `A = [-2; 3)`, `B = (1; 5]`; danh sách điểm số tường minh; hoặc $u_n$ xác định bằng biểu thức số học đơn giản. Dạng $M_n(n;u_n)$ vẽ 5 điểm đầu trên Oxy.
+- **Hình xuất ra**: Nhiều hàng khoảng với biên đặc/rỗng, mũi tên cho đầu vô hạn; các điểm dãy trên trục số hoặc Oxy. Mã chỉ đưa hàng kết quả giao/hợp/hiệu/phần bù vào spec khi snapshot có `visualRole=data` và `figureSource` mô tả kết quả như dữ kiện hình. Với câu thường yêu cầu học sinh tìm kết quả, chỉ vẽ các khoảng đã cho. Không tuyên bố nhánh này accepted trước khi có test semantic/leakage trên SVG.
+
+##### 8.`venn_diagram_v1` (Sơ đồ Venn tường minh)
+- **Cú pháp nhận diện**: Văn bản nêu “sơ đồ Venn gồm 2 tập hợp A, B” hoặc “3 tập hợp A, B, C” và chỉ định **một** vùng cần tô bằng biểu thức giao, hợp, hiệu hoặc phần bù. Bài toán lực lượng tập thuộc mẫu riêng bên dưới.
+- **Hình xuất ra**: Khung `U`, hai hoặc ba vòng và nhãn tập. Nét gạch vùng chỉ xuất hiện khi vùng là dữ kiện hình trong `figureSource`; câu thường yêu cầu học sinh tô vùng nhận khung chưa tô.
+
+##### 8.`venn_cardinality_v1` (Lực lượng hai tập)
+- **Cú pháp nhận diện**: Đủ bốn dữ kiện tường minh `|U|`, `|A|`, `|B|`, `|A∩B|`, hoặc diễn đạt tương ứng về tổng số học sinh, số thuộc A/B và số tham gia cả hai; kiểm `0 ≤ |A∩B| ≤ min(|A|,|B|)` và `|A∪B| ≤ |U|`.
+- **Hình xuất ra**: Khung `U`, hai vòng A/B và hàng chú giải chỉ ghi bốn số **đã cho**. Không điền số chỉ thuộc A/B, số ngoài hai tập hoặc tô sẵn tập kết quả. Ví dụ 42/23/19/8 đã chạy qua pipeline và kiểm SVG cục bộ; không đồng nghĩa nghiệm thu mọi cách diễn đạt hay tích hợp Backend.
 
 ##### 8.`piecewise_graph_v1` (Đồ thị hàm phân nhánh)
 - **Cú pháp nhận diện**: Hàm ghép 2 biểu thức với điều kiện $x \le x_0$ và $x > x_0$.
@@ -461,7 +561,7 @@ flowchart LR
 ---
 
 ## 13. Renderer, output và phong cách SGK
-**REN-01:** Triển khai Toán THPT hỗ trợ 5 accepted templates qua bộ đôi compiler: Trusted TikZ Template Renderer (chuẩn SGK cao cấp nhất) và Trusted Svg Renderer (native deterministic fallback). Cả hai engine đều tuân thủ 100% chuẩn hình học và đồ họa SGK đen trắng theo REN-06. So sánh baseline và renderer mục tiêu trên identical fixtures để kiểm correctness, style và chi phí. Lý/Hóa và các môn khác cần task/contracts riêng; chỉ bật templates Toán đã accepted, không hứa hỗ trợ mọi bài. Không thay đổi luồng AI Question Generation.
+**REN-01:** Năm templates trong bảng production accepted vẫn là baseline release ban đầu; các mẫu thêm ở Backend allowlist cần acceptance riêng. Trusted TikZ Template Renderer và Trusted Svg Renderer phải được đối chiếu trên identical fixtures về correctness, style và chi phí. Lý/Hóa và các môn khác cần task/contracts riêng; chỉ bật templates Toán đã accepted, không hứa hỗ trợ mọi bài. Renderer không được sửa câu hỏi đã chốt; nhánh figure-first của Question Generation được mô tả tại FIG-01.
 
 **REN-02:** Trusted compiler chỉ nhận validated spec; phát commands từ templates allowlist. Text escaped, math từ typed AST/compiler, không raw TeX/LaTeX do LLM/user sinh, arbitrary preamble/package/file include/macros. Renderer adapter không thực thi expression bằng eval/exec.
 
@@ -498,12 +598,11 @@ Nguồn quy tắc domain và acceptance: phần đặc tả kiến trúc của t
 
 ### 15.1. Baseline và luồng tích hợp
 
-Backend hiện nhận `ai.assignment.generate.completed`, mapper cấp `QuestionId`, upload result JSON lên object storage và chuyển job sang `ReviewRequired`. Giáo viên review/sửa; khi publish mới tạo `AssignmentQuestion`, giữ ID trong kết quả review. Chưa có luồng Backend `ai.visual.*`.
-
-AI hiện trả final questions trực tiếp trong assignment completed v1, có `sequence`, chưa có persisted question ID/version/hash. Visual worker độc lập đã có DTO/pipeline, nhưng chưa được nối từ assignment generation; handler còn tự cấp visual identity và dùng local artifact storage. Không coi các phần này là production integration đã hoàn thành.
+Hai đoạn baseline dưới đây mô tả **trạng thái lịch sử trước tích hợp v2**, không là trạng thái triển khai hiện tại: Backend nhận `ai.assignment.generate.completed`, mapper cấp `QuestionId`, upload result JSON rồi chuyển job sang `ReviewRequired`; lúc đó chưa có luồng Backend `ai.visual.*`. AI trả final questions trực tiếp trong assignment completed v1, visual worker chưa nối và còn tự cấp identity/local storage. Trạng thái v2 mới hơn ở mục 15.12; nhánh figure-first hiện hành ở FIG-01.
 
 ```text
-AI: generation → verification/retry → final assignment quality gates
+AI: blueprint → chọn slot figure-first → figureSource → câu hỏi đọc hình hoặc fallback text
+  → verification/retry → final assignment quality gates
   → ai.assignment.generate.completed (v1 giữ nguyên)
 Backend: giữ raw questions → cấp review identity → lưu immutable snapshots
   → commit review metadata + visual reservations + outbox
@@ -519,7 +618,7 @@ Không chờ tạo `AssignmentQuestion` để cấp identity. Review question re
 
 #### 15.1.1 Phạm vi và output đã chọn — 14/10/2026
 
-Chỉ triển khai STEM Visual cho **Toán trước**, theo 5 accepted templates chuẩn SGK bao phủ 4 nhóm lớn Toán THPT (Lớp 10, 11, 12). Lý/Hóa/các môn khác ngoài release này. Không sửa generator/reviewer/RAG/rubric/quality gates, payload hoặc events assignment generation v1. Visual nhận immutable final snapshot qua independent job sau khi Backend cấp identity. Visual failure không sửa câu, đổi question verification status hoặc gọi lại generation để repair.
+STEM Visual triển khai cho **Toán trước**. Năm templates của release baseline ở bảng dưới là phạm vi accepted ban đầu; `number_line_v1`, `venn_diagram_v1` và `venn_cardinality_v1` là mở rộng figure-first đang cần nghiệm thu exposure/semantic riêng. Lý/Hóa/các môn khác ngoài release này. Nhánh figure-first chọn slot và bổ sung `visualRole`/`figureSource` trong kết quả Question Generation; visual job độc lập chỉ đọc immutable final snapshot sau khi Backend cấp identity. Visual failure không sửa câu, đổi question verification status hoặc gọi lại generation để repair. Routing và schema version của Assignment v1 giữ nguyên.
 
 Renderer mục tiêu: validated VisualSpec → trusted TikZ / SVG compiler → SVG chuẩn SGK. **SVG là đầu ra hình duy nhất giao cho Backend/Frontend trong release này.** Style SGK đen trắng theo REN-06: nền trắng, nét/chữ đen (`#000000`), nét khuất đứt (`stroke-dasharray="6,4"`), font tiếng Việt chuẩn toán học `Be Vietnam Pro` và nhãn/ký hiệu đọc rõ, tuyệt đối không lộ đáp án số (Gate G9).
 
@@ -530,6 +629,8 @@ Renderer mục tiêu: validated VisualSpec → trusted TikZ / SVG compiler → S
 | `solid_geometry_v1` | 1 | `math.solid_geometry` | Hình chóp ($S.ABCD, S.ABC$), tứ diện, lăng trụ, hình hộp với quy tắc nét đứt (dashed) cho cạnh khuất chuẩn SGK |
 | `function_graph_v1` | 1 | `math.function_graph` | Đồ thị hàm số bậc nhất ($y=ax+b$) và parabol bậc hai ($y=ax^2+bx+c$), hệ trục $Ox, Oy$, đỉnh $I$, đường gióng toạ độ nét đứt |
 | `variation_table_v1` | 1 | `math.variation_table` | Bảng biến thiên 3 dòng chuẩn SGK ($x, y', y$ với điểm tới hạn, dấu đạo hàm, và mũi tên biến thiên $\nearrow, \searrow$) |
+
+`number_line_v1`, `venn_diagram_v1` và `venn_cardinality_v1` có parser/spec và Backend allowlist trong working tree, nhưng chưa được cộng vào năm mẫu accepted của baseline. Bảng accepted ở đây không phải danh sách toàn bộ mã đã có.
 
 | Artifact mục tiêu | MIME | Vai trò |
 |---|---|---|
@@ -581,6 +682,10 @@ DB transaction phải xử lý cả duplicate `messageId` và business duplicate
 ### 15.4. Snapshot và hashing
 
 Snapshot giữ shape của `FinalQuestionSnapshot`: `jobId` là **assignment job ID**, `sequence` là AI source sequence; `backendQuestionId`, `questionVersion`, `questionType`, `stem`, choices/statements/reference, `verificationStatus`, `rejectReasons`, `snapshotHash`. Production không cho `backendQuestionId` null. Snapshot phải strict, immutable, đủ dữ liệu theo question type; reference chỉ dùng audit/teacher preview, không làm givens cho hình học sinh.
+
+**FIG-02 — trường của câu có dữ kiện hình:** Assignment result có `visualRole` (`data`/`none`) và nullable `figureSource`. `data` bắt buộc `figureSource` khác rỗng; Backend chỉ chép hai trường vào snapshot khi câu thật sự mang dữ kiện hình. `figureSource` tham gia canonical hash, sửa nó làm snapshot/visual cũ stale. `stem` và hình là hai phần học sinh thấy; `figureSource` không đưa vào student DTO. Câu `none` giữ snapshot/hash tương thích với dạng cũ. Backend gửi policy `required` cho `data`, `auto` cho câu thường, trừ khi cấu hình `off`.
+
+**FIG-03 — fallback trước final output:** Figure-first thử tối đa hai lượt. Nếu không parse được nguồn hình, verification không `passed`, câu lộ dữ kiện hoặc provider lỗi, slot trở về câu thường và gỡ `visualRole=data`. Khi đã có bản draft, đưa dữ kiện hình về `stem` trước khi gỡ role; khi chưa có draft, sinh câu thường theo lô. Không giảm số câu của đề. Fallback này xảy ra **trước** immutable final snapshot, khác với visual job `UNSUPPORTED`/`FAILED` sau snapshot; job sau không được sửa câu.
 
 **INT-05:** Bytes checksum của snapshot object và canonical snapshot hash là hai phép kiểm tra riêng. AI verify raw bytes trước deserialize, rồi schema/version, canonical hash và expected identity từ request. Không dùng hash trong snapshot làm expected trust anchor duy nhất.
 
@@ -832,7 +937,7 @@ Backend phải triển khai mapping/revisions/reservations/outbox/consumer và r
 
 ### 15.12. AI implementation hiện hành và evidence
 
-Nhánh visual v2 độc lập, flag `STEM_VISUAL_V2_ENABLED=false` mặc định. Assignment generation v1 không gọi nhánh này. `map_generated_questions_to_snapshots` dùng source sequence và Backend IDs/versions; visual worker dùng reservation và expected hash Backend cấp.
+Nhánh visual v2 độc lập, flag `STEM_VISUAL_V2_ENABLED=false` mặc định. Assignment generation v1 không gọi visual worker nhưng **có** nhánh figure-first tạo `figureSource` và `visualRole` trước final output. `map_generated_questions_to_snapshots` dùng source sequence và Backend IDs/versions; visual worker dùng reservation và expected hash Backend cấp.
 
 Nhánh v2 dùng `stem-snapshot-draft-1`: canonical JSON theo UTF-16 key order, C# decimal-safe numbers và SHA-256. Sáu golden vectors của Backend được lưu ở `tests/fixtures/stem_visual_golden_vectors.json`; Python và C# cùng kiểm canonical bytes/hash. Snapshot ref có storage profile/size/checksum và authorized key; raw bytes được kiểm trước parse/hash/schema. `python-json-v1` chỉ còn cho nhánh local/v1. Inline v2 chỉ dùng local/test và vẫn phải giữ exact hash/binding.
 

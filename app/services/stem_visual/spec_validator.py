@@ -274,7 +274,14 @@ class DefaultSpecValidator(SpecValidatorProtocol):
                         dot = v1[0] * v2[0] + v1[1] * v2[1]
                         mag1 = math.hypot(v1[0], v1[1])
                         mag2 = math.hypot(v2[0], v2[1])
-                        if mag1 * mag2 > 1e-4 and abs(dot) / (mag1 * mag2) > 0.05:
+                        is_projected_3d = any(
+                            str(b).startswith("RA3D_") for b in elem.bindings
+                        )
+                        if (
+                            not is_projected_3d
+                            and mag1 * mag2 > 1e-4
+                            and abs(dot) / (mag1 * mag2) > 0.05
+                        ):
                             findings.append(
                                 f"Right angle marker '{elem.id}' arms are not perpendicular in visual spec coordinate space"
                             )

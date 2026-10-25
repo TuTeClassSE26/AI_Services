@@ -38,62 +38,125 @@ class ParsedLineCircleEvidence:
 
 def _line_coefficients(expression: str) -> tuple[float, float, float] | None:
     clean = re.sub(r"\s+", "", expression).replace(",", ".")
-    terms = _TERM.findall(clean if clean.startswith(("+", "-")) else "+" + clean)
-    if not terms or "".join(sign + term for sign, term in terms).lstrip(
-        "+"
-    ) != clean.lstrip("+"):
-        return None
+    if "=" not in clean:
+        clean = clean + "=0"
+    lhs, rhs = clean.split("=", 1)
+    try:
+        rhs_val = float(rhs)
+    except ValueError:
+        rhs_val = 0.0
+
+    if not lhs.startswith(("+", "-")):
+        lhs = "+" + lhs
+    terms = _TERM.findall(lhs)
     a = b = c = 0.0
-    seen: set[str] = set()
     for sign, term in terms:
-        kind = "x" if term.endswith("x") else "y" if term.endswith("y") else "constant"
-        if kind in seen:
-            return None
-        seen.add(kind)
-        raw = term[:-1] if kind != "constant" else term
-        if raw and not re.fullmatch(r"\d+(?:\.\d+)?", raw):
-            return None
-        value = (-1 if sign == "-" else 1) * (float(raw) if raw else 1.0)
-        if kind == "x":
-            a = value
-        elif kind == "y":
-            b = value
+        s = -1.0 if sign == "-" else 1.0
+        if term.endswith("x"):
+            coef = term[:-1]
+            try:
+                a += s * (float(coef) if coef else 1.0)
+            except ValueError:
+                return None
+        elif term.endswith("y"):
+            coef = term[:-1]
+            try:
+                b += s * (float(coef) if coef else 1.0)
+            except ValueError:
+                return None
         else:
-            c = value
-    return (
-        (a, b, c)
-        if (a or b) and all(math.isfinite(v) and abs(v) <= 1000 for v in (a, b, c))
-        else None
-    )
+            try:
+                c += s * float(term)
+            except ValueError:
+                return None
+    c -= rhs_val
+    if abs(a) < 1e-9 and abs(b) < 1e-9:
+        return None
+    return (a, b, c)
+
+
+_POINT_RE = re.compile(
+    r"(?<![A-Za-z])([A-Z])\s*\(\s*([+-]?\d+(?:[.,]\d+)?)\s*[,;]\s*([+-]?\d+(?:[.,]\d+)?)\s*\)"
+)
+_CIRCLE_GEN = re.compile(
+    rf"(?:đường\s+tròn\s*)?\(?C\)?\s*:\s*"
+    rf"(?:\(\s*x\s*(?P<xsign>[+-])\s*(?P<h>{_NUMBER})\s*\)|x)\s*\^\s*2\s*\+\s*"
+    rf"(?:\(\s*y\s*(?P<ysign>[+-])\s*(?P<k>{_NUMBER})\s*\)|y)\s*\^\s*2\s*=\s*(?P<r2>{_NUMBER})\b",
+    re.I,
+)
 
 
 def parse_line_circle_evidence(stem: str) -> ParsedLineCircleEvidence:
-    """Recognize two numbered lines and one explicit circle equation."""
-    clean = stem.replace("$", "").replace(r"\left", "").replace(r"\right", "")
+    """Recognize lines, circles, and line-point relations in Oxy."""
+    clean = stem.replace(r"\left", "").replace(r"\right", "")
     clean = clean.replace(r"\,", " ").replace("²", "^2")
     clean = re.sub(r"\^\s*\{\s*2\s*\}", "^2", clean)
-    if not re.search(r"\bOxy\b", clean, re.I):
+
+    circle_match = _CIRCLE_GEN.search(clean)
+    circle_tuple = (0.0, 0.0, 0.0)
+    if circle_match:
+        h_str = circle_match.group("h")
+        h = (
+            float(h_str.replace(",", "."))
+            * (1 if circle_match.group("xsign") == "-" else -1)
+            if h_str
+            else 0.0
+        )
+        k_str = circle_match.group("k")
+        k = (
+            float(k_str.replace(",", "."))
+            * (1 if circle_match.group("ysign") == "-" else -1)
+            if k_str
+            else 0.0
+        )
+        r2 = float(circle_match.group("r2").replace(",", "."))
+        if r2 <= 0:
+            return ParsedLineCircleEvidence(
+                match_status=TemplateMatchStatus.INVALID,
+                detail_code="INVALID_CIRCLE_RADIUS",
+                reason="A circle must have a positive squared radius.",
+            )
+        if 0 < r2 <= 1000:
+            circle_tuple = (h, k, math.sqrt(r2))
+
+    # Find line tokens inside $...$ or line definitions
+    tokens = re.findall(r"\$([^$]+)\$", clean)
+    raw_lines: list[str] = []
+    for tok in tokens:
+        tok_c = tok.strip()
+        if re.search(r"x\^2\s*\+\s*y\^2", tok_c):
+            continue
+        if "=" in tok_c and not re.search(r"\^2", tok_c):
+            eq = re.sub(r"^d_?[0-9]?\s*:\s*", "", tok_c)
+            raw_lines.append(eq)
+    raw_lines.extend(match.group("equation") + "=0" for match in _LINE.finditer(clean))
+
+    parsed_lines = [
+        line_c for eq in raw_lines if (line_c := _line_coefficients(eq)) is not None
+    ]
+    if not parsed_lines and not circle_match:
         return ParsedLineCircleEvidence()
-    line_matches = list(_LINE.finditer(clean))
-    circle_matches = list(_CIRCLE.finditer(clean))
-    if (
-        len(line_matches) != 2
-        or {m["index"] for m in line_matches} != {"1", "2"}
-        or len(circle_matches) != 1
-    ):
+
+    # Check for point relations (parallel or perpendicular)
+    pt_match = _POINT_RE.search(clean)
+    if pt_match and len(parsed_lines) == 1:
+        px = float(pt_match.group(2).replace(",", "."))
+        py = float(pt_match.group(3).replace(",", "."))
+        a, b, c = parsed_lines[0]
+        if re.search(r"song\s+song", clean, re.I):
+            # Parallel line through (px, py): a*px + b*py + c' = 0 => c' = -(a*px + b*py)
+            c_prime = -(a * px + b * py)
+            parsed_lines.append((a, b, c_prime))
+        elif re.search(r"vuông\s+góc|\\perp", clean, re.I):
+            # Perpendicular line through (px, py): b*x - a*y + c' = 0 => c' = -(b*px - a*py)
+            c_prime = -(b * px - a * py)
+            parsed_lines.append((b, -a, c_prime))
+
+    if not parsed_lines and circle_tuple[2] <= 0:
         return ParsedLineCircleEvidence()
-    ordered = sorted(line_matches, key=lambda m: m["index"])
-    lines = tuple(_line_coefficients(match["equation"]) for match in ordered)
-    if any(line is None for line in lines):
-        return ParsedLineCircleEvidence()
-    circle = circle_matches[0]
-    h = float(circle["h"].replace(",", ".")) * (1 if circle["xsign"] == "-" else -1)
-    k = float(circle["k"].replace(",", ".")) * (1 if circle["ysign"] == "-" else -1)
-    r2 = float(circle["r2"].replace(",", "."))
-    if abs(h) > 10 or abs(k) > 10 or not 0 < r2 <= 100:
-        return ParsedLineCircleEvidence()
+
     return ParsedLineCircleEvidence(
         match_status=TemplateMatchStatus.SUPPORTED,
-        lines=lines,  # type: ignore[arg-type]
-        circle=(h, k, math.sqrt(r2)),
+        lines=tuple(parsed_lines),
+        circle=circle_tuple,
     )

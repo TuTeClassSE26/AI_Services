@@ -149,7 +149,7 @@ async def test_true_false_parabola_variation_table_has_no_anchor_dots():
     rendered = TikzSvgRenderer("sha256:" + "0" * 64).render(result.spec)
     assert rendered.is_successful, rendered.detail_code
     assert b"<circle" not in rendered.output_bytes
-    assert rendered.source_tex.count(",->") == 2
+    assert rendered.output_bytes.count(b'marker-end="url(#vector-arrow)"') == 2
     reports = StrictTriangleSvgVerifier().verify_output(
         snapshot, result.problem_data, result.requirement, result.spec, rendered
     )

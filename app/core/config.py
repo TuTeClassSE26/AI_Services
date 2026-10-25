@@ -168,6 +168,8 @@ class Settings(BaseSettings):
     stem_visual_renderer_image: str = ""
     stem_visual_renderer_version: str = "1"
     stem_visual_config_version: str = "1"
+    stem_visual_prefer_native: bool = True
+    stem_visual_force_native: bool = False
     rabbitmq_visual_generate_retry_queue: str = "ai.visual-generate.retry.v1"
 
     model_config = SettingsConfigDict(

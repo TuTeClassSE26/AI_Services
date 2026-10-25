@@ -325,3 +325,23 @@ async def test_publish_failure_replays_exact_persisted_terminal_event():
     await handler.handle(job)
     second = publisher.publish.call_args.args[1]
     assert first.model_dump_json() == second.model_dump_json()
+
+
+@pytest.mark.asyncio
+async def test_production_visual_executor_native_only_without_source_tex():
+    class NativeOnlyRenderer(FixtureRenderer):
+        def render(self, spec):
+            res = super().render(spec)
+            return replace(res, source_tex=None)
+
+    shared = SharedVisualStore(MemoryStorage())
+    req = await request(shared)
+    routing_key, event = await ProductionVisualExecutor(
+        shared, NativeOnlyRenderer()
+    ).execute(req)
+
+    assert isinstance(event, VisualGenerationCompleted)
+    assert event.manifest.source_render_ref is None
+    audit_bytes = await shared.read(event.manifest.audit_ref, req)
+    audit = load_wire(audit_bytes)
+    assert audit.get("sourceRenderHash") is None

@@ -1,5 +1,6 @@
 """Normalize actual TikZ/dvisvgm paths into the accepted, verifiable SVG subset."""
 
+import math
 import re
 from xml.etree import ElementTree as ET
 
@@ -44,7 +45,12 @@ def add_arrow_marker(definitions: ET.Element) -> None:
 
 def _first_point(path: str) -> tuple[float, float]:
     match = re.match(r"M\s*([-+]?(?:\d*\.\d+|\d+))\s*([-+]?(?:\d*\.\d+|\d+))C", path)
-    if not match or path.count("C") < 2 or not path.endswith("Z"):
+    if (
+        not match
+        or path.count("C") + path.count("S") < 2
+        or not path.endswith("Z")
+        or re.sub(r"[MCSZ]|[-+]?(?:\d*\.\d+|\d+)|[\s,]", "", path)
+    ):
         raise ValueError("Malformed native point")
     return float(match[1]) - 4, float(match[2])
 
@@ -78,6 +84,26 @@ def _path_positions(path: str, dx: float, dy: float) -> list[tuple[float, float]
     return positions
 
 
+def _check_dash_style(path: ET.Element, expected_dashed: bool) -> None:
+    """Confirm the compiler emitted a real dash pattern before normalizing it."""
+    actual = path.get("stroke-dasharray")
+    if not expected_dashed:
+        if actual is not None:
+            raise ValueError("Unexpected native dashed path")
+        return
+    if actual is None:
+        raise ValueError("Native dashed path missing dash pattern")
+    values = actual.replace(",", " ").split()
+    try:
+        lengths = [float(value) for value in values]
+    except ValueError as error:
+        raise ValueError("Malformed native dash pattern") from error
+    if len(lengths) < 2 or any(
+        not math.isfinite(value) or value <= 0 for value in lengths
+    ):
+        raise ValueError("Malformed native dash pattern")
+
+
 def normalize_native_svg(document: ET.Element, spec: VisualSpec) -> ET.Element:
     """Read compiler-produced geometry; preserve its coordinates for G7–G9 checks."""
     groups = {
@@ -98,14 +124,36 @@ def normalize_native_svg(document: ET.Element, spec: VisualSpec) -> ET.Element:
         anchor_segment = next(
             (item for item in spec.elements if isinstance(item, SegmentElement)), None
         )
-        if anchor_segment is None:
-            raise ValueError("Native renderer has no geometry anchor")
-        anchor_path = next(
-            child for child in groups[anchor_segment.id] if child.tag.endswith("path")
-        )
-        anchor_x, anchor_y = _path_positions(anchor_path.get("d", ""), 0.0, 0.0)[0]
-        anchor = points[anchor_segment.from_point]
-        dx, dy = anchor_x - anchor.x, anchor_y - anchor.y
+        if anchor_segment is not None:
+            anchor_path = next(
+                child
+                for child in groups[anchor_segment.id]
+                if child.tag.endswith("path")
+            )
+            anchor_x, anchor_y = _path_positions(anchor_path.get("d", ""), 0.0, 0.0)[0]
+            anchor = points[anchor_segment.from_point]
+            dx, dy = anchor_x - anchor.x, anchor_y - anchor.y
+        else:
+            anchor_polyline = next(
+                (item for item in spec.elements if isinstance(item, PolylineElement)),
+                None,
+            )
+            if anchor_polyline is not None and anchor_polyline.id in groups:
+                anchor_path = None
+                for child in groups[anchor_polyline.id]:
+                    if child.tag.endswith("path"):
+                        anchor_path = child
+                        break
+                if anchor_path is not None:
+                    anchor_x, anchor_y = _path_positions(
+                        anchor_path.get("d", ""), 0.0, 0.0
+                    )[0]
+                    target_x, target_y = anchor_polyline.points[0]
+                    dx, dy = anchor_x - target_x, anchor_y - target_y
+                else:
+                    dx, dy = 0.0, 0.0
+            else:
+                dx, dy = 0.0, 0.0
     root = ET.Element(
         SVG + "svg",
         {
@@ -136,6 +184,8 @@ def normalize_native_svg(document: ET.Element, spec: VisualSpec) -> ET.Element:
         ):
             raise ValueError(f"Native primitive inventory mismatch: {item.id}")
         path = paths[0].get("d", "")
+        if isinstance(item, (SegmentElement, PolylineElement)):
+            _check_dash_style(paths[0], item.style == "dashed")
         if isinstance(item, PointElement):
             try:
                 px, py = _first_point(path)
@@ -183,6 +233,7 @@ def normalize_native_svg(document: ET.Element, spec: VisualSpec) -> ET.Element:
                     "stroke": "black",
                     "stroke-width": "1.5",
                     "fill": "none",
+                    **({"stroke-dasharray": "6,4"} if item.style == "dashed" else {}),
                     **({"marker-end": "url(#vector-arrow)"} if item.arrow_end else {}),
                 },
             )

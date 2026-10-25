@@ -105,7 +105,24 @@ FIGURE_FAMILIES: dict[str, FigureFamily] = {
         FigureFamily(
             "number_line",
             frozenset({"math.number_line"}),
-            ("Biểu diễn tập hợp [-2; 3) trên trục số.",),
+            (
+                "Biểu diễn tập hợp [-2; 3) trên trục số.",
+                "Biểu diễn khoảng (-∞; 3] trên trục số.",
+                "Cho A = [-2; 3), B = (1; 5]. Biểu diễn A∩B trên trục số.",
+            ),
+        ),
+        FigureFamily(
+            "venn_diagram",
+            frozenset({"math.venn"}),
+            (
+                "Sơ đồ Venn gồm 2 tập hợp A, B; tô vùng A∩B.",
+                "Sơ đồ Venn gồm 3 tập hợp A, B, C; tô vùng A∩B∩C.",
+            ),
+        ),
+        FigureFamily(
+            "venn_cardinality",
+            frozenset({"math.venn_cardinality"}),
+            ("Sơ đồ Venn hai tập hợp: |U|=42, |A|=23, |B|=19, |A∩B|=8.",),
         ),
         FigureFamily(
             "general_triangle",
@@ -131,7 +148,9 @@ _OPTIONAL_RULES_ASCII: tuple[tuple[str, str], ...] = (
         r"\boxy\b|mat\s+phang\s+toa\s+do|toa\s+do\s+(?:cua\s+)?(?:diem|vect)",
         "coordinate_plane",
     ),
-    (r"truc\s+so", "number_line"),
+    (r"so\s+phan\s+tu|luc\s+luong\s+tap\s+hop", "venn_cardinality"),
+    (r"so\s+do\s+venn|bieu\s+do\s+venn", "venn_diagram"),
+    (r"truc\s+so|nua\s+khoang|tap\s+hop\s+so|cac\s+khoang", "number_line"),
     (r"parabol|ham\s+so\s+bac\s+hai", "function_graph"),
     (
         r"giai\s+tam\s+giac|he\s+thuc\s+luong|dinh\s+li\s+sin|dinh\s+li\s+cosin",
@@ -196,9 +215,21 @@ def classify_topic(topic: str) -> tuple[VisualAffinity, str | None]:
 
 def pick_example(family: FigureFamily, topic: str) -> str:
     """Choose a parseable figure-source example that matches the topic."""
+    folded = _folded(topic)
+    if family.name == "number_line":
+        if re.search(r"giao|hop|hieu|phan\s+bu", folded):
+            return family.examples[2]
+        if re.search(r"vo\s+han|tia|nua\s+khoang", folded):
+            return family.examples[1]
+        return family.example
+    if family.name == "venn_diagram":
+        return (
+            family.examples[1]
+            if re.search(r"3\s+tap|ba\s+tap", folded)
+            else family.example
+        )
     if family.name != "function_graph":
         return family.example
-    folded = _folded(topic)
     for pattern, example in _GRAPH_EXAMPLE_RULES:
         if re.search(pattern, folded):
             return example
@@ -257,14 +288,16 @@ def assign_visual_roles(
     chosen = {slot.sequence for slot in picked}
 
     return [
-        slot.model_copy(
-            update={
-                "visual_role": VisualRole.DATA,
-                "visual_family": families[slot.sequence],
-                "requires_visual": True,
-            }
+        (
+            slot.model_copy(
+                update={
+                    "visual_role": VisualRole.DATA,
+                    "visual_family": families[slot.sequence],
+                    "requires_visual": True,
+                }
+            )
+            if slot.sequence in chosen
+            else slot
         )
-        if slot.sequence in chosen
-        else slot
         for slot in slots
     ]

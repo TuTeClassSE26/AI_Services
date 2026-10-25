@@ -267,17 +267,25 @@ class ProblemData(StrictStemModel):
     graph_intersections_requested: bool = False
     variation_columns: tuple[tuple[str, str, str, str | None], ...] = ()
     coordinate_points: tuple[tuple[str, tuple[float, ...]], ...] = ()
+    coordinate_projections: tuple[tuple[str, str], ...] = ()
+    coordinate_plane_kind: str | None = None
     visual_template: str | None = None
     linear_region: tuple[float, float, float, str] | None = None
     linear_system: tuple[tuple[float, float, float, str], ...] = ()
     schematic_kind: str | None = None
     unit_circle_angle: float | tuple[float, ...] | None = None
     wheel_data: tuple[float, float, float, float, float] | None = None
+    sphere_data: tuple[float, float, float, float, float | None] | None = None
     conic_data: tuple[str, float, float] | None = None
     line_circle_data: (
         tuple[tuple[tuple[float, float, float], ...], tuple[float, float, float]] | None
     ) = None
     number_line_data: tuple[str, tuple[float, ...], tuple[bool, ...]] | None = None
+    number_line_operation: str = ""
+    number_line_result: tuple[tuple[float, float, bool, bool], ...] = ()
+    number_line_parabola: bool = False
+    venn_data: tuple[tuple[str, ...], str] | None = None
+    venn_cardinality: tuple[int, int, int, int] | None = None
     spatial_relation_data: (
         tuple[str, bool, bool, bool, tuple[tuple[str, float, str], ...]] | None
     ) = None
@@ -285,6 +293,16 @@ class ProblemData(StrictStemModel):
     graph_expression: str | None = None
     graph_domain_interval: tuple[float, float] | None = None
     graph_rational_coefficients: tuple[float, float, float, float] | None = None
+    graph_variation_requested: bool = False
+    graph_second_expression: str | None = None
+    graph_tangent_x: tuple[float, ...] = ()
+    graph_tangent_at_critical: bool = False
+    graph_tangent_at_inflection: bool = False
+    graph_normal_requested: bool = False
+    graph_secant_points: tuple[tuple[float, float], tuple[float, float]] | None = None
+    graph_shade_requested: bool = False
+    graph_marked_points: tuple[tuple[float, float], ...] = ()
+    graph_family_expressions: tuple[str, ...] = ()
     sign_quadratic: tuple[float, float, float] | None = None
     sign_graph_requested: bool = False
     sign_number_line_requested: bool = False
@@ -293,6 +311,12 @@ class ProblemData(StrictStemModel):
     piecewise_data: tuple[str, str, float, bool] | None = None
     transformed_conic: tuple[str, float, float, float, float, float] | None = None
     arbitrary_section: tuple[str, ...] | None = None
+    solid_feature_points: tuple[tuple[str, str, str, float], ...] = ()
+    solid_center_triangle: bool = False
+    solid_height_at_center: bool = False
+    solid_vectors: tuple[tuple[str, str], ...] = ()
+    # (vertex, end_of_arm1, end_of_arm2) for perpendiculars stated in the stem.
+    solid_right_angles: tuple[tuple[str, str, str], ...] = ()
 
 
 # --- 4. Visual Requirement ---
@@ -592,7 +616,11 @@ class FinalQuestionSnapshot(StrictStemModel):
     @property
     def visual_source(self) -> str:
         """Text the templates parse: hidden figure data, else the stem."""
-        return (self.figure_source or "").strip() if self.carries_figure_data else self.stem
+        return (
+            (self.figure_source or "").strip()
+            if self.carries_figure_data
+            else self.stem
+        )
 
 
 class VisualResultManifest(StrictStemModel):

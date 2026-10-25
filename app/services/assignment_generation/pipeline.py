@@ -7,7 +7,7 @@ import logging
 import uuid
 from collections import OrderedDict
 from collections.abc import Awaitable, Callable
-from typing import TypeVar
+from typing import TypeVar, cast
 
 from app.core.config import Settings
 from app.schemas.assignment_generation import (
@@ -89,7 +89,9 @@ logger = logging.getLogger(__name__)
 ProgressCallback = Callable[[int, int], Awaitable[None]]
 GeneratedItem = GeneratedMcq | GeneratedTrueFalse | GeneratedEssay
 _TItem = TypeVar("_TItem", bound=GeneratedItem)
-_TDraft = TypeVar("_TDraft", McqDraft, TrueFalseDraft, TrueFalseDraftWithSolution)
+_TDraft = TypeVar(
+    "_TDraft", bound=McqDraft | TrueFalseDraft | TrueFalseDraftWithSolution
+)
 OPENAI_PROMPT_REJECTED = "openai_prompt_rejected"
 FIGURE_ATTEMPTS = 2
 
@@ -727,20 +729,26 @@ def _without_figure(slot: QuestionBlueprint) -> QuestionBlueprint:
 def _draft_with_figure_data(draft: _TDraft, blueprint: QuestionBlueprint) -> _TDraft:
     if not blueprint.figure_source:
         return draft
-    return draft.model_copy(
-        update={"stem": with_figure_data(draft.stem, blueprint.figure_source)}
+    return cast(
+        _TDraft,
+        draft.model_copy(
+            update={"stem": with_figure_data(draft.stem, blueprint.figure_source)}
+        ),
     )
 
 
 def _attach_figure(question: _TItem, blueprint: QuestionBlueprint) -> _TItem:
     if not blueprint.figure_source:
         return question
-    return question.model_copy(
-        update={
-            "stem": split_figure_data(question.stem),
-            "figure_source": blueprint.figure_source,
-            "visual_role": VisualRole.DATA,
-        }
+    return cast(
+        _TItem,
+        question.model_copy(
+            update={
+                "stem": split_figure_data(question.stem),
+                "figure_source": blueprint.figure_source,
+                "visual_role": VisualRole.DATA,
+            }
+        ),
     )
 
 

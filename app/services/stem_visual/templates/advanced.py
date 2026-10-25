@@ -68,6 +68,10 @@ class ParsedPiecewise:
 def parse_piecewise(stem: str) -> ParsedPiecewise:
     """Parse piecewise function graph evidence from problem stem."""
     clean = stem.replace("$", "").replace("≤", "<=").replace("≥", ">=")
+    clean = clean.replace(r"\begin{cases}", "").replace(r"\end{cases}", "")
+    clean = clean.replace(r"\le", "<=").replace(r"\ge", ">=")
+    clean = clean.replace(r"\\", ";")
+    clean = clean.replace("&", ",")
     # Two explicit branches, each followed by its domain condition.
     match = re.search(
         r"(?:f\(x\)|y)\s*=\s*\{?\s*([^;\n{}]+?)\s*(?:khi|nếu|,)\s*x\s*(<=|<|>=|>)\s*([+-]?\d+(?:[.,]\d+)?)\s*[;\n]\s*([^;\n{}]+?)\s*(?:khi|nếu|,)\s*x\s*(<=|<|>=|>)\s*([+-]?\d+(?:[.,]\d+)?)",

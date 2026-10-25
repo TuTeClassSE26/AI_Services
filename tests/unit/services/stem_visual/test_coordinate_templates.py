@@ -150,7 +150,7 @@ async def test_dot_product_question_draws_both_given_vectors_without_answer():
     assert len(ids) == len(set(ids))
     rendered = TikzSvgRenderer("sha256:" + "0" * 64).render(result.spec)
     assert rendered.is_successful, rendered.detail_code
-    assert rendered.source_tex.count(",->") == 4
+    assert rendered.output_bytes.count(b'marker-end="url(#vector-arrow)"') == 4
     reports = StrictTriangleSvgVerifier().verify_output(
         snapshot, result.problem_data, result.requirement, result.spec, rendered
     )

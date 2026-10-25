@@ -109,7 +109,7 @@ def parse_general_triangle_evidence(stem: str) -> ParsedGeneralTriangleEvidence:
 
     # 3. Match Angle declaration (e.g. \widehat{A}=120^\circ, \angle A = 120°, góc A = 120 độ)
     angle_pattern = (
-        r"(?:\\widehat\{([A-Z]{1,3})\}|\\angle\s*([A-Z]{1,3})|góc\s+([A-Z]{1,3}))"
+        r"(?:\\widehat\{([A-Z]{1,3})\}|\\widehat\s+([A-Z]{1,3})|\\angle\s*([A-Z]{1,3})|góc\s+([A-Z]{1,3}))"
         r"\s*=\s*([0-9]+(?:[.,][0-9]+)?)\s*(?:\^\\circ|°|độ)?"
     )
     angle_matches = list(re.finditer(angle_pattern, clean_stem, re.IGNORECASE))
@@ -127,7 +127,7 @@ def parse_general_triangle_evidence(stem: str) -> ParsedGeneralTriangleEvidence:
         )
 
     am = angle_matches[0]
-    raw_v = (am.group(1) or am.group(2) or am.group(3)).upper()
+    raw_v = next(group.upper() for group in am.groups()[:4] if group)
     angle_v = raw_v[1] if len(raw_v) == 3 else raw_v
     if angle_v not in tri_vertices:
         return ParsedGeneralTriangleEvidence(
@@ -137,7 +137,7 @@ def parse_general_triangle_evidence(stem: str) -> ParsedGeneralTriangleEvidence:
         )
 
     try:
-        val_str = am.group(4).replace(",", ".")
+        val_str = am.group(5).replace(",", ".")
         angle_val = float(val_str)
         if angle_val <= 0 or angle_val >= 180:
             return ParsedGeneralTriangleEvidence(

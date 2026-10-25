@@ -13,6 +13,44 @@ _INEQUALITY = re.compile(
     r"(?P<op><=|>=|≤|≥|<|>)\s*(?P<c>[+-]?\d+(?:[.,]\d+)?)",
     re.I,
 )
+_ONE_VARIABLE = re.compile(
+    r"(?<![\w.])(?P<a>[+-]?(?:\d+(?:[.,]\d+)?)?)\s*(?P<v>[xy])\s*"
+    r"(?P<op><=|>=|≤|≥|<|>)\s*(?P<c>[+-]?\d+(?:[.,]\d+)?)",
+    re.I,
+)
+_ANY_COMPARISON = re.compile(r"<=|>=|≤|≥|<|>")
+
+
+def _normalize(stem: str) -> str:
+    normalized = stem.replace("$", "").replace(r"\leq", "≤").replace(r"\le", "≤")
+    return normalized.replace(r"\geq", "≥").replace(r"\ge", "≥")
+
+
+def _extract_inequalities(
+    normalized: str,
+) -> tuple[tuple[float, float, float, str], ...] | None:
+    """Return every inequality, or None if any comparison stays unparsed."""
+    found: list[tuple[int, tuple[float, float, float, str]]] = []
+    masked = normalized
+    for m in _INEQUALITY.finditer(normalized):
+        row = (
+            _coefficient(m["a"]),
+            _coefficient(m["b"]),
+            float(m["c"].replace(",", ".")),
+            m["op"],
+        )
+        found.append((m.start(), row))
+        masked = masked[: m.start()] + " " * (m.end() - m.start()) + masked[m.end() :]
+    for m in _ONE_VARIABLE.finditer(masked):
+        coeff = _coefficient(m["a"])
+        bound = float(m["c"].replace(",", "."))
+        if m["v"].lower() == "x":
+            found.append((m.start(), (coeff, 0.0, bound, m["op"])))
+        else:
+            found.append((m.start(), (0.0, coeff, bound, m["op"])))
+    if len(found) != len(_ANY_COMPARISON.findall(normalized)):
+        return None
+    return tuple(row for _, row in sorted(found))
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,17 +95,15 @@ def parse_linear_region_evidence(stem: str) -> ParsedLinearRegionEvidence:
         r"miền\s+nghiệm|bất\s+phương\s+trình|nửa\s+mặt\s+phẳng", stem, re.I
     ):
         return ParsedLinearRegionEvidence()
-    normalized = stem.replace("$", "").replace(r"\leq", "≤").replace(r"\le", "≤")
-    normalized = normalized.replace(r"\geq", "≥").replace(r"\ge", "≥")
-    matches = list(_INEQUALITY.finditer(normalized))
-    if len(matches) != 1:
+    normalized = _normalize(stem)
+    parsed = _extract_inequalities(normalized)
+    if parsed is None or len(parsed) != 1:
         return ParsedLinearRegionEvidence(
             match_status=TemplateMatchStatus.UNSUPPORTED,
             detail_code="REGION_SYSTEM_UNSUPPORTED",
             reason="A single explicit linear inequality is required",
         )
-    match = matches[0]
-    a, b = _coefficient(match["a"]), _coefficient(match["b"])
+    a, b, c, operator = parsed[0]
     if a == 0 and b == 0:
         return ParsedLinearRegionEvidence(
             match_status=TemplateMatchStatus.INVALID,
@@ -78,32 +114,25 @@ def parse_linear_region_evidence(stem: str) -> ParsedLinearRegionEvidence:
         match_status=TemplateMatchStatus.SUPPORTED,
         a=a,
         b=b,
-        c=float(match["c"].replace(",", ".")),
-        operator=match["op"],
+        c=c,
+        operator=operator,
     )
 
 
 def parse_linear_system_evidence(stem: str) -> ParsedLinearSystemEvidence:
     """Parse linear system inequalities evidence from problem stem."""
-    if not re.search(r"hệ\s+bất\s+phương\s+trình|\\begin\{cases\}", stem, re.I):
+    if re.search(r"(?:f\s*\(\s*x\s*\)|y)\s*=\s*(?:\\begin\{cases\}|\{)", stem, re.I):
         return ParsedLinearSystemEvidence()
-    normalized = stem.replace("$", "").replace(r"\leq", "≤").replace(r"\le", "≤")
-    normalized = normalized.replace(r"\geq", "≥").replace(r"\ge", "≥")
-    matches = list(_INEQUALITY.finditer(normalized))
-    if not 2 <= len(matches) <= 4:
+    if not re.search(
+        r"hệ\b|miền\s+nghiệm|bất\s+phương\s+trình|\\begin\{cases\}", stem, re.I
+    ):
+        return ParsedLinearSystemEvidence()
+    inequalities = _extract_inequalities(_normalize(stem))
+    if inequalities is None or not 2 <= len(inequalities) <= 4:
         return ParsedLinearSystemEvidence(
             detail_code="SYSTEM_INEQUALITY_COUNT_UNSUPPORTED",
             reason="Expected two to four explicit linear inequalities",
         )
-    inequalities = tuple(
-        (
-            _coefficient(m["a"]),
-            _coefficient(m["b"]),
-            float(m["c"].replace(",", ".")),
-            m["op"],
-        )
-        for m in matches
-    )
     if any(a == 0 and b == 0 for a, b, _, _ in inequalities):
         return ParsedLinearSystemEvidence(
             match_status=TemplateMatchStatus.INVALID,

@@ -2,8 +2,8 @@
 
 from dataclasses import replace
 from datetime import UTC, datetime
-from typing import Any
-from uuid import NAMESPACE_URL, uuid5
+from typing import Any, cast
+from uuid import NAMESPACE_URL, UUID, uuid5
 
 from app.schemas.stem_visual import (
     VISUAL_GENERATE_COMPLETED_ROUTING_KEY,
@@ -50,7 +50,7 @@ from app.services.stem_visual_stages import (
 
 def wire_dict(model: Any) -> dict[str, Any]:
     """Serialize JSON-compatible DTO values without decimal/object repr conversion."""
-    return load_wire(model.model_dump_json())
+    return cast(dict[str, Any], load_wire(model.model_dump_json()))
 
 
 class BoundSnapshotAdapter(DefaultSnapshotAdapter):
@@ -130,34 +130,50 @@ class BoundArtifactStore:
         render = render_result
         if render.mime_type != "image/svg+xml":
             raise ValueError("Only SVG output is supported")
-        if not render.source_tex:
-            raise ValueError("Verified TikZ source is required for visual v2")
-        source_ref = await self.shared.commit(
-            prefix + "source.tex",
-            render.source_tex.encode("utf-8"),
-            "application/x-tex",
-        )
+        source_ref = None
+        if render.source_tex:
+            source_ref = await self.shared.commit(
+                prefix + "source.tex",
+                render.source_tex.encode("utf-8"),
+                "application/x-tex",
+            )
         output = await self.shared.commit(
             prefix + "output.svg",
             render.output_bytes,
             "image/svg+xml",
             (int(render.width), int(render.height)),
         )
+
+        def _to_uuid(val: Any) -> UUID | None:
+            if val is None:
+                return None
+            if isinstance(val, UUID):
+                return val
+            try:
+                return UUID(str(val))
+            except (ValueError, TypeError, AttributeError):
+                return None
+
         reports = tuple(
-            VisualVerificationReport(
-                **{
-                    **wire_dict(report),
-                    "operationId": str(job.operation_id),
-                    "questionId": str(job.question_id),
-                    "questionVersion": job.question_version,
-                    "questionSnapshotHash": job.question_snapshot_hash,
-                    "visualId": job.visual_id,
-                    "visualVersion": job.visual_version,
-                    "ruleCodes": {
-                        "G7": ["OUT-01", "OUT-02", "REN-05"],
-                        "G8": ["OUT-03"],
-                        "G9": ["OUT-04"],
-                    }[report.gate_id],
+            report.model_copy(
+                update={
+                    "operation_id": _to_uuid(job.operation_id),
+                    "question_id": _to_uuid(job.question_id),
+                    "question_version": job.question_version,
+                    "question_snapshot_hash": job.question_snapshot_hash,
+                    "visual_id": _to_uuid(job.visual_id),
+                    "visual_version": job.visual_version,
+                    "rule_codes": (
+                        tuple(report.rule_codes)
+                        if report.rule_codes
+                        else tuple(
+                            {
+                                "G7": ["OUT-01", "OUT-02", "REN-05"],
+                                "G8": ["OUT-03"],
+                                "G9": ["OUT-04"],
+                            }.get(report.gate_id, ["OUT-01"])
+                        )
+                    ),
                 }
             )
             for report in verification_reports
@@ -169,13 +185,15 @@ class BoundArtifactStore:
         )
         necessity = requirement.necessity
         audit = {
-            "operationId": str(job.operation_id),
+            "operationId": (
+                str(job.operation_id) if job.operation_id is not None else None
+            ),
             "questionSnapshotHash": job.question_snapshot_hash,
             "rendererVersion": self.renderer_version,
             "configVersion": self.config_version,
             "rendererImageId": self.renderer_image_id,
             "fontSha256": FONT_HASH,
-            "sourceRenderHash": source_ref.checksum_sha256,
+            "sourceRenderHash": source_ref.checksum_sha256 if source_ref else None,
             "visualFamilies": [
                 family.value for family in classify_visual(problem_data)
             ],
@@ -191,7 +209,7 @@ class BoundArtifactStore:
             snapshot_hash_profile=job.snapshot_hash_profile,
             visual_id=str(job.visual_id),
             visual_version=job.visual_version,
-            question_id=str(job.question_id),
+            question_id=str(job.question_id) if job.question_id is not None else None,
             question_version=job.question_version,
             question_snapshot_hash=str(job.question_snapshot_hash),
             necessity=necessity,
@@ -339,11 +357,15 @@ class ProductionVisualExecutor:
                     raise ValueError("SNAPSHOT_MIME_MISMATCH")
                 raw = load_wire(await self.shared.read(job.snapshot_artifact_ref, job))
                 snapshot_ref = job.snapshot_artifact_ref
-            else:
+            elif job.question_snapshot is not None:
                 raw = wire_dict(job.question_snapshot)
                 snapshot_ref = await self.shared.commit(
                     prefix + "snapshot.json", canonical_bytes(raw), "application/json"
                 )
+            else:
+                raise ValueError("SNAPSHOT_SOURCE_MISSING")
+            if not isinstance(raw, dict):
+                raise ValueError("INVALID_SNAPSHOT_OR_ARTIFACT")
             digest = canonical_hash(
                 {k: v for k, v in raw.items() if k != "snapshotHash"}
             )
