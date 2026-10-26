@@ -245,6 +245,18 @@ class TrustedSvgRenderer(VisualRendererProtocol):
                             offset_y = -12.0  # Above
                         if elem.x < width / 2.0:
                             offset_x = -14.0  # Left
+                        outgoing_vector = next(
+                            (
+                                points_map.get(segment.to_point)
+                                for segment in segments_map.values()
+                                if segment.arrow_end and segment.from_point == elem.id
+                            ),
+                            None,
+                        )
+                        if outgoing_vector is not None:
+                            # Keep the start label off the arrow shaft.
+                            offset_x = -14.0 if outgoing_vector.x >= elem.x else 14.0
+                            offset_y = -12.0 if outgoing_vector.y <= elem.y else 12.0
 
                         lbl_x = elem.x + offset_x
                         lbl_y = elem.y + offset_y

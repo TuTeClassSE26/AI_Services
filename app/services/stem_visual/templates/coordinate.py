@@ -26,6 +26,21 @@ _MOTION = re.compile(
 )
 
 
+def requested_coordinate_vectors(
+    text: str, point_names: set[str]
+) -> tuple[tuple[str, str], ...]:
+    """Find vectors named in the question whose endpoints are given figure points."""
+    return tuple(
+        dict.fromkeys(
+            (match.group(1).upper(), match.group(2).upper())
+            for match in _VECTOR.finditer(text)
+            if match.group(1).upper() in point_names
+            and match.group(2).upper() in point_names
+            and match.group(1).upper() != match.group(2).upper()
+        )
+    )
+
+
 @dataclass(frozen=True, slots=True)
 class ParsedCoordinateEvidence:
     """Parsed evidence for 2D/3D coordinate points and vectors."""

@@ -857,7 +857,10 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                     if local_critical:
                         critical_x = [point[0] for point in local_critical]
                         margin = max(1.5, (max(critical_x) - min(critical_x)) * 0.75)
-                        x_min, x_max = min(critical_x) - margin, max(critical_x) + margin
+                        x_min, x_max = (
+                            min(critical_x) - margin,
+                            max(critical_x) + margin,
+                        )
                         x_min, x_max = min(x_min, -0.5), max(x_max, 0.5)
                 scale_x = min(52.0, 280.0 / max(abs(x_min), abs(x_max), 1.0))
                 sampled = [
@@ -878,7 +881,9 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                 scale_y = min(80.0, 205.0 / cap)
                 extra_y: list[float] = []
                 if problem_data.graph_secant_points is not None:
-                    extra_y.extend(abs(pt[1]) for pt in problem_data.graph_secant_points)
+                    extra_y.extend(
+                        abs(pt[1]) for pt in problem_data.graph_secant_points
+                    )
                 if extra_y:
                     scale_y = min(scale_y, 200.0 / max(1.0, *extra_y))
                 if problem_data.graph_domain_interval is not None:
@@ -890,7 +895,9 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                         evaluate_graph_expression(expression, value)
                         for value in (x_min, x_max)
                     ]
-                    finite_endpoints = [abs(value) for value in endpoint_values if value is not None]
+                    finite_endpoints = [
+                        abs(value) for value in endpoint_values if value is not None
+                    ]
                     if finite_endpoints:
                         scale_y = min(scale_y, 200.0 / max(1.0, *finite_endpoints))
                 elements.append(
@@ -982,117 +989,297 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                             r_root = (ra + rb) / 2
                             r_y = evaluate_graph_expression(expression, r_root)
                             if r_y is not None:
-                                cand_intersections.append((round(r_root, 4), round(r_y, 4)))
+                                cand_intersections.append(
+                                    (round(r_root, 4), round(r_y, 4))
+                                )
                         p_x, p_d = cur_x, cur_d
                     dedup: list[tuple[float, float]] = []
                     for pt in cand_intersections:
                         if not any(abs(pt[0] - d[0]) < 1e-3 for d in dedup):
                             dedup.append(pt)
-                    intersections = dedup
+                    intersections = tuple(dedup)
                 holes, poles, linear_asymptote = rational_features(expression)
                 if problem_data.graph_variation_requested and critical:
                     # Reserve the lower third of the viewport for a real table.
                     transformed: list[TypedSpecElement] = []
                     for item in elements:
                         if isinstance(item, PointElement):
-                            transformed.append(item.model_copy(update={"y": round(10 + 0.6 * item.y, 2)}))
+                            transformed.append(
+                                item.model_copy(
+                                    update={"y": round(10 + 0.6 * item.y, 2)}
+                                )
+                            )
                         elif isinstance(item, PolylineElement):
-                            transformed.append(item.model_copy(update={
-                                "points": tuple((px, round(10 + 0.6 * py, 2)) for px, py in item.points)
-                            }))
+                            transformed.append(
+                                item.model_copy(
+                                    update={
+                                        "points": tuple(
+                                            (px, round(10 + 0.6 * py, 2))
+                                            for px, py in item.points
+                                        )
+                                    }
+                                )
+                            )
                         elif isinstance(item, LabelElement):
-                            transformed.append(item.model_copy(update={"y": round(10 + 0.6 * item.y, 2)}))
+                            transformed.append(
+                                item.model_copy(
+                                    update={"y": round(10 + 0.6 * item.y, 2)}
+                                )
+                            )
                         else:
                             transformed.append(item)
                     elements[:] = transformed
 
-                    def table_line(name: str, a: tuple[float, float], b: tuple[float, float]) -> None:
-                        elements.append(PolylineElement(id=f"curve_table_{name}", points=(a, b)))
+                    def table_line(
+                        name: str, a: tuple[float, float], b: tuple[float, float]
+                    ) -> None:
+                        elements.append(
+                            PolylineElement(id=f"curve_table_{name}", points=(a, b))
+                        )
 
-                    for name, y in (("top", 365.0), ("row_x", 415.0), ("row_prime", 465.0), ("bottom", 575.0)):
+                    for name, y in (
+                        ("top", 365.0),
+                        ("row_x", 415.0),
+                        ("row_prime", 465.0),
+                        ("bottom", 575.0),
+                    ):
                         table_line(name, (100.0, y), (700.0, y))
-                    for name, x_rule in (("left", 100.0), ("header", 190.0), ("right", 700.0)):
+                    for name, x_rule in (
+                        ("left", 100.0),
+                        ("header", 190.0),
+                        ("right", 700.0),
+                    ):
                         table_line(name, (x_rule, 365.0), (x_rule, 575.0))
-                    for name, y, value in (("x", 390.0, "x"), ("prime", 440.0, "f'(x)"), ("value", 525.0, "f(x)")):
-                        elements.append(LabelElement(id=f"lbl_table_header_{name}", x=145.0, y=y, text=value))
+                    for name, y, value in (
+                        ("x", 390.0, "x"),
+                        ("prime", 440.0, "f'(x)"),
+                        ("value", 525.0, "f(x)"),
+                    ):
+                        elements.append(
+                            LabelElement(
+                                id=f"lbl_table_header_{name}", x=145.0, y=y, text=value
+                            )
+                        )
 
-                    xs = [190.0 + 510.0 * (index + 1) / (len(critical) + 1) for index in range(len(critical))]
+                    xs = [
+                        190.0 + 510.0 * (index + 1) / (len(critical) + 1)
+                        for index in range(len(critical))
+                    ]
+
                     def fmt(value: float) -> str:
-                        return str(int(round(value))) if abs(value - round(value)) < 1e-7 else f"{value:.2f}".rstrip("0").rstrip(".")
+                        return (
+                            str(int(round(value)))
+                            if abs(value - round(value)) < 1e-7
+                            else f"{value:.2f}".rstrip("0").rstrip(".")
+                        )
 
-                    for index, ((root, crit_val), px) in enumerate(zip(critical, xs, strict=True)):
+                    for index, ((root, crit_val), px) in enumerate(
+                        zip(critical, xs, strict=True)
+                    ):
                         table_line(f"critical_{index}", (px, 365.0), (px, 575.0))
-                        elements.append(LabelElement(id=f"lbl_table_x_{index}", x=px, y=390.0, text=fmt(root)))
-                        elements.append(LabelElement(id=f"lbl_table_zero_{index}", x=px, y=440.0, text="0"))
+                        elements.append(
+                            LabelElement(
+                                id=f"lbl_table_x_{index}", x=px, y=390.0, text=fmt(root)
+                            )
+                        )
+                        elements.append(
+                            LabelElement(
+                                id=f"lbl_table_zero_{index}", x=px, y=440.0, text="0"
+                            )
+                        )
                         left_probe = root - 0.05
                         right_probe = root + 0.05
                         from app.services.stem_visual.templates.extended_graph import (
                             evaluate_graph_expression,
                         )
+
                         left_value = evaluate_graph_expression(expression, left_probe)
                         center_value = evaluate_graph_expression(expression, root)
                         right_value = evaluate_graph_expression(expression, right_probe)
-                        is_max = left_value is not None and center_value is not None and right_value is not None and center_value > left_value and center_value > right_value
-                        elements.append(LabelElement(id=f"lbl_table_extremum_{index}", x=px, y=495.0 if is_max else 553.0, text=fmt(crit_val)))
+                        is_max = (
+                            left_value is not None
+                            and center_value is not None
+                            and right_value is not None
+                            and center_value > left_value
+                            and center_value > right_value
+                        )
+                        elements.append(
+                            LabelElement(
+                                id=f"lbl_table_extremum_{index}",
+                                x=px,
+                                y=495.0 if is_max else 553.0,
+                                text=fmt(crit_val),
+                            )
+                        )
 
                     separators = [190.0, *xs, 700.0]
                     root_values = [root for root, _ in critical]
-                    probes = [root_values[0] - 1.0, *((a + b) / 2 for a, b in zip(root_values, root_values[1:], strict=False)), root_values[-1] + 1.0]
+                    probes = [
+                        root_values[0] - 1.0,
+                        *(
+                            (a + b) / 2
+                            for a, b in zip(root_values, root_values[1:], strict=False)
+                        ),
+                        root_values[-1] + 1.0,
+                    ]
                     directions: list[bool] = []
                     for index, probe in enumerate(probes):
                         before = evaluate_graph_expression(expression, probe - 0.001)
                         after = evaluate_graph_expression(expression, probe + 0.001)
-                        increasing = bool(before is not None and after is not None and after > before)
+                        increasing = bool(
+                            before is not None and after is not None and after > before
+                        )
                         directions.append(increasing)
                         middle_x = (separators[index] + separators[index + 1]) / 2
-                        elements.append(LabelElement(id=f"lbl_table_sign_{index}", x=middle_x, y=440.0, text="+" if increasing else "−"))
-                        x_start, x_end = separators[index] + 22.0, separators[index + 1] - 22.0
-                        y_start, y_end = ((550.0, 495.0) if increasing else (495.0, 550.0))
-                        for suffix, px, py in (("start", x_start, y_start), ("end", x_end, y_end)):
-                            elements.append(PointElement(id=f"p_table_arrow_{index}_{suffix}", x=px, y=py, visible=False))
-                        elements.append(SegmentElement(id=f"s_table_arrow_{index}", from_point=f"p_table_arrow_{index}_start", to_point=f"p_table_arrow_{index}_end", arrow_end=True))
-                    for side, probe, px in (("left", -10.0, 220.0), ("right", 10.0, 680.0)):
+                        elements.append(
+                            LabelElement(
+                                id=f"lbl_table_sign_{index}",
+                                x=middle_x,
+                                y=440.0,
+                                text="+" if increasing else "−",
+                            )
+                        )
+                        x_start, x_end = (
+                            separators[index] + 22.0,
+                            separators[index + 1] - 22.0,
+                        )
+                        y_start, y_end = (
+                            (550.0, 495.0) if increasing else (495.0, 550.0)
+                        )
+                        for suffix, px, py in (
+                            ("start", x_start, y_start),
+                            ("end", x_end, y_end),
+                        ):
+                            elements.append(
+                                PointElement(
+                                    id=f"p_table_arrow_{index}_{suffix}",
+                                    x=px,
+                                    y=py,
+                                    visible=False,
+                                )
+                            )
+                        elements.append(
+                            SegmentElement(
+                                id=f"s_table_arrow_{index}",
+                                from_point=f"p_table_arrow_{index}_start",
+                                to_point=f"p_table_arrow_{index}_end",
+                                arrow_end=True,
+                            )
+                        )
+                    for side, probe, px in (
+                        ("left", -10.0, 220.0),
+                        ("right", 10.0, 680.0),
+                    ):
                         far = evaluate_graph_expression(expression, probe)
                         if far is not None:
-                            elements.append(LabelElement(id=f"lbl_table_{side}_inf", x=px, y=563.0 if far < 0 else 480.0, text="−∞" if far < 0 else "+∞"))
-                    elements.extend((
-                        LabelElement(id="lbl_table_x_minus_inf", x=215.0, y=390.0, text="−∞"),
-                        LabelElement(id="lbl_table_x_plus_inf", x=675.0, y=390.0, text="+∞"),
-                    ))
+                            elements.append(
+                                LabelElement(
+                                    id=f"lbl_table_{side}_inf",
+                                    x=px,
+                                    y=563.0 if far < 0 else 480.0,
+                                    text="−∞" if far < 0 else "+∞",
+                                )
+                            )
+                    elements.extend(
+                        (
+                            LabelElement(
+                                id="lbl_table_x_minus_inf", x=215.0, y=390.0, text="−∞"
+                            ),
+                            LabelElement(
+                                id="lbl_table_x_plus_inf", x=675.0, y=390.0, text="+∞"
+                            ),
+                        )
+                    )
 
-                graph_origin_y = 190.0 if problem_data.graph_variation_requested and critical else 300.0
-                graph_y_scale = scale_y * (0.6 if problem_data.graph_variation_requested and critical else 1.0)
+                graph_origin_y = (
+                    190.0
+                    if problem_data.graph_variation_requested and critical
+                    else 300.0
+                )
+                graph_y_scale = scale_y * (
+                    0.6 if problem_data.graph_variation_requested and critical else 1.0
+                )
                 for index, (x_value, y_value) in enumerate(holes):
-                    if x_min <= x_value <= x_max and abs(y_value * graph_y_scale) <= 205:
+                    if (
+                        x_min <= x_value <= x_max
+                        and abs(y_value * graph_y_scale) <= 205
+                    ):
                         hx = 400 + scale_x * x_value
                         hy = graph_origin_y - graph_y_scale * y_value
                         ring = tuple(
-                            (round(hx + 6 * math.cos(2 * math.pi * step / 24), 2),
-                             round(hy + 6 * math.sin(2 * math.pi * step / 24), 2))
+                            (
+                                round(hx + 6 * math.cos(2 * math.pi * step / 24), 2),
+                                round(hy + 6 * math.sin(2 * math.pi * step / 24), 2),
+                            )
                             for step in range(25)
                         )
-                        elements.append(PolylineElement(id=f"curve_hole_{index}", points=ring))
+                        elements.append(
+                            PolylineElement(id=f"curve_hole_{index}", points=ring)
+                        )
                 for index, pole in enumerate(poles):
                     if x_min <= pole <= x_max:
                         px = round(400 + scale_x * pole, 2)
-                        elements.append(PolylineElement(id=f"curve_asymptote_vertical_{index}", points=((px, 65.0), (px, 535.0)), style="dashed"))
+                        elements.append(
+                            PolylineElement(
+                                id=f"curve_asymptote_vertical_{index}",
+                                points=((px, 65.0), (px, 535.0)),
+                                style="dashed",
+                            )
+                        )
                 if linear_asymptote is not None:
                     slope, intercept = linear_asymptote
                     bound = 200.0 / graph_y_scale
                     line_low, line_high = x_min, x_max
                     if abs(slope) > 1e-9:
-                        clip_a, clip_b = sorted(((-bound - intercept) / slope, (bound - intercept) / slope))
-                        line_low, line_high = max(line_low, clip_a), min(line_high, clip_b)
+                        clip_a, clip_b = sorted(
+                            ((-bound - intercept) / slope, (bound - intercept) / slope)
+                        )
+                        line_low, line_high = max(line_low, clip_a), min(
+                            line_high, clip_b
+                        )
                     if line_low < line_high:
-                        elements.append(PolylineElement(id="curve_asymptote_linear", style="dashed", points=(
-                            (round(400 + scale_x * line_low, 2), round(graph_origin_y - graph_y_scale * (slope * line_low + intercept), 2)),
-                            (round(400 + scale_x * line_high, 2), round(graph_origin_y - graph_y_scale * (slope * line_high + intercept), 2)),
-                        )))
+                        elements.append(
+                            PolylineElement(
+                                id="curve_asymptote_linear",
+                                style="dashed",
+                                points=(
+                                    (
+                                        round(400 + scale_x * line_low, 2),
+                                        round(
+                                            graph_origin_y
+                                            - graph_y_scale
+                                            * (slope * line_low + intercept),
+                                            2,
+                                        ),
+                                    ),
+                                    (
+                                        round(400 + scale_x * line_high, 2),
+                                        round(
+                                            graph_origin_y
+                                            - graph_y_scale
+                                            * (slope * line_high + intercept),
+                                            2,
+                                        ),
+                                    ),
+                                ),
+                            )
+                        )
                 for index, (x_value, y_value) in enumerate(critical):
                     if x_min <= x_value <= x_max:
-                        elements.append(PointElement(id=f"p_graph_critical_{index}", x=round(400 + scale_x * x_value, 2), y=round(graph_origin_y - graph_y_scale * y_value, 2)))
-                for index, (x_value, y_value) in enumerate(problem_data.graph_marked_points):
-                    if x_min <= x_value <= x_max and abs(y_value * graph_y_scale) <= 205:
+                        elements.append(
+                            PointElement(
+                                id=f"p_graph_critical_{index}",
+                                x=round(400 + scale_x * x_value, 2),
+                                y=round(graph_origin_y - graph_y_scale * y_value, 2),
+                            )
+                        )
+                for index, (x_value, y_value) in enumerate(
+                    problem_data.graph_marked_points
+                ):
+                    if (
+                        x_min <= x_value <= x_max
+                        and abs(y_value * graph_y_scale) <= 205
+                    ):
                         elements.append(
                             PointElement(
                                 id=f"p_graph_marked_{index}",
@@ -1105,7 +1292,13 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                     for ep_name, ep_x in (("left", x_min), ("right", x_max)):
                         ep_y = evaluate_graph_expression(expression, ep_x)
                         if ep_y is not None and abs(ep_y * graph_y_scale) <= 205:
-                            elements.append(PointElement(id=f"p_graph_endpoint_{ep_name}", x=round(400 + scale_x * ep_x, 2), y=round(graph_origin_y - graph_y_scale * ep_y, 2)))
+                            elements.append(
+                                PointElement(
+                                    id=f"p_graph_endpoint_{ep_name}",
+                                    x=round(400 + scale_x * ep_x, 2),
+                                    y=round(graph_origin_y - graph_y_scale * ep_y, 2),
+                                )
+                            )
                 if problem_data.graph_second_expression is not None:
                     second_expression = problem_data.graph_second_expression
                     second_branches: list[list[tuple[float, float]]] = []
@@ -1113,38 +1306,77 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                     sec_previous_y: float | None = None
                     for index in range(241):
                         sample_x = x_min + (x_max - x_min) * index / 240
-                        sample_y = evaluate_graph_expression(second_expression, sample_x)
+                        sample_y = evaluate_graph_expression(
+                            second_expression, sample_x
+                        )
                         if (
                             sample_y is None
-                            or abs(sample_y * graph_y_scale) > (135 if problem_data.graph_variation_requested and critical else 200)
-                            or (sec_previous_y is not None and sample_y is not None and abs((sample_y - sec_previous_y) * graph_y_scale) > 105)
+                            or abs(sample_y * graph_y_scale)
+                            > (
+                                135
+                                if problem_data.graph_variation_requested and critical
+                                else 200
+                            )
+                            or (
+                                sec_previous_y is not None
+                                and sample_y is not None
+                                and abs((sample_y - sec_previous_y) * graph_y_scale)
+                                > 105
+                            )
                         ):
                             if len(second_current) >= 2:
                                 second_branches.append(second_current)
                             second_current = []
-                        if sample_y is not None and abs(sample_y * graph_y_scale) <= (135 if problem_data.graph_variation_requested and critical else 200):
-                            second_current.append((round(400 + scale_x * sample_x, 2), round(graph_origin_y - graph_y_scale * sample_y, 2)))
+                        if sample_y is not None and abs(sample_y * graph_y_scale) <= (
+                            135
+                            if problem_data.graph_variation_requested and critical
+                            else 200
+                        ):
+                            second_current.append(
+                                (
+                                    round(400 + scale_x * sample_x, 2),
+                                    round(graph_origin_y - graph_y_scale * sample_y, 2),
+                                )
+                            )
                         sec_previous_y = sample_y
                     if len(second_current) >= 2:
                         second_branches.append(second_current)
                     for index, branch in enumerate(second_branches):
-                        elements.append(PolylineElement(id=f"curve_second_graph_{index}", points=tuple(branch)))
-                for family_index, family_expression in enumerate(problem_data.graph_family_expressions):
+                        elements.append(
+                            PolylineElement(
+                                id=f"curve_second_graph_{index}", points=tuple(branch)
+                            )
+                        )
+                for family_index, family_expression in enumerate(
+                    problem_data.graph_family_expressions
+                ):
                     family_current: list[tuple[float, float]] = []
                     family_branches: list[list[tuple[float, float]]] = []
                     for step in range(241):
                         sample_x = x_min + (x_max - x_min) * step / 240
-                        sample_y = evaluate_graph_expression(family_expression, sample_x)
+                        sample_y = evaluate_graph_expression(
+                            family_expression, sample_x
+                        )
                         if sample_y is None or abs(sample_y * graph_y_scale) > 200:
                             if len(family_current) >= 2:
                                 family_branches.append(family_current)
                             family_current = []
                         else:
-                            family_current.append((round(400 + scale_x * sample_x, 2), round(graph_origin_y - graph_y_scale * sample_y, 2)))
+                            family_current.append(
+                                (
+                                    round(400 + scale_x * sample_x, 2),
+                                    round(graph_origin_y - graph_y_scale * sample_y, 2),
+                                )
+                            )
                     if len(family_current) >= 2:
                         family_branches.append(family_current)
                     for branch_index, branch in enumerate(family_branches):
-                        elements.append(PolylineElement(id=f"curve_family_{family_index}_{branch_index}", points=tuple(branch)))
+                        elements.append(
+                            PolylineElement(
+                                id=f"curve_family_{family_index}_{branch_index}",
+                                points=tuple(branch),
+                            )
+                        )
                 if (
                     problem_data.graph_tangent_x
                     or problem_data.graph_tangent_at_critical
@@ -1155,22 +1387,51 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                         polynomial_derivative_features,
                     )
 
-                    def add_affine_line(name: str, x0: float, y0: float, slope: float | None) -> None:
+                    def add_affine_line(
+                        name: str, x0: float, y0: float, slope: float | None
+                    ) -> None:
                         if slope is None:
                             px = round(400 + scale_x * x0, 2)
                             if 70 <= px <= 730:
-                                elements.append(PolylineElement(id=name, points=((px, 65.0), (px, 535.0))))
+                                elements.append(
+                                    PolylineElement(
+                                        id=name, points=((px, 65.0), (px, 535.0))
+                                    )
+                                )
                             return
                         low, high = x_min, x_max
                         bound = 200.0 / graph_y_scale
                         if abs(slope) > 1e-9:
-                            clip_a, clip_b = sorted((x0 + (-bound - y0) / slope, x0 + (bound - y0) / slope))
+                            clip_a, clip_b = sorted(
+                                (x0 + (-bound - y0) / slope, x0 + (bound - y0) / slope)
+                            )
                             low, high = max(low, clip_a), min(high, clip_b)
                         if low < high:
-                            elements.append(PolylineElement(id=name, points=(
-                                (round(400 + scale_x * low, 2), round(graph_origin_y - graph_y_scale * (y0 + slope * (low - x0)), 2)),
-                                (round(400 + scale_x * high, 2), round(graph_origin_y - graph_y_scale * (y0 + slope * (high - x0)), 2)),
-                            )))
+                            elements.append(
+                                PolylineElement(
+                                    id=name,
+                                    points=(
+                                        (
+                                            round(400 + scale_x * low, 2),
+                                            round(
+                                                graph_origin_y
+                                                - graph_y_scale
+                                                * (y0 + slope * (low - x0)),
+                                                2,
+                                            ),
+                                        ),
+                                        (
+                                            round(400 + scale_x * high, 2),
+                                            round(
+                                                graph_origin_y
+                                                - graph_y_scale
+                                                * (y0 + slope * (high - x0)),
+                                                2,
+                                            ),
+                                        ),
+                                    ),
+                                )
+                            )
 
                     tangent_abscissas = list(problem_data.graph_tangent_x)
                     if problem_data.graph_tangent_at_critical:
@@ -1180,49 +1441,111 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                         tangent_abscissas.extend(inflection_x)
                     for index, at_x in enumerate(tangent_abscissas):
                         at_y = evaluate_graph_expression(expression, at_x)
-                        tangent_slope, _ = polynomial_derivative_features(expression, at_x)
+                        tangent_slope, _ = polynomial_derivative_features(
+                            expression, at_x
+                        )
                         if at_y is None or tangent_slope is None:
                             continue
-                        add_affine_line(f"curve_tangent_{index}", at_x, at_y, tangent_slope)
-                        elements.append(PointElement(id=f"p_tangent_contact_{index}", x=round(400 + scale_x * at_x, 2), y=round(graph_origin_y - graph_y_scale * at_y, 2)))
+                        add_affine_line(
+                            f"curve_tangent_{index}", at_x, at_y, tangent_slope
+                        )
+                        elements.append(
+                            PointElement(
+                                id=f"p_tangent_contact_{index}",
+                                x=round(400 + scale_x * at_x, 2),
+                                y=round(graph_origin_y - graph_y_scale * at_y, 2),
+                            )
+                        )
                         if problem_data.graph_normal_requested:
-                            normal_slope = None if abs(tangent_slope) < 1e-9 else -1.0 / tangent_slope
-                            add_affine_line(f"curve_normal_{index}", at_x, at_y, normal_slope)
+                            normal_slope = (
+                                None
+                                if abs(tangent_slope) < 1e-9
+                                else -1.0 / tangent_slope
+                            )
+                            add_affine_line(
+                                f"curve_normal_{index}", at_x, at_y, normal_slope
+                            )
                     if problem_data.graph_secant_points is not None:
                         (ax, ay), (bx, by) = problem_data.graph_secant_points
                         eval_a = evaluate_graph_expression(expression, ax)
                         eval_b = evaluate_graph_expression(expression, bx)
-                        if eval_a is not None and eval_b is not None and abs(eval_a - ay) < 1e-7 and abs(eval_b - by) < 1e-7:
-                            secant_slope = (by - ay) / (bx - ax) if abs(bx - ax) > 1e-9 else None
+                        if (
+                            eval_a is not None
+                            and eval_b is not None
+                            and abs(eval_a - ay) < 1e-7
+                            and abs(eval_b - by) < 1e-7
+                        ):
+                            secant_slope = (
+                                (by - ay) / (bx - ax) if abs(bx - ax) > 1e-9 else None
+                            )
                             add_affine_line("curve_secant", ax, ay, secant_slope)
                             for name, px, py in (("A", ax, ay), ("B", bx, by)):
-                                elements.append(PointElement(id=f"p_secant_{name}", x=round(400 + scale_x * px, 2), y=round(graph_origin_y - graph_y_scale * py, 2), label=name))
+                                elements.append(
+                                    PointElement(
+                                        id=f"p_secant_{name}",
+                                        x=round(400 + scale_x * px, 2),
+                                        y=round(graph_origin_y - graph_y_scale * py, 2),
+                                        label=name,
+                                    )
+                                )
                 for index, (x_value, y_value) in enumerate(intersections):
-                    elements.append(PointElement(id=f"p_graph_intersection_{index}", x=round(400 + scale_x * x_value, 2), y=round(graph_origin_y - graph_y_scale * y_value, 2)))
+                    elements.append(
+                        PointElement(
+                            id=f"p_graph_intersection_{index}",
+                            x=round(400 + scale_x * x_value, 2),
+                            y=round(graph_origin_y - graph_y_scale * y_value, 2),
+                        )
+                    )
                 if problem_data.graph_shade_requested:
                     shade_interval = problem_data.graph_domain_interval
-                    if problem_data.graph_second_expression is not None and len(intersections) >= 2:
+                    if (
+                        problem_data.graph_second_expression is not None
+                        and len(intersections) >= 2
+                    ):
                         shade_interval = (intersections[0][0], intersections[-1][0])
-                    if shade_interval is not None and shade_interval[0] < shade_interval[1]:
+                    if (
+                        shade_interval is not None
+                        and shade_interval[0] < shade_interval[1]
+                    ):
                         start, stop = shade_interval
                         for index in range(1, 25):
                             sample_x = start + (stop - start) * index / 25
                             top_y = evaluate_graph_expression(expression, sample_x)
                             bottom_y = (
-                                evaluate_graph_expression(problem_data.graph_second_expression, sample_x)
-                                if problem_data.graph_second_expression is not None else 0.0
+                                evaluate_graph_expression(
+                                    problem_data.graph_second_expression, sample_x
+                                )
+                                if problem_data.graph_second_expression is not None
+                                else 0.0
                             )
                             if top_y is None or bottom_y is None:
                                 continue
                             if max(abs(top_y), abs(bottom_y)) * graph_y_scale > 200:
                                 continue
                             px = round(400 + scale_x * sample_x, 2)
-                            elements.append(PolylineElement(
-                                id=f"curve_shade_{'positive' if top_y >= bottom_y else 'negative'}_{index}",
-                                points=((px, round(graph_origin_y - graph_y_scale * top_y, 2)),
-                                        (px, round(graph_origin_y - graph_y_scale * bottom_y, 2))),
-                                style="dashed" if top_y < bottom_y else "solid",
-                            ))
+                            elements.append(
+                                PolylineElement(
+                                    id=f"curve_shade_{'positive' if top_y >= bottom_y else 'negative'}_{index}",
+                                    points=(
+                                        (
+                                            px,
+                                            round(
+                                                graph_origin_y - graph_y_scale * top_y,
+                                                2,
+                                            ),
+                                        ),
+                                        (
+                                            px,
+                                            round(
+                                                graph_origin_y
+                                                - graph_y_scale * bottom_y,
+                                                2,
+                                            ),
+                                        ),
+                                    ),
+                                    style="dashed" if top_y < bottom_y else "solid",
+                                )
+                            )
 
             _build_domain_9()
 
@@ -1441,19 +1764,39 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                     )
                 )
                 if mode in ("interval", "intervals"):
-                    if problem_data.number_line_parabola and len(values) >= 2 and all(math.isfinite(value) for value in values[:2]):
+                    if (
+                        problem_data.number_line_parabola
+                        and len(values) >= 2
+                        and all(math.isfinite(value) for value in values[:2])
+                    ):
                         r1, r2 = sorted(values[:2])
-                        left, right = r1 - 0.3 * max(r2 - r1, 1.0), r2 + 0.3 * max(r2 - r1, 1.0)
-                        elements.append(PolylineElement(id="curve_parabola_axis", points=((number_x(left), 110.0), (number_x(right), 110.0))))
+                        left, right = r1 - 0.3 * max(r2 - r1, 1.0), r2 + 0.3 * max(
+                            r2 - r1, 1.0
+                        )
+                        elements.append(
+                            PolylineElement(
+                                id="curve_parabola_axis",
+                                points=(
+                                    (number_x(left), 110.0),
+                                    (number_x(right), 110.0),
+                                ),
+                            )
+                        )
                         parabola = []
                         height_scale = min(24.0, 40.0 / max((r2 - r1) ** 2 / 4, 1.0))
                         for index in range(101):
                             x_value = left + (right - left) * index / 100
-                            y_value = 110.0 - height_scale * (x_value - r1) * (x_value - r2)
+                            y_value = 110.0 - height_scale * (x_value - r1) * (
+                                x_value - r2
+                            )
                             if 55 <= y_value <= 185:
                                 parabola.append((number_x(x_value), round(y_value, 2)))
                         if len(parabola) >= 2:
-                            elements.append(PolylineElement(id="curve_parabola_sign", points=tuple(parabola)))
+                            elements.append(
+                                PolylineElement(
+                                    id="curve_parabola_sign", points=tuple(parabola)
+                                )
+                            )
                     for interval_index in range(len(displayed_values) // 2):
                         a, b = displayed_values[
                             2 * interval_index : 2 * interval_index + 2
@@ -2573,27 +2916,44 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                     )
                     dot("E", (round(400 + 150 * math.sqrt(3) / 2, 2), 225.0))
                     dot("F", (475.0, round(300 + 150 * math.sqrt(3) / 2, 2)))
-                elif kind in ("circle", "unit_circle", "unit_circle_projection", "unit_semicircle_projection"):
+                elif kind in (
+                    "circle",
+                    "unit_circle",
+                    "unit_circle_projection",
+                    "unit_semicircle_projection",
+                ):
                     has_triangle = any(o.id == "B" for o in problem_data.objects)
                     if has_triangle:
                         cx, cy, R = 400.0, 300.0, 178.75
                         elements.append(
-                            PointElement(id="p_O", x=cx, y=cy, label="O", bindings=("O",))
+                            PointElement(
+                                id="p_O", x=cx, y=cy, label="O", bindings=("O",)
+                            )
                         )
                         elements.append(
-                            PointElement(id="p_A", x=356.0, y=126.75, label="A", bindings=("A",))
+                            PointElement(
+                                id="p_A", x=356.0, y=126.75, label="A", bindings=("A",)
+                            )
                         )
                         elements.append(
-                            PointElement(id="p_B", x=246.0, y=390.75, label="B", bindings=("B",))
+                            PointElement(
+                                id="p_B", x=246.0, y=390.75, label="B", bindings=("B",)
+                            )
                         )
                         elements.append(
-                            PointElement(id="p_C", x=554.0, y=390.75, label="C", bindings=("C",))
+                            PointElement(
+                                id="p_C", x=554.0, y=390.75, label="C", bindings=("C",)
+                            )
                         )
                         elements.append(
-                            PointElement(id="p_H", x=356.0, y=390.75, label="H", bindings=("H",))
+                            PointElement(
+                                id="p_H", x=356.0, y=390.75, label="H", bindings=("H",)
+                            )
                         )
                         elements.append(
-                            PointElement(id="p_M", x=400.0, y=390.75, label="M", bindings=("M",))
+                            PointElement(
+                                id="p_M", x=400.0, y=390.75, label="M", bindings=("M",)
+                            )
                         )
                         curve("circle", ellipse(cx, cy, R, R))
                         curve("side_AB", ((356.0, 126.75), (246.0, 390.75)))
@@ -2601,17 +2961,35 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                         curve("side_CA", ((554.0, 390.75), (356.0, 126.75)))
                         curve("altitude_AH", ((356.0, 126.75), (356.0, 390.75)))
                         curve("median_AM", ((356.0, 126.75), (400.0, 390.75)))
-                        curve("right_angle_H", ((356.0, 375.75), (371.0, 375.75), (371.0, 390.75)))
+                        curve(
+                            "right_angle_H",
+                            ((356.0, 375.75), (371.0, 375.75), (371.0, 390.75)),
+                        )
                     else:
                         elements.append(
-                            PointElement(id="p_O", x=400, y=300, label="O", bindings=("O",))
+                            PointElement(
+                                id="p_O", x=400, y=300, label="O", bindings=("O",)
+                            )
                         )
                         elements.append(
-                            PointElement(id="p_A", x=580, y=300, label="A", bindings=("A",))
+                            PointElement(
+                                id="p_A", x=580, y=300, label="A", bindings=("A",)
+                            )
                         )
-                        curve("circle", ellipse(400, 300, 180, 180, math.pi, 2 * math.pi) if kind == "unit_semicircle_projection" else ellipse(400, 300, 180, 180))
+                        curve(
+                            "circle",
+                            (
+                                ellipse(400, 300, 180, 180, math.pi, 2 * math.pi)
+                                if kind == "unit_semicircle_projection"
+                                else ellipse(400, 300, 180, 180)
+                            ),
+                        )
                         curve("radius", ((400, 300), (580, 300)))
-                    if kind in ("unit_circle", "unit_circle_projection", "unit_semicircle_projection"):
+                    if kind in (
+                        "unit_circle",
+                        "unit_circle_projection",
+                        "unit_semicircle_projection",
+                    ):
                         elements.append(
                             PolylineElement(
                                 id="curve_axis_x", points=((170, 300), (630, 300))
@@ -2657,12 +3035,19 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                                             y=y,
                                             label=(
                                                 "M"
-                                            if kind in ("unit_circle_projection", "unit_semicircle_projection")
+                                                if kind
+                                                in (
+                                                    "unit_circle_projection",
+                                                    "unit_semicircle_projection",
+                                                )
                                                 else None
                                             ),
                                         )
                                     )
-                                if kind in ("unit_circle_projection", "unit_semicircle_projection"):
+                                if kind in (
+                                    "unit_circle_projection",
+                                    "unit_semicircle_projection",
+                                ):
                                     elements.extend(
                                         (
                                             PointElement(
@@ -2797,10 +3182,20 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                 elif kind == "sphere":
                     sphere = problem_data.sphere_data
                     center_xyz = sphere[:3] if sphere is not None else (0.0, 0.0, 0.0)
-                    center_obj = next((o.id for o in problem_data.objects if o.id in ("I", "O")), None)
-                    center_label = center_obj or ("I" if any(abs(value) > 1e-8 for value in center_xyz) else "O")
+                    center_obj = next(
+                        (o.id for o in problem_data.objects if o.id in ("I", "O")), None
+                    )
+                    center_label = center_obj or (
+                        "I" if any(abs(value) > 1e-8 for value in center_xyz) else "O"
+                    )
                     elements.append(
-                        PointElement(id=f"p_{center_label}", x=400, y=300, label=center_label, bindings=(center_label,))
+                        PointElement(
+                            id=f"p_{center_label}",
+                            x=400,
+                            y=300,
+                            label=center_label,
+                            bindings=(center_label,),
+                        )
                     )
                     curve("outline", ellipse(400, 300, 180, 180))
                     curve("equator_front", ellipse(400, 300, 180, 58, 0, math.pi, 32))
@@ -2812,13 +3207,39 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                     if sphere is not None and sphere[4] is not None and sphere[3] > 0:
                         relative_height = sphere[4] - sphere[2]
                         if abs(relative_height) < sphere[3]:
-                            section_radius = math.sqrt(sphere[3] ** 2 - relative_height ** 2)
-                            section_y = round(300 - 180 * relative_height / sphere[3], 2)
+                            section_radius = math.sqrt(
+                                sphere[3] ** 2 - relative_height**2
+                            )
+                            section_y = round(
+                                300 - 180 * relative_height / sphere[3], 2
+                            )
                             major = 180 * section_radius / sphere[3]
                             minor = 58 * section_radius / sphere[3]
-                            curve("section_front", ellipse(400, section_y, major, minor, 0, math.pi, 32))
-                            curve("section_back", ellipse(400, section_y, major, minor, math.pi, 2 * math.pi, 32), "dashed")
-                            elements.append(LabelElement(id="lbl_section_plane", x=590, y=section_y, text=f"z={sphere[4]:g}"))
+                            curve(
+                                "section_front",
+                                ellipse(400, section_y, major, minor, 0, math.pi, 32),
+                            )
+                            curve(
+                                "section_back",
+                                ellipse(
+                                    400,
+                                    section_y,
+                                    major,
+                                    minor,
+                                    math.pi,
+                                    2 * math.pi,
+                                    32,
+                                ),
+                                "dashed",
+                            )
+                            elements.append(
+                                LabelElement(
+                                    id="lbl_section_plane",
+                                    x=590,
+                                    y=section_y,
+                                    text=f"z={sphere[4]:g}",
+                                )
+                            )
 
             _build_domain_13()
 
@@ -2838,16 +3259,80 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
 
                 points, _ = schematic_geometry(problem_data.schematic_kind)
                 if problem_data.schematic_kind == "open_box_net_20_12":
-                    def net_line(name: str, path: tuple[tuple[float, float], ...], dashed: bool = False) -> None:
-                        elements.append(PolylineElement(id=f"curve_{name}", points=path, style="dashed" if dashed else "solid"))
+
+                    def net_line(
+                        name: str,
+                        path: tuple[tuple[float, float], ...],
+                        dashed: bool = False,
+                    ) -> None:
+                        elements.append(
+                            PolylineElement(
+                                id=f"curve_{name}",
+                                points=path,
+                                style="dashed" if dashed else "solid",
+                            )
+                        )
 
                     # A 20:12 sheet with four equal symbolic x-by-x cuts.
-                    net_line("net_outline", ((228, 100), (572, 100), (572, 148), (620, 148), (620, 292), (572, 292), (572, 340), (228, 340), (228, 292), (180, 292), (180, 148), (228, 148), (228, 100)))
+                    net_line(
+                        "net_outline",
+                        (
+                            (228, 100),
+                            (572, 100),
+                            (572, 148),
+                            (620, 148),
+                            (620, 292),
+                            (572, 292),
+                            (572, 340),
+                            (228, 340),
+                            (228, 292),
+                            (180, 292),
+                            (180, 148),
+                            (228, 148),
+                            (228, 100),
+                        ),
+                    )
                     for name, path in (
-                        ("top_left_cut", ((180, 100), (228, 100), (228, 148), (180, 148), (180, 100))),
-                        ("top_right_cut", ((572, 100), (620, 100), (620, 148), (572, 148), (572, 100))),
-                        ("bottom_left_cut", ((180, 292), (228, 292), (228, 340), (180, 340), (180, 292))),
-                        ("bottom_right_cut", ((572, 292), (620, 292), (620, 340), (572, 340), (572, 292))),
+                        (
+                            "top_left_cut",
+                            (
+                                (180, 100),
+                                (228, 100),
+                                (228, 148),
+                                (180, 148),
+                                (180, 100),
+                            ),
+                        ),
+                        (
+                            "top_right_cut",
+                            (
+                                (572, 100),
+                                (620, 100),
+                                (620, 148),
+                                (572, 148),
+                                (572, 100),
+                            ),
+                        ),
+                        (
+                            "bottom_left_cut",
+                            (
+                                (180, 292),
+                                (228, 292),
+                                (228, 340),
+                                (180, 340),
+                                (180, 292),
+                            ),
+                        ),
+                        (
+                            "bottom_right_cut",
+                            (
+                                (572, 292),
+                                (620, 292),
+                                (620, 340),
+                                (572, 340),
+                                (572, 292),
+                            ),
+                        ),
                     ):
                         net_line(name, path, True)
                     for fold_name, fold_path in (
@@ -2857,16 +3342,27 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                         ("fold_right", ((572, 148), (572, 292))),
                     ):
                         net_line(fold_name, fold_path, True)
-                    elements.extend((
-                        LabelElement(id="lbl_net_width", x=400, y=80, text="20"),
-                        LabelElement(id="lbl_net_height", x=650, y=220, text="12"),
-                        LabelElement(id="lbl_cut_x", x=203, y=126, text="x"),
-                    ))
+                    elements.extend(
+                        (
+                            LabelElement(id="lbl_net_width", x=400, y=80, text="20"),
+                            LabelElement(id="lbl_net_height", x=650, y=220, text="12"),
+                            LabelElement(id="lbl_cut_x", x=203, y=126, text="x"),
+                        )
+                    )
                     # Separate open box: top rim, visible walls and base edges.
-                    net_line("box_rim", ((280, 430), (450, 430), (530, 390), (360, 390), (280, 430)))
-                    net_line("box_front", ((280, 430), (280, 505), (450, 505), (450, 430)))
-                    net_line("box_right", ((450, 430), (450, 505), (530, 465), (530, 390)))
-                    net_line("box_back_hidden", ((360, 390), (360, 465), (280, 505)), True)
+                    net_line(
+                        "box_rim",
+                        ((280, 430), (450, 430), (530, 390), (360, 390), (280, 430)),
+                    )
+                    net_line(
+                        "box_front", ((280, 430), (280, 505), (450, 505), (450, 430))
+                    )
+                    net_line(
+                        "box_right", ((450, 430), (450, 505), (530, 465), (530, 390))
+                    )
+                    net_line(
+                        "box_back_hidden", ((360, 390), (360, 465), (280, 505)), True
+                    )
                     net_line("box_bottom_hidden", ((360, 465), (530, 465)), True)
                     return
                 if problem_data.schematic_kind in (
@@ -3107,7 +3603,10 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                                     bindings=(name,),
                                 )
                             )
-                if problem_data.schematic_kind == "triangle_circumcircle_altitude_median":
+                if (
+                    problem_data.schematic_kind
+                    == "triangle_circumcircle_altitude_median"
+                ):
                     circle_pts = tuple(
                         (
                             round(400.0 + 178.75 * math.cos(2 * math.pi * k / 64), 2),
@@ -3115,7 +3614,9 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                         )
                         for k in range(65)
                     )
-                    elements.append(PolylineElement(id="curve_circumcircle", points=circle_pts))
+                    elements.append(
+                        PolylineElement(id="curve_circumcircle", points=circle_pts)
+                    )
                     elements.append(
                         RightAngleMarkerElement(
                             id="ram_AH_HC",
@@ -3128,8 +3629,22 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                 tree_branch_labels = {
                     "tree_coin_2x2": ("1/2", "1/2", "1/2", "1/2", "1/2", "1/2"),
                     "tree_bernoulli_08": ("0.8", "0.2", "0.8", "0.2", "0.8", "0.2"),
-                    "tree_urn_without_replacement": ("3/5", "2/5", "2/4", "2/4", "3/4", "1/4"),
-                    "tree_factory_defect": ("0.6", "0.4", "0.02", "0.98", "0.05", "0.95"),
+                    "tree_urn_without_replacement": (
+                        "3/5",
+                        "2/5",
+                        "2/4",
+                        "2/4",
+                        "3/4",
+                        "1/4",
+                    ),
+                    "tree_factory_defect": (
+                        "0.6",
+                        "0.4",
+                        "0.02",
+                        "0.98",
+                        "0.05",
+                        "0.95",
+                    ),
                     "tree_medical_test": ("0.02", "0.98", "0.9", "0.1", "0.1", "0.9"),
                 }
                 if problem_data.schematic_kind in tree_branch_labels:
@@ -3358,14 +3873,23 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                     for name, pair in projected.items()
                 }
                 if is_space:
-                    def project_space(point: tuple[float, float, float]) -> tuple[float, float]:
+
+                    def project_space(
+                        point: tuple[float, float, float],
+                    ) -> tuple[float, float]:
                         x, y, z = point
-                        return round(400 + (x - 0.55 * y) * scale, 2), round(300 - (z + 0.45 * y) * scale, 2)
+                        return round(400 + (x - 0.55 * y) * scale, 2), round(
+                            300 - (z + 0.45 * y) * scale, 2
+                        )
 
                     plane_kind = problem_data.coordinate_plane_kind
-                    patches: tuple[tuple[str, tuple[tuple[float, float, float], ...]], ...] = ()
+                    patches: tuple[
+                        tuple[str, tuple[tuple[float, float, float], ...]], ...
+                    ] = ()
                     if plane_kind == "intercepts":
-                        patches = (("plane_intercepts", ((6, 0, 0), (0, 6, 0), (0, 0, 6))),)
+                        patches = (
+                            ("plane_intercepts", ((6, 0, 0), (0, 6, 0), (0, 0, 6))),
+                        )
                     elif plane_kind == "intersecting":
                         patches = (
                             ("plane_z2", ((0, 0, 2), (4, 0, 2), (4, 4, 2), (0, 4, 2))),
@@ -3377,43 +3901,67 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                             ("plane_y0", ((0, 0, 0), (4, 0, 0), (4, 0, 4), (0, 0, 4))),
                         )
                     elif plane_kind == "horizontal":
-                        patches = (("plane_z0", ((0, 0, 0), (4, 0, 0), (4, 4, 0), (0, 4, 0))),)
+                        patches = (
+                            ("plane_z0", ((0, 0, 0), (4, 0, 0), (4, 4, 0), (0, 4, 0))),
+                        )
                     for name, vertices in patches:
                         boundary = tuple(project_space(vertex) for vertex in vertices)
-                        elements.append(PolylineElement(id=f"curve_{name}", points=(*boundary, boundary[0])))
+                        elements.append(
+                            PolylineElement(
+                                id=f"curve_{name}", points=(*boundary, boundary[0])
+                            )
+                        )
                         plane_label = {
                             "plane_z2": "z=2",
                             "plane_xy4": "x+y=4",
-                            "plane_z0": "P: z=0" if plane_kind == "orthogonal" else "z=0",
+                            "plane_z0": (
+                                "P: z=0" if plane_kind == "orthogonal" else "z=0"
+                            ),
                             "plane_y0": "Q: y=0",
                         }.get(name)
                         if plane_label:
-                            elements.append(LabelElement(
-                                id=f"lbl_{name}",
-                                x=min(720.0, max(80.0, boundary[0][0] + 20.0)),
-                                y=min(550.0, max(55.0, boundary[0][1] - 18.0)),
-                                text=plane_label,
-                            ))
+                            elements.append(
+                                LabelElement(
+                                    id=f"lbl_{name}",
+                                    x=min(720.0, max(80.0, boundary[0][0] + 20.0)),
+                                    y=min(550.0, max(55.0, boundary[0][1] - 18.0)),
+                                    text=plane_label,
+                                )
+                            )
                     rendered_feet: dict[tuple[float, float, float], str] = {}
                     for name, axis in problem_data.coordinate_projections:
                         xyz = source.get(name)
                         if xyz is None or len(xyz) != 3:
                             continue
                         foot = (
-                            (xyz[0], 0.0, 0.0) if axis == "Ox" else
-                            (0.0, xyz[1], 0.0) if axis == "Oy" else
-                            (xyz[0], xyz[1], 0.0)
+                            (xyz[0], 0.0, 0.0)
+                            if axis == "Ox"
+                            else (
+                                (0.0, xyz[1], 0.0)
+                                if axis == "Oy"
+                                else (xyz[0], xyz[1], 0.0)
+                            )
                         )
                         point_id = rendered_feet.get(foot)
                         if point_id is None:
                             point_id = f"p_projection_{name}_{axis}"
                             rendered_feet[foot] = point_id
                             fx, fy = project_space(foot)
-                            elements.append(PointElement(id=point_id, x=fx, y=fy, label=f"{name}_{axis}"))
+                            elements.append(
+                                PointElement(
+                                    id=point_id, x=fx, y=fy, label=f"{name}_{axis}"
+                                )
+                            )
                         px, py = coords[name]
                         fx, fy = project_space(foot)
                         if math.hypot(px - fx, py - fy) > 1:
-                            elements.append(PolylineElement(id=f"curve_projection_{name}_{axis}", points=((px, py), (fx, fy)), style="dashed"))
+                            elements.append(
+                                PolylineElement(
+                                    id=f"curve_projection_{name}_{axis}",
+                                    points=((px, py), (fx, fy)),
+                                    style="dashed",
+                                )
+                            )
                 if not is_space:
                     guide_lines = [
                         line
@@ -3583,11 +4131,26 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                             id=f"p_{name}",
                             x=x,
                             y=y,
-                            label=axis_label,
                             visible=False,
                             bindings=(name,),
                         )
                     )
+                    if axis_label:
+                        label_offsets = {
+                            "x": (18.0, 0.0),
+                            "y": ((-18.0, -14.0) if is_space else (0.0, -18.0)),
+                            "z": (0.0, -18.0),
+                        }
+                        dx, dy = label_offsets[axis_label]
+                        elements.append(
+                            LabelElement(
+                                id=f"axis_label_{axis_label}",
+                                x=x + dx,
+                                y=y + dy,
+                                text=axis_label,
+                                bindings=(name,),
+                            )
+                        )
                 for axis in ("x", "y") + (("z",) if is_space else ()):
                     elements.append(
                         SegmentElement(
@@ -3727,7 +4290,8 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                 if problem_data.solid_center_triangle:
                     feature_names.add("O")
                 pts = [
-                    o.id for o in problem_data.objects
+                    o.id
+                    for o in problem_data.objects
                     if isinstance(o, PointObject) and o.id not in feature_names
                 ]
                 pt_coords: dict[str, tuple[float, float]] = {}
@@ -3830,7 +4394,10 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                             dashed_pairs.add(("O", v))
                             dashed_pairs.add((v, "O"))
                 elif len(pts) == 4:
-                    if any(ra[0] == "A" for ra in problem_data.solid_right_angles) and "A" in pts:
+                    if (
+                        any(ra[0] == "A" for ra in problem_data.solid_right_angles)
+                        and "A" in pts
+                    ):
                         # Tri-rectangular tetrahedron at origin A (with B on Ox, C on Oy, D on Oz)
                         pt_coords = {
                             "A": (280.0, 450.0),
@@ -3839,9 +4406,12 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                             "D": (280.0, 180.0),
                         }
                         dashed_pairs = {
-                            ("A", "B"), ("B", "A"),
-                            ("A", "C"), ("C", "A"),
-                            ("A", "D"), ("D", "A"),
+                            ("A", "B"),
+                            ("B", "A"),
+                            ("A", "C"),
+                            ("C", "A"),
+                            ("A", "D"),
+                            ("D", "A"),
                         }
                     else:
                         apex, B, C, D = pts
@@ -3863,33 +4433,60 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
 
                 if problem_data.solid_center_triangle and "S" in pt_coords:
                     pt_coords["O"] = (
-                        round(sum(pt_coords[name][0] for name in ("A", "B", "C")) / 3, 2),
-                        round(sum(pt_coords[name][1] for name in ("A", "B", "C")) / 3, 2),
+                        round(
+                            sum(pt_coords[name][0] for name in ("A", "B", "C")) / 3, 2
+                        ),
+                        round(
+                            sum(pt_coords[name][1] for name in ("A", "B", "C")) / 3, 2
+                        ),
                     )
-                elif any(name == "O" for name, _, _, _ in problem_data.solid_feature_points):
-                    o_row = next(row for row in problem_data.solid_feature_points if row[0] == "O")
+                elif any(
+                    name == "O" for name, _, _, _ in problem_data.solid_feature_points
+                ):
+                    o_row = next(
+                        row
+                        for row in problem_data.solid_feature_points
+                        if row[0] == "O"
+                    )
                     _, o_start, o_end, o_ratio = o_row
                     if o_start in pt_coords and o_end in pt_coords:
                         pt_coords["O"] = (
-                            round((1 - o_ratio) * pt_coords[o_start][0] + o_ratio * pt_coords[o_end][0], 2),
-                            round((1 - o_ratio) * pt_coords[o_start][1] + o_ratio * pt_coords[o_end][1], 2),
+                            round(
+                                (1 - o_ratio) * pt_coords[o_start][0]
+                                + o_ratio * pt_coords[o_end][0],
+                                2,
+                            ),
+                            round(
+                                (1 - o_ratio) * pt_coords[o_start][1]
+                                + o_ratio * pt_coords[o_end][1],
+                                2,
+                            ),
                         )
                     elif all(name in pt_coords for name in ("A", "C")):
                         pt_coords["O"] = (
                             round((pt_coords["A"][0] + pt_coords["C"][0]) / 2, 2),
                             round((pt_coords["A"][1] + pt_coords["C"][1]) / 2, 2),
                         )
-                elif problem_data.solid_height_at_center and all(name in pt_coords for name in ("A", "C")):
+                elif problem_data.solid_height_at_center and all(
+                    name in pt_coords for name in ("A", "C")
+                ):
                     pt_coords["O"] = (
                         round((pt_coords["A"][0] + pt_coords["C"][0]) / 2, 2),
                         round((pt_coords["A"][1] + pt_coords["C"][1]) / 2, 2),
                     )
-                if problem_data.solid_height_at_center and "O" in pt_coords and "S" in pt_coords:
+                if (
+                    problem_data.solid_height_at_center
+                    and "O" in pt_coords
+                    and "S" in pt_coords
+                ):
                     pt_coords["S"] = (pt_coords["O"][0], 160.0)
 
                 # Auxiliary coordinates are evaluated in a 3D affine scene, then
                 # mapped through the same fixed oblique camera as the vertices.
-                if problem_data.solid_feature_points or problem_data.solid_center_triangle:
+                if (
+                    problem_data.solid_feature_points
+                    or problem_data.solid_center_triangle
+                ):
                     if "S" in pt_coords and len(pts) >= 5:
                         anchor, axis_x, axis_y, axis_z = "A", "D", "B", "S"
                     elif "S" in pt_coords:
@@ -3914,10 +4511,26 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                     for name, start, end, ratio in problem_data.solid_feature_points:
                         if start in pt_coords and end in pt_coords:
                             pt_coords[name] = (
-                                round((1 - ratio) * pt_coords[start][0] + ratio * pt_coords[end][0], 2),
-                                round((1 - ratio) * pt_coords[start][1] + ratio * pt_coords[end][1], 2),
+                                round(
+                                    (1 - ratio) * pt_coords[start][0]
+                                    + ratio * pt_coords[end][0],
+                                    2,
+                                ),
+                                round(
+                                    (1 - ratio) * pt_coords[start][1]
+                                    + ratio * pt_coords[end][1],
+                                    2,
+                                ),
                             )
-                        elif start in xyz and end in xyz and anchor and anchor in pt_coords and axis_x in pt_coords and axis_y in pt_coords and axis_z in pt_coords:
+                        elif (
+                            start in xyz
+                            and end in xyz
+                            and anchor
+                            and anchor in pt_coords
+                            and axis_x in pt_coords
+                            and axis_y in pt_coords
+                            and axis_z in pt_coords
+                        ):
                             one, two = xyz[start], xyz[end]
                             point3: tuple[float, float, float] = (
                                 round((1 - ratio) * one[0] + ratio * two[0], 6),
@@ -3926,13 +4539,39 @@ class RuleBasedSpecGenerator(SpecGeneratorProtocol):
                             )
                             xyz[name] = point3
                             origin = pt_coords[anchor]
-                            vx = (pt_coords[axis_x][0] - origin[0], pt_coords[axis_x][1] - origin[1])
-                            vy = (pt_coords[axis_y][0] - origin[0], pt_coords[axis_y][1] - origin[1])
-                            vertical_origin = pt_coords["O"] if problem_data.solid_height_at_center and "O" in pt_coords else origin
-                            vz = (pt_coords[axis_z][0] - vertical_origin[0], pt_coords[axis_z][0] - vertical_origin[1])
+                            vx = (
+                                pt_coords[axis_x][0] - origin[0],
+                                pt_coords[axis_x][1] - origin[1],
+                            )
+                            vy = (
+                                pt_coords[axis_y][0] - origin[0],
+                                pt_coords[axis_y][1] - origin[1],
+                            )
+                            vertical_origin = (
+                                pt_coords["O"]
+                                if problem_data.solid_height_at_center
+                                and "O" in pt_coords
+                                else origin
+                            )
+                            vz = (
+                                pt_coords[axis_z][0] - vertical_origin[0],
+                                pt_coords[axis_z][0] - vertical_origin[1],
+                            )
                             pt_coords[name] = (
-                                round(origin[0] + point3[0] * vx[0] + point3[1] * vy[0] + point3[2] * vz[0], 2),
-                                round(origin[1] + point3[0] * vx[1] + point3[1] * vy[1] + point3[2] * vz[1], 2),
+                                round(
+                                    origin[0]
+                                    + point3[0] * vx[0]
+                                    + point3[1] * vy[0]
+                                    + point3[2] * vz[0],
+                                    2,
+                                ),
+                                round(
+                                    origin[1]
+                                    + point3[0] * vx[1]
+                                    + point3[1] * vy[1]
+                                    + point3[2] * vz[1],
+                                    2,
+                                ),
                             )
                     pts.extend(name for name in feature_names if name in pt_coords)
 

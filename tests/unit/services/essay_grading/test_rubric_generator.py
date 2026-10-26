@@ -189,6 +189,10 @@ def test_sanitize_latex_text_repairs_json_control_chars_and_missing_backslashes(
     repaired_frac = sanitize_latex_text(missing_frac)
     assert "k = \\frac{-1}{2}" in repaired_frac
 
+    # The completed assignment event must not carry text PostgreSQL cannot store.
+    corrupted_control_text = "Giải b\x00ài to\x01án\x11 tuyến tính"
+    assert sanitize_latex_text(corrupted_control_text) == "Giải bài toán tuyến tính"
+
 
 def test_validate_generated_rubric_math_flags_wrong_vector_norm_radicand():
     result = LLMRubricSynthesisOutput(
