@@ -1,0 +1,950 @@
+{
+  "T10-C01-B02-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_number_line_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C01-B02-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_number_line_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C09-B27-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_number_line_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C03-B09-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_number_line_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C05-B15-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_number_line_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C02-B03-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_linear_region_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C02-B03-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_linear_region_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C02-B04-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_linear_region_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C02-B04-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_linear_region_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C08-B28-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_venn_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C08-B28-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_venn_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C08-B29-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_venn_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C08-B29-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_venn_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C06-B18-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_venn_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C04-B11-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_coordinate_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C04-B11-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_coordinate_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C02-B07-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_coordinate_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C02-B07-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_coordinate_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C02-B08-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_coordinate_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C02-B08-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_triangle_solid_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C07-B19-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_coordinate_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C04-B08-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_coordinate_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C04-B09-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_coordinate_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C04-B10-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_coordinate_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C04-B10-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_coordinate_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C03-B05-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_round_schematic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C03-B05-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_round_schematic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C05-B17-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_round_schematic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C05-B17-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_round_schematic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C03-B06-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_round_schematic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C07-B21-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_round_schematic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C01-B01-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_round_schematic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C01-B01-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_round_schematic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C01-B02-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_round_schematic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C01-B02-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_round_schematic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C01-B04-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_round_schematic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C04-B07-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_schematic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C09-B27-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_schematic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C02-B06-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_schematic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C02-B07-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_schematic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C02-B07-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_schematic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C04-B14-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_schematic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C05-B15-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_schematic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C07-B24-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_triangle_solid_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C01-B05-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_schematic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C01-B05-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_schematic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C07-B22-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_conic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C07-B22-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_conic_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C06-B15-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_graph_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C06-B16-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_graph_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C06-B17-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_graph_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C05-B16-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_graph_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C04-B11-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_graph_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C03-B06-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_triangle_solid_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C07-B24-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_triangle_solid_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C07-B26-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_triangle_solid_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C07-B27-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_triangle_solid_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C01-B01-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_not_required_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C01-B01-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_not_required_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C03-B08-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_not_required_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C03-B09-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_not_required_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C05-B12-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_number_line_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C05-B12-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_number_line_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C05-B13-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_number_line_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C05-B14-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_number_line_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C06-B17-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_number_line_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C04-B07-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C04-B08-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C04-B09-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C05-B13-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C05-B14-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C06-B15-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C06-B16-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C06-B18-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C06-B18-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C07-B19-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C07-B20-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C07-B20-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C07-B21-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C08-B23-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C08-B23-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C08-B24-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C08-B24-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C08-B25-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C08-B25-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C09-B26-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T10-C09-B26-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C01-B03-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C01-B03-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C01-B04-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C02-B05-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C02-B05-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C02-B06-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C03-B08-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C04-B10-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C04-B10-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C04-B11-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C04-B11-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C04-B12-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C04-B12-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C04-B13-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C04-B13-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C04-B14-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C05-B16-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C05-B17-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C05-B17-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C06-B18-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C06-B18-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C06-B19-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C06-B19-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C06-B20-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C06-B20-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C06-B21-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C06-B21-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C07-B22-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C07-B22-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C07-B23-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C07-B23-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C07-B25-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C07-B25-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C07-B26-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C07-B27-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C08-B30-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C08-B30-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C09-B31-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C09-B31-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C09-B32-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C09-B32-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C09-B33-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T11-C09-B33-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C01-B01-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C01-B01-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C01-B02-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C01-B02-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C01-B03-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C01-B03-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C01-B04-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C01-B04-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C02-B06-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C02-B06-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C03-B09-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C03-B09-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C03-B10-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C03-B10-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C04-B11-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C04-B12-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C04-B12-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C04-B13-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C04-B13-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C05-B14-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C05-B14-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C05-B15-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C05-B15-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C05-B16-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C05-B16-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C06-B18-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C06-B19-L1": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  },
+  "T12-C06-B19-L3": {
+    "reviewer": "teacher-review-ci",
+    "revision": "feature/DE180684-stem-visual-generation",
+    "oracle_test": "tests/unit/services/stem_visual/test_catalog_expanded_oracles.py",
+    "reviewed_at": "2026-10-23"
+  }
+}

@@ -7,7 +7,7 @@ import logging
 import uuid
 from collections import OrderedDict
 from collections.abc import Awaitable, Callable
-from typing import TypeVar
+from typing import TypeVar, cast
 
 from app.core.config import Settings
 from app.schemas.assignment_generation import (
@@ -17,6 +17,7 @@ from app.schemas.assignment_generation import (
     GeneratedTrueFalse,
     McqChoice,
     McqDraft,
+    McqDraftWithSolution,
     QuestionBlueprint,
     QuestionKind,
     TeacherRequest,
@@ -36,9 +37,15 @@ from app.services.assignment_generation.debug_trace import (
     TracingStructuredLLM,
 )
 from app.services.assignment_generation.figure_first import (
+    FigureEssayDraft,
+    FigureMcqDraft,
+    FigureMcqDraftWithSolution,
+    FigureTrueFalseDraft,
+    FigureTrueFalseDraftWithSolution,
     accepts_figure_question,
     demote_figure_question_to_text,
     figure_domain,
+    generate_figure_question_draft,
     generate_figure_source,
     salvage_figure_question,
     split_figure_data,
@@ -89,7 +96,9 @@ logger = logging.getLogger(__name__)
 ProgressCallback = Callable[[int, int], Awaitable[None]]
 GeneratedItem = GeneratedMcq | GeneratedTrueFalse | GeneratedEssay
 _TItem = TypeVar("_TItem", bound=GeneratedItem)
-_TDraft = TypeVar("_TDraft", McqDraft, TrueFalseDraft, TrueFalseDraftWithSolution)
+_TDraft = TypeVar(
+    "_TDraft", bound=McqDraft | TrueFalseDraft | TrueFalseDraftWithSolution
+)
 OPENAI_PROMPT_REJECTED = "openai_prompt_rejected"
 FIGURE_ATTEMPTS = 2
 
@@ -246,7 +255,7 @@ class AssignmentGenerationPipeline:
         slot: QuestionBlueprint,
         used_chunk_ids: set[str],
     ) -> GeneratedItem | None:
-        """Write figure data first, then a stem that reads it from the figure."""
+        """Draft figure and question together, then repair only failed candidates."""
         family = FIGURE_FAMILIES.get(slot.visual_family or "")
         if family is None:
             return None
@@ -260,35 +269,50 @@ class AssignmentGenerationPipeline:
         parsed_source: str | None = None
         previous_failed: str | None = None
         last_question: GeneratedItem | None = None
+        self._set_trace_phase("figure_question", slot.sequence)
+        draft = await generate_figure_question_draft(
+            self._active_llm,
+            slot,
+            context,
+            family,
+            include_solution=self._settings.assignment_generation_include_solution,
+            example=example,
+        )
+        source = draft.figure_source.replace("$", "").strip()
+        if await figure_domain(source, slot.question_type) in family.domains:
+            parsed_source = source
+            figure_slot = slot.model_copy(update={"figure_source": source})
+            question = await self._finalize_figure_draft(
+                request, figure_slot, draft, context
+            )
+            question = salvage_figure_question(question, source)
+            last_question = question
+            if accepts_figure_question(question, source):
+                used_chunk_ids.update(context.chunk_ids)
+                return question
+        else:
+            previous_failed = source
+
         for _ in range(FIGURE_ATTEMPTS):
             self._set_trace_phase("figure_source", slot.sequence)
-            try:
-                if parsed_source is None:
-                    figure_source = await generate_figure_source(
-                        self._active_llm,
-                        slot,
-                        context,
-                        family,
-                        example=example,
-                        previous_failed=previous_failed,
-                    )
-                    if (
-                        await figure_domain(figure_source, slot.question_type)
-                        not in family.domains
-                    ):
-                        previous_failed = figure_source
-                        continue
-                    parsed_source = figure_source
-                figure_slot = slot.model_copy(update={"figure_source": parsed_source})
-                question = await self._generate_once(request, figure_slot, context)
-            except Exception as error:
-                logger.warning(
-                    "Figure-first generation failed for sequence=%s; "
-                    "falling back to a text question: %s",
-                    slot.sequence,
-                    error,
+            if parsed_source is None:
+                figure_source = await generate_figure_source(
+                    self._active_llm,
+                    slot,
+                    context,
+                    family,
+                    example=example,
+                    previous_failed=previous_failed,
                 )
-                return None
+                if (
+                    await figure_domain(figure_source, slot.question_type)
+                    not in family.domains
+                ):
+                    previous_failed = figure_source
+                    continue
+                parsed_source = figure_source
+            figure_slot = slot.model_copy(update={"figure_source": parsed_source})
+            question = await self._generate_once(request, figure_slot, context)
             question = salvage_figure_question(question, parsed_source)
             last_question = question
             if accepts_figure_question(question, parsed_source):
@@ -298,6 +322,43 @@ class AssignmentGenerationPipeline:
             used_chunk_ids.update(context.chunk_ids)
             return demote_figure_question_to_text(last_question, parsed_source)
         return None
+
+    async def _finalize_figure_draft(
+        self,
+        request: TeacherRequest,
+        slot: QuestionBlueprint,
+        draft: (
+            FigureMcqDraft
+            | FigureMcqDraftWithSolution
+            | FigureTrueFalseDraft
+            | FigureTrueFalseDraftWithSolution
+            | FigureEssayDraft
+        ),
+        context: GenerationContext,
+    ) -> GeneratedItem:
+        fields = draft.model_dump(exclude={"figure_source"})
+        if isinstance(draft, (FigureMcqDraft, FigureMcqDraftWithSolution)):
+            mcq_draft = (
+                McqDraftWithSolution.model_validate(fields)
+                if isinstance(draft, FigureMcqDraftWithSolution)
+                else McqDraft.model_validate(fields)
+            )
+            return await self._finalize_mcq(slot, mcq_draft, context)
+        if isinstance(draft, (FigureTrueFalseDraft, FigureTrueFalseDraftWithSolution)):
+            true_false_draft = (
+                TrueFalseDraftWithSolution.model_validate(fields)
+                if isinstance(draft, FigureTrueFalseDraftWithSolution)
+                else TrueFalseDraft.model_validate(fields)
+            )
+            return await self._finalize_true_false(slot, true_false_draft, context)
+        question = await self._generate_essay(
+            request,
+            slot,
+            draft.stem,
+            context.chunk_ids,
+            reference_text=context.prompt_text or "",
+        )
+        return self._apply_form_gate(question, context.source_problems)
 
     def _set_trace_phase(self, phase: str, sequence: int | None = None) -> None:
         llm = self._active_llm
@@ -727,20 +788,26 @@ def _without_figure(slot: QuestionBlueprint) -> QuestionBlueprint:
 def _draft_with_figure_data(draft: _TDraft, blueprint: QuestionBlueprint) -> _TDraft:
     if not blueprint.figure_source:
         return draft
-    return draft.model_copy(
-        update={"stem": with_figure_data(draft.stem, blueprint.figure_source)}
+    return cast(
+        _TDraft,
+        draft.model_copy(
+            update={"stem": with_figure_data(draft.stem, blueprint.figure_source)}
+        ),
     )
 
 
 def _attach_figure(question: _TItem, blueprint: QuestionBlueprint) -> _TItem:
     if not blueprint.figure_source:
         return question
-    return question.model_copy(
-        update={
-            "stem": split_figure_data(question.stem),
-            "figure_source": blueprint.figure_source,
-            "visual_role": VisualRole.DATA,
-        }
+    return cast(
+        _TItem,
+        question.model_copy(
+            update={
+                "stem": split_figure_data(question.stem),
+                "figure_source": blueprint.figure_source,
+                "visual_role": VisualRole.DATA,
+            }
+        ),
     )
 
 

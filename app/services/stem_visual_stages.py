@@ -114,6 +114,7 @@ class RenderResult:
     error_message: str | None = None
     detail_code: str | None = None
     source_tex: str | None = None
+    renderer_engine: str = "native_svg"
 
 
 @dataclass(frozen=True, slots=True)

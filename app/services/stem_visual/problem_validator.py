@@ -51,6 +51,10 @@ def compute_canonical_problem_hash(data: ProblemData) -> str:
         "conicData": data.conic_data,
         "lineCircleData": data.line_circle_data,
         "numberLineData": data.number_line_data,
+        "numberLineOperation": data.number_line_operation,
+        "numberLineResult": data.number_line_result,
+        "vennData": data.venn_data,
+        "vennCardinality": data.venn_cardinality,
         "spatialRelationData": data.spatial_relation_data,
         "conicChord": (
             data.conic_chord.model_dump(by_alias=True) if data.conic_chord else None
@@ -292,8 +296,40 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                     number_line_evidence.values,
                     number_line_evidence.closed,
                 )
+                or candidate_data.number_line_operation
+                != (
+                    number_line_evidence.operation
+                    if snapshot.carries_figure_data
+                    else ""
+                )
+                or candidate_data.number_line_result
+                != (number_line_evidence.result if snapshot.carries_figure_data else ())
             ):
                 findings.append("Number line values do not match the question stem")
+        elif candidate_data.domain == "math.venn":
+            from app.services.stem_visual.templates.venn import parse_venn_evidence
+
+            venn_evidence = parse_venn_evidence(snapshot.visual_source)
+            if (
+                venn_evidence.match_status.value != "SUPPORTED"
+                or candidate_data.venn_data
+                != (
+                    venn_evidence.sets,
+                    venn_evidence.region if snapshot.carries_figure_data else "",
+                )
+            ):
+                findings.append("Venn region does not match the question stem")
+        elif candidate_data.domain == "math.venn_cardinality":
+            from app.services.stem_visual.templates.venn_cardinality import (
+                parse_venn_cardinality_evidence,
+            )
+
+            count_evidence = parse_venn_cardinality_evidence(snapshot.visual_source)
+            if (
+                count_evidence.match_status.value != "SUPPORTED"
+                or candidate_data.venn_cardinality != count_evidence.counts
+            ):
+                findings.append("Venn given cardinalities do not match the question")
         elif candidate_data.domain == "math.spatial_relations":
             from app.services.stem_visual.templates.spatial_relations import (
                 parse_spatial_relations_evidence,
@@ -331,9 +367,19 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
             )
 
             eg_ev = parse_extended_graph_evidence(snapshot.visual_source)
+            from app.services.stem_visual.templates.extended_graph import (
+                parse_graph_family,
+            )
+
+            expected_expression = eg_ev.expression
+            expected_family: tuple[str, ...] = ()
+            family = parse_graph_family(snapshot.visual_source, eg_ev.expression)
+            if family is not None:
+                expected_expression, expected_family = family
             if (
                 eg_ev.match_status.value != "SUPPORTED"
-                or candidate_data.graph_expression != eg_ev.expression
+                or candidate_data.graph_expression != expected_expression
+                or candidate_data.graph_family_expressions != expected_family
                 or candidate_data.graph_domain_interval != eg_ev.domain_interval
                 or candidate_data.graph_rational_coefficients
                 != eg_ev.rational_coefficients
@@ -621,15 +667,23 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
         stem = snapshot.visual_source
         for c in candidate_data.constraints:
             if isinstance(c, LengthConstraint) and c.source == "given":
-                target_rev = c.target[::-1] if len(c.target) == 2 else c.target
+                target_parts = re.findall(r"[A-Z]p?", c.target)
+                if len(target_parts) == 2 and "".join(target_parts) == c.target:
+                    display_parts = tuple(
+                        part.replace("p", "'") for part in target_parts
+                    )
+                    target_names = (
+                        "".join(display_parts),
+                        "".join(reversed(display_parts)),
+                    )
+                else:
+                    target_names = (c.target, c.target[::-1])
                 pattern = (
-                    r"(?:\b"
-                    + re.escape(c.target)
-                    + r"\b|\b"
-                    + re.escape(target_rev)
-                    + r"\b)\s*=\s*([0-9]+(?:[.,][0-9]+)?)\s*(?:(cm|dm|mm|m|km)\b)?"
+                    r"(?<![A-Za-z0-9])(?:"
+                    + "|".join(re.escape(name) for name in target_names)
+                    + r")(?![A-Za-z0-9])\s*=\s*([0-9]+(?:[.,][0-9]+)?)\s*(?:(cm|dm|mm|m|km)\b)?"
                 )
-                match = re.search(pattern, stem.replace("$", ""))
+                match = re.search(pattern, stem.replace("$", "").replace(r"\'", "'"))
                 if not match:
                     findings.append(
                         f"Given length constraint '{c.id}' target '{c.target}' is not present in snapshot stem text"
@@ -663,7 +717,9 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                 pattern = (
                     r"(?:\\widehat\{"
                     + re.escape(c.target)
-                    + r"\}|\\angle\s*"
+                    + r"\}|\\widehat\s+"
+                    + re.escape(c.target)
+                    + r"|\\angle\s*"
                     + re.escape(c.target)
                     + r"|góc\s+"
                     + re.escape(c.target)

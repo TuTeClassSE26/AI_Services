@@ -36,6 +36,8 @@ from app.services.stem_visual.templates import (
     parse_tetrahedron_section_evidence,
     parse_transformed_conic,
     parse_variation_table_evidence,
+    parse_venn_cardinality_evidence,
+    parse_venn_evidence,
 )
 from app.services.stem_visual_stages import NeedAssessmentResult, NeedAssessorProtocol
 
@@ -154,6 +156,10 @@ class DefaultNeedAssessor(NeedAssessorProtocol):
             evidence = parse_line_circle_evidence(stem)
         if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
             evidence = parse_number_line_evidence(stem)
+        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
+            evidence = parse_venn_cardinality_evidence(stem)
+        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
+            evidence = parse_venn_evidence(stem)
         if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
             evidence = parse_coordinate_evidence(stem)
         if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:

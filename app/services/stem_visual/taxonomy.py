@@ -79,7 +79,13 @@ def classify_visual(data: ProblemData) -> tuple[VisualFamily, ...]:
         return (VisualFamily.G5, VisualFamily.G6)
     if domain == "math.variation_table":
         return (VisualFamily.G6, VisualFamily.G5)
-    if domain in ("math.number_line", "math.rational_sign", "math.sign_table"):
+    if domain in (
+        "math.number_line",
+        "math.venn",
+        "math.venn_cardinality",
+        "math.rational_sign",
+        "math.sign_table",
+    ):
         return (VisualFamily.G7,)
     if domain in (
         "math.coordinate_plane",

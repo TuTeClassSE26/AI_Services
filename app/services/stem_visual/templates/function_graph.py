@@ -63,6 +63,34 @@ def _clean_number(val_str: str | None, default: float) -> float:
         return default
 
 
+_CURVE_DEF = re.compile(
+    r"(?<![\w])(?:y|f\s*\(\s*x\s*\))\s*=\s*(?!f\s*\()[-+]?\s*"
+    r"(?:\d+(?:[.,]\d+)?\s*\*?\s*)?x",
+    re.I,
+)
+_LINE_DEF = re.compile(r"\bd\s*:\s*y\s*=", re.I)
+
+
+def _undrawable_request(
+    stem: str,
+    given_point: tuple[float, float] | None,
+    given_line: tuple[float, float] | None,
+) -> str | None:
+    """Return why this stem needs more than one drawn function, else None."""
+    curves = len(_CURVE_DEF.findall(stem)) - (1 if given_line else 0)
+    if curves > 1:
+        return "More than one function graph is requested; only one is drawable"
+    if re.search(r"cát\s+tuyến", stem, re.I):
+        return "Secant lines are not drawable by function_graph_v1"
+    if re.search(r"∫|tích\s+phân|miền\s+giới\s+hạn|diện\s+tích", stem, re.I):
+        return "Bounded regions and integrals are not drawable by function_graph_v1"
+    if re.search(r"(?:trên|với)\s*(?:đoạn|khoảng)?\s*[\[(]\s*[-+]?\d", stem, re.I):
+        return "A restricted domain is not drawable by function_graph_v1"
+    if re.search(r"tiếp\s+tuyến", stem, re.I) and given_point is None:
+        return "A tangent needs an explicit point A(x; y)"
+    return None
+
+
 def parse_function_graph_evidence(stem: str) -> ParsedFunctionGraphEvidence:
     """Parse question stem against function_graph_v1 template grammar."""
     clean_stem = stem.replace("$", "").replace("²", "^2")
@@ -80,7 +108,7 @@ def parse_function_graph_evidence(stem: str) -> ParsedFunctionGraphEvidence:
         else None
     )
     line_match = re.search(
-        r"\bd\s*:\s*y\s*=\s*([+-]?\d*(?:[.,]\d+)?)?\s*x\s*([+-]\s*\d+(?:[.,]\d+)?)?",
+        r"(?:\bd\s*:\s*|đường\s+thẳng\s*(?:d\s*:\s*)?)y\s*=\s*([+-]?\d*(?:[.,]\d+)?)?\s*x\s*([+-]\s*\d+(?:[.,]\d+)?)?",
         clean_stem,
         re.I,
     )
@@ -89,6 +117,14 @@ def parse_function_graph_evidence(stem: str) -> ParsedFunctionGraphEvidence:
         slope = _clean_number(line_match[1], 1.0)
         intercept = _clean_number(line_match[2], 0.0)
         given_line = (slope, intercept)
+
+    undrawable = _undrawable_request(clean_stem, given_point, given_line)
+    if undrawable is not None:
+        return ParsedFunctionGraphEvidence(
+            match_status=TemplateMatchStatus.UNSUPPORTED,
+            detail_code="UNSUPPORTED_VISUAL_SCOPE",
+            reason=undrawable,
+        )
 
     # 1. Try Parabola / Quadratic
     for pat in PARABOLA_PATTERNS:

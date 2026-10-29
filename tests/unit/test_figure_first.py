@@ -8,17 +8,24 @@ from app.schemas.assignment_generation import (
     McqBatchDraftWithSolution,
     McqChoice,
     McqDraftWithSolution,
+    QuestionDistribution,
     QuestionKind,
     SequencedMcqDraftWithSolution,
     TeacherRequest,
     VerificationStatus,
     VisualRole,
 )
+from app.schemas.chunk import SolutionMethod
 from app.schemas.stem_visual import FinalQuestionSnapshot, VisualPolicy
 from app.services.assignment_generation.blueprint import build_blueprint
+from app.services.assignment_generation.context_builder import GenerationContext
 from app.services.assignment_generation.figure_first import (
     FIGURE_DATA_MARKER,
+    FigureEssayDraft,
+    FigureMcqDraftWithSolution,
+    FigureTrueFalseDraftWithSolution,
     figure_domain,
+    generate_figure_question_draft,
     salvage_figure_question,
     stem_is_figure_dependent,
     strip_figure_data,
@@ -34,6 +41,7 @@ from app.services.assignment_generation.visual_affinity import (
     visual_quota,
 )
 from app.services.essay_grading.retrieval_service import RetrievalResultItem
+from app.services.essay_grading.rubric_generator import GeneratedRubricResult
 from app.services.stem_visual.need_assessor import DefaultNeedAssessor
 from app.services.stem_visual.problem_extractor import RuleBasedProblemExtractor
 from pydantic import BaseModel
@@ -70,7 +78,10 @@ def _figure_count(request: TeacherRequest) -> int:
 def test_topic_affinity_follows_the_learning_outcome() -> None:
     assert classify_topic(GRAPH_TOPIC)[0] == VisualAffinity.REQUIRED
     assert classify_topic(RULE_TOPIC) == (VisualAffinity.NONE, None)
-    assert classify_topic(TRIANGLE_TOPIC) == (VisualAffinity.OPTIONAL, "general_triangle")
+    assert classify_topic(TRIANGLE_TOPIC) == (
+        VisualAffinity.OPTIONAL,
+        "general_triangle",
+    )
     assert classify_topic("Dựa vào hình, giải tam giác")[0] == VisualAffinity.REQUIRED
     assert classify_topic("Hai tam giác đồng dạng") == (VisualAffinity.NONE, None)
     assert classify_topic("Nhận biết tọa độ của điểm") == (
@@ -145,7 +156,9 @@ async def test_family_examples_parse_to_their_template(name: str, example: str) 
 
 
 def test_stem_must_point_at_the_figure_without_its_data() -> None:
-    assert stem_is_figure_dependent("Cho parabol (P) như hình bên. Tìm đỉnh của (P).", PARABOLA)
+    assert stem_is_figure_dependent(
+        "Cho parabol (P) như hình bên. Tìm đỉnh của (P).", PARABOLA
+    )
     assert not stem_is_figure_dependent(
         "Cho parabol y = x^2 - 4x + 3 như hình bên. Tìm đỉnh.", PARABOLA
     )
@@ -155,7 +168,9 @@ def test_stem_must_point_at_the_figure_without_its_data() -> None:
 def _choices() -> list[McqChoice]:
     return [
         McqChoice(label=label, content=content)
-        for label, content in zip("ABCD", ["(2; -1)", "(-2; 1)", "(1; 0)", "(3; 0)"], strict=True)
+        for label, content in zip(
+            "ABCD", ["(2; -1)", "(-2; 1)", "(1; 0)", "(3; 0)"], strict=True
+        )
     ]
 
 
@@ -186,6 +201,42 @@ class _FigureLLM:
         del model, temperature
         self.response_models.append(response_model)
         self.user_prompts.append(str(messages[-1]["content"]))
+        if response_model is FigureMcqDraftWithSolution:
+            return FigureMcqDraftWithSolution(
+                figure_source=self._figure_source,
+                stem=self._figure_stem,
+                choices=self._choices,
+                solution=self._solution,
+                model_answer="A",
+            )
+        if response_model is FigureTrueFalseDraftWithSolution:
+            return FigureTrueFalseDraftWithSolution.model_validate(
+                {
+                    "figure_source": self._figure_source,
+                    "stem": self._figure_stem,
+                    "solution": "Quan sát đồ thị để đánh giá các mệnh đề.",
+                    "statements": [
+                        {
+                            "id": str(i),
+                            "content": content,
+                            "model_is_correct": i % 2 == 0,
+                        }
+                        for i, content in enumerate(
+                            [
+                                "Đồ thị cắt trục hoành.",
+                                "Đồ thị không có đỉnh.",
+                                "Đồ thị mở lên.",
+                                "Đồ thị là đường thẳng.",
+                            ],
+                            1,
+                        )
+                    ],
+                }
+            )
+        if response_model is FigureEssayDraft:
+            return FigureEssayDraft(
+                figure_source=self._figure_source, stem=self._figure_stem
+            )
         if response_model is FigureSourceDraft:
             return FigureSourceDraft(figure_source=self._figure_source)
         if response_model is McqDraftWithSolution:
@@ -215,7 +266,9 @@ class _FigureLLM:
 
 
 class _EmptyRetrieval:
-    async def retrieve_reference_rubrics(self, **kwargs: object) -> list[RetrievalResultItem]:
+    async def retrieve_reference_rubrics(
+        self, **kwargs: object
+    ) -> list[RetrievalResultItem]:
         del kwargs
         return []
 
@@ -226,7 +279,22 @@ class _UnusedRubric:
         raise AssertionError("essay rubric should not run for an MCQ slot")
 
 
-async def _run(llm: _FigureLLM, *, checker: bool = False, llm_verifier: bool = False):
+async def _run(
+    llm: _FigureLLM,
+    *,
+    checker: bool = False,
+    llm_verifier: bool = False,
+    kind: QuestionKind = QuestionKind.MCQ,
+):
+    class _Rubric:
+        async def generate_rubric_for_question(self, **kwargs):
+            return GeneratedRubricResult(
+                question_id=kwargs["question_id"],
+                raw_problem=kwargs["raw_problem"],
+                solution_method=SolutionMethod(method_name="Đọc đồ thị"),
+                final_answer="Đỉnh của đồ thị là (2; -1).",
+            )
+
     pipeline = AssignmentGenerationPipeline(
         settings=Settings(
             _env_file=None,
@@ -238,34 +306,89 @@ async def _run(llm: _FigureLLM, *, checker: bool = False, llm_verifier: bool = F
         ),
         retrieval=_EmptyRetrieval(),
         llm=llm,  # type: ignore[arg-type]
-        rubric_generator=_UnusedRubric(),  # type: ignore[arg-type]
+        rubric_generator=_Rubric() if kind == QuestionKind.ESSAY else _UnusedRubric(),  # type: ignore[arg-type]
     )
-    return await pipeline.run(_request(["Đồ thị hàm số bậc hai"], 1))
+    request = _request(["Đồ thị hàm số bậc hai"], 1)
+    if kind != QuestionKind.MCQ:
+        request = request.model_copy(
+            update={
+                "question_distribution": QuestionDistribution(
+                    mcq=0,
+                    true_false=int(kind == QuestionKind.TRUE_FALSE),
+                    essay=int(kind == QuestionKind.ESSAY),
+                )
+            }
+        )
+    return await pipeline.run(request)
 
 
 @pytest.mark.asyncio
 async def test_valid_figure_keeps_the_data_role() -> None:
-    llm = _FigureLLM(PARABOLA, "Cho parabol (P) có đồ thị như hình bên. Tìm tọa độ đỉnh của (P).")
+    llm = _FigureLLM(
+        PARABOLA, "Cho parabol (P) có đồ thị như hình bên. Tìm tọa độ đỉnh của (P)."
+    )
     result = await _run(llm)
 
     question = result.questions[0]
     assert question.visual_role == VisualRole.DATA
     assert question.figure_source == PARABOLA
     assert FIGURE_DATA_MARKER not in question.stem
-    assert llm.response_models[:2] == [FigureSourceDraft, McqDraftWithSolution]
-    assert PARABOLA in llm.user_prompts[1]
+    assert llm.response_models == [FigureMcqDraftWithSolution]
+    assert "Mẫu dữ kiện hình" in llm.user_prompts[0]
+
+
+@pytest.mark.asyncio
+async def test_essay_uses_one_figure_draft_call() -> None:
+    llm = _FigureLLM(
+        PARABOLA,
+        "Quan sát đồ thị parabol (P) trong hình bên. Hãy xác định tọa độ đỉnh của (P).",
+    )
+    result = await _run(llm, kind=QuestionKind.ESSAY)
+
+    assert result.questions[0].visual_role == VisualRole.DATA
+    assert result.questions[0].figure_source == PARABOLA
+    assert llm.response_models == [FigureEssayDraft]
+
+
+@pytest.mark.asyncio
+async def test_true_false_writer_returns_figure_and_draft_together() -> None:
+    llm = _FigureLLM(
+        PARABOLA,
+        "Quan sát đồ thị parabol (P) trong hình bên. Xét tính đúng sai của các mệnh đề sau.",
+    )
+    request = _request(["Đồ thị hàm số bậc hai"], 1).model_copy(
+        update={
+            "question_distribution": QuestionDistribution(mcq=0, true_false=1, essay=0)
+        }
+    )
+    slot = build_blueprint(request)[0]
+    draft = await generate_figure_question_draft(
+        llm,
+        slot,
+        GenerationContext(),
+        FIGURE_FAMILIES[slot.visual_family],
+        include_solution=True,
+        example=PARABOLA,
+    )
+
+    assert isinstance(draft, FigureTrueFalseDraftWithSolution)
+    assert draft.figure_source == PARABOLA
+    assert llm.response_models == [FigureTrueFalseDraftWithSolution]
 
 
 @pytest.mark.asyncio
 async def test_leaking_stem_falls_back_to_a_text_question() -> None:
-    llm = _FigureLLM(PARABOLA, "Cho parabol y = x^2 - 4x + 3 như hình bên. Tìm tọa độ đỉnh.")
+    llm = _FigureLLM(
+        PARABOLA, "Cho parabol y = x^2 - 4x + 3 như hình bên. Tìm tọa độ đỉnh."
+    )
     result = await _run(llm)
 
     question = result.questions[0]
     assert question.visual_role == VisualRole.NONE
     assert question.figure_source is None
     assert len(result.questions) == 1
-    assert llm.response_models.count(FigureSourceDraft) == 1
+    assert llm.response_models.count(FigureSourceDraft) == 0
+    assert llm.response_models.count(FigureMcqDraftWithSolution) == 1
     assert llm.response_models.count(McqDraftWithSolution) == 2
     assert McqBatchDraftWithSolution not in llm.response_models
     assert "y = x^2 - 4x + 3" in question.stem
@@ -284,14 +407,15 @@ async def test_leaking_solution_is_stripped_and_keeps_the_data_role() -> None:
     assert question.visual_role == VisualRole.DATA
     assert question.figure_source == PARABOLA
     assert "x^2" not in question.solution
-    assert llm.response_models.count(FigureSourceDraft) == 1
-    assert llm.response_models.count(McqDraftWithSolution) == 1
+    assert llm.response_models == [FigureMcqDraftWithSolution]
     assert McqBatchDraftWithSolution not in llm.response_models
 
 
 @pytest.mark.asyncio
 async def test_checked_vertex_question_keeps_the_data_role() -> None:
-    llm = _FigureLLM(PARABOLA, "Cho parabol (P) có đồ thị như hình bên. Tìm tọa độ đỉnh của (P).")
+    llm = _FigureLLM(
+        PARABOLA, "Cho parabol (P) có đồ thị như hình bên. Tìm tọa độ đỉnh của (P)."
+    )
     result = await _run(llm, checker=True)
 
     question = result.questions[0]
@@ -327,7 +451,48 @@ async def test_unparseable_figure_falls_back_to_a_text_question() -> None:
     question = result.questions[0]
     assert question.visual_role == VisualRole.NONE
     assert McqDraftWithSolution not in llm.response_models
+    assert llm.response_models[0] is FigureMcqDraftWithSolution
+    assert FigureSourceDraft in llm.response_models[1:]
     assert "khuôn" in llm.user_prompts[1]
+
+
+@pytest.mark.asyncio
+async def test_invalid_combined_figure_is_repaired_before_writing_question() -> None:
+    class _RepairLLM(_FigureLLM):
+        async def create_structured_completion(
+            self, messages, response_model, model=None, temperature=0.0
+        ):
+            if response_model is FigureMcqDraftWithSolution:
+                self._figure_source = "Một hình vẽ đẹp."
+            elif response_model is FigureSourceDraft:
+                self._figure_source = PARABOLA
+            return await super().create_structured_completion(
+                messages, response_model, model=model, temperature=temperature
+            )
+
+    llm = _RepairLLM(PARABOLA, "Quan sát đồ thị parabol (P), tìm tọa độ đỉnh.")
+    result = await _run(llm)
+
+    assert result.questions[0].visual_role == VisualRole.DATA
+    assert result.questions[0].figure_source == PARABOLA
+    assert llm.response_models == [
+        FigureMcqDraftWithSolution,
+        FigureSourceDraft,
+        McqDraftWithSolution,
+    ]
+
+
+@pytest.mark.asyncio
+async def test_figure_provider_failure_is_not_hidden_by_fallback() -> None:
+    class _FailingLLM(_FigureLLM):
+        async def create_structured_completion(
+            self, messages, response_model, model=None, temperature=0.0
+        ):
+            raise RuntimeError("provider unavailable")
+
+    llm = _FailingLLM(PARABOLA, "Quan sát đồ thị bên.")
+    with pytest.raises(RuntimeError, match="provider unavailable"):
+        await _run(llm)
 
 
 def _snapshot(stem: str, figure_source: str | None, role: str) -> FinalQuestionSnapshot:
@@ -420,7 +585,9 @@ async def test_reviewer_does_not_see_the_formula_inside_stem() -> None:
         for prompt, model in zip(llm.user_prompts, llm.response_models, strict=True)
         if model is McqReviewFixResult
     )
-    student_stem = review_prompt.split("Stem:\n", 1)[1].split("Hidden figure data", 1)[0]
+    student_stem = review_prompt.split("Stem:\n", 1)[1].split("Hidden figure data", 1)[
+        0
+    ]
     assert "Cho parabol (P) có đồ thị như hình bên" in student_stem
     assert "y = x^2 - 4x + 3" not in student_stem
     assert "Hidden figure data" in review_prompt
@@ -430,9 +597,7 @@ async def test_reviewer_does_not_see_the_formula_inside_stem() -> None:
 
 
 def test_parabola_checker_accepts_monotonicity_from_figure_data() -> None:
-    slot = build_blueprint(
-        _request(["Đồ thị hàm số bậc hai"], 1)
-    )[0]
+    slot = build_blueprint(_request(["Đồ thị hàm số bậc hai"], 1))[0]
     stem = (
         "Quan sát hình vẽ bên biểu diễn đồ thị của một hàm số bậc hai. "
         "Hãy chọn khẳng định đúng về tính đơn điệu của hàm số.\n"

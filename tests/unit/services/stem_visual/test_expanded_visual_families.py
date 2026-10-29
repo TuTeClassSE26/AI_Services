@@ -1,14 +1,194 @@
 """Explicit trigonometry, number line, and pyramid relation diagrams."""
 
+import re
+
 import pytest
 from app.schemas.stem_visual import VisualPolicy, VisualStatus
 from app.services.stem_visual.pipeline import StemVisualPipeline
+from app.services.stem_visual.problem_extractor import RuleBasedProblemExtractor
+from app.services.stem_visual.snapshot_adapter import compute_canonical_snapshot_hash
 from app.services.stem_visual.strict_svg_verifier import StrictTriangleSvgVerifier
+from app.services.stem_visual.templates.number_line import parse_number_line_evidence
+from app.services.stem_visual.templates.venn import parse_venn_evidence
+from app.services.stem_visual.templates.venn_cardinality import (
+    parse_venn_cardinality_evidence,
+)
 from app.services.stem_visual.tikz_renderer import TikzSvgRenderer
 
 from tests.unit.services.stem_visual.test_thpt_stem_visual_templates import (
     make_snapshot,
 )
+
+
+@pytest.mark.parametrize(
+    "expression,expected",
+    [
+        ("A∩B", ((1.0, 3.0, False, False),)),
+        ("A∪B", ((-2.0, 5.0, True, True),)),
+        ("A-B", ((-2.0, 1.0, True, True),)),
+        (
+            "A^c",
+            ((float("-inf"), -2.0, False, False), (3.0, float("inf"), True, False)),
+        ),
+    ],
+)
+def test_number_line_set_operations(expression, expected):
+    evidence = parse_number_line_evidence(
+        f"Cho A = [-2; 3), B = (1; 5]. Biểu diễn {expression} trên trục số."
+    )
+    assert evidence.result == expected
+
+
+@pytest.mark.asyncio
+async def test_catalog_three_intervals_draw_givens_without_requested_result():
+    """The L3 set-operation oracle must not become a student-facing fourth row."""
+    stem = (
+        r"Cho $A=(-\infty,2]$, $B=(-1,5)$, $C=[3,+\infty)$. "
+        r"Biểu diễn và xác định $(A\cup B)\setminus C$."
+    )
+    evidence = parse_number_line_evidence(stem)
+    assert evidence.match_status.value == "SUPPORTED"
+    assert evidence.mode == "intervals"
+    assert evidence.values == (float("-inf"), 2.0, -1.0, 5.0, 3.0, float("inf"))
+    assert evidence.closed == (False, True, False, False, True, False)
+    result = await StemVisualPipeline().run_pipeline(
+        make_snapshot(stem),
+        policy=VisualPolicy.REQUIRED,
+    )
+    assert result.status == VisualStatus.SPEC_GENERATED
+    assert (
+        len(
+            [
+                item
+                for item in result.spec.elements
+                if re.fullmatch(r"curve_interval_\d+", item.id)
+            ]
+        )
+        == 3
+    )
+    assert result.problem_data.number_line_result == ()
+
+
+def test_venn_complement_region_is_preserved():
+    evidence = parse_venn_evidence("Sơ đồ Venn gồm 3 tập hợp A, B, C; tô vùng A^c.")
+    assert evidence.region == "A^C"
+
+
+@pytest.mark.asyncio
+async def test_number_line_does_not_draw_requested_set_result():
+    snapshot = make_snapshot(
+        "Cho A = [-2; 3), B = (1; 5]. Tìm A∩B và biểu diễn trên trục số."
+    )
+    extracted = await RuleBasedProblemExtractor().extract_problem_data(snapshot)
+    assert extracted.is_successful
+    assert extracted.candidate_data.number_line_operation == ""
+    assert extracted.candidate_data.number_line_result == ()
+
+
+@pytest.mark.asyncio
+async def test_venn_does_not_shade_requested_answer():
+    snapshot = make_snapshot("Sơ đồ Venn gồm 2 tập hợp A, B; tô vùng A∩B.")
+    result = await StemVisualPipeline().run_pipeline(
+        snapshot, policy=VisualPolicy.REQUIRED
+    )
+    assert result.status == VisualStatus.SPEC_GENERATED
+    assert not any(
+        element.id.startswith("venn_shade_") for element in result.spec.elements
+    )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "figure_source,expected_prefix",
+    [
+        (
+            "Cho A = [-2; 3), B = (1; 5]. Biểu diễn A∩B trên trục số.",
+            "curve_interval_2",
+        ),
+        ("Sơ đồ Venn gồm 2 tập hợp A, B; tô vùng A∩B.", "venn_shade_"),
+    ],
+)
+async def test_given_figure_data_may_show_its_region(figure_source, expected_prefix):
+    draft = make_snapshot("Quan sát hình bên và xác định tập hợp được biểu diễn.")
+    draft = draft.model_copy(
+        update={"visual_role": "data", "figure_source": figure_source}
+    )
+    snapshot = draft.model_copy(
+        update={"snapshot_hash": compute_canonical_snapshot_hash(draft)}
+    )
+    result = await StemVisualPipeline().run_pipeline(
+        snapshot, policy=VisualPolicy.REQUIRED
+    )
+    assert result.status == VisualStatus.SPEC_GENERATED, (
+        result.reason,
+        result.findings,
+    )
+    assert any(
+        element.id.startswith(expected_prefix) for element in result.spec.elements
+    )
+
+
+@pytest.mark.asyncio
+async def test_venn_cardinality_renders_only_given_counts():
+    stem = (
+        "Trong một lớp học, gọi A là tập hợp học sinh tham gia câu lạc bộ cờ vua, "
+        "B là tập hợp học sinh tham gia câu lạc bộ bóng rổ, và U là toàn bộ học sinh. "
+        "Biết rằng lớp có 42 học sinh, trong đó có 23 học sinh thuộc A, "
+        "19 học sinh thuộc B, và 8 học sinh tham gia cả hai câu lạc bộ. "
+        "Hãy tính số phần tử của A∪B, A\\B, B\\A và U\\(A∪B); "
+        "mô tả cách biểu diễn trên sơ đồ Venn."
+    )
+    snapshot = make_snapshot(stem)
+    result = await StemVisualPipeline().run_pipeline(
+        snapshot, policy=VisualPolicy.REQUIRED
+    )
+    assert result.status == VisualStatus.SPEC_GENERATED, (
+        result.reason,
+        result.findings,
+    )
+    assert result.problem_data.visual_template == "venn_cardinality_v1"
+    labels = {
+        element.text for element in result.spec.elements if hasattr(element, "text")
+    }
+    assert {"U = 42", "A = 23", "B = 19", "both = 8"} <= labels
+    assert not {"15", "11", "34"} & labels
+    assert not any(
+        element.id.startswith("venn_shade_") for element in result.spec.elements
+    )
+    rendered = TikzSvgRenderer("sha256:" + "0" * 64).render(result.spec)
+    assert rendered.is_successful, rendered.detail_code
+    assert rendered.renderer_engine == "native_svg"
+    reports = StrictTriangleSvgVerifier().verify_output(
+        snapshot, result.problem_data, result.requirement, result.spec, rendered
+    )
+    assert all(report.passed for report in reports), reports
+
+
+def test_venn_cardinality_rejects_inconsistent_counts():
+    evidence = parse_venn_cardinality_evidence(
+        "Sơ đồ Venn: |U|=30, |A|=23, |B|=19, |A∩B|=8."
+    )
+    assert evidence.match_status.value == "UNSUPPORTED"
+
+
+def test_venn_cardinality_accepts_formal_figure_source():
+    evidence = parse_venn_cardinality_evidence(
+        "Sơ đồ Venn hai tập hợp: |U|=42, |A|=23, |B|=19, |A∩B|=8."
+    )
+    assert evidence.match_status.value == "SUPPORTED"
+    assert evidence.counts == (42, 23, 19, 8)
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "Sơ đồ Venn: |U|=42, |A|=23, |B|=19.",
+        "Sơ đồ Venn: |U|=42, |A|=23, |A|=24, |B|=19, |A∩B|=8.",
+        "Sơ đồ Venn: |U|=42, |A|=23, |B|=19, |A∩B|=8, |A∩B|=9.",
+    ],
+)
+def test_venn_cardinality_rejects_missing_or_repeated_facts(source):
+    assert parse_venn_cardinality_evidence(source).match_status.value == "UNSUPPORTED"
 
 
 @pytest.mark.asyncio
@@ -31,6 +211,17 @@ from tests.unit.services.stem_visual.test_thpt_stem_visual_templates import (
         ("Vẽ đồ thị y = tan(x).", "extended_graph_v1"),
         ("Vẽ đồ thị y = cot(x).", "extended_graph_v1"),
         ("Biểu diễn khoảng [-2;3) trên trục số.", "number_line_v1"),
+        ("Biểu diễn khoảng (-∞; 3] trên trục số.", "number_line_v1"),
+        (
+            "Biểu diễn các khoảng [-2; 3), [1; 5], (5; +∞) trên trục số.",
+            "number_line_v1",
+        ),
+        ("Cho A = [-2; 3), B = (1; 5]. Biểu diễn A∩B trên trục số.", "number_line_v1"),
+        ("Cho A = [-2; 3), B = (1; 5]. Biểu diễn A∪B trên trục số.", "number_line_v1"),
+        ("Cho A = [-2; 3), B = (1; 5]. Biểu diễn A-B trên trục số.", "number_line_v1"),
+        ("Cho A = [-2; 3), B = (1; 5]. Biểu diễn A^c trên trục số.", "number_line_v1"),
+        ("Sơ đồ Venn gồm 2 tập hợp A, B; tô vùng A∩B.", "venn_diagram_v1"),
+        ("Sơ đồ Venn gồm 3 tập hợp A, B, C; tô vùng A-B.", "venn_diagram_v1"),
         ("Biểu diễn các số -2; 0; 3 trên trục số.", "number_line_v1"),
         (
             "Cho dãy số u_n = 1/n. Biểu diễn các số hạng đầu trên trục số.",

@@ -1,6 +1,7 @@
 """Coordinate diagrams must bind plotted locations to the source question."""
 
 from dataclasses import replace
+from xml.etree import ElementTree
 
 import pytest
 from app.schemas.stem_visual import (
@@ -13,6 +14,7 @@ from app.schemas.stem_visual import (
 )
 from app.services.stem_visual.need_assessor import DefaultNeedAssessor
 from app.services.stem_visual.pipeline import StemVisualPipeline
+from app.services.stem_visual.snapshot_adapter import compute_canonical_snapshot_hash
 from app.services.stem_visual.strict_svg_verifier import StrictTriangleSvgVerifier
 from app.services.stem_visual.templates.coordinate import parse_coordinate_evidence
 from app.services.stem_visual.templates.right_triangle import TemplateMatchStatus
@@ -150,7 +152,7 @@ async def test_dot_product_question_draws_both_given_vectors_without_answer():
     assert len(ids) == len(set(ids))
     rendered = TikzSvgRenderer("sha256:" + "0" * 64).render(result.spec)
     assert rendered.is_successful, rendered.detail_code
-    assert rendered.source_tex.count(",->") == 4
+    assert rendered.output_bytes.count(b'marker-end="url(#vector-arrow)"') == 4
     reports = StrictTriangleSvgVerifier().verify_output(
         snapshot, result.problem_data, result.requirement, result.spec, rendered
     )
@@ -169,6 +171,50 @@ async def test_dot_product_question_draws_both_given_vectors_without_answer():
             result.requirement,
             result.spec,
             without_arrow,
+        )
+    )
+
+
+@pytest.mark.asyncio
+async def test_figure_data_points_draw_vector_requested_only_in_student_stem():
+    snapshot = make_snapshot(
+        r"Quan sát hình vẽ bên, hãy xác định tọa độ của vectơ \overrightarrow{AB}."
+    ).model_copy(
+        update={
+            "figure_source": "Trong mặt phẳng Oxy, cho các điểm A(2;1), B(6;4), C(3;-2).",
+            "visual_role": "data",
+        }
+    )
+    snapshot = snapshot.model_copy(
+        update={"snapshot_hash": compute_canonical_snapshot_hash(snapshot)}
+    )
+    result = await StemVisualPipeline().run_pipeline(
+        snapshot, policy=VisualPolicy.REQUIRED
+    )
+
+    assert result.status == VisualStatus.SPEC_GENERATED, (
+        result.reason,
+        result.findings,
+    )
+    segments = {e.id: e for e in result.spec.elements if isinstance(e, SegmentElement)}
+    assert segments["s_AB"].arrow_end
+    assert "s_AC" not in segments
+    points = {e.id: e for e in result.spec.elements if isinstance(e, PointElement)}
+    labels = {e.id: e for e in result.spec.elements if isinstance(e, LabelElement)}
+    assert points["p_axis_x_pos"].label is None
+    assert points["p_axis_y_pos"].label is None
+    assert labels["axis_label_x"].x > points["p_axis_x_pos"].x + 8
+    assert labels["axis_label_y"].y < points["p_axis_y_pos"].y - 8
+    rendered = TikzSvgRenderer().render(result.spec)
+    assert rendered.is_successful
+    svg = ElementTree.fromstring(rendered.output_bytes)
+    a_label = next(element for element in svg.iter() if element.get("id") == "lbl_p_A")
+    assert float(a_label.get("x")) < points["p_A"].x
+    assert float(a_label.get("y")) < points["p_A"].y
+    assert all(
+        report.passed
+        for report in StrictTriangleSvgVerifier().verify_output(
+            snapshot, result.problem_data, result.requirement, result.spec, rendered
         )
     )
 

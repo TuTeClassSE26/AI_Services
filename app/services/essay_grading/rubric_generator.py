@@ -43,6 +43,9 @@ def sanitize_latex_text(text: str | None) -> str | None:
     text = text.replace("\f", "\\f")
     text = text.replace("\b", "\\b")
     text = text.replace("\v", "\\v")
+    # LLM JSON can contain NUL and other C0 controls. PostgreSQL text rejects
+    # NUL, and the remaining controls have no meaning in a rubric.
+    text = re.sub(r"[\x00-\x08\x0e-\x1f]", "", text)
 
     # Restore \t if followed by common latex command start characters
     text = re.sub(r"\t(ext|heta|an|imes|riangle|au)", r"\\t\1", text)

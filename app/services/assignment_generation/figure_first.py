@@ -5,12 +5,17 @@ from __future__ import annotations
 import re
 
 from app.schemas.assignment_generation import (
+    EssayDraft,
     FigureSourceDraft,
     GeneratedEssay,
     GeneratedMcq,
     GeneratedTrueFalse,
+    McqDraft,
+    McqDraftWithSolution,
     QuestionBlueprint,
     QuestionKind,
+    TrueFalseDraft,
+    TrueFalseDraftWithSolution,
     VerificationStatus,
     VisualRole,
 )
@@ -33,6 +38,120 @@ in exactly the same shape as the example (same keywords, explicit numbers, formu
 Change the numbers. Do not write a question, a solution, or any instruction to the student.
 Do not use $ signs or LaTeX commands."""
 
+
+class FigureMcqDraft(McqDraft):
+    """One-call MCQ draft with its figure source."""
+
+    figure_source: str
+
+
+class FigureMcqDraftWithSolution(McqDraftWithSolution):
+    """One-call MCQ draft with an unverified answer and figure source."""
+
+    figure_source: str
+
+
+class FigureTrueFalseDraft(TrueFalseDraft):
+    """One-call true/false draft with its figure source."""
+
+    figure_source: str
+
+
+class FigureTrueFalseDraftWithSolution(TrueFalseDraftWithSolution):
+    """One-call true/false draft with unverified verdicts and figure source."""
+
+    figure_source: str
+
+
+class FigureEssayDraft(EssayDraft):
+    """One-call essay stem with its figure source."""
+
+    figure_source: str
+
+
+async def generate_figure_question_draft(
+    llm: StructuredLLM,
+    blueprint: QuestionBlueprint,
+    context: GenerationContext,
+    family: FigureFamily,
+    *,
+    include_solution: bool,
+    example: str,
+) -> (
+    FigureMcqDraft
+    | FigureMcqDraftWithSolution
+    | FigureTrueFalseDraft
+    | FigureTrueFalseDraftWithSolution
+    | FigureEssayDraft
+):
+    """Write figure data and its dependent question in one model response."""
+    response_model: (
+        type[FigureMcqDraft]
+        | type[FigureMcqDraftWithSolution]
+        | type[FigureTrueFalseDraft]
+        | type[FigureTrueFalseDraftWithSolution]
+        | type[FigureEssayDraft]
+    )
+    if blueprint.question_type == QuestionKind.MCQ:
+        response_model = (
+            FigureMcqDraftWithSolution if include_solution else FigureMcqDraft
+        )
+        shape = "Write a stem and exactly four choices A-D."
+        shape += (
+            " Also return a short solution and one unverified model_answer label."
+            if include_solution
+            else " Do not return an answer or solution."
+        )
+    elif blueprint.question_type == QuestionKind.TRUE_FALSE:
+        response_model = (
+            FigureTrueFalseDraftWithSolution
+            if include_solution
+            else FigureTrueFalseDraft
+        )
+        shape = "Write a stem and four true/false statements."
+        shape += (
+            " Also return a short solution and unverified model_is_correct for each statement."
+            if include_solution
+            else " Do not return verdicts or a solution."
+        )
+    else:
+        response_model = FigureEssayDraft
+        shape = "Write only the essay problem stem; no answer or rubric."
+    parsed = await llm.create_structured_completion(
+        messages=[
+            {
+                "role": "system",
+                "content": (
+                    "Create one Vietnamese high-school math question with a figure. "
+                    "First choose figure_source: one or two short Vietnamese sentences, "
+                    "using exactly the example's shape and keywords, with changed numbers. "
+                    "Use plain text without LaTeX for figure_source. "
+                    "Then write the question from that exact figure_source. "
+                    "The student stem must refer to the figure and must not repeat its "
+                    "formulas, coordinates, or numeric data. "
+                    f"{shape} Do not reveal the figure data in student-facing text."
+                ),
+            },
+            {
+                "role": "user",
+                "content": (
+                    f"Chủ đề: {blueprint.topic}\n"
+                    f"Loại hình: {family.name}\n"
+                    f"Độ khó: {blueprint.difficulty.value}\n"
+                    f"Mẫu dữ kiện hình: {example}\n"
+                    "Kiến thức tham khảo (không chép đề mẫu):\n"
+                    f"{context.prompt_text or 'Không có mục tri thức phù hợp.'}\n"
+                ),
+            },
+        ],
+        response_model=response_model,
+        temperature=0.7,
+    )
+    if not isinstance(parsed, response_model):
+        raise TypeError("Figure question generator returned an unexpected payload")
+    return parsed
+
+
 _DATA_FRAGMENTS = (
     r"(?:y|f\s*\(\s*x\s*\))\s*=\s*[\dxyzt\s+\-*/^().√]+",
     r"\b[A-Z]\s*\(\s*-?\d[^)]*\)",
@@ -52,7 +171,11 @@ def figure_data_fragments(figure_source: str) -> list[str]:
     for pattern in _DATA_FRAGMENTS:
         for match in re.finditer(pattern, figure_source):
             compact = _compact(match.group(0)).rstrip(".,")
-            if len(compact) >= 3 and re.search(r"\d", compact) and compact not in fragments:
+            if (
+                len(compact) >= 3
+                and re.search(r"\d", compact)
+                and compact not in fragments
+            ):
                 fragments.append(compact)
     return fragments
 
@@ -60,7 +183,9 @@ def figure_data_fragments(figure_source: str) -> list[str]:
 def stem_leaks_figure_data(stem: str, figure_source: str) -> bool:
     """True when the stem restates data the student should read from the figure."""
     compact_stem = _compact(stem)
-    return any(fragment in compact_stem for fragment in figure_data_fragments(figure_source))
+    return any(
+        fragment in compact_stem for fragment in figure_data_fragments(figure_source)
+    )
 
 
 def stem_is_figure_dependent(stem: str, figure_source: str) -> bool:
@@ -70,7 +195,9 @@ def stem_is_figure_dependent(stem: str, figure_source: str) -> bool:
     )
 
 
-def _student_texts(question: GeneratedMcq | GeneratedTrueFalse | GeneratedEssay) -> list[str]:
+def _student_texts(
+    question: GeneratedMcq | GeneratedTrueFalse | GeneratedEssay,
+) -> list[str]:
     texts = [question.stem]
     if isinstance(question, GeneratedMcq):
         texts.extend(choice.content for choice in question.choices)
@@ -134,11 +261,15 @@ def salvage_figure_question(
     if isinstance(question, GeneratedMcq):
         updates["solution"] = strip_figure_data(question.solution, figure_source)
         if not updates["solution"]:
-            updates["solution"] = "Từ hình vẽ, chọn phương án đúng với đặc điểm của đồ thị."
+            updates["solution"] = (
+                "Từ hình vẽ, chọn phương án đúng với đặc điểm của đồ thị."
+            )
     elif isinstance(question, GeneratedTrueFalse):
         updates["solution"] = strip_figure_data(question.solution, figure_source)
     else:
-        updates["final_answer"] = strip_figure_data(question.final_answer, figure_source)
+        updates["final_answer"] = strip_figure_data(
+            question.final_answer, figure_source
+        )
     return question.model_copy(update=updates)
 
 
@@ -183,9 +314,11 @@ async def figure_domain(figure_source: str, question_type: QuestionKind) -> str 
     extracted = await RuleBasedProblemExtractor().extract_problem_data(snapshot)
     if not extracted.is_successful or extracted.candidate_data is None:
         return None
-    if not DefaultProblemValidator().validate_problem(
-        snapshot, extracted.candidate_data
-    ).is_valid:
+    if (
+        not DefaultProblemValidator()
+        .validate_problem(snapshot, extracted.candidate_data)
+        .is_valid
+    ):
         return None
     return extracted.candidate_data.domain
 

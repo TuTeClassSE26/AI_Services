@@ -13,13 +13,13 @@ from app.services.stem_visual.templates.right_triangle import (
 
 # Pyramids: S.ABCD, S.ABC, tứ diện ABCD
 PYRAMID_QUAD_PATTERNS: Final[list[str]] = [
-    r"(?:hình\s+chóp|chóp)\s+(?P<apex>[A-Z])\.(?P<base>[A-Z]{4})",
+    r"(?:hình\s+chóp|chóp|cho\s+)?(?P<apex>[A-Z])\.(?P<base>[A-Z]{4})",
     r"(?:hình\s+chóp|chóp)\s+(?:tứ\s+giác\s+đều\s+)?(?P<apex>[A-Z])(?P<base>[A-Z]{4})",
     r"(?:cho\s+)?hình\s+chóp\s+tứ\s+giác",
 ]
 
 PYRAMID_TRI_PATTERNS: Final[list[str]] = [
-    r"(?:hình\s+chóp|chóp)\s+(?P<apex>[A-Z])\.(?P<base>[A-Z]{3})",
+    r"(?:hình\s+chóp|chóp|tứ\s+diện)\s+(?P<apex>[A-Z])\.(?P<base>[A-Z]{3})",
     r"(?:hình\s+chóp|chóp)\s+(?:tam\s+giác\s+đều\s+)?(?P<apex>[A-Z])(?P<base>[A-Z]{3})",
     r"(?:tứ\s+diện|hình\s+chóp\s+tam\s+giác)\s+(?P<vertices>[A-Z]{4})",
     r"(?:cho\s+)?tứ\s+diện\s+(?P<vertices_t>[A-Z]{4})",
@@ -29,13 +29,16 @@ PYRAMID_TRI_PATTERNS: Final[list[str]] = [
 PRISM_TRI_PATTERNS: Final[list[str]] = [
     r"(?:hình\s+)?lăng\s+trụ\s+(?:tam\s+giác\s+)?(?P<bottom>[A-Z]{3})\.(?P<top>[A-Z]'?[A-Z]'?[A-Z]'?)",
     r"(?:hình\s+)?lăng\s+trụ\s+đứng\s+(?P<bottom_d>[A-Z]{3})\.(?P<top_d>[A-Z]'?[A-Z]'?[A-Z]'?)",
+    r"lăng\s+trụ\s+đứng",
+    r"lăng\s+trụ\s+tam\s+giác",
 ]
 
 BOX_QUAD_PATTERNS: Final[list[str]] = [
-    r"(?:hình\s+)?(?:hộp\s+chữ\s+nhật|lập\s+phương)\s+(?P<bottom>[A-Z]{4})\.(?P<top>[A-Z]'?[A-Z]'?[A-Z]'?[A-Z]'?)",
-    r"(?:hình\s+)?(?:hộp\s+chữ\s+nhật|lập\s+phương)\s+(?P<name>[A-Z]{4}[A-Z]'?[A-Z]'?[A-Z]'?[A-Z]'?)",
+    r"(?:hình\s+)?(?:hộp\s+chữ\s+nhật|lập\s+phương|hộp)\s+(?P<bottom>[A-Z]{4})\.(?P<top>[A-Z]'?[A-Z]'?[A-Z]'?[A-Z]'?)",
+    r"(?:hình\s+)?(?:hộp\s+chữ\s+nhật|lập\s+phương|hộp)\s+(?P<name>[A-Z]{4}[A-Z]'?[A-Z]'?[A-Z]'?[A-Z]'?)",
     r"hình\s+lập\s+phương",
     r"hình\s+hộp\s+chữ\s+nhật",
+    r"hình\s+hộp",
 ]
 
 PERPENDICULAR_EDGE_PATTERNS: Final[list[str]] = [
@@ -44,8 +47,8 @@ PERPENDICULAR_EDGE_PATTERNS: Final[list[str]] = [
 ]
 
 LENGTH_PATTERNS: Final[list[str]] = [
-    r"(?P<seg>[A-Z]{2})\s*=\s*(?P<val>\d+(?:[.,]\d+)?)\s*(?P<unit>cm|mm|dm|m)?",
-    r"(?:độ\s+dài\s+(?:cạnh\s+)?|cạnh\s+)(?P<seg_named>[A-Z]{2})\s*(?:bằng\s*|=\s*)(?P<val_named>\d+(?:[.,]\d+)?)\s*(?P<unit_named>cm|mm|dm|m)?",
+    r"(?P<seg>[A-Z]'?[A-Z]'?)\s*=\s*(?P<val>\d+(?:[.,]\d+)?)\s*(?P<unit>cm|mm|dm|m)?",
+    r"(?:độ\s+dài\s+(?:cạnh\s+)?|cạnh\s+)(?P<seg_named>[A-Z]'?[A-Z]'?)\s*(?:bằng\s*|=\s*)(?P<val_named>\d+(?:[.,]\d+)?)\s*(?P<unit_named>cm|mm|dm|m)?",
 ]
 
 UNKNOWN_PATTERNS: Final[list[str]] = [
@@ -90,17 +93,19 @@ def _extract_lengths(clean_stem: str) -> list[tuple[str, float, str]]:
             d = m.groupdict()
             seg = d.get("seg") or d.get("seg_named")
             val_str = d.get("val") or d.get("val_named")
-            unit = d.get("unit") or d.get("unit_named") or "cm"
+            unit = d.get("unit") or d.get("unit_named") or ""
             if not seg or not val_str:
                 continue
-            seg_norm = "".join(
-                sorted([normalize_point_id(seg[0]), normalize_point_id(seg[1])])
-            )
+            token = re.fullmatch(r"([A-Z]'?)([A-Z]'?)", seg)
+            if token is None:
+                continue
+            endpoints = tuple(part.replace("'", "p") for part in token.groups())
+            seg_norm = "".join(sorted(endpoints))
             if seg_norm in seen_segs:
                 continue
             try:
                 val = float(val_str.replace(",", "."))
-                results.append((seg, val, unit))
+                results.append(("".join(endpoints), val, unit))
                 seen_segs.add(seg_norm)
             except ValueError:
                 continue
@@ -130,7 +135,7 @@ def _extract_unknown(clean_stem: str) -> str:
 
 def parse_solid_geometry_evidence(stem: str) -> ParsedSolidGeometryEvidence:
     """Parse question stem against solid_geometry_v1 template grammar."""
-    clean_stem = stem.replace("$", "")
+    clean_stem = stem.replace("$", "").replace(r"\'", "'")
     edges: tuple[SolidEdge, ...] = ()
     all_vs: tuple[str, ...] = ()
 
@@ -154,12 +159,6 @@ def parse_solid_geometry_evidence(stem: str) -> ParsedSolidGeometryEvidence:
 
             perp = _extract_perpendicular(clean_stem)
             lengths = _extract_lengths(clean_stem)
-            if not lengths:
-                return ParsedSolidGeometryEvidence(
-                    match_status=TemplateMatchStatus.UNSUPPORTED,
-                    detail_code="UNSUPPORTED_VISUAL_SCOPE",
-                    reason="Solid geometry template requires concrete numerical edge lengths",
-                )
             unknown = _extract_unknown(clean_stem)
 
             # In standard SGK oblique projection for S.ABCD:
@@ -230,12 +229,6 @@ def parse_solid_geometry_evidence(stem: str) -> ParsedSolidGeometryEvidence:
 
             perp = _extract_perpendicular(clean_stem)
             lengths = _extract_lengths(clean_stem)
-            if not lengths:
-                return ParsedSolidGeometryEvidence(
-                    match_status=TemplateMatchStatus.UNSUPPORTED,
-                    detail_code="UNSUPPORTED_VISUAL_SCOPE",
-                    reason="Solid geometry template requires concrete numerical edge lengths",
-                )
             unknown = _extract_unknown(clean_stem)
 
             # In standard SGK oblique projection for S.ABC:
@@ -279,12 +272,6 @@ def parse_solid_geometry_evidence(stem: str) -> ParsedSolidGeometryEvidence:
 
             perp = _extract_perpendicular(clean_stem)
             lengths = _extract_lengths(clean_stem)
-            if not lengths:
-                return ParsedSolidGeometryEvidence(
-                    match_status=TemplateMatchStatus.UNSUPPORTED,
-                    detail_code="UNSUPPORTED_VISUAL_SCOPE",
-                    reason="Solid geometry template requires concrete numerical edge lengths",
-                )
             unknown = _extract_unknown(clean_stem)
 
             edges = (
@@ -321,12 +308,6 @@ def parse_solid_geometry_evidence(stem: str) -> ParsedSolidGeometryEvidence:
 
             perp = _extract_perpendicular(clean_stem)
             lengths = _extract_lengths(clean_stem)
-            if not lengths:
-                return ParsedSolidGeometryEvidence(
-                    match_status=TemplateMatchStatus.UNSUPPORTED,
-                    detail_code="UNSUPPORTED_VISUAL_SCOPE",
-                    reason="Solid geometry template requires concrete numerical edge lengths",
-                )
             unknown = _extract_unknown(clean_stem)
 
             # Hidden edges in standard oblique perspective: AB, AD, AA' (or A back-left)
@@ -344,6 +325,8 @@ def parse_solid_geometry_evidence(stem: str) -> ParsedSolidGeometryEvidence:
                 SolidEdge(t_vs[2], t_vs[3], style="solid"),  # C'D'
                 SolidEdge(t_vs[0], t_vs[3], style="solid"),  # A'D'
             )
+            if unknown == "AC":
+                edges += (SolidEdge(b_vs[0], b_vs[2], style="dashed"),)
 
             all_vs = b_vs + t_vs
             return ParsedSolidGeometryEvidence(

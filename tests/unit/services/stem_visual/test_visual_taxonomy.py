@@ -18,9 +18,7 @@ def test_taxonomy_has_ten_groups_and_sixty_four_case_budget():
     assert [definition.family for definition in FAMILIES] == list(VisualFamily)
     assert sum(definition.minimum_cases for definition in FAMILIES) == 64
     acceptance = (
-        Path(__file__).resolve().parents[4]
-        / "docs"
-        / "STEM_VISUAL_MASTER_SPEC.md"
+        Path(__file__).resolve().parents[4] / "docs" / "STEM_VISUAL_MASTER_SPEC.md"
     ).read_text(encoding="utf-8")
     ids = re.findall(r"\| (G\d+-\d{2}) \|", acceptance)
     assert len(ids) == len(set(ids)) == 64

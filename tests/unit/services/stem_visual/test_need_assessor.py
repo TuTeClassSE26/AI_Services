@@ -51,8 +51,8 @@ def test_need_assessor_unsupported_3d_scope():
     snap = make_snapshot("Cho hình chóp S.ABCD có đáy là hình vuông cạnh a.")
     res = assessor.assess_need(snap, policy=VisualPolicy.AUTO)
 
-    assert res.status == VisualStatus.UNSUPPORTED
-    assert res.detail_code == "UNSUPPORTED_VISUAL_SCOPE"
+    assert res.status == VisualStatus.NOT_REQUIRED
+    assert res.is_required is False
 
 
 def test_need_assessor_supported_2d_triangle():

@@ -185,7 +185,13 @@ def parse_right_triangle_evidence(stem: str) -> ParsedTemplateEvidence:
         )
 
     v1, v2, v3 = tri_name[0], tri_name[1], tri_name[2]
-    if not right_vertex or right_vertex not in tri_name:
+    if not right_vertex:
+        return ParsedTemplateEvidence(
+            match_status=TemplateMatchStatus.UNSUPPORTED,
+            detail_code="UNSUPPORTED_VISUAL_SCOPE",
+            reason="Triangle has no stated right-angle vertex",
+        )
+    if right_vertex not in tri_name:
         return ParsedTemplateEvidence(
             match_status=TemplateMatchStatus.INVALID,
             detail_code="PROBLEM_DATA_INCOMPLETE",

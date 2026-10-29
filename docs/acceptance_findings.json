@@ -1,0 +1,102 @@
+{
+  "T10-C03-B05-L3": {
+    "svg_sha256": "33482cf5a51866ea42dbf5de9efa5ee213b1b18fbea5615f04edfe5b9d9ae872",
+    "reason": "SVG shows the 5π/6 ray but omits H and its perpendicular projection from M onto Ox."
+  },
+  "T10-C03-B06-L3": {
+    "svg_sha256": "a974584b95d9a2a9c9e9a1d946862298bc9369df2fe07087b9f3b288b1c31720",
+    "reason": "SVG is a generic circle with O and A; it omits triangle ABC, altitude AH, median AM and circumcircle required by the stem."
+  },
+  "T10-C04-B07-L1": {
+    "svg_sha256": "a76d5cb33032746fdc5f600c8297ba981d4db9ef1de20d5a0c41af96d226623b",
+    "reason": "Parallelogram has no arrowhead on AB or DC, so the two requested directed vectors are absent."
+  },
+  "T10-C04-B09-L1": {
+    "svg_sha256": "9da1dcdc4a2e6bd05960b864669dc9939778d9de9fd8b8bc70bb8270cd48af15",
+    "reason": "SVG labels only A and B; point M=(2,0) and vector AM are missing."
+  },
+  "T10-C05-B14-L3": {
+    "svg_sha256": "55c2a7d013f7dd32602e8792085924f978bb32fffca91752866859ef7958a76d",
+    "reason": "SVG shows only endpoints 1 and 8 on a line; it omits the box, median and quartile marks Q1=2, Q2=3.5, Q3=6."
+  },
+  "T10-C06-B17-L3": {
+    "svg_sha256": "30a727de0495560cdd4adfabbfa68a49be917b806cfcf0bda238c23a011b50d1",
+    "reason": "SVG contains the interval [-1,2] but omits the requested parabola or sign chart."
+  },
+  "T10-C06-B18-L3": {
+    "svg_sha256": "099f55129795083871b32958fe4ec213438604bc928095151c2184b833b3c3d3",
+    "reason": "SVG contains an absolute-value V graph but omits the second graph y=2-x² required to illustrate the intersections."
+  },
+  "T10-C08-B23-L3": {
+    "svg_sha256": "2637d42ad1f5d60ebbc45e4db7ae0c1f29c00db4e18c3e45e3b475e461b13143",
+    "reason": "Generic 2×2 tree omits the third first-stage letter C and the six distinct letter-digit outcomes."
+  },
+  "T10-C09-B26-L1": {
+    "svg_sha256": "2637d42ad1f5d60ebbc45e4db7ae0c1f29c00db4e18c3e45e3b475e461b13143",
+    "reason": "Generic 2×2 tree omits four die outcomes under each coin branch; the experiment requires 12 distinct leaves."
+  },
+  "T10-C09-B26-L3": {
+    "svg_sha256": "2a6435b577472a40580e2c721310badbfa50c3e11c0fec870e434f072c81aaf2",
+    "reason": "SVG shows six labeled lattice points rather than a 2×3 grid of six numbered cells."
+  },
+  "T10-C09-B27-L1": {
+    "svg_sha256": "272608065e0c70da6434fda5ddf13e87df7d3829fc47b86ef9bfd1f2dd392c5d",
+    "reason": "SVG is a number line with 1–4, not a spinner circle divided into four equal 90-degree sectors."
+  },
+  "T10-C09-B27-L3": {
+    "svg_sha256": "9a9279d3244a5f0410f79f625f2f187276950db7bb28b977f6fd71555dbbe429",
+    "reason": "SVG is an undivided square; the required 4×4 grid and eight alternating shaded cells are absent."
+  },
+  "T11-C02-B06-L1": {
+    "svg_sha256": "62f4f13d508eb4e45be0be48688ad6c5fdbf66b8e774c7f86d4574793197ae50",
+    "reason": "Generic rectangle omits the four staircase rows of 2, 4, 6 and 8 unit squares."
+  },
+  "T11-C04-B10-L1": {
+    "svg_sha256": "134581558a8828877695898bb24bf2a2ba22e2d4cc78ee9e8b5dc08c36904ce3",
+    "reason": "Tetrahedron omits M on AB and the required CM and DM auxiliary segments."
+  },
+  "T11-C04-B10-L3": {
+    "svg_sha256": "2793ec03531d93815c050558e8e4254ce5f15f490b7e25dc3800da0b00e3af07",
+    "reason": "Pyramid omits O at the intersection of AC and BD and the required SO intersection line."
+  },
+  "T11-C04-B11-L1": {
+    "svg_sha256": "387a8d19ed0f95898fbd297d543daa1aa96159c46f02817e4b640044053b1c5f",
+    "reason": "Pyramid omits M and N as midpoints of SA and SB and the MN segment."
+  },
+  "T11-C07-B23-L3": {
+    "svg_sha256": "387a8d19ed0f95898fbd297d543daa1aa96159c46f02817e4b640044053b1c5f",
+    "reason": "Pyramid omits base center O and the required SO perpendicular to the base."
+  },
+  "T11-C08-B30-L1": {
+    "svg_sha256": "2637d42ad1f5d60ebbc45e4db7ae0c1f29c00db4e18c3e45e3b475e461b13143",
+    "reason": "Generic R-A/B tree omits two heads/tails event levels and their 1/2 branch probabilities."
+  },
+  "T11-C08-B30-L3": {
+    "svg_sha256": "2637d42ad1f5d60ebbc45e4db7ae0c1f29c00db4e18c3e45e3b475e461b13143",
+    "reason": "Generic R-A/B tree omits independent success/failure labels and 0.8/0.2 branch probabilities."
+  },
+  "T12-C01-B05-L1": {
+    "svg_sha256": "3c12cf2d67dd8f01fe3a74cbe82112ddc2126630ae1d8d427712424b2362bde8",
+    "reason": "Rectangle has no x and 10-x side labels required by the fixed-perimeter model."
+  },
+  "T12-C01-B05-L3": {
+    "svg_sha256": "9a9279d3244a5f0410f79f625f2f187276950db7bb28b977f6fd71555dbbe429",
+    "reason": "Generic rectangle omits four equal square corner cuts and the open box net."
+  },
+  "T12-C02-B08-L3": {
+    "svg_sha256": "134581558a8828877695898bb24bf2a2ba22e2d4cc78ee9e8b5dc08c36904ce3",
+    "reason": "Generic tetrahedron omits the three mutually perpendicular coordinate edges at A."
+  },
+  "T12-C06-B18-L3": {
+    "svg_sha256": "2637d42ad1f5d60ebbc45e4db7ae0c1f29c00db4e18c3e45e3b475e461b13143",
+    "reason": "Generic R-A/B tree omits red/blue event names and draw-without-replacement conditional probabilities."
+  },
+  "T12-C06-B19-L1": {
+    "svg_sha256": "2637d42ad1f5d60ebbc45e4db7ae0c1f29c00db4e18c3e45e3b475e461b13143",
+    "reason": "Generic R-A/B tree omits machine probabilities and defect/no-defect conditional probabilities."
+  },
+  "T12-C06-B19-L3": {
+    "svg_sha256": "2637d42ad1f5d60ebbc45e4db7ae0c1f29c00db4e18c3e45e3b475e461b13143",
+    "reason": "Generic R-A/B tree omits disease prior and positive-test conditional probabilities."
+  }
+}

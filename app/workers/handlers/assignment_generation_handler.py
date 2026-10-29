@@ -1,5 +1,8 @@
 """RabbitMQ handler for assignment generation jobs."""
 
+import re
+from typing import Any
+
 from app.messaging.publisher import MessagePublisher
 from app.schemas.assignment_generation import (
     ASSIGNMENT_GENERATION_COMPLETED_ROUTING_KEY,
@@ -12,6 +15,19 @@ from app.schemas.assignment_generation import (
 )
 from app.schemas.jobs import BaseJobMessage
 from app.services.assignment_generation.pipeline import AssignmentGenerationPipeline
+
+_NON_TEXT_CONTROLS = re.compile(r"[\x00-\x08\x0b-\x1f]")
+
+
+def _strip_non_text_controls(value: Any) -> Any:
+    """Keep generated JSON safe for PostgreSQL text and jsonb columns."""
+    if isinstance(value, str):
+        return _NON_TEXT_CONTROLS.sub("", value)
+    if isinstance(value, list):
+        return [_strip_non_text_controls(item) for item in value]
+    if isinstance(value, dict):
+        return {key: _strip_non_text_controls(item) for key, item in value.items()}
+    return value
 
 
 class AssignmentGenerationHandler:
@@ -50,7 +66,12 @@ class AssignmentGenerationHandler:
             AssignmentGenerationCompleted(
                 job_id=job.job_id,
                 correlation_id=job.correlation_id,
-                questions=result.questions,
+                questions=[
+                    type(question).model_validate(
+                        _strip_non_text_controls(question.model_dump())
+                    )
+                    for question in result.questions
+                ],
             ),
         )
 

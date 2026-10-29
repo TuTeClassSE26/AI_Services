@@ -114,8 +114,8 @@ async def test_general_triangle_pipeline_execution():
     renderer = TikzSvgRenderer("sha256:" + "0" * 64)
     tikz_res = renderer.render(spec)
     assert tikz_res.is_successful is True
-    assert tikz_res.source_tex is not None
-    assert "\\begin{tikzpicture}" in tikz_res.source_tex
+    assert tikz_res.source_tex is None
+    assert tikz_res.renderer_engine == "native_svg"
 
     # G7-G9 verification
     verifier = StrictTriangleSvgVerifier()

@@ -728,7 +728,7 @@ def build_worker_runtime(
             SharedVisualStore(
                 S3Client(settings), profile=settings.stem_visual_storage_profile
             ),
-            TikzSvgRenderer(settings.stem_visual_renderer_image),
+            TikzSvgRenderer(),
             renderer_version=settings.stem_visual_renderer_version,
             config_version=settings.stem_visual_config_version,
         )
