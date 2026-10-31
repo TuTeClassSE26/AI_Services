@@ -29,16 +29,9 @@ def _model_solution(draft: object) -> str:
     return solution.strip()
 
 
-_REFERENCE_MAX_CHARS = 3000
-
 _MCQ_SYSTEM = """\
 You review one Vietnamese high-school multiple-choice math item.
 Solve the stem with a concrete calculation.
-
-Curriculum / reference knowledge (when provided) is AUTHORITATIVE for notation
-and conventions (for example y^2=2px has focus (p/2,0) and directrix x=-p/2).
-Do not replace a supplied curriculum convention with another textbook form
-(such as y^2=4ax with focus (a,0)) when the reference uses the Vietnamese form.
 
 List EVERY choice label that is mathematically valid for the stem in
 valid_choice_labels (not only the intended key). Meta-answers like
@@ -47,7 +40,9 @@ a well-posed unique-answer stem; if two equations both satisfy "goes through M",
 list both labels.
 
 If the item is already correct (exactly one valid choice among A–D, and
-model_answer matches that choice), set is_correct=true and return the same item.
+model_answer matches that choice), set is_correct=true.
+Leave stem, choices, solution, model_answer, and notes empty.
+Do not repeat the stem, the choices, or the solution.
 If anything is wrong (0 or ≥2 valid choices, wrong key, bad stem, bad math,
 missing correct option), set is_correct=false and return a corrected item:
 - Keep the same problem type / method; only change numbers or choices as needed.
@@ -57,15 +52,12 @@ missing correct option), set is_correct=false and return a corrected item:
 - solution must briefly justify the correct choice.
 If hidden figure data is provided, use it only to check the math. Never copy its
 formulas, coefficients, or coordinates into stem, choices, or solution.
-Keep notes under 120 characters.
+When is_correct is false, keep notes under 120 characters.
 """
 
 _ESSAY_SYSTEM = """\
 You review one Vietnamese high-school essay math item and its final_answer.
 Solve the stem yourself.
-
-Curriculum / reference knowledge (when provided) is AUTHORITATIVE for notation
-and conventions. Do not swap curriculum conventions for another textbook form.
 
 If the stem asks the student to find/identify an object (intersection point,
 solution, maximum, minimum, a named point A, etc.) but that object does NOT
@@ -73,10 +65,14 @@ exist given the stem data, set stem_invalid=true. Do NOT only rewrite
 final_answer to say "no intersection" / "does not exist" while leaving a
 broken stem that still asks to find that object.
 
-If the stem is solvable and final_answer is correct, set is_correct=true and
-stem_invalid=false, and return the same final_answer.
-If the stem is solvable but final_answer is wrong, set is_correct=false,
-stem_invalid=false, and return a corrected final_answer for THIS stem.
+If the stem is solvable and the supplied working is correct, set is_correct=true
+and stem_invalid=false.
+If the stem is solvable but the supplied working is wrong, set is_correct=false
+and stem_invalid=false, and correct the result.
+final_answer is the short key shown to the teacher, not the working.
+Return only the final result of each quantity the stem asks for, one line each,
+in LaTeX. Do not include derivations, the word "vì", or intermediate steps.
+Drop that working even when the supplied final_answer is already correct.
 Keep notes under 120 characters.
 """
 
@@ -96,15 +92,38 @@ class StructuredLLM(Protocol):
 
 
 class McqReviewFixResult(APIModel):
-    """Accepted or corrected MCQ draft."""
+    """Accepted or corrected MCQ draft.
+
+    A correct item leaves the question fields empty. Those fields are filled
+    only when the item must be replaced.
+    """
 
     is_correct: bool = False
-    stem: str = Field(min_length=1)
-    choices: list[McqChoice] = Field(min_length=2)
-    solution: str = ""
-    model_answer: str = Field(min_length=1, max_length=4)
-    valid_choice_labels: list[str] = Field(default_factory=list)
-    notes: str = ""
+    stem: str = Field(
+        default="",
+        description="Empty when is_correct is true. Corrected stem otherwise.",
+    )
+    choices: list[McqChoice] = Field(
+        default_factory=list,
+        description="Empty when is_correct is true. Corrected choices otherwise.",
+    )
+    solution: str = Field(
+        default="",
+        description="Empty when is_correct is true. Corrected solution otherwise.",
+    )
+    model_answer: str = Field(
+        default="",
+        max_length=4,
+        description="Empty when is_correct is true. Corrected label otherwise.",
+    )
+    valid_choice_labels: list[str] = Field(
+        default_factory=list,
+        description="Every mathematically valid choice label. Labels only, no choice text.",
+    )
+    notes: str = Field(
+        default="",
+        description="Empty when is_correct is true. Otherwise at most 120 characters.",
+    )
 
 
 class EssayReviewFixResult(APIModel):
@@ -112,7 +131,13 @@ class EssayReviewFixResult(APIModel):
 
     is_correct: bool = False
     stem_invalid: bool = False
-    final_answer: str = ""
+    final_answer: str = Field(
+        default="",
+        description=(
+            "Short final results only, one line per asked quantity, in LaTeX. "
+            "No derivation or intermediate steps."
+        ),
+    )
     notes: str = ""
 
 
@@ -122,13 +147,6 @@ def _student_stem_and_hidden(stem: str) -> tuple[str, str]:
     if FIGURE_DATA_MARKER in stem:
         hidden = stem.split(FIGURE_DATA_MARKER, 1)[1].strip()
     return student, hidden
-
-
-def _clip_reference(reference_text: str) -> str:
-    text = (reference_text or "").strip()
-    if len(text) <= _REFERENCE_MAX_CHARS:
-        return text
-    return text[: _REFERENCE_MAX_CHARS - 20] + "\n…[truncated]…"
 
 
 def _normalize_labels(labels: list[str], allowed: set[str]) -> list[str]:
@@ -143,8 +161,6 @@ def _normalize_labels(labels: list[str], allowed: set[str]) -> list[str]:
 async def review_and_fix_mcq(
     llm: StructuredLLM,
     draft: McqDraft,
-    *,
-    reference_text: str = "",
 ) -> tuple[McqDraftWithSolution | None, list[str]]:
     """Return (fixed draft, reject reasons). Draft is None when unusable."""
     choice_lines = "\n".join(
@@ -152,12 +168,6 @@ async def review_and_fix_mcq(
     )
     model_answer = _model_answer(draft) or "(missing)"
     solution = _model_solution(draft) or "(missing)"
-    reference = _clip_reference(reference_text)
-    reference_block = (
-        f"\n\nCurriculum / reference knowledge (authoritative):\n{reference}\n"
-        if reference
-        else ""
-    )
     student_stem, hidden_figure = _student_stem_and_hidden(draft.stem)
     hidden_block = ""
     if hidden_figure:
@@ -169,15 +179,15 @@ async def review_and_fix_mcq(
             f"{hidden_figure}\n\n"
         )
     user = (
-        "Review this MCQ. Return is_correct=true if already fine, otherwise return "
-        "the corrected full item (stem, four choices, solution, model_answer). "
+        "Review this MCQ. If it is already correct, return is_correct=true and "
+        "valid_choice_labels only. Leave stem, choices, solution, model_answer, "
+        "and notes empty. If it is wrong, return the corrected full item. "
         "Always fill valid_choice_labels with every mathematically valid choice.\n\n"
         f"Stem:\n{student_stem}\n\n"
         f"{hidden_block}"
         f"Choices:\n{choice_lines}\n\n"
         f"Claimed model_answer: {model_answer}\n"
         f"Claimed solution:\n{split_figure_data(solution)}"
-        f"{reference_block}"
     )
     result = await llm.create_structured_completion(
         [{"role": "system", "content": _MCQ_SYSTEM}, {"role": "user", "content": user}],
@@ -185,6 +195,36 @@ async def review_and_fix_mcq(
         temperature=0.0,
     )
     assert isinstance(result, McqReviewFixResult)
+    draft_choices = [
+        McqChoice(label=choice.label.strip().upper(), content=choice.content.strip())
+        for choice in draft.choices
+        if choice.content.strip()
+    ]
+    claimed = _model_answer(draft)
+    if result.is_correct:
+        allowed = {choice.label for choice in draft_choices}
+        valid = _normalize_labels(result.valid_choice_labels, allowed)
+        echoed = (result.model_answer or "").strip().upper()
+        reasons: list[str] = []
+        if len(valid) > 1:
+            reasons.append(MULTIPLE_VALID_CHOICES)
+            label = claimed if claimed in allowed else valid[0]
+        elif len(valid) == 1:
+            label = valid[0]
+        elif echoed in allowed:
+            label = echoed
+        else:
+            label = claimed
+        if label not in allowed or len(draft_choices) < 2:
+            return None, [LLM_REVIEW_FIX_FAILED]
+        fixed = McqDraftWithSolution(
+            stem=student_stem,
+            choices=draft_choices,
+            solution=split_figure_data(solution) or "Correct.",
+            model_answer=label,
+        )
+        return fixed, reasons
+
     label = (result.model_answer or "").strip().upper()
     choices = [
         McqChoice(label=choice.label.strip().upper(), content=choice.content.strip())
@@ -201,52 +241,26 @@ async def review_and_fix_mcq(
         reasons.append(MULTIPLE_VALID_CHOICES)
     elif len(valid) == 0 or label not in valid:
         reasons.append(MISSING_CORRECT_CHOICE)
-
-    if result.is_correct:
-        draft_choices = [
-            McqChoice(label=choice.label.strip().upper(), content=choice.content.strip())
-            for choice in draft.choices
-            if choice.content.strip()
-        ]
-        fixed = McqDraftWithSolution(
-            stem=student_stem,
-            choices=draft_choices or choices,
-            solution=split_figure_data(solution) or (result.solution or "Correct.").strip(),
-            model_answer=label,
-        )
-    else:
-        fixed = McqDraftWithSolution(
-            stem=split_figure_data(result.stem.strip() or draft.stem),
-            choices=choices,
-            solution=split_figure_data(
-                (result.solution or solution or "Correct.").strip()
-            ),
-            model_answer=label,
-        )
-    if reasons:
-        return fixed, reasons
-    return fixed, []
+    fixed = McqDraftWithSolution(
+        stem=split_figure_data(result.stem.strip() or draft.stem),
+        choices=choices,
+        solution=split_figure_data((result.solution or solution or "Correct.").strip()),
+        model_answer=label,
+    )
+    return fixed, reasons
 
 
 async def review_and_fix_essay(
     llm: StructuredLLM,
     stem: str,
     final_answer: str,
-    *,
-    reference_text: str = "",
 ) -> EssayReviewFixResult:
     """Accept, correct final_answer, or flag an invalid stem."""
-    reference = _clip_reference(reference_text)
-    reference_block = (
-        f"\n\nCurriculum / reference knowledge (authoritative):\n{reference}\n"
-        if reference
-        else ""
-    )
     user = (
         "Review this essay item. If the stem asks for a non-existent object, set "
-        "stem_invalid=true. Otherwise return is_correct / corrected final_answer.\n\n"
+        "stem_invalid=true. Otherwise return is_correct and a corrected final_answer "
+        "that contains only the final results, not the working.\n\n"
         f"Stem:\n{stem}\n\nFinal answer:\n{final_answer or '(empty)'}"
-        f"{reference_block}"
     )
     result = await llm.create_structured_completion(
         [

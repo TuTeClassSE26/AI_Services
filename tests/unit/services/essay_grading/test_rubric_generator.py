@@ -132,7 +132,44 @@ async def test_rubric_generator_calls_llm_when_similarity_below_threshold(
 
     assert result.question_id == "q_test_02"
     assert result.similarity_score == 0.75
+    assert result.matched_chunk_id == "chunk_101"
     mock_llm_client.create_structured_completion.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_low_similarity_chunk_is_not_sent_to_the_rubric_prompt(
+    mock_retrieval_service,
+    mock_llm_client,
+    sample_match_item,
+):
+    sample_match_item.final_score = 0.41
+    sample_match_item.payload.core_concept = "Miền nghiệm hệ bất phương trình"
+    mock_retrieval_service.retrieve_reference_rubrics.return_value = [sample_match_item]
+    mock_llm_client.create_structured_completion.return_value = (
+        LLMRubricSynthesisOutput(
+            core_concept="Định lí sin",
+            final_answer="AC",
+            strategy_steps=["Tính góc"],
+            method_name="Giải tam giác",
+            checkpoints=[
+                SemanticCheckpoint(
+                    step_order=1, name="Góc", expected_outcome="49 độ"
+                )
+            ],
+        )
+    )
+    service = RubricGeneratorService(mock_retrieval_service, mock_llm_client)
+    result = await service.generate_rubric_for_question(
+        raw_problem="Tính độ rộng con sông.",
+        question_id="q_low",
+        subject="Toán",
+        grade=10,
+    )
+    messages = mock_llm_client.create_structured_completion.call_args.kwargs["messages"]
+    prompt = messages[1]["content"]
+    assert "ĐỘ TƯƠNG ĐỒNG THẤP" not in prompt
+    assert "Miền nghiệm" not in prompt
+    assert result.matched_chunk_id is None
 
 
 @pytest.mark.asyncio

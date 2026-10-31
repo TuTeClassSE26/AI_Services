@@ -29,12 +29,197 @@ from app.services.embedding_service import EmbeddingService
 logger = logging.getLogger(__name__)
 
 
+_REQUIREMENT_OPENERS = (
+    "nhận biết được",
+    "thực hiện được",
+    "giải thích được",
+    "mô tả được",
+    "biểu thị được",
+    "vận dụng được",
+    "biết vận dụng",
+    "xác định được",
+    "nắm vững được",
+    "nắm được",
+    "nắm vững",
+    "hiểu được",
+    "tính được",
+    "biết được",
+    "nhận biết",
+    "thực hiện",
+    "giải thích",
+    "mô tả",
+    "biểu thị",
+    "xác định",
+    "vận dụng",
+)
+_REQUIREMENT_STOPWORDS = frozenset(
+    {
+        "các",
+        "của",
+        "một",
+        "trong",
+        "và",
+        "với",
+        "vào",
+        "việc",
+        "cho",
+        "từ",
+        "đến",
+        "bằng",
+        "khi",
+        "có",
+        "để",
+        "trên",
+        "được",
+        "này",
+        "những",
+        "sau",
+        "hoặc",
+        "theo",
+        "về",
+        "đây",
+        "nào",
+        "hai",
+    }
+)
+_WORD_RE = re.compile(r"[0-9a-zà-ỹ]+", re.IGNORECASE)
+_MIN_REQUIREMENT_HITS = 2
+
+
 def tokenize_topic_filters(topic: str | None) -> list[str] | None:
     """Split a teacher topic string into filter tokens for Metadata.topic matching."""
     if topic is None:
         return None
     parts = [part.strip() for part in re.split(r"[,;]", topic) if part.strip()]
     return parts or None
+
+
+def requirement_match_tokens(text: str | None) -> list[str]:
+    """Keep content words, including short compounds such as tọa độ or vô hướng."""
+    if text is None or not text.strip():
+        return []
+    lowered = text.strip().lower()
+    for opener in sorted(_REQUIREMENT_OPENERS, key=len, reverse=True):
+        if lowered.startswith(opener):
+            lowered = lowered[len(opener) :].lstrip(" :.-")
+            break
+    tokens: list[str] = []
+    seen: set[str] = set()
+    for word in _WORD_RE.findall(lowered):
+        if len(word) < 2 or word in _REQUIREMENT_STOPWORDS or word in seen:
+            continue
+        seen.add(word)
+        tokens.append(word)
+    return _expand_math_aliases(tokens)
+
+
+def lesson_phrase_tokens(text: str | None) -> list[str]:
+    """Tokens of the lesson phrase after the last colon.
+
+    ``Thực hiện được các phép toán trên vectơ: tích của một số với vectơ``
+    keeps ``tích`` and ``số``. The framing ``phép toán`` stays out of the
+    same-lesson match. With no colon, the whole requirement is the phrase.
+    """
+    if text is None or not text.strip():
+        return []
+    stripped = text.strip()
+    phrase = stripped
+    if ":" in stripped:
+        tail = stripped.rsplit(":", 1)[1].strip()
+        if tail:
+            phrase = tail
+    return requirement_match_tokens(phrase)
+
+
+def _expand_math_aliases(tokens: list[str]) -> list[str]:
+    """Map common rephrasings onto the wording used in lesson titles."""
+    found = set(tokens)
+    extra: list[str] = []
+    # "phép nhân vectơ với một số" is the lesson "tích của một vectơ với một số".
+    # "nhân vô hướng" stays a dot product and must not gain the scalar-multiplication cue.
+    if "nhân" in found and "hướng" not in found and "số" in found:
+        extra.append("tích")
+    if "nhân" in found and "hướng" in found:
+        extra.append("tích")
+    return tokens + [token for token in extra if token not in found]
+
+
+def _title_words(text: str | None) -> set[str]:
+    return set(_WORD_RE.findall((text or "").lower()))
+
+
+def distinctive_subtopic_hits(
+    topic: str | None,
+    sub_topic: str | None,
+    tokens: list[str],
+) -> int:
+    """Count requirement words that identify the lesson, not the shared chapter title."""
+    if not tokens:
+        return 0
+    chapter_words = _title_words(topic)
+    lesson_words = _title_words(sub_topic)
+    return sum(
+        1 for token in tokens if token in lesson_words and token not in chapter_words
+    )
+
+
+def title_matches_requirement(
+    topic: str | None,
+    sub_topic: str | None,
+    tokens: list[str],
+) -> bool:
+    """A lesson matches when two content words hit its title and not merely the chapter."""
+    if len(tokens) < _MIN_REQUIREMENT_HITS:
+        return False
+    return distinctive_subtopic_hits(topic, sub_topic, tokens) >= _MIN_REQUIREMENT_HITS
+
+
+_TITLE_CHARS = "0-9a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ"
+
+
+def _padded_words_sql(expr: str) -> str:
+    return f"' ' || regexp_replace(lower({expr}), '[^{_TITLE_CHARS}]+', ' ', 'g') || ' '"
+
+
+def _topic_hit_count_sql(
+    alias: str,
+    tokens_param: str,
+    whole_word_param: str,
+    distinctive_param: str,
+) -> str:
+    """SQL count of filter tokens found in a chapter title or a lesson title."""
+    topic_expr = f"coalesce({alias}.\"Metadata\"->>'topic','')"
+    sub_expr = f"coalesce({alias}.\"Metadata\"->>'sub_topic','')"
+    topic_words = _padded_words_sql(topic_expr)
+    lesson_words = _padded_words_sql(sub_expr)
+    either_words = _padded_words_sql(f"{topic_expr} || ' ' || {sub_expr}")
+    like_token = "LIKE '% ' || lower(trim(tok.token)) || ' %'"
+    return f"""(
+                            SELECT count(*)::int
+                            FROM unnest({tokens_param}::text[]) AS tok(token)
+                            WHERE length(trim(tok.token)) > 0
+                              AND (
+                                CASE
+                                  WHEN {distinctive_param}::boolean THEN
+                                    (
+                                      {lesson_words} {like_token}
+                                      AND NOT ({topic_words} {like_token})
+                                    )
+                                  WHEN {whole_word_param}::boolean THEN
+                                    ({either_words} {like_token})
+                                  ELSE
+                                    (
+                                      {alias}."Metadata"->>'topic' ILIKE '%' || tok.token || '%'
+                                      OR coalesce({alias}."Metadata"->>'sub_topic','') ILIKE '%' || tok.token || '%'
+                                      OR tok.token ILIKE '%' || coalesce({alias}."Metadata"->>'topic', '') || '%'
+                                      OR (
+                                        length(coalesce({alias}."Metadata"->>'sub_topic','')) > 0
+                                        AND tok.token ILIKE '%' || ({alias}."Metadata"->>'sub_topic') || '%'
+                                      )
+                                    )
+                                END
+                              )
+                        )"""
 
 
 class RubricCache:
@@ -284,6 +469,11 @@ class HybridRetrievalService:
         topic: str | None = None,
         doc_type: str | None = None,
         top_k: int = 3,
+        topic_tokens: list[str] | None = None,
+        min_topic_hits: int = 1,
+        whole_word_topic: bool = False,
+        distinctive_subtopic: bool = False,
+        chapter_titles: list[str] | None = None,
     ) -> list[RetrievalResultItem]:
         """Search reference rubrics matching query text and metadata constraints."""
         if top_k <= 0:
@@ -291,7 +481,13 @@ class HybridRetrievalService:
         if not query_text.strip():
             return []
 
-        cache_key = f"{subject}:{grade}:{topic}:{doc_type}:{top_k}:{query_text.strip()}"
+        token_key = ",".join(topic_tokens or [])
+        chapter_key = ",".join(chapter_titles or [])
+        cache_key = (
+            f"{subject}:{grade}:{topic}:{token_key}:{min_topic_hits}:"
+            f"{whole_word_topic}:{distinctive_subtopic}:{chapter_key}:"
+            f"{doc_type}:{top_k}:{query_text.strip()}"
+        )
         cached_result = self._cache.get(cache_key)
         if cached_result is not None:
             logger.debug("Rubric cache hit")
@@ -316,6 +512,11 @@ class HybridRetrievalService:
                 topic=topic,
                 doc_type=doc_type,
                 top_k=top_k,
+                topic_tokens=topic_tokens,
+                min_topic_hits=min_topic_hits,
+                whole_word_topic=whole_word_topic,
+                distinctive_subtopic=distinctive_subtopic,
+                chapter_titles=chapter_titles,
             )
             if top_results:
                 self._cache.set(cache_key, top_results)
@@ -423,11 +624,20 @@ class HybridRetrievalService:
         topic: str | None,
         doc_type: str | None,
         top_k: int,
+        topic_tokens: list[str] | None = None,
+        min_topic_hits: int = 1,
+        whole_word_topic: bool = False,
+        distinctive_subtopic: bool = False,
+        chapter_titles: list[str] | None = None,
     ) -> list[RetrievalResultItem]:
         """Run the topic-filtered hybrid query for one already embedded text."""
-        topic_tokens = tokenize_topic_filters(topic)
+        if topic_tokens is None:
+            topic_tokens = tokenize_topic_filters(topic)
+        if not chapter_titles:
+            chapter_titles = None
         if query_vector is not None:
-            sql = """
+            vector_topic_hits = _topic_hit_count_sql("kc", "$5", "$8", "$9")
+            sql = f"""
                 WITH vector_matches AS (
                     SELECT
                         kc."Id",
@@ -447,15 +657,11 @@ class HybridRetrievalService:
                         AND ($4::varchar IS NULL OR kc."DocType" = $4)
                         AND (
                             $5::text[] IS NULL
-                            OR EXISTS (
-                                SELECT 1
-                                FROM unnest($5::text[]) AS tok(token)
-                                WHERE length(trim(tok.token)) > 0
-                                  AND (
-                                    kc."Metadata"->>'topic' ILIKE '%' || tok.token || '%'
-                                    OR tok.token ILIKE '%' || coalesce(kc."Metadata"->>'topic', '') || '%'
-                                  )
-                            )
+                            OR {vector_topic_hits} >= $7
+                        )
+                        AND (
+                            $10::text[] IS NULL
+                            OR btrim(kc."Metadata"->>'topic') = ANY($10::text[])
                         )
                     ORDER BY kce."Embedding" <=> $1
                     LIMIT 40
@@ -480,9 +686,14 @@ class HybridRetrievalService:
                 doc_type,
                 topic_tokens,
                 top_k,
+                min_topic_hits,
+                whole_word_topic,
+                distinctive_subtopic,
+                chapter_titles,
             )
         else:
-            sql = """
+            lexical_topic_hits = _topic_hit_count_sql("kc", "$4", "$6", "$7")
+            sql = f"""
                 SELECT
                     kc."Id",
                     kc."Content",
@@ -498,15 +709,11 @@ class HybridRetrievalService:
                     AND ($3::varchar IS NULL OR kc."DocType" = $3)
                     AND (
                         $4::text[] IS NULL
-                        OR EXISTS (
-                            SELECT 1
-                            FROM unnest($4::text[]) AS tok(token)
-                            WHERE length(trim(tok.token)) > 0
-                              AND (
-                                kc."Metadata"->>'topic' ILIKE '%' || tok.token || '%'
-                                OR tok.token ILIKE '%' || coalesce(kc."Metadata"->>'topic', '') || '%'
-                              )
-                        )
+                        OR {lexical_topic_hits} >= $5
+                    )
+                    AND (
+                        $8::text[] IS NULL
+                        OR btrim(kc."Metadata"->>'topic') = ANY($8::text[])
                     )
                 ORDER BY kc."Id"
                 LIMIT 50;
@@ -517,6 +724,10 @@ class HybridRetrievalService:
                 grade,
                 doc_type,
                 topic_tokens,
+                min_topic_hits,
+                whole_word_topic,
+                distinctive_subtopic,
+                chapter_titles,
             )
 
         return map_retrieval_rows(

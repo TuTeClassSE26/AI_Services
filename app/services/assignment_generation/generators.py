@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -26,6 +27,13 @@ from app.schemas.assignment_generation import (
     TrueFalseDraftWithSolution,
 )
 from app.services.assignment_generation.context_builder import GenerationContext
+
+_SEQUENCE_PREFIX = re.compile(r"(?i)^\s*sequence\s*\d+\s*:\s*")
+
+
+def strip_sequence_prefix(stem: str) -> str:
+    """Drop an internal slot label the writer copied onto the student stem."""
+    return _SEQUENCE_PREFIX.sub("", stem, count=1).strip()
 
 
 @dataclass(frozen=True, slots=True)
@@ -63,6 +71,7 @@ _BATCH_DIVERSITY = """Each item must use different numbers and a different probl
 (not only swapped coefficients). Do not write two items that are the same survey pattern
 (e.g. two nearly identical parabola max/min problems). Prefer spreading across the Concept hints below.
 Match each item's sequence to the slot list. Return exactly one item per requested sequence.
+Put the sequence only in the sequence field. Do not write the word sequence or the slot number at the start of the stem.
 """
 
 _MCQ_SYSTEM = f"""You write one Vietnamese high-school math multiple-choice item.
@@ -163,7 +172,7 @@ async def generate_mcq_draft(
 async def generate_mcq_batch(
     llm: StructuredLLM,
     blueprints: list[QuestionBlueprint],
-    context: GenerationContext,
+    contexts: dict[int, GenerationContext],
     *,
     include_solution: bool,
 ) -> dict[int, McqDraft]:
@@ -175,7 +184,7 @@ async def generate_mcq_batch(
         _MCQ_BATCH_SYSTEM_WITH_SOLUTION if include_solution else _MCQ_BATCH_SYSTEM
     )
     parsed = await llm.create_structured_completion(
-        messages=_batch_messages(system_prompt, blueprints, context),
+        messages=_batch_messages(system_prompt, blueprints, contexts),
         response_model=response_model,
         temperature=0.7,
     )
@@ -210,7 +219,7 @@ async def generate_true_false_draft(
 async def generate_true_false_batch(
     llm: StructuredLLM,
     blueprints: list[QuestionBlueprint],
-    context: GenerationContext,
+    contexts: dict[int, GenerationContext],
     *,
     include_solution: bool,
 ) -> dict[int, TrueFalseDraft | TrueFalseDraftWithSolution]:
@@ -226,7 +235,7 @@ async def generate_true_false_batch(
         else _TRUE_FALSE_BATCH_SYSTEM
     )
     parsed = await llm.create_structured_completion(
-        messages=_batch_messages(system_prompt, blueprints, context),
+        messages=_batch_messages(system_prompt, blueprints, contexts),
         response_model=response_model,
         temperature=0.7,
     )
@@ -256,13 +265,13 @@ async def generate_essay_stem(
 async def generate_essay_stem_batch(
     llm: StructuredLLM,
     blueprints: list[QuestionBlueprint],
-    context: GenerationContext,
+    contexts: dict[int, GenerationContext],
 ) -> dict[int, EssayDraft]:
     """Generate essay stem batch."""
     if not blueprints:
         return {}
     parsed = await llm.create_structured_completion(
-        messages=_batch_messages(_ESSAY_BATCH_SYSTEM, blueprints, context),
+        messages=_batch_messages(_ESSAY_BATCH_SYSTEM, blueprints, contexts),
         response_model=EssayBatchDraft,
         temperature=0.7,
     )
@@ -289,7 +298,7 @@ def _messages(
     user = (
         f"Loại câu: {kind}\n"
         f"Chủ đề: {blueprint.topic}\n"
-        f"Độ khó: {blueprint.difficulty.value}\n"
+        f"Mức độ: {blueprint.difficulty.level_label()}\n"
         f"Điểm: {blueprint.score}\n"
         "Kiến thức tham khảo (không được chép đề mẫu):\n"
         f"{context.prompt_text or 'Không có mục tri thức phù hợp.'}\n"
@@ -354,32 +363,35 @@ def _constraint_block(constraints: RetryConstraints | None) -> str:
 def _batch_messages(
     system_prompt: str,
     blueprints: list[QuestionBlueprint],
-    context: GenerationContext,
+    contexts: dict[int, GenerationContext],
 ) -> list[dict[str, object]]:
     kind = {
         QuestionKind.MCQ: "trắc nghiệm",
         QuestionKind.TRUE_FALSE: "đúng/sai nhiều mệnh đề",
         QuestionKind.ESSAY: "tự luận",
     }[blueprints[0].question_type]
-    slot_lines = [
-        (
+    slot_blocks: list[str] = []
+    hint_parts: list[str] = []
+    for slot in blueprints:
+        context = contexts.get(slot.sequence) or GenerationContext()
+        hint_parts.append(context.prompt_text)
+        knowledge = context.prompt_text or "Không có mục tri thức phù hợp."
+        slot_blocks.append(
             f"- sequence={slot.sequence}; chủ đề: {slot.topic}; "
-            f"độ khó: {slot.difficulty.value}; điểm: {slot.score}"
+            f"mức độ: {slot.difficulty.level_label()}; điểm: {slot.score}\n"
+            "Kiến thức tham khảo của slot này (không được chép đề mẫu):\n"
+            f"{knowledge}"
         )
-        for slot in blueprints
-    ]
     sequences = ", ".join(str(slot.sequence) for slot in blueprints)
-    concept_hints = _concept_hints(context.prompt_text)
+    concept_hints = _concept_hints("\n".join(hint_parts))
     user = (
         f"Loại câu: {kind}\n"
         f"Số câu cần viết: {len(blueprints)}\n"
         f"Các sequence bắt buộc: {sequences}\n"
         "Danh sách slot:\n"
-        f"{chr(10).join(slot_lines)}\n"
+        f"{chr(10).join(slot_blocks)}\n"
         "Gợi ý phân tán dạng bài (Concept — chỉ định hướng, không chép đề mẫu):\n"
         f"{concept_hints}\n"
-        "Kiến thức tham khảo dùng chung (không được chép đề mẫu):\n"
-        f"{context.prompt_text or 'Không có mục tri thức phù hợp.'}\n"
         f"{_REGION_HINT}"
     )
     return [

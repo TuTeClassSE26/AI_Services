@@ -51,6 +51,7 @@ from app.services.assignment_generation.figure_first import (
     split_figure_data,
     with_figure_data,
 )
+from app.services.assignment_generation.latex_repair import repair_generated_item
 from app.services.assignment_generation.generators import (
     RetryConstraints,
     StructuredLLM,
@@ -60,6 +61,7 @@ from app.services.assignment_generation.generators import (
     generate_mcq_draft,
     generate_true_false_batch,
     generate_true_false_draft,
+    strip_sequence_prefix,
 )
 from app.services.assignment_generation.pattern_fingerprint import (
     PATTERN_DRIFT,
@@ -89,7 +91,10 @@ from app.services.assignment_generation.visual_affinity import (
     FIGURE_FAMILIES,
     pick_example,
 )
-from app.services.essay_grading.rubric_generator import RubricGeneratorService
+from app.services.essay_grading.rubric_generator import (
+    FULL_RAG_CONTEXT_MIN_SIMILARITY,
+    RubricGeneratorService,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -207,16 +212,19 @@ class AssignmentGenerationPipeline:
 
         for slots in groups.values():
             self._set_trace_phase("batch_generate")
-            context = await build_generation_context(
-                self._retrieval,
-                request,
-                slots[0],
-                exclude_chunk_ids=set(used_chunk_ids),
-            )
-            used_chunk_ids.update(context.chunk_ids)
+            contexts: dict[int, GenerationContext] = {}
+            for slot in slots:
+                slot_context = await build_generation_context(
+                    self._retrieval,
+                    request,
+                    slot,
+                    exclude_chunk_ids=set(used_chunk_ids),
+                )
+                contexts[slot.sequence] = slot_context
+                used_chunk_ids.update(slot_context.chunk_ids)
             try:
                 batch_questions = await self._generate_kind_batch(
-                    request, slots, context
+                    request, slots, contexts
                 )
             except Exception as error:
                 if not is_openai_prompt_rejected(error):
@@ -229,7 +237,9 @@ class AssignmentGenerationPipeline:
                     error,
                 )
                 batch_questions = {
-                    slot.sequence: _placeholder_question(slot, context.chunk_ids)
+                    slot.sequence: _placeholder_question(
+                        slot, contexts[slot.sequence].chunk_ids
+                    )
                     for slot in slots
                 }
             repaired = await self._repair_failed(
@@ -356,7 +366,6 @@ class AssignmentGenerationPipeline:
             slot,
             draft.stem,
             context.chunk_ids,
-            reference_text=context.prompt_text or "",
         )
         return self._apply_form_gate(question, context.source_problems)
 
@@ -370,7 +379,7 @@ class AssignmentGenerationPipeline:
         self,
         request: TeacherRequest,
         slots: list[QuestionBlueprint],
-        context: GenerationContext,
+        contexts: dict[int, GenerationContext],
     ) -> dict[int, GeneratedItem]:
         include_solution = self._settings.assignment_generation_include_solution
         kind = slots[0].question_type
@@ -381,13 +390,14 @@ class AssignmentGenerationPipeline:
             mcq_drafts = await generate_mcq_batch(
                 self._active_llm,
                 slots,
-                context,
+                contexts,
                 include_solution=include_solution,
             )
             for slot in slots:
                 mcq_draft = mcq_drafts.get(slot.sequence)
                 if mcq_draft is None:
                     continue
+                context = contexts[slot.sequence]
                 self._set_trace_phase("verify_mcq", slot.sequence)
                 try:
                     by_sequence[slot.sequence] = await self._finalize_mcq(
@@ -411,13 +421,14 @@ class AssignmentGenerationPipeline:
             tf_drafts = await generate_true_false_batch(
                 self._active_llm,
                 slots,
-                context,
+                contexts,
                 include_solution=include_solution,
             )
             for slot in slots:
                 tf_draft = tf_drafts.get(slot.sequence)
                 if tf_draft is None:
                     continue
+                context = contexts[slot.sequence]
                 self._set_trace_phase("verify_true_false", slot.sequence)
                 try:
                     by_sequence[slot.sequence] = await self._finalize_true_false(
@@ -443,12 +454,13 @@ class AssignmentGenerationPipeline:
                     )
             return by_sequence
 
-        stems = await generate_essay_stem_batch(self._active_llm, slots, context)
+        stems = await generate_essay_stem_batch(self._active_llm, slots, contexts)
 
         async def build_essay(slot: QuestionBlueprint) -> GeneratedEssay | None:
             draft = stems.get(slot.sequence)
             if draft is None:
                 return None
+            context = contexts[slot.sequence]
             self._set_trace_phase("rubric_essay", slot.sequence)
             try:
                 essay = await self._generate_essay(
@@ -456,7 +468,6 @@ class AssignmentGenerationPipeline:
                     slot,
                     draft.stem,
                     context.chunk_ids,
-                    reference_text=context.prompt_text or "",
                 )
             except Exception as error:
                 if not is_openai_prompt_rejected(error):
@@ -644,7 +655,6 @@ class AssignmentGenerationPipeline:
             blueprint,
             essay_draft.stem,
             context.chunk_ids,
-            reference_text=context.prompt_text or "",
         )
         return self._apply_form_gate(question, context.source_problems)
 
@@ -665,7 +675,6 @@ class AssignmentGenerationPipeline:
                 context.chunk_ids,
                 use_llm=llm_on,
                 use_sympy=sympy_on,
-                reference_text=context.prompt_text or "",
             )
         else:
             question = accept_mcq_unchecked(blueprint, draft, context.chunk_ids)
@@ -700,6 +709,7 @@ class AssignmentGenerationPipeline:
         question: _TItem,
         source_problems: list[str],
     ) -> _TItem:
+        question = cast(_TItem, repair_generated_item(question))
         quality_reasons = _form_reasons(question, source_problems)
         if quality_reasons:
             question.verification_status = VerificationStatus.NEEDS_REVIEW
@@ -714,9 +724,8 @@ class AssignmentGenerationPipeline:
         blueprint: QuestionBlueprint,
         stem: str,
         chunk_ids: list[str],
-        *,
-        reference_text: str = "",
     ) -> GeneratedEssay:
+        stem = strip_sequence_prefix(stem)
         if blueprint.figure_source:
             stem = with_figure_data(stem, blueprint.figure_source)
         question = await self._verify_essay(
@@ -724,7 +733,6 @@ class AssignmentGenerationPipeline:
             blueprint,
             stem,
             chunk_ids,
-            reference_text=reference_text,
         )
         return _attach_figure(question, blueprint)
 
@@ -734,8 +742,6 @@ class AssignmentGenerationPipeline:
         blueprint: QuestionBlueprint,
         stem: str,
         chunk_ids: list[str],
-        *,
-        reference_text: str,
     ) -> GeneratedEssay:
         try:
             rubric = await self._rubric_generator.generate_rubric_for_question(
@@ -760,18 +766,25 @@ class AssignmentGenerationPipeline:
             )
         llm_on = self._settings.assignment_generation_enable_llm_verifier
         sympy_on = self._settings.assignment_generation_enable_checker
+        used_ids = list(chunk_ids)
+        rubric_chunk_id = rubric.matched_chunk_id
+        if (
+            rubric_chunk_id
+            and rubric.similarity_score >= FULL_RAG_CONTEXT_MIN_SIMILARITY
+            and rubric_chunk_id not in used_ids
+        ):
+            used_ids.append(rubric_chunk_id)
         if llm_on or sympy_on:
             return await verify_essay_cascade(
                 self._active_llm,
                 blueprint,
                 stem,
                 rubric,
-                chunk_ids,
+                used_ids,
                 use_llm=llm_on,
                 use_sympy=sympy_on,
-                reference_text=reference_text,
             )
-        return accept_essay_unchecked(blueprint, stem, rubric, chunk_ids)
+        return accept_essay_unchecked(blueprint, stem, rubric, used_ids)
 
 
 def _without_figure(slot: QuestionBlueprint) -> QuestionBlueprint:

@@ -10,10 +10,16 @@ from app.schemas.assignment_generation import (
     McqDraftWithSolution,
     QuestionDistribution,
     TeacherRequest,
+    TrueFalseDraftWithSolution,
+    TrueFalseStatementDraftWithVerdict,
     VerificationStatus,
 )
 from app.schemas.chunk import SemanticCheckpoint, SolutionMethod
 from app.services.assignment_generation.blueprint import build_blueprint
+from app.services.assignment_generation.llm_independent_verifier import (
+    TrueFalseIndependentSolveResult,
+    TrueFalseStatementVerdict,
+)
 from app.services.assignment_generation.llm_review_fix import (
     ESSAY_STEM_INVALID,
     LLM_REVIEW_FIX_FAILED,
@@ -22,10 +28,12 @@ from app.services.assignment_generation.llm_review_fix import (
     EssayReviewFixResult,
     McqReviewFixResult,
 )
+from app.services.assignment_generation.numeric_checks import ESSAY_NUMERIC_MISMATCH
 from app.services.assignment_generation.quality_gate import FORM_REASONS
 from app.services.assignment_generation.verification_cascade import (
     verify_essay_cascade,
     verify_mcq_cascade,
+    verify_true_false_cascade,
 )
 from app.services.essay_grading.rubric_generator import GeneratedRubricResult
 from pydantic import BaseModel
@@ -41,6 +49,26 @@ def _mcq_slot():
                 "question_count": 1,
                 "question_distribution": QuestionDistribution(
                     mcq=1, true_false=0, essay=0
+                ),
+                "difficulty_distribution": DifficultyDistribution(
+                    easy=1, medium=0, hard=0
+                ),
+                "total_score": 1,
+            }
+        )
+    )[0]
+
+
+def _true_false_slot():
+    return build_blueprint(
+        TeacherRequest.model_validate(
+            {
+                "subject": "Toán",
+                "grade": 10,
+                "topics": ["quadratic_equation"],
+                "question_count": 1,
+                "question_distribution": QuestionDistribution(
+                    mcq=0, true_false=1, essay=0
                 ),
                 "difficulty_distribution": DifficultyDistribution(
                     easy=1, medium=0, hard=0
@@ -159,6 +187,32 @@ async def test_review_fix_keeps_correct_item() -> None:
     assert result.correct_labels == ["B"]
     assert result.verification_status == VerificationStatus.PASSED
     assert result.reject_reasons == []
+
+
+@pytest.mark.asyncio
+async def test_review_fix_correct_item_does_not_need_the_question_body() -> None:
+    llm = _MockLLM(
+        McqReviewFixResult(is_correct=True, valid_choice_labels=["B"])
+    )
+    result = await verify_mcq_cascade(
+        llm,
+        _mcq_slot(),
+        McqDraftWithSolution(
+            stem="Nghiệm của phương trình x^2 - 5x + 6 = 0 là:",
+            choices=_choices(),
+            solution="(x-2)(x-3)=0",
+            model_answer="B",
+        ),
+        [],
+        use_llm=True,
+        use_sympy=False,
+    )
+    assert "Leave stem, choices, solution, model_answer" in llm.last_user
+    assert result.verification_status == VerificationStatus.PASSED
+    assert result.correct_labels == ["B"]
+    assert result.stem == "Nghiệm của phương trình x^2 - 5x + 6 = 0 là:"
+    assert result.solution == "(x-2)(x-3)=0"
+    assert result.choices[0].content == "x = 1, 6"
 
 
 @pytest.mark.asyncio
@@ -298,7 +352,7 @@ async def test_essay_review_fix_corrects_final_answer() -> None:
         use_sympy=False,
     )
     assert llm.calls == 1
-    assert result.verification_status == VerificationStatus.PASSED
+    assert result.verification_status == VerificationStatus.NEEDS_REVIEW
     assert result.final_answer == "p=1, F(1/2;0), x=-1/2"
     assert result.reject_reasons == []
 
@@ -415,7 +469,7 @@ async def test_mcq_missing_correct_choice_rejected() -> None:
 
 
 @pytest.mark.asyncio
-async def test_mcq_review_passes_reference_text_and_parabola_focus() -> None:
+async def test_mcq_review_omits_curriculum_reference() -> None:
     choices = [
         McqChoice(label="A", content="(4;0)"),
         McqChoice(label="B", content="(2;0)"),
@@ -433,7 +487,6 @@ async def test_mcq_review_passes_reference_text_and_parabola_focus() -> None:
             notes="VN form",
         )
     )
-    reference = "Parabol $y^2=2px$ có tiêu điểm $F(p/2;0)$, đường chuẩn $x=-p/2$."
     result = await verify_mcq_cascade(
         llm,
         _mcq_slot(),
@@ -446,10 +499,83 @@ async def test_mcq_review_passes_reference_text_and_parabola_focus() -> None:
         [],
         use_llm=True,
         use_sympy=False,
-        reference_text=reference,
     )
-    assert "Curriculum / reference knowledge" in llm.last_user
-    assert "y^2=2px" in llm.last_user
+    assert "Curriculum / reference knowledge" not in llm.last_user
+    assert "y^2=2px" not in llm.last_user
     assert result.verification_status == VerificationStatus.PASSED
     assert result.correct_labels == ["B"]
     assert result.model_answer == "B"
+
+
+@pytest.mark.asyncio
+async def test_true_false_numeric_check_overrides_flipped_verdict() -> None:
+    llm = _MockLLM(
+        TrueFalseIndependentSolveResult(
+            statements=[
+                TrueFalseStatementVerdict(id="a", is_correct=False),
+                TrueFalseStatementVerdict(id="c", is_correct=False),
+            ],
+            notes="dot=-2; tan105≈-3.732<-3.7",
+        )
+    )
+    result = await verify_true_false_cascade(
+        llm,
+        _true_false_slot(),
+        TrueFalseDraftWithSolution(
+            stem="Xét các mệnh đề sau.",
+            solution="Cả hai mệnh đề đúng.",
+            statements=[
+                TrueFalseStatementDraftWithVerdict(
+                    id="a",
+                    content=(
+                        r"Với $\vec u=(2;-3)$ và $\vec v=(5;4)$ thì "
+                        r"$\vec u\cdot\vec v=-2$."
+                    ),
+                    model_is_correct=True,
+                ),
+                TrueFalseStatementDraftWithVerdict(
+                    id="c",
+                    content=r"$\tan 105^\circ< -3{,}7$.",
+                    model_is_correct=True,
+                ),
+            ],
+        ),
+        [],
+        use_llm=True,
+        use_sympy=False,
+    )
+    assert result.verification_status == VerificationStatus.PASSED
+    assert [item.is_correct for item in result.statements] == [True, True]
+
+
+@pytest.mark.asyncio
+async def test_essay_bad_approximation_needs_review() -> None:
+    answer = r"$AC=\dfrac{120\sin73^\circ}{\sin49^\circ}\approx 152.25\text{ m}$"
+    llm = _MockLLM(
+        EssayReviewFixResult(is_correct=True, final_answer=answer, notes="ok")
+    )
+    rubric = GeneratedRubricResult(
+        question_id="generated-1",
+        raw_problem="Tính AC.",
+        final_answer=answer,
+        solution_method=SolutionMethod(
+            method_id="M01",
+            method_name="Cách chính",
+            checkpoints=[
+                SemanticCheckpoint(step_order=1, name="Bước 1", expected_outcome="AC"),
+            ],
+        ),
+        common_pitfalls=[],
+    )
+    result = await verify_essay_cascade(
+        llm,
+        _essay_slot(),
+        "Tính độ dài AC.",
+        rubric,
+        [],
+        use_llm=True,
+        use_sympy=False,
+    )
+    assert result.verification_status == VerificationStatus.NEEDS_REVIEW
+    assert ESSAY_NUMERIC_MISMATCH in result.reject_reasons
+    assert "152.25" in result.final_answer

@@ -32,6 +32,7 @@ from app.schemas.chunk import (
 from app.services.assignment_generation.blueprint import BlueprintError, build_blueprint
 from app.services.assignment_generation.context_builder import (
     GenerationContext,
+    build_generation_context,
     select_generation_context,
 )
 from app.services.assignment_generation.generators import _batch_messages, _messages
@@ -50,6 +51,9 @@ from app.services.assignment_generation.verifiers import (
 )
 from app.services.essay_grading.retrieval_service import (
     RetrievalResultItem,
+    lesson_phrase_tokens,
+    requirement_match_tokens,
+    title_matches_requirement,
     tokenize_topic_filters,
 )
 from app.services.essay_grading.rubric_generator import GeneratedRubricResult
@@ -216,19 +220,51 @@ def test_context_keeps_methods_and_sample_problem() -> None:
     assert context.chunk_ids == ["c1", "c2"]
 
 
+def test_strip_sequence_prefix_from_student_stem() -> None:
+    from app.services.assignment_generation.generators import (
+        _BATCH_DIVERSITY,
+        strip_sequence_prefix,
+    )
+
+    assert "sequence field" in _BATCH_DIVERSITY
+    assert (
+        strip_sequence_prefix("sequence 4: Từ hai điểm quan sát $A$ và $B$.")
+        == "Từ hai điểm quan sát $A$ và $B$."
+    )
+    assert strip_sequence_prefix("Tính $\\sin 30^\\circ$.") == "Tính $\\sin 30^\\circ$."
+
+
+def test_batch_prompt_uses_cognitive_level_label() -> None:
+    slot = _blueprint_slot()
+    user = _batch_messages("system", [slot], {slot.sequence: GenerationContext()})[1]["content"]
+    assert isinstance(user, str)
+    assert "mức độ: Nhận biết" in user
+    assert "độ khó: easy" not in user
+
+
 def test_batch_messages_include_concept_diversity_hints() -> None:
     slot = _blueprint_slot()
-    context = GenerationContext(
-        chunk_ids=["c1"],
-        prompt_text="Chunk: c1\nMethod: M01\nConcept: Parabol mở xuống\nSample problem: Đề A",
-        source_problems=["Đề A"],
-    )
-    user = _batch_messages(
-        "system", [slot, slot.model_copy(update={"sequence": 2})], context
-    )[1]["content"]
+    other = slot.model_copy(update={"sequence": 2, "topic": "vectơ"})
+    contexts = {
+        slot.sequence: GenerationContext(
+            chunk_ids=["c1"],
+            prompt_text="Chunk: c1\nMethod: M01\nConcept: Parabol mở xuống\nSample problem: Đề A",
+            source_problems=["Đề A"],
+        ),
+        2: GenerationContext(
+            chunk_ids=["c2"],
+            prompt_text="Chunk: c2\nMethod: M02\nConcept: Tổng vectơ\nSample problem: Đề B",
+            source_problems=["Đề B"],
+        ),
+    }
+    user = _batch_messages("system", [slot, other], contexts)[1]["content"]
     assert isinstance(user, str)
     assert "Gợi ý phân tán dạng bài" in user
     assert "Parabol mở xuống" in user
+    assert "Tổng vectơ" in user
+    assert "Kiến thức tham khảo dùng chung" not in user
+    assert user.index("sequence=1") < user.index("Parabol mở xuống") < user.index("sequence=2")
+    assert user.index("sequence=2") < user.index("Tổng vectơ")
 
 
 def test_tokenize_topic_filters_splits_comma_topics() -> None:
@@ -244,6 +280,404 @@ def test_tokenize_topic_filters_splits_comma_topics() -> None:
     assert tokenize_topic_filters("   ") is None
 
 
+_GRADE10_LESSONS = (
+    ("B5", "Chương 3: Hệ thức lượng trong tam giác", "Bài 5: Giá trị lượng giác của một góc từ 0° đến 180°"),
+    ("B6", "Chương 3: Hệ thức lượng trong tam giác", "Bài 6: Hệ thức lượng trong tam giác"),
+    ("B7", "Chương 4: Vectơ", "Bài 7: Các khái niệm mở đầu"),
+    ("B8", "Chương 4: Vectơ", "Bài 8: Tổng và hiệu của hai vectơ"),
+    ("B9", "Chương 4: Vectơ", "Bài 9: Tích của một vectơ với một số"),
+    ("B10", "Chương 4: Vectơ", "Bài 10: Vectơ trong mặt phẳng tọa độ"),
+    ("B11", "Chương 4: Vectơ", "Bài 11: Tích vô hướng của hai vectơ"),
+    ("B20", "Chương 7: Phương pháp tọa độ trong mặt phẳng", "Bài 20: Đường thẳng trong mặt phẳng tọa độ"),
+    ("B21", "Chương 7: Phương pháp tọa độ trong mặt phẳng", "Bài 21: Đường tròn trong mặt phẳng tọa độ"),
+    ("B2", "Chương 1: Mệnh đề và tập hợp", "Bài 2: Tập hợp và các phép toán trên tập hợp"),
+)
+
+
+def _matched_lessons(requirement: str) -> set[str]:
+    tokens = lesson_phrase_tokens(requirement)
+    return {
+        name
+        for name, topic, sub_topic in _GRADE10_LESSONS
+        if title_matches_requirement(topic, sub_topic, tokens)
+    }
+
+
+def test_requirement_phrases_select_the_lesson_not_the_chapter() -> None:
+    cases = {
+        "Nhận biết được giá trị lượng giác của một góc từ 0° đến 180°.": {"B5"},
+        "Giá trị lượng giác của góc từ 0° đến 180°.": {"B5"},
+        "Tính tích vô hướng của hai vectơ.": {"B11"},
+        "Tích vô hướng của hai vectơ.": {"B11"},
+        "Thực hiện phép nhân vectơ với một số.": {"B9"},
+        "Tích một số với vectơ.": {"B9"},
+        "Thực hiện được tích của một vectơ với một số.": {"B9"},
+        "Tìm tọa độ của vectơ.": {"B10"},
+        "Xác định tọa độ của một vectơ.": {"B10"},
+        "Nhận biết khái niệm vectơ.": {"B7"},
+        "Nhận biết được khái niệm vectơ.": {"B7"},
+        "Thực hiện được các phép toán trên vectơ: tổng và hiệu hai vectơ.": {"B8"},
+        "Thực hiện được các phép toán trên vectơ: tích của một số với vectơ": {"B9"},
+    }
+    for requirement, expected in cases.items():
+        assert _matched_lessons(requirement) == expected, requirement
+
+
+def test_lesson_phrase_drops_the_framing_before_the_colon() -> None:
+    tokens = lesson_phrase_tokens(
+        "Thực hiện được các phép toán trên vectơ: tích của một số với vectơ"
+    )
+
+    assert tokens == ["tích", "số", "vectơ"]
+    assert lesson_phrase_tokens("Tích vô hướng của hai vectơ.") == requirement_match_tokens(
+        "Tích vô hướng của hai vectơ."
+    )
+
+
+def test_context_keeps_title_match_below_similarity_floor() -> None:
+    tokens = lesson_phrase_tokens(
+        "Thực hiện được các phép toán trên vectơ: tổng và hiệu hai vectơ."
+    )
+    matched = _item(
+        "c1",
+        "M1",
+        "Quy tắc",
+        "Đề vectơ",
+        [],
+        score=0.4,
+        topic="Chương 4: Vectơ",
+        sub_topic="Bài 8: Tổng và hiệu của hai vectơ",
+    )
+    missed = _item(
+        "c2",
+        "M2",
+        "Khác",
+        "Đề lệch",
+        [],
+        score=0.4,
+        topic="Chương 9: Xác suất",
+        sub_topic="Bài 26: Biến cố",
+    )
+
+    context = select_generation_context([matched, missed], match_tokens=tokens)
+
+    assert context.chunk_ids == ["c1"]
+    assert "Đề lệch" not in context.prompt_text
+
+
+def test_same_lesson_fills_before_same_chapter_and_other_chapters() -> None:
+    tokens = lesson_phrase_tokens(
+        "Thực hiện được các phép toán trên vectơ: tích của một số với vectơ"
+    )
+    lesson_chunks = [
+        _item(
+            f"b9-{index}",
+            f"M9{index}",
+            "Tích",
+            f"Đề bài 9 số {index}",
+            [],
+            score=0.4,
+            doc_id=f"doc-b9-{index}",
+            topic="Chương 4: Vectơ",
+            sub_topic="Bài 9: Tích của một vectơ với một số",
+        )
+        for index in range(3)
+    ]
+    other = _item(
+        "b2",
+        "M2",
+        "Tập hợp",
+        "Đề tập hợp",
+        [],
+        score=0.99,
+        doc_id="doc-b2",
+        topic="Chương 1: Mệnh đề và tập hợp",
+        sub_topic="Bài 2: Tập hợp và các phép toán trên tập hợp",
+    )
+
+    context = select_generation_context([other, *lesson_chunks], match_tokens=tokens)
+
+    assert context.chunk_ids == ["b9-0", "b9-1", "b9-2"]
+    assert "Đề tập hợp" not in context.prompt_text
+    assert "x=2 hoặc x=3" not in context.prompt_text
+
+
+def test_same_chapter_fills_a_free_slot_before_another_chapter() -> None:
+    tokens = lesson_phrase_tokens(
+        "Thực hiện được các phép toán trên vectơ: tích của một số với vectơ"
+    )
+    lesson = _item(
+        "b9",
+        "M9",
+        "Tích",
+        "Đề bài 9",
+        [],
+        score=0.4,
+        topic="Chương 4: Vectơ",
+        sub_topic="Bài 9: Tích của một vectơ với một số",
+    )
+    same_chapter = _item(
+        "b8",
+        "M8",
+        "Tổng",
+        "Đề cùng chương",
+        [],
+        score=0.2,
+        topic="Chương 4: Vectơ",
+        sub_topic="Bài 8: Tổng và hiệu của hai vectơ",
+    )
+    other_high = _item(
+        "b2",
+        "M2",
+        "Tập hợp",
+        "Đề chương khác",
+        [],
+        score=0.9,
+        topic="Chương 1: Mệnh đề và tập hợp",
+        sub_topic="Bài 2: Tập hợp và các phép toán trên tập hợp",
+    )
+    other_low = _item(
+        "b6",
+        "M6",
+        "Lượng",
+        "Đề dưới ngưỡng",
+        [],
+        score=0.64,
+        topic="Chương 3: Hệ thức lượng trong tam giác",
+        sub_topic="Bài 6: Hệ thức lượng trong tam giác",
+    )
+
+    context = select_generation_context(
+        [other_high, same_chapter, other_low, lesson],
+        match_tokens=tokens,
+    )
+
+    assert context.chunk_ids == ["b9", "b8", "b2"]
+    assert "Đề dưới ngưỡng" not in context.prompt_text
+
+
+def test_other_chapter_below_the_floor_leaves_a_short_context() -> None:
+    tokens = lesson_phrase_tokens(
+        "Thực hiện được các phép toán trên vectơ: tích của một số với vectơ"
+    )
+    lesson = _item(
+        "b9",
+        "M9",
+        "Tích",
+        "Đề bài 9",
+        [],
+        score=0.4,
+        topic="Chương 4: Vectơ",
+        sub_topic="Bài 9: Tích của một vectơ với một số",
+    )
+    other_low = _item(
+        "b2",
+        "M2",
+        "Tập hợp",
+        "Đề tập hợp",
+        [],
+        score=0.64,
+        topic="Chương 1: Mệnh đề và tập hợp",
+        sub_topic="Bài 2: Tập hợp và các phép toán trên tập hợp",
+    )
+
+    context = select_generation_context([other_low, lesson], match_tokens=tokens)
+
+    assert context.chunk_ids == ["b9"]
+
+
+def test_same_lesson_prefers_distinct_doc_ids_before_duplicates() -> None:
+    tokens = lesson_phrase_tokens("Tích của một vectơ với một số")
+    items = [
+        _item(
+            "a1",
+            "M1",
+            "Tích",
+            "Đề A1",
+            [],
+            score=0.4,
+            doc_id="doc-a",
+            topic="Chương 4: Vectơ",
+            sub_topic="Bài 9: Tích của một vectơ với một số",
+        ),
+        _item(
+            "a2",
+            "M2",
+            "Tích",
+            "Đề A2",
+            [],
+            score=0.4,
+            doc_id="doc-a",
+            topic="Chương 4: Vectơ",
+            sub_topic="Bài 9: Tích của một vectơ với một số",
+        ),
+        _item(
+            "a3",
+            "M3",
+            "Tích",
+            "Đề A3",
+            [],
+            score=0.4,
+            doc_id="doc-a",
+            topic="Chương 4: Vectơ",
+            sub_topic="Bài 9: Tích của một vectơ với một số",
+        ),
+        _item(
+            "b1",
+            "M4",
+            "Tích",
+            "Đề B1",
+            [],
+            score=0.3,
+            doc_id="doc-b",
+            topic="Chương 4: Vectơ",
+            sub_topic="Bài 9: Tích của một vectơ với một số",
+        ),
+    ]
+
+    context = select_generation_context(items, match_tokens=tokens)
+
+    assert context.chunk_ids == ["a1", "b1", "a2"]
+
+
+def test_without_a_lesson_match_same_chapter_still_comes_first() -> None:
+    tokens = lesson_phrase_tokens(
+        "Thực hiện được các phép toán trên vectơ: tích của một số với vectơ"
+    )
+    same_chapter = _item(
+        "b8",
+        "M8",
+        "Tổng",
+        "Đề cùng chương",
+        [],
+        score=0.2,
+        topic="Chương 4: Vectơ",
+        sub_topic="Bài 8: Tổng và hiệu của hai vectơ",
+    )
+    other_high = _item(
+        "b2",
+        "M2",
+        "Tập hợp",
+        "Đề chương khác",
+        [],
+        score=0.91,
+        topic="Chương 1: Mệnh đề và tập hợp",
+        sub_topic="Bài 2: Tập hợp và các phép toán trên tập hợp",
+    )
+
+    context = select_generation_context(
+        [other_high, same_chapter],
+        match_tokens=tokens,
+        chapter_titles=["Chương 4: Vectơ"],
+    )
+
+    assert context.chunk_ids == ["b8", "b2"]
+
+
+@pytest.mark.asyncio
+async def test_generation_retrieves_requirement_keywords_once() -> None:
+    class _Spy:
+        def __init__(self) -> None:
+            self.calls: list[dict[str, object]] = []
+
+        async def retrieve_reference_rubrics(self, **kwargs: object) -> list[object]:
+            self.calls.append(kwargs)
+            return []
+
+    spy = _Spy()
+    topic = "Thực hiện được các phép toán trên vectơ: tổng và hiệu hai vectơ."
+    slot = _blueprint_slot().model_copy(update={"topic": topic})
+    await build_generation_context(spy, _request(), slot)
+
+    assert len(spy.calls) == 3
+    assert spy.calls[0]["topic_tokens"] == lesson_phrase_tokens(topic)
+    assert spy.calls[0]["min_topic_hits"] == 2
+    assert spy.calls[0]["distinctive_subtopic"] is True
+    assert spy.calls[0]["top_k"] == 12
+    assert spy.calls[0]["chapter_titles"] is None
+    assert spy.calls[1]["chapter_titles"] == ["Phương trình"]
+    assert spy.calls[1]["topic_tokens"] is None
+    assert spy.calls[1]["distinctive_subtopic"] is False
+    assert spy.calls[2]["topic_tokens"] is None
+    assert spy.calls[2]["chapter_titles"] is None
+    assert spy.calls[2]["distinctive_subtopic"] is False
+
+
+@pytest.mark.asyncio
+async def test_generation_skips_semantic_fallback_when_lesson_matches() -> None:
+    topic = "Tìm tọa độ của vectơ."
+    tokens = lesson_phrase_tokens(topic)
+    lessons = [
+        _item(
+            f"b10-{index}",
+            f"M10{index}",
+            "Tọa độ",
+            f"Đề tọa độ {index}",
+            [],
+            score=0.42,
+            doc_id=f"doc-b10-{index}",
+            topic="Chương 4: Vectơ",
+            sub_topic="Bài 10: Vectơ trong mặt phẳng tọa độ",
+        )
+        for index in range(3)
+    ]
+
+    class _Spy:
+        def __init__(self) -> None:
+            self.calls: list[dict[str, object]] = []
+
+        async def retrieve_reference_rubrics(self, **kwargs: object) -> list[object]:
+            self.calls.append(kwargs)
+            return lessons
+
+    spy = _Spy()
+    slot = _blueprint_slot().model_copy(update={"topic": topic})
+    context = await build_generation_context(spy, _request(), slot)
+
+    assert len(spy.calls) == 1
+    assert spy.calls[0]["topic_tokens"] == tokens
+    assert spy.calls[0]["distinctive_subtopic"] is True
+    assert spy.calls[0]["top_k"] == 12
+    assert context.chunk_ids == ["b10-0", "b10-1", "b10-2"]
+
+
+@pytest.mark.asyncio
+async def test_generation_fills_the_lesson_chapter_when_one_lesson_chunk_remains() -> None:
+    topic = "Thực hiện được các phép toán trên vectơ: tích của một số với vectơ"
+    lesson = _item(
+        "b9",
+        "M9",
+        "Tích",
+        "Đề bài 9",
+        [],
+        score=0.42,
+        topic="Chương 4: Vectơ",
+        sub_topic="Bài 9: Tích của một vectơ với một số",
+    )
+
+    class _Spy:
+        def __init__(self) -> None:
+            self.calls: list[dict[str, object]] = []
+
+        async def retrieve_reference_rubrics(self, **kwargs: object) -> list[object]:
+            self.calls.append(kwargs)
+            if kwargs.get("distinctive_subtopic"):
+                return [lesson]
+            return []
+
+    spy = _Spy()
+    slot = _blueprint_slot().model_copy(update={"topic": topic})
+    context = await build_generation_context(spy, _request(), slot)
+
+    assert [call["chapter_titles"] for call in spy.calls] == [
+        None,
+        ["Chương 4: Vectơ"],
+        None,
+    ]
+    assert spy.calls[0]["top_k"] == 12
+    assert context.chunk_ids == ["b9"]
+
+
 def test_context_prefers_distinct_doc_ids() -> None:
     items = [
         _item("c1", "M01", "A", "Đề 1", [], doc_id="doc-a"),
@@ -254,10 +688,10 @@ def test_context_prefers_distinct_doc_ids() -> None:
 
     context = select_generation_context(items)
 
-    assert context.chunk_ids == ["c1", "c3", "c4", "c2"]
+    assert context.chunk_ids == ["c1", "c3", "c4"]
 
 
-def test_context_keeps_only_the_first_ten_chunks() -> None:
+def test_context_keeps_only_the_first_three_chunks() -> None:
     items = [
         _item(f"c{index}", f"M{index}", f"Cách {index}", f"Đề {index}", ["lỗi"])
         for index in range(1, 13)
@@ -265,33 +699,25 @@ def test_context_keeps_only_the_first_ten_chunks() -> None:
 
     context = select_generation_context(items)
 
-    assert context.chunk_ids == [f"c{index}" for index in range(1, 11)]
-    assert "Đề 10" in context.prompt_text
-    assert "Đề 11" not in context.prompt_text
+    assert context.chunk_ids == ["c1", "c2", "c3"]
+    assert "Đề 3" in context.prompt_text
+    assert "Đề 4" not in context.prompt_text
 
 
-def test_context_fills_used_chunks_when_unused_are_below_ten() -> None:
+def test_context_skips_used_and_low_score_chunks() -> None:
     items = [
         _item(f"c{index}", f"M{index}", f"Cách {index}", f"Đề {index}", [])
         for index in range(1, 13)
     ]
+    items.append(_item("low", "Mlow", "Yếu", "Đề yếu", [], score=0.4))
 
     context = select_generation_context(
         items, exclude_chunk_ids={f"c{index}" for index in range(1, 9)}
     )
 
-    assert context.chunk_ids == [
-        "c9",
-        "c10",
-        "c11",
-        "c12",
-        "c1",
-        "c2",
-        "c3",
-        "c4",
-        "c5",
-        "c6",
-    ]
+    assert context.chunk_ids == ["c9", "c10", "c11"]
+    assert "Đề yếu" not in context.prompt_text
+    assert "c1" not in context.chunk_ids
 
 
 def test_mcq_verifier_selects_the_solved_choice() -> None:
@@ -1084,7 +1510,7 @@ async def test_pipeline_does_not_retry_model_answer_disagreement() -> None:
 
 
 @pytest.mark.asyncio
-async def test_later_question_reuses_chunks_when_the_bank_is_below_ten() -> None:
+async def test_later_question_does_not_reuse_chunks_already_taken() -> None:
     retrieval = _ChunkRetrieval(
         [
             _item("c1", "M01", "Delta", "Đề mẫu một", ["sai dấu"]),
@@ -1144,7 +1570,7 @@ async def test_later_question_reuses_chunks_when_the_bank_is_below_ten() -> None
 
     assert llm.calls == 1
     assert result.questions[0].retrieved_chunk_ids == ["c1", "c2", "c3"]
-    assert result.questions[1].retrieved_chunk_ids == ["c1", "c2", "c3"]
+    assert result.questions[1].retrieved_chunk_ids == []
 
 
 @pytest.mark.asyncio
@@ -1541,12 +1967,15 @@ def _item(
     pitfalls: list[str],
     *,
     doc_id: str = "doc-1",
+    score: float = 0.9,
+    topic: str = "quadratic_equation",
+    sub_topic: str | None = None,
 ) -> RetrievalResultItem:
     return RetrievalResultItem(
         chunk_id=chunk_id,
         doc_id=doc_id,
         chunk_type="CHILD_METHOD",
-        final_score=0.9,
+        final_score=score,
         vector_score=0.8,
         lexical_score=0.7,
         metadata_score=0.6,
@@ -1556,7 +1985,8 @@ def _item(
             chunk_type="CHILD_METHOD",
             subject="Toán",
             grade=10,
-            topic="quadratic_equation",
+            topic=topic,
+            sub_topic=sub_topic,
             method_id=method_id,
             method_name=method_name,
             core_concept=method_name,

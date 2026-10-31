@@ -9,6 +9,7 @@ from app.api.v1 import (
     content_processing,
     essay_grading,
     health,
+    question_tagging,
 )
 
 api_router = APIRouter()
@@ -34,6 +35,11 @@ api_router.include_router(
     assignment_generation.router,
     prefix="/assignment-generation",
     tags=["assignment-generation"],
+)
+api_router.include_router(
+    question_tagging.router,
+    prefix="/question-tagging",
+    tags=["question-tagging"],
 )
 api_router.include_router(
     content_processing.router,

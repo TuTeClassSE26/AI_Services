@@ -31,6 +31,14 @@ class Difficulty(StrEnum):
     MEDIUM = "medium"
     HARD = "hard"
 
+    def level_label(self) -> str:
+        """Vietnamese cognitive level shown to the writer. The stored code stays easy/medium/hard."""
+        return {
+            Difficulty.EASY: "Nhận biết",
+            Difficulty.MEDIUM: "Thông hiểu",
+            Difficulty.HARD: "Vận dụng",
+        }[self]
+
 
 class VerificationStatus(StrEnum):
     """Enumerate verification status values."""

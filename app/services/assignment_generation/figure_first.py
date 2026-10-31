@@ -137,7 +137,7 @@ async def generate_figure_question_draft(
                 "content": (
                     f"Chủ đề: {blueprint.topic}\n"
                     f"Loại hình: {family.name}\n"
-                    f"Độ khó: {blueprint.difficulty.value}\n"
+                    f"Mức độ: {blueprint.difficulty.level_label()}\n"
                     f"Mẫu dữ kiện hình: {example}\n"
                     "Kiến thức tham khảo (không chép đề mẫu):\n"
                     f"{context.prompt_text or 'Không có mục tri thức phù hợp.'}\n"
@@ -342,7 +342,7 @@ async def generate_figure_source(
         )
     user = (
         f"Chủ đề: {blueprint.topic}\n"
-        f"Độ khó: {blueprint.difficulty.value}\n"
+        f"Mức độ: {blueprint.difficulty.level_label()}\n"
         f"Mẫu dữ kiện hình (giữ đúng dạng, đổi số): {sample}\n"
         f"{retry_hint}"
         "Kiến thức tham khảo (không chép đề mẫu):\n"

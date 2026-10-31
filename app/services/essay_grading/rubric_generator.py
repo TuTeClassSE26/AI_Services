@@ -320,12 +320,7 @@ TRI THỨC THAM KHẢO TỪ SGK/CHUYÊN ĐỀ (ĐỘ TƯƠNG ĐỒNG: {similarit
 {json.dumps([cp.model_dump() for cp in best_match.payload.checkpoints], ensure_ascii=False, indent=2)}
 """
             else:
-                rag_context_text = f"""
-TRI THỨC THAM KHẢO TỪ SGK/CHUYÊN ĐỀ (ĐỘ TƯƠNG ĐỒNG THẤP: {similarity_score:.2f}):
-- Mã tri thức gần nhất: {best_match.chunk_id}
-- Chỉ dùng để tham khảo chủ đề/khái niệm, KHÔNG sao chép đáp án hoặc các phép tính từ bài mẫu vì độ tương đồng thấp.
-- Khái niệm gợi ý: {best_match.payload.core_concept}
-"""
+                matched_chunk_id = None
 
         # Bổ sung thông tin bài học từ bảng Lessons vào context LLM
         lesson_prompt_extra = ""
