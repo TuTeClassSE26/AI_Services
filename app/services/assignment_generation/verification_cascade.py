@@ -26,6 +26,11 @@ from app.services.assignment_generation.llm_review_fix import (
     review_and_fix_essay,
     review_and_fix_mcq,
 )
+from app.services.assignment_generation.numeric_checks import (
+    ESSAY_NUMERIC_MISMATCH,
+    approx_values_mismatch,
+    judge_true_false_statement,
+)
 from app.services.assignment_generation.quality_gate import NO_COMPATIBLE_CHECKER
 from app.services.assignment_generation.verifiers import (
     _mcq,
@@ -88,13 +93,9 @@ async def _llm_mcq(
     blueprint: QuestionBlueprint,
     draft: McqDraft,
     chunk_ids: list[str],
-    *,
-    reference_text: str = "",
 ) -> GeneratedMcq:
     """One-shot review: keep or replace with a corrected MCQ (no unsure/conflict)."""
-    fixed, gate_reasons = await review_and_fix_mcq(
-        llm, draft, reference_text=reference_text
-    )
+    fixed, gate_reasons = await review_and_fix_mcq(llm, draft)
     if fixed is None:
         return _mcq(blueprint, draft, chunk_ids, [], [LLM_REVIEW_FIX_FAILED])
     label = _model_answer(fixed)
@@ -111,7 +112,6 @@ async def verify_mcq_cascade(
     *,
     use_llm: bool,
     use_sympy: bool = False,
-    reference_text: str = "",
 ) -> GeneratedMcq:
     """Default: LLM review-and-fix. SymPy only when ``use_sympy``."""
     if use_sympy:
@@ -126,14 +126,10 @@ async def verify_mcq_cascade(
             or not _needs_llm_fallback(question.reject_reasons)
         ):
             return question
-        return await _llm_mcq(
-            llm, blueprint, draft, chunk_ids, reference_text=reference_text
-        )
+        return await _llm_mcq(llm, blueprint, draft, chunk_ids)
 
     if use_llm and llm is not None:
-        return await _llm_mcq(
-            llm, blueprint, draft, chunk_ids, reference_text=reference_text
-        )
+        return await _llm_mcq(llm, blueprint, draft, chunk_ids)
     return accept_mcq_unchecked(blueprint, draft, chunk_ids)
 
 
@@ -148,36 +144,25 @@ async def _llm_true_false(
         for item in draft.statements
     ]
     solve = await solve_true_false_independently(llm, draft.stem, drafts)
-    if solve.unsure or not solve.statements:
-        return GeneratedTrueFalse(
-            sequence=blueprint.sequence,
-            stem=draft.stem,
-            statements=[
-                TrueFalseStatement(
-                    id=item.id,
-                    content=item.content,
-                    is_correct=None,
-                    model_is_correct=getattr(item, "model_is_correct", None),
-                )
-                for item in draft.statements
-            ],
-            solution=_model_solution(draft),
-            difficulty=blueprint.difficulty,
-            score=blueprint.score,
-            verification_status=VerificationStatus.NEEDS_REVIEW,
-            reject_reasons=[LLM_VERIFIER_UNSURE],
-            retrieved_chunk_ids=list(chunk_ids),
-        )
-
     by_id = {item.id: item for item in solve.statements}
     statements: list[TrueFalseStatement] = []
     reasons: list[str] = []
     any_unsure = False
     for item in draft.statements:
         verdict = by_id.get(item.id)
-        llm_correct = None if verdict is None or verdict.unsure else verdict.is_correct
-        if verdict is None or verdict.unsure or llm_correct is None:
+        checked = judge_true_false_statement(item.content)
+        if checked is not None:
+            llm_correct = checked
+        elif (
+            solve.unsure
+            or verdict is None
+            or verdict.unsure
+            or verdict.is_correct is None
+        ):
+            llm_correct = None
             any_unsure = True
+        else:
+            llm_correct = verdict.is_correct
         model_correct = getattr(item, "model_is_correct", None)
         if (
             llm_correct is not None
@@ -248,7 +233,6 @@ async def verify_essay_cascade(
     *,
     use_llm: bool,
     use_sympy: bool = False,
-    reference_text: str = "",
 ) -> GeneratedEssay:
     """Default: LLM review-and-fix of final_answer. Checkpoint when ``use_sympy``."""
     if use_sympy:
@@ -261,9 +245,7 @@ async def verify_essay_cascade(
     if use_sympy and question.verification_status != VerificationStatus.PASSED:
         return question
 
-    fixed = await review_and_fix_essay(
-        llm, stem, rubric.final_answer, reference_text=reference_text
-    )
+    fixed = await review_and_fix_essay(llm, stem, rubric.final_answer)
     if fixed.stem_invalid:
         return question.model_copy(
             update={
@@ -284,10 +266,25 @@ async def verify_essay_cascade(
                 ),
             }
         )
-    return question.model_copy(
+    if not fixed.is_correct:
+        return question.model_copy(
+            update={
+                "final_answer": answer,
+                "verification_status": VerificationStatus.NEEDS_REVIEW,
+            }
+        )
+    accepted = question.model_copy(
         update={
             "final_answer": answer,
             "verification_status": VerificationStatus.PASSED,
             "reject_reasons": [],
+        }
+    )
+    if not approx_values_mismatch(answer):
+        return accepted
+    return accepted.model_copy(
+        update={
+            "verification_status": VerificationStatus.NEEDS_REVIEW,
+            "reject_reasons": [ESSAY_NUMERIC_MISMATCH],
         }
     )

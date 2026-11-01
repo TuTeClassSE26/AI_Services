@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import uuid
 from pathlib import Path
 
@@ -201,6 +202,42 @@ async def test_tracing_llm_records_turn() -> None:
     assert isinstance(result, _Dummy)
     assert len(trace.turns) == 1
     assert trace.turns[0]["phase"] == "verify"
+
+
+@pytest.mark.asyncio
+async def test_tracing_llm_keeps_sequence_per_concurrent_task() -> None:
+    class Inner:
+        async def create_structured_completion(
+            self,
+            messages: list[dict[str, object]],
+            response_model: type[BaseModel],
+            model: str | None = None,
+            temperature: float = 0.0,
+        ) -> BaseModel:
+            del messages, response_model, model, temperature
+            await asyncio.sleep(0.01)
+            return _Dummy(ok=True)
+
+    trace = AssignmentGenDebugTrace(
+        job_id="race",
+        model="gpt-4o-mini",
+        debug_dir=Path("."),
+        enabled=True,
+    )
+    llm = TracingStructuredLLM(Inner(), trace, default_phase="verify")
+
+    async def call(sequence: int) -> None:
+        llm.phase = "rubric_essay"
+        llm.sequence = sequence
+        await llm.create_structured_completion(
+            [{"role": "user", "content": f"stem {sequence}"}],
+            _Dummy,
+        )
+
+    await asyncio.gather(call(4), call(6))
+    by_user = {turn["user"]: turn["sequence"] for turn in trace.turns}
+    assert by_user["stem 4"] == 4
+    assert by_user["stem 6"] == 6
 
 
 class _Dummy(BaseModel):

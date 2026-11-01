@@ -28,6 +28,18 @@ option in notes while leaving answer_label null with unsure=false.
 Never pick a label that contradicts the numeric step in your notes.
 """
 
+_TRUE_FALSE_SYSTEM = """\
+You judge Vietnamese high-school true/false statements.
+For each statement id, set is_correct to whether THAT statement is true.
+Do the arithmetic first. is_correct must match that arithmetic:
+if your calculation shows the stated equality or inequality holds, set is_correct=true;
+if it does not hold, set is_correct=false.
+Do not set is_correct=false when your own numeric step shows the statement is true.
+If a statement cannot be judged from the given text, set unsure=true on that statement.
+Keep notes under 120 characters and include the key numeric step.
+Never reuse or assume a teacher/model answer — you are not given one.
+"""
+
 _ESSAY_SYSTEM = """\
 You are an independent exam verifier for essay items.
 Do not invent missing data. If the stem is incomplete or ambiguous, set unsure=true.
@@ -132,7 +144,10 @@ async def solve_true_false_independently(
         f"Stem:\n{stem}\n\nStatements:\n{lines}"
     )
     result = await llm.create_structured_completion(
-        [{"role": "system", "content": _SYSTEM}, {"role": "user", "content": user}],
+        [
+            {"role": "system", "content": _TRUE_FALSE_SYSTEM},
+            {"role": "user", "content": user},
+        ],
         TrueFalseIndependentSolveResult,
         temperature=0.0,
     )

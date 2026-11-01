@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -17,6 +18,12 @@ from app.core.config import Settings
 logger = logging.getLogger(__name__)
 
 _DEFAULT_MAX_CHARS = 12_000
+_trace_phase: ContextVar[str | None] = ContextVar(
+    "assignment_gen_trace_phase", default=None
+)
+_trace_sequence: ContextVar[int | None] = ContextVar(
+    "assignment_gen_trace_sequence", default=None
+)
 
 
 def _utc_now() -> str:
@@ -208,8 +215,27 @@ class TracingStructuredLLM:
         self._inner = inner
         self._trace = trace
         self._default_phase = default_phase
-        self.phase = default_phase
-        self.sequence: int | None = None
+        _trace_phase.set(default_phase)
+        _trace_sequence.set(None)
+
+    @property
+    def phase(self) -> str:
+        """Phase label for the current task, not a value shared across tasks."""
+        value = _trace_phase.get()
+        return self._default_phase if value is None else value
+
+    @phase.setter
+    def phase(self, value: str) -> None:
+        _trace_phase.set(value)
+
+    @property
+    def sequence(self) -> int | None:
+        """Slot sequence for the current task."""
+        return _trace_sequence.get()
+
+    @sequence.setter
+    def sequence(self, value: int | None) -> None:
+        _trace_sequence.set(value)
 
     async def create_structured_completion(
         self,
