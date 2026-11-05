@@ -14,7 +14,9 @@ from app.schemas.student_assessment import (
     StudentAssessmentCommentRequest,
     StudentAssessmentCommentResult,
 )
+from app.schemas.student_insight import ScopedInsightRequest, StructuredAIInsightsResponse
 from app.services.student_assessment_comment import generate_comment
+from app.services.student_insight_generator import StudentInsightGenerator
 
 router = APIRouter()
 
@@ -28,3 +30,13 @@ async def comment_on_assessment(
         return await generate_comment(request.input, client)
     except (PermanentJobError, JobValidationError, RetryableJobError, ExternalServiceError) as error:
         raise HTTPException(status_code=503, detail=str(error)) from error
+
+
+@router.post("/comment/v2", response_model=StructuredAIInsightsResponse)
+async def comment_on_assessment_v2(
+    request: ScopedInsightRequest,
+) -> StructuredAIInsightsResponse:
+    settings = get_settings()
+    client = OpenAIClient(settings)
+    generator = StudentInsightGenerator(client.client, model=settings.openai_model)
+    return await generator.generate(request)
