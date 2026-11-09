@@ -562,6 +562,9 @@ def _model_accepts_temperature(model: str) -> bool:
     name = model.strip().lower()
     if name.startswith(("o1", "o3", "o4")):
         return False
+    # GPT-6 / Sol family: reasoning models — temperature usually rejected.
+    if name.startswith("gpt-6"):
+        return False
     # GPT-5.1 allows temperature; earlier GPT-5 snapshots often only accept the default.
     if name.startswith("gpt-5") and not name.startswith("gpt-5.1"):
         return False
@@ -570,29 +573,38 @@ def _model_accepts_temperature(model: str) -> bool:
 
 def _model_accepts_reasoning_effort(model: str) -> bool:
     name = model.strip().lower()
-    return name.startswith(("gpt-5", "o1", "o3", "o4"))
+    return name.startswith(("gpt-5", "gpt-6", "o1", "o3", "o4"))
 
 
 def _reasoning_rejects_minimal(model: str) -> bool:
-    """Newer GPT-5.x snapshots reject reasoning_effort=minimal (use none/low/...)."""
+    """Newer GPT-5.x / GPT-6 snapshots reject reasoning_effort=minimal (use none/low/...)."""
     name = model.strip().lower()
     if name.startswith("gpt-5.1"):
         return False
-    # gpt-5.2+, gpt-5.4-mini, etc.
-    return name.startswith("gpt-5.")
+    # gpt-5.2+, gpt-5.4-mini, gpt-6.1-sol, etc.
+    return name.startswith(("gpt-5.", "gpt-6"))
+
+
+def _reasoning_requires_low_floor(model: str) -> bool:
+    """gpt-6.1-sol (and peers) reject none/minimal — only low|medium|high|xhigh."""
+    return model.strip().lower().startswith("gpt-6")
 
 
 def _resolve_reasoning_effort(model: str, *, override: str | None = None) -> str | None:
     """Pick a reasoning_effort compatible with the model.
 
     Env override (OPENAI_REASONING_EFFORT) wins when the model accepts the param,
-    except ``minimal`` is remapped to ``none`` on models that reject it.
+    with remaps: minimal→none (gpt-5.x) or low (gpt-6); none→low on gpt-6.
     """
     if not _model_accepts_reasoning_effort(model):
         return None
     chosen = (override or "").strip().lower() or None
     if chosen is None:
+        if _reasoning_requires_low_floor(model):
+            return "low"
         return "none" if _reasoning_rejects_minimal(model) else "minimal"
+    if chosen in {"minimal", "none"} and _reasoning_requires_low_floor(model):
+        return "low"
     if chosen == "minimal" and _reasoning_rejects_minimal(model):
         return "none"
     return chosen
