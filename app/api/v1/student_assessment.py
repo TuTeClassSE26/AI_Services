@@ -38,5 +38,11 @@ async def comment_on_assessment_v2(
 ) -> StructuredAIInsightsResponse:
     settings = get_settings()
     client = OpenAIClient(settings)
-    generator = StudentInsightGenerator(client.client, model=settings.openai_model)
-    return await generator.generate(request)
+    try:
+        generator = StudentInsightGenerator(
+            client._require_client(),
+            model=settings.openai_chat_model,
+        )
+        return await generator.generate(request)
+    except (PermanentJobError, JobValidationError, RetryableJobError, ExternalServiceError) as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
