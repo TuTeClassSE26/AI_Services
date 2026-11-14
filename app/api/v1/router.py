@@ -9,6 +9,7 @@ from app.api.v1 import (
     content_processing,
     essay_grading,
     health,
+    learning_paths,
     question_tagging,
     student_assessment,
 )
@@ -43,6 +44,11 @@ api_router.include_router(
     tags=["question-tagging"],
 )
 api_router.include_router(
+    learning_paths.router,
+    prefix="/learning-paths",
+    tags=["learning-paths"],
+)
+api_router.include_router(
     student_assessment.router,
     prefix="/student-assessment",
     tags=["student-assessment"],
@@ -52,4 +58,3 @@ api_router.include_router(
     prefix="/content_processing",
     tags=["content-processing"],
 )
-

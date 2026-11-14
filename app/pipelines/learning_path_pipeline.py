@@ -1,18 +1,26 @@
-"""Learning path generation pipeline skeleton."""
+"""Learning path content pipeline (queue entry, reserved).
 
-from app.clients.backend_client import BackendClient
-from app.schemas.learning_paths import LearningPath, LearningPathGenerationJob
-from app.services.llm_service import LLMService
+The active integration is synchronous HTTP: POST /api/v1/learning-paths/content.
+This pipeline wraps the same service so a RabbitMQ handler can be wired later
+without new business logic (see docs/LEARNING_PATH.md, "Queue mode").
+"""
+
+from app.schemas.learning_paths import (
+    LearningPathContentResult,
+    LearningPathGenerationJob,
+)
+from app.services.learning_path_content import (
+    StructuredLLM,
+    generate_learning_path_content,
+)
 
 
 class LearningPathPipeline:
-    """Coordinate learning context and structured path generation."""
+    """Generate learning path content for a queued job."""
 
-    def __init__(self, backend_client: BackendClient, llm_service: LLMService) -> None:
-        self._backend_client = backend_client
-        self._llm_service = llm_service
+    def __init__(self, llm: StructuredLLM) -> None:
+        self._llm = llm
 
-    async def run(self, job: LearningPathGenerationJob) -> LearningPath:
-        """Generate a learning path in a future implementation milestone."""
-        del job
-        raise NotImplementedError("Learning path pipeline is not implemented")
+    async def run(self, job: LearningPathGenerationJob) -> LearningPathContentResult:
+        """Run the shared content service on the job request."""
+        return await generate_learning_path_content(job.request, self._llm)
