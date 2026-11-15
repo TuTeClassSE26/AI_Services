@@ -91,6 +91,54 @@ class StepEvaluationStatus(StrEnum):
     OCR_UNCERTAIN = "OCR_UNCERTAIN"
 
 
+class ErrorVerificationStatus(StrEnum):
+    """Lifecycle of a taxonomy error attached to a graded step."""
+
+    AI_DETECTED = "AI_DETECTED"
+    NEEDS_REVIEW = "NEEDS_REVIEW"
+    TEACHER_VERIFIED = "TEACHER_VERIFIED"
+    TEACHER_CORRECTED = "TEACHER_CORRECTED"
+    REJECTED = "REJECTED"
+
+
+class MathErrorCategory(StrEnum):
+    """MVP taxonomy categories for math essay step errors."""
+
+    CALCULATION_ERROR = "CALCULATION_ERROR"
+    ALGEBRAIC_ERROR = "ALGEBRAIC_ERROR"
+    FORMULA_ERROR = "FORMULA_ERROR"
+    CONDITION_ERROR = "CONDITION_ERROR"
+    LOGICAL_ERROR = "LOGICAL_ERROR"
+
+
+# Whitelist: errorCode → expected category (math-error-taxonomy-v1 MVP).
+MATH_ERROR_CODE_TO_CATEGORY: dict[str, MathErrorCategory] = {
+    "ARITHMETIC_BASIC_ERROR": MathErrorCategory.CALCULATION_ERROR,
+    "SIGN_ARITHMETIC_ERROR": MathErrorCategory.CALCULATION_ERROR,
+    "FRACTION_ARITHMETIC_ERROR": MathErrorCategory.CALCULATION_ERROR,
+    "DECIMAL_PERCENT_ERROR": MathErrorCategory.CALCULATION_ERROR,
+    "DISTRIBUTIVE_PROPERTY_ERROR": MathErrorCategory.ALGEBRAIC_ERROR,
+    "TRANSPOSE_SIGN_ERROR": MathErrorCategory.ALGEBRAIC_ERROR,
+    "LIKE_TERMS_ERROR": MathErrorCategory.ALGEBRAIC_ERROR,
+    "COMMON_DENOMINATOR_ERROR": MathErrorCategory.ALGEBRAIC_ERROR,
+    "FRACTION_SIMPLIFICATION_ERROR": MathErrorCategory.ALGEBRAIC_ERROR,
+    "FACTORISATION_ERROR": MathErrorCategory.ALGEBRAIC_ERROR,
+    "EQUIVALENCE_TRANSFORM_ERROR": MathErrorCategory.ALGEBRAIC_ERROR,
+    "FORMULA_RECALL_ERROR": MathErrorCategory.FORMULA_ERROR,
+    "FORMULA_SUBSTITUTION_ERROR": MathErrorCategory.FORMULA_ERROR,
+    "FORMULA_SCOPE_ERROR": MathErrorCategory.FORMULA_ERROR,
+    "MISSING_FORMULA_COMPONENT": MathErrorCategory.FORMULA_ERROR,
+    "MISSING_DOMAIN_CONDITION": MathErrorCategory.CONDITION_ERROR,
+    "IGNORED_GIVEN_CONSTRAINT": MathErrorCategory.CONDITION_ERROR,
+    "CONDITION_CHECK_FAILURE": MathErrorCategory.CONDITION_ERROR,
+    "UNJUSTIFIED_CONCLUSION": MathErrorCategory.LOGICAL_ERROR,
+    "INVALID_INFERENCE": MathErrorCategory.LOGICAL_ERROR,
+    "MISSING_PROOF_STEP": MathErrorCategory.LOGICAL_ERROR,
+    "CIRCULAR_REASONING": MathErrorCategory.LOGICAL_ERROR,
+    "CONTRADICTORY_REASONING": MathErrorCategory.LOGICAL_ERROR,
+}
+
+
 class ReviewRiskLevel(StrEnum):
     """Risk tier determined by the AI grading evaluator."""
 
@@ -342,6 +390,34 @@ class LessonContext(APIModel):
     )
 
 
+class StepError(APIModel):
+    """Taxonomy error attached to one graded step (math-error-feedback-schema-v1)."""
+
+    error_id: str = Field(min_length=1)
+    error_code: str = Field(min_length=1)
+    category: MathErrorCategory
+    evidence: str = Field(min_length=1)
+    expected_correction: str | None = None
+    root_error_id: str | None = None
+    confidence: float | None = Field(default=None, ge=0.0, le=1.0)
+    verification_status: ErrorVerificationStatus = ErrorVerificationStatus.AI_DETECTED
+    teacher_note: str | None = None
+
+    @model_validator(mode="after")
+    def validate_whitelist(self) -> "StepError":
+        """Reject error codes / category pairs outside the MVP taxonomy whitelist."""
+        expected = MATH_ERROR_CODE_TO_CATEGORY.get(self.error_code)
+        if expected is None:
+            raise ValueError(
+                f"error_code '{self.error_code}' is not in MVP taxonomy whitelist"
+            )
+        if self.category != expected:
+            raise ValueError(
+                f"error_code '{self.error_code}' must use category '{expected.value}'"
+            )
+        return self
+
+
 class StepEvaluation(APIModel):
     """AI evaluation and diagnosis for an individual student step."""
 
@@ -359,6 +435,8 @@ class StepEvaluation(APIModel):
     verifier_type: VerifierType = VerifierType.NONE
     evidence: str | None = None
     confidence: float = Field(default=1.0, ge=0.0, le=1.0)
+    errors: list[StepError] = Field(default_factory=list)
+    teacher_verified: bool = False
 
     @model_validator(mode="after")
     def validate_step_score(self) -> "StepEvaluation":

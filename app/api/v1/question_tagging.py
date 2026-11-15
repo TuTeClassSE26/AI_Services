@@ -17,9 +17,18 @@ router = APIRouter()
 
 
 @router.post("/tag", response_model=QuestionTaggingResult)
-async def tag_extracted_questions(request: QuestionTaggingRequest) -> QuestionTaggingResult:
+async def tag_extracted_questions(
+    request: QuestionTaggingRequest,
+) -> QuestionTaggingResult:
+    """Tag extracted question stems and map provider failures to HTTP 503."""
+
     client = OpenAIClient(get_settings())
     try:
         return await tag_questions(request, client)
-    except (PermanentJobError, JobValidationError, RetryableJobError, ExternalServiceError) as error:
+    except (
+        PermanentJobError,
+        JobValidationError,
+        RetryableJobError,
+        ExternalServiceError,
+    ) as error:
         raise HTTPException(status_code=503, detail=str(error)) from error

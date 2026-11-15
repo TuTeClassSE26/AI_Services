@@ -91,18 +91,24 @@ async def test_round_schematic_catalog_oracles(test_id: str):
     if "angle" in expected:
         assert result.problem_data.unit_circle_angle == expected["angle"]
         angle_points = [
-            item for item in result.spec.elements
-            if isinstance(item, PointElement) and item.id.startswith("p_angle_")
+            item
+            for item in result.spec.elements
+            if isinstance(item, PointElement)
+            and item.id.startswith("p_angle_")
             and not item.id.startswith("p_angle_arrow_")
         ]
-        expected_count = 1 if test_id == "T11-C01-B01-L3" else (
-            len(expected["angle"]) if isinstance(expected["angle"], tuple) else 1
+        expected_count = (
+            1
+            if test_id == "T11-C01-B01-L3"
+            else (len(expected["angle"]) if isinstance(expected["angle"], tuple) else 1)
         )
         assert len(angle_points) == expected_count
         if test_id == "T11-C01-B01-L3":
             arcs = [
-                item for item in result.spec.elements
-                if isinstance(item, PolylineElement) and item.id.startswith("curve_angle_")
+                item
+                for item in result.spec.elements
+                if isinstance(item, PolylineElement)
+                and item.id.startswith("curve_angle_")
             ]
             assert len(arcs) == 2
     if test_id == "T10-C03-B05-L3":
@@ -121,11 +127,13 @@ async def test_round_schematic_catalog_oracles(test_id: str):
         assert projection.points[-1] == (points["p_H"].x, points["p_H"].y)
     if test_id == "T10-C03-B05-L1":
         points = {
-            item.id: item for item in result.spec.elements
+            item.id: item
+            for item in result.spec.elements
             if isinstance(item, PointElement)
         }
         arc = next(
-            item for item in result.spec.elements
+            item
+            for item in result.spec.elements
             if isinstance(item, PolylineElement) and item.id == "curve_circle"
         )
         assert all(y <= points["p_O"].y for _, y in arc.points)
@@ -143,7 +151,9 @@ async def test_round_schematic_catalog_oracles(test_id: str):
         assert {"curve_line_y_half", "p_M1", "p_M2"} <= element_ids
         for item in result.spec.elements:
             if isinstance(item, LabelElement):
-                assert "pi/6" not in item.text.lower() and "5pi/6" not in item.text.lower()
+                assert (
+                    "pi/6" not in item.text.lower() and "5pi/6" not in item.text.lower()
+                )
                 assert "π/6" not in item.text and "5π/6" not in item.text
     if test_id == "T12-C05-B17-L1":
         assert result.problem_data.sphere_data == (1.0, 2.0, 3.0, 4.0, None)

@@ -14,7 +14,10 @@ from app.schemas.student_assessment import (
     StudentAssessmentCommentRequest,
     StudentAssessmentCommentResult,
 )
-from app.schemas.student_insight import ScopedInsightRequest, StructuredAIInsightsResponse
+from app.schemas.student_insight import (
+    ScopedInsightRequest,
+    StructuredAIInsightsResponse,
+)
 from app.services.student_assessment_comment import generate_comment
 from app.services.student_insight_generator import StudentInsightGenerator
 
@@ -25,10 +28,17 @@ router = APIRouter()
 async def comment_on_assessment(
     request: StudentAssessmentCommentRequest,
 ) -> StudentAssessmentCommentResult:
+    """Write the v1 prose comment from numbers the backend already computed."""
+
     client = OpenAIClient(get_settings())
     try:
         return await generate_comment(request.input, client)
-    except (PermanentJobError, JobValidationError, RetryableJobError, ExternalServiceError) as error:
+    except (
+        PermanentJobError,
+        JobValidationError,
+        RetryableJobError,
+        ExternalServiceError,
+    ) as error:
         raise HTTPException(status_code=503, detail=str(error)) from error
 
 
@@ -36,6 +46,8 @@ async def comment_on_assessment(
 async def comment_on_assessment_v2(
     request: ScopedInsightRequest,
 ) -> StructuredAIInsightsResponse:
+    """Write one scoped v2 insight and map provider failures to HTTP 503."""
+
     settings = get_settings()
     client = OpenAIClient(settings)
     try:
@@ -44,5 +56,10 @@ async def comment_on_assessment_v2(
             model=settings.openai_chat_model,
         )
         return await generator.generate(request)
-    except (PermanentJobError, JobValidationError, RetryableJobError, ExternalServiceError) as error:
+    except (
+        PermanentJobError,
+        JobValidationError,
+        RetryableJobError,
+        ExternalServiceError,
+    ) as error:
         raise HTTPException(status_code=503, detail=str(error)) from error

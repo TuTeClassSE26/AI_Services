@@ -51,7 +51,6 @@ from app.services.assignment_generation.figure_first import (
     split_figure_data,
     with_figure_data,
 )
-from app.services.assignment_generation.latex_repair import repair_generated_item
 from app.services.assignment_generation.generators import (
     RetryConstraints,
     StructuredLLM,
@@ -63,6 +62,7 @@ from app.services.assignment_generation.generators import (
     generate_true_false_draft,
     strip_sequence_prefix,
 )
+from app.services.assignment_generation.latex_repair import repair_generated_item
 from app.services.assignment_generation.pattern_fingerprint import (
     PATTERN_DRIFT,
     fingerprints_similar,

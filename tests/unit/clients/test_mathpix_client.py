@@ -278,4 +278,3 @@ async def test_process_image_maps_line_data_and_latex() -> None:
     assert result.line_data[0].line_type == "text"
     assert result.line_data[1].line_type == "diagram"
     assert result.line_data[1].polygon[0] == (20.0, 20.0)
-

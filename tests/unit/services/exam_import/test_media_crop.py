@@ -15,7 +15,9 @@ def _make_pdf_bytes(*, width: float = 200, height: float = 300) -> bytes:
     document = pymupdf.open()
     try:
         page = document.new_page(width=width, height=height)
-        page.draw_rect(pymupdf.Rect(20, 40, 100, 120), color=(0, 0, 0), fill=(0.8, 0.8, 0.8))
+        page.draw_rect(
+            pymupdf.Rect(20, 40, 100, 120), color=(0, 0, 0), fill=(0.8, 0.8, 0.8)
+        )
         page.insert_text((20, 160), "Câu 1: Theo hình")
         return document.tobytes()
     finally:

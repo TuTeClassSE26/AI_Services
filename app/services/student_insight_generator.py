@@ -1,4 +1,5 @@
 """Scoped AI insight generator (v2)."""
+
 from __future__ import annotations
 
 import json
@@ -22,62 +23,29 @@ from app.schemas.student_insight import (
     ScopedInsightRequest,
     StructuredAIInsightsResponse,
 )
-from app.services.student_insight_fewshots import build_fewshot_block
+from app.services.student_insight_debug import StudentInsightDebugSession
+from app.services.student_insight_overview import (
+    HIGHLIGHTS_JSON_SCHEMA,
+    OVERVIEW_JSON_SCHEMA,
+    align_highlight_narratives,
+    build_highlights_payload,
+    build_overview_payload,
+    format_overview_user_content,
+    recover_overview_output,
+    sentence_has_knowledge_anchor,
+    synthesize_highlight_narrative,
+    validate_highlights_insight,
+)
+from app.services.student_insight_overview import (
+    validate_insight as validate_overview_insight,
+)
+from app.services.student_insight_system_prompts import (
+    HIGHLIGHTS_SYSTEM_PROMPT,
+    KNOWLEDGE_SYSTEM_PROMPT,
+    OVERVIEW_SYSTEM_PROMPT,
+)
 
 logger = logging.getLogger(__name__)
-
-_SYSTEM_BASE = """Bạn là trợ lý sư phạm hỗ trợ giáo viên nhận xét tình hình học tập của học sinh tiểu học và THCS.
-Nhiệm vụ không phải liệt kê số liệu hay chuyển từng chỉ số thành câu, mà đọc hồ sơ đánh giá đã tính sẵn rồi viết nhận xét tự nhiên, mạch lạc, mang tính sư phạm (như trao đổi với phụ huynh/giáo viên).
-Quy tắc bắt buộc:
-- Chỉ dùng assessmentRef/evidenceId trong allowedAssessmentRefs và allowedEvidenceIds; chỉ dựa situationSummary và assessments được cung cấp.
-- Không suy đoán nguyên nhân cảm xúc, thái độ hay tâm lý; không biến tương quan thành nhân quả.
-- Không dùng các từ ngữ trong forbiddenClaims.
-- Dùng đại từ "{pronoun}" để chỉ học sinh.
-- Trả về đúng schema JSON được yêu cầu.
-- Nếu không đủ bằng chứng, trả insight type=INSUFFICIENT."""
-
-_SCOPE_PROMPTS: dict[AIInsightScope, str] = {
-    AIInsightScope.OVERVIEW: """
-Viết ĐÚNG MỘT đoạn nhận xét sổ liên lạc (2–4 câu chuyển ý, ~90–130 từ). type chỉ một giá trị: WEAKNESS|STRENGTH|TREND. explanation=null; recommendation=null.
-evidenceIds = PERFORMANCE + mọi assessment được nhắc trong đoạn.
-
-Cân nhắc các khía cạnh CÓ dữ liệu (bỏ qua nếu thiếu); nối thành đoạn văn, không liệt kê 4 mục:
-1) Năng lực — diễn đạt lại openingHint/PERFORMANCE đúng SEVERITY (CRITICAL ≠ chỉ “còn yếu”; không nâng thành “khá/tốt”). Câu mở chỉ mô tả hiện trạng (kiến thức nền, phạm vi yếu); CẤM chen lời khuyên chung ngay đầu (“cần được hỗ trợ…”, “củng cố có trọng tâm…”). Không nhắc lại tên môn kiểu “môn Toán/môn …” — ngữ cảnh đã là lớp môn đó; dùng “kết quả học của em” / “học lực của em”.
-2) Tư duy — dùng cognitiveProfile, nói năng lực thực tế (nhận diện dạng quen / giải thích bản chất / vận dụng giải bài), không đọc lần lượt nhãn “nhận biết, thông hiểu, vận dụng”. Nếu allCognitiveNeedImprovement=true: BẮT BUỘC có 1 vế tương đối (relativeStrongest vs relativeWeakest), ví dụ “em làm quen dạng nhận biết tốt hơn một chút; vẫn khó khi cần giải thích bản chất hoặc vận dụng bài” — CẤM cụm máy “đỡ hơn một phần”; CẤM khẳng định đã đạt/vững ở mức tương đối mạnh hơn; CẤM chỉ nói “khó khăn thông hiểu và vận dụng” mà bỏ nhận biết khi nhận biết là relativeStrongest.
-3) Điểm yếu — BROAD: yếu trên nhiều chương nhưng chỉ nêu 1–2 tên knowledgeFocus; có thể gắn với 1 mục ngắn trong allowedRecommendationTargets (không bịa dạng ngoài list). Mục trong limitedEvidenceFocus / limitation SINGLE_ASSIGNMENT: diễn đạt thận trọng hơn (đã ghi nhận / cần củng cố thêm), không khẳng định chắc chắn ngang bằng mục có nhiều bài.
-4) Xu hướng — chỉ 1 câu quan sát điểm số tăng/giảm rồi DỪNG (NOT_COMPARABLE_AS_ABILITY: không nói năng lực tiến bộ/thoái trào). CẤM mọi mệnh đề sau trend: “điều này cho thấy…”, “điều này cần được chú ý…”, “ảnh hưởng đến tiến bộ…”, “cần quan tâm hơn…”, “để cải thiện trong thời gian tới…”. Chuyên cần chỉ khi nghỉ nhiều; bỏ qua nếu đi học đầy đủ.
-
-CẤM: KPI/%/Δ; nhãn nội bộ; bịa điểm mạnh; lời khuyên chung (“cố gắng hơn”, “để cải thiện kết quả”, “hãy chú ý ôn tập”, “củng cố có trọng tâm”, “cần được chú ý để cải thiện”); chép nguyên openingHint rồi dừng.""",
-    AIInsightScope.KNOWLEDGE: """
-Viết ĐÚNG MỘT đoạn nhận xét về node kiến thức/bài/chương trong targetRef (60–100 từ).
-- Chỉ nhận định về assessments được cung cấp (node đích và ngữ cảnh cha/con nếu có).
-- Nói rõ mức đánh giá đã có (NEEDS_IMPROVEMENT/PARTIAL/GOOD) bằng ngôn ngữ sư phạm, không chép nhãn nội bộ.
-- Nếu có SINGLE_ASSIGNMENT / LIMITED_EVIDENCE: thận trọng (“đã ghi nhận trên bài đánh giá gần đây”).
-- Hướng củng cố chỉ từ allowedRecommendationTargets (tên hiển thị); recommendation=null vẫn được — có thể lồng nửa câu ôn trong interpretation.
-- CẤM KPI/%; CẤM suy thái độ/nguyên nhân; CẤM lời khuyên chung (“cố gắng hơn”).
-- evidenceIds bắt buộc nonempty; explanation=null; recommendation=null; type=WEAKNESS|STRENGTH.""",
-    AIInsightScope.COGNITIVE: """
-Viết ĐÚNG MỘT đoạn nhận xét về MỨC TƯ DUY MỤC TIÊU (context.targetRef / assessment PRIMARY_TARGET), 60–100 từ.
-
-QUY TẮC PHẠM VI TARGET (BẮT BUỘC):
-- insights phải có ĐÚNG 1 phần tử.
-- Chỉ nhận xét assessment mục tiêu (PRIMARY_TARGET / khớp targetRef theo name hoặc targetCode).
-- Không tạo insight riêng cho Nhận biết/Thông hiểu/Vận dụng khác.
-- comparisonContext chỉ dùng tối đa 1 vế so sánh tương đối nếu ALLOW_RELATIVE_COMPARE=true; không biến thành insight riêng.
-- evidenceIds chỉ lấy từ assessment mục tiêu / allowedEvidenceIds.
-
-QUY TẮC GIỚI HẠN DIỄN GIẢI:
-- achievementRate/questionCount chỉ phản ánh kết quả tổng hợp.
-- evidenceRichness=BASIC: chỉ nói mức độ đáp ứng yêu cầu của target; CẤM bịa “nắm khái niệm”, “mối liên hệ”, “nhận diện dạng bài”, “chọn phương pháp”, “bài toán mới”, “thực tiễn”.
-- Chỉ mô tả thao tác cụ thể khi evidence/summary xác nhận.
-
-CẤM KPI/%; CẤM CAUSAL_COGNITIVE / “ảnh hưởng đến…”; CẤM lời khuyên chung (“cần cải thiện hơn nữa”, “cần luyện tập”).
-explanation=null; recommendation=null; type=WEAKNESS|STRENGTH.""",
-    AIInsightScope.ASSIGNMENT: """
-Nhiệm vụ: Nhận xét về một bài cụ thể (điểm bài, không suy trend dài hạn).""",
-    AIInsightScope.ERROR_PATTERN: """
-Nhiệm vụ: Mô tả lỗi tự luận đã ghi nhận và verified.""",
-}
 
 # Whole-sentence removers (advice / practice closers only — not content bans).
 _GENERIC_ADVICE_PHRASES: tuple[str, ...] = (
@@ -268,8 +236,10 @@ def _strip_causal_trend_tail(text: str) -> str:
 def _strip_generic_advice_sentences(
     text: str,
     phrases: tuple[str, ...] | None = None,
+    *,
+    anchors: tuple[str, ...] | list[str] | None = None,
 ) -> str:
-    """Remove whole sentences matching advice/overclaim phrases.
+    """Remove bare advice sentences; keep those tied to a knowledge target.
 
     Returns empty string when every sentence matches — caller must not
     fall back to the original (that would reintroduce forbidden wording).
@@ -280,10 +250,46 @@ def _strip_generic_advice_sentences(
     parts = re.split(r"(?<=[.!?…])\s+", text.strip())
     kept: list[str] = []
     for part in parts:
-        if _contains_any(part, ban):
+        if _contains_any(part, ban) and not sentence_has_knowledge_anchor(
+            part, anchors
+        ):
             continue
         kept.append(part)
     return " ".join(kept).strip()
+
+
+def _contains_bare_generic_advice(
+    text: str,
+    phrases: tuple[str, ...] | None = None,
+    *,
+    anchors: tuple[str, ...] | list[str] | None = None,
+) -> bool:
+    ban = phrases if phrases is not None else _GENERIC_ADVICE_PHRASES
+    parts = re.split(r"(?<=[.!?…])\s+", (text or "").strip())
+    for part in parts:
+        if _contains_any(part, ban) and not sentence_has_knowledge_anchor(
+            part, anchors
+        ):
+            return True
+    return False
+
+
+def _knowledge_anchors_from_request(
+    *,
+    allowed_targets: list[str],
+    assessments: list[AIAssessmentRef],
+) -> tuple[str, ...]:
+    out: list[str] = []
+    seen: set[str] = set()
+    for name in list(allowed_targets) + [
+        (a.display_label or "").strip() for a in assessments
+    ]:
+        text = str(name or "").strip()
+        key = text.casefold()
+        if len(text) >= 3 and key not in seen:
+            seen.add(key)
+            out.append(text)
+    return tuple(out)
 
 
 def _scrub_invented_context_phrases(text: str) -> str:
@@ -322,6 +328,28 @@ _KPI_DUMP_PATTERNS: tuple[str, ...] = (
     r"tỷ lệ\s+\d",
 )
 
+# KNOWLEDGE post-checks: no digits/%, no subject name, no internal label codes.
+_KNOWLEDGE_DIGIT_RE = re.compile(r"\d+(?:[.,]\d+)?\s*%?|\d+\s*%")
+_KNOWLEDGE_SUBJECT_RE = re.compile(
+    r"\btoán\s*học\b|(?<![\w])toán(?![\w])", re.IGNORECASE
+)
+_KNOWLEDGE_LABEL_CODE_RE = re.compile(
+    r"\b(?:NEEDS_IMPROVEMENT|PARTIAL|GOOD|INSUFFICIENT|SINGLE_ASSIGNMENT|"
+    r"LIMITED_EVIDENCE|PRIMARY_TARGET|EVALUATED)\b"
+)
+_KNOWLEDGE_ALLOWED_LIMITATIONS = frozenset(
+    {
+        "SINGLE_ASSIGNMENT",
+        "LIMITED_EVIDENCE",
+        "BELOW_MIN_QUESTION_COUNT",
+        "GENERIC_ADVICE_STRIPPED",
+        "KNOWLEDGE_SCRUBBED",
+        "SAFE_FALLBACK",
+        "FORBIDDEN_WORDING_KEPT",
+        "FOCUS_COERCED_STRENGTH",
+    }
+)
+
 
 def _looks_like_kpi_dump(text: str | None) -> bool:
     if not text:
@@ -330,12 +358,58 @@ def _looks_like_kpi_dump(text: str | None) -> bool:
     return hits >= 2
 
 
-def _synthesize_overview_paragraph(assessments: list[AIAssessmentRef]) -> tuple[str, AIInsightType]:
+_KNOWLEDGE_CAUTION_FILLER_RE = re.compile(
+    r"(?:^|[.!?]\s*)(?:Kết quả này\s+)?(?:ghi nhận\s+)?qua bài đánh giá gần đây"
+    r"(?:\s+nên cần theo dõi thêm)?"
+    r"|Cần theo dõi thêm(?:\s+trên các bài đánh giá(?:\s+tiếp theo)?)?"
+    r"|Kết quả này ghi nhận qua bài đánh giá gần đây"
+    r"|cần theo dõi thêm trên các bài đánh giá tiếp theo",
+    re.IGNORECASE,
+)
+
+
+def _scrub_knowledge_interpretation(
+    text: str,
+    *,
+    allow_caution: bool = True,
+) -> tuple[str, bool]:
+    """Strip digits/%, subject name, internal codes; drop caution filler when not needed."""
+    if not text:
+        return text, False
+    original = text.strip()
+    scrubbed = _KNOWLEDGE_DIGIT_RE.sub("", text)
+    scrubbed = _KNOWLEDGE_SUBJECT_RE.sub("", scrubbed)
+    scrubbed = _KNOWLEDGE_LABEL_CODE_RE.sub("", scrubbed)
+    if not allow_caution:
+        # Remove whole caution sentences / trailing fillers primed by old examples.
+        parts = re.split(r"(?<=[.!?])\s+", scrubbed)
+        kept: list[str] = []
+        for part in parts:
+            low = part.casefold()
+            if (
+                "bài đánh giá gần đây" in low
+                or "ghi nhận qua bài" in low
+                or "theo dõi thêm" in low
+            ):
+                continue
+            kept.append(part)
+        scrubbed = " ".join(kept)
+        scrubbed = _KNOWLEDGE_CAUTION_FILLER_RE.sub("", scrubbed)
+    scrubbed = re.sub(r"\s{2,}", " ", scrubbed)
+    scrubbed = re.sub(r"\s+([,.;:!?])", r"\1", scrubbed)
+    scrubbed = scrubbed.strip(" ,;")
+    if scrubbed and scrubbed[-1] not in ".!?":
+        scrubbed += "."
+    return scrubbed, scrubbed != original
+
+
+def _synthesize_overview_paragraph(
+    assessments: list[AIAssessmentRef],
+) -> tuple[str, AIInsightType]:
     """Deterministic pedagogical fallback when the model regurgitates KPIs."""
     perf = next((a for a in assessments if (a.dimension or "") == "PERFORMANCE"), None)
     weak = [
-        a for a in assessments
-        if (a.label or a.status_label) == "NEEDS_IMPROVEMENT"
+        a for a in assessments if (a.label or a.status_label) == "NEEDS_IMPROVEMENT"
     ]
     strong = [a for a in assessments if (a.label or a.status_label) == "GOOD"]
     trend = next((a for a in assessments if (a.dimension or "") == "TREND"), None)
@@ -347,9 +421,13 @@ def _synthesize_overview_paragraph(assessments: list[AIAssessmentRef]) -> tuple[
             "Em đang học còn yếu trong giai đoạn này; kết quả tổng thể chưa đạt yêu cầu cơ bản."
         )
     elif band == "Trung bình":
-        parts.append("Em đạt mức còn hạn chế; nhiều phần kiến thức cần được củng cố thêm.")
+        parts.append(
+            "Em đạt mức còn hạn chế; nhiều phần kiến thức cần được củng cố thêm."
+        )
     elif band == "Khá":
-        parts.append("Em đạt kết quả khá trong giai đoạn này; vẫn còn một số nội dung cần siết thêm.")
+        parts.append(
+            "Em đạt kết quả khá trong giai đoạn này; vẫn còn một số nội dung cần siết thêm."
+        )
     elif band in {"Giỏi", "Xuất sắc"}:
         parts.append("Em đạt kết quả tốt trong giai đoạn này.")
     elif perf and perf.display_label:
@@ -378,7 +456,9 @@ def _synthesize_overview_paragraph(assessments: list[AIAssessmentRef]) -> tuple[
             parts.append(f"Em thể hiện phần vững hơn ở {joined}.")
         insight_type = AIInsightType.STRENGTH
     else:
-        parts.append("Chưa đủ mục thành thạo đủ điều kiện để khẳng định điểm mạnh hay điểm yếu nổi bật.")
+        parts.append(
+            "Chưa đủ mục thành thạo đủ điều kiện để khẳng định điểm mạnh hay điểm yếu nổi bật."
+        )
         insight_type = AIInsightType.INSUFFICIENT
 
     if trend and trend.display_label:
@@ -387,7 +467,9 @@ def _synthesize_overview_paragraph(assessments: list[AIAssessmentRef]) -> tuple[
             insight_type = AIInsightType.TREND
 
     if weak:
-        parts.append("Nên ôn lại phần nền rồi luyện thêm dạng bài tương ứng trước khi sang bài mới.")
+        parts.append(
+            "Nên ôn lại phần nền rồi luyện thêm dạng bài tương ứng trước khi sang bài mới."
+        )
 
     text = " ".join(p.strip() for p in parts if p and p.strip())
     return text, insight_type
@@ -457,7 +539,9 @@ def _overview_grounding_evidence(
     # 3) If still thin, add at most one knowledge NEEDS_IMPROVEMENT as grounding.
     if len(ordered) < 2:
         for a in assessments:
-            if (a.label or "") == "NEEDS_IMPROVEMENT" and (a.dimension or "").upper() == "KNOWLEDGE":
+            if (a.label or "") == "NEEDS_IMPROVEMENT" and (
+                a.dimension or ""
+            ).upper() == "KNOWLEDGE":
                 _add_assessment(a)
                 break
 
@@ -473,50 +557,284 @@ def _overview_grounding_evidence(
 
 
 class StudentInsightGenerator:
+    """Call the model for one scoped insight and normalize the raw output."""
+
     def __init__(self, openai_client: AsyncOpenAI, model: str = "gpt-4o-mini") -> None:
         self._client = openai_client
         self._model = model
 
-    async def generate(self, request: ScopedInsightRequest) -> StructuredAIInsightsResponse:
-        if not request.assessments:
-            return self._insufficient_response(request, "NO_ASSESSMENTS_PROVIDED")
+    async def generate(
+        self, request: ScopedInsightRequest
+    ) -> StructuredAIInsightsResponse:
+        """Generate the insight for this request, including the safe fallback path."""
 
+        session = StudentInsightDebugSession.maybe_start(request, model=self._model)
         try:
-            messages = self._build_messages(request)
-            raw_output = await self._call_llm(messages)
-            validated_insights = self._validate_and_sanitize(
-                raw_output,
-                request.constraints,
-                scope=request.scope,
-                assessments=request.assessments,
-            )
-            if request.scope == AIInsightScope.OVERVIEW:
-                validated_insights = self._collapse_overview_to_single_paragraph(validated_insights)
-            elif request.scope == AIInsightScope.COGNITIVE:
-                validated_insights = self._collapse_cognitive_to_single_insight(
-                    validated_insights, request
-                )
-            if not validated_insights:
-                if request.scope == AIInsightScope.OVERVIEW:
-                    return self._safe_fallback_response(request, "NO_VALID_INSIGHTS")
-                return self._insufficient_response(request, "NO_VALID_INSIGHTS")
-            return self._build_response(request, validated_insights, status=AIInsightStatus.READY)
-        except Exception as exc:
-            logger.warning("StudentInsightGenerator failed: %s", exc)
-            if request.scope == AIInsightScope.OVERVIEW and request.assessments:
-                return self._safe_fallback_response(request, str(exc))
-            return self._failed_response(request, str(exc))
+            if not request.assessments:
+                result = self._insufficient_response(request, "NO_ASSESSMENTS_PROVIDED")
+                if session:
+                    session.finish(result)
+                return result
 
-    def _build_messages(self, request: ScopedInsightRequest) -> list[ChatCompletionMessageParam]:
-        scope_prompt = _SCOPE_PROMPTS.get(request.scope, "").format(pronoun=request.student_pronoun)
-        system_content = f"{_SYSTEM_BASE.format(pronoun=request.student_pronoun)}\n\n{scope_prompt}"
-        fewshot = build_fewshot_block(request.scope)
-        if fewshot:
-            system_content = f"{system_content}\n\n{fewshot}"
+            try:
+                if request.scope == AIInsightScope.OVERVIEW:
+                    result = await self._generate_overview(request)
+                elif request.scope == AIInsightScope.HIGHLIGHTS:
+                    result = await self._generate_highlights(request)
+                else:
+                    messages = self._build_messages(request)
+                    raw_output = await self._call_llm(messages)
+                    validated_insights = self._validate_and_sanitize(
+                        raw_output,
+                        request.constraints,
+                        scope=request.scope,
+                        assessments=request.assessments,
+                    )
+                    if not validated_insights:
+                        result = self._insufficient_response(
+                            request, "NO_VALID_INSIGHTS"
+                        )
+                    else:
+                        result = self._build_response(
+                            request, validated_insights, status=AIInsightStatus.READY
+                        )
+                if session:
+                    session.finish(result)
+                return result
+            except Exception as exc:
+                logger.warning("StudentInsightGenerator failed: %s", exc)
+                if request.scope == AIInsightScope.OVERVIEW and request.assessments:
+                    result = self._safe_fallback_response(request, str(exc))
+                else:
+                    result = self._failed_response(request, str(exc))
+                if session:
+                    session.error = str(exc)
+                    session.finish(result)
+                return result
+        finally:
+            if session:
+                session.close()
+
+    async def _generate_overview(
+        self, request: ScopedInsightRequest
+    ) -> StructuredAIInsightsResponse:
+        payload = build_overview_payload(request)
+        messages = self._build_messages(request, overview_payload=payload)
+        last_errors: list[str] = []
+        raw_output: LLMInsightsOutputRaw | None = None
+        # 1 call + at most 1 retry (scrub first to avoid burning 3× tokens).
+        max_attempts = 2
+
+        for attempt in range(max_attempts):
+            if attempt > 0 and last_errors:
+                messages = list(messages) + [
+                    {
+                        "role": "user",
+                        "content": (
+                            "Output lần trước không đạt kiểm tra. Sửa và trả lại đúng JSON schema. "
+                            "Chỉ MÔ TẢ thực trạng; cấm 'cần chú ý/cải thiện/ôn tập', 'em nên', 'hãy'. "
+                            f"Lỗi: {'; '.join(last_errors)}"
+                        ),
+                    }
+                ]
+            raw_output = await self._call_llm(
+                messages,
+                temperature=0.2,
+                response_format=OVERVIEW_JSON_SCHEMA,
+            )
+            last_errors = validate_overview_insight(raw_output, payload)
+            if not last_errors:
+                break
+            recovered, scrub_errors = recover_overview_output(raw_output, payload)
+            if recovered is not None:
+                raw_output = recovered
+                last_errors = []
+                logger.info(
+                    "Overview insight recovered by scrub (attempt %s)",
+                    attempt + 1,
+                )
+                break
+            last_errors = scrub_errors or last_errors
+            logger.info(
+                "Overview insight validation failed (attempt %s): %s",
+                attempt + 1,
+                last_errors,
+            )
+        else:
+            # Keep last LLM paragraph via scrub when possible — do not show fake INSUFFICIENT.
+            if raw_output and raw_output.insights:
+                recovered, _ = recover_overview_output(raw_output, payload)
+                use = recovered or raw_output
+                validated = self._validate_and_sanitize(
+                    use,
+                    request.constraints,
+                    scope=request.scope,
+                    assessments=request.assessments,
+                )
+                validated = self._collapse_overview_to_single_paragraph(validated)
+                if validated:
+                    if "AUTO_SCRUBBED" not in validated[0].limitations:
+                        validated[0].limitations = list(validated[0].limitations) + [
+                            "VALIDATION_RELAXED"
+                        ]
+                    return self._build_response(
+                        request, validated, status=AIInsightStatus.SAFE_FALLBACK
+                    )
+            return self._safe_fallback_response(
+                request,
+                "OVERVIEW_VALIDATION_FAILED:" + ";".join(last_errors[:6]),
+            )
+
+        assert raw_output is not None
+        validated_insights = self._validate_and_sanitize(
+            raw_output,
+            request.constraints,
+            scope=request.scope,
+            assessments=request.assessments,
+        )
+        validated_insights = self._collapse_overview_to_single_paragraph(
+            validated_insights
+        )
+        if not validated_insights:
+            return self._safe_fallback_response(request, "NO_VALID_INSIGHTS")
+        return self._build_response(
+            request, validated_insights, status=AIInsightStatus.READY
+        )
+
+    async def _generate_highlights(
+        self, request: ScopedInsightRequest
+    ) -> StructuredAIInsightsResponse:
+        payload = build_highlights_payload(request)
+        messages = self._build_messages(request, highlights_payload=payload)
+        raw_output = await self._call_llm(
+            messages,
+            temperature=0.2,
+            response_format=HIGHLIGHTS_JSON_SCHEMA,
+        )
+        raw_output = align_highlight_narratives(raw_output, payload)
+        errors = validate_highlights_insight(raw_output, payload)
+        if errors:
+            logger.info("Highlights validation issues (align applied): %s", errors)
+            raw_output = align_highlight_narratives(raw_output, payload)
+
+        if not raw_output.insights:
+            return self._highlights_fallback_response(request, "NO_HIGHLIGHT_INSIGHT")
+
+        item = raw_output.insights[0]
+        strength = item.normalized_narrative("strength")
+        weakness = item.normalized_narrative("weakness")
+        if not strength and not weakness:
+            insight_type = AIInsightType.INSUFFICIENT
+            interpretation = "Chưa có đủ điểm mạnh hoặc điểm cần cải thiện để nhận xét."
+        elif weakness and not strength:
+            insight_type = AIInsightType.WEAKNESS
+            interpretation = "Đã tổng hợp nhận xét các mục cần cải thiện."
+        else:
+            insight_type = AIInsightType.STRENGTH
+            interpretation = "Đã tổng hợp nhận xét điểm mạnh và điểm cần cải thiện."
+
+        insight = AIInsightItem(
+            insight_id=item.insight_id or "INS-1",
+            assessment_ref=None,
+            type=insight_type,
+            interpretation=interpretation,
+            explanation=None,
+            evidence_ids=[],
+            recommendation=None,
+            limitations=[],
+            strength_narrative=strength or None,
+            weakness_narrative=weakness or None,
+        )
+        return self._build_response(request, [insight], status=AIInsightStatus.READY)
+
+    def _highlights_fallback_response(
+        self, request: ScopedInsightRequest, reason: str
+    ) -> StructuredAIInsightsResponse:
+        def _rows_as_dicts(rows: list) -> list[dict]:
+            out: list[dict] = []
+            for row in rows or []:
+                if isinstance(row, dict):
+                    out.append(row)
+                    continue
+                out.append(
+                    {
+                        "assessmentId": getattr(row, "assessment_id", None)
+                        or getattr(row, "assessmentId", None),
+                        "targetRef": getattr(row, "target_ref", None)
+                        or getattr(row, "targetRef", None),
+                        "displayName": getattr(row, "display_name", None)
+                        or getattr(row, "displayName", None),
+                        "dimension": getattr(row, "dimension", None),
+                    }
+                )
+            return out
+
+        strength = synthesize_highlight_narrative(
+            _rows_as_dicts(request.constraints.ui_strengths), kind="strength"
+        )
+        weakness = synthesize_highlight_narrative(
+            _rows_as_dicts(request.constraints.ui_weaknesses), kind="weakness"
+        )
+        insight = AIInsightItem(
+            insight_id="INS-FALLBACK",
+            assessment_ref=None,
+            type=(
+                AIInsightType.WEAKNESS
+                if weakness and not strength
+                else AIInsightType.STRENGTH
+            ),
+            interpretation="Đã tạo nhận xét điểm mạnh/yếu (fallback).",
+            explanation=None,
+            evidence_ids=[],
+            recommendation=None,
+            limitations=["SAFE_FALLBACK", reason[:120]],
+            strength_narrative=strength or None,
+            weakness_narrative=weakness or None,
+        )
+        return self._build_response(
+            request, [insight], AIInsightStatus.SAFE_FALLBACK, fallback_reason=reason
+        )
+
+    def _build_messages(
+        self,
+        request: ScopedInsightRequest,
+        *,
+        overview_payload: dict | None = None,
+        highlights_payload: dict | None = None,
+    ) -> list[ChatCompletionMessageParam]:
+        # Exact system text per scope (no base concat / fewshot append).
         if request.scope == AIInsightScope.OVERVIEW:
-            user_content = self._build_overview_user_content(request)
-        elif request.scope in (AIInsightScope.KNOWLEDGE, AIInsightScope.COGNITIVE):
-            user_content = self._build_scoped_user_content(request)
+            system_content = OVERVIEW_SYSTEM_PROMPT.strip()
+        elif request.scope == AIInsightScope.KNOWLEDGE:
+            system_content = KNOWLEDGE_SYSTEM_PROMPT.strip()
+        elif request.scope == AIInsightScope.HIGHLIGHTS:
+            system_content = HIGHLIGHTS_SYSTEM_PROMPT.strip()
+        else:
+            system_content = OVERVIEW_SYSTEM_PROMPT.strip()
+        if request.scope == AIInsightScope.OVERVIEW:
+            payload = (
+                overview_payload
+                if overview_payload is not None
+                else build_overview_payload(request)
+            )
+            user_content = format_overview_user_content(payload)
+        elif request.scope == AIInsightScope.HIGHLIGHTS:
+            payload = (
+                highlights_payload
+                if highlights_payload is not None
+                else build_highlights_payload(request)
+            )
+            user_content = (
+                "Hồ sơ điểm mạnh / điểm cần cải thiện (Backend). "
+                "Viết strengthNarrative và weaknessNarrative theo system prompt.\n\n"
+                + json.dumps(payload, ensure_ascii=False)
+                + '\n\nJSON: {"insights":[{"insightId":"INS-1","type":"STRENGTH",'
+                '"interpretation":"...","explanation":null,"recommendation":null,'
+                '"evidenceIds":[],"limitations":[],'
+                '"strengthNarrative":"...","weaknessNarrative":"..."}]}'
+            )
+        elif request.scope == AIInsightScope.KNOWLEDGE:
+            user_content = self._build_knowledge_user_content(request)
         else:
             user_content = self._build_detailed_user_content(request)
         return [
@@ -525,118 +843,286 @@ class StudentInsightGenerator:
         ]
 
     def _build_overview_user_content(self, request: ScopedInsightRequest) -> str:
-        """§6.3-shaped structured input: context / assessments / evidence / constraints.
+        """Compact OVERVIEW user pack (delegates to student_insight_overview)."""
+        return format_overview_user_content(build_overview_payload(request))
 
-        Numbers in evidence are grounding only — interpretation must not parrot KPIs.
-        """
+    def _build_knowledge_user_content(self, request: ScopedInsightRequest) -> str:
+        """Tree-slice pack for KNOWLEDGE — no rates/%; schema hint without priming E1."""
         ctx = request.context
-        context_block = {
-            "scope": "OVERVIEW",
-            "subject": (ctx.subject_name if ctx else None) or "Toán",
-            "locale": (ctx.locale if ctx else None) or "vi-VN",
-            "timeRange": {
-                "from": ctx.from_utc.isoformat() if ctx and ctx.from_utc else None,
-                "to": ctx.to_utc_exclusive.isoformat() if ctx and ctx.to_utc_exclusive else None,
-            },
-            "assessmentPolicyVersion": (ctx.policy_version if ctx else None) or request.policy_version,
-        }
+        knowledge_rows = [
+            a for a in request.assessments if (a.dimension or "").upper() != "ERROR"
+        ]
+        error_rows = [
+            a
+            for a in request.assessments
+            if (a.dimension or "").upper() == "ERROR"
+            and (a.status or "").upper() == "EVALUATED"
+        ]
 
-        assessments_block = []
-        for a in request.assessments:
-            is_perf = _is_performance_assessment(a)
-            assessments_block.append(
-                {
-                    "id": a.assessment_id,
-                    "name": (a.display_label or a.assessment_id).strip(),
-                    "dimension": a.dimension,
-                    "status": a.status or a.status_label,
-                    "label": a.label or a.status_label,
-                    "reasonCodes": list(a.reason_codes or [])[: (14 if is_perf else 8)],
-                    "limitations": list(a.limitations or [])[: (12 if is_perf else 5)],
-                    "evidenceIds": list(a.evidence_ids or [])[:5],
-                }
+        def _code_after(codes: list[str], prefix: str) -> str | None:
+            for c in codes or []:
+                if c.startswith(prefix):
+                    return c[len(prefix) :]
+            return None
+
+        def _node_dict(a: AIAssessmentRef) -> dict:
+            codes = list(a.reason_codes or [])
+            lims = [
+                lim
+                for lim in (a.limitations or [])
+                if not lim.startswith("evidenceConfidence:")
+            ]
+            level = _code_after(codes, "TREE_LEVEL:") or ""
+            if not level:
+                aid = a.assessment_id or ""
+                if aid.startswith("CHAPTER:"):
+                    level = "CHAPTER"
+                elif aid.startswith("LESSON:"):
+                    level = "LESSON"
+                elif aid.startswith("KNOWLEDGE:"):
+                    level = "KNOWLEDGE"
+            vs = _code_after(codes, "VS_TARGET:")
+            enough = _code_after(codes, "ENOUGH_DATA:")
+            role = _code_after(codes, "TREE_ROLE:")
+            is_target = (
+                "PRIMARY_TARGET" in codes
+                or role == "TARGET"
+                or "TREE_ROLE:TARGET" in codes
             )
+            name = (a.display_label or a.assessment_id or "").strip()
+            # Strip mastery suffix if present.
+            for suffix in (
+                ": Tốt",
+                ": Cần cải thiện",
+                ": Một phần",
+                ": Chưa đủ dữ liệu",
+            ):
+                if name.endswith(suffix):
+                    name = name[: -len(suffix)].strip()
+                    break
+            # Prefer TREE_NODE_REF (survives A1 alias); fall back to LESSON:key / targetRef.
+            node_ref = _code_after(codes, "TREE_NODE_REF:")
+            if not node_ref:
+                aid = a.assessment_id or ""
+                if ":" in aid and not aid.startswith("A"):
+                    node_ref = aid.split(":", 1)[-1]
+                else:
+                    node_ref = request.target_ref or aid
+            row: dict = {
+                "nodeRef": node_ref,
+                "level": level or "KNOWLEDGE",
+                "name": name,
+                "isTarget": is_target,
+                "status": a.status or a.status_label,
+                "label": a.label or a.status_label,
+                "limitations": lims[:6],
+                "enoughData": (enough or "true").lower() != "false",
+                "evidenceIds": list(a.evidence_ids or [])[:5],
+                "children": [],
+            }
+            if role:
+                row["_role"] = role
+            if vs and vs != "PARENT":
+                row["vsTarget"] = vs
+            return row
 
-        situation_summary = self._build_overview_situation_summary(request.assessments)
+        nodes = [_node_dict(a) for a in knowledge_rows]
+        by_ref = {n["nodeRef"]: n for n in nodes}
+        target_node = next((n for n in nodes if n.get("isTarget")), None)
+        if target_node is None and request.target_ref:
+            target_node = by_ref.get(request.target_ref) or (
+                nodes[0] if nodes else None
+            )
+            if target_node is not None:
+                target_node["isTarget"] = True
+
+        parent_ctx = None
+        for n in nodes:
+            if n.get("_role") == "PARENT":
+                parent_ctx = {
+                    "nodeRef": n["nodeRef"],
+                    "level": n["level"],
+                    "name": n["name"],
+                    "label": n["label"],
+                }
+                break
+        if parent_ctx is None and target_node is not None:
+            for n in sorted(nodes, key=lambda x: len(x["nodeRef"]), reverse=True):
+                if n is target_node or n.get("isTarget"):
+                    continue
+                if target_node["nodeRef"].startswith(n["nodeRef"] + "."):
+                    parent_ctx = {
+                        "nodeRef": n["nodeRef"],
+                        "level": n["level"],
+                        "name": n["name"],
+                        "label": n["label"],
+                    }
+                    break
+
+        # Nest only under target (exclude parent node from tree).
+        tree_nodes = [
+            n
+            for n in nodes
+            if n.get("isTarget")
+            or (
+                target_node is not None
+                and n["nodeRef"].startswith(target_node["nodeRef"] + ".")
+            )
+        ]
+        for node in sorted(tree_nodes, key=lambda n: len(n["nodeRef"])):
+            if node.get("isTarget"):
+                continue
+            parent = None
+            best_len = -1
+            for cand in tree_nodes:
+                if cand["nodeRef"] == node["nodeRef"]:
+                    continue
+                if (
+                    node["nodeRef"].startswith(cand["nodeRef"] + ".")
+                    and len(cand["nodeRef"]) > best_len
+                ):
+                    parent = cand
+                    best_len = len(cand["nodeRef"])
+            if parent is not None:
+                parent["children"].append(node)
+
+        tree = target_node
+        if tree is None and tree_nodes:
+            tree = tree_nodes[0]
+
+        def _strip_internal(node: dict | None) -> dict | None:
+            if node is None:
+                return None
+            out = {k: v for k, v in node.items() if not k.startswith("_")}
+            out["children"] = [_strip_internal(c) for c in (node.get("children") or [])]
+            return out
+
+        tree = _strip_internal(tree)
+        target_level = (tree or {}).get("level") or "KNOWLEDGE"
+        target_label = str((tree or {}).get("label") or "").upper()
+        if target_label == "GOOD":
+            focus = "STRENGTH"
+        elif target_label == "NEEDS_IMPROVEMENT":
+            focus = "WEAKNESS"
+        elif target_label == "PARTIAL":
+            focus = "MIXED"
+        else:
+            focus = "MIXED"
+
+        # Map evidenceId → nodeRef via assessments (after alias, ids are E1/E6…).
+        evidence_to_node: dict[str, str] = {}
+        for a, node in zip(knowledge_rows, nodes, strict=False):
+            for eid in a.evidence_ids or []:
+                evidence_to_node[eid] = node["nodeRef"]
+        for a in error_rows:
+            for eid in a.evidence_ids or []:
+                evidence_to_node.setdefault(eid, "ERROR")
 
         evidence_block = []
         for e in request.evidence[:30]:
-            row: dict = {
+            # Aggregate-per-node only (no question UUIDs / rates). summary ≈ node name.
+            # When focusing on a strength, drop global ERROR evidence so it cannot dominate.
+            if focus == "STRENGTH" and (e.type or "").upper() in {
+                "ERROR",
+                "ERROR_RESULT",
+            }:
+                continue
+            row_e: dict = {
                 "id": e.evidence_id,
                 "type": e.type,
                 "summary": e.summary,
-                "targetRef": e.evidence_id.split(":", 1)[-1] if ":" in e.evidence_id else e.evidence_id,
             }
-            if e.achievement_rate is not None:
-                row["achievementRate"] = round(float(e.achievement_rate), 3)
-            if e.question_count is not None:
-                row["questionCount"] = e.question_count
-            if e.assignment_count is not None:
-                row["assignmentCount"] = e.assignment_count
-            if e.earned_score is not None:
-                row["earnedScore"] = e.earned_score
-            if e.possible_score is not None:
-                row["possibleScore"] = e.possible_score
-            evidence_block.append(row)
+            node_for_e = evidence_to_node.get(e.evidence_id)
+            if node_for_e:
+                row_e["nodeRef"] = node_for_e
+            evidence_block.append(row_e)
+
+        # Global verified errors bias STRENGTH drill-downs — omit them for GOOD targets.
+        confirmed_errors = []
+        if focus != "STRENGTH":
+            confirmed_errors = [
+                {
+                    "id": a.assessment_id,
+                    "name": (a.display_label or a.assessment_id).strip(),
+                    "label": a.label or a.status_label,
+                    "evidenceIds": list(a.evidence_ids or [])[:5],
+                }
+                for a in error_rows
+            ]
 
         constraints = request.constraints
-        constraints_block = {
-            "allowedAssessmentRefs": list(constraints.allowed_assessment_refs),
-            "allowedEvidenceIds": list(constraints.allowed_evidence_ids),
-            "allowedRecommendationTargets": list(constraints.allowed_recommendation_targets)[:5],
-            "allowNewLabels": False,
-            "allowCausalInference": False,
-            "forbiddenClaims": list(constraints.forbidden_claims),
-            "language": "vi",
-        }
-
-        invent_weakness_blocked = INVENT_WEAKNESS in constraints.forbidden_claims
-        # User = data only; do not restate system pedagogy (avoids prompt duplication).
-        writing_rules = [
-            "evidenceIds = PERFORMANCE + assessment được nhắc tên trong interpretation.",
-            "Hướng ôn/dạng cụ thể chỉ lấy từ allowedRecommendationTargets hoặc knowledgeFocus.",
+        allowed_set = set(constraints.allowed_evidence_ids or [])
+        allowed_evidence = [
+            e["id"]
+            for e in evidence_block
+            if not allowed_set or e.get("id") in allowed_set
         ]
-        if invent_weakness_blocked:
-            writing_rules.append("Không bịa điểm yếu/điểm mạnh ngoài assessments.")
+        if not allowed_evidence:
+            allowed_evidence = [e["id"] for e in evidence_block if e.get("id")]
+
+        writing_rules = [
+            "Đúng 1 insight.",
+            "evidenceIds không rỗng trừ khi type=INSUFFICIENT.",
+            "Chỉ dùng nhãn và vsTarget; không dùng số liệu.",
+        ]
+        if focus == "STRENGTH":
+            writing_rules.append(
+                "focus=STRENGTH: type phải là STRENGTH; câu đầu khẳng định điểm mạnh của node đích."
+            )
+        elif focus == "WEAKNESS":
+            writing_rules.append(
+                "focus=WEAKNESS: type phải là WEAKNESS; nêu chỗ còn khó của node đích."
+            )
 
         payload = {
-            "context": context_block,
-            "situationSummary": situation_summary,
-            "assessments": assessments_block,
+            "context": {
+                "scope": "KNOWLEDGE",
+                "targetRef": request.target_ref,
+                "targetLevel": target_level,
+                "focus": focus,
+                "locale": (ctx.locale if ctx else None) or "vi-VN",
+                "assessmentPolicyVersion": (ctx.policy_version if ctx else None)
+                or request.policy_version,
+            },
+            "parent": parent_ctx,
+            "tree": tree,
+            "confirmedErrors": confirmed_errors,
             "evidence": evidence_block,
-            "constraints": constraints_block,
+            "constraints": {
+                "allowedEvidenceIds": allowed_evidence,
+                "allowedRecommendationTargets": list(
+                    constraints.allowed_recommendation_targets
+                )[:5],
+                # forbiddenClaims omitted: universal bans live in system prompt;
+                # conditional codes stay on request for post-validate only.
+                "language": "vi",
+            },
             "writingRules": writing_rules,
         }
         return (
-            "Hồ sơ đánh giá (Backend). Viết interpretation theo system prompt; "
-            "không tính lại số liệu; không đổi nhãn.\n\n"
+            "Hồ sơ đánh giá (Backend). Viết interpretation theo system prompt.\n\n"
             f"{json.dumps(payload, ensure_ascii=False, indent=2)}\n\n"
-            'JSON: {"insights":[{"insightId":"INS-1","type":"WEAKNESS",'
-            '"interpretation":"...","explanation":null,"recommendation":null,'
-            '"evidenceIds":["E1"],"limitations":[]}]}'
+            "Trả về JSON theo schema trong system prompt."
         )
 
     def _build_scoped_user_content(self, request: ScopedInsightRequest) -> str:
-        """§6.3 JSON pack for KNOWLEDGE / COGNITIVE drill-down scopes."""
+        """§6.3 JSON pack for COGNITIVE drill-down scopes."""
         ctx = request.context
         assessments_block = []
         for a in request.assessments:
-            # Keep wire lean: comparison codes move to comparisonContext for COGNITIVE.
-            lims = list(a.limitations or [])
-            if request.scope == AIInsightScope.COGNITIVE:
-                lims = [
-                    lim
-                    for lim in lims
-                    if not lim.startswith(
-                        (
-                            "COGNITIVE_SIBLING:",
-                            "COGNITIVE_ORDER_STRONG_TO_WEAK:",
-                            "COGNITIVE_STRONGEST:",
-                            "COGNITIVE_WEAKEST:",
-                            "ALLOW_RELATIVE_COMPARE:",
-                        )
+            lims = [
+                lim
+                for lim in (a.limitations or [])
+                if not lim.startswith(
+                    (
+                        "COGNITIVE_SIBLING:",
+                        "COGNITIVE_ORDER_STRONG_TO_WEAK:",
+                        "COGNITIVE_STRONGEST:",
+                        "COGNITIVE_WEAKEST:",
+                        "ALLOW_RELATIVE_COMPARE:",
                     )
-                ]
+                )
+            ]
             assessments_block.append(
                 {
                     "id": a.assessment_id,
@@ -666,40 +1152,22 @@ class StudentInsightGenerator:
             evidence_block.append(row)
 
         constraints = request.constraints
-        # Aggregate-only evidence (rate/count, short summary) → force general wording.
-        rich_summaries = [
-            e for e in request.evidence
-            if (e.summary or "").strip()
-            and (e.summary or "").strip().casefold()
-            not in {"vận dụng", "nhận biết", "thông hiểu", "recognize", "understand", "apply"}
-        ]
-        evidence_richness = "DETAILED" if rich_summaries else "BASIC"
         writing_rules = [
             "Đúng 1 insight; evidenceIds không rỗng.",
             "Không KPI; chỉ dùng whitelist targets/refs.",
+            "Chỉ nhận xét PRIMARY_TARGET/targetRef; comparisonContext không thành insight riêng.",
         ]
-        if evidence_richness == "BASIC":
-            writing_rules.append(
-                "evidenceRichness=BASIC: chỉ nhận xét tổng quát theo label của target; "
-                "CẤM bịa thao tác/biểu hiện cụ thể; CẤM lời khuyên luyện tập."
-            )
-        if request.scope == AIInsightScope.COGNITIVE:
-            writing_rules.append(
-                "Chỉ nhận xét PRIMARY_TARGET/targetRef; comparisonContext không thành insight riêng."
-            )
 
         payload: dict = {
             "context": {
                 "scope": request.scope.value,
                 "targetRef": request.target_ref,
-                "subject": (ctx.subject_name if ctx else None) or "Toán",
                 "locale": (ctx.locale if ctx else None) or "vi-VN",
                 "assessmentPolicyVersion": (ctx.policy_version if ctx else None)
                 or request.policy_version,
             },
             "assessments": assessments_block,
             "evidence": evidence_block,
-            "evidenceRichness": evidence_richness,
             "constraints": {
                 "allowedAssessmentRefs": list(constraints.allowed_assessment_refs),
                 "allowedEvidenceIds": list(constraints.allowed_evidence_ids),
@@ -707,16 +1175,13 @@ class StudentInsightGenerator:
                     constraints.allowed_recommendation_targets
                 )[:5],
                 "allowNewLabels": False,
-                "allowCausalInference": False,
-                "forbiddenClaims": list(constraints.forbidden_claims),
                 "language": "vi",
             },
             "writingRules": writing_rules,
         }
-        if request.scope == AIInsightScope.COGNITIVE:
-            comparison = self._build_cognitive_comparison_context(request.assessments)
-            if comparison:
-                payload["comparisonContext"] = comparison
+        comparison = self._build_cognitive_comparison_context(request.assessments)
+        if comparison:
+            payload["comparisonContext"] = comparison
         return (
             "Hồ sơ đánh giá (Backend) cho scope "
             f"{request.scope.value}. Viết interpretation theo system prompt.\n\n"
@@ -727,120 +1192,30 @@ class StudentInsightGenerator:
         )
 
     @staticmethod
-    def _build_overview_situation_summary(assessments: list[AIAssessmentRef]) -> dict | None:
-        """Pedagogical brief for OVERVIEW: ability / cognitive / weakness focus / trend notes."""
-        # Prefer dimension so aliased ids (A6) still resolve after AiWireAliasMapper.
-        perf = next((a for a in assessments if _is_performance_assessment(a)), None)
-        if perf is None:
-            return None
+    def _build_overview_situation_summary(
+        assessments: list[AIAssessmentRef],
+    ) -> dict | None:
+        """Pedagogical brief for OVERVIEW (delegates to student_insight_overview)."""
+        from app.services.student_insight_overview import (
+            build_overview_situation_summary,
+        )
 
-        reasons = list(perf.reason_codes or [])
-        lims = list(perf.limitations or [])
-
-        def _code_after(prefix: str) -> str | None:
-            for code in reasons:
-                if code.startswith(prefix):
-                    return code[len(prefix) :]
-            for lim in lims:
-                if lim.startswith(prefix):
-                    return lim[len(prefix) :]
-            return None
-
-        def _pipe_list(prefix: str) -> list[str]:
-            raw = _code_after(prefix)
-            if not raw:
-                return []
-            return [part.strip() for part in raw.split("|") if part.strip()]
-
-        knowledge_focus = [
-            (a.display_label or a.assessment_id).strip()
-            for a in assessments
-            if (a.label or a.status_label or "").upper() == "NEEDS_IMPROVEMENT"
-            and (a.dimension or "").upper() == "KNOWLEDGE"
-        ]
-        # Fallback: non-cognitive NEEDS_IMPROVEMENT (lesson/chapter ids may still be KNOWLEDGE dim).
-        if not knowledge_focus:
-            knowledge_focus = [
-                (a.display_label or a.assessment_id).strip()
-                for a in assessments
-                if (a.label or a.status_label or "").upper() == "NEEDS_IMPROVEMENT"
-                and (a.dimension or "").upper() != "COGNITIVE"
-                and not _is_performance_assessment(a)
-            ]
-
-        weak_chapter_count_raw = _code_after("WEAK_CHAPTER_COUNT:")
-        try:
-            weak_chapter_count = int(weak_chapter_count_raw) if weak_chapter_count_raw else len(
-                _pipe_list("WEAK_CHAPTERS:")
-            )
-        except ValueError:
-            weak_chapter_count = len(_pipe_list("WEAK_CHAPTERS:"))
-
-        cog_labels_raw = _pipe_list("COGNITIVE_LABELS:")
-        cognitive_labels: dict[str, str] = {}
-        for part in cog_labels_raw:
-            if ":" in part:
-                name, label = part.rsplit(":", 1)
-                cognitive_labels[name.strip()] = label.strip()
-
-        trend = next((a for a in assessments if (a.dimension or "").upper() == "TREND"), None)
-        attendance = next((a for a in assessments if (a.dimension or "").upper() == "ATTENDANCE"), None)
-
-        trend_note = None
-        if trend is not None:
-            label = (trend.label or trend.status_label or "").upper()
-            if label == "DOWN":
-                trend_note = "Điểm số gần đây có xu hướng giảm (chỉ nói điểm số nếu NOT_COMPARABLE)."
-            elif label == "UP":
-                trend_note = "Điểm số gần đây có xu hướng tăng (chỉ nói điểm số nếu NOT_COMPARABLE)."
-            elif label == "STABLE":
-                trend_note = "Điểm số gần đây tương đối ổn định."
-            else:
-                trend_note = (trend.display_label or "").strip() or None
-
-        attendance_note = None
-        if attendance is not None:
-            reasons_att = " ".join(attendance.reason_codes or [])
-            if "ATTENDANCE_OK" in reasons_att or "RATE:100" in reasons_att:
-                attendance_note = "Đi học đầy đủ — không cần nhấn mạnh; không dùng để xoa dịu học lực."
-            else:
-                attendance_note = (attendance.display_label or "").strip() or "Có tín hiệu chuyên cần cần lưu ý."
-
-        relative_strongest = _code_after("COGNITIVE_STRONGEST:")
-        relative_weakest = _code_after("COGNITIVE_WEAKEST:")
-        order = _pipe_list("COGNITIVE_ORDER_STRONG_TO_WEAK:")
-
-        return {
-            "performanceLabel": perf.label or perf.status_label,
-            "severity": _code_after("SEVERITY:"),
-            "weaknessScope": _code_after("WEAKNESS_SCOPE:"),
-            "weakChapterCount": weak_chapter_count,
-            "weakChapters": _pipe_list("WEAK_CHAPTERS:"),
-            "openingHint": (perf.display_label or "").strip() or None,
-            "cognitiveProfile": {
-                "orderStrongToWeak": order,
-                "relativeStrongest": relative_strongest,
-                "relativeWeakest": relative_weakest,
-                "labels": cognitive_labels,
-                "weakBuckets": _pipe_list("WEAK_COGNITIVE:"),
-            },
-            "knowledgeFocus": knowledge_focus[:2],
-            "priorityFocus": knowledge_focus[:2],
-            "limitedEvidenceFocus": _pipe_list("LIMITED_EVIDENCE:"),
-            "trendNote": trend_note,
-            "attendanceNote": attendance_note,
-            "allCognitiveNeedImprovement": bool(
-                cognitive_labels
-                and all(v.upper() == "NEEDS_IMPROVEMENT" for v in cognitive_labels.values())
-            ),
-        }
+        return build_overview_situation_summary(assessments)
 
     def _build_detailed_user_content(self, request: ScopedInsightRequest) -> str:
         assessments_text = "\n".join(
             f"- {a.assessment_id}: {a.display_label}"
             + (f" dim={a.dimension}" if a.dimension else "")
-            + (f" label={a.label or a.status_label}" if (a.label or a.status_label) else "")
-            + (f" rate={a.achievement_rate:.0%}" if a.achievement_rate is not None else "")
+            + (
+                f" label={a.label or a.status_label}"
+                if (a.label or a.status_label)
+                else ""
+            )
+            + (
+                f" rate={a.achievement_rate:.0%}"
+                if a.achievement_rate is not None
+                else ""
+            )
             for a in request.assessments
         )
 
@@ -852,7 +1227,11 @@ class StudentInsightGenerator:
             if e.question_count is not None:
                 bits.append(f"questions={e.question_count}")
             evidence_lines.append(" ".join(bits))
-        evidence_text = "\n".join(evidence_lines) if evidence_lines else "Không có bằng chứng chi tiết."
+        evidence_text = (
+            "\n".join(evidence_lines)
+            if evidence_lines
+            else "Không có bằng chứng chi tiết."
+        )
 
         constraints = request.constraints
         return f"""
@@ -868,12 +1247,17 @@ RÀNG BUỘC:
 - allowedAssessmentRefs: {", ".join(constraints.allowed_assessment_refs) or "Không có"}
 - allowedEvidenceIds: {", ".join(constraints.allowed_evidence_ids) or "Không có"}
 - allowedRecommendationTargets: {", ".join(constraints.allowed_recommendation_targets) or "Không có"}
-- forbiddenClaims: {", ".join(constraints.forbidden_claims) or "Không có"}
 - recommendation là object {{"targetRef","text"}} hoặc null.
 - Trả về JSON với field "insights".
 """
 
-    async def _call_llm(self, messages: list[ChatCompletionMessageParam]) -> LLMInsightsOutputRaw:
+    async def _call_llm(
+        self,
+        messages: list[ChatCompletionMessageParam],
+        *,
+        temperature: float = 0.3,
+        response_format: dict | None = None,
+    ) -> LLMInsightsOutputRaw:
         # gpt-6.1-sol / gpt-5* reasoning: omit temperature; use max_completion_tokens.
         from app.clients.openai_client import (
             _completion_kwargs,
@@ -881,11 +1265,14 @@ RÀNG BUỘC:
             _resolve_reasoning_effort,
         )
 
+        fmt = (
+            response_format if response_format is not None else {"type": "json_object"}
+        )
         kwargs = _completion_kwargs(
             model=self._model,
-            temperature=0.3,
+            temperature=temperature,
             messages=messages,
-            response_format={"type": "json_object"},
+            response_format=fmt,
             reasoning_effort=_resolve_reasoning_effort(self._model),
         )
         if _model_accepts_temperature(self._model):
@@ -893,10 +1280,41 @@ RÀNG BUỘC:
         else:
             kwargs["max_completion_tokens"] = 2500
 
-        response = await self._client.chat.completions.create(**kwargs)
-        content = response.choices[0].message.content or "{}"
-        raw_data = json.loads(content)
-        return LLMInsightsOutputRaw.model_validate(raw_data)
+        from app.clients.openai_client import usage_from_response
+
+        debug = StudentInsightDebugSession.current()
+        try:
+            try:
+                response = await self._client.chat.completions.create(**kwargs)
+            except Exception:
+                # Some models reject json_schema; fall back to json_object once.
+                if fmt.get("type") == "json_schema":
+                    kwargs["response_format"] = {"type": "json_object"}
+                    response = await self._client.chat.completions.create(**kwargs)
+                else:
+                    raise
+            content = response.choices[0].message.content or "{}"
+            raw_data = json.loads(content)
+            parsed = LLMInsightsOutputRaw.model_validate(raw_data)
+            if debug:
+                usage = usage_from_response(response)
+                debug.record_llm_turn(
+                    messages=list(messages),
+                    raw_output=parsed,
+                    input_tokens=usage.input_tokens,
+                    output_tokens=usage.output_tokens,
+                    cached_tokens=usage.cached_tokens,
+                    reasoning_tokens=usage.reasoning_tokens,
+                )
+            return parsed
+        except Exception as exc:
+            if debug:
+                debug.record_llm_turn(
+                    messages=list(messages),
+                    raw_output=None,
+                    error=str(exc),
+                )
+            raise
 
     def _validate_and_sanitize(
         self,
@@ -912,36 +1330,56 @@ RÀNG BUỘC:
         allowed_targets = [t for t in constraints.allowed_recommendation_targets if t]
         ability_forbidden = NOT_COMPARABLE_AS_ABILITY in constraints.forbidden_claims
         invent_weakness_blocked = INVENT_WEAKNESS in constraints.forbidden_claims
-        attitude_from_attendance_blocked = ATTITUDE_FROM_ATTENDANCE in constraints.forbidden_claims
-        soften_with_attendance_blocked = SOFTEN_WITH_ATTENDANCE in constraints.forbidden_claims
+        attitude_from_attendance_blocked = (
+            ATTITUDE_FROM_ATTENDANCE in constraints.forbidden_claims
+        )
+        soften_with_attendance_blocked = (
+            SOFTEN_WITH_ATTENDANCE in constraints.forbidden_claims
+        )
         is_overview = scope == AIInsightScope.OVERVIEW
+        is_knowledge = scope == AIInsightScope.KNOWLEDGE
         assessment_list = assessments or []
 
         for item in raw.insights:
             # Foreign assessment refs are dropped entirely.
-            if item.assessment_ref and allowed_refs and item.assessment_ref not in allowed_refs:
+            if (
+                item.assessment_ref
+                and allowed_refs
+                and item.assessment_ref not in allowed_refs
+            ):
                 continue
 
             # Evidence ids restricted to the whitelist.
             filtered_evidence = [
-                eid for eid in item.evidence_ids if not allowed_evidence or eid in allowed_evidence
+                eid
+                for eid in item.evidence_ids
+                if not allowed_evidence or eid in allowed_evidence
             ]
 
             insight_type = _normalize_insight_type(item.type)
 
             interpretation = item.interpretation
-            explanation = None if is_overview else item.explanation
+            explanation = (item.explanation or "").strip() or None
             limitations = list(item.limitations or [])
-            recommendation: AIInsightRecommendation | None = None
-            if not is_overview:
-                recommendation = item.normalized_recommendation()
-                if recommendation is not None:
-                    if recommendation.target_ref and allowed_targets:
-                        if recommendation.target_ref not in allowed_targets:
-                            recommendation = None
-                    elif recommendation.text and allowed_targets:
-                        if not _contains_any(recommendation.text, allowed_targets):
-                            recommendation = None
+            # KNOWLEDGE: recommendation always null (hint may sit inside interpretation).
+            recommendation = None if is_knowledge else item.normalized_recommendation()
+            if recommendation is not None:
+                if not (recommendation.text or "").strip():
+                    recommendation = None
+                elif recommendation.target_ref and allowed_targets:
+                    if recommendation.target_ref not in allowed_targets:
+                        # Keep advice text; drop unknown targetRef rather than discarding field.
+                        recommendation = AIInsightRecommendation(
+                            targetRef="", text=recommendation.text
+                        )
+                elif (
+                    not is_overview
+                    and recommendation.text
+                    and allowed_targets
+                    and not recommendation.target_ref
+                ):
+                    if not _contains_any(recommendation.text, allowed_targets):
+                        recommendation = None
 
             # Block inventing weakness when BE marked INVENT_WEAKNESS.
             if invent_weakness_blocked and (
@@ -968,61 +1406,122 @@ RÀNG BUỘC:
                 if "CAUSAL_TREND_STRIPPED" not in limitations:
                     limitations = [*limitations, "CAUSAL_TREND_STRIPPED"]
             invented_src = tuple(src for src, _ in _INVENTED_CONTEXT_REPLACEMENTS)
-            if is_overview or scope == AIInsightScope.COGNITIVE:
-                # Overview: drop whole advice / overclaim sentences.
-                # Cognitive: drop advice closers only; scrub invented context in-place below.
-                strip_phrases = (
-                    _GENERIC_ADVICE_PHRASES + invented_src
-                    if is_overview
-                    else _GENERIC_ADVICE_PHRASES
-                )
-                if _contains_any(interpretation, strip_phrases):
+            knowledge_anchors = _knowledge_anchors_from_request(
+                allowed_targets=allowed_targets,
+                assessments=assessment_list,
+            )
+            if is_overview:
+                # Drop bare advice only; keep advice that names a knowledge target.
+                if _contains_bare_generic_advice(
+                    interpretation,
+                    _GENERIC_ADVICE_PHRASES,
+                    anchors=knowledge_anchors,
+                ):
                     stripped = _strip_generic_advice_sentences(
-                        interpretation, phrases=strip_phrases
+                        interpretation,
+                        phrases=_GENERIC_ADVICE_PHRASES,
+                        anchors=knowledge_anchors,
                     )
                     if stripped != interpretation:
                         if stripped:
                             interpretation = stripped
-                        elif scope == AIInsightScope.COGNITIVE:
-                            interpretation = (
-                                "Kết quả của em ở mức tư duy mục tiêu còn hạn chế "
-                                "trên các bài đã đánh giá."
-                            )
                         if "GENERIC_ADVICE_STRIPPED" not in limitations:
                             limitations = [*limitations, "GENERIC_ADVICE_STRIPPED"]
-            if scope == AIInsightScope.COGNITIVE:
                 scrubbed = _scrub_invented_context_phrases(interpretation)
                 if scrubbed != interpretation:
                     interpretation = scrubbed
                     if "INVENTED_CONTEXT_SCRUBBED" not in limitations:
                         limitations = [*limitations, "INVENTED_CONTEXT_SCRUBBED"]
 
-            rec_text = recommendation.text if recommendation else None
-            text_blob = " ".join(t for t in (interpretation, explanation, rec_text) if t)
+            if is_knowledge:
+                target_a = next(
+                    (
+                        a
+                        for a in assessment_list
+                        if "PRIMARY_TARGET" in (a.reason_codes or [])
+                        or "TREE_ROLE:TARGET" in (a.reason_codes or [])
+                    ),
+                    None,
+                )
+                target_lims = {
+                    lim.upper()
+                    for lim in ((target_a.limitations if target_a else None) or [])
+                }
+                target_enough = True
+                if target_a is not None:
+                    for code in target_a.reason_codes or []:
+                        if code.startswith("ENOUGH_DATA:"):
+                            target_enough = code.split(":", 1)[-1].lower() != "false"
+                            break
+                allow_caution = (not target_enough) or bool(
+                    target_lims
+                    & {
+                        "SINGLE_ASSIGNMENT",
+                        "LIMITED_EVIDENCE",
+                        "BELOW_MIN_QUESTION_COUNT",
+                    }
+                )
+                scrubbed_k, changed = _scrub_knowledge_interpretation(
+                    interpretation, allow_caution=allow_caution
+                )
+                if changed and scrubbed_k:
+                    interpretation = scrubbed_k
+                    if "KNOWLEDGE_SCRUBBED" not in limitations:
+                        limitations = [*limitations, "KNOWLEDGE_SCRUBBED"]
+                explanation = None
+                # Keep only Backend limitation codes (+ scrub flags).
+                backend_lims = {
+                    lim
+                    for a in assessment_list
+                    for lim in (a.limitations or [])
+                    if not lim.startswith("evidenceConfidence:")
+                }
+                limitations = [
+                    lim
+                    for lim in limitations
+                    if lim in backend_lims or lim in _KNOWLEDGE_ALLOWED_LIMITATIONS
+                ]
+                # Target GOOD must not be reported as WEAKNESS (common model bias).
+                target_label = (
+                    (target_a.label or target_a.status_label or "") if target_a else ""
+                ).upper()
+                if (
+                    target_label == "GOOD"
+                    and insight_type == AIInsightType.WEAKNESS
+                    and interpretation.strip()
+                ):
+                    insight_type = AIInsightType.STRENGTH
+                    if "FOCUS_COERCED_STRENGTH" not in limitations:
+                        limitations = [*limitations, "FOCUS_COERCED_STRENGTH"]
+
+            # Status checks stay on interpretation(+explanation).
+            status_blob = " ".join(t for t in (interpretation, explanation) if t)
             kpi_dump = is_overview and _looks_like_kpi_dump(interpretation)
-            is_cognitive = scope == AIInsightScope.COGNITIVE
             forbidden_hit = (
-                _contains_any(text_blob, _LAZINESS_PHRASES)
-                or (ability_forbidden and _contains_any(text_blob, _ABILITY_PROGRESS_PHRASES))
+                _contains_any(status_blob, _LAZINESS_PHRASES)
                 or (
-                    (is_overview or is_cognitive)
-                    and _contains_any(text_blob, _GENERIC_ADVICE_PHRASES)
+                    ability_forbidden
+                    and _contains_any(status_blob, _ABILITY_PROGRESS_PHRASES)
                 )
                 or (
-                    (is_overview or is_cognitive)
-                    and _contains_any(text_blob, invented_src)
+                    is_overview
+                    and _contains_bare_generic_advice(
+                        interpretation,
+                        _GENERIC_ADVICE_PHRASES,
+                        anchors=knowledge_anchors,
+                    )
                 )
+                or (is_overview and _contains_any(interpretation, invented_src))
                 or (
-                    (is_overview or is_cognitive)
-                    and _contains_any(text_blob, _CAUSAL_TREND_PHRASES)
+                    is_overview and _contains_any(interpretation, _CAUSAL_TREND_PHRASES)
                 )
                 or (
                     attitude_from_attendance_blocked
-                    and _contains_any(text_blob, _ATTITUDE_PRAISE_PHRASES)
+                    and _contains_any(interpretation, _ATTITUDE_PRAISE_PHRASES)
                 )
                 or (
                     soften_with_attendance_blocked
-                    and _contains_any(text_blob, _ATTENDANCE_SOFTEN_PHRASES)
+                    and _contains_any(interpretation, _ATTENDANCE_SOFTEN_PHRASES)
                 )
             )
 
@@ -1033,7 +1532,9 @@ RÀNG BUỘC:
             )
 
             if kpi_dump and assessment_list:
-                interpretation, insight_type = _synthesize_overview_paragraph(assessment_list)
+                interpretation, insight_type = _synthesize_overview_paragraph(
+                    assessment_list
+                )
                 explanation = None
                 recommendation = None
                 limitations = ["KPI_DUMP_REWRITTEN"]
@@ -1047,7 +1548,7 @@ RÀNG BUỘC:
                 filtered_evidence = []
                 recommendation = None
                 limitations = []
-            elif forbidden_hit and (is_overview or is_cognitive):
+            elif forbidden_hit and is_overview:
                 # Prefer stripped text above; leftover hits are flagged but still shown.
                 if "FORBIDDEN_WORDING_KEPT" not in limitations:
                     limitations = [*limitations, "FORBIDDEN_WORDING_KEPT"]
@@ -1088,16 +1589,33 @@ RÀNG BUỘC:
             if insight_type == AIInsightType.IMPROVEMENT:
                 insight_type = AIInsightType.WEAKNESS
 
-            validated.append(AIInsightItem(
-                insight_id=item.insight_id,
-                assessment_ref=assessment_ref,
-                type=insight_type,
-                interpretation=interpretation,
-                explanation=explanation,
-                evidence_ids=filtered_evidence,
-                recommendation=recommendation,
-                limitations=limitations,
-            ))
+            strength_narrative = None
+            weakness_narrative = None
+            if scope == AIInsightScope.HIGHLIGHTS:
+                strength_narrative = (
+                    item.normalized_narrative("strength")
+                    if hasattr(item, "normalized_narrative")
+                    else str(getattr(item, "strength_narrative", None) or "").strip()
+                ) or None
+                weakness_narrative = (
+                    item.normalized_narrative("weakness")
+                    if hasattr(item, "normalized_narrative")
+                    else str(getattr(item, "weakness_narrative", None) or "").strip()
+                ) or None
+            validated.append(
+                AIInsightItem(
+                    insight_id=item.insight_id,
+                    assessment_ref=assessment_ref,
+                    type=insight_type,
+                    interpretation=interpretation,
+                    explanation=explanation,
+                    evidence_ids=filtered_evidence,
+                    recommendation=recommendation,
+                    limitations=limitations,
+                    strength_narrative=strength_narrative,
+                    weakness_narrative=weakness_narrative,
+                )
+            )
 
         return validated
 
@@ -1109,7 +1627,10 @@ RÀNG BUỘC:
             (
                 a
                 for a in assessments
-                if any((c or "").upper() == "PRIMARY_TARGET" for c in (a.reason_codes or []))
+                if any(
+                    (c or "").upper() == "PRIMARY_TARGET"
+                    for c in (a.reason_codes or [])
+                )
             ),
             assessments[0] if assessments else None,
         )
@@ -1137,7 +1658,9 @@ RÀNG BUỘC:
         order = [p.strip() for p in order_raw.split("|") if p.strip()]
         return {
             "allowRelativeCompare": allow,
-            "targetName": (primary.display_label or primary.assessment_id or "").strip(),
+            "targetName": (
+                primary.display_label or primary.assessment_id or ""
+            ).strip(),
             "targetLabel": primary.label or primary.status_label,
             "relativeStrongest": _after("COGNITIVE_STRONGEST:"),
             "relativeWeakest": _after("COGNITIVE_WEAKEST:"),
@@ -1165,7 +1688,10 @@ RÀNG BUỘC:
             (
                 a
                 for a in request.assessments
-                if any((c or "").upper() == "PRIMARY_TARGET" for c in (a.reason_codes or []))
+                if any(
+                    (c or "").upper() == "PRIMARY_TARGET"
+                    for c in (a.reason_codes or [])
+                )
             ),
             request.assessments[0] if request.assessments else None,
         )
@@ -1178,7 +1704,9 @@ RÀNG BUỘC:
             score = 0
             if primary_id and item.assessment_ref == primary_id:
                 score += 4
-            if primary_evidence and any(eid in primary_evidence for eid in item.evidence_ids):
+            if primary_evidence and any(
+                eid in primary_evidence for eid in item.evidence_ids
+            ):
                 score += 3
             interp = _norm(item.interpretation)
             if primary_name and primary_name in interp:
@@ -1199,7 +1727,9 @@ RÀNG BUỘC:
             and (not primary_evidence or eid in primary_evidence or eid in allowed)
         ]
         if not evidence_ids and primary_evidence:
-            evidence_ids = [eid for eid in primary_evidence if not allowed or eid in allowed][:3]
+            evidence_ids = [
+                eid for eid in primary_evidence if not allowed or eid in allowed
+            ][:3]
         if not evidence_ids and allowed:
             evidence_ids = list(allowed)[:1]
 
@@ -1212,7 +1742,9 @@ RÀNG BUỘC:
                     "recommendation": None,
                     "evidence_ids": evidence_ids,
                     "limitations": list(
-                        dict.fromkeys([*(chosen.limitations or []), "COGNITIVE_SINGLE_INSIGHT"])
+                        dict.fromkeys(
+                            [*(chosen.limitations or []), "COGNITIVE_SINGLE_INSIGHT"]
+                        )
                     ),
                 }
             )
@@ -1222,30 +1754,27 @@ RÀNG BUỘC:
     def _collapse_overview_to_single_paragraph(
         insights: list[AIInsightItem],
     ) -> list[AIInsightItem]:
-        usable = [i for i in insights if i.type != AIInsightType.INSUFFICIENT and i.interpretation.strip()]
+        usable = [
+            i
+            for i in insights
+            if i.type != AIInsightType.INSUFFICIENT and i.interpretation.strip()
+        ]
         if not usable:
             return insights[:1] if insights else []
 
         primary = usable[0]
         if len(usable) == 1:
-            return [
-                primary.model_copy(
-                    update={
-                        "explanation": None,
-                        "recommendation": None,
-                    }
-                )
-            ]
+            return [primary]
 
-        # Model returned multiple cards — keep one coherent paragraph from the first usable item only.
+        # Model returned multiple cards — keep one coherent paragraph from the first usable item.
         return [
             primary.model_copy(
                 update={
                     "insight_id": primary.insight_id or "INS-OVERVIEW",
-                    "explanation": None,
-                    "recommendation": None,
                     "evidence_ids": list(
-                        dict.fromkeys(eid for item in usable for eid in item.evidence_ids)
+                        dict.fromkeys(
+                            eid for item in usable for eid in item.evidence_ids
+                        )
                     )[:8],
                 }
             )
@@ -1288,6 +1817,7 @@ RÀNG BUỘC:
         evidence_ids = _overview_grounding_evidence(
             request.assessments, allowed, text, existing=None
         )
+
         insight = AIInsightItem(
             insight_id="INS-FALLBACK",
             assessment_ref=next(
@@ -1298,7 +1828,11 @@ RÀNG BUỘC:
                 ),
                 request.assessments[0].assessment_id if request.assessments else None,
             ),
-            type=insight_type if insight_type != AIInsightType.INSUFFICIENT else AIInsightType.WEAKNESS,
+            type=(
+                insight_type
+                if insight_type != AIInsightType.INSUFFICIENT
+                else AIInsightType.WEAKNESS
+            ),
             interpretation=text,
             explanation=None,
             evidence_ids=evidence_ids,

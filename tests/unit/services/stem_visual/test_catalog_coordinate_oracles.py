@@ -113,7 +113,8 @@ async def test_coordinate_space_features(test_id: str, required: set[str]):
     assert required <= {item.id for item in result.spec.elements}
     if test_id == "T12-C02-B07-L1":
         points = {
-            item.id: item for item in result.spec.elements
+            item.id: item
+            for item in result.spec.elements
             if isinstance(item, PointElement)
         }
         assert points["p_projection_M_Oxy"].x == points["p_M"].x

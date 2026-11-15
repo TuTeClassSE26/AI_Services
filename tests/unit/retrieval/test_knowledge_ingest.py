@@ -240,7 +240,9 @@ async def test_ingest_service_handles_same_problem_different_methods(
         "final_answer": "x = 2; x = 3",
     }
 
-    res = await ingest_service.ingest_document(textbook_doc, [method_delta, method_factor])
+    res = await ingest_service.ingest_document(
+        textbook_doc, [method_delta, method_factor]
+    )
 
     # Both chunks indexed, and second chunk inherits canonical parent_problem_id
     assert len(res) == 2
@@ -392,8 +394,13 @@ async def test_ingest_service_rejects_markdown_with_missing_mandatory_fields(
     assert report.total_parsed == 2
     assert len(report.accepted_chunks) == 0
     assert len(report.rejected_items) == 2
-    assert any("applicable_conditions" in v for v in report.rejected_items[0].violations)
-    assert any("solution_steps" in v or "final_answer" in v for v in report.rejected_items[1].violations)
+    assert any(
+        "applicable_conditions" in v for v in report.rejected_items[0].violations
+    )
+    assert any(
+        "solution_steps" in v or "final_answer" in v
+        for v in report.rejected_items[1].violations
+    )
 
 
 @pytest.mark.asyncio
@@ -425,7 +432,9 @@ async def test_repo_find_existing_hashes_batch_lookup(
     )
     await repo.save_chunk(chunk1, vec1)
 
-    found_probs, found_sols = await repo.find_existing_hashes(["ph1", "ph2"], ["sh1", "sh2"])
+    found_probs, found_sols = await repo.find_existing_hashes(
+        ["ph1", "ph2"], ["sh1", "sh2"]
+    )
     assert "ph1" in found_probs
     assert found_probs["ph1"].chunk.id == "c1"
     assert "ph2" not in found_probs
@@ -433,6 +442,3 @@ async def test_repo_find_existing_hashes_batch_lookup(
     assert "sh1" in found_sols
     assert found_sols["sh1"].chunk.id == "c1"
     assert "sh2" not in found_sols
-
-
-

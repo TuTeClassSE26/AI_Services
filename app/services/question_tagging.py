@@ -59,6 +59,8 @@ async def tag_questions(
     request: QuestionTaggingRequest,
     client: OpenAIClient,
 ) -> QuestionTaggingResult:
+    """Ask the model to tag each stem using only the supplied catalog."""
+
     if not request.questions or not request.catalog:
         return QuestionTaggingResult(tags=[])
     catalog = [

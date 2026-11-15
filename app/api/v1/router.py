@@ -11,6 +11,7 @@ from app.api.v1 import (
     health,
     question_tagging,
     student_assessment,
+    student_assessment_debug,
 )
 
 api_router = APIRouter()
@@ -48,8 +49,12 @@ api_router.include_router(
     tags=["student-assessment"],
 )
 api_router.include_router(
+    student_assessment_debug.router,
+    prefix="/student-assessment/debug",
+    tags=["student-assessment-debug"],
+)
+api_router.include_router(
     content_processing.router,
     prefix="/content_processing",
     tags=["content-processing"],
 )
-

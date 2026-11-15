@@ -183,7 +183,10 @@ def test_artifact_keys_are_deterministic_for_same_job() -> None:
     assert build_mathpix_mmd_key(job_id) == f"imports/{job_id}/mathpix/result.mmd"
     assert build_mathpix_lines_key(job_id) == f"imports/{job_id}/mathpix/lines.json"
     assert build_mathpix_zip_key(job_id) == f"imports/{job_id}/mathpix/result.mmd.zip"
-    assert build_figure_key(job_id, "fig_001.png") == f"imports/{job_id}/figures/fig_001.png"
+    assert (
+        build_figure_key(job_id, "fig_001.png")
+        == f"imports/{job_id}/figures/fig_001.png"
+    )
     assert build_crop_key(job_id, "table_1.png") == (
         f"imports/{job_id}/crops/table_1.png"
     )

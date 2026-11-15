@@ -174,11 +174,15 @@ def title_matches_requirement(
     return distinctive_subtopic_hits(topic, sub_topic, tokens) >= _MIN_REQUIREMENT_HITS
 
 
-_TITLE_CHARS = "0-9a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ"
+_TITLE_CHARS = (
+    "0-9a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ"
+)
 
 
 def _padded_words_sql(expr: str) -> str:
-    return f"' ' || regexp_replace(lower({expr}), '[^{_TITLE_CHARS}]+', ' ', 'g') || ' '"
+    return (
+        f"' ' || regexp_replace(lower({expr}), '[^{_TITLE_CHARS}]+', ' ', 'g') || ' '"
+    )
 
 
 def _topic_hit_count_sql(
@@ -343,7 +347,8 @@ def map_retrieval_rows(
             vector_weight * vector_score
             + weights.lexical_weight * lexical_score
             + weights.metadata_weight * metadata_score
-            + weights.source_quality_weight * (1.0 / max(payload.source_quality_rank, 1))
+            + weights.source_quality_weight
+            * (1.0 / max(payload.source_quality_rank, 1))
         )
         candidates.append(
             RetrievalResultItem(

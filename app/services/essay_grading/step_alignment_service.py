@@ -6,9 +6,12 @@ import re
 from app.core.exceptions import GradingConfigurationError, GradingValidationError
 from app.schemas.chunk import SemanticCheckpoint, SolutionMethod
 from app.schemas.essay_grading import (
+    MATH_ERROR_CODE_TO_CATEGORY,
+    ErrorVerificationStatus,
     EssayGradingResult,
     ExtractedStudentStep,
     ReviewRiskLevel,
+    StepError,
     StepEvaluation,
     StepEvaluationStatus,
     VerifierType,
@@ -16,6 +19,7 @@ from app.schemas.essay_grading import (
 from app.services.essay_grading.llm_adjudicator import (
     LLMAdjudicationResponse,
     LLMAdjudicator,
+    LLMStepDecision,
 )
 
 logger = logging.getLogger(__name__)
@@ -40,6 +44,51 @@ def _sanitize_latex_text(text: str | None) -> str | None:
     text = re.sub(r"(?<!\\)\bfrac\{", r"\\frac{", text)
     text = re.sub(r"(?<!\\)\brightarrow\b", r"\\rightarrow", text)
     return text
+
+
+_STATUSES_WITHOUT_TAXONOMY_ERRORS = frozenset(
+    {
+        StepEvaluationStatus.CORRECT,
+        StepEvaluationStatus.CONSEQUENTIAL_ERROR,
+        StepEvaluationStatus.SKIPPED,
+        StepEvaluationStatus.AMBIGUOUS,
+        StepEvaluationStatus.OCR_UNCERTAIN,
+    }
+)
+
+
+def _map_step_errors(
+    decision: LLMStepDecision,
+    *,
+    step_index: int,
+    status: StepEvaluationStatus,
+) -> list[StepError]:
+    """Map adjudicator drafts to StepError; drop when evidence/status forbid taxonomy."""
+    if status in _STATUSES_WITHOUT_TAXONOMY_ERRORS:
+        return []
+
+    mapped: list[StepError] = []
+    for idx, draft in enumerate(decision.errors or [], start=1):
+        evidence = (_sanitize_latex_text(draft.evidence) or "").strip()
+        if not evidence:
+            continue
+        expected = MATH_ERROR_CODE_TO_CATEGORY.get(draft.error_code)
+        if expected is None or draft.category != expected:
+            continue
+        mapped.append(
+            StepError(
+                error_id=f"err-s{step_index}-{idx:02d}",
+                error_code=draft.error_code,
+                category=draft.category,
+                evidence=evidence,
+                expected_correction=_sanitize_latex_text(draft.expected_correction),
+                root_error_id=None,
+                confidence=decision.confidence,
+                verification_status=ErrorVerificationStatus.AI_DETECTED,
+                teacher_note=None,
+            )
+        )
+    return mapped
 
 
 class StepAlignmentService:
@@ -205,6 +254,9 @@ class StepAlignmentService:
                     verifier_type=VerifierType.LLM_ADJUDICATOR,
                     evidence=_sanitize_latex_text(decision.student_evidence),
                     confidence=decision.confidence,
+                    errors=_map_step_errors(
+                        decision, step_index=idx + 1, status=status
+                    ),
                 )
             )
 

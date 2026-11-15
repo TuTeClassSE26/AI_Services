@@ -236,7 +236,9 @@ def test_strip_sequence_prefix_from_student_stem() -> None:
 
 def test_batch_prompt_uses_cognitive_level_label() -> None:
     slot = _blueprint_slot()
-    user = _batch_messages("system", [slot], {slot.sequence: GenerationContext()})[1]["content"]
+    user = _batch_messages("system", [slot], {slot.sequence: GenerationContext()})[1][
+        "content"
+    ]
     assert isinstance(user, str)
     assert "mức độ: Nhận biết" in user
     assert "độ khó: easy" not in user
@@ -263,7 +265,11 @@ def test_batch_messages_include_concept_diversity_hints() -> None:
     assert "Parabol mở xuống" in user
     assert "Tổng vectơ" in user
     assert "Kiến thức tham khảo dùng chung" not in user
-    assert user.index("sequence=1") < user.index("Parabol mở xuống") < user.index("sequence=2")
+    assert (
+        user.index("sequence=1")
+        < user.index("Parabol mở xuống")
+        < user.index("sequence=2")
+    )
     assert user.index("sequence=2") < user.index("Tổng vectơ")
 
 
@@ -281,16 +287,36 @@ def test_tokenize_topic_filters_splits_comma_topics() -> None:
 
 
 _GRADE10_LESSONS = (
-    ("B5", "Chương 3: Hệ thức lượng trong tam giác", "Bài 5: Giá trị lượng giác của một góc từ 0° đến 180°"),
-    ("B6", "Chương 3: Hệ thức lượng trong tam giác", "Bài 6: Hệ thức lượng trong tam giác"),
+    (
+        "B5",
+        "Chương 3: Hệ thức lượng trong tam giác",
+        "Bài 5: Giá trị lượng giác của một góc từ 0° đến 180°",
+    ),
+    (
+        "B6",
+        "Chương 3: Hệ thức lượng trong tam giác",
+        "Bài 6: Hệ thức lượng trong tam giác",
+    ),
     ("B7", "Chương 4: Vectơ", "Bài 7: Các khái niệm mở đầu"),
     ("B8", "Chương 4: Vectơ", "Bài 8: Tổng và hiệu của hai vectơ"),
     ("B9", "Chương 4: Vectơ", "Bài 9: Tích của một vectơ với một số"),
     ("B10", "Chương 4: Vectơ", "Bài 10: Vectơ trong mặt phẳng tọa độ"),
     ("B11", "Chương 4: Vectơ", "Bài 11: Tích vô hướng của hai vectơ"),
-    ("B20", "Chương 7: Phương pháp tọa độ trong mặt phẳng", "Bài 20: Đường thẳng trong mặt phẳng tọa độ"),
-    ("B21", "Chương 7: Phương pháp tọa độ trong mặt phẳng", "Bài 21: Đường tròn trong mặt phẳng tọa độ"),
-    ("B2", "Chương 1: Mệnh đề và tập hợp", "Bài 2: Tập hợp và các phép toán trên tập hợp"),
+    (
+        "B20",
+        "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+        "Bài 20: Đường thẳng trong mặt phẳng tọa độ",
+    ),
+    (
+        "B21",
+        "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+        "Bài 21: Đường tròn trong mặt phẳng tọa độ",
+    ),
+    (
+        "B2",
+        "Chương 1: Mệnh đề và tập hợp",
+        "Bài 2: Tập hợp và các phép toán trên tập hợp",
+    ),
 )
 
 
@@ -329,9 +355,9 @@ def test_lesson_phrase_drops_the_framing_before_the_colon() -> None:
     )
 
     assert tokens == ["tích", "số", "vectơ"]
-    assert lesson_phrase_tokens("Tích vô hướng của hai vectơ.") == requirement_match_tokens(
+    assert lesson_phrase_tokens(
         "Tích vô hướng của hai vectơ."
-    )
+    ) == requirement_match_tokens("Tích vô hướng của hai vectơ.")
 
 
 def test_context_keeps_title_match_below_similarity_floor() -> None:
@@ -642,7 +668,9 @@ async def test_generation_skips_semantic_fallback_when_lesson_matches() -> None:
 
 
 @pytest.mark.asyncio
-async def test_generation_fills_the_lesson_chapter_when_one_lesson_chunk_remains() -> None:
+async def test_generation_fills_the_lesson_chapter_when_one_lesson_chunk_remains() -> (
+    None
+):
     topic = "Thực hiện được các phép toán trên vectơ: tích của một số với vectơ"
     lesson = _item(
         "b9",

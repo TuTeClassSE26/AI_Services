@@ -74,7 +74,9 @@ def _needs_llm_fallback(reasons: list[str]) -> bool:
     )
 
 
-def _with_model_answer_conflict(question: GeneratedMcq, draft: McqDraft) -> GeneratedMcq:
+def _with_model_answer_conflict(
+    question: GeneratedMcq, draft: McqDraft
+) -> GeneratedMcq:
     if question.reject_reasons or not question.correct_labels:
         return question
     answer = _model_answer(draft)

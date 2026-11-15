@@ -76,7 +76,9 @@ def _judge_trig(text: str) -> bool | None:
         "sin": math.sin,
         "cos": math.cos,
         "tan": math.tan,
-    }[name.lower()](math.radians(angle))
+    }[
+        name.lower()
+    ](math.radians(angle))
     return _compare(value, operator, claimed, approx=_TRIG_APPROX_TOLERANCE)
 
 
@@ -204,9 +206,7 @@ def _replace_binary_command(text: str, names: tuple[str, ...]) -> str:
             if second is None:
                 raise ValueError(text)
             text = (
-                text[:start]
-                + f"(({first[0]})/({second[0]}))"
-                + text[second[1] + 1 :]
+                text[:start] + f"(({first[0]})/({second[0]}))" + text[second[1] + 1 :]
             )
             changed = True
             break
@@ -274,5 +274,7 @@ def _eval_node(node: ast.AST) -> float:
             "sin": math.sin,
             "cos": math.cos,
             "tan": math.tan,
-        }[node.func.id](math.radians(argument))
+        }[
+            node.func.id
+        ](math.radians(argument))
     raise ValueError(ast.dump(node))

@@ -24,9 +24,7 @@ def build_blueprint(request: TeacherRequest) -> list[QuestionBlueprint]:
     distribution = request.question_distribution
     allocated = distribution.mcq + distribution.true_false + distribution.essay
     if allocated != request.question_count:
-        raise BlueprintError(
-            "question distribution must add up to question_count"
-        )
+        raise BlueprintError("question distribution must add up to question_count")
 
     if request.question_plan:
         if len(request.question_plan) != request.question_count:
@@ -95,7 +93,9 @@ def _assign_difficulties(
     return ordered
 
 
-def _largest_remainder(total: int, weights: dict[Difficulty, float]) -> dict[Difficulty, int]:
+def _largest_remainder(
+    total: int, weights: dict[Difficulty, float]
+) -> dict[Difficulty, int]:
     raw = {key: total * weight for key, weight in weights.items()}
     floors = {key: int(value) for key, value in raw.items()}
     leftover = total - sum(floors.values())
@@ -120,7 +120,4 @@ def _allocate_scores(count: int, total_score: float) -> list[float]:
     if cents_total < count:
         raise BlueprintError("total_score is too small to give every question a point")
     base, remainder = divmod(cents_total, count)
-    return [
-        (base + (1 if index < remainder else 0)) / 100
-        for index in range(count)
-    ]
+    return [(base + (1 if index < remainder else 0)) / 100 for index in range(count)]

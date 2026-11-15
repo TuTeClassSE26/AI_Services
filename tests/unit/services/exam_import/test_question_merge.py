@@ -117,7 +117,9 @@ def test_merge_orphan_mcq_choices_into_incomplete_question() -> None:
         StructuredQuestion(
             sequence=9,
             stem="Câu 9: Giá trị cực tiểu của hàm số là",
-            choices=[QuestionChoice(label="A", content="1", source_block_ids=[prev_id])],
+            choices=[
+                QuestionChoice(label="A", content="1", source_block_ids=[prev_id])
+            ],
             source_block_ids=[prev_id],
         ),
         StructuredQuestion(
@@ -157,7 +159,9 @@ def test_merge_split_questions_runs_essay_then_mcq() -> None:
         StructuredQuestion(
             sequence=9,
             stem="Câu 9: Tìm GTNN",
-            choices=[QuestionChoice(label="A", content="1", source_block_ids=[mcq_prev])],
+            choices=[
+                QuestionChoice(label="A", content="1", source_block_ids=[mcq_prev])
+            ],
             source_block_ids=[mcq_prev],
         ),
         StructuredQuestion(

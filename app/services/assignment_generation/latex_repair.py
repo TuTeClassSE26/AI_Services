@@ -196,11 +196,7 @@ def _token_start(text: str, end: int) -> int:
         cursor = index
         while cursor > 0 and text[cursor - 1].isdigit():
             cursor -= 1
-        if (
-            cursor > 1
-            and text[cursor - 1] == "."
-            and text[cursor - 2].isdigit()
-        ):
+        if cursor > 1 and text[cursor - 1] == "." and text[cursor - 2].isdigit():
             cursor -= 1
             while cursor > 0 and text[cursor - 1].isdigit():
                 cursor -= 1
@@ -249,11 +245,7 @@ def _consume_at(text: str, index: int) -> int:
         cursor = index + 1
         while cursor < length and text[cursor].isdigit():
             cursor += 1
-        if (
-            cursor + 1 < length
-            and text[cursor] == "."
-            and text[cursor + 1].isdigit()
-        ):
+        if cursor + 1 < length and text[cursor] == "." and text[cursor + 1].isdigit():
             cursor += 1
             while cursor < length and text[cursor].isdigit():
                 cursor += 1

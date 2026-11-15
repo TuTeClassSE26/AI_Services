@@ -84,7 +84,11 @@ def test_common_error_without_checkpoints_is_kept() -> None:
 
 def test_empty_chunk_is_dropped() -> None:
     mapped = map_retrieval_rows(
-        [_row(record_id="row-empty", doc_id="DOC-3", method_name=None, core_concept="")],
+        [
+            _row(
+                record_id="row-empty", doc_id="DOC-3", method_name=None, core_concept=""
+            )
+        ],
         query_text="toán",
         subject="Toán",
         query_vector=None,
@@ -105,7 +109,9 @@ def test_generation_prompt_includes_sample_problem() -> None:
         lexical_score=0.2,
         metadata_score=1.0,
         raw_content="method text",
-        payload=_payload(doc_id="DOC-1", method_name="Delta", raw_problem="SECRET PROBLEM"),
+        payload=_payload(
+            doc_id="DOC-1", method_name="Delta", raw_problem="SECRET PROBLEM"
+        ),
     )
 
     context = select_generation_context([item])

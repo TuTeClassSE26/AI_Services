@@ -24,9 +24,7 @@ def test_polygon_with_five_points_uses_bounding_rectangle() -> None:
 def test_polygon_padding_and_image_clip() -> None:
     polygon = [[2, 2], [10, 2], [10, 8], [2, 8]]
 
-    rect = polygon_to_aabb(
-        polygon, padding=4, image_width=12, image_height=12
-    )
+    rect = polygon_to_aabb(polygon, padding=4, image_width=12, image_height=12)
 
     assert rect is not None
     assert rect.x0 == 0

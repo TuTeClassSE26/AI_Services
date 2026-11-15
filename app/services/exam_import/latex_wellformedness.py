@@ -67,9 +67,7 @@ def strip_mathpix_noise(text: str) -> str:
     cleaned = re.sub(
         r"\\begin\{([a-zA-Z0-9*]+)\}(?:\[[^\]]*\])*",
         lambda match: (
-            " "
-            if match.group(1) in _LAYOUT_ENVS
-            else f"\\begin{{{match.group(1)}}}"
+            " " if match.group(1) in _LAYOUT_ENVS else f"\\begin{{{match.group(1)}}}"
         ),
         cleaned,
     )
@@ -92,7 +90,11 @@ def is_layout_only_fragment(text: str) -> bool:
     without_layout = strip_mathpix_noise(stripped).strip()
     if not without_layout:
         return True
-    if len(stripped) < 80 and stripped.count("\\item") >= 1 and "$" not in without_layout:
+    if (
+        len(stripped) < 80
+        and stripped.count("\\item") >= 1
+        and "$" not in without_layout
+    ):
         # Keep checking if remaining text still has unmatched math braces.
         return "{" not in without_layout and "}" not in without_layout
     return False

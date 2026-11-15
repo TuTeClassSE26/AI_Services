@@ -99,7 +99,9 @@ def parse_round_schematic_evidence(stem: str) -> ParsedRoundSchematicEvidence:
                             kind="unit_circle_equation_chord",
                         )
                     return ParsedRoundSchematicEvidence()
-                if re.search(r"\\sin\s*x\s*=\s*(?:\\frac\s*\{?1\}?\s*\{?2\}?|1/2|0\.5)", stem):
+                if re.search(
+                    r"\\sin\s*x\s*=\s*(?:\\frac\s*\{?1\}?\s*\{?2\}?|1/2|0\.5)", stem
+                ):
                     return ParsedRoundSchematicEvidence(
                         match_status=TemplateMatchStatus.SUPPORTED,
                         kind="unit_circle_sine_equation",
@@ -213,7 +215,14 @@ def parse_round_schematic_evidence(stem: str) -> ParsedRoundSchematicEvidence:
                         abs(value) > 1080 for value in degree_angles
                     ):
                         return ParsedRoundSchematicEvidence()
-                    if re.search(r"(?:\\alpha|alpha|α)\s*\+\s*(?:\\beta|beta|β)", angle_text, re.I) and len(degree_angles) == 2:
+                    if (
+                        re.search(
+                            r"(?:\\alpha|alpha|α)\s*\+\s*(?:\\beta|beta|β)",
+                            angle_text,
+                            re.I,
+                        )
+                        and len(degree_angles) == 2
+                    ):
                         degree_angles.append(sum(degree_angles))
                     return ParsedRoundSchematicEvidence(
                         match_status=TemplateMatchStatus.SUPPORTED,
@@ -260,12 +269,13 @@ def parse_round_schematic_evidence(stem: str) -> ParsedRoundSchematicEvidence:
                     if kind == "unit_circle"
                     and re.search(r"nửa\s+đường\s+tròn\s+đơn\s+vị", stem, re.I)
                     and isinstance(angle_degrees, float)
-                    else
-                    "unit_circle_projection"
-                    if kind == "unit_circle"
-                    and isinstance(angle_degrees, float)
-                    and re.search(r"hình\s+chiếu\s*\$?H\b", stem, re.I)
-                    else kind
+                    else (
+                        "unit_circle_projection"
+                        if kind == "unit_circle"
+                        and isinstance(angle_degrees, float)
+                        and re.search(r"hình\s+chiếu\s*\$?H\b", stem, re.I)
+                        else kind
+                    )
                 ),
                 angle_degrees=angle_degrees,
             )
