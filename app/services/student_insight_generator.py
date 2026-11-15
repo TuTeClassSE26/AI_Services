@@ -1263,6 +1263,8 @@ RÀNG BUỘC:
             _completion_kwargs,
             _model_accepts_temperature,
             _resolve_reasoning_effort,
+            meter_usage,
+            usage_from_response,
         )
 
         fmt = (
@@ -1280,8 +1282,6 @@ RÀNG BUỘC:
         else:
             kwargs["max_completion_tokens"] = 2500
 
-        from app.clients.openai_client import usage_from_response
-
         debug = StudentInsightDebugSession.current()
         try:
             try:
@@ -1293,11 +1293,12 @@ RÀNG BUỘC:
                     response = await self._client.chat.completions.create(**kwargs)
                 else:
                     raise
+            usage = usage_from_response(response)
+            meter_usage(self._model, usage)
             content = response.choices[0].message.content or "{}"
             raw_data = json.loads(content)
             parsed = LLMInsightsOutputRaw.model_validate(raw_data)
             if debug:
-                usage = usage_from_response(response)
                 debug.record_llm_turn(
                     messages=list(messages),
                     raw_output=parsed,

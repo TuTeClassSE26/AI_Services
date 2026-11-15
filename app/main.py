@@ -8,6 +8,7 @@ from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from app.api.usage_middleware import ai_usage_headers
 from app.api.v1.router import api_router
 from app.core.config import get_settings
 from app.core.logging import configure_logging
@@ -60,5 +61,7 @@ async def validation_exception_handler(
         content={"detail": errors},
     )
 
+
+app.middleware("http")(ai_usage_headers)
 
 app.include_router(api_router, prefix="/api/v1")
