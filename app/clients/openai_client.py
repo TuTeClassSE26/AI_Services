@@ -22,6 +22,7 @@ from openai import (
 )
 from pydantic import BaseModel, ValidationError
 
+from app.core import usage_meter
 from app.core.config import Settings
 from app.core.exceptions import (
     ExternalServiceError,
@@ -39,6 +40,8 @@ _MODEL_USD_PER_MILLION: tuple[tuple[str, tuple[float, float, float]], ...] = (
     ("gpt-5-mini", (0.25, 0.025, 2.00)),
     ("gpt-4o-mini", (0.15, 0.075, 0.60)),
     ("gpt-4o", (2.50, 1.25, 10.00)),
+    ("text-embedding-3-small", (0.02, 0.02, 0.0)),
+    ("text-embedding-3-large", (0.13, 0.13, 0.0)),
 )
 
 
@@ -116,6 +119,16 @@ def _price_for_model(model: str | None) -> tuple[float, float, float] | None:
         if name == prefix or name.startswith(f"{prefix}-"):
             return rates
     return None
+
+
+def meter_usage(model: str | None, usage: TokenUsage) -> None:
+    """Add one response to the active billing meter (see ``app.core.usage_meter``)."""
+    usage_meter.record_usage(
+        input_tokens=usage.input_tokens,
+        output_tokens=usage.output_tokens,
+        cached_tokens=usage.cached_tokens,
+        cost_usd=estimate_cost_usd(model, usage),
+    )
 
 
 def log_token_usage(
@@ -328,6 +341,7 @@ class OpenAIClient:
     def _record_usage(self, response: Any, *, operation: str, model: str) -> None:
         self.last_usage = usage_from_response(response)
         log_token_usage(operation=operation, model=model, usage=self.last_usage)
+        meter_usage(model, self.last_usage)
 
     async def create_embeddings(
         self,
@@ -359,6 +373,9 @@ class OpenAIClient:
                 operation="embeddings",
                 model=model or self._embedding_model,
             ) from error
+        self._record_usage(
+            response, operation="embeddings", model=model or self._embedding_model
+        )
         return [item.embedding for item in response.data]
 
     async def create_batch_job(
