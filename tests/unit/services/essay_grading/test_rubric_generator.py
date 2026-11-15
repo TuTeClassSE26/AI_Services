@@ -152,9 +152,7 @@ async def test_low_similarity_chunk_is_not_sent_to_the_rubric_prompt(
             strategy_steps=["Tính góc"],
             method_name="Giải tam giác",
             checkpoints=[
-                SemanticCheckpoint(
-                    step_order=1, name="Góc", expected_outcome="49 độ"
-                )
+                SemanticCheckpoint(step_order=1, name="Góc", expected_outcome="49 độ")
             ],
         )
     )

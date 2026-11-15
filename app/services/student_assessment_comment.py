@@ -221,7 +221,9 @@ def enforce_review_suggestions(
     for item in nen_on:
         matched = _find_matching_suggestion(item["noiDung"], existing)
         ai_ly_do = matched.ly_do.strip() if matched and matched.ly_do else ""
-        ly_do = ai_ly_do if not _ly_do_needs_replace(ai_ly_do, item) else build_ly_do(item)
+        ly_do = (
+            ai_ly_do if not _ly_do_needs_replace(ai_ly_do, item) else build_ly_do(item)
+        )
         rebuilt.append(
             ReviewSuggestion(
                 uuTien=item["uuTien"],
@@ -249,7 +251,11 @@ def _trend_block(xu_huong_in: Any, key: str) -> dict[str, Any] | None:
     compact_key = re.sub(r"[^0-9a-zà-ỹ]+", "", key.casefold())
     for existing_key, value in xu_huong_in.items():
         existing_compact = re.sub(r"[^0-9a-zà-ỹ]+", "", str(existing_key).casefold())
-        if existing_compact and existing_compact == compact_key and isinstance(value, dict):
+        if (
+            existing_compact
+            and existing_compact == compact_key
+            and isinstance(value, dict)
+        ):
             return value
     return None
 
@@ -334,9 +340,13 @@ def normalize_trend_keys(
                     "key": new_key,
                     "nhan": nhan,
                     "nhan_xet": nhan_xet,
-                    "chenh_lech": item.chenh_lech
-                    if item.chenh_lech is not None
-                    else (block.get("chenhLech") if isinstance(block, dict) else None),
+                    "chenh_lech": (
+                        item.chenh_lech
+                        if item.chenh_lech is not None
+                        else (
+                            block.get("chenhLech") if isinstance(block, dict) else None
+                        )
+                    ),
                 }
             )
         )
@@ -350,12 +360,16 @@ def enforce_error_comment(
     """Fill bangChung/nhanXet when no step grading evidence exists."""
     kieu_sai_in = assessment_input.get("kieuSai") or {}
     da_xac_nhan = kieu_sai_in.get("daXacNhan") if isinstance(kieu_sai_in, dict) else {}
-    chua_xac_dinh = kieu_sai_in.get("chuaXacDinh") if isinstance(kieu_sai_in, dict) else {}
+    chua_xac_dinh = (
+        kieu_sai_in.get("chuaXacDinh") if isinstance(kieu_sai_in, dict) else {}
+    )
     if not isinstance(da_xac_nhan, dict):
         return result
 
     so_cham_buoc = da_xac_nhan.get("soBaiChamBuoc")
-    so_chua_xac_dinh = chua_xac_dinh.get("soBai") if isinstance(chua_xac_dinh, dict) else None
+    so_chua_xac_dinh = (
+        chua_xac_dinh.get("soBai") if isinstance(chua_xac_dinh, dict) else None
+    )
     hay_gap = da_xac_nhan.get("hayGap")
 
     try:
@@ -381,8 +395,14 @@ def enforce_error_comment(
         update={
             "kieu_sai": ErrorComment(
                 hayGap=None if so_cham_buoc_int == 0 else current.hay_gap,
-                mucDoBangChung=None if so_cham_buoc_int == 0 else current.muc_do_bang_chung,
-                bangChung=bang_chung if so_cham_buoc_int == 0 or not current.bang_chung else current.bang_chung,
+                mucDoBangChung=(
+                    None if so_cham_buoc_int == 0 else current.muc_do_bang_chung
+                ),
+                bangChung=(
+                    bang_chung
+                    if so_cham_buoc_int == 0 or not current.bang_chung
+                    else current.bang_chung
+                ),
                 nhanXet=nhan_xet or current.nhan_xet,
             )
         }
@@ -393,6 +413,8 @@ async def generate_comment(
     assessment_input: dict[str, Any],
     client: OpenAIClient,
 ) -> StudentAssessmentCommentResult:
+    """Turn backend assessment numbers into the structured Vietnamese comment."""
+
     raw = await client.create_structured_completion(
         messages=[
             {"role": "system", "content": _SYSTEM},

@@ -54,5 +54,3 @@ def test_native_failure_returns_failure_directly() -> None:
         res = renderer.render(_sample_spec())
         assert res.is_successful is False
         assert res.detail_code == "NATIVE_FAILED"
-
-

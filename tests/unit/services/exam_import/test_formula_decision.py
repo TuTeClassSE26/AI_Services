@@ -122,7 +122,9 @@ def test_mcq_label_strip_locks_value() -> None:
         similar_th=0.85,
     )
     assert decision["formula_decision"] == "lock"
-    assert "A" not in decision["chosen_latex"] or decision["chosen_latex"].endswith("-1")
+    assert "A" not in decision["chosen_latex"] or decision["chosen_latex"].endswith(
+        "-1"
+    )
 
 
 def test_annotate_writes_metadata() -> None:
@@ -191,7 +193,9 @@ def test_ocr_garbage_pix_does_not_lock() -> None:
         conf_low=0.5,
         similar_th=0.85,
     )
-    assert decision["formula_decision"] != "lock" or decision["chosen_source"] != "pix2tex"
+    assert (
+        decision["formula_decision"] != "lock" or decision["chosen_source"] != "pix2tex"
+    )
     assert "semmmm" not in (decision.get("chosen_latex") or "")
 
 

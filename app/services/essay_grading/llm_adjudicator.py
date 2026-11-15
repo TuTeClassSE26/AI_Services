@@ -15,7 +15,9 @@ from app.clients.base_llm import LLMClient
 from app.schemas.chunk import SolutionMethod
 from app.schemas.common import APIModel
 from app.schemas.essay_grading import (
+    MATH_ERROR_CODE_TO_CATEGORY,
     ExtractedStudentStep,
+    MathErrorCategory,
     StepEvaluationStatus,
 )
 
@@ -25,6 +27,45 @@ logger = logging.getLogger(__name__)
 def _remove_empty_latex_text(text: str) -> str:
     """Remove empty OCR formatting from prompt copies without changing mathematics."""
     return re.sub(r"\\(?:text|mathrm|mathbf|operatorname)\{\s*\}", "", text)
+
+
+class LLMStepErrorDraft(APIModel):
+    """Taxonomy error draft from the adjudicator; verification is stamped later."""
+
+    error_code: str = Field(
+        ...,
+        min_length=1,
+        description="Mã loại lỗi con thuộc whitelist taxonomy MVP",
+    )
+    category: MathErrorCategory = Field(
+        ...,
+        description="Nhóm lỗi MVP khớp với error_code",
+    )
+    evidence: str = Field(
+        ...,
+        min_length=1,
+        max_length=600,
+        description="Biểu hiện sai nhìn thấy trên bài; không để trống; không viết lời khuyên chung",
+    )
+    expected_correction: str | None = Field(
+        None,
+        max_length=600,
+        description="Biểu thức / cách sửa kỳ vọng nếu có",
+    )
+
+    @model_validator(mode="after")
+    def validate_whitelist(self) -> "LLMStepErrorDraft":
+        """Keep drafts inside the MVP taxonomy whitelist."""
+        expected = MATH_ERROR_CODE_TO_CATEGORY.get(self.error_code)
+        if expected is None:
+            raise ValueError(
+                f"error_code '{self.error_code}' is not in MVP taxonomy whitelist"
+            )
+        if self.category != expected:
+            raise ValueError(
+                f"error_code '{self.error_code}' must use category '{expected.value}'"
+            )
+        return self
 
 
 class LLMStepDecision(APIModel):
@@ -61,6 +102,10 @@ class LLMStepDecision(APIModel):
         ge=0.0,
         le=1.0,
         description="Độ tự tin của AI vào đánh giá này (0.0 - 1.0)",
+    )
+    errors: list[LLMStepErrorDraft] = Field(
+        default_factory=list,
+        description="Lỗi taxonomy chi tiết khi đủ evidence; để [] nếu thiếu minh chứng hoặc consequential/skipped",
     )
 
     @model_validator(mode="after")
@@ -161,6 +206,17 @@ class LLMAdjudicator:
             "   - TẤT CẢ biểu thức toán học, biến số, phân số phải được bao bọc bởi cặp dấu $...$ (VD: $x = 2$, $\\\\frac{1}{2}$, $\\\\Delta$).\n"
             "   - VÌ ĐẦU RA LÀ JSON, BẠN BẮT BUỘC PHẢI ESCAPE DẤU BACKSLASH (\\) bằng 2 dấu backslash (\\\\). Tuyệt đối không để lỗi syntax JSON. Ví dụ: BẮT BUỘC viết '\\\\frac' thay vì '\\frac', '\\\\sqrt' thay vì '\\sqrt'.\n"
             "   - BẮT BUỘC đóng mở ngoặc nhọn `{}` đầy đủ trong các lệnh LaTeX (VD: viết đúng $\\\\frac{1}{2}$, CẤM viết sai cú pháp như $\\\\frac 1 2$ hay $\\\\frac{1}2$).\n"
+            "8. PHÂN LOẠI LỖI TAXONOMY (`errors[]`) — CHỈ KHI ĐỦ EVIDENCE:\n"
+            "   - Luôn trả `status` bước theo enum hiện tại; `errors` là lớp chi tiết bổ sung, mặc định [].\n"
+            "   - Chỉ thêm phần tử vào `errors` khi nhìn thấy thao tác sai trên bài và viết được `evidence` (chỉ mô tả biểu hiện sai, không lời khuyên chung).\n"
+            "   - Phân biệt CALCULATION vs ALGEBRAIC: sai số học khi cấu trúc/công thức đúng hướng → category CALCULATION_ERROR "
+            "(ARITHMETIC_BASIC_ERROR, SIGN_ARITHMETIC_ERROR, FRACTION_ARITHMETIC_ERROR, DECIMAL_PERCENT_ERROR); "
+            "sai quy tắc biến đổi cấu trúc → ALGEBRAIC_ERROR (DISTRIBUTIVE_PROPERTY_ERROR, TRANSPOSE_SIGN_ERROR, "
+            "LIKE_TERMS_ERROR, COMMON_DENOMINATOR_ERROR, FRACTION_SIMPLIFICATION_ERROR, FACTORISATION_ERROR, "
+            "EQUIVALENCE_TRANSFORM_ERROR). Các nhóm khác: FORMULA_ERROR, CONDITION_ERROR, LOGICAL_ERROR theo taxonomy.\n"
+            "   - CONSEQUENTIAL_ERROR: `errors` BẮT BUỘC [] — không gắn error type kiến thức mới cho bước hệ quả.\n"
+            "   - CORRECT / SKIPPED / AMBIGUOUS / OCR_UNCERTAIN: `errors` BẮT BUỘC [].\n"
+            "   - Mỗi lỗi: error_code + category khớp whitelist; không bịa mã ngoài danh sách.\n"
         )
 
         system_prompt += (

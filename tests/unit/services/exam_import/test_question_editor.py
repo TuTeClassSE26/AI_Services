@@ -48,8 +48,12 @@ def _proposal() -> QuestionEditProposal:
         explanation="Vì A",
         warning=None,
         choices=[
-            QuestionEditChoiceProposal(label="A", content="1", is_correct=True, order_index=1),
-            QuestionEditChoiceProposal(label="B", content="2", is_correct=False, order_index=2),
+            QuestionEditChoiceProposal(
+                label="A", content="1", is_correct=True, order_index=1
+            ),
+            QuestionEditChoiceProposal(
+                label="B", content="2", is_correct=False, order_index=2
+            ),
         ],
     )
 
@@ -76,7 +80,9 @@ def _command(**overrides: object) -> QuestionEditRequested:
 @pytest.mark.asyncio
 async def test_question_editor_sends_downloaded_images_to_llm() -> None:
     llm = _FakeLlm(_proposal())
-    editor = QuestionEditor(_FakeStore({"imports/job/figures/fig.png": b"png-bytes"}), llm)
+    editor = QuestionEditor(
+        _FakeStore({"imports/job/figures/fig.png": b"png-bytes"}), llm
+    )
 
     result = await editor.edit(_command())
 
@@ -219,7 +225,9 @@ async def test_question_editor_renders_attached_pdf_pages() -> None:
 async def test_question_editor_appends_docx_text_to_prompt() -> None:
     llm = _FakeLlm(_proposal())
     editor = QuestionEditor(
-        _FakeStore({"imports/job/figures/guide.docx": _docx_bytes("Công thức mẫu Pythagoras")}),
+        _FakeStore(
+            {"imports/job/figures/guide.docx": _docx_bytes("Công thức mẫu Pythagoras")}
+        ),
         llm,
     )
 

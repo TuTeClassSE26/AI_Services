@@ -40,7 +40,9 @@ def test_question_edit_completed_event_omits_image_bytes() -> None:
         job_id=uuid4(),
         edit_id=uuid4(),
         question_id=uuid4(),
-        result_json=QuestionEditProposal(content="Đề", question_type="ESSAY", choices=[]),
+        result_json=QuestionEditProposal(
+            content="Đề", question_type="ESSAY", choices=[]
+        ),
     )
     payload = event.model_dump(mode="json", by_alias=True)
     assert payload["status"] == "completed"

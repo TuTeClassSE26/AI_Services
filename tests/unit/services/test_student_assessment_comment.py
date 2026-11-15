@@ -75,7 +75,9 @@ def test_enforce_review_suggestions_replaces_invented_topics_and_generic_ly_do()
     assert fixed.goi_y_on_tap[1].goi_y == "Ôn điều kiện xác định."
     assert fixed.goi_y_on_tap[1].ly_do == "Chưa đạt điểm ở 3 câu khảo sát."
     assert "căn bậc hai" in fixed.goi_y_on_tap[2].noi_dung.casefold()
-    assert "bất đẳng thức" not in " ".join(x.noi_dung.casefold() for x in fixed.goi_y_on_tap)
+    assert "bất đẳng thức" not in " ".join(
+        x.noi_dung.casefold() for x in fixed.goi_y_on_tap
+    )
 
 
 def test_build_ly_do_zero_and_partial():

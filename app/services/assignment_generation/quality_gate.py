@@ -101,7 +101,9 @@ def flag_in_assignment_pattern_collisions(questions: list[GeneratedItem]) -> Non
         fingerprint = pattern_fingerprint(question.stem)
         if not fingerprint:
             continue
-        collided = any(patterns_similar(question.stem, earlier.stem) for earlier in seen)
+        collided = any(
+            patterns_similar(question.stem, earlier.stem) for earlier in seen
+        )
         if collided:
             question.verification_status = VerificationStatus.NEEDS_REVIEW
             if SAME_PROBLEM_PATTERN not in question.reject_reasons:
@@ -115,7 +117,9 @@ def _options_are_invalid(
     labels: list[str] | None,
     expected_part_count: int | None,
 ) -> bool:
-    if expected_part_count is not None and (parts is None or len(parts) != expected_part_count):
+    if expected_part_count is not None and (
+        parts is None or len(parts) != expected_part_count
+    ):
         return True
     if labels is not None:
         normalized_labels = [label.strip().upper() for label in labels]
@@ -143,7 +147,9 @@ def _formula_uses_fake_relation(text: str) -> bool:
     return False
 
 
-def _is_near_copy(left: str, right: str, threshold: float = _NEAR_COPY_THRESHOLD) -> bool:
+def _is_near_copy(
+    left: str, right: str, threshold: float = _NEAR_COPY_THRESHOLD
+) -> bool:
     normalized_left = _normalize(left)
     normalized_right = _normalize(right)
     if not normalized_left or not normalized_right:

@@ -647,4 +647,3 @@ async def test_client_calls_azure_per_page_with_math_kwargs() -> None:
     assert first_kwargs["output_content_format"] == DocumentContentFormat.MARKDOWN
     assert isinstance(first_kwargs["body"], AnalyzeDocumentRequest)
     assert first_kwargs["body"].bytes_source == b"%PDF-1.4 stub"
-

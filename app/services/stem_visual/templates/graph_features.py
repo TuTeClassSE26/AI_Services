@@ -33,13 +33,18 @@ def polynomial_features(
             if abs(float(sp.im(root))) > 1e-8:
                 continue
             value = float(sp.re(root))
-            if interval is not None and not interval[0] - 1e-8 <= value <= interval[1] + 1e-8:
+            if (
+                interval is not None
+                and not interval[0] - 1e-8 <= value <= interval[1] + 1e-8
+            ):
                 continue
             if not any(math.isclose(value, old, abs_tol=1e-7) for old in roots):
                 roots.append(value)
         return tuple(sorted(roots))
 
-    critical = tuple((root, float(function.subs(x, root))) for root in roots_of(polynomial.diff()))
+    critical = tuple(
+        (root, float(function.subs(x, root))) for root in roots_of(polynomial.diff())
+    )
     intersections: tuple[tuple[float, float], ...] = ()
     if second_expression is not None:
         second = sp.sympify(second_expression, locals={"x": x})
@@ -55,7 +60,9 @@ def polynomial_features(
 
 def rational_features(
     expression: str,
-) -> tuple[tuple[tuple[float, float], ...], tuple[float, ...], tuple[float, float] | None]:
+) -> tuple[
+    tuple[tuple[float, float], ...], tuple[float, ...], tuple[float, float] | None
+]:
     """Find removable holes, real poles and a linear asymptote algebraically."""
     parse_graph_expression(expression)
     x = sp.Symbol("x", real=True)

@@ -112,7 +112,10 @@ async def test_resolve_single_choice_question_success(
     mock_llm_client.create_structured_completion.assert_called_once()
     messages = mock_llm_client.create_structured_completion.call_args.kwargs["messages"]
     assert "Answer extraction is disabled" in messages[1]["content"]
-    assert "do not solve" in messages[0]["content"].lower() or "Do not solve" in messages[0]["content"]
+    assert (
+        "do not solve" in messages[0]["content"].lower()
+        or "Do not solve" in messages[0]["content"]
+    )
     call_kwargs = mock_llm_client.create_structured_completion.call_args.kwargs
     assert call_kwargs["model"] == "gpt-4o"
     messages = call_kwargs["messages"]
@@ -572,7 +575,9 @@ async def test_resolve_carries_unfinished_mcq_to_next_page(
                     sequence=9,
                     stem="Câu 9: Giá trị cực tiểu",
                     choices=[
-                        QuestionChoice(label="A", content="1", source_block_ids=[page1_id])
+                        QuestionChoice(
+                            label="A", content="1", source_block_ids=[page1_id]
+                        )
                     ],
                     source_block_ids=[page1_id],
                 )
@@ -584,9 +589,15 @@ async def test_resolve_carries_unfinished_mcq_to_next_page(
                     sequence=9,
                     stem="B. 2",
                     choices=[
-                        QuestionChoice(label="B", content="2", source_block_ids=[page2_id]),
-                        QuestionChoice(label="C", content="3", source_block_ids=[page2_id]),
-                        QuestionChoice(label="D", content="4", source_block_ids=[page2_id]),
+                        QuestionChoice(
+                            label="B", content="2", source_block_ids=[page2_id]
+                        ),
+                        QuestionChoice(
+                            label="C", content="3", source_block_ids=[page2_id]
+                        ),
+                        QuestionChoice(
+                            label="D", content="4", source_block_ids=[page2_id]
+                        ),
                     ],
                     source_block_ids=[page2_id],
                 )
@@ -600,9 +611,9 @@ async def test_resolve_carries_unfinished_mcq_to_next_page(
     questions = await resolver.resolve(blocks=[page1, page2], issues=[])
     assert len(questions) == 1
     assert [c.label for c in questions[0].choices] == ["A", "B", "C", "D"]
-    second_payload = mock_llm_client.create_structured_completion.call_args_list[1].kwargs[
-        "messages"
-    ][1]["content"]
+    second_payload = mock_llm_client.create_structured_completion.call_args_list[
+        1
+    ].kwargs["messages"][1]["content"]
     assert "unfinished_from_previous_page" in second_payload
     assert "missing_choice_labels" in second_payload
 
@@ -902,9 +913,9 @@ async def test_resolve_packs_consecutive_pages_into_one_gpt_request(
     questions = await resolver.resolve(blocks=[page1, page2], issues=[])
     assert mock_llm_client.create_structured_completion.call_count == 1
     assert [q.sequence for q in questions] == [1, 2]
-    payload = mock_llm_client.create_structured_completion.call_args.kwargs[
-        "messages"
-    ][1]["content"]
+    payload = mock_llm_client.create_structured_completion.call_args.kwargs["messages"][
+        1
+    ]["content"]
     parsed = _user_payload_json(payload)
     assert "unfinished_from_previous_page" not in parsed
     block_pages = {item["page"] for item in parsed["document_blocks"]}
@@ -1113,9 +1124,9 @@ async def test_resolve_assigns_question_image_from_media_crops(
     assert len(questions) == 1
     assert questions[0].image == "table_1.png"
 
-    payload = mock_llm_client.create_structured_completion.call_args.kwargs[
-        "messages"
-    ][1]["content"]
+    payload = mock_llm_client.create_structured_completion.call_args.kwargs["messages"][
+        1
+    ]["content"]
     from app.services.exam_import.llm_structure_resolver import _message_text_content
 
     text = _message_text_content(payload)
@@ -1201,14 +1212,18 @@ def test_iter_page_batches_does_not_split_on_image_count() -> None:
 
 
 @pytest.mark.asyncio
-async def test_resolve_logs_token_totals_across_requests(caplog: pytest.LogCaptureFixture) -> None:
+async def test_resolve_logs_token_totals_across_requests(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
     from app.clients.openai_client import TokenUsage
 
     class _TrackingClient:
         def __init__(self) -> None:
             self.last_usage = TokenUsage()
 
-        async def create_structured_completion(self, **kwargs: object) -> ExtractedQuestionsResponse:
+        async def create_structured_completion(
+            self, **kwargs: object
+        ) -> ExtractedQuestionsResponse:
             self.last_usage = TokenUsage(
                 input_tokens=2_000,
                 output_tokens=200,
@@ -1352,9 +1367,9 @@ async def test_classify_cut_questions_keeps_parser_stem(
     assert classified[0].stem == original.stem
     assert classified[0].question_type == "mcq"
     assert [choice.label for choice in classified[0].choices] == ["A", "B"]
-    payload = mock_llm_client.create_structured_completion.call_args.kwargs[
-        "messages"
-    ][1]["content"]
+    payload = mock_llm_client.create_structured_completion.call_args.kwargs["messages"][
+        1
+    ]["content"]
     assert "already-cut" in payload
     assert "document_blocks" not in payload
     assert "needs_llm_formulas" not in payload

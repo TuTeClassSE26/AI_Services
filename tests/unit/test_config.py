@@ -59,7 +59,9 @@ def test_retrieval_yaml_configuration_validity() -> None:
     assert "context_budget" in data
     cb = data["context_budget"]
     assert cb["max_tokens"] == 2500
-    assert cb["method_ratio"] + cb["worked_example_ratio"] + cb["common_error_ratio"] == pytest.approx(1.0)
+    assert cb["method_ratio"] + cb["worked_example_ratio"] + cb[
+        "common_error_ratio"
+    ] == pytest.approx(1.0)
 
     # metadata_filter checks
     assert "metadata_filter" in data

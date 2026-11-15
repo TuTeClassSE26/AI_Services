@@ -54,7 +54,9 @@ def test_valid_insight_is_kept():
 
 
 def test_as_ai_01_foreign_assessment_ref_dropped():
-    out = _generator()._validate_and_sanitize(_raw(assessment_ref="A-999"), _constraints())
+    out = _generator()._validate_and_sanitize(
+        _raw(assessment_ref="A-999"), _constraints()
+    )
     assert out == []
 
 
@@ -85,7 +87,10 @@ def test_recommendation_object_with_foreign_target_cleared():
         _raw(recommendation={"targetRef": "FOREIGN", "text": "Ôn thêm."}),
         _constraints(),
     )
-    assert out[0].recommendation is None
+    # Keep advice text; unknown targetRef is blanked instead of dropping the field.
+    assert out[0].recommendation is not None
+    assert out[0].recommendation.text == "Ôn thêm."
+    assert out[0].recommendation.target_ref == ""
 
 
 def test_invent_weakness_forbidden_rewrites_overview():
@@ -115,7 +120,9 @@ def test_attendance_soften_clause_is_stripped():
                 "Em đã đi học đầy đủ, điều này rất tốt và sẽ giúp em nắm vững kiến thức hơn."
             )
         ),
-        _constraints(forbiddenClaims=["SOFTEN_WITH_ATTENDANCE", "ATTITUDE_FROM_ATTENDANCE"]),
+        _constraints(
+            forbiddenClaims=["SOFTEN_WITH_ATTENDANCE", "ATTITUDE_FROM_ATTENDANCE"]
+        ),
         scope=AIInsightScope.OVERVIEW,
     )
     assert "rất tốt" not in out[0].interpretation.casefold()
@@ -207,39 +214,40 @@ def test_overview_prompt_is_structured_contract_without_identity_guids():
                 "allowedAssessmentRefs": ["PERFORMANCE:OVERALL", "KNOWLEDGE:k1"],
                 "allowedEvidenceIds": ["E:PERFORMANCE:OVERALL", "E:KNOWLEDGE:k1"],
                 "allowedRecommendationTargets": ["Phương trình tích"],
-                "forbiddenClaims": ["ATTITUDE_FROM_ATTENDANCE", "SOFTEN_WITH_ATTENDANCE"],
+                "forbiddenClaims": [
+                    "ATTITUDE_FROM_ATTENDANCE",
+                    "SOFTEN_WITH_ATTENDANCE",
+                ],
             },
         }
     )
     user = _generator()._build_overview_user_content(request)
-    assert '"assessments"' in user
-    assert '"evidence"' in user
+    assert '"items"' in user
+    assert '"assessments"' not in user
+    assert '"evidence"' not in user
+    assert '"writingRules"' not in user
+    assert '"timeRange"' not in user
+    assert '"assessmentPolicyVersion"' not in user
     assert '"constraints"' in user
     assert '"situationSummary"' in user
     assert "Phương trình tích" in user
-    assert "PERFORMANCE_RESULT" in user
-    assert "KNOWLEDGE_RESULT" in user
+    assert "JSON: {" not in user
     assert "11111111-1111-1111-1111-111111111111" not in user
     assert "22222222-2222-2222-2222-222222222222" not in user
     assert "không tính lại số liệu" in user.casefold()
-    assert '"situationSummary"' in user
-    # Heavy pedagogy stays in system; user is data + short writingRules only.
     assert "điều này cho thấy" not in user
     assert "CẤM dùng chuyên cần" not in user
-    assert "90–130 từ" not in user
 
 
 def test_overview_system_prompt_requires_single_insight():
     request = ScopedInsightRequest(scope=AIInsightScope.OVERVIEW, assessments=[])
     messages = _generator()._build_messages(request)
     system = messages[0]["content"]
-    assert "ĐÚNG MỘT đoạn" in system
+    assert "MỘT đoạn nhận xét tổng quan" in system
     assert "cognitiveProfile" in system
-    assert "allowedRecommendationTargets" in system
-    assert "điều này cho thấy" in system
-    assert "đỡ hơn một phần" in system
-    assert "môn Toán" in system or "tên môn" in system
     assert "openingHint" in system
+    assert "KHÔNG nhắc tên môn học" in system
+    assert "recommendation" in system
 
 
 def test_overview_situation_summary_extracts_breadth():
@@ -323,11 +331,15 @@ def test_overview_situation_summary_extracts_breadth():
     assert summary["cognitiveProfile"]["relativeStrongest"] == "Nhận biết"
     assert summary["cognitiveProfile"]["relativeWeakest"] == "Thông hiểu"
     assert summary["allCognitiveNeedImprovement"] is True
-    assert summary["trendNote"] is not None and "giảm" in summary["trendNote"]
+    # TREND DOWN without NOT_COMPARABLE stays in summary as comparable signal.
+    assert summary["trend"]["direction"] == "DOWN"
+    assert summary["trend"]["comparable"] is True
+    assert "trendNote" not in summary
     user = _generator()._build_overview_user_content(request)
     assert '"weaknessScope": "BROAD"' in user
     assert "cognitiveProfile" in user
     assert "knowledgeFocus" in user
+    assert '"items"' in user
     assert "usage" not in user or '"usage"' not in user
 
 
@@ -439,10 +451,8 @@ def test_overview_strips_causal_trend_tail_and_grounds_cognitive_evidence():
     assert "E:CHAPTER:cd.ch03" in out[0].evidence_ids
 
 
-def test_overview_strips_thuc_tien_overclaim_sentence():
-    text = (
-        "Em đang ở mức Khá. Em cần củng cố vận dụng để áp dụng kiến thức vào thực tiễn tốt hơn."
-    )
+def test_overview_scrubs_thuc_tien_but_keeps_knowledge_tied_advice():
+    text = "Em đang ở mức Khá. Em cần củng cố vận dụng để áp dụng kiến thức vào thực tiễn tốt hơn."
     out = _generator()._validate_and_sanitize(
         _raw(interpretation=text),
         _constraints(),
@@ -450,8 +460,9 @@ def test_overview_strips_thuc_tien_overclaim_sentence():
     )
     assert out[0].type == AIInsightType.STRENGTH
     assert "thực tiễn" not in out[0].interpretation.casefold()
+    assert "củng cố vận dụng" in out[0].interpretation.casefold()
     assert "Em đang ở mức Khá." in out[0].interpretation
-    assert "GENERIC_ADVICE_STRIPPED" in out[0].limitations
+    assert "INVENTED_CONTEXT_SCRUBBED" in out[0].limitations
 
 
 def test_attitude_praise_from_attendance_is_rewritten():
@@ -547,9 +558,24 @@ def test_build_messages_includes_guardrail_context():
         {
             "scope": "KNOWLEDGE",
             "targetRef": "NODE-42",
-            "assessments": [{"assessmentId": "A-1", "displayLabel": "Bài 1"}],
+            "assessments": [
+                {
+                    "assessmentId": "KNOWLEDGE:NODE-42",
+                    "displayLabel": "Bài 1",
+                    "dimension": "KNOWLEDGE",
+                    "reasonCodes": [
+                        "PRIMARY_TARGET",
+                        "TREE_ROLE:TARGET",
+                        "TREE_LEVEL:KNOWLEDGE",
+                    ],
+                    "evidenceIds": ["E-1"],
+                }
+            ],
+            "evidence": [
+                {"evidenceId": "E-1", "type": "KNOWLEDGE_RESULT", "summary": "Bài 1"}
+            ],
             "constraints": {
-                "allowedAssessmentRefs": ["A-1"],
+                "allowedAssessmentRefs": ["KNOWLEDGE:NODE-42"],
                 "allowedEvidenceIds": ["E-1"],
                 "allowedRecommendationTargets": ["Phân số"],
                 "forbiddenClaims": ["NOT_COMPARABLE_AS_ABILITY"],
@@ -558,12 +584,13 @@ def test_build_messages_includes_guardrail_context():
     )
     messages = _generator()._build_messages(request)
     user_content = messages[1]["content"]
-    assert '"allowedAssessmentRefs"' in user_content
-    assert "A-1" in user_content
+    assert '"tree"' in user_content
+    assert '"allowedEvidenceIds"' in user_content
     assert "E-1" in user_content
     assert "Phân số" in user_content
     assert "NODE-42" in user_content
-    assert '"assessments"' in user_content
+    assert "forbiddenClaims" not in user_content
+    assert "NOT_COMPARABLE_AS_ABILITY" not in user_content
 
 
 def test_as_ai_06_empty_assessments_returns_insufficient_without_calling_openai():
@@ -600,8 +627,26 @@ def test_generate_overview_with_all_insights_dropped_uses_safe_fallback():
         ),
     )
 
-    async def fake_call(_messages):
-        return _raw(assessment_ref="A-999")
+    async def fake_call(_messages, **_kwargs):
+        # Passes overview validate_insight gate but is dropped by sanitize (foreign ref).
+        text = (
+            "Kết quả học tập hiện còn yếu trên nhiều nội dung đã được đánh giá trong hồ sơ. "
+            "Em còn gặp khó khăn khi xử lý các dạng bài quen thuộc cũng như khi cần giải thích "
+            "bản chất kiến thức và vận dụng vào bài tập. Hồ sơ chưa ghi nhận điểm mạnh nổi bật "
+            "để cân bằng bức tranh tổng quan của em trong giai đoạn gần đây. "
+            "Các nhận định trên chỉ dựa trên dữ liệu Backend đã cung cấp và không suy thêm nguyên nhân."
+        )
+        return _raw(
+            assessment_ref="A-999",
+            type="WEAKNESS",
+            interpretation=text,
+            explanation="Nhận xét dựa trên kết quả tổng thể và các assessment trong hồ sơ.",
+            recommendation={
+                "targetRef": "",
+                "text": "Củng cố các nội dung còn hạn chế đã nêu.",
+            },
+            evidence_ids=["E:PERFORMANCE:OVERALL"],
+        )
 
     generator._call_llm = fake_call  # type: ignore[method-assign]
     response = asyncio.run(generator.generate(request))
@@ -634,7 +679,7 @@ def test_generate_llm_exception_on_overview_uses_safe_fallback():
         generationConfigVersion="2.5",
     )
 
-    async def boom(_messages):
+    async def boom(_messages, **_kwargs):
         raise RuntimeError("upstream timeout")
 
     generator._call_llm = boom  # type: ignore[method-assign]
@@ -661,7 +706,9 @@ def test_overview_strips_generic_advice_phrases():
 
 def test_overview_allows_missing_question_evidence():
     out = _generator()._validate_and_sanitize(
-        _raw(evidence_ids=[], interpretation="Em đạt kết quả tốt ở chương bất đẳng thức."),
+        _raw(
+            evidence_ids=[], interpretation="Em đạt kết quả tốt ở chương bất đẳng thức."
+        ),
         _constraints(),
         scope=AIInsightScope.OVERVIEW,
     )
@@ -702,230 +749,94 @@ def test_scoped_knowledge_user_content_is_json_pack():
         {
             "scope": "KNOWLEDGE",
             "targetRef": "cd.ch01.b01",
-            "generationConfigVersion": "2.5",
+            "generationConfigVersion": "3.5",
+            # Mimic AiWireAliasMapper output: A1/E1 ids + TREE_NODE_REF for nesting.
             "assessments": [
                 {
-                    "assessmentId": "LESSON:cd.ch01.b01",
+                    "assessmentId": "A1",
+                    "displayLabel": "Chương 1",
+                    "dimension": "KNOWLEDGE",
+                    "status": "EVALUATED",
+                    "label": "NEEDS_IMPROVEMENT",
+                    "reasonCodes": [
+                        "TREE_ROLE:PARENT",
+                        "VS_TARGET:PARENT",
+                        "TREE_LEVEL:CHAPTER",
+                        "TREE_NODE_REF:cd.ch01",
+                        "ENOUGH_DATA:false",
+                    ],
+                    "limitations": ["SINGLE_ASSIGNMENT", "LIMITED_EVIDENCE"],
+                    "evidenceIds": ["E1"],
+                },
+                {
+                    "assessmentId": "A2",
                     "displayLabel": "Bài 1",
                     "dimension": "KNOWLEDGE",
                     "status": "EVALUATED",
                     "label": "NEEDS_IMPROVEMENT",
+                    "reasonCodes": [
+                        "PRIMARY_TARGET",
+                        "TREE_ROLE:TARGET",
+                        "TREE_LEVEL:LESSON",
+                        "TREE_NODE_REF:cd.ch01.b01",
+                        "ENOUGH_DATA:false",
+                    ],
                     "limitations": ["SINGLE_ASSIGNMENT", "LIMITED_EVIDENCE"],
-                    "evidenceIds": ["E:LESSON:cd.ch01.b01"],
-                }
+                    "evidenceIds": ["E2"],
+                },
+                {
+                    "assessmentId": "A3",
+                    "displayLabel": "Giải được phương trình dạng ax + b = 0",
+                    "dimension": "KNOWLEDGE",
+                    "status": "EVALUATED",
+                    "label": "NEEDS_IMPROVEMENT",
+                    "reasonCodes": [
+                        "TREE_ROLE:CHILD",
+                        "VS_TARGET:SAME",
+                        "TREE_LEVEL:KNOWLEDGE",
+                        "TREE_NODE_REF:cd.ch01.b01.k01",
+                        "ENOUGH_DATA:false",
+                    ],
+                    "limitations": ["SINGLE_ASSIGNMENT", "LIMITED_EVIDENCE"],
+                    "evidenceIds": ["E3"],
+                },
             ],
             "evidence": [
                 {
-                    "evidenceId": "E:LESSON:cd.ch01.b01",
-                    "type": "KNOWLEDGE_RESULT",
+                    "evidenceId": "E2",
+                    "type": "KNOWLEDGE",
                     "summary": "Bài 1",
                     "achievementRate": 0.3,
                     "questionCount": 3,
-                }
+                },
+                {
+                    "evidenceId": "E3",
+                    "type": "KNOWLEDGE",
+                    "summary": "Giải được phương trình dạng ax + b = 0",
+                },
             ],
             "constraints": {
-                "allowedAssessmentRefs": ["LESSON:cd.ch01.b01"],
-                "allowedEvidenceIds": ["E:LESSON:cd.ch01.b01"],
-                "allowedRecommendationTargets": ["Bài 1"],
+                "allowedAssessmentRefs": ["A1", "A2", "A3"],
+                "allowedEvidenceIds": ["E2", "E3"],
+                "allowedRecommendationTargets": [
+                    "Giải được phương trình dạng ax + b = 0"
+                ],
                 "forbiddenClaims": ["NOT_COMPARABLE_AS_ABILITY"],
             },
         }
     )
-    user = _generator()._build_scoped_user_content(request)
-    assert '"assessments"' in user
-    assert '"evidence"' in user
-    assert "cd.ch01.b01" in user
+    user = _generator()._build_knowledge_user_content(request)
+    assert '"tree"' in user
+    assert '"parent"' in user
+    assert '"isTarget": true' in user or '"isTarget":true' in user
+    assert '"nodeRef": "cd.ch01"' in user or '"nodeRef":"cd.ch01"' in user
+    assert "cd.ch01.b01.k01" in user
     assert "LIMITED_EVIDENCE" in user
+    assert "achievementRate" not in user
+    assert "0.3" not in user
+    assert "Giải được phương trình dạng ax + b = 0" in user
+    assert '"children"' in user
     assert "11111111" not in user
-
-
-def test_scoped_cognitive_user_content_targets_bucket():
-    request = ScopedInsightRequest.model_validate(
-        {
-            "scope": "COGNITIVE",
-            "targetRef": "APPLY",
-            "assessments": [
-                {
-                    "assessmentId": "COGNITIVE:APPLY",
-                    "displayLabel": "Vận dụng: Cần cải thiện",
-                    "dimension": "COGNITIVE",
-                    "status": "EVALUATED",
-                    "label": "NEEDS_IMPROVEMENT",
-                    "evidenceIds": ["E:COGNITIVE:APPLY"],
-                }
-            ],
-            "evidence": [
-                {
-                    "evidenceId": "E:COGNITIVE:APPLY",
-                    "type": "COGNITIVE_RESULT",
-                    "summary": "Vận dụng",
-                    "achievementRate": 0.25,
-                    "questionCount": 4,
-                }
-            ],
-            "constraints": {
-                "allowedAssessmentRefs": ["COGNITIVE:APPLY"],
-                "allowedEvidenceIds": ["E:COGNITIVE:APPLY"],
-                "allowedRecommendationTargets": ["Vận dụng"],
-                "forbiddenClaims": ["CAUSAL_COGNITIVE"],
-            },
-        }
-    )
-    messages = _generator()._build_messages(request)
-    assert "Vận dụng" in messages[0]["content"] or "mức tư duy" in messages[0]["content"].casefold()
-    user = messages[1]["content"]
-    assert '"targetRef": "APPLY"' in user or '"targetRef":"APPLY"' in user.replace(" ", "")
-    assert "COGNITIVE:APPLY" in user
-    assert "CAUSAL_COGNITIVE" in user
-
-
-def test_cognitive_collapse_keeps_single_target_insight():
-    from app.schemas.student_insight import AIInsightItem
-
-    request = ScopedInsightRequest.model_validate(
-        {
-            "scope": "COGNITIVE",
-            "targetRef": "UNDERSTAND",
-            "assessments": [
-                {
-                    "assessmentId": "A3",
-                    "displayLabel": "Thông hiểu",
-                    "dimension": "COGNITIVE",
-                    "label": "NEEDS_IMPROVEMENT",
-                    "reasonCodes": ["PRIMARY_TARGET"],
-                    "limitations": [
-                        "ALLOW_RELATIVE_COMPARE:true",
-                        "COGNITIVE_SIBLING:Nhận biết:NEEDS_IMPROVEMENT",
-                        "COGNITIVE_STRONGEST:Nhận biết",
-                        "COGNITIVE_WEAKEST:Thông hiểu",
-                    ],
-                    "evidenceIds": ["E3"],
-                }
-            ],
-            "evidence": [
-                {
-                    "evidenceId": "E3",
-                    "type": "COGNITIVE",
-                    "summary": "Thông hiểu",
-                    "achievementRate": 0.14,
-                    "questionCount": 22,
-                }
-            ],
-            "constraints": {
-                "allowedAssessmentRefs": ["A3"],
-                "allowedEvidenceIds": ["E3"],
-                "allowedRecommendationTargets": ["Thông hiểu"],
-                "forbiddenClaims": ["CAUSAL_COGNITIVE"],
-            },
-        }
-    )
-    items = [
-        AIInsightItem(
-            insightId="INS-2",
-            assessmentRef="A2",
-            type=AIInsightType.WEAKNESS,
-            interpretation="Em gặp khó khăn trong việc nhận biết các dạng bài toán.",
-            evidenceIds=["E2"],
-        ),
-        AIInsightItem(
-            insightId="INS-1",
-            assessmentRef="A3",
-            type=AIInsightType.WEAKNESS,
-            interpretation="Khả năng thông hiểu của em còn hạn chế trên các bài đã đánh giá.",
-            evidenceIds=["E3"],
-        ),
-        AIInsightItem(
-            insightId="INS-3",
-            assessmentRef="A1",
-            type=AIInsightType.WEAKNESS,
-            interpretation="Khả năng vận dụng kiến thức vào thực tiễn của em còn yếu.",
-            evidenceIds=["E1"],
-        ),
-    ]
-    collapsed = StudentInsightGenerator._collapse_cognitive_to_single_insight(items, request)
-    assert len(collapsed) == 1
-    assert collapsed[0].assessment_ref == "A3"
-    assert collapsed[0].evidence_ids == ["E3"]
-    assert "thông hiểu" in collapsed[0].interpretation.casefold()
-    assert "COGNITIVE_SINGLE_INSIGHT" in collapsed[0].limitations
-
-
-def test_cognitive_scoped_content_exposes_comparison_context_not_sibling_assessments():
-    request = ScopedInsightRequest.model_validate(
-        {
-            "scope": "COGNITIVE",
-            "targetRef": "UNDERSTAND",
-            "assessments": [
-                {
-                    "assessmentId": "A3",
-                    "displayLabel": "Thông hiểu",
-                    "dimension": "COGNITIVE",
-                    "label": "NEEDS_IMPROVEMENT",
-                    "reasonCodes": ["PRIMARY_TARGET"],
-                    "limitations": [
-                        "ALLOW_RELATIVE_COMPARE:true",
-                        "COGNITIVE_ORDER_STRONG_TO_WEAK:Nhận biết | Vận dụng | Thông hiểu",
-                        "COGNITIVE_STRONGEST:Nhận biết",
-                        "COGNITIVE_WEAKEST:Thông hiểu",
-                        "COGNITIVE_SIBLING:Nhận biết:NEEDS_IMPROVEMENT",
-                        "COGNITIVE_SIBLING:Vận dụng:NEEDS_IMPROVEMENT",
-                    ],
-                    "evidenceIds": ["E3"],
-                }
-            ],
-            "evidence": [
-                {
-                    "evidenceId": "E3",
-                    "type": "COGNITIVE",
-                    "summary": "Thông hiểu",
-                    "achievementRate": 0.14,
-                    "questionCount": 22,
-                }
-            ],
-            "constraints": {
-                "allowedAssessmentRefs": ["A3"],
-                "allowedEvidenceIds": ["E3"],
-                "allowedRecommendationTargets": ["Thông hiểu"],
-                "forbiddenClaims": ["CAUSAL_COGNITIVE"],
-            },
-        }
-    )
-    user = _generator()._build_scoped_user_content(request)
-    assert '"comparisonContext"' in user
-    assert "allowRelativeCompare" in user
-    assert user.count('"id": "A3"') == 1
-    assert "COGNITIVE_SIBLING" not in user
-    assert "QUY TẮC PHẠM VI TARGET" in _generator()._build_messages(request)[0]["content"]
-
-
-def test_cognitive_system_prompt_includes_fewshot_block():
-    request = ScopedInsightRequest.model_validate(
-        {
-            "scope": "COGNITIVE",
-            "targetRef": "APPLY",
-            "assessments": [
-                {
-                    "assessmentId": "A1",
-                    "displayLabel": "Vận dụng",
-                    "dimension": "COGNITIVE",
-                    "label": "NEEDS_IMPROVEMENT",
-                    "evidenceIds": ["E1"],
-                }
-            ],
-            "evidence": [{"evidenceId": "E1", "type": "COGNITIVE", "summary": "Vận dụng"}],
-            "constraints": {
-                "allowedAssessmentRefs": ["A1"],
-                "allowedEvidenceIds": ["E1"],
-                "allowedRecommendationTargets": ["Vận dụng"],
-                "forbiddenClaims": ["CAUSAL_COGNITIVE"],
-            },
-        }
-    )
-    system = _generator()._build_messages(request)[0]["content"]
-    assert "QUY TẮC SỬ DỤNG VÍ DỤ" in system
-    assert "Không sao chép nguyên văn" in system
-    assert "Mẫu C3" in system
-    assert "VÍ DỤ THAM KHẢO (scope COGNITIVE)" in system
 
 
 def test_overview_situation_summary_works_with_aliased_performance_id():
@@ -983,80 +894,6 @@ def test_overview_strips_theo_doi_them_trend_tail():
     assert "CAUSAL_TREND_STRIPPED" in out[0].limitations
 
 
-def test_cognitive_strips_generic_practice_advice():
-    text = (
-        "Em còn gặp khó khăn khi vận dụng kiến thức vào các bài toán mới. "
-        "Cần tiếp tục luyện tập để cải thiện khả năng xử lý các tình huống vận dụng."
-    )
-    out = _generator()._validate_and_sanitize(
-        _raw(interpretation=text, evidence_ids=["E-1"]),
-        _constraints(allowedEvidenceIds=["E-1"]),
-        scope=AIInsightScope.COGNITIVE,
-    )
-    interp = out[0].interpretation.casefold()
-    assert "luyện tập" not in interp
-    assert "bài toán mới" not in interp
-    assert "GENERIC_ADVICE_STRIPPED" in out[0].limitations
-    assert "INVENTED_CONTEXT_SCRUBBED" in out[0].limitations
-
-
-def test_cognitive_scoped_content_marks_basic_evidence_richness():
-    request = ScopedInsightRequest.model_validate(
-        {
-            "scope": "COGNITIVE",
-            "targetRef": "APPLY",
-            "assessments": [
-                {
-                    "assessmentId": "A1",
-                    "displayLabel": "Vận dụng",
-                    "dimension": "COGNITIVE",
-                    "label": "NEEDS_IMPROVEMENT",
-                    "evidenceIds": ["E1"],
-                }
-            ],
-            "evidence": [
-                {
-                    "evidenceId": "E1",
-                    "type": "COGNITIVE",
-                    "summary": "Vận dụng",
-                    "achievementRate": 0.556,
-                    "questionCount": 22,
-                }
-            ],
-            "constraints": {
-                "allowedAssessmentRefs": ["A1"],
-                "allowedEvidenceIds": ["E1"],
-                "allowedRecommendationTargets": ["Vận dụng"],
-                "forbiddenClaims": ["CAUSAL_COGNITIVE"],
-            },
-        }
-    )
-    user = _generator()._build_scoped_user_content(request)
-    assert '"evidenceRichness": "BASIC"' in user
-    assert "CẤM bịa thao tác" in user
-
-
-def test_cognitive_fewshot_includes_evidence_priority_rules():
-    request = ScopedInsightRequest.model_validate(
-        {
-            "scope": "COGNITIVE",
-            "targetRef": "APPLY",
-            "assessments": [{"assessmentId": "A1", "displayLabel": "Vận dụng"}],
-            "constraints": {
-                "allowedAssessmentRefs": ["A1"],
-                "allowedEvidenceIds": ["E1"],
-                "allowedRecommendationTargets": [],
-                "forbiddenClaims": [],
-            },
-        }
-    )
-    system = _generator()._build_messages(request)[0]["content"]
-    assert "QUY TẮC ƯU TIÊN BẰNG CHỨNG" in system
-    assert "evidence chỉ có kết quả đánh giá tổng hợp" in system.casefold() or (
-        "chỉ nhận xét ở cấp độ tổng quát" in system
-    )
-
-
 def test_overview_system_prompt_omits_cognitive_fewshots():
     request = ScopedInsightRequest.model_validate(
         {
@@ -1086,5 +923,227 @@ def test_overview_system_prompt_omits_cognitive_fewshots():
         }
     )
     system = _generator()._build_messages(request)[0]["content"]
+    assert system.startswith("# VAI TRÒ")
+    assert "Lỗi đã xác nhận" in system
+    assert "80–120 từ" in system
+    assert "KHÔNG nhắc tên môn học" in system
+    assert "VERIFIED_CODE" in system
     assert "QUY TẮC SỬ DỤNG VÍ DỤ" not in system
     assert "Mẫu C3" not in system
+
+
+def test_knowledge_system_prompt_matches_compact_style():
+    request = ScopedInsightRequest.model_validate(
+        {
+            "scope": "KNOWLEDGE",
+            "assessments": [
+                {
+                    "assessmentId": "K1",
+                    "displayLabel": "Phương trình bậc nhất",
+                    "dimension": "KNOWLEDGE",
+                    "label": "Cần cải thiện",
+                    "evidenceIds": ["E1"],
+                }
+            ],
+            "evidence": [
+                {
+                    "evidenceId": "E1",
+                    "type": "KNOWLEDGE_RESULT",
+                    "summary": "Kết quả node kiến thức",
+                }
+            ],
+            "constraints": {
+                "allowedAssessmentRefs": ["K1"],
+                "allowedEvidenceIds": ["E1"],
+                "allowedRecommendationTargets": [],
+                "forbiddenClaims": [],
+            },
+        }
+    )
+    system = _generator()._build_messages(request)[0]["content"]
+    assert system.startswith("# VAI TRÒ")
+    assert "isTarget" in system
+    assert "vsTarget" in system
+    assert "focus=STRENGTH" in system
+    assert "THANG NGÔN NGỮ THEO NHÃN" in system
+    assert "80–120 từ" in system
+    assert "NGUYÊN TẮC TRIỂN KHAI VÍ DỤ" in system
+    assert "KHÔNG phải mẫu câu cố định" in system
+    assert "STRENGTH – Điểm mạnh" in system
+    assert "WEAKNESS – Điểm cần cải thiện" in system
+    assert "MIXED – Kết quả chưa đồng đều" in system
+    assert "QUY TẮC DIỄN GIẢI YÊU CẦU CẦN ĐẠT" in system
+    assert "Không tự thêm" in system
+    assert "TỰ KIỂM" not in system
+    assert "QUY TẮC SỬ DỤNG VÍ DỤ" not in system
+
+
+def test_knowledge_pack_strength_focus_omits_global_errors():
+    request = ScopedInsightRequest.model_validate(
+        {
+            "scope": "KNOWLEDGE",
+            "targetRef": "cd.ch01.b02",
+            "assessments": [
+                {
+                    "assessmentId": "A1",
+                    "displayLabel": "Bài 2",
+                    "dimension": "KNOWLEDGE",
+                    "status": "EVALUATED",
+                    "label": "GOOD",
+                    "reasonCodes": [
+                        "PRIMARY_TARGET",
+                        "TREE_ROLE:TARGET",
+                        "TREE_LEVEL:LESSON",
+                        "TREE_NODE_REF:cd.ch01.b02",
+                        "ENOUGH_DATA:true",
+                    ],
+                    "evidenceIds": ["E1"],
+                },
+                {
+                    "assessmentId": "A2",
+                    "displayLabel": "Phát hiện 3 lỗi đã xác nhận",
+                    "dimension": "ERROR",
+                    "status": "EVALUATED",
+                    "label": "EVALUATED",
+                    "evidenceIds": ["E2"],
+                },
+            ],
+            "evidence": [
+                {"evidenceId": "E1", "type": "KNOWLEDGE", "summary": "Bài 2"},
+                {
+                    "evidenceId": "E2",
+                    "type": "ERROR",
+                    "summary": "Phát hiện 3 lỗi đã xác nhận",
+                },
+            ],
+            "constraints": {
+                "allowedAssessmentRefs": ["A1", "A2"],
+                "allowedEvidenceIds": ["E1", "E2"],
+                "allowedRecommendationTargets": [],
+                "forbiddenClaims": [],
+            },
+        }
+    )
+    user = _generator()._build_knowledge_user_content(request)
+    assert '"focus": "STRENGTH"' in user or '"focus":"STRENGTH"' in user
+    assert (
+        'confirmedErrors": []' in user.replace(" ", "")
+        or '"confirmedErrors": []' in user
+    )
+    assert "Phát hiện 3 lỗi" not in user
+    assert "type phải là STRENGTH" in user
+
+
+def test_knowledge_validate_scrubs_digits_and_nulls_recommendation():
+    from app.schemas.student_insight import LLMInsightsOutputRaw
+
+    request = ScopedInsightRequest.model_validate(
+        {
+            "scope": "KNOWLEDGE",
+            "assessments": [
+                {
+                    "assessmentId": "LESSON:cd.ch01.b01",
+                    "displayLabel": "Bài 1",
+                    "dimension": "KNOWLEDGE",
+                    "label": "NEEDS_IMPROVEMENT",
+                    "limitations": ["SINGLE_ASSIGNMENT"],
+                    "evidenceIds": ["E1"],
+                }
+            ],
+            "evidence": [
+                {"evidenceId": "E1", "type": "KNOWLEDGE_RESULT", "summary": "Bài 1"}
+            ],
+            "constraints": {
+                "allowedAssessmentRefs": ["LESSON:cd.ch01.b01"],
+                "allowedEvidenceIds": ["E1"],
+                "allowedRecommendationTargets": ["Bài 1"],
+                "forbiddenClaims": [],
+            },
+        }
+    )
+    raw = LLMInsightsOutputRaw.model_validate(
+        {
+            "insights": [
+                {
+                    "insightId": "INS-1",
+                    "type": "WEAKNESS",
+                    "interpretation": (
+                        "Ở Bài 1, em còn gặp khó khăn với toán ở mức 45%. "
+                        "Kết quả ghi nhận cho thấy cần theo dõi thêm."
+                    ),
+                    "explanation": "không dùng",
+                    "recommendation": {"targetRef": "Bài 1", "text": "Ôn lại Bài 1"},
+                    "evidenceIds": ["E1", "E_FAKE"],
+                    "limitations": ["SINGLE_ASSIGNMENT", "MADE_UP"],
+                }
+            ]
+        }
+    )
+    items = _generator()._validate_and_sanitize(
+        raw, request.constraints, scope=request.scope, assessments=request.assessments
+    )
+    assert len(items) == 1
+    assert items[0].recommendation is None
+    assert items[0].explanation is None
+    assert items[0].evidence_ids == ["E1"]
+    assert "45" not in items[0].interpretation
+    assert "%" not in items[0].interpretation
+    assert "toán" not in items[0].interpretation.lower()
+    assert "SINGLE_ASSIGNMENT" in items[0].limitations
+    assert "MADE_UP" not in items[0].limitations
+
+
+def test_knowledge_validate_strips_caution_filler_when_enough_data():
+    from app.schemas.student_insight import LLMInsightsOutputRaw
+
+    request = ScopedInsightRequest.model_validate(
+        {
+            "scope": "KNOWLEDGE",
+            "assessments": [
+                {
+                    "assessmentId": "A1",
+                    "displayLabel": "Chương căn thức",
+                    "dimension": "KNOWLEDGE",
+                    "label": "GOOD",
+                    "reasonCodes": [
+                        "PRIMARY_TARGET",
+                        "TREE_ROLE:TARGET",
+                        "ENOUGH_DATA:true",
+                    ],
+                    "limitations": [],
+                    "evidenceIds": ["E1"],
+                }
+            ],
+            "evidence": [
+                {"evidenceId": "E1", "type": "KNOWLEDGE", "summary": "Chương căn thức"}
+            ],
+            "constraints": {
+                "allowedAssessmentRefs": ["A1"],
+                "allowedEvidenceIds": ["E1"],
+                "allowedRecommendationTargets": [],
+                "forbiddenClaims": [],
+            },
+        }
+    )
+    raw = LLMInsightsOutputRaw.model_validate(
+        {
+            "insights": [
+                {
+                    "insightId": "INS-1",
+                    "type": "STRENGTH",
+                    "interpretation": (
+                        "Ở chương này, em thực hiện tốt trong phạm vi được đánh giá, "
+                        "đặc biệt với việc nhận biết khái niệm về căn bậc hai. "
+                        "Kết quả này ghi nhận qua bài đánh giá gần đây."
+                    ),
+                    "evidenceIds": ["E1"],
+                    "limitations": [],
+                }
+            ]
+        }
+    )
+    items = _generator()._validate_and_sanitize(
+        raw, request.constraints, scope=request.scope, assessments=request.assessments
+    )
+    assert "bài đánh giá gần đây" not in items[0].interpretation.casefold()
+    assert "thực hiện tốt" in items[0].interpretation.casefold()

@@ -93,7 +93,9 @@ def _nearest_text(
             return None
         return plain[0].text.strip() if plain[0].text else None
 
-    above = [block for block in same_page if block.bbox is not None and block.bbox.y <= y0]
+    above = [
+        block for block in same_page if block.bbox is not None and block.bbox.y <= y0
+    ]
     candidates = above if above else same_page
     nearest = min(
         candidates,
@@ -108,7 +110,9 @@ def _crop_one(
 ) -> bytes | None:
     clip = _clip_bbox_to_page(page, block)
     if clip is None:
-        logger.warning("Media crop empty clip source_id=%s", block.metadata.get("source_id"))
+        logger.warning(
+            "Media crop empty clip source_id=%s", block.metadata.get("source_id")
+        )
         return None
     try:
         pixmap = page.get_pixmap(matrix=_MEDIA_MATRIX, clip=clip, alpha=False)

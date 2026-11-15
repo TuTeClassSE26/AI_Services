@@ -52,24 +52,32 @@ async def test_triangle_solid_catalog_oracles(test_id: str):
         ("T11-C04-B13-L1", {"M", "N", "P"}, {"MN", "NP", "PM"}),
     ],
 )
-async def test_explicit_solid_features(test_id: str, features: set[str], segments: set[str]):
+async def test_explicit_solid_features(
+    test_id: str, features: set[str], segments: set[str]
+):
     case_data = _case(test_id)
     result = await StemVisualPipeline().run_pipeline(
         _snapshot(case_data["request"], 1), policy=VisualPolicy.REQUIRED
     )
     assert result.status == VisualStatus.SPEC_GENERATED
     points = {
-        item.id[2:]: item for item in result.spec.elements
+        item.id[2:]: item
+        for item in result.spec.elements
         if isinstance(item, PointElement) and item.id.startswith("p_")
     }
     assert features <= points.keys()
     assert segments <= {
-        item.id[2:] for item in result.spec.elements
+        item.id[2:]
+        for item in result.spec.elements
         if isinstance(item, SegmentElement) and item.id.startswith("s_")
     }
     for name, start, end, ratio in result.problem_data.solid_feature_points:
-        assert points[name].x == pytest.approx((1-ratio)*points[start].x + ratio*points[end].x)
-        assert points[name].y == pytest.approx((1-ratio)*points[start].y + ratio*points[end].y)
+        assert points[name].x == pytest.approx(
+            (1 - ratio) * points[start].x + ratio * points[end].x
+        )
+        assert points[name].y == pytest.approx(
+            (1 - ratio) * points[start].y + ratio * points[end].y
+        )
     if test_id == "T11-C04-B10-L1":
         # The tetrahedron apex must not be coplanar in the oblique view.
         assert points["A"].y < min(points[name].y for name in "BCD")
@@ -84,8 +92,7 @@ async def test_solid_height_uses_center_of_base(test_id: str):
     )
     assert result.status == VisualStatus.SPEC_GENERATED
     points = {
-        item.id: item for item in result.spec.elements
-        if isinstance(item, PointElement)
+        item.id: item for item in result.spec.elements if isinstance(item, PointElement)
     }
     assert points["p_S"].x == points["p_O"].x
     assert "s_SO" in {item.id for item in result.spec.elements}
