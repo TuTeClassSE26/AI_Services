@@ -5,6 +5,7 @@ from datetime import UTC, datetime
 from aio_pika import DeliveryMode, Message
 from pydantic import BaseModel
 
+from app.core import usage_meter
 from app.messaging.rabbitmq import RabbitMQConnection
 
 
@@ -41,6 +42,11 @@ class MessagePublisher:
             None,
         )
         correlation_id = getattr(message, "correlation_id", None)
+        headers: dict[str, object] = {"schema-version": schema_version}
+        meter = usage_meter.current_meter()
+        if meter is not None:
+            # Running totals; the backend settles credits from its terminal events.
+            headers.update(meter.to_headers())
 
         await exchange.publish(
             Message(
@@ -55,7 +61,7 @@ class MessagePublisher:
                 timestamp=datetime.now(UTC),
                 type=type(message).__name__,
                 app_id=self._app_id,
-                headers={"schema-version": schema_version},
+                headers=headers,
             ),
             routing_key=routing_key,
             mandatory=False,
