@@ -16,7 +16,9 @@ def _block(
 ) -> DocumentBlock:
     candidates = []
     if confidence is not None:
-        candidates = [Candidate(source="mathpix", value=text or "[block]", confidence=confidence)]
+        candidates = [
+            Candidate(source="mathpix", value=text or "[block]", confidence=confidence)
+        ]
     return DocumentBlock(
         block_id=uuid4(),
         page_number=page,
@@ -112,7 +114,11 @@ def test_parser_keeps_question_across_pages() -> None:
     ]
     parsed = DeterministicQuestionParser().parse(blocks)
     question = parsed.certain_questions[0]
-    pages = {block.page_number for block in blocks if block.block_id in question.source_block_ids}
+    pages = {
+        block.page_number
+        for block in blocks
+        if block.block_id in question.source_block_ids
+    }
     assert pages == {1, 2}
 
 
@@ -324,9 +330,7 @@ def test_parser_merges_page_split_itemize_choices_into_one_mcq() -> None:
             r"\item[B.] $y=x^2$ "
         ),
         _block(
-            r"\item[C.] $y=x^3$ "
-            r"\item[D.] $y=\sin x$ "
-            r"\end{itemize}",
+            r"\item[C.] $y=x^3$ " r"\item[D.] $y=\sin x$ " r"\end{itemize}",
             page=2,
         ),
     ]
@@ -352,7 +356,10 @@ def test_parser_renders_statement_combination_mcq_without_raw_itemize() -> None:
         ),
         _block(
             "bốc cháy của PVC.",
-            metadata={"mathpix_subtype": "continues_line_space", "mathpix_type": "text"},
+            metadata={
+                "mathpix_subtype": "continues_line_space",
+                "mathpix_type": "text",
+            },
         ),
         _block("Các phát biểu đúng là"),
         _block("A. (a), (b), (c)."),
@@ -380,24 +387,38 @@ def test_parser_uses_list_item_then_multiple_choice_block_as_mcq() -> None:
         _block("Câu 7. Cho các phát biểu sau:"),
         _block("(a) PVC là polymer.", metadata={"mathpix_type": "list_item"}),
         _block("(b) Teflon bền hóa học.", metadata={"mathpix_type": "list_item"}),
-        _block("(c) PE được điều chế từ etilen.", metadata={"mathpix_type": "list_item"}),
+        _block(
+            "(c) PE được điều chế từ etilen.", metadata={"mathpix_type": "list_item"}
+        ),
         _block("(d) PVC bị oxi hóa.", metadata={"mathpix_type": "list_item"}),
         _block("Các phát biểu đúng là"),
         _block(
             "A. (a), (b), (c).",
-            metadata={"parent_id": "61", "parent_mathpix_type": "multiple_choice_block"},
+            metadata={
+                "parent_id": "61",
+                "parent_mathpix_type": "multiple_choice_block",
+            },
         ),
         _block(
             "B. (a), (b), (d).",
-            metadata={"parent_id": "61", "parent_mathpix_type": "multiple_choice_block"},
+            metadata={
+                "parent_id": "61",
+                "parent_mathpix_type": "multiple_choice_block",
+            },
         ),
         _block(
             "C. (a), (c), (d).",
-            metadata={"parent_id": "61", "parent_mathpix_type": "multiple_choice_block"},
+            metadata={
+                "parent_id": "61",
+                "parent_mathpix_type": "multiple_choice_block",
+            },
         ),
         _block(
             "D. (b), (c), (d).",
-            metadata={"parent_id": "61", "parent_mathpix_type": "multiple_choice_block"},
+            metadata={
+                "parent_id": "61",
+                "parent_mathpix_type": "multiple_choice_block",
+            },
         ),
     ]
     parsed = DeterministicQuestionParser().parse(blocks)
@@ -421,7 +442,9 @@ def test_parser_keeps_two_column_reading_order() -> None:
             ]
         )
     parsed = DeterministicQuestionParser().parse(blocks)
-    assert [question.sequence for question in parsed.certain_questions] == list(range(1, 12))
+    assert [question.sequence for question in parsed.certain_questions] == list(
+        range(1, 12)
+    )
     assert parsed.ambiguous_questions == ()
 
 
@@ -444,11 +467,7 @@ def test_parser_does_not_create_question_from_header() -> None:
 
 
 def test_parser_table_confidence_zero_is_not_low_ocr() -> None:
-    table = (
-        "| Thời gian (phút) | [0;15) |\n"
-        "| :--- | :--- |\n"
-        "| Số người | 8 |"
-    )
+    table = "| Thời gian (phút) | [0;15) |\n" "| :--- | :--- |\n" "| Số người | 8 |"
     blocks = [
         _block("Câu 1. Cho bảng sau:"),
         _block(table, kind=BlockType.TABLE, confidence=0.0),
@@ -582,7 +601,9 @@ def test_parser_numbered_essay_sequence_without_cau() -> None:
     ]
     parsed = DeterministicQuestionParser().parse(blocks)
     assert [question.sequence for question in parsed.certain_questions] == [1, 2, 3]
-    assert all(question.question_type == "essay" for question in parsed.certain_questions)
+    assert all(
+        question.question_type == "essay" for question in parsed.certain_questions
+    )
     assert all(question.choices == [] for question in parsed.certain_questions)
 
 
@@ -726,7 +747,9 @@ def test_parser_result_json_phan_ii_cau_1_to_4_are_essay() -> None:
         _block("a) Hàm số $M(t)$ có dạng $M(t)=\\frac{k}{3}(30-t)^{3}+C$."),
         _block("b) $k=1,08$."),
         _block("c) Sau 20 ngày, trung tâm còn lại 460 liều vắc-xin chưa sử dụng."),
-        _block("d) Tốc độ tiêm chủng trung bình trong 15 ngày đầu tiên là 567 liều/ngày."),
+        _block(
+            "d) Tốc độ tiêm chủng trung bình trong 15 ngày đầu tiên là 567 liều/ngày."
+        ),
         _block(
             "Câu 2. Lớp 12/1 có 25 bạn nam và 10 bạn nữ; lớp 12/2 có 20 bạn nam và "
             "15 bạn nữ. Đề chuần bị cho buổi sinh hoạt giao lưu với đơn vị kết nghĩa, "
@@ -803,7 +826,9 @@ def test_parser_result_json_phan_ii_cau_1_to_4_are_essay() -> None:
     assert "không quá 12 phút" in questions[2].statements[3].content
     assert "y=\\frac{x+2}{x-1}" in questions[3].stem
     assert "4 \\sqrt{3}" in questions[3].statements[3].content
-    joined = " ".join(choice.content for question in questions for choice in question.choices)
+    joined = " ".join(
+        choice.content for question in questions for choice in question.choices
+    )
     assert "Hàm số $M(t)$ có dạng" not in joined
     assert "nghịch biến" not in joined
 
@@ -1023,7 +1048,9 @@ def test_parser_shared_context_is_not_a_question() -> None:
     blocks = [
         _block(r"\section*{PHẦN III. Thí sinh trả lời từ câu 1 đến câu 2}"),
         _block("Sử dụng các thông tin sau cho câu 1 và câu 2."),
-        _block("Một khung dây dẫn phẳng, kín có diện tích $2,67 \\cdot 10^{-4} m^{2}$."),
+        _block(
+            "Một khung dây dẫn phẳng, kín có diện tích $2,67 \\cdot 10^{-4} m^{2}$."
+        ),
         _block(
             "Câu 1. Suất điện động cảm ứng trong khung dây là $x \\cdot 10^{-3}$ V. Tìm x."
         ),
@@ -1032,7 +1059,9 @@ def test_parser_shared_context_is_not_a_question() -> None:
             "Sử dụng các thông tin sau cho câu 3 và câu 4."
         ),
         _block("Khí $CO_2$ thu được là $0,550$ kg."),
-        _block("Câu 3. Áp suất của khí $CH_4$ trong bình là $x \\cdot 10^{5}$ Pa. Tìm x."),
+        _block(
+            "Câu 3. Áp suất của khí $CH_4$ trong bình là $x \\cdot 10^{5}$ Pa. Tìm x."
+        ),
         _block("HẾT"),
         _block("- Thí sinh không được sử dụng tài liệu."),
         _block("- Cán bộ coi thi không giải thích gì thêm."),
@@ -1114,8 +1143,12 @@ def test_parser_does_not_split_hyphen_shared_question_range() -> None:
     ]
     parsed = DeterministicQuestionParser().parse(blocks)
     assert [question.sequence for question in parsed.questions] == [17, 18]
-    assert all(not question.stem.lstrip().startswith("18:") for question in parsed.questions)
-    assert all("Sử dụng thông tin" not in question.stem for question in parsed.questions)
+    assert all(
+        not question.stem.lstrip().startswith("18:") for question in parsed.questions
+    )
+    assert all(
+        "Sử dụng thông tin" not in question.stem for question in parsed.questions
+    )
     assert "thế điện cực" in parsed.questions[0].stem
     assert "thế điện cực" in parsed.questions[1].stem
 
@@ -1135,5 +1168,3 @@ def test_parser_does_not_treat_question_citing_earlier_item_as_shared() -> None:
     assert [choice.label for choice in question.choices] == ["A", "B", "C", "D"]
     assert "Dựa vào thông tin ở câu 1" in question.stem
     assert parsed.ambiguous_questions == ()
-
-

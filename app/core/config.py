@@ -158,6 +158,9 @@ class Settings(BaseSettings):
     # Local JSON dump of LLM turns + final questions (worker/API disk; no FE).
     assignment_generation_debug: bool = False
     assignment_generation_debug_dir: str = "debug/assignment_generation"
+    # Student assessment insight calls → JSON files under debug/ (viewer UI, no DB).
+    student_assessment_debug: bool = True
+    student_assessment_debug_dir: str = "debug/student_assessment"
     rabbitmq_assignment_generation_queue: str = "ai.assignment-generation.v1"
     rabbitmq_assignment_generation_retry_queue: str = (
         "ai.assignment-generation.retry.v1"

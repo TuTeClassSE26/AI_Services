@@ -52,4 +52,5 @@ class ExtractedTeacherReference(APIModel):
 
 class ExtractTeacherReferenceResponse(ExtractedTeacherReference):
     """Versioned teacher OCR draft, attachment outcomes, and artifact reference."""
+
     processed: ObjectStorageReference

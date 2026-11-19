@@ -205,7 +205,9 @@ def test_truncated_statement_rule_flags_cut_off_claims(
         source_block_ids=[sample_blocks[0].block_id],
     )
     issues = rule.validate(sample_blocks, [question])
-    assert any(issue.metadata.get("reason") == "truncated_statement" for issue in issues)
+    assert any(
+        issue.metadata.get("reason") == "truncated_statement" for issue in issues
+    )
 
 
 @pytest.mark.asyncio
@@ -411,7 +413,9 @@ async def test_question_marker_count_rule_detects_over_split() -> None:
         )
     ]
     questions = [
-        StructuredQuestion(sequence=i, stem=f"Câu {i}", source_block_ids=[blocks[0].block_id])
+        StructuredQuestion(
+            sequence=i, stem=f"Câu {i}", source_block_ids=[blocks[0].block_id]
+        )
         for i in range(1, 10)
     ]
     issues = rule.validate(blocks, questions)
@@ -438,10 +442,18 @@ async def test_question_marker_count_rule_counts_repeated_cau_numbers() -> None:
         ),
     ]
     questions = [
-        StructuredQuestion(sequence=1, stem="I.1", source_block_ids=[blocks[0].block_id]),
-        StructuredQuestion(sequence=2, stem="I.2", source_block_ids=[blocks[0].block_id]),
-        StructuredQuestion(sequence=1, stem="II.1", source_block_ids=[blocks[1].block_id]),
-        StructuredQuestion(sequence=2, stem="II.2", source_block_ids=[blocks[1].block_id]),
+        StructuredQuestion(
+            sequence=1, stem="I.1", source_block_ids=[blocks[0].block_id]
+        ),
+        StructuredQuestion(
+            sequence=2, stem="I.2", source_block_ids=[blocks[0].block_id]
+        ),
+        StructuredQuestion(
+            sequence=1, stem="II.1", source_block_ids=[blocks[1].block_id]
+        ),
+        StructuredQuestion(
+            sequence=2, stem="II.2", source_block_ids=[blocks[1].block_id]
+        ),
     ]
     assert rule.validate(blocks, questions) == []
 

@@ -191,9 +191,7 @@ async def test_review_fix_keeps_correct_item() -> None:
 
 @pytest.mark.asyncio
 async def test_review_fix_correct_item_does_not_need_the_question_body() -> None:
-    llm = _MockLLM(
-        McqReviewFixResult(is_correct=True, valid_choice_labels=["B"])
-    )
+    llm = _MockLLM(McqReviewFixResult(is_correct=True, valid_choice_labels=["B"]))
     result = await verify_mcq_cascade(
         llm,
         _mcq_slot(),

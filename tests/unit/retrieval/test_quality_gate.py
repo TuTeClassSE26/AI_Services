@@ -47,7 +47,10 @@ def test_quality_gate_fails_rejected_document(
 ) -> None:
     """Verify Quality Gate rejects document with REJECTED review status."""
     rejected_doc = sample_document.model_copy(
-        update={"review_status": ReviewStatus.REJECTED, "allowed_usage": AllowedUsage.REJECTED}
+        update={
+            "review_status": ReviewStatus.REJECTED,
+            "allowed_usage": AllowedUsage.REJECTED,
+        }
     )
     res = quality_gate.evaluate_document(rejected_doc)
     assert res.is_passed is False
@@ -58,9 +61,7 @@ def test_quality_gate_fails_production_allowed_with_unknown_license(
     quality_gate: KnowledgeQualityGate, sample_document: KnowledgeDocument
 ) -> None:
     """Verify Quality Gate rejects PRODUCTION_ALLOWED document if license is UNKNOWN."""
-    unknown_license_doc = sample_document.model_copy(
-        update={"license": "UNKNOWN"}
-    )
+    unknown_license_doc = sample_document.model_copy(update={"license": "UNKNOWN"})
     res = quality_gate.evaluate_document(unknown_license_doc)
     assert res.is_passed is False
     assert any("license" in v.lower() for v in res.violations)
@@ -306,7 +307,11 @@ def test_quality_gate_fails_malformed_latex_environments_and_unbalanced_braces(
     res1 = quality_gate.evaluate_chunk(
         chunk1,
         sample_document,
-        raw_metadata={"problem_statement": "Giải", "solution_steps": ["b1"], "final_answer": "x=1"},
+        raw_metadata={
+            "problem_statement": "Giải",
+            "solution_steps": ["b1"],
+            "final_answer": "x=1",
+        },
     )
     assert res1.is_passed is False
     assert any("unbalanced curly braces" in v for v in res1.violations)
@@ -329,8 +334,14 @@ def test_quality_gate_fails_malformed_latex_environments_and_unbalanced_braces(
     res2 = quality_gate.evaluate_chunk(
         chunk2,
         sample_document,
-        raw_metadata={"problem_statement": "Xét", "solution_steps": ["b1"], "final_answer": "x=1"},
+        raw_metadata={
+            "problem_statement": "Xét",
+            "solution_steps": ["b1"],
+            "final_answer": "x=1",
+        },
     )
     assert res2.is_passed is False
-    assert any("Mismatched LaTeX environment closure" in v or "environment mismatch" in v for v in res2.violations)
-
+    assert any(
+        "Mismatched LaTeX environment closure" in v or "environment mismatch" in v
+        for v in res2.violations
+    )

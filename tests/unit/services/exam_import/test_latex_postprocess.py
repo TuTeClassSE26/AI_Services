@@ -27,7 +27,9 @@ def test_unwrap_not_formula_letter_in_stem() -> None:
 
 
 def test_bare_exponent_grouping() -> None:
-    question = StructuredQuestion(sequence=1, stem="Nghiệm $2^x+3$", source_block_ids=[])
+    question = StructuredQuestion(
+        sequence=1, stem="Nghiệm $2^x+3$", source_block_ids=[]
+    )
     fixed = apply_latex_postprocess([question], [])
     assert "2^{x+3}" in fixed[0].stem
 

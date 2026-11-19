@@ -12,6 +12,7 @@ from aio_pika import DeliveryMode, Message
 from aio_pika.abc import AbstractExchange, AbstractIncomingMessage, AbstractQueue
 from pydantic import ValidationError
 
+from app.core import usage_meter
 from app.core.exceptions import JobValidationError, PermanentJobError
 from app.messaging.rabbitmq import RabbitMQConnection
 from app.schemas.jobs import JobMessageEnvelope
@@ -127,6 +128,23 @@ class MessageConsumer:
             )
             return
 
+        # Usage of earlier attempts rides on the retry headers, so the job is billed for all of them.
+        meter = usage_meter.UsageMeter.from_headers(
+            message.headers,
+            job_id=str(job.job_id),
+            request_id=message.message_id,
+        )
+        with usage_meter.metering(meter):
+            await self._run_job(message, registration, job, routing_key, delivery_key)
+
+    async def _run_job(
+        self,
+        message: AbstractIncomingMessage,
+        registration: HandlerRegistration,
+        job: JobMessageEnvelope,
+        routing_key: str,
+        delivery_key: str,
+    ) -> None:
         try:
             logger.info(
                 "Processing delivery job_id=%s message_id=%s routing_key=%s retry_count=%s redelivered=%s",
@@ -171,8 +189,11 @@ class MessageConsumer:
         if self._retry_exchange is None:
             raise RuntimeError("RabbitMQ consumer has not been started")
 
-        headers = dict(incoming.headers or {})
+        headers = usage_meter.strip_usage_headers(incoming.headers)
         headers["x-retry-count"] = retry_count
+        meter = usage_meter.current_meter()
+        if meter is not None:
+            headers.update(meter.to_headers())
         await self._retry_exchange.publish(
             Message(
                 body=incoming.body,

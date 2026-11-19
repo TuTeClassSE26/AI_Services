@@ -82,8 +82,16 @@ async def test_schematic_catalog_oracles(test_id: str):
         assert {"x", "10-x"} <= labels
     if test_id == "T12-C01-B05-L3":
         ids = {item.id for item in result.spec.elements}
-        assert {"curve_net_outline", "curve_box_rim", "curve_box_front", "curve_box_right"} <= ids
-        assert sum(item.startswith("curve_") and item.endswith("_cut") for item in ids) == 4
+        assert {
+            "curve_net_outline",
+            "curve_box_rim",
+            "curve_box_front",
+            "curve_box_right",
+        } <= ids
+        assert (
+            sum(item.startswith("curve_") and item.endswith("_cut") for item in ids)
+            == 4
+        )
     expected_leaves = {
         "T10-C08-B23-L3": 6,
         "T10-C09-B26-L1": 12,

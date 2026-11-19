@@ -47,7 +47,9 @@ class VoyageEmbeddingClient:
         results = await self.embed_many([text])
         return results[0]
 
-    async def _send_batch(self, client: httpx.AsyncClient, batch: list[str]) -> list[list[float]]:
+    async def _send_batch(
+        self, client: httpx.AsyncClient, batch: list[str]
+    ) -> list[list[float]]:
         """Send a single batch under concurrency semaphore with jitter retry."""
         headers = {
             "Authorization": f"Bearer {self._api_key}",
@@ -81,7 +83,10 @@ class VoyageEmbeddingClient:
                                 )
                         return embeddings
 
-                    if response.status_code in (429, 500, 502, 503, 504) and attempt < self._max_retries:
+                    if (
+                        response.status_code in (429, 500, 502, 503, 504)
+                        and attempt < self._max_retries
+                    ):
                         base_backoff = 2**attempt * 0.5
                         jitter = random.uniform(0.1, 0.5)
                         backoff = base_backoff + jitter
@@ -111,7 +116,11 @@ class VoyageEmbeddingClient:
                         )
                         await asyncio.sleep(backoff)
                     else:
-                        logger.error("Voyage API call failed after %s attempts: %s", self._max_retries, exc)
+                        logger.error(
+                            "Voyage API call failed after %s attempts: %s",
+                            self._max_retries,
+                            exc,
+                        )
                         raise
 
         raise RuntimeError("Failed to generate embeddings from Voyage API.")
@@ -121,7 +130,10 @@ class VoyageEmbeddingClient:
         if not texts:
             return []
 
-        batches = [texts[i : i + self._batch_size] for i in range(0, len(texts), self._batch_size)]
+        batches = [
+            texts[i : i + self._batch_size]
+            for i in range(0, len(texts), self._batch_size)
+        ]
         all_embeddings: list[list[float]] = []
 
         async with httpx.AsyncClient(timeout=self._timeout_seconds) as client:
@@ -161,7 +173,9 @@ class OpenAIEmbeddingClient:
         results = await self.embed_many([text])
         return results[0]
 
-    async def _send_batch(self, client: httpx.AsyncClient, batch: list[str]) -> list[list[float]]:
+    async def _send_batch(
+        self, client: httpx.AsyncClient, batch: list[str]
+    ) -> list[list[float]]:
         """Send a single batch under concurrency semaphore with jitter retry."""
         headers = {
             "Authorization": f"Bearer {self._api_key}",
@@ -196,7 +210,10 @@ class OpenAIEmbeddingClient:
                                 )
                         return embeddings
 
-                    if response.status_code in (429, 500, 502, 503, 504) and attempt < self._max_retries:
+                    if (
+                        response.status_code in (429, 500, 502, 503, 504)
+                        and attempt < self._max_retries
+                    ):
                         base_backoff = 2**attempt * 0.5
                         jitter = random.uniform(0.1, 0.5)
                         backoff = base_backoff + jitter
@@ -226,7 +243,11 @@ class OpenAIEmbeddingClient:
                         )
                         await asyncio.sleep(backoff)
                     else:
-                        logger.error("OpenAI API call failed after %s attempts: %s", self._max_retries, exc)
+                        logger.error(
+                            "OpenAI API call failed after %s attempts: %s",
+                            self._max_retries,
+                            exc,
+                        )
                         raise
 
         raise RuntimeError("Failed to generate embeddings from OpenAI API.")
@@ -236,7 +257,10 @@ class OpenAIEmbeddingClient:
         if not texts:
             return []
 
-        batches = [texts[i : i + self._batch_size] for i in range(0, len(texts), self._batch_size)]
+        batches = [
+            texts[i : i + self._batch_size]
+            for i in range(0, len(texts), self._batch_size)
+        ]
         all_embeddings: list[list[float]] = []
 
         async with httpx.AsyncClient(timeout=self._timeout_seconds) as client:
@@ -248,7 +272,9 @@ class OpenAIEmbeddingClient:
         return all_embeddings
 
 
-def create_embedding_client(settings: Settings) -> VoyageEmbeddingClient | OpenAIEmbeddingClient | None:
+def create_embedding_client(
+    settings: Settings,
+) -> VoyageEmbeddingClient | OpenAIEmbeddingClient | None:
     """Factory creating the appropriate real embedding client based on environment settings."""
     if settings.voyage_api_key and "voyage" in settings.embedding_model.lower():
         return VoyageEmbeddingClient(
@@ -259,7 +285,10 @@ def create_embedding_client(settings: Settings) -> VoyageEmbeddingClient | OpenA
             max_concurrency=getattr(settings, "embedding_max_concurrency", 2),
         )
 
-    if settings.openai_api_key and ("openai" in settings.embedding_model.lower() or "text-embedding" in settings.embedding_model.lower()):
+    if settings.openai_api_key and (
+        "openai" in settings.embedding_model.lower()
+        or "text-embedding" in settings.embedding_model.lower()
+    ):
         return OpenAIEmbeddingClient(
             api_key=settings.openai_api_key,
             model=settings.embedding_model,

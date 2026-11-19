@@ -291,6 +291,10 @@ def _figure_name_for_line(
             continue
         basename = figure.filename.replace("\\", "/").rsplit("/", 1)[-1]
         stem = basename.rsplit(".", 1)[0]
-        if figure.filename in haystack or basename in haystack or (stem and stem in haystack):
+        if (
+            figure.filename in haystack
+            or basename in haystack
+            or (stem and stem in haystack)
+        ):
             return figure.filename
     return None

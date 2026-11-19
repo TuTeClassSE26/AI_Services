@@ -59,7 +59,9 @@ def test_build_preview_from_mathpix_pages() -> None:
 async def test_generate_uses_libreoffice_pdf_for_office_source() -> None:
     processor = MagicMock()
     processor.process = AsyncMock()
-    expected = PreviewDocument(pdf_content=b"%PDF-libreoffice", page_count=5, page_images=())
+    expected = PreviewDocument(
+        pdf_content=b"%PDF-libreoffice", page_count=5, page_images=()
+    )
     pdf_generator = MagicMock()
     pdf_generator.generate = AsyncMock(return_value=expected)
     source = SourceDocument(b"PK\x03\x04docx", SourceDocumentType.DOCX, "exam.docx")

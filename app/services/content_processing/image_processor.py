@@ -28,7 +28,9 @@ logger = logging.getLogger(__name__)
 
 DIAGRAM_LINE_TYPES = frozenset({"diagram", "chart"})
 
-CropUploader = Callable[[UUID, AttachmentRole, UUID, str, bytes], Awaitable[ObjectStorageReference]]
+CropUploader = Callable[
+    [UUID, AttachmentRole, UUID, str, bytes], Awaitable[ObjectStorageReference]
+]
 
 
 class ImageOcrClient(Protocol):

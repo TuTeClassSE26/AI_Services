@@ -13,6 +13,9 @@ FROM base AS ci
 COPY pyproject.toml .
 COPY app ./app
 COPY tests ./tests
+COPY tools ./tools
+COPY docs ./docs
+COPY config ./config
 
 CMD ["python", "-m", "pytest", "tests/unit"]
 

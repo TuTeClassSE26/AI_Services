@@ -190,7 +190,9 @@ class QuestionEditor:
                 preview_key,
             )
             return None
-        pages = await self._render_pdf_pages(pdf_bytes, 1, edit_id, start_page=page_number)
+        pages = await self._render_pdf_pages(
+            pdf_bytes, 1, edit_id, start_page=page_number
+        )
         return pages[0] if pages else None
 
     async def _render_pdf_pages(
@@ -224,7 +226,9 @@ def _mime_from_key(s3_key: str) -> str:
     }.get(suffix, "image/png")
 
 
-def _render_pdf_page_png(pdf_bytes: bytes, page_number: int, source_id: str) -> bytes | None:
+def _render_pdf_page_png(
+    pdf_bytes: bytes, page_number: int, source_id: str
+) -> bytes | None:
     """Render one 1-based PDF page to PNG. Must run on ``_PYMUPDF_EXECUTOR``."""
     pages = _render_pdf_pages_png(pdf_bytes, page_number, 1, source_id)
     return pages[0] if pages else None
@@ -280,18 +284,24 @@ def _extract_docx_text(docx_bytes: bytes) -> str:
     except ElementTree.ParseError:
         text = re.sub(rb"</w:p>", b"\n", xml)
         text = re.sub(rb"<[^>]+>", b"", text)
-        return unescape(text.decode("utf-8", errors="ignore")).strip()[:MAX_QUESTION_EDIT_DOCX_CHARS]
+        return unescape(text.decode("utf-8", errors="ignore")).strip()[
+            :MAX_QUESTION_EDIT_DOCX_CHARS
+        ]
     parts: list[str] = []
     for node in root.iter(f"{_W_NS}t"):
         if node.text:
             parts.append(node.text)
         if node.tail:
             parts.append(node.tail)
-    collapsed = re.sub(r"[ \t]+", " ", "\n".join(part.strip() for part in parts if part.strip()))
+    collapsed = re.sub(
+        r"[ \t]+", " ", "\n".join(part.strip() for part in parts if part.strip())
+    )
     return collapsed.strip()[:MAX_QUESTION_EDIT_DOCX_CHARS]
 
 
-def _build_user_prompt(command: QuestionEditRequested, document_notes: list[str] | None = None) -> str:
+def _build_user_prompt(
+    command: QuestionEditRequested, document_notes: list[str] | None = None
+) -> str:
     snapshot = command.snapshot.model_dump(mode="json", by_alias=True)
     notes = "\n\n".join(note.strip() for note in (document_notes or []) if note.strip())
     extra = f"\n\nTài liệu đính kèm (trích văn bản):\n{notes}" if notes else ""

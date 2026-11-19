@@ -54,7 +54,9 @@ def parse_schematic_evidence(stem: str) -> ParsedSchematicEvidence:
         re.I,
     ):
         return ParsedSchematicEvidence()
-    if re.search(r"hình\s+chiếu\s+song\s+song", stem, re.I) and not re.search(r"hình\s+bình\s+hành", stem, re.I):
+    if re.search(r"hình\s+chiếu\s+song\s+song", stem, re.I) and not re.search(
+        r"hình\s+bình\s+hành", stem, re.I
+    ):
         return ParsedSchematicEvidence(
             match_status=TemplateMatchStatus.SUPPORTED,
             kind="parallel_projection",
@@ -120,27 +122,38 @@ def parse_schematic_evidence(stem: str) -> ParsedSchematicEvidence:
             kind="tree_coin_die_2x6",
         )
     clean_stem = stem.replace("$", "")
-    if re.search(r"hai\s+lần\s+tung\s+đồng\s+xu", clean_stem, re.I) and re.search(r"sơ\s+đồ\s+cây", clean_stem, re.I):
+    if re.search(r"hai\s+lần\s+tung\s+đồng\s+xu", clean_stem, re.I) and re.search(
+        r"sơ\s+đồ\s+cây", clean_stem, re.I
+    ):
         return ParsedSchematicEvidence(
             match_status=TemplateMatchStatus.SUPPORTED,
             kind="tree_coin_2x2",
         )
-    if re.search(r"hai\s+thao\s+tác\s+độc\s+lập", clean_stem, re.I) and re.search(r"0[.,]8", clean_stem):
+    if re.search(r"hai\s+thao\s+tác\s+độc\s+lập", clean_stem, re.I) and re.search(
+        r"0[.,]8", clean_stem
+    ):
         return ParsedSchematicEvidence(
             match_status=TemplateMatchStatus.SUPPORTED,
             kind="tree_bernoulli_08",
         )
-    if re.search(r"3\s+đỏ\s+2\s+xanh", clean_stem, re.I) and re.search(r"không\s+hoàn\s+lại", clean_stem, re.I):
+    if re.search(r"3\s+đỏ\s+2\s+xanh", clean_stem, re.I) and re.search(
+        r"không\s+hoàn\s+lại", clean_stem, re.I
+    ):
         return ParsedSchematicEvidence(
             match_status=TemplateMatchStatus.SUPPORTED,
             kind="tree_urn_without_replacement",
         )
-    if (re.search(r"máy\s+A.*0[.,]6.*máy\s+B", clean_stem, re.I) or re.search(r"sản\s+phẩm\s+đến\s+từ\s+máy\s+A", clean_stem, re.I)) and re.search(r"tỷ\s+lệ\s+lỗi", clean_stem, re.I):
+    if (
+        re.search(r"máy\s+A.*0[.,]6.*máy\s+B", clean_stem, re.I)
+        or re.search(r"sản\s+phẩm\s+đến\s+từ\s+máy\s+A", clean_stem, re.I)
+    ) and re.search(r"tỷ\s+lệ\s+lỗi", clean_stem, re.I):
         return ParsedSchematicEvidence(
             match_status=TemplateMatchStatus.SUPPORTED,
             kind="tree_factory_defect",
         )
-    if re.search(r"xét\s+nghiệm", clean_stem, re.I) and re.search(r"P\(\s*\+\s*\|\s*D\s*\)", clean_stem):
+    if re.search(r"xét\s+nghiệm", clean_stem, re.I) and re.search(
+        r"P\(\s*\+\s*\|\s*D\s*\)", clean_stem
+    ):
         return ParsedSchematicEvidence(
             match_status=TemplateMatchStatus.SUPPORTED,
             kind="tree_medical_test",
@@ -205,15 +218,40 @@ def schematic_geometry(
         )
     pts: dict[str, tuple[float, float]]
     if kind == "trapezoid":
-        pts = {"A": (300.0, 180.0), "B": (500.0, 180.0), "C": (610.0, 460.0), "D": (190.0, 460.0)}
+        pts = {
+            "A": (300.0, 180.0),
+            "B": (500.0, 180.0),
+            "C": (610.0, 460.0),
+            "D": (190.0, 460.0),
+        }
     elif kind in ("parallelogram", "vector_parallelogram", "directed_parallelogram"):
-        pts = {"A": (240.0, 190.0), "B": (520.0, 190.0), "C": (610.0, 460.0), "D": (330.0, 460.0)}
+        pts = {
+            "A": (240.0, 190.0),
+            "B": (520.0, 190.0),
+            "C": (610.0, 460.0),
+            "D": (330.0, 460.0),
+        }
     elif kind == "rhombus":
-        pts = {"A": (400.0, 150.0), "B": (590.0, 310.0), "C": (400.0, 470.0), "D": (210.0, 310.0)}
+        pts = {
+            "A": (400.0, 150.0),
+            "B": (590.0, 310.0),
+            "C": (400.0, 470.0),
+            "D": (210.0, 310.0),
+        }
     elif kind in ("square", "checkerboard_4x4"):
-        pts = {"A": (250.0, 170.0), "B": (550.0, 170.0), "C": (550.0, 470.0), "D": (250.0, 470.0)}
+        pts = {
+            "A": (250.0, 170.0),
+            "B": (550.0, 170.0),
+            "C": (550.0, 470.0),
+            "D": (250.0, 470.0),
+        }
     elif kind in ("rectangle", "perimeter_rectangle_20"):
-        pts = {"A": (210.0, 210.0), "B": (590.0, 210.0), "C": (590.0, 430.0), "D": (210.0, 430.0)}
+        pts = {
+            "A": (210.0, 210.0),
+            "B": (590.0, 210.0),
+            "C": (590.0, 430.0),
+            "D": (210.0, 430.0),
+        }
     elif kind == "pentagon":
         pts = {
             "A": (400, 160),
@@ -304,7 +342,11 @@ def schematic_geometry(
                 tree_edges.append((letter, leaf))
         return tree_pts, tuple(tree_edges)
     elif kind == "tree_coin_die_2x6":
-        die_pts: dict[str, tuple[float, float]] = {"R": (100.0, 300.0), "N": (270.0, 170.0), "S": (270.0, 430.0)}
+        die_pts: dict[str, tuple[float, float]] = {
+            "R": (100.0, 300.0),
+            "N": (270.0, 170.0),
+            "S": (270.0, 430.0),
+        }
         die_edges: list[tuple[str, str]] = [("R", "N"), ("R", "S")]
         for side, first_y in (("N", 70.0), ("S", 330.0)):
             for die_face in range(1, 7):
@@ -315,13 +357,17 @@ def schematic_geometry(
     elif kind == "tree_coin_2x2":
         return _make_binary_tree_2level("R", ("N", "S"), ("NN", "NS", "SN", "SS"))
     elif kind == "tree_bernoulli_08":
-        return _make_binary_tree_2level("R", ("TC", "TB"), ("TCTC", "TCTB", "TBTC", "TBTB"))
+        return _make_binary_tree_2level(
+            "R", ("TC", "TB"), ("TCTC", "TCTB", "TBTC", "TBTB")
+        )
     elif kind == "tree_urn_without_replacement":
         return _make_binary_tree_2level("R", ("D", "X"), ("DD", "DX", "XD", "XX"))
     elif kind == "tree_factory_defect":
         return _make_binary_tree_2level("R", ("A", "B"), ("AL", "AK", "BL", "BK"))
     elif kind == "tree_medical_test":
-        return _make_binary_tree_2level("R", ("D", "D_bar"), ("D_pos", "D_neg", "Dbar_pos", "Dbar_neg"))
+        return _make_binary_tree_2level(
+            "R", ("D", "D_bar"), ("D_pos", "D_neg", "Dbar_pos", "Dbar_neg")
+        )
     elif kind == "triangle_circumcircle_altitude_median":
         pts = {
             "A": (356.0, 126.75),

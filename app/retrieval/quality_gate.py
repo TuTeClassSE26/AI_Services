@@ -61,7 +61,10 @@ class KnowledgeQualityGate:
                     )
 
         # 4. Rejected status check
-        if document.review_status == ReviewStatus.REJECTED or document.allowed_usage == AllowedUsage.REJECTED:
+        if (
+            document.review_status == ReviewStatus.REJECTED
+            or document.allowed_usage == AllowedUsage.REJECTED
+        ):
             violations.append("Document has been explicitly marked as REJECTED.")
 
         is_passed = len(violations) == 0
@@ -173,8 +176,14 @@ class KnowledgeQualityGate:
 
         # Mandatory solution_steps
         solution_steps = meta.get("solution_steps") or meta.get("solution")
-        if solution_steps is None or not isinstance(solution_steps, list) or len(solution_steps) == 0:
-            errs.append("WORKED_EXAMPLE chunk must have a non-empty solution_steps list.")
+        if (
+            solution_steps is None
+            or not isinstance(solution_steps, list)
+            or len(solution_steps) == 0
+        ):
+            errs.append(
+                "WORKED_EXAMPLE chunk must have a non-empty solution_steps list."
+            )
 
         # Mandatory final_answer
         final_answer = meta.get("final_answer")
@@ -183,7 +192,9 @@ class KnowledgeQualityGate:
 
         # Incomplete solution check
         if meta.get("is_truncated") is True or "..." in chunk.content[-20:]:
-            errs.append("WORKED_EXAMPLE appears truncated or cut in the middle of solution.")
+            errs.append(
+                "WORKED_EXAMPLE appears truncated or cut in the middle of solution."
+            )
 
         return errs
 
@@ -205,7 +216,9 @@ class KnowledgeQualityGate:
 
         deduction = meta.get("deduction_rule") or meta.get("deduction_points")
         if deduction is None:
-            errs.append("COMMON_ERROR deduction_rule or deduction_points must be provided.")
+            errs.append(
+                "COMMON_ERROR deduction_rule or deduction_points must be provided."
+            )
 
         return errs
 
@@ -237,7 +250,9 @@ class KnowledgeQualityGate:
         begins = re.findall(r"\\begin\{([a-zA-Z0-9*]+)\}", content)
         ends = re.findall(r"\\end\{([a-zA-Z0-9*]+)\}", content)
         if len(begins) != len(ends):
-            errs.append(f"LaTeX environment mismatch: {len(begins)} \\begin vs {len(ends)} \\end.")
+            errs.append(
+                f"LaTeX environment mismatch: {len(begins)} \\begin vs {len(ends)} \\end."
+            )
         elif begins != ends:
             # Check if environment stack matches in order
             env_stack: list[str] = []
@@ -247,18 +262,23 @@ class KnowledgeQualityGate:
                     env_stack.append(env_name)
                 elif op == "end":
                     if not env_stack or env_stack.pop() != env_name:
-                        errs.append(f"Mismatched LaTeX environment closure for '\\begin{{{env_name}}}'.")
+                        errs.append(
+                            f"Mismatched LaTeX environment closure for '\\begin{{{env_name}}}'."
+                        )
                         break
 
         # 4. Balanced curly brackets inside math blocks
         # Extract math expressions
-        math_blocks = re.findall(r"\$\$([\s\S]*?)\$\$", content) + re.findall(r"(?<!\$)\$(?!\$)(.*?)(?<!\$)\$(?!\$)", content)
+        math_blocks = re.findall(r"\$\$([\s\S]*?)\$\$", content) + re.findall(
+            r"(?<!\$)\$(?!\$)(.*?)(?<!\$)\$(?!\$)", content
+        )
         for mb in math_blocks:
             open_count = mb.count("{") - mb.count(r"\{")
             close_count = mb.count("}") - mb.count(r"\}")
             if open_count != close_count:
-                errs.append(f"Malformed LaTeX formula with unbalanced curly braces: '{mb.strip()[:50]}'.")
+                errs.append(
+                    f"Malformed LaTeX formula with unbalanced curly braces: '{mb.strip()[:50]}'."
+                )
                 break
 
         return errs
-

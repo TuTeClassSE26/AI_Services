@@ -253,6 +253,25 @@ async def test_gpt51_structured_completion_keeps_temperature() -> None:
 
 
 @pytest.mark.asyncio
+async def test_gpt61_sol_structured_completion_uses_low_reasoning_effort() -> None:
+    parsed = _SampleModel(stem="Câu 1")
+    choice = SimpleNamespace(message=SimpleNamespace(parsed=parsed))
+    api = MagicMock()
+    api.beta.chat.completions.parse = AsyncMock(
+        return_value=SimpleNamespace(choices=[choice])
+    )
+    with patch("app.clients.openai_client.AsyncOpenAI", return_value=api):
+        client = OpenAIClient(_settings(openai_chat_model="gpt-6.1-sol"))
+    await client.create_structured_completion(
+        messages=[{"role": "user", "content": "parse"}],
+        response_model=_SampleModel,
+    )
+    kwargs = api.beta.chat.completions.parse.await_args.kwargs
+    assert "temperature" not in kwargs
+    assert kwargs["reasoning_effort"] == "low"
+
+
+@pytest.mark.asyncio
 async def test_gpt54_structured_completion_uses_none_reasoning_effort() -> None:
     parsed = _SampleModel(stem="Câu 1")
     choice = SimpleNamespace(message=SimpleNamespace(parsed=parsed))

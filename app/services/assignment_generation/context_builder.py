@@ -49,12 +49,17 @@ async def build_generation_context(
                 distinctive=True,
                 top_k=_CANDIDATE_POOL,
             )
-        if len(_choose_generation_items(
-            items,
-            exclude_chunk_ids=exclude_chunk_ids,
-            match_tokens=tokens,
-            chapter_titles=exam_chapters,
-        )) < _PROMPT_CHUNK_COUNT:
+        if (
+            len(
+                _choose_generation_items(
+                    items,
+                    exclude_chunk_ids=exclude_chunk_ids,
+                    match_tokens=tokens,
+                    chapter_titles=exam_chapters,
+                )
+            )
+            < _PROMPT_CHUNK_COUNT
+        ):
             anchors = _lesson_chapter_titles(items, tokens) or exam_chapters
             if anchors:
                 items = _merge_items(
@@ -69,12 +74,17 @@ async def build_generation_context(
                         chapter_titles=anchors,
                     ),
                 )
-            if len(_choose_generation_items(
-                items,
-                exclude_chunk_ids=exclude_chunk_ids,
-                match_tokens=tokens,
-                chapter_titles=exam_chapters,
-            )) < _PROMPT_CHUNK_COUNT:
+            if (
+                len(
+                    _choose_generation_items(
+                        items,
+                        exclude_chunk_ids=exclude_chunk_ids,
+                        match_tokens=tokens,
+                        chapter_titles=exam_chapters,
+                    )
+                )
+                < _PROMPT_CHUNK_COUNT
+            ):
                 items = _merge_items(
                     items,
                     await _retrieve_chunks(
@@ -190,12 +200,15 @@ def _ranked_generation_items(
         if title_matches_requirement(item.payload.topic, item.payload.sub_topic, tokens)
     ]
     lesson_chapters = _lesson_chapter_titles(items, tokens)
-    anchor = {_chapter_key(title) for title in (lesson_chapters or chapter_titles or [])}
+    anchor = {
+        _chapter_key(title) for title in (lesson_chapters or chapter_titles or [])
+    }
     lesson_ids = {item.chunk_id for item in same_lesson}
     same_chapter = [
         item
         for item in pool
-        if item.chunk_id not in lesson_ids and _chapter_key(item.payload.topic) in anchor
+        if item.chunk_id not in lesson_ids
+        and _chapter_key(item.payload.topic) in anchor
     ]
     taken = lesson_ids | {item.chunk_id for item in same_chapter}
     others = [
@@ -255,7 +268,9 @@ def _lesson_chapter_titles(
     titles: list[str] = []
     seen: set[str] = set()
     for item in items:
-        if not title_matches_requirement(item.payload.topic, item.payload.sub_topic, tokens):
+        if not title_matches_requirement(
+            item.payload.topic, item.payload.sub_topic, tokens
+        ):
             continue
         title = (item.payload.topic or "").strip()
         key = _chapter_key(title)

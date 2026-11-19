@@ -22,6 +22,7 @@ from openai import (
 )
 from pydantic import BaseModel, ValidationError
 
+from app.core import usage_meter
 from app.core.config import Settings
 from app.core.exceptions import (
     ExternalServiceError,
@@ -39,6 +40,8 @@ _MODEL_USD_PER_MILLION: tuple[tuple[str, tuple[float, float, float]], ...] = (
     ("gpt-5-mini", (0.25, 0.025, 2.00)),
     ("gpt-4o-mini", (0.15, 0.075, 0.60)),
     ("gpt-4o", (2.50, 1.25, 10.00)),
+    ("text-embedding-3-small", (0.02, 0.02, 0.0)),
+    ("text-embedding-3-large", (0.13, 0.13, 0.0)),
 )
 
 
@@ -116,6 +119,16 @@ def _price_for_model(model: str | None) -> tuple[float, float, float] | None:
         if name == prefix or name.startswith(f"{prefix}-"):
             return rates
     return None
+
+
+def meter_usage(model: str | None, usage: TokenUsage) -> None:
+    """Add one response to the active billing meter (see ``app.core.usage_meter``)."""
+    usage_meter.record_usage(
+        input_tokens=usage.input_tokens,
+        output_tokens=usage.output_tokens,
+        cached_tokens=usage.cached_tokens,
+        cost_usd=estimate_cost_usd(model, usage),
+    )
 
 
 def log_token_usage(
@@ -328,6 +341,7 @@ class OpenAIClient:
     def _record_usage(self, response: Any, *, operation: str, model: str) -> None:
         self.last_usage = usage_from_response(response)
         log_token_usage(operation=operation, model=model, usage=self.last_usage)
+        meter_usage(model, self.last_usage)
 
     async def create_embeddings(
         self,
@@ -359,6 +373,9 @@ class OpenAIClient:
                 operation="embeddings",
                 model=model or self._embedding_model,
             ) from error
+        self._record_usage(
+            response, operation="embeddings", model=model or self._embedding_model
+        )
         return [item.embedding for item in response.data]
 
     async def create_batch_job(
@@ -562,6 +579,9 @@ def _model_accepts_temperature(model: str) -> bool:
     name = model.strip().lower()
     if name.startswith(("o1", "o3", "o4")):
         return False
+    # GPT-6 / Sol family: reasoning models — temperature usually rejected.
+    if name.startswith("gpt-6"):
+        return False
     # GPT-5.1 allows temperature; earlier GPT-5 snapshots often only accept the default.
     if name.startswith("gpt-5") and not name.startswith("gpt-5.1"):
         return False
@@ -570,29 +590,38 @@ def _model_accepts_temperature(model: str) -> bool:
 
 def _model_accepts_reasoning_effort(model: str) -> bool:
     name = model.strip().lower()
-    return name.startswith(("gpt-5", "o1", "o3", "o4"))
+    return name.startswith(("gpt-5", "gpt-6", "o1", "o3", "o4"))
 
 
 def _reasoning_rejects_minimal(model: str) -> bool:
-    """Newer GPT-5.x snapshots reject reasoning_effort=minimal (use none/low/...)."""
+    """Newer GPT-5.x / GPT-6 snapshots reject reasoning_effort=minimal (use none/low/...)."""
     name = model.strip().lower()
     if name.startswith("gpt-5.1"):
         return False
-    # gpt-5.2+, gpt-5.4-mini, etc.
-    return name.startswith("gpt-5.")
+    # gpt-5.2+, gpt-5.4-mini, gpt-6.1-sol, etc.
+    return name.startswith(("gpt-5.", "gpt-6"))
+
+
+def _reasoning_requires_low_floor(model: str) -> bool:
+    """gpt-6.1-sol (and peers) reject none/minimal — only low|medium|high|xhigh."""
+    return model.strip().lower().startswith("gpt-6")
 
 
 def _resolve_reasoning_effort(model: str, *, override: str | None = None) -> str | None:
     """Pick a reasoning_effort compatible with the model.
 
     Env override (OPENAI_REASONING_EFFORT) wins when the model accepts the param,
-    except ``minimal`` is remapped to ``none`` on models that reject it.
+    with remaps: minimal→none (gpt-5.x) or low (gpt-6); none→low on gpt-6.
     """
     if not _model_accepts_reasoning_effort(model):
         return None
     chosen = (override or "").strip().lower() or None
     if chosen is None:
+        if _reasoning_requires_low_floor(model):
+            return "low"
         return "none" if _reasoning_rejects_minimal(model) else "minimal"
+    if chosen in {"minimal", "none"} and _reasoning_requires_low_floor(model):
+        return "low"
     if chosen == "minimal" and _reasoning_rejects_minimal(model):
         return "none"
     return chosen

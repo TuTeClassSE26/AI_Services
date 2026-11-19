@@ -42,9 +42,7 @@ class TikzSvgRenderer:
         """Alias for pure native render."""
         return self.render(spec)
 
-    def _render_sgk_svg(
-        self, baseline: RenderResult, spec: VisualSpec
-    ) -> RenderResult:
+    def _render_sgk_svg(self, baseline: RenderResult, spec: VisualSpec) -> RenderResult:
         """Native SGK monochrome styling using embedded Latin Modern font."""
         root = ET.fromstring(baseline.output_bytes)
         root.set("style", "background-color: #ffffff")
