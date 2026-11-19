@@ -114,6 +114,9 @@ class Settings(BaseSettings):
     embedding_dimension: int = Field(default=1024, ge=1)
     embedding_batch_size: int = Field(default=32, ge=1)
     embedding_max_concurrency: int = Field(default=2, ge=1)
+    # Pause between embedding batches. Voyage free tier (no payment method) is
+    # limited to 3 RPM/10K TPM and needs ~20s; paid tier is fine with ~0.2s.
+    embedding_inter_batch_delay_seconds: float = Field(default=0.2, ge=0)
     allow_mock_embedding: bool = False
     knowledge_base_auto_sync_on_startup: bool = True
     knowledge_base_force_reindex: bool = False

@@ -27,11 +27,12 @@ async def test_ocr_preserves_zero_confidence() -> None:
 
 @pytest.mark.asyncio
 async def test_empty_ocr_fails() -> None:
+    # Blank/unreadable image is an input problem (HTTP 422), not a server fault.
     client = MagicMock()
     client.process_image = AsyncMock(
         return_value=SimpleNamespace(text="", latex=None, confidence=1)
     )
-    with pytest.raises(ExternalServiceError):
+    with pytest.raises(JobValidationError):
         await extract_student_answer(None, "aW1hZ2U=", client)
 
 
@@ -46,9 +47,10 @@ async def test_missing_image_fails_before_provider_call() -> None:
 
 @pytest.mark.asyncio
 async def test_provider_failure_is_preserved() -> None:
+    # Transient provider failure surfaces as ExternalServiceError (HTTP 503).
     client = MagicMock()
     client.process_image = AsyncMock(side_effect=RetryableJobError("timeout"))
-    with pytest.raises(RetryableJobError):
+    with pytest.raises(ExternalServiceError):
         await extract_student_answer(None, "aW1hZ2U=", client)
 
 

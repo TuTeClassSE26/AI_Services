@@ -437,6 +437,11 @@ def _map_image_result(payload: dict[str, Any]) -> MathpixImageResult:
     """Map a ``/v3/text`` JSON body to ``MathpixImageResult``."""
     error = payload.get("error")
     if isinstance(error, str) and error.strip():
+        logger.warning(
+            "Mathpix image error=%s error_info=%s",
+            error,
+            payload.get("error_info"),
+        )
         raise PermanentJobError("Mathpix rejected the image.")
 
     text = _optional_text(payload.get("text")) or ""

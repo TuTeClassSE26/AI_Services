@@ -9,7 +9,7 @@ import logging
 import re
 from typing import ClassVar
 
-from pydantic import Field, model_validator
+from pydantic import Field, ValidationError, field_validator, model_validator
 
 from app.clients.base_llm import LLMClient
 from app.schemas.chunk import SolutionMethod
@@ -107,6 +107,24 @@ class LLMStepDecision(APIModel):
         default_factory=list,
         description="Lỗi taxonomy chi tiết khi đủ evidence; để [] nếu thiếu minh chứng hoặc consequential/skipped",
     )
+
+    @field_validator("errors", mode="before")
+    @classmethod
+    def drop_invalid_error_drafts(cls, value: object) -> object:
+        """Skip taxonomy drafts outside the whitelist instead of failing the whole grade.
+
+        The error taxonomy is optional detail; a hallucinated code must not discard
+        the score and feedback of an otherwise valid decision.
+        """
+        if not isinstance(value, list):
+            return value
+        valid: list[LLMStepErrorDraft] = []
+        for item in value:
+            try:
+                valid.append(LLMStepErrorDraft.model_validate(item))
+            except ValidationError:
+                logger.warning("Dropped invalid taxonomy error draft from LLM output")
+        return valid
 
     @model_validator(mode="after")
     def validate_correct_flags(self) -> "LLMStepDecision":
