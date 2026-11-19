@@ -3,7 +3,12 @@
 import logging
 
 from app.clients.mathpix_client import MathpixClient
-from app.core.exceptions import ExternalServiceError, JobValidationError
+from app.core.exceptions import (
+    ExternalServiceError,
+    JobValidationError,
+    PermanentJobError,
+    RetryableJobError,
+)
 from app.schemas.essay_grading import ExtractedStudentStep
 from app.schemas.student_ocr import StudentOcrExtraction
 
@@ -69,8 +74,14 @@ async def extract_student_answer(
                 )
             )
         confidence = calc_confidence
-    except ValueError as error:
-        raise ExternalServiceError("OCR returned no usable text") from error
+    except (ValueError, PermanentJobError) as error:
+        # Ảnh mờ/trống/không đọc được: lỗi của dữ liệu đầu vào, không phải lỗi server.
+        raise JobValidationError(
+            "Không đọc được nội dung từ ảnh bài làm. "
+            "Hãy chụp lại rõ nét, đủ sáng và đúng chiều."
+        ) from error
+    except RetryableJobError as error:
+        raise ExternalServiceError("OCR service temporarily unavailable") from error
 
     return StudentOcrExtraction(
         status="success",

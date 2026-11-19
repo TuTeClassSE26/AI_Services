@@ -79,6 +79,12 @@ async def _execute_use_case(operation: Awaitable[ResultT], identity: str) -> Res
     try:
         return await operation
     except (JobValidationError, GradingValidationError) as error:
+        logger.warning(
+            "Essay HTTP validation failed entity_id=%s error=%s: %s",
+            identity,
+            type(error).__name__,
+            error,
+        )
         raise HTTPException(
             status_code=400, detail="Invalid essay grading input"
         ) from error
@@ -276,7 +282,7 @@ async def ocr_student_answer(
     Translates handwritten steps into structured ExtractedStudentStep models
     ready to be passed into /evaluate-single-question.
     """
-    from app.core.exceptions import JobValidationError
+    from app.core.exceptions import ExternalServiceError, JobValidationError
     from app.services.essay_grading.student_ocr_service import extract_student_answer
 
     try:
@@ -285,9 +291,10 @@ async def ocr_student_answer(
         )
         return StudentOcrResponse.model_validate(payload.model_dump())
     except JobValidationError as error:
-        raise HTTPException(
-            status_code=422, detail="Invalid student answer image"
-        ) from error
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    except ExternalServiceError as error:
+        logger.warning("Student OCR unavailable question_id=%s", request.question_id)
+        raise HTTPException(status_code=503, detail=str(error)) from error
     except Exception as error:
         logger.exception("Student OCR failed question_id=%s", request.question_id)
         raise HTTPException(

@@ -22,13 +22,17 @@ class EmbeddingService:
         client: VoyageClient,
         settings: Settings | None = None,
         batch_size: int | None = None,
-        inter_batch_delay: float = 6.0,
+        inter_batch_delay: float | None = None,
     ) -> None:
         self.settings = settings or get_settings()
         self.client = client
-        # An toàn cho mọi tier: mặc định 8 items / batch
-        self.batch_size = batch_size or min(self.settings.embedding_batch_size, 8)
-        self.inter_batch_delay = inter_batch_delay
+        # Tier trả phí: dùng embedding_batch_size (mặc định 32), chỉnh qua EMBEDDING_BATCH_SIZE
+        self.batch_size = batch_size or self.settings.embedding_batch_size
+        self.inter_batch_delay = (
+            inter_batch_delay
+            if inter_batch_delay is not None
+            else self.settings.embedding_inter_batch_delay_seconds
+        )
 
     async def embed_texts(
         self,

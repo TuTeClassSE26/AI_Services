@@ -320,6 +320,13 @@ class OpenAIClient:
         except JobValidationError:
             raise
         except ValidationError as error:
+            logger.warning(
+                "OpenAI structured output schema errors: %s",
+                [
+                    (".".join(str(part) for part in item["loc"]), item["type"])
+                    for item in error.errors(include_input=False, include_url=False)
+                ][:10],
+            )
             raise JobValidationError(
                 "OpenAI structured output failed schema validation."
             ) from error
