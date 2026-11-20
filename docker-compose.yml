@@ -44,6 +44,10 @@ services:
       # Explicit so .env.example (false) cannot override a true in host .env via env_file order.
       ASSIGNMENT_GENERATION_DEBUG: ${ASSIGNMENT_GENERATION_DEBUG:-false}
       ASSIGNMENT_GENERATION_DEBUG_DIR: ${ASSIGNMENT_GENERATION_DEBUG_DIR:-debug/assignment_generation}
+      STEM_VISUAL_V2_ENABLED: ${STEM_VISUAL_V2_ENABLED:-true}
+      STEM_VISUAL_STORAGE_PROFILE: ${STEM_VISUAL_STORAGE_PROFILE:-stem-private-v1}
+      STEM_VISUAL_RENDERER_VERSION: ${STEM_VISUAL_RENDERER_VERSION:-1}
+      STEM_VISUAL_CONFIG_VERSION: ${STEM_VISUAL_CONFIG_VERSION:-1}
     dns:
       - 8.8.8.8
       - 1.1.1.1

@@ -122,9 +122,8 @@ class EssayGradingPipeline:
                 else "SGK"
             )
             warning_msg = (
-                f"Câu hỏi này chưa có Barem chính thức của Giáo viên. "
-                f"AI đã tự động tham khảo tri thức từ {lesson_info_str} để tạo barem tạm thời và chấm điểm. "
-                f"Thầy/Cô vui lòng kiểm tra lại trước khi công bố điểm."
+                f"Chưa có barem chính thức. AI tạo barem tạm từ {lesson_info_str}; "
+                "vui lòng kiểm tra trước khi công bố điểm."
             )
             logger.info(
                 "Stage 1: No teacher rubric found. Triggering Fallback RAG + LLM Rubric Generation for question=%s",
