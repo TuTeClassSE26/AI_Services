@@ -44,7 +44,7 @@ class IndexConnection:
 
     async def fetchval(self, sql, *arguments):
         self.statements.append(sql)
-        if "pg_constraint" in sql:
+        if "pg_index" in sql:
             return True
         if "information_schema" in sql:
             return False

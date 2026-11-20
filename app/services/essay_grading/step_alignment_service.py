@@ -91,6 +91,53 @@ def _map_step_errors(
     return mapped
 
 
+def _reconcile_decisions(
+    decisions: list[LLMStepDecision], orders: list[int]
+) -> list[LLMStepDecision]:
+    """Make adjudicator decisions cover each rubric checkpoint exactly once.
+
+    Handles a model that numbers checkpoints 1..N while the rubric uses other
+    orders (positional remap), drops duplicate/unknown orders, and fills any
+    missing checkpoint with a low-confidence AMBIGUOUS decision.
+    """
+    expected = sorted(orders)
+    unique: dict[int, LLMStepDecision] = {}
+    for decision in decisions:
+        unique.setdefault(decision.checkpoint_step_order, decision)
+
+    if (
+        not set(unique) <= set(expected)
+        and len(unique) == len(expected)
+        and sorted(unique) == list(range(1, len(expected) + 1))
+    ):
+        remap = dict(zip(sorted(unique), expected, strict=True))
+        unique = {
+            remap[order]: decision.model_copy(
+                update={"checkpoint_step_order": remap[order]}
+            )
+            for order, decision in unique.items()
+        }
+
+    if not set(unique) & set(orders):
+        # Nothing usable: never fabricate a whole grade.
+        raise GradingValidationError(
+            "Adjudicator decisions must cover each rubric checkpoint exactly once"
+        )
+
+    repaired: list[LLMStepDecision] = []
+    for order in orders:
+        decision = unique.get(order)
+        if decision is None:
+            decision = LLMStepDecision(
+                checkpoint_step_order=order,
+                status=StepEvaluationStatus.AMBIGUOUS,
+                feedback="AI không đánh giá được mốc này; giáo viên cần kiểm tra lại.",
+                confidence=0.0,
+            )
+        repaired.append(decision)
+    return repaired
+
+
 class StepAlignmentService:
     """Service for aligning OCR student steps with rubrics and dynamic score scaling.
 
@@ -200,19 +247,54 @@ class StepAlignmentService:
 
         # The adjudicator classifies checkpoints; scoring remains deterministic here.
         orders = [cp.step_order for cp in checkpoints]
+        if len(set(orders)) != len(orders):
+            raise GradingValidationError("Rubric checkpoint orders must be unique")
+
+        def _decisions_cover_rubric(response: LLMAdjudicationResponse) -> bool:
+            returned = [d.checkpoint_step_order for d in response.decisions]
+            return set(returned) == set(orders) and len(returned) == len(set(returned))
+
+        if not llm_response.is_valid_alternative_solution and not (
+            _decisions_cover_rubric(llm_response)
+        ):
+            logger.warning(
+                "Adjudicator decisions mismatch rubric (submission=%s question=%s "
+                "method=%s): expected_orders=%s returned_orders=%s; retrying once",
+                submission_id,
+                question_id,
+                reference_method.method_id,
+                orders,
+                [d.checkpoint_step_order for d in llm_response.decisions],
+            )
+            llm_response = await self._adjudicator.adjudicate(
+                raw_problem=raw_problem,
+                student_steps=student_steps,
+                method=reference_method,
+            )
+            if not llm_response.is_valid_alternative_solution and not (
+                _decisions_cover_rubric(llm_response)
+            ):
+                logger.error(
+                    "Adjudicator decisions still mismatch rubric after retry "
+                    "(submission=%s question=%s): expected_orders=%s returned_orders=%s",
+                    submission_id,
+                    question_id,
+                    orders,
+                    [d.checkpoint_step_order for d in llm_response.decisions],
+                )
+                # Do not discard the whole submission: repair what we can and
+                # flag the rest as uncertain so a teacher reviews it.
+                llm_response = llm_response.model_copy(
+                    update={
+                        "decisions": _reconcile_decisions(
+                            llm_response.decisions, orders
+                        )
+                    }
+                )
         decisions = {
             decision.checkpoint_step_order: decision
             for decision in llm_response.decisions
         }
-        if len(set(orders)) != len(orders):
-            raise GradingValidationError("Rubric checkpoint orders must be unique")
-        if not llm_response.is_valid_alternative_solution and (
-            set(decisions) != set(orders)
-            or len(decisions) != len(llm_response.decisions)
-        ):
-            raise GradingValidationError(
-                "Adjudicator decisions must cover each rubric checkpoint exactly once"
-            )
 
         step_evaluations: list[StepEvaluation] = []
         first_error_seen = False
