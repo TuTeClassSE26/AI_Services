@@ -193,7 +193,7 @@ async def test_essay_grading_pipeline_fallback_rag_synthesis(
     result = await pipeline.grade_single_question(inp)
 
     assert result.is_auto_generated_rubric is True
-    assert "chưa có Barem chính thức" in (result.warning_message or "")
+    assert "Chưa có barem chính thức" in (result.warning_message or "")
     mock_rubric_generator.generate_rubric_for_question.assert_awaited_once()
     mock_rubric_generator.save_rubric_to_database.assert_not_awaited()
 
