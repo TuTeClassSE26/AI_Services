@@ -28,6 +28,5 @@ RUN pip install --no-cache-dir \
 
 COPY app ./app
 COPY config ./config
-COPY data ./data
 
 CMD ["python", "-m", "app.worker"]
