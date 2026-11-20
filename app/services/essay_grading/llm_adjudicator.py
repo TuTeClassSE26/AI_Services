@@ -209,7 +209,7 @@ class LLMAdjudicator:
             "3. FEEDBACK SƯ PHẠM:\n"
             "   - Ở từng mốc (feedback): Ngắn gọn, đi thẳng vào vấn đề. Nếu sai/thiếu, BẮT BUỘC chỉ rõ sai ở chi tiết toán học nào (VD: 'Sai dấu - thành + khi chuyển vế').\n"
             "   - Ở tổng quan (reasoning_summary): Nhận xét trực tiếp, NGẮN GỌN (tối đa 1-2 câu). Nếu làm đúng: Nhận xét súc tích. Nếu có lỗi: BẮT BUỘC chỉ đích danh bản chất toán học của lỗi sai (VD: 'Sai dấu khi khai triển hằng đẳng thức ở bước 2' hoặc 'Quên nhân hệ số 2 khi tính đạo hàm'). TUYỆT ĐỐI KHÔNG nói chung chung kiểu 'Sai ở bước 2'. Phải nêu rõ sai cái gì để học sinh biết.\n"
-            "4. ĐẦY ĐỦ: BẮT BUỘC trả về đúng số lượng decisions tương ứng với tất cả các mốc trong Barem (checkpoint_step_order từ 1 đến N).\n"
+            "4. ĐẦY ĐỦ: BẮT BUỘC trả về đúng số lượng decisions tương ứng với tất cả các mốc trong Barem (mỗi decision có checkpoint_step_order BẰNG ĐÚNG số ghi ở 'Mốc X' trong Barem, không đánh số lại, mỗi mốc đúng một lần).\n"
             "5. QUY TẮC CHẤM CÁCH GIẢI KHÁC / SÁNG TẠO (ALTERNATIVE SOLUTION RULE):\n"
             "   - Theo Quy chế Khảo thí Quốc gia: Nếu học sinh trình bày CÁCH GIẢI KHÁC HOÀN TOÀN so với Barem chuẩn (ví dụ: dùng phương pháp hình học thuần túy thay vì tọa độ Oxyz, dùng bất đẳng thức / hàm số / sơ đồ khác Barem):\n"
             "   - Bạn BẮT BUỘC thẩm định xem bài làm theo cách giải khác đó có ĐÚNG BẢN CHẤT TOÁN HỌC, ĐỦ ĐIỀU KIỆN VÀ LẬP LUẬN CHẶT CHẼ ra đáp số đúng hay không.\n"

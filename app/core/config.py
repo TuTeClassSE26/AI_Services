@@ -169,7 +169,7 @@ class Settings(BaseSettings):
         "ai.assignment-generation.retry.v1"
     )
     rabbitmq_visual_generate_queue: str = "ai.visual-generate.v1"
-    stem_visual_v2_enabled: bool = False
+    stem_visual_v2_enabled: bool = True
     stem_visual_storage_profile: str = "stem-private-v1"
     stem_visual_renderer_image: str = ""
     stem_visual_renderer_version: str = "1"

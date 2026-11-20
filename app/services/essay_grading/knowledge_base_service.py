@@ -51,10 +51,17 @@ class KnowledgeBaseService:
         Raises:
             JobValidationError: The knowledge schema has not been migrated.
         """
+        # The Backend migration installs a unique *index* (not a pg_constraint
+        # row); a unique constraint is backed by the same kind of index, so
+        # checking pg_index accepts both and is what ON CONFLICT needs.
         exists = await conn.fetchval(
-            "SELECT EXISTS (SELECT 1 FROM pg_constraint "
-            "WHERE conname = 'uq_knowledge_chunks_content_hash' "
-            "AND conrelid = 'knowledge_chunks'::regclass)"
+            "SELECT EXISTS (SELECT 1 FROM pg_index i "
+            "JOIN pg_attribute a ON a.attrelid = i.indrelid "
+            "AND a.attnum = i.indkey[0] "
+            "WHERE i.indrelid = 'knowledge_chunks'::regclass "
+            "AND i.indisunique AND i.indisvalid AND i.indisready "
+            "AND i.indnatts = 1 AND i.indpred IS NULL AND i.indexprs IS NULL "
+            "AND a.attname = 'ContentHash')"
         )
         if not exists:
             raise JobValidationError(
