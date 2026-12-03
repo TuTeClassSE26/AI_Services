@@ -1,0 +1,512 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B03_001",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B03_001",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 3: Vận tốc, gia tốc trong dao động điều hoà",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-3-1-trang-8-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "con lắc lò xo",
+        "quỹ đạo dao động",
+        "đoạn thẳng"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 3: Vận tốc, gia tốc trong dao động điều hoà. Câu hỏi trắc nghiệm nhận biết đặc điểm dao động điều hoà: quỹ đạo là một đoạn thẳng, đồ thị li độ theo thời gian mới là đường hình sin."
+    },
+    "raw_data": {
+      "raw_problem": "Chọn kết luận đúng về dao động điều hoà của con lắc lò xo.",
+      "options": {
+        "A": "Quỹ đạo là đường hình sin.",
+        "B": "Quỹ đạo là một đoạn thẳng.",
+        "C": "Vận tốc tỉ lệ thuận với thời gian.",
+        "D": "Gia tốc tỉ lệ thuận với thời gian."
+      },
+      "official_solution": "Đáp án đúng là: B\n- A sai vì quỹ đạo là một đoạn thẳng có độ dài 2A (đồ thị li độ theo thời gian mới là đường hình sin).\n- C, D sai vì vận tốc và gia tốc biến thiên điều hoà theo thời gian chứ không tỉ lệ thuận với thời gian."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chất điểm dao động điều hoà chuyển động qua lại quanh vị trí cân bằng trên một quỹ đạo là đoạn thẳng có chiều dài $L = 2A$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Quỹ đạo là một đoạn thẳng.",
+      "explanation": "Quỹ đạo chuyển động của con lắc lò xo là một đoạn thẳng. Đồ thị biểu diễn li độ theo thời gian mới có dạng hình sin; vận tốc và gia tốc biến thiên điều hoà theo thời gian.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa quỹ đạo chuyển động (đoạn thẳng trong không gian) và đồ thị toạ độ - thời gian (đường hình sin).",
+        "Nhầm biến thiên điều hoà với quan hệ tỉ lệ thuận bậc nhất."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B03_002",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B03_002",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 3: Vận tốc, gia tốc trong dao động điều hoà",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-3-2-trang-8-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình vận tốc",
+        "đạo hàm li độ",
+        "pha của vận tốc"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 3: Vận tốc, gia tốc trong dao động điều hoà. Viết phương trình vận tốc từ phương trình li độ x = 2cos(5t - π/6) (cm). Phương pháp: v = x' hoặc v = ωA cos(ωt + φ + π/2)."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật dao động điều hoà có phương trình $x = 2\\cos\\left(5t - \\frac{\\pi}{6}\\right)\\text{ (cm)}$. Phương trình vận tốc của vật là:",
+      "options": {
+        "A": "v = 5cos $5t-\\frac{\\pi}{6}$ (cm/s).",
+        "B": "v = 10cos $5t+\\frac{\\pi}{3}$ (cm/s) .",
+        "C": "v = 20cos $5t-\\frac{\\pi}{6}$ (cm/s).",
+        "D": "v = 5cos $5t+\\frac{\\pi}{3}$ (cm/s) ."
+      },
+      "official_solution": "Đáp án đúng là: B\nPhương trình vận tốc là đạo hàm của li độ theo thời gian:\n$v = x' = -2 \\cdot 5\\sin\\left(5t - \\frac{\\pi}{6}\\right) = 10\\cos\\left(5t - \\frac{\\pi}{6} + \\frac{\\pi}{2}\\right) = 10\\cos\\left(5t + \\frac{\\pi}{3}\\right)\\text{ (cm/s)}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vận tốc biến thiên điều hoà sớm pha $\\frac{\\pi}{2}$ so với li độ: $v = \\omega A\\cos\\left(\\omega t + \\varphi + \\frac{\\pi}{2}\\right)$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: v = 10cos $5t+\\frac{\\pi}{3}$ (cm/s) .",
+      "explanation": "Biên độ vận tốc $v_{\\max} = \\omega A = 5 \\cdot 2 = 10\\text{ cm/s}$. Pha của vận tốc sớm hơn li độ một góc $\\frac{\\pi}{2}$: $\\varphi_v = -\\frac{\\pi}{6} + \\frac{\\pi}{2} = \\frac{\\pi}{3}$. Do đó $v = 10\\cos\\left(5t + \\frac{\\pi}{3}\\right)\\text{ (cm/s)}$.",
+      "common_pitfalls": [
+        "Quên nhân $\\omega$ vào biên độ dẫn đến $v_{\\max} = 2$ hoặc $5$.",
+        "Cộng trừ nhầm pha của vận tốc so với li độ (lấy trễ pha thay vì sớm pha)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B03_003",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B03_003",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 3: Vận tốc, gia tốc trong dao động điều hoà",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-3-3-trang-8-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "vận tốc cực đại",
+        "gia tốc cực đại",
+        "chu kì dao động"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 3: Vận tốc, gia tốc trong dao động điều hoà. Tính chu kì khi biết vận tốc tại VTCB vmax = 1 cm/s và gia tốc tại biên amax = 1,57 cm/s². Phương pháp: ω = amax / vmax rồi tính T = 2π / ω."
+    },
+    "raw_data": {
+      "raw_problem": "Vận tốc của một vật dao động điều hoà tại vị trí cân bằng là 1 cm/s và gia tốc của vật tại vị trí biên là 1,57 cm/s$^{2}$. Chu kì dao động của vật là:",
+      "options": {
+        "A": "3,24 s.",
+        "B": "6,28 s.",
+        "C": "4 s.",
+        "D": "2 s."
+      },
+      "official_solution": "Đáp án đúng là: C\nVận tốc tại vị trí cân bằng: $v_{\\text{max}} = \\omega A = 1\\text{ cm/s}$.\nGia tốc tại vị trí biên: $a_{\\text{max}} = \\omega^2 A = 1,57\\text{ cm/s}^2$.\nTần số góc: $\\omega = \\frac{a_{\\text{max}}}{v_{\\text{max}}} = \\frac{1,57}{1} = 1,57\\text{ rad/s} \\approx \\frac{\\pi}{2}\\text{ rad/s}$.\nChu kì: $T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{1,57} \\approx 4\\text{ s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tại VTCB, tốc độ đạt cực đại $v_{\\max} = \\omega A$; tại biên, độ lớn gia tốc đạt cực đại $a_{\\max} = \\omega^2 A$. Tần số góc $\\omega = \\frac{a_{\\max}}{v_{\\max}}$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 4 s.",
+      "explanation": "Ta có $\\omega = \\frac{a_{\\max}}{v_{\\max}} = \\frac{1,57}{1} = 1,57\\text{ rad/s}$. Chu kì dao động là $T = \\frac{2\\pi}{\\omega} = \\frac{2 \\cdot 3,14}{1,57} = 4\\text{ s}$.",
+      "common_pitfalls": [
+        "Không nhận ra $1,57 \\approx \\frac{\\pi}{2}$ dẫn tới tính toán sai số lớn.",
+        "Nhầm công thức $\\omega = \\frac{v_{\\max}}{a_{\\max}}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B03_004",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B03_004",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 3: Vận tốc, gia tốc trong dao động điều hoà",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-3-4-trang-8-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "gia tốc cực đại",
+        "tần số",
+        "biên độ"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 3: Vận tốc, gia tốc trong dao động điều hoà. Tính gia tốc cực đại khi biết f = 4 Hz và A = 10 cm. Phương pháp: amax = (2πf)² * A."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm dao động điều hoà với tần số 4 Hz và biên độ 10 cm. Gia tốc cực đại của chất điểm là:",
+      "options": {
+        "A": "2,5 m/s $^{2}$.",
+        "B": "25 m/s $^{2}$.",
+        "C": "63,1 m/s $^{2}$.",
+        "D": "6,31 m/s $^{2}$."
+      },
+      "official_solution": "Đáp án đúng là: C\nGia tốc cực đại:\n$a_{\\text{max}} = \\omega^2 A = (2\\pi f)^2 A = (2\\pi \\cdot 4)^2 \\cdot 0,1 = 64\\pi^2 \\cdot 0,1 \\approx 63,1\\text{ m/s}^2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ lớn gia tốc cực đại trong dao động điều hoà là $a_{\\max} = \\omega^2 A = (2\\pi f)^2 A$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 63,1 m/s $^{2}$.",
+      "explanation": "Đổi $A = 10\\text{ cm} = 0,1\\text{ m}$. Tần số góc $\\omega = 2\\pi f = 8\\pi\\text{ rad/s}$. Gia tốc cực đại $a_{\\max} = (8\\pi)^2 \\cdot 0,1 \\approx 63,16\\text{ m/s}^2 \\approx 63,1\\text{ m/s}^2$.",
+      "common_pitfalls": [
+        "Quên đổi đơn vị của $A$ từ cm sang m, ra kết quả $631\\text{ m/s}^2$.",
+        "Quên bình phương $2\\pi$ khi tính $\\omega^2$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B03_005",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B03_005",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 3: Vận tốc, gia tốc trong dao động điều hoà",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-3-5-trang-8-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động tròn đều",
+        "tốc độ dài",
+        "tốc độ góc",
+        "biên độ",
+        "chu kì"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 3: Vận tốc, gia tốc trong dao động điều hoà. Tìm biên độ và chu kì dao động của hình chiếu khi chất điểm chuyển động tròn đều có v = 160 cm/s và ω = 4 rad/s."
+    },
+    "raw_data": {
+      "raw_problem": "Chất điểm M chuyển động tròn đều trên một đường tròn với tốc độ dài 160 cm/s và tốc độ góc 4 rad/s. Hình chiếu P của M trên một đường thẳng cố định nằm trong mặt phẳng hình tròn dao động điều hoà với biên độ và chu kì lần lượt là:",
+      "options": {
+        "A": "40 cm; 0,25 s.",
+        "B": "40 cm; 1,57 s.",
+        "C": "40 m; 0,25 s.",
+        "D": "2,5 m; 0,25 s."
+      },
+      "official_solution": "Đáp án đúng là: B\nBán kính đường tròn chính là biên độ dao động: $A = R = \\frac{v}{\\omega} = \\frac{160}{4} = 40\\text{ cm}$.\nChu kì dao động: $T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{4} = 1,57\\text{ s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hình chiếu của chuyển động tròn đều có biên độ bằng bán kính quỹ đạo $A = R = \\frac{v}{\\omega}$ và chu kì $T = \\frac{2\\pi}{\\omega}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 40 cm; 1,57 s.",
+      "explanation": "Biên độ $A = \\frac{v}{\\omega} = \\frac{160}{4} = 40\\text{ cm}$. Chu kì dao động $T = \\frac{2\\pi}{\\omega} = \\frac{\\pi}{2} \\approx 1,57\\text{ s}$.",
+      "common_pitfalls": [
+        "Tính nhầm chu kì $T = \\frac{1}{\\omega} = 0,25\\text{ s}$ (quên $2\\pi$).",
+        "Nhầm lẫn đơn vị giữa cm và m."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B03_006",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B03_006",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 3: Vận tốc, gia tốc trong dao động điều hoà",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-3-6-trang-8-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình vận tốc",
+        "tìm li độ",
+        "thời điểm T/6"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 3: Vận tốc, gia tốc trong dao động điều hoà. Cho v = 120cos(20t) (cm/s). Tìm li độ của vật tại thời điểm t = T/6. Phương pháp: viết phương trình li độ x = A cos(ωt - π/2) rồi thay t = T/6."
+    },
+    "raw_data": {
+      "raw_problem": "Phương trình vận tốc của một vật dao động là: $v = 120\\cos(20t)\\text{ (cm/s)}$, đơn vị đo của thời gian t là giây. Vào thời điểm $t = \\frac{T}{6}$ (T là chu kì dao động), vật có li độ là:",
+      "options": {
+        "A": "3 cm.",
+        "B": "-3 cm.",
+        "C": "3 $\\sqrt{3}$ cm.",
+        "D": "-3 $\\sqrt{3}$ cm."
+      },
+      "official_solution": "Đáp án đúng là: C\nTừ phương trình vận tốc: $\\omega = 20\\text{ rad/s} \\Rightarrow A = \\frac{v_{\\text{max}}}{\\omega} = \\frac{120}{20} = 6\\text{ cm}$.\nLi độ trễ pha $\\frac{\\pi}{2}$ so với vận tốc nên:\n$x = 6\\cos\\left(20t - \\frac{\\pi}{2}\\right)\\text{ (cm)}$.\nKhi $t = \\frac{T}{6} \\Rightarrow 20t = \\omega \\cdot \\frac{T}{6} = \\frac{2\\pi}{6} = \\frac{\\pi}{3}$.\nThay vào phương trình: $x = 6\\cos\\left(\\frac{\\pi}{3} - \\frac{\\pi}{2}\\right) = 6\\cos\\left(-\\frac{\\pi}{6}\\right) = 6 \\cdot \\frac{\\sqrt{3}}{2} = 3\\sqrt{3}\\text{ cm}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Li độ trễ pha $\\frac{\\pi}{2}$ so với vận tốc: $x = \\frac{v_{\\max}}{\\omega}\\cos(\\Phi_v - \\frac{\\pi}{2})$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 3 $\\sqrt{3}$ cm.",
+      "explanation": "Ta có $A = \\frac{120}{20} = 6\\text{ cm}$. Pha của vận tốc lúc $t = \\frac{T}{6}$ là $\\omega \\cdot \\frac{T}{6} = \\frac{\\pi}{3}$. Pha của li độ là $\\frac{\\pi}{3} - \\frac{\\pi}{2} = -\\frac{\\pi}{6}$. Do đó $x = 6\\cos\\left(-\\frac{\\pi}{6}\\right) = 3\\sqrt{3}\\text{ cm}$.",
+      "common_pitfalls": [
+        "Cộng pha $\\pi/2$ thay vì trừ $\\pi/2$ khi chuyển từ vận tốc sang li độ.",
+        "Tính nhầm giá trị $\\cos(-\\pi/6)$ thành $1/2$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B03_007",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B03_007",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 3: Vận tốc, gia tốc trong dao động điều hoà",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-3-7-trang-8-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hệ thức độc lập thời gian",
+        "hai thời điểm",
+        "tần số góc",
+        "biên độ"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 3: Vận tốc, gia tốc trong dao động điều hoà. Biết li độ và vận tốc tại hai thời điểm (x1 = 3 cm, v1 = -60√3 cm/s) và (x2 = 3√2 cm, v2 = 60√2 cm/s). Tìm biên độ và tần số góc bằng hệ thức độc lập."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm dao động điều hoà. Biết li độ và vận tốc của chất điểm tại thời điểm $t_1$ lần lượt là $x_1 = 3\\text{ cm}$ và $v_1 = -60\\sqrt{3}\\text{ cm/s}$; tại thời điểm $t_2$ lần lượt là $x_2 = 3\\sqrt{2}\\text{ cm}$ và $v_2 = 60\\sqrt{2}\\text{ cm/s}$. Biên độ và tần số góc của dao động lần lượt là:",
+      "options": {
+        "A": "6 cm; 20rad/s .",
+        "B": "6 cm;12rad/s .",
+        "C": "12 cm; 20rad/s.",
+        "D": "12 cm; 10rad/s."
+      },
+      "official_solution": "Đáp án đúng là: A\nÁp dụng hệ thức độc lập với thời gian tại hai thời điểm:\n$x_1^2 + \\frac{v_1^2}{\\omega^2} = x_2^2 + \\frac{v_2^2}{\\omega^2} = A^2$\n$\\Rightarrow \\omega = \\sqrt{\\frac{v_1^2 - v_2^2}{x_2^2 - x_1^2}} = \\sqrt{\\frac{(-60\\sqrt{3})^2 - (60\\sqrt{2})^2}{(3\\sqrt{2})^2 - 3^2}} = \\sqrt{\\frac{10800 - 7200}{18 - 9}} = \\sqrt{\\frac{3600}{9}} = 20\\text{ rad/s}$.\nBiên độ dao động:\n$A = \\sqrt{x_1^2 + \\frac{v_1^2}{\\omega^2}} = \\sqrt{3^2 + \\frac{(-60\\sqrt{3})^2}{20^2}} = \\sqrt{9 + 27} = 6\\text{ cm}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hệ thức độc lập thời gian giữa li độ và vận tốc: $x^2 + \\frac{v^2}{\\omega^2} = A^2$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 6 cm; 20rad/s .",
+      "explanation": "Từ $x_1^2 + \\frac{v_1^2}{\\omega^2} = x_2^2 + \\frac{v_2^2}{\\omega^2}$, ta rút ra $\\omega = \\sqrt{\\frac{v_1^2 - v_2^2}{x_2^2 - x_1^2}} = 20\\text{ rad/s}$. Sau đó thay vào tìm được $A = \\sqrt{3^2 + \\frac{(-60\\sqrt{3})^2}{20^2}} = 6\\text{ cm}$.",
+      "common_pitfalls": [
+        "Bình phương sai dấu âm của vận tốc $v_1$.",
+        "Viết ngược tỉ số hiệu vận tốc và hiệu toạ độ khi tìm $\\omega$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B03_008",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B03_008",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 3: Vận tốc, gia tốc trong dao động điều hoà",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-3-8-trang-9-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "vận tốc",
+        "gia tốc",
+        "hướng về vị trí cân bằng",
+        "li độ âm"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 3: Vận tốc, gia tốc trong dao động điều hoà. Tìm vận tốc và gia tốc khi vật qua x = -3 cm hướng về VTCB, biết đoạn thẳng quỹ đạo dài 10 cm và thực hiện 50 dao động trong 78,5 s."
+    },
+    "raw_data": {
+      "raw_problem": "Một dao động điều hoà trên đoạn thẳng dài 10 cm và thực hiện được 50 dao động trong thời gian 78,5 s. Tìm vận tốc và gia tốc của vật khi đi qua vị trí có li độ x = -3 cm theo chiều hướng về vị trí cân bằng?",
+      "official_solution": "Biên độ dao động: $A = \\frac{L}{2} = \\frac{10}{2} = 5\\text{ cm}$.\nChu kì dao động: $T = \\frac{\\Delta t}{N} = \\frac{78,5}{50} = 1,57\\text{ s}$.\nTần số góc: $\\omega = \\frac{2\\pi}{T} = \\frac{2 \\cdot 3,14}{1,57} = 4\\text{ rad/s}$.\nGia tốc của vật tại $x = -3\\text{ cm}$:\n$a = -\\omega^2 x = -(4)^2 \\cdot (-3) = 48\\text{ cm/s}^2$.\nVận tốc của vật: $v = \\pm\\omega\\sqrt{A^2 - x^2} = \\pm 4\\sqrt{5^2 - (-3)^2} = \\pm 16\\text{ cm/s}$.\nVì vật có li độ âm ($x < 0$) và đang chuyển động hướng về vị trí cân bằng ($x = 0$) nên vật chuyển động theo chiều dương ($v > 0$). Do đó $v = 16\\text{ cm/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Gia tốc liên hệ với li độ theo $a = -\\omega^2 x$. Tốc độ liên hệ với li độ theo $|v| = \\omega\\sqrt{A^2 - x^2}$; dấu của vận tốc được xác định theo chiều chuyển động của vật.",
+      "final_answer": "$a = 48\\text{ cm/s}^2$; $v = 16\\text{ cm/s}$.",
+      "strategy_steps": [
+        "Bước 1: Tính biên độ $A$, chu kì $T$ và tần số góc $\\omega$.",
+        "Bước 2: Tính gia tốc $a = -\\omega^2 x$ tại li độ $x = -3\\text{ cm}$.",
+        "Bước 3: Sử dụng hệ thức độc lập để tính độ lớn vận tốc và lập luận chiều chuyển động để chọn dấu đúng cho $v$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng hệ thức liên hệ vận tốc và gia tốc với li độ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm các thông số đặc trưng",
+              "expected_outcome": "Tính được $A = 5\\text{ cm}$, $T = 1,57\\text{ s}$, và $\\omega = 4\\text{ rad/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính gia tốc của vật",
+              "expected_outcome": "Gia tốc: $a = -\\omega^2 x = -4^2 \\cdot (-3) = 48\\text{ cm/s}^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính vận tốc của vật",
+              "expected_outcome": "Độ lớn $|v| = \\omega\\sqrt{A^2 - x^2} = 4\\sqrt{5^2 - 3^2} = 16\\text{ cm/s}$. Vì $x = -3\\text{ cm}$ hướng về VTCB nên $v > 0 \\Rightarrow v = 16\\text{ cm/s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên dấu trừ trong công thức gia tốc dẫn đến tính $a = -48\\text{ cm/s}^2$.",
+        "Lấy cả hai dấu $\\pm 16\\text{ cm/s}$ mà không biện luận chiều chuyển động hướng về VTCB."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B03_009",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B03_009",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 3: Vận tốc, gia tốc trong dao động điều hoà",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-3-9-trang-9-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "viết phương trình dao động",
+        "vận tốc hướng về vị trí biên",
+        "hệ thức độc lập"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 3: Vận tốc, gia tốc trong dao động điều hoà. Viết phương trình dao động điều hoà biết ω = 5 rad/s, tại t = 0 vật qua x = -2 cm có vận tốc 10 cm/s hướng về biên gần hơn."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật dao động điều hoà với tần số góc $\\omega = 5\\text{ rad/s}$. Khi $t = 0$, vật đi qua vị trí có li độ $x = -2\\text{ cm}$ và có vận tốc 10 cm/s hướng về vị trí biên gần hơn. Hãy viết phương trình dao động của vật.",
+      "official_solution": "Áp dụng hệ thức độc lập thời gian:\n$A = \\sqrt{x^2 + \\frac{v^2}{\\omega^2}} = \\sqrt{(-2)^2 + \\frac{10^2}{5^2}} = 2\\sqrt{2}\\text{ cm}$.\nTại thời điểm $t = 0$:\n$x = -2\\text{ cm} = -\\frac{A\\sqrt{2}}{2} < 0$.\nVì vật chuyển động hướng về vị trí biên gần hơn (biên âm) nên vận tốc mang dấu âm: $v < 0$.\nTa có: $\\cos\\varphi = \\frac{x}{A} = -\\frac{\\sqrt{2}}{2}$ và do $v < 0$ nên $\\sin\\varphi > 0 \\Rightarrow \\varphi = \\frac{3\\pi}{4}\\text{ rad}$.\nPhương trình dao động của vật là: $x = 2\\sqrt{2}\\cos\\left(5t + \\frac{3\\pi}{4}\\right)\\text{ (cm)}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Biên độ $A = \\sqrt{x^2 + (v/\\omega)^2}$. Dấu của vận tốc kết hợp li độ ban đầu xác định pha ban đầu $\\varphi$ trên đường tròn lượng giác.",
+      "final_answer": "$x = 2\\sqrt{2}\\cos\\left(5t + \\frac{3\\pi}{4}\\right)\\text{ (cm)}$.",
+      "strategy_steps": [
+        "Bước 1: Áp dụng hệ thức độc lập thời gian để tính biên độ $A$.",
+        "Bước 2: Phân tích chiều chuyển động lúc $t = 0$: $x = -2\\text{ cm}$ đi về biên âm nên $v < 0$.",
+        "Bước 3: Giải hệ phương trình lượng giác tìm pha ban đầu $\\varphi$ trong khoảng $(-\\pi; \\pi]$.",
+        "Bước 4: Viết phương trình dao động hoàn chỉnh."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng hệ thức độc lập và điều kiện ban đầu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính biên độ dao động",
+              "expected_outcome": "Tính được $A = \\sqrt{(-2)^2 + (10/5)^2} = 2\\sqrt{2}\\text{ cm}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định pha ban đầu",
+              "expected_outcome": "Vật ở $x = -2\\text{ cm}$ hướng về biên gần hơn (biên âm) nên $v < 0$. Suy ra $\\cos\\varphi = -\\frac{\\sqrt{2}}{2}$ và $\\sin\\varphi > 0 \\Rightarrow \\varphi = \\frac{3\\pi}{4}\\text{ rad}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kết luận phương trình dao động",
+              "expected_outcome": "Phương trình dao động là $x = 2\\sqrt{2}\\cos\\left(5t + \\frac{3\\pi}{4}\\right)\\text{ (cm)}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm chiều chuyển động: hiểu 'hướng về biên gần hơn' là đi theo chiều dương nên chọn $\\varphi = -\\frac{3\\pi}{4}$.",
+        "Quên bình phương $\\omega$ khi tính $A$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B03_010",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B03_010",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 3: Vận tốc, gia tốc trong dao động điều hoà",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-3-10-trang-9-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị vận tốc",
+        "phương trình vận tốc",
+        "phương trình li độ",
+        "phương trình gia tốc"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 3: Vận tốc, gia tốc trong dao động điều hoà. Dựa vào đồ thị vận tốc - thời gian Hình 3.1: viết phương trình vận tốc, li độ và gia tốc theo thời gian."
+    },
+    "raw_data": {
+      "raw_problem": "Hình 3.1 mô tả sự biến thiên vận tốc theo thời gian của một vật dao động điều hoà.\na) Viết phương trình vận tốc theo thời gian.\nb) Viết phương trình li độ và gia tốc theo thời gian.",
+      "official_solution": "a) Từ đồ thị Hình 3.1, ta xác định được:\n- Chu kì: Thời gian giữa hai lần đỉnh cực đại liên tiếp là $T = 0,4\\text{ s} \\Rightarrow \\omega = \\frac{2\\pi}{T} = \\frac{2\\pi}{0,4} = 5\\pi\\text{ rad/s}$.\n- Vận tốc cực đại: $v_{\\text{max}} = 0,3\\text{ m/s}$.\n- Tại thời điểm $t = 0$, $v = v_{\\text{max}}$ nên pha ban đầu của vận tốc là $\\varphi_v = 0$.\nVậy phương trình vận tốc theo thời gian là: $v = 0,3\\cos(5\\pi t)\\text{ (m/s)}$.\nb) Phương trình li độ và gia tốc:\n- Biên độ li độ: $A = \\frac{v_{\\text{max}}}{\\omega} = \\frac{0,3}{5\\pi} \\approx 0,0191\\text{ m} = 1,91\\text{ cm}$.\nLi độ trễ pha $\\frac{\\pi}{2}$ so với vận tốc: $\\varphi_x = \\varphi_v - \\frac{\\pi}{2} = -\\frac{\\pi}{2}\\text{ rad}$.\nPhương trình li độ: $x = 1,91\\cos\\left(5\\pi t - \\frac{\\pi}{2}\\right)\\text{ (cm)}$.\n- Gia tốc cực đại: $a_{\\text{max}} = \\omega v_{\\text{max}} = 5\\pi \\cdot 0,3 = 1,5\\pi \\approx 4,71\\text{ m/s}^2$.\nGia tốc sớm pha $\\frac{\\pi}{2}$ so với vận tốc: $\\varphi_a = \\varphi_v + \\frac{\\pi}{2} = \\frac{\\pi}{2}\\text{ rad}$.\nPhương trình gia tốc: $a = 4,71\\cos\\left(5\\pi t + \\frac{\\pi}{2}\\right)\\text{ (m/s}^2\\text{)}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ đồ thị $v - t$ tìm $v_{\\max}, T, \\omega, \\varphi_v$. Li độ trễ pha $\\frac{\\pi}{2}$ so với vận tốc: $x(t) = \\frac{v_{\\max}}{\\omega}\\cos(\\omega t + \\varphi_v - \\frac{\\pi}{2})$; gia tốc sớm pha $\\frac{\\pi}{2}$ so với vận tốc: $a(t) = \\omega v_{\\max}\\cos(\\omega t + \\varphi_v + \\frac{\\pi}{2})$.",
+      "final_answer": "$a)$ $v = 0,3\\cos(5\\pi t)\\text{ (m/s)}$; $b)$ $x = 1,91\\cos\\left(5\\pi t - \\frac{\\pi}{2}\\right)\\text{ (cm)}$ và $a = 4,71\\cos\\left(5\\pi t + \\frac{\\pi}{2}\\right)\\text{ (m/s}^2\\text{)}$.",
+      "strategy_steps": [
+        "Bước 1: Khai thác đồ thị Hình 3.1 để đọc $v_{\\max} = 0,3\\text{ m/s}$, chu kì $T = 0,4\\text{ s}$, tính $\\omega = 5\\pi\\text{ rad/s}$ và pha ban đầu của vận tốc $\\varphi_v = 0$.",
+        "Bước 2: Viết phương trình vận tốc $v(t)$.",
+        "Bước 3: Tính biên độ $A = v_{\\max}/\\omega$, trừ $\\pi/2$ vào pha để viết phương trình li độ $x(t)$.",
+        "Bước 4: Tính gia tốc cực đại $a_{\\max} = \\omega v_{\\max}$, cộng $\\pi/2$ vào pha để viết phương trình gia tốc $a(t)$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đọc đồ thị vận tốc và biến đổi pha",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Xác định đúng $v_{\\max} = 0,3\\text{ m/s}, T = 0,4\\text{ s} \\Rightarrow \\omega = 5\\pi\\text{ rad/s}, \\varphi_v = 0$ và viết đúng $v = 0,3\\cos(5\\pi t)\\text{ (m/s)}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Tính được $A = 1,91\\text{ cm} \\Rightarrow x = 1,91\\cos(5\\pi t - \\frac{\\pi}{2})\\text{ (cm)}$; tính được $a_{\\max} = 4,71\\text{ m/s}^2 \\Rightarrow a = 4,71\\cos(5\\pi t + \\frac{\\pi}{2})\\text{ (m/s}^2\\text{)}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm thứ tự pha: cho li độ sớm pha hơn vận tốc hoặc gia tốc trễ pha hơn vận tốc.",
+        "Quên đổi đơn vị m sang cm khi viết biên độ li độ."
+      ]
+    }
+  }
+]

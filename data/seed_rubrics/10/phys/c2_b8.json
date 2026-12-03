@@ -1,0 +1,612 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B08_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 8: Chuyển động biến đổi. Gia tốc",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-1-trang-13-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động biến đổi",
+        "đồ thị",
+        "vận tốc thay đổi"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 8: Chuyển động biến đổi. Gia tốc. Bài trắc nghiệm chọn đồ thị của chuyển động biến đổi trong bốn đồ thị A, B, C, D. Phương pháp là nhận ra chuyển động biến đổi có vận tốc thay đổi theo thời gian, khác với chuyển động thẳng đều."
+    },
+    "raw_data": {
+      "raw_problem": "Đồ thị nào sau đây là của chuyển động biến đổi? (Hình vẽ: A là đồ thị $d$-$t$ đường thẳng đi lên từ gốc; B là đồ thị $d$-$t$ đường thẳng đi xuống; C là đồ thị $v$-$t$ đường thẳng đi xuống; D là đồ thị $v$-$t$ đường nằm ngang.)",
+      "options": {
+        "A": "Đồ thị A (đồ thị $d$-$t$ là đường thẳng đi lên).",
+        "B": "Đồ thị B (đồ thị $d$-$t$ là đường thẳng đi xuống).",
+        "C": "Đồ thị C (đồ thị $v$-$t$ là đường thẳng đi xuống).",
+        "D": "Đồ thị D (đồ thị $v$-$t$ là đường nằm ngang)."
+      },
+      "official_solution": "Đáp án đúng là: C. Đồ thị A, B biểu diễn chuyển động thẳng đều. Đồ thị D biểu diễn vật chuyển động thẳng đều với tốc độ không đổi. Đồ thị C có vận tốc thay đổi theo thời gian."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuyển động biến đổi là chuyển động có vận tốc thay đổi theo thời gian.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Đồ thị C ($v$ thay đổi theo thời gian).",
+      "explanation": "Ở đồ thị A và B, đồ thị $d$-$t$ là đường thẳng nên vận tốc không đổi; ở đồ thị D vận tốc không đổi (đường nằm ngang). Chỉ đồ thị C có vận tốc thay đổi theo thời gian nên là chuyển động biến đổi.",
+      "common_pitfalls": [
+        "Nhầm đồ thị $d$-$t$ và $v$-$t$ khi đọc.",
+        "Cho rằng đồ thị đường thẳng nào cũng là chuyển động thẳng đều."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B08_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 8: Chuyển động biến đổi. Gia tốc",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-2-trang-13-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động biến đổi",
+        "chuyển động tròn đều",
+        "độ dịch chuyển"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 8: Chuyển động biến đổi. Gia tốc. Bài trắc nghiệm chọn chuyển động biến đổi trong các chuyển động cho trước. Phương pháp là nhớ chuyển động biến đổi có vận tốc thay đổi theo thời gian, chuyển động tròn đều có vận tốc đổi hướng."
+    },
+    "raw_data": {
+      "raw_problem": "Chuyển động nào sau đây là chuyển động biến đổi?",
+      "options": {
+        "A": "Chuyển động có độ dịch chuyển tăng đều theo thời gian.",
+        "B": "Chuyển động có độ dịch chuyển giảm đều theo thời gian.",
+        "C": "Chuyển động có độ dịch chuyển không đổi theo thời gian.",
+        "D": "Chuyển động tròn đều."
+      },
+      "official_solution": "Đáp án đúng là: D. Chuyển động biến đổi là chuyển động có vận tốc thay đổi theo thời gian. A, B, C - sai. D - đúng, vì chuyển động tròn đều có vận tốc luôn thay đổi hướng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuyển động biến đổi là chuyển động có vận tốc thay đổi theo thời gian (về độ lớn hoặc hướng).",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Chuyển động tròn đều.",
+      "explanation": "Độ dịch chuyển tăng đều hoặc giảm đều là chuyển động thẳng đều (vận tốc không đổi); độ dịch chuyển không đổi là vật đứng yên. Chuyển động tròn đều có vận tốc đổi hướng liên tục nên là chuyển động biến đổi.",
+      "common_pitfalls": [
+        "Cho rằng chuyển động tròn đều có vận tốc không đổi vì tốc độ không đổi.",
+        "Coi độ dịch chuyển tăng đều là chuyển động biến đổi."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B08_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 8: Chuyển động biến đổi. Gia tốc",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-3-trang-13-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị vận tốc - thời gian",
+        "gia tốc",
+        "độ dốc đồ thị"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 8: Chuyển động biến đổi. Gia tốc. Bài trắc nghiệm chọn đồ thị vận tốc - thời gian có độ lớn gia tốc lớn nhất trong bốn đồ thị A, B, C, D (mỗi hình có đường tham chiếu nằm ngang). Phương pháp là so sánh độ dốc của đồ thị v-t."
+    },
+    "raw_data": {
+      "raw_problem": "Đồ thị vận tốc - thời gian nào sau đây mô tả chuyển động có độ lớn của gia tốc là lớn nhất? (Hình vẽ: A là đường nằm ngang; B và C là đường thẳng dốc lên với độ dốc nhỏ; D là đường thẳng dốc xuống với độ dốc lớn nhất.)",
+      "options": {
+        "A": "Đồ thị A (đường nằm ngang).",
+        "B": "Đồ thị B (đường thẳng dốc lên, độ dốc nhỏ).",
+        "C": "Đồ thị C (đường thẳng dốc lên, độ dốc nhỏ hơn B).",
+        "D": "Đồ thị D (đường thẳng dốc xuống, độ dốc lớn nhất)."
+      },
+      "official_solution": "Đáp án đúng là: D. Độ dốc của đồ thị càng lớn thì độ lớn gia tốc càng lớn. A - gia tốc bằng không vì đồ thị là đường nằm ngang, song song với trục Ot nên vận tốc không đổi theo thời gian. B, C, D có gia tốc không đổi mà đồ thị D có độ dốc lớn nhất nên có độ lớn của gia tốc là lớn nhất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Gia tốc bằng độ dốc của đồ thị vận tốc - thời gian; độ dốc (về độ lớn) càng lớn thì độ lớn gia tốc càng lớn.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Đồ thị D có độ dốc lớn nhất.",
+      "explanation": "Đồ thị A nằm ngang nên $a = 0$. Đồ thị B, C, D là đường thẳng nên gia tốc không đổi; đồ thị D dốc nhất nên $|a|$ lớn nhất.",
+      "common_pitfalls": [
+        "Chỉ xét chiều dốc lên mà bỏ qua đồ thị dốc xuống (gia tốc âm vẫn có độ lớn lớn).",
+        "Chọn đồ thị có vận tốc lớn nhất thay vì độ dốc lớn nhất."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B08_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 8: Chuyển động biến đổi. Gia tốc",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-4-trang-13-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị vận tốc - thời gian",
+        "chuyển động thẳng đều",
+        "chuyển động chậm dần",
+        "xe tải phanh"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 8: Chuyển động biến đổi. Gia tốc. Bài tập vẽ đồ thị vận tốc - thời gian của xe tải chạy đều, chậm dần thong thả rồi phanh gấp dừng lại. Phương pháp là chia chuyển động thành ba giai đoạn và biểu diễn mỗi giai đoạn bằng một đoạn có độ dốc tương ứng."
+    },
+    "raw_data": {
+      "raw_problem": "Một người lái xe tải đang cho xe chạy trên đường cao tốc với vận tốc không đổi. Khi thấy khoảng cách giữa xe mình với xe chạy phía trước giảm dần, người đó cho xe chạy chậm dần. Tới khi thấy khoảng cách này đột nhiên giảm nhanh, người đó vội đạp phanh để dừng xe. Hãy vẽ đồ thị vận tốc - thời gian mô tả trạng thái chuyển động của xe tải trên.",
+      "official_solution": "Chuyển động này được chia làm 3 giai đoạn. - Giai đoạn 1: chuyển động thẳng đều với vận tốc không đổi - có đồ thị là đường nằm ngang song song với trục thời gian. - Giai đoạn 2: chuyển động chậm dần, độ dốc vừa phải. - Giai đoạn 3: chuyển động chậm dần, độ dốc lớn, dừng lại nhanh."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đồ thị vận tốc - thời gian: đoạn nằm ngang là chuyển động đều; đoạn dốc xuống là chuyển động chậm dần, độ dốc càng lớn thì gia tốc có độ lớn càng lớn.",
+      "final_answer": "Đồ thị gồm ba đoạn nối tiếp: (1) đoạn nằm ngang (vận tốc không đổi); (2) đoạn dốc xuống với độ dốc vừa phải (chậm dần); (3) đoạn dốc xuống với độ dốc lớn hơn và kết thúc tại $v = 0$ (phanh gấp, dừng lại).",
+      "strategy_steps": [
+        "Bước 1: Chia chuyển động thành ba giai đoạn theo mô tả.",
+        "Bước 2: Biểu diễn giai đoạn đều bằng đoạn nằm ngang.",
+        "Bước 3: Biểu diễn giai đoạn chậm dần bằng đoạn dốc xuống vừa phải.",
+        "Bước 4: Biểu diễn giai đoạn phanh gấp bằng đoạn dốc xuống lớn hơn và dừng ở $v = 0$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Chia giai đoạn và vẽ đồ thị v-t",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giai đoạn 1",
+              "expected_outcome": "Chuyển động thẳng đều: đồ thị là đường nằm ngang, song song với trục thời gian.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giai đoạn 2",
+              "expected_outcome": "Chuyển động chậm dần: đồ thị là đoạn dốc xuống với độ dốc vừa phải.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giai đoạn 3",
+              "expected_outcome": "Phanh gấp: đoạn dốc xuống với độ dốc lớn hơn giai đoạn 2, kết thúc tại $v = 0$ (xe dừng nhanh).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Vẽ đoạn đi lên (vận tốc tăng) cho giai đoạn chậm dần.",
+        "Vẽ hai đoạn chậm dần có cùng độ dốc, không thể hiện được phanh gấp.",
+        "Nhầm đồ thị $v$-$t$ với đồ thị $d$-$t$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B08_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 8: Chuyển động biến đổi. Gia tốc",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-5-trang-13-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "gia tốc",
+        "chuyển động chậm dần",
+        "độ biến thiên vận tốc"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 8: Chuyển động biến đổi. Gia tốc. Bài tập ô tô chạy với vận tốc 23 m/s chậm dần, sau 10 s còn 11 m/s. Yêu cầu tính gia tốc và nêu đặc điểm của gia tốc. Phương pháp là dùng a = (v - v0)/Δt và nhận xét dấu của gia tốc trong chuyển động chậm dần."
+    },
+    "raw_data": {
+      "raw_problem": "Một chiếc ô tô đang chạy với vận tốc $23\\ \\text{m/s}$ thì chạy chậm dần. Sau $10\\ \\text{s}$, vận tốc của ô tô chỉ còn $11\\ \\text{m/s}$. Tính gia tốc của ô tô. Gia tốc này có gì đặc biệt?",
+      "official_solution": "Gia tốc: $a = \\frac{11 - 23}{10} = -1,2\\ \\text{m/s}^2$. Gia tốc $a$ có giá trị âm, các vận tốc có giá trị dương vì chuyển động là chậm dần."
+    },
+    "distilled_rubric": {
+      "core_concept": "Gia tốc bằng độ biến thiên vận tốc chia cho khoảng thời gian; trong chuyển động chậm dần, gia tốc ngược dấu với vận tốc.",
+      "final_answer": "$a = -1,2\\ \\text{m/s}^2$; gia tốc có giá trị âm (ngược chiều vận tốc) vì chuyển động chậm dần.",
+      "strategy_steps": [
+        "Bước 1: Viết công thức $a = \\frac{\\Delta v}{\\Delta t}$.",
+        "Bước 2: Thay số để tính gia tốc.",
+        "Bước 3: Nhận xét dấu của gia tốc so với vận tốc."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính gia tốc từ độ biến thiên vận tốc",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính gia tốc",
+              "expected_outcome": "$a = \\frac{11 - 23}{10} = -1,2\\ \\text{m/s}^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Nêu đặc điểm của gia tốc",
+              "expected_outcome": "Gia tốc có giá trị âm (ngược dấu với vận tốc) vì ô tô chuyển động chậm dần.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy $a = \\frac{23 - 11}{10} = 1,2\\ \\text{m/s}^2$ (sai dấu).",
+        "Không nhận xét về dấu âm của gia tốc.",
+        "Bỏ qua việc lấy hiệu vận tốc cuối trừ vận tốc đầu."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B08_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 8: Chuyển động biến đổi. Gia tốc",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-6-trang-13-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "gia tốc",
+        "độ thay đổi vận tốc",
+        "độ thay đổi tốc độ",
+        "va chạm"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 8: Chuyển động biến đổi. Gia tốc. Bài tập quả bóng tennis bay 25 m/s hướng đông chạm tường rồi bay trở lại 15 m/s hướng tây trong 0,05 s. Yêu cầu tính độ thay đổi tốc độ, độ thay đổi vận tốc và gia tốc. Phương pháp là chọn chiều dương, phân biệt tốc độ (không có hướng) và vận tốc (có dấu)."
+    },
+    "raw_data": {
+      "raw_problem": "Một quả bóng tennis đang bay với vận tốc $25\\ \\text{m/s}$ theo hướng đông thì chạm vào tường chắn và bay trở lại với vận tốc $15\\ \\text{m/s}$ theo hướng tây. Thời gian va chạm giữa tường và bóng là $0,05\\ \\text{s}$. a) Tính sự thay đổi tốc độ của quả bóng. b) Tính sự thay đổi vận tốc của quả bóng. c) Tính gia tốc của quả bóng trong thời gian tiếp xúc với tường.",
+      "official_solution": "a) Ta có: $\\nu_1 = 25\\ \\text{m/s}$; $\\nu_2 = 15\\ \\text{m/s}$. Độ thay đổi tốc độ: $|\\Delta\\nu| = |\\nu_2 - \\nu_1| = 10\\ \\text{m/s}$. b) Chọn chiều từ tây sang đông là chiều dương: $v_1 = 25\\ \\text{m/s}$, $v_2 = -15\\ \\text{m/s}$. Độ thay đổi vận tốc: $\\Delta v = v_2 - v_1 = -40\\ \\text{m/s}$. c) Gia tốc của quả bóng trong thời gian tiếp xúc với tường: $a = \\frac{\\Delta v}{\\Delta t} = \\frac{-40}{0,05} = -800\\ \\text{m/s}^2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tốc độ là đại lượng không có hướng nên độ thay đổi tốc độ chỉ xét độ lớn; vận tốc là đại lượng có hướng nên phải chọn chiều dương và giữ dấu khi tính độ thay đổi vận tốc và gia tốc.",
+      "final_answer": "$a)$ Độ thay đổi tốc độ có độ lớn $10\\ \\text{m/s}$; $b)$ $\\Delta v = -40\\ \\text{m/s}$ (chọn chiều tây sang đông là chiều dương); $c)$ $a = -800\\ \\text{m/s}^2$.",
+      "strategy_steps": [
+        "Bước 1: Tính độ thay đổi tốc độ từ hai tốc độ (không xét hướng).",
+        "Bước 2: Chọn chiều dương và gán dấu cho $v_1$, $v_2$.",
+        "Bước 3: Tính $\\Delta v = v_2 - v_1$.",
+        "Bước 4: Tính $a = \\frac{\\Delta v}{\\Delta t}$ với $\\Delta t = 0,05\\ \\text{s}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân biệt tốc độ và vận tốc, tính gia tốc",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "$|\\Delta\\nu| = |15 - 25| = 10\\ \\text{m/s}$ (tốc độ giảm $10\\ \\text{m/s}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Chọn chiều tây $\\to$ đông là dương: $v_1 = +25$, $v_2 = -15$ nên $\\Delta v = -15 - 25 = -40\\ \\text{m/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "$a = \\frac{\\Delta v}{\\Delta t} = \\frac{-40}{0,05} = -800\\ \\text{m/s}^2$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính $\\Delta v = 15 - 25 = -10\\ \\text{m/s}$ vì quên đổi hướng của vận tốc sau va chạm.",
+        "Dùng $\\Delta v = 10\\ \\text{m/s}$ để tính gia tốc.",
+        "Quên dấu âm của gia tốc."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B08_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 8: Chuyển động biến đổi. Gia tốc",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-7-trang-14-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị vận tốc - thời gian",
+        "thang máy",
+        "gia tốc",
+        "nhanh dần đều",
+        "chậm dần đều"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 8: Chuyển động biến đổi. Gia tốc. Bài tập đọc đồ thị vận tốc - thời gian của thang máy ở Hình 8.1: mô tả chuyển động và tính gia tốc trong ba giai đoạn. Phương pháp là chia đồ thị thành ba đoạn và tính độ dốc từng đoạn."
+    },
+    "raw_data": {
+      "raw_problem": "Hình 8.1 là đồ thị vận tốc - thời gian của một thang máy khi đi từ tầng 1 lên tầng 3 của toà nhà chung cư. a) Mô tả chuyển động của thang máy. b) Tính gia tốc của thang máy trong các giai đoạn.",
+      "official_solution": "a) Từ 0 s đến 0,5 s: thang máy chuyển động nhanh dần đều từ dưới lên. Từ 0,5 s đến 2,5 s: thang máy chuyển động đều. Từ 2,5 s đến 3 s: thang máy chuyển động chậm dần đều và dừng lại. b) Chia chuyển động thành ba giai đoạn như ý a) thì gia tốc trong mỗi giai đoạn lần lượt là: từ 0 s đến 0,5 s: $a_1 = \\frac{\\Delta v_1}{\\Delta t_1} = \\frac{2 - 0}{0,5 - 0} = 4\\ \\text{m/s}^2$; từ 0,5 s đến 2,5 s: $a_2 = \\frac{2 - 2}{2,5 - 0,5} = 0$; từ 2,5 s đến 3 s: $a_3 = \\frac{0 - 2}{3 - 2,5} = -4\\ \\text{m/s}^2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Gia tốc bằng độ dốc của đồ thị vận tốc - thời gian: đoạn dốc lên là nhanh dần đều, đoạn nằm ngang là chuyển động đều, đoạn dốc xuống là chậm dần đều.",
+      "final_answer": "$a)$ 0-0,5 s nhanh dần đều; 0,5-2,5 s chuyển động đều; 2,5-3 s chậm dần đều và dừng lại; $b)$ $a_1 = 4\\ \\text{m/s}^2$, $a_2 = 0$, $a_3 = -4\\ \\text{m/s}^2$.",
+      "strategy_steps": [
+        "Bước 1: Chia đồ thị thành ba giai đoạn.",
+        "Bước 2: Mô tả tính chất chuyển động từng giai đoạn.",
+        "Bước 3: Tính gia tốc từng giai đoạn bằng $\\frac{\\Delta v}{\\Delta t}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đọc đồ thị v-t theo từng đoạn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Mô tả đúng ba giai đoạn: 0-0,5 s nhanh dần đều; 0,5-2,5 s chuyển động đều; 2,5-3 s chậm dần đều và dừng lại.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b: giai đoạn 1",
+              "expected_outcome": "$a_1 = \\frac{2 - 0}{0,5 - 0} = 4\\ \\text{m/s}^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý b: giai đoạn 2",
+              "expected_outcome": "$a_2 = \\frac{2 - 2}{2,5 - 0,5} = 0$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý b: giai đoạn 3",
+              "expected_outcome": "$a_3 = \\frac{0 - 2}{3 - 2,5} = -4\\ \\text{m/s}^2$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên dấu âm của gia tốc trong giai đoạn chậm dần.",
+        "Cho rằng giai đoạn chuyển động đều có gia tốc khác không.",
+        "Dùng độ dài cả khoảng thời gian 3 s để tính gia tốc từng giai đoạn."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B08_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 8: Chuyển động biến đổi. Gia tốc",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-8-trang-14-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị vận tốc - thời gian",
+        "gia tốc",
+        "ô tô",
+        "bảng số liệu"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 8: Chuyển động biến đổi. Gia tốc. Bài tập cho bảng vận tốc - thời gian của ô tô, yêu cầu vẽ đồ thị v-t và tính gia tốc trong 5 s đầu và 5 s cuối. Phương pháp là vẽ các điểm (t, v), nối thành đoạn, tính a = Δv/Δt và kiểm tra bằng độ dốc."
+    },
+    "raw_data": {
+      "raw_problem": "Dựa vào bảng ghi sự thay đổi vận tốc theo thời gian của một ô tô chạy trên quãng đường thẳng dưới đây. Vận tốc ($\\text{m/s}$): 0; 10; 30; 30; 30; 10; 0. Thời gian ($\\text{s}$): 0; 5; 10; 15; 20; 25; 30. a) Vẽ đồ thị vận tốc - thời gian của chuyển động. b) Tính gia tốc của ô tô trong $5\\ \\text{s}$ đầu và kiểm tra kết quả tính được bằng đồ thị. c) Tính gia tốc của ô tô trong $5\\ \\text{s}$ cuối.",
+      "official_solution": "a) Đồ thị vận tốc - thời gian của chuyển động: nối các điểm (0; 0), (5; 10), (10; 30), (15; 30), (20; 30), (25; 10), (30; 0). b) Gia tốc của ô tô trong 5 s đầu: $a_1 = \\frac{\\Delta v_1}{\\Delta t_1} = \\frac{10 - 0}{5 - 0} = 2\\ \\text{m/s}^2$. Dựa vào đồ thị tính độ dốc của đoạn đồ thị trong 5 s đầu: $\\tan\\alpha = \\frac{10}{5} = 2$. c) Gia tốc của ô tô trong 5 s cuối: $a_2 = \\frac{\\Delta v_2}{\\Delta t_2} = \\frac{0 - 10}{5 - 0} = -2\\ \\text{m/s}^2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Gia tốc bằng độ biến thiên vận tốc chia khoảng thời gian, và bằng độ dốc của đồ thị vận tốc - thời gian.",
+      "final_answer": "$a)$ Đồ thị là đường gấp khúc qua các điểm $(t; v)$: (0; 0), (5; 10), (10; 30), (15; 30), (20; 30), (25; 10), (30; 0); $b)$ $a_1 = 2\\ \\text{m/s}^2$ (độ dốc $\\tan\\alpha = 2$); $c)$ $a_2 = -2\\ \\text{m/s}^2$.",
+      "strategy_steps": [
+        "Bước 1: Vẽ các điểm $(t; v)$ trong bảng và nối thành đồ thị.",
+        "Bước 2: Tính gia tốc 5 s đầu bằng $\\frac{\\Delta v}{\\Delta t}$.",
+        "Bước 3: Kiểm tra bằng độ dốc của đoạn đồ thị tương ứng.",
+        "Bước 4: Tính gia tốc 5 s cuối."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Vẽ đồ thị v-t và tính gia tốc",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Vẽ đúng các điểm (0; 0), (5; 10), (10; 30), (15; 30), (20; 30), (25; 10), (30; 0) và nối thành đồ thị vận tốc - thời gian.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "$a_1 = \\frac{10 - 0}{5 - 0} = 2\\ \\text{m/s}^2$; độ dốc đoạn đầu $\\tan\\alpha = \\frac{10}{5} = 2$, trùng kết quả tính.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "$a_2 = \\frac{0 - 10}{5 - 0} = -2\\ \\text{m/s}^2$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên dấu âm của gia tốc trong 5 s cuối.",
+        "Tính $\\Delta v$ theo thứ tự ngược (lấy vận tốc đầu trừ vận tốc cuối).",
+        "Dùng nhầm khoảng thời gian 30 s thay vì 5 s."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B08_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 8: Chuyển động biến đổi. Gia tốc",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-9-trang-14-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "gia tốc trung bình",
+        "phanh gấp",
+        "đổi đơn vị",
+        "xe máy"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 8: Chuyển động biến đổi. Gia tốc. Bài tập xe máy chạy 36 km/h phanh gấp, chạy thêm 3 s thì dừng. Yêu cầu tính gia tốc trung bình. Phương pháp là đổi km/h sang m/s rồi dùng a = Δv/Δt."
+    },
+    "raw_data": {
+      "raw_problem": "Một người lái xe máy đang chạy xe với vận tốc $36\\ \\text{km/h}$ thì nhìn thấy một cái hố sâu trước mặt. Người ấy kịp thời phanh gấp xe thì xe tiếp tục chạy thêm $3\\ \\text{s}$ nữa mới dừng lại. Tính gia tốc trung bình của xe.",
+      "official_solution": "Đổi: $36\\ \\text{km/h} = 10\\ \\text{m/s}$. Gia tốc trung bình của xe: $a = \\frac{\\Delta v}{\\Delta t} = \\frac{0 - 10}{3} \\approx -3,33\\ \\text{m/s}^2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Gia tốc trung bình bằng độ biến thiên vận tốc chia khoảng thời gian; khi phanh dừng lại, vận tốc cuối bằng 0 và gia tốc âm.",
+      "final_answer": "$a \\approx -3,33\\ \\text{m/s}^2$.",
+      "strategy_steps": [
+        "Bước 1: Đổi $36\\ \\text{km/h}$ sang $\\text{m/s}$.",
+        "Bước 2: Xác định $\\Delta v = 0 - 10$ và $\\Delta t = 3\\ \\text{s}$.",
+        "Bước 3: Tính $a = \\frac{\\Delta v}{\\Delta t}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Gia tốc trung bình a = Δv/Δt",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đổi đơn vị",
+              "expected_outcome": "$36\\ \\text{km/h} = 10\\ \\text{m/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính gia tốc trung bình",
+              "expected_outcome": "$a = \\frac{0 - 10}{3} \\approx -3,33\\ \\text{m/s}^2$ (gia tốc âm vì xe chậm dần).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi $\\text{km/h}$ sang $\\text{m/s}$ trước khi tính.",
+        "Quên dấu âm của gia tốc.",
+        "Lấy $\\Delta v = 36$ thay vì $-10$ khi chưa đổi đơn vị."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B08_010",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 8: Chuyển động biến đổi. Gia tốc",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-10-trang-14-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "gia tốc",
+        "vận tốc",
+        "chuyển động tăng tốc đều",
+        "đổi đơn vị",
+        "ô tô tải"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 8: Chuyển động biến đổi. Gia tốc. Bài tập ô tô tải tăng đều vận tốc từ 18 km/h lên 36 km/h sau 20 s. Yêu cầu tính gia tốc, vận tốc sau 40 s và thời gian đạt 72 km/h. Phương pháp là đổi sang m/s và dùng v = v0 + at."
+    },
+    "raw_data": {
+      "raw_problem": "Một ô tô tải đang chạy trên đường thẳng với vận tốc $18\\ \\text{km/h}$ thì tăng dần đều vận tốc. Sau $20\\ \\text{s}$, ô tô đạt được vận tốc $36\\ \\text{km/h}$. a) Tính gia tốc của ô tô. b) Tính vận tốc ô tô đạt được sau $40\\ \\text{s}$. c) Sau bao lâu kể từ khi tăng tốc, ô tô đạt vận tốc $72\\ \\text{km/h}$.",
+      "official_solution": "Đổi: $18\\ \\text{km/h} = 5\\ \\text{m/s}$; $36\\ \\text{km/h} = 10\\ \\text{m/s}$; $72\\ \\text{km/h} = 20\\ \\text{m/s}$. a) Gia tốc của ô tô: $a = \\frac{\\Delta v}{\\Delta t} = \\frac{10 - 5}{20} = 0,25\\ \\text{m/s}^2$. b) Vận tốc của ô tô sau 40 s: $v = v_0 + at_1 = 5 + 0,25 \\cdot 40 = 15\\ \\text{m/s}$. c) Thời gian $t_2$ để ô tô đạt vận tốc $72\\ \\text{km/h}$: $v_2 = v_0 + at_2 \\Rightarrow t_2 = \\frac{v_2 - v_0}{a} = \\frac{20 - 5}{0,25} = 60\\ \\text{s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Với chuyển động có gia tốc không đổi, $a = \\frac{v - v_0}{t}$ và $v = v_0 + at$; cần đổi các vận tốc về cùng đơn vị $\\text{m/s}$ trước khi tính.",
+      "final_answer": "$a)$ $a = 0,25\\ \\text{m/s}^2$; $b)$ $v = 15\\ \\text{m/s}$ (tức $54\\ \\text{km/h}$); $c)$ $t_2 = 60\\ \\text{s}$.",
+      "strategy_steps": [
+        "Bước 1: Đổi các vận tốc sang $\\text{m/s}$.",
+        "Bước 2: Tính gia tốc từ hai vận tốc và khoảng thời gian 20 s.",
+        "Bước 3: Dùng $v = v_0 + at$ để tính vận tốc sau 40 s.",
+        "Bước 4: Rút $t = \\frac{v - v_0}{a}$ để tính thời gian đạt $72\\ \\text{km/h}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Công thức gia tốc và v = v0 + at",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đổi đơn vị",
+              "expected_outcome": "$18\\ \\text{km/h} = 5\\ \\text{m/s}$; $36\\ \\text{km/h} = 10\\ \\text{m/s}$; $72\\ \\text{km/h} = 20\\ \\text{m/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "$a = \\frac{10 - 5}{20} = 0,25\\ \\text{m/s}^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "$v = 5 + 0,25 \\cdot 40 = 15\\ \\text{m/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "$t_2 = \\frac{20 - 5}{0,25} = 60\\ \\text{s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi $\\text{km/h}$ sang $\\text{m/s}$.",
+        "Dùng vận tốc ban đầu $v_0 = 0$ thay vì $5\\ \\text{m/s}$.",
+        "Tính thời gian đạt $72\\ \\text{km/h}$ từ $v_0 = 10\\ \\text{m/s}$ (tính sai mốc)."
+      ]
+    }
+  }
+]

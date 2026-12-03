@@ -1,0 +1,343 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B22_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 22: Hai đường thẳng vuông góc",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-1-trang-25-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "góc giữa hai đường thẳng",
+        "đường thẳng song song",
+        "tam giác đều",
+        "đường trung tuyến là đường cao"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 22: Hai đường thẳng vuông góc. Bài 7.1: S.ABCD đáy hình bình hành, tam giác SAD đều, M trung điểm AD. Tính góc giữa BC và SA; BC và SM."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành, tam giác $SAD$ là tam giác đều và $M$ là trung điểm của cạnh $AD$. Tính góc giữa hai đường thẳng $BC$ và $SA$; $BC$ và $SM$.",
+      "official_solution": "- Vì $ABCD$ là hình bình hành nên $BC // AD$.\nDo đó: $(BC, SA) = (AD, SA) = \\widehat{SAD}$.\nVì tam giác $SAD$ đều nên $\\widehat{SAD} = 60^\\circ$.\nVậy góc giữa hai đường thẳng $BC$ và $SA$ bằng $60^\\circ$.\n\n- Vì $BC // AD$ nên $(BC, SM) = (AD, SM)$.\nVì tam giác $SAD$ đều và $M$ là trung điểm của $AD$ nên trung tuyến $SM$ đồng thời là đường cao, suy ra $SM \\perp AD$ hay $(AD, SM) = 90^\\circ$.\nVậy góc giữa hai đường thẳng $BC$ và $SM$ bằng $90^\\circ$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp xác định góc giữa hai đường thẳng chéo nhau bằng cách thay thế bởi hai đường thẳng song song cắt nhau.",
+      "final_answer": "Góc giữa $BC$ và $SA$ bằng $60^\\circ$; góc giữa $BC$ và $SM$ bằng $90^\\circ$",
+      "strategy_steps": [
+        "Thay đường thẳng BC bằng đường thẳng song song AD.",
+        "Góc giữa BC và SA là góc SAD = 60 độ của tam giác đều.",
+        "Góc giữa BC và SM là góc giữa AD và SM = 90 độ do SM là đường cao tam giác đều."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng đường thẳng song song xác định góc",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính góc giữa BC và SA",
+              "step_description": "Chỉ ra BC // AD nên (BC, SA) = (AD, SA) = 60 độ",
+              "expected_outcome": "$(BC, SA) = 60^\\circ$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính góc giữa BC và SM",
+              "sub_question": "b",
+              "step_description": "Chỉ ra SM vuông góc AD nên (BC, SM) = 90 độ",
+              "expected_outcome": "$(BC, SM) = 90^\\circ$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm góc giữa hai đường thẳng lớn hơn 90 độ (góc giữa hai đường thẳng luôn thuộc [0, 90]).",
+        "Quên giải thích SM là đường cao của tam giác đều SAD."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B22_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 22: Hai đường thẳng vuông góc",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-2-trang-26-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình hộp các cạnh bằng nhau",
+        "hình thoi",
+        "góc giữa hai đường thẳng trong hình hộp"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 22: Hai đường thẳng vuông góc. Bài 7.2: Hình hộp ABCD.A'B'C'D' tất cả các cạnh bằng nhau, góc A'AD = 120 độ. Tính góc giữa: A'C' và BD; AD và BB'; A'D và BB'."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình hộp $ABCD.A'B'C'D'$ có tất cả các cạnh bằng nhau và góc $\\widehat{A'AD} = 120^\\circ$. Tính góc giữa các cặp đường thẳng sau: $A'C'$ và $BD$; $AD$ và $BB'$; $A'D$ và $BB'$.",
+      "official_solution": "- Vì hình hộp có tất cả các cạnh bằng nhau nên đáy $ABCD$ là hình thoi, suy ra hai đường chéo vuông góc: $AC \\perp BD$.\nLại có $A'C' // AC$ nên $(A'C', BD) = (AC, BD) = 90^\\circ$.\n\n- Vì $BB' // AA'$ nên $(AD, BB') = (AD, AA')$.\nVì $\\widehat{A'AD} = 120^\\circ > 90^\\circ$, theo định nghĩa góc giữa hai đường thẳng:\n$(AD, AA') = 180^\\circ - 120^\\circ = 60^\\circ$.\nVậy $(AD, BB') = 60^\\circ$.\n\n- Vì $BB' // AA'$ nên $(A'D, BB') = (A'D, AA')$.\nMặt bên $ADD'A'$ là hình thoi có $\\widehat{A'AD} = 120^\\circ$ nên $\\widehat{AA'D'} = 180^\\circ - 120^\\circ = 60^\\circ$.\nVì $A'D$ là đường phân giác của góc $\\widehat{AA'D'}$ nên $\\widehat{AA'D} = \\frac{60^\\circ}{2} = 30^\\circ \\le 90^\\circ$.\nDo đó $(A'D, AA') = 30^\\circ$.\nVậy góc giữa $A'D$ và $BB'$ bằng $30^\\circ$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất các mặt là hình thoi của hình hộp có các cạnh bằng nhau và quy tắc góc giữa hai đường thẳng không vượt quá $90^\\circ$.",
+      "final_answer": "$(A'C', BD) = 90^\\circ$; $(AD, BB') = 60^\\circ$; $(A'D, BB') = 30^\\circ$",
+      "strategy_steps": [
+        "Cặp 1: Thay A'C' bằng AC, áp dụng tính chất hai đường chéo hình thoi vuông góc.",
+        "Cặp 2: Thay BB' bằng AA', bù với góc tù 120 độ để được góc 60 độ.",
+        "Cặp 3: Thay BB' bằng AA', sử dụng tính chất đường chéo phân giác hình thoi ADD'A' để tìm góc 30 độ."
+      ],
+      "methods": [
+        {
+          "method_name": "Thay đường thẳng song song và tính góc",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính góc giữa A'C' và BD",
+              "step_description": "Chỉ ra AC vuông góc BD do ABCD là hình thoi nên (A'C', BD) = 90 độ",
+              "expected_outcome": "$(A'C', BD) = 90^\\circ$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính góc giữa AD và BB'",
+              "step_description": "Thay BB' bằng AA' và tính 180 - 120 = 60 độ",
+              "expected_outcome": "$(AD, BB') = 60^\\circ$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính góc giữa A'D và BB'",
+              "step_description": "Tính góc phân giác trong hình thoi ra 30 độ",
+              "expected_outcome": "$(A'D, BB') = 30^\\circ$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy góc giữa $AD$ và $BB'$ bằng luôn $120^\\circ$ mà quên quy tắc góc giữa hai đường thẳng luôn $\\le 90^\\circ$.",
+        "Ghi nhầm tên góc $\\widehat{A'AD}$ thay vì $\\widehat{AA'D}$ như lời giải VietJack."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B22_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 22: Hai đường thẳng vuông góc",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-3-trang-26-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tứ diện",
+        "đường trung bình",
+        "định lý Pythagore đảo",
+        "chứng minh hai đường thẳng vuông góc"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 22: Hai đường thẳng vuông góc. Bài 7.3: Tứ diện ABCD, M, N trung điểm AC, BD. MN = a*sqrt(3), AB = 2*sqrt(2)a, CD = 2a. Chứng minh AB vuông góc CD."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ diện $ABCD$, gọi $M, N$ lần lượt là trung điểm của $AC$ và $BD$. Biết $MN = a\\sqrt{3}$; $AB = 2\\sqrt{2}a$ và $CD = 2a$. Chứng minh rằng đường thẳng $AB$ vuông góc với đường thẳng $CD$.",
+      "official_solution": "Lấy $K$ là trung điểm của $BC$.\n- Trong tam giác $BCD$, $K$ là trung điểm $BC$, $N$ là trung điểm $BD$ nên $KN$ là đường trung bình của tam giác $BCD$.\nSuy ra $KN // CD$ và $KN = \\frac{CD}{2} = \\frac{2a}{2} = a$.\n- Trong tam giác $ABC$, $K$ là trung điểm $BC$, $M$ là trung điểm $AC$ nên $KM$ là đường trung bình của tam giác $ABC$.\nSuy ra $KM // AB$ và $KM = \\frac{AB}{2} = \\frac{2\\sqrt{2}a}{2} = a\\sqrt{2}$.\n- Xét tam giác $MNK$, ta có:\n$KN^2 + KM^2 = a^2 + \\left(a\\sqrt{2}\\right)^2 = a^2 + 2a^2 = 3a^2$.\nMặt khác $MN^2 = \\left(a\\sqrt{3}\\right)^2 = 3a^2$.\nDo đó $KN^2 + KM^2 = MN^2$, theo định lý Pythagore đảo, tam giác $MNK$ vuông tại $K$, hay $KM \\perp KN$.\nVì $KM // AB$ và $KN // CD$ nên $(AB, CD) = (KM, KN) = 90^\\circ$.\nVậy $AB \\perp CD$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp dựng đường trung bình để đưa góc giữa hai đường thẳng chéo nhau về góc của tam giác, áp dụng định lý Pythagore đảo chứng minh vuông góc.",
+      "final_answer": "$AB \\perp CD$",
+      "strategy_steps": [
+        "Lấy K là trung điểm BC để tạo ra hai đường trung bình KM // AB và KN // CD.",
+        "Tính độ dài KM, KN và kiểm tra hệ thức Pythagore đảo trong tam giác MNK.",
+        "Suy ra KM vuông góc KN và kết luận AB vuông góc CD."
+      ],
+      "methods": [
+        {
+          "method_name": "Dựng đường trung bình và sử dụng định lý Pythagore đảo",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Dựng điểm K và tính độ dài",
+              "step_description": "Lấy K trung điểm BC, chỉ ra KN // CD và KN = a; KM // AB và KM = a*sqrt(2)",
+              "expected_outcome": "$KN = a, KM = a\\sqrt{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Áp dụng định lý Pythagore đảo",
+              "step_description": "Chứng minh KM^2 + KN^2 = MN^2 = 3a^2 suy ra tam giác MNK vuông tại K",
+              "expected_outcome": "$KM \\perp KN$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kết luận vuông góc",
+              "step_description": "Do KM // AB và KN // CD nên AB vuông góc CD",
+              "expected_outcome": "$AB \\perp CD$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không giải thích tính chất đường trung bình.",
+        "Nhầm lẫn thứ tự các cạnh trong định lý Pythagore đảo."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B22_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 22: Hai đường thẳng vuông góc",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-4-trang-26-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình chóp đều",
+        "góc giữa hai đường thẳng",
+        "tang của góc",
+        "tam giác vuông tại đỉnh S"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 22: Hai đường thẳng vuông góc. Bài 7.4: S.ABCD đáy vuông tâm O, tất cả các cạnh bằng a. M, N trung điểm SA, AB. a) Tính góc giữa MN và SD; MO và SB. b) Tính tang góc giữa SN và BC."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABCD$ có đáy là hình vuông tâm $O$ và tất cả các cạnh của hình chóp đều bằng $a$. Gọi $M, N$ lần lượt là trung điểm của cạnh $SA, AB$.\n$a)$ Tính góc giữa các cặp đường thẳng sau: $MN$ và $SD$; $MO$ và $SB$.\n$b)$ Tính tang của góc giữa hai đường thẳng $SN$ và $BC$.",
+      "official_solution": "a) Trong tam giác $SAB$, $MN$ là đường trung bình nên $MN // SB$.\nDo đó $(MN, SD) = (SB, SD)$.\nXét tam giác $SBD$ có $SB = SD = a$ và $BD = \\sqrt{AB^2 + AD^2} = a\\sqrt{2}$.\nTa có $SB^2 + SD^2 = a^2 + a^2 = 2a^2 = BD^2$, suy ra tam giác $SBD$ vuông tại $S$, tức là $SB \\perp SD$.\nVậy $(MN, SD) = 90^\\circ$.\n\nTrong tam giác $SAC$, $M$ là trung điểm $SA$ và $O$ là trung điểm $AC$ nên $MO$ là đường trung bình, suy ra $MO // SC$.\nDo đó $(MO, SB) = (SC, SB) = \\widehat{BSC}$.\nVì tam giác $SBC$ có $SB = SC = BC = a$ là tam giác đều nên $\\widehat{BSC} = 60^\\circ$.\nVậy $(MO, SB) = 60^\\circ$.\n\nb) Trong tam giác $ABC$, $O$ là trung điểm $AC$, $N$ là trung điểm $AB$ nên $ON$ là đường trung bình, suy ra $ON // BC$.\nDo đó $(SN, BC) = (SN, ON) = \\widehat{SNO}$.\nTính các độ dài trong tam giác $SON$:\n- $ON = \\frac{BC}{2} = \\frac{a}{2}$.\n- Tam giác $SAC$ cân tại $S$ có $SO$ là trung tuyến nên $SO \\perp AC$.\n$SO = \\sqrt{SC^2 - OC^2} = \\sqrt{a^2 - \\left(\\frac{a\\sqrt{2}}{2}\\right)^2} = \\frac{a\\sqrt{2}}{2}$.\n- $SN$ là đường cao tam giác đều $SAB$ nên $SN = \\frac{a\\sqrt{3}}{2}$.\nNhận thấy $SO^2 + ON^2 = \\left(\\frac{a\\sqrt{2}}{2}\\right)^2 + \\left(\\frac{a}{2}\\right)^2 = \\frac{3a^2}{4} = SN^2$, do đó tam giác $SON$ vuông tại $O$.\nSuy ra $\\tan \\widehat{SNO} = \\frac{SO}{ON} = \\frac{\\frac{a\\sqrt{2}}{2}}{\\frac{a}{2}} = \\sqrt{2}$.\nVậy tang của góc giữa hai đường thẳng $SN$ và $BC$ là $\\sqrt{2}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định góc giữa hai đường thẳng bằng đường trung bình song song và tính góc bằng hệ thức lượng trong tam giác vuông.",
+      "final_answer": "$a)$ $(MN, SD) = 90^\\circ$, $(MO, SB) = 60^\\circ$; $b)$ $\\tan(SN, BC) = \\sqrt{2}$",
+      "strategy_steps": [
+        "Ý a1: MN // SB, tam giác SBD vuông tại S suy ra góc bằng 90 độ.",
+        "Ý a2: MO // SC, tam giác SBC đều suy ra góc bằng 60 độ.",
+        "Ý b: ON // BC đưa về góc SNO, tính SO và ON trong tam giác vuông SON để tìm tan = sqrt(2)."
+      ],
+      "methods": [
+        {
+          "method_name": "Dựng đường thẳng song song và tính góc lượng giác",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính góc giữa MN và SD",
+              "sub_question": "a",
+              "step_description": "Chỉ ra MN // SB và tam giác SBD vuông cân tại S nên góc bằng 90 độ",
+              "expected_outcome": "$(MN, SD) = 90^\\circ$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính góc giữa MO và SB",
+              "sub_question": "a",
+              "step_description": "Chỉ ra MO // SC và tam giác SBC đều nên góc bằng 60 độ",
+              "expected_outcome": "$(MO, SB) = 60^\\circ$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính tang góc giữa SN và BC",
+              "sub_question": "b",
+              "step_description": "Chỉ ra ON // BC, chứng minh tam giác SON vuông tại O và tính tan = SO/ON = sqrt(2)",
+              "expected_outcome": "$\\tan(SN, BC) = \\sqrt{2}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không chứng minh tam giác SON vuông tại O trước khi dùng công thức tỉ số lượng giác tan.",
+        "Tính sai độ dài đường cao hình chóp $SO$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B22_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 22: Hai đường thẳng vuông góc",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-5-trang-26-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "chiếc thang hình thang cân",
+        "góc giữa đường thẳng chân tường và cột thang",
+        "bài toán thực tế"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 22: Hai đường thẳng vuông góc. Bài 7.5: Thang hình thang cân dài 6 m, chân cách nhau 80 cm, ngọn cách nhau 60 cm. Tính góc giữa chân tường và cạnh cột thang."
+    },
+    "raw_data": {
+      "raw_problem": "Một chiếc thang có dạng hình thang cân cao $6$ m, hai chân thang cách nhau $80$ cm, hai ngọn thang cách nhau $60$ cm. Thang được dựa vào bờ tường. Tính góc tạo giữa đường thẳng chân tường và cạnh cột thang (tính gần đúng theo đơn vị độ, làm tròn kết quả đến chữ số thập phân thứ hai).",
+      "official_solution": "Gọi $A, B$ lần lượt là hai điểm tại hai vị trí chân thang và $C, D$ là hai điểm tại hai vị trí ngọn thang tương ứng ($AC$ và $BD$ là hai cột thang, chiều dài $AC = BD = 6$ m).\nGọi đường thẳng chân tường là đường thẳng $d$. Do mặt đất phẳng nên chân thang đặt thẳng hàng song song với bờ tường, tức là $d // AB$.\nDo đó: $(d, AC) = (AB, AC) = \\widehat{BAC}$.\nXét hình thang cân $ABDC$ với đáy lớn $AB = 80$ cm $= 0,8$ m, đáy nhỏ $CD = 60$ cm $= 0,6$ m, cạnh bên $AC = 6$ m.\nKẻ $CH \\perp AB$ tại $H$.\nVì $ABDC$ là hình thang cân nên:\n$AH = \\frac{AB - CD}{2} = \\frac{0,8 - 0,6}{2} = 0,1$ (m).\nTrong tam giác vuông $ACH$ vuông tại $H$, ta có:\n$\\cos \\widehat{CAH} = \\frac{AH}{AC} = \\frac{0,1}{6} = \\frac{1}{60} \\implies \\widehat{CAH} \\approx 89,05^\\circ$.\nVì $\\widehat{BAC} = \\widehat{CAH} \\approx 89,05^\\circ \\le 90^\\circ$ nên góc giữa đường chân tường và cạnh cột thang là khoảng $89,05^\\circ$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô hình hóa hình học bài toán thực tế: góc giữa hai đường thẳng trong không gian thông qua đường thẳng song song và hệ thức lượng tam giác vuông.",
+      "final_answer": "Khoảng $89,05^\\circ$",
+      "strategy_steps": [
+        "Mô hình hóa thang bằng hình thang cân ABDC với AB = 0.8 m, CD = 0.6 m, AC = 6 m.",
+        "Chỉ ra đường chân tường song song AB nên góc cần tìm là góc BAC.",
+        "Kẻ đường cao CH, tính đoạn AH = (AB - CD)/2 = 0.1 m.",
+        "Dùng cos góc BAC = AH / AC = 1/60 để tìm góc xấp xỉ 89.05 độ."
+      ],
+      "methods": [
+        {
+          "method_name": "Mô hình hóa hình học và dùng lượng giác tam giác vuông",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Mô hình hóa và xác định góc",
+              "step_description": "Chỉ ra đường chân tường song song với đáy AB nên góc giữa chân tường và cạnh cột thang là góc BAC",
+              "expected_outcome": "$(d, AC) = \\widehat{BAC}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính đoạn hình chiếu AH",
+              "step_description": "Tính AH = (0.8 - 0.6)/2 = 0.1 m trong hình thang cân",
+              "expected_outcome": "$AH = 0,1$ m",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính góc và kết luận",
+              "step_description": "Tính cos(BAC) = 0.1/6 = 1/60 và suy ra góc xấp xỉ 89.05 độ",
+              "expected_outcome": "Góc khoảng $89,05^\\circ$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đồng nhất đơn vị giữa m và cm (lấy 80 - 60 = 20 m).",
+        "Quên chia 2 khi tính đoạn $AH = \\frac{AB - CD}{2}$ của hình thang cân."
+      ]
+    }
+  }
+]

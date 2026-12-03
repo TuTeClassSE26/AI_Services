@@ -1,0 +1,455 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B14_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 14: Định luật 1 Newton",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-14-1-trang-27-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật 1 Newton",
+        "quán tính",
+        "lực"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 14: Định luật 1 Newton. Bài trắc nghiệm chọn phát biểu đúng theo định luật 1 Newton. Phương pháp là nhớ vật không chịu lực hoặc hợp lực bằng 0 thì giữ nguyên trạng thái đứng yên hoặc chuyển động thẳng đều."
+    },
+    "raw_data": {
+      "raw_problem": "Theo định luật 1 Newton thì",
+      "options": {
+        "A": "lực là nguyên nhân duy trì chuyển động.",
+        "B": "một vật sẽ giữ nguyên trạng thái đứng yên hoặc chuyển động thẳng đều nếu nó không chịu tác dụng của lực nào.",
+        "C": "một vật không thể chuyển động được nếu hợp lực tác dụng lên nó bằng 0.",
+        "D": "mọi vật đang chuyển động đều có xu hướng dừng lại do quán tính."
+      },
+      "official_solution": "Đáp án đúng là: B. Theo định luật 1 Newton thì một vật sẽ giữ nguyên trạng thái đứng yên hoặc chuyển động thẳng đều nếu nó không chịu tác dụng của lực nào."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật 1 Newton: nếu một vật không chịu tác dụng của lực nào hoặc hợp lực tác dụng lên nó bằng không thì vật giữ nguyên trạng thái đứng yên hoặc chuyển động thẳng đều.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Một vật sẽ giữ nguyên trạng thái đứng yên hoặc chuyển động thẳng đều nếu nó không chịu tác dụng của lực nào.",
+      "explanation": "Lực không phải nguyên nhân duy trì chuyển động (A sai); vật có hợp lực bằng 0 vẫn có thể chuyển động thẳng đều (C sai); quán tính là xu hướng giữ nguyên trạng thái chuyển động chứ không phải xu hướng dừng lại (D sai).",
+      "common_pitfalls": [
+        "Cho rằng muốn vật chuyển động phải có lực tác dụng liên tục.",
+        "Hiểu quán tính là xu hướng làm vật dừng lại."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B14_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 14: Định luật 1 Newton",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-14-2-trang-27-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "quán tính",
+        "phanh gấp",
+        "định luật 1 Newton"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 14: Định luật 1 Newton. Bài trắc nghiệm hỏi người ngồi trong xe khi ô tô đột ngột phanh gấp. Phương pháp là dùng quán tính: người có xu hướng giữ nguyên vận tốc nên chúi về phía trước."
+    },
+    "raw_data": {
+      "raw_problem": "Khi một ô tô đột ngột phanh gấp thì người ngồi trong xe",
+      "options": {
+        "A": "ngả người về sau.",
+        "B": "chúi người về phía trước.",
+        "C": "ngả người sang bên cạnh.",
+        "D": "dừng lại ngay."
+      },
+      "official_solution": "Đáp án đúng là: B. Theo định luật I Newton thì vật có xu hướng bảo toàn trạng thái chuyển động, khi xe ô tô đột ngột hãm phanh thì người ngồi trong xe có xu hướng bảo toàn trạng thái chuyển động về phía trước (giữ nguyên vận tốc của xe) nên người sẽ bị chúi về phía trước."
+    },
+    "distilled_rubric": {
+      "core_concept": "Do quán tính, vật có xu hướng giữ nguyên vận tốc; khi xe dừng đột ngột người tiếp tục chuyển động về phía trước.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Chúi người về phía trước.",
+      "explanation": "Khi xe phanh gấp, thân xe giảm tốc nhưng người vẫn có xu hướng giữ nguyên vận tốc cũ (hướng về phía trước) nên bị chúi về phía trước.",
+      "common_pitfalls": [
+        "Nhầm với trường hợp xe đột ngột tăng tốc (người ngả ra sau).",
+        "Cho rằng người dừng lại ngay cùng xe."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B14_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 14: Định luật 1 Newton",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-14-3-trang-27-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động theo quán tính",
+        "hợp lực bằng 0",
+        "chuyển động thẳng đều"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 14: Định luật 1 Newton. Bài trắc nghiệm chọn vật chuyển động theo quán tính. Phương pháp là nhận ra chuyển động theo quán tính là chuyển động khi hợp lực bằng 0, tức chuyển động thẳng đều."
+    },
+    "raw_data": {
+      "raw_problem": "Vật nào sau đây chuyển động theo quán tính?",
+      "options": {
+        "A": "Vật chuyển động tròn đều.",
+        "B": "Vật chuyển động trên quỹ đạo thẳng.",
+        "C": "Vật chuyển động thẳng đều.",
+        "D": "Vật chuyển động rơi tự do."
+      },
+      "official_solution": "Đáp án đúng là: C. A, B, D - các vật chuyển động đều chịu tác dụng của hợp lực khác 0. C - vật chuyển động thẳng đều là vật chịu tác dụng của hợp lực bằng 0."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuyển động theo quán tính là chuyển động của vật khi hợp lực tác dụng lên vật bằng 0, tức chuyển động thẳng đều.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Vật chuyển động thẳng đều.",
+      "explanation": "Chuyển động tròn đều và rơi tự do có hợp lực khác 0; chuyển động trên quỹ đạo thẳng chưa chắc có hợp lực bằng 0 (có thể nhanh dần hoặc chậm dần); chỉ chuyển động thẳng đều có hợp lực bằng 0.",
+      "common_pitfalls": [
+        "Cho rằng chuyển động trên quỹ đạo thẳng nào cũng là chuyển động theo quán tính.",
+        "Cho rằng chuyển động tròn đều không cần lực vì tốc độ không đổi."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B14_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 14: Định luật 1 Newton",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-14-4-trang-27-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hợp lực",
+        "chuyển động thẳng đều",
+        "vận tốc không đổi"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 14: Định luật 1 Newton. Bài trắc nghiệm hỏi độ lớn hợp lực tác dụng lên ô tô chuyển động thẳng với vận tốc không đổi 20 m/s. Phương pháp là vận tốc không đổi thì gia tốc bằng 0 nên hợp lực bằng 0."
+    },
+    "raw_data": {
+      "raw_problem": "Một xe ô tô đang chuyển động thẳng với vận tốc không đổi là $20\\ \\text{m/s}$. Hợp lực tác dụng lên ô tô có độ lớn bằng",
+      "options": {
+        "A": "$20\\ \\text{N}$.",
+        "B": "$0$.",
+        "C": "$10\\ \\text{N}$.",
+        "D": "$-20\\ \\text{N}$."
+      },
+      "official_solution": "Đáp án đúng là: B. Vật chuyển động thẳng với vận tốc không đổi có nghĩa là vật đang chuyển động thẳng đều. Khi đó hợp lực tác dụng lên vật bằng 0."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vật chuyển động thẳng đều (vận tốc không đổi) có gia tốc bằng 0 nên hợp lực tác dụng lên vật bằng 0.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $0$.",
+      "explanation": "Vận tốc không đổi nên $a = 0$; theo định luật 1 và 2 Newton hợp lực bằng 0.",
+      "common_pitfalls": [
+        "Cho rằng vận tốc $20\\ \\text{m/s}$ ứng với lực $20\\ \\text{N}$.",
+        "Cho rằng muốn duy trì vận tốc phải có hợp lực khác 0."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B14_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 14: Định luật 1 Newton",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-14-5-trang-27-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật 1 Newton",
+        "quán tính",
+        "lực mất đi"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 14: Định luật 1 Newton. Bài trắc nghiệm hỏi vật đang chuyển động 3 m/s khi các lực tác dụng bỗng mất đi. Phương pháp là vật giữ nguyên vận tốc, chuyển động thẳng đều theo hướng cũ."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật đang chuyển động với vận tốc $3\\ \\text{m/s}$. Nếu bỗng nhiên các lực tác dụng lên nó mất đi thì",
+      "options": {
+        "A": "vật dừng lại ngay.",
+        "B": "vật tiếp tục chuyển động theo hướng cũ với vận tốc $3\\ \\text{m/s}$.",
+        "C": "vật đổi hướng chuyển động.",
+        "D": "vật chuyển động chậm dần rồi dừng lại."
+      },
+      "official_solution": "Đáp án đúng là: B. Khi vật đang chuyển động, lực tác dụng mất đi, vật sẽ có xu hướng bảo toàn trạng thái chuyển động của nó nên vật sẽ tiếp tục chuyển động theo hướng cũ với vận tốc $3\\ \\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khi hợp lực bằng 0, vật giữ nguyên vận tốc (chuyển động thẳng đều) theo quán tính.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Vật tiếp tục chuyển động theo hướng cũ với vận tốc $3\\ \\text{m/s}$.",
+      "explanation": "Theo định luật 1 Newton, khi không còn lực tác dụng thì vật chuyển động thẳng đều với vận tốc đang có.",
+      "common_pitfalls": [
+        "Cho rằng vật phải dừng lại khi không còn lực.",
+        "Cho rằng vận tốc giảm dần do quán tính."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B14_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 14: Định luật 1 Newton",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-14-6-trang-28-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật 1 Newton",
+        "lực cân bằng",
+        "vật đứng yên"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 14: Định luật 1 Newton. Câu hỏi giải thích vật nằm yên (quyển sách trên bàn) có phải không chịu lực nào không. Ý chính: vật đứng yên vì các lực tác dụng cân bằng nhau, hợp lực bằng 0."
+    },
+    "raw_data": {
+      "raw_problem": "Khi một quyển sách đang nằm yên trên mặt bàn, ta có thể kết luận rằng quyển sách không chịu tác dụng của lực nào được không? Giải thích.",
+      "official_solution": "Không. Vật có thể chịu nhiều lực tác dụng, nhưng các lực này là các lực cân bằng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vật đứng yên hoặc chuyển động thẳng đều khi hợp lực tác dụng lên nó bằng 0, không nhất thiết là không có lực nào tác dụng.",
+      "final_answer": "Không thể kết luận quyển sách không chịu lực nào; nó chịu trọng lực và phản lực của mặt bàn là hai lực cân bằng (hợp lực bằng 0) nên đứng yên.",
+      "strategy_steps": [
+        "Bước 1: Nêu kết luận (không được).",
+        "Bước 2: Chỉ ra các lực tác dụng lên sách (trọng lực, phản lực).",
+        "Bước 3: Giải thích hai lực cân bằng nên hợp lực bằng 0."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải thích bằng lực cân bằng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kết luận",
+              "expected_outcome": "Không thể kết luận quyển sách không chịu tác dụng của lực nào.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích",
+              "expected_outcome": "Quyển sách chịu trọng lực và phản lực của mặt bàn; hai lực này cân bằng nhau (hợp lực bằng 0) nên sách đứng yên.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho rằng vật đứng yên thì không có lực nào tác dụng.",
+        "Chỉ nêu một lực (trọng lực) mà quên phản lực của mặt bàn."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B14_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 14: Định luật 1 Newton",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-14-7-trang-28-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật 1 Newton",
+        "lực ma sát",
+        "máng nghiêng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 14: Định luật 1 Newton. Câu hỏi hỏi vật trượt xuống chân máng nghiêng rồi dừng trên máng ngang có vi phạm định luật 1 Newton không. Ý chính: định luật vẫn đúng, vật dừng do lực ma sát."
+    },
+    "raw_data": {
+      "raw_problem": "Khi một vật được thả từ đỉnh một máng nghiêng tới chân máng thì vật chỉ chuyển động trên máng ngang một đoạn rồi dừng lại. Trong trường hợp này có phải định luật 1 Newton không đúng hay không? Giải thích.",
+      "official_solution": "Định luật I Newton vẫn đúng. Nguyên nhân vật dừng lại là do có lực ma sát xuất hiện nên vật mới dừng lại."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật 1 Newton áp dụng cho vật không chịu lực hoặc hợp lực bằng 0; khi có lực ma sát (hợp lực khác 0) vật thay đổi vận tốc.",
+      "final_answer": "Định luật 1 Newton vẫn đúng; vật dừng lại là do lực ma sát (hợp lực khác 0) tác dụng lên vật trên máng ngang.",
+      "strategy_steps": [
+        "Bước 1: Kết luận định luật vẫn đúng.",
+        "Bước 2: Chỉ ra lực ma sát làm hợp lực khác 0 nên vật dừng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải thích bằng lực ma sát",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kết luận",
+              "expected_outcome": "Định luật 1 Newton vẫn đúng, không bị vi phạm.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích",
+              "expected_outcome": "Trên máng ngang vật chịu lực ma sát nên hợp lực khác 0, làm vật chuyển động chậm dần và dừng lại.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho rằng vật dừng là bằng chứng định luật 1 sai.",
+        "Quên nhắc đến lực ma sát."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B14_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 14: Định luật 1 Newton",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-14-8-trang-28-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "quán tính",
+        "dừng xe đột ngột",
+        "đồ chơi treo"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 14: Định luật 1 Newton. Câu hỏi đánh giá lời nói của em bé: mẹ dừng xe đột ngột làm đồ chơi treo ở đầu xe bay vào em. Ý chính: do quán tính đồ chơi bay về phía trước (xa em), nên em bé nói sai."
+    },
+    "raw_data": {
+      "raw_problem": "Một em bé ngồi trong xe đẩy nói rằng, mẹ dừng xe đột ngột làm đồ chơi treo ở đầu xe bay vào em. Em bé nói đúng hay sai?",
+      "official_solution": "Em bé nói sai. Vì khi mẹ dừng xe đột ngột thì đồ chơi treo ở đầu xe sẽ bay về phía trước."
+    },
+    "distilled_rubric": {
+      "core_concept": "Do quán tính, khi xe dừng đột ngột các vật trên xe có xu hướng tiếp tục chuyển động về phía trước.",
+      "final_answer": "Em bé nói sai: khi xe dừng đột ngột, do quán tính đồ chơi treo ở đầu xe bay về phía trước chứ không bay vào em.",
+      "strategy_steps": [
+        "Bước 1: Kết luận em bé nói sai.",
+        "Bước 2: Dùng quán tính để chỉ ra đồ chơi bay về phía trước."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải thích bằng quán tính",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kết luận",
+              "expected_outcome": "Em bé nói sai.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích",
+              "expected_outcome": "Do quán tính, khi xe dừng đột ngột đồ chơi tiếp tục chuyển động về phía trước nên không bay vào em.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho rằng đồ chơi bay về phía sau vào em.",
+        "Không nhắc đến quán tính."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B14_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 14: Định luật 1 Newton",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-14-9-trang-28-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "túi khí",
+        "quán tính",
+        "va chạm giao thông"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 14: Định luật 1 Newton. Câu hỏi giải thích sự cần thiết và lợi ích của túi khí trong ô tô. Ý chính: khi va chạm, túi khí phồng lên gần như ngay lập tức để người chỉ va vào túi khí chứ không va vào thành xe."
+    },
+    "raw_data": {
+      "raw_problem": "Hãy giải thích sự cần thiết và lợi ích của túi khí được trang bị trong ô tô.",
+      "official_solution": "Trong tình huống xảy ra va chạm giao thông, túi khí được bơm phồng gần như ngay lập tức với thời gian chỉ tính bằng miligiây, các bộ phận quan trọng trên cơ thể người ngồi trên xe sẽ được túi khí bảo vệ do chỉ va chạm vào túi khí mà không va chạm với thành xe."
+    },
+    "distilled_rubric": {
+      "core_concept": "Do quán tính, khi xe va chạm và dừng đột ngột, người trong xe tiếp tục lao về phía trước; túi khí giảm chấn động và bảo vệ người khỏi va đập vào thành xe.",
+      "final_answer": "Khi xe va chạm, người có xu hướng lao về phía trước do quán tính; túi khí bơm phồng gần như tức thì (cỡ miligiây) nên các bộ phận quan trọng của cơ thể chỉ va chạm vào túi khí mà không va vào thành xe, giảm chấn thương.",
+      "strategy_steps": [
+        "Bước 1: Nêu tình huống va chạm và quán tính của người trong xe.",
+        "Bước 2: Nêu túi khí bơm phồng gần như ngay lập tức.",
+        "Bước 3: Kết luận lợi ích bảo vệ cơ thể khỏi va chạm với thành xe."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải thích bằng quán tính",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Nêu tình huống cần thiết",
+              "expected_outcome": "Khi xe va chạm giao thông, người trong xe có xu hướng lao về phía trước do quán tính nên dễ va vào thành xe.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Nêu lợi ích",
+              "expected_outcome": "Túi khí phồng lên trong thời gian cỡ miligiây, các bộ phận quan trọng chỉ va chạm vào túi khí mà không va chạm với thành xe nên được bảo vệ.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ nói túi khí đỡ người mà không nêu nguyên nhân là quán tính.",
+        "Cho rằng túi khí giúp xe không bị va chạm."
+      ]
+    }
+  }
+]

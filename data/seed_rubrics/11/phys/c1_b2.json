@@ -1,0 +1,592 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B02_001",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B02_001",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 2: Mô tả dao động điều hoà",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-2-1-trang-6-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chu kì",
+        "tần số góc",
+        "dao động điều hoà"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 2: Mô tả dao động điều hoà. Câu hỏi trắc nghiệm tính tần số góc ω khi biết chu kì dao động T = 1 s. Phương pháp: áp dụng công thức ω = 2π / T."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm dao động điều hoà có chu kì T = 1 s. Tần số góc $\\omega$ của dao động là",
+      "options": {
+        "A": "$\\pi$ (rad/s).",
+        "B": "2 $\\pi$ (rad/s).",
+        "C": "1 (rad/s).",
+        "D": "2 (rad/s)."
+      },
+      "official_solution": "Đáp án đúng là: B\nTần số góc: $\\omega = \\frac{2\\pi}{T} = \\frac{2\\pi}{1} = 2\\pi\\text{ rad/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối liên hệ giữa chu kì $T$ và tần số góc $\\omega$ là $\\omega = \\frac{2\\pi}{T}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 2 $\\pi$ (rad/s).",
+      "explanation": "Tần số góc của dao động được tính bằng công thức $\\omega = \\frac{2\\pi}{T} = \\frac{2\\pi}{1} = 2\\pi\\text{ rad/s}$.",
+      "common_pitfalls": [
+        "Nhầm công thức $\\omega = \\frac{\\pi}{T}$ hoặc $\\omega = 2\\pi T$.",
+        "Quên nhân $\\pi$ khi tính toán."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B02_002",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B02_002",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 2: Mô tả dao động điều hoà",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-2-2-trang-6-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tần số góc",
+        "tần số",
+        "héc"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 2: Mô tả dao động điều hoà. Câu hỏi trắc nghiệm tính tần số f khi biết tần số góc ω = 10π rad/s. Phương pháp: f = ω / (2π)."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm dao động điều hoà có tần số góc $\\omega = 10\\pi\\text{ (rad/s)}$. Tần số của dao động là",
+      "options": {
+        "A": "5 Hz.",
+        "B": "10 Hz.",
+        "C": "20 Hz.",
+        "D": "5 $\\pi$ Hz."
+      },
+      "official_solution": "Đáp án đúng là: A\nTần số $f = \\frac{\\omega}{2\\pi} = \\frac{10\\pi}{2\\pi} = 5\\text{ Hz}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa tần số $f$ và tần số góc $\\omega$ là $f = \\frac{\\omega}{2\\pi}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 5 Hz.",
+      "explanation": "Tần số dao động là $f = \\frac{\\omega}{2\\pi} = \\frac{10\\pi}{2\\pi} = 5\\text{ Hz}$.",
+      "common_pitfalls": [
+        "Nhầm công thức $f = \\frac{2\\pi}{\\omega}$ (chu kì $T$).",
+        "Quên triệt tiêu $\\pi$ ở tử và mẫu."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B02_003",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B02_003",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 2: Mô tả dao động điều hoà",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-2-3-trang-6-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chu kì dao động",
+        "số dao động",
+        "thời gian"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 2: Mô tả dao động điều hoà. Tính chu kì của vật thực hiện 30 dao động trong thời gian 1 phút. Phương pháp: đổi phút ra giây và dùng T = t / N."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm dao động điều hoà. Trong thời gian 1 phút, vật thực hiện được 30 dao động. Chu kì dao động của chất điểm là",
+      "options": {
+        "A": "2 s.",
+        "B": "30 s.",
+        "C": "0,5 s.",
+        "D": "1 s."
+      },
+      "official_solution": "Đáp án đúng là: A\nChu kì $T = \\frac{t}{N} = \\frac{60}{30} = 2\\text{ s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chu kì là khoảng thời gian để vật thực hiện một dao động toàn phần: $T = \\frac{\\Delta t}{N}$ (với $\\Delta t$ đo bằng giây).",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 2 s.",
+      "explanation": "Đổi $1\\text{ phút} = 60\\text{ s}$. Chu kì dao động là $T = \\frac{60}{30} = 2\\text{ s}$.",
+      "common_pitfalls": [
+        "Quên đổi đơn vị phút ra giây dẫn đến tính $T = \\frac{1}{30}\\text{ s}$.",
+        "Lấy ngược tỉ số $N / t$ (tần số $f = 0,5\\text{ Hz}$).",
+        "Chọn nhầm $0,5\\text{ s}$ do nhầm giữa $T$ và $f$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B02_004",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B02_004",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 2: Mô tả dao động điều hoà",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-2-4-trang-6-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình li độ",
+        "tần số dao động"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 2: Mô tả dao động điều hoà. Tìm tần số dao động từ phương trình x = 5√3cos(10πt + π/3) (cm). Phương pháp: đọc ω = 10π rad/s rồi tính f = ω / (2π)."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm dao động điều hoà có phương trình li độ theo thời gian là: $x = 5\\sqrt{3}\\cos\\left(10\\pi t + \\frac{\\pi}{3}\\right)\\text{ (cm)}$. Tần số của dao động là",
+      "options": {
+        "A": "10 Hz.",
+        "B": "20 Hz.",
+        "C": "10 $\\pi$ Hz.",
+        "D": "5 Hz."
+      },
+      "official_solution": "Đáp án đúng là: D\nTừ phương trình xác định được tần số góc $\\omega = 10\\pi\\text{ rad/s} \\Rightarrow f = \\frac{\\omega}{2\\pi} = 5\\text{ Hz}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ phương trình $x = A\\cos(\\omega t + \\varphi)$, hệ số trước $t$ là tần số góc $\\omega$. Tần số dao động là $f = \\frac{\\omega}{2\\pi}$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: 5 Hz.",
+      "explanation": "Từ phương trình li độ, ta có $\\omega = 10\\pi\\text{ rad/s}$. Tần số dao động là $f = \\frac{\\omega}{2\\pi} = \\frac{10\\pi}{2\\pi} = 5\\text{ Hz}$.",
+      "common_pitfalls": [
+        "Nhầm tần số $f$ với tần số góc $\\omega$ (chọn $10\\text{ Hz}$ hoặc $10\\pi\\text{ Hz}$).",
+        "Bỏ quên hệ số $2$ ở mẫu."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B02_005",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B02_005",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 2: Mô tả dao động điều hoà",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-2-5-trang-6-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chu kì",
+        "phương trình dao động",
+        "tần số góc"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 2: Mô tả dao động điều hoà. Tính chu kì từ phương trình x = 6cos(4πt + π/3) (cm). Phương pháp: T = 2π / ω."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm dao động điều hoà có phương trình li độ theo thời gian là: $x = 6\\cos\\left(4\\pi t + \\frac{\\pi}{3}\\right)\\text{ (cm)}$. Chu kì của dao động là",
+      "options": {
+        "A": "4 s.",
+        "B": "2 s.",
+        "C": "0,25 s.",
+        "D": "0,5 s."
+      },
+      "official_solution": "Đáp án đúng là: D\nTừ phương trình xác định được tần số góc $\\omega = 4\\pi\\text{ rad/s} \\Rightarrow T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{4\\pi} = 0,5\\text{ s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hệ số của $t$ trong hàm cosin là $\\omega$. Chu kì dao động liên hệ với $\\omega$ qua công thức $T = \\frac{2\\pi}{\\omega}$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: 0,5 s.",
+      "explanation": "Từ phương trình ta có $\\omega = 4\\pi\\text{ rad/s}$. Chu kì dao động là $T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{4\\pi} = 0,5\\text{ s}$.",
+      "common_pitfalls": [
+        "Tính nhầm $T = \\frac{\\omega}{2\\pi} = 2\\text{ s}$ (đây là tần số $f = 2\\text{ Hz}$).",
+        "Nhầm chu kì với hệ số biên độ hoặc tần số góc."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B02_006",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B02_006",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 2: Mô tả dao động điều hoà",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-2-6-trang-6-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "li độ sau khoảng thời gian",
+        "đối xứng qua gốc toạ độ",
+        "chu kì dao động"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 2: Mô tả dao động điều hoà. Tại thời điểm t vật có li độ 6 cm và hướng về VTCB. Tìm trạng thái của vật sau 9 s = 1,5T. Phương pháp: dùng tính chất đối xứng qua O sau khoảng thời gian bán nguyên lần chu kì."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm dao động điều hoà có phương trình li độ theo thời gian là: $x = 10\\cos\\left(\\frac{\\pi}{3}t + \\frac{\\pi}{2}\\right)\\text{ (cm)}$. Tại thời điểm t vật có li độ 6 cm và đang hướng về vị trí cân bằng. Sau 9 s kể từ thời điểm t thì vật đi qua li độ",
+      "options": {
+        "A": "3 cm đang hướng về vị trí cân bằng",
+        "B": "-3 cm đang hướng về vị trí biên.",
+        "C": "6 cm đang hướng về vị trí biên.",
+        "D": "-6 cm đang hướng về vị trí cân bằng."
+      },
+      "official_solution": "Đáp án đúng là: D\nChu kì $T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{\\pi/3} = 6\\text{ s} \\Rightarrow \\Delta t = 9\\text{ s} = 1,5T = T + \\frac{T}{2}$.\nSau khoảng thời gian $\\Delta t = 1,5T$, trạng thái của vật sẽ đối xứng qua gốc toạ độ (ngược pha so với thời điểm $t$):\nLi độ đổi dấu thành $x' = -x = -6\\text{ cm}$ và vận tốc đổi dấu hướng về vị trí cân bằng (ngược chiều chuyển động cũ, nhưng vì $x'$ âm nên chuyển động theo chiều dương tức là vẫn đang hướng về vị trí cân bằng)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sau khoảng thời gian bằng một số bán nguyên lần chu kì $\\Delta t = (k + 0,5)T$, vectơ quay quay thêm góc lẻ lần $\\pi$, chất điểm có trạng thái đối xứng qua gốc toạ độ: $x' = -x$ và $v' = -v$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: -6 cm đang hướng về vị trí cân bằng.",
+      "explanation": "Chu kì $T = \\frac{2\\pi}{\\pi/3} = 6\\text{ s}$. Khoảng thời gian $\\Delta t = 9\\text{ s} = 1,5T$. Sau $1,5T$, vật ở vị trí đối xứng qua gốc toạ độ so với thời điểm ban đầu: $x' = -6\\text{ cm}$ và vectơ vận tốc đổi chiều. Vì ở li độ âm và vận tốc dương nên vật đang hướng về vị trí cân bằng.",
+      "common_pitfalls": [
+        "Cho rằng vận tốc đổi chiều thì chuyển động phải hướng về biên âm.",
+        "Tính sai chu kì $T$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B02_007",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B02_007",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 2: Mô tả dao động điều hoà",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-2-7-trang-7-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "thời gian chuyển động",
+        "vòng tròn lượng giác",
+        "quãng đường trong dao động"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 2: Mô tả dao động điều hoà. Tính thời gian để vật đi được quãng đường 2,5 cm kể từ t = 0 theo phương trình x = 5cos(10πt - π/2) (cm). Phương pháp: xác định trạng thái ban đầu và dùng trục phân bố thời gian từ 0 đến A/2."
+    },
+    "raw_data": {
+      "raw_problem": "Phương trình dao động điều hoà của một vật là $x = 5\\cos\\left(10\\pi t - \\frac{\\pi}{2}\\right)\\text{ (cm)}$. Tính thời gian để vật đó đi được quãng đường 2,5 cm kể từ thời điểm t = 0.",
+      "official_solution": "Chu kì: $T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{10\\pi} = 0,2\\text{ s}$.\nTại thời điểm ban đầu $t = 0$: $x_1 = 5\\cos\\left(-\\frac{\\pi}{2}\\right) = 0\\text{ cm}$ và vận tốc $v > 0$ (vật qua vị trí cân bằng theo chiều dương).\nĐể đi được quãng đường $s = 2,5\\text{ cm} = \\frac{A}{2}$, vật đi từ $x_1 = 0$ đến $x_2 = 2,5\\text{ cm}$.\nThời gian chuyển động là: $t = \\frac{T}{12} = \\frac{0,2}{12} = \\frac{1}{60}\\text{ s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thời gian ngắn nhất để vật dao động điều hoà đi từ vị trí cân bằng $x = 0$ đến vị trí $x = \\frac{A}{2}$ là $\\Delta t = \\frac{T}{12}$.",
+      "final_answer": "$t = \\frac{1}{60}\\text{ s}$.",
+      "strategy_steps": [
+        "Bước 1: Tính chu kì dao động $T = \\frac{2\\pi}{\\omega}$.",
+        "Bước 2: Xác định toạ độ ban đầu $x_1$ và chiều chuyển động lúc $t = 0$.",
+        "Bước 3: Xác định toạ độ đích $x_2$ sau khi đi được quãng đường $s = 2,5\\text{ cm}$.",
+        "Bước 4: Sử dụng sơ đồ thời gian hoặc vòng tròn lượng giác để tính khoảng thời gian tương ứng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng trục thời gian / vòng tròn lượng giác",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính chu kì dao động",
+              "expected_outcome": "Tính được chu kì $T = \\frac{2\\pi}{10\\pi} = 0,2\\text{ s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định trạng thái ban đầu và đích",
+              "expected_outcome": "Tại $t = 0$, $x_1 = 0$ và $v > 0$. Quãng đường $2,5\\text{ cm} = \\frac{A}{2}$ nên vật chuyển động từ $0$ đến $2,5\\text{ cm}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính thời gian chuyển động",
+              "expected_outcome": "Thời gian từ VTCB đến $\\frac{A}{2}$ là $\\Delta t = \\frac{T}{12} = \\frac{0,2}{12} = \\frac{1}{60}\\text{ s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng chuyển động thẳng đều $t = s / v$ thay vì dùng trục thời gian dao động điều hoà.",
+        "Nhầm thời gian từ 0 đến $A/2$ là $T/6$ hoặc $T/8$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B02_008",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B02_008",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 2: Mô tả dao động điều hoà",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-2-8-trang-7-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị li độ thời gian",
+        "phương trình dao động",
+        "li độ tại các thời điểm"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 2: Mô tả dao động điều hoà. Dựa vào đồ thị Hình 2.1: xác định A, T, pha ban đầu, viết phương trình dao động và tìm li độ tại 0,4 s, 0,6 s, 0,8 s."
+    },
+    "raw_data": {
+      "raw_problem": "Đồ thị li độ theo thời gian của một chất điểm dao động điều hoà được mô tả như Hình 2.1.\na) Xác định biên độ, chu kì và pha ban đầu của dao động.\nb) Viết phương trình dao động.\nc) Xác định li độ của chất điểm tại các thời điểm 0,4 s, 0,6 s và 0,8 s.",
+      "official_solution": "a) Từ đồ thị Hình 2.1:\n- Biên độ: $A = 20\\text{ cm}$.\n- Chu kì: Thời gian thực hiện một dao động toàn phần là $T = 0,8\\text{ s}$.\n- Tại $t = 0$, chất điểm ở vị trí biên âm $x = -A = -20\\text{ cm}$ nên pha ban đầu $\\varphi = \\pi\\text{ rad}$.\nb) Tần số góc: $\\omega = \\frac{2\\pi}{T} = \\frac{2\\pi}{0,8} = 2,5\\pi\\text{ rad/s}$.\nPhương trình dao động: $x = 20\\cos(2,5\\pi t + \\pi)\\text{ (cm)}$.\nc) Li độ của chất điểm tại các thời điểm:\n- Khi $t = 0,4\\text{ s} = \\frac{T}{2}$: $x = 20\\text{ cm}$.\n- Khi $t = 0,6\\text{ s} = \\frac{3T}{4}$: $x = 0\\text{ cm}$.\n- Khi $t = 0,8\\text{ s} = T$: $x = -20\\text{ cm}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khai thác đồ thị $x - t$: đỉnh cao nhất cho biên độ $A$, khoảng thời gian giữa các điểm lặp lại trạng thái cho chu kì $T$, vị trí ban đầu cho pha ban đầu $\\varphi$.",
+      "final_answer": "$a)$ $A = 20\\text{ cm}$, $T = 0,8\\text{ s}$, $\\varphi = \\pi\\text{ rad}$; $b)$ $x = 20\\cos(2,5\\pi t + \\pi)\\text{ (cm)}$; $c)$ $x(0,4\\text{ s}) = 20\\text{ cm}$; $x(0,6\\text{ s}) = 0\\text{ cm}$; $x(0,8\\text{ s}) = -20\\text{ cm}$.",
+      "strategy_steps": [
+        "Bước 1: Đọc biên độ $A$ và chu kì $T$ từ các điểm đặc biệt trên đồ thị; xác định pha ban đầu $\\varphi$ tại $t = 0$.",
+        "Bước 2: Tính $\\omega = 2\\pi / T$ và viết phương trình dao động dưới dạng $x = A\\cos(\\omega t + \\varphi)$.",
+        "Bước 3: Đọc trực tiếp trên đồ thị hoặc thay các giá trị $t = 0,4\\text{ s}, 0,6\\text{ s}, 0,8\\text{ s}$ vào phương trình để tìm li độ tương ứng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đọc trực tiếp từ đồ thị và suy luận",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Xác định đúng $A = 20\\text{ cm}$, $T = 0,8\\text{ s}$, và $\\varphi = \\pi\\text{ rad}$ (vì tại $t = 0$ vật ở biên âm $x = -20\\text{ cm}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Tính được $\\omega = \\frac{2\\pi}{0,8} = 2,5\\pi\\text{ rad/s}$ và viết đúng phương trình $x = 20\\cos(2,5\\pi t + \\pi)\\text{ (cm)}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "Xác định đúng li độ tại 3 thời điểm: tại $t = 0,4\\text{ s} \\Rightarrow x = 20\\text{ cm}$; tại $t = 0,6\\text{ s} \\Rightarrow x = 0\\text{ cm}$; tại $t = 0,8\\text{ s} \\Rightarrow x = -20\\text{ cm}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Xác định nhầm chu kì là $0,4\\text{ s}$ (đây là nửa chu kì từ biên âm đến biên dương).",
+        "Nhầm dấu pha ban đầu tại biên âm."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B02_009",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B02_009",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 2: Mô tả dao động điều hoà",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-2-9-trang-7-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "độ lệch pha",
+        "đồ thị hai dao động",
+        "viết phương trình dao động"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 2: Mô tả dao động điều hoà. Dựa vào đồ thị Hình 2.2: xác định độ lệch pha giữa hai dao động và viết phương trình dao động của hai chất điểm."
+    },
+    "raw_data": {
+      "raw_problem": "Đồ thị li độ theo thời gian $x_1, x_2$ của hai chất điểm dao động điều hoà được mô tả như Hình 2.2.\na) Xác định độ lệch pha giữa hai dao động.\nb) Viết phương trình dao động của hai chất điểm.",
+      "official_solution": "a) Từ đồ thị Hình 2.2, ta thấy:\n- Độ lệch pha theo thời gian: $x_1$ đạt đỉnh sớm hơn $x_2$ một khoảng thời gian là $\\Delta t = \\frac{T}{4}$.\n- Độ lệch pha theo góc: $\\Delta\\varphi = \\frac{2\\pi}{T} \\cdot \\Delta t = \\frac{2\\pi}{T} \\cdot \\frac{T}{4} = \\frac{\\pi}{2}\\text{ rad}$ ($x_1$ sớm pha hơn $x_2$ là $\\frac{\\pi}{2}\\text{ rad}$).\nb) Thông số hai dao động:\n- $A_1 = 20\\text{ cm}, A_2 = 10\\text{ cm}, T_1 = T_2 = 0,8\\text{ s} \\Rightarrow \\omega_1 = \\omega_2 = \\frac{2\\pi}{0,8} = 2,5\\pi\\text{ rad/s}$.\n- Tại $t = 0$, $x_1 = 0$ và đang hướng về phía biên dương $\\Rightarrow \\varphi_1 = -\\frac{\\pi}{2}\\text{ rad}$.\n- Tại $t = 0$, $x_2 = -10\\text{ cm} = -A_2$ (ở vị trí biên âm) $\\Rightarrow \\varphi_2 = -\\pi\\text{ rad}$ (hoặc $\\pi\\text{ rad}$).\nPhương trình dao động của hai chất điểm:\n$x_1 = 20\\cos\\left(2,5\\pi t - \\frac{\\pi}{2}\\right)\\text{ (cm)}$;\n$x_2 = 10\\cos\\left(2,5\\pi t - \\pi\\right)\\text{ (cm)}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ lệch thời gian giữa hai trạng thái cùng tính chất (như cùng qua VTCB theo chiều dương, hoặc cùng đạt cực đại) tương ứng với độ lệch pha $\\Delta\\varphi = \\omega\\Delta t$.",
+      "final_answer": "$a)$ Hai dao động vuông pha, $x_1$ sớm pha hơn $x_2$ góc $\\frac{\\pi}{2}\\text{ rad}$; $b)$ $x_1 = 20\\cos\\left(2,5\\pi t - \\frac{\\pi}{2}\\right)\\text{ (cm)}$; $x_2 = 10\\cos\\left(2,5\\pi t - \\pi\\right)\\text{ (cm)}$.",
+      "strategy_steps": [
+        "Bước 1: So sánh đỉnh cực đại hoặc điểm qua VTCB của $x_1$ và $x_2$ để tìm độ lệch thời gian $\\Delta t = T/4$, suy ra độ lệch pha $\\Delta\\varphi = \\frac{\\pi}{2}$.",
+        "Bước 2: Đọc biên độ $A_1, A_2$ và chu kì $T$ của từng đường.",
+        "Bước 3: Xác định pha ban đầu $\\varphi_1, \\varphi_2$ từ vị trí và chiều chuyển động lúc $t = 0$ rồi lập phương trình."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích đồ thị dao động kết hợp vectơ quay",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Chỉ ra độ lệch thời gian giữa hai đường là $\\Delta t = \\frac{T}{4}$, do đó độ lệch pha là $\\Delta\\varphi = \\frac{2\\pi}{T} \\cdot \\frac{T}{4} = \\frac{\\pi}{2}\\text{ rad}$ ($x_1$ vuông pha và sớm pha hơn $x_2$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Xác định đúng $A_1 = 20\\text{ cm}, \\omega = 2,5\\pi\\text{ rad/s}, \\varphi_1 = -\\frac{\\pi}{2}\\text{ rad} \\Rightarrow x_1 = 20\\cos(2,5\\pi t - \\frac{\\pi}{2})\\text{ (cm)}$ và $A_2 = 10\\text{ cm}, \\varphi_2 = -\\pi\\text{ rad} \\Rightarrow x_2 = 10\\cos(2,5\\pi t - \\pi)\\text{ (cm)}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Kết luận ngược thứ tự sớm pha / trễ pha ($x_2$ sớm pha hơn $x_1$).",
+        "Nhầm biên độ của đường 1 và đường 2."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B02_010",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B02_010",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 2: Mô tả dao động điều hoà",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-2-10-trang-7-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "quãng đường",
+        "chu kì",
+        "viết phương trình dao động",
+        "pha ban đầu"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 2: Mô tả dao động điều hoà. Viết phương trình dao động của chất điểm có chu kì T = 2 s, đi được quãng đường 60 cm trong 3 s, lúc t = 0 qua VTCB theo chiều dương."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm dao động điều hoà với chu kì T = 2 s. Trong 3 s vật đi được quãng đường 60 cm. Khi t = 0 vật đi qua vị trí cân bằng và hướng về vị trí biên dương. Hãy viết phương trình dao động của vật.",
+      "official_solution": "Chu kì $T = 2\\text{ s} \\Rightarrow \\omega = \\frac{2\\pi}{T} = \\pi\\text{ rad/s}$.\nThời gian $t = 3\\text{ s} = 1,5T = T + 0,5T$.\nTrong khoảng thời gian bất kì bằng $T$, quãng đường đi được là $4A$.\nTrong khoảng thời gian bất kì bằng $0,5T$, quãng đường đi được luôn là $2A$.\nDo vậy quãng đường đi được sau 3 s là: $s = 4A + 2A = 6A = 60\\text{ cm} \\Rightarrow A = 10\\text{ cm}$.\nTại thời điểm $t = 0$, vật đi qua vị trí cân bằng theo chiều dương $\\Rightarrow \\varphi = -\\frac{\\pi}{2}\\text{ rad}$.\nPhương trình dao động của vật là: $x = 10\\cos\\left(\\pi t - \\frac{\\pi}{2}\\right)\\text{ (cm)}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trong thời gian $1,5T$, quãng đường luôn bằng $6A$ bất kể vị trí xuất phát. Kết hợp điều kiện ban đầu để xác định pha ban đầu $\\varphi$.",
+      "final_answer": "$x = 10\\cos\\left(\\pi t - \\frac{\\pi}{2}\\right)\\text{ (cm)}$.",
+      "strategy_steps": [
+        "Bước 1: Tính tần số góc $\\omega = \\frac{2\\pi}{T}$.",
+        "Bước 2: Phân tích thời gian $t = 3\\text{ s} = 1,5T$, áp dụng tính chất quãng đường $s = 6A$ để tìm biên độ $A$.",
+        "Bước 3: Xác định pha ban đầu $\\varphi$ từ trạng thái $t = 0$ qua VTCB theo chiều dương.",
+        "Bước 4: Tổng hợp phương trình li độ hoàn chỉnh."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích quãng đường theo chu kì và điều kiện biên",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm tần số góc và biên độ",
+              "expected_outcome": "Tính được $\\omega = \\pi\\text{ rad/s}$. Phân tích $3\\text{ s} = 1,5T \\Rightarrow s = 6A = 60\\text{ cm} \\Rightarrow A = 10\\text{ cm}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định pha ban đầu",
+              "expected_outcome": "Tại $t = 0$, $x = 0$ và $v > 0 \\Rightarrow \\varphi = -\\frac{\\pi}{2}\\text{ rad}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Viết phương trình dao động",
+              "expected_outcome": "Kết luận phương trình dao động: $x = 10\\cos\\left(\\pi t - \\frac{\\pi}{2}\\right)\\text{ (cm)}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm dấu pha ban đầu: qua VTCB theo chiều dương thì $\\varphi = -\\frac{\\pi}{2}$ chứ không phải $+\\frac{\\pi}{2}$.",
+        "Chia nhầm $60 / 3 = 20$ rồi gán cho $A$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B02_011",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B02_011",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 2: Mô tả dao động điều hoà",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-2-11-trang-7-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "quãng đường trong khoảng thời gian",
+        "chu kì",
+        "phương trình dao động"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 2: Mô tả dao động điều hoà. Tính quãng đường đi được từ t1 = 1 s đến t2 = 2,5 s của chất điểm có phương trình x = 10cos(2πt + 5π/6) (cm)."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm dao động điều hoà theo phương trình $x = 10\\cos\\left(2\\pi t + \\frac{5\\pi}{6}\\right)\\text{ (cm)}$. Tính quãng đường vật đi được trong khoảng thời gian từ $t_1 = 1\\text{ s}$ đến $t_2 = 2,5\\text{ s}$.",
+      "official_solution": "Chu kì của dao động: $T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{2\\pi} = 1\\text{ s}$.\nKhoảng thời gian khảo sát: $\\Delta t = t_2 - t_1 = 2,5 - 1 = 1,5\\text{ s} = 1,5T = T + \\frac{T}{2}$.\nTrong khoảng thời gian $\\Delta t = T$, vật luôn đi được quãng đường $s_T = 4A$.\nTrong khoảng thời gian $\\Delta t = \\frac{T}{2}$, vật luôn đi được quãng đường $s_{T/2} = 2A$.\nDo đó, tổng quãng đường vật đi được trong khoảng thời gian từ $t_1$ đến $t_2$ là:\n$s = 4A + 2A = 6A = 6 \\cdot 10 = 60\\text{ cm}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trong khoảng thời gian $\\Delta t = nT + 0,5T$, quãng đường đi được không phụ thuộc vào trạng thái ban đầu và luôn bằng $s = n \\cdot 4A + 2A$.",
+      "final_answer": "$s = 60\\text{ cm}$.",
+      "strategy_steps": [
+        "Bước 1: Tính chu kì dao động $T = \\frac{2\\pi}{\\omega}$ và nhận diện biên độ $A = 10\\text{ cm}$.",
+        "Bước 2: Tính khoảng thời gian $\\Delta t = t_2 - t_1$ và phân tích theo chu kì $T$.",
+        "Bước 3: Sử dụng tính chất quãng đường đi được trong $T$ và $T/2$ để tính tổng quãng đường."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích khoảng thời gian theo số chu kì",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định chu kì và khoảng thời gian",
+              "expected_outcome": "Tính được $T = 1\\text{ s}$ và $\\Delta t = 2,5 - 1 = 1,5\\text{ s} = T + 0,5T$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính quãng đường chuyển động",
+              "expected_outcome": "Quãng đường đi được trong $1T$ là $4A$, trong $0,5T$ là $2A$. Tổng quãng đường là $s = 6A = 6 \\cdot 10 = 60\\text{ cm}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy hiệu hai toạ độ $|x_2 - x_1|$ thay vì tính độ dài quỹ đạo đã đi (độ dịch chuyển khác quãng đường).",
+        "Tính nhầm chu kì $T$."
+      ]
+    }
+  }
+]

@@ -1,0 +1,671 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B19_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 19: Lôgarit",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-11-trang-10-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tính giá trị lôgarit",
+        "lôgarit thập phân",
+        "hiệu hai lôgarit",
+        "lũy thừa cơ số chứa lôgarit"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 19: Lôgarit. Bài 6.11: Tính: a) log_2(1/64); b) log 1000; c) log_5 1250 - log_5 10; d) 4^(log_2 3)."
+    },
+    "raw_data": {
+      "raw_problem": "Tính:\n$a)$ $\\log_2 \\frac{1}{64}$;\n$b)$ $\\log 1\\,000$;\n$c)$ $\\log_5 1\\,250 - \\log_5 10$;\n$d)$ $4^{\\log_2 3}$.",
+      "official_solution": "a) $\\log_2 \\frac{1}{64} = \\log_2 2^{-6} = -6$.\n\nb) $\\log 1\\,000 = \\log 10^3 = 3$.\n\nc) $\\log_5 1\\,250 - \\log_5 10 = \\log_5 \\frac{1\\,250}{10} = \\log_5 125 = \\log_5 5^3 = 3$.\n\nd) $4^{\\log_2 3} = \\left(2^2\\right)^{\\log_2 3} = \\left(2^{\\log_2 3}\\right)^2 = 3^2 = 9$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các tính chất cơ bản của lôgarit: $\\log_a a^b = b$, $\\log_a x - \\log_a y = \\log_a \\frac{x}{y}$ và $a^{\\log_a b} = b$.",
+      "final_answer": "$a)$ $-6$; $b)$ $3$; $c)$ $3$; $d)$ $9$",
+      "strategy_steps": [
+        "Ý a: Đưa 1/64 về 2^(-6) và áp dụng công thức log_a a^b = b.",
+        "Ý b: Đưa 1000 về 10^3 của lôgarit thập phân.",
+        "Ý c: Chuyển hiệu hai lôgarit cùng cơ số thành lôgarit của một thương.",
+        "Ý d: Biến đổi cơ số 4 = 2^2 rồi áp dụng hằng đẳng thức a^(log_a b) = b."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tính chất và định nghĩa lôgarit",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính câu a",
+              "sub_question": "a",
+              "step_description": "Biến đổi log_2(1/64) = -6",
+              "expected_outcome": "$\\log_2 \\frac{1}{64} = -6$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính câu b",
+              "sub_question": "b",
+              "step_description": "Biến đổi log 1000 = 3",
+              "expected_outcome": "$\\log 1\\,000 = 3$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính câu c",
+              "sub_question": "c",
+              "step_description": "Áp dụng công thức hiệu lôgarit thành log_5(125) = 3",
+              "expected_outcome": "$\\log_5 1\\,250 - \\log_5 10 = 3$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính câu d",
+              "sub_question": "d",
+              "step_description": "Biến đổi 4^(log_2 3) = (2^(log_2 3))^2 = 3^2 = 9",
+              "expected_outcome": "$4^{\\log_2 3} = 9$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm log 1000 là căn bậc hai hoặc tính nhầm số 0.",
+        "Tính sai $4^{\\log_2 3} = 2 \\cdot 3 = 6$ thay vì $3^2 = 9$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B19_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 19: Lôgarit",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-12-trang-10-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "chứng minh đẳng thức lôgarit",
+        "lôgarit của một tích",
+        "lôgarit tự nhiên ln"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 19: Lôgarit. Bài 6.12: Chứng minh rằng: a) log_a (x + sqrt(x^2 - 1)) + log_a (x - sqrt(x^2 - 1)) = 0; b) ln(1 + e^(2x)) = 2x + ln(1 + e^(-2x))."
+    },
+    "raw_data": {
+      "raw_problem": "Chứng minh rằng:\n$a)$ $\\log_a \\left(x + \\sqrt{x^2 - 1}\\right) + \\log_a \\left(x - \\sqrt{x^2 - 1}\\right) = 0$ ($x \\ge 1$);\n$b)$ $\\ln \\left(1 + e^{2x}\\right) = 2x + \\ln \\left(1 + e^{-2x}\\right)$.",
+      "official_solution": "a) Áp dụng tính chất tổng hai lôgarit cùng cơ số:\n$\\log_a \\left(x + \\sqrt{x^2 - 1}\\right) + \\log_a \\left(x - \\sqrt{x^2 - 1}\\right) = \\log_a \\left[\\left(x + \\sqrt{x^2 - 1}\\right)\\left(x - \\sqrt{x^2 - 1}\\right)\\right]$\n$= \\log_a \\left[x^2 - (x^2 - 1)\\right] = \\log_a 1 = 0$.\nVậy đẳng thức được chứng minh.\n\nb) Biến đổi vế phải (hoặc vế trái):\n$2x + \\ln \\left(1 + e^{-2x}\\right) = \\ln e^{2x} + \\ln \\left(1 + e^{-2x}\\right)$\n$= \\ln \\left[e^{2x} \\left(1 + e^{-2x}\\right)\\right] = \\ln \\left(e^{2x} + e^{2x - 2x}\\right) = \\ln \\left(e^{2x} + e^0\\right) = \\ln \\left(1 + e^{2x}\\right)$.\nVậy đẳng thức được chứng minh."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tổng hai lôgarit bằng lôgarit của một tích và biểu diễn số thực $2x = \\ln e^{2x}$.",
+      "final_answer": "Cả hai đẳng thức đều được chứng minh",
+      "strategy_steps": [
+        "Ý a: Gộp tổng hai lôgarit thành lôgarit của tích, dùng hằng đẳng thức a^2 - b^2 rút gọn thành log_a 1 = 0.",
+        "Ý b: Biến đổi 2x = ln(e^(2x)), gộp tổng hai logarit thành logarit của tích và nhân phân phối để thu được vế trái."
+      ],
+      "methods": [
+        {
+          "method_name": "Biến đổi tương đương sử dụng công thức lôgarit của tích",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh đẳng thức câu a",
+              "sub_question": "a",
+              "step_description": "Nhân hai biểu thức liên hợp được 1 và suy ra log_a 1 = 0",
+              "expected_outcome": "$\\log_a \\left[x^2 - (x^2 - 1)\\right] = \\log_a 1 = 0$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh đẳng thức câu b",
+              "sub_question": "b",
+              "step_description": "Biểu diễn 2x = ln(e^(2x)) rồi gộp tích để ra ln(1 + e^(2x))",
+              "expected_outcome": "$\\ln \\left[e^{2x} (1 + e^{-2x})\\right] = \\ln (1 + e^{2x})$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đổi dấu khi phá ngoặc $x^2 - (x^2 - 1) = 1$.",
+        "Nhầm $e^0 = 0$ thay vì $e^0 = 1$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B19_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 19: Lôgarit",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-13-trang-10-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tính lôgarit theo giá trị cho trước",
+        "công thức đổi cơ số",
+        "tách thừa số nguyên tố"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 19: Lôgarit. Bài 6.13: Biết log_2 3 xấp xỉ 1.585. Hãy tính: a) log_2 48; b) log_4 27."
+    },
+    "raw_data": {
+      "raw_problem": "Biết $\\log_2 3 \\approx 1,585$. Hãy tính:\n$a)$ $\\log_2 48$;\n$b)$ $\\log_4 27$.",
+      "official_solution": "a) Ta có $48 = 2^4 \\cdot 3$.\n$\\log_2 48 = \\log_2 \\left(2^4 \\cdot 3\\right) = \\log_2 2^4 + \\log_2 3 = 4 + \\log_2 3 \\approx 4 + 1,585 = 5,585$.\n\nb) Áp dụng công thức đổi cơ số:\n$\\log_4 27 = \\frac{\\log_2 27}{\\log_2 4} = \\frac{\\log_2 3^3}{\\log_2 2^2} = \\frac{3\\log_2 3}{2} = \\frac{3}{2}\\log_2 3 \\approx \\frac{3}{2} \\cdot 1,585 = 2,3775$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân tích biểu thức lôgarit theo thừa số nguyên tố và áp dụng công thức đổi cơ số $\\log_a b = \\frac{\\log_c b}{\\log_c a}$.",
+      "final_answer": "$a)$ $5,585$; $b)$ $2,3775$",
+      "strategy_steps": [
+        "Ý a: Tách 48 thành 16 * 3 rồi chuyển thành 4 + log_2 3.",
+        "Ý b: Đổi cơ số về cơ số 2: log_4 27 = (3/2) * log_2 3 rồi thay số."
+      ],
+      "methods": [
+        {
+          "method_name": "Đổi cơ số và tách tích thừa số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính câu a",
+              "sub_question": "a",
+              "step_description": "Tách log_2 48 = 4 + log_2 3 và tính được 5.585",
+              "expected_outcome": "$\\log_2 48 \\approx 5,585$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính câu b",
+              "sub_question": "b",
+              "step_description": "Đổi về cơ số 2 được (3/2)*log_2 3 và tính ra 2.3775",
+              "expected_outcome": "$\\log_4 27 \\approx 2,3775$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tách sai $48 = 16 \\cdot 3$ thành các số không lũy thừa của 2.",
+        "Nhầm công thức đổi cơ số đưa mẫu và tử đảo ngược."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B19_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 19: Lôgarit",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-14-trang-10-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "biểu diễn lôgarit theo a và b",
+        "đổi cơ số trung gian",
+        "cơ số 5"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 19: Lôgarit. Bài 6.14: Đặt a = log_3 5, b = log_4 5. Hãy biểu diễn log_15 10 theo a và b."
+    },
+    "raw_data": {
+      "raw_problem": "Đặt $a = \\log_3 5$, $b = \\log_4 5$. Hãy biểu diễn $\\log_{15} 10$ theo $a$ và $b$.",
+      "official_solution": "Chọn cơ số trung gian là $5$:\n$\\log_{15} 10 = \\frac{\\log_5 10}{\\log_5 15} = \\frac{\\log_5 (2 \\cdot 5)}{\\log_5 (3 \\cdot 5)} = \\frac{\\log_5 2 + \\log_5 5}{\\log_5 3 + \\log_5 5} = \\frac{\\log_5 2 + 1}{\\log_5 3 + 1}$.\nTheo giả thiết:\n$a = \\log_3 5 \\implies \\log_5 3 = \\frac{1}{a}$.\n$b = \\log_4 5 \\implies \\log_5 4 = \\frac{1}{b} \\iff 2\\log_5 2 = \\frac{1}{b} \\iff \\log_5 2 = \\frac{1}{2b}$.\nThay vào biểu thức:\n$\\log_{15} 10 = \\frac{\\frac{1}{2b} + 1}{\\frac{1}{a} + 1} = \\frac{\\frac{1 + 2b}{2b}}{\\frac{a + 1}{a}} = \\frac{a(2b + 1)}{2b(a + 1)}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Kỹ thuật chọn cơ số trung gian phù hợp (ở đây là số 5 xuất hiện ở cả hai giả thiết) để chuyển đổi các lôgarit.",
+      "final_answer": "$\\frac{a(2b + 1)}{2b(a + 1)}$",
+      "strategy_steps": [
+        "Nhận thấy cơ số 5 xuất hiện trong cả hai giả thiết a và b, chuyển log_15 10 về cơ số 5.",
+        "Biểu diễn log_5 3 = 1/a và log_5 2 = 1/(2b).",
+        "Thay vào và quy đồng rút gọn phân thức phức hợp."
+      ],
+      "methods": [
+        {
+          "method_name": "Đổi cơ số trung gian về cơ số 5",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chuyển về cơ số 5",
+              "step_description": "Biểu diễn log_15 10 = (log_5 2 + 1) / (log_5 3 + 1)",
+              "expected_outcome": "Biểu thức theo $\\log_5 2$ và $\\log_5 3$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Biểu diễn log_5 2 và log_5 3 theo a, b",
+              "step_description": "Rút ra log_5 3 = 1/a và log_5 2 = 1/(2b)",
+              "expected_outcome": "$\\log_5 3 = \\frac{1}{a}, \\log_5 2 = \\frac{1}{2b}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Quy đồng và rút gọn",
+              "step_description": "Thay vào và rút gọn phân thức tìm được kết quả",
+              "expected_outcome": "$\\log_{15} 10 = \\frac{a(2b + 1)}{2b(a + 1)}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên hệ số 2 trong $\\log_5 4 = 2\\log_5 2$ dẫn đến lấy $\\log_5 2 = \\frac{1}{b}$.",
+        "Quy đồng sai phân số tầng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B19_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 19: Lôgarit",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-15-trang-10-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tìm log theo a",
+        "cơ số 2",
+        "đổi cơ số"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 19: Lôgarit. Bài 6.15: Tìm log_49 32, biết log_2 14 = a."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm $\\log_{49} 32$, biết $\\log_2 14 = a$.",
+      "official_solution": "Ta có:\n$\\log_{49} 32 = \\frac{\\log_2 32}{\\log_2 49} = \\frac{\\log_2 2^5}{\\log_2 7^2} = \\frac{5}{2\\log_2 7}$.\nMặt khác:\n$a = \\log_2 14 = \\log_2 (2 \\cdot 7) = \\log_2 2 + \\log_2 7 = 1 + \\log_2 7 \\implies \\log_2 7 = a - 1$.\nThay vào biểu thức trên, ta được:\n$\\log_{49} 32 = \\frac{5}{2(a - 1)}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đổi cơ số về cơ số 2 và biểu diễn đại lượng theo tham số $a$.",
+      "final_answer": "$\\frac{5}{2(a - 1)}$",
+      "strategy_steps": [
+        "Đổi log_49 32 về cơ số 2 được 5 / (2 * log_2 7).",
+        "Phân tích giả thiết a = log_2 14 = 1 + log_2 7 để rút ra log_2 7 = a - 1.",
+        "Thay vào tìm kết quả theo a."
+      ],
+      "methods": [
+        {
+          "method_name": "Đưa về cơ số 2",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Biểu diễn log_49 32 theo log_2 7",
+              "step_description": "Đổi về cơ số 2 tính được 5 / (2 * log_2 7)",
+              "expected_outcome": "$\\log_{49} 32 = \\frac{5}{2\\log_2 7}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Rút log_2 7 theo a và kết luận",
+              "step_description": "Từ log_2 14 = a suy ra log_2 7 = a - 1 và thay vào kết luận",
+              "expected_outcome": "$\\log_{49} 32 = \\frac{5}{2(a - 1)}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm số mũ $49 = 7^2$ đưa ra ngoài thành $2$ ở mẫu, nhưng nhầm đưa lên tử.",
+        "Quên trừ 1: lấy $\\log_2 7 = a$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B19_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 19: Lôgarit",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-16-trang-10-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "so sánh lôgarit",
+        "so sánh qua số trung gian",
+        "đổi cơ số mũ"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 19: Lôgarit. Bài 6.16: So sánh các số: a) log_3 4 và log_4 (1/3); b) 2^(log_6 3) và 3^(log_6 (1/2))."
+    },
+    "raw_data": {
+      "raw_problem": "So sánh các số sau:\n$a)$ $\\log_3 4$ và $\\log_4 \\frac{1}{3}$;\n$b)$ $2^{\\log_6 3}$ và $3^{\\log_6 \\frac{1}{2}}$.",
+      "official_solution": "a) Ta so sánh với số trung gian là $1$ (hoặc $0$):\nTa có $\\log_3 4 > \\log_3 3 = 1 > 0$;\nTrong khi đó $\\log_4 \\frac{1}{3} = -\\log_4 3 < 0$.\nVì $\\log_3 4 > 0$ và $\\log_4 \\frac{1}{3} < 0$, nên $\\log_3 4 > \\log_4 \\frac{1}{3}$.\n\nb) Áp dụng tính chất hoán vị cơ số và biểu thức dưới logarit: $a^{\\log_c b} = b^{\\log_c a}$.\nThật vậy: lấy $\\log_c$ hai vế ta có $\\log_c \\left(a^{\\log_c b}\\right) = \\log_c b \\cdot \\log_c a = \\log_c \\left(b^{\\log_c a}\\right)$.\nDo đó: $2^{\\log_6 3} = 3^{\\log_6 2}$.\nXét hai số $3^{\\log_6 2}$ và $3^{\\log_6 \\frac{1}{2}}$ cùng cơ số $3 > 1$:\nVì $2 > \\frac{1}{2} > 0$ và cơ số $6 > 1$ nên $\\log_6 2 > \\log_6 \\frac{1}{2}$.\nSuy ra: $3^{\\log_6 2} > 3^{\\log_6 \\frac{1}{2}}$, hay $2^{\\log_6 3} > 3^{\\log_6 \\frac{1}{2}}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh lôgarit qua số trung gian và sử dụng đẳng thức hoán vị $a^{\\log_c b} = b^{\\log_c a}$.",
+      "final_answer": "$a)$ $\\log_3 4 > \\log_4 \\frac{1}{3}$; $b)$ $2^{\\log_6 3} > 3^{\\log_6 \\frac{1}{2}}$",
+      "strategy_steps": [
+        "Ý a: So sánh với 0 hoặc 1 để thấy log_3 4 dương còn log_4(1/3) âm.",
+        "Ý b: Sử dụng đẳng thức 2^(log_6 3) = 3^(log_6 2) rồi so sánh hai lũy thừa cùng cơ số 3."
+      ],
+      "methods": [
+        {
+          "method_name": "So sánh trung gian và hoán vị cơ số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "So sánh câu a",
+              "sub_question": "a",
+              "step_description": "Chỉ ra log_3 4 > 0 > log_4(1/3) và kết luận",
+              "expected_outcome": "$\\log_3 4 > \\log_4 \\frac{1}{3}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "So sánh câu b",
+              "sub_question": "b",
+              "step_description": "Đưa về cùng cơ số 3 nhờ đẳng thức hoán vị và so sánh số mũ",
+              "expected_outcome": "$2^{\\log_6 3} > 3^{\\log_6 \\frac{1}{2}}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nhận ra đẳng thức $a^{\\log_c b} = b^{\\log_c a}$ dẫn đến không thể đưa về cùng cơ số.",
+        "Nhầm dấu âm của $\\log_4(1/3)$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B19_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 19: Lôgarit",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-17-trang-10-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "số chữ số của một số",
+        "phần nguyên",
+        "lôgarit thập phân",
+        "2^2023"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 19: Lôgarit. Bài 6.17: Số chữ số của số nguyên dương N viết trong hệ thập phân là [log N] + 1. Tìm số chữ số của 2^2023."
+    },
+    "raw_data": {
+      "raw_problem": "Biết rằng số chữ số của một số nguyên dương $N$ viết trong hệ thập phân được cho bởi công thức $[\\log N] + 1$, ở đó $[\\log N]$ là phần nguyên của số thực dương $\\log N$. Tìm số các chữ số của $2^{2\\,023}$ khi viết trong hệ thập phân.",
+      "official_solution": "Với $N = 2^{2\\,023}$, ta có:\n$\\log N = \\log \\left(2^{2\\,023}\\right) = 2\\,023 \\cdot \\log 2$.\nSử dụng máy tính cầm tay, ta có $\\log 2 \\approx 0,3010299957$.\nDo đó:\n$\\log N \\approx 2\\,023 \\cdot 0,3010299957 \\approx 608,98368$.\nSuy ra phần nguyên $[\\log N] = [608,98368] = 608$.\nSố chữ số của $2^{2\\,023}$ khi viết trong hệ thập phân là:\n$[\\log N] + 1 = 608 + 1 = 609$ (chữ số)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng lôgarit thập phân để xác định số chữ số của một số nguyên dương rất lớn.",
+      "final_answer": "$609$ chữ số",
+      "strategy_steps": [
+        "Áp dụng tính chất log N = 2023 * log 2.",
+        "Tính giá trị của 2023 * log 2 xấp xỉ 608.98.",
+        "Lấy phần nguyên là 608 và cộng 1 để ra 609 chữ số."
+      ],
+      "methods": [
+        {
+          "method_name": "Công thức phần nguyên của lôgarit thập phân",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính giá trị log N",
+              "step_description": "Tính 2023 * log 2 xấp xỉ 608.98",
+              "expected_outcome": "$\\log N \\approx 608,98$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định phần nguyên và kết luận",
+              "step_description": "Lấy [608.98] = 608 và cộng 1 kết luận 609 chữ số",
+              "expected_outcome": "$609$ chữ số",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Làm tròn số lên 609 rồi cộng 1 thành 610 (phần nguyên là làm tròn xuống).",
+        "Quên cộng 1 vào phần nguyên."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B19_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 19: Lôgarit",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-18-trang-10-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "lãi kép",
+        "tiền gửi tăng gấp đôi",
+        "giải phương trình mũ bằng lôgarit"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 19: Lôgarit. Bài 6.18: A = P(1 + r)^t. Tính thời gian gửi tiết kiệm cần thiết để số tiền ban đầu tăng gấp đôi."
+    },
+    "raw_data": {
+      "raw_problem": "Khi gửi tiết kiệm $P$ (đồng) theo thể thức trả lãi kép định kì với lãi suất mỗi kì là $r$ ($r$ cho dưới dạng số thập phân) thì số tiền $A$ (cả vốn lẫn lãi) nhận được sau $t$ kì gửi là $A = P(1 + r)^t$ (đồng). Tính thời gian gửi tiết kiệm cần thiết để số tiền ban đầu tăng gấp đôi.",
+      "official_solution": "Để số tiền ban đầu tăng gấp đôi thì số tiền nhận được là $A = 2P$.\nThay vào công thức lãi kép, ta có:\n$2P = P(1 + r)^t \\iff (1 + r)^t = 2$.\nLấy lôgarit cơ số $1 + r$ hai vế, ta được:\n$t = \\log_{1 + r} 2$ (kì gửi).\nVậy cần $\\log_{1 + r} 2$ kì gửi tiết kiệm để số tiền ban đầu tăng gấp đôi."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sử dụng định nghĩa lôgarit để giải phương trình mũ cơ bản $a^t = b \\iff t = \\log_a b$.",
+      "final_answer": "$t = \\log_{1 + r} 2$ (kì gửi)",
+      "strategy_steps": [
+        "Thiết lập phương trình A = 2P.",
+        "Chia hai vế cho P > 0 được (1 + r)^t = 2.",
+        "Lấy lôgarit cơ số 1 + r để rút ra t."
+      ],
+      "methods": [
+        {
+          "method_name": "Lấy lôgarit giải phương trình lãi kép",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập phương trình",
+              "step_description": "Thay A = 2P và rút gọn được (1 + r)^t = 2",
+              "expected_outcome": "$(1 + r)^t = 2$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Rút ra t theo lôgarit",
+              "step_description": "Lấy lôgarit cơ số 1+r hai vế rút ra t = log_(1+r) 2",
+              "expected_outcome": "$t = \\log_{1 + r} 2$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ghi nhầm cơ số lôgarit thành $\\log_2 (1 + r)$.",
+        "Quên đơn vị của thời gian là kì gửi."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B19_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 19: Lôgarit",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-19-trang-11-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "lãi kép kì hạn 6 tháng",
+        "lãi suất năm đổi sang kì hạn",
+        "bài toán kinh tế lãi kép"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 19: Lôgarit. Bài 6.19: Gửi tiết kiệm 100 triệu, kì hạn 6 tháng, lãi suất 8%/năm. Hỏi sau bao lâu nhận ít nhất 120 triệu đồng?"
+    },
+    "raw_data": {
+      "raw_problem": "Một người gửi tiết kiệm $100$ triệu đồng vào ngân hàng theo thể thức lãi kép kì hạn $6$ tháng với lãi suất $8\\%$ một năm. Giả sử lãi suất không thay đổi. Hỏi sau bao lâu người đó nhận được ít nhất $120$ triệu đồng?",
+      "official_solution": "Lãi suất $8\\%$/năm tương ứng với lãi suất mỗi kì hạn $6$ tháng là:\n$r = \\frac{8\\%}{2} = 4\\% = 0,04$.\nSố tiền vốn ban đầu $P = 100$ triệu đồng, số tiền mong muốn đạt được $A \\ge 120$ triệu đồng.\nTheo công thức lãi kép:\n$100(1 + 0,04)^t \\ge 120 \\iff 1,04^t \\ge 1,2 \\iff t \\ge \\log_{1,04} 1,2$.\nSử dụng máy tính: $\\log_{1,04} 1,2 \\approx 4,649$.\nVì số kì gửi phải là số nguyên nên người đó cần gửi ít nhất $5$ kì hạn $6$ tháng.\nThời gian tương ứng là: $5 \\times 6 = 30$ tháng (tức là $2,5$ năm)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy đổi lãi suất theo kì hạn và giải bất phương trình mũ chứa ẩn ở số mũ bằng lôgarit.",
+      "final_answer": "Sau $5$ kì gửi ($30$ tháng, tức $2,5$ năm)",
+      "strategy_steps": [
+        "Tính lãi suất mỗi kì hạn 6 tháng: r = 4% = 0.04.",
+        "Thiết lập bất phương trình 100 * (1.04)^t >= 120.",
+        "Giải tìm t >= log_1.04 (1.2) xấp xỉ 4.65 kì.",
+        "Làm tròn lên số nguyên 5 kì và quy đổi ra 30 tháng."
+      ],
+      "methods": [
+        {
+          "method_name": "Bất phương trình lãi kép theo kì hạn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Quy đổi lãi suất theo kì hạn 6 tháng",
+              "step_description": "Tính r = 8%/2 = 4% = 0.04",
+              "expected_outcome": "$r = 0,04$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải bất phương trình tìm t",
+              "step_description": "Giải 1.04^t >= 1.2 tìm được t >= log_1.04(1.2) xấp xỉ 4.65",
+              "expected_outcome": "$t \\ge 4,65$ kì",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Làm tròn và kết luận thời gian",
+              "step_description": "Lấy số nguyên nhỏ nhất là 5 kì và kết luận sau 30 tháng (2.5 năm)",
+              "expected_outcome": "$5$ kì ($30$ tháng)",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy trực tiếp lãi suất 8% cho kì hạn 6 tháng mà không chia 2.",
+        "Làm tròn xuống 4 kì (sau 4 kì tiền chưa đủ 120 triệu)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B19_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 19: Lôgarit",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-20-trang-11-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "nồng độ cồn BAC",
+        "nguy cơ tương đối R = e^(kx)",
+        "lôgarit tự nhiên ln",
+        "bài toán y tế"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 19: Lôgarit. Bài 6.20: Nguy cơ tương đối R = e^(kx). a) BAC = 0.02% có R = 1.4, tìm k. b) x = 0.17%, tính R. c) R = 100, tìm BAC. d) R >= 5 không được lái xe, tìm x."
+    },
+    "raw_data": {
+      "raw_problem": "Nồng độ cồn trong máu (BAC) là chỉ số dùng để đo lượng cồn trong máu của một người. Nghiên cứu y tế cho thấy nguy cơ tương đối của việc gặp tai nạn khi đang lái ô tô có thể được mô hình hóa bằng phương trình $R = e^{kx}$, trong đó $x$ ($\\%) là nồng độ cồn trong máu và $k$ là một hằng số.\n$a)$ Nghiên cứu chỉ ra rằng nguy cơ tương đối của một người bị tai nạn với BAC bằng $0,02\\%$ là $1,4$. Tìm hằng số $k$.\n$b)$ Nguy cơ tương đối là bao nhiêu nếu nồng độ cồn trong máu là $0,17\\%$?\n$c)$ Tìm BAC tương ứng với nguy cơ tương đối là $100$.\n$d)$ Giả sử nếu một người có nguy cơ tương đối từ $5$ trở lên sẽ không được phép lái xe, thì một người có nồng độ cồn trong máu từ bao nhiêu trở lên sẽ không được phép lái xe?",
+      "official_solution": "a) Với $x = 0,02\\% = 0,0002$ và $R = 1,4$, ta có:\n$1,4 = e^{k \\cdot 0,0002} \\iff k \\cdot 0,0002 = \\ln 1,4 \\iff k = \\frac{\\ln 1,4}{0,0002} \\approx 1\\,682,36$.\n(Nếu quy ước $x$ tính trực tiếp theo đơn vị phần trăm thì $k \\approx 16,82$).\n\nb) Với $x = 0,17\\% = 0,0017$ và $k \\approx 1\\,682,36$, nguy cơ tương đối là:\n$R = e^{1\\,682,36 \\cdot 0,0017} \\approx e^{2,86} \\approx 17,46$.\n\nc) Với $R = 100$, ta có:\n$e^{1\\,682,36 \\cdot x_{thực}} = 100 \\iff x_{thực} = \\frac{\\ln 100}{1\\,682,36} \\approx 0,002737 = 0,27\\%$.\nVậy BAC tương ứng khoảng $0,27\\%$.\n\nd) Để người đó không được phép lái xe thì $R \\ge 5$:\n$e^{1\\,682,36 \\cdot x_{thực}} \\ge 5 \\iff x_{thực} \\ge \\frac{\\ln 5}{1\\,682,36} \\approx 0,000957 \\approx 0,096\\%$.\nVậy người có nồng độ cồn từ $0,096\\%$ trở lên sẽ không được phép lái xe."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô hình hàm số mũ tự nhiên $R = e^{kx}$ và ứng dụng lôgarit tự nhiên $\\ln$ để giải phương trình và bất phương trình mũ trong đời sống.",
+      "final_answer": "$a)$ $k \\approx 1\\,682,36$; $b)$ $R \\approx 17,46$; $c)$ $\\text{BAC} \\approx 0,27\\%$; $d)$ Từ $0,096\\%$ trở lên",
+      "strategy_steps": [
+        "Ý a: Thay x = 0.02% = 0.0002 và R = 1.4 vào giải ln tìm k.",
+        "Ý b: Thay k và x = 0.17% vào tính R.",
+        "Ý c: Cho R = 100, giải tìm x = ln(100)/k.",
+        "Ý d: Cho R >= 5, giải bất phương trình x >= ln(5)/k."
+      ],
+      "methods": [
+        {
+          "method_name": "Ứng dụng lôgarit tự nhiên trong mô hình mũ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm hằng số k",
+              "sub_question": "a",
+              "step_description": "Giải 1.4 = e^(k * 0.0002) tìm được k xấp xỉ 1682.36",
+              "expected_outcome": "$k \\approx 1\\,682,36$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính nguy cơ R",
+              "sub_question": "b",
+              "step_description": "Tính R = e^(1682.36 * 0.0017) xấp xỉ 17.46",
+              "expected_outcome": "$R \\approx 17,46$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm BAC khi R = 100",
+              "sub_question": "c",
+              "step_description": "Giải e^(kx) = 100 tìm được BAC xấp xỉ 0.27%",
+              "expected_outcome": "$\\text{BAC} \\approx 0,27\\%$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Xác định ngưỡng nồng độ cồn không được lái xe",
+              "sub_question": "d",
+              "step_description": "Giải e^(kx) >= 5 tìm được BAC từ 0.096% trở lên",
+              "expected_outcome": "$\\text{BAC} \\ge 0,096\\%$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa đơn vị phần trăm $0,02\\%$ và giá trị số thập phân $0,0002$.",
+        "Dùng nhầm lôgarit thập phân log thay vì lôgarit tự nhiên ln."
+      ]
+    }
+  }
+]

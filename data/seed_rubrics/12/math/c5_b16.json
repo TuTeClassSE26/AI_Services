@@ -1,0 +1,450 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B16_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-15-trang-31-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 16: Công thức tính góc trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, tính góc giữa hai đường thẳng: ∆: $\\frac{x−2}{1}=\\frac{y+2}{−1}=\\frac{z}{2}$  và ∆ ' : $x=3+2ty=−1+tz=3+t$ .",
+      "official_solution": "Ta có: $\\overrightarrow{u_{Δ}}$  = (1; −1; 2) và $\\overrightarrow{u_{Δ^{'}}}$  = (2; 1; 1) lần lượt là vectơ chỉ phương của đường thẳng ∆ và ∆ ' . Do đó, cos $Δ,Δ^{'}$  = $\\cos\\overrightarrow{u_{Δ}},\\overrightarrow{u_{Δ^{'}}}=\\frac{\\overrightarrow{u_{Δ}}.\\overrightarrow{u_{Δ^{'}}}}{\\|\\overrightarrow{u_{Δ}}\\|.\\|\\overrightarrow{u_{Δ^{'}}}\\|}$ = \\frac{1.2+1.(−1)+2.1}{\\sqrt{1^{2}+−1^{2}+2^{2}}.\\sqrt{2^{2}+1^{2}+1^{2}}} = \\frac{1}{2} . ⇒ $Δ,Δ^{'}$  = 60°. Vậy góc giữa hai đường thẳng bằng 60°."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính góc giữa hai đường thẳng trong không gian.",
+      "final_answer": "$a)$ 60°.",
+      "strategy_steps": [
+        "Bước 1: Xác định vectơ chỉ phương của hai đường thẳng.",
+        "Bước 2: Tính cos của góc giữa hai vectơ chỉ phương.",
+        "Bước 3: Tính góc từ cos đã tìm được."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính góc giữa hai đường thẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định vectơ chỉ phương của đường thẳng ∆",
+              "expected_outcome": "$\\overrightarrow{u_{Δ}} = (1; -1; 2)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định vectơ chỉ phương của đường thẳng ∆'",
+              "expected_outcome": "$\\overrightarrow{u_{Δ^{'}}} = (2; 1; 1)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính cos của góc giữa hai vectơ chỉ phương",
+              "expected_outcome": "$\\cos(Δ,Δ^{'}) = \\frac{1}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính góc từ cos đã tìm được",
+              "expected_outcome": "Góc giữa hai đường thẳng là 60°.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc xác định vectơ chỉ phương.",
+        "Sai sót trong phép tính cos.",
+        "Không chuyển đổi từ cos sang góc đúng cách."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "góc giữa hai đường thẳng",
+        "vectơ chỉ phương",
+        "công thức tính góc"
+      ],
+      "embedding_text": "Môn: Toán 12. Tính góc giữa hai đường thẳng trong không gian. Yêu cầu tính góc giữa hai đường thẳng dựa trên vectơ chỉ phương. Phương pháp giải then chốt là sử dụng công thức tính cos của góc giữa hai vectơ."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B16_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-16-trang-32-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 16: Công thức tính góc trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, tính góc giữa đường thẳng ∆: \\frac{x+3}{−2}=\\frac{y+1}{1}=\\frac{z−1}{2}  và mặt phẳng (P): x + 2y – 2z + 3 = 0.",
+      "official_solution": "Ta có: \\overrightarrow{u_{Δ}}  = (−2; 1; 2) là vectơ chỉ phương của đường thẳng d. \\overrightarrow{n_{P}}  = (1; 2; −2) là vectơ pháp tuyến của mặt phẳng (P). Do đó: sin \\Delta,P  = \\cos\\overrightarrow{u_{Δ}},\\overrightarrow{n_{P}}  = \\frac{\\overrightarrow{u_{Δ}}\\overrightarrow{n_{P}}}{\\overrightarrow{u_{Δ}}.\\overrightarrow{n_{P}}} = \\frac{−2.1+1.2+2.(−2)}{\\sqrt{1^{2}+−2^{2}+2^{2}}.\\sqrt{2^{2}+1^{2}+−2^{2}}} = \\frac{4}{9} ⇒ \\Delta,P  ≈ 26,4°."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính góc giữa đường thẳng và mặt phẳng.",
+      "final_answer": "$\\Delta,P$  ≈ 26,4°.",
+      "strategy_steps": [
+        "Bước 1: Xác định vectơ chỉ phương của đường thẳng và vectơ pháp tuyến của mặt phẳng.",
+        "Bước 2: Áp dụng công thức tính sin của góc giữa đường thẳng và mặt phẳng.",
+        "Bước 3: Tính giá trị của sin và từ đó suy ra góc giữa đường thẳng và mặt phẳng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính góc giữa đường thẳng và mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định vectơ chỉ phương của đường thẳng",
+              "expected_outcome": "Vectơ chỉ phương \\overrightarrow{u_{Δ}} = (−2; 1; 2)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định vectơ pháp tuyến của mặt phẳng",
+              "expected_outcome": "Vectơ pháp tuyến \\overrightarrow{n_{P}} = (1; 2; −2)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính sin của góc giữa đường thẳng và mặt phẳng",
+              "expected_outcome": "Giá trị sin \\Delta,P = \\frac{4}{9}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính góc từ sin",
+              "expected_outcome": "Góc \\Delta,P  ≈ 26,4°.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa vectơ chỉ phương và vectơ pháp tuyến.",
+        "Tính sai giá trị của sin hoặc cos.",
+        "Không chuyển đổi từ sin sang góc đúng cách."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "góc giữa đường thẳng và mặt phẳng",
+        "vectơ chỉ phương",
+        "vectơ pháp tuyến",
+        "công thức tính góc"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Công thức tính góc trong không gian. Yêu cầu chính của bài toán: Tính góc giữa đường thẳng và mặt phẳng. Phương pháp giải then chốt: Tính góc giữa đường thẳng và mặt phẳng bằng công thức sin."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B16_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-17-trang-32-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 16: Công thức tính góc trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, tính góc giữa hai mặt phẳng (P): 2x – y + 2z – 1 = 0 và (Q): x + y – z = 0.",
+      "official_solution": "Ta có: $\\overrightarrow{n_{P}}$ = (2; −1; 2), $\\overrightarrow{n_{Q}}$  = (1; 1; −1) lần lượt là vectơ pháp tuyến của mặt phẳng (P) và (Q). Do đó: cos $P,Q$  = $cos\\overrightarrow{n_{P}},\\overrightarrow{n_{Q}}=\\frac{\\overrightarrow{n_{P}}.\\overrightarrow{n_{Q}}}{\\overrightarrow{n_{P}}.\\overrightarrow{n_{Q}}}$ $=\\frac{2.1+−1.1+2.−1}{\\sqrt{2^{2}+−1^{2}+2^{2}}.\\sqrt{1^{2}+1^{2}+−1^{2}}}$ = $\\frac{\\sqrt{3}}{9}$ . ⇒ $P,Q$  ≈ 78,9°."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính góc giữa hai mặt phẳng trong không gian.",
+      "final_answer": "$P,Q$  ≈ 78,9°.",
+      "strategy_steps": [
+        "Bước 1: Xác định vectơ pháp tuyến của hai mặt phẳng (P) và (Q).",
+        "Bước 2: Tính cos của góc giữa hai vectơ pháp tuyến.",
+        "Bước 3: Tính góc từ giá trị cos đã tìm được."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính góc giữa hai mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định vectơ pháp tuyến của mặt phẳng (P)",
+              "expected_outcome": "$\\overrightarrow{n_{P}} = (2; -1; 2)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định vectơ pháp tuyến của mặt phẳng (Q)",
+              "expected_outcome": "$\\overrightarrow{n_{Q}} = (1; 1; -1)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính cos của góc giữa hai vectơ pháp tuyến",
+              "expected_outcome": "$cos(P,Q) = \\frac{\\sqrt{3}}{9}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính góc từ cos đã tìm được",
+              "expected_outcome": "$P,Q \\approx 78,9°$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa vectơ pháp tuyến của hai mặt phẳng.",
+        "Tính sai giá trị cos do lỗi trong phép nhân hoặc phép tính.",
+        "Không chuyển đổi đúng từ cos sang góc."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "góc giữa hai mặt phẳng",
+        "vectơ pháp tuyến",
+        "công thức tính góc"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Công thức tính góc trong không gian. Yêu cầu chính của bài toán: Tính góc giữa hai mặt phẳng (P) và (Q). Phương pháp giải then chốt: Tính góc giữa hai mặt phẳng thông qua vectơ pháp tuyến."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B16_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-18-trang-32-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 16: Công thức tính góc trong không gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho đường thẳng ∆: $x=1, y=2+\\\\sqrt{3}t, z=−3+t$. a) Tính góc giữa đường thẳng ∆ và mặt phẳng (Oxy). b) Tính góc giữa đường thẳng ∆ và trục Oy.",
+      "official_solution": "a) Ta có: $\\overrightarrow{u_{Δ}}$ = (0; $\\sqrt{3}$ ; 1) là vectơ chỉ phương của đường thẳng ∆. $\\overrightarrow{k}$ = (0; 0; 1) là vectơ pháp tuyến của mặt phẳng (Oxy). Do đó, $sinΔ,Oxy$ = $cos\\overrightarrow{u_{Δ}},\\overrightarrow{k}$ = $\\frac{\\overrightarrow{u_{Δ}}.\\overrightarrow{k}}{\\overrightarrow{u_{Δ}}.\\overrightarrow{k}}$ = $\\frac{0.0+\\sqrt{3}.0+1.1}{\\sqrt{0^{2}+\\sqrt{3}^{2}+1^{2}}.\\sqrt{0^{2}+0^{2}+1^{2}}}$ = $\\frac{1}{2}$. ⇒ $Δ,Oxy$ = 30°."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính góc giữa đường thẳng và mặt phẳng, giữa đường thẳng và trục tọa độ.",
+      "final_answer": "$a)$ 30°; $b)$ ...",
+      "strategy_steps": [
+        "Bước 1: Xác định vectơ chỉ phương của đường thẳng ∆.",
+        "Bước 2: Xác định vectơ pháp tuyến của mặt phẳng (Oxy).",
+        "Bước 3: Tính sin của góc giữa đường thẳng và mặt phẳng.",
+        "Bước 4: Tính góc giữa đường thẳng và mặt phẳng.",
+        "Bước 5: Tính góc giữa đường thẳng và trục Oy."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính góc giữa đường thẳng và mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính góc giữa đường thẳng ∆ và mặt phẳng (Oxy)",
+              "expected_outcome": "Góc giữa đường thẳng ∆ và mặt phẳng (Oxy) là 30°.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính góc giữa đường thẳng ∆ và trục Oy",
+              "expected_outcome": "Kết quả cần tính cho góc giữa đường thẳng ∆ và trục Oy.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa vectơ chỉ phương và vectơ pháp tuyến.",
+        "Tính sai công thức sin và cos.",
+        "Không xác định đúng góc giữa đường thẳng và trục tọa độ."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "góc",
+        "đường thẳng",
+        "mặt phẳng",
+        "trục tọa độ",
+        "Toán 12"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Công thức tính góc trong không gian. Yêu cầu chính của bài toán: Tính góc giữa đường thẳng và mặt phẳng, giữa đường thẳng và trục tọa độ. Phương pháp giải then chốt: Sử dụng vectơ chỉ phương và vectơ pháp tuyến."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B16_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-19-trang-32-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 16: Công thức tính góc trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, đường băng của một sân bay thuộc trục Oy. Một máy bay sau khi chạy đà trên đường băng đó đã cất cánh tại điểm A(0; 2; 0) với vận tốc không đổi trong khoảng thời gian ngắn ban đầu, vectơ vận tốc $\\overrightarrow{v}$  = (1; 4; 1). Hỏi trong khoảng thời gian ngắn nói trên, máy bay chuyển động trên đường thẳng nào và góc cất cánh của máy bay bằng bao nhiêu?",
+      "official_solution": "Trong khoảng thời gian ngắn đó, máy bay chuyển động trên đường thẳng ∆ đi qua A nhận $\\overrightarrow{v}$  = (1; 4; 1) làm vectơ chỉ phương. Phương trình đường thẳng ∆ là: $\\frac{x}{1}=\\frac{y−2}{4}=\\frac{z}{1}$ . Một vectơ chỉ phương của trục Oy là $\\overrightarrow{j}$  = (0; 1; 0). Ta có: cos(∆, Oy) = $\\frac{\\overrightarrow{v}.\\overrightarrow{j}}{\\|\\overrightarrow{v}\\| \\|\\overrightarrow{j}\\|}$ = $\\frac{1.0+4.1+1.0}{\\sqrt{1^{2}+4^{2}+1^{2}}.\\sqrt{0^{2}+1^{2}+0^{2}}}=\\frac{2\\sqrt{2}}{3}$ . ⇒ (∆, Oy) ≈ 19,5°."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính góc giữa hai vectơ trong không gian.",
+      "final_answer": "$a)$ Đường thẳng ∆: $\\frac{x}{1}=\\frac{y−2}{4}=\\frac{z}{1}$; $b)$ Góc cất cánh của máy bay: (∆, Oy) ≈ 19,5°.",
+      "strategy_steps": [
+        "Bước 1: Xác định vectơ vận tốc và vectơ chỉ phương của trục Oy.",
+        "Bước 2: Viết phương trình đường thẳng đi qua điểm A với vectơ chỉ phương là vectơ vận tốc.",
+        "Bước 3: Tính cos của góc giữa vectơ vận tốc và vectơ chỉ phương của trục Oy.",
+        "Bước 4: Tính góc cất cánh từ giá trị cos đã tính."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính toán góc giữa hai vectơ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định vectơ vận tốc và vectơ chỉ phương của trục Oy",
+              "expected_outcome": "Vectơ vận tốc $\\overrightarrow{v} = (1; 4; 1)$ và vectơ chỉ phương của trục Oy $\\overrightarrow{j} = (0; 1; 0)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết phương trình đường thẳng ∆",
+              "expected_outcome": "Phương trình đường thẳng ∆: $\\frac{x}{1}=\\frac{y−2}{4}=\\frac{z}{1}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính cos(∆, Oy)",
+              "expected_outcome": "Giá trị cos(∆, Oy) = $\\frac{2\\sqrt{2}}{3}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính góc cất cánh",
+              "expected_outcome": "Góc cất cánh (∆, Oy) ≈ 19,5°",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa vectơ vận tốc và vectơ chỉ phương của trục Oy.",
+        "Sai sót trong việc tính toán giá trị cos.",
+        "Không viết đúng phương trình đường thẳng."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "góc cất cánh",
+        "vectơ vận tốc",
+        "phương trình đường thẳng",
+        "trục Oy"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 16: Công thức tính góc trong không gian. Yêu cầu chính của bài toán là xác định đường thẳng chuyển động của máy bay và tính góc cất cánh. Phương pháp giải then chốt là tính toán góc giữa hai vectơ."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B16_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-20-trang-32-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 16: Công thức tính góc trong không gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, hai con đường tại một nút giao thông tương ứng thuộc hai đường thẳng: ∆ _{1} : \\frac{x−2}{1}=\\frac{y+1}{2}=\\frac{z}{1}  và ∆ _{2} : \\frac{x+1}{3}=\\frac{y−2}{1}=\\frac{z+1}{4} . a) Nút giao thông trên có phải là nút giao thông khác mức hay không? b) Tại nút giao thông nói trên, hai con đường tạo với nhau một góc bằng bao nhiêu độ?",
+      "official_solution": "Đường thẳng ∆ _{1} qua điểm A(2; −1; 0) và có vectơ chỉ phương \\overrightarrow{u_{1}} = (1; 2; 1). Đường thẳng ∆ _{2} qua điểm B(−1; 2; −1) có vectơ chỉ phương \\overrightarrow{u_{2}} = (3; 1; 4). a) Ta có: \\overrightarrow{AB} = (−3; 3; −1), \\overrightarrow{u_{1}},\\overrightarrow{u_{2}} = (7; −1; −5). ⇒ \\overrightarrow{u_{1}},\\overrightarrow{u_{2}}.\\overrightarrow{AB} = −19 ≠ 0. Suy ra ∆ _{1} và ∆ _{2} chéo nhau. Vậy nút giao thông đó là nút giao thông khác mức. b) Ta có: cos(∆ _{1} , ∆ _{2} ) = \\frac{\\overrightarrow{u_{1}},\\overrightarrow{u_{2}}}{\\overrightarrow{u_{1}}.\\overrightarrow{u_{2}}} = \\frac{1.3+2.1+1.4}{\\sqrt{1^{2}+2^{2}+1^{2}}.\\sqrt{3^{2}+1^{2}+4^{2}}} = \\frac{9}{\\sqrt{156}} . ⇒ (∆ _{1} , ∆ _{2} ) ≈ 43,9°."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính góc giữa hai đường thẳng trong không gian.",
+      "final_answer": "$a)$ Nút giao thông đó là nút giao thông khác mức; $b)$ (∆ _{1} , ∆ _{2} ) ≈ 43,9°.",
+      "strategy_steps": [
+        "Bước 1: Xác định vectơ chỉ phương của hai đường thẳng.",
+        "Bước 2: Tính vectơ nối giữa hai điểm trên hai đường thẳng.",
+        "Bước 3: Kiểm tra xem hai đường thẳng có chéo nhau hay không.",
+        "Bước 4: Tính cosin của góc giữa hai vectơ chỉ phương.",
+        "Bước 5: Tính góc giữa hai đường thẳng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính góc giữa hai đường thẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định vectơ chỉ phương của ∆ _{1}",
+              "expected_outcome": "Vectơ chỉ phương \\overrightarrow{u_{1}} = (1; 2; 1)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định vectơ chỉ phương của ∆ _{2}",
+              "expected_outcome": "Vectơ chỉ phương \\overrightarrow{u_{2}} = (3; 1; 4)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính vectơ nối giữa hai điểm A và B",
+              "expected_outcome": "Vectơ \\overrightarrow{AB} = (−3; 3; −1)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra tính chéo nhau của hai đường thẳng",
+              "expected_outcome": "Kết quả \\overrightarrow{u_{1}},\\overrightarrow{u_{2}}.\\overrightarrow{AB} = −19 ≠ 0",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Tính cosin của góc giữa hai đường thẳng",
+              "expected_outcome": "cos(∆ _{1} , ∆ _{2} ) = \\frac{9}{\\sqrt{156}}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Tính góc giữa hai đường thẳng",
+              "expected_outcome": "Góc (∆ _{1} , ∆ _{2} ) ≈ 43,9°",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các vectơ chỉ phương và vectơ nối.",
+        "Tính sai tích vô hướng giữa các vectơ.",
+        "Không kiểm tra tính chéo nhau của hai đường thẳng."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "góc trong không gian",
+        "đường thẳng chéo nhau",
+        "vectơ chỉ phương",
+        "tính góc"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 16: Công thức tính góc trong không gian. Yêu cầu chính của bài toán là xác định tính chất giao nhau của hai đường thẳng và tính góc giữa chúng. Phương pháp giải then chốt là sử dụng vectơ chỉ phương và công thức tính góc."
+    }
+  }
+]

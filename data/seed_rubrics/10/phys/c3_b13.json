@@ -1,0 +1,587 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B13_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 13: Tổng hợp và phân tích lực. Cân bằng lực",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-13-1-trang-25-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hợp lực",
+        "độ lớn hợp lực",
+        "bất đẳng thức"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 13: Tổng hợp và phân tích lực. Cân bằng lực. Bài trắc nghiệm hỏi hệ thức về độ lớn hợp lực của hai lực đồng thời tác dụng lên chất điểm. Phương pháp là xét hai trường hợp đặc biệt cùng hướng (lớn nhất) và ngược hướng (nhỏ nhất)."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm chịu tác dụng đồng thời của hai lực $\\vec{F}_1$ và $\\vec{F}_2$ thì hợp lực $\\vec{F}$ của chúng luôn có độ lớn thoả mãn hệ thức",
+      "options": {
+        "A": "$F = F_1 - F_2$.",
+        "B": "$F = F_1 + F_2$.",
+        "C": "$|F_1 - F_2| \\le F \\le F_1 + F_2$.",
+        "D": "$F^2 = F_1^2 - F_2^2$."
+      },
+      "official_solution": "Đáp án đúng là: C. Ta có $\\vec{F} = \\vec{F}_1 + \\vec{F}_2$. Biểu thức độ lớn của hợp lực: $F = \\sqrt{F_1^2 + F_2^2 + 2F_1F_2\\cos\\alpha}$. Khi $\\alpha = 0^\\circ \\Rightarrow F_{max} = F_1 + F_2$. Khi $\\alpha = 180^\\circ \\Rightarrow F_{min} = |F_1 - F_2|$. Độ lớn của hợp lực thỏa mãn $|F_1 - F_2| \\le F \\le F_1 + F_2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ lớn hợp lực của hai lực thỏa mãn $|F_1 - F_2| \\le F \\le F_1 + F_2$ (lớn nhất khi hai lực cùng hướng, nhỏ nhất khi ngược hướng).",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $|F_1 - F_2| \\le F \\le F_1 + F_2$.",
+      "explanation": "Từ $F = \\sqrt{F_1^2 + F_2^2 + 2F_1F_2\\cos\\alpha}$ với $\\cos\\alpha$ từ $-1$ đến $1$ ta được $F_{min} = |F_1 - F_2|$ và $F_{max} = F_1 + F_2$.",
+      "common_pitfalls": [
+        "Cho rằng hợp lực luôn bằng tổng hoặc hiệu độ lớn hai lực.",
+        "Dùng hệ thức Pythagore $F^2 = F_1^2 - F_2^2$ cho mọi trường hợp."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B13_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 13: Tổng hợp và phân tích lực. Cân bằng lực",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-13-2-trang-25-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hợp lực",
+        "công thức độ lớn hợp lực",
+        "góc giữa hai lực"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 13: Tổng hợp và phân tích lực. Cân bằng lực. Bài trắc nghiệm chọn hệ thức độ lớn hợp lực của hai lực hợp nhau góc alpha. Phương pháp là nhớ F^2 = F1^2 + F2^2 + 2F1F2cos(alpha)."
+    },
+    "raw_data": {
+      "raw_problem": "Hợp lực của hai lực $\\vec{F}_1$ và $\\vec{F}_2$ hợp với nhau một góc $\\alpha$ có độ lớn thoả mãn hệ thức",
+      "options": {
+        "A": "$F = F_1 + F_2$.",
+        "B": "$F = F_1 - F_2$.",
+        "C": "$F^2 = F_1^2 + F_2^2 - 2F_1F_2\\cos\\alpha$.",
+        "D": "$F^2 = F_1^2 + F_2^2 + 2F_1F_2\\cos\\alpha$."
+      },
+      "official_solution": "Đáp án đúng là: D. Biểu thức độ lớn của hợp lực: $F = \\sqrt{F_1^2 + F_2^2 + 2F_1F_2\\cos\\alpha}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ lớn hợp lực của hai lực hợp góc $\\alpha$: $F^2 = F_1^2 + F_2^2 + 2F_1F_2\\cos\\alpha$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: $F^2 = F_1^2 + F_2^2 + 2F_1F_2\\cos\\alpha$.",
+      "explanation": "Theo quy tắc hình bình hành, độ lớn hợp lực của hai lực hợp nhau góc $\\alpha$ là $F = \\sqrt{F_1^2 + F_2^2 + 2F_1F_2\\cos\\alpha}$.",
+      "common_pitfalls": [
+        "Nhầm dấu trước số hạng $2F_1F_2\\cos\\alpha$ (dấu trừ là định lí cosin cho góc đối diện).",
+        "Chọn $F = F_1 + F_2$ (chỉ đúng khi cùng hướng)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B13_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 13: Tổng hợp và phân tích lực. Cân bằng lực",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-13-3-trang-25-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hợp lực",
+        "gia tốc",
+        "định luật 2 Newton"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 13: Tổng hợp và phân tích lực. Cân bằng lực. Bài trắc nghiệm hỏi hướng của vectơ gia tốc chất điểm chịu hai lực khác phương. Phương pháp là nhớ gia tốc cùng phương, cùng chiều với hợp lực."
+    },
+    "raw_data": {
+      "raw_problem": "Nếu một chất điểm chuyển động dưới tác dụng của hai lực $\\vec{F}_1$ và $\\vec{F}_2$ khác phương, $\\vec{F}$ là hợp lực của hai lực đó thì vectơ gia tốc của chất điểm",
+      "options": {
+        "A": "cùng phương, cùng chiều với lực $\\vec{F}_1$.",
+        "B": "cùng phương, cùng chiều với lực $\\vec{F}_2$.",
+        "C": "cùng phương, cùng chiều với lực $\\vec{F}$.",
+        "D": "cùng phương, ngược chiều với lực $\\vec{F}$."
+      },
+      "official_solution": "Đáp án đúng là: C. Hợp lực và vectơ gia tốc của chất điểm cùng phương, cùng chiều."
+    },
+    "distilled_rubric": {
+      "core_concept": "Gia tốc của chất điểm cùng phương, cùng chiều với hợp lực tác dụng lên nó ($\\vec{a} = \\frac{\\vec{F}}{m}$).",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Cùng phương, cùng chiều với lực $\\vec{F}$ (hợp lực).",
+      "explanation": "Theo định luật 2 Newton $\\vec{a} = \\frac{\\vec{F}}{m}$ với $m > 0$ nên $\\vec{a}$ cùng hướng với hợp lực $\\vec{F}$, không cùng hướng với từng lực thành phần.",
+      "common_pitfalls": [
+        "Cho rằng gia tốc cùng hướng với một trong các lực thành phần.",
+        "Cho rằng gia tốc ngược chiều hợp lực."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B13_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 13: Tổng hợp và phân tích lực. Cân bằng lực",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-13-4-trang-25-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phân tích lực",
+        "hai lực vuông góc",
+        "định lí Pythagore"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 13: Tổng hợp và phân tích lực. Cân bằng lực. Bài trắc nghiệm tìm lực thành phần F2 khi hợp lực 20 N và lực thành phần F1 = 12 N vuông góc với F2. Phương pháp là dùng F^2 = F1^2 + F2^2."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm chịu tác dụng của một lực $\\vec{F}$ có độ lớn là $20\\ \\text{N}$. Nếu hai lực thành phần của lực đó vuông góc với nhau có độ lớn lần lượt là $F_1 = 12\\ \\text{N}$ và $F_2$ thì $F_2$ bằng",
+      "options": {
+        "A": "$8\\ \\text{N}$.",
+        "B": "$16\\ \\text{N}$.",
+        "C": "$32\\ \\text{N}$.",
+        "D": "$20\\ \\text{N}$."
+      },
+      "official_solution": "Đáp án đúng là: B. Ta có: $F_1^2 + F_2^2 = F^2 \\Rightarrow F_2 = \\sqrt{F^2 - F_1^2} = \\sqrt{20^2 - 12^2} = 16\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khi hai lực thành phần vuông góc nhau, $F^2 = F_1^2 + F_2^2$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $F_2 = 16\\ \\text{N}$.",
+      "explanation": "$F_2 = \\sqrt{F^2 - F_1^2} = \\sqrt{400 - 144} = 16\\ \\text{N}$.",
+      "common_pitfalls": [
+        "Lấy hiệu $20 - 12 = 8\\ \\text{N}$ thay vì dùng định lí Pythagore.",
+        "Cộng hai lực $20 + 12 = 32\\ \\text{N}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B13_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 13: Tổng hợp và phân tích lực. Cân bằng lực",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-13-5-trang-25-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hợp lực",
+        "hai lực vuông góc",
+        "định lí Pythagore"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 13: Tổng hợp và phân tích lực. Cân bằng lực. Bài trắc nghiệm tính độ lớn hợp lực của hai lực 6 N và 8 N vuông góc nhau. Phương pháp là F = căn(F1^2 + F2^2)."
+    },
+    "raw_data": {
+      "raw_problem": "Hai lực có giá đồng quy có độ lớn là $6\\ \\text{N}$ và $8\\ \\text{N}$ và có phương vuông góc với nhau. Hợp lực của hai lực này có độ lớn là",
+      "options": {
+        "A": "$4\\ \\text{N}$.",
+        "B": "$10\\ \\text{N}$.",
+        "C": "$2\\ \\text{N}$.",
+        "D": "$48\\ \\text{N}$."
+      },
+      "official_solution": "Đáp án đúng là: B. Ta có: $F = \\sqrt{F_1^2 + F_2^2} = \\sqrt{6^2 + 8^2} = 10\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hai lực vuông góc có hợp lực $F = \\sqrt{F_1^2 + F_2^2}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $10\\ \\text{N}$.",
+      "explanation": "$F = \\sqrt{6^2 + 8^2} = \\sqrt{100} = 10\\ \\text{N}$.",
+      "common_pitfalls": [
+        "Cộng số học $6 + 8 = 14\\ \\text{N}$.",
+        "Nhân $6 \\cdot 8 = 48\\ \\text{N}$ hoặc lấy hiệu $2\\ \\text{N}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B13_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 13: Tổng hợp và phân tích lực. Cân bằng lực",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-13-6-trang-26-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hợp lực",
+        "góc 60 độ",
+        "quy tắc hình bình hành"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 13: Tổng hợp và phân tích lực. Cân bằng lực. Bài trắc nghiệm tính hợp lực của hai lực bằng nhau 20 N hợp góc 60 độ. Phương pháp là F^2 = F1^2 + F2^2 + 2F1F2cos(alpha)."
+    },
+    "raw_data": {
+      "raw_problem": "Hai lực khác phương $\\vec{F}_1$ và $\\vec{F}_2$ có độ lớn $F_1 = F_2 = 20\\ \\text{N}$, góc tạo bởi hai lực này là $60^\\circ$. Hợp lực của hai lực này có độ lớn là",
+      "options": {
+        "A": "$14,1\\ \\text{N}$.",
+        "B": "$20\\sqrt{3}\\ \\text{N}$.",
+        "C": "$17,3\\ \\text{N}$.",
+        "D": "$20\\ \\text{N}$."
+      },
+      "official_solution": "Đáp án đúng là: B. Hợp lực: $F = \\sqrt{F_1^2 + F_2^2 + 2F_1F_2\\cos 60^\\circ} = \\sqrt{20^2 + 20^2 + 2 \\cdot 20 \\cdot 20 \\cdot \\frac{1}{2}} = 20\\sqrt{3}\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ lớn hợp lực $F = \\sqrt{F_1^2 + F_2^2 + 2F_1F_2\\cos\\alpha}$; với $F_1 = F_2$ có $F = 2F_1\\cos\\frac{\\alpha}{2}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $20\\sqrt{3}\\ \\text{N}$.",
+      "explanation": "$F = \\sqrt{400 + 400 + 400} = \\sqrt{1200} = 20\\sqrt{3} \\approx 34,6\\ \\text{N}$.",
+      "common_pitfalls": [
+        "Dùng dấu trừ trước $2F_1F_2\\cos\\alpha$ nên ra $20\\ \\text{N}$.",
+        "Dùng $F = \\sqrt{F_1^2 + F_2^2}$ (coi như vuông góc) ra $28,3\\ \\text{N}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B13_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 13: Tổng hợp và phân tích lực. Cân bằng lực",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-13-7-trang-26-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hợp lực",
+        "giá trị lớn nhất nhỏ nhất",
+        "hai lực khác phương"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 13: Tổng hợp và phân tích lực. Cân bằng lực. Bài trắc nghiệm tìm giá trị không thể là độ lớn hợp lực của hai lực 9 N và 12 N khác phương. Phương pháp là dùng |F1 - F2| <= F <= F1 + F2."
+    },
+    "raw_data": {
+      "raw_problem": "Hai lực khác phương có độ lớn bằng $9\\ \\text{N}$ và $12\\ \\text{N}$. Hợp lực của hai lực này không thể có độ lớn nào sau đây?",
+      "options": {
+        "A": "$2\\ \\text{N}$.",
+        "B": "$15\\ \\text{N}$.",
+        "C": "$11,1\\ \\text{N}$.",
+        "D": "$21\\ \\text{N}$."
+      },
+      "official_solution": "Đáp án đúng là: A. Ta có: $|F_1 - F_2| \\le F \\le F_1 + F_2 \\Rightarrow 3\\ \\text{N} \\le F \\le 21\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ lớn hợp lực thỏa mãn $|F_1 - F_2| \\le F \\le F_1 + F_2$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $2\\ \\text{N}$ (nằm ngoài khoảng cho phép).",
+      "explanation": "Hợp lực có độ lớn trong khoảng $3\\ \\text{N} \\le F \\le 21\\ \\text{N}$ nên $2\\ \\text{N}$ không thể xảy ra.",
+      "common_pitfalls": [
+        "Bỏ qua cận dưới $|F_1 - F_2| = 3\\ \\text{N}$ và chỉ xét cận trên.",
+        "Cho rằng hợp lực có thể nhỏ tùy ý."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B13_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 13: Tổng hợp và phân tích lực. Cân bằng lực",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-13-8-trang-26-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hợp lực",
+        "góc giữa hai lực",
+        "định lí Pythagore"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 13: Tổng hợp và phân tích lực. Cân bằng lực. Bài trắc nghiệm tìm góc giữa hai lực 18 N và 24 N biết hợp lực 30 N. Phương pháp là thay vào F^2 = F1^2 + F2^2 + 2F1F2cos(alpha) và giải cos(alpha)."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm chịu tác dụng của hai lực có độ lớn $18\\ \\text{N}$ và $24\\ \\text{N}$. Biết hợp lực của hai lực này có giá trị $30\\ \\text{N}$, góc tạo bởi hai lực này là",
+      "options": {
+        "A": "$90^\\circ$.",
+        "B": "$30^\\circ$.",
+        "C": "$45^\\circ$.",
+        "D": "$60^\\circ$."
+      },
+      "official_solution": "Đáp án đúng là: A. Ta có: $F = \\sqrt{F_1^2 + F_2^2 + 2F_1F_2\\cos\\alpha} \\Rightarrow 30^2 = 18^2 + 24^2 + 2 \\cdot 18 \\cdot 24\\cos\\alpha \\Rightarrow \\cos\\alpha = 0 \\Rightarrow \\alpha = 90^\\circ$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ $F^2 = F_1^2 + F_2^2 + 2F_1F_2\\cos\\alpha$ suy ra $\\cos\\alpha = \\frac{F^2 - F_1^2 - F_2^2}{2F_1F_2}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $90^\\circ$.",
+      "explanation": "$900 = 324 + 576 + 864\\cos\\alpha \\Rightarrow \\cos\\alpha = 0$ nên $\\alpha = 90^\\circ$ (thỏa $18^2 + 24^2 = 30^2$).",
+      "common_pitfalls": [
+        "Giải sai dấu khi chuyển vế nên ra góc khác.",
+        "Cho rằng hợp lực bằng tổng hai lực nên góc bằng $0^\\circ$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B13_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 13: Tổng hợp và phân tích lực. Cân bằng lực",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-13-9-trang-26-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tổng hợp ba lực",
+        "hình thoi",
+        "ba lực đồng quy"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 13: Tổng hợp và phân tích lực. Cân bằng lực. Bài trắc nghiệm tính hợp lực của ba lực cùng độ lớn 12 N, góc giữa F1 và F2 bằng góc giữa F2 và F3 bằng 60 độ (Hình 13.1). Phương pháp là hợp F1 và F3 (hình thoi, nằm trên phân giác F2) rồi cộng với F2."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm chịu tác dụng của ba lực $\\vec{F}_1$, $\\vec{F}_2$, $\\vec{F}_3$ có cùng độ lớn $12\\ \\text{N}$. Biết góc tạo bởi các lực $(\\vec{F}_1, \\vec{F}_2) = (\\vec{F}_2, \\vec{F}_3) = 60^\\circ$ (Hình 13.1). Hợp lực của ba lực này có độ lớn là",
+      "options": {
+        "A": "$6\\ \\text{N}$.",
+        "B": "$24\\ \\text{N}$.",
+        "C": "$10,4\\ \\text{N}$.",
+        "D": "$20,8\\ \\text{N}$."
+      },
+      "official_solution": "Đáp án đúng là: B. Hợp lực: $\\vec{F} = \\vec{F}_1 + \\vec{F}_2 + \\vec{F}_3 = \\vec{F}_{13} + \\vec{F}_2$. Theo quy tắc hình bình hành và kết hợp với điều kiện ba lực có độ lớn bằng nhau, hình bình hành thành hình thoi nên hợp lực của $\\vec{F}_1$ và $\\vec{F}_3$ cùng phương, cùng chiều với lực $\\vec{F}_2$, nên độ lớn hợp lực của ba lực là $F = F_{13} + F_2 = 12 + 12 = 24\\ \\text{N}$ (với $F_{13} = 2 \\cdot 12\\cos 60^\\circ = 12\\ \\text{N}$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hợp lực của $\\vec{F}_1$ và $\\vec{F}_3$ (cùng độ lớn, hợp góc $120^\\circ$) nằm trên phân giác, cùng hướng $\\vec{F}_2$ nên cộng số học với $F_2$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $24\\ \\text{N}$.",
+      "explanation": "$F_{13} = 2 \\cdot 12\\cos 60^\\circ = 12\\ \\text{N}$ cùng hướng $\\vec{F}_2$ nên $F = 12 + 12 = 24\\ \\text{N}$.",
+      "common_pitfalls": [
+        "Cộng ba lực số học $36\\ \\text{N}$.",
+        "Tính $F_{13}$ với góc $60^\\circ$ thay vì $120^\\circ$ giữa $\\vec{F}_1$ và $\\vec{F}_3$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B13_010",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 13: Tổng hợp và phân tích lực. Cân bằng lực",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-13-10-trang-26-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "cân bằng lực",
+        "lực gió",
+        "dây treo lệch",
+        "con nhện"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 13: Tổng hợp và phân tích lực. Cân bằng lực. Bài tập con nhện treo dưới sợi tơ bị gió thổi lệch 30 độ so với phương thẳng đứng, trọng lượng 0,1 N. Yêu cầu tính lực gió ở vị trí cân bằng (Hình 13.2). Phương pháp là ba lực cân bằng tạo tam giác vuông: tan(30°) = F/P."
+    },
+    "raw_data": {
+      "raw_problem": "Một con nhện đang treo mình dưới một sợi tơ theo phương thẳng đứng thì bị một cơn gió thổi theo phương ngang làm dây treo lệch đi so với phương thẳng đứng một góc $30^\\circ$. Biết trọng lượng của con nhện là $P = 0,1\\ \\text{N}$. Xác định độ lớn của lực mà gió tác dụng lên con nhện ở vị trí cân bằng trong Hình 13.2.",
+      "official_solution": "Khi con nhện và sợi tơ cân bằng, ba lực tác dụng lên nhện (trọng lực $\\vec{P}$, lực gió $\\vec{F}$ nằm ngang, lực căng $\\vec{T}$) cân bằng nhau: $\\vec{P} + \\vec{F} + \\vec{T} = \\vec{0}$. Ta có: $\\tan 30^\\circ = \\frac{F}{P} \\Rightarrow F = P\\tan 30^\\circ = 0,1 \\cdot \\frac{1}{\\sqrt{3}} \\approx 0,058\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vật cân bằng dưới tác dụng của ba lực thì hợp lực bằng $\\vec{0}$; lực căng cân bằng với hợp lực của trọng lực và lực gió nên $\\tan\\alpha = \\frac{F}{P}$.",
+      "final_answer": "Lực gió tác dụng lên con nhện $F \\approx 0,058\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Xác định ba lực $\\vec{P}$, $\\vec{F}$ (ngang), $\\vec{T}$ (dọc dây).",
+        "Bước 2: Viết điều kiện cân bằng và dựng tam giác lực vuông.",
+        "Bước 3: Dùng $\\tan 30^\\circ = \\frac{F}{P}$ để tính $F$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Điều kiện cân bằng của chất điểm (tam giác lực)",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định các lực",
+              "expected_outcome": "Nhện chịu ba lực: trọng lực $\\vec{P}$ (xuống), lực gió $\\vec{F}$ (ngang), lực căng $\\vec{T}$ (dọc dây, hợp phương thẳng đứng góc $30^\\circ$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Điều kiện cân bằng",
+              "expected_outcome": "$\\vec{P} + \\vec{F} + \\vec{T} = \\vec{0}$ nên $\\vec{T}$ cân bằng với $\\vec{P} + \\vec{F}$, tạo tam giác lực vuông.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính lực gió",
+              "expected_outcome": "$F = P\\tan 30^\\circ = 0,1 \\cdot \\frac{1}{\\sqrt{3}} \\approx 0,058\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng $F = P\\sin 30^\\circ = 0,05\\ \\text{N}$ hoặc $F = P\\cos 30^\\circ$ do nhầm tỉ số lượng giác.",
+        "Cho rằng lực gió bằng trọng lượng.",
+        "Quên lực căng dây khi viết điều kiện cân bằng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B13_011",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 13: Tổng hợp và phân tích lực. Cân bằng lực",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-13-11-trang-26-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tổng hợp lực",
+        "bốn lực",
+        "hợp lực",
+        "hai lực vuông góc"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 13: Tổng hợp và phân tích lực. Cân bằng lực. Bài tập vật chịu bốn lực ở Hình 13.3 có độ lớn 10 N, 20 N, 22 N, 36 N; yêu cầu xác định phương, chiều và độ lớn của hợp lực. Phương pháp là hợp từng cặp lực ngược hướng rồi hợp hai hợp lực vuông góc."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật chịu tác dụng đồng thời của bốn lực như Hình 13.3. Độ lớn của các lực lần lượt là $F_1 = 10\\ \\text{N}$, $F_2 = 20\\ \\text{N}$, $F_3 = 22\\ \\text{N}$, $F_4 = 36\\ \\text{N}$. Xác định phương, chiều và độ lớn của hợp lực do các lực này tác dụng lên vật.",
+      "official_solution": "Hợp lực: $\\vec{F} = \\vec{F}_1 + \\vec{F}_3 + \\vec{F}_2 + \\vec{F}_4 = \\vec{F}_{13} + \\vec{F}_{24}$. Vì $\\vec{F}_1 \\uparrow\\downarrow \\vec{F}_3 \\Rightarrow F_{13} = |F_1 - F_3| = 12\\ \\text{N}$ (cùng hướng $\\vec{F}_3$). Và $\\vec{F}_2 \\uparrow\\downarrow \\vec{F}_4 \\Rightarrow F_{24} = |F_2 - F_4| = 16\\ \\text{N}$ (cùng hướng $\\vec{F}_4$). $\\Rightarrow \\vec{F}_{13} \\perp \\vec{F}_{24}$. Độ lớn hợp lực: $F = \\sqrt{F_{13}^2 + F_{24}^2} = \\sqrt{12^2 + 16^2} = 20\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hai lực cùng phương ngược chiều có hợp lực bằng hiệu độ lớn, cùng chiều với lực lớn hơn; hai hợp lực vuông góc được tổng hợp bằng định lí Pythagore.",
+      "final_answer": "Hợp lực có độ lớn $20\\ \\text{N}$, là hợp của $\\vec{F}_{13}$ ($12\\ \\text{N}$, cùng hướng $\\vec{F}_3$) và $\\vec{F}_{24}$ ($16\\ \\text{N}$, cùng hướng $\\vec{F}_4$) vuông góc nhau.",
+      "strategy_steps": [
+        "Bước 1: Nhóm các cặp lực ngược hướng: $F_1$ với $F_3$, $F_2$ với $F_4$.",
+        "Bước 2: Tính $F_{13} = |F_1 - F_3|$ và $F_{24} = |F_2 - F_4|$, xác định hướng.",
+        "Bước 3: Hợp hai lực vuông góc để có độ lớn và hướng của hợp lực."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Nhóm lực cùng phương rồi hợp hai lực vuông góc",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Hợp lực cặp (1, 3)",
+              "expected_outcome": "$\\vec{F}_1 \\uparrow\\downarrow \\vec{F}_3$ nên $F_{13} = |10 - 22| = 12\\ \\text{N}$, cùng hướng $\\vec{F}_3$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Hợp lực cặp (2, 4)",
+              "expected_outcome": "$\\vec{F}_2 \\uparrow\\downarrow \\vec{F}_4$ nên $F_{24} = |20 - 36| = 16\\ \\text{N}$, cùng hướng $\\vec{F}_4$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Độ lớn hợp lực",
+              "expected_outcome": "$\\vec{F}_{13} \\perp \\vec{F}_{24}$ nên $F = \\sqrt{12^2 + 16^2} = 20\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cộng số học cả bốn lực $88\\ \\text{N}$.",
+        "Không xét chiều khi lấy hiệu (tính $F_1 + F_3$).",
+        "Quên rằng $\\vec{F}_{13}$ và $\\vec{F}_{24}$ vuông góc nên cộng thẳng $12 + 16 = 28\\ \\text{N}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B13_012",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 13: Tổng hợp và phân tích lực. Cân bằng lực",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-13-12-trang-26-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực căng dây",
+        "cân bằng",
+        "đèn treo",
+        "hai dây"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 13: Tổng hợp và phân tích lực. Cân bằng lực. Bài tập đèn treo bằng hai sợi dây giống nhau hợp góc 60 độ, trọng lượng 25 N (Hình 13.4); yêu cầu tính lực căng mỗi dây. Phương pháp là T1 + T2 = -P, T1 = T2 nên 2Tcos(30°) = P."
+    },
+    "raw_data": {
+      "raw_problem": "Một cái đèn được treo vào hai sợi dây giống nhau như Hình 13.4. Biết trọng lượng của đèn là $25\\ \\text{N}$, hai dây làm thành góc $60^\\circ$. Xác định lực căng của dây.",
+      "official_solution": "Khi đèn và dây treo cân bằng, theo hình vẽ ta có: $\\vec{T}_1 + \\vec{T}_2 = -\\vec{P}$. Độ lớn: $T_1 = T_2 = T$. Suy ra: $2T\\cos 30^\\circ = P \\Rightarrow T = \\frac{P}{2\\cos 30^\\circ} = \\frac{25}{2 \\cdot \\frac{\\sqrt{3}}{2}} \\approx 14,4\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hai lực căng đối xứng, hợp lực của chúng cân bằng với trọng lực: $2T\\cos\\frac{\\alpha}{2} = P$ với $\\alpha$ là góc giữa hai dây.",
+      "final_answer": "Lực căng mỗi dây $T \\approx 14,4\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Vẽ các lực $\\vec{T}_1$, $\\vec{T}_2$, $\\vec{P}$ tác dụng lên đèn.",
+        "Bước 2: Viết điều kiện cân bằng $\\vec{T}_1 + \\vec{T}_2 = -\\vec{P}$ và dùng $T_1 = T_2$.",
+        "Bước 3: Chiếu lên phương thẳng đứng: $2T\\cos 30^\\circ = P$ để tính $T$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Cân bằng của chất điểm dưới tác dụng của ba lực",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Điều kiện cân bằng",
+              "expected_outcome": "$\\vec{T}_1 + \\vec{T}_2 + \\vec{P} = \\vec{0}$ với $T_1 = T_2 = T$; mỗi dây hợp phương thẳng đứng góc $30^\\circ$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính lực căng",
+              "expected_outcome": "$2T\\cos 30^\\circ = P \\Rightarrow T = \\frac{25}{2\\cos 30^\\circ} = \\frac{25}{\\sqrt{3}} \\approx 14,4\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho $2T = P$ nên $T = 12,5\\ \\text{N}$ (quên $\\cos 30^\\circ$).",
+        "Dùng góc $60^\\circ$ thay cho $30^\\circ$ (nửa góc giữa hai dây).",
+        "Cho $T = P = 25\\ \\text{N}$."
+      ]
+    }
+  }
+]

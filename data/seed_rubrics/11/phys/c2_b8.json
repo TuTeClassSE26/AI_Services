@@ -1,0 +1,476 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B08_001",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-8-1-trang-17-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 8: Mô tả sóng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Vào một thời điểm Hình 8.1. là đồ thị li độ - quãng đường truyền sóng của một sóng hình sin. Biên độ và bước sóng của sóng này là\nHình 8.1.",
+      "options": {
+        "A": "5 cm;50 cm.",
+        "B": "6 cm;50 cm.",
+        "C": "5 cm;30 cm.",
+        "D": "6 cm;30 cm ."
+      },
+      "official_solution": "Đáp án đúng là A\nBiên độ sóng là 5 cm, bước sóng là 50 cm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đọc đồ thị li độ - khoảng cách truyền sóng: biên độ $A$ là độ lệch cực đại so với VTCB, bước sóng $\\lambda$ là quãng đường lặp lại trạng thái sóng.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 5 cm; 50 cm.",
+      "explanation": "Từ đồ thị Hình 8.1, đỉnh sóng có giá trị li độ cực đại $A = 5\\text{ cm}$. Khoảng cách giữa hai đỉnh sóng liên tiếp (hoặc 1 chu kì không gian) là $\\lambda = 50\\text{ cm}$.",
+      "common_pitfalls": "Nhầm lẫn bước sóng là nửa bước sóng hoặc nhầm trục hoành biểu diễn thời gian."
+    },
+    "id": "VATLI_11_SBT_C02_B08_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B08_002",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-8-2-trang-17-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 8: Mô tả sóng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Hình 8.2 là đồ thị li độ - thời gian của một sóng hình sin. Biết tốc độ truyền sóng là 50 cm/s. Biên độ và bước sóng của sóng này là\nHình 8.2.",
+      "options": {
+        "A": "5 cm;50 cm.",
+        "B": "10 cm;0,5 m.",
+        "C": "5 cm; 0,25 m.",
+        "D": "10 cm;1 m ."
+      },
+      "official_solution": "Đáp án đúng là A\nBiên độ sóng là 5 cm.\nChu kì sóng là 1 s nên bước sóng là $\\lambda$ = vT = 50.1 = 50 cm"
+    },
+    "distilled_rubric": {
+      "core_concept": "Đọc đồ thị li độ - thời gian để xác định biên độ và chu kì dao động, từ đó tính bước sóng qua hệ thức $\\lambda = vT$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 5 cm; 50 cm.",
+      "explanation": "Từ đồ thị Hình 8.2, biên độ sóng $A = 5\\text{ cm}$. Chu kì dao động của phần tử sóng là khoảng thời gian lặp lại trạng thái $T = 1\\text{ s}$. Bước sóng: $\\lambda = v \\cdot T = 50 \\cdot 1 = 50\\text{ cm}$.",
+      "common_pitfalls": "Đọc nhầm chu kì là nửa chu kì (0,5 s) trên đồ thị."
+    },
+    "id": "VATLI_11_SBT_C02_B08_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B08_003",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-8-3-trang-17-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 8: Mô tả sóng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Tại một điểm O trên mặt nước có một nguồn dao động điều hoà theo phương thẳng đứng với tần số 2 Hz. Từ điểm O có những gợn sóng tròn lan rộng ra xung quanh. Khoảng cách giữa hai gợn sóng kế tiếp là 20 cm . Tốc độ truyền sóng trên mặt nước là",
+      "options": {
+        "A": "20 cm/s.",
+        "B": "40 cm/s.",
+        "C": "80 cm/s.",
+        "D": "120cm/s"
+      },
+      "official_solution": "Đáp án đúng là B\nKhoảng cách giữa hai gợn sóng bằng 1 bước sóng nên $\\lambda$ = 20 cm\nTốc độ truyền sóng: v = $\\lambda$ f = 20.2 = 40 cm/s"
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách giữa hai đỉnh (gợn) sóng tròn đồng tâm kế tiếp bằng đúng một bước sóng $\\lambda$; công thức tính tốc độ truyền sóng $v = \\lambda f$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 40 cm/s.",
+      "explanation": "Khoảng cách giữa hai gợn sóng tròn kế tiếp là $\\lambda = 20\\text{ cm}$. Tốc độ truyền sóng: $v = \\lambda f = 20 \\cdot 2 = 40\\text{ cm/s}$.",
+      "common_pitfalls": "Nhầm khoảng cách giữa 2 gợn sóng là nửa bước sóng $\\lambda/2$."
+    },
+    "id": "VATLI_11_SBT_C02_B08_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B08_004",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-8-4-trang-18-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 8: Mô tả sóng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Một sóng có tần số 120 Hz truyền trong một môi trường với tốc độ 60 m/s . Bước sóng của nó là",
+      "options": {
+        "A": "1,0 m.",
+        "B": "2,0 m.",
+        "C": "0,5 m.",
+        "D": "0,25 m ."
+      },
+      "official_solution": "Đáp án đúng là C\nBước sóng $\\lambda$ = $\\frac{v}{f}$ = $\\frac{60}{120}$ = 0,5 m"
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính bước sóng: $\\lambda = \\frac{v}{f}$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 0,5 m.",
+      "explanation": "Bước sóng: $\\lambda = \\frac{v}{f} = \\frac{60}{120} = 0,5\\text{ m}$.",
+      "common_pitfalls": "Nghịch đảo nhầm công thức thành $\\lambda = \\frac{f}{v} = 2\\text{ m}$."
+    },
+    "id": "VATLI_11_SBT_C02_B08_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B08_005",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-8-5-trang-18-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 8: Mô tả sóng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Một sóng hình sin lan truyền trên trục Ox . Trên phương truyền sóng, khoảng cách ngắn nhất giữa hai điểm mà các phần tử của môi trường tại điểm đó dao động ngược pha nhau là 0,4 m . Bước sóng của sóng này là",
+      "options": {
+        "A": "0,4 m.",
+        "B": "0,8 m.",
+        "C": "0,4 cm.",
+        "D": "0,8 cm ."
+      },
+      "official_solution": "Đáp án đúng là B\nHai điểm dao động ngược pha gần nhau nhất:\n$\\Delta\\varphi=\\frac{2\\pid}{\\lambda}=\\pi\\Rightarrow \\frac{2\\pi.0,4}{\\lambda}=\\pi\\Rightarrow \\lambda=0,8m$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách ngắn nhất giữa hai phần tử dao động ngược pha trên cùng một phương truyền sóng là $\\frac{\\lambda}{2}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 0,8 m.",
+      "explanation": "Khoảng cách ngắn nhất giữa hai điểm ngược pha: $d_{\\min} = \\frac{\\lambda}{2} = 0,4\\text{ m} \\Rightarrow \\lambda = 2 \\cdot 0,4 = 0,8\\text{ m}$.",
+      "common_pitfalls": "Nhầm khoảng cách hai điểm ngược pha gần nhất bằng 1 bước sóng (chọn A: 0,4 m)."
+    },
+    "id": "VATLI_11_SBT_C02_B08_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B08_006",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-8-6-trang-18-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 8: Mô tả sóng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Thời gian kể từ khi ngọn sóng thứ nhất đến ngọn sóng thứ sáu đi qua trước mặt một người quan sát là 12 s . Tốc độ truyền sóng là 2 m/s . Bước sóng có giá trị là",
+      "options": {
+        "A": "4,8 m.",
+        "B": "4 m.",
+        "C": "6 cm.",
+        "D": "48 cm."
+      },
+      "official_solution": "Đáp án đúng là A\nKhoảng thời gian từ ngọn thứ nhất đến ngọn thứ sáu ứng với 5 chu kì.\nSuy ra 5T = 12 s nên T = 2,4 s.\nBước sóng $\\lambda$ = vT = 2.2,4 = 4,8 m"
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng thời gian giữa $N$ đỉnh sóng liên tiếp đi qua một điểm cố định là $(N-1)T$. Mối quan hệ giữa bước sóng, vận tốc và chu kì: $\\lambda = vT$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 4,8 m.",
+      "explanation": "Từ ngọn sóng thứ nhất đến ngọn sóng thứ sáu có $6 - 1 = 5$ khoảng thời gian chu kì: $5T = 12\\text{ s} \\Rightarrow T = 2,4\\text{ s}$. Bước sóng: $\\lambda = v \\cdot T = 2 \\cdot 2,4 = 4,8\\text{ m}$.",
+      "common_pitfalls": "Đếm nhầm 6 ngọn sóng là 6 chu kì dẫn đến $T = 2\\text{ s}$ và $\\lambda = 4\\text{ m}$ (chọn nhầm B)."
+    },
+    "id": "VATLI_11_SBT_C02_B08_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B08_007",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-8-7-trang-18-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 8: Mô tả sóng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một mũi nhọn S chạm nhẹ vào mặt nước dao động điều hoà với tần số f = 40 Hz. Người ta thấy rằng hai điểm A và B trên mặt nước cùng nằm trên phương truyền sóng cách nhau một khoảng d = 20 cm luôn dao động ngược pha nhau. Biết tốc độ truyền sóng nằm trong khoảng từ 3 m/s đến 5 m/s . Xác định tốc độ truyền sóng.",
+      "official_solution": "Vì sóng tại hai điểm A, B ngược pha nhau, nên khoảng cách AB thoả mãn:\nAB = d = (2k+1) $\\frac{\\lambda}{2}$ = (2k+1) $\\frac{v}{2f}$ $\\Rightarrow$ v = $\\frac{2fd}{2k+1}=\\frac{16}{2k+1}$ , với k $∈$ Z .\nTheo đề bài: 3 m/s $\\le$ v $\\le$ 5 m/s $\\Rightarrow$ 3 $\\le$ $\\frac{16}{2k+1}$ $\\le$ 5 $\\Leftrightarrow$ 1,1 $\\le$ k $\\le$ 2,17\nVậy k=2 . Suy ra tốc độ truyền sóng là: $v=\\frac{16}{2k+1}=\\frac{16}{2⋅2+1}=\\frac{16}{5}=3,2\\text{m/s}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện dao động ngược pha của hai điểm trên cùng phương truyền sóng: $d = (2k+1)\\frac{\\lambda}{2} = (2k+1)\\frac{v}{2f}$. Chặn khoảng giá trị của $v$ để tìm số nguyên $k$.",
+      "final_answer": "$v = 3,2\\text{ m/s}$",
+      "strategy_steps": [
+        "Viết điều kiện khoảng cách giữa hai điểm dao động ngược pha theo $v$ và $f$: $d = (2k+1)\\frac{v}{2f}$.",
+        "Rút ra biểu thức tính tốc độ truyền sóng: $v = \\frac{2fd}{2k+1}$.",
+        "Áp dụng điều kiện giới hạn của $v$ ($3\\text{ m/s} \\le v \\le 5\\text{ m/s}$) để tìm giá trị nguyên của $k$.",
+        "Thay $k$ vào tìm tốc độ truyền sóng $v$."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp chặn nghiệm nguyên k",
+          "checkpoints": [
+            {
+              "step_description": "Biểu thức ngược pha: $d = (2k+1)\\frac{\\lambda}{2} = (2k+1)\\frac{v}{2f} \\Rightarrow v = \\frac{2fd}{2k+1} = \\frac{2 \\cdot 40 \\cdot 0,2}{2k+1} = \\frac{16}{2k+1}\\text{ (m/s)}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Chặn điều kiện vận tốc: $3 \\le \\frac{16}{2k+1} \\le 5 \\Leftrightarrow 1,1 \\le k \\le 2,17$. Do $k \\in \\mathbb{Z}$ nên $k = 2$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tính tốc độ truyền sóng: $v = \\frac{16}{2 \\cdot 2 + 1} = \\frac{16}{5} = 3,2\\text{ m/s}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên đổi đơn vị khoảng cách $d = 20\\text{ cm} = 0,2\\text{ m}$ hoặc viết sai công thức ngược pha thành số nguyên lần bước sóng."
+    },
+    "id": "VATLI_11_SBT_C02_B08_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B08_008",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-8-8-trang-18-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 8: Mô tả sóng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong môi trường đàn hồi, có một sóng cơ tần số 10 Hz lan truyền với tốc độ 40 cm/s. Hai điểm A, B trên phương truyền sóng dao động cùng pha nhau. Giữa chúng chỉ có hai điểm khác dao động ngược pha với A. Tính khoảng cách AB .",
+      "official_solution": "Hai điểm A, B dao động cùng pha, nên: AB = $\\lambda$ ;2 $\\lambda$ ;3 $\\lambda$ ;... nhưng giữa chúng chỉ có hai điểm ngược pha với A nên: AB = 2 $\\lambda$ = $\\frac{2v}{f}=\\frac{2.40}{10}$ = 8 cm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sự phân bố các điểm cùng pha và ngược pha trên cùng một phương truyền sóng.",
+      "final_answer": "$\\text{AB} = 8\\text{ cm}$",
+      "strategy_steps": [
+        "Tính bước sóng $\\lambda = \\frac{v}{f}$.",
+        "Hai điểm A, B cùng pha nên cách nhau $AB = k\\lambda$.",
+        "Xác định số điểm ngược pha với A nằm giữa A và B tương ứng với $k$, từ đó suy ra $k = 2$.",
+        "Tính khoảng cách AB."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích số điểm ngược pha trên đoạn cùng pha",
+          "checkpoints": [
+            {
+              "step_description": "Tính bước sóng: $\\lambda = \\frac{v}{f} = \\frac{40}{10} = 4\\text{ cm}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Vì A và B dao động cùng pha nên $AB = k\\lambda$ ($k \\in \\mathbb{N}^*$). Trên khoảng giữa A và B, các điểm ngược pha với A cách A một đoạn $(m + 0,5)\\lambda$. Để giữa A và B chỉ có đúng 2 điểm ngược pha với A thì các vị trí đó là $0,5\\lambda$ và $1,5\\lambda$, suy ra $AB = 2\\lambda$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tính khoảng cách: $AB = 2\\lambda = 2 \\cdot 4 = 8\\text{ cm}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Đếm sai số điểm ngược pha giữa hai điểm cùng pha (nhầm $AB = \\lambda$ có 1 điểm ngược pha, $AB = 2\\lambda$ có 2 điểm ngược pha)."
+    },
+    "id": "VATLI_11_SBT_C02_B08_008"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B08_009",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-8-9-trang-18-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 8: Mô tả sóng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong môi trường đàn hồi, có một sóng cơ có tần số 10 Hz lan truyền với tốc độ 40 cm/s. Hai điểm A,B trên phương truyền sóng dao động cùng pha nhau. Giữa chúng có hai điểm M và N. Biết rằng khi M hoặc N có tốc độ dao động cực đại thì tại A tốc độ dao động cực tiểu. Tính khoảng cách AB.",
+      "official_solution": "Theo đề bài, khi M hoặc N có tốc độ dao động cực đại thì tại A có tốc độ dao động cực tiểu, tức là M, N dao động vuông pha với A.\nHai điểm A, B dao động cùng pha, nên: AB = $\\lambda$ ;2 $\\lambda$ ;3 $\\lambda$ ;... nhưng giữa chúng chỉ có hai điểm dao động vuông pha với A nên: AB = $\\lambda$ = $\\frac{v}{f}$ = $\\frac{40}{10}$ = 4 cm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ vuông pha giữa hai phần tử: khi một phần tử có tốc độ cực đại (qua VTCB) thì phần tử kia có tốc độ cực tiểu (ở biên), tức hai phần tử dao động vuông pha với nhau.",
+      "final_answer": "$\\text{AB} = 4\\text{ cm}$",
+      "strategy_steps": [
+        "Lập luận trạng thái vuông pha giữa M, N với A: tốc độ cực đại tương ứng tốc độ cực tiểu nghĩa là vuông pha.",
+        "Tính bước sóng $\\lambda = \\frac{v}{f}$.",
+        "Xác định khoảng cách giữa 2 điểm cùng pha A, B sao cho giữa chúng chỉ có đúng 2 điểm vuông pha với A.",
+        "Tính khoảng cách AB."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích điều kiện vuông pha và cùng pha",
+          "checkpoints": [
+            {
+              "step_description": "Khi M hoặc N có tốc độ cực đại (ở VTCB) thì A có tốc độ cực tiểu (ở biên), suy ra M và N dao động vuông pha với A (độ lệch pha $\\Delta\\varphi = (2k+1)\\frac{\\pi}{2}$).",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tính bước sóng: $\\lambda = \\frac{v}{f} = \\frac{40}{10} = 4\\text{ cm}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "A và B cùng pha nên $AB = k\\lambda$. Trong mỗi khoảng $\\lambda$ có đúng 2 điểm vuông pha với A (cách A là $\\frac{\\lambda}{4}$ và $\\frac{3\\lambda}{4}$). Do giữa A và B có 2 điểm M, N vuông pha với A nên $AB = \\lambda = 4\\text{ cm}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Không nhận ra tính chất vuông pha giữa các phần tử khi tốc độ dao động một bên cực đại còn bên kia bằng 0."
+    },
+    "id": "VATLI_11_SBT_C02_B08_009"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B08_010",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-8-10-trang-18-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 8: Mô tả sóng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một sóng cơ lan truyền qua điểm M rồi đến điểm N cùng nằm trên một phương truyền sóng cách nhau một phần ba bước sóng. Tại thời điểm t = 0 li độ tại M là +4 cm và tại N là -4 cm. Xác định thời điểm t _{1} và t _{2} gần nhất để M và N lên đến vị trí cao nhất. Biết chu kì sóng là T = 1 s .",
+      "official_solution": "Sử dụng đồ thị li độ - quãng đường Hình 8.1G của sóng quy ước chiều truyền dương để xác định các vùng mà các phần tử vật chất đang đi lên và đi xuống. Li độ\nVì sóng truyền qua M rồi mới đến N, nên M ở bên trái và N ở bên phải, mặt khác vì u _{M} = +4 cm và u _{N} = -4 cm, nên chúng phải nằm ở vị trí như Hình 8.1G (cả M và N đều đang đi lên).\nVì M cách đỉnh gần nhất một khoảng là $\\frac{\\lambda}{12}$ nên thời gian ngắn nhất để M đi từ vị trí hiện tại đến vị trí cao nhất là t _{1} = $\\frac{T}{12}=\\frac{1}{12}$ s.\nTương tự ta xác định được, thời gian ngắn nhất để N đến vị trí cân bằng là $\\frac{T}{6}$ và thời gian ngắn nhất để đi từ vị trí cân bằng đến vị trí cao nhất là $\\frac{T}{4}$ nên t _{2} = $\\frac{\\text{T}}{6}+\\frac{\\text{T}}{4}=\\frac{5\\text{T}}{12}=\\frac{5}{12}\\text{s}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sử dụng độ lệch pha $\\Delta\\varphi = \\frac{2\\pi d}{\\lambda}$ giữa hai điểm trên phương truyền sóng hoặc đồ thị li độ - khoảng cách để xác định trạng thái dao động và khoảng thời gian đến vị trí biên dương.",
+      "final_answer": "$t_1 = \\frac{1}{12}\\text{ s}; t_2 = \\frac{5}{12}\\text{ s}$",
+      "strategy_steps": [
+        "Xác định độ lệch pha giữa M và N: $\\Delta\\varphi = \\frac{2\\pi \\cdot \\frac{\\lambda}{3}}{\\lambda} = \\frac{2\\pi}{3}\\text{ rad}$ (M sớm pha hơn N).",
+        "Biểu diễn trạng thái của M và N tại $t = 0$: $u_M = +4\\text{ cm}$, $u_N = -4\\text{ cm}$ với $\\Delta\\varphi = 2\\pi/3$. Xác định góc pha ban đầu và chiều chuyển động của M và N.",
+        "Tính thời gian ngắn nhất $t_1$ để M đến vị trí biên dương (vị trí cao nhất).",
+        "Tính thời gian ngắn nhất $t_2$ để N đến vị trí biên dương."
+      ],
+      "methods": [
+        {
+          "method_name": "Vòng tròn lượng giác hoặc đồ thị sóng hình sin",
+          "checkpoints": [
+            {
+              "step_description": "Xác định độ lệch pha: M sớm pha hơn N một góc $\\Delta\\varphi = \\frac{2\\pi d}{\\lambda} = \\frac{2\\pi}{3}\\text{ rad}$. Vì $u_M = -u_N$ và $\\Delta\\varphi = 120^\\circ$ nên pha dao động của M và N đối xứng qua trục hoành: $\\varphi_M = -\\frac{\\pi}{6}\\text{ rad}$ (đang đi lên) và $\\varphi_N = -\\frac{5\\pi}{6}\\text{ rad}$ (đang đi lên). Biên độ sóng $A = \\frac{4}{\\cos(\\pi/6)} = \\frac{8}{\\sqrt{3}}\\text{ cm}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Thời gian ngắn nhất để M lên vị trí cao nhất: góc quét $\\Delta\\alpha_1 = \\frac{\\pi}{6} \\Rightarrow t_1 = \\frac{T}{12} = \\frac{1}{12}\\text{ s}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Thời gian ngắn nhất để N lên vị trí cao nhất: góc quét $\\Delta\\alpha_2 = \\frac{5\\pi}{6} \\Rightarrow t_2 = \\frac{5T}{12} = \\frac{5}{12}\\text{ s}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Xác định nhầm chiều truyền sóng dẫn đến N sớm pha hơn M hoặc xác định sai chiều chuyển động (đi lên/đi xuống)."
+    },
+    "id": "VATLI_11_SBT_C02_B08_010"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B08_011",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-8-11-trang-18-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 8: Mô tả sóng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trên mặt thoáng của một chất lỏng, một mũi nhọn O chạm vào mặt thoáng dao động điều hoà với tần số f, tạo thành sóng trên mặt thoáng với bước sóng $\\lambda$ . Xét hai phương truyền sóng Ox và Oy vuông góc với nhau. Gọi M là một điểm thuộc Ox cách O một đoạn 16 $\\lambda$ và N thuộc Oy cách O một đoạn 12 $\\lambda$ . Tính số điểm dao động đồng pha với nguồn O trên đoạn MN (không kể M, N ).",
+      "official_solution": "Vị trí của các điểm O, M, N được mô tả như trên Hình 8.2G. Kẻ $OH⊥MN,\\text{Δ}OMN$ vuông nên ta có: $\\frac{1}{\\text{OH}^{2}}=\\frac{1}{\\text{OM}^{2}}+\\frac{1}{\\text{ON}^{2}}\\Rightarrow \\text{OH}=9,6\\lambda$\nCác điểm dao động cùng pha với O, cách O những khoảng: d = k $\\lambda$ .\nXét trên đoạn MH có: 9,6 $\\lambda$ $\\le$ k $\\lambda$ $\\le$ 16 $\\lambda$ $\\Rightarrow$ 9,6 $\\le$ k $\\le$ 16\n$\\Rightarrow$ k = 10,11,...,16, vậy trên MH có 7 điểm.\nXét trên đoạn NH có: 9,6 $\\lambda$ $\\le$ k $\\lambda$ $\\le$ 12 $\\lambda$ $\\Rightarrow$ 9,6 $\\le$ k $\\le$ 12\n$\\Rightarrow$ k = 10,11,12, vậy trên MH có 3 điểm.\nNhư vậy, tổng số điểm dao động cùng pha với O trên MN là 10 điểm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện điểm dao động cùng pha với nguồn O cách O một khoảng $d = k\\lambda$. Sử dụng hệ thức lượng trong tam giác vuông để tìm khoảng cách ngắn nhất từ O đến đoạn MN.",
+      "final_answer": "8 điểm (Lưu ý: Nếu không tính 2 đầu mút M và N theo đúng yêu cầu đề bài thì có 8 điểm; lời giải VietJack tính cả M và N nên ra 10 điểm)",
+      "strategy_steps": [
+        "Hạ đường cao OH vuông góc với MN trong tam giác vuông OMN, tính khoảng cách $OH$.",
+        "Điểm dao động cùng pha với O có khoảng cách tới O thoả mãn $d = k\\lambda$ ($k \\in \\mathbb{Z}$).",
+        "Xét số điểm trên đoạn MH (không kể M): $OH \\le k\\lambda < OM$.",
+        "Xét số điểm trên đoạn NH (không kể N): $OH \\le k\\lambda < ON$.",
+        "Cộng số điểm trên hai đoạn để được tổng số điểm trên MN."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng đường cao và điều kiện cùng pha",
+          "checkpoints": [
+            {
+              "step_description": "Tính khoảng cách nhỏ nhất từ O đến MN (đường cao OH): $\\frac{1}{OH^2} = \\frac{1}{OM^2} + \\frac{1}{ON^2} = \\frac{1}{(16\\lambda)^2} + \\frac{1}{(12\\lambda)^2} \\Rightarrow OH = 9,6\\lambda$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Điểm cùng pha với O có khoảng cách $d = k\\lambda$. Xét trên đoạn MH: $9,6\\lambda \\le k\\lambda \\le 16\\lambda \\Rightarrow 9,6 \\le k \\le 16$. Do đề bài yêu cầu không kể M nên $k \\in \\{10, 11, 12, 13, 14, 15\\}$ (gồm 6 điểm).",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Xét trên đoạn NH: $9,6\\lambda \\le k\\lambda \\le 12\\lambda \\Rightarrow 9,6 \\le k \\le 12$. Do không kể N nên $k \\in \\{10, 11\\}$ (gồm 2 điểm).",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tổng số điểm trên MN (không kể M, N) là $6 + 2 = 8$ điểm (Lời giải VietJack tính cả điểm M ($k=16$) và N ($k=12$) nên ghi 10 điểm).",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên yêu cầu đề bài 'không kể M, N' dẫn đến tính thừa 2 điểm mút $k = 16$ và $k = 12$ như trong lời giải tham khảo của VietJack."
+    },
+    "id": "VATLI_11_SBT_C02_B08_011"
+  }
+]

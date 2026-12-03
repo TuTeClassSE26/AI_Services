@@ -1,0 +1,975 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B25_001",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-25-1-trang-61-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 25: Năng lượng và công suất điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Công thức nào trong các công thức sau đây cho phép xác định năng lượng điện tiêu thụ của đoạn mạch (trong trường hợp dòng điện không đổi)?",
+      "options": {
+        "A": "$A = UI^2t$.",
+        "B": "$A = U^2It$.",
+        "C": "$A = UIt$.",
+        "D": "$A = \\frac{UIt}{2}$."
+      },
+      "official_solution": "Đáp án đúng là C\nCông thức đúng A = UIt."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính điện năng tiêu thụ của đoạn mạch: $A = Uq = UIt$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $A = UIt$.",
+      "explanation": "Năng lượng điện tiêu thụ của một đoạn mạch khi có dòng điện không đổi chạy qua tỉ lệ thuận với hiệu điện thế giữa hai đầu đoạn mạch, cường độ dòng điện và thời gian dòng điện chạy qua: $A = UIt$.",
+      "common_pitfalls": "Nhầm số mũ của $U$ hoặc $I$ sang $UI^2t$ hoặc $U^2It$."
+    },
+    "id": "VATLI_11_SBT_C04_B25_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B25_002",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-25-2-trang-61-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 25: Năng lượng và công suất điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Công thức nào dưới đây không phải là công thức tính công suất của vật tiêu thụ điện toả nhiệt?",
+      "options": {
+        "A": "$P = UI$.",
+        "B": "$P = RI^2$.",
+        "C": "$P = IR^2$.",
+        "D": "$P = \\frac{U^2}{R}$."
+      },
+      "official_solution": "Đáp án đúng là C\nCông thức sai P = IR2"
+    },
+    "distilled_rubric": {
+      "core_concept": "Các công thức tính công suất tỏa nhiệt trên vật dẫn: $P = UI = I^2 R = \\frac{U^2}{R}$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $P = IR^2$.",
+      "explanation": "Công suất tỏa nhiệt trên vật dẫn có điện trở $R$ được xác định bởi các công thức tương đương: $P = UI = I^2 R = \\frac{U^2}{R}$. Biểu thức $P = IR^2$ không có ý nghĩa vật lí và sai về mặt thứ nguyên.",
+      "common_pitfalls": "Đặt nhầm dấu bình phương ở điện trở $R$ thay vì cường độ dòng điện $I$ ($IR^2$ thay vì $I^2 R$)."
+    },
+    "id": "VATLI_11_SBT_C04_B25_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B25_003",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-25-3-trang-61-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 25: Năng lượng và công suất điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Đơn vị đo năng lượng điện tiêu thụ là",
+      "options": {
+        "A": "kW.",
+        "B": "kV.",
+        "C": "k$\\Omega$.",
+        "D": "kW.h."
+      },
+      "official_solution": "Đáp án đúng là D\nĐơn vị đúng kW.h."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đơn vị đo điện năng tiêu thụ: jun (J) hoặc kilôoát giờ (kW.h), với $1\\text{ kW}\\cdot\\text{h} = 3,6 \\cdot 10^6\\text{ J}$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: kW.h.",
+      "explanation": "kW.h (kilôoát giờ) là đơn vị đo năng lượng điện tiêu thụ thường dùng trong đời sống thực tế ($1\\text{ kW}\\cdot\\text{h} = 1000\\text{ W} \\cdot 3600\\text{ s} = 3,6 \\cdot 10^6\\text{ J}$). Các đơn vị kW (công suất), kV (hiệu điện thế), k$\\Omega$ (điện trở) không phải đơn vị đo năng lượng.",
+      "common_pitfalls": "Nhầm lẫn giữa đơn vị công suất kW với đơn vị năng lượng kW.h."
+    },
+    "id": "VATLI_11_SBT_C04_B25_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B25_004",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-25-4-trang-61-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 25: Năng lượng và công suất điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho dòng điện I chạy qua hai điện trở R1 và R2 mắc nối tiếp. Mối liên hệ giữa nhiệt lượng toả ra trên mỗi điện trở và giá trị các điện trở là:",
+      "options": {
+        "A": "$\\frac{Q_1}{Q_2} = \\frac{R_1}{R_2}$.",
+        "B": "$\\frac{Q_2}{Q_1} = \\frac{R_1}{R_2}$.",
+        "C": "$Q_1 R_1 = Q_2 R_2$.",
+        "D": "$Q_1^2 = R_1 R_2$."
+      },
+      "official_solution": "Đáp án đúng là A\nTa có"
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật Jun - Len-xơ cho đoạn mạch mắc nối tiếp ($I_1 = I_2 = I$): nhiệt lượng tỏa ra tỉ lệ thuận với điện trở, $Q = I^2 R t \\Rightarrow \\frac{Q_1}{Q_2} = \\frac{R_1}{R_2}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $\\frac{Q_1}{Q_2} = \\frac{R_1}{R_2}$.",
+      "explanation": "Khi hai điện trở mắc nối tiếp, cường độ dòng điện chạy qua chúng là như nhau ($I_1 = I_2 = I$). Theo định luật Jun - Len-xơ:\n$$Q_1 = I^2 R_1 t,\\quad Q_2 = I^2 R_2 t \\Rightarrow \\frac{Q_1}{Q_2} = \\frac{R_1}{R_2}$$",
+      "common_pitfalls": "Nhầm sang đoạn mạch mắc song song ($U_1 = U_2$, khi đó $Q = \\frac{U^2}{R}t \\Rightarrow \\frac{Q_1}{Q_2} = \\frac{R_2}{R_1}$)."
+    },
+    "id": "VATLI_11_SBT_C04_B25_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B25_005",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-25-5-trang-61-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 25: Năng lượng và công suất điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Khi mắc một bóng đèn vào hiệu điện thế 4V thì dòng điện qua bóng đèn có cường độ là 600mA. Công suất tiêu thụ của bóng đèn này là",
+      "options": {
+        "A": "24W.",
+        "B": "2,4W.",
+        "C": "2400W.",
+        "D": "0,24W."
+      },
+      "official_solution": "Đáp án đúng là B\nCông suất tiêu thụ P = UI = 4.600.10-3 = 2,4W"
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính công suất điện tiêu thụ: $P = UI$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 2,4W.",
+      "explanation": "Đổi đơn vị cường độ dòng điện: $I = 600\\text{ mA} = 0,6\\text{ A}$.\nCông suất tiêu thụ của bóng đèn là:\n$$P = UI = 4\\text{ V} \\cdot 0,6\\text{ A} = 2,4\\text{ W}$$",
+      "common_pitfalls": "Quên đổi mA sang A, tính $4 \\cdot 600 = 2400\\text{ W}$."
+    },
+    "id": "VATLI_11_SBT_C04_B25_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B25_006",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-25-6-trang-62-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 25: Năng lượng và công suất điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trên một bàn là điện có ghi thông số 220V - 1000W. Điện trở của bàn là điện này là",
+      "options": {
+        "A": "220$\\Omega$.",
+        "B": "48,4$\\Omega$.",
+        "C": "1000$\\Omega$.",
+        "D": "4,54$\\Omega$."
+      },
+      "official_solution": "Đáp án đúng là B\nĐiện trở R=U2P=22021000=48,4​ Ω"
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính điện trở của thiết bị từ thông số định mức ($U_{đm}, P_{đm}$): $R = \\frac{U^2}{P}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 48,4$\\Omega$.",
+      "explanation": "Điện trở của bàn là điện được tính theo công thức:\n$$R = \\frac{U^2}{P} = \\frac{220^2}{1000} = \\frac{48400}{1000} = 48,4\\ \\Omega$$",
+      "common_pitfalls": "Lấy $U$ chia $P$ thay vì $U^2$ chia $P$."
+    },
+    "id": "VATLI_11_SBT_C04_B25_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B25_007",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-25-7-trang-62-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 25: Năng lượng và công suất điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trên vỏ một máy bơm nước có ghi 220V - 1100W. Cường độ dòng điện định mức của máy bơm là",
+      "options": {
+        "A": "I = 0,5 A.",
+        "B": "I = 50 A.",
+        "C": "I = 5 A.",
+        "D": "I = 25 A."
+      },
+      "official_solution": "Đáp án đúng là C\nCường độ dòng điện I=PU=1100220=5 A"
+    },
+    "distilled_rubric": {
+      "core_concept": "Cường độ dòng điện định mức của thiết bị điện: $I = \\frac{P}{U}$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: I = 5 A.",
+      "explanation": "Cường độ dòng điện định mức của máy bơm nước là:\n$$I = \\frac{P}{U} = \\frac{1100\\text{ W}}{220\\text{ V}} = 5\\text{ A}$$",
+      "common_pitfalls": "Nhầm số 0 trong phép chia dẫn đến kết quả 50 A hay 0,5 A."
+    },
+    "id": "VATLI_11_SBT_C04_B25_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B25_008",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-25-8-trang-62-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 25: Năng lượng và công suất điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nếu đồng thời tăng điện trở dây dẫn, cường độ dòng điện chạy qua dây dẫn lên hai lần, giảm thời gian dòng điện chạy qua dây dẫn hai lần thì nhiệt lượng toả ra trên dây dẫn sẽ tăng",
+      "options": {
+        "A": "4 lần.",
+        "B": "8 lần.",
+        "C": "12 lần.",
+        "D": "16 lần."
+      },
+      "official_solution": "Đáp án đúng là A\nNhiệt lượng Q = I2Rt , khi đồng thời tăng điện trở dây dẫn, cường độ dòng điện chạy qua dây dẫn lên hai lần, giảm thời gian dòng điện chạy qua dây dẫn hai lần thì nhiệt lượng toả ra trên dây dẫn sẽ là Q'=2I22Rt2=4I2Rt nên tăng 4 lần."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật Jun - Len-xơ $Q = I^2 R t$ và bài toán tỉ lệ các đại lượng biến thiên.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 4 lần.",
+      "explanation": "Ban đầu nhiệt lượng là $Q = I^2 R t$. Khi tăng $R$ lên 2 lần ($R' = 2R$), tăng $I$ lên 2 lần ($I' = 2I$) và giảm $t$ đi 2 lần ($t' = \\frac{t}{2}$):\n$$Q' = (I')^2 R' t' = (2I)^2 \\cdot (2R) \\cdot \\frac{t}{2} = 4I^2 \\cdot 2R \\cdot \\frac{t}{2} = 4 I^2 R t = 4Q$$\nVậy nhiệt lượng tỏa ra trên dây dẫn tăng 4 lần.",
+      "common_pitfalls": "Quên bình phương cường độ dòng điện ($I^2$), dẫn đến tính $2 \\cdot 2 / 2 = 2$ lần."
+    },
+    "id": "VATLI_11_SBT_C04_B25_008"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B25_009",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-25-9-trang-62-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 25: Năng lượng và công suất điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Một bếp điện hoạt động liên tục trong 4 giờ ở hiệu điện thế 220V. Khi đó, số chỉ của công tơ điện tăng thêm 3 số. Công suất tiêu thụ của bếp điện và cường độ dòng điện chạy qua bếp trong thời gian trên là bao nhiêu?",
+      "options": {
+        "A": "P = 750kW và I = 341A.",
+        "B": "P = 750W và I = 3,41A.",
+        "C": "P = 750J và 3,41A.",
+        "D": "P = 750W và I = 3,14 A."
+      },
+      "official_solution": "Đáp án đúng là B\nCông suất tiêu thụ P=At=3kWh4h=0,75kW\nCường độ dòng điện I=PU=750220=3,41 A"
+    },
+    "distilled_rubric": {
+      "core_concept": "Ý nghĩa số chỉ công tơ điện ($1\\text{ số} = 1\\text{ kW}\\cdot\\text{h}$), công thức tính công suất $P = \\frac{A}{t}$ và cường độ dòng điện $I = \\frac{P}{U}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: P = 750W và I = 3,41A.",
+      "explanation": "Số chỉ công tơ điện tăng 3 số tương ứng điện năng tiêu thụ là $A = 3\\text{ kW}\\cdot\\text{h}$.\n- Công suất tiêu thụ của bếp: $P = \\frac{A}{t} = \\frac{3\\text{ kW}\\cdot\\text{h}}{4\\text{ h}} = 0,75\\text{ kW} = 750\\text{ W}$.\n- Cường độ dòng điện qua bếp: $I = \\frac{P}{U} = \\frac{750\\text{ W}}{220\\text{ V}} \\approx 3,41\\text{ A}$.",
+      "common_pitfalls": "Nhầm đơn vị công suất W sang kW hay J."
+    },
+    "id": "VATLI_11_SBT_C04_B25_009"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B25_010",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-25-10-trang-62-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 25: Năng lượng và công suất điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một trường học có 20 phòng học, tính trung bình mỗi phòng học sử dụng điện trong 10 giờ mỗi ngày với một công suất điện tiêu thụ 500W.\na) Tính công suất điện tiêu thụ trung bình của trường học trên.\nb) Tính năng lượng điện tiêu thụ của trường học trên 30 ngày.\nc) Tính tiền điện của trường học trên phải trả trong 30 ngày với giá điện 2000 đ/kW.h.\nd) Nếu tại các phòng học của trường học trên, các bạn học sinh đều có ý thức tiết kiệm điện bằng cách tắt các thiết bị điện khi không sử dụng. Thời gian dùng các thiết bị điện ở mỗi phòng học chỉ còn 8 giờ mỗi ngày. Em hãy tính tiền điện mà trường học trên đã tiết kiệm được trong một năm học (9 tháng, mỗi tháng 30 ngày).",
+      "official_solution": "a) Công suất điện tiêu thụ trung bình của trường học:\nP = 500.20 = 10000W = 10kW.\nb) Năng lượng điện tiêu thụ của trường học trong 30 ngày:\nA = P.t = 10.30.10 = 3000kW.h\nc) Tiền điện của trường học phải trả trong 30 ngày:\nTổng tiền 2000.3000 = 6000000 đồng.\nd) Tiền điện của trường học tiết kiệm được trong một năm học:\nTiền điện tiết kiệm = 2000.(10.2.30.9) = 10800000 đồng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính toán công suất điện tổng cộng, năng lượng tiêu thụ theo kW.h, tiền điện và bài toán tiết kiệm điện trong thực tế.",
+      "final_answer": "$a)$ $P = 10\\text{ kW}$; $b)$ $A = 3000\\text{ kW}\\cdot\\text{h}$; $c)$ Tiền điện phải trả: $6\\,000\\,000\\text{ đồng}$; $d)$ Tiền điện tiết kiệm được: $10\\,800\\,000\\text{ đồng}$.",
+      "strategy_steps": [
+        "Tính công suất tiêu thụ trung bình của 20 phòng học: $P = 20 \\cdot 500\\text{ W}$.",
+        "Tính điện năng tiêu thụ trong 30 ngày với mỗi ngày dùng 10h: $A = P \\cdot t$.",
+        "Tính tiền điện phải trả bằng tích số điện (kW.h) nhân với đơn giá $2000\\text{ đ/kW.h}$.",
+        "Xác định thời gian tiết kiệm mỗi ngày (2 giờ) và tính tổng điện năng tiết kiệm trong cả năm học (9 tháng, 270 ngày), từ đó tính số tiền tiết kiệm được."
+      ],
+      "methods": [
+        {
+          "method_name": "Công thức điện năng và bài toán chi phí kinh tế",
+          "checkpoints": [
+            {
+              "step_description": "Tính công suất điện trung bình của toàn trường: $P = 20 \\cdot 500\\text{ W} = 10000\\text{ W} = 10\\text{ kW}$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Tính năng lượng điện tiêu thụ trong 30 ngày: $A = 10\\text{ kW} \\cdot (10\\text{ h/ngày} \\cdot 30\\text{ ngày}) = 3000\\text{ kW}\\cdot\\text{h}$.",
+              "sub_items": [
+                "b"
+              ]
+            },
+            {
+              "step_description": "Tính tiền điện 30 ngày: $T = 3000 \\cdot 2000 = 6\\,000\\,000\\text{ đồng}$.",
+              "sub_items": [
+                "c"
+              ]
+            },
+            {
+              "step_description": "Tính điện năng tiết kiệm trong 1 năm học: $\\Delta A = 10\\text{ kW} \\cdot 2\\text{ h/ngày} \\cdot 30\\text{ ngày/tháng} \\cdot 9\\text{ tháng} = 5400\\text{ kW}\\cdot\\text{h}$.",
+              "sub_items": [
+                "d"
+              ]
+            },
+            {
+              "step_description": "Tính số tiền tiết kiệm: $T_{tk} = 5400 \\cdot 2000 = 10\\,800\\,000\\text{ đồng}$.",
+              "sub_items": [
+                "d"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên nhân số lượng 20 phòng học hoặc tính thiếu số tháng trong năm học (9 tháng)."
+    },
+    "id": "VATLI_11_SBT_C04_B25_010"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B25_011",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-25-11-trang-62-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 25: Năng lượng và công suất điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một đoạn mạch gồm một bóng đèn có ghi 9V - 4,5W được mắc nối tiếp với một biến trở và được đặt vào hiệu điện thế không đổi 12V như Hình 25.1 Điện trở của dây nối và ampe kế rất nhỏ.\n\na) Bóng đèn sáng bình thường, tính điện trở của biến trở và số chỉ của ampe kế khi đó.\nb) Tính năng lượng điện tiêu thụ của toàn mạch trong thời gian 30 phút.",
+      "official_solution": "a) Vì bóng đèn sáng bình thường, nên số chỉ của ampe kế chính là cường độ dòng điện định mức của bóng đèn: IA=PdUđ=4,59=0,5A.\nĐiện trở của bóng đèn: Rd=Ud2Pd=924,5=18Ω.\nĐiện trở của đoạn mạch: R=UI=120,5=24Ω.\nĐiện trở của biến trở: Rb=R−Rđ=24−18=6Ω.\nb) Năng lượng điện tiêu thụ của toàn mạch:\nA = I2Rt = 0,52.24.30.60 = 10800J."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện để đèn sáng bình thường ($U_đ = U_{đm}, I = I_{đm}$), tính điện trở phụ của biến trở mắc nối tiếp và điện năng toàn mạch $A = UIt$.",
+      "final_answer": "$a)$ $I_A = 0,5\\text{ A}$, $R_b = 6\\ \\Omega$; $b)$ $A = 10800\\text{ J}$.",
+      "strategy_steps": [
+        "Đèn sáng bình thường nên cường độ qua mạch chính chính bằng dòng định mức của đèn: $I = I_A = \\frac{P_{đm}}{U_{đm}}$.",
+        "Tính điện trở của bóng đèn $R_đ = \\frac{U_{đm}^2}{P_{đm}}$ hoặc hiệu điện thế hai đầu biến trở $U_b = U - U_đ$.",
+        "Tính điện trở biến trở $R_b = \\frac{U_b}{I}$ (hoặc $R_{tm} - R_đ$).",
+        "Tính năng lượng điện tiêu thụ toàn mạch trong 30 phút: $A = UIt$ với $t = 30 \\cdot 60\\text{ s}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Đoạn mạch nối tiếp và định luật Jun - Len-xơ",
+          "checkpoints": [
+            {
+              "step_description": "Tính dòng điện qua đèn khi sáng bình thường: $I_A = \\frac{P_đ}{U_đ} = \\frac{4,5}{9} = 0,5\\text{ A}$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Tính điện trở của bóng đèn: $R_đ = \\frac{U_đ^2}{P_đ} = \\frac{9^2}{4,5} = 18\\ \\Omega$, điện trở tương đương $R = \\frac{U}{I} = \\frac{12}{0,5} = 24\\ \\Omega$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Tính điện trở của biến trở: $R_b = R - R_đ = 24 - 18 = 6\\ \\Omega$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Đổi thời gian $t = 30\\text{ phút} = 1800\\text{ s}$.",
+              "sub_items": [
+                "b"
+              ]
+            },
+            {
+              "step_description": "Tính năng lượng tiêu thụ toàn mạch: $A = UIt = 12 \\cdot 0,5 \\cdot 1800 = 10800\\text{ J}$.",
+              "sub_items": [
+                "b"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên đổi thời gian 30 phút ra giây khi tính điện năng $A$ theo đơn vị Jun."
+    },
+    "id": "VATLI_11_SBT_C04_B25_011"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B25_012",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-25-12-trang-63-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 25: Năng lượng và công suất điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trên một bàn là có ghi 110V - 550W và trên bóng đèn dây tóc có ghi 110V - 100W.\na) Tính điện trở của bàn là và của bóng đèn khi chúng hoạt động bình thường.\nb) Có thể mắc nối tiếp bàn là và bóng đèn này vào hiệu điện thế 220V được không? Vì sao? (Cho rằng điện trở của bóng đèn và của bàn là không đổi).\nc) Có thể mắc nối tiếp hai dụng cụ này vào hiệu điện thế lớn nhất là bao nhiêu để chúng không bị hỏng? Tính công suất tiêu thụ của mỗi dụng cụ khi đó.",
+      "official_solution": "a) Điện trở của bàn là: R1=U12P1=1102550=22Ω.\nĐiện trở của bóng đèn: R2=U22P2=1102100=121Ω.\nb) Điện trở tương đương của toàn mạch: R=R1+R2 = 22 + 121 = 143Ω.\nCường độ dòng điện trong mạch: I=UR=220143≈1,54 A.\nHiệu điện thế giữa hai đầu bàn là: U1'=IR1=1,54.22=33,88 V.\nHiệu điện thế giữa hai đầu bóng đèn: U2'=I2 = 1,54.121 = 186V.\nNhận xét: U2'>U2 nên nếu mắc như thế bóng đèn sẽ bị cháy.\nc) Cường độ dòng điện định mức của bàn là và của bóng đèn là:\nI1=P1U1=550110=5A;I2=P2U2=100110≈0,91A.\nKhi mắc nối tiếp hai dụng cụ này vào mạch điện, để chúng không bị hỏng thì dòng điện lớn nhất trong mạch có cường độ là I' = 0,91A.\nHiệu điện thế lớn nhất trong trường hợp này: U'=I'R1+R2 = 0,91.143 = 130,13V.\nCông suất tiêu thụ trên bàn là: P1'=I'2.R1=0,912.22≈18,22W.\nCông suất tiêu thụ trên bóng đèn: P2'=I'2.R2=0,912.121≈100W."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mắc nối tiếp hai dụng cụ điện có công suất và cường độ định mức khác nhau; điều kiện an toàn khi mắc nối tiếp bị khống chế bởi dòng định mức nhỏ nhất ($I_{\\max} = \\min(I_{1đm}, I_{2đm})$).",
+      "final_answer": "$a)$ Bàn là: $R_1 = 22\\ \\Omega$, Bóng đèn: $R_2 = 121\\ \\Omega$; $b)$ Không thể mắc nối tiếp vào hiệu điện thế $220\\text{ V}$ vì hiệu điện thế trên bóng đèn sẽ vượt quá định mức ($U_2' \\approx 186\\text{ V} > 110\\text{ V}$) làm đèn cháy; $c)$ $U_{\\max} \\approx 130,13\\text{ V}$; $P_1' \\approx 18,22\\text{ W}$, $P_2' \\approx 100\\text{ W}$.",
+      "strategy_steps": [
+        "Tính điện trở định mức của bàn là ($R_1 = \\frac{U_1^2}{P_1}$) và đèn ($R_2 = \\frac{U_2^2}{P_2}$).",
+        "Giả sử mắc nối tiếp vào 220V, tính dòng điện qua mạch $I = \\frac{U}{R_1 + R_2}$ và hiệu điện thế đặt vào mỗi dụng cụ ($U_1' = IR_1, U_2' = IR_2$). So sánh với hiệu điện thế định mức để kết luận.",
+        "Xác định dòng định mức của từng dụng cụ ($I_1 = \\frac{P_1}{U_1}, I_2 = \\frac{P_2}{U_2}$).",
+        "Khi mắc nối tiếp, để không dụng cụ nào bị cháy thì dòng điện lớn nhất chỉ được bằng dòng định mức nhỏ hơn ($I_{\\max} = I_2$).",
+        "Tính $U_{\\max} = I_{\\max}(R_1 + R_2)$ và công suất thực tế của từng thiết bị."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích điều kiện định mức đoạn mạch nối tiếp",
+          "checkpoints": [
+            {
+              "step_description": "Tính điện trở bàn là: $R_1 = \\frac{110^2}{550} = 22\\ \\Omega$; điện trở bóng đèn: $R_2 = \\frac{110^2}{100} = 121\\ \\Omega$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Xét mạch nối tiếp vào 220V: $I = \\frac{220}{22 + 121} = \\frac{220}{143} \\approx 1,54\\text{ A}$.",
+              "sub_items": [
+                "b"
+              ]
+            },
+            {
+              "step_description": "Tính hiệu điện thế trên đèn: $U_2' = I R_2 \\approx 1,54 \\cdot 121 \\approx 186\\text{ V} > 110\\text{ V}$, kết luận không thể mắc vì đèn sẽ bị cháy.",
+              "sub_items": [
+                "b"
+              ]
+            },
+            {
+              "step_description": "Tính dòng định mức: $I_1 = \\frac{550}{110} = 5\\text{ A}$, $I_2 = \\frac{100}{110} \\approx 0,91\\text{ A}$. Dòng tối đa an toàn là $I' = I_2 \\approx 0,91\\text{ A}$.",
+              "sub_items": [
+                "c"
+              ]
+            },
+            {
+              "step_description": "Tính hiệu điện thế lớn nhất: $U' = I'(R_1 + R_2) = 0,91 \\cdot 143 \\approx 130,13\\text{ V}$.",
+              "sub_items": [
+                "c"
+              ]
+            },
+            {
+              "step_description": "Tính công suất tương ứng: $P_1' = (I')^2 R_1 \\approx 18,22\\text{ W}$, $P_2' = (I')^2 R_2 \\approx 100\\text{ W}$.",
+              "sub_items": [
+                "c"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nghĩ rằng hai dụng cụ cùng 110V thì mắc nối tiếp vào 220V là vừa đủ (sai vì hai dụng cụ có công suất khác nhau nên điện trở khác nhau, điện áp chia không đều)."
+    },
+    "id": "VATLI_11_SBT_C04_B25_012"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B25_013",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-25-13-trang-63-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 25: Năng lượng và công suất điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho mạch điện như Hình 25.2. Nguồn điện có hiệu điện thế U không đổi, điện trở R0 không đổi.\n\na) Xác định R để công suất tiêu thụ trên R là cực đại. Tính giá trị cực đại đó.\nb) Gọi công suất tiêu thụ cực đại trên R là Pmax, chứng tỏ rằng với công suất của mạch P<Pmax thì có hai giá trị R1 và R1 thoả mãn sao cho R1R2 = R02.",
+      "official_solution": "a) Cường độ dòng điện của mạch: I=UR0+R\nCông suất tiêu thụ trên điện trở R là: PR=I2R=U2RR0+R2=U2R+R02R+2R0\nDo R+R02R≥2RR02R=2R0\nNên công suất tiêu thụ trên R: PR≤U24R0.\nCông suất cực đại Pmax=U24R0max khi R=R02R⇒R=R0.\nb) Khi công suất của R: PR<Pmax=U24R0 thì ta có phương trình:\nP=U2RR+R02⇔R2−U2−2R0RPR+R02=0\nTa có: Δ=U2−2R0PR2−4R02=U2PRU2−4R0PR>0\nPhương trình (1) có hai nghiệm: R1 và R2.\nTheo định lí Vi-ét: R1R2=R02."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cực trị công suất tiêu thụ trên biến trở: bất đẳng thức Cauchy và tính chất hai giá trị điện trở cùng cho một công suất ($R_1 R_2 = R_0^2$).",
+      "final_answer": "$a)$ $R = R_0$, $P_{\\max} = \\frac{U^2}{4R_0}$; $b)$ Chứng minh được với $P < P_{\\max}$ thì phương trình bậc hai có hai nghiệm phân biệt thỏa mãn $R_1 R_2 = R_0^2$.",
+      "strategy_steps": [
+        "Biểu diễn công suất $P_R = I^2 R = \\frac{U^2 R}{(R_0 + R)^2} = \\frac{U^2}{R + \\frac{R_0^2}{R} + 2R_0}$.",
+        "Áp dụng bất đẳng thức Cauchy cho hai số dương $R$ và $\\frac{R_0^2}{R}$ để tìm giá trị cực đại $P_{\\max}$ và điều kiện xảy ra dấu bằng ($R = R_0$).",
+        "Biến đổi phương trình công suất về dạng phương trình bậc hai theo $R$: $P R^2 - (U^2 - 2P R_0) R + P R_0^2 = 0$.",
+        "Chứng minh $\\Delta > 0$ khi $P < P_{\\max}$ và áp dụng định lí Vi-ét suy ra $R_1 R_2 = R_0^2$."
+      ],
+      "methods": [
+        {
+          "method_name": "Bất đẳng thức Cauchy và định lí Vi-ét cho phương trình công suất",
+          "checkpoints": [
+            {
+              "step_description": "Viết biểu thức công suất trên $R$: $P_R = \\frac{U^2 R}{(R + R_0)^2} = \\frac{U^2}{\\left(\\sqrt{R} + \\frac{R_0}{\\sqrt{R}}\\right)^2}$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Áp dụng BĐT Cauchy: $\\sqrt{R} + \\frac{R_0}{\\sqrt{R}} \\ge 2\\sqrt{R_0} \\Rightarrow P_R \\le \\frac{U^2}{4R_0}$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Kết luận dấu bằng: $P_R$ cực đại khi $R = R_0$ và $P_{\\max} = \\frac{U^2}{4R_0}$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Thiết lập phương trình bậc hai theo $R$: $P R^2 - (U^2 - 2P R_0) R + P R_0^2 = 0$.",
+              "sub_items": [
+                "b"
+              ]
+            },
+            {
+              "step_description": "Chứng minh $\\Delta = U^2(U^2 - 4P R_0) > 0$ khi $P < P_{\\max} = \\frac{U^2}{4R_0}$, phương trình luôn có 2 nghiệm phân biệt $R_1, R_2$.",
+              "sub_items": [
+                "b"
+              ]
+            },
+            {
+              "step_description": "Áp dụng định lí Vi-ét cho phương trình: tích hai nghiệm là $R_1 R_2 = \\frac{P R_0^2}{P} = R_0^2$ (điều phải chứng minh).",
+              "sub_items": [
+                "b"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Biến đổi sai dấu trong phương trình bậc hai hoặc quên điều kiện để phương trình có hai nghiệm phân biệt."
+    },
+    "id": "VATLI_11_SBT_C04_B25_013"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B25_014",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-25-14-trang-63-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 25: Năng lượng và công suất điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hai dây điện trở của một bếp điện được mắc song song giữa hai điểm A và B có hiệu điện thế 220V. Cường độ dòng điện qua mỗi dây có giá trị lần lượt là 1,5A và 3,5A.\na) Tính điện trở tương đương của đoạn mạch.\nb) Để có công suất của bếp là 1600W, người ta phải cắt bỏ bớt một đoạn của dây thứ nhất rồi lại mắc song song với dây thứ hai vào hiệu điện thế nói trên. Hãy tính điện trở của sợi dây bị cắt bỏ đó.",
+      "official_solution": "a) Điện trở tương đương của đoạn mạch\nR1=2201,5≈146,7Ω\nR2=2203,5≈63Ω\nRAB=R1R2R1+R2=147.63147+63≈44Ω.\nb) Để có công suất là 1600W\nDây 2 không đổi nên công suất tiêu thụ của dây 2 vẫn là: P2=UI2=220.3,5=770W.\nCông suất của dây thứ nhất là: P1'=P−P2 = 1600 - 770 = 830W\nĐiện trở của dây thứ nhất sau khi cắt: R1'=U2P1'=2202830=58,3Ω\nVậy điện trở của sợi dây bị cắt bỏ đó là: Rcb=R1−R1' = 146,7 - 58,3 = 88,4Ω."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đoạn mạch hai điện trở mắc song song, tính công suất thành phần và sự thay đổi điện trở khi cắt ngắn sợi dây dẫn.",
+      "final_answer": "$a)$ $R_{AB} = 44\\ \\Omega$; $b)$ Điện trở đoạn dây bị cắt bỏ là $R_{cb} = 88,4\\ \\Omega$.",
+      "strategy_steps": [
+        "Tính điện trở của từng dây dẫn ban đầu: $R_1 = \\frac{U}{I_1}$, $R_2 = \\frac{U}{I_2}$.",
+        "Tính điện trở tương đương của mạch song song: $R_{AB} = \\frac{U}{I_1 + I_2}$ (hoặc $\\frac{R_1 R_2}{R_1 + R_2}$).",
+        "Công suất toàn bếp là $P = P_1' + P_2$. Dây thứ hai giữ nguyên nên $P_2 = UI_2 = 770\\text{ W}$.",
+        "Tính công suất cần thiết của dây thứ nhất: $P_1' = P - P_2 = 1600 - 770 = 830\\text{ W}$.",
+        "Tính điện trở còn lại của dây thứ nhất: $R_1' = \\frac{U^2}{P_1'}$, từ đó tính điện trở của đoạn dây bị cắt bỏ: $R_{cb} = R_1 - R_1'$."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích mạch song song và công suất điện",
+          "checkpoints": [
+            {
+              "step_description": "Tính điện trở ban đầu: $R_1 = \\frac{220}{1,5} \\approx 146,7\\ \\Omega$, $R_2 = \\frac{220}{3,5} \\approx 62,9\\ \\Omega$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Tính điện trở tương đương: $R_{AB} = \\frac{U}{I_1 + I_2} = \\frac{220}{1,5 + 3,5} = 44\\ \\Omega$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Tính công suất dây 2 không đổi: $P_2 = U I_2 = 220 \\cdot 3,5 = 770\\text{ W}$.",
+              "sub_items": [
+                "b"
+              ]
+            },
+            {
+              "step_description": "Tính công suất dây 1 sau khi cắt: $P_1' = 1600 - 770 = 830\\text{ W}$.",
+              "sub_items": [
+                "b"
+              ]
+            },
+            {
+              "step_description": "Tính điện trở dây 1 sau khi cắt: $R_1' = \\frac{U^2}{P_1'} = \\frac{220^2}{830} \\approx 58,3\\ \\Omega$.",
+              "sub_items": [
+                "b"
+              ]
+            },
+            {
+              "step_description": "Tính điện trở đoạn dây bị cắt bỏ: $R_{cb} = R_1 - R_1' = 146,7 - 58,3 = 88,4\\ \\Omega$.",
+              "sub_items": [
+                "b"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Tính nhầm điện trở tương đương mạch song song hoặc quên rằng công suất tổng bằng tổng hai công suất thành phần."
+    },
+    "id": "VATLI_11_SBT_C04_B25_014"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B25_015",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-25-15-trang-63-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 25: Năng lượng và công suất điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một ấm điện bằng nhôm có khối lượng 0,4kg chứa 2kg nước ở 20∘C.Muốn đun sôi lượng nước đó trong 16 phút thì ấm phải có công suất là bao nhiêu? Biết rằng nhiệt dung riêng của nước là c = 4200 J/kg.K, nhiệt dung riêng của nhôm là c1 = 880 J/kg.K và 27,1% nhiệt lượng toả ra môi trường xung quanh.",
+      "official_solution": "Nhiệt lượng cần để tăng nhiệt độ của ấm nhôm từ 20°C tới 100°C là:\nQ1=m1c1t2−t1 = 0,4.880(100-20) = 28160 J\nNhiệt lượng cần để tăng nhiệt độ của nước từ 20°C tới 100°C là:\nQ2=mct2−t1 = 2.4200(100-20) = 672000J\nNhiệt lượng tổng cộng cần thiết: Q=Q1+Q2=700160 J (1)\nMặt khác nhiệt lượng có ích để đun nước do ấm điện cung cấp trong thời gian 16 phút là: Q = HPt (2)\nTừ (1) và (2): P=QHt=700160.100(100−27,1).960≈1000W."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cân bằng nhiệt lượng và hiệu suất đun sôi của ấm điện: $Q_{có ích} = Q_{ấm} + Q_{nước}$, $Q_{toàn phần} = Pt$, $H = \\frac{Q_{có ích}}{Q_{toàn phần}}$.",
+      "final_answer": "Công suất của ấm điện là $P \\approx 1000\\text{ W} = 1\\text{ kW}$.",
+      "strategy_steps": [
+        "Tính nhiệt lượng ấm nhôm thu vào để tăng nhiệt độ từ $20^\\circ\\text{C}$ lên $100^\\circ\\text{C}$: $Q_1 = m_1 c_1 (t_2 - t_1)$.",
+        "Tính nhiệt lượng nước thu vào để tăng nhiệt độ từ $20^\\circ\\text{C}$ lên $100^\\circ\\text{C}$: $Q_2 = m_2 c_2 (t_2 - t_1)$.",
+        "Tính nhiệt lượng có ích tổng cộng: $Q_{ci} = Q_1 + Q_2$.",
+        "Xác định hiệu suất đun sôi: $H = 100\\% - 27,1\\% = 72,9\\%$.",
+        "Đổi thời gian ra giây ($t = 16\\text{ phút} = 960\\text{ s}$) và tính công suất điện của ấm: $P = \\frac{Q_{ci}}{H \\cdot t}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Định luật bảo toàn năng lượng và hiệu suất nhiệt điện",
+          "checkpoints": [
+            {
+              "step_description": "Tính nhiệt lượng ấm nhôm thu vào: $Q_1 = 0,4 \\cdot 880 \\cdot (100 - 20) = 28160\\text{ J}$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Tính nhiệt lượng nước thu vào: $Q_2 = 2 \\cdot 4200 \\cdot (100 - 20) = 672000\\text{ J}$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Tính nhiệt lượng có ích tổng cộng: $Q_{ci} = 28160 + 672000 = 700160\\text{ J}$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Xác định hiệu suất ấm: $H = 100\\% - 27,1\\% = 72,9\\% = 0,729$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Tính công suất điện: $P = \\frac{Q_{ci}}{H \\cdot t} = \\frac{700160}{0,729 \\cdot (16 \\cdot 60)} \\approx 1000\\text{ W}$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên tính nhiệt lượng thu vào của vỏ ấm nhôm, hoặc lấy $H = 27,1\\%$ thay vì $100\\% - 27,1\\% = 72,9\\%$."
+    },
+    "id": "VATLI_11_SBT_C04_B25_015"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B25_016",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-25-16-trang-63-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 25: Năng lượng và công suất điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một bếp điện sợi đốt tiêu thụ công suất P = 1,1kW được dùng ở mạng điện có hiệu điện thế U = 120V. Dây nối từ ổ cắm vào bếp điện r = 1Ω.\na) Tính điện trở R của bếp điện khi hoạt động bình thường.\nb) Tính nhiệt lượng toả ra ở bếp điện khi sử dụng liên tục bếp điện trong thời gian nửa giờ.",
+      "official_solution": "a) Áp dụng công thức tính công suất tiêu thụ:\nP=I2R với I=UR+r⇒P=U2(R+r)2⋅R\n⇒1202R=1100R2+2R+1⇔11R2−122R+11=0\n⇒R=11Ω;R=111Ω.\nLoại nghiệm R = 111Ω vì khi đó hiệu điện thế trên điện trở bằng 10 V, hiệu điện thế trên điện trở dây bằng 110 V, dẫn tới công suất toả nhiệt trên dây nối quá lớn, không thực tế.\nb) Nhiệt lượng toả ra trên bếp điện trong thời gian nửa giờ Q = Pt = 1980kJ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính công suất tiêu thụ của bếp khi tính đến điện trở dây nối nguồn và nhiệt lượng tỏa ra theo định luật Jun - Len-xơ.",
+      "final_answer": "$a)$ $R = 11\\ \\Omega$; $b)$ $Q = 1980\\text{ kJ}$.",
+      "strategy_steps": [
+        "Biểu diễn công suất bếp qua điện trở $R$ và điện trở dây $r$: $P = I^2 R = \\frac{U^2 R}{(R + r)^2}$.",
+        "Thay số $P = 1100\\text{ W}, U = 120\\text{ V}, r = 1\\ \\Omega$ vào lập phương trình bậc hai theo $R$: $11R^2 - 122R + 11 = 0$.",
+        "Giải phương trình tìm hai nghiệm $R = 11\\ \\Omega$ và $R = \\frac{1}{11}\\ \\Omega$. Loại nghiệm không phù hợp thực tế.",
+        "Tính nhiệt lượng tỏa ra trên bếp trong thời gian nửa giờ ($t = 1800\\text{ s}$): $Q = Pt$."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương trình công suất tiêu thụ và định luật Jun - Len-xơ",
+          "checkpoints": [
+            {
+              "step_description": "Thiết lập phương trình công suất: $P = \\frac{U^2 R}{(R + r)^2} \\Rightarrow 1100 = \\frac{120^2 R}{(R + 1)^2}$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Biến đổi thành phương trình bậc hai: $11R^2 - 122R + 11 = 0$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Giải ra $R = 11\\ \\Omega$ và $R = \\frac{1}{11}\\ \\Omega$; loại nghiệm $\\frac{1}{11}\\ \\Omega$ vì làm điện áp rơi trên dây dẫn quá lớn ($110\\text{ V}$).",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Đổi thời gian $t = 0,5\\text{ h} = 1800\\text{ s}$.",
+              "sub_items": [
+                "b"
+              ]
+            },
+            {
+              "step_description": "Tính nhiệt lượng tỏa ra: $Q = Pt = 1100 \\cdot 1800 = 1\\,980\\,000\\text{ J} = 1980\\text{ kJ}$.",
+              "sub_items": [
+                "b"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Bỏ qua điện trở dây nối $r = 1\\ \\Omega$, tính nhầm $R = U^2 / P$."
+    },
+    "id": "VATLI_11_SBT_C04_B25_016"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B25_017",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-25-17-trang-64-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 25: Năng lượng và công suất điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Nguồn điện có điện trở trong r = 2Ω, cung cấp một công suất P cho mạch ngoài là điện trở R1=0,5Ω. Mắc thêm vào mạch ngoài điện trở R2 thì công suất tiêu thụ mạch ngoài không đổi. Hỏi R2 nối tiếp hay song song với R1 và có giá trị bao nhiêu?",
+      "official_solution": "Khi mạch ngoài chỉ có điện trở R1 thì công suất tiêu thụ mạch ngoài:\nP=ER1+r2.R1 (1)\nNếu mắc thêm điện trở R2 thì điện trở mạch ngoài là R12.\nTheo đầu bài, ta có P=E2R12+r2⋅R12 (2)\nTừ (1) và (2): 0,5R12+22=R120,5+22⇒R122−8,5R12+4=0.\nGiải phương trình ta thu được: R12=8Ω.\nR12=0,5Ω  (loại vì R12≠R1)\nNhận thấy R12>R1 nên R2 phải mắc nối tiếp với R1 và R2=R12−R1=7,5Ω."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hai giá trị điện trở mạch ngoài cùng cho một công suất tiêu thụ: $R_1 R_{12} = r^2$.",
+      "final_answer": "Điện trở $R_2$ phải mắc nối tiếp với $R_1$ và có giá trị $R_2 = 7,5\\ \\Omega$.",
+      "strategy_steps": [
+        "Viết biểu thức công suất mạch ngoài trong hai trường hợp: $P_1 = \\frac{\\mathcal{E}^2 R_1}{(R_1 + r)^2}$ và $P_2 = \\frac{\\mathcal{E}^2 R_{12}}{(R_{12} + r)^2}$.",
+        "Cho $P_1 = P_2$, rút ra phương trình tương đương hoặc tính chất $R_1 R_{12} = r^2$.",
+        "Tính giá trị điện trở tương đương $R_{12} = \\frac{r^2}{R_1} = \\frac{2^2}{0,5} = 8\\ \\Omega$.",
+        "So sánh $R_{12} > R_1$ suy ra $R_2$ mắc nối tiếp với $R_1$, và tính $R_2 = R_{12} - R_1$."
+      ],
+      "methods": [
+        {
+          "method_name": "Khảo sát công suất mạch ngoài toàn mạch",
+          "checkpoints": [
+            {
+              "step_description": "Viết biểu thức công suất và lập phương trình: $\\frac{R_1}{(R_1 + r)^2} = \\frac{R_{12}}{(R_{12} + r)^2} \\Rightarrow \\frac{0,5}{(0,5 + 2)^2} = \\frac{R_{12}}{(R_{12} + 2)^2}$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Biến đổi phương trình bậc hai: $R_{12}^2 - 8,5 R_{12} + 4 = 0$ (hoặc áp dụng trực tiếp $R_1 R_{12} = r^2 = 4$).",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Tìm nghiệm $R_{12} = 8\\ \\Omega$ (nghiệm $0,5\\ \\Omega$ loại do trùng với $R_1$).",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Lập luận cách mắc: do $R_{12} = 8\\ \\Omega > R_1 = 0,5\\ \\Omega$ nên $R_2$ phải mắc nối tiếp với $R_1$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Tính giá trị $R_2$: $R_2 = R_{12} - R_1 = 8 - 0,5 = 7,5\\ \\Omega$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Đoán mò cách mắc song song khiến $R_{12} < R_1$, không thỏa mãn phương trình công suất."
+    },
+    "id": "VATLI_11_SBT_C04_B25_017"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B25_018",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-25-18-trang-64-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 25: Năng lượng và công suất điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một nguồn điện có suất điện động E = 6V, điện trở trong r = 2Ω, mạch ngoài có điện trở R.\na) Tính R để công suất tiêu thụ ở mạch ngoài là 4W.\nb) Với giá trị nào của R thì công suất tiêu thụ ở mạch ngoài là lớn nhất. Tính giá trị đó.",
+      "official_solution": "a) Công suất tiêu thụ ở mạch ngoài Pn=Er+R2R\n⇒4=62+R2⋅R⇒44+4R+R2=36R\n⇒R2−5R+4=0. Giải phương trình thu được: R=1Ω;R=4Ω. . \nb) Biến đổi, đưa công thức tính công suất Pn về dạng Pn=ErR+R2\nĐể Pnmax thì R+rRmin\nTheo bất đẳng thức Cauchy, ta có: R=rR⇒R=r=2Ω\nKhi đó Pn=368=4,5W."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính điện trở mạch ngoài để đạt công suất cho trước và điều kiện công suất mạch ngoài đạt cực đại ($R = r$).",
+      "final_answer": "$a)$ $R = 1\\ \\Omega$ hoặc $R = 4\\ \\Omega$; $b)$ $R = 2\\ \\Omega$, $P_{\\max} = 4,5\\text{ W}$.",
+      "strategy_steps": [
+        "Thiết lập công thức công suất mạch ngoài: $P_n = I^2 R = \\frac{\\mathcal{E}^2 R}{(R + r)^2}$.",
+        "Thay số $\\mathcal{E} = 6\\text{ V}, r = 2\\ \\Omega, P_n = 4\\text{ W}$, giải phương trình bậc hai $R^2 - 5R + 4 = 0$ tìm hai giá trị của $R$.",
+        "Biến đổi biểu thức công suất chia cả tử và mẫu cho $R$ và áp dụng bất đẳng thức Cauchy cho mẫu số.",
+        "Tìm giá trị $R$ để công suất đạt cực đại ($R = r$) và tính $P_{\\max} = \\frac{\\mathcal{E}^2}{4r}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Định luật Ôm toàn mạch và bài toán cực trị công suất",
+          "checkpoints": [
+            {
+              "step_description": "Viết biểu thức công suất mạch ngoài: $P_n = \\frac{\\mathcal{E}^2 R}{(R + r)^2} = \\frac{36R}{(R + 2)^2}$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Thiết lập phương trình $4(R + 2)^2 = 36R \\Leftrightarrow R^2 - 5R + 4 = 0$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Giải ra hai nghiệm: $R = 1\\ \\Omega$ hoặc $R = 4\\ \\Omega$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Biến đổi $P_n = \\frac{\\mathcal{E}^2}{\\left(\\sqrt{R} + \\frac{r}{\\sqrt{R}}\\right)^2}$, áp dụng Cauchy mẫu đạt min khi $\\sqrt{R} = \\frac{r}{\\sqrt{R}} \\Rightarrow R = r = 2\\ \\Omega$.",
+              "sub_items": [
+                "b"
+              ]
+            },
+            {
+              "step_description": "Tính công suất cực đại: $P_{\\max} = \\frac{\\mathcal{E}^2}{4r} = \\frac{36}{8} = 4,5\\text{ W}$.",
+              "sub_items": [
+                "b"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Chỉ lấy một nghiệm của phương trình bậc hai ở câu a."
+    },
+    "id": "VATLI_11_SBT_C04_B25_018"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B25_019",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-25-19-trang-64-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 25: Năng lượng và công suất điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hai điện trở R1 và R2 được mắc vào hiệu điện thế không đổi. Hỏi trong trường hợp mắc nối tiếp hai điện trở và mắc song song hai điện trở thì đoạn mạch nào tiêu thụ công suất lớn hơn?",
+      "official_solution": "Khi hai điện trở mắc nối tiếp, công suất tiêu thụ là: P1=U2R1+R2.\nKhi hai điện trở mắc song song, công suất tiêu thụ là: P2=U2R1+R2R1R2\nTừ hai biểu thức trên ta thấy, công suất khi hai điện trở mắc song song lớn hơn khi hai điện trở mắc nối tiếp vì điện trở tương đương của hai điện trở khi mắc song song nhỏ hơn khi mắc nối tiếp.\nTa có: P2P1=R1+R22R1R2.\nTheo định lí Cauchy cho hai số dương 1 và 2 thì R1+R2≥2R1R2 nên ta có:\nP2P1≥4R1R22R1R2⇒P2P1≥4.\nNhư vậy khi hai điện trở mắc song song thì công suất lớn hơn."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh công suất tiêu thụ của đoạn mạch khi hai điện trở mắc nối tiếp và song song vào cùng một hiệu điện thế không đổi ($P = \\frac{U^2}{R_{tđ}}$).",
+      "final_answer": "Trường hợp mắc song song tiêu thụ công suất lớn hơn trường hợp mắc nối tiếp (lớn hơn ít nhất 4 lần: $\\frac{P_{ss}}{P_{nt}} \\ge 4$).",
+      "strategy_steps": [
+        "Viết biểu thức công suất tiêu thụ khi mắc nối tiếp: $P_{nt} = \\frac{U^2}{R_{nt}} = \\frac{U^2}{R_1 + R_2}$.",
+        "Viết biểu thức công suất tiêu thụ khi mắc song song: $P_{ss} = \\frac{U^2}{R_{ss}} = \\frac{U^2(R_1 + R_2)}{R_1 R_2}$.",
+        "So sánh điện trở tương đương: $R_{ss} < R_{nt}$, vì cùng hiệu điện thế $U$ nên mạch nào có điện trở tương đương nhỏ hơn sẽ tiêu thụ công suất lớn hơn.",
+        "Lập tỉ số $\\frac{P_{ss}}{P_{nt}} = \\frac{(R_1 + R_2)^2}{R_1 R_2}$ và dùng bất đẳng thức Cauchy $(R_1 + R_2)^2 \\ge 4R_1 R_2$ để chứng minh $\\frac{P_{ss}}{P_{nt}} \\ge 4$."
+      ],
+      "methods": [
+        {
+          "method_name": "So sánh công suất tiêu thụ theo điện trở tương đương",
+          "checkpoints": [
+            {
+              "step_description": "Viết biểu thức công suất khi mắc nối tiếp: $P_{nt} = \\frac{U^2}{R_1 + R_2}$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Viết biểu thức công suất khi mắc song song: $P_{ss} = \\frac{U^2}{R_{ss}} = \\frac{U^2 (R_1 + R_2)}{R_1 R_2}$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Lập luận: Do hiệu điện thế $U$ không đổi và điện trở tương đương khi ghép song song luôn nhỏ hơn khi ghép nối tiếp ($R_{ss} < R_{nt}$), nên $P_{ss} > P_{nt}$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Lập tỉ số $\\frac{P_{ss}}{P_{nt}} = \\frac{(R_1 + R_2)^2}{R_1 R_2} \\ge 4$ (theo BĐT Cauchy $(R_1 + R_2)^2 \\ge 4R_1 R_2$), kết luận công suất tiêu thụ khi ghép song song lớn hơn ít nhất 4 lần so với khi ghép nối tiếp.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Áp dụng công thức $P = I^2 R$ mà nhầm tưởng rằng điện trở lớn hơn thì công suất lớn hơn (trong khi dòng điện $I$ ở hai cách mắc là khác nhau; với $U$ không đổi thì phải dùng $P = U^2 / R$)."
+    },
+    "id": "VATLI_11_SBT_C04_B25_019"
+  }
+]

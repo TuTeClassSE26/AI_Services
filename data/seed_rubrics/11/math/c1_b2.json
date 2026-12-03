@@ -1,0 +1,394 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B02_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 2: Công thức lượng giác",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-10-trang-10-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "công thức cộng",
+        "giá trị lượng giác của 105 độ",
+        "không dùng máy tính"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 2: Công thức lượng giác. Không sử dụng máy tính, tính các giá trị lượng giác của góc 105°. Phương pháp tách 105° = 60° + 45° và áp dụng công thức cộng cho cos, sin, tan, cot."
+    },
+    "raw_data": {
+      "raw_problem": "Không sử dụng máy tính, tính các giá trị lượng giác của góc $105^\\circ$.",
+      "official_solution": "Ta có $105^\\circ = 60^\\circ + 45^\\circ$.\n- $\\cos 105^\\circ = \\cos(60^\\circ + 45^\\circ) = \\cos 60^\\circ \\cos 45^\\circ - \\sin 60^\\circ \\sin 45^\\circ = \\frac{1}{2} \\cdot \\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{3}}{2} \\cdot \\frac{\\sqrt{2}}{2} = \\frac{\\sqrt{2} - \\sqrt{6}}{4}$.\n- $\\sin 105^\\circ = \\sin(60^\\circ + 45^\\circ) = \\sin 60^\\circ \\cos 45^\\circ + \\cos 60^\\circ \\sin 45^\\circ = \\frac{\\sqrt{3}}{2} \\cdot \\frac{\\sqrt{2}}{2} + \\frac{1}{2} \\cdot \\frac{\\sqrt{2}}{2} = \\frac{\\sqrt{6} + \\sqrt{2}}{4}$.\n- $\\tan 105^\\circ = \\frac{\\sin 105^\\circ}{\\cos 105^\\circ} = \\frac{\\sqrt{6} + \\sqrt{2}}{\\sqrt{2} - \\sqrt{6}} = \\frac{(\\sqrt{6} + \\sqrt{2})^2}{2 - 6} = -(2 + \\sqrt{3})$.\n- $\\cot 105^\\circ = \\frac{1}{\\tan 105^\\circ} = \\frac{1}{-(2 + \\sqrt{3})} = \\sqrt{3} - 2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sử dụng công thức cộng: $\\cos(a + b) = \\cos a \\cos b - \\sin a \\sin b$, $\\sin(a + b) = \\sin a \\cos b + \\cos a \\sin b$ với các góc đặc biệt $60^\\circ$ và $45^\\circ$.",
+      "final_answer": "$\\cos 105^\\circ = \\frac{\\sqrt{2} - \\sqrt{6}}{4}$; $\\sin 105^\\circ = \\frac{\\sqrt{6} + \\sqrt{2}}{4}$; $\\tan 105^\\circ = -(2 + \\sqrt{3})$; $\\cot 105^\\circ = \\sqrt{3} - 2$.",
+      "strategy_steps": [
+        "Bước 1: Tách góc $105^\\circ = 60^\\circ + 45^\\circ$.",
+        "Bước 2: Áp dụng công thức cộng để tính $\\cos 105^\\circ$ và $\\sin 105^\\circ$.",
+        "Bước 3: Tính $\\tan 105^\\circ = \\frac{\\sin 105^\\circ}{\\cos 105^\\circ}$ và $\\cot 105^\\circ = \\frac{1}{\\tan 105^\\circ}$, sau đó trục căn thức ở mẫu."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tách góc thành tổng hai góc đặc biệt và dùng công thức cộng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính cos 105°",
+              "expected_outcome": "$\\cos 105^\\circ = \\cos 60^\\circ \\cos 45^\\circ - \\sin 60^\\circ \\sin 45^\\circ = \\frac{\\sqrt{2} - \\sqrt{6}}{4}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính sin 105°",
+              "expected_outcome": "$\\sin 105^\\circ = \\sin 60^\\circ \\cos 45^\\circ + \\cos 60^\\circ \\sin 45^\\circ = \\frac{\\sqrt{6} + \\sqrt{2}}{4}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính tan 105° và cot 105°",
+              "expected_outcome": "$\\tan 105^\\circ = -(2 + \\sqrt{3})$ và $\\cot 105^\\circ = \\sqrt{3} - 2$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm dấu trong công thức cộng của côsin: $\\cos(a+b) = \\cos a \\cos b - \\sin a \\sin b$ (dấu trừ, không phải dấu cộng).",
+        "Quên trục căn thức ở mẫu khi tính $\\tan 105^\\circ$ và $\\cot 105^\\circ$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B02_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 2: Công thức lượng giác",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-11-trang-10-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "công thức hạ bậc",
+        "công thức nhân đôi",
+        "công thức cộng",
+        "tính giá trị lượng giác"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 2: Công thức lượng giác. Cho cos 2x = -4/5 với π/4 < x < π/2. Tính sin x, cos x, sin(x + π/3), cos(2x - π/4). Phương pháp dùng công thức hạ bậc để tính sin x và cos x, công thức nhân đôi tính sin 2x và công thức cộng."
+    },
+    "raw_data": {
+      "raw_problem": "Cho $\\cos 2x = -\\frac{4}{5}$ với $\\frac{\\pi}{4} < x < \\frac{\\pi}{2}$. Tính $\\sin x$, $\\cos x$, $\\sin\\left(x + \\frac{\\pi}{3}\\right)$, $\\cos\\left(2x - \\frac{\\pi}{4}\\right)$.",
+      "official_solution": "Vì $\\frac{\\pi}{4} < x < \\frac{\\pi}{2}$ nên $\\sin x > 0$ và $\\cos x > 0$.\n- Áp dụng công thức hạ bậc:\n$\\sin^2 x = \\frac{1 - \\cos 2x}{2} = \\frac{1 - \\left(-\\frac{4}{5}\\right)}{2} = \\frac{9}{10} \\Rightarrow \\sin x = \\frac{3}{\\sqrt{10}} = \\frac{3\\sqrt{10}}{10}$.\n$\\cos^2 x = \\frac{1 + \\cos 2x}{2} = \\frac{1 + \\left(-\\frac{4}{5}\\right)}{2} = \\frac{1}{10} \\Rightarrow \\cos x = \\frac{1}{\\sqrt{10}} = \\frac{\\sqrt{10}}{10}$.\n\n- Theo công thức nhân đôi:\n$\\sin 2x = 2\\sin x \\cos x = 2 \\cdot \\frac{3}{\\sqrt{10}} \\cdot \\frac{1}{\\sqrt{10}} = \\frac{6}{10} = \\frac{3}{5}$.\n\n- Theo công thức cộng:\n$\\sin\\left(x + \\frac{\\pi}{3}\\right) = \\sin x \\cos \\frac{\\pi}{3} + \\cos x \\sin \\frac{\\pi}{3} = \\frac{3}{\\sqrt{10}} \\cdot \\frac{1}{2} + \\frac{1}{\\sqrt{10}} \\cdot \\frac{\\sqrt{3}}{2} = \\frac{3 + \\sqrt{3}}{2\\sqrt{10}} = \\frac{3\\sqrt{10} + \\sqrt{30}}{20}$.\n\n$\\cos\\left(2x - \\frac{\\pi}{4}\\right) = \\cos 2x \\cos \\frac{\\pi}{4} + \\sin 2x \\sin \\frac{\\pi}{4} = \\left(-\\frac{4}{5}\\right) \\cdot \\frac{\\sqrt{2}}{2} + \\frac{3}{5} \\cdot \\frac{\\sqrt{2}}{2} = -\\frac{\\sqrt{2}}{10}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức hạ bậc: $\\sin^2 x = \\frac{1 - \\cos 2x}{2}$, $\\cos^2 x = \\frac{1 + \\cos 2x}{2}$; công thức nhân đôi $\\sin 2x = 2\\sin x \\cos x$; công thức cộng cho $\\sin$ và $\\cos$.",
+      "final_answer": "$\\sin x = \\frac{3\\sqrt{10}}{10}$; $\\cos x = \\frac{\\sqrt{10}}{10}$; $\\sin\\left(x + \\frac{\\pi}{3}\\right) = \\frac{3\\sqrt{10} + \\sqrt{30}}{20}$; $\\cos\\left(2x - \\frac{\\pi}{4}\\right) = -\\frac{\\sqrt{2}}{10}$.",
+      "strategy_steps": [
+        "Bước 1: Áp dụng công thức hạ bậc để tính $\\sin^2 x$ và $\\cos^2 x$ từ $\\cos 2x$.",
+        "Bước 2: Dựa vào khoảng $\\frac{\\pi}{4} < x < \\frac{\\pi}{2}$ để chọn dấu dương cho $\\sin x$ và $\\cos x$.",
+        "Bước 3: Dùng công thức nhân đôi tính $\\sin 2x = 2\\sin x \\cos x$.",
+        "Bước 4: Dùng công thức cộng tính $\\sin\\left(x + \\frac{\\pi}{3}\\right)$ và $\\cos\\left(2x - \\frac{\\pi}{4}\\right)$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng công thức hạ bậc, nhân đôi và công thức cộng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính sin x và cos x",
+              "expected_outcome": "Vì $\\frac{\\pi}{4} < x < \\frac{\\pi}{2}$ nên $\\sin x = \\frac{3}{\\sqrt{10}}$ và $\\cos x = \\frac{1}{\\sqrt{10}}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính sin 2x",
+              "expected_outcome": "$\\sin 2x = 2\\sin x \\cos x = \\frac{3}{5}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính sin(x + π/3)",
+              "expected_outcome": "$\\sin\\left(x + \\frac{\\pi}{3}\\right) = \\frac{3 + \\sqrt{3}}{2\\sqrt{10}} = \\frac{3\\sqrt{10} + \\sqrt{30}}{20}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính cos(2x - π/4)",
+              "expected_outcome": "$\\cos\\left(2x - \\frac{\\pi}{4}\\right) = -\\frac{4}{5} \\cdot \\frac{\\sqrt{2}}{2} + \\frac{3}{5} \\cdot \\frac{\\sqrt{2}}{2} = -\\frac{\\sqrt{2}}{10}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên tính $\\sin 2x$ trước khi áp dụng công thức cộng cho $\\cos\\left(2x - \\frac{\\pi}{4}\\right)$.",
+        "Xác định sai dấu của $\\sin x$ hoặc $\\cos x$ trong khoảng $\\frac{\\pi}{4} < x < \\frac{\\pi}{2}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B02_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 2: Công thức lượng giác",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-12-trang-11-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chứng minh đẳng thức",
+        "công thức nhân đôi",
+        "công thức hạ bậc",
+        "sin^4 a + cos^4 a"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 2: Công thức lượng giác. Chứng minh sin^4 a + cos^4 a = 1 - (1/2)sin^2 2a = 3/4 + (1/4)cos 4a. Phương pháp thêm bớt hạng tử, dùng công thức nhân đôi sin 2a = 2sin a cos a và hạ bậc cos 4a."
+    },
+    "raw_data": {
+      "raw_problem": "Chứng minh đẳng thức sau:\n$\\sin^4 a + \\cos^4 a = 1 - \\frac{1}{2}\\sin^2 2a = \\frac{3}{4} + \\frac{1}{4}\\cos 4a$.",
+      "official_solution": "Ta có:\n$\\sin^4 a + \\cos^4 a = (\\sin^2 a + \\cos^2 a)^2 - 2\\sin^2 a \\cos^2 a = 1 - 2(\\sin a \\cos a)^2$.\nDo $\\sin a \\cos a = \\frac{\\sin 2a}{2}$, suy ra:\n$1 - 2(\\sin a \\cos a)^2 = 1 - 2 \\left(\\frac{\\sin 2a}{2}\\right)^2 = 1 - \\frac{1}{2}\\sin^2 2a$ (1).\n\nMặt khác, áp dụng công thức hạ bậc $\\sin^2 2a = \\frac{1 - \\cos 4a}{2}$, ta có:\n$1 - \\frac{1}{2}\\sin^2 2a = 1 - \\frac{1}{2} \\cdot \\frac{1 - \\cos 4a}{2} = 1 - \\frac{1 - \\cos 4a}{4} = \\frac{3}{4} + \\frac{1}{4}\\cos 4a$ (2).\n\nTừ (1) và (2) suy ra:\n$\\sin^4 a + \\cos^4 a = 1 - \\frac{1}{2}\\sin^2 2a = \\frac{3}{4} + \\frac{1}{4}\\cos 4a$ (đpcm)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hằng đẳng thức $a^4 + b^4 = (a^2+b^2)^2 - 2a^2b^2$, công thức nhân đôi $\\sin 2a = 2\\sin a \\cos a$ và công thức hạ bậc $\\sin^2 2a = \\frac{1 - \\cos 4a}{2}$.",
+      "final_answer": "Đẳng thức đã được chứng minh qua hai bước biến đổi chuỗi: $\\sin^4 a + \\cos^4 a = 1 - \\frac{1}{2}\\sin^2 2a = \\frac{3}{4} + \\frac{1}{4}\\cos 4a$.",
+      "strategy_steps": [
+        "Bước 1: Biến đổi $\\sin^4 a + \\cos^4 a = 1 - 2\\sin^2 a \\cos^2 a$ và dùng công thức nhân đôi $\\sin a \\cos a = \\frac{\\sin 2a}{2}$ để chứng minh dấu bằng thứ nhất.",
+        "Bước 2: Thay công thức hạ bậc $\\sin^2 2a = \\frac{1 - \\cos 4a}{2}$ vào biểu thức vừa thu được để chứng minh dấu bằng thứ hai."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Biến đổi đại số kết hợp công thức nhân đôi và hạ bậc",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh vế thứ nhất: 1 - 1/2 sin^2 2a",
+              "expected_outcome": "$\\sin^4 a + \\cos^4 a = 1 - 2\\left(\\frac{\\sin 2a}{2}\\right)^2 = 1 - \\frac{1}{2}\\sin^2 2a$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh vế thứ hai: 3/4 + 1/4 cos 4a",
+              "expected_outcome": "$1 - \\frac{1}{2} \\cdot \\frac{1 - \\cos 4a}{2} = 1 - \\frac{1}{4} + \\frac{1}{4}\\cos 4a = \\frac{3}{4} + \\frac{1}{4}\\cos 4a$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm công thức hạ bậc $\\sin^2 2a = \\frac{1 - \\cos 4a}{2}$ thành $\\frac{1 + \\cos 4a}{2}$.",
+        "Quên bình phương mẫu số 2 thành 4 khi tính $\\left(\\frac{\\sin 2a}{2}\\right)^2$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B02_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 2: Công thức lượng giác",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-13-trang-11-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tính giá trị biểu thức",
+        "công thức biến đổi tổng thành tích",
+        "công thức nhân đôi",
+        "tích các sin"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 2: Công thức lượng giác. Tính giá trị biểu thức: a) A = sin(π/9) - sin(5π/9) + sin(7π/9); b) B = sin 6° sin 42° sin 66° sin 78°. Phương pháp dùng biến đổi tổng thành tích ở câu a và nhân hai vế với cos 6° kết hợp nhân đôi liên tiếp ở câu b."
+    },
+    "raw_data": {
+      "raw_problem": "Tính giá trị của các biểu thức sau:\na) $A = \\sin \\frac{\\pi}{9} - \\sin \\frac{5\\pi}{9} + \\sin \\frac{7\\pi}{9}$;\nb) $B = \\sin 6^\\circ \\sin 42^\\circ \\sin 66^\\circ \\sin 78^\\circ$.",
+      "official_solution": "a) Nhóm số hạng thứ nhất và thứ ba, áp dụng công thức biến đổi tổng thành tích:\n$A = \\left(\\sin \\frac{\\pi}{9} + \\sin \\frac{7\\pi}{9}\\right) - \\sin \\frac{5\\pi}{9}$\n$= 2\\sin\\frac{\\frac{\\pi}{9} + \\frac{7\\pi}{9}}{2} \\cos\\frac{\\frac{\\pi}{9} - \\frac{7\\pi}{9}}{2} - \\sin \\frac{5\\pi}{9}$\n$= 2\\sin \\frac{4\\pi}{9} \\cos\\left(-\\frac{\\pi}{3}\\right) - \\sin \\frac{5\\pi}{9}$\n$= 2\\sin \\frac{4\\pi}{9} \\cdot \\frac{1}{2} - \\sin \\frac{5\\pi}{9} = \\sin \\frac{4\\pi}{9} - \\sin \\frac{5\\pi}{9}$.\nVì $\\sin \\frac{4\\pi}{9} = \\sin\\left(\\pi - \\frac{4\\pi}{9}\\right) = \\sin \\frac{5\\pi}{9}$, nên:\n$A = \\sin \\frac{5\\pi}{9} - \\sin \\frac{5\\pi}{9} = 0$.\n\nb) Áp dụng tính chất hai góc phụ nhau: $\\sin 78^\\circ = \\cos 12^\\circ$, $\\sin 66^\\circ = \\cos 24^\\circ$, $\\sin 42^\\circ = \\cos 48^\\circ$.\nKhi đó: $B = \\sin 6^\\circ \\cos 12^\\circ \\cos 24^\\circ \\cos 48^\\circ$.\nNhân hai vế với $\\cos 6^\\circ \\ne 0$ và áp dụng công thức nhân đôi liên tiếp:\n$B \\cos 6^\\circ = (\\sin 6^\\circ \\cos 6^\\circ) \\cos 12^\\circ \\cos 24^\\circ \\cos 48^\\circ$\n$= \\frac{1}{2}\\sin 12^\\circ \\cos 12^\\circ \\cos 24^\\circ \\cos 48^\\circ$\n$= \\frac{1}{4}\\sin 24^\\circ \\cos 24^\\circ \\cos 48^\\circ$\n$= \\frac{1}{8}\\sin 48^\\circ \\cos 48^\\circ = \\frac{1}{16}\\sin 96^\\circ$.\nDo $\\sin 96^\\circ = \\sin(90^\\circ + 6^\\circ) = \\cos 6^\\circ$, ta có:\n$B \\cos 6^\\circ = \\frac{1}{16} \\cos 6^\\circ \\Rightarrow B = \\frac{1}{16}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức biến đổi tổng thành tích $\\sin x + \\sin y = 2\\sin\\frac{x+y}{2}\\cos\\frac{x-y}{2}$ và kĩ thuật nhân nhân tử $\\cos \\alpha$ để áp dụng công thức nhân đôi liên tiếp $\\sin 2x = 2\\sin x \\cos x$.",
+      "final_answer": "$a)$ $A = 0$; $b)$ $B = \\frac{1}{16}$.",
+      "strategy_steps": [
+        "Bước 1: Ở ý a, nhóm $\\sin \\frac{\\pi}{9} + \\sin \\frac{7\\pi}{9}$, áp dụng công thức cộng góc để đưa về $\\sin \\frac{4\\pi}{9}$, sau đó dùng $\\sin(\\pi - \\alpha) = \\sin \\alpha$ để triệt tiêu.",
+        "Bước 2: Ở ý b, đổi các góc về hàm côsin của các góc phụ nhau để nhận dạng dãy góc nhân đôi $12^\\circ, 24^\\circ, 48^\\circ$.",
+        "Bước 3: Nhân hai vế với $\\cos 6^\\circ$, nhân đôi liên tiếp và rút gọn để tìm $B$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Biến đổi tổng thành tích và nhân đôi liên tiếp",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính giá trị A",
+              "expected_outcome": "Biến đổi được $A = 2\\sin \\frac{4\\pi}{9} \\cos\\frac{\\pi}{3} - \\sin \\frac{5\\pi}{9} = \\sin \\frac{4\\pi}{9} - \\sin \\frac{5\\pi}{9} = 0$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chuyển đổi B qua góc phụ",
+              "expected_outcome": "$B = \\sin 6^\\circ \\cos 12^\\circ \\cos 24^\\circ \\cos 48^\\circ$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Nhân đôi liên tiếp và tính B",
+              "expected_outcome": "$B \\cos 6^\\circ = \\frac{1}{16}\\sin 96^\\circ = \\frac{1}{16}\\cos 6^\\circ \\Rightarrow B = \\frac{1}{16}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nhận ra góc bù $\\sin \\frac{4\\pi}{9} = \\sin \\frac{5\\pi}{9}$ ở câu a.",
+        "Quên nhân $\\cos 6^\\circ$ vào vế trái dẫn đến kết quả biểu thức thiếu mẫu số $16$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B02_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 2: Công thức lượng giác",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-14-trang-11-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chứng minh đẳng thức",
+        "công thức cộng",
+        "biến đổi asinx + bcosx"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 2: Công thức lượng giác. Chứng minh: a) cos a - sin a = sqrt(2)cos(a + π/4); b) sin a + sqrt(3)cos a = 2sin(a + π/3). Phương pháp khai triển vế phải bằng công thức cộng để chứng minh bằng vế trái."
+    },
+    "raw_data": {
+      "raw_problem": "Chứng minh rằng:\na) $\\cos a - \\sin a = \\sqrt{2}\\cos\\left(a + \\frac{\\pi}{4}\\right)$;\nb) $\\sin a + \\sqrt{3}\\cos a = 2\\sin\\left(a + \\frac{\\pi}{3}\\right)$.",
+      "official_solution": "a) Khai triển vế phải theo công thức cộng:\n$\\text{VP} = \\sqrt{2}\\cos\\left(a + \\frac{\\pi}{4}\\right) = \\sqrt{2}\\left(\\cos a \\cos \\frac{\\pi}{4} - \\sin a \\sin \\frac{\\pi}{4}\\right)$\n$= \\sqrt{2}\\left(\\cos a \\cdot \\frac{\\sqrt{2}}{2} - \\sin a \\cdot \\frac{\\sqrt{2}}{2}\\right)$\n$= \\sqrt{2} \\cdot \\frac{\\sqrt{2}}{2}(\\cos a - \\sin a) = \\cos a - \\sin a = \\text{VT}$ (đpcm).\n\nb) Khai triển vế phải theo công thức cộng:\n$\\text{VP} = 2\\sin\\left(a + \\frac{\\pi}{3}\\right) = 2\\left(\\sin a \\cos \\frac{\\pi}{3} + \\cos a \\sin \\frac{\\pi}{3}\\right)$\n$= 2\\left(\\sin a \\cdot \\frac{1}{2} + \\cos a \\cdot \\frac{\\sqrt{3}}{2}\\right)$\n$= \\sin a + \\sqrt{3}\\cos a = \\text{VT}$ (đpcm)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức cộng: $\\cos(x + y) = \\cos x \\cos y - \\sin x \\sin y$ và $\\sin(x + y) = \\sin x \\cos y + \\cos x \\sin y$.",
+      "final_answer": "$a)$ Đẳng thức được chứng minh qua khai triển $\\sqrt{2}\\cos\\left(a + \\frac{\\pi}{4}\\right) = \\cos a - \\sin a$; $b)$ Đẳng thức được chứng minh qua khai triển $2\\sin\\left(a + \\frac{\\pi}{3}\\right) = \\sin a + \\sqrt{3}\\cos a$.",
+      "strategy_steps": [
+        "Bước 1: Khai triển vế phải của ý a theo công thức cộng côsin, thay giá trị $\\cos \\frac{\\pi}{4} = \\sin \\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$ và rút gọn.",
+        "Bước 2: Khai triển vế phải của ý b theo công thức cộng sin, thay giá trị $\\cos \\frac{\\pi}{3} = \\frac{1}{2}$ và $\\sin \\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2}$ rồi rút gọn."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Khai triển vế phải bằng công thức cộng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh đẳng thức ý a",
+              "expected_outcome": "$\\text{VP} = \\sqrt{2}\\left(\\frac{\\sqrt{2}}{2}\\cos a - \\frac{\\sqrt{2}}{2}\\sin a\\right) = \\cos a - \\sin a = \\text{VT}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh đẳng thức ý b",
+              "expected_outcome": "$\\text{VP} = 2\\left(\\frac{1}{2}\\sin a + \\frac{\\sqrt{3}}{2}\\cos a\\right) = \\sin a + \\sqrt{3}\\cos a = \\text{VT}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm dấu trong công thức $\\cos(a + b)$: dấu cộng giữa hai góc chuyển thành dấu trừ giữa các tích."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B02_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 2: Công thức lượng giác",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-15-trang-11-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đẳng thức lượng giác tam giác",
+        "tổng các góc trong tam giác",
+        "sin A + sin B + sin C",
+        "biến đổi tổng thành tích"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 2: Công thức lượng giác. Chứng minh rằng trong mọi tam giác ABC: sin A + sin B + sin C = 4 cos(A/2) cos(B/2) cos(C/2). Phương pháp dùng tổng A + B + C = π, công thức biến đổi tổng thành tích cho sin A + sin B và công thức nhân đôi cho sin C."
+    },
+    "raw_data": {
+      "raw_problem": "Chứng minh rằng trong mọi tam giác $ABC$ ta đều có:\n$\\sin A + \\sin B + \\sin C = 4\\cos \\frac{A}{2} \\cos \\frac{B}{2} \\cos \\frac{C}{2}$.",
+      "official_solution": "Trong tam giác $ABC$, ta có $A + B + C = \\pi \\Rightarrow \\frac{A + B}{2} = \\frac{\\pi}{2} - \\frac{C}{2}$.\nDo đó:\n$\\sin \\frac{A + B}{2} = \\cos \\frac{C}{2}$ và $\\cos \\frac{A + B}{2} = \\sin \\frac{C}{2}$.\n\nBiến đổi vế trái:\n$\\text{VT} = (\\sin A + \\sin B) + \\sin C$\n$= 2\\sin \\frac{A + B}{2} \\cos \\frac{A - B}{2} + 2\\sin \\frac{C}{2} \\cos \\frac{C}{2}$\n$= 2\\cos \\frac{C}{2} \\cos \\frac{A - B}{2} + 2\\cos \\frac{A + B}{2} \\cos \\frac{C}{2}$\n$= 2\\cos \\frac{C}{2}\\left(\\cos \\frac{A - B}{2} + \\cos \\frac{A + B}{2}\\right)$.\n\nÁp dụng công thức biến đổi tổng thành tích cho ngoặc đơn:\n$\\cos \\frac{A - B}{2} + \\cos \\frac{A + B}{2} = 2\\cos \\frac{\\frac{A - B}{2} + \\frac{A + B}{2}}{2} \\cos \\frac{\\frac{A - B}{2} - \\frac{A + B}{2}}{2} = 2\\cos \\frac{A}{2} \\cos\\left(-\\frac{B}{2}\\right) = 2\\cos \\frac{A}{2} \\cos \\frac{B}{2}$.\n\nSuy ra:\n$\\text{VT} = 2\\cos \\frac{C}{2} \\cdot 2\\cos \\frac{A}{2} \\cos \\frac{B}{2} = 4\\cos \\frac{A}{2} \\cos \\frac{B}{2} \\cos \\frac{C}{2} = \\text{VP}$ (đpcm)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sử dụng tính chất $A + B + C = \\pi$, quan hệ góc phụ $\\sin\\frac{A+B}{2} = \\cos\\frac{C}{2}$, công thức biến đổi tổng thành tích và công thức nhân đôi.",
+      "final_answer": "Đẳng thức $\\sin A + \\sin B + \\sin C = 4\\cos \\frac{A}{2} \\cos \\frac{B}{2} \\cos \\frac{C}{2}$ đã được chứng minh trong mọi tam giác $ABC$.",
+      "strategy_steps": [
+        "Bước 1: Áp dụng công thức biến đổi tổng thành tích cho $\\sin A + \\sin B$ và công thức nhân đôi cho $\\sin C = 2\\sin\\frac{C}{2}\\cos\\frac{C}{2}$.",
+        "Bước 2: Sử dụng $\\frac{A+B}{2} = \\frac{\\pi}{2} - \\frac{C}{2}$ để thay $\\sin\\frac{A+B}{2} = \\cos\\frac{C}{2}$ và $\\sin\\frac{C}{2} = \\cos\\frac{A+B}{2}$.",
+        "Bước 3: Đặt nhân tử chung $2\\cos\\frac{C}{2}$ và biến đổi tổng hai côsin thành tích để hoàn tất chứng minh."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Biến đổi tổng thành tích kết hợp tính chất góc trong tam giác",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Biến đổi sin A + sin B và sin C",
+              "expected_outcome": "$\\text{VT} = 2\\sin\\frac{A+B}{2}\\cos\\frac{A-B}{2} + 2\\sin\\frac{C}{2}\\cos\\frac{C}{2}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thay góc phụ và đặt nhân tử chung",
+              "expected_outcome": "$\\text{VT} = 2\\cos\\frac{C}{2}\\left(\\cos\\frac{A-B}{2} + \\cos\\frac{A+B}{2}\\right)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Biến đổi tổng cos thành tích và kết luận",
+              "expected_outcome": "$\\cos\\frac{A-B}{2} + \\cos\\frac{A+B}{2} = 2\\cos\\frac{A}{2}\\cos\\frac{B}{2} \\Rightarrow \\text{VT} = 4\\cos\\frac{A}{2}\\cos\\frac{B}{2}\\cos\\frac{C}{2} = \\text{VP}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên quan hệ phụ nhau $\\sin\\frac{A+B}{2} = \\cos\\frac{C}{2}$ mà để nguyên $\\sin\\frac{A+B}{2}$ dẫn tới không đặt được nhân tử chung.",
+        "Nhầm dấu khi tính hiệu hai góc trong $\\cos\\left(-\\frac{B}{2}\\right)$ (lưu ý hàm côsin chẵn: $\\cos(-x) = \\cos x$)."
+      ]
+    }
+  }
+]

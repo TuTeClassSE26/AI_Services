@@ -1,0 +1,572 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B08_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-25-trang-54-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 8: Biểu thức toạ độ của các phép toán vectơ",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ",
+        "phép toán vectơ",
+        "tích vô hướng",
+        "côsin góc"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 8: Biểu thức toạ độ của các phép toán vectơ. Yêu cầu chính của bài toán là tìm tọa độ của các vectơ, tính các tích vô hướng và côsin của các góc giữa các vectơ. Phương pháp giải then chốt là sử dụng các phép toán vectơ và công thức tính tích vô hướng."
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho ba vectơ $\\overrightarrow{a}$  = (3; 0; 4), $\\overrightarrow{b}$  = (2; 7; 7) và $\\overrightarrow{c}$  = (2; 7; 2). a) Tìm tọa độ của các vectơ $\\overrightarrow{a}−\\overrightarrow{b}+\\overrightarrow{c}$  và $2\\overrightarrow{a}+3\\overrightarrow{b}−4\\overrightarrow{c}$ . b) Tính các tích vô hướng $−\\overrightarrow{a}.\\overrightarrow{b}$  và $3\\overrightarrow{a}$ . $\\overrightarrow{c}$ . c) Tính côsin của các góc $\\overrightarrow{a},\\overrightarrow{b}$  và $\\overrightarrow{a},\\overrightarrow{c}$ .",
+      "official_solution": "a) Ta có: $\\overrightarrow{a}−\\overrightarrow{b}$  = (3 – 2;0 – 7;4 – 7) = (1; −7; −3). Do đó, $\\overrightarrow{a}−\\overrightarrow{b}+\\overrightarrow{c}$  = (1 + 2; −7 + 7; −3 + 2) = (3; 0; −1). Vậy $\\overrightarrow{a}−\\overrightarrow{b}+\rightarrow{c}$  = (3; 0; −1). Ta có: 2 $\\overrightarrow{a}$  = (6; 0; 8), $3\\overrightarrow{b}$  = (6; 21; 21), $4\\overrightarrow{c}$  = (8; 28; 8). Do đó, $2\\overrightarrow{a}+3\\overrightarrow{b}−4\\overrightarrow{c}$  = (4; −7; 21). b) Ta có: − $\\overrightarrow{a}$  = (−3; 0; −4). Do đó, $−\\overrightarrow{a}.\\overrightarrow{b}$  = −3.2 + 0.7 + (−4).7 = −34. Ta có: 3 $\\overrightarrow{a}$  = (9; 0; 12). Do đó, $3\\overrightarrow{a}$ . $\\overrightarrow{c}$  = 9.2 + 0.7 + 12.2 = 42. c) Ta có: cos $\\overrightarrow{a},\\overrightarrow{b}$  = $\\frac{\\overrightarrow{a}.\\overrightarrow{b}}{\\overrightarrow{a}.\\overrightarrow{b}}$  = $\\frac{3.2+0.7+4.7}{\\sqrt{3^{2}+0^{2}+4^{2}}.\\sqrt{2^{2}+7^{2}+7^{2}}}$  = $\\frac{\\sqrt{102}}{15}$. Ta có: cos $\\overrightarrow{a},\\overrightarrow{c}$  = $\\frac{\\overrightarrow{a}.\\overrightarrow{c}}{\\overrightarrow{a}.\\overrightarrow{c}}$  = $\\frac{3.2+0.7+4.2}{\\sqrt{3^{2}+0^{2}+4^{2}}.\\sqrt{2^{2}+7^{2}+2^{2}}}$  = $\\frac{14}{5\\sqrt{57}}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phép toán vectơ và tích vô hướng.",
+      "final_answer": "$a)$ (3; 0; -1); $b)$ -34, 42; $c)$ cos $\\overrightarrow{a},\\overrightarrow{b}$ = $\\frac{\\sqrt{102}}{15}$, cos $\\overrightarrow{a},\\overrightarrow{c}$ = $\\frac{14}{5\\sqrt{57}}$.",
+      "strategy_steps": [
+        "Bước 1: Tính $\\overrightarrow{a}−\\overrightarrow{b}$ và sau đó cộng với $\\overrightarrow{c}$ để tìm kết quả cho ý a).",
+        "Bước 2: Tính các tích vô hướng cho ý b).",
+        "Bước 3: Tính côsin của các góc cho ý c)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phép toán vectơ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính $\\overrightarrow{a}−\\overrightarrow{b}+\rightarrow{c}$",
+              "expected_outcome": "(3; 0; -1)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính $2\\overrightarrow{a}+3\\overrightarrow{b}−4\\overrightarrow{c}$",
+              "expected_outcome": "(4; -7; 21)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính $−\\overrightarrow{a}.\\overrightarrow{b}$",
+              "expected_outcome": "-34",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính $3\\overrightarrow{a}.\\overrightarrow{c}$",
+              "expected_outcome": "42",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Tính cos $\\overrightarrow{a},\\overrightarrow{b}$",
+              "expected_outcome": "$\\frac{\\sqrt{102}}{15}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Tính cos $\\overrightarrow{a},\\overrightarrow{c}$",
+              "expected_outcome": "$\\frac{14}{5\\sqrt{57}}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong phép toán cộng và trừ các vectơ.",
+        "Sai sót trong tính toán các tích vô hướng.",
+        "Không sử dụng đúng công thức tính côsin góc giữa hai vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B08_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-26-trang-54-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 8: Biểu thức toạ độ của các phép toán vectơ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ",
+        "phép toán vectơ",
+        "toạ độ",
+        "giá trị m"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 8: Biểu thức toạ độ của các phép toán vectơ. Yêu cầu xác định giá trị của m trong các trường hợp khác nhau. Phương pháp giải then chốt là sử dụng các phép toán vectơ và tính chất của tích vô hướng."
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho hai vectơ $\\overrightarrow{a}$  = (m; 3; 6) và $\\overrightarrow{b}$  = (1; 2; 3). Xác định giá trị của m trong những trường hợp sau:\n\na) $\\overrightarrow{a}−2\\overrightarrow{b}$  = (3; −1; 0);\nb) $\\overrightarrow{a}.\\overrightarrow{b}$  = 10;\nc) $\\overrightarrow{a}$  = 9.",
+      "official_solution": "a) Ta có: $2\\overrightarrow{b}$  = (2; 4; 6)\nSuy ra $\\overrightarrow{a}−2\\overrightarrow{b}$  = (m – 2; 3 – 4; 6 – 6) = (m – 2; −1; 0).\nMà $\\overrightarrow{a}−2\\overrightarrow{b}$  = (3; −1; 0) = (m – 2; −1; 0).\nDo đó, m – 2 = 3 hay m = 5.\n\nb) Ta có: $\\overrightarrow{a}.\\overrightarrow{b}$  = m.1 + 3.2 + 6.3 = m + 24 = 10\nSuy ra m = −14.\n\nc) Ta có: $\\overrightarrow{a}$  = $\\sqrt{m^{2}+3^{2}+6^{2}}=9$\n⇒ $\\sqrt{m^{2}+45}=9$\n⇒ m ^{2} + 45 = 81\n⇒ m ^{2} = 36\n⇒ m = ±6."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phép toán vectơ và tính chất của tích vô hướng.",
+      "final_answer": "$a)$ m = 5; $b)$ m = -14; $c)$ m = ±6.",
+      "strategy_steps": [
+        "Bước 1: Giải phương trình cho từng trường hợp a), b), c).",
+        "Bước 2: Tính giá trị của m từ các phương trình đã thiết lập."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải phương trình vectơ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải trường hợp a)",
+              "expected_outcome": "m = 5",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải trường hợp b)",
+              "expected_outcome": "m = -14",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải trường hợp c)",
+              "expected_outcome": "m = ±6",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính toán các phép toán vectơ.",
+        "Không giải đúng phương trình tích vô hướng.",
+        "Bỏ sót các nghiệm âm trong trường hợp c)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B08_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-27-trang-54-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 8: Biểu thức toạ độ của các phép toán vectơ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho tứ diện ABCD với A(1; 3; −3), B(2; 0; 5), C(6; 9; −5) và D(−1; −4; 3). a) Tìm tọa độ trọng tâm I của tam giác ABC. b) Tìm tọa độ của điểm G thuộc đoạn thẳng DI sao cho DG = 3IG.",
+      "official_solution": "a) Gọi I(x; y; z) Ta có: I là trọng tâm tam giác ABC nên $x=\\frac{1+2+6}{3}, y=\\frac{3+0+9}{3}, z=\\frac{−3+5+(−5)}{3}$  ⇔ $x=3, y=4, z=−1$. Vậy I(3; 4; −1). b) Gọi G(x_{0}; y_{0}; z_{0}), theo đề ta có: DG = 3IG nên DG = $\\frac{3}{4}$ DI suy ra $\\overrightarrow{DG}=\\frac{3}{4}\\overrightarrow{DI}$. Suy ra $x_{0}+1=\\frac{3}{4}.4, y_{0}+4=\\frac{3}{4}.8, z_{0}−3=\\frac{3}{4}.(−4)$  ⇒ $x_{0}=2, y_{0}=2, z_{0}=0$. Vậy G(2; 2; 0)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trọng tâm của tam giác và tỉ lệ phân chia đoạn thẳng.",
+      "final_answer": "$a)$ I(3; 4; −1); $b)$ G(2; 2; 0).",
+      "strategy_steps": [
+        "Bước 1: Tính tọa độ trọng tâm I của tam giác ABC.",
+        "Bước 2: Tìm tọa độ điểm G thuộc đoạn thẳng DI theo tỉ lệ cho trước."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính trọng tâm và tỉ lệ phân chia đoạn thẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tọa độ trọng tâm I của tam giác ABC",
+              "expected_outcome": "I(3; 4; −1)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm tọa độ điểm G thuộc đoạn thẳng DI",
+              "expected_outcome": "G(2; 2; 0)",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính tọa độ trọng tâm.",
+        "Không áp dụng đúng tỉ lệ phân chia đoạn thẳng."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "trọng tâm",
+        "tỉ lệ phân chia",
+        "tứ diện",
+        "vectơ"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 8: Biểu thức toạ độ của các phép toán vectơ. Yêu cầu chính của bài toán là tìm tọa độ trọng tâm của tam giác và tọa độ điểm trên đoạn thẳng. Phương pháp giải then chốt là tính trọng tâm và áp dụng tỉ lệ phân chia đoạn thẳng."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B08_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-28-trang-54-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 8: Biểu thức toạ độ của các phép toán vectơ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ diện ABCD. Trọng tâm G của tứ diện là điểm duy nhất thỏa mãn đẳng thức $\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} + \\overrightarrow{GD} = \\overrightarrow{0}$. Chứng minh rằng tọa độ của điểm G được cho bởi công thức:\n$x_{G} = \\frac{x_{A} + x_{B} + x_{C} + x_{D}}{4}$ ;\n$y_{G} = \\frac{y_{A} + y_{B} + y_{C} + y_{D}}{4}$ ;\n$z_{G} = \\frac{z_{A} + z_{B} + z_{C} + z_{D}}{4}$ .",
+      "official_solution": "Ta có: $\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} + \\overrightarrow{GD} = \\overrightarrow{0}$\n$\\overrightarrow{OA} - \\overrightarrow{OG} + \\overrightarrow{OB} - \\overrightarrow{OG} + \\overrightarrow{OC} - \\overrightarrow{OG} + \\overrightarrow{OD} - \\overrightarrow{OG} = \\overrightarrow{0}$\n$\\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC} + \\overrightarrow{OD} - 4\\overrightarrow{OG} = \\overrightarrow{0}$\n$\\frac{1}{4}\\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC} + \\overrightarrow{OD} = \\overrightarrow{OG}$\nDo đó, $\\overrightarrow{OG} = \\frac{1}{4}\\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC} + \\overrightarrow{OD}$.\nVậy từ đây, với biểu thức tọa độ của phép cộng vectơ và phép nhân một số với một vectơ ta được:\n$x_{G} = \\frac{x_{A} + x_{B} + x_{C} + x_{D}}{4}$ ;\n$y_{G} = \\frac{y_{A} + y_{B} + y_{C} + y_{D}}{4}$ ;\n$z_{G} = \\frac{z_{A} + z_{B} + z_{C} + z_{D}}{4}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trọng tâm của tứ diện và tọa độ của nó.",
+      "final_answer": "$x_{G} = \\frac{x_{A} + x_{B} + x_{C} + x_{D}}{4}$; $y_{G} = \\frac{y_{A} + y_{B} + y_{C} + y_{D}}{4}$; $z_{G} = \\frac{z_{A} + z_{B} + z_{C} + z_{D}}{4}$.",
+      "strategy_steps": [
+        "Bước 1: Thiết lập phương trình từ định nghĩa trọng tâm của tứ diện.",
+        "Bước 2: Thay thế các vectơ vào phương trình và sắp xếp lại.",
+        "Bước 3: Tính toán để tìm tọa độ của trọng tâm G."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp sử dụng định nghĩa trọng tâm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập phương trình trọng tâm",
+              "expected_outcome": "$\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} + \\overrightarrow{GD} = \\overrightarrow{0}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Sắp xếp lại phương trình",
+              "expected_outcome": "$\\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC} + \\overrightarrow{OD} - 4\\overrightarrow{OG} = \\overrightarrow{0}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính tọa độ G",
+              "expected_outcome": "$x_{G} = \\frac{x_{A} + x_{B} + x_{C} + x_{D}}{4}$; $y_{G} = \\frac{y_{A} + y_{B} + y_{C} + y_{D}}{4}$; $z_{G} = \\frac{z_{A} + z_{B} + z_{C} + z_{D}}{4}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không hiểu rõ định nghĩa trọng tâm của tứ diện.",
+        "Sắp xếp sai các vectơ trong phương trình.",
+        "Quên chia cho 4 khi tính tọa độ."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "trọng tâm tứ diện",
+        "tọa độ trọng tâm",
+        "phép toán vectơ"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 8: Biểu thức toạ độ của các phép toán vectơ. Yêu cầu chính của bài toán là chứng minh tọa độ của trọng tâm G. Phương pháp giải then chốt là sử dụng định nghĩa trọng tâm của tứ diện."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B08_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-29-trang-54-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 8: Biểu thức toạ độ của các phép toán vectơ",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "tam giác",
+        "vectơ",
+        "phép toán vectơ",
+        "cosin",
+        "góc"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 8: Biểu thức toạ độ của các phép toán vectơ. Yêu cầu chính của bài toán là giải tam giác ABC trong không gian Oxyz. Phương pháp giải then chốt là sử dụng định lý cosin để tính các góc của tam giác."
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho tam giác ABC với A(3; 5; 2), B(0; 6; 2) và C(2; 3; 6). Hãy giải tam giác ABC.",
+      "official_solution": "Ta có: AB = \\sqrt{0−3^{2}+6−5^{2}+2−2^{2}} = \\sqrt{10}; AC = \\sqrt{3−2^{2}+5−3^{2}+2−6^{2}} = \\sqrt{21}; BC = \\sqrt{0−2^{2}+6−3^{2}+2−6^{2}} = \\sqrt{29}. cos \\vec{BAC} = cos \\overrightarrow{AC},\\overrightarrow{AB} = \\frac{\\overrightarrow{AC}.\\overrightarrow{AB}}{\\overrightarrow{AB}.\\overrightarrow{AC}} = \\frac{−3.(−1)+1.(−2)+0.4}{\\sqrt{10}.\\sqrt{21}} = \\frac{1}{\\sqrt{210}}. Suy ra \\vec{BAC} \\approx 86°. cos \\vec{ABC} = cos \\overrightarrow{BA},\\overrightarrow{BC} = \\frac{\\overrightarrow{BC}.\\overrightarrow{BA}}{\\overrightarrow{BA}.\\overrightarrow{BC}} = \\frac{3.2+(−1).(−3)+0.4}{\\sqrt{10}.\\sqrt{29}} = \\frac{9}{\\sqrt{290}}. Suy ra \\vec{ABC} \\approx 58°. Từ đây, \\vec{ACB} = 180° − 86° − 58° = 36°."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lý cosin trong tam giác",
+      "final_answer": "$a)$ \\vec{BAC} \\approx 86°; $b)$ \\vec{ABC} \\approx 58°; $c)$ \\vec{ACB} = 36°.",
+      "strategy_steps": [
+        "Bước 1: Tính độ dài các cạnh của tam giác ABC.",
+        "Bước 2: Sử dụng định lý cosin để tính các góc của tam giác."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính độ dài cạnh và góc trong tam giác",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính độ dài AB",
+              "expected_outcome": "AB = \\sqrt{10}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính độ dài AC",
+              "expected_outcome": "AC = \\sqrt{21}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính độ dài BC",
+              "expected_outcome": "BC = \\sqrt{29}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính góc BAC",
+              "expected_outcome": "cos \\vec{BAC} = \\frac{1}{\\sqrt{210}}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Tính góc ABC",
+              "expected_outcome": "cos \\vec{ABC} = \\frac{9}{\\sqrt{290}}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Tính góc ACB",
+              "expected_outcome": "\\vec{ACB} = 36°",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính độ dài các cạnh.",
+        "Sử dụng sai công thức cosin.",
+        "Tính toán sai khi tìm giá trị góc."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B08_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-30-trang-54-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 8: Biểu thức toạ độ của các phép toán vectơ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "hình lập phương",
+        "tọa độ",
+        "trọng tâm",
+        "thẳng hàng"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 8: Biểu thức toạ độ của các phép toán vectơ. Yêu cầu tìm tọa độ các đỉnh, trọng tâm và chứng minh ba điểm thẳng hàng. Phương pháp giải then chốt là sử dụng tọa độ và vectơ."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình lập phương ABCD.A'B'C'D' có độ dài mỗi cạnh bằng 1. Xét hệ tọa độ Oxyz gắn với hình lập phương như hình vẽ bên.\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-2-30-trang-54-sbt-toan-12-tap-1.PNG]\na) Tìm tọa độ các đỉnh của hình lập phương.\nb) Tìm tọa độ trọng tâm G của tam giác B ' CD ' .\nc) Chứng minh rằng ba điểm O, G, A thẳng hàng.",
+      "official_solution": "a) Ta có: C ' (0; 0; 0), D ' (0; 1; 0), B ' (1; 0; 0); C(0; 0; 1); D(0; 1; 1).\nTa có: $\\overrightarrow{CC^{'}}=\\overrightarrow{AA^{'}}=\\overrightarrow{BB^{'}}=\\overrightarrow{DD^{'}}$  = (0; 0; −1).\nGọi B(x; y; z), ta có: $1−x=0; 0−y=0; 0−z=−1$ ⇔ $x=1; y=0; z=1$ .\nVậy B(1; 0; 1).\nTa có: $\\overrightarrow{AB}=\\overrightarrow{DC}$  ⇒ A(1; 1; 1).\n$\\overrightarrow{CC^{'}}=\\overrightarrow{AA^{'}}$ ⇒ A ' (1; 1; 0).\nb) Gọi G(x_{G}; y_{G}; z_{G}), ta có:\n$x_{G}=\\frac{1+0+0}{3}=\\frac{1}{3}; y_{G}=\\frac{0+1+0}{3}=\\frac{1}{3}; z_{G}=\\frac{0+0+1}{3}=\\frac{1}{3}$ .\nVậy G(\\frac{1}{3}; \\frac{1}{3}; \\frac{1}{3}).\nc) Ta có: $\\overrightarrow{OG}=\\left(\\frac{1}{3}; \\frac{1}{3}; \\frac{1}{3}\\right)$ , $\\overrightarrow{OA}=(1;1;1)$.\nCó $\\overrightarrow{OG}=\\frac{1}{3}\\overrightarrow{OA}$  nên ba điểm O, G, A thẳng hàng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tọa độ trong không gian và tính chất thẳng hàng của ba điểm.",
+      "final_answer": "$a)$ B(1; 0; 1), A(1; 1; 1), A' (1; 1; 0); $b)$ G(\\frac{1}{3}; \\frac{1}{3}; \\frac{1}{3}); $c)$ O, G, A thẳng hàng.",
+      "strategy_steps": [
+        "Bước 1: Tìm tọa độ các đỉnh của hình lập phương.",
+        "Bước 2: Tính tọa độ trọng tâm G của tam giác B ' CD ' .",
+        "Bước 3: Chứng minh ba điểm O, G, A thẳng hàng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng tọa độ và vectơ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm tọa độ các đỉnh của hình lập phương",
+              "expected_outcome": "B(1; 0; 1), A(1; 1; 1), A' (1; 1; 0)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm tọa độ trọng tâm G của tam giác B ' CD ' ",
+              "expected_outcome": "G(\\frac{1}{3}; \\frac{1}{3}; \\frac{1}{3})",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chứng minh ba điểm O, G, A thẳng hàng",
+              "expected_outcome": "O, G, A thẳng hàng",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính tọa độ các đỉnh.",
+        "Sai sót trong việc tính trọng tâm.",
+        "Không chứng minh được tính thẳng hàng của ba điểm."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B08_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-31-trang-55-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 8: Biểu thức toạ độ của các phép toán vectơ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ",
+        "hệ tọa độ",
+        "độ dài",
+        "cột",
+        "toạ độ"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 8: Biểu thức toạ độ của các phép toán vectơ. Yêu cầu chính của bài toán là tìm tọa độ điểm đầu của các cột và độ dài sợi dây nối hai đầu cột. Phương pháp giải then chốt là tính khoảng cách giữa hai điểm trong không gian."
+    },
+    "raw_data": {
+      "raw_problem": "Trên sân thể dục thầy giáo dựng hai chiếc cột vuông góc với mặt sân, chiều cao của mỗi chiếc cột lần lượt là 3 m và 2 m. Xét hệ tọa độ Oxyz sao cho mặt phẳng (Oxy) trùng với mặt sân, trục Oz hướng thẳng đứng lên trời. Đơn vị trong hệ tọa độ Oxyz được lấy theo mét.\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-2-31-trang-55-sbt-toan-12-tap-1.PNG]\na) Biết rằng chân của hai cột đó có tọa độ lần lượt là (8; 5; 0) và (3; 2; 0), hãy tìm tọa độ điểm đầu của mỗi cột.\nb) Thầy giáo dự định căng một sợi dây nối hai đầu của hai cột. Hỏi sợi dây cần có độ dài tối thiểu là khoảng bao nhiêu mét?",
+      "official_solution": "a) Ta thấy đầu chiếc cột có độ cao 3 m có tọa độ là (8; 5; 3), đầu chiếc cột có độ cao 2 m có tọa độ là (3; 2; 2).\nb) Khoảng cách giữa hai đầu sợi dây của chiếc cột là:\n$\\sqrt{(8−3)^{2}+(5−2)^{2}+(3−2)^{2}} \\approx 5,92$ (m).\nVậy sợi dây cần có độ dài tối thiểu 5,92 m."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính khoảng cách giữa hai điểm trong không gian.",
+      "final_answer": "$a)$ (8; 5; 3); $b)$ 5,92 m.",
+      "strategy_steps": [
+        "Bước 1: Tính tọa độ điểm đầu của mỗi cột dựa vào chiều cao và tọa độ chân cột.",
+        "Bước 2: Sử dụng công thức khoảng cách trong không gian để tính độ dài sợi dây nối hai đầu cột."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính tọa độ và khoảng cách",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tọa độ đầu cột cao 3 m",
+              "expected_outcome": "(8; 5; 3)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tọa độ đầu cột cao 2 m",
+              "expected_outcome": "(3; 2; 2)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính khoảng cách giữa hai đầu cột",
+              "expected_outcome": "$\\sqrt{(8−3)^{2}+(5−2)^{2}+(3−2)^{2}} \\approx 5,92$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính tọa độ điểm đầu của cột.",
+        "Sử dụng sai công thức tính khoảng cách giữa hai điểm trong không gian."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B08_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-32-trang-55-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 8: Biểu thức toạ độ của các phép toán vectơ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ",
+        "hệ tọa độ",
+        "độ dài",
+        "sợi dây",
+        "toạ độ"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 8: Biểu thức toạ độ của các phép toán vectơ. Yêu cầu chính của bài toán là tìm tọa độ của hai đầu dây và tính độ dài của sợi dây. Phương pháp giải then chốt là sử dụng công thức tính độ dài đoạn thẳng trong không gian."
+    },
+    "raw_data": {
+      "raw_problem": "Hình bên mô tả hai bức tường gạch được xây vuông góc với nhau và cùng vuông góc với mặt đất. Một người thợ xây căng dây giữa hai bức tường. Đầu A của sợi dây nằm trên bức tường thứ nhất, cách bức tường thứ hai là 3 m và cách mặt đất là 1,2 m. Đầu B của sợi dây nằm trên bức tường thứ hai, cách bức tường thứ nhất là 1 m và cách mặt đất là 2 m.\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-2-32-trang-55-sbt-toan-12-tap-1.PNG]\na) Hãy lập một hệ trục tọa độ phù hợp và tìm tọa độ của hai đầu A, B trong hệ tọa độ đó.\nb) Tính độ dài của sợi dây được căng.",
+      "official_solution": "a) Chọn hệ trục Oxyz như hình bên.\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-2-32-trang-55-sbt-toan-12-tap-1-1.PNG]\nKhi đó tọa độ của hai đầu dây A, B là A(3; 0; 1,2) và B(0; 1; 2).\nb) Độ dài của sợi dây là:\nAB = \\sqrt{(0−3)^{2}+(1−0)^{2}+(2−1,2)^{2}} \\approx 3,26 (m)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính độ dài đoạn thẳng trong không gian.",
+      "final_answer": "$a)$ A(3; 0; 1,2); $b)$ \\approx 3,26 (m).",
+      "strategy_steps": [
+        "Bước 1: Lập hệ trục tọa độ Oxyz.",
+        "Bước 2: Tìm tọa độ của hai đầu dây A và B.",
+        "Bước 3: Áp dụng công thức tính độ dài đoạn thẳng để tính độ dài sợi dây."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính tọa độ và độ dài đoạn thẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm tọa độ A",
+              "expected_outcome": "A(3; 0; 1,2)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm tọa độ B",
+              "expected_outcome": "B(0; 1; 2)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính độ dài AB",
+              "expected_outcome": "AB = \\sqrt{(0−3)^{2}+(1−0)^{2}+(2−1,2)^{2}} \\approx 3,26 (m)",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc xác định tọa độ của các điểm A và B.",
+        "Sử dụng sai công thức tính độ dài đoạn thẳng.",
+        "Quên tính toán các thành phần trong công thức."
+      ]
+    }
+  }
+]

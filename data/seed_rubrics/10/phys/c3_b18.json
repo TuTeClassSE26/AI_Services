@@ -1,0 +1,677 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B18_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 18: Lực ma sát",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-18-1-trang-33-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hệ số ma sát",
+        "lực ma sát trượt",
+        "tốc độ"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 18: Lực ma sát. Bài trắc nghiệm hỏi hệ số ma sát thay đổi thế nào khi tốc độ vật trượt giảm. Phương pháp là nhớ hệ số ma sát chỉ phụ thuộc bản chất và tình trạng hai mặt tiếp xúc, không phụ thuộc tốc độ."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật đang trượt trên một mặt phẳng, khi tốc độ của vật giảm thì hệ số ma sát giữa vật và mặt phẳng",
+      "options": {
+        "A": "giảm xuống.",
+        "B": "không đổi.",
+        "C": "tăng tỉ lệ với tốc độ của vật.",
+        "D": "tăng tỉ lệ với bình phương tốc độ của vật."
+      },
+      "official_solution": "Đáp án đúng là: B. Hệ số ma sát giữa vật và mặt phẳng không phụ thuộc vào tốc độ của vật."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hệ số ma sát trượt phụ thuộc vật liệu và tình trạng của hai bề mặt tiếp xúc, không phụ thuộc tốc độ.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Không đổi.",
+      "explanation": "Hệ số ma sát giữa hai bề mặt xác định không đổi khi tốc độ thay đổi.",
+      "common_pitfalls": [
+        "Cho rằng hệ số ma sát tỉ lệ với tốc độ (hoặc bình phương tốc độ).",
+        "Cho rằng vật chậm lại vì hệ số ma sát tăng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B18_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 18: Lực ma sát",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-18-2-trang-33-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hệ số ma sát",
+        "lực ép",
+        "áp lực"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 18: Lực ma sát. Bài trắc nghiệm hỏi hệ số ma sát khi lực ép giữa hai mặt tiếp xúc tăng. Phương pháp là nhớ hệ số ma sát không phụ thuộc lực ép (lực ma sát mới tăng)."
+    },
+    "raw_data": {
+      "raw_problem": "Khi lực ép giữa hai mặt tiếp xúc tăng lên thì hệ số ma sát giữa hai mặt tiếp xúc",
+      "options": {
+        "A": "giảm đi.",
+        "B": "tăng lên.",
+        "C": "không thay đổi.",
+        "D": "không xác định được."
+      },
+      "official_solution": "Đáp án đúng là: C. Khi lực ép giữa hai mặt tiếp xúc tăng lên thì hệ số ma sát giữa hai mặt tiếp xúc không thay đổi."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hệ số ma sát $\\mu$ không phụ thuộc lực ép; lực ma sát $F = \\mu N$ mới tăng theo áp lực $N$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Không thay đổi.",
+      "explanation": "Lực ép (áp lực $N$) tăng thì lực ma sát $F = \\mu N$ tăng nhưng hệ số ma sát $\\mu$ vẫn không đổi.",
+      "common_pitfalls": [
+        "Nhầm hệ số ma sát với lực ma sát.",
+        "Cho rằng hệ số ma sát tăng theo lực ép."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B18_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 18: Lực ma sát",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-18-3-trang-34-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực ma sát trượt",
+        "công thức",
+        "mặt phẳng ngang"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 18: Lực ma sát. Bài trắc nghiệm chọn biểu thức lực ma sát trượt của vật khối lượng m trên mặt phẳng ngang. Phương pháp là F = μN với N = mg."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật có khối lượng $m$ trượt trên mặt phẳng ngang. Biết hệ số ma sát trượt giữa vật và mặt phẳng là $\\mu$, gia tốc trọng trường $g$. Biểu thức xác định lực ma sát trượt là",
+      "options": {
+        "A": "$F_{mst} = \\mu mg$.",
+        "B": "$F_{mst} = \\mu g$.",
+        "C": "$F_{mst} = \\mu m$.",
+        "D": "$F_{mst} = mg$."
+      },
+      "official_solution": "Đáp án đúng là: A. Vật trượt trên mặt phẳng ngang nên $N = P = mg$. Lực ma sát trượt: $F_{mst} = \\mu N = \\mu P = \\mu mg$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lực ma sát trượt $F_{mst} = \\mu N$; trên mặt phẳng ngang $N = mg$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $F_{mst} = \\mu mg$.",
+      "explanation": "Trên mặt phẳng ngang áp lực $N = P = mg$ nên $F_{mst} = \\mu N = \\mu mg$.",
+      "common_pitfalls": [
+        "Bỏ khối lượng hoặc gia tốc trọng trường khỏi công thức.",
+        "Cho $F_{mst} = mg$ (quên hệ số ma sát)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B18_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 18: Lực ma sát",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-18-4-trang-34-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực ma sát",
+        "quãng đường đến khi dừng",
+        "quả bóng hốc cây"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 18: Lực ma sát. Bài trắc nghiệm tính quãng đường quả bóng trượt trên băng với vận tốc đầu 10 m/s, hệ số ma sát 0,10. Phương pháp là a = -μg rồi v^2 - v0^2 = 2as."
+    },
+    "raw_data": {
+      "raw_problem": "Một vận động viên môn hốc cây (khúc quân cầu) dùng gậy gạt quả bóng để truyền cho nó một tốc độ ban đầu $10\\ \\text{m/s}$. Hệ số ma sát giữa bóng và mặt băng là $0,10$. Lấy $g = 9,8\\ \\text{m/s}^2$. Quãng đường quả bóng đi được cho đến khi dừng lại là",
+      "options": {
+        "A": "$39\\ \\text{m}$.",
+        "B": "$45\\ \\text{m}$.",
+        "C": "$57\\ \\text{m}$.",
+        "D": "$51\\ \\text{m}$."
+      },
+      "official_solution": "Đáp án đúng là: D. Lực ma sát $F_{mst} = \\mu N = \\mu P = \\mu mg$. Quả bóng chịu tác dụng của lực ma sát, trọng lực, phản lực: $\\vec{F}_{ms} + \\vec{P} + \\vec{N} = m\\vec{a}$. Do vật chuyển động theo phương ngang nên trọng lực và phản lực cân bằng. $ma = -\\mu mg \\Leftrightarrow a = -\\mu g = -0,1 \\cdot 9,8 = -0,98\\ \\text{m/s}^2$. Quãng đường quả bóng đi được cho đến khi dừng lại: $s = \\frac{v^2 - v_0^2}{2a} = \\frac{0^2 - 10^2}{2 \\cdot (-0,98)} = 51,02\\ \\text{m}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bóng chỉ chịu lực ma sát theo phương ngang nên $a = -\\mu g$; quãng đường dừng $s = \\frac{v_0^2}{2\\mu g}$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: $51\\ \\text{m}$.",
+      "explanation": "$a = -\\mu g = -0,98\\ \\text{m/s}^2$; $s = \\frac{10^2}{2 \\cdot 0,98} \\approx 51\\ \\text{m}$.",
+      "common_pitfalls": [
+        "Quên hệ số 2 ở mẫu nên ra $102\\ \\text{m}$.",
+        "Tính sai dấu gia tốc nên ra quãng đường âm."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B18_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 18: Lực ma sát",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-18-5-trang-34-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực ma sát",
+        "xe tải",
+        "đổi đơn vị"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 18: Lực ma sát. Bài trắc nghiệm tính độ lớn lực ma sát xe tải 3 tấn, hệ số ma sát 0,1, g = 10 m/s2. Phương pháp là Fms = μmg với m đổi ra kg."
+    },
+    "raw_data": {
+      "raw_problem": "Một xe tải có khối lượng 3 tấn đang chuyển động trên đường nằm ngang, hệ số ma sát của xe tải với mặt đường là $0,1$. Lấy $g = 10\\ \\text{m/s}^2$. Độ lớn lực ma sát là",
+      "options": {
+        "A": "$3000\\ \\text{N}$.",
+        "B": "$30000\\ \\text{N}$.",
+        "C": "$300\\ \\text{N}$.",
+        "D": "$30\\ \\text{N}$."
+      },
+      "official_solution": "Đáp án đúng là: A. Vật chuyển động trên mặt đường nằm ngang: $F_{ms} = \\mu N = \\mu P = \\mu mg = 0,1 \\cdot 3000 \\cdot 10 = 3000\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trên mặt phẳng ngang $F_{ms} = \\mu mg$ (đổi khối lượng ra $\\text{kg}$).",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $3000\\ \\text{N}$.",
+      "explanation": "$F_{ms} = 0,1 \\cdot 3000 \\cdot 10 = 3000\\ \\text{N}$ (3 tấn $= 3000\\ \\text{kg}$).",
+      "common_pitfalls": [
+        "Không đổi 3 tấn ra $3000\\ \\text{kg}$.",
+        "Quên nhân với $g$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B18_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 18: Lực ma sát",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-18-6-trang-34-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hệ số ma sát",
+        "chuyển động thẳng đều",
+        "toa tàu"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 18: Lực ma sát. Bài trắc nghiệm tính hệ số ma sát giữa toa tàu 60 tấn chuyển động thẳng đều và đường ray dưới lực kéo 4,5.10^4 N. Phương pháp là chuyển động đều nên Fkéo = Fms = μmg."
+    },
+    "raw_data": {
+      "raw_problem": "Một toa tàu có khối lượng $60$ tấn chuyển động thẳng đều dưới tác dụng của lực kéo của đầu tàu theo phương nằm ngang $F = 4,5 \\cdot 10^4\\ \\text{N}$. Lấy $g = 10\\ \\text{m/s}^2$. Hệ số ma sát giữa tàu và đường ray là",
+      "options": {
+        "A": "$0,075$.",
+        "B": "$0,06$.",
+        "C": "$0,15$.",
+        "D": "$0,015$."
+      },
+      "official_solution": "Đáp án đúng là: A. Vì toa tàu chuyển động thẳng đều nên $F_{kéo} = F_{ma\\ sát} \\Rightarrow \\mu mg = 4,5 \\cdot 10^4 \\Rightarrow \\mu = \\frac{4,5 \\cdot 10^4}{mg} = \\frac{4,5 \\cdot 10^4}{60000 \\cdot 10} = 0,075$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuyển động thẳng đều thì hợp lực bằng 0 nên $F_{kéo} = F_{ms} = \\mu mg$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $0,075$.",
+      "explanation": "$\\mu = \\frac{F}{mg} = \\frac{4,5 \\cdot 10^4}{6 \\cdot 10^4 \\cdot 10} = 0,075$.",
+      "common_pitfalls": [
+        "Không đổi 60 tấn ra $60000\\ \\text{kg}$.",
+        "Quên nhân với $g$ ở mẫu."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B18_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 18: Lực ma sát",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-18-7-trang-34-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực ma sát trượt",
+        "kéo hòm chếch lên",
+        "chuyển động đều",
+        "phân tích lực"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 18: Lực ma sát. Bài tập kéo hòm 15 kg bằng lực F chếch lên hợp phương ngang góc 20 độ, hòm chuyển động đều, hệ số ma sát 0,3; tính F. Phương pháp là phân tích F, viết cân bằng theo Ox, Oy và Fms = μN với N = mg - Fsin(alpha)."
+    },
+    "raw_data": {
+      "raw_problem": "Một cái hòm khối lượng $m = 15\\ \\text{kg}$ đặt trên sàn nhà. Người ta kéo hòm bằng một lực $\\vec{F}$ hướng chếch lên trên và hợp với phương nằm ngang một góc $\\alpha = 20^\\circ$. Hòm chuyển động đều trên sàn nhà. Tính độ lớn của lực $\\vec{F}$. Biết hệ số ma sát trượt giữa hòm và sàn nhà là $0,3$. Lấy $g = 9,8\\ \\text{m/s}^2$.",
+      "official_solution": "Hòm chịu tác dụng của các lực: lực kéo $\\vec{F}$, trọng lực $\\vec{P}$, phản lực $\\vec{N}$ và lực ma sát trượt $\\vec{F}_{mst}$. Phân tích lực $\\vec{F}$ thành hai lực thành phần vuông góc $F_x = F\\cos\\alpha$ và $F_y = F\\sin\\alpha$. Vì hòm chuyển động đều ta có: $F\\cos\\alpha - F_{mst} = 0$ (1); $F\\sin\\alpha - mg + N = 0$ (2). Ngoài ra: $F_{mst} = \\mu N$ (3). Từ (1), (2), (3) suy ra: $F = \\frac{\\mu mg}{\\cos\\alpha + \\mu\\sin\\alpha} = \\frac{0,3 \\cdot 15 \\cdot 9,8}{\\cos 20^\\circ + 0,3\\sin 20^\\circ} \\approx 42,3\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lực kéo chếch lên làm giảm áp lực: $N = mg - F\\sin\\alpha$; chuyển động đều nên $F\\cos\\alpha = \\mu N$.",
+      "final_answer": "Độ lớn lực kéo $F \\approx 42,3\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Vẽ các lực $\\vec{F}$, $\\vec{P}$, $\\vec{N}$, $\\vec{F}_{mst}$ và phân tích $\\vec{F}$ theo hai trục.",
+        "Bước 2: Viết điều kiện chuyển động đều theo Ox: $F\\cos\\alpha = F_{mst}$ và theo Oy: $N = mg - F\\sin\\alpha$.",
+        "Bước 3: Thay $F_{mst} = \\mu N$ và rút $F = \\frac{\\mu mg}{\\cos\\alpha + \\mu\\sin\\alpha}$.",
+        "Bước 4: Thay số."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích lực và chuyển động đều",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phân tích lực",
+              "expected_outcome": "$F_x = F\\cos\\alpha$, $F_y = F\\sin\\alpha$; các lực $\\vec{P}$, $\\vec{N}$, $\\vec{F}_{mst}$ tác dụng lên hòm.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Điều kiện chuyển động đều",
+              "expected_outcome": "Ox: $F\\cos\\alpha - F_{mst} = 0$; Oy: $N = mg - F\\sin\\alpha$; $F_{mst} = \\mu N$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Rút và tính F",
+              "expected_outcome": "$F = \\frac{\\mu mg}{\\cos 20^\\circ + \\mu\\sin 20^\\circ} = \\frac{0,3 \\cdot 15 \\cdot 9,8}{0,94 + 0,3 \\cdot 0,342} \\approx 42,3\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng $N = mg$ mà quên thành phần $F\\sin\\alpha$.",
+        "Viết $F = \\mu mg$ như kéo nằm ngang ($44,1\\ \\text{N}$).",
+        "Nhầm $\\cos$ và $\\sin$ khi phân tích lực."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B18_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 18: Lực ma sát",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-18-8-trang-34-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực kéo",
+        "lực ma sát",
+        "gia tốc",
+        "ô tô"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 18: Lực ma sát. Bài tập ô tô 1,5 tấn, hệ số ma sát 0,01, tính lực kéo để nhanh dần đều với gia tốc 0,25 m/s2. Phương pháp là F - Fms = ma."
+    },
+    "raw_data": {
+      "raw_problem": "Một ô tô có khối lượng $1,5$ tấn chuyển động trên đường nằm ngang. Hệ số ma sát của xe với mặt đường là $0,01$. Biết lực kéo gây ra bởi động cơ song song với mặt đường. Lấy $g = 10\\ \\text{m/s}^2$. Xác định độ lớn của lực kéo để ô tô chuyển động nhanh dần đều với gia tốc $0,25\\ \\text{m/s}^2$.",
+      "official_solution": "Lực kéo: $F = ma + \\mu mg = 1500 \\cdot (0,25 + 0,01 \\cdot 10) = 525\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Theo định luật 2 Newton theo phương chuyển động: $F - F_{ms} = ma$ với $F_{ms} = \\mu mg$.",
+      "final_answer": "Lực kéo của động cơ $F = 525\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Đổi $1,5$ tấn ra $1500\\ \\text{kg}$ và tính $F_{ms} = \\mu mg$.",
+        "Bước 2: Viết $F - F_{ms} = ma$.",
+        "Bước 3: Tính $F = ma + \\mu mg$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Định luật 2 Newton có lực ma sát",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính lực ma sát",
+              "expected_outcome": "$F_{ms} = \\mu mg = 0,01 \\cdot 1500 \\cdot 10 = 150\\ \\text{N}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết phương trình và tính lực kéo",
+              "expected_outcome": "$F - F_{ms} = ma \\Rightarrow F = 1500 \\cdot 0,25 + 150 = 525\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Bỏ qua lực ma sát nên ra $F = 375\\ \\text{N}$.",
+        "Không đổi tấn sang kg.",
+        "Trừ thay vì cộng lực ma sát ($F = ma - F_{ms}$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B18_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 18: Lực ma sát",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-18-9-trang-34-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực ma sát",
+        "thời gian dừng",
+        "quãng đường dừng",
+        "khối lượng không ảnh hưởng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 18: Lực ma sát. Bài tập mẩu gỗ truyền vận tốc tức thời 5 m/s trên sàn, hệ số ma sát 0,2: tính thời gian dừng, quãng đường và xét sự phụ thuộc vào khối lượng m. Phương pháp là a = -μg rồi v = v0 + at, v^2 - v0^2 = 2as."
+    },
+    "raw_data": {
+      "raw_problem": "Một mẩu gỗ có khối lượng $m$ đặt trên mặt sàn nằm ngang. Người ta truyền cho nó một vận tốc tức thời $5\\ \\text{m/s}$. Tính thời gian để mẩu gỗ dừng lại và quãng đường nó đi được tới lúc đó. Biết hệ số ma sát giữa mẩu gỗ và sàn nhà là $0,2$ và lấy $g = 10\\ \\text{m/s}^2$. Các đáp số tìm được có phụ thuộc vào khối lượng $m$ không?",
+      "official_solution": "Lực ma sát $F_{mst} = \\mu N = \\mu P = \\mu mg$. Mẩu gỗ chịu tác dụng của lực ma sát, trọng lực, phản lực: $\\vec{F} = \\vec{F}_{ms} + \\vec{P} + \\vec{N} = m\\vec{a}$. Do vật chuyển động theo phương ngang nên trọng lực và phản lực cân bằng: $ma = -\\mu mg \\Leftrightarrow a = -\\mu g = -0,2 \\cdot 10 = -2\\ \\text{m/s}^2$. Thời gian: $t = \\frac{v - v_0}{a} = \\frac{0 - 5}{-2} = 2,5\\ \\text{s}$. Quãng đường: $s = \\frac{v^2 - v_0^2}{2a} = \\frac{0^2 - 5^2}{2 \\cdot (-2)} = 6,25\\ \\text{m}$. Kết quả tìm được không phụ thuộc vào $m$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Gia tốc $a = -\\mu g$ không phụ thuộc khối lượng nên thời gian và quãng đường dừng cũng không phụ thuộc khối lượng.",
+      "final_answer": "Thời gian dừng $t = 2,5\\ \\text{s}$; quãng đường $s = 6,25\\ \\text{m}$; các kết quả không phụ thuộc khối lượng $m$.",
+      "strategy_steps": [
+        "Bước 1: Viết $ma = -\\mu mg$ để có $a = -\\mu g$ và nhận xét $m$ được rút gọn.",
+        "Bước 2: Tính thời gian dừng từ $v = v_0 + at$.",
+        "Bước 3: Tính quãng đường từ $v^2 - v_0^2 = 2as$.",
+        "Bước 4: Kết luận không phụ thuộc $m$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Định luật 2 Newton cho vật trượt chậm dần",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính gia tốc",
+              "expected_outcome": "$a = -\\mu g = -0,2 \\cdot 10 = -2\\ \\text{m/s}^2$ (khối lượng $m$ được rút gọn).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính thời gian",
+              "expected_outcome": "$t = \\frac{0 - 5}{-2} = 2,5\\ \\text{s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính quãng đường",
+              "expected_outcome": "$s = \\frac{0 - 5^2}{2 \\cdot (-2)} = 6,25\\ \\text{m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kết luận về khối lượng",
+              "expected_outcome": "Các đáp số không phụ thuộc $m$ vì $a = -\\mu g$ không chứa $m$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho rằng vật nặng hơn thì dừng nhanh hơn (hoặc lâu hơn).",
+        "Dùng $a = +2\\ \\text{m/s}^2$ nên ra thời gian âm.",
+        "Quên rút gọn khối lượng $m$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B18_010",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 18: Lực ma sát",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-18-10-trang-35-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực kéo",
+        "lực ma sát",
+        "nhanh dần đều",
+        "gia tốc"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 18: Lực ma sát. Bài tập vật 15 kg bắt đầu chuyển động nhanh dần đều, đi 150 m đạt 54 km/h, hệ số ma sát 0,05; tính lực kéo song song. Phương pháp là a = v^2/(2s) rồi F = ma + μmg."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật có khối lượng $15\\ \\text{kg}$ đang đứng yên thì bắt đầu chuyển động nhanh dần đều, sau khi đi được $150\\ \\text{m}$ vật đạt vận tốc $54\\ \\text{km/h}$. Biết hệ số ma sát giữa vật và mặt phẳng ngang là $0,05$. Lấy $g = 9,8\\ \\text{m/s}^2$. Xác định lực kéo tác dụng vào vật theo phương song song với phương chuyển động.",
+      "official_solution": "Đổi $54\\ \\text{km/h} = 15\\ \\text{m/s}$. Vật chịu tác dụng của lực kéo, lực ma sát, trọng lực, phản lực: $\\vec{F} + \\vec{F}_{ms} + \\vec{P} + \\vec{N} = m\\vec{a}$. Vật chuyển động theo phương ngang nên trọng lực và phản lực cân bằng $\\Rightarrow F - F_{ms} = ma \\Rightarrow F = ma + \\mu mg = m\\frac{v^2}{2s} + \\mu mg = 15 \\cdot \\frac{15^2}{2 \\cdot 150} + 0,05 \\cdot 15 \\cdot 9,8 = 11,25 + 7,35 = 18,6\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Gia tốc $a = \\frac{v^2}{2s}$; theo định luật 2 Newton $F - \\mu mg = ma$.",
+      "final_answer": "Lực kéo $F \\approx 18,6\\ \\text{N}$ (với $a = 0,75\\ \\text{m/s}^2$).",
+      "strategy_steps": [
+        "Bước 1: Đổi $54\\ \\text{km/h}$ ra $15\\ \\text{m/s}$.",
+        "Bước 2: Tính gia tốc từ $v^2 = 2as$.",
+        "Bước 3: Viết $F - F_{ms} = ma$ và tính $F = ma + \\mu mg$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Động học và định luật 2 Newton",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính gia tốc",
+              "expected_outcome": "$a = \\frac{15^2}{2 \\cdot 150} = 0,75\\ \\text{m/s}^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết phương trình lực",
+              "expected_outcome": "$F - F_{ms} = ma$ với $F_{ms} = \\mu mg = 0,05 \\cdot 15 \\cdot 9,8 = 7,35\\ \\text{N}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính lực kéo",
+              "expected_outcome": "$F = 15 \\cdot 0,75 + 7,35 = 18,6\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi $\\text{km/h}$ sang $\\text{m/s}$.",
+        "Bỏ qua lực ma sát nên ra $F = 11,25\\ \\text{N}$.",
+        "Tính $a = \\frac{v^2}{s}$ (thiếu hệ số 2)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B18_011",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 18: Lực ma sát",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-18-11-trang-35-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực kéo",
+        "lực ma sát",
+        "tổng quãng đường",
+        "hai giai đoạn"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 18: Lực ma sát. Bài tập vật 2000 g trên bàn ngang chịu lực kéo 5 N trong 2 s rồi ngừng lực, hệ số ma sát 0,2; tính tổng quãng đường đến khi dừng. Phương pháp là chia hai giai đoạn: nhanh dần đều khi có lực kéo, chậm dần đều khi chỉ còn ma sát."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật có khối lượng $2000\\ \\text{g}$ được đặt trên một bàn dài nằm ngang. Tác dụng lên vật một lực có độ lớn $5\\ \\text{N}$ theo phương song song với mặt bàn trong khoảng thời gian $2\\ \\text{s}$ rồi thôi tác dụng lực. Biết hệ số ma sát giữa vật và mặt bàn là $0,2$. Lấy $g = 10\\ \\text{m/s}^2$. Tính quãng đường tổng cộng mà vật đi được cho đến khi dừng lại.",
+      "official_solution": "Vật chịu tác dụng của lực kéo, lực ma sát, trọng lực, phản lực. Vật chuyển động theo phương ngang nên trọng lực và phản lực cân bằng: $F - F_{ms} = ma \\Rightarrow a = \\frac{F - \\mu mg}{m} = \\frac{5 - 0,2 \\cdot 2 \\cdot 10}{2} = 0,5\\ \\text{m/s}^2$. Quãng đường vật đi trong 2 giây đầu: $s_1 = \\frac{1}{2}at^2 = \\frac{1}{2} \\cdot 0,5 \\cdot 2^2 = 1\\ \\text{m}$; vận tốc cuối giai đoạn 1: $v = at = 1\\ \\text{m/s}$. Sau 2 giây, vật chuyển động chậm dần dưới tác dụng của lực ma sát: $-F_{ms} = ma' \\Rightarrow a' = -\\mu g = -2\\ \\text{m/s}^2$. Quãng đường đi được từ lúc ngừng lực tác dụng tới khi dừng hẳn: $s_2 = \\frac{0 - v^2}{2a'} = \\frac{0 - 1^2}{2 \\cdot (-2)} = 0,25\\ \\text{m}$. Tổng quãng đường: $s = s_1 + s_2 = 1,25\\ \\text{m}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chia chuyển động thành hai giai đoạn: có lực kéo (nhanh dần đều, $a = \\frac{F - \\mu mg}{m}$) và sau khi thôi lực (chậm dần đều, $a' = -\\mu g$).",
+      "final_answer": "Tổng quãng đường vật đi được cho đến khi dừng lại $s = 1,25\\ \\text{m}$ ($s_1 = 1\\ \\text{m}$, $s_2 = 0,25\\ \\text{m}$).",
+      "strategy_steps": [
+        "Bước 1: Đổi $2000\\ \\text{g}$ ra $2\\ \\text{kg}$; tính gia tốc giai đoạn 1.",
+        "Bước 2: Tính $s_1$ và vận tốc cuối giai đoạn 1.",
+        "Bước 3: Tính gia tốc giai đoạn 2 $a' = -\\mu g$ rồi $s_2$.",
+        "Bước 4: Cộng $s = s_1 + s_2$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Chia hai giai đoạn chuyển động",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giai đoạn 1: gia tốc",
+              "expected_outcome": "$a = \\frac{F - \\mu mg}{m} = \\frac{5 - 4}{2} = 0,5\\ \\text{m/s}^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giai đoạn 1: quãng đường và vận tốc",
+              "expected_outcome": "$s_1 = \\frac{1}{2} \\cdot 0,5 \\cdot 2^2 = 1\\ \\text{m}$; $v = at = 1\\ \\text{m/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giai đoạn 2",
+              "expected_outcome": "$a' = -\\mu g = -2\\ \\text{m/s}^2$; $s_2 = \\frac{v^2}{2\\mu g} = \\frac{1}{4} = 0,25\\ \\text{m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tổng quãng đường",
+              "expected_outcome": "$s = s_1 + s_2 = 1,25\\ \\text{m}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ tính quãng đường trong 2 s đầu ($1\\ \\text{m}$).",
+        "Không đổi $2000\\ \\text{g}$ sang $\\text{kg}$.",
+        "Cho vật dừng ngay khi thôi lực kéo."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B18_012",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 18: Lực ma sát",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-18-12-trang-35-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực kéo chếch",
+        "lực ma sát trượt",
+        "nhanh dần đều",
+        "phân tích lực"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 18: Lực ma sát. Bài tập kéo khúc gỗ 2,5 kg bằng lực F chếch lên hợp phương ngang 30 độ, gỗ nhanh dần đều với gia tốc 1,5 m/s2, hệ số ma sát 0,25; tính F. Phương pháp là Fcos(alpha) - μ(mg - Fsin(alpha)) = ma."
+    },
+    "raw_data": {
+      "raw_problem": "Một khúc gỗ khối lượng $2,5\\ \\text{kg}$ đặt trên sàn nhà. Người ta kéo khúc gỗ bằng một lực $\\vec{F}$ hướng chếch lên và hợp với phương nằm ngang một góc $\\alpha = 30^\\circ$. Khúc gỗ chuyển động nhanh dần đều với gia tốc $1,5\\ \\text{m/s}^2$ trên sàn. Biết hệ số ma sát trượt giữa gỗ và sàn là $0,25$. Lấy $g = 10\\ \\text{m/s}^2$. Tính độ lớn của lực $\\vec{F}$.",
+      "official_solution": "Theo phương thẳng đứng: $F\\sin\\alpha + N - P = 0 \\Rightarrow N = P - F\\sin\\alpha$. Theo phương chuyển động: $F\\cos\\alpha - F_{mst} = ma \\Rightarrow F\\cos\\alpha - \\mu(P - F\\sin\\alpha) = ma \\Rightarrow F = \\frac{ma + \\mu P}{\\cos\\alpha + \\mu\\sin\\alpha} = \\frac{2,5 \\cdot 1,5 + 0,25 \\cdot 2,5 \\cdot 10}{\\cos 30^\\circ + 0,25\\sin 30^\\circ} \\approx 10,1\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lực kéo chếch lên làm giảm áp lực $N = P - F\\sin\\alpha$; định luật 2 Newton theo phương ngang: $F\\cos\\alpha - \\mu N = ma$.",
+      "final_answer": "Độ lớn lực kéo $F \\approx 10,1\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Viết điều kiện theo phương thẳng đứng: $N = P - F\\sin\\alpha$.",
+        "Bước 2: Viết định luật 2 Newton theo phương ngang: $F\\cos\\alpha - \\mu N = ma$.",
+        "Bước 3: Rút $F = \\frac{ma + \\mu P}{\\cos\\alpha + \\mu\\sin\\alpha}$ và thay số."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích lực và định luật 2 Newton",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phương thẳng đứng",
+              "expected_outcome": "$N = P - F\\sin\\alpha$ với $P = mg = 25\\ \\text{N}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Phương chuyển động",
+              "expected_outcome": "$F\\cos\\alpha - \\mu(P - F\\sin\\alpha) = ma$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính F",
+              "expected_outcome": "$F = \\frac{2,5 \\cdot 1,5 + 0,25 \\cdot 25}{\\cos 30^\\circ + 0,25\\sin 30^\\circ} = \\frac{10}{0,991} \\approx 10,1\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng $N = mg$ mà quên thành phần $F\\sin\\alpha$.",
+        "Quên số hạng $ma$ (coi chuyển động đều).",
+        "Nhầm $\\cos$ và $\\sin$ khi phân tích lực."
+      ]
+    }
+  }
+]

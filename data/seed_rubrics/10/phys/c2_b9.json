@@ -1,0 +1,770 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B09_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 9: Chuyển động thẳng biến đổi đều",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-1-trang-15-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động thẳng biến đổi đều",
+        "chuyển động ném ngang",
+        "rơi tự do"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 9: Chuyển động thẳng biến đổi đều. Bài trắc nghiệm chọn chuyển động không phải chuyển động thẳng biến đổi đều trong bốn chuyển động cho trước. Phương pháp là nhận ra chuyển động ném ngang có quỹ đạo cong nên không phải chuyển động thẳng."
+    },
+    "raw_data": {
+      "raw_problem": "Chuyển động nào sau đây không phải là chuyển động thẳng biến đổi đều?",
+      "options": {
+        "A": "Viên bi lăn xuống trên máng nghiêng.",
+        "B": "Vật rơi từ trên cao xuống đất.",
+        "C": "Hòn đá bị ném theo phương nằm ngang.",
+        "D": "Quả bóng được ném lên theo phương thẳng đứng."
+      },
+      "official_solution": "Đáp án đúng là: C. A - chuyển động thẳng nhanh dần đều. B - chuyển động thẳng nhanh dần đều, cụ thể là sự rơi tự do. C - chuyển động ném ngang là chuyển động cong. D - chuyển động thẳng chậm dần đều."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuyển động thẳng biến đổi đều có quỹ đạo thẳng và gia tốc không đổi; chuyển động ném ngang có quỹ đạo cong nên không phải chuyển động thẳng.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Hòn đá bị ném theo phương nằm ngang.",
+      "explanation": "Viên bi lăn xuống máng nghiêng và vật rơi tự do là chuyển động thẳng nhanh dần đều; quả bóng ném lên thẳng đứng là chuyển động thẳng chậm dần đều; hòn đá ném ngang có quỹ đạo cong nên không phải chuyển động thẳng.",
+      "common_pitfalls": [
+        "Chọn chuyển động chậm dần (ném lên thẳng đứng) vì cho rằng chỉ nhanh dần mới là biến đổi đều.",
+        "Không nhận ra chuyển động ném ngang có quỹ đạo cong."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B09_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 9: Chuyển động thẳng biến đổi đều",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-2-trang-15-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "công thức độc lập thời gian",
+        "độ dịch chuyển",
+        "vận tốc",
+        "gia tốc"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 9: Chuyển động thẳng biến đổi đều. Bài trắc nghiệm chọn công thức liên hệ giữa độ dịch chuyển, vận tốc và gia tốc của chuyển động nhanh dần đều. Phương pháp là nhớ công thức v^2 - v0^2 = 2ad."
+    },
+    "raw_data": {
+      "raw_problem": "Công thức liên hệ giữa độ dịch chuyển, vận tốc và gia tốc của chuyển động nhanh dần đều là",
+      "options": {
+        "A": "$v^2 - v_0^2 = ad$.",
+        "B": "$v^2 - v_0^2 = 2ad$.",
+        "C": "$v - v_0 = 2ad$.",
+        "D": "$v_0^2 - v^2 = 2ad$."
+      },
+      "official_solution": "Đáp án đúng là: B. Công thức liên hệ giữa độ dịch chuyển, vận tốc và gia tốc của chuyển động nhanh dần đều là: $v^2 - v_0^2 = 2ad$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức độc lập với thời gian của chuyển động thẳng biến đổi đều: $v^2 - v_0^2 = 2ad$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $v^2 - v_0^2 = 2ad$.",
+      "explanation": "Từ $v = v_0 + at$ và $d = v_0 t + \\frac{1}{2}at^2$ khử $t$ ta được $v^2 - v_0^2 = 2ad$.",
+      "common_pitfalls": [
+        "Quên hệ số 2 ở vế phải.",
+        "Đảo vế ($v_0^2 - v^2$) hoặc không bình phương vận tốc."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B09_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 9: Chuyển động thẳng biến đổi đều",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-3-trang-15-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị vận tốc - thời gian",
+        "chuyển động thẳng chậm dần đều",
+        "nhận dạng đồ thị"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 9: Chuyển động thẳng biến đổi đều. Bài trắc nghiệm chọn đồ thị v-t của chuyển động thẳng chậm dần đều. Phương pháp là nhận ra chậm dần đều có vận tốc giảm đều, tức đồ thị v-t là đoạn thẳng dốc xuống."
+    },
+    "raw_data": {
+      "raw_problem": "Đồ thị nào sau đây là của chuyển động thẳng chậm dần đều? (Hình vẽ bốn đồ thị $v$-$t$: A là đường nằm ngang; B là đường thẳng dốc lên; C là đường thẳng dốc xuống; D là đường cong đi xuống.)",
+      "options": {
+        "A": "Đồ thị A (đường nằm ngang).",
+        "B": "Đồ thị B (đường thẳng dốc lên).",
+        "C": "Đồ thị C (đường thẳng dốc xuống).",
+        "D": "Đồ thị D (đường cong đi xuống)."
+      },
+      "official_solution": "Đáp án đúng là: C. A - chuyển động thẳng đều. B - chuyển động thẳng nhanh dần đều vì đồ thị có vận tốc tăng đều, độ dốc dương. C - chuyển động thẳng chậm dần đều vì đồ thị có vận tốc giảm đều, độ dốc âm. D - không phải chuyển động thẳng biến đổi đều (vận tốc không giảm đều)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuyển động thẳng chậm dần đều có vận tốc giảm đều theo thời gian nên đồ thị $v$-$t$ là đoạn thẳng có độ dốc âm.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Đồ thị C (đường thẳng dốc xuống).",
+      "explanation": "Đồ thị A là vận tốc không đổi (thẳng đều); đồ thị B có vận tốc tăng đều (nhanh dần đều); đồ thị C có vận tốc giảm đều (độ dốc âm) nên là chậm dần đều; đồ thị D giảm theo đường cong nên vận tốc không giảm đều.",
+      "common_pitfalls": [
+        "Chọn đồ thị cong đi xuống vì thấy vận tốc giảm.",
+        "Nhầm độ dốc dương (nhanh dần) với chậm dần."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B09_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 9: Chuyển động thẳng biến đổi đều",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-4-trang-15-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động thẳng chậm dần đều",
+        "vận tốc giảm đều",
+        "gia tốc không đổi"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 9: Chuyển động thẳng biến đổi đều. Bài trắc nghiệm chọn tính chất của chuyển động thẳng chậm dần đều. Phương pháp là nhớ chuyển động chậm dần đều có vận tốc giảm đều theo thời gian, gia tốc không đổi."
+    },
+    "raw_data": {
+      "raw_problem": "Chuyển động thẳng chậm dần đều có tính chất nào sau đây?",
+      "options": {
+        "A": "Độ dịch chuyển giảm đều theo thời gian.",
+        "B": "Vận tốc giảm đều theo thời gian.",
+        "C": "Gia tốc giảm đều theo thời gian.",
+        "D": "Cả 3 tính chất trên."
+      },
+      "official_solution": "Đáp án đúng là: B. Chuyển động thẳng chậm dần đều là chuyển động có vận tốc giảm đều theo thời gian."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuyển động thẳng chậm dần đều là chuyển động có vận tốc giảm đều theo thời gian (gia tốc không đổi, ngược chiều vận tốc).",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Vận tốc giảm đều theo thời gian.",
+      "explanation": "Trong chuyển động thẳng chậm dần đều, gia tốc không đổi và vận tốc giảm đều theo thời gian; độ dịch chuyển không giảm đều (nó là hàm bậc hai của thời gian).",
+      "common_pitfalls": [
+        "Cho rằng gia tốc giảm đều.",
+        "Nhầm vận tốc giảm đều với độ dịch chuyển giảm đều.",
+        "Chọn D vì không phân biệt từng tính chất."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B09_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 9: Chuyển động thẳng biến đổi đều",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-5-trang-15-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị vận tốc - thời gian",
+        "nhận dạng chuyển động",
+        "nhanh dần đều",
+        "chậm dần đều"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 9: Chuyển động thẳng biến đổi đều. Bài tập ghép các chuyển động thực tế với bốn đồ thị vận tốc - thời gian: đồ thị 1 nằm ngang, đồ thị 2 đoạn thẳng dốc xuống, đồ thị 3 đoạn thẳng dốc lên từ gốc, đồ thị 4 đường cong đi lên. Phương pháp là xét dạng và độ dốc của đồ thị v-t."
+    },
+    "raw_data": {
+      "raw_problem": "Hình vẽ có bốn đồ thị vận tốc - thời gian: đồ thị 1 là đường nằm ngang; đồ thị 2 là đoạn thẳng dốc xuống cắt trục thời gian; đồ thị 3 là đoạn thẳng dốc lên xuất phát từ gốc tọa độ; đồ thị 4 là đường cong đi lên. Các chuyển động sau đây có thể phù hợp với đồ thị nào trong bốn đồ thị trên? a) Chuyển động của ô tô khi thấy đèn giao thông chuyển sang màu đỏ. b) Chuyển động của vận động viên bơi lội khi có tín hiệu xuất phát. c) Chuyển động của vận động viên bơi lội khi bơi đều. d) Chuyển động của xe máy đang đứng yên khi người lái xe vừa tăng ga.",
+      "official_solution": "a) Đồ thị 2: vì đồ thị có độ dốc âm thể hiện xe phải chuyển động chậm dần và dừng lại. b) Đồ thị 3: vì đồ thị có độ dốc dương thể hiện vận động viên phải tăng tốc, vận tốc tăng đều theo thời gian. c) Đồ thị 1: vì đồ thị có tốc độ chuyển động không đổi theo thời gian nên là chuyển động thẳng đều. d) Đồ thị 4: vì vận tốc tăng không đều (đường cong đi lên)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đồ thị $v$-$t$ nằm ngang là chuyển động đều; đoạn thẳng dốc xuống là chậm dần đều; đoạn thẳng dốc lên là nhanh dần đều; đường cong là vận tốc biến đổi không đều.",
+      "final_answer": "$a)$ Đồ thị 2; $b)$ Đồ thị 3; $c)$ Đồ thị 1; $d)$ Đồ thị 4.",
+      "strategy_steps": [
+        "Bước 1: Xác định đặc điểm vận tốc của từng chuyển động trong đề.",
+        "Bước 2: Nhận dạng đồ thị $v$-$t$ tương ứng (nằm ngang, dốc xuống, dốc lên, đường cong).",
+        "Bước 3: Ghép và giải thích bằng độ dốc."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Ghép chuyển động với dạng đồ thị v-t",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Ô tô dừng khi gặp đèn đỏ là chuyển động chậm dần đến dừng: đồ thị 2 (độ dốc âm, cắt trục thời gian).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Vận động viên xuất phát tăng tốc đều từ 0: đồ thị 3 (độ dốc dương, đi từ gốc).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "Bơi đều (tốc độ không đổi): đồ thị 1 (đường nằm ngang).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý d",
+              "expected_outcome": "Xe máy đang đứng yên được tăng ga, vận tốc tăng không đều: đồ thị 4 (đường cong đi lên).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ghép chuyển động bơi đều với đồ thị dốc lên.",
+        "Không phân biệt đồ thị dốc lên thẳng (tăng đều) với đồ thị cong (tăng không đều).",
+        "Ghép xe dừng ở đèn đỏ với đồ thị dốc lên."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B09_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 9: Chuyển động thẳng biến đổi đều",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-6-trang-16-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị vận tốc - thời gian",
+        "chuyển động thẳng biến đổi đều",
+        "độ dịch chuyển",
+        "công thức vận tốc"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 9: Chuyển động thẳng biến đổi đều. Bài tập đọc đồ thị vận tốc - thời gian của ba chuyển động thẳng biến đổi đều ở Hình 9.1: viết công thức vận tốc, độ dịch chuyển và tính độ dịch chuyển của chuyển động (III). Phương pháp là tính gia tốc bằng độ dốc rồi dùng v = v0 + at và d = v0t + at^2/2."
+    },
+    "raw_data": {
+      "raw_problem": "Hình 9.1 là đồ thị vận tốc - thời gian của ba chuyển động thẳng biến đổi đều. a) Viết công thức tính vận tốc và độ dịch chuyển của mỗi chuyển động. b) Tính độ dịch chuyển của chuyển động (III).",
+      "official_solution": "a) Áp dụng: biểu thức tính vận tốc $v = v_0 + at$; biểu thức tính độ dịch chuyển $d = v_0 t + \\frac{1}{2}at^2$. - Vật 1: gia tốc = độ dốc của đồ thị $a_1 = \\frac{\\Delta v_1}{\\Delta t_1} = \\frac{4 - 2}{20 - 0} = 0,1\\ \\text{m/s}^2$; $v_1 = 2 + 0,1t$; $d_1 = 2t + 0,05t^2$. - Vật 2: $a_2 = \\frac{2 - 0}{20 - 0} = 0,1\\ \\text{m/s}^2$; $v_2 = 0,1t$; $d_2 = 0,05t^2$. - Vật 3: $a_3 = \\frac{0 - 4}{20 - 0} = -0,2\\ \\text{m/s}^2$; $v_3 = 4 - 0,2t$; $d_3 = 4t - 0,1t^2$. b) Độ dịch chuyển của chuyển động (III): $d_3 = 4t - 0,1t^2 = 4 \\cdot 20 - 0,1 \\cdot 20^2 = 40\\ \\text{m}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Gia tốc bằng độ dốc của đồ thị $v$-$t$; chuyển động thẳng biến đổi đều có $v = v_0 + at$ và $d = v_0 t + \\frac{1}{2}at^2$.",
+      "final_answer": "$a)$ Vật 1: $v_1 = 2 + 0,1t$, $d_1 = 2t + 0,05t^2$; vật 2: $v_2 = 0,1t$, $d_2 = 0,05t^2$; vật 3: $v_3 = 4 - 0,2t$, $d_3 = 4t - 0,1t^2$ (đơn vị SI); $b)$ $d_3 = 40\\ \\text{m}$ (sau $20\\ \\text{s}$).",
+      "strategy_steps": [
+        "Bước 1: Đọc $v_0$ và $v$ tại $t = 20\\ \\text{s}$ của từng vật trên đồ thị.",
+        "Bước 2: Tính gia tốc từng vật bằng độ dốc.",
+        "Bước 3: Viết $v = v_0 + at$ và $d = v_0 t + \\frac{1}{2}at^2$ cho từng vật.",
+        "Bước 4: Thay $t = 20\\ \\text{s}$ để tính độ dịch chuyển của vật (III)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Độ dốc đồ thị v-t và công thức chuyển động thẳng biến đổi đều",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a: vật 1",
+              "expected_outcome": "$a_1 = \\frac{4 - 2}{20} = 0,1\\ \\text{m/s}^2$; $v_1 = 2 + 0,1t$; $d_1 = 2t + 0,05t^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý a: vật 2",
+              "expected_outcome": "$a_2 = \\frac{2 - 0}{20} = 0,1\\ \\text{m/s}^2$; $v_2 = 0,1t$; $d_2 = 0,05t^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý a: vật 3",
+              "expected_outcome": "$a_3 = \\frac{0 - 4}{20} = -0,2\\ \\text{m/s}^2$; $v_3 = 4 - 0,2t$; $d_3 = 4t - 0,1t^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "$d_3 = 4 \\cdot 20 - 0,1 \\cdot 20^2 = 40\\ \\text{m}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên dấu âm của gia tốc vật 3.",
+        "Viết $d = v_0 t + at^2$ (thiếu hệ số $\\frac{1}{2}$).",
+        "Bỏ vận tốc ban đầu $v_0$ của vật 1 và vật 3."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B09_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 9: Chuyển động thẳng biến đổi đều",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-7-trang-16-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "máy bay hạ cánh",
+        "chuyển động chậm dần đều",
+        "thời gian dừng",
+        "quãng đường phanh"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 9: Chuyển động thẳng biến đổi đều. Bài tập máy bay tiếp đất với 100 m/s, gia tốc có độ lớn cực đại 4 m/s2. Yêu cầu tính thời gian ngắn nhất để dừng và xét có hạ cánh an toàn trên đường băng dài 1 km không. Phương pháp là dùng v = v0 + at và d = v0t + at^2/2."
+    },
+    "raw_data": {
+      "raw_problem": "Một máy bay có vận tốc khi tiếp đất là $100\\ \\text{m/s}$. Để giảm vận tốc sau khi tiếp đất, máy bay chỉ có thể có gia tốc đạt độ lớn cực đại là $4\\ \\text{m/s}^2$. a) Tính thời gian ngắn nhất để máy bay dừng hẳn kể từ khi tiếp đất. b) Máy bay này có thể hạ cánh an toàn ở sân bay có đường bay dài $1\\ \\text{km}$ hay không?",
+      "official_solution": "a) Ta có: $v_0 = 100\\ \\text{m/s}$; $a = -4\\ \\text{m/s}^2$. Thời gian ngắn nhất để máy bay dừng hẳn kể từ khi tiếp đất ($v = 0$) là $v = v_0 + at \\Rightarrow t = \\frac{v - v_0}{a} = 25\\ \\text{s}$. b) Quãng đường hạ cánh an toàn của máy bay trong khoảng thời gian ngắn nhất có thể dừng hẳn là: $d = v_0 t + \\frac{at^2}{2} = 100 \\cdot 25 + \\frac{1}{2} \\cdot (-4) \\cdot 25^2 = 1250\\ \\text{m} = 1,25\\ \\text{km}$. Vậy $1\\ \\text{km} < 1,25\\ \\text{km}$ nên máy bay không thể hạ cánh an toàn trên sân bay có đường bay dài $1\\ \\text{km}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Máy bay hãm với gia tốc có độ lớn cực đại thì thời gian và quãng đường dừng là nhỏ nhất; so sánh quãng đường này với chiều dài đường băng để kết luận.",
+      "final_answer": "$a)$ $t = 25\\ \\text{s}$; $b)$ Quãng đường tối thiểu $1,25\\ \\text{km} > 1\\ \\text{km}$ nên không thể hạ cánh an toàn.",
+      "strategy_steps": [
+        "Bước 1: Xác định $v_0 = 100\\ \\text{m/s}$, $a = -4\\ \\text{m/s}^2$, $v = 0$.",
+        "Bước 2: Tính thời gian dừng từ $v = v_0 + at$.",
+        "Bước 3: Tính quãng đường dừng.",
+        "Bước 4: So sánh với chiều dài đường băng $1\\ \\text{km}$ và kết luận."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Công thức chuyển động chậm dần đều",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "$t = \\frac{0 - 100}{-4} = 25\\ \\text{s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b: quãng đường",
+              "expected_outcome": "$d = 100 \\cdot 25 - \\frac{1}{2} \\cdot 4 \\cdot 25^2 = 1250\\ \\text{m} = 1,25\\ \\text{km}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý b: kết luận",
+              "expected_outcome": "$1,25\\ \\text{km} > 1\\ \\text{km}$ nên máy bay không thể hạ cánh an toàn trên đường băng dài $1\\ \\text{km}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng $a = +4\\ \\text{m/s}^2$ nên tính ra thời gian âm.",
+        "Quên đổi $1250\\ \\text{m}$ sang $\\text{km}$ khi so sánh.",
+        "Kết luận có thể hạ cánh vì không so sánh quãng đường dừng với đường băng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B09_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 9: Chuyển động thẳng biến đổi đều",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-8-trang-16-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "ô tô hãm phanh",
+        "quãng đường phanh",
+        "thời gian hãm phanh",
+        "công thức độc lập thời gian"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 9: Chuyển động thẳng biến đổi đều. Bài tập ô tô hãm phanh với gia tốc 3 m/s2 khi chạy 72 km/h. Yêu cầu tính khoảng cách tối thiểu phải hãm phanh cách vật cản và thời gian hãm phanh. Phương pháp là đổi đơn vị rồi dùng v^2 - v0^2 = 2ad và v = v0 + at."
+    },
+    "raw_data": {
+      "raw_problem": "Một ô tô khi hãm phanh có thể có gia tốc $3\\ \\text{m/s}^2$. Hỏi khi ô tô đang chạy với vận tốc là $72\\ \\text{km/h}$ thì phải hãm phanh cách vật cản là bao nhiêu mét để không đâm vào vật cản? Thời gian hãm phanh là bao nhiêu?",
+      "official_solution": "Đổi: $72\\ \\text{km/h} = 20\\ \\text{m/s}$. Khi hãm phanh, xe chuyển động chậm dần, $a$ và $v$ ngược dấu nhau. Quãng đường xe dịch chuyển từ khi hãm phanh tới lúc dừng lại là: áp dụng $v^2 - v_0^2 = 2ad \\Rightarrow d = \\frac{v^2 - v_0^2}{2a} = \\frac{0^2 - 20^2}{2 \\cdot (-3)} \\approx 66,7\\ \\text{m}$. Vậy xe phải hãm phanh trước vật cản trên $66,7\\ \\text{m}$. Thời gian hãm phanh là: từ $v = v_0 + at \\Rightarrow t = \\frac{v - v_0}{a} = \\frac{0 - 20}{-3} \\approx 6,7\\ \\text{s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khi hãm phanh $a < 0$; quãng đường dừng tính từ $v^2 - v_0^2 = 2ad$ với $v = 0$ và thời gian dừng từ $v = v_0 + at$.",
+      "final_answer": "Phải hãm phanh cách vật cản ít nhất $66,7\\ \\text{m}$; thời gian hãm phanh $\\approx 6,7\\ \\text{s}$.",
+      "strategy_steps": [
+        "Bước 1: Đổi $72\\ \\text{km/h}$ sang $\\text{m/s}$ và xác định $a = -3\\ \\text{m/s}^2$.",
+        "Bước 2: Dùng $v^2 - v_0^2 = 2ad$ để tính quãng đường hãm phanh.",
+        "Bước 3: Dùng $v = v_0 + at$ để tính thời gian hãm phanh."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Công thức chuyển động chậm dần đều",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đổi đơn vị và chọn dấu gia tốc",
+              "expected_outcome": "$72\\ \\text{km/h} = 20\\ \\text{m/s}$; xe chậm dần nên $a = -3\\ \\text{m/s}^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính quãng đường hãm phanh",
+              "expected_outcome": "$d = \\frac{0 - 20^2}{2 \\cdot (-3)} \\approx 66,7\\ \\text{m}$, nên phải hãm phanh cách vật cản ít nhất $66,7\\ \\text{m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính thời gian hãm phanh",
+              "expected_outcome": "$t = \\frac{0 - 20}{-3} \\approx 6,7\\ \\text{s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi $\\text{km/h}$ sang $\\text{m/s}$.",
+        "Dùng $a = +3\\ \\text{m/s}^2$ nên kết quả âm.",
+        "Tính thời gian hãm phanh từ $d = v_0 t$ (coi chuyển động đều)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B09_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 9: Chuyển động thẳng biến đổi đều",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-9-trang-16-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động nhanh dần đều",
+        "chuyển động thẳng đều",
+        "so sánh thời gian",
+        "vận tốc trung bình"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 9: Chuyển động thẳng biến đổi đều. Bài tập xe máy đạt 36 km/h sau 100 m bằng hai cách: nhanh dần đều cả quãng đường hoặc nhanh dần đều 1/5 quãng đường rồi chuyển động đều. Yêu cầu so sánh thời gian và tìm cách giải khác. Phương pháp là tính thời gian mỗi cách bằng gia tốc hoặc bằng vận tốc trung bình."
+    },
+    "raw_data": {
+      "raw_problem": "Một người đi xe máy trên một đoạn đường thẳng muốn đạt được vận tốc $36\\ \\text{km/h}$ sau khi đi được $100\\ \\text{m}$ bằng một trong hai cách sau: Cách 1: Chạy thẳng nhanh dần đều trong suốt quãng đường. Cách 2: Chỉ cho xe chạy nhanh dần đều trên $\\frac{1}{5}$ quãng đường, sau đó cho xe chuyển động thẳng đều trên quãng đường còn lại. a) Hỏi cách nào mất ít thời gian hơn? b) Hãy tìm một cách khác để giải bài toán này.",
+      "official_solution": "a) Đổi $36\\ \\text{km/h} = 10\\ \\text{m/s}$. - Cách 1: Vì $v_0 = 0$; $v = 10\\ \\text{m/s}$; $d = 100\\ \\text{m}$ nên gia tốc $a = \\frac{v^2 - v_0^2}{2d} = 0,5\\ \\text{m/s}^2$. Thời gian: từ $v = v_0 + at \\Rightarrow t = 20\\ \\text{s}$ (1). - Cách 2: Xe chuyển động nhanh dần đều trên quãng đường $d_1 = \\frac{100}{5} = 20\\ \\text{m}$ với $v_0 = 0$; $v = 10\\ \\text{m/s}$ nên $a_1 = \\frac{v^2 - v_0^2}{2d_1} = 2,5\\ \\text{m/s}^2$. Thời gian trên quãng đường này: $t_1 = \\frac{v - v_0}{a_1} = \\frac{10 - 0}{2,5} = 4\\ \\text{s}$. Thời gian chuyển động đều trên quãng đường còn lại $100 - 20 = 80\\ \\text{m}$: $t_2 = \\frac{d_2}{v} = \\frac{80}{10} = 8\\ \\text{s}$. Thời gian chuyển động trong cách 2: $t' = t_1 + t_2 = 12\\ \\text{s}$ (2). Từ (1) và (2) ta thấy $12\\ \\text{s} < 20\\ \\text{s}$. Vậy cách 2 mất ít thời gian hơn. b) Có thể giải bằng cách tính vận tốc trung bình. - Cách 1: vận tốc trung bình $v_{tb1} = \\frac{v + v_0}{2} = \\frac{0 + 10}{2} = 5\\ \\text{m/s}$; thời gian $t = \\frac{s}{v_{tb1}} = \\frac{100}{5} = 20\\ \\text{s}$ (1). - Cách 2: vận tốc trung bình trong quãng đường $20\\ \\text{m}$ nhanh dần đều là $v_{tb2} = \\frac{0 + 10}{2} = 5\\ \\text{m/s}$; thời gian nhanh dần đều $t_1 = \\frac{20}{5} = 4\\ \\text{s}$. Thời gian chuyển động đều trên $80\\ \\text{m}$ còn lại: $t_2 = \\frac{80}{10} = 8\\ \\text{s}$. Thời gian cách 2: $t' = t_1 + t_2 = 12\\ \\text{s}$ (2). Từ (1) và (2) ta thấy $12\\ \\text{s} < 20\\ \\text{s}$. Vậy cách 2 mất ít thời gian hơn."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trong chuyển động nhanh dần đều từ nghỉ, $a = \\frac{v^2}{2d}$, $t = \\frac{v}{a}$; cũng có thể dùng vận tốc trung bình $v_{tb} = \\frac{v_0 + v}{2}$ để tính thời gian $t = \\frac{d}{v_{tb}}$.",
+      "final_answer": "$a)$ Cách 1: $t = 20\\ \\text{s}$; cách 2: $t' = 12\\ \\text{s}$ nên cách 2 mất ít thời gian hơn; $b)$ Dùng vận tốc trung bình $v_{tb} = 5\\ \\text{m/s}$ cho đoạn nhanh dần đều cũng cho $t = 20\\ \\text{s}$ (cách 1) và $t' = 4 + 8 = 12\\ \\text{s}$ (cách 2).",
+      "strategy_steps": [
+        "Bước 1: Đổi $36\\ \\text{km/h}$ sang $10\\ \\text{m/s}$.",
+        "Bước 2: Tính gia tốc và thời gian của cách 1.",
+        "Bước 3: Tính thời gian đoạn nhanh dần đều ($20\\ \\text{m}$) và đoạn đều ($80\\ \\text{m}$) của cách 2.",
+        "Bước 4: So sánh hai thời gian, sau đó giải lại bằng vận tốc trung bình."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính thời gian bằng gia tốc và bằng vận tốc trung bình",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đổi đơn vị",
+              "expected_outcome": "$36\\ \\text{km/h} = 10\\ \\text{m/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý a: cách 1",
+              "expected_outcome": "$a = \\frac{10^2}{2 \\cdot 100} = 0,5\\ \\text{m/s}^2$; $t = \\frac{10}{0,5} = 20\\ \\text{s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý a: cách 2",
+              "expected_outcome": "$a_1 = \\frac{10^2}{2 \\cdot 20} = 2,5\\ \\text{m/s}^2$; $t_1 = 4\\ \\text{s}$; $t_2 = \\frac{80}{10} = 8\\ \\text{s}$; $t' = 12\\ \\text{s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý a: kết luận",
+              "expected_outcome": "$12\\ \\text{s} < 20\\ \\text{s}$ nên cách 2 mất ít thời gian hơn.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Dùng vận tốc trung bình đoạn nhanh dần đều $v_{tb} = \\frac{0 + 10}{2} = 5\\ \\text{m/s}$: cách 1 $t = \\frac{100}{5} = 20\\ \\text{s}$; cách 2 $t_1 = \\frac{20}{5} = 4\\ \\text{s}$, $t_2 = 8\\ \\text{s}$, $t' = 12\\ \\text{s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi $\\text{km/h}$ sang $\\text{m/s}$.",
+        "Tính thời gian đoạn đều bằng $\\frac{80}{5}$ vì dùng nhầm vận tốc trung bình.",
+        "Cho rằng trong cách 2 xe đạt $10\\ \\text{m/s}$ ở cuối quãng đường $100\\ \\text{m}$ mà không tách đoạn."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B09_010",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 9: Chuyển động thẳng biến đổi đều",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-10-trang-16-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hai xe gặp nhau trên dốc",
+        "phương trình chuyển động",
+        "chuyển động biến đổi đều",
+        "xe đạp",
+        "ô tô"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 9: Chuyển động thẳng biến đổi đều. Bài tập xe đạp xuống dốc nhanh dần đều và ô tô lên dốc chậm dần đều, dốc dài 570 m, xác định vị trí hai xe gặp nhau. Phương pháp là chọn trục tọa độ, viết hai phương trình chuyển động d = d0 + v0t + at^2/2 và giải d1 = d2 rồi loại nghiệm không phù hợp."
+    },
+    "raw_data": {
+      "raw_problem": "Một xe đạp đang đi với vận tốc $2\\ \\text{m/s}$ thì xuống dốc chuyển động nhanh dần đều với gia tốc $0,2\\ \\text{m/s}^2$. Cùng lúc đó, một ô tô đang chạy với vận tốc $20\\ \\text{m/s}$ lên dốc, chuyển động chậm dần đều với gia tốc $0,4\\ \\text{m/s}^2$. Xác định vị trí hai xe gặp nhau trên dốc. Biết dốc dài $570\\ \\text{m}$.",
+      "official_solution": "Chọn chiều từ chân dốc lên đỉnh dốc là chiều dương. Điểm O là chân dốc. Chuyển động của ô tô: $v_{01} = 20\\ \\text{m/s}$; $a_1 = -0,4\\ \\text{m/s}^2$. Phương trình chuyển động: $d_1 = 20t - 0,2t^2$ (1). Chuyển động của xe đạp: $v_{02} = -2\\ \\text{m/s}$; $d_{02} = 570\\ \\text{m}$; $a_2 = -0,2\\ \\text{m/s}^2$ (vì chuyển động nhanh dần đều thì $a \\cdot v > 0$). Phương trình chuyển động: $d_2 = 570 - 2t - 0,1t^2$ (2). Khi ô tô và xe đạp gặp nhau: $d_1 = d_2 \\Rightarrow 20t - 0,2t^2 = 570 - 2t - 0,1t^2$ (3). Nghiệm của phương trình (3) là $t_1 = 30\\ \\text{s}$ và $t_2 = 190\\ \\text{s}$. Thay $t_1$ vào (1), tính được $d_1 = 420\\ \\text{m}$ (nhận). Thay $t_2$ vào (1), tính được $d = -3420\\ \\text{m}$ (loại vì hai xe gặp nhau trên dốc). Vị trí hai xe gặp nhau cách chân dốc $420\\ \\text{m}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mỗi xe có phương trình chuyển động $d = d_0 + v_0 t + \\frac{1}{2}at^2$ với dấu của $v_0$, $a$ theo chiều dương đã chọn; hai xe gặp nhau khi $d_1 = d_2$ và phải loại nghiệm không thuộc đoạn dốc.",
+      "final_answer": "Hai xe gặp nhau sau $30\\ \\text{s}$ tại vị trí cách chân dốc $420\\ \\text{m}$ (nghiệm $t = 190\\ \\text{s}$ bị loại).",
+      "strategy_steps": [
+        "Bước 1: Chọn gốc O tại chân dốc, chiều dương lên đỉnh dốc, gốc thời gian lúc hai xe cùng xuất phát.",
+        "Bước 2: Xác định dấu $v_0$, $a$ của từng xe và viết hai phương trình chuyển động.",
+        "Bước 3: Giải $d_1 = d_2$ để tìm $t$.",
+        "Bước 4: Loại nghiệm không phù hợp và thay nghiệm còn lại vào để tìm vị trí gặp nhau."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập phương trình chuyển động và giải phương trình gặp nhau",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phương trình chuyển động của ô tô",
+              "expected_outcome": "$v_{01} = 20\\ \\text{m/s}$, $a_1 = -0,4\\ \\text{m/s}^2$ nên $d_1 = 20t - 0,2t^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Phương trình chuyển động của xe đạp",
+              "expected_outcome": "$d_{02} = 570\\ \\text{m}$, $v_{02} = -2\\ \\text{m/s}$, $a_2 = -0,2\\ \\text{m/s}^2$ (nhanh dần đều nên $a$ cùng dấu $v$) nên $d_2 = 570 - 2t - 0,1t^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải phương trình gặp nhau",
+              "expected_outcome": "$20t - 0,2t^2 = 570 - 2t - 0,1t^2$ cho $t = 30\\ \\text{s}$ hoặc $t = 190\\ \\text{s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Loại nghiệm và kết luận",
+              "expected_outcome": "Với $t = 30\\ \\text{s}$: $d_1 = 420\\ \\text{m}$ (nhận); với $t = 190\\ \\text{s}$: $d = -3420\\ \\text{m}$ (loại vì hai xe gặp nhau trên dốc). Vị trí gặp nhau cách chân dốc $420\\ \\text{m}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Viết gia tốc của xe đạp là $+0,2\\ \\text{m/s}^2$ trong khi chọn chiều dương lên dốc.",
+        "Quên độ dịch chuyển ban đầu $570\\ \\text{m}$ của xe đạp.",
+        "Không loại nghiệm $t = 190\\ \\text{s}$ (ứng với vị trí ngoài dốc)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B09_011",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 9: Chuyển động thẳng biến đổi đều",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-11-trang-17-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị vận tốc - thời gian",
+        "hai vật gặp nhau",
+        "phương trình chuyển động",
+        "chuyển động thẳng biến đổi đều"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 9: Chuyển động thẳng biến đổi đều. Bài tập hai vật A, B chuyển động cùng chiều có đồ thị vận tốc - thời gian ở Hình 9.2, ban đầu cách nhau 78 m. Yêu cầu tìm thời điểm hai vật cùng vận tốc, viết phương trình chuyển động và xác định vị trí gặp nhau. Phương pháp là lấy gia tốc từ độ dốc đồ thị, viết v(t), d(t) rồi giải phương trình."
+    },
+    "raw_data": {
+      "raw_problem": "Hai vật A và B chuyển động cùng chiều trên đường thẳng có đồ thị vận tốc - thời gian vẽ ở Hình 9.2. Biết ban đầu hai vật cách nhau $78\\ \\text{m}$. a) Hai vật có cùng vận tốc ở thời điểm nào? b) Viết phương trình chuyển động của mỗi vật. c) Xác định vị trí gặp nhau của hai vật.",
+      "official_solution": "a) Xét vật A: gia tốc $a_A = \\frac{\\Delta v_A}{\\Delta t} = \\frac{0 - 40}{20 - 0} = -2\\ \\text{m/s}^2$. Phương trình vận tốc của vật A: $v_A = 40 - 2t$ (m/s). Xét vật B: gia tốc $a_B = \\frac{\\Delta v_B}{\\Delta t} = \\frac{20 - 0}{20 - 0} = 1\\ \\text{m/s}^2$. Phương trình vận tốc của vật B: $v_B = t$ (m/s). Hai vật có cùng vận tốc khi $v_A = v_B \\Leftrightarrow 40 - 2t = t \\Leftrightarrow t \\approx 13,3\\ \\text{s}$. b) Chọn trục tọa độ có phương trùng với phương chuyển động của hai vật. Gốc tọa độ tại vị trí xuất phát của vật A. Mốc thời gian trùng với thời điểm xuất phát của hai vật. Chuyển động của vật A: $d_1 = v_{0A}t + \\frac{1}{2}a_A t^2 = 40t - t^2$ (1). Chuyển động của vật B: $d_2 = d_0 + v_{0B}t + \\frac{1}{2}a_B t^2 = 78 + 0,5t^2$ (2). c) Hai vật gặp nhau khi $d_1 = d_2 \\Rightarrow 40t - t^2 = 78 + 0,5t^2$ (3). Phương trình (3) cho hai nghiệm $t \\approx 2,12\\ \\text{s}$ và $t' \\approx 24,5\\ \\text{s}$ (loại vì $t' > 20\\ \\text{s}$). Thay $t$ vào (1) ta được $d_1 \\approx 80,3\\ \\text{m}$. Hai vật gặp nhau cách vị trí ban đầu của A là $80,3\\ \\text{m}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Gia tốc bằng độ dốc của đồ thị $v$-$t$; hai vật cùng vận tốc khi $v_A = v_B$, còn gặp nhau khi cùng tọa độ ($d_1 = d_2$); nghiệm phải thuộc khoảng thời gian cho trong đồ thị.",
+      "final_answer": "$a)$ $t \\approx 13,3\\ \\text{s}$; $b)$ $d_1 = 40t - t^2$, $d_2 = 78 + 0,5t^2$ (m, s); $c)$ gặp nhau lúc $t \\approx 2,12\\ \\text{s}$, cách vị trí ban đầu của A khoảng $80,3\\ \\text{m}$ (loại nghiệm $t' \\approx 24,5\\ \\text{s}$).",
+      "strategy_steps": [
+        "Bước 1: Tính gia tốc của A và B từ độ dốc đồ thị và viết $v_A(t)$, $v_B(t)$.",
+        "Bước 2: Giải $v_A = v_B$ để tìm thời điểm cùng vận tốc.",
+        "Bước 3: Chọn hệ quy chiếu và viết phương trình chuyển động $d_1$, $d_2$ (B ở trước A 78 m).",
+        "Bước 4: Giải $d_1 = d_2$, loại nghiệm ngoài $20\\ \\text{s}$ và tính vị trí gặp nhau."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Độ dốc đồ thị v-t và phương trình chuyển động",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "$a_A = -2\\ \\text{m/s}^2$, $v_A = 40 - 2t$; $a_B = 1\\ \\text{m/s}^2$, $v_B = t$; $v_A = v_B \\Rightarrow t \\approx 13,3\\ \\text{s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "$d_1 = 40t - t^2$ (m); $d_2 = 78 + 0,5t^2$ (m) với gốc tọa độ tại vị trí xuất phát của A.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "$40t - t^2 = 78 + 0,5t^2$ cho $t \\approx 2,12\\ \\text{s}$ hoặc $t' \\approx 24,5\\ \\text{s}$ (loại vì lớn hơn $20\\ \\text{s}$); $d_1 \\approx 80,3\\ \\text{m}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên cộng khoảng cách ban đầu $78\\ \\text{m}$ vào phương trình của vật B.",
+        "Không loại nghiệm $t' \\approx 24,5\\ \\text{s}$ ngoài khoảng thời gian của đồ thị.",
+        "Nhầm thời điểm hai vật cùng vận tốc với thời điểm gặp nhau."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B09_012",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 9: Chuyển động thẳng biến đổi đều",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-12-trang-17-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị vận tốc - thời gian",
+        "xe bus đuổi kịp xe máy",
+        "diện tích dưới đồ thị",
+        "vận tốc trung bình"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 9: Chuyển động thẳng biến đổi đều. Bài tập xe bus xuất phát khi xe máy đi tới: xe máy chạy đều, xe bus chạy nhanh dần đều rồi chạy đều (Hình 9.3). Yêu cầu tính gia tốc, thời điểm xe bus nhanh hơn, thời điểm đuổi kịp, quãng đường xe máy đi được và vận tốc trung bình của xe bus. Phương pháp là đọc đồ thị v-t, dùng diện tích dưới đồ thị và phương trình chuyển động."
+    },
+    "raw_data": {
+      "raw_problem": "Đồ thị vận tốc - thời gian trong Hình 9.3 là của một xe bus và một xe máy chạy cùng chiều trên một đường thẳng. Xe bus đang đứng yên, bắt đầu chuyển động thì xe máy đi tới. a) Tính gia tốc của xe bus trong $4\\ \\text{s}$ đầu và trong $4\\ \\text{s}$ tiếp theo. b) Khi nào thì xe bus bắt đầu chạy nhanh hơn xe máy? c) Khi nào thì xe bus đuổi kịp xe máy? d) Xe máy đi được bao nhiêu mét thì bị xe bus đuổi kịp? e) Tính vận tốc trung bình của xe bus trong $8\\ \\text{s}$ đầu.",
+      "official_solution": "a) Gia tốc của xe bus trong 4 s đầu: $a_1 = \\frac{\\Delta v_1}{\\Delta t_1} = \\frac{8 - 0}{4 - 0} = 2\\ \\text{m/s}^2$. Gia tốc của xe bus trong 4 s tiếp theo: $a_2 = \\frac{12 - 8}{8 - 4} = 1\\ \\text{m/s}^2$. b) Sau giây thứ 4 thì vận tốc của xe bus lớn hơn vận tốc của xe máy. c) Dựa vào đồ thị, diện tích hình giới hạn bởi đường biểu diễn trong đồ thị vận tốc - thời gian có độ lớn bằng quãng đường đi được. Khi hai xe gặp nhau, thì diện tích hình giới hạn bởi đường biểu diễn cho hai xe bằng nhau. Ta thấy diện tích hình chữ nhật OAHI giới hạn bởi đường biểu diễn $v$-$t$ cho xe máy bằng với diện tích hình OCKLI giới hạn bởi đường biểu diễn $v$-$t$ cho xe bus, cùng bằng 10 ô. Do đó, tại thời điểm $t = 10\\ \\text{s}$ thì $d_1 = d_2$, nghĩa là xe bus đuổi kịp xe máy. Kiểm tra bằng phương trình chuyển động: Đối với xe bus: trong 4 s đầu $d_1 = \\frac{1}{2}a_1 t_1^2 = \\frac{1}{2} \\cdot 2 \\cdot 4^2 = 16\\ \\text{m}$. Trong 4 s tiếp theo $d_2 = v_0 t_2 + \\frac{1}{2}a_2 t_2^2 = 8 \\cdot 4 + \\frac{1}{2} \\cdot 1 \\cdot 4^2 = 40\\ \\text{m}$. Trong các giây tiếp theo $d_3 = v_3 t_3 = 12t_3$. Nếu gọi thời điểm hai xe gặp nhau là $t$ thì $t_3 = t - 8$ (chọn dấu “-” vì trong 8 s đầu xe bus mới đi được $d_1 + d_2 = 56\\ \\text{m}$, còn xe máy đã đi được $d_m = v_m t_m = 8 \\cdot 8 = 64\\ \\text{m} > 56\\ \\text{m}$). Độ dịch chuyển của xe máy trong thời gian $t$ là $d_m = v_m t = 8t$ (1). Độ dịch chuyển của xe bus trong thời gian $t$ là $d_b = 16 + 40 + 12(t - 8) = 12t - 40$ (2). Khi hai xe gặp nhau $d_m = d_b \\Rightarrow 12t - 40 = 8t \\Rightarrow t = 10\\ \\text{s}$. Hai xe gặp nhau tại thời điểm $t = 10\\ \\text{s}$. d) Khi đó xe máy chạy được $d_m = v_m t = 8 \\cdot 10 = 80\\ \\text{m}$. e) Vận tốc trung bình của xe bus trong 8 s đầu $v_{tb} = \\frac{d_1 + d_2}{t_1 + t_2} = \\frac{16 + 40}{8} = 7\\ \\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trên đồ thị vận tốc - thời gian, gia tốc là độ dốc và độ dịch chuyển là diện tích dưới đồ thị; hai xe gặp nhau khi có cùng độ dịch chuyển (kể từ cùng một mốc).",
+      "final_answer": "$a)$ $a_1 = 2\\ \\text{m/s}^2$, $a_2 = 1\\ \\text{m/s}^2$; $b)$ sau giây thứ 4 ($t > 4\\ \\text{s}$); $c)$ $t = 10\\ \\text{s}$; $d)$ $80\\ \\text{m}$; $e)$ $v_{tb} = 7\\ \\text{m/s}$.",
+      "strategy_steps": [
+        "Bước 1: Đọc đồ thị: xe máy chạy đều $8\\ \\text{m/s}$; xe bus tăng từ 0 lên $8\\ \\text{m/s}$ trong 4 s, lên $12\\ \\text{m/s}$ tại 8 s rồi chạy đều.",
+        "Bước 2: Tính gia tốc xe bus trong hai giai đoạn.",
+        "Bước 3: So sánh vận tốc để xác định lúc xe bus nhanh hơn.",
+        "Bước 4: Viết độ dịch chuyển của hai xe và giải $d_m = d_b$ (hoặc so sánh diện tích).",
+        "Bước 5: Tính quãng đường xe máy và vận tốc trung bình của xe bus."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đọc đồ thị v-t, diện tích dưới đồ thị và phương trình chuyển động",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "$a_1 = \\frac{8 - 0}{4} = 2\\ \\text{m/s}^2$; $a_2 = \\frac{12 - 8}{4} = 1\\ \\text{m/s}^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Tại $t = 4\\ \\text{s}$ vận tốc xe bus bằng vận tốc xe máy ($8\\ \\text{m/s}$); sau giây thứ 4 xe bus chạy nhanh hơn xe máy.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "Độ dịch chuyển xe bus: $d_b = 16 + 40 + 12(t - 8) = 12t - 40$; xe máy: $d_m = 8t$; $12t - 40 = 8t \\Rightarrow t = 10\\ \\text{s}$ (hoặc hai diện tích dưới đồ thị bằng nhau tại $t = 10\\ \\text{s}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý d",
+              "expected_outcome": "$d_m = 8 \\cdot 10 = 80\\ \\text{m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Kiểm tra ý e",
+              "expected_outcome": "$v_{tb} = \\frac{16 + 40}{8} = 7\\ \\text{m/s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho rằng xe bus đuổi kịp xe máy ngay khi hai vận tốc bằng nhau ($t = 4\\ \\text{s}$).",
+        "Tính độ dịch chuyển xe bus chỉ bằng $12t$ mà bỏ qua hai giai đoạn nhanh dần đều đầu.",
+        "Tính vận tốc trung bình của xe bus bằng trung bình cộng $\\frac{0 + 12}{2}$ thay vì chia tổng độ dịch chuyển cho tổng thời gian."
+      ]
+    }
+  }
+]

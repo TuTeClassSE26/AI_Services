@@ -1,0 +1,724 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B17_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 17: Máy phát điện xoay chiều",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-17-1-trang-53-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "máy phát điện xoay chiều",
+        "tự luận vật lí 12",
+        "bài tập từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 17: Máy phát điện xoay chiều. Bài tập tự luận về máy phát điện xoay chiều. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Đồ thị Hình 17.1 biểu diễn từ thông và suất điện động xoay chiều trong khung dây của một máy phát điện xoay chiều được mô tả như hình dưới đây.\n[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-1-trang-53-sbt-vat-li-12.PNG]\nNhận định nào sau đây là đúng hay sai về biểu thức của từ thông và suất điện động xoay chiều?\n[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-1-trang-53-sbt-vat-li-12-1.PNG]",
+      "official_solution": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-1-trang-53-sbt-vat-li-12-2.PNG]\nGiải thích\nPha ban đầu của từ thông là 0 vì tại thời điểm ban đầu từ thông cực đại và đang giảm.\nPha ban đầu của suất điện động biểu diễn dưới dạng hàm sin là $−\\\\frac{π}{2}$  vì tại thời điểm ban đầu suất điện động bằng 0 và đang tăng.\nTừ thông và suất điện động vuông pha với nhau, đại lượng này bằng 0 thì đại lượng kia cực đại."
+    },
+    "distilled_rubric": {
+      "core_concept": "Máy phát điện xoay chiều",
+      "final_answer": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-1-trang-53-sbt-vat-li-12-2.PNG]\nGiải thích\nPha ban đầu của từ thông là 0 vì",
+      "strategy_steps": [
+        "Bước 1: Xác định các đại lượng đã biết và đổi về đơn vị chuẩn.",
+        "Bước 2: Áp dụng công thức và định luật vật lí tương ứng.",
+        "Bước 3: Thay số, tính toán kết quả và ghi kèm đơn vị đo."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập biểu thức và tính toán",
+              "expected_outcome": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-1-trang-53-sbt-vat-li-12-2.PNG]\nGiải thích\nPha ban đầu của từ thông là 0 vì tại thời điểm ban đầu từ thông cực đại và đang giảm.\nPha ban đầu của suất điện động biểu diễn dưới dạng hàm sin là $−\\\\frac{π}{2}$  vì tại thời điểm ban đầu suất điện động bằng 0 và đang tăng.\nTừ thông và suất điện động vuông pha với nhau, đại lượng này bằng 0 thì đại lượng kia cực đại.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị về hệ SI chuẩn trước khi tính toán.",
+        "Nhầm lẫn chiều của vectơ hoặc góc hợp bởi các vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B17_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 17: Máy phát điện xoay chiều",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-17-2-trang-54-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "máy phát điện xoay chiều",
+        "tự luận vật lí 12",
+        "bài tập từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 17: Máy phát điện xoay chiều. Bài tập tự luận về máy phát điện xoay chiều. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Một khung dây dẫn phẳng có N vòng, diện tích mỗi vòng là S, có thể quay đều với tần số góc $ω$ quanh trục $∆$  như Hình 17.2. Biết tại thời điểm t = 0 thì góc $α$ = 0 và khung dây được nối với điện trở R thành mạch điện kín.\n[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-2-trang-54-sbt-vat-li-12.PNG]\nNhận định nào sau đây là đúng hay sai về dòng điện xoay chiều chạy qua điện trở?\n[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-2-trang-54-sbt-vat-li-12-1.PNG]",
+      "official_solution": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-2-trang-54-sbt-vat-li-12-2.PNG]\nGiải thích:\nSuất điện động cảm ứng ở hai đầu khung dây có dạng là  $e_{c}=ωNBScosωt−\\\\frac{π}{2}(V)$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Máy phát điện xoay chiều",
+      "final_answer": "ωNBScosωt−\\\\frac{π}{2}(V",
+      "strategy_steps": [
+        "Bước 1: Xác định các đại lượng đã biết và đổi về đơn vị chuẩn.",
+        "Bước 2: Áp dụng công thức và định luật vật lí tương ứng.",
+        "Bước 3: Thay số, tính toán kết quả và ghi kèm đơn vị đo."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập biểu thức và tính toán",
+              "expected_outcome": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-2-trang-54-sbt-vat-li-12-2.PNG]\nGiải thích:\nSuất điện động cảm ứng ở hai đầu khung dây có dạng là  $e_{c}=ωNBScosωt−\\\\frac{π}{2}(V)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị về hệ SI chuẩn trước khi tính toán.",
+        "Nhầm lẫn chiều của vectơ hoặc góc hợp bởi các vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B17_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 17: Máy phát điện xoay chiều",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-17-3-trang-55-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "máy phát điện xoay chiều",
+        "tự luận vật lí 12",
+        "bài tập từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 17: Máy phát điện xoay chiều. Bài tập tự luận về máy phát điện xoay chiều. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Quan sát mô hình máy phát điện xoay chiều được mô tả như Hình 17.3. Biết khung dây ABCD quay theo chiều MPNQ trong từ trường đều.\n[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-3-trang-55-sbt-vat-li-12.PNG]\nNhận định nào sau đây là đúng hay sai về dòng điện xoay chiều chạy trong khung dây?\n[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-3-trang-55-sbt-vat-li-12-1.PNG]",
+      "official_solution": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-3-trang-55-sbt-vat-li-12-2.PNG]"
+    },
+    "distilled_rubric": {
+      "core_concept": "Máy phát điện xoay chiều",
+      "final_answer": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-3-trang-55-sbt-vat-li-12-2.PNG]",
+      "strategy_steps": [
+        "Bước 1: Xác định các đại lượng đã biết và đổi về đơn vị chuẩn.",
+        "Bước 2: Áp dụng công thức và định luật vật lí tương ứng.",
+        "Bước 3: Thay số, tính toán kết quả và ghi kèm đơn vị đo."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập biểu thức và tính toán",
+              "expected_outcome": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-3-trang-55-sbt-vat-li-12-2.PNG]",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị về hệ SI chuẩn trước khi tính toán.",
+        "Nhầm lẫn chiều của vectơ hoặc góc hợp bởi các vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B17_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 17: Máy phát điện xoay chiều",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-17-4-trang-55-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "máy phát điện xoay chiều",
+        "tự luận vật lí 12",
+        "bài tập từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 17: Máy phát điện xoay chiều. Bài tập tự luận về máy phát điện xoay chiều. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Quan sát mô hình máy phát điện xoay chiều được mô tả như Hình 17.3. Biết khung dây ABCD quay theo chiều MPNQ trong từ trường đều.\nNhận định nào sau đây là đúng hay sai về suất điện động cảm ứng xuất hiện trong khung dây? Biết suất điện động có giá trị cực đại ở vị trí của khung dây hiện tại.\n[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-4-trang-55-sbt-vat-li-12.PNG]",
+      "official_solution": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-4-trang-55-sbt-vat-li-12-1.PNG]"
+    },
+    "distilled_rubric": {
+      "core_concept": "Máy phát điện xoay chiều",
+      "final_answer": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-4-trang-55-sbt-vat-li-12-1.PNG]",
+      "strategy_steps": [
+        "Bước 1: Xác định các đại lượng đã biết và đổi về đơn vị chuẩn.",
+        "Bước 2: Áp dụng công thức và định luật vật lí tương ứng.",
+        "Bước 3: Thay số, tính toán kết quả và ghi kèm đơn vị đo."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập biểu thức và tính toán",
+              "expected_outcome": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-4-trang-55-sbt-vat-li-12-1.PNG]",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị về hệ SI chuẩn trước khi tính toán.",
+        "Nhầm lẫn chiều của vectơ hoặc góc hợp bởi các vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B17_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 17: Máy phát điện xoay chiều",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-17-5-trang-56-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "máy phát điện xoay chiều",
+        "tự luận vật lí 12",
+        "bài tập từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 17: Máy phát điện xoay chiều. Bài tập tự luận về máy phát điện xoay chiều. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Một khung dây dẫn phẳng, có 100 vòng dây, quay trong từ trường đều, sao cho trục quay của nó luôn vuông góc với đường sức từ, với tốc độ 180 vòng/phút. Xác định suất điện động cực đại ở hai đầu khung biết từ thông cực đại gửi qua một vòng dây có giá trị 0,01 Wb.",
+      "official_solution": "$E_{0}=NΦ_{0}ω=100⋅0,01⋅180⋅\\\\frac{2π}{60}=6π≈18,8V$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Máy phát điện xoay chiều",
+      "final_answer": "6π≈18,8V",
+      "strategy_steps": [
+        "Bước 1: Xác định các đại lượng đã biết và đổi về đơn vị chuẩn.",
+        "Bước 2: Áp dụng công thức và định luật vật lí tương ứng.",
+        "Bước 3: Thay số, tính toán kết quả và ghi kèm đơn vị đo."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập biểu thức và tính toán",
+              "expected_outcome": "$E_{0}=NΦ_{0}ω=100⋅0,01⋅180⋅\\\\frac{2π}{60}=6π≈18,8V$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị về hệ SI chuẩn trước khi tính toán.",
+        "Nhầm lẫn chiều của vectơ hoặc góc hợp bởi các vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B17_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 17: Máy phát điện xoay chiều",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-17-6-trang-56-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "máy phát điện xoay chiều",
+        "tự luận vật lí 12",
+        "bài tập từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 17: Máy phát điện xoay chiều. Bài tập tự luận về máy phát điện xoay chiều. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Xác định khoảng thời gian liên tiếp giữa hai lần cường độ dòng điện xoay chiều trong gia đình Việt Nam bằng 0.",
+      "official_solution": "Tần số dòng điện xoay chiều trong gia đình Việt Nam là 50 Hz, nên chu kì dòng điện là 0,02 s, do đó khoảng thời gian giữa hai lần liên tiếp cường độ dòng điện bằng 0 là nửa chu kì, bằng 0,01 s."
+    },
+    "distilled_rubric": {
+      "core_concept": "Máy phát điện xoay chiều",
+      "final_answer": "Tần số dòng điện xoay chiều trong gia đình Việt Nam là 50 Hz, nên chu kì dòng điện là 0,02 s, do đó khoảng thời gian giữ",
+      "strategy_steps": [
+        "Bước 1: Xác định các đại lượng đã biết và đổi về đơn vị chuẩn.",
+        "Bước 2: Áp dụng công thức và định luật vật lí tương ứng.",
+        "Bước 3: Thay số, tính toán kết quả và ghi kèm đơn vị đo."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập biểu thức và tính toán",
+              "expected_outcome": "Tần số dòng điện xoay chiều trong gia đình Việt Nam là 50 Hz, nên chu kì dòng điện là 0,02 s, do đó khoảng thời gian giữa hai lần liên tiếp cường độ dòng điện bằng 0 là nửa chu kì, bằng 0,01 s.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị về hệ SI chuẩn trước khi tính toán.",
+        "Nhầm lẫn chiều của vectơ hoặc góc hợp bởi các vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B17_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 17: Máy phát điện xoay chiều",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-17-7-trang-56-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "máy phát điện xoay chiều",
+        "tự luận vật lí 12",
+        "bài tập từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 17: Máy phát điện xoay chiều. Bài tập tự luận về máy phát điện xoay chiều. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Một dòng điện xoay chiều có cường độ được biểu diễn như Hình 17.3. Xác định khoảng thời gian ngắn nhất giữa hai lần cường độ dòng điện có giá trị bằng cường độ hiệu dụng của nó.",
+      "official_solution": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-7-trang-56-sbt-vat-li-12.PNG]\nBiểu thức cường độ dòng điện có đồ thị như trên có dạng: $i=I_{0}sin\\\\frac{2π}{T}t(A)$ . Khi $i=I=\\\\frac{I_{0}}{\\\\sqrt{2}}$  ta có $sin\\\\frac{2π}{T}t=\\\\frac{\\\\sqrt{2}}{2}=sin\\\\frac{π}{4}$ , giải phương trình này ra tìm được khoảng thời gian nhỏ nhất là  $\\\\frac{T}{4}=\\\\frac{0,02}{4}=0,005s.$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Máy phát điện xoay chiều",
+      "final_answer": "0,005s",
+      "strategy_steps": [
+        "Bước 1: Xác định các đại lượng đã biết và đổi về đơn vị chuẩn.",
+        "Bước 2: Áp dụng công thức và định luật vật lí tương ứng.",
+        "Bước 3: Thay số, tính toán kết quả và ghi kèm đơn vị đo."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập biểu thức và tính toán",
+              "expected_outcome": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-7-trang-56-sbt-vat-li-12.PNG]\nBiểu thức cường độ dòng điện có đồ thị như trên có dạng: $i=I_{0}sin\\\\frac{2π}{T}t(A)$ . Khi $i=I=\\\\frac{I_{0}}{\\\\sqrt{2}}$  ta có $sin\\\\frac{2π}{T}t=\\\\frac{\\\\sqrt{2}}{2}=sin\\\\frac{π}{4}$ , giải phương trình này ra tìm được khoảng thời gian nhỏ nhất là  $\\\\frac{T}{4}=\\\\frac{0,02}{4}=0,005s.$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị về hệ SI chuẩn trước khi tính toán.",
+        "Nhầm lẫn chiều của vectơ hoặc góc hợp bởi các vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B17_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 17: Máy phát điện xoay chiều",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-17-8-trang-56-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "máy phát điện xoay chiều",
+        "trắc nghiệm vật lí 12",
+        "lý thuyết từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 17: Máy phát điện xoay chiều. Câu hỏi trắc nghiệm về máy phát điện xoay chiều. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Nếu hiệu điện thế giữa hai đầu một đoạn mạch điện xoay chiều u = 310sin100πt (V) thì hiệu điện thế tức thời đạt giá trị 155 V tại thời điểm",
+      "options": {
+        "A": "$\\\\frac{1}{150}s.$",
+        "B": "$\\\\frac{1}{100}s.$",
+        "C": "$\\\\frac{1}{600}s.$",
+        "D": "$\\\\frac{1}{60}s.$"
+      },
+      "official_solution": "Đáp án đúng là C\nTa có $i=155=\\\\frac{I_{0}}{2}$ , tức là giá trị tức thời bằng một nửa giá trị cực đại, thay ngược vào phương trình có:  $155=310sin100πt⇒t=\\\\frac{1}{600}+\\\\frac{k}{50}t=\\\\frac{11}{600}+\\\\frac{k}{50}$ (với $k=0;±1;±2;...$ )"
+    },
+    "distilled_rubric": {
+      "core_concept": "Máy phát điện xoay chiều",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $\\\\frac{1}{600}s.$",
+      "explanation": "Ta có $i=155=\\\\frac{I_{0}}{2}$ , tức là giá trị tức thời bằng một nửa giá trị cực đại, thay ngược vào phương trình có:  $155=310sin100πt⇒t=\\\\frac{1}{600}+\\\\frac{k}{50}t=\\\\frac{11}{600}+\\\\frac{k}{50}$ (với $k=0;±1;±2;...$ )",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đặc điểm tương tự trong lý thuyết về máy phát điện xoay chiều.",
+        "Đọc không kĩ yêu cầu đề bài (hỏi nhận định đúng hay sai)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B17_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 17: Máy phát điện xoay chiều",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-17-9-trang-56-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "máy phát điện xoay chiều",
+        "trắc nghiệm vật lí 12",
+        "lý thuyết từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 17: Máy phát điện xoay chiều. Câu hỏi trắc nghiệm về máy phát điện xoay chiều. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Dòng điện xoay chiều qua đoạn mạch chỉ có điện trở thuần 10 Ω , có giá trị cực đại $0,1\\\\sqrt{2}$  A, công suất toả nhiệt của đoạn mạch là",
+      "options": {
+        "A": "0,1 W.",
+        "B": "1,0 W.",
+        "C": "0,5 W.",
+        "D": "2 W."
+      },
+      "official_solution": "Đáp án đúng là A\n$P=I^{2}R=\\\\frac{I_{0}^{2}}{2}R=\\\\frac{0,1\\\\sqrt{2}^{2}}{2}.10=0,1 W$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Máy phát điện xoay chiều",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 0,1 W.",
+      "explanation": "$P=I^{2}R=\\\\frac{I_{0}^{2}}{2}R=\\\\frac{0,1\\\\sqrt{2}^{2}}{2}.10=0,1 W$",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đặc điểm tương tự trong lý thuyết về máy phát điện xoay chiều.",
+        "Đọc không kĩ yêu cầu đề bài (hỏi nhận định đúng hay sai)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B17_010",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 17: Máy phát điện xoay chiều",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-17-10-trang-56-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "máy phát điện xoay chiều",
+        "trắc nghiệm vật lí 12",
+        "lý thuyết từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 17: Máy phát điện xoay chiều. Câu hỏi trắc nghiệm về máy phát điện xoay chiều. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Một máy phát điện xoay chiều có rôto là nam châm vĩnh cửu quay với tần số f (vòng/s) tạo ra trong cuộn dây trên stato một dòng điện hình sin. Mắc hai đầu cuộn dây với vôn kế để khảo sát suất điện động trong cuộn dây theo tần số quay của rôto. Kết quả được biểu diễn bằng đồ thị có trục tung là suất điện động E (V), trục hoành là tần số quay của rôto theo đơn vị vòng/s (Hình 17.5). Biết khi rôto không quay thì suất điện động hai đầu cuộn dây bằng 0, sai số của suất điện động là $∆$ E = ±0,005 V. Biểu thức nào sau đây biểu diễn mối liên hệ của suất điện động cực đại theo tần số quay của rôto?\n[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-10-trang-56-sbt-vat-li-12.PNG]",
+      "options": {
+        "A": "$E_{0}=3,90⋅10^{−5}f±0,005(V).$",
+        "B": "$E_{0}=4,24⋅10^{−3}f±0,005$ (V).",
+        "C": "$E_{0}=3,01⋅10^{−3}f±0,005(V).$",
+        "D": "$E_{0}=3,01⋅10^{−3}±0,005(V).$"
+      },
+      "official_solution": "Đáp án đúng là A\n$E_{0}=NBSω=2πNBSf⇒E=\\\\frac{2πNBSf}{\\\\sqrt{2}}$ , ta thấy suất điện động tỉ lệ thuận với tần số.\nKhi  $E=0,037;f=1341⇒\\\\frac{2πNBS}{\\\\sqrt{2}}=\\\\frac{0,037}{1341}=2,76.10^{−5}⇒E_{0}=2,76.10^{−5}.\\\\sqrt{2}.f=3,9.10^{−5}.f$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Máy phát điện xoay chiều",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $E_{0}=3,90⋅10^{−5}f±0,005(V).$",
+      "explanation": "$E_{0}=NBSω=2πNBSf⇒E=\\\\frac{2πNBSf}{\\\\sqrt{2}}$ , ta thấy suất điện động tỉ lệ thuận với tần số.\nKhi  $E=0,037;f=1341⇒\\\\frac{2πNBS}{\\\\sqrt{2}}=\\\\frac{0,037}{1341}=2,76.10^{−5}⇒E_{0}=2,76.10^{−5}.\\\\sqrt{2}.f=3,9.10^{−5}.f$",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đặc điểm tương tự trong lý thuyết về máy phát điện xoay chiều.",
+        "Đọc không kĩ yêu cầu đề bài (hỏi nhận định đúng hay sai)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B17_011",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 17: Máy phát điện xoay chiều",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-17-11-trang-57-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "máy phát điện xoay chiều",
+        "trắc nghiệm vật lí 12",
+        "lý thuyết từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 17: Máy phát điện xoay chiều. Câu hỏi trắc nghiệm về máy phát điện xoay chiều. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Trong máy phát điện xoay chiều có thể thay đổi số vòng dây trên stato. Khi rôto là nam châm vĩnh cửu quay làm máy hoạt động tạo ra dòng điện xoay chiều hình sin trong cuộn dây. Suất điện động E (V) đo được ở hai đầu cuộn dây theo số vòng dây N của nó có đồ thị như Hình 17.6.\n[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-11-trang-57-sbt-vat-li-12.PNG]\nBiểu thức nào sau đây mô tả gần đúng mối liên hệ giữa suất điện động E của cuộn dây với số vòng dây N (vòng) của nó?",
+      "options": {
+        "A": "E (mV) = 53N.",
+        "B": "E (V) = 0,466N.",
+        "C": "E (mV) = 0,32N.",
+        "D": "E (V) = 0,112N."
+      },
+      "official_solution": "Đáp án đúng là C\nTính các tỉ số $\\\\frac{E}{N}$  ta thấy E (mV) = 0,32N (vòng)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Máy phát điện xoay chiều",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: E (mV) = 0,32N.",
+      "explanation": "Tính các tỉ số $\\\\frac{E}{N}$  ta thấy E (mV) = 0,32N (vòng).",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đặc điểm tương tự trong lý thuyết về máy phát điện xoay chiều.",
+        "Đọc không kĩ yêu cầu đề bài (hỏi nhận định đúng hay sai)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B17_012",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 17: Máy phát điện xoay chiều",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-17-12-trang-57-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "máy phát điện xoay chiều",
+        "trắc nghiệm vật lí 12",
+        "lý thuyết từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 17: Máy phát điện xoay chiều. Câu hỏi trắc nghiệm về máy phát điện xoay chiều. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Máy phát điện xoay chiều có stato là nam châm điện có thể thay đổi được cường độ dòng điện qua nam châm. Rôto là cuộn dây có số vòng và tiết diện không thay đổi. Khi rôto quay ổn định, thay đổi cường độ dòng điện qua nam châm điện, dùng tesla kế đo cảm ứng từ B (mT) qua cuộn dây và dùng vôn kế đo suất điện động E (V) ở hai đầu cuộn dây. Kết quả được biểu diễn bởi đồ thị Hình 17.7.\n[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-17-12-trang-57-sbt-vat-li-12.PNG]\nChấp nhận sai số dưới 10% thì biểu thức nào sau đây mô tả mối liên hệ giữa suất điện động E (mV) giữa hai đầu cuộn dây và cảm ứng từ B (mT)?",
+      "options": {
+        "A": "E = 110B.",
+        "B": "E = 0,7B.",
+        "C": "E = 0,09B.",
+        "D": "E = 240B."
+      },
+      "official_solution": "Đáp án đúng là A\nTương tự câu trên lập tỉ số $\\\\frac{E}{B}$  ta thấy $\\\\frac{E}{B}=\\\\frac{0,7.10^{3}}{6,6}=106,1$  nên có thể chọn E = 110B."
+    },
+    "distilled_rubric": {
+      "core_concept": "Máy phát điện xoay chiều",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: E = 110B.",
+      "explanation": "Tương tự câu trên lập tỉ số $\\\\frac{E}{B}$  ta thấy $\\\\frac{E}{B}=\\\\frac{0,7.10^{3}}{6,6}=106,1$  nên có thể chọn E = 110B.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đặc điểm tương tự trong lý thuyết về máy phát điện xoay chiều.",
+        "Đọc không kĩ yêu cầu đề bài (hỏi nhận định đúng hay sai)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B17_013",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 17: Máy phát điện xoay chiều",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-17-13-trang-58-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "máy phát điện xoay chiều",
+        "trắc nghiệm vật lí 12",
+        "lý thuyết từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 17: Máy phát điện xoay chiều. Câu hỏi trắc nghiệm về máy phát điện xoay chiều. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Một đoạn mạch điện xoay chiều chỉ có điện trở thuần với giá trị 200 Ω . Đặt hiệu điện thế $u=100\\\\sqrt{2}cos100πt(V)$  vào hai đầu đoạn mạch trên thì",
+      "options": {
+        "A": "dòng điện chạy trong mạch có giá trị hiệu dụng bằng $\\\\sqrt{2}$  A.",
+        "B": "dòng điện chạy trong mạch có tần số 100 Hz.",
+        "C": "công suất toả nhiệt trên điện trở bằng 200 W.",
+        "D": "dòng điện chạy trong mạch có giá trị hiệu dụng bằng 0,5 A."
+      },
+      "official_solution": "Đáp án đúng là D\n$I=\\\\frac{I_{0}}{\\\\sqrt{2}}=\\\\frac{U_{0}}{R\\\\sqrt{2}}=\\\\frac{100\\\\sqrt{2}}{200\\\\sqrt{2}}=0,5 A$\n$f=\\\\frac{ω}{2π}=\\\\frac{100π}{2π}=50 Hz$\n$P=I^{2}R=0,5^{2}.200=50 W$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Máy phát điện xoay chiều",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: dòng điện chạy trong mạch có giá trị hiệu dụng bằng 0,5 A.",
+      "explanation": "$I=\\\\frac{I_{0}}{\\\\sqrt{2}}=\\\\frac{U_{0}}{R\\\\sqrt{2}}=\\\\frac{100\\\\sqrt{2}}{200\\\\sqrt{2}}=0,5 A$\n$f=\\\\frac{ω}{2π}=\\\\frac{100π}{2π}=50 Hz$\n$P=I^{2}R=0,5^{2}.200=50 W$",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đặc điểm tương tự trong lý thuyết về máy phát điện xoay chiều.",
+        "Đọc không kĩ yêu cầu đề bài (hỏi nhận định đúng hay sai)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B17_014",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 17: Máy phát điện xoay chiều",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-17-14-trang-58-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "máy phát điện xoay chiều",
+        "trắc nghiệm vật lí 12",
+        "lý thuyết từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 17: Máy phát điện xoay chiều. Câu hỏi trắc nghiệm về máy phát điện xoay chiều. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu nào sau đây là không nằm trong quy tắc an toàn khi sử dụng dòng điện xoay chiều?",
+      "options": {
+        "A": "Tránh xa khu vực có điện thế cao như trạm điện, cột điện cao áp.",
+        "B": "Ngắt các thiết bị điện không cần thiết trong gia đình khi có sấm, sét ngoài trời.",
+        "C": "Luôn mua các thiết bị điện có nguồn gốc, xuất xứ rõ ràng.",
+        "D": "Lắp thiết bị đóng, ngắt điện ở vị trí dễ tiếp cận trong gia đình."
+      },
+      "official_solution": "Đáp án đúng là C"
+    },
+    "distilled_rubric": {
+      "core_concept": "Máy phát điện xoay chiều",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Luôn mua các thiết bị điện có nguồn gốc, xuất xứ rõ ràng.",
+      "explanation": "Theo lí thuyết về máy phát điện xoay chiều, phương án C là phương án chính xác.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đặc điểm tương tự trong lý thuyết về máy phát điện xoay chiều.",
+        "Đọc không kĩ yêu cầu đề bài (hỏi nhận định đúng hay sai)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B17_015",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 17: Máy phát điện xoay chiều",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-17-15-trang-58-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "máy phát điện xoay chiều",
+        "trắc nghiệm vật lí 12",
+        "lý thuyết từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 17: Máy phát điện xoay chiều. Câu hỏi trắc nghiệm về máy phát điện xoay chiều. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Nhận định nào sau đây là đúng khi nói về dòng điện xoay chiều?",
+      "options": {
+        "A": "Dòng điện xoay chiều được sử dụng rộng rãi nhờ được sản xuất ở các nhà máy có công suất lớn.",
+        "B": "Dòng điện xoay chiều có điện áp lớn nên được sử dụng rộng rãi.",
+        "C": "Dòng điện xoay chiều được sử dụng rộng rãi nhờ ưu thế dễ truyền tải đi xa nhờ máy biến áp.",
+        "D": "Dòng điện xoay chiều được sử dụng rộng rãi nhờ có nhiều tác dụng hơn dòng điện một chiều."
+      },
+      "official_solution": "Đáp án đúng là C"
+    },
+    "distilled_rubric": {
+      "core_concept": "Máy phát điện xoay chiều",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Dòng điện xoay chiều được sử dụng rộng rãi nhờ ưu thế dễ truyền tải đi xa nhờ máy biến áp.",
+      "explanation": "Theo lí thuyết về máy phát điện xoay chiều, phương án C là phương án chính xác.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đặc điểm tương tự trong lý thuyết về máy phát điện xoay chiều.",
+        "Đọc không kĩ yêu cầu đề bài (hỏi nhận định đúng hay sai)."
+      ]
+    }
+  }
+]

@@ -1,0 +1,405 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 8: Mô hình động học phân tử chất khí",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-8-1-trang-24-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chất khí",
+        "tính chất chất khí",
+        "động học phân tử"
+      ],
+      "embedding_text": "Tính chất nào sau đây không phải của chất ở thể khí?"
+    },
+    "raw_data": {
+      "raw_problem": "Tính chất nào sau đây không phải của chất ở thể khí?",
+      "options": {
+        "A": "Khối lượng riêng rất nhỏ so với khi ở thể lỏng và rắn.",
+        "B": "Hình dạng thay đổi theo bình chứa.",
+        "C": "Gây áp suất lên thành bình chứa theo mọi hướng.",
+        "D": "Các phân tử chuyển động hỗn loạn không ngừng và luôn tương tác với nhau."
+      },
+      "official_solution": "Đáp án đúng là D. Chất ở thế khí thì các phân tử chuyển động hỗn loạn không ngừng, các phân tử khí va chạm với nhau và va chạm với thành bình nhưng xác suất không phải là 100% các phân tử khí đều va chạm với nhau."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất của chất khí",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Các phân tử chuyển động hỗn loạn không ngừng và luôn tương tác với nhau.",
+      "explanation": "Đáp án D là sai vì trong chất khí, các phân tử chuyển động hỗn loạn không ngừng nhưng không phải lúc nào cũng tương tác với nhau.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các tính chất của chất khí và chất lỏng/rắn."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B08_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 8: Mô hình động học phân tử chất khí",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-8-2-trang-24-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phân tử khí lí tưởng",
+        "tính chất khí",
+        "động năng"
+      ],
+      "embedding_text": "Tính chất nào sau đây không phải của phân tử khí lí tưởng?"
+    },
+    "raw_data": {
+      "raw_problem": "Tính chất nào sau đây không phải của phân tử khí lí tưởng?",
+      "options": {
+        "A": "Chuyển động hỗn loạn không ngừng.",
+        "B": "Quỹ đạo chuyển động gồm những đoạn thẳng.",
+        "C": "Khi va chạm với nhau thì động năng không được bảo toàn.",
+        "D": "Được coi là các chất điểm."
+      },
+      "official_solution": "Đáp án đúng là C. Phân tử khí lí tưởng va chạm với nhau thì động năng được bảo toàn, vì va chạm của phân tử khí lí tưởng được coi và va chạm hoàn toàn đàn hồi."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất của phân tử khí lí tưởng",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Khi va chạm với nhau thì động năng không được bảo toàn.",
+      "explanation": "Phân tử khí lí tưởng va chạm với nhau thì động năng được bảo toàn, vì va chạm của phân tử khí lí tưởng được coi và va chạm hoàn toàn đàn hồi.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa va chạm đàn hồi và không đàn hồi."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B08_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 8: Mô hình động học phân tử chất khí",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-8-3-trang-24-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "khí lí tưởng",
+        "đại lượng bỏ qua",
+        "mô hình động học"
+      ],
+      "embedding_text": "Đối với khí lí tưởng, có thể bỏ qua đại lượng nào sau đây?"
+    },
+    "raw_data": {
+      "raw_problem": "Đối với khí lí tưởng, có thể bỏ qua đại lượng nào sau đây?",
+      "options": {
+        "A": "Khối lượng của phân tử.",
+        "B": "Tốc độ chuyển động của phân tử.",
+        "C": "Kích thước của phân tử.",
+        "D": "Cả ba đại lượng trên."
+      },
+      "official_solution": "Đối với khí lí tưởng, có thể bỏ qua đại lượng đó là kích thước của phân tử."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khí lí tưởng và các đại lượng liên quan",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Kích thước của phân tử.",
+      "explanation": "Trong mô hình khí lí tưởng, kích thước của phân tử được coi là không đáng kể so với khoảng cách giữa các phân tử.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa khối lượng và kích thước của phân tử."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B08_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 8: Mô hình động học phân tử chất khí",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-8-4-trang-24-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phân tử khí lí tưởng",
+        "động năng",
+        "thế năng",
+        "động lượng",
+        "khối lượng"
+      ],
+      "embedding_text": "Phân tử khí lí tưởng có động năng bằng 0, thế năng bằng 0, động lượng bằng 0, khối lượng bằng 0."
+    },
+    "raw_data": {
+      "raw_problem": "Phân tử khí lí tưởng có",
+      "options": {
+        "A": "động năng bằng 0.",
+        "B": "thế năng bằng 0.",
+        "C": "động lượng bằng 0.",
+        "D": "khối lượng bằng 0."
+      },
+      "official_solution": "Đáp án đúng là B. Phân tử khí lí tưởng có thế năng bằng 0."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thế năng của phân tử khí lí tưởng",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: thế năng bằng 0.",
+      "explanation": "Phân tử khí lí tưởng không có thế năng do không có lực tác dụng lên nó trong không gian.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa động năng và thế năng."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B08_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 8: Mô hình động học phân tử chất khí",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-8-5-trang-25-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật Newton",
+        "chất khí lí tưởng",
+        "mô hình động học"
+      ],
+      "embedding_text": "Tại sao có thể dùng các định luật cơ học Newton đã học ở lớp 10 vào việc mô tả và xác định các định luật của chất khí lí tưởng?"
+    },
+    "raw_data": {
+      "raw_problem": "Tại sao có thể dùng các định luật cơ học Newton đã học ở lớp 10 vào việc mô tả và xác định các định luật của chất khí lí tưởng?",
+      "official_solution": "Cơ học Newton ở lớp 10 là cơ học chất điểm. Có thể coi các phân tử khí lí tưởng là chất điểm vì kích thước của phân tử khí lí tưởng rất nhỏ không đáng kể so với khoảng cách giữa các phân tử."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cơ học Newton và mô hình chất điểm trong khí lí tưởng",
+      "final_answer": "Các phân tử khí lí tưởng có thể coi là chất điểm do kích thước rất nhỏ so với khoảng cách giữa chúng.",
+      "strategy_steps": [
+        "Bước 1: Nêu phạm vi áp dụng của cơ học Newton (cơ học chất điểm).",
+        "Bước 2: So sánh kích thước phân tử khí với khoảng cách trung bình giữa chúng trong mô hình khí lí tưởng.",
+        "Bước 3: Rút ra kết luận có thể coi phân tử khí lí tưởng là chất điểm và áp dụng các định luật Newton."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thực hiện giải bài toán",
+              "expected_outcome": "Các phân tử khí lí tưởng có thể coi là chất điểm do kích thước rất nhỏ so với khoảng cách giữa chúng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": []
+    },
+    "id": "VATLI_12_SBT_C02_B08_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 8: Mô hình động học phân tử chất khí",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-8-6-trang-25-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phân tử khí",
+        "nhiệt độ",
+        "động năng",
+        "tốc độ"
+      ],
+      "embedding_text": "Ở cùng một nhiệt độ, các loại phân tử khí khác nhau trong không khí có chuyển động với cùng một tốc độ không? Tại sao?"
+    },
+    "raw_data": {
+      "raw_problem": "Ở cùng một nhiệt độ, các loại phân tử khí khác nhau trong không khí có chuyển động với cùng một tốc độ không? Tại sao?",
+      "official_solution": "Không. Vì nhiệt độ của chất khí phụ thuộc vào động năng phân tử khí nghĩa là phụ thuộc vào cả tốc độ lẫn khối lượng của phân tử khí."
+    },
+    "distilled_rubric": {
+      "core_concept": "Động năng phân tử khí và mối liên hệ với nhiệt độ",
+      "final_answer": "Không. Nhiệt độ của chất khí phụ thuộc vào động năng phân tử khí, nghĩa là phụ thuộc vào cả tốc độ và khối lượng của phân tử khí.",
+      "strategy_steps": [
+        "Bước 1: Nêu mối quan hệ giữa nhiệt độ tuyệt đối và động năng tịnh tiến trung bình của phân tử khí ($E_d = \\frac{3}{2}kT$).",
+        "Bước 2: Biểu diễn động năng tịnh tiến theo khối lượng và tốc độ phân tử ($E_d = \\frac{1}{2}m v^2$).",
+        "Bước 3: Lập luận rằng các loại phân tử khác nhau có khối lượng khác nhau nên ở cùng nhiệt độ thì tốc độ của chúng sẽ khác nhau."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thực hiện giải bài toán",
+              "expected_outcome": "Không. Nhiệt độ của chất khí phụ thuộc vào động năng phân tử khí, nghĩa là phụ thuộc vào cả tốc độ và khối lượng của phân tử khí.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": []
+    },
+    "id": "VATLI_12_SBT_C02_B08_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 8: Mô hình động học phân tử chất khí",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-8-7-trang-25-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phân tử oxygen",
+        "va chạm",
+        "bình chứa hình cầu",
+        "tốc độ"
+      ],
+      "embedding_text": "Một phân tử oxygen chuyển động trong một bình chứa hình cầu đường kính 0,10 m với tốc độ 400 m/s. Hãy ước tính số va chạm của phân tử này với thành bình trong mỗi giây."
+    },
+    "raw_data": {
+      "raw_problem": "Một phân tử oxygen chuyển động trong một bình chứa hình cầu đường kính 0,10 m với tốc độ 400 m/s. Hãy ước tính số va chạm của phân tử này với thành bình trong mỗi giây. Coi tốc độ của phân tử là không đổi và phân tử không va chạm với các phân tử khác.",
+      "official_solution": "Giữa hai va chạm liên tiếp, phân tử đi quãng đường là 2d = 0,2 m. Quãng đường đi được trong 1 giây chính là tốc độ trung bình của phân tử. Gọi số lần va chạm trong mỗi giây là k. Vậy tốc độ trung bình là \\overline{v}= 400=\\frac{0,2.k}{2}⇒k=4000. Đáp án: 4 000 lần."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô hình động học phân tử chất khí",
+      "final_answer": "k = 4000 lần",
+      "strategy_steps": [
+        "Bước 1: Tính quãng đường phân tử đi được giữa hai va chạm.",
+        "Bước 2: Sử dụng công thức để tính số lần va chạm trong 1 giây."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính số va chạm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính quãng đường giữa hai va chạm",
+              "expected_outcome": "Quãng đường là 0,2 m",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính số va chạm k",
+              "expected_outcome": "Sử dụng công thức \\overline{v}=\\frac{0,2.k}{2} để tìm k",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không tính đúng quãng đường giữa hai va chạm",
+        "Nhầm lẫn trong việc áp dụng công thức"
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B08_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 8: Mô hình động học phân tử chất khí",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-8-8-trang-25-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "mô hình động học phân tử",
+        "khí lí tưởng",
+        "áp suất chất khí"
+      ],
+      "embedding_text": "Phương pháp mô hình và mô hình động học phân tử chất khí."
+    },
+    "raw_data": {
+      "raw_problem": "Phương pháp mô hình và mô hình động học phân tử chất khí. Đoạn văn sau đây tóm tắt phần trình bày về phương pháp mô hình trong SGK Vật lí 10 và giới thiệu tác dụng của phương pháp này: Đây là phương pháp dùng mô hình để tìm hiểu các tính chất của vật thật. Các mô hình thường dùng là: – Mô hình vật chất. Ví dụ, quả địa cầu là mô hình vật chất thu nhỏ của Trái Đất; hệ Mặt Trời là mô hình vật chất phóng to của mẫu nguyên tử Rutherford,... – Mô hình lí thuyết. Ví dụ, chất điểm là mô hình lí thuyết của các vật có kích thước rất nhỏ so với khoảng cách giữa chúng, tia sáng là mô hình lí thuyết dùng để mô tả đường truyền của ánh sáng. - Mô hình toán học. Ví dụ phương trình toán học s = vt là mô hình toán học của chuyển động thẳng đều. Phương pháp mô hình không những có thể dùng để mô tả, giải thích các tính chất đã biết của vật thật mà còn có thể dùng để tiên đoán các tính chất chưa biết của vật thật. Hãy dựa vào đoạn văn trên và các kiến thức đã học về chất khí để trả lời các câu hỏi sau: 1. Mô hình động học phân tử chất khí A. là mô hình vật chất. B. là mô hình lí thuyết. C. là mô hình toán học. D. có tính chất của tất cả các mô hình trên. 2. Nội dung câu nào dưới đây là đúng, sai? Nội dung Đánh giá Đúng Sai a) Trong mô hình khí lí tưởng, các phân tử được coi là các chất điểm chuyển động hỗn loạn không ngừng là dựa trên thí nghiệm về chuyển động Brown trong chất khí và giá trị rất nhỏ của khối lượng riêng chất khí. b) Mô hình khí lí tưởng phản ảnh đầy đủ và chính xác các tính chất và định luật về chất khí. c) Trong mô hình khí lí tưởng, người ta coi va chạm của các phân tử khí là đàn hồi vì ở trạng thái cân bằng nhiệt các phân tử vẫn không ngừng va chạm với nhau nhưng động năng trung bình của chúng không đổi tức nhiệt độ của khí không đổi. 3. Hãy dựa vào mô hình động học phân tử chất khí để giải thích tại sao chất khí có thể gây áp suất lên thành bình chứa theo mọi hướng. 4. Hãy dựa vào mô hình động học phân tử chất khí để tiên đoán xem nếu giảm thể tích của bình chứa khí đi 2 lần thì áp suất chất khí tác dụng lên thành bình chứa sẽ tăng lên hoặc giảm đi bao nhiêu lần.",
+      "official_solution": "1. Đáp án đúng là B. 2. a) Đúng; b) Sai; c) Đúng. 3. Các phân tử khí chuyển động hỗn loạn va chạm vào thành bình theo mọi hướng nên gây áp suất lên thành bình theo mọi hướng. 4. Khi giảm thể tích bình chứa khí đi 2 lần thì mật độ phân tử khí tăng lên gấp 2 làm cho số va chạm của các phân tử khí lên thành bình tăng lên gấp 2, do đó áp suất chất khí tác dụng lên thành bình cũng tăng lên 2 lần."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô hình động học phân tử chất khí",
+      "final_answer": "1. Đáp án đúng là B; 2. a) Đúng; b) Sai; c) Đúng; 3. Các phân tử khí chuyển động hỗn loạn va chạm vào thành bình theo mọi hướng nên gây áp suất lên thành bình theo mọi hướng; 4. Khi giảm thể tích bình chứa khí đi 2 lần thì áp suất chất khí tác dụng lên thành bình cũng tăng lên 2 lần.",
+      "strategy_steps": [
+        "Bước 1: Xác định loại mô hình của mô hình động học phân tử chất khí (câu 1).",
+        "Bước 2: Phân tích tính đúng/sai của từng nhận định về mô hình khí lí tưởng (câu 2: a, b, c).",
+        "Bước 3: Giải thích nguyên nhân chất khí gây áp suất theo mọi hướng lên thành bình dựa trên chuyển động hỗn loạn (câu 3).",
+        "Bước 4: Tiên đoán sự thay đổi áp suất khi giảm thể tích bình 2 lần dựa trên sự thay đổi mật độ phân tử và tần số va chạm (câu 4)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Vận dụng phương pháp mô hình động học phân tử",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định loại mô hình (Câu 1)",
+              "expected_outcome": "Chọn B: Mô hình lí thuyết.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Đánh giá tính đúng sai (Câu 2)",
+              "expected_outcome": "a) Đúng; b) Sai; c) Đúng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải thích áp suất khí lên thành bình (Câu 3)",
+              "expected_outcome": "Do các phân tử chuyển động hỗn loạn không ngừng và va chạm vào thành bình theo mọi hướng nên gây áp suất theo mọi hướng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tiên đoán thay đổi áp suất khi giảm thể tích (Câu 4)",
+              "expected_outcome": "Thể tích giảm 2 lần thì mật độ phân tử tăng 2 lần, số va chạm tăng 2 lần nên áp suất tăng 2 lần.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": []
+    },
+    "id": "VATLI_12_SBT_C02_B08_008"
+  }
+]

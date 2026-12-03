@@ -1,0 +1,758 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B12_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 12: Chuyển động ném",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-1-trang-19-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động ném ngang",
+        "rơi tự do",
+        "thời gian rơi",
+        "vận tốc chạm đất"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 12: Chuyển động ném. Bài trắc nghiệm so sánh bi A thả rơi và bi B ném ngang từ cùng độ cao: thời gian chạm đất và vận tốc khi chạm đất. Phương pháp là xét chuyển động theo phương thẳng đứng giống nhau nên thời gian rơi bằng nhau, nhưng bi B còn có vận tốc ngang."
+    },
+    "raw_data": {
+      "raw_problem": "Bi A có khối lượng lớn gấp 4 lần bi B. Tại cùng một lúc và ở cùng một độ cao, bi A được thả rơi còn bi B được ném theo phương nằm ngang. Nếu coi sức cản của không khí là không đáng kể thì",
+      "options": {
+        "A": "bi A rơi chạm đất trước bi B.",
+        "B": "bi A rơi chạm đất sau bi B.",
+        "C": "cả hai bi đều rơi chạm đất cùng một lúc với vận tốc bằng nhau.",
+        "D": "cả hai bi đều rơi chạm đất cùng một lúc với vận tốc khác nhau."
+      },
+      "official_solution": "Đáp án đúng là: D. Thời gian rơi của bi A và bi B bằng nhau và bằng $t = \\sqrt{\\frac{2h}{g}}$. Vận tốc chạm đất của bi A là: $v_A = gt = \\sqrt{2gh}$. Vận tốc chạm đất của bi B là: $v_B = \\sqrt{v_x^2 + v_y^2} = \\sqrt{v_0^2 + (gt)^2}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Theo phương thẳng đứng, vật ném ngang và vật thả rơi cùng chịu gia tốc $g$ nên có cùng thời gian rơi; vận tốc chạm đất của vật ném ngang còn có thêm thành phần nằm ngang nên lớn hơn.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Cả hai bi đều rơi chạm đất cùng một lúc với vận tốc khác nhau.",
+      "explanation": "Thời gian rơi $t = \\sqrt{\\frac{2h}{g}}$ không phụ thuộc khối lượng và vận tốc ngang nên hai bi chạm đất cùng lúc. $v_A = \\sqrt{2gh}$ còn $v_B = \\sqrt{v_0^2 + 2gh} > v_A$ nên vận tốc khác nhau.",
+      "common_pitfalls": [
+        "Cho rằng vật nặng hơn rơi nhanh hơn.",
+        "Cho rằng vật ném ngang rơi lâu hơn vì đi xa hơn.",
+        "Quên thành phần vận tốc nằm ngang khi so sánh vận tốc chạm đất."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B12_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 12: Chuyển động ném",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-2-trang-19-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động ném ngang",
+        "quỹ đạo",
+        "quả bóng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 12: Chuyển động ném. Bài trắc nghiệm chọn hình mô tả đúng quỹ đạo quả bóng rời khỏi mặt bàn với vận tốc nằm ngang. Phương pháp là nhận ra quỹ đạo ném ngang là một nhánh parabol kết hợp chuyển động đều theo phương ngang và rơi tự do theo phương thẳng đứng."
+    },
+    "raw_data": {
+      "raw_problem": "Một quả bóng đặt trên mặt bàn được truyền một vận tốc theo phương nằm ngang. Hình nào dưới đây mô tả đúng quỹ đạo của quả bóng khi rời khỏi mặt bàn? (Hình vẽ A, B, C, D: A và D là mũi tên thẳng đứng đi xuống ngay mép bàn; B là đường cong parabol đi xa dần khỏi mép bàn; C là đường cong ở xa mép bàn.)",
+      "options": {
+        "A": "Hình A (quả bóng rơi thẳng đứng xuống mép bàn).",
+        "B": "Hình B (quỹ đạo cong parabol đi ra xa mép bàn).",
+        "C": "Hình C (quỹ đạo cong bắt đầu cách xa mép bàn).",
+        "D": "Hình D (quả bóng rơi thẳng đứng xuống mép bàn)."
+      },
+      "official_solution": "Đáp án đúng là: B. A loại vì mũi tên hướng xuống dưới chỉ chuyển động theo phương thẳng đứng. C, D loại vì khi vật đã rời mép bàn thì quỹ đạo rơi của vật phải được thể hiện theo hai phương thẳng đứng và nằm ngang. B đúng vì quả bóng được coi như một chuyển động ném ngang. Hình B mô tả đúng nhất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuyển động ném ngang là tổng hợp của chuyển động đều theo phương ngang và rơi tự do theo phương thẳng đứng; quỹ đạo là một nhánh parabol xuất phát ngay tại mép bàn.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Hình B (quỹ đạo parabol xuất phát từ mép bàn).",
+      "explanation": "Sau khi rời mép bàn, quả bóng vừa tiến ra xa theo phương ngang vừa rơi xuống theo phương thẳng đứng nên quỹ đạo là đường cong parabol bắt đầu ngay từ mép bàn (hình B).",
+      "common_pitfalls": [
+        "Cho rằng bóng rơi thẳng đứng ngay khi rời mép bàn.",
+        "Cho rằng bóng chuyển động ngang một đoạn rồi mới rơi xuống."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B12_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 12: Chuyển động ném",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-3-trang-19-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động ném ngang",
+        "tầm xa",
+        "độ cao ném",
+        "vận tốc ban đầu"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 12: Chuyển động ném. Bài trắc nghiệm chọn mệnh đề đúng về sự phụ thuộc của tầm xa vào vận tốc ban đầu và độ cao ném ngang. Phương pháp là dùng L = v0 căn(2H/g): L tỉ lệ thuận với v0 và với căn bậc hai của H."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật được ném từ độ cao $H$ với vận tốc ban đầu $v_0$ theo phương nằm ngang. Nếu bỏ qua sức cản của không khí thì tầm xa $L$",
+      "options": {
+        "A": "tăng 4 lần khi $v_0$ tăng 2 lần.",
+        "B": "tăng 2 lần khi $H$ tăng 2 lần.",
+        "C": "giảm 2 lần khi $H$ giảm 4 lần.",
+        "D": "giảm 2 lần khi $v_0$ giảm 4 lần."
+      },
+      "official_solution": "Đáp án đúng là: C. Tầm xa của vật ném ngang từ độ cao $H$ với vận tốc ban đầu $v_0$: $L = v_0\\sqrt{\\frac{2H}{g}}$. Ta thấy $L \\sim v_0$; $L \\sim \\sqrt{H}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tầm xa ném ngang $L = v_0\\sqrt{\\frac{2H}{g}}$ tỉ lệ thuận với $v_0$ và tỉ lệ với căn bậc hai của $H$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Tầm xa $L$ giảm 2 lần khi $H$ giảm 4 lần.",
+      "explanation": "$L \\sim v_0$ nên $v_0$ tăng 2 lần thì $L$ tăng 2 lần (không phải 4 lần); $L \\sim \\sqrt{H}$ nên $H$ tăng 2 lần thì $L$ tăng $\\sqrt{2}$ lần, $H$ giảm 4 lần thì $L$ giảm 2 lần.",
+      "common_pitfalls": [
+        "Cho rằng tầm xa tỉ lệ thuận với $H$ hoặc với $v_0^2$.",
+        "Quên căn bậc hai khi xét sự phụ thuộc vào $H$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B12_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 12: Chuyển động ném",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-4-trang-19-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động ném ngang",
+        "viên đạn",
+        "thời gian rơi",
+        "tầm xa",
+        "vận tốc chạm đất"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 12: Chuyển động ném. Bài tập viên đạn bắn ngang từ độ cao 45 m với vận tốc 250 m/s, g = 9,8 m/s2. Yêu cầu tính thời gian chạm đất, tầm xa và vận tốc khi chạm đất. Phương pháp là phân tích chuyển động ném ngang thành chuyển động đều theo phương ngang và rơi tự do theo phương thẳng đứng."
+    },
+    "raw_data": {
+      "raw_problem": "Một viên đạn được bắn theo phương nằm ngang từ một khẩu súng đặt ở độ cao $45,0\\ \\text{m}$ so với mặt đất. Vận tốc của viên đạn khi vừa ra khỏi nòng súng có độ lớn là $250\\ \\text{m/s}$. Lấy $g = 9,8\\ \\text{m/s}^2$. a) Sau bao lâu thì viên đạn chạm đất? b) Viên đạn rơi xuống đất cách điểm bắn theo phương nằm ngang bao nhiêu mét? c) Ngay trước khi chạm đất, vận tốc của viên đạn có độ lớn bằng bao nhiêu?",
+      "official_solution": "a) Thời gian từ lúc bắt đầu chuyển động đến khi chạm đất của viên đạn: $t = \\sqrt{\\frac{2h}{g}} = \\sqrt{\\frac{2 \\cdot 45}{9,8}} = 3,03\\ \\text{s}$. b) Tầm xa: $L = v_0 t = 250 \\cdot 3,03 = 757,5\\ \\text{m}$. c) Vận tốc của viên đạn khi chạm đất có 2 thành phần: thành phần theo phương thẳng đứng $v_y = gt = 9,8 \\cdot 3,03 = 29,7\\ \\text{m/s}$; thành phần theo phương ngang $v_x = v_0 = 250\\ \\text{m/s}$. Vận tốc khi chạm đất: $v = \\sqrt{v_x^2 + v_y^2} = \\sqrt{29,7^2 + 250^2} \\approx 252\\ \\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuyển động ném ngang gồm chuyển động đều theo phương ngang ($x = v_0 t$) và rơi tự do theo phương thẳng đứng ($y = \\frac{1}{2}gt^2$); vận tốc là tổng hợp của hai thành phần.",
+      "final_answer": "$a)$ $t \\approx 3,03\\ \\text{s}$; $b)$ $L \\approx 757,5\\ \\text{m}$; $c)$ $v \\approx 252\\ \\text{m/s}$.",
+      "strategy_steps": [
+        "Bước 1: Tính thời gian rơi từ độ cao: $t = \\sqrt{\\frac{2h}{g}}$.",
+        "Bước 2: Tính tầm xa: $L = v_0 t$.",
+        "Bước 3: Tính $v_y = gt$, $v_x = v_0$ rồi tổng hợp $v = \\sqrt{v_x^2 + v_y^2}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích chuyển động ném ngang",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "$t = \\sqrt{\\frac{2 \\cdot 45}{9,8}} \\approx 3,03\\ \\text{s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "$L = v_0 t = 250 \\cdot 3,03 \\approx 757,5\\ \\text{m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "$v_x = 250\\ \\text{m/s}$, $v_y = gt \\approx 29,7\\ \\text{m/s}$ nên $v = \\sqrt{250^2 + 29,7^2} \\approx 252\\ \\text{m/s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính thời gian rơi bằng $\\frac{h}{v_0}$.",
+        "Chỉ lấy $v = v_y$ hoặc $v = v_0$ mà không tổng hợp hai thành phần.",
+        "Dùng $t = \\sqrt{\\frac{h}{g}}$ (thiếu hệ số 2)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B12_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 12: Chuyển động ném",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-5-trang-20-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động ném ngang",
+        "quỹ đạo parabol",
+        "vận tốc chạm đất",
+        "tầm xa"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 12: Chuyển động ném. Bài tập vật ném ngang từ độ cao 4,9 m có tầm xa 5 m, g = 9,8 m/s2. Yêu cầu tính vận tốc ban đầu, viết phương trình quỹ đạo và vẽ đồ thị, xác định vận tốc khi chạm đất. Phương pháp là dùng L = v0 căn(2h/g), khử t giữa x và y và tổng hợp vận tốc."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật được ném theo phương nằm ngang từ độ cao $4,9\\ \\text{m}$ có tầm xa trên mặt đất $L = 5\\ \\text{m}$. Lấy $g = 9,8\\ \\text{m/s}^2$. a) Tính vận tốc ban đầu. b) Viết phương trình chuyển động và vẽ đồ thị độ dịch chuyển - thời gian. c) Xác định vận tốc của vật ngay trước khi chạm đất.",
+      "official_solution": "a) Tầm xa: $L = v_0\\sqrt{\\frac{2h}{g}} \\Rightarrow v_0 = L\\sqrt{\\frac{g}{2h}} = 5\\sqrt{\\frac{9,8}{2 \\cdot 4,9}} = 5\\ \\text{m/s}$. b) Muốn xác định được quỹ đạo chuyển động của vật ta phải xác định được mối quan hệ giữa độ dịch chuyển theo phương thẳng đứng $y$ và độ dịch chuyển theo phương nằm ngang $x$: $x = v_0 t \\Rightarrow t = \\frac{x}{v_0}$ thay vào phương trình $y$ ta được $y = h - \\frac{gt^2}{2} = 4,9 - \\frac{gx^2}{2v_0^2} = 4,9 - 0,196x^2$. Lập bảng giá trị: $x$ (m): 0; 1; 2; 3; 4; 5 ứng với $y$ (m): 4,9; 4,7; 4,1; 3,1; 1,8; 0. Quỹ đạo là một nhánh parabol. c) Thành phần vận tốc theo phương ngang: $v_x = v_0 = 5\\ \\text{m/s}$. Thành phần vận tốc theo phương thẳng đứng: $v_y = gt = \\sqrt{2gh} = \\sqrt{2 \\cdot 9,8 \\cdot 4,9} = 9,8\\ \\text{m/s}$. Vận tốc khi chạm đất: $v = \\sqrt{v_x^2 + v_y^2} \\approx 11\\ \\text{m/s}$; $\\tan\\alpha = \\frac{v_y}{v_x} = 1,96 \\Rightarrow \\alpha \\approx 63^\\circ$. Vận tốc của vật ngay trước khi chạm đất có độ lớn là $11\\ \\text{m/s}$, hướng xuống dưới $63^\\circ$ so với phương nằm ngang."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ném ngang: $x = v_0 t$, $y = h - \\frac{1}{2}gt^2$; khử $t$ được quỹ đạo $y = h - \\frac{g}{2v_0^2}x^2$ (nhánh parabol); vận tốc khi chạm đất tổng hợp từ $v_x = v_0$ và $v_y = \\sqrt{2gh}$.",
+      "final_answer": "$a)$ $v_0 = 5\\ \\text{m/s}$; $b)$ $y = 4,9 - 0,196x^2$ (nhánh parabol qua các điểm (0; 4,9), (1; 4,7), (2; 4,1), (3; 3,1), (4; 1,8), (5; 0)); $c)$ $v \\approx 11\\ \\text{m/s}$, hướng xuống hợp với phương ngang góc $\\approx 63^\\circ$.",
+      "strategy_steps": [
+        "Bước 1: Dùng $L = v_0\\sqrt{\\frac{2h}{g}}$ để tính $v_0$.",
+        "Bước 2: Viết $x = v_0 t$, $y = h - \\frac{gt^2}{2}$ và khử $t$ để có quỹ đạo.",
+        "Bước 3: Lập bảng giá trị và vẽ đồ thị.",
+        "Bước 4: Tính $v_x$, $v_y$, $v$ và góc $\\alpha$ khi chạm đất."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích chuyển động ném ngang",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "$v_0 = L\\sqrt{\\frac{g}{2h}} = 5\\sqrt{\\frac{9,8}{2 \\cdot 4,9}} = 5\\ \\text{m/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "$y = 4,9 - \\frac{g}{2v_0^2}x^2 = 4,9 - 0,196x^2$; bảng giá trị và đồ thị là nhánh parabol đi từ (0; 4,9) đến (5; 0).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "$v_x = 5\\ \\text{m/s}$, $v_y = \\sqrt{2gh} = 9,8\\ \\text{m/s}$ nên $v \\approx 11\\ \\text{m/s}$, $\\tan\\alpha = 1,96$ nên $\\alpha \\approx 63^\\circ$ so với phương ngang.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm $v_y = 5\\ \\text{m/s}$ vì lấy bằng $v_0$.",
+        "Chỉ tính $v_y$ mà quên tổng hợp với $v_x$.",
+        "Viết phương trình quỹ đạo thiếu hạng tử $h$ ban đầu."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B12_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 12: Chuyển động ném",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-6-trang-20-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động ném ngang",
+        "máy bay thả vật",
+        "tầm xa",
+        "đổi đơn vị"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 12: Chuyển động ném. Bài tập máy bay bay ngang ở độ cao 100 m với vận tốc 720 km/h, xác định khoảng cách theo phương ngang phải thả vật trúng mục tiêu. Phương pháp là đổi sang m/s rồi dùng L = v0 căn(2h/g)."
+    },
+    "raw_data": {
+      "raw_problem": "Một máy bay đang bay theo phương nằm ngang ở độ cao $100\\ \\text{m}$ với vận tốc $720\\ \\text{km/h}$. Muốn thả một vật trúng mục tiêu trên mặt đất thì phải thả khi máy bay còn cách mục tiêu theo phương nằm ngang là bao nhiêu mét?",
+      "official_solution": "Đổi: $720\\ \\text{km/h} = 200\\ \\text{m/s}$. Nếu bỏ qua sức cản của không khí thì: $L = v_0 t = v_0\\sqrt{\\frac{2h}{g}} = 200\\sqrt{\\frac{2 \\cdot 100}{9,8}} \\approx 903,5\\ \\text{m}$. Thực tế, do có sức cản của không khí nên $L$ có giá trị nhỏ hơn $903,5\\ \\text{m}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vật thả từ máy bay đang bay ngang chuyển động như vật ném ngang với $v_0$ bằng vận tốc máy bay; vật phải được thả khi cách mục tiêu theo phương ngang đúng bằng tầm xa $L = v_0\\sqrt{\\frac{2h}{g}}$.",
+      "final_answer": "Phải thả khi máy bay còn cách mục tiêu theo phương nằm ngang $L \\approx 903,5\\ \\text{m}$ (thực tế nhỏ hơn do có sức cản của không khí).",
+      "strategy_steps": [
+        "Bước 1: Đổi $720\\ \\text{km/h}$ sang $\\text{m/s}$.",
+        "Bước 2: Tính thời gian rơi $t = \\sqrt{\\frac{2h}{g}}$.",
+        "Bước 3: Tính tầm xa $L = v_0 t$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tầm xa của chuyển động ném ngang",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đổi đơn vị và tính thời gian rơi",
+              "expected_outcome": "$v_0 = 720\\ \\text{km/h} = 200\\ \\text{m/s}$; $t = \\sqrt{\\frac{2 \\cdot 100}{9,8}} \\approx 4,52\\ \\text{s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính khoảng cách cần thả",
+              "expected_outcome": "$L = v_0 t = 200 \\cdot 4,52 \\approx 903,5\\ \\text{m}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi $\\text{km/h}$ sang $\\text{m/s}$.",
+        "Thả vật ngay phía trên mục tiêu (coi $L = 0$).",
+        "Dùng $L = v_0 \\cdot \\frac{h}{g}$ (sai công thức thời gian rơi)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B12_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 12: Chuyển động ném",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-7-trang-20-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động ném xiên",
+        "gia tốc",
+        "đại lượng không đổi"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 12: Chuyển động ném. Bài trắc nghiệm chọn đại lượng không đổi trong chuyển động của vật ném xiên từ mặt đất. Phương pháp là nhớ vật ném xiên chỉ chịu trọng lực nên gia tốc luôn bằng g, còn độ cao, khoảng cách ngang và vận tốc đều thay đổi."
+    },
+    "raw_data": {
+      "raw_problem": "Trong chuyển động của vật được ném xiên từ mặt đất thì đại lượng nào sau đây không đổi?",
+      "options": {
+        "A": "Gia tốc của vật.",
+        "B": "Độ cao của vật.",
+        "C": "Khoảng cách theo phương nằm ngang từ điểm vật được ném tới vật.",
+        "D": "Vận tốc của vật."
+      },
+      "official_solution": "Đáp án đúng là: A. Vật ném xiên có các đại lượng thay đổi: độ cao của vật; khoảng cách theo phương nằm ngang từ điểm vật được ném tới vật; vận tốc của vật."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vật ném xiên chỉ chịu tác dụng của trọng lực nên gia tốc không đổi, luôn bằng $g$ hướng xuống; vận tốc, độ cao và khoảng cách ngang đều thay đổi.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Gia tốc của vật.",
+      "explanation": "Trong chuyển động ném xiên (bỏ qua sức cản không khí) gia tốc luôn là $g$ không đổi; độ cao, tọa độ ngang và vận tốc đều biến thiên theo thời gian.",
+      "common_pitfalls": [
+        "Cho rằng vận tốc không đổi vì thành phần ngang không đổi.",
+        "Nhầm thành phần vận tốc ngang không đổi với toàn bộ vận tốc không đổi."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B12_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 12: Chuyển động ném",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-8-trang-20-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động ném xiên",
+        "thời gian chạm đất",
+        "tầm cao"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 12: Chuyển động ném. Bài trắc nghiệm so sánh hai vật ném xiên đồng thời từ mặt đất với vận tốc ban đầu vẽ ở Hình 12.1 (hai vận tốc có cùng thành phần ngang, vật 2 có thành phần thẳng đứng lớn hơn). Phương pháp là so sánh thành phần thẳng đứng của vận tốc ban đầu để suy ra thời gian chạm đất và tầm cao."
+    },
+    "raw_data": {
+      "raw_problem": "Hai vật được đồng thời ném từ mặt đất lên với vận tốc ban đầu vẽ như Hình 12.1 (vật 1 có góc ném $\\alpha_1$ nhỏ hơn vật 2 có góc ném $\\alpha_2$; hai vận tốc ban đầu có cùng thành phần nằm ngang). Nếu bỏ qua sức cản của không khí thì",
+      "options": {
+        "A": "vật 1 chạm đất trước.",
+        "B": "hai vật chạm đất cùng một lúc.",
+        "C": "hai vật có tầm bay cao như nhau.",
+        "D": "vật 1 có tầm bay cao hơn."
+      },
+      "official_solution": "Đáp án đúng là: A. Hai vật được ném xiên với các góc khác nhau nên tầm cao, tầm xa, vận tốc chạm đất của hai vật khác nhau. Vật 1 có góc ném nhỏ hơn nên thời gian từ khi chuyển động đến khi chạm đất ít hơn so với thời gian chuyển động của vật 2 và tầm bay cao thấp hơn so với vật 2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thời gian bay $t = \\frac{2v_0\\sin\\alpha}{g}$ và tầm cao $H = \\frac{v_0^2\\sin^2\\alpha}{2g}$ chỉ phụ thuộc thành phần thẳng đứng $v_{0y}$ của vận tốc ban đầu; $v_{0y}$ nhỏ hơn thì chạm đất sớm hơn và bay thấp hơn.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Vật 1 chạm đất trước.",
+      "explanation": "Vật 1 có thành phần thẳng đứng $v_{0y}$ nhỏ hơn vật 2 nên thời gian bay và tầm bay cao của vật 1 đều nhỏ hơn vật 2; do đó vật 1 chạm đất trước.",
+      "common_pitfalls": [
+        "Cho rằng hai vật chạm đất cùng lúc vì được ném cùng thời điểm.",
+        "Chọn vật 1 bay cao hơn vì nhầm góc nhỏ với vận tốc lớn."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B12_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 12: Chuyển động ném",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-9-trang-20-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động ném xiên",
+        "tầm xa",
+        "tầm cao",
+        "thời gian bay"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 12: Chuyển động ném. Bài trắc nghiệm tìm câu không đúng khi so sánh hai vật ném xiên đồng thời từ mặt đất ở Hình 12.2 (hai vận tốc có cùng thành phần thẳng đứng, vật 2 có thành phần ngang lớn hơn). Phương pháp là so sánh thành phần thẳng đứng (thời gian, tầm cao) và thành phần ngang (tầm xa)."
+    },
+    "raw_data": {
+      "raw_problem": "Hai vật được đồng thời ném từ mặt đất lên với vận tốc ban đầu như Hình 12.2 (hai vận tốc ban đầu có cùng thành phần thẳng đứng, thành phần nằm ngang của vật 2 lớn hơn của vật 1). Nếu bỏ qua sức cản của không khí thì câu nào sau đây không đúng?",
+      "options": {
+        "A": "Hai vật chạm đất cùng một lúc.",
+        "B": "Hai vật cùng có tầm bay xa.",
+        "C": "Vật 2 có tầm bay xa lớn hơn.",
+        "D": "Hai vật có cùng tầm bay cao."
+      },
+      "official_solution": "Đáp án đúng là: B. Từ hình vẽ ta thấy: hai vật có $v_{01y} = v_{02y}$ nên tầm bay cao và thời gian chạm đất của 2 vật như nhau; $v_{01x} < v_{02x}$ nên vật 2 có tầm bay xa lớn hơn."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thời gian bay và tầm cao chỉ phụ thuộc thành phần thẳng đứng $v_{0y}$; tầm xa $L = v_{0x}t$ phụ thuộc cả thành phần ngang.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Hai vật cùng có tầm bay xa (đây là phát biểu không đúng).",
+      "explanation": "Vì $v_{01y} = v_{02y}$ nên hai vật chạm đất cùng lúc và có cùng tầm cao; vì $v_{01x} < v_{02x}$ nên vật 2 có tầm xa lớn hơn. Do đó phát biểu “hai vật cùng có tầm bay xa” là không đúng.",
+      "common_pitfalls": [
+        "Quên rằng câu hỏi tìm phát biểu không đúng.",
+        "Cho rằng cùng thời gian bay thì cùng tầm xa dù thành phần ngang khác nhau."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B12_010",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 12: Chuyển động ném",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-10-trang-20-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động ném xiên",
+        "góc ném",
+        "tầm cao",
+        "tầm xa"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 12: Chuyển động ném. Bài tập vật ném xiên từ mặt đất với v0 = 50 m/s, tại điểm cao nhất vận tốc 40 m/s, g = 10 m/s2. Yêu cầu xác định góc ném, nêu dạng quỹ đạo, tính tầm cao và tầm xa. Phương pháp là tại điểm cao nhất vy = 0 nên vx = v0 cos(alpha)."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật được ném xiên từ mặt đất với vận tốc ban đầu có độ lớn $v_0 = 50\\ \\text{m/s}$. Khi lên tới điểm cao nhất, vận tốc của vật có độ lớn là $40\\ \\text{m/s}$. Bỏ qua sức cản của không khí, lấy $g = 10\\ \\text{m/s}^2$. a) Xác định góc ném $\\alpha$. b) Vẽ quỹ đạo chuyển động của vật. c) Tính tầm cao và tầm xa của vật.",
+      "official_solution": "a) Tại điểm cao nhất thì vận tốc theo phương thẳng đứng $v_y = 0$, suy ra $v_x = 40\\ \\text{m/s}$. Mà $v_x = v_0\\cos\\alpha \\Rightarrow \\cos\\alpha = \\frac{v_x}{v_0} = \\frac{40}{50} \\Rightarrow \\alpha \\approx 36,87^\\circ$. b) Quỹ đạo của vật ném xiên có hình dạng parabol. c) Tầm cao: $H = \\frac{v_0^2\\sin^2\\alpha}{2g} = \\frac{50^2 \\cdot \\sin^2 36,87^\\circ}{2 \\cdot 10} = 45\\ \\text{m}$. Tầm xa: $L = \\frac{v_0^2\\sin 2\\alpha}{g} = \\frac{50^2 \\cdot \\sin(2 \\cdot 36,87^\\circ)}{10} \\approx 240\\ \\text{m}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tại điểm cao nhất $v_y = 0$ nên vận tốc khi đó bằng thành phần ngang $v_x = v_0\\cos\\alpha$; tầm cao $H = \\frac{v_0^2\\sin^2\\alpha}{2g}$, tầm xa $L = \\frac{v_0^2\\sin 2\\alpha}{g}$.",
+      "final_answer": "$a)$ $\\alpha \\approx 36,87^\\circ$; $b)$ quỹ đạo là một đường parabol; $c)$ tầm cao $H = 45\\ \\text{m}$, tầm xa $L \\approx 240\\ \\text{m}$.",
+      "strategy_steps": [
+        "Bước 1: Nhận ra tại điểm cao nhất $v_y = 0$ nên $v_x = 40\\ \\text{m/s}$.",
+        "Bước 2: Dùng $\\cos\\alpha = \\frac{v_x}{v_0}$ để tính góc ném.",
+        "Bước 3: Nêu dạng quỹ đạo là parabol.",
+        "Bước 4: Tính tầm cao và tầm xa từ công thức."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích chuyển động ném xiên",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Tại điểm cao nhất $v_y = 0$ nên $v_x = 40\\ \\text{m/s}$; $\\cos\\alpha = \\frac{40}{50} = 0,8 \\Rightarrow \\alpha \\approx 36,87^\\circ$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Quỹ đạo là một đường parabol, đi lên đến điểm cao nhất rồi đi xuống, đối xứng qua đường thẳng đứng đi qua điểm cao nhất.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "$H = \\frac{50^2 \\cdot 0,6^2}{2 \\cdot 10} = 45\\ \\text{m}$; $L = \\frac{50^2 \\cdot \\sin 73,74^\\circ}{10} \\approx 240\\ \\text{m}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho rằng vận tốc tại điểm cao nhất bằng $0$.",
+        "Nhầm $\\cos\\alpha$ với $\\sin\\alpha$ khi tìm góc ném.",
+        "Dùng $L = \\frac{v_0^2\\sin\\alpha}{g}$ (thiếu góc gấp đôi)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B12_011",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 12: Chuyển động ném",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-11-trang-21-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động ném xiên",
+        "ném bóng rổ",
+        "phương trình quỹ đạo",
+        "góc ném 45 độ"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 12: Chuyển động ném. Bài tập cầu thủ bóng rổ cao 2 m đứng cách rổ 10 m, miệng rổ cao 3,05 m, ném bóng từ ngang đầu theo góc 45 độ, g = 9,8 m/s2. Yêu cầu tính độ lớn vận tốc ném để bóng vào rổ. Phương pháp là chọn hệ Oxy, viết phương trình x(t), y(t) và giải với x = 10 m, y = 1,05 m."
+    },
+    "raw_data": {
+      "raw_problem": "Một cầu thủ bóng rổ cao $2\\ \\text{m}$ đứng cách xa rổ $10\\ \\text{m}$ theo phương nằm ngang để tập ném bóng vào rổ. Biết miệng rổ ở độ cao $3,05\\ \\text{m}$. Hỏi người đó phải ném bóng từ độ cao ngang đầu với vận tốc theo phương $45^\\circ$ có độ lớn bằng bao nhiêu để bóng rơi vào rổ? Lấy $g = 9,8\\ \\text{m/s}^2$.",
+      "official_solution": "Chọn hệ trục toạ độ Oxy với gốc tại điểm ném. Theo phương Ox: $x = v_0 t\\cos 45^\\circ = \\frac{\\sqrt{2}}{2}v_0 t$ (m). Theo phương Oy: $y = v_0 t\\sin 45^\\circ - \\frac{1}{2}gt^2 = \\frac{\\sqrt{2}}{2}v_0 t - 4,9t^2$ (m). Để bóng rơi trúng rổ thì $x = 10\\ \\text{m}$; $y = 3,05 - 2 = 1,05\\ \\text{m}$. Giải ra tìm được $t \\approx 1,35\\ \\text{s}$; $v_0 \\approx 10,46\\ \\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chọn gốc tọa độ tại điểm ném (ngang đầu); bóng vào rổ khi $x = 10\\ \\text{m}$ và $y = 3,05 - 2 = 1,05\\ \\text{m}$; giải hệ hai phương trình $x(t)$, $y(t)$ để tìm $v_0$.",
+      "final_answer": "Độ lớn vận tốc ném $v_0 \\approx 10,46\\ \\text{m/s}$ (bóng bay trong $t \\approx 1,35\\ \\text{s}$).",
+      "strategy_steps": [
+        "Bước 1: Chọn hệ trục Oxy, gốc tại điểm ném ngang đầu.",
+        "Bước 2: Viết $x = v_0 t\\cos 45^\\circ$ và $y = v_0 t\\sin 45^\\circ - \\frac{1}{2}gt^2$.",
+        "Bước 3: Xác định điều kiện vào rổ: $x = 10\\ \\text{m}$, $y = 3,05 - 2 = 1,05\\ \\text{m}$.",
+        "Bước 4: Giải hệ để tìm $t$ và $v_0$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương trình chuyển động ném xiên",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Lập phương trình x(t), y(t)",
+              "expected_outcome": "$x = \\frac{\\sqrt{2}}{2}v_0 t$; $y = \\frac{\\sqrt{2}}{2}v_0 t - 4,9t^2$ với gốc tại điểm ném.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Điều kiện bóng vào rổ",
+              "expected_outcome": "$x = 10\\ \\text{m}$ và $y = 3,05 - 2 = 1,05\\ \\text{m}$ (độ cao rổ trừ độ cao điểm ném).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải tìm vận tốc",
+              "expected_outcome": "Thay $x = 10$ vào $y$ được $4,9t^2 = 10 - 1,05 \\Rightarrow t \\approx 1,35\\ \\text{s}$; suy ra $v_0 \\approx 10,46\\ \\text{m/s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng $y = 3,05\\ \\text{m}$ mà không trừ độ cao điểm ném $2\\ \\text{m}$.",
+        "Nhầm góc ném (dùng $\\cos 45^\\circ$ cho cả hai phương mà không dùng $\\sin 45^\\circ$ cho $y$).",
+        "Quên số hạng $-\\frac{1}{2}gt^2$ trong phương trình theo phương thẳng đứng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B12_012",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 12: Chuyển động ném",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-12-trang-21-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động ném xiên",
+        "mô tô bay",
+        "thời gian lên cao nhất",
+        "tầm xa"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 12: Chuyển động ném. Bài tập mô tô rời đỉnh dốc nghiêng 30 độ với vận tốc 14 m/s bay qua các ô tô dài 3,2 m, g = 10 m/s2. Yêu cầu tính thời gian đến độ cao cực đại và số ô tô nhiều nhất bay qua. Phương pháp là coi như ném xiên góc 30 độ và dùng công thức tầm xa."
+    },
+    "raw_data": {
+      "raw_problem": "Một diễn viên biểu diễn mô tô bay đang phóng xe trên mặt dốc nằm nghiêng $30^\\circ$ để bay qua các ô tô như trong Hình 12.3. Biết vận tốc của xe mô tô khi rời khỏi đỉnh dốc là $14\\ \\text{m/s}$. Chiều cao của ô tô bằng chiều cao của dốc, chiều dài của ô tô là $3,2\\ \\text{m}$. Lấy $g = 10\\ \\text{m/s}^2$. a) Tính thời gian từ khi xe rời đỉnh dốc tới khi đạt độ cao cực đại. b) Mô tô có thể bay qua được nhiều nhất là bao nhiêu ô tô?",
+      "official_solution": "Chuyển động của mô tô bay được coi như chuyển động ném xiên góc $30^\\circ$ so với phương nằm ngang, với vận tốc ban đầu $v_0 = 14\\ \\text{m/s}$. a) Thời gian từ khi xe rời đỉnh dốc tới khi đạt độ cao cực đại: $t = \\frac{v_0\\sin\\alpha}{g} = \\frac{14 \\cdot \\sin 30^\\circ}{10} = 0,7\\ \\text{s}$. b) Tầm xa của mô tô bay tính từ vị trí xe rời đỉnh dốc: $L = \\frac{v_0^2\\sin 2\\alpha}{g} = \\frac{14^2 \\sin(2 \\cdot 30^\\circ)}{10} \\approx 16,97\\ \\text{m}$. Vậy mô tô có thể bay qua nhiều nhất 5 xe ô tô (vì mỗi xe ô tô dài $3,2\\ \\text{m}$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô tô rời dốc như vật ném xiên với góc $30^\\circ$; thời gian lên điểm cao nhất $t = \\frac{v_0\\sin\\alpha}{g}$; tầm xa $L = \\frac{v_0^2\\sin 2\\alpha}{g}$; số ô tô bay qua là phần nguyên của $\\frac{L}{3,2}$.",
+      "final_answer": "$a)$ $t = 0,7\\ \\text{s}$; $b)$ $L \\approx 16,97\\ \\text{m}$ nên bay qua được nhiều nhất $5$ ô tô.",
+      "strategy_steps": [
+        "Bước 1: Coi chuyển động là ném xiên với $\\alpha = 30^\\circ$, $v_0 = 14\\ \\text{m/s}$.",
+        "Bước 2: Tính $t = \\frac{v_0\\sin\\alpha}{g}$.",
+        "Bước 3: Tính tầm xa $L = \\frac{v_0^2\\sin 2\\alpha}{g}$.",
+        "Bước 4: Chia $L$ cho chiều dài ô tô $3,2\\ \\text{m}$ và lấy phần nguyên."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Công thức chuyển động ném xiên",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "$t = \\frac{14 \\cdot \\sin 30^\\circ}{10} = 0,7\\ \\text{s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tầm xa",
+              "expected_outcome": "$L = \\frac{14^2 \\sin 60^\\circ}{10} \\approx 16,97\\ \\text{m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "$\\frac{16,97}{3,2} \\approx 5,3$ nên mô tô bay qua được nhiều nhất $5$ ô tô.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng $L = \\frac{v_0^2\\sin\\alpha}{g}$ (thiếu góc gấp đôi).",
+        "Làm tròn lên 6 ô tô vì lấy $5,3$ làm tròn lên.",
+        "Tính thời gian lên cao nhất bằng $\\frac{v_0}{g}$ (bỏ $\\sin\\alpha$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B12_013",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 12: Chuyển động ném",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-13-trang-21-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị vận tốc - thời gian",
+        "quả bóng nảy",
+        "rơi tự do",
+        "gia tốc"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 12: Chuyển động ném. Bài tập đồ thị vận tốc - thời gian Hình 12.4 của quả bóng thả rơi không vận tốc đầu rồi nảy lên: mô tả chuyển động, giải thích độ dốc, ý nghĩa diện tích, rồi tính vận tốc trước và sau va chạm và gia tốc khi tiếp xúc đất. Phương pháp là dùng v = căn(2gh) và a = Δv/Δt."
+    },
+    "raw_data": {
+      "raw_problem": "Hình 12.4 vẽ đồ thị vận tốc - thời gian của chuyển động của một quả bóng được thả rơi không vận tốc ban đầu. 1. a) Hãy mô tả chuyển động của quả bóng từ A đến B và từ D đến E. b) Tại sao độ dốc của đường AB bằng độ dốc của đường DE? c) Độ lớn của diện tích hình ABC bằng độ lớn của đại lượng nào của chuyển động? d) Tại sao diện tích hình ABC lớn hơn diện tích hình CDE? 2. Quả bóng được thả từ độ cao $1,2\\ \\text{m}$. Sau khi chạm đất, nó nảy lên tới độ cao $0,8\\ \\text{m}$. Thời gian bóng tiếp xúc với mặt đất giữa B và D là $0,16\\ \\text{s}$ (Vì thời gian này quá nhỏ nên trong hình vẽ đã bỏ qua). Coi sức cản của không khí là không đáng kể, lấy $g = 10\\ \\text{m/s}^2$. a) Tính vận tốc của quả bóng ngay trước khi tiếp đất và ngay sau khi nảy lên. b) Tính gia tốc của quả bóng trong thời gian tiếp xúc với đất.",
+      "official_solution": "1. a) Mô tả chuyển động của quả bóng: Từ A đến B: tại A là vị trí bóng được thả rơi ($v_A = 0$), bóng chuyển động nhanh dần đều theo chiều từ trên xuống dưới và chạm đất tại B. Từ D đến E: sau khi chạm đất, bóng đổi chiều chuyển động, rồi chuyển động chậm dần đều theo chiều từ dưới lên trên. Bóng đạt độ cao cực đại tại E ($v_E = 0$). b) Vì trong quá trình bóng rơi xuống và bay lên thì nó có cùng gia tốc $g$, nên đồ thị vận tốc - thời gian của hai quá trình này có độ dốc như nhau. c) Độ lớn của diện tích hình ABC bằng quãng đường chuyển động của quả bóng từ lúc bắt đầu thả rơi đến lúc nó chạm đất. d) Vì độ lớn vận tốc của bóng ngay sau khi chạm đất nhỏ hơn độ lớn vận tốc của bóng ngay trước khi chạm đất, tức là đã có sự hao phí năng lượng trong quá trình bóng chạm đất, nên quãng đường chuyển động khi bóng rơi xuống (A đến B) lớn hơn quãng đường chuyển động khi bóng nảy lên (D đến E) dẫn tới diện tích hình ABC lớn hơn diện tích hình CDE. 2. a) Vận tốc của quả bóng ngay trước khi tiếp đất: $v_1 = \\sqrt{2gh_1} = \\sqrt{2 \\cdot 10 \\cdot 1,2} \\approx 4,9\\ \\text{m/s}$. Vận tốc của quả bóng ngay sau khi nảy lên: $v_2 = -\\sqrt{2gh_2} = -\\sqrt{2 \\cdot 10 \\cdot 0,8} = -4\\ \\text{m/s}$. b) Gia tốc của quả bóng trong thời gian tiếp xúc với đất: $a = \\frac{v_2 - v_1}{t} = \\frac{-4 - 4,9}{0,16} \\approx -55,6\\ \\text{m/s}^2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quả bóng rơi và nảy lên chịu gia tốc $g$ nên đồ thị $v$-$t$ có cùng độ dốc; diện tích dưới đồ thị bằng quãng đường; vận tốc trước và sau va chạm tính từ $v = \\sqrt{2gh}$, gia tốc khi va chạm $a = \\frac{\\Delta v}{\\Delta t}$ với chiều dương đã chọn.",
+      "final_answer": "$1a)$ A đến B: nhanh dần đều chiều xuống; D đến E: chuyển động chậm dần đều chiều lên, dừng tại E; $1b)$ cùng gia tốc $g$ nên cùng độ dốc; $1c)$ quãng đường từ lúc thả đến lúc chạm đất; $1d)$ bóng mất năng lượng khi va chạm nên nảy lên thấp hơn, quãng đường D đến E nhỏ hơn; $2a)$ $v_1 \\approx 4,9\\ \\text{m/s}$, $v_2 = -4\\ \\text{m/s}$; $2b)$ $a \\approx -55,6\\ \\text{m/s}^2$.",
+      "strategy_steps": [
+        "Bước 1: Mô tả hai đoạn AB và DE theo chiều chuyển động và tính chất nhanh dần hay chậm dần.",
+        "Bước 2: Giải thích độ dốc bằng gia tốc $g$ và ý nghĩa diện tích bằng quãng đường.",
+        "Bước 3: So sánh vận tốc trước và sau va chạm để giải thích sự hao phí năng lượng.",
+        "Bước 4: Tính $v_1$, $v_2$ từ $v = \\sqrt{2gh}$ và gia tốc từ $a = \\frac{v_2 - v_1}{t}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích đồ thị v-t và tính gia tốc khi va chạm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý 1a",
+              "expected_outcome": "Từ A đến B: thả rơi không vận tốc đầu, nhanh dần đều theo chiều xuống, chạm đất tại B. Từ D đến E: sau khi chạm đất bóng đổi chiều, chuyển động chậm dần đều đi lên và dừng tại E ($v_E = 0$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý 1b",
+              "expected_outcome": "Cả hai quá trình bóng đều chỉ chịu trọng lực nên có cùng gia tốc $g$; độ dốc của đồ thị $v$-$t$ bằng gia tốc nên hai đoạn AB và DE song song.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý 1c",
+              "expected_outcome": "Diện tích hình ABC bằng quãng đường (độ cao) bóng đi được từ lúc thả đến lúc chạm đất.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý 1d",
+              "expected_outcome": "Vận tốc ngay sau va chạm có độ lớn nhỏ hơn trước va chạm (hao phí năng lượng) nên bóng nảy lên thấp hơn, quãng đường D đến E nhỏ hơn A đến B, nên diện tích CDE nhỏ hơn ABC.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Kiểm tra ý 2a",
+              "expected_outcome": "$v_1 = \\sqrt{2 \\cdot 10 \\cdot 1,2} \\approx 4,9\\ \\text{m/s}$; $v_2 = -\\sqrt{2 \\cdot 10 \\cdot 0,8} = -4\\ \\text{m/s}$ (chọn chiều xuống là dương).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Kiểm tra ý 2b",
+              "expected_outcome": "$a = \\frac{v_2 - v_1}{t} = \\frac{-4 - 4,9}{0,16} \\approx -55,6\\ \\text{m/s}^2$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng $v = \\sqrt{\\frac{2h}{g}}$ (thiếu hoặc sai công thức) nên ra $v \\approx 0,49\\ \\text{m/s}$.",
+        "Quên đổi dấu vận tốc sau va chạm nên tính $a = \\frac{4 - 4,9}{0,16}$.",
+        "Cho rằng bóng không mất năng lượng nên hai diện tích ABC và CDE bằng nhau."
+      ]
+    }
+  }
+]

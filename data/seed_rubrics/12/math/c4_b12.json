@@ -1,0 +1,631 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C04_B12_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-4-11-trang-12-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 4: Nguyên hàm và tích phân",
+      "sub_topic": "Bài 12: Tích phân",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Sử dụng ý nghĩa hình học của tích phân, tính:\na) $\\munderover{0}^{3}{\\int }2x+1dx$ ;\nb) $\\munderover{0}^{4}{\\int }\\sqrt{16−x^{2}}dx$ .",
+      "official_solution": "a) Ta có tích phân cần tính chính là diện tích của hình thang OABC, có đáy lớn AB = 7, đáy nhỏ CO = 1, đường cao OA = 3.\nDo đó, $\\munderover{0}^{3}{\\int }2x+1dx$ = S _{OABC} = $\\frac{1}{2}AB+COOA=\\frac{1}{2}(7 + 1).3 = 12.$\nb) Tích phân cần tích chính là diện tích của $\\frac{1}{4}$ hình tròn có tâm tại gốc tọa độ O và bán kính R = 4 (phần nằm ở góc phần tư thứ nhất của mặt phẳng tọa độ).\nDo đó, $\\munderover{0}^{4}{\\int }\\sqrt{16−x^{2}}dx$ = $\\frac{1}{4}.\\pi.4^{2} = 4\\pi.$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Ý nghĩa hình học của tích phân",
+      "final_answer": "$a)$ 12; $b)$ 4\\pi.",
+      "strategy_steps": [
+        "Bước 1: Xác định hình dạng của diện tích cần tính cho từng tích phân.",
+        "Bước 2: Tính diện tích hình thang cho ý a).",
+        "Bước 3: Tính diện tích phần tư của hình tròn cho ý b)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính diện tích hình học",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính diện tích hình thang OABC cho ý a",
+              "expected_outcome": "Diện tích hình thang OABC = 12",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính diện tích phần tư của hình tròn cho ý b",
+              "expected_outcome": "Diện tích phần tư hình tròn = 4\\pi",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa diện tích hình thang và hình chữ nhật.",
+        "Không xác định đúng bán kính của hình tròn.",
+        "Sai sót trong việc tính toán diện tích."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "tích phân",
+        "diện tích hình thang",
+        "diện tích hình tròn"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Tích phân. Yêu cầu chính của bài toán: Tính diện tích hình học từ tích phân. Phương pháp giải then chốt: Tính diện tích hình học."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C04_B12_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-4-12-trang-12-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 4: Nguyên hàm và tích phân",
+      "sub_topic": "Bài 12: Tích phân",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho $\\munderover{0}^{5}{\\int }fxdx=6$  và $\\munderover{0}^{5}{\\int }gxdx=2$ . Hãy tính:\na) $\\munderover{0}^{5}{\\int }2fx+3gxdx$ ;\nb) $\\munderover{0}^{5}{\\int }2fx−3gxdx$ .",
+      "official_solution": "a) $\\munderover{0}^{5}{\\int }2fx+3gxdx$  = $2\\munderover{0}^{5}{\\int }fxdx+3\\munderover{0}^{5}{\\int }gxdx$ = 2.6 + 3.2 = 18.\nb) $\\munderover{0}^{5}{\\int }2fx−3gxdx$  = $2\\munderover{0}^{5}{\\int }fxdx−3\\munderover{0}^{5}{\\int }gxdx$ = 2.6 – 3.2 = 6."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính tích phân của hàm số với hệ số.",
+      "final_answer": "$a)$ 18; $b)$ 6.",
+      "strategy_steps": [
+        "Bước 1: Sử dụng tính chất của tích phân để tách các hệ số ra ngoài.",
+        "Bước 2: Thay thế giá trị của các tích phân đã cho vào biểu thức.",
+        "Bước 3: Tính toán kết quả cho từng ý."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính tích phân",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính $\\munderover{0}^{5}{\\int }2fx+3gxdx$",
+              "expected_outcome": "18",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính $\\munderover{0}^{5}{\\int }2fx−3gxdx$",
+              "expected_outcome": "6",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không tách hệ số ra ngoài tích phân.",
+        "Nhầm lẫn trong việc thay thế giá trị của các tích phân đã cho."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "tích phân",
+        "hàm số",
+        "tính tích phân",
+        "hệ số"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Tích phân. Yêu cầu chính của bài toán: Tính các tích phân có hệ số. Phương pháp giải then chốt: Sử dụng tính chất của tích phân."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C04_B12_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-4-13-trang-12-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 4: Nguyên hàm và tích phân",
+      "sub_topic": "Bài 12: Tích phân",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "tích phân",
+        "nguyên hàm",
+        "Toán 12"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Tích phân. Yêu cầu chính của bài toán: Tính các tích phân. Phương pháp giải then chốt: Sử dụng định nghĩa và tính chất của tích phân."
+    },
+    "raw_data": {
+      "raw_problem": "Tính các tích phân sau:\na) $\\munderover{0}^{1}{\\int }1−2x^{2}dx$ ;\nb) $\\munderover{1}^{4}{\\int }\\frac{x−2}{\\sqrt{x}}dx$ .",
+      "official_solution": "a) $\\munderover{0}^{1}{\\int }1−2x^{2}dx$  = $\\munderover{0}^{1}{\\int }1−4x+4x^{2}dx$ = $x−2x^{2}+\\frac{4}{3}x^{3}|_{0}^{1}$ = $\\frac{1}{3}$ .\nb) $\\munderover{1}^{4}{\\int }\\frac{x−2}{\\sqrt{x}}dx$  = $\\munderover{1}^{4}{\\int }\\sqrt{x}−\\frac{2}{\\sqrt{x}}dx$ = $\\munderover{1}^{4}{\\int }\\sqrt{x}−2.x^{\\frac{−1}{2}}dx$ = $\\frac{2}{3}x\\sqrt{x}−4\\sqrt{x}|_{1}^{4}$ = $\\frac{2}{3}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính tích phân bằng phương pháp nguyên hàm.",
+      "final_answer": "$a)$ $\\frac{1}{3}$; $b)$ $\\frac{2}{3}$.",
+      "strategy_steps": [
+        "Bước 1: Đối với ý a), biến đổi biểu thức tích phân thành dạng có thể tính được.",
+        "Bước 2: Tính tích phân cho ý a) và thay vào giới hạn.",
+        "Bước 3: Đối với ý b), biến đổi biểu thức tích phân thành dạng có thể tính được.",
+        "Bước 4: Tính tích phân cho ý b) và thay vào giới hạn."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính tích phân bằng nguyên hàm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tích phân cho ý a)",
+              "expected_outcome": "$\\frac{1}{3}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tích phân cho ý b)",
+              "expected_outcome": "$\\frac{2}{3}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên thay giới hạn khi tính tích phân.",
+        "Nhầm lẫn trong việc tính nguyên hàm.",
+        "Không biến đổi đúng biểu thức trước khi tính tích phân."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C04_B12_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-4-14-trang-13-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 4: Nguyên hàm và tích phân",
+      "sub_topic": "Bài 12: Tích phân",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "tích phân",
+        "nguyên hàm",
+        "Toán 12"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Tích phân. Yêu cầu chính của bài toán: Tính các tích phân. Phương pháp giải then chốt: Sử dụng định nghĩa và tính chất của tích phân."
+    },
+    "raw_data": {
+      "raw_problem": "Tính các tích phân sau:\na) $\\munderover{0}^{2}{\\int }2x−1dx$ ;\nb) $\\munderover{−2}^{3}{\\int }x−1dx$ .",
+      "official_solution": "a) $\\munderover{0}^{2}{\\int }2x−1dx$  = $\\munderover{0}^{\\frac{1}{2}}{\\int }2x−1dx+\\munderover{\\frac{1}{2}}^{2}{\\int }2x−1dx$ = $\\munderover{0}^{\\frac{1}{2}}{\\int }1−2xdx+\\munderover{\\frac{1}{2}}^{2}{\\int }2x−1dx$ = $x−x^{2}|_{0}^{\\frac{1}{2}}+x^{2}−x|_{\\frac{1}{2}}^{2}$ = $\\frac{5}{2}$ .\nb) $\\munderover{−2}^{3}{\\int }x−1dx$ = $\\munderover{−2}^{1}{\\int }x−1dx+\\munderover{1}^{3}{\\int }x−1dx$ = $\\munderover{−2}^{1}{\\int }1−xdx+\\munderover{1}^{3}{\\int }x−1dx$ = $x−\\frac{1}{2}x^{2}|_{−2}^{1}+\\frac{1}{2}x^{2}−x|_{1}^{3}$ = $1^{2} − \\frac{1}{2}.1^{2} – (−2) + \\frac{1}{2}.(−2)^{2} + \\frac{1}{2}.3^{2} – 3 − \\frac{1}{2}.1^{2} + 1.$ = $\\frac{13}{2}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính tích phân xác định.",
+      "final_answer": "$a)$ $\\frac{5}{2}$; $b)$ $\\frac{13}{2}$.",
+      "strategy_steps": [
+        "Bước 1: Phân tích từng tích phân thành các phần nhỏ hơn nếu cần.",
+        "Bước 2: Tính từng tích phân theo định nghĩa và tính chất của tích phân.",
+        "Bước 3: Kết hợp các kết quả để có đáp số cuối cùng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính tích phân xác định",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tích phân $\\munderover{0}^{2}{\\int }2x−1dx$",
+              "expected_outcome": "$\\frac{5}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tích phân $\\munderover{−2}^{3}{\\int }x−1dx$",
+              "expected_outcome": "$\\frac{13}{2}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính giới hạn của tích phân.",
+        "Sử dụng sai công thức tính tích phân.",
+        "Quên dấu khi tính toán các biểu thức."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C04_B12_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-4-15-trang-13-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 4: Nguyên hàm và tích phân",
+      "sub_topic": "Bài 12: Tích phân",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Tính các tích phân sau:\na) $\\munderover{0}^{\\frac{\\pi}{2}}{\\int }3cosx+2sinxdx$ ;\nb) $\\munderover{\\frac{\\pi}{6}}^{\\frac{\\pi}{4}}{\\int }\\frac{1}{cos^{2}x}−\\frac{1}{sin^{2}x}dx$ .",
+      "official_solution": "a) $\\munderover{0}^{\\frac{\\pi}{2}}{\\int }3cosx+2sinxdx$  = $\\munderover{0}^{\\frac{\\pi}{2}}{\\int }3cosxdx+\\munderover{0}^{\\frac{\\pi}{2}}{\\int }2sinxdx$ = $3sinx_{0}^{^{\\frac{\\pi}{2}}}−2cosx_{0}^{^{\\frac{\\pi}{2}}}$ = $3sin\\frac{\\pi}{2}−3sin0−2cos\\frac{\\pi}{2}+2cos0$ = 5.\nb) $\\munderover{\\frac{\\pi}{6}}^{\\frac{\\pi}{4}}{\\int }\\frac{1}{cos^{2}x}−\\frac{1}{sin^{2}x}dx$  = $\\munderover{\\frac{\\pi}{6}}^{\\frac{\\pi}{4}}{\\int }\\frac{1}{cos^{2}x}dx−\\munderover{\\frac{\\pi}{6}}^{\\frac{\\pi}{4}}{\\int }\\frac{1}{sin^{2}x}dx$ = $tanx_{_{\\frac{\\pi}{6}}}^{^{\\frac{\\pi}{4}}}−cotx_{_{\\frac{\\pi}{6}}}^{^{\\frac{\\pi}{4}}}$ = $tan\\frac{\\pi}{4}−tan\\frac{\\pi}{6}−cot\\frac{\\pi}{4}+cot\\frac{\\pi}{6}$ = 2 − $\\frac{4\\sqrt{3}}{3}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tích phân và ứng dụng của nó trong việc tính diện tích dưới đường cong.",
+      "final_answer": "$a)$ 5; $b)$ 2 − $\\frac{4\\sqrt{3}}{3}$.",
+      "strategy_steps": [
+        "Bước 1: Tính tích phân $\\munderover{0}^{\\frac{\\pi}{2}}{\\int }3cosx+2sinxdx$ bằng cách tách thành hai tích phân riêng.",
+        "Bước 2: Tính từng tích phân và thay vào công thức.",
+        "Bước 3: Tính tích phân $\\munderover{\\frac{\\pi}{6}}^{\\frac{\\pi}{4}}{\\int }\\frac{1}{cos^{2}x}−\\frac{1}{sin^{2}x}dx$ và áp dụng các công thức lượng giác.",
+        "Bước 4: Kết hợp kết quả để có đáp số cuối cùng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính tích phân",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tích phân $\\munderover{0}^{\\frac{\\pi}{2}}{\\int }3cosx+2sinxdx$",
+              "expected_outcome": "Kết quả là 5.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tích phân $\\munderover{\\frac{\\pi}{6}}^{\\frac{\\pi}{4}}{\\int }\\frac{1}{cos^{2}x}−\\frac{1}{sin^{2}x}dx$",
+              "expected_outcome": "Kết quả là 2 − $\\frac{4\\sqrt{3}}{3}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính các giá trị biên của hàm lượng giác.",
+        "Quên tách các tích phân thành từng phần riêng biệt.",
+        "Sử dụng sai công thức lượng giác trong quá trình tính toán."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "tích phân",
+        "nguyên hàm",
+        "hàm lượng giác",
+        "tính tích phân"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Tích phân. Yêu cầu chính của bài toán: Tính các tích phân đã cho. Phương pháp giải then chốt: Tính tích phân bằng cách tách thành các phần riêng biệt."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C04_B12_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-4-16-trang-13-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 4: Nguyên hàm và tích phân",
+      "sub_topic": "Bài 12: Tích phân",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Tính các tích phân sau:\na) $\\munderover{0}^{1}{\\int }3^{x}−2e^{x}dx$ ;\nb) $\\munderover{0}^{1}{\\int }\\frac{e^{x}−1^{2}}{2e^{x}}dx$ .",
+      "official_solution": "a) $\\munderover{0}^{1}{\\int }3^{x}−2e^{x}dx$  = $\\munderover{0}^{1}{\\int }3^{x}dx−\\munderover{0}^{1}{\\int }2e^{x}dx$ = $\\frac{3^{x}}{\\ln3}_{0}^{1}−2e^{x}_{0}^{1}$ = $\\frac{2}{\\ln3}−2e+2$ .\nb) $\\munderover{0}^{1}{\\int }\\frac{e^{x}−1^{2}}{2e^{x}}dx$  = $\\munderover{0}^{1}{\\int }\\frac{e^{2x}−2e^{x}+1}{2e^{x}}dx$ = $\\frac{1}{2}\\munderover{0}^{1}{\\int }e^{x}−2+e^{−x}dx$ = $\\frac{1}{2}e^{x}−2x−e^{−x}_{0}^{1}$ =  $\\frac{e−2−e^{−1}}{2}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tích phân và nguyên hàm.",
+      "final_answer": "$a)$ $\\frac{2}{\\ln3}−2e+2$; $b)$ $\\frac{e−2−e^{−1}}{2}$.",
+      "strategy_steps": [
+        "Bước 1: Tách các tích phân thành các phần riêng biệt.",
+        "Bước 2: Tính từng tích phân theo công thức nguyên hàm.",
+        "Bước 3: Thay giới hạn vào các kết quả đã tính.",
+        "Bước 4: Tổng hợp kết quả cuối cùng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính tích phân",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tích phân $\\munderover{0}^{1}{\\int }3^{x}dx$",
+              "expected_outcome": "$\\frac{3^{x}}{\\ln3}_{0}^{1}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tích phân $\\munderover{0}^{1}{\\int }2e^{x}dx$",
+              "expected_outcome": "$2e^{x}_{0}^{1}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính tích phân $\\munderover{0}^{1}{\\int }\\frac{e^{x}−1^{2}}{2e^{x}}dx$",
+              "expected_outcome": "$\\frac{1}{2}\\munderover{0}^{1}{\\int }e^{2x}−2e^{x}+1$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính giới hạn của tích phân.",
+        "Sử dụng sai công thức nguyên hàm.",
+        "Quên thay giới hạn vào kết quả cuối cùng."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "tích phân",
+        "nguyên hàm",
+        "Toán 12",
+        "Chương 4"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Tích phân. Yêu cầu chính của bài toán: Tính các tích phân. Phương pháp giải then chốt: Tính tích phân bằng cách sử dụng công thức nguyên hàm."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C04_B12_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-4-17-trang-13-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 4: Nguyên hàm và tích phân",
+      "sub_topic": "Bài 12: Tích phân",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Lợi nhuận biên của một sản phẩm được mô hình hóa bởi\nP ' (x) = −0,0005x + 12,2.\na) Tìm sự thay đổi lợi nhuận khi doanh số bán hàng tăng từ 100 lên 101 đơn vị.\nb) Tìm sự thay đổi lợi nhuận khi doanh số bán hàng tăng từ 100 lên 110 đơn vị.",
+      "official_solution": "a) Sự thay đổi lợi nhuận khi doanh số bán hàng tăng từ 100 lên 101 đơn vị là:\n$\\munderover{100}^{101}{\\int }P^{'}xdx=\\munderover{100}^{101}{\\int }−0,0005x+12,2dx$\n= $−0,0005.\\frac{x^{2}}{2}+12,2x_{100}^{101}$  = 12,14975.\nb) Sự thay đổi lợi nhuận khi doanh số bán hàng tăng từ 100 lên 110 đơn vị là:\n$\\munderover{100}^{110}{\\int }P^{'}xdx=\\munderover{100}^{110}{\\int }−0,0005x+12,2dx$\n= $−0,0005.\\frac{x^{2}}{2}+12,2x_{100}^{110}$  = 121,475."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tích phân và sự thay đổi lợi nhuận.",
+      "final_answer": "$a)$ 12,14975; $b)$ 121,475.",
+      "strategy_steps": [
+        "Bước 1: Xác định công thức lợi nhuận biên và thiết lập tích phân cho từng khoảng.",
+        "Bước 2: Tính tích phân từ 100 đến 101 cho ý a và từ 100 đến 110 cho ý b.",
+        "Bước 3: Tính giá trị của các biểu thức tích phân để tìm sự thay đổi lợi nhuận."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính tích phân để tìm sự thay đổi lợi nhuận",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tích phân cho ý a",
+              "expected_outcome": "12,14975",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tích phân cho ý b",
+              "expected_outcome": "121,475",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc thiết lập giới hạn tích phân.",
+        "Tính sai giá trị của các biểu thức tích phân."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "tích phân",
+        "lợi nhuận biên",
+        "doanh số bán hàng",
+        "sự thay đổi lợi nhuận"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Tích phân. Yêu cầu chính của bài toán: Tìm sự thay đổi lợi nhuận khi doanh số bán hàng tăng. Phương pháp giải then chốt: Tính tích phân."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C04_B12_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-4-18-trang-13-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 4: Nguyên hàm và tích phân",
+      "sub_topic": "Bài 12: Tích phân",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Tìm chi phí trung bình trên mỗi đơn vị sản phẩm trong khoảng thời gian hai năm nếu chi phí cho mỗi đơn vị được tính bởi c(t) = 0,005t ^{2} + 0,02t + 12,5 với 0 ≤ t ≤ 24, tính theo tháng.",
+      "official_solution": "Chi phí trung bình trên mỗi đơn vị sản phẩm trong khoảng thời gian hai năm là: $\\frac{1}{24}\\underover{0}^{24}{\\int }c(t)dt$  = $\\frac{1}{24}\\underover{0}^{24}{\\int }(0,005t^{2}+0,02t+12,5)dt$ = $\\frac{1}{24}\\left(0,005\\frac{t^{3}}{3}+0,01t^{2}+12,5t\\right)\\bigg|_{0}^{24}$ = 13,7."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chi phí trung bình từ hàm chi phí.",
+      "final_answer": "$a)$ 13,7.",
+      "strategy_steps": [
+        "Bước 1: Thiết lập hàm chi phí c(t) và khoảng thời gian tính toán.",
+        "Bước 2: Tính tích phân của hàm chi phí từ 0 đến 24.",
+        "Bước 3: Chia kết quả tích phân cho 24 để tìm chi phí trung bình."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính tích phân",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tích phân $\\int_{0}^{24} c(t) dt$",
+              "expected_outcome": "$\\frac{1}{24}\\left(0,005\\frac{t^{3}}{3}+0,01t^{2}+12,5t\\right)\\bigg|_{0}^{24}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chia kết quả tích phân cho 24",
+              "expected_outcome": "13,7",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không tính đúng giới hạn của tích phân.",
+        "Nhầm lẫn trong việc chia kết quả cho 24.",
+        "Sử dụng sai công thức tích phân."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "chi phí trung bình",
+        "tích phân",
+        "hàm chi phí"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Tính chi phí trung bình từ hàm chi phí. Yêu cầu chính của bài toán: Tìm chi phí trung bình trên mỗi đơn vị sản phẩm trong khoảng thời gian hai năm. Phương pháp giải then chốt: Tính tích phân của hàm chi phí."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C04_B12_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-4-19-trang-13-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 4: Nguyên hàm và tích phân",
+      "sub_topic": "Bài 12: Tích phân",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "tích phân",
+        "chi phí",
+        "mô hình hóa",
+        "thời gian"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 12: Tích phân. Yêu cầu tính tổng chi phí mua và bảo trì thiết bị sau 1, 5 và 10 năm. Phương pháp giải then chốt là sử dụng tích phân để tính tổng chi phí."
+    },
+    "raw_data": {
+      "raw_problem": "Giả sử tổng chi phí mua và bảo trì một thiết bị trong x năm có thể được mô hình hóa bởi công thức C = 5 000 \\cdot 25 + 3 \\underover{0}^{x}{\\int }t^{\\frac{1}{4}}dt. Tính tổng chi phí sau: a) 1 năm; b) 5 năm; c) 10 năm.",
+      "official_solution": "a) Tổng chi phí sau một năm là: C = 5 000 \\cdot 25 + 3 \\underover{0}^{1}{\\int }t^{\\frac{1}{4}}dt = 5 000 \\cdot 25 + \\frac{12}{5}t^{\\frac{5}{4}}_{0}^{1} = 5 000 \\cdot 25 + \\frac{12}{5} - 0 = 137 000. b) Tổng chi phí sau 5 năm là: C = 5 000 \\cdot 25 + 3 \\underover{0}^{5}{\\int }t^{\\frac{1}{4}}dt = 5 000 \\cdot 25 + \\frac{12}{5}t^{\\frac{5}{4}}_{0}^{5} = 5 000 \\cdot 25 + \\frac{12}{5}5^{\\frac{5}{4}} - 0 \\approx 214 720,93. c) Tổng chi phí sau 10 năm là: C = 5 000 \\cdot 25 + 3 \\underover{0}^{10}{\\int }t^{\\frac{1}{4}}dt = 5 000 \\cdot 25 + \\frac{12}{5}t^{\\frac{5}{4}}_{0}^{10} = 5 000 \\cdot 25 + \\frac{12}{5}10^{\\frac{5}{4}} - 0 \\approx 338 393,53."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính tích phân để xác định tổng chi phí.",
+      "final_answer": "$a)$ 137000; $b)$ 214720,93; $c)$ 338393,53.",
+      "strategy_steps": [
+        "Bước 1: Xác định công thức tổng chi phí C.",
+        "Bước 2: Tính tích phân cho từng khoảng thời gian (1 năm, 5 năm, 10 năm).",
+        "Bước 3: Tính tổng chi phí cho từng trường hợp."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính tích phân",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tổng chi phí sau 1 năm",
+              "expected_outcome": "C = 137000",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tổng chi phí sau 5 năm",
+              "expected_outcome": "C \\approx 214720,93",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính tổng chi phí sau 10 năm",
+              "expected_outcome": "C \\approx 338393,53",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính tích phân.",
+        "Sai sót trong việc thay thế giới hạn tích phân.",
+        "Tính toán sai các giá trị sau khi tích phân."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C04_B12_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-4-20-trang-13-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 4: Nguyên hàm và tích phân",
+      "sub_topic": "Bài 12: Tích phân",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Vận tốc v của một vật rơi tự do từ trạng thái đứng yên được cho bởi công thức v(t) = 9,8t, trong đó vận tốc v tính bằng m/s và thời gian t tính bằng giây.\na) Biểu thị quãng đường vật đi được trong T giây đầu tiên dưới dạng tích phân.\nb) Tìm quãng đường vật đi được trong 5 giây đầu tiên.",
+      "official_solution": "a) Quãng đường vật đi được trong T giây đầu tiên là:\n$S=\\munderover{0}^{T}{\\int }vtdt=\\munderover{0}^{T}{\\int }9,8tdt$  (m).\nb) Quãng đường vật đi được trong 5 giây đầu tiên là:\n$S=\\munderover{0}^{5}{\\int }vtdt=\\munderover{0}^{5}{\\int }9,8tdt=4,9t^{2}_{0}^{5}=122,5$  (m)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tích phân để tính quãng đường đi được.",
+      "final_answer": "$a)$ S = \\munderover{0}^{T}{\\int }9,8tdt; $b)$ S = 122,5$ (m).",
+      "strategy_steps": [
+        "Bước 1: Xác định công thức vận tốc và thiết lập tích phân để tính quãng đường.",
+        "Bước 2: Tính tích phân cho quãng đường trong T giây.",
+        "Bước 3: Thay T = 5 vào công thức để tìm quãng đường trong 5 giây."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính tích phân",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tích phân quãng đường trong T giây",
+              "expected_outcome": "$S=\\munderover{0}^{T}{\\int }9,8tdt$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tích phân quãng đường trong 5 giây",
+              "expected_outcome": "$S=122,5$ (m)",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không xác định đúng giới hạn tích phân.",
+        "Nhầm lẫn trong việc tính tích phân.",
+        "Quên thay giá trị T vào công thức."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "tích phân",
+        "quãng đường",
+        "vận tốc",
+        "vật rơi tự do"
+      ],
+      "embedding_text": "Môn: Toán 12. Tích phân. Yêu cầu chính của bài toán là tính quãng đường đi được của vật rơi tự do. Phương pháp giải then chốt là sử dụng tích phân."
+    }
+  }
+]

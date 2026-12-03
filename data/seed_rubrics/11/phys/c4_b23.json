@@ -1,0 +1,162 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B23_001",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-23-1-trang-53-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 23: Điện trở. Định luật Ôm",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Đơn vị đo điện trở là",
+      "options": {
+        "A": "ôm ($\\Omega$).",
+        "B": "fara (F).",
+        "C": "henry (H).",
+        "D": "oát (W)."
+      },
+      "official_solution": "Đáp án đúng là A\nĐơn vị đo điện trở là ôm (Ω)"
+    },
+    "distilled_rubric": {
+      "core_concept": "Đơn vị đo điện trở trong hệ SI là ôm, kí hiệu là $\\Omega$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: ôm ($\\Omega$).",
+      "explanation": "Trong hệ đơn vị quốc tế (SI), đơn vị đo điện trở là ôm ($\\Omega$). Fara (F) là đơn vị điện dung, henry (H) là đơn vị độ tự cảm, oát (W) là đơn vị công suất.",
+      "common_pitfalls": "Nhầm lẫn giữa đơn vị điện trở ($\\Omega$) và đơn vị điện dung (F) hoặc công suất (W)."
+    },
+    "id": "VATLI_11_SBT_C04_B23_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B23_002",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-23-2-trang-53-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 23: Điện trở. Định luật Ôm",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu nào sau đây sai.",
+      "options": {
+        "A": "Điện trở có vạch màu là căn cứ để xác định trị số.",
+        "B": "Đối với điện trở nhiệt có hệ số dương, khi nhiệt độ tăng thì điện trở tăng.",
+        "C": "Đối với điện trở biến đổi theo điện áp, khi U tăng thì điện trở tăng.",
+        "D": "Đối với điện trở quang, khi ánh sáng thích hợp rọi vào thì điện trở giảm."
+      },
+      "official_solution": "Đáp án đúng là C\nC – sai"
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc tính hoạt động của các loại điện trở phi tuyến: điện trở nhiệt (PTC/NTC), điện trở biến đổi theo điện áp (varistor), quang điện trở (LDR).",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Đối với điện trở biến đổi theo điện áp, khi U tăng thì điện trở tăng.",
+      "explanation": "Đối với điện trở biến đổi theo điện áp (varistor), khi điện áp đặt vào hai đầu điện trở vượt quá một ngưỡng nhất định thì điện trở của nó giảm đột ngột (chứ không tăng) để dẫn dòng điện lớn xuống đất bảo vệ mạch điện. Do đó phát biểu C là sai.",
+      "common_pitfalls": "Hiểu nhầm nguyên lí bảo vệ quá áp của varistor (khi quá áp varistor dẫn điện mạnh tức điện trở giảm)."
+    },
+    "id": "VATLI_11_SBT_C04_B23_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B23_003",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-23-3-trang-53-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 23: Điện trở. Định luật Ôm",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Đặc điểm của điện trở nhiệt có hệ số nhiệt điện trở",
+      "options": {
+        "A": "dương khi nhiệt độ tăng thì điện trở tăng.",
+        "B": "dương khi nhiệt độ tăng thì điện trở giảm.",
+        "C": "âm khi nhiệt độ tăng thì điện trở tăng.",
+        "D": "âm khi nhiệt độ tăng thì điện trở giảm về bằng 0."
+      },
+      "official_solution": "Đáp án đúng là A\nĐặc điểm của điện trở nhiệt có hệ số nhiệt điện trở dương khi nhiệt độ tăng thì điện trở tăng. Công thức điện trở R=ρlS nên khi nhiệt độ tăng thì điện trở suất tăng do đó điện trở tăng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc tính của nhiệt điện trở có hệ số nhiệt điện trở dương (PTC - Positive Temperature Coefficient): khi nhiệt độ tăng thì điện trở tăng.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: dương khi nhiệt độ tăng thì điện trở tăng.",
+      "explanation": "Điện trở nhiệt có hệ số nhiệt điện trở dương (PTC) có đặc tính: khi nhiệt độ môi trường tăng thì điện trở của nó tăng theo. Ngược lại, điện trở nhiệt có hệ số âm (NTC) thì khi nhiệt độ tăng điện trở sẽ giảm.",
+      "common_pitfalls": "Nhầm lẫn giữa nhiệt điện trở hệ số dương (PTC - nhiệt độ tăng thì R tăng) và hệ số âm (NTC - nhiệt độ tăng thì R giảm)."
+    },
+    "id": "VATLI_11_SBT_C04_B23_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B23_004",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-23-4-trang-53-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 23: Điện trở. Định luật Ôm",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nếu chiều dài và đường kính của một dây dẫn bằng đồng có tiết diện tròn được tăng lên gấp đôi thì điện trở của dây dẫn sẽ",
+      "options": {
+        "A": "không thay đổi.",
+        "B": "tăng lên hai lần.",
+        "C": "tăng lên gấp bốn lần.",
+        "D": "giảm đi hai lần."
+      },
+      "official_solution": "Đáp án đúng là D\nĐiện trở R=ρlS=ρlπd24 nên khi chiều dài và đường kính của một dây dẫn bằng đồng có tiết diện tròn được tăng lên gấp đôi thì điện trở của dây dẫn sẽ giảm đi 2 lần."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức điện trở dây dẫn hình trụ: $R = \\rho \\frac{l}{S} = \\rho \\frac{l}{\\frac{\\pi d^2}{4}} = \\frac{4\\rho l}{\\pi d^2}$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: giảm đi hai lần.",
+      "explanation": "Công thức tính điện trở dây dẫn: $R = \\rho \\frac{l}{S} = \\frac{4\\rho l}{\\pi d^2}$. Khi chiều dài $l$ tăng 2 lần ($l' = 2l$) và đường kính $d$ tăng 2 lần ($d' = 2d$):\n$$R' = \\frac{4\\rho (2l)}{\\pi (2d)^2} = \\frac{2}{4} \\cdot \\frac{4\\rho l}{\\pi d^2} = \\frac{1}{2} R$$\nNhư vậy, điện trở của dây dẫn giảm đi 2 lần.",
+      "common_pitfalls": "Quên rằng tiết diện tỉ lệ thuận với bình phương đường kính ($S \\sim d^2$), dẫn đến tính sai tỉ số thành không đổi."
+    },
+    "id": "VATLI_11_SBT_C04_B23_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B23_005",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-23-5-trang-53-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 23: Điện trở. Định luật Ôm",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Chọn biến đổi đúng trong các biến đổi sau.",
+      "options": {
+        "A": "$1\\ \\Omega = 0,001\\text{ k}\\Omega = 0,0001\\text{ M}\\Omega$.",
+        "B": "$10\\ \\Omega = 0,1\\text{ k}\\Omega = 0,00001\\text{ M}\\Omega$.",
+        "C": "$1\\text{ k}\\Omega = 1000\\ \\Omega = 0,01\\text{ M}\\Omega$.",
+        "D": "$1\\text{ M}\\Omega = 1000\\text{ k}\\Omega = 1\\,000\\,000\\ \\Omega$."
+      },
+      "official_solution": "Đáp án đúng là D\n1MΩ = 1000kΩ = 1000000Ω"
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy đổi các bội số và ước số của đơn vị điện trở ôm: $1\\text{ k}\\Omega = 10^3\\ \\Omega$, $1\\text{ M}\\Omega = 10^6\\ \\Omega = 10^3\\text{ k}\\Omega$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: $1\\text{ M}\\Omega = 1000\\text{ k}\\Omega = 1\\,000\\,000\\ \\Omega$.",
+      "explanation": "Ta có các mối liên hệ quy đổi tiền tố đơn vị:\n- $1\\text{ k}\\Omega = 10^3\\ \\Omega = 1000\\ \\Omega = 10^{-3}\\text{ M}\\Omega$\n- $1\\text{ M}\\Omega = 10^6\\ \\Omega = 1\\,000\\,000\\ \\Omega = 1000\\text{ k}\\Omega$.\nDo đó biểu thức biến đổi ở đáp án D là hoàn toàn chính xác.",
+      "common_pitfalls": "Nhầm lẫn các lũy thừa cơ số 10 (ví dụ nhầm $1\\ \\Omega = 10^{-4}\\text{ M}\\Omega$ thay vì $10^{-6}\\text{ M}\\Omega$)."
+    },
+    "id": "VATLI_11_SBT_C04_B23_005"
+  }
+]

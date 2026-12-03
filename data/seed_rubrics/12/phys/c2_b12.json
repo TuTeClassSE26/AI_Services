@@ -1,0 +1,490 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 12: Áp suất khí theo mô hình động học phân tử. Quan hệ giữa động năng phân tử và nhiệt độ",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-12-1-trang-36-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "áp suất",
+        "động năng",
+        "phân tử khí"
+      ],
+      "embedding_text": "Công thức nào sau đây không biểu diễn mối quan hệ giữa áp suất chất khí tác dụng lên thành bình và động năng trung bình của các phân tử khí?"
+    },
+    "raw_data": {
+      "raw_problem": "Công thức nào sau đây không biểu diễn mối quan hệ giữa áp suất chất khí tác dụng lên thành bình và động năng trung bình của các phân tử khí?",
+      "options": {
+        "A": "p=\\frac{2}{3}\\frac{N}{V}\\overline{E}_{d}.",
+        "B": "p=\\frac{2}{3}\\frac{N}{V}m\\overline{v^{2}}.",
+        "C": "p=\\frac{1}{3}\\frac{N}{V}m\\overline{v^{2}}.",
+        "D": "pV=\\frac{2}{3}N\\overline{E}_{d}."
+      },
+      "official_solution": "Đáp án đúng là B. Mối quan hệ giữa áp suất chất khí tác dụng lên thành bình và động năng trung bình của các phân tử khí được biểu diễn bằng các công thức: p=\\frac{1}{3}\\frac{N}{V}m\\overline{v^{2}}=\\frac{2}{3}\\frac{N}{V}\\overline{E}_{d}⇒pV=\\frac{2}{3}N\\overline{E}_{d}."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa áp suất và động năng trung bình của phân tử khí.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: p=\\frac{2}{3}\\frac{N}{V}m\\overline{v^{2}}.",
+      "explanation": "Công thức B không biểu diễn mối quan hệ đúng giữa áp suất và động năng trung bình của phân tử khí, trong khi các công thức A, C và D đều đúng.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các công thức áp suất và động năng."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B12_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 12: Áp suất khí theo mô hình động học phân tử. Quan hệ giữa động năng phân tử và nhiệt độ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-12-2-trang-37-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "áp suất khí",
+        "động năng phân tử",
+        "mô hình động học phân tử"
+      ],
+      "embedding_text": "Áp suất chất khí là một đại lượng thống kê vì..."
+    },
+    "raw_data": {
+      "raw_problem": "Từ các công thức tính áp suất chất khí trong Bài 12 SGK Vật lí 12 có thể nói áp suất chất khí là một đại lượng thống kê vì:",
+      "options": {
+        "A": "Công thức chỉ áp dụng được cho một tập hợp vô cùng lớn các phân tử khí.",
+        "B": "Công thức cho thấy áp suất phụ thuộc vào động năng trung bình của các phân tử khí.",
+        "C": "Công thức cho thấy áp suất chất khí không phụ thuộc vào tốc độ của từng phân tử.",
+        "D": "Tất cả các lí do kể trên."
+      },
+      "official_solution": "Đáp án đúng là D. Áp suất chất khí là một đại lượng thống kê vì: - Công thức chỉ áp dụng được cho một tập hợp vô cùng lớn các phân tử khí. - Công thức cho thấy áp suất phụ thuộc vào động năng trung bình của các phân tử khí. - Công thức cho thấy áp suất chất khí không phụ thuộc vào tốc độ của từng phân tử."
+    },
+    "distilled_rubric": {
+      "core_concept": "Áp suất chất khí và động năng phân tử",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Tất cả các lí do kể trên.",
+      "explanation": "Áp suất chất khí được xác định từ động năng trung bình của các phân tử khí và chỉ áp dụng cho một số lượng lớn phân tử, do đó nó là một đại lượng thống kê.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa áp suất và lực tác dụng của phân tử khí."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B12_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 12: Áp suất khí theo mô hình động học phân tử. Quan hệ giữa động năng phân tử và nhiệt độ",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-12-3-trang-37-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "động năng",
+        "nhiệt độ",
+        "khí lý tưởng"
+      ],
+      "embedding_text": "Phát biểu nào sau đây không phù hợp với bản chất của mối quan hệ giữa động năng trung bình của phân tử và nhiệt độ?"
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu nào sau đây không phù hợp với bản chất của mối quan hệ giữa động năng trung bình của phân tử và nhiệt độ?",
+      "options": {
+        "A": "Động năng trung bình của các phân tử khí tỉ lệ thuận với nhiệt độ.",
+        "B": "Động năng trung bình của các phân tử khí càng lớn thì nhiệt độ khí càng thấp.",
+        "C": "Nhiệt độ của khí càng cao thì động năng trung bình của các phân tử khí càng lớn.",
+        "D": "Nhiệt độ của khí tỉ lệ với động năng trung bình của các phân tử khí."
+      },
+      "official_solution": "Đáp án đúng là B. Động năng trung bình của các phân tử khí tỉ lệ thuận với nhiệt độ, \\overline{E_{d}}=\\frac{3}{2}kT."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa động năng trung bình của phân tử và nhiệt độ khí.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Động năng trung bình của các phân tử khí càng lớn thì nhiệt độ khí càng thấp.",
+      "explanation": "Phát biểu B sai vì động năng trung bình của các phân tử khí tỉ lệ thuận với nhiệt độ, tức là khi động năng tăng thì nhiệt độ cũng tăng.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa mối quan hệ tỉ lệ thuận và tỉ lệ nghịch."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B12_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 12: Áp suất khí theo mô hình động học phân tử. Quan hệ giữa động năng phân tử và nhiệt độ",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-12-4-trang-37-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt độ",
+        "động năng",
+        "khí lý tưởng"
+      ],
+      "embedding_text": "Công thức thể hiện mối quan hệ giữa nhiệt độ và động năng phân tử khí."
+    },
+    "raw_data": {
+      "raw_problem": "Công thức nào sau đây vừa thể hiện mối quan hệ toán học vừa thể hiện mối quan hệ vật lí giữa đại lượng nhiệt độ tuyệt đối của chất khí và động năng trung bình của các phân tử khí?",
+      "options": {
+        "A": "\\overline{E}=\\frac{2}{3}kT.",
+        "B": "T=\\frac{2}{3k}\\overline{E}_{d}.",
+        "C": "\\overline{E}=\\frac{2}{3}\\frac{R}{N_{A}}T.",
+        "D": "Cả 3 công thức trên."
+      },
+      "official_solution": "Đáp án đúng là B. \\overline{E_{d}}=\\frac{3}{2}kT\\Rightarrow T=\\frac{2}{3k}\\overline{E}_{d}."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa nhiệt độ và động năng trung bình của phân tử khí.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: T=\\frac{2}{3k}\\overline{E}_{d}.",
+      "explanation": "Công thức B thể hiện đúng mối quan hệ giữa nhiệt độ và động năng trung bình của phân tử khí, trong khi các công thức A và C không thể hiện mối quan hệ này một cách trực tiếp.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các công thức, không nhận ra mối quan hệ giữa nhiệt độ và động năng."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B12_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 12: Áp suất khí theo mô hình động học phân tử. Quan hệ giữa động năng phân tử và nhiệt độ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-12-5-trang-37-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "động năng trung bình",
+        "nhiệt độ",
+        "thuyết động học phân tử"
+      ],
+      "embedding_text": "Mối liên hệ giữa động năng trung bình của phân tử và nhiệt độ theo thuyết động học phân tử."
+    },
+    "raw_data": {
+      "raw_problem": "Hãy cho biết mối liên hệ giữa động năng trung bình của chuyển động tịnh tiến của phân tử với nhiệt độ. Theo quan điểm của thuyết động học phân tử thì nhiệt độ là gì?",
+      "official_solution": "Công thức \\overline{E}=\\frac{3}{2}kT cho thấy mối quan hệ toán học giữa độ lớn của động năng trung bình của phân tử với nhiệt độ tuyệt đối. Tuy nhiên thì về bản chất thì nhiệt độ phụ thuộc vào động năng trung bình của phân tử nên để biểu diễn mối quan hệ có tính nhân giữa hai đại lượng này thì dùng biểu thức: T=\\frac{2}{3k}\\overline{E}_{d}. Biểu thức này cho thấy T tỉ lệ với \\overline{E}_{d} nên có thể coi nhiệt độ tuyệt đối là số đo động năng trung bình phân tử theo một đơn vị khác."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối liên hệ giữa động năng trung bình của phân tử và nhiệt độ theo thuyết động học phân tử.",
+      "final_answer": "T=\\frac{2}{3k}\\overline{E}_{d}; \\overline{E}=\\frac{3}{2}kT.",
+      "strategy_steps": [
+        "Xác định công thức liên hệ giữa động năng và nhiệt độ.",
+        "Giải thích ý nghĩa của nhiệt độ trong thuyết động học phân tử."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích mối liên hệ giữa động năng và nhiệt độ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải thích công thức \\overline{E}=\\frac{3}{2}kT",
+              "expected_outcome": "Nêu rõ mối quan hệ giữa động năng trung bình và nhiệt độ.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích biểu thức T=\\frac{2}{3k}\\overline{E}_{d}",
+              "expected_outcome": "Chỉ ra rằng nhiệt độ tỉ lệ với động năng trung bình.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa động năng và nhiệt độ.",
+        "Không hiểu rõ về mối quan hệ tỉ lệ giữa các đại lượng."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B12_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 12: Áp suất khí theo mô hình động học phân tử. Quan hệ giữa động năng phân tử và nhiệt độ",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-12-6-trang-37-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt độ",
+        "helium",
+        "hydrogen",
+        "tốc độ trung bình"
+      ],
+      "embedding_text": "Ở nhiệt độ nào các phân tử khí helium có tốc độ trung bình của các phân tử hydrogen ở nhiệt độ 15 °C?"
+    },
+    "raw_data": {
+      "raw_problem": "Ở nhiệt độ nào các phân tử khí helium có tốc độ trung bình của các phân tử hydrogen ở nhiệt độ 15 °C?",
+      "official_solution": "Với hydrogen: \\overline{E}_{1}=\\frac{3}{2}kT_{1}=\\frac{1}{2}m_{1}v_{1}^{2} \\ (1). Với helium: \\overline{E}_{2}=\\frac{3}{2}kT_{2}=\\frac{1}{2}m_{2}v_{2}^{2} \\ (2). Vì \\ v_{1}=v_{2} \\ nên từ (1) và (2) suy ra: \\frac{T_{1}}{T_{2}}=\\frac{m_{1}}{m_{2}}=\\frac{M_{1}}{M_{2}}=\\frac{2}{4}⇒\\frac{15+273}{T_{2}}=\\frac{1}{2}⇒T_{2}=576K⇒t_{2}=303^{\\circ}\\text{C}."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa động năng phân tử và nhiệt độ trong khí lý tưởng.",
+      "final_answer": "T_{2} = 576K ⇒ t_{2} = 303^{\\circ}\\text{C}.",
+      "strategy_steps": [
+        "Bước 1: Sử dụng công thức động năng phân tử cho hydrogen và helium.",
+        "Bước 2: Thiết lập tỉ lệ giữa nhiệt độ và khối lượng phân tử.",
+        "Bước 3: Giải phương trình để tìm nhiệt độ của helium."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng công thức động năng phân tử",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính động năng phân tử của hydrogen",
+              "expected_outcome": "Sử dụng công thức \\overline{E}_{1}=\\frac{3}{2}kT_{1} để tính \\overline{E}_{1}.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính động năng phân tử của helium",
+              "expected_outcome": "Sử dụng công thức \\overline{E}_{2}=\\frac{3}{2}kT_{2} để tính \\overline{E}_{2}.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Thiết lập tỉ lệ giữa nhiệt độ",
+              "expected_outcome": "Thiết lập tỉ lệ \\frac{T_{1}}{T_{2}}=\\frac{m_{1}}{m_{2}} và giải phương trình.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa khối lượng phân tử của helium và hydrogen.",
+        "Không chuyển đổi đúng đơn vị nhiệt độ."
+      ],
+      "correction_notes": "Không có lỗi chính tả hay nhầm lẫn trong lời giải gốc."
+    },
+    "id": "VATLI_12_SBT_C02_B12_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C02_B12_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 12: Áp suất khí theo mô hình động học phân tử. Quan hệ giữa động năng phân tử và nhiệt độ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-12-7-trang-37-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "mật độ phân tử",
+        "điều kiện chuẩn",
+        "số Avogadro",
+        "phương trình Clapeyron",
+        "khí lí tưởng"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 12: Áp suất khí theo mô hình động học phân tử. Đề bài yêu cầu chứng minh mật độ phân tử khí ở điều kiện chuẩn có giá trị 2,683.10^25 m^-3. Phương pháp kết hợp định nghĩa mật độ phân tử n = N/V với phương trình trạng thái khí lí tưởng pV = nRT."
+    },
+    "raw_data": {
+      "raw_problem": "Hãy chứng minh rằng ở điều kiện chuẩn về áp suất và nhiệt độ thì mật độ phân tử của mọi khí đều có giá trị: $2,683 \\cdot 10^{25}\\text{ m}^{-3}$.",
+      "official_solution": "Ở điều kiện chuẩn: áp suất $p = 1,013 \\cdot 10^5\\text{ Pa}$, nhiệt độ $T = 273,15\\text{ K}$ (hoặc $273\\text{ K}$).\nMật độ phân tử khí $\\mu$ (hoặc $n$): $\\mu = \\frac{N}{V} = \\frac{n N_A}{V}$.\nTheo phương trình trạng thái khí lí tưởng: $pV = nRT \\Rightarrow \\frac{n}{V} = \\frac{p}{RT}$.\nDo đó: $\\mu = \\frac{p N_A}{RT} = \\frac{1,013 \\cdot 10^5 \\cdot 6,022 \\cdot 10^{23}}{8,314 \\cdot 273,15} \\approx 2,683 \\cdot 10^{25}\\text{ m}^{-3}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mật độ phân tử khí lí tưởng $\\mu = \\frac{N}{V} = \\frac{p N_A}{RT}$ chỉ phụ thuộc vào áp suất và nhiệt độ, không phụ thuộc vào bản chất của chất khí.",
+      "final_answer": "Mật độ phân tử ở ĐKTC là $\\mu = \\frac{p N_A}{RT} \\approx 2,683 \\cdot 10^{25}\\text{ m}^{-3}$ (đpcm).",
+      "strategy_steps": [
+        "Bước 1: Nêu biểu thức xác định mật độ phân tử theo số phân tử và thể tích.",
+        "Bước 2: Biểu diễn số phân tử theo số mol và hằng số Avogadro, kết hợp phương trình $pV = nRT$.",
+        "Bước 3: Thay số ở điều kiện chuẩn để tính ra giá trị $2,683 \\cdot 10^{25}\\text{ m}^{-3}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Biến đổi từ phương trình trạng thái",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập công thức mật độ phân tử",
+              "expected_outcome": "Thiết lập được hệ thức $\\mu = \\frac{N}{V} = \\frac{p N_A}{RT}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thay số và kết luận",
+              "expected_outcome": "Thay $p = 1,013 \\cdot 10^5\\text{ Pa}$, $T = 273,15\\text{ K}$, $R = 8,314\\text{ J/(mol.K)}$, $N_A = 6,022 \\cdot 10^{23}\\text{ mol}^{-1}$ tính ra $\\mu \\approx 2,683 \\cdot 10^{25}\\text{ m}^{-3}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm số mol với mật độ phân tử.",
+        "Dùng sai hằng số khí lí tưởng $R$ hoặc áp suất chuẩn."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C02_B12_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 12: Áp suất khí theo mô hình động học phân tử. Quan hệ giữa động năng phân tử và nhiệt độ",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-12-8-trang-37-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tốc độ căn quân phương",
+        "tốc độ trung bình",
+        "không khí",
+        "động năng phân tử",
+        "khối lượng mol"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 12: Áp suất khí theo mô hình động học phân tử. Đề bài yêu cầu tính tốc độ toàn phương trung bình của không khí ở 17 °C coi như khí đồng nhất có khối lượng mol 0,029 kg/mol. Phương pháp áp dụng công thức v = sqrt(3RT/M)."
+    },
+    "raw_data": {
+      "raw_problem": "Tính tốc độ toàn phương trung bình (gọi tắt là tốc độ trung bình) của không khí ở nhiệt độ $17^{\\circ}\\text{C}$ nếu coi không khí ở nhiệt độ này là một khí đồng nhất có khối lượng mol là $0,029\\text{ kg/mol}$.",
+      "official_solution": "Nhiệt độ tuyệt đối của khối khí: $T = 17 + 273 = 290\\text{ K}$.\nĐộng năng tịnh tiến trung bình: $\\overline{E}_d = \\frac{1}{2} m \\overline{v^2} = \\frac{3}{2} k T = \\frac{3}{2} \\frac{R}{N_A} T$.\nSuy ra tốc độ căn quân phương (toàn phương trung bình): $v = \\sqrt{\\overline{v^2}} = \\sqrt{\\frac{3RT}{M}}$.\nThay số: $v = \\sqrt{\\frac{3 \\cdot 8,31 \\cdot 290}{0,029}} \\approx 499\\text{ m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tốc độ toàn phương trung bình của phân tử khí tỉ lệ thuận với căn bậc hai của nhiệt độ tuyệt đối và tỉ lệ nghịch với căn bậc hai của khối lượng mol: $v = \\sqrt{\\frac{3RT}{M}}$.",
+      "final_answer": "$v \\approx 499\\text{ m/s}$.",
+      "strategy_steps": [
+        "Bước 1: Đổi nhiệt độ $17^{\\circ}\\text{C}$ sang nhiệt độ tuyệt đối $T = 290\\text{ K}$.",
+        "Bước 2: Thiết lập hoặc áp dụng công thức tốc độ toàn phương trung bình $v = \\sqrt{\\frac{3RT}{M}}$.",
+        "Bước 3: Thay số và tính toán kết quả kèm đơn vị."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Công thức tốc độ toàn phương trung bình",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đổi nhiệt độ tuyệt đối",
+              "expected_outcome": "$T = 17 + 273 = 290\\text{ K}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tốc độ căn quân phương",
+              "expected_outcome": "$v = \\sqrt{\\frac{3RT}{M}} = \\sqrt{\\frac{3 \\cdot 8,31 \\cdot 290}{0,029}} \\approx 499\\text{ m/s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi nhiệt độ ra Kelvin (để nguyên $17^{\\circ}\\text{C}$).",
+        "Quên đổi khối lượng mol sang $\\text{kg/mol}$ nếu đề cho đơn vị $\\text{g/mol}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C02_B12_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 12: Áp suất khí theo mô hình động học phân tử. Quan hệ giữa động năng phân tử và nhiệt độ",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-12-9-trang-37-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "động năng trung bình",
+        "khí oxygen",
+        "khí nitrogen",
+        "tốc độ trung bình phân tử",
+        "nhiệt độ"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 12: Áp suất khí theo mô hình động học phân tử. Đề bài tính động năng trung bình tịnh tiến của phân tử không khí ở 20 °C và suy ra tốc độ trung bình của phân tử O2 và N2. Phương pháp áp dụng Ed = 3/2 kT và v = sqrt(3RT/M)."
+    },
+    "raw_data": {
+      "raw_problem": "Không khí gồm các phân tử oxygen có khối lượng mol $32\\text{ g/mol}$ và phân tử nitrogen $28\\text{ g/mol}$. Tính động năng trung bình tịnh tiến của phân tử không khí ở $20^{\\circ}\\text{C}$. Từ đó suy ra tốc độ trung bình của mỗi loại phân tử.",
+      "official_solution": "Nhiệt độ tuyệt đối: $T = 20 + 273 = 293\\text{ K}$.\nĐộng năng trung bình tịnh tiến của phân tử:\n$$\\overline{E}_d = \\frac{3}{2} k T = \\frac{3}{2} \\cdot 1,38 \\cdot 10^{-23} \\cdot 293 \\approx 6,07 \\cdot 10^{-21}\\text{ J} \\approx 6,1 \\cdot 10^{-21}\\text{ J}.$$\nTốc độ toàn phương trung bình của phân tử oxygen ($M_{O_2} = 32\\text{ g/mol} = 0,032\\text{ kg/mol}$):\n$$v_{O_2} = \\sqrt{\\frac{3RT}{M_{O_2}}} = \\sqrt{\\frac{3 \\cdot 8,31 \\cdot 293}{0,032}} \\approx 478\\text{ m/s} \\approx 480\\text{ m/s}.$$\nTốc độ toàn phương trung bình của phân tử nitrogen ($M_{N_2} = 28\\text{ g/mol} = 0,028\\text{ kg/mol}$):\n$$v_{N_2} = \\sqrt{\\frac{3RT}{M_{N_2}}} = \\sqrt{\\frac{3 \\cdot 8,31 \\cdot 293}{0,028}} \\approx 511\\text{ m/s} \\approx 510\\text{ m/s}.$$\n(Lưu ý: Lời giải gốc VietJack có lỗi ghi nhầm $20 + 293$ thay vì $20 + 273 = 293$ trong biểu thức của $O_2$, kết quả số học vẫn lấy theo $T = 293\\text{ K}$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Động năng tịnh tiến trung bình của phân tử chỉ phụ thuộc nhiệt độ: $\\overline{E}_d = \\frac{3}{2} k T$; tốc độ phân tử phụ thuộc cả nhiệt độ và khối lượng mol: $v = \\sqrt{\\frac{3RT}{M}}$.",
+      "final_answer": "$\\overline{E}_d \\approx 6,1 \\cdot 10^{-21}\\text{ J}$; $v_{O_2} \\approx 480\\text{ m/s}$; $v_{N_2} \\approx 510\\text{ m/s}$.",
+      "strategy_steps": [
+        "Bước 1: Đổi nhiệt độ $20^{\\circ}\\text{C}$ sang Kelvin: $T = 293\\text{ K}$.",
+        "Bước 2: Tính động năng tịnh tiến trung bình bằng công thức $\\overline{E}_d = \\frac{3}{2} k T$.",
+        "Bước 3: Đổi khối lượng mol sang $\\text{kg/mol}$ và tính tốc độ trung bình của phân tử $O_2$ và $N_2$ qua công thức $v = \\sqrt{\\frac{3RT}{M}}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính động năng và tốc độ phân tử",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính động năng trung bình tịnh tiến",
+              "expected_outcome": "$\\overline{E}_d = \\frac{3}{2} k T = \\frac{3}{2} \\cdot 1,38 \\cdot 10^{-23} \\cdot 293 \\approx 6,1 \\cdot 10^{-21}\\text{ J}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tốc độ trung bình của oxygen",
+              "expected_outcome": "$v_{O_2} = \\sqrt{\\frac{3 \\cdot 8,31 \\cdot 293}{0,032}} \\approx 480\\text{ m/s}$ (hoặc $478\\text{ m/s}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính tốc độ trung bình của nitrogen",
+              "expected_outcome": "$v_{N_2} = \\sqrt{\\frac{3 \\cdot 8,31 \\cdot 293}{0,028}} \\approx 510\\text{ m/s}$ (hoặc $511\\text{ m/s}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "correction_notes": "Sửa nhầm lẫn trong lời giải gốc của VietJack ghi $(20+293)$ thành $293\\text{ K}$ (tức $20+273$) trong công thức tính vận tốc của phân tử oxygen.",
+      "common_pitfalls": [
+        "Quên đổi đơn vị khối lượng mol từ $\\text{g/mol}$ sang $\\text{kg/mol}$.",
+        "Nhầm hằng số Boltzmann $k$ với hằng số khí $R$."
+      ]
+    }
+  }
+]

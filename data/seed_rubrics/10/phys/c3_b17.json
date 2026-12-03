@@ -1,0 +1,638 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B17_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 17: Trọng lực và lực căng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-17-1-trang-31-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "trọng lực",
+        "đặc điểm trọng lực",
+        "khối lượng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 17: Trọng lực và lực căng. Bài trắc nghiệm chọn phát biểu sai về trọng lực của vật khối lượng m ở nơi có gia tốc trọng trường g. Phương pháp là nhớ P = mg tỉ lệ thuận với khối lượng, đặt tại trọng tâm, là lực hút của Trái Đất."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật có khối lượng $m$ đặt ở nơi có gia tốc trọng trường $g$. Phát biểu nào sau đây sai?",
+      "options": {
+        "A": "Trọng lực có độ lớn được xác định bởi biểu thức $P = mg$.",
+        "B": "Điểm đặt của trọng lực là trọng tâm của vật.",
+        "C": "Trọng lực tỉ lệ nghịch với khối lượng của vật.",
+        "D": "Trọng lực là lực hút của Trái Đất tác dụng lên vật."
+      },
+      "official_solution": "Đáp án đúng là: C. Trọng lực tác dụng lên vật có đặc điểm: phương thẳng đứng, chiều từ trên xuống dưới; là lực hút của Trái Đất tác dụng lên vật; có điểm đặt tại trọng tâm của vật; có độ lớn là $P = mg$ nên trọng lực tỉ lệ thuận với khối lượng của vật."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trọng lực có phương thẳng đứng, chiều hướng xuống, đặt tại trọng tâm, độ lớn $P = mg$ tỉ lệ thuận với khối lượng.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Trọng lực tỉ lệ nghịch với khối lượng của vật (đây là phát biểu sai).",
+      "explanation": "Vì $P = mg$ nên trọng lực tỉ lệ thuận với khối lượng, không phải tỉ lệ nghịch.",
+      "common_pitfalls": [
+        "Quên rằng câu hỏi tìm phát biểu sai.",
+        "Nhầm tỉ lệ thuận với tỉ lệ nghịch."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B17_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 17: Trọng lực và lực căng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-17-2-trang-31-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "trọng lực",
+        "lực hấp dẫn",
+        "trọng lượng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 17: Trọng lực và lực căng. Bài trắc nghiệm so sánh lực hấp dẫn do Trái Đất tác dụng vào vật nằm yên trên mặt đất với trọng lượng của vật. Phương pháp là trọng lượng bằng độ lớn lực hấp dẫn của Trái Đất."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật đang nằm yên trên mặt đất, lực hấp dẫn do Trái Đất tác dụng vào vật có độ lớn",
+      "options": {
+        "A": "lớn hơn trọng lượng của vật.",
+        "B": "nhỏ hơn trọng lượng của vật.",
+        "C": "bằng trọng lượng của vật.",
+        "D": "bằng 0."
+      },
+      "official_solution": "Đáp án đúng là: C. Lực hấp dẫn do Trái Đất tác dụng vào vật có độ lớn bằng trọng lượng của vật."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trọng lượng của vật có độ lớn bằng lực hấp dẫn do Trái Đất tác dụng lên vật.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Bằng trọng lượng của vật.",
+      "explanation": "Trọng lực chính là lực hấp dẫn của Trái Đất tác dụng lên vật nên hai độ lớn này bằng nhau.",
+      "common_pitfalls": [
+        "Cho rằng vật nằm yên thì không có lực hấp dẫn.",
+        "Cho rằng lực hấp dẫn khác trọng lượng về độ lớn."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B17_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 17: Trọng lực và lực căng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-17-3-trang-32-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "trọng lượng",
+        "gia tốc rơi tự do",
+        "tỉ số trọng lượng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 17: Trọng lực và lực căng. Bài trắc nghiệm tìm tỉ số trọng lượng của vật ở đỉnh và chân núi biết gia tốc rơi tự do 9,809 và 9,810 m/s2. Phương pháp là P1/P2 = g1/g2."
+    },
+    "raw_data": {
+      "raw_problem": "Biết gia tốc rơi tự do ở đỉnh và ở chân một ngọn núi lần lượt là $9,809\\ \\text{m/s}^2$ và $9,810\\ \\text{m/s}^2$. Tỉ số trọng lượng của vật ở đỉnh núi và chân núi là",
+      "options": {
+        "A": "$0,9999$.",
+        "B": "$1,0001$.",
+        "C": "$9,8095$.",
+        "D": "$0,0005$."
+      },
+      "official_solution": "Đáp án đúng là: A. Tỉ số trọng lượng: $\\frac{P_1}{P_2} = \\frac{mg_1}{mg_2} = \\frac{g_1}{g_2} = \\frac{9,809}{9,810} = 0,9999$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cùng một vật có khối lượng không đổi nên $\\frac{P_1}{P_2} = \\frac{g_1}{g_2}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $0,9999$.",
+      "explanation": "$\\frac{P_{\\text{đỉnh}}}{P_{\\text{chân}}} = \\frac{9,809}{9,810} \\approx 0,9999$.",
+      "common_pitfalls": [
+        "Đảo tỉ số thành $1,0001$.",
+        "Cộng hoặc lấy trung bình hai gia tốc."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B17_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 17: Trọng lực và lực căng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-17-4-trang-32-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "khối lượng",
+        "trọng lượng",
+        "lực kế"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 17: Trọng lực và lực căng. Bài trắc nghiệm tính khối lượng gói hàng khi lực kế chỉ 20 N với g = 10 m/s2. Phương pháp là m = P/g."
+    },
+    "raw_data": {
+      "raw_problem": "Một người đi chợ dùng lực kế để kiểm tra khối lượng của một gói hàng. Người đó treo gói hàng vào lực kế và đọc được số chỉ của lực kế là $20\\ \\text{N}$. Biết gia tốc rơi tự do tại vị trí này là $g = 10\\ \\text{m/s}^2$. Khối lượng của túi hàng là",
+      "options": {
+        "A": "$2\\ \\text{kg}$.",
+        "B": "$20\\ \\text{kg}$.",
+        "C": "$30\\ \\text{kg}$.",
+        "D": "$10\\ \\text{kg}$."
+      },
+      "official_solution": "Đáp án đúng là: A. Khối lượng túi hàng: $m = \\frac{P}{g} = \\frac{20}{10} = 2\\ \\text{kg}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Số chỉ lực kế khi treo vật cân bằng bằng trọng lượng $P = mg$ nên $m = \\frac{P}{g}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $2\\ \\text{kg}$.",
+      "explanation": "$m = \\frac{20}{10} = 2\\ \\text{kg}$.",
+      "common_pitfalls": [
+        "Nhân $P$ với $g$ thay vì chia.",
+        "Coi số chỉ lực kế $20\\ \\text{N}$ là $20\\ \\text{kg}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B17_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 17: Trọng lực và lực căng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-17-5-trang-32-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "trọng lượng",
+        "gia tốc rơi tự do",
+        "Mặt Trăng",
+        "Kim tinh"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 17: Trọng lực và lực căng. Bài tập tính trọng lượng nhà du hành 80 kg trên Trái Đất, Mặt Trăng và Kim tinh với g lần lượt 9,80; 1,67; 8,70 m/s2. Phương pháp là P = mg."
+    },
+    "raw_data": {
+      "raw_problem": "Tính trọng lượng của một nhà du hành vũ trụ có khối lượng $80\\ \\text{kg}$ khi người đó ở a) trên Trái Đất (lấy $g_{TĐ} = 9,80\\ \\text{m/s}^2$). b) trên Mặt Trăng (lấy $g_{MT} = 1,67\\ \\text{m/s}^2$). c) trên Kim tinh (lấy $g_{KT} = 8,70\\ \\text{m/s}^2$).",
+      "official_solution": "a) $P = m g_{TĐ} = 80 \\cdot 9,8 = 784\\ \\text{N}$. b) $P = m g_{MT} = 80 \\cdot 1,67 = 133,6\\ \\text{N}$. c) $P = m g_{KT} = 80 \\cdot 8,70 = 696\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trọng lượng $P = mg$ phụ thuộc gia tốc rơi tự do $g$ ở từng nơi, còn khối lượng không đổi.",
+      "final_answer": "$a)$ $784\\ \\text{N}$; $b)$ $133,6\\ \\text{N}$; $c)$ $696\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Dùng $P = mg$ với $g$ của Trái Đất.",
+        "Bước 2: Lặp lại với $g$ của Mặt Trăng.",
+        "Bước 3: Lặp lại với $g$ của Kim tinh."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Công thức trọng lượng P = mg",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "$P = 80 \\cdot 9,8 = 784\\ \\text{N}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "$P = 80 \\cdot 1,67 = 133,6\\ \\text{N}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "$P = 80 \\cdot 8,70 = 696\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho rằng trọng lượng không đổi ở mọi nơi.",
+        "Chia $m$ cho $g$ thay vì nhân.",
+        "Dùng đơn vị $\\text{kg}$ cho trọng lượng thay vì $\\text{N}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B17_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 17: Trọng lực và lực căng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-17-6-trang-32-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "khối lượng",
+        "trọng lượng",
+        "Mặt Trăng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 17: Trọng lực và lực căng. Bài tập đo trọng lượng vật trên Trái Đất 19,6 N, tính khối lượng và trọng lượng trên Mặt Trăng g = 1,67 m/s2. Phương pháp là m = P1/g1 rồi P2 = m g2."
+    },
+    "raw_data": {
+      "raw_problem": "Đo trọng lượng của một vật trên Trái Đất, ta được $P_1 = 19,6\\ \\text{N}$. Tính khối lượng của vật, biết gia tốc rơi tự do của vật trên mặt đất là $g_1 = 9,8\\ \\text{m/s}^2$. Nếu đem vật lên Mặt Trăng có $g_2 = 1,67\\ \\text{m/s}^2$ và đo trọng lượng của nó thì được bao nhiêu?",
+      "official_solution": "Trên Trái Đất khối lượng của vật là $P_1 = mg_1 \\Rightarrow m = \\frac{P_1}{g_1} = \\frac{19,6}{9,8} = 2\\ \\text{kg}$. Trọng lượng của vật khi lên Mặt Trăng là $P_2 = mg_2 = 2 \\cdot 1,67 = 3,34\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khối lượng của vật không đổi ở mọi nơi; trọng lượng $P = mg$ thay đổi theo $g$.",
+      "final_answer": "Khối lượng $m = 2\\ \\text{kg}$; trọng lượng trên Mặt Trăng $P_2 = 3,34\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Tính $m = \\frac{P_1}{g_1}$.",
+        "Bước 2: Giữ nguyên $m$ và tính $P_2 = mg_2$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Khối lượng không đổi, trọng lượng đổi theo g",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khối lượng",
+              "expected_outcome": "$m = \\frac{19,6}{9,8} = 2\\ \\text{kg}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính trọng lượng trên Mặt Trăng",
+              "expected_outcome": "$P_2 = 2 \\cdot 1,67 = 3,34\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho rằng khối lượng cũng thay đổi trên Mặt Trăng.",
+        "Giữ nguyên $P_2 = 19,6\\ \\text{N}$.",
+        "Chia $P_1$ cho $g_2$ để tính khối lượng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B17_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 17: Trọng lực và lực căng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-17-7-trang-32-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật 3 Newton",
+        "lực hút",
+        "trọng lực"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 17: Trọng lực và lực căng. Bài tập tính lực hút của hòn đá 2 kg lên Trái Đất, g = 9,8 m/s2. Phương pháp là theo định luật 3 Newton lực này bằng trọng lượng của hòn đá P = mg."
+    },
+    "raw_data": {
+      "raw_problem": "Biết khối lượng của một hòn đá là $2\\ \\text{kg}$, gia tốc rơi tự do là $9,8\\ \\text{m/s}^2$. Tính lực hút của hòn đá lên Trái Đất.",
+      "official_solution": "Theo định luật 3 Newton, lực hút của hòn đá lên Trái Đất bằng lực Trái Đất hút hòn đá và bằng trọng lượng của vật: $P = mg = 2 \\cdot 9,8 = 19,6\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lực hòn đá hút Trái Đất và lực Trái Đất hút hòn đá là cặp lực và phản lực nên cùng độ lớn, bằng trọng lượng của hòn đá.",
+      "final_answer": "Lực hút của hòn đá lên Trái Đất là $19,6\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Dùng định luật 3 Newton để suy ra hai lực bằng nhau.",
+        "Bước 2: Tính $P = mg$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Định luật 3 Newton và trọng lực",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Dùng định luật 3 Newton",
+              "expected_outcome": "Lực hòn đá hút Trái Đất bằng độ lớn lực Trái Đất hút hòn đá, tức bằng trọng lượng của hòn đá.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính độ lớn",
+              "expected_outcome": "$P = mg = 2 \\cdot 9,8 = 19,6\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho rằng lực hút của hòn đá lên Trái Đất rất nhỏ (gần bằng 0) vì khối lượng nhỏ.",
+        "Quên nêu lí do là định luật 3 Newton."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B17_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 17: Trọng lực và lực căng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-17-8-trang-32-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực căng dây",
+        "cân bằng",
+        "trọng lượng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 17: Trọng lực và lực căng. Bài tập vật 0,2 kg treo vào sợi dây không dãn (Hình 17.1), tính lực căng dây khi cân bằng, g = 9,8 m/s2. Phương pháp là lực căng bằng trọng lượng."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật nặng có khối lượng $0,2\\ \\text{kg}$ được treo vào một sợi dây không dãn (Hình 17.1). Xác định lực căng của dây khi cân bằng. Lấy $g = 9,8\\ \\text{m/s}^2$.",
+      "official_solution": "Khi quả cầu treo dưới sợi dây cân bằng thì lực căng sợi dây bằng trọng lượng của vật: $T = P = mg = 0,2 \\cdot 9,8 = 1,96\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vật treo cân bằng dưới sợi dây thì lực căng dây cân bằng với trọng lực nên $T = P = mg$.",
+      "final_answer": "Lực căng của dây $T = 1,96\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Viết điều kiện cân bằng $T = P$.",
+        "Bước 2: Tính $P = mg$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Điều kiện cân bằng của vật treo",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Điều kiện cân bằng",
+              "expected_outcome": "Lực căng dây cân bằng với trọng lực: $T = P$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính lực căng",
+              "expected_outcome": "$T = mg = 0,2 \\cdot 9,8 = 1,96\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nhân với $g$ nên ra $T = 0,2\\ \\text{N}$.",
+        "Cho $T = 0$ vì vật đứng yên."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B17_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 17: Trọng lực và lực căng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-17-9-trang-32-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực căng dây",
+        "cân bằng",
+        "góc 30 độ",
+        "hai sợi dây"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 17: Trọng lực và lực căng. Bài tập vật 5 kg treo bằng các dây không dãn (Hình 17.2), xác định lực làm căng các dây AB, AC, g = 9,8 m/s2. Phương pháp là phân tích lực cân bằng với dây AC nằm ngang và dây AB hợp phương thẳng đứng góc 30 độ."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật nặng có khối lượng $5\\ \\text{kg}$ được treo vào các sợi dây không dãn như Hình 17.2. Xác định lực do vật nặng làm căng các sợi dây AB, AC. Lấy $g = 9,8\\ \\text{m/s}^2$.",
+      "official_solution": "Khi vật nặng cân bằng, các lực tác dụng lên vật được biểu diễn theo hình vẽ (trọng lực $\\vec{P}$, lực căng $\\vec{T}_{AB}$, $\\vec{T}_{AC}$). Ta có $P = mg = 49\\ \\text{N}$. Theo hình vẽ: $T_{AC} = P\\tan 30^\\circ = mg\\tan 30^\\circ = \\frac{49\\sqrt{3}}{3} \\approx 28,3\\ \\text{N}$; $T_{AB} = \\frac{P}{\\cos 30^\\circ} = \\frac{mg}{\\cos 30^\\circ} = \\frac{98\\sqrt{3}}{3} \\approx 56,6\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vật cân bằng dưới tác dụng của ba lực đồng quy: $\\vec{P} + \\vec{T}_{AB} + \\vec{T}_{AC} = \\vec{0}$; dựng tam giác lực vuông để tính từng lực căng.",
+      "final_answer": "$T_{AC} = \\frac{49\\sqrt{3}}{3} \\approx 28,3\\ \\text{N}$; $T_{AB} = \\frac{98\\sqrt{3}}{3} \\approx 56,6\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Tính trọng lượng $P = mg = 49\\ \\text{N}$.",
+        "Bước 2: Viết điều kiện cân bằng của ba lực và dựng tam giác lực.",
+        "Bước 3: Tính $T_{AC} = P\\tan 30^\\circ$ và $T_{AB} = \\frac{P}{\\cos 30^\\circ}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Điều kiện cân bằng của chất điểm (ba lực)",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính trọng lượng",
+              "expected_outcome": "$P = mg = 5 \\cdot 9,8 = 49\\ \\text{N}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Điều kiện cân bằng",
+              "expected_outcome": "$\\vec{P} + \\vec{T}_{AB} + \\vec{T}_{AC} = \\vec{0}$; $\\vec{T}_{AB}$ cân bằng với hợp lực của $\\vec{P}$ và $\\vec{T}_{AC}$ nên tạo tam giác lực vuông.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính lực căng dây AC",
+              "expected_outcome": "$T_{AC} = P\\tan 30^\\circ = \\frac{49\\sqrt{3}}{3} \\approx 28,3\\ \\text{N}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính lực căng dây AB",
+              "expected_outcome": "$T_{AB} = \\frac{P}{\\cos 30^\\circ} = \\frac{98\\sqrt{3}}{3} \\approx 56,6\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho $T_{AB} = T_{AC} = P$.",
+        "Nhầm $\\tan 30^\\circ$ với $\\sin 30^\\circ$ hoặc $\\cos 30^\\circ$.",
+        "Quên nhân khối lượng với $g$ để có $P$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B17_010",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 17: Trọng lực và lực căng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-17-10-trang-33-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực căng dây",
+        "cân bằng",
+        "hệ hai dây lệch",
+        "chú khỉ"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 17: Trọng lực và lực căng. Bài tập chú khỉ 7 kg treo cân bằng trên dây thừng OA, OB hợp phương ngang các góc 18 độ và 26 độ (Hình 17.3), tính lực căng OA, OB, g = 9,8 m/s2. Phương pháp là chiếu điều kiện cân bằng lên Ox, Oy rồi giải hệ."
+    },
+    "raw_data": {
+      "raw_problem": "Một chú khỉ diễn xiếc treo mình cân bằng trên dây thừng như Hình 17.3. Xác định lực căng xuất hiện trên các đoạn dây OA, OB. Biết chú khỉ có khối lượng $7\\ \\text{kg}$. Lấy $g = 9,8\\ \\text{m/s}^2$.",
+      "official_solution": "Trọng lượng của con khỉ: $P = mg = 7 \\cdot 9,8 = 68,6\\ \\text{N}$. Khi vật cân bằng: $\\vec{T}_1 + \\vec{T}_2 + \\vec{P} = \\vec{0}$ (dây OA hợp phương ngang góc $18^\\circ$, dây OB hợp phương ngang góc $26^\\circ$). Các lực thành phần theo trục Oy cân bằng nhau: $T_1\\sin 18^\\circ + T_2\\sin 26^\\circ - P = 0$ (1). Các lực thành phần theo trục Ox cân bằng nhau: $T_1\\cos 18^\\circ = T_2\\cos 26^\\circ$ (2). Từ (1) và (2) $\\Rightarrow T_1 \\approx 88,8\\ \\text{N}$; $T_2 \\approx 93,9\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chất điểm cân bằng thì tổng các lực thành phần theo mỗi trục bằng 0; lập hệ hai phương trình theo Ox và Oy để tìm hai lực căng.",
+      "final_answer": "Lực căng đoạn OA $T_1 \\approx 88,8\\ \\text{N}$; lực căng đoạn OB $T_2 \\approx 93,9\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Tính trọng lượng $P = mg = 68,6\\ \\text{N}$.",
+        "Bước 2: Chọn hệ trục Oxy và viết điều kiện cân bằng theo Ox: $T_1\\cos 18^\\circ = T_2\\cos 26^\\circ$.",
+        "Bước 3: Viết điều kiện cân bằng theo Oy: $T_1\\sin 18^\\circ + T_2\\sin 26^\\circ = P$.",
+        "Bước 4: Giải hệ để tìm $T_1$, $T_2$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích lực theo hai trục tọa độ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính trọng lượng",
+              "expected_outcome": "$P = 7 \\cdot 9,8 = 68,6\\ \\text{N}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Phương trình theo phương ngang",
+              "expected_outcome": "$T_1\\cos 18^\\circ = T_2\\cos 26^\\circ$ (các thành phần nằm ngang cân bằng).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Phương trình theo phương thẳng đứng",
+              "expected_outcome": "$T_1\\sin 18^\\circ + T_2\\sin 26^\\circ = P = 68,6\\ \\text{N}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Giải hệ",
+              "expected_outcome": "$T_1 \\approx 88,8\\ \\text{N}$; $T_2 \\approx 93,9\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho $T_1 = T_2$ do coi hai dây đối xứng.",
+        "Nhầm $\\sin$ và $\\cos$ khi chiếu lực.",
+        "Chỉ viết phương trình theo một trục nên không giải được hệ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B17_011",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 17: Trọng lực và lực căng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-17-11-trang-33-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực căng dây",
+        "đèn treo",
+        "dây chịu lực tối đa",
+        "góc 60 độ"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 17: Trọng lực và lực căng. Bài tập ngọn đèn 1,2 kg treo bằng dây chịu tối đa 10 N: chứng minh không thể treo bằng một đầu dây, và tính lực căng mỗi nửa dây khi luồn dây qua móc, hai đầu gắn trần hợp góc 60 độ (Hình 17.4). Phương pháp là so sánh T = P với 10 N rồi 2Tcos(30°) = P."
+    },
+    "raw_data": {
+      "raw_problem": "Một ngọn đèn có khối lượng $m = 1,2\\ \\text{kg}$ được treo dưới trần nhà bằng một sợi dây. Biết dây chỉ chịu được lực căng lớn nhất là $10\\ \\text{N}$. Lấy $g = 10\\ \\text{m/s}^2$. a) Chứng minh rằng không thể treo ngọn đèn này vào một đầu dây. b) Người ta đã treo đèn này bằng cách luồn sợi dây qua một cái móc của đèn và hai đầu dây được gắn chặt trên trần nhà (Hình 17.4). Hai đầu dây có chiều dài bằng nhau và hợp với nhau một góc bằng $60^\\circ$. Tính lực căng của mỗi nửa sợi dây.",
+      "official_solution": "a) Trọng lượng của ngọn đèn: $P = 12\\ \\text{N}$. Khi treo ngọn đèn vào một đầu dây thì lực căng dây $T = P = 12\\ \\text{N}$ (lớn hơn $10\\ \\text{N}$), nên không thể treo ngọn đèn này vào một đầu dây. b) Khi đèn cân bằng, các lực tác dụng lên đèn được biểu diễn theo hình vẽ. Từ hình vẽ, lực căng của mỗi nửa sợi dây là $T = \\frac{P}{2\\cos 30^\\circ} = \\frac{12}{2\\cos 30^\\circ} = 4\\sqrt{3} \\approx 6,9\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vật treo bằng một dây cân bằng thì $T = P$; treo bằng hai nửa dây hợp góc $\\alpha$ thì $2T\\cos\\frac{\\alpha}{2} = P$ nên mỗi dây chịu lực căng nhỏ hơn.",
+      "final_answer": "$a)$ $P = 12\\ \\text{N} > 10\\ \\text{N}$ nên dây đứt nếu treo một đầu; $b)$ $T = 4\\sqrt{3} \\approx 6,9\\ \\text{N}$ (nhỏ hơn $10\\ \\text{N}$).",
+      "strategy_steps": [
+        "Bước 1: Tính trọng lượng $P = mg = 12\\ \\text{N}$.",
+        "Bước 2: Treo một đầu dây thì $T = P = 12\\ \\text{N}$ nên vượt $10\\ \\text{N}$.",
+        "Bước 3: Với hai nửa dây hợp $60^\\circ$, viết $2T\\cos 30^\\circ = P$.",
+        "Bước 4: Tính $T$ và so sánh với $10\\ \\text{N}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Điều kiện cân bằng và so sánh lực căng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "$P = 1,2 \\cdot 10 = 12\\ \\text{N}$; treo một đầu dây thì $T = P = 12\\ \\text{N} > 10\\ \\text{N}$ nên dây đứt.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Điều kiện cân bằng ý b",
+              "expected_outcome": "Hai nửa dây đối xứng, mỗi dây hợp phương thẳng đứng góc $30^\\circ$: $2T\\cos 30^\\circ = P$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính lực căng ý b",
+              "expected_outcome": "$T = \\frac{12}{2\\cos 30^\\circ} = 4\\sqrt{3} \\approx 6,9\\ \\text{N} < 10\\ \\text{N}$ nên treo được.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho rằng mỗi nửa dây chịu $\\frac{P}{2} = 6\\ \\text{N}$ (quên $\\cos 30^\\circ$).",
+        "Dùng góc $60^\\circ$ thay cho $30^\\circ$ trong công thức.",
+        "Không so sánh với giới hạn $10\\ \\text{N}$ ở ý a."
+      ]
+    }
+  }
+]

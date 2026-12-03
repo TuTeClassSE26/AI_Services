@@ -1,0 +1,394 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C07_B33_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 7: Biến dạng của vật rắn. Áp suất chất lỏng",
+      "sub_topic": "Bài 33: Biến dạng của vật rắn",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-33-1-trang-64-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tính đàn hồi",
+        "vật không có tính đàn hồi",
+        "đất sét",
+        "biến dạng dẻo"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 33: Biến dạng của vật rắn. Câu hỏi trắc nghiệm nhận biết vật không có tính đàn hồi: đất sét khi bị biến dạng sẽ giữ nguyên hình dạng mới (biến dạng dẻo)."
+    },
+    "raw_data": {
+      "raw_problem": "Vật cấu tạo từ chất nào sau đây sẽ không có tính đàn hồi?",
+      "options": {
+        "A": "Sắt.",
+        "B": "Đồng.",
+        "C": "Nhôm.",
+        "D": "Đất sét."
+      },
+      "official_solution": "Đáp án đúng là: D\nĐất sét là vật liệu dẻo, khi chịu lực tác dụng gây biến dạng thì sau khi thôi tác dụng lực nó không thể tự lấy lại hình dạng và kích thước ban đầu, do đó đất sét không có tính đàn hồi."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc điểm tính đàn hồi và tính dẻo: vật có tính đàn hồi lấy lại hình dạng ban đầu khi thôi tác dụng lực; đất sét biến dạng dẻo (không có tính đàn hồi).",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Đất sét.",
+      "explanation": "Sắt, đồng, nhôm đều có tính đàn hồi trong một giới hạn nhất định. Đất sét là chất dẻo, khi bị biến dạng không tự phục hồi được hình dạng ban đầu nên không có tính đàn hồi.",
+      "common_pitfalls": [
+        "Nghĩ rằng kim loại không có tính đàn hồi vì độ cứng cao."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C07_B33_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 7: Biến dạng của vật rắn. Áp suất chất lỏng",
+      "sub_topic": "Bài 33: Biến dạng của vật rắn",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-33-2-trang-64-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lò xo treo thẳng đứng",
+        "độ cứng 80 N/m",
+        "chiều dài tự nhiên",
+        "treo vật 400g dài 18cm"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 33: Biến dạng của vật rắn. Câu hỏi trắc nghiệm tính chiều dài tự nhiên của lò xo k = 80 N/m treo vật m = 400 g dài 18 cm (g = 10 m/s^2). Độ giãn delta l = mg/k = 5 cm => l0 = 18 - 5 = 13 cm."
+    },
+    "raw_data": {
+      "raw_problem": "Một lò xo có độ cứng $80\\ \\text{N/m}$ được treo thẳng đứng. Khi móc vào đầu tự do của nó một vật có khối lượng $400\\ \\text{g}$ thì lò xo dài $18\\ \\text{cm}$. Hỏi khi chưa móc vật thì lò xo dài bao nhiêu? Lấy $g = 10\\ \\text{m/s}^2$.",
+      "options": {
+        "A": "$17,5\\ \\text{cm}$.",
+        "B": "$13\\ \\text{cm}$.",
+        "C": "$23\\ \\text{cm}$.",
+        "D": "$18,5\\ \\text{cm}$."
+      },
+      "official_solution": "Đáp án đúng là: B\nĐổi $400\\ \\text{g} = 0,4\\ \\text{kg}$.\nKhi vật cân bằng: $P = F_{đh} \\Leftrightarrow mg = k |\\Delta l|$\n$\\Rightarrow |\\Delta l| = \\frac{mg}{k} = \\frac{0,4 \\cdot 10}{80} = 0,05\\ \\text{m} = 5\\ \\text{cm}$.\nChiều dài tự nhiên của lò xo khi chưa móc vật:\n$l_0 = l - |\\Delta l| = 18 - 5 = 13\\ \\text{cm}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện cân bằng của lò xo treo thẳng đứng: $mg = k \\Delta l$; chiều dài tự nhiên $l_0 = l - \\Delta l$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $13\\ \\text{cm}$.",
+      "explanation": "Độ biến dạng của lò xo ở vị trí cân bằng: $\\Delta l = \\frac{mg}{k} = \\frac{0,4 \\cdot 10}{80} = 0,05\\ \\text{m} = 5\\ \\text{cm}$. Chiều dài ban đầu khi chưa móc vật là $l_0 = l - \\Delta l = 18 - 5 = 13\\ \\text{cm}$.",
+      "common_pitfalls": [
+        "Lấy $l_0 = l + \\Delta l = 23\\ \\text{cm}$ do nhầm lò xo bị nén thay vì bị giãn.",
+        "Quên đổi đơn vị khối lượng từ gam sang kilôgam."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C07_B33_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 7: Biến dạng của vật rắn. Áp suất chất lỏng",
+      "sub_topic": "Bài 33: Biến dạng của vật rắn",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-33-3-trang-64-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đặc điểm lực đàn hồi",
+        "phát biểu sai về lực đàn hồi",
+        "ngược chiều lực gây biến dạng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 33: Biến dạng của vật rắn. Câu hỏi trắc nghiệm nhận biết phát biểu sai về lực đàn hồi: lực đàn hồi luôn ngược chiều với chiều của biến dạng (ngược chiều lực tác dụng gây biến dạng)."
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu nào sau đây là sai khi nói về đặc điểm của lực đàn hồi?",
+      "options": {
+        "A": "Lực đàn hồi xuất hiện khi vật có tính đàn hồi bị biến dạng.",
+        "B": "Trong giới hạn đàn hồi, khi độ biến dạng của vật càng lớn thì lực đàn hồi cũng càng lớn.",
+        "C": "Lực đàn hồi có chiều cùng với chiều của lực gây biến dạng.",
+        "D": "Lực đàn hồi luôn ngược chiều với chiều của lực gây biến dạng."
+      },
+      "official_solution": "Đáp án đúng là: C\nLực đàn hồi có xu hướng chống lại nguyên nhân gây ra biến dạng và đưa vật trở về hình dạng ban đầu, do đó lực đàn hồi luôn có hướng ngược với chiều biến dạng (ngược chiều với lực gây ra biến dạng). Vì vậy, phát biểu C là sai."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc điểm của lực đàn hồi: xuất hiện khi vật biến dạng đàn hồi, tỉ lệ với độ biến dạng (trong giới hạn đàn hồi), và luôn ngược chiều với chiều tác dụng của lực gây biến dạng.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Lực đàn hồi có chiều cùng với chiều của lực gây biến dạng.",
+      "explanation": "Lực đàn hồi có xu hướng đưa vật trở về trạng thái chưa biến dạng, vì vậy nó luôn ngược chiều với lực gây biến dạng. Phát biểu C nói rằng cùng chiều là sai.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa chiều phục hồi của vật và chiều của lực tác dụng từ bên ngoài."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C07_B33_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 7: Biến dạng của vật rắn. Áp suất chất lỏng",
+      "sub_topic": "Bài 33: Biến dạng của vật rắn",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-33-4-trang-64-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lò xo ghép song song",
+        "độ cứng tương đương",
+        "k1 = 40 N/m",
+        "k2 = 60 N/m"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 33: Biến dạng của vật rắn. Câu hỏi trắc nghiệm tính độ cứng của hệ hai lò xo ghép song song: k = k1 + k2 = 40 + 60 = 100 N/m."
+    },
+    "raw_data": {
+      "raw_problem": "Hai lò xo cùng chiều dài tự nhiên, có độ cứng lần lượt là $k_1 = 40\\ \\text{N/m}$ và $k_2 = 60\\ \\text{N/m}$. Hỏi nếu ghép song song hai lò xo thì độ cứng tương đương là bao nhiêu?",
+      "options": {
+        "A": "$100\\ \\text{N/m}$.",
+        "B": "$240\\ \\text{N/m}$.",
+        "C": "$60\\ \\text{N/m}$.",
+        "D": "$30\\ \\text{N/m}$."
+      },
+      "official_solution": "Đáp án đúng là: A\nKhi hai lò xo ghép song song, độ cứng tương đương của hệ lò xo là:\n$k = k_1 + k_2 = 40 + 60 = 100\\ \\text{N/m}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ cứng tương đương của bộ lò xo ghép song song: $k_{ss} = k_1 + k_2$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $100\\ \\text{N/m}$.",
+      "explanation": "Khi ghép song song hai lò xo, lực kéo tác dụng lên hệ bằng tổng lực kéo trên hai lò xo với cùng độ biến dạng: $F = F_1 + F_2 = (k_1 + k_2)\\Delta l$, do đó độ cứng tương đương là $k = k_1 + k_2 = 40 + 60 = 100\\ \\text{N/m}$.",
+      "common_pitfalls": [
+        "Áp dụng nhầm công thức ghép nối tiếp $\\frac{1}{k} = \\frac{1}{k_1} + \\frac{1}{k_2}$ dẫn đến chọn 24 N/m."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C07_B33_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 7: Biến dạng của vật rắn. Áp suất chất lỏng",
+      "sub_topic": "Bài 33: Biến dạng của vật rắn",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-33-5-trang-64-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lò xo ghép nối tiếp",
+        "độ cứng tương đương",
+        "k1 = 40 N/m",
+        "k2 = 60 N/m"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 33: Biến dạng của vật rắn. Câu hỏi trắc nghiệm tính độ cứng của hệ hai lò xo ghép nối tiếp: 1/k = 1/k1 + 1/k2 => k = 24 N/m."
+    },
+    "raw_data": {
+      "raw_problem": "Hai lò xo cùng chiều dài tự nhiên, có độ cứng lần lượt là $k_1 = 40\\ \\text{N/m}$ và $k_2 = 60\\ \\text{N/m}$. Hỏi nếu ghép nối tiếp hai lò xo thì độ cứng tương đương là bao nhiêu?",
+      "options": {
+        "A": "$20\\ \\text{N/m}$.",
+        "B": "$24\\ \\text{N/m}$.",
+        "C": "$100\\ \\text{N/m}$.",
+        "D": "$2400\\ \\text{N/m}$."
+      },
+      "official_solution": "Đáp án đúng là: B\nKhi hai lò xo ghép nối tiếp, độ cứng tương đương của hệ lò xo là:\n$\\frac{1}{k} = \\frac{1}{k_1} + \\frac{1}{k_2} = \\frac{1}{40} + \\frac{1}{60} = \\frac{1}{24} \\Rightarrow k = 24\\ \\text{N/m}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ cứng tương đương của bộ lò xo ghép nối tiếp: $\\frac{1}{k_{nt}} = \\frac{1}{k_1} + \\frac{1}{k_2} \\Rightarrow k = \\frac{k_1 k_2}{k_1 + k_2}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $24\\ \\text{N/m}$.",
+      "explanation": "Khi ghép nối tiếp, lực tác dụng lên mỗi lò xo là như nhau nhưng độ giãn tổng cộng bằng tổng các độ giãn, suy ra $\\frac{1}{k} = \\frac{1}{k_1} + \\frac{1}{k_2} \\Rightarrow k = \\frac{40 \\cdot 60}{40 + 60} = 24\\ \\text{N/m}$.",
+      "common_pitfalls": [
+        "Nhầm với công thức ghép song song $k = k_1 + k_2 = 100\\ \\text{N/m}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C07_B33_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 7: Biến dạng của vật rắn. Áp suất chất lỏng",
+      "sub_topic": "Bài 33: Biến dạng của vật rắn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-33-6-trang-65-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật Hooke",
+        "chiều dài tự nhiên lò xo",
+        "lực kéo F1 F2",
+        "l0 theo l1 l2 F1 F2"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 33: Biến dạng của vật rắn. Câu hỏi trắc nghiệm biểu thức chiều dài tự nhiên l0 theo l1, l2 và lực F1, F2: l0 = (F2*l1 - F1*l2) / (F2 - F1)."
+    },
+    "raw_data": {
+      "raw_problem": "Một lò xo có chiều dài $l_1$ khi chịu lực kéo $F_1$ và có chiều dài $l_2$ khi chịu lực kéo $F_2$. Chiều dài tự nhiên của lò xo bằng",
+      "options": {
+        "A": "$\\frac{F_2 l_1 + F_1 l_2}{F_1 + F_2}$.",
+        "B": "$\\frac{F_2 l_1 - F_1 l_2}{F_2 - F_1}$.",
+        "C": "$\\frac{F_2 l_1 - F_1 l_2}{F_1 + F_2}$.",
+        "D": "$\\frac{F_2 l_1 + F_1 l_2}{F_1 - F_2}$."
+      },
+      "official_solution": "Đáp án đúng là: B\nTheo định luật Hooke:\n$F_1 = k(l_1 - l_0)$ (1)\n$F_2 = k(l_2 - l_0)$ (2)\nChia vế với vế của (1) cho (2):\n$\\frac{F_1}{F_2} = \\frac{l_1 - l_0}{l_2 - l_0} \\Leftrightarrow F_1(l_2 - l_0) = F_2(l_1 - l_0)$\n$\\Leftrightarrow F_1 l_2 - F_1 l_0 = F_2 l_1 - F_2 l_0$\n$\\Leftrightarrow (F_2 - F_1) l_0 = F_2 l_1 - F_1 l_2$\n$\\Rightarrow l_0 = \\frac{F_2 l_1 - F_1 l_2}{F_2 - F_1}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật Hooke $F = k(l - l_0)$; giải hệ phương trình hai lực kéo để tìm chiều dài tự nhiên $l_0 = \\frac{F_2 l_1 - F_1 l_2}{F_2 - F_1}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $\\frac{F_2 l_1 - F_1 l_2}{F_2 - F_1}$.",
+      "explanation": "Từ định luật Hooke $F_1 = k(l_1 - l_0)$ và $F_2 = k(l_2 - l_0)$. Lập tỉ số $\\frac{F_1}{F_2} = \\frac{l_1 - l_0}{l_2 - l_0}$, nhân chéo và chuyển vế tìm được $l_0 = \\frac{F_2 l_1 - F_1 l_2}{F_2 - F_1}$.",
+      "common_pitfalls": [
+        "Nhầm dấu cộng ở mẫu số hoặc tử số."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C07_B33_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 7: Biến dạng của vật rắn. Áp suất chất lỏng",
+      "sub_topic": "Bài 33: Biến dạng của vật rắn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-33-7-trang-65-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lò xo treo thẳng đứng",
+        "tìm độ cứng và chiều dài tự nhiên",
+        "m1 = 100g dài 31cm",
+        "m2 = 100g dài 32cm"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 33: Biến dạng của vật rắn. Bài tập tự luận tìm độ cứng k và chiều dài tự nhiên l0 của lò xo. Treo m1 = 100 g thì l1 = 31 cm; treo thêm m2 = 100 g thì l2 = 32 cm. Kết quả: l0 = 30 cm = 0,3 m; k = 100 N/m."
+    },
+    "raw_data": {
+      "raw_problem": "Một lò xo có chiều dài tự nhiên là $l_0$. Treo lò xo thẳng đứng và móc vào đầu dưới một vật khối lượng $m_1 = 100\\ \\text{g}$ thì chiều dài lò xo bằng $31\\ \\text{cm}$. Treo thêm vào đầu dưới một vật nữa có khối lượng $m_2 = 100\\ \\text{g}$ thì chiều dài lò xo bằng $32\\ \\text{cm}$. Lấy $g = 10\\ \\text{m/s}^2$. Tìm độ cứng và chiều dài tự nhiên của lò xo.",
+      "official_solution": "Khi chỉ treo vật $m_1$:\n$m_1 g = k (l_1 - l_0)$ (1)\nKhi treo thêm vật $m_2$ (tổng khối lượng $m_1 + m_2$):\n$(m_1 + m_2) g = k (l_2 - l_0)$ (2)\nChia vế với vế của (1) cho (2):\n$\\frac{m_1}{m_1 + m_2} = \\frac{l_1 - l_0}{l_2 - l_0} \\Leftrightarrow \\frac{100}{200} = \\frac{1}{2} = \\frac{31 - l_0}{32 - l_0}$\n$\\Rightarrow 32 - l_0 = 2(31 - l_0) = 62 - 2l_0 \\Rightarrow l_0 = 30\\ \\text{cm} = 0,3\\ \\text{m}$.\nThay $l_0 = 0,3\\ \\text{m}$ vào (1):\n$k = \\frac{m_1 g}{l_1 - l_0} = \\frac{0,1 \\cdot 10}{0,31 - 0,30} = \\frac{1}{0,01} = 100\\ \\text{N/m}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện cân bằng của lò xo treo thẳng đứng: $P = F_{đh} \\Leftrightarrow mg = k(l - l_0)$; lập hệ phương trình để giải hai ẩn $k$ và $l_0$.",
+      "final_answer": "$l_0 = 30\\ \\text{cm} = 0,3\\ \\text{m};\\ k = 100\\ \\text{N/m}$.",
+      "strategy_steps": [
+        "Bước 1: Viết phương trình cân bằng của lò xo trong hai trường hợp treo $m_1$ và treo $(m_1 + m_2)$.",
+        "Bước 2: Lập tỉ số hai phương trình để khử $k$ và tìm chiều dài tự nhiên $l_0$.",
+        "Bước 3: Thay $l_0$ vào một trong hai phương trình để tính độ cứng $k$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập hệ phương trình cân bằng cho hai trạng thái treo",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập hệ phương trình",
+              "expected_outcome": "Viết được $m_1 g = k(l_1 - l_0)$ và $(m_1 + m_2)g = k(l_2 - l_0)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm chiều dài tự nhiên l0",
+              "expected_outcome": "Lập tỉ số $\\frac{1}{2} = \\frac{31 - l_0}{32 - l_0} \\Rightarrow l_0 = 30\\ \\text{cm} = 0,3\\ \\text{m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính độ cứng k của lò xo",
+              "expected_outcome": "Thay vào tính được $k = \\frac{0,1 \\cdot 10}{0,31 - 0,30} = 100\\ \\text{N/m}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Treo thêm $m_2$ lại tính khối lượng lúc sau chỉ là $m_2 = 100\\ \\text{g}$ thay vì $(m_1 + m_2) = 200\\ \\text{g}$.",
+        "Quên đổi đơn vị độ giãn sang mét khi tính độ cứng $k$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C07_B33_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 7: Biến dạng của vật rắn. Áp suất chất lỏng",
+      "sub_topic": "Bài 33: Biến dạng của vật rắn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-33-8-trang-65-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "súng lò xo",
+        "thế năng đàn hồi chuyển hóa thành động năng",
+        "tính tốc độ viên đạn",
+        "Hình 33.1"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 33: Biến dạng của vật rắn. Bài tập tự luận súng lò xo có l0 = 200 mm, k = 2000 N/m, m = 50 g bị nén đến 50 mm (Hình 33.1). Tính tốc độ đạn rời nòng: v = x*sqrt(k/m) = 30 m/s."
+    },
+    "raw_data": {
+      "raw_problem": "Một súng lò xo gồm lò xo chiều dài tự nhiên $200\\ \\text{mm}$, độ cứng $k = 2000\\ \\text{N/m}$ và đạn có khối lượng $m = 50\\ \\text{g}$. Ban đầu lò xo bị nén đến chiều dài $50\\ \\text{mm}$ (Hình 33.1). Hãy tính tốc độ của viên đạn khi bắn ra khỏi nòng súng.",
+      "official_solution": "Độ nén của lò xo ban đầu: $x = |\\Delta l| = 200 - 50 = 150\\ \\text{mm} = 0,15\\ \\text{m}$.\nĐổi khối lượng viên đạn: $m = 50\\ \\text{g} = 0,05\\ \\text{kg}$.\nBan đầu lò xo bị nén, thế năng đàn hồi dự trữ trong lò xo là:\n$W_{đh} = \\frac{1}{2} k x^2$\nKhi bắn, toàn bộ thế năng đàn hồi của lò xo chuyển hóa thành động năng của viên đạn khi rời khỏi nòng:\n$\\frac{1}{2} k x^2 = \\frac{1}{2} m v^2$\n$\\Rightarrow v = x \\sqrt{\\frac{k}{m}} = 0,15 \\cdot \\sqrt{\\frac{2000}{0,05}} = 0,15 \\cdot \\sqrt{40000} = 0,15 \\cdot 200 = 30\\ \\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật bảo toàn cơ năng: thế năng đàn hồi của lò xo chuyển hóa thành động năng của viên đạn: $\\frac{1}{2} k x^2 = \\frac{1}{2} m v^2 \\Rightarrow v = x\\sqrt{\\frac{k}{m}}$.",
+      "final_answer": "$v = 30\\ \\text{m/s}$.",
+      "strategy_steps": [
+        "Bước 1: Tính độ biến dạng (độ nén) $x = l_0 - l$ của lò xo và đổi sang đơn vị mét, đổi khối lượng sang kg.",
+        "Bước 2: Áp dụng định luật bảo toàn cơ năng cho hệ lò xo - viên đạn.",
+        "Bước 3: Rút ra công thức và tính tốc độ của viên đạn khi rời khỏi nòng súng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng định luật bảo toàn cơ năng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đổi đơn vị và tính độ nén của lò xo",
+              "expected_outcome": "$x = 200 - 50 = 150\\ \\text{mm} = 0,15\\ \\text{m}$; $m = 50\\ \\text{g} = 0,05\\ \\text{kg}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thiết lập phương trình bảo toàn cơ năng",
+              "expected_outcome": "Viết biểu thức $\\frac{1}{2}kx^2 = \\frac{1}{2}mv^2 \\Rightarrow v = x\\sqrt{\\frac{k}{m}}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính tốc độ của viên đạn",
+              "expected_outcome": "Tính được $v = 0,15 \\cdot \\sqrt{\\frac{2000}{0,05}} = 0,15 \\cdot 200 = 30\\ \\text{m/s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy độ nén là chiều dài lúc sau $x = 50\\ \\text{mm}$ thay vì độ biến dạng $x = 200 - 50 = 150\\ \\text{mm}$.",
+        "Quên đổi đơn vị mm sang mét hoặc gam sang kilôgam."
+      ]
+    }
+  }
+]

@@ -1,0 +1,510 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B11_001",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-11-1-trang-21-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 11: Sóng điện từ",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Theo thứ tự bước sóng tăng dần thì sắp xếp nào dưới đây là đúng?",
+      "options": {
+        "A": "Vi sóng, tia tử ngoại, tia hồng ngoại, tia X.",
+        "B": "Tia X , tia tử ngoại, tia hồng ngoại, vi sóng.",
+        "C": "Tia tử ngoại, tia hồng ngoại, vi sóng, tia X.",
+        "D": "Tia hồng ngoại, tia tử ngoại, vi sóng, tia X ."
+      },
+      "official_solution": "Đáp án đúng là B\nBước sóng tăng dần: Tia X , tia tử ngoại, tia hồng ngoại, vi sóng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thang sóng điện từ theo thứ tự bước sóng tăng dần: tia gamma $\\rightarrow$ tia X $\\rightarrow$ tia tử ngoại $\\rightarrow$ ánh sáng nhìn thấy $\\rightarrow$ tia hồng ngoại $\\rightarrow$ vi sóng $\\rightarrow$ sóng vô tuyến.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Tia X , tia tử ngoại, tia hồng ngoại, vi sóng.",
+      "explanation": "Theo thang sóng điện từ, thứ tự bước sóng tăng dần là: Tia X $\\rightarrow$ Tia tử ngoại $\\rightarrow$ Tia hồng ngoại $\\rightarrow$ Vi sóng.",
+      "common_pitfalls": "Nhầm lẫn giữa thứ tự bước sóng tăng dần với tần số tăng dần."
+    },
+    "id": "VATLI_11_SBT_C02_B11_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B11_002",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-11-2-trang-21-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 11: Sóng điện từ",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu nào sau đây là sai khi nói về sóng điện từ?",
+      "options": {
+        "A": "Tất cả các sóng điện từ đều truyền trong chân không với tốc độ như nhau.",
+        "B": "Sóng điện từ đều là sóng ngang.",
+        "C": "Chúng đều tuân theo các quy luật phản xạ, khúc xạ.",
+        "D": "Khi truyền từ không khí vào nước thì tần số, bước sóng và tốc độ của các sóng điện từ đều giảm."
+      },
+      "official_solution": "Đáp án đúng là D\nKhi truyền từ môi trường này sang môi trường kia tần số không đổi."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất của sóng điện từ khi truyền qua các môi trường: tần số luôn không đổi, còn tốc độ và bước sóng thay đổi phụ thuộc vào chiết suất môi trường.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Khi truyền từ không khí vào nước thì tần số, bước sóng và tốc độ của các sóng điện từ đều giảm.",
+      "explanation": "Khi sóng điện từ truyền từ không khí vào nước, tần số sóng luôn không đổi. Do đó phát biểu 'tần số ... giảm' là sai.",
+      "common_pitfalls": "Quên nguyên tắc bất biến của tần số sóng khi truyền qua mặt phân cách giữa hai môi trường."
+    },
+    "id": "VATLI_11_SBT_C02_B11_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B11_003",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-11-3-trang-21-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 11: Sóng điện từ",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nội dung nào sau đây tóm tắt đúng đặc điểm của sóng điện từ, tính từ sóng vô tuyến đến tia $\\gamma$ trong thang của sóng điện từ?\nTần số     Bước sóng    Tốc độ trong chân không",
+      "options": {
+        "A": "tăng dần   giảm dần    giảm dần",
+        "B": "giảm dần   tăng dần   tăng dần",
+        "C": "tăng dần   giảm dần   không đổi",
+        "D": "giảm dần   tăng dần   không đổi"
+      },
+      "official_solution": "Đáp án đúng là C\nTính từ sóng vô tuyến đến tia $\\gamma$ thì bước sóng giảm dần, tần số tăng dần, tốc độ trong chân không là như nhau."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc điểm thang sóng điện từ: tính từ sóng vô tuyến đến tia gamma, tần số tăng dần, bước sóng giảm dần, còn tốc độ trong chân không không đổi ($c \\approx 3 \\cdot 10^8\\text{ m/s}$).",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: tăng dần   giảm dần   không đổi",
+      "explanation": "Theo chiều từ sóng vô tuyến đến tia gamma trong thang sóng điện từ: tần số tăng dần, bước sóng giảm dần (vì $\\lambda = c/f$), và tốc độ truyền trong chân không đều bằng $c$ không đổi.",
+      "common_pitfalls": "Nhầm tưởng tia gamma có năng lượng lớn hơn thì truyền nhanh hơn trong chân không."
+    },
+    "id": "VATLI_11_SBT_C02_B11_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B11_004",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-11-4-trang-21-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 11: Sóng điện từ",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Sóng điện từ có bước sóng nào dưới đây thuộc về tia hồng ngoại?",
+      "options": {
+        "A": "7.10 ^{-2} m.",
+        "B": "7.10 ^{-6} m.",
+        "C": "7.10 ^{-9} m.",
+        "D": "7.10 ^{-12} m ."
+      },
+      "official_solution": "Đáp án đúng là B\nTia hồng ngoại có bước sóng lớn hơn bước sóng của ánh sáng đỏ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vùng bước sóng của tia hồng ngoại nằm trong khoảng từ khoảng $760\\text{ nm} = 7,6 \\cdot 10^{-7}\\text{ m}$ đến khoảng $1\\text{ mm} = 10^{-3}\\text{ m}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 7.10 ^{-6} m.",
+      "explanation": "Bước sóng của tia hồng ngoại nằm trong khoảng từ $7,6 \\cdot 10^{-7}\\text{ m}$ đến $10^{-3}\\text{ m}$. Giá trị $7 \\cdot 10^{-6}\\text{ m} = 7\\ \\mu\\text{m}$ nằm trong khoảng này.",
+      "common_pitfalls": "Nhầm lẫn bậc độ lớn số mũ âm: $7 \\cdot 10^{-2}\\text{ m}$ là vi sóng, $7 \\cdot 10^{-9}\\text{ m}$ là tia tử ngoại, $7 \\cdot 10^{-12}\\text{ m}$ là tia X/gamma."
+    },
+    "id": "VATLI_11_SBT_C02_B11_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B11_005",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-11-5-trang-21-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 11: Sóng điện từ",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Một sóng vô tuyến có tần số 10 ^{8} Hz được truyền trong không trung với tốc độ 3.10 ^{8} m/s . Bước sóng của sóng đó là",
+      "options": {
+        "A": "1,5 m.",
+        "B": "3 m.",
+        "C": "0,33 m.",
+        "D": "0,16 m ."
+      },
+      "official_solution": "Đáp án đúng là B\nBước sóng $\\lambda=\\frac{3.10^{8}}{10^{8}}=3m$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Hệ thức tính bước sóng điện từ: $\\lambda = \\frac{c}{f}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 3 m.",
+      "explanation": "Bước sóng: $\\lambda = \\frac{c}{f} = \\frac{3 \\cdot 10^8}{10^8} = 3\\text{ m}$.",
+      "common_pitfalls": "Chia nhầm hoặc nghịch đảo công thức."
+    },
+    "id": "VATLI_11_SBT_C02_B11_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B11_006",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-11-6-trang-21-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 11: Sóng điện từ",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Sóng vô tuyến truyền trong không trung với tốc độ 3.10 ^{8} m/s . Một đài phát sóng radio có tần số 10 ^{6} Hz . Bước sóng của sóng radio này là",
+      "options": {
+        "A": "300 m.",
+        "B": "150 m.",
+        "C": "0,30 m.",
+        "D": "0,15 m."
+      },
+      "official_solution": "Đáp án đúng là A\nBước sóng $\\lambda=\\frac{3.10^{8}}{10^{6}}=300m$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Hệ thức tính bước sóng điện từ: $\\lambda = \\frac{c}{f}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 300 m.",
+      "explanation": "Bước sóng: $\\lambda = \\frac{c}{f} = \\frac{3 \\cdot 10^8}{10^6} = 300\\text{ m}$.",
+      "common_pitfalls": "Tính nhầm số mũ của $10^8 / 10^6$."
+    },
+    "id": "VATLI_11_SBT_C02_B11_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B11_007",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-11-7-trang-22-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 11: Sóng điện từ",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Một sóng ánh sáng có bước sóng $\\lambda_{1}$ và tốc độ $v_{1}$ khi truyền trong chân không. Khi đi vào trong tấm thuỷ tinh có bước sóng $\\lambda_{2}$ và tốc độ $v_{2}$ . Biểu thức nào dưới đây biểu diễn đúng mối liên hệ giữa $v_{2}$ với $\\lambda_{1}$ , $\\lambda_{2}$ và $v_{1}$ ?",
+      "options": {
+        "A": "$v_{2}=\\frac{\\lambda_{1}}{\\lambda_{2}}⋅v_{1}$ .",
+        "B": "$v_{2}=\\frac{\\lambda_{2}}{\\lambda_{1}}⋅v_{1}$ .",
+        "C": "$v_{2}=\\frac{\\lambda_{2}\\lambda_{1}}{v_{1}}$ .",
+        "D": "$v_{2}=\\lambda_{2}\\lambda_{1}v_{1}$ ."
+      },
+      "official_solution": "Đáp án đúng là B\nKhi truyền từ môi trường này sang môi trường kia tần số không đổi.\n$\\frac{v_{1}}{\\lambda_{1}}=\\frac{v_{2}}{\\lambda_{2}}\\Rightarrow v_{2}=v_{1}\\frac{\\lambda_{2}}{\\lambda_{1}}$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Tần số sóng không đổi khi truyền giữa hai môi trường: $f = \\frac{v_1}{\\lambda_1} = \\frac{v_2}{\\lambda_2}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $v_{2}=\\frac{\\lambda_{2}}{\\lambda_{1}}⋅v_{1}$ .",
+      "explanation": "Khi sóng ánh sáng truyền từ chân không vào thuỷ tinh, tần số $f$ không đổi: $f = \\frac{v_1}{\\lambda_1} = \\frac{v_2}{\\lambda_2} \\Rightarrow v_2 = \\frac{\\lambda_2}{\\lambda_1} \\cdot v_1$.",
+      "common_pitfalls": "Nhầm lẫn tỉ lệ nghịch giữa bước sóng và tốc độ dẫn đến chọn biểu thức A."
+    },
+    "id": "VATLI_11_SBT_C02_B11_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B11_008",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-11-8-trang-22-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 11: Sóng điện từ",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Thang của sóng điện từ được biễu diễn theo bước sóng tăng dần như Hình 11.1.\na) Xác định các loại bức xạ được đánh dấu A, B .\nb) Mô tả ngắn gọn một ứng dụng của tia X trong thực tiễn.\nc) Chỉ ra hai đặc điểm khác nhau giữa sóng điện từ và sóng âm.",
+      "official_solution": "a) A - tia tử ngoại; B - tia hồng ngoại.\nb) Tia X bước sóng ngắn có khả năng đâm xuyên mạnh nên được ứng dụng trong việc chụp X quang chẩn đoán hình ảnh trong y học.\nc) Hai đặc điểm khác nhau giữa sóng âm và sóng điện từ:\n- Sóng điện từ là sóng ngang, sóng âm là sóng dọc.\n- Sóng điện từ truyền được trong chân không, sóng âm không truyền được trong chân không."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cấu trúc thang sóng điện từ; ứng dụng của tia X trong y học; sự khác nhau cơ bản giữa sóng điện từ và sóng âm (bản chất sóng ngang/sóng dọc, môi trường truyền dẫn).",
+      "final_answer": "$a)$ A là tia tử ngoại, B là tia hồng ngoại; $b)$ Tia X có khả năng đâm xuyên mạnh nên dùng để chụp X-quang chẩn đoán hình ảnh trong y tế; $c)$ Sóng điện từ là sóng ngang và truyền được trong chân không, sóng âm là sóng cơ (dọc/ngang) và không truyền được trong chân không.",
+      "strategy_steps": [
+        "Xác định bức xạ A và B trên thang sóng điện từ dựa vào vị trí kẹp giữa tia X và ánh sáng nhìn thấy (A) và kẹp giữa ánh sáng nhìn thấy và sóng vô tuyến (B).",
+        "Nêu một ứng dụng thực tiễn điển hình của tia X và giải thích dựa vào tính chất đâm xuyên.",
+        "Chỉ ra hai điểm phân biệt bản chất giữa sóng điện từ và sóng cơ/sóng âm."
+      ],
+      "methods": [
+        {
+          "method_name": "Nhận biết thang sóng và so sánh tính chất",
+          "checkpoints": [
+            {
+              "step_description": "Xác định bức xạ: A là tia tử ngoại; B là tia hồng ngoại.",
+              "sub_items": [
+                "a) Xác định các loại bức xạ A, B"
+              ]
+            },
+            {
+              "step_description": "Ứng dụng của tia X: Tia X có bước sóng ngắn, năng lượng cao và khả năng đâm xuyên tốt nên được dùng trong y tế để chụp X-quang chẩn đoán tổn thương xương, bệnh lý phổi; hoặc kiểm tra hành lý sân bay.",
+              "sub_items": [
+                "b) Ứng dụng của tia X"
+              ]
+            },
+            {
+              "step_description": "Chỉ ra 2 điểm khác nhau: (1) Sóng điện từ truyền được trong chân không còn sóng âm không truyền được trong chân không; (2) Sóng điện từ là sóng ngang, trong khi sóng âm trong chất khí và lỏng là sóng dọc.",
+              "sub_items": [
+                "c) Hai đặc điểm khác nhau giữa sóng điện từ và sóng âm"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Đảo vị trí giữa tia tử ngoại và tia hồng ngoại; nhầm lẫn rằng sóng âm truyền được trong chân không."
+    },
+    "id": "VATLI_11_SBT_C02_B11_008"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B11_009",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-11-9-trang-22-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 11: Sóng điện từ",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Sóng vô tuyến ngắn có thể được sử dụng để đo khoảng cách từ Trái Đất đến Mặt Trăng, bằng cách phát một tín hiệu từ Trái Đất tới Mặt Trăng và thu tín hiệu trở lại, đo khoảng thời gian từ khi phát đến khi nhận tín hiệu. Khoảng thời gian từ khi phát tới khi nhận được tín hiệu trở lại là 2,5 s . Biết tốc độ của sóng vô tuyến này là 3.10 ^{8} m/s và có tần số 10 ^{7} Hz . Tính:\na) Khoảng cách từ Mặt Trăng tới Trái Đất.\nb) Bước sóng của sóng vô tuyến đã sử dụng.",
+      "official_solution": "a) Khoảng cách từ Trái Đất tới Mặt Trăng: $\\text{d}=\\frac{\\text{ct}}{2}=\\frac{3⋅10^{8}⋅2,5}{2}=3,75⋅10^{8}\\text{m}$\nb) $\\lambda=\\frac{c}{f}=\\frac{3⋅10^{8}}{10^{7}}=30\\text{m}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đo cự li bằng sóng điện từ phản xạ $d = \\frac{ct}{2}$; công thức tính bước sóng $\\lambda = \\frac{c}{f}$.",
+      "final_answer": "$a) d = 3,75 \\cdot 10^8\\text{ m}; b) \\lambda = 30\\text{ m}$",
+      "strategy_steps": [
+        "Áp dụng nguyên lí định vị bằng sóng phản xạ hai chiều: tín hiệu đi và về mất thời gian $t$, khoảng cách một chiều là $d = \\frac{c \\cdot t}{2}$.",
+        "Tính bước sóng sóng vô tuyến theo công thức $\\lambda = \\frac{c}{f}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Định vị radar và công thức bước sóng",
+          "checkpoints": [
+            {
+              "step_description": "Khoảng cách từ Trái Đất tới Mặt Trăng: $d = \\frac{c \\cdot t}{2} = \\frac{3 \\cdot 10^8 \\cdot 2,5}{2} = 3,75 \\cdot 10^8\\text{ m} = 375\\ 000\\text{ km}$.",
+              "sub_items": [
+                "a) Khoảng cách từ Mặt Trăng tới Trái Đất"
+              ]
+            },
+            {
+              "step_description": "Bước sóng của sóng vô tuyến: $\\lambda = \\frac{c}{f} = \\frac{3 \\cdot 10^8}{10^7} = 30\\text{ m}$.",
+              "sub_items": [
+                "b) Bước sóng của sóng vô tuyến đã sử dụng"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên chia đôi thời gian $t$ dẫn đến khoảng cách bị gấp đôi ($d = c \\cdot t$)."
+    },
+    "id": "VATLI_11_SBT_C02_B11_009"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B11_010",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-11-10-trang-22-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 11: Sóng điện từ",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một vệ tinh địa tĩnh ở độ cao 36 600 km so với một đài phát hình trên mặt đất, nằm trên đường thẳng nối vệ tinh và tâm Trái Đất. Coi Trái Đất là một hình cầu có bán kính 6400 km . Vệ tinh nhận sóng truyền hình từ đài phát rồi phát lại tức thời tín hiệu đó về Trái Đất. Biết tốc độ truyền sóng c = 3.10 ^{8} m/s . Tính khoảng thời gian lớn nhất mà sóng truyền hình đi từ đài phát đến Trái Đất.",
+      "official_solution": "Thời gian lớn nhất mà sóng truyền hình đi từ đài phát đến Trái Đất chính là thời gian sóng đi từ đài phát đến vệ tinh sau đó từ vệ tinh truyền về Trái Đất theo phương tiếp tuyến với Trái Đất (Hình 11.1G).\nKhoảng cách lớn nhất đó là:\nd = QM+36600 = $\\sqrt{(36600+6400)^{2}-6400^{2}}$ +36600 $\\approx$ 79121\nKhoảng thời gian lớn nhất mà sóng truyền hình đi từ đài phát đến vệ tinh rồi quay lại Trái Đất là: $\\text{t}=\\frac{\\text{d}}{\\text{c}}=\\frac{79121000}{3⋅10^{8}}\\approx 0,26\\text{s.}$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách lớn nhất từ vệ tinh tới một điểm trên mặt đất tương ứng với đường tiếp tuyến từ vệ tinh kẻ đến hình cầu Trái Đất.",
+      "final_answer": "$t \\approx 0,26\\text{ s}$",
+      "strategy_steps": [
+        "Phân tích đường đi của sóng: từ đài phát thẳng lên vệ tinh (quãng đường $h$), sau đó phát từ vệ tinh đến điểm xa nhất trên Trái Đất theo phương tiếp tuyến với bề mặt Trái Đất.",
+        "Tính khoảng cách tiếp tuyến $d_2$ bằng định lí Pythagore: $d_2 = \\sqrt{(R+h)^2 - R^2}$.",
+        "Tính tổng quãng đường lớn nhất: $d_{\\text{total}} = h + d_2$.",
+        "Tính khoảng thời gian lớn nhất: $t = \\frac{d_{\\text{total}}}{c}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Hình học không gian tiếp tuyến hình cầu",
+          "checkpoints": [
+            {
+              "step_description": "Khoảng cách từ đài phát tới vệ tinh: $d_1 = h = 36\\ 600\\text{ km}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Khoảng cách lớn nhất từ vệ tinh đến điểm nhận sóng trên Trái Đất (tiếp tuyến): $d_2 = \\sqrt{(R+h)^2 - R^2} = \\sqrt{(36600+6400)^2 - 6400^2} = \\sqrt{43000^2 - 6400^2} \\approx 42\\ 521\\text{ km}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tổng quãng đường lớn nhất: $d_{\\text{total}} = d_1 + d_2 = 36\\ 600 + 42\\ 521 = 79\\ 121\\text{ km} = 79\\ 121\\ 000\\text{ m}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Thời gian truyền sóng lớn nhất: $t = \\frac{d_{\\text{total}}}{c} = \\frac{79\\ 121\\ 000}{3 \\cdot 10^8} \\approx 0,26\\text{ s}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên cộng thêm quãng đường từ đài phát lên vệ tinh ($36\\ 600\\text{ km}$), chỉ tính quãng đường tiếp tuyến từ vệ tinh về mặt đất."
+    },
+    "id": "VATLI_11_SBT_C02_B11_010"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B11_011",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-11-11-trang-22-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 11: Sóng điện từ",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một anten radar phát ra những sóng điện từ đến vật đang chuyển động về phía radar. Thời gian từ lúc anten phát sóng đến lúc nhận sóng phản xạ từ vật trở lại là 80 $\\mu$ s . Sau hai phút, đo lần thứ hai, thời gian từ lúc phát đến lúc nhận lần này là 76 $\\mu$ s. Tính tốc độ trung bình của vật. Coi tốc độ c ủa sóng điện từ trong không khí bằng 3.10 ^{8} m/s .",
+      "official_solution": "Lần 1: $d_{1}=\\frac{ct_{1}}{2}=\\frac{3⋅10^{8}⋅80⋅10^{-6}}{2}$ = 12000 m.\nLần 2: $\\text{d}_{2}=\\frac{\\text{ct}_{2}}{2}=\\frac{3⋅10^{8}⋅76⋅10^{-6}}{2}$ = 11400 m.\n$\\Rightarrow v¯=\\frac{d_{2}-d_{1}}{\\text{Δ}t}=\\frac{12000-11400}{2}=300\\text{m/s}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đo khoảng cách tại hai thời điểm bằng định vị radar $d = \\frac{ct}{2}$; tính tốc độ trung bình theo $v = \\frac{\\Delta d}{\\Delta t}$ với $\\Delta t$ phải đổi sang giây.",
+      "final_answer": "$\\bar{v} = 5\\text{ m/s}$ (Lưu ý: Lời giải VietJack chia nhầm thời gian bằng 2 phút thay vì 120 giây dẫn đến kết quả sai là $300\\text{ m/s}$)",
+      "strategy_steps": [
+        "Tính khoảng cách từ radar đến vật tại thời điểm thứ nhất: $d_1 = \\frac{c \\cdot t_1}{2}$.",
+        "Tính khoảng cách từ radar đến vật tại thời điểm thứ hai: $d_2 = \\frac{c \\cdot t_2}{2}$.",
+        "Đổi khoảng thời gian giữa hai lần đo: $\\Delta t = 2\\text{ phút} = 120\\text{ s}$.",
+        "Tính tốc độ trung bình: $\\bar{v} = \\frac{d_1 - d_2}{\\Delta t}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Định vị khoảng cách và vận tốc trung bình",
+          "checkpoints": [
+            {
+              "step_description": "Khoảng cách lần 1: $d_1 = \\frac{c \\cdot t_1}{2} = \\frac{3 \\cdot 10^8 \\cdot 80 \\cdot 10^{-6}}{2} = 12\\ 000\\text{ m}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Khoảng cách lần 2: $d_2 = \\frac{c \\cdot t_2}{2} = \\frac{3 \\cdot 10^8 \\cdot 76 \\cdot 10^{-6}}{2} = 11\\ 400\\text{ m}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Quãng đường vật đã đi trong khoảng thời gian $\\Delta t = 2\\text{ phút} = 120\\text{ s}$: $\\Delta d = d_1 - d_2 = 12\\ 000 - 11\\ 400 = 600\\text{ m}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tốc độ trung bình: $\\bar{v} = \\frac{\\Delta d}{\\Delta t} = \\frac{600}{120} = 5\\text{ m/s} = 18\\text{ km/h}$. (Lưu ý: Lời giải VietJack chia trực tiếp cho 2 mà không đổi sang giây nên tính ra $300\\text{ m/s}$).",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên đổi thời gian $\\Delta t = 2\\text{ phút} = 120\\text{ giây}$ mà chia trực tiếp cho 2 (như trong lời giải sai của VietJack)."
+    },
+    "id": "VATLI_11_SBT_C02_B11_011"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B11_012",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-11-12-trang-22-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 11: Sóng điện từ",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Giả sử một vệ tinh truyền thông đang đứng yên so với mặt đất ở một độ cao xác định trong mặt phẳng xích đạo Trái Đất, đường thẳng nối vệ tinh với tâm Trái Đất đi qua kinh tuyến số 0 hoặc kinh tuyến gốc. Coi Trái Đất như một quả cầu bán kính 6400 km , khối lượng là 6.10 ^{24} kg và chu kì quay quanh trục của nó là 24 h, hằng số hấp dẫn G = 6,67.10 ^{-11} N.m2/kg ^{2} . Sóng cực ngắn f>30MHz phát từ vệ tinh truyền thẳng đến các điểm nằm trên xích đạo Trái Đất trong khoảng kinh độ nào?",
+      "official_solution": "Quỹ đạo của vệ tinh quanh Trái Đất được mô tả như Hình 11.2Ga.\nVì vệ tinh địa tĩnh đứng yên so với Trái Đất, lực hấp dẫn là lực hướng tâm, nên ta có: $F_{hd}=F_{ht}\\Leftrightarrow G\\frac{Mm}{r^{2}}=m\\frac{2\\pi}{T}^{2}r$\n$\\Rightarrow r=\\sqrt[3]{GM\\frac{T}{2\\pi}^{2}}=\\sqrt[3]{6,67⋅10^{-11}⋅6⋅10^{24}\\frac{24⋅60⋅60}{2\\pi}^{2}}\\approx 42,3⋅10^{6}\\text{m}.$\nVùng phủ sóng nằm trong miền giữa hai tiếp tuyến kẻ từ vệ tinh tới Trái Đất.\nDo vậy, ta xác định được: $\\text{cos}\\varphi=\\frac{\\text{R}}{\\text{r}}\\approx \\frac{1}{7}\\Rightarrow \\varphi\\approx 81°20^{\\text{'}}$ : Từ $81°20^{\\text{'}}$ kinh độ tây đến kinh độ đông."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc điểm của vệ tinh địa tĩnh: chu kì quay bằng chu kì tự quay của Trái Đất ($T = 24\\text{ h}$), lực hấp dẫn đóng vai trò lực hướng tâm; vùng phủ sóng giới hạn bởi hai tiếp tuyến kẻ từ vệ tinh đến xích đạo.",
+      "final_answer": "Từ $81^\\circ 20'$ Đ đến $81^\\circ 20'$ T (hoặc trong khoảng kinh độ $\\left[-81^\\circ 20'; +81^\\circ 20'\\right]$)",
+      "strategy_steps": [
+        "Thiết lập điều kiện chuyển động tròn đều của vệ tinh địa tĩnh: $F_{\\text{hd}} = F_{\\text{ht}} \\Leftrightarrow G\\frac{Mm}{r^2} = m\\omega^2 r$.",
+        "Tính bán kính quỹ đạo $r$ của vệ tinh: $r = \\sqrt[3]{GM\\left(\\frac{T}{2\\pi}\\right)^2}$.",
+        "Xác định góc ở tâm $\\varphi$ giới hạn vùng phủ sóng theo tiếp tuyến: $\\cos\\varphi = \\frac{R}{r}$.",
+        "Suy ra vùng phủ sóng xích đạo từ kinh độ tây sang kinh độ đông đối xứng qua kinh tuyến gốc ($0^\\circ$)."
+      ],
+      "methods": [
+        {
+          "method_name": "Quỹ đạo địa tĩnh và góc chắn tiếp tuyến",
+          "checkpoints": [
+            {
+              "step_description": "Thiết lập phương trình quỹ đạo địa tĩnh: $G\\frac{M}{r^2} = \\omega^2 r = \\left(\\frac{2\\pi}{T}\\right)^2 r \\Rightarrow r = \\sqrt[3]{\\frac{GMT^2}{4\\pi^2}}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Thay số: $r = \\sqrt[3]{6,67 \\cdot 10^{-11} \\cdot 6 \\cdot 10^{24} \\cdot \\left(\\frac{86400}{2\\pi}\\right)^2} \\approx 4,23 \\cdot 10^7\\text{ m} = 42\\ 300\\text{ km}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Góc ở tâm lớn nhất được phủ sóng: $\\cos\\varphi = \\frac{R}{r} = \\frac{6400}{42300} \\approx 0,1513 \\Rightarrow \\varphi \\approx 81^\\circ 18' \\approx 81^\\circ 20'$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Kết luận vùng phủ sóng trên xích đạo: từ kinh độ $81^\\circ 20'\\text{T}$ đến kinh độ $81^\\circ 20'\\text{Đ}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên đổi chu kì $T = 24\\text{ h} = 86\\ 400\\text{ s}$ hoặc tính nhầm $r$ là độ cao so với mặt đất thay vì khoảng cách tới tâm Trái Đất."
+    },
+    "id": "VATLI_11_SBT_C02_B11_012"
+  }
+]

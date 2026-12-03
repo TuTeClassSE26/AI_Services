@@ -1,0 +1,747 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 11: Phương trình trạng thái của khí lí tưởng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-11-1-trang-32-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "khí lí tưởng",
+        "thông số trạng thái",
+        "đẳng tích",
+        "đẳng nhiệt"
+      ],
+      "embedding_text": "Trong hiện tượng nào sau đây cả ba thông số trạng thái của một lượng khí đều thay đổi?"
+    },
+    "raw_data": {
+      "raw_problem": "Trong hiện tượng nào sau đây cả ba thông số trạng thái của một lượng khí đều thay đổi?",
+      "options": {
+        "A": "Không khí bị đun nóng trong một bình kín.",
+        "B": "Không khí bên trong quả bóng bàn bị bẹp được nhúng vào nước phồng lên như cũ.",
+        "C": "Không khí trong một quả bóng bay bị em bé bóp bẹp.",
+        "D": "Cả ba hiện tượng trên."
+      },
+      "official_solution": "Đáp án đúng là B. A – đẳng tích, C – đẳng nhiệt."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình trạng thái của khí lí tưởng",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Không khí bên trong quả bóng bàn bị bẹp được nhúng vào nước phồng lên như cũ.",
+      "explanation": "Trong hiện tượng B, cả ba thông số trạng thái (áp suất, thể tích, nhiệt độ) của khí đều thay đổi khi quả bóng bàn bị bẹp và sau đó được nhúng vào nước.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các hiện tượng đẳng tích và đẳng nhiệt."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B11_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 11: Phương trình trạng thái của khí lí tưởng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-11-2-trang-32-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình trạng thái",
+        "khí lý tưởng",
+        "đáp án"
+      ],
+      "embedding_text": "Biểu thức nào sau đây phù hợp với phương trình trạng thái của khí lí tưởng?"
+    },
+    "raw_data": {
+      "raw_problem": "Biểu thức nào sau đây phù hợp với phương trình trạng thái của khí lí tưởng?",
+      "options": {
+        "A": "\\frac{p}{V}=\\text{ hằng số}.",
+        "B": "pV~\\frac{1}{T}.",
+        "C": "pV=nRT.",
+        "D": "pV~\\frac{1}{t}."
+      },
+      "official_solution": "Đáp án đúng là C"
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình trạng thái của khí lí tưởng",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: pV=nRT.",
+      "explanation": "Phương trình trạng thái của khí lý tưởng được biểu diễn bằng công thức pV=nRT, trong đó p là áp suất, V là thể tích, n là số mol, R là hằng số khí và T là nhiệt độ tuyệt đối.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các biểu thức khác không phải là phương trình trạng thái của khí lý tưởng."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B11_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 11: Phương trình trạng thái của khí lí tưởng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-11-3-trang-33-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình Clapeyron",
+        "khí lý tưởng",
+        "định luật khí lý tưởng"
+      ],
+      "embedding_text": "Phương trình nào sau đây không phải là phương trình Clapeyron?"
+    },
+    "raw_data": {
+      "raw_problem": "Phương trình nào sau đây không phải là phương trình Clapeyron?",
+      "options": {
+        "A": "$\\frac{pV}{T}=nR.$",
+        "B": "$pV=\\frac{m}{M}RT.$",
+        "C": "$\\frac{pV}{T}=$ hằng số.",
+        "D": "$pV=nRT.$"
+      },
+      "official_solution": "Đáp án đúng là C. C là phương trình trạng thái của khí lí tưởng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình Clapeyron",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $\\frac{pV}{T}=$ hằng số.",
+      "explanation": "Phương trình C không phải là phương trình Clapeyron, mà là một biểu thức không đúng cho khí lý tưởng.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các phương trình trạng thái của khí lý tưởng."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B11_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 11: Phương trình trạng thái của khí lí tưởng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-11-4-trang-33-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình Clapeyron",
+        "trạng thái khí",
+        "khí lí tưởng"
+      ],
+      "embedding_text": "Nên dùng phương trình Clapeyron để xác định các thông số trạng thái của chất khí trong trường hợp nào?"
+    },
+    "raw_data": {
+      "raw_problem": "Nên dùng phương trình Clapeyron để xác định các thông số trạng thái của chất khí trong trường hợp nào sau đây? Tại sao? a) Khí trong quả bóng thám không đang bay lên cao. b) Không khí trong quả bóng bàn bị bẹp được nhúng vào nước nóng. c) Khí trong bọt khí đang nổi lên trong một ấm đun nước khi nước sắp sôi.",
+      "official_solution": "Trường hợp (b) và (c). Vì trong các trường hợp này, khối lượng khí không đổi."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình Clapeyron và điều kiện áp dụng",
+      "final_answer": "$b)$ Không khí trong quả bóng bàn bị bẹp được nhúng vào nước nóng; $c)$ Khí trong bọt khí đang nổi lên trong một ấm đun nước khi nước sắp sôi.",
+      "strategy_steps": [
+        "Bước 1: Xác định các trường hợp được đưa ra.",
+        "Bước 2: Phân tích điều kiện áp dụng phương trình Clapeyron."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích điều kiện sử dụng phương trình Clapeyron",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra trường hợp (b)",
+              "expected_outcome": "Khối lượng khí không đổi khi nhúng vào nước nóng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra trường hợp (c)",
+              "expected_outcome": "Khối lượng khí trong bọt khí không đổi khi nổi lên.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nhận ra rằng khối lượng khí cần phải không đổi để áp dụng phương trình Clapeyron."
+      ],
+      "correction_notes": "Lời giải gốc đã đúng, không cần sửa."
+    },
+    "id": "VATLI_12_SBT_C02_B11_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 11: Phương trình trạng thái của khí lí tưởng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-11-5-trang-33-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình trạng thái",
+        "khí lý tưởng",
+        "thí nghiệm"
+      ],
+      "embedding_text": "Chứng minh phương trình trạng thái của khí lý tưởng bằng thí nghiệm."
+    },
+    "raw_data": {
+      "raw_problem": "Hãy chứng tỏ rằng với dụng cụ vẽ ở Hình 11.1, người ta có thể làm thí nghiệm kiểm chứng phương trình trạng thái của một lượng khí không đổi: \\frac{pV}{T}= hằng số.",
+      "official_solution": "Với dụng cụ này có thể đồng thời đo độ lớn của V (dựa vào các vạch chia trên xilanh), p (đọc số đo trên áp kế) và T (đọc số đo trên nhiệt kế)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình trạng thái của khí lý tưởng",
+      "final_answer": "Khi đo p, V, T của khí không đổi, ta có \\frac{pV}{T}= hằng số.",
+      "strategy_steps": [
+        "Bước 1: Sử dụng dụng cụ để đo thể tích V của khí.",
+        "Bước 2: Đo áp suất p bằng áp kế.",
+        "Bước 3: Đo nhiệt độ T bằng nhiệt kế.",
+        "Bước 4: Tính toán \\frac{pV}{T} và kiểm tra tính hằng số."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Thí nghiệm kiểm chứng phương trình trạng thái",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đo thể tích V",
+              "expected_outcome": "Đo chính xác thể tích khí trong xilanh.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Đo áp suất p",
+              "expected_outcome": "Đọc chính xác áp suất từ áp kế.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Đo nhiệt độ T",
+              "expected_outcome": "Đọc chính xác nhiệt độ từ nhiệt kế.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính toán \\frac{pV}{T}",
+              "expected_outcome": "Xác nhận rằng \\frac{pV}{T} là hằng số.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đo chính xác các đại lượng p, V, T.",
+        "Không kiểm tra tính hằng số của \\frac{pV}{T}."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B11_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 11: Phương trình trạng thái của khí lí tưởng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-11-6-trang-33-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình trạng thái",
+        "khí lí tưởng",
+        "đẳng nhiệt",
+        "đẳng tích"
+      ],
+      "embedding_text": "Xây dựng phương trình trạng thái của khí lí tưởng từ quá trình đẳng nhiệt và đẳng tích."
+    },
+    "raw_data": {
+      "raw_problem": "Trong SGK Vật lí của một số nước, phương trình trạng thái của khí lí tưởng được xây dựng từ phương trình của quá trình đẳng nhiệt và phương trình của quá trình đẳng tích. 1. Hãy dùng cách trên để xây dựng phương trình trạng thái của khí lí tưởng. 2. Theo em thì cách này có thể có những ưu điểm nào, nhược điểm nào so với cách dùng trong SGK của chúng ta.",
+      "official_solution": "1. Xét quá trình (1) sang quá trình (1’) là quá trình đẳng nhiệt, quá trình (1’) sang quá trình (2) là quá trình đẳng tích. Trạng thái 1:  $p_{1};V_{1};T_{1}$ Trạng thái 1’:  $p_{2}^{'};V_{2}^{'};T_{2}^{'}=T_{1}$ Trạng thái 2:  $p_{2};V_{2}=V_{2}^{'};T_{2}$ Quá trình đẳng nhiệt: $p_{1}V_{1}=p_{2}^{'}V_{2}^{'}=p_{2}^{'}V_{2}$ (1) Quá trình đẳng tích: $\\frac{p_{2}^{'}}{T_{2}^{'}}=\\frac{p_{2}}{T_{2}}\\Rightarrow p_{2}^{'}=\\frac{p_{2}.T_{2}^{'}}{T_{2}}=\\frac{p_{2}.T_{1}}{T_{2}}$ (2) Thay (2) vào (1) được:  $p_{1}V_{1}=\\frac{p_{2}T_{1}}{T_{2}}.V_{2}\\Leftrightarrow \\frac{p_{1}V_{1}}{T_{1}}=\\frac{p_{2}V_{2}}{T_{2}}$ 2. Về mặt phương pháp thì hai cách làm là tương đương nhau. Tuy nhiên, cách dùng quá trình đẳng tích có ưu điểm hơn cách dùng quá trình đẳng áp ở chỗ thí nghiệm về quá trình đẳng tích dễ thực hiện hơn nhiều so với thí nghiệm về quá trình đẳng áp."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình trạng thái của khí lí tưởng",
+      "final_answer": "Phương trình trạng thái của khí lí tưởng là $\\frac{p_{1}V_{1}}{T_{1}}=\\frac{p_{2}V_{2}}{T_{2}}$; Ưu điểm: dễ thực hiện thí nghiệm; Nhược điểm: có thể không chính xác trong một số điều kiện.",
+      "strategy_steps": [
+        "Bước 1: Xác định các trạng thái của khí trong quá trình đẳng nhiệt và đẳng tích.",
+        "Bước 2: Thiết lập các phương trình liên quan đến áp suất, thể tích và nhiệt độ.",
+        "Bước 3: Kết hợp các phương trình để tìm ra phương trình trạng thái."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xây dựng phương trình trạng thái từ quá trình đẳng nhiệt và đẳng tích",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định trạng thái 1 và trạng thái 2",
+              "expected_outcome": "Xác định được các trạng thái và các thông số liên quan.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thiết lập phương trình đẳng nhiệt",
+              "expected_outcome": "Có được phương trình $p_{1}V_{1}=p_{2}^{'}V_{2}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Thiết lập phương trình đẳng tích",
+              "expected_outcome": "Có được phương trình $p_{2}^{'}=\\frac{p_{2}.T_{1}}{T_{2}}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kết hợp các phương trình",
+              "expected_outcome": "Có được phương trình trạng thái cuối cùng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa quá trình đẳng nhiệt và đẳng tích",
+        "Không xác định rõ các trạng thái của khí"
+      ],
+      "correction_notes": "Không có lỗi chính tả hay nhầm lẫn trong lời giải gốc."
+    },
+    "id": "VATLI_12_SBT_C02_B11_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 11: Phương trình trạng thái của khí lí tưởng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-11-7-trang-33-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "khối lượng riêng",
+        "không khí",
+        "đỉnh Fansipan",
+        "áp suất",
+        "nhiệt độ"
+      ],
+      "embedding_text": "Xác định khối lượng riêng của không khí trên đỉnh Fansipan cao 3 140 m trong dãy Hoàng Liên Sơn."
+    },
+    "raw_data": {
+      "raw_problem": "Xác định khối lượng riêng của không khí trên đỉnh Fansipan cao 3 140 m trong dãy Hoàng Liên Sơn, biết mỗi khi lên cao 10 m thì áp suất khí quyển giảm 1 mmHg và nhiệt độ trên đỉnh núi này là 2 °C. Biết khối lượng riêng ở điều kiện chuẩn (0 °C và 760 mmHg) của khí quyển là 1,29 kg/m ^{3} .",
+      "official_solution": "Trạng thái của không khí ở điều kiện tiêu chuẩn:\np_{0} = 760 mmHg\nT_{0} = 273 K\nV_{0} = \\frac{m}{D_{0}}\nTrạng thái không khí trên đỉnh Fansipan:\np = 760 - \\frac{3140}{10} = 446 mmHg\nT = 275 K\nV = \\frac{m}{D}\nÁp dụng phương trình trạng thái của một lượng khí không đổi cho hai trạng thái trên sẽ tính được: \\frac{p_{0}V_{0}}{T_{0}} = \\frac{pV}{T} \\Rightarrow \\frac{760.\\frac{m}{1,29}}{273} = \\frac{446.\\frac{m}{D}}{275} \\Rightarrow D = 0,75 \\, kg/m^{3} \\text{ trên đỉnh Fansipan.}"
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình trạng thái của khí lí tưởng",
+      "final_answer": "D = 0,75 \\, kg/m^{3}",
+      "strategy_steps": [
+        "Bước 1: Tính áp suất khí quyển trên đỉnh Fansipan.",
+        "Bước 2: Tính nhiệt độ trên đỉnh Fansipan.",
+        "Bước 3: Áp dụng phương trình trạng thái của khí để tính khối lượng riêng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng phương trình trạng thái khí lý tưởng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính áp suất khí quyển trên đỉnh Fansipan",
+              "expected_outcome": "p = 446 mmHg",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính nhiệt độ trên đỉnh Fansipan",
+              "expected_outcome": "T = 275 K",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Áp dụng phương trình trạng thái để tính khối lượng riêng",
+              "expected_outcome": "D = 0,75 kg/m^{3}",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa áp suất và nhiệt độ",
+        "Tính sai áp suất khi lên cao"
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B11_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 11: Phương trình trạng thái của khí lí tưởng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-11-8-trang-34-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "khí lí tưởng",
+        "phương trình trạng thái",
+        "áp suất",
+        "bóng bay"
+      ],
+      "embedding_text": "Một bạn bơm một quả bóng bay bằng khí He. Sau khi bơm 0,25 mol khí ở nhiệt độ 298 K vào bóng thì áp suất khí trong bóng là 1,20.10 ^{5} Pa."
+    },
+    "raw_data": {
+      "raw_problem": "Một bạn bơm một quả bóng bay bằng khí He. Sau khi bơm 0,25 mol khí ở nhiệt độ 298 K vào bóng thì áp suất khí trong bóng là 1,20.10 ^{5} Pa. Hỏi bóng có bị vỡ không nếu bơm thêm 0,15 mol He ở cùng nhiệt độ trên vào bóng? Biết vỏ bóng chỉ chịu được áp suất tối đa là 1,50.10 ^{5} Pa, sau khi bơm 0,25 mol khí, thể tích của bóng không tăng khi tiếp tục bơm thêm khí vào bóng.",
+      "official_solution": "Khí trong quả bóng trước khi bơm thêm: n_{1} = 0,25 mol; T_{1} = 298 K; V_{1} = V; p_{1} = 1,20.10^{5} Pa. Khí trong quả bóng nếu bơm thêm: n_{2} = 0,25 + 0,15 = 0,40 mol; T_{2} = T_{1}; V_{2} = V; p_{2} = ? Áp dụng phương trình trạng thái của khí lí tưởng pV = nRT cho hai trạng thái trên sẽ xác định được độ lớn của p_{1}V = n_{1}RT; p_{2}V = n_{2}RT ⇒ p_{2} = \\frac{n_{2}}{n_{1}}p_{1} = 1,92.10^{5} Pa."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình trạng thái của khí lí tưởng",
+      "final_answer": "Bóng sẽ bị vỡ vì p_{2} = 1,92.10^{5} Pa > 1,50.10^{5} Pa.",
+      "strategy_steps": [
+        "Bước 1: Tính số mol khí sau khi bơm thêm.",
+        "Bước 2: Áp dụng phương trình trạng thái của khí lí tưởng để tính áp suất mới.",
+        "Bước 3: So sánh áp suất mới với áp suất tối đa mà vỏ bóng chịu được."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng phương trình trạng thái khí lí tưởng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính số mol khí sau khi bơm thêm",
+              "expected_outcome": "n_{2} = 0,40 mol",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính áp suất mới p_{2}",
+              "expected_outcome": "p_{2} = 1,92.10^{5} Pa",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "So sánh p_{2} với áp suất tối đa",
+              "expected_outcome": "p_{2} > 1,50.10^{5} Pa, bóng sẽ bị vỡ",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không áp dụng đúng phương trình trạng thái khí lí tưởng",
+        "Quên so sánh áp suất mới với áp suất tối đa"
+      ],
+      "correction_notes": "Lời giải đã được làm sạch và chính xác."
+    },
+    "id": "VATLI_12_SBT_C02_B11_008"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 11: Phương trình trạng thái của khí lí tưởng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-11-9-trang-34-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "khí lý tưởng",
+        "phương trình trạng thái",
+        "số mol",
+        "khối lượng mol"
+      ],
+      "embedding_text": "Có ba chai thuỷ tinh giống nhau đựng các chất khí khác nhau ở cùng nhiệt độ và áp suất."
+    },
+    "raw_data": {
+      "raw_problem": "Có ba chai thuỷ tinh giống nhau (khối lượng và dung tích bằng nhau) đựng các chất khí khác nhau (He, C _{4} H _{10} , CO _{2} ) ở cùng nhiệt độ 20 °C và áp suất 1,913.10 ^{5} Pa. Các chai đựng khí được cân bằng cân điện tử. Kết quả cân được ghi trong hàng thứ 2 bảng dưới. 1. Tính các giá trị còn trống trong bảng, biết khối lượng của chai khi chưa chứa khí là 378,68 g 2. So sánh các số liệu tìm được trong hàng cuối. Có phải chúng ta có thể dự đoán được kết quả so sánh này không? Tại sao? 3. Hãy dùng phương trình trạng thái của khí lí tưởng để tìm lại các giá trị của n trong bảng.",
+      "official_solution": "1. Khí \nHe \nC _{4} H _{10} \nCO _{2} \nKết quả cân (g) \n378,86 \n381,34 \n380,70 \nKhối lượng khí m (g) \n0,18 \n2,66 \n2,02 \nKhối lượng mol M (g/mol) \n4 \n58 \n44 \nSố mol n \n0,045 \n0,045 \n0,045\n2. Số mol trong các chai bằng nhau. Có thể tiên đoán được dựa trên phương trình: pV = nRT\n3. Hướng dẫn cách làm. Ví dụ với chai chứa CO _{2} . - Dựa vào thể tích của 1 mol khí CO _{2} ở điều kiện chuẩn để xác định thể tích của một mol khí CO _{2} ở điều kiện (T = 293 K và p = 1,913.10 ^{5} Pa), từ đó suy ra thể tích của 2,02 g khí CO _{2} ở điều kiện (T = 293 K và p = 1,913.10 ^{5} Pa). - Áp dụng phương trình pV = nRT cho khí CO _{2} với các dữ liệu (V = 0,58 lít = 0,58.10 ^{-3} m ^{3} ); T = 293 K; p = 1,913.10 ^{5} Pa và R = 8,31 để tính n."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình trạng thái của khí lí tưởng",
+      "final_answer": "$a)$ Khối lượng khí m: 0,18 g, 2,66 g, 2,02 g; $b)$ Khối lượng mol M: 4 g/mol, 58 g/mol, 44 g/mol; $c)$ Số mol n: 0,045 mol, 0,045 mol, 0,045 mol.",
+      "strategy_steps": [
+        "Bước 1: Tính khối lượng khí bằng cách lấy kết quả cân trừ đi khối lượng chai khi chưa chứa khí.",
+        "Bước 2: Tính số mol n bằng cách áp dụng phương trình pV = nRT."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính toán số mol khí",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khối lượng khí",
+              "expected_outcome": "Khối lượng khí được tính chính xác từ kết quả cân.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính số mol n",
+              "expected_outcome": "Sử dụng phương trình pV = nRT để tính số mol khí.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa khối lượng khí và khối lượng mol.",
+        "Không áp dụng đúng phương trình trạng thái khí lý tưởng."
+      ],
+      "correction_notes": "Sửa lại số mol n cho từng khí là 0,045 mol, không phải 0,045 cho tất cả."
+    },
+    "id": "VATLI_12_SBT_C02_B11_009"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 11: Phương trình trạng thái của khí lí tưởng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-11-10-trang-34-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "khí lí tưởng",
+        "phương trình trạng thái",
+        "thể tích nước",
+        "tàu ngầm"
+      ],
+      "embedding_text": "Một tàu ngầm dùng để nghiên cứu biển đang lặn ở độ sâu 100 m. Người ta mở một bình dung tích 60 lít chứa khí ở áp suất 10 ^{7} Pa và nhiệt độ 27 °C để đẩy nước ra khỏi thùng chứa nước ở giữa hai lớp vỏ của tàu làm cho tàu nổi lên."
+    },
+    "raw_data": {
+      "raw_problem": "Một tàu ngầm dùng để nghiên cứu biển đang lặn ở độ sâu 100 m. Người ta mở một bình dung tích 60 lít chứa khí ở áp suất 10 ^{7} Pa và nhiệt độ 27 °C để đẩy nước ra khỏi thùng chứa nước ở giữa hai lớp vỏ của tàu làm cho tàu nổi lên. Sau khi dãn nở, nhiệt độ của khí là 3 °C. Tính thể tích nước bị đẩy ra khỏi tàu. Coi khối lượng riêng của nước biển là 1 000 kg/m ^{3} ; gia tốc trọng trường là 9,81 m/s ^{2} , áp suất khí quyển là 1,013.10 ^{5} Pa.",
+      "official_solution": "– Xác định độ lớn của áp suất ở độ sâu 100 m:\np _{2} = p _{khí quyển} + p _{nước} = 1,013.10 ^{5} + (1 000. 9,81.100) = 10,82.10 ^{5} Pa.\n– Xác định trạng thái của lượng khí khi chưa giãn nở (V _{1} = 60 lít; p _{1} = 10 ^{7} Pa; T _{1} = 300 K) và khi đã giãn nở (V _{2} = ?; T _{2} = 276 K; p _{2} = 10,82.10 ^{5} Pa). Từ đó tính được V _{2} = 510 lít."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình trạng thái của khí lí tưởng",
+      "final_answer": "V _{2} = 510 lít",
+      "strategy_steps": [
+        "Bước 1: Tính áp suất ở độ sâu 100 m.",
+        "Bước 2: Sử dụng phương trình trạng thái của khí lí tưởng để tính thể tích khí sau khi giãn nở."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng phương trình trạng thái khí lý tưởng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính áp suất ở độ sâu 100 m",
+              "expected_outcome": "p _{2} = 10,82.10 ^{5} Pa",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính thể tích khí sau khi giãn nở",
+              "expected_outcome": "V _{2} = 510 lít",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa áp suất khí và áp suất nước",
+        "Không chuyển đổi đơn vị đúng cách"
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B11_010"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 11: Phương trình trạng thái của khí lí tưởng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-11-11-trang-35-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "khí lí tưởng",
+        "khinh khí cầu",
+        "nhiệt độ",
+        "áp suất",
+        "khối lượng"
+      ],
+      "embedding_text": "Người ta bơm không khí nóng vào khinh khí cầu và tính toán các thông số liên quan."
+    },
+    "raw_data": {
+      "raw_problem": "Người ta bơm 10 ^{3} m ^{3} không khí nóng ở nhiệt độ T = 300 K vào một khinh khí cầu. Nhiệt độ và áp suất của khí quyển lúc này là T _{0} = 279 K và p _{0} = 1,00 bar. Khối lượng khí cầu là 240 kg. Khi đó, khinh khí cầu chưa thể bay lên được. a) Tính lượng không khí chứa trong khinh khí cầu. Biết muốn khí cầu bay lên chỉ cần tăng nhiệt độ của không khí trong khí cầu mà không cần bơm thêm không khí vào hoặc lấy bớt không khí ra. Coi đây là quá trình đẳng áp; nhiệt dung riêng đẳng áp của không khí là $c_{mp}=7\\frac{R}{2};$ hằng số khí lí tưởng R = 8,31 J/mol.K và khối lượng mol của không khí M _{A} = 29 g/mol. b) Tính thể tích của khí cầu để nó có thể bắt đầu bay lên. c) Tính nhiệt lượng cần cung cấp cho khí cầu để đun nóng không khí.",
+      "official_solution": "T _{0} = 279 K và p _{0} = 1,00 bar = 10 ^{5} Pa; T = T _{1} = 300 K 1. Lượng không khí trong khí cầu khi chưa bay lên:  $n=\\frac{p_{0}V_{0}}{RT_{1}}=4,01⋅10^{4}mol$ Khối lượng không khí trong khí cầu khi chưa bay lên: m _{kk} = n.M _{A} = 1,16.10 ^{3} kg. Khối lượng của cả khí cầu: m _{kc} = 240 kg + 1,16.10 ^{3} kg = 1,40.10 ^{3} kg. 2. Trạng thái của không khí trong khí cầu khi chưa bay lên:  $p_{1}=p_{0};V_{1}=V_{0}=10^{3}m^{3};T_{1}=300K$ Trạng thái của không khí trong khí cầu khi bay lên:  $p_{2}=p_{0};V_{2}=?;T_{2}=?$ Coi khi bay lên lực đẩy Archimedes bằng trọng lượng của khí cầu: $F_{A}=P⇒D_{0}gV_{2}=m_{kc}g$  (1) Từ phương trình trạng thái của khí lí tưởng: $p_{0}V_{0}=n_{0}RT_{0}$ và công thức tính khối lượng riêng của không khí: $D_{0}=\\frac{m}{V_{0}}=\\frac{nM}{V_{0}}$ rút ra:  $D_{0}=\\frac{p_{0}M}{RT_{0}}=1,25kg/m^{3}$ Từ (1) suy ra  $V_{2}=\\frac{m_{kc}}{D_{0}}=\\frac{1,40⋅10^{3}}{1,25}=1,12⋅10^{3}m^{3}$ 3. Vì số mol n và áp suất p của không khí trong khí cầu không đổi nên đây là quá trình đẳng áp của một lượng khí không đổi:  $\\frac{T_{2}}{T_{1}}=\\frac{V_{2}}{V_{1}}=1,12⇒T_{2}=336K.$ $Q=m_{kk}c_{mp}ΔT=m_{kk}.\\frac{7}{2}RΔT=1,16.10^{3}.\\frac{7}{2}.8,31.(336−279)=1,92.10^{6}J.$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình trạng thái của khí lí tưởng và định luật Archimedes.",
+      "final_answer": "$a)$ 1,16.10^{3} kg; $b)$ 1,12.10^{3} m^{3}; $c)$ 1,92.10^{6} J.",
+      "strategy_steps": [
+        "Bước 1: Tính lượng không khí trong khí cầu.",
+        "Bước 2: Tính thể tích khí cầu cần thiết để bay lên.",
+        "Bước 3: Tính nhiệt lượng cần cung cấp."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính lượng không khí và thể tích khí cầu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính số mol không khí trong khí cầu",
+              "expected_outcome": "Sử dụng công thức $n=\\frac{p_{0}V_{0}}{RT_{1}}$ để tính số mol.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính khối lượng không khí",
+              "expected_outcome": "Tính khối lượng bằng $m_{kk} = n.M_{A}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính thể tích khí cầu",
+              "expected_outcome": "Sử dụng định luật Archimedes để tính thể tích cần thiết.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính nhiệt lượng cần cung cấp",
+              "expected_outcome": "Sử dụng công thức $Q=m_{kk}c_{mp}ΔT$ để tính nhiệt lượng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa áp suất và thể tích",
+        "Không sử dụng đúng công thức tính nhiệt lượng"
+      ],
+      "correction_notes": "Sửa lỗi trong lời giải gốc về đơn vị và cách tính khối lượng không khí."
+    },
+    "id": "VATLI_12_SBT_C02_B11_011"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 11: Phương trình trạng thái của khí lí tưởng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-11-12-trang-35-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bóng thám không",
+        "khí lí tưởng",
+        "áp suất",
+        "khối lượng riêng"
+      ],
+      "embedding_text": "Bóng thám không vô tuyến và các thông số khí lí tưởng"
+    },
+    "raw_data": {
+      "raw_problem": "1. Bóng thám không chỉ có thể bay lên được trong điều kiện nào sau đây? Hãy tìm phương án trả lời chính xác nhất.\n2. Nội dung câu nào dưới đây là đúng, sai?\n   a) Bóng thám không chỉ có thể bay lên được khi lực đẩy Archimede của không khí xung quanh tác dụng lên bóng lớn hơn trọng lượng bóng.\n   b) Người ta thường dùng cao su tự nhiên, ít khi dùng cao su tổng hợp để làm bóng mặc dù nó đắt hơn chỉ vì lí do bảo vệ môi trường.\n   c) Để xác định các thông số trạng thái của khí trong bóng khi bóng đang bay lên không thể dùng phương trình trạng thái của khí lí tưởng \\frac{pV}{T}= hằng số.\n3. Khi bóng đang bay lên, khí trong bóng có tuân theo định luật Boyle không? Tại sao?\n4. Giải thích tại sao càng bay lên cao thì thể tích của bóng càng tăng và đến một độ cao nhất định nào đó thì bóng sẽ bị vỡ.",
+      "official_solution": "1. Đáp án đúng là A.\n2. a) đúng; b) đúng; c) sai.\n3. Không. Vì nhiệt độ của không khí bên ngoài giảm làm cho nhiệt độ của khí bên trong cũng giảm. Do đó, quá trình này không phải là quá trình đẳng nhiệt.\n4. Bóng càng bay lên cao thì nhiệt độ và mật độ của không khí bên ngoài giảm càng nhanh nên áp suất của không khí bên ngoài bóng giảm càng mạnh (Ví dụ, ở độ cao 30 km nhiệt độ không khí bên ngoài bóng có thể xuống tới –90 °C, còn áp suất thì chỉ còn cỡ 1 mmHg). Do nhiệt độ giảm nên áp suất khí bên trong bóng cũng giảm, tuy nhiên áp suất này vẫn còn lớn hơn rất nhiều so với áp suất không khí bên ngoài, lực do khí bên trong bóng tác dụng lên vỏ bóng càng tăng thì thể tích bóng càng lớn, vỏ bóng mỏng dần tới một mức độ nào đó thì vỡ (một vỏ bóng trước khi thả có độ dày khoảng 0,051 mm thì khi bóng lên tới độ cao mà bóng bị vỡ, chỉ còn 0,0025 mm)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật Archimede và phương trình trạng thái của khí lí tưởng",
+      "final_answer": "1. A; 2. a) đúng; b) sai; c) sai; 3. Không; 4. Bóng càng bay lên cao thì thể tích tăng do áp suất bên ngoài giảm.",
+      "strategy_steps": [
+        "Bước 1: Xác định điều kiện để bóng thám không bay lên.",
+        "Bước 2: Đánh giá các câu đúng/sai dựa trên kiến thức về khí lí tưởng.",
+        "Bước 3: Phân tích sự thay đổi áp suất và thể tích khi bóng bay lên."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích điều kiện bay lên của bóng thám không",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra điều kiện bay lên",
+              "expected_outcome": "Khối lượng riêng của bóng nhỏ hơn không khí bên ngoài.",
+              "is_mandatory": true
+            }
+          ]
+        },
+        {
+          "method_id": "M02",
+          "method_name": "Đánh giá các câu đúng/sai",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đánh giá câu a)",
+              "expected_outcome": "Xác định đúng lực đẩy Archimede.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Đánh giá câu b)",
+              "expected_outcome": "Phân tích lý do sử dụng cao su tự nhiên.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Đánh giá câu c)",
+              "expected_outcome": "Kiểm tra tính đúng đắn của phương trình trạng thái.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa khối lượng riêng và áp suất.",
+        "Không hiểu rõ về định luật Archimede.",
+        "Thiếu kiến thức về sự thay đổi áp suất và thể tích khi bay lên."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B11_012"
+  }
+]

@@ -1,0 +1,495 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 6: Nhiệt hoá hơi riêng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-6-1-trang-18-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt dung riêng",
+        "nhiệt hoá hơi riêng",
+        "thí nghiệm"
+      ],
+      "embedding_text": "Khi một chất đang ở nhiệt độ hoá hơi, có thể xác định nhiệt dung riêng hay nhiệt hoá hơi riêng."
+    },
+    "raw_data": {
+      "raw_problem": "Khi một chất đang ở nhiệt độ hoá hơi",
+      "options": {
+        "A": "ta có thể làm thí nghiệm để xác định nhiệt dung riêng của chất đó.",
+        "B": "ta có thể làm thí nghiệm để xác định nhiệt hoá hơi riêng của của chất đó.",
+        "C": "ta có thể làm thí nghiệm để xác định được cả nhiệt dung riêng và nhiệt hoá hơi riêng của chất đó.",
+        "D": "ta không thể làm thí nghiệm để xác định được nhiệt dung riêng hay nhiệt hoá hơi riêng riêng của chất đó."
+      },
+      "official_solution": "Đáp án đúng là B. Trong quá trình hoá hơi thì ta chỉ có thể làm thí nghiệm để xác định nhiệt hoá hơi riêng của chất đó."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt hoá hơi riêng",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: ta có thể làm thí nghiệm để xác định nhiệt hoá hơi riêng của của chất đó.",
+      "explanation": "Trong quá trình hoá hơi, chỉ có thể xác định nhiệt hoá hơi riêng, không thể xác định nhiệt dung riêng.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa nhiệt dung riêng và nhiệt hoá hơi riêng."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B06_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 6: Nhiệt hoá hơi riêng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-6-2-trang-18-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt hoá hơi riêng",
+        "nhiệt dung riêng",
+        "thí nghiệm"
+      ],
+      "embedding_text": "Một bạn học sinh làm thí nghiệm để xác định được nhiệt hoá hơi riêng của một chất khi đã biết nhiệt dung riêng của chất đó trong trạng thái lỏng và trong trạng thái khí, hãy chỉ ra phương án thí nghiệm sai trong các phương án sau."
+    },
+    "raw_data": {
+      "raw_problem": "Một bạn học sinh làm thí nghiệm để xác định được nhiệt hoá hơi riêng của một chất khi đã biết nhiệt dung riêng của chất đó trong trạng thái lỏng và trong trạng thái khí, hãy chỉ ra phương án thí nghiệm sai trong các phương án sau:",
+      "options": {
+        "A": "Bắt đầu đo từ một nhiệt độ mà chất đó đang ở trạng thái lỏng và kết thúc đo tại một nhiệt độ mà chất đó đã ở trạng thái khí.",
+        "B": "Thực hiện đo từ khi chất bắt đầu đạt đến nhiệt độ sôi nhưng chưa hoá hơi và kết thúc đo khi hoá hơi hoàn toàn mà chất đó vẫn đang ở nhiệt độ sôi.",
+        "C": "Bắt đầu đo từ một nhiệt độ mà chất đó đang ở trạng thái lỏng và kết thúc đo khi đã thấy có sự sôi của chất đó.",
+        "D": "Thực hiện đo từ khi chất chưa đạt đến nhiệt độ sôi và kết thúc đo khi chất đó đã hoá hơi hoàn toàn."
+      },
+      "official_solution": "Đáp án đúng là C. C – sai vì mới mới bắt đầu sự sôi thì chưa đạt đến trạng thái hoá hơi bão hoà, nhiệt độ có thể chưa ổn định."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt hoá hơi riêng và các trạng thái của chất",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Bắt đầu đo từ một nhiệt độ mà chất đó đang ở trạng thái lỏng và kết thúc đo khi đã thấy có sự sôi của chất đó.",
+      "explanation": "Phương án C sai vì mới bắt đầu sự sôi thì chưa đạt đến trạng thái hoá hơi bão hoà, nhiệt độ có thể chưa ổn định.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa trạng thái sôi và trạng thái hoá hơi bão hoà."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B06_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 6: Nhiệt hoá hơi riêng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-6-3-trang-19-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hoá hơi",
+        "nhiệt lượng",
+        "cảm giác mát",
+        "nước"
+      ],
+      "embedding_text": "Sau khi chúng ta tắm hay lau mặt bằng nước, thường có cảm giác mát, lạnh"
+    },
+    "raw_data": {
+      "raw_problem": "Sau khi chúng ta tắm hay lau mặt bằng nước, thường có cảm giác mát, lạnh",
+      "options": {
+        "A": "thì không liên quan đến hiện tượng hoá hơi của nước.",
+        "B": "vì da của chúng ta đã cung cấp nhiệt lượng để nước nóng sôi rồi hoá hơi nên nhiệt độ trên da giảm xuống.",
+        "C": "vì da của chúng ta đã cung cấp nhiệt lượng trong quá trình bay hơi của nước nên nhiệt độ trên da giảm xuống.",
+        "D": "vì nhiệt hoá hơi riêng của nước khá lớn."
+      },
+      "official_solution": "Đáp án đúng là C. Vì xuất hiện sự bay hơi của nước trên da do nước được cơ thể cung cấp nhiệt lượng, do đó ta cảm thấy mát."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiện tượng hoá hơi và sự trao đổi nhiệt",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: vì da của chúng ta đã cung cấp nhiệt lượng trong quá trình bay hơi của nước nên nhiệt độ trên da giảm xuống.",
+      "explanation": "Khi nước bay hơi trên da, nó lấy đi nhiệt lượng từ da, làm giảm nhiệt độ trên bề mặt da, do đó tạo cảm giác mát.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa hoá hơi và sự nóng lên của nước.",
+        "Không hiểu rõ về quá trình trao đổi nhiệt trong hiện tượng bay hơi."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B06_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 6: Nhiệt hoá hơi riêng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-6-4-trang-19-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt hoá hơi riêng",
+        "nhiệt lượng",
+        "hoá hơi"
+      ],
+      "embedding_text": "Nhiệt hoá hơi riêng của một chất là nhiệt lượng cần cung cấp để 1 kg chất đó"
+    },
+    "raw_data": {
+      "raw_problem": "Nhiệt hoá hơi riêng của một chất là nhiệt lượng cần cung cấp để 1 kg chất đó",
+      "options": {
+        "A": "hoá hơi hoàn toàn.",
+        "B": "hoá hơi hoàn toàn ở nhiệt độ sôi.",
+        "C": "hoá hơi.",
+        "D": "bay hơi hết."
+      },
+      "official_solution": "Đáp án đúng là B. Nhiệt hoá hơi riêng của một chất là nhiệt lượng cần cung cấp để 1 kg chất đó hoá hơi hoàn toàn ở nhiệt độ sôi."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt hoá hơi riêng",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: hoá hơi hoàn toàn ở nhiệt độ sôi.",
+      "explanation": "Nhiệt hoá hơi riêng là nhiệt lượng cần thiết để 1 kg chất hoá hơi hoàn toàn tại nhiệt độ sôi, do đó đáp án B là chính xác.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa hoá hơi hoàn toàn và bay hơi."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B06_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 6: Nhiệt hoá hơi riêng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-6-5-trang-19-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt hoá hơi riêng",
+        "nước",
+        "thí nghiệm"
+      ],
+      "embedding_text": "Trong thí nghiệm đo nhiệt hoá hơi riêng của một chất, phương án chọn đo nhiệt hoá hơi của nước có ưu điểm là"
+    },
+    "raw_data": {
+      "raw_problem": "Trong thí nghiệm đo nhiệt hoá hơi riêng của một chất, phương án chọn đo nhiệt hoá hơi của nước có ưu điểm là",
+      "options": {
+        "A": "nguyên liệu có sẵn, không độc hại, nhiệt độ sôi thấp, nhiệt hoá hơi riêng lớn.",
+        "B": "nguyên liệu có sẵn, không độc hại, nhiệt hoá hơi riêng nhỏ.",
+        "C": "nguyên liệu có sẵn, không độc hại, nhiệt độ sôi cao.",
+        "D": "nguyên liệu có sẵn, không độc hại, dẫn nhiệt tốt."
+      },
+      "official_solution": "Đáp án đúng là A. Trong thí nghiệm đo nhiệt hoá hơi riêng của một chất, phương án chọn đo nhiệt hoá hơi của nước có ưu điểm là nguyên liệu có sẵn, không độc hại, nhiệt độ sôi thấp, nhiệt hoá hơi riêng lớn."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt hoá hơi riêng của chất lỏng",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: nguyên liệu có sẵn, không độc hại, nhiệt độ sôi thấp, nhiệt hoá hơi riêng lớn.",
+      "explanation": "Phương án A là đúng vì nước là chất lỏng phổ biến, an toàn và có nhiệt hoá hơi riêng lớn, giúp dễ dàng trong việc thực hiện thí nghiệm.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các ưu điểm của các chất khác nhau."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B06_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 6: Nhiệt hoá hơi riêng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-6-6-trang-19-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt hoá hơi",
+        "nước",
+        "thí nghiệm",
+        "nhiệt lượng kế"
+      ],
+      "embedding_text": "Trong thí nghiệm đo nhiệt hoá hơi riêng của nước như SGK, phải mở nắp bình nhiệt lượng kế vì"
+    },
+    "raw_data": {
+      "raw_problem": "Trong thí nghiệm đo nhiệt hoá hơi riêng của nước như SGK, phải mở nắp bình nhiệt lượng kế vì",
+      "options": {
+        "A": "để dễ dàng quan sát và đọc số liệu.",
+        "B": "để nước đã hoá hơi dễ dàng thoát ra ngoài.",
+        "C": "để giảm nhiệt trong bình nhiệt lượng kế cho khỏi hỏng dụng cụ thí nghiệm.",
+        "D": "tránh tình huống cạn nước mà ta không biết, dễ gây cháy nổ."
+      },
+      "official_solution": "Đáp án đúng là B. Trong thí nghiệm đo nhiệt hoá hơi riêng của nước như SGK, phải mở nắp bình nhiệt lượng kế vì để nước đã hoá hơi dễ dàng thoát ra ngoài."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt hoá hơi riêng của nước",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: để nước đã hoá hơi dễ dàng thoát ra ngoài.",
+      "explanation": "Mở nắp bình nhiệt lượng kế giúp nước đã hoá hơi có thể thoát ra ngoài, tránh tình trạng áp suất tăng cao trong bình.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các lý do mở nắp bình nhiệt lượng kế."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B06_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 6: Nhiệt hoá hơi riêng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-6-7-trang-19-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt hoá hơi riêng",
+        "nước",
+        "công thức",
+        "hao phí năng lượng"
+      ],
+      "embedding_text": "Trong thí nghiệm đo nhiệt hoá hơi riêng của nước như SGK, việc sử dụng công thức: $L_{H_{2}O}=\\frac{P\\tau_{Q}−\\tau_{P}}{m_{P}−m_{Q}}$ làm cho giá trị của nhiệt hoá hơi riêng tính được sẽ:"
+    },
+    "raw_data": {
+      "raw_problem": "Trong thí nghiệm đo nhiệt hoá hơi riêng của nước như SGK, việc sử dụng công thức: $L_{H_{2}O}=\\frac{P\\tau_{Q}−\\tau_{P}}{m_{P}−m_{Q}}$ làm cho giá trị của nhiệt hoá hơi riêng tính được sẽ:",
+      "options": {
+        "A": "lớn hơn thực tế vì khối lượng nước bị giảm trong quá trình hoá hơi.",
+        "B": "lớn hơn thực tế vì chưa tính đến hao phí năng lượng.",
+        "C": "nhỏ hơn thực tế vì chưa tính đến hao phí năng lượng.",
+        "D": "nhỏ hơn thực tế vì mở nắp bình làm mất nhiệt lượng trong bình."
+      },
+      "official_solution": "Đáp án đúng là B. Trong thí nghiệm đo nhiệt hoá hơi riêng của nước như SGK, việc sử dụng công thức: $L_{H_{2}O}=\\frac{P\\tau_{Q}−\\tau_{P}}{m_{P}−m_{Q}}$ làm cho giá trị của nhiệt hoá hơi riêng tính được sẽ lớn hơn thực tế vì chưa tính đến hao phí năng lượng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt hoá hơi riêng của nước",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: lớn hơn thực tế vì chưa tính đến hao phí năng lượng.",
+      "explanation": "Việc sử dụng công thức trên không tính đến hao phí năng lượng trong quá trình hoá hơi, do đó giá trị tính được sẽ lớn hơn thực tế.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa hao phí năng lượng và khối lượng nước bị giảm."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B06_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 6: Nhiệt hoá hơi riêng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-6-8-trang-20-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt hoá hơi riêng",
+        "thí nghiệm nước",
+        "hiệu suất"
+      ],
+      "embedding_text": "Thảo luận về nhiệt hoá hơi riêng của nước và các yếu tố ảnh hưởng."
+    },
+    "raw_data": {
+      "raw_problem": "Xét thí nghiệm đo nhiệt hoá hơi riêng của nước như SGK. 1. Hãy thảo luận xem trong thí nghiệm này nhiệt hoá hơi riêng của nước còn phụ thuộc yếu tố nào khác mà công thức tính chưa đưa vào? Tại sao không đưa vào? 2. Hãy đưa ra công thức tính chính xác hơn như đã thảo luận ở trên.",
+      "official_solution": "1. Nhiệt lượng mà khối nước trong bình nhận được để nóng lên, sôi và hoá hơi bao giờ cũng nhỏ hơn nhiệt lượng được cung cấp do dòng điện chạy qua điện trở. Tuy nhiên để xác định hao phí nhiệt này hay hiệu suất thì cần tiến hành thêm nhiều thí nghiệm ở các điều kiện khác nhau. Vì vậy, phương án sử dụng bộ thí nghiệm có hao phí nhiệt thấp để bỏ qua hao phí nhiệt sẽ khả thi hơn. 2. Nếu tính cả hao phí nhiệt thì ta cần xác định thêm thông số hiệu suất H (%), lúc này công thức tính nhiệt hoá hơi riêng có dạng: L_{H_{2}O}=\\frac{P\\tau_{Q}-\\tau_{P}H\\%}{m_{P}-m_{Q}}"
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt hoá hơi riêng và các yếu tố ảnh hưởng đến nó.",
+      "final_answer": "$1)$ Nhiệt lượng mà khối nước trong bình nhận được để nóng lên, sôi và hoá hơi bao giờ cũng nhỏ hơn nhiệt lượng được cung cấp do dòng điện chạy qua điện trở. $2)$ L_{H_{2}O}=\\frac{P\\tau_{Q}-\\tau_{P}H\\%}{m_{P}-m_{Q}}",
+      "strategy_steps": [
+        "Bước 1: Thảo luận về các yếu tố ảnh hưởng đến nhiệt hoá hơi riêng.",
+        "Bước 2: Đưa ra công thức tính toán chính xác hơn."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Thảo luận và tính toán",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thảo luận về hao phí nhiệt",
+              "expected_outcome": "Xác định các yếu tố ảnh hưởng đến nhiệt hoá hơi riêng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Đưa ra công thức chính xác",
+              "expected_outcome": "Cung cấp công thức tính toán chính xác hơn.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không xem xét các yếu tố khác ngoài nhiệt lượng cung cấp.",
+        "Không đưa ra công thức chính xác hơn."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B06_008"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 6: Nhiệt hoá hơi riêng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-6-9-trang-20-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt hoá hơi",
+        "đồ thị",
+        "khối lượng nước",
+        "thời gian"
+      ],
+      "embedding_text": "Một nhóm học sinh làm thí nghiệm đo nhiệt hoá hơi riêng của nước theo hướng dẫn như SGK."
+    },
+    "raw_data": {
+      "raw_problem": "Một nhóm học sinh làm thí nghiệm đo nhiệt hoá hơi riêng của nước theo hướng dẫn như SGK. Khối lượng nước sôi sử dụng là 270 g, kết quả đo được như Bảng 6.1. Bảng 6.1. Khối lượng nước trong bình theo thời gian trong quá trình hoá hơi của nước Thời gian τ (s) 40 120 200 260 300 360 420 460 Khối lượng nước m (g) 250 200 170 138 105 74 50 35 1. Hãy vẽ đồ thị thực nghiệm biểu diễn sự thay đổi của khối lượng nước trong bình theo thời gian trong quá trình hoá hơi. 2. Từ đồ thị vẽ được, hãy tính độ hụt khối lượng của nước trong bình sau mỗi giây.",
+      "official_solution": "1. Đồ thị thực nghiệm biểu diễn sự thay đổi của khối lượng nước trong bình theo thời gian trong quá trình hoá hơi có dạng như Hình 6.1G: [Hình vẽ: ../sbt-vat-li-12-kn/images/cau-6-9-trang-20-sbt-vat-li-12.PNG] 2. Độ hụt khối lượng sau mỗi giây xấp xỉ bằng $\\Delta m=\\frac{200−50}{420−120}=0,5$ g."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt hoá hơi riêng của nước",
+      "final_answer": "$\\Delta m=0,5$ g.",
+      "strategy_steps": [
+        "Bước 1: Vẽ đồ thị biểu diễn sự thay đổi của khối lượng nước theo thời gian.",
+        "Bước 2: Tính độ hụt khối lượng nước trong bình sau mỗi giây từ đồ thị."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Vẽ đồ thị và tính toán",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Vẽ đồ thị khối lượng nước theo thời gian",
+              "expected_outcome": "Đồ thị thể hiện sự giảm khối lượng nước theo thời gian.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính độ hụt khối lượng nước",
+              "expected_outcome": "Tính toán chính xác độ hụt khối lượng nước sau mỗi giây.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không vẽ đúng đồ thị",
+        "Tính sai độ hụt khối lượng"
+      ],
+      "correction_notes": "Sửa lại công thức tính độ hụt khối lượng cho chính xác."
+    },
+    "id": "VATLI_12_SBT_C01_B06_009"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 6: Nhiệt hoá hơi riêng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-6-10-trang-20-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt hoá hơi riêng",
+        "khối lượng nước",
+        "thời gian đo",
+        "hao phí nhiệt lượng"
+      ],
+      "embedding_text": "Xác định nhiệt hoá hơi riêng của nước trong thí nghiệm với các số đo cụ thể."
+    },
+    "raw_data": {
+      "raw_problem": "Trong thí nghiệm mà các bạn học sinh thực hiện ở Bài 6.9, số đo oát kế là 1 150 W, đồ thị thực nghiệm xác định sự thay đổi khối lượng của nước trong bình theo thời gian như Hình 6.1G. 1. Xác định khoảng thời gian giữa hai lần đo P và Q. 2. Xác định độ hụt khối lượng giữa hai lần đo P và Q. 3. Xác định nhiệt hoá hơi riêng của nước. 4. Nếu tính đến hao phí nhiệt lượng là 2% thì nhiệt hoá hơi riêng của nước là bao nhiêu?",
+      "official_solution": "1. Khoảng thời gian giữa hai lần đo P và Q bằng: 420 - 120 = 300 s. 2. Độ hụt khối lượng của nước giữa hai lần đo P và Q bằng: 0,2 - 0,05 = 0,15 kg. 3. Nhiệt hoá hơi riêng của nước tính được là: L_{H_{2}O}=\\frac{P\\tau_{Q}-\\tau_{P}}{m_{P}-m_{Q}}=\\frac{1150\\cdot(420-120)}{0,15}=2,3\\cdot10^{6}\\text{J/kg}. 4. Nhiệt hoá hơi riêng của nước tính tới cả hao phí nhiệt lượng bằng: L_{H_{2}O}=\\frac{P\\tau_{Q}-\\tau_{P}\\cdot98\\%}{m_{P}-m_{Q}}=2,254\\cdot10^{6}\\text{J/kg}. "
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt hoá hơi riêng của nước",
+      "final_answer": "$1)$ 300 s; $2)$ 0,15 kg; $3)$ 2,3\\cdot10^{6}\\text{J/kg}; $4)$ 2,254\\cdot10^{6}\\text{J/kg}$",
+      "strategy_steps": [
+        "Bước 1: Tính khoảng thời gian giữa hai lần đo.",
+        "Bước 2: Tính độ hụt khối lượng giữa hai lần đo.",
+        "Bước 3: Tính nhiệt hoá hơi riêng của nước.",
+        "Bước 4: Tính nhiệt hoá hơi riêng của nước với hao phí nhiệt lượng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính toán nhiệt hoá hơi riêng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khoảng thời gian giữa hai lần đo",
+              "expected_outcome": "Khoảng thời gian giữa P và Q là 300 s.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính độ hụt khối lượng",
+              "expected_outcome": "Độ hụt khối lượng là 0,15 kg.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính nhiệt hoá hơi riêng",
+              "expected_outcome": "Nhiệt hoá hơi riêng là 2,3\\cdot10^{6}\\text{J/kg}.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính nhiệt hoá hơi riêng với hao phí",
+              "expected_outcome": "Nhiệt hoá hơi riêng với hao phí là 2,254\\cdot10^{6}\\text{J/kg}.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Sai sót trong tính toán thời gian hoặc khối lượng.",
+        "Không tính đúng hao phí nhiệt lượng."
+      ],
+      "correction_notes": "Không có lỗi chính tả hay nhầm lẫn trong lời giải gốc."
+    },
+    "id": "VATLI_12_SBT_C01_B06_010"
+  }
+]

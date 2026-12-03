@@ -1,0 +1,662 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 2: Nội năng. Định luật I của nhiệt động lực học",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-2-1-trang-7-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nội năng",
+        "vật lý nhiệt",
+        "động năng",
+        "thế năng"
+      ],
+      "embedding_text": "Nội năng của một vật là tổng động năng và thế năng của các phân tử cấu tạo nên vật."
+    },
+    "raw_data": {
+      "raw_problem": "Nội năng của một vật là",
+      "options": {
+        "A": "tổng động năng của các phân tử cấu tạo nên vật.",
+        "B": "tổng thế năng của các phân tử cấu tạo nên vật.",
+        "C": "năng lượng nhiệt của vật.",
+        "D": "tổng động năng và thế năng của các phân tử cấu tạo nên vật."
+      },
+      "official_solution": "Đáp án đúng là D"
+    },
+    "distilled_rubric": {
+      "core_concept": "Nội năng của một vật",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: tổng động năng và thế năng của các phân tử cấu tạo nên vật.",
+      "explanation": "Nội năng của một vật được định nghĩa là tổng động năng và thế năng của các phân tử cấu tạo nên vật.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa động năng và thế năng",
+        "Không hiểu rõ khái niệm nội năng"
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B02_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 2: Nội năng. Định luật I của nhiệt động lực học",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-2-2-trang-7-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nội năng",
+        "nhiệt độ",
+        "thể tích",
+        "áp suất",
+        "phân tử"
+      ],
+      "embedding_text": "Nội năng của một vật phụ thuộc vào các yếu tố như nhiệt độ, thể tích, áp suất và các đặc tính của phân tử."
+    },
+    "raw_data": {
+      "raw_problem": "Nội năng của một vật phụ thuộc vào",
+      "options": {
+        "A": "nhiệt độ và thể tích của vật.",
+        "B": "nhiệt độ, áp suất và thể tích của vật.",
+        "C": "khoảng cách trung bình giữa các phân tử cấu tạo nên vật.",
+        "D": "tốc độ trung bình của các phân tử cấu tạo nên vật."
+      },
+      "official_solution": "Đáp án đúng là A"
+    },
+    "distilled_rubric": {
+      "core_concept": "Nội năng của vật phụ thuộc vào nhiệt độ và thể tích.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: nhiệt độ và thể tích của vật.",
+      "explanation": "Nội năng của một vật phụ thuộc chủ yếu vào nhiệt độ và thể tích của nó, vì nhiệt độ ảnh hưởng đến năng lượng động học của các phân tử, trong khi thể tích ảnh hưởng đến khoảng cách giữa các phân tử.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các yếu tố ảnh hưởng đến nội năng, như áp suất và tốc độ phân tử."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B02_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 2: Nội năng. Định luật I của nhiệt động lực học",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-2-3-trang-7-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nội năng",
+        "động năng",
+        "thế năng",
+        "nhiệt độ",
+        "khối khí"
+      ],
+      "embedding_text": "Chỉ ra câu đúng, sai trong các câu liên quan đến nội năng và các khái niệm vật lý liên quan."
+    },
+    "raw_data": {
+      "raw_problem": "Chỉ ra câu đúng, sai trong các câu sau: a) Động năng của các phân tử trong một khối khí xác định là như nhau. b) Thế năng của mỗi phân tử khí trong một bình kín là giống nhau. c) Nội năng của một khối khí không liên quan tới năng lượng của các nguyên tử tạo thành khối khí đó. d) Nội năng của một khối khí phụ thuộc vào nhiệt độ và thể tích của khối khí đó. e) Trong quá trình đun nóng một ấm nước, nội năng của lượng nước trong ấm tăng dần. g) Khi ta thực hiện công để nén một khối khí mà không làm thay đổi nhiệt độ của nó thì nội năng của khối khí không thay đổi.",
+      "official_solution": "a) – Đúng; b) – Đúng; c) – Sai; d) – Sai; e) – Sai; g) – Đúng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nội năng và các yếu tố ảnh hưởng đến nội năng của khối khí.",
+      "final_answer": "$a)$ Đúng; $b)$ Đúng; $c)$ Sai; $d)$ Sai; $e)$ Sai; $g)$ Đúng.",
+      "strategy_steps": [
+        "Bước 1: Đánh giá khẳng định về động năng và thế năng phân tử khí trong bình (ý a, b).",
+        "Bước 2: Xét mối quan hệ giữa nội năng và năng lượng các nguyên tử/phân tử tạo thành (ý c).",
+        "Bước 3: Xem xét các yếu tố ảnh hưởng đến nội năng của khối khí (ý d).",
+        "Bước 4: Phân tích sự biến thiên nội năng trong quá trình đun nước và nén đẳng nhiệt (ý e, g)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đánh giá mệnh đề theo thuyết nội năng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a, b",
+              "expected_outcome": "Đánh giá đúng tính chất năng lượng phân tử theo lời giải: a) Đúng, b) Đúng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý c, d",
+              "expected_outcome": "Đánh giá định nghĩa nội năng: c) Sai, d) Sai.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý e, g",
+              "expected_outcome": "Đánh giá các quá trình biến đổi: e) Sai, g) Đúng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa động năng và thế năng của các phân tử.",
+        "Không hiểu rõ mối liên hệ giữa nội năng và nhiệt độ."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B02_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 2: Nội năng. Định luật I của nhiệt động lực học",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-2-4-trang-7-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nội năng",
+        "năng lượng phân tử",
+        "thí nghiệm"
+      ],
+      "embedding_text": "Hãy thiết kế và thực hiện một phương án thí nghiệm để thấy được mối liên hệ giữa nội năng của vật và năng lượng của các phân tử cấu tạo nên vật."
+    },
+    "raw_data": {
+      "raw_problem": "Hãy thiết kế và thực hiện một phương án thí nghiệm để thấy được mối liên hệ giữa nội năng của vật và năng lượng của các phân tử cấu tạo nên vật.",
+      "official_solution": "Có thể sử dụng thí nghiệm đun nước để thấy khi nội năng của khối nước tăng lên thì động năng của các phân tử nước cũng tăng lên."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối liên hệ giữa nội năng và động năng của phân tử.",
+      "final_answer": "Sử dụng thí nghiệm đun nước để quan sát sự tăng lên của nội năng và động năng của phân tử nước.",
+      "strategy_steps": [
+        "Bước 1: Chuẩn bị một bình nước và nguồn nhiệt.",
+        "Bước 2: Đun nước và quan sát sự thay đổi nhiệt độ.",
+        "Bước 3: Ghi nhận sự thay đổi trạng thái của nước khi nhiệt độ tăng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Thí nghiệm đun nước",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chuẩn bị bình nước",
+              "expected_outcome": "Bình nước được chuẩn bị sẵn sàng để đun.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Đun nước",
+              "expected_outcome": "Nước được đun sôi và nhiệt độ tăng lên.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Quan sát sự thay đổi",
+              "expected_outcome": "Ghi nhận sự tăng lên của động năng phân tử khi nước nóng lên.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không ghi nhận chính xác nhiệt độ nước.",
+        "Không quan sát sự thay đổi trạng thái của nước."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B02_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 2: Nội năng. Định luật I của nhiệt động lực học",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-2-5-trang-8-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nội năng",
+        "động năng",
+        "thế năng",
+        "phân tử"
+      ],
+      "embedding_text": "Khi nội năng của một vật tăng lên thì năng lượng trung bình của các phân tử cấu tạo nên vật cũng tăng lên."
+    },
+    "raw_data": {
+      "raw_problem": "Khi nội năng của một vật tăng lên thì năng lượng trung bình của các phân tử cấu tạo nên vật cũng tăng lên.",
+      "options": {
+        "A": "chỉ có động năng của các phân tử tăng lên.",
+        "B": "chỉ có thế năng các phân tử tăng lên.",
+        "C": "động năng của các phân tử chắc chắn tăng lên còn thế năng của chúng có thể thay đổi không đáng kể.",
+        "D": "động năng và thế năng của các phân tử chắc chắn cùng tăng lên."
+      },
+      "official_solution": "Đáp án đúng là C"
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa nội năng và động năng, thế năng của phân tử.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: động năng của các phân tử chắc chắn tăng lên còn thế năng của chúng có thể thay đổi không đáng kể.",
+      "explanation": "Khi nội năng của một vật tăng lên, năng lượng trung bình của các phân tử cũng tăng lên, điều này chủ yếu thể hiện qua sự tăng lên của động năng của các phân tử.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa động năng và thế năng của phân tử."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B02_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 2: Nội năng. Định luật I của nhiệt động lực học",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-2-6-trang-8-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nội năng",
+        "định luật I",
+        "nhiệt động lực học",
+        "câu sai"
+      ],
+      "embedding_text": "Hãy tìm câu sai trong các câu sau: Để làm thay đổi nội năng của một vật, ta"
+    },
+    "raw_data": {
+      "raw_problem": "Hãy tìm câu sai trong các câu sau: Để làm thay đổi nội năng của một vật, ta",
+      "options": {
+        "A": "cung cấp nhiệt lượng cho vật.",
+        "B": "thực hiện công nhấc vật lên theo phương vuông góc với mặt đất một đoạn 1 m.",
+        "C": "cho vật trượt từ độ cao 1 m xuống mặt đất bằng mặt phẳng nghiêng với góc nghiêng 60° so với mặt đất.",
+        "D": "cho vật truyền nhiệt lượng sang một vật khác có nhiệt độ thấp hơn."
+      },
+      "official_solution": "Đáp án đúng là B"
+    },
+    "distilled_rubric": {
+      "core_concept": "Nội năng và các phương thức thay đổi nội năng của vật",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: thực hiện công nhấc vật lên theo phương vuông góc với mặt đất một đoạn 1 m.",
+      "explanation": "Câu B là sai vì việc nhấc vật lên không làm thay đổi nội năng của vật mà chỉ làm thay đổi thế năng.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa công và nhiệt lượng",
+        "Không phân biệt giữa nội năng và thế năng"
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B02_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 2: Nội năng. Định luật I của nhiệt động lực học",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-2-7-trang-8-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nội năng",
+        "nhiệt lượng",
+        "nước đá",
+        "nước lỏng"
+      ],
+      "embedding_text": "Một bạn học sinh dùng ấm điện cung cấp nhiệt lượng 334 000 J cho 1 kg nước đá ở 0 °C để nó nóng chảy hoàn toàn thành nước lỏng ở 0 °C."
+    },
+    "raw_data": {
+      "raw_problem": "Một bạn học sinh dùng ấm điện cung cấp nhiệt lượng 334 000 J cho 1 kg nước đá ở 0 °C để nó nóng chảy hoàn toàn thành nước lỏng ở 0 °C. Khi đó",
+      "options": {
+        "A": "Nội năng của nước lỏng cao hơn nội năng của nước đá lúc đầu 334 000 J.",
+        "B": "Tổng thế năng của các phân tử nước lỏng cao hơn nội năng của nước đá là 334 000 J.",
+        "C": "Tổng động năng của các phân tử nước lỏng cao hơn nội năng của nước đá là 334 000 J.",
+        "D": "Nhiệt năng của nước lỏng cao hơn nội năng của nước đá lúc đầu là 334 000 J."
+      },
+      "official_solution": "Đáp án đúng là A"
+    },
+    "distilled_rubric": {
+      "core_concept": "Nội năng và sự chuyển đổi trạng thái của chất",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Nội năng của nước lỏng cao hơn nội năng của nước đá lúc đầu 334 000 J.",
+      "explanation": "Khi nước đá nóng chảy thành nước lỏng, nhiệt lượng cung cấp làm tăng nội năng của nước lỏng.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa nội năng và động năng của phân tử."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B02_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 2: Nội năng. Định luật I của nhiệt động lực học",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-2-8-trang-8-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nội năng",
+        "định luật I",
+        "khí nén",
+        "hiệu suất",
+        "công"
+      ],
+      "embedding_text": "Trong công nghệ khí nén, người ta sử dụng điện năng sinh công để nén một lượng khí lớn vào trong một bình kín."
+    },
+    "raw_data": {
+      "raw_problem": "Trong công nghệ khí nén, người ta sử dụng điện năng sinh công để nén một lượng khí lớn vào trong một bình kín có vỏ bằng kim loại chắc chắn và gọi đây là bình tích áp. Van đóng mở bình tích áp này được lắp nối với một ống dẫn khí và cuối đường ống sẽ là bộ phận (như phanh ô tô) hoặc dụng cụ cơ khí (như khoan bắt vít trong sửa ô tô, xe máy). Chú ý rằng, trong quá trình nén khí, động cơ điện sẽ lấy thêm không khí bên ngoài nén vào trong bình. Trong quá trình khối khí sinh công làm phanh ô tô hoặc quay trục khoan bắt vít sẽ có một lượng khí thoát ra. Một người thợ cơ khí sử dụng 5 000 J năng lượng điện cho máy nén khí thì có thể nén được 3 m ^{3} không khí vào trong bình tăng áp có dung tích 250 lít. Hiệu suất của máy nén bằng 90%. 1. Lượng khí trong bình tích áp có khả năng sinh được công bằng bao nhiêu? 2. Xác định sự thay đổi nội năng của lượng khí trong bình lúc đầu.",
+      "official_solution": "1. Lượng khí trong bình tích áp có khả năng sinh được công bằng: 5 000 \\times 90\\% = 4 500 J 2. Nội năng của lượng khí trong bình lúc đầu tăng thêm một lượng bằng: \\frac{4500 \\times 250}{3000}=375J"
+    },
+    "distilled_rubric": {
+      "core_concept": "Nội năng và hiệu suất của máy nén khí",
+      "final_answer": "$1)$ 4 500 J; $2)$ 375 J",
+      "strategy_steps": [
+        "Bước 1: Tính công sinh ra từ năng lượng điện sử dụng và hiệu suất.",
+        "Bước 2: Tính sự thay đổi nội năng dựa vào công và thể tích khí."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính toán công và nội năng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính công sinh ra",
+              "expected_outcome": "Công sinh ra = 5000 \\times 0.9",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính sự thay đổi nội năng",
+              "expected_outcome": "Sự thay đổi nội năng = \\frac{4500 \\times 250}{3000}",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa công và nội năng",
+        "Không tính đúng hiệu suất"
+      ],
+      "correction_notes": "Lời giải gốc đã chính xác về mặt vật lý."
+    },
+    "id": "VATLI_12_SBT_C01_B02_008"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 2: Nội năng. Định luật I của nhiệt động lực học",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-2-9-trang-9-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nội năng",
+        "nhiệt lượng",
+        "bình tích áp",
+        "nhiệt động lực học"
+      ],
+      "embedding_text": "Bình tích áp đã nhận thêm nhiệt lượng hay truyền bớt nhiệt lượng? Nếu người thợ đã sử dụng 2 000 J phục vụ cho công việc của mình thì có thể xác định được nội năng của lượng khí còn lại không?"
+    },
+    "raw_data": {
+      "raw_problem": "Bình tích áp ở Bài 2.8 sau khi nén xong có nhiệt độ cao hơn so với môi trường, sau khoảng 20 phút thì nhiệt độ của bình mới bằng nhiệt độ môi trường. Một nhiệt lượng bằng 500 J đã trao đổi giữa bình tích áp và môi trường trong quá trình này. 1. Bình tích áp đã nhận thêm nhiệt lượng hay truyền bớt nhiệt lượng? 2. Nếu người thợ đã sử dụng 2 000 J phục vụ cho công việc của mình thì có thể xác định được nội năng của lượng khí còn lại không? Tại sao?",
+      "official_solution": "1. Bình tích áp đã truyền bớt nhiệt lượng 500 J ra ngoài môi trường vì nhiệt độ của bình lúc đầu cao hơn của môi trường. 2. Ta chỉ có thể xác định được khối khí còn lại có khả năng thực hiện được công bằng khoảng: 4 500 – 500 – 2000 = 2 000 (J), chứ không thể tính được tổng nội năng của khối khí trong bình."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật I của nhiệt động lực học",
+      "final_answer": "$1)$ Bình tích áp đã truyền bớt nhiệt lượng; $2)$ Không thể xác định tổng nội năng.",
+      "strategy_steps": [
+        "Bước 1: Xác định nhiệt lượng trao đổi giữa bình và môi trường.",
+        "Bước 2: Phân tích khả năng thực hiện công của khối khí còn lại."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích nhiệt lượng và công",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý 1 / Tính nhiệt lượng trao đổi",
+              "expected_outcome": "Nhiệt lượng 500 J đã được truyền ra ngoài.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý 2 / Tính khả năng thực hiện công",
+              "expected_outcome": "Khả năng thực hiện công còn lại là 2 000 J.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa nhiệt lượng nhận và nhiệt lượng truyền.",
+        "Không phân biệt được nội năng và khả năng thực hiện công."
+      ],
+      "correction_notes": "Lời giải đã được làm rõ hơn về khả năng thực hiện công của khối khí còn lại."
+    },
+    "id": "VATLI_12_SBT_C01_B02_009"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 2: Nội năng. Định luật I của nhiệt động lực học",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-2-10-trang-9-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nội năng",
+        "định luật I nhiệt động lực học",
+        "khí nén",
+        "oxygen",
+        "nhiệt lượng"
+      ],
+      "embedding_text": "Người ta thực hiện công để nén 6 m^3 khí oxygen ở điều kiện bình thường vào trong một bình dung tích 40 lít để sử dụng trong y tế."
+    },
+    "raw_data": {
+      "raw_problem": "Người ta thực hiện công để nén 6 m ^{3} khí oxygen ở điều kiện bình thường vào trong một bình dung tích 40 lít để sử dụng trong y tế. Oxygen trong bình lúc này ở thể lỏng. Sau khi xong việc, người ta chờ khoảng 20 phút để nhiệt độ của bình oxygen tương đương với nhiệt độ môi trường rồi mới đưa vào bệnh viện sử dụng.\n1. Các đại lượng nào sau đây của các phân tử trong khối khí nén đưa vào sử dụng sẽ tăng lên so với lúc đầu: động năng, thế năng của các phần tử khí, nội năng, kích thước phân tử?\n2. Áp dụng định luật 1 nhiệt động lực học để giải thích mối liên hệ giữa độ biến thiên nội năng của khối khí lúc đầu với công thực hiện nén khí và nhiệt lượng mà bình khí nén đã trao đổi với môi trường.\n3. Sau khi mở van bình oxygen, người ta có thể thấy rõ van kim loại sẽ mát hơn bình thường. Hãy giải thích tại sao?",
+      "official_solution": "1. Thế năng và nội năng của các phân tử trong khối khí nén đưa vào sử dụng sẽ tăng lên so với lúc đầu.\n2. Áp dụng định luật I của nhiệt động lực học, ta có mối liên hệ \\Delta U = A - Q\nTrong đó: \\Delta U là độ biến thiên nội năng của khối khí lúc đầu.\nA là công thực hiện nén khí (khí nhận công nên A > 0).\nQ là nhiệt lượng mà bình khí nén đã trao đổi với môi trường (khí truyền nhiệt nên Q < 0).\n3. Sau khi mở van bình oxygen, người ta có thể thấy rõ van kim loại sẽ mát hơn bình thường. Do các phân tử oxygen lỏng khi thoát ra môi trường ngoài có áp suất bình thường sẽ lập tức hoá hơi, quá trình hoá hơi sẽ làm mất đi một ít nhiệt lượng và vì vậy khí hoá hơi sẽ hạ nhiệt độ, van khoá sẽ truyền nhiệt lượng cho khối khí này và trở nên mát hơn."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật I của nhiệt động lực học",
+      "final_answer": "$1)$ Thế năng và nội năng của các phân tử trong khối khí nén đưa vào sử dụng sẽ tăng lên so với lúc đầu; $2)$ \\Delta U = A - Q; $3)$ Van kim loại sẽ mát hơn bình thường do quá trình hoá hơi của oxygen lỏng.",
+      "strategy_steps": [
+        "Bước 1: Xác định các đại lượng liên quan đến nội năng và công thực hiện.",
+        "Bước 2: Áp dụng định luật I của nhiệt động lực học để thiết lập mối liên hệ.",
+        "Bước 3: Giải thích hiện tượng van kim loại mát hơn."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng định luật I của nhiệt động lực học",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định độ biến thiên nội năng",
+              "expected_outcome": "Xác định được \\Delta U = A - Q và giải thích các đại lượng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích hiện tượng van kim loại mát hơn",
+              "expected_outcome": "Giải thích được nguyên nhân do quá trình hoá hơi của oxygen.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đại lượng nội năng và thế năng.",
+        "Không hiểu rõ mối liên hệ giữa công thực hiện và nhiệt lượng trao đổi."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B02_010"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 2: Nội năng. Định luật I của nhiệt động lực học",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-2-11-trang-9-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "động cơ hơi nước",
+        "nồi hơi súp de",
+        "hao phí nhiệt lượng",
+        "công suất toả nhiệt"
+      ],
+      "embedding_text": "Một động cơ hơi nước cần một nồi hơi “súp de” để đun nước sôi tạo hơi."
+    },
+    "raw_data": {
+      "raw_problem": "Một động cơ hơi nước cần một nồi hơi “súp de” để đun nước sôi tạo hơi. Việc giãn nở của hơi tạo áp lực đẩy lên pit-tông hay các cánh turbine, khi đó chuyển động thẳng được chuyển thành chuyển động quay để quay bánh xe hay truyền động cho các bộ phận cơ khí khác. Để vận hành một động cơ hơi nước có công suất 30 kW thì nồi hơi súp de cần liên tục nhận được nhiệt lượng bằng 40 000 J mỗi giây. 1. Tính phần hao phí nhiệt lượng của nồi hơi súp de. 2. Người ta cung cấp nhiệt lượng cho nồi hơi súp de bằng việc đốt than đá, hiệu suất động cơ hơi nước này là 20%. Hãy tính công suất toả nhiệt ở lò than.",
+      "official_solution": "1. Phần hao phí nhiệt lượng của nồi hơi súp de bằng: 40 000 - 30 000 = 10 000 (J mỗi giây). Điều này tương đương với tỉ lệ hao phí là 25%. 2. Công suất toả nhiệt ở lò than bằng \\frac{30 000}{20\\%} = 150 000 \\text{ J/s}."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật I của nhiệt động lực học",
+      "final_answer": "$1)$ Hao phí nhiệt lượng là 10 000 J/s; $2)$ Công suất toả nhiệt ở lò than là 150 000 J/s.",
+      "strategy_steps": [
+        "Bước 1: Tính phần hao phí nhiệt lượng bằng cách lấy nhiệt lượng cung cấp trừ đi công suất động cơ.",
+        "Bước 2: Tính công suất toả nhiệt ở lò than bằng cách chia công suất động cơ cho hiệu suất."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính toán hao phí nhiệt lượng và công suất toả nhiệt",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính hao phí nhiệt lượng",
+              "expected_outcome": "Phải tính đúng phần hao phí nhiệt lượng là 10 000 J/s.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính công suất toả nhiệt",
+              "expected_outcome": "Phải tính đúng công suất toả nhiệt là 150 000 J/s.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa công suất và nhiệt lượng.",
+        "Không tính đúng hiệu suất khi tính công suất toả nhiệt."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B02_011"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 2: Nội năng. Định luật I của nhiệt động lực học",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-2-12-trang-9-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "biến đổi khí hậu",
+        "nhiệt độ",
+        "định luật I",
+        "nội năng",
+        "thời tiết tiêu cực"
+      ],
+      "embedding_text": "Biến đổi khí hậu và ảnh hưởng của nó đến thời tiết tiêu cực qua định luật I của nhiệt động lực học."
+    },
+    "raw_data": {
+      "raw_problem": "Biến đổi khí hậu hiện nay có đóng góp chính do các hoạt động của con người như đốt nhiều nguyên liệu hoá thạch gây hiệu ứng nhà kính. Biến đổi khí hậu làm cho nhiệt độ Trái Đất tăng lên, tức là nhiệt độ của bầu khí quyển tăng lên. Hãy vận dụng định luật I của nhiệt động lực học để giải thích tại sao khi nhiệt độ trái đất tăng lên sẽ làm xuất hiện nhiều hình thái thời tiết tiêu cực hơn.",
+      "official_solution": "Biến đổi khí hậu làm cho nhiệt độ Trái Đất tăng lên, tức là nhiệt độ của bầu khí quyển tăng lên. Theo định luật I ta thấy, khi một vật có nội năng lớn mà giải phóng nội năng thì có hai khả năng là truyền nhiệt năng và thực hiện công. Như vậy là khi nhiệt độ Trái Đất tăng lên sẽ làm tăng khả năng thực hiện công của nó, làm xuất hiện nhiều hình thái thời tiết tiêu cực như bão, lốc,..."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật I của nhiệt động lực học",
+      "final_answer": "Khi nhiệt độ Trái Đất tăng lên, khả năng thực hiện công của nó tăng, dẫn đến nhiều hình thái thời tiết tiêu cực như bão, lốc.",
+      "strategy_steps": [
+        "Bước 1: Xác định mối liên hệ giữa nhiệt độ và nội năng.",
+        "Bước 2: Phân tích ảnh hưởng của việc giải phóng nội năng đến thời tiết."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Vận dụng định luật I của nhiệt động lực học",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải thích mối liên hệ giữa nội năng và nhiệt độ.",
+              "expected_outcome": "Nêu rõ cách mà nội năng ảnh hưởng đến khả năng thực hiện công.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Liên hệ với các hiện tượng thời tiết tiêu cực.",
+              "expected_outcome": "Đưa ra ví dụ cụ thể về các hình thái thời tiết tiêu cực.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nêu rõ mối liên hệ giữa nội năng và thời tiết.",
+        "Thiếu ví dụ cụ thể về hình thái thời tiết tiêu cực."
+      ],
+      "correction_notes": "Lời giải gốc đã được chỉnh sửa để rõ ràng hơn về mối liên hệ giữa nội năng và thời tiết."
+    },
+    "id": "VATLI_12_SBT_C01_B02_012"
+  }
+]

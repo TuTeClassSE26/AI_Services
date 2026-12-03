@@ -1,0 +1,567 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B04_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 4: Độ dịch chuyển và quãng đường đi được",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-1-trang-7-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "quãng đường",
+        "độ dịch chuyển",
+        "đại lượng vectơ",
+        "độ lớn"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 4: Độ dịch chuyển và quãng đường đi được. Bài trắc nghiệm hỏi đặc điểm chỉ thuộc quãng đường đi được mà không thuộc độ dịch chuyển. Phương pháp là so sánh: quãng đường là đại lượng vô hướng luôn dương khi vật chuyển động, độ dịch chuyển là vectơ có thể bằng 0."
+    },
+    "raw_data": {
+      "raw_problem": "Đối với một vật chuyển động, đặc điểm nào sau đây chỉ là của quãng đường đi được, không phải của độ dịch chuyển?",
+      "options": {
+        "A": "Có phương và chiều xác định.",
+        "B": "Có đơn vị đo là mét.",
+        "C": "Không thể có độ lớn bằng 0.",
+        "D": "Có thể có độ lớn bằng 0."
+      },
+      "official_solution": "Đáp án đúng là: C. Đối với một vật chuyển động (không phải vật đứng yên) thì quãng đường luôn có giá trị dương (khác 0). Độ dịch chuyển là đại lượng vecto, có phương chiều xác định, có thể có giá trị âm, dương hoặc bằng 0."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quãng đường đi được là đại lượng vô hướng, luôn dương khi vật chuyển động; độ dịch chuyển là đại lượng vectơ có thể bằng 0.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Không thể có độ lớn bằng 0.",
+      "explanation": "Khi vật chuyển động, quãng đường luôn khác 0. Độ dịch chuyển có phương, chiều xác định và có thể bằng 0 (ví dụ vật quay về vị trí xuất phát). Đơn vị mét là đặc điểm chung của cả hai nên B không đúng.",
+      "common_pitfalls": [
+        "Nhầm quãng đường là đại lượng có hướng như độ dịch chuyển.",
+        "Chọn đơn vị mét vì nghĩ đó là đặc điểm riêng của quãng đường."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B04_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 4: Độ dịch chuyển và quãng đường đi được",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-2-trang-7-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "độ dịch chuyển",
+        "quãng đường",
+        "chuyển động thẳng",
+        "không đổi chiều"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 4: Độ dịch chuyển và quãng đường đi được. Bài trắc nghiệm hỏi trường hợp độ dịch chuyển và quãng đường có độ lớn bằng nhau. Phương pháp là nhớ điều kiện chuyển động thẳng và không đổi chiều."
+    },
+    "raw_data": {
+      "raw_problem": "Độ dịch chuyển và quãng đường đi được của vật có độ lớn bằng nhau khi vật",
+      "options": {
+        "A": "chuyển động tròn.",
+        "B": "chuyển động thẳng và không đổi chiều.",
+        "C": "chuyển động thẳng và chỉ đổi chiều 1 lần.",
+        "D": "chuyển động thẳng và chỉ đổi chiều 2 lần."
+      },
+      "official_solution": "Đáp án đúng là: B. Độ dịch chuyển và quãng đường đi được của vật có độ lớn bằng nhau khi vật chuyển động thẳng và không đổi chiều."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ lớn độ dịch chuyển bằng quãng đường khi vật chuyển động thẳng và không đổi chiều.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: chuyển động thẳng và không đổi chiều.",
+      "explanation": "Chỉ khi vật đi theo một đường thẳng và không đổi chiều thì độ dài quỹ đạo trùng với độ dài đoạn thẳng nối vị trí đầu và cuối. Chuyển động tròn hoặc có đổi chiều làm độ dịch chuyển nhỏ hơn quãng đường.",
+      "common_pitfalls": [
+        "Cho rằng đổi chiều một lần vẫn giữ hai đại lượng bằng nhau.",
+        "Nhầm chuyển động tròn với chuyển động thẳng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B04_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 4: Độ dịch chuyển và quãng đường đi được",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-3-trang-7-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "quãng đường",
+        "độ dịch chuyển tổng hợp",
+        "định lí Pythagore",
+        "đông",
+        "bắc"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 4: Độ dịch chuyển và quãng đường đi được. Bài tập tính quãng đường và độ dịch chuyển tổng hợp của người đi 6 km về phía đông rồi 20 km về phía bắc. Phương pháp là cộng số học các quãng đường và dùng định lí Pythagore cho hai độ dịch chuyển vuông góc."
+    },
+    "raw_data": {
+      "raw_problem": "Một người đi xe máy từ nhà đến bến xe bus cách nhà 6 km về phía đông. Đến bến xe, người đó lên xe bus đi tiếp 20 km về phía bắc. a) Tính quãng đường đi được trong cả chuyến đi. b) Xác định độ dịch chuyển tổng hợp của người đó.",
+      "official_solution": "a) Quãng đường đi được: $s = s_1 + s_2 = 6 + 20 = 26\\ \\text{km}$. b) Độ dịch chuyển tổng hợp được biểu diễn như hình dưới. Độ dịch chuyển: $d = \\sqrt{d_1^2 + d_2^2} = \\sqrt{6^2 + 20^2} = 20,88\\ \\text{km}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quãng đường là tổng độ dài các đoạn đường đã đi; độ dịch chuyển tổng hợp là tổng vectơ, với hai độ dịch chuyển vuông góc thì dùng định lí Pythagore.",
+      "final_answer": "$a)$ $s = 26\\ \\text{km}$; $b)$ $d \\approx 20,88\\ \\text{km}$.",
+      "strategy_steps": [
+        "Bước 1: Cộng độ dài hai đoạn đường để tính quãng đường.",
+        "Bước 2: Nhận ra hai độ dịch chuyển vuông góc (đông và bắc).",
+        "Bước 3: Áp dụng định lí Pythagore để tính độ lớn độ dịch chuyển tổng hợp."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Cộng quãng đường và tổng hợp độ dịch chuyển vuông góc",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "$s = s_1 + s_2 = 6 + 20 = 26\\ \\text{km}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Hai độ dịch chuyển vuông góc nên $d = \\sqrt{6^2 + 20^2} = \\sqrt{436} \\approx 20,88\\ \\text{km}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy độ dịch chuyển bằng tổng $6 + 20 = 26\\ \\text{km}$ thay vì dùng định lí Pythagore.",
+        "Không nêu đơn vị km.",
+        "Không nhận ra hai độ dịch chuyển vuông góc nhau."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B04_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 4: Độ dịch chuyển và quãng đường đi được",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-4-trang-7-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bể bơi",
+        "quãng đường",
+        "độ dịch chuyển",
+        "chuyển động đổi chiều"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 4: Độ dịch chuyển và quãng đường đi được. Bài tập hai anh em bơi trong bể dài 25 m, người em dừng ở cuối bể, người anh bơi quay lại đầu bể. Yêu cầu tính quãng đường, độ dịch chuyển và nêu sự khác nhau giữa hai đại lượng. Phương pháp là xét chuyển động có hoặc không đổi chiều."
+    },
+    "raw_data": {
+      "raw_problem": "Hai anh em bơi trong bể bơi thiếu niên có chiều dài 25 m. Hai anh em xuất phát từ đầu bể bơi đến cuối bể bơi thì người em dừng lại nghỉ, còn người anh quay lại bơi tiếp về đầu bể mới nghỉ. a) Tính quãng đường bơi được và độ dịch chuyển của hai anh em. b) Từ bài tập này, hãy cho biết sự khác nhau giữa quãng đường đi được và độ dịch chuyển.",
+      "official_solution": "a) Người em: chuyển động thẳng, không đổi chiều. Người anh: chuyển động thẳng, có đổi chiều quay lại vị trí xuất phát. $\\Rightarrow d_{em} = 25\\ \\text{m}$; $d_{anh} = 0$; $s_{em} = 25\\ \\text{m}$; $s_{anh} = 50\\ \\text{m}$. b) Trong chuyển động thẳng không đổi chiều: $s = d$. Trong chuyển động thẳng có đổi chiều: $s \\ne d$. Khi vật chuyển động trở lại vị trí ban đầu thì $d = 0$ (vị trí đầu trùng vị trí cuối)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quãng đường là tổng độ dài đã đi; độ dịch chuyển chỉ phụ thuộc vị trí đầu và cuối nên có thể bằng 0 khi vật quay về điểm xuất phát.",
+      "final_answer": "$a)$ Người em: $s = 25\\ \\text{m}$, $d = 25\\ \\text{m}$; người anh: $s = 50\\ \\text{m}$, $d = 0$; $b)$ Chuyển động thẳng không đổi chiều thì $s = d$, có đổi chiều thì $s \\ne d$; khi vật về vị trí ban đầu thì $d = 0$.",
+      "strategy_steps": [
+        "Bước 1: Xác định tính chất chuyển động của mỗi người (có đổi chiều hay không).",
+        "Bước 2: Tính quãng đường và độ dịch chuyển của người em.",
+        "Bước 3: Tính quãng đường và độ dịch chuyển của người anh.",
+        "Bước 4: So sánh để rút ra sự khác nhau giữa hai đại lượng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xét chuyển động thẳng có hoặc không đổi chiều",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a - người em",
+              "expected_outcome": "Người em chuyển động thẳng không đổi chiều nên $s_{em} = d_{em} = 25\\ \\text{m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý a - người anh",
+              "expected_outcome": "Người anh bơi tới cuối bể rồi quay về đầu bể nên $s_{anh} = 25 + 25 = 50\\ \\text{m}$, còn $d_{anh} = 0$ vì vị trí đầu trùng vị trí cuối.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Chuyển động thẳng không đổi chiều thì $s = d$; chuyển động thẳng có đổi chiều thì $s \\ne d$ (quãng đường lớn hơn độ lớn độ dịch chuyển); khi vật trở lại vị trí ban đầu thì $d = 0$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho rằng độ dịch chuyển của người anh bằng 50 m.",
+        "Không phân biệt chuyển động có đổi chiều và không đổi chiều.",
+        "Không nêu được trường hợp độ dịch chuyển bằng 0."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B04_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 4: Độ dịch chuyển và quãng đường đi được",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-5-trang-8-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tổng hợp độ dịch chuyển",
+        "vectơ ngược hướng",
+        "đông",
+        "tây"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 4: Độ dịch chuyển và quãng đường đi được. Bài tập tổng hợp hai vectơ độ dịch chuyển ngược hướng: $\\vec{d}_1$ là 10 m về phía đông, $\\vec{d}_2$ là 6 m về phía tây, tính $\\vec{d} = \\vec{d}_1 + \\vec{d}_2$ và $\\vec{d} = \\vec{d}_1 + 3\\vec{d}_2$. Phương pháp là chọn chiều dương và cộng đại số các độ dịch chuyển cùng phương."
+    },
+    "raw_data": {
+      "raw_problem": "Biết $\\vec{d}_1$ là độ dịch chuyển 10 m về phía đông còn $\\vec{d}_2$ là độ dịch chuyển 6 m về phía tây. Hãy xác định độ dịch chuyển tổng hợp $\\vec{d}$ trong 2 trường hợp sau: a) $\\vec{d} = \\vec{d}_1 + \\vec{d}_2$; b) $\\vec{d} = \\vec{d}_1 + 3\\vec{d}_2$.",
+      "official_solution": "Biểu diễn độ dịch chuyển của chuyển động như hình dưới. a) Độ dịch chuyển tổng hợp: $d = d_1 - d_2 = 4\\ \\text{m}$ (theo hướng đông). b) Độ dịch chuyển tổng hợp: $d = d_1 - 3d_2 = -8\\ \\text{m} \\Rightarrow d = 8\\ \\text{m}$ (theo hướng tây)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hai vectơ cùng phương ngược chiều được tổng hợp bằng phép trừ độ lớn; dấu và hướng của kết quả cho biết chiều của vectơ tổng.",
+      "final_answer": "$a)$ $d = 4\\ \\text{m}$, hướng đông; $b)$ $d = 8\\ \\text{m}$, hướng tây.",
+      "strategy_steps": [
+        "Bước 1: Chọn chiều dương là hướng đông.",
+        "Bước 2: Tính tổng $d_1 - d_2$ cho ý a.",
+        "Bước 3: Tính tổng $d_1 - 3d_2$ cho ý b.",
+        "Bước 4: Xác định hướng dựa vào dấu của kết quả."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tổng hợp vectơ cùng phương ngược chiều",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "$d = d_1 - d_2 = 10 - 6 = 4\\ \\text{m}$, hướng đông.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "$d = d_1 - 3d_2 = 10 - 18 = -8\\ \\text{m}$, nên độ lớn $8\\ \\text{m}$ và hướng tây (ngược chiều dương).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cộng thẳng $10 + 6 = 16\\ \\text{m}$ mà không xét hai vectơ ngược chiều.",
+        "Quên nhân hệ số 3 ở ý b.",
+        "Không nêu hướng của vectơ tổng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B04_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 4: Độ dịch chuyển và quãng đường đi được",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-6-trang-8-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "vẽ vectơ độ dịch chuyển",
+        "tổng hợp vuông góc",
+        "góc hợp",
+        "đông bắc"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 4: Độ dịch chuyển và quãng đường đi được. Bài tập vẽ giản đồ vectơ $\\vec{d}_1$ (3 m về phía đông) và $\\vec{d}_2$ (4 m về phía bắc) rồi tính độ lớn, phương, chiều của độ dịch chuyển tổng hợp. Phương pháp là dùng định lí Pythagore và tỉ số lượng giác để tìm góc."
+    },
+    "raw_data": {
+      "raw_problem": "Biết $\\vec{d}_1$ là độ dịch chuyển 3 m về phía đông còn $\\vec{d}_2$ là độ dịch chuyển 4 m về phía bắc. a) Hãy vẽ các vectơ độ dịch chuyển $\\vec{d}_1, \\vec{d}_2$ và vectơ độ dịch chuyển tổng hợp $\\vec{d}$. b) Hãy xác định độ lớn, phương và chiều của độ dịch chuyển $\\vec{d}$.",
+      "official_solution": "a) Giản đồ các vectơ độ dịch chuyển. b) Độ dịch chuyển tổng hợp: $d = \\sqrt{d_1^2 + d_2^2} = \\sqrt{3^2 + 4^2} = 5\\ \\text{m}$. Góc thỏa mãn: $\\tan\\alpha = \\frac{d_2}{d_1} = \\frac{4}{3} \\Rightarrow \\alpha = 53^\\circ 7'$. Tức là độ dịch chuyển có hướng đông - bắc $53^\\circ$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tổng hợp hai vectơ vuông góc bằng quy tắc hình bình hành (hình chữ nhật): độ lớn theo Pythagore, hướng xác định bằng góc có tang bằng tỉ số hai thành phần.",
+      "final_answer": "$a)$ Vẽ $\\vec{d}_1$ hướng đông, $\\vec{d}_2$ hướng bắc, $\\vec{d}$ là đường chéo; $b)$ $d = 5\\ \\text{m}$, hướng đông - bắc, hợp với hướng đông góc $\\alpha \\approx 53^\\circ$.",
+      "strategy_steps": [
+        "Bước 1: Vẽ $\\vec{d}_1$ hướng đông và $\\vec{d}_2$ hướng bắc nối tiếp nhau.",
+        "Bước 2: Vẽ vectơ tổng hợp $\\vec{d}$ nối điểm đầu và điểm cuối.",
+        "Bước 3: Tính độ lớn $d$ bằng định lí Pythagore.",
+        "Bước 4: Tính góc $\\alpha$ và nêu phương, chiều."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giản đồ vectơ và định lí Pythagore",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Vẽ đúng giản đồ: $\\vec{d}_1$ hướng đông (3 m), $\\vec{d}_2$ hướng bắc (4 m) nối tiếp, $\\vec{d} = \\vec{d}_1 + \\vec{d}_2$ nối điểm đầu đến điểm cuối.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính độ lớn độ dịch chuyển",
+              "expected_outcome": "$d = \\sqrt{3^2 + 4^2} = 5\\ \\text{m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định phương và chiều",
+              "expected_outcome": "$\\tan\\alpha = \\frac{4}{3} \\Rightarrow \\alpha \\approx 53^\\circ$, độ dịch chuyển hướng đông - bắc, hợp với hướng đông góc $53^\\circ$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cộng số học $3 + 4 = 7\\ \\text{m}$.",
+        "Không nêu phương, chiều của vectơ tổng.",
+        "Nhầm tang của góc là $\\frac{3}{4}$ thay vì $\\frac{4}{3}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B04_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 4: Độ dịch chuyển và quãng đường đi được",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-7-trang-8-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "trò chơi tìm kho báu",
+        "quãng đường theo bước",
+        "độ dịch chuyển",
+        "tổng hợp nhiều vectơ"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 4: Độ dịch chuyển và quãng đường đi được. Bài tập tìm kho báu theo mật thư gồm 10 bước bắc, 4 bước tây, 15 bước nam, 5 bước đông, 5 bước bắc. Yêu cầu tính quãng đường, vị trí kho báu và độ dịch chuyển. Phương pháp là cộng độ dài các đoạn và tổng hợp các thành phần theo hai trục bắc - nam, đông - tây."
+    },
+    "raw_data": {
+      "raw_problem": "Em của An chơi trò chơi tìm kho báu ở ngoài vườn với các bạn của mình. Em của An giấu kho báu của mình là một chiếc vòng nhựa vào trong một chiếc giày rồi viết mật thư tìm kho báu như sau: Bắt đầu từ gốc cây ổi, đi 10 bước về phía bắc, sau đó đi 4 bước về phía tây, 15 bước về phía nam, 5 bước về phía đông và 5 bước về phía bắc là tới chỗ giấu kho báu. a) Hãy tính quãng đường phải đi (theo bước) để tìm ra kho báu. b) Kho báu được giấu ở vị trí nào? c) Tính độ dịch chuyển (theo bước) để tìm ra kho báu.",
+      "official_solution": "a) Vẽ sơ đồ vectơ độ dịch chuyển. Quãng đường phải đi theo bước: s = 10 + 4 + 15 + 5 + 5 = 39 bước. b) Vị trí kho báu cách cây ổi 1 bước theo hướng đông. c) Độ dịch chuyển d = 1 bước (theo hướng đông)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quãng đường cộng độ dài mọi đoạn; độ dịch chuyển là tổng vectơ, tính bằng cách cộng đại số theo từng trục bắc - nam và đông - tây.",
+      "final_answer": "$a)$ $s = 39$ bước; $b)$ Kho báu cách cây ổi 1 bước về phía đông; $c)$ $d = 1$ bước, hướng đông.",
+      "strategy_steps": [
+        "Bước 1: Cộng độ dài các đoạn đã đi để tính quãng đường.",
+        "Bước 2: Cộng đại số các đoạn theo trục bắc - nam.",
+        "Bước 3: Cộng đại số các đoạn theo trục đông - tây.",
+        "Bước 4: Kết luận vị trí kho báu và độ dịch chuyển."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tổng hợp độ dịch chuyển theo hai trục",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "$s = 10 + 4 + 15 + 5 + 5 = 39$ bước.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính thành phần theo trục bắc - nam",
+              "expected_outcome": "Theo hướng bắc: $10 - 15 + 5 = 0$ bước, nên không lệch theo trục bắc - nam.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính thành phần theo trục đông - tây",
+              "expected_outcome": "Theo hướng đông: $-4 + 5 = 1$ bước, nên kho báu lệch 1 bước về phía đông.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý b và c",
+              "expected_outcome": "Kho báu cách gốc cây ổi 1 bước về phía đông; độ dịch chuyển $d = 1$ bước, hướng đông.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy quãng đường làm độ dịch chuyển (39 bước).",
+        "Quên trừ các đoạn đi ngược hướng.",
+        "Không nêu hướng đông của độ dịch chuyển."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B04_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 4: Độ dịch chuyển và quãng đường đi được",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-8-trang-8-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "thang máy",
+        "độ dịch chuyển",
+        "quãng đường",
+        "chuyển động thẳng đổi chiều"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 4: Độ dịch chuyển và quãng đường đi được. Bài tập người đi thang máy từ tầng G xuống tầng hầm sâu 5 m rồi lên tầng cao nhất cách tầng G 50 m. Yêu cầu tính độ dịch chuyển và quãng đường cho từng đoạn và cả chuyến đi. Phương pháp là chọn chiều dương và cộng đại số các đoạn có hướng."
+    },
+    "raw_data": {
+      "raw_problem": "Một người đi thang máy từ tầng G xuống tầng hầm cách tầng G 5 m, rồi lên tới tầng cao nhất của toà nhà cách tầng G 50 m. Tính độ dịch chuyển và quãng đường đi được của người đó: a) Khi đi từ tầng G xuống tầng hầm. b) Khi đi từ tầng hầm lên tầng cao nhất. c) Trong cả chuyến đi.",
+      "official_solution": "a) Khi đi từ tầng G xuống tầng hầm. Quãng đường s = 5 m; độ dịch chuyển d = 5 m (xuống dưới). b) Khi đi từ tầng hầm lên tầng cao nhất. Quãng đường s = 5 + 50 = 55 m; độ dịch chuyển d = 5 + 50 = 55 m (lên trên). c) Trong cả chuyến đi. Quãng đường s = 5 + 5 + 50 = 60 m; độ dịch chuyển d = 5 – 5 + 50 = 50 m (lên trên)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quãng đường cộng độ dài mọi đoạn; độ dịch chuyển là tổng đại số các đoạn có hướng, chỉ phụ thuộc vị trí đầu và vị trí cuối.",
+      "final_answer": "$a)$ $s = 5\\ \\text{m}$, $d = 5\\ \\text{m}$ (xuống); $b)$ $s = 55\\ \\text{m}$, $d = 55\\ \\text{m}$ (lên); $c)$ $s = 60\\ \\text{m}$, $d = 50\\ \\text{m}$ (lên).",
+      "strategy_steps": [
+        "Bước 1: Xét đoạn đi xuống tầng hầm.",
+        "Bước 2: Xét đoạn đi từ tầng hầm lên tầng cao nhất.",
+        "Bước 3: Cộng quãng đường toàn chuyến.",
+        "Bước 4: Cộng đại số độ dịch chuyển có xét hướng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính từng đoạn và cả chuyến đi",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "$s = 5\\ \\text{m}$; $d = 5\\ \\text{m}$, hướng xuống.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Từ tầng hầm lên tầng cao nhất: $s = 5 + 50 = 55\\ \\text{m}$; $d = 55\\ \\text{m}$, hướng lên.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "Cả chuyến: $s = 5 + 5 + 50 = 60\\ \\text{m}$; $d = 5 - 5 + 50 = 50\\ \\text{m}$, hướng lên.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy độ dịch chuyển cả chuyến bằng 60 m.",
+        "Không xét hướng khi cộng độ dịch chuyển.",
+        "Không nêu hướng lên hoặc xuống."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B04_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 4: Độ dịch chuyển và quãng đường đi được",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-9-trang-8-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bơi qua sông",
+        "độ dịch chuyển",
+        "định lí Pythagore",
+        "góc hợp bờ sông"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 4: Độ dịch chuyển và quãng đường đi được. Bài tập người bơi vuông góc qua sông rộng 50 m, nước chảy mạnh làm quãng đường bơi gấp 2 lần so với bơi trong bể. Yêu cầu tìm độ dịch chuyển và độ lệch so với điểm đối diện. Phương pháp là dùng tam giác vuông với OB = 2 OA và định lí Pythagore."
+    },
+    "raw_data": {
+      "raw_problem": "Một người bơi từ bờ này sang bờ kia của một con sông rộng 50 m theo hướng vuông góc với bờ sông. Do nước sông chảy mạnh nên quãng đường người đó bơi gấp 2 lần so với khi bơi trong bể bơi. a) Hãy xác định độ dịch chuyển của người này khi bơi sang bờ sông bên kia. b) Vị trí điểm tới cách điểm đối diện với điểm khởi hành của người bơi là bao nhiêu mét?",
+      "official_solution": "a) Coi độ rộng của bể bơi bằng độ rộng của con sông và bằng $OA = 50\\ \\text{m}$. Do quãng đường người đó bơi trên sông gấp 2 lần khi bơi trong bể bơi có nước đứng yên nên $OB = 2 \\cdot OA$. Suy ra $OB = 100\\ \\text{m}$ và độ dịch chuyển $d = 100\\ \\text{m}$ theo hướng hợp với bờ sông một góc $\\alpha = 90^\\circ - 60^\\circ = 30^\\circ$. b) Vị trí điểm tới cách điểm đối diện với điểm khởi hành của người bơi chính là điểm B. Nên $AB = \\sqrt{100^2 - 50^2} \\approx 86,6\\ \\text{m}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trong tam giác vuông tạo bởi bề rộng sông, quãng đường bơi thực tế và độ lệch dọc bờ, dùng định lí Pythagore để tìm cạnh còn lại.",
+      "final_answer": "$a)$ $d = 100\\ \\text{m}$, hướng hợp với bờ sông góc $30^\\circ$; $b)$ Điểm tới cách điểm đối diện khoảng $86,6\\ \\text{m}$.",
+      "strategy_steps": [
+        "Bước 1: Xác định bề rộng sông $OA = 50\\ \\text{m}$ là quãng đường bơi trong nước đứng yên.",
+        "Bước 2: Suy ra độ dịch chuyển $OB = 2 \\cdot OA$.",
+        "Bước 3: Xác định hướng của độ dịch chuyển so với bờ sông.",
+        "Bước 4: Dùng định lí Pythagore tính độ lệch $AB$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tam giác vuông và định lí Pythagore",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a - độ lớn",
+              "expected_outcome": "$OB = 2 \\cdot OA = 100\\ \\text{m}$ nên độ lớn độ dịch chuyển $d = 100\\ \\text{m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý a - hướng",
+              "expected_outcome": "Độ dịch chuyển hợp với bờ sông góc $\\alpha = 30^\\circ$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "$AB = \\sqrt{100^2 - 50^2} \\approx 86,6\\ \\text{m}$, là khoảng cách từ điểm tới đến điểm đối diện điểm xuất phát.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho rằng độ dịch chuyển bằng bề rộng sông (50 m).",
+        "Tính sai độ lệch $AB$ bằng $100 - 50 = 50\\ \\text{m}$.",
+        "Không xác định hướng độ dịch chuyển."
+      ]
+    }
+  }
+]

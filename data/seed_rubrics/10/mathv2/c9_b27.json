@@ -1,0 +1,367 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C09_B27_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 9: Tính xác suất theo định nghĩa cổ điển",
+      "sub_topic": "Bài 27: Thực hành tính xác suất theo định nghĩa cổ điển",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-9-7-trang-66-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "xác suất chọn khách nữ",
+        "hệ phương trình hai ẩn",
+        "ứng dụng xác suất thực tế"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 27: Thực hành tính xác suất theo định nghĩa cổ điển. Quán ăn lúc đầu có 50 khách gồm 2x đàn ông và y phụ nữ (2x + y = 50). Sau 1h có y - 6 nam về và 2x - 5 nữ đến. Xác suất chọn khách nữ là 9/13. Tìm x và y. Phương pháp: lập hệ phương trình tìm được x = 16, y = 18."
+    },
+    "raw_data": {
+      "raw_problem": "Tại một quán ăn, lúc đầu có 50 khách trong đó có 2x đàn ông và y phụ nữ. Sau một tiếng, y – 6 đàn ông ra về và 2x – 5 khách mới đến là nữ. Chọn ngẫu nhiên một khách. Biết rằng xác suất để chọn được một khách nữ là 9/13. Tìm x và y.",
+      "official_solution": "Theo giả thiết ban đầu:\n2x + y = 50 ⇔ y = 50 – 2x.\nSau một tiếng:\n- Số khách đàn ông còn lại là: 2x – (y – 6) = 2x – y + 6.\n- Số khách nữ là: y + (2x – 5) = 2x + y – 5.\nTổng số khách trong quán sau 1 tiếng là:\n50 – (y – 6) + (2x – 5) = 51 + 2x – y.\nThay y = 50 – 2x vào biểu thức số khách nữ và tổng số khách:\n- Số khách nữ là: (2x + y) – 5 = 50 – 5 = 45 (người).\n- Tổng số khách là: 51 + 2x – (50 – 2x) = 1 + 4x (người).\nXác suất chọn được khách nữ là 9/13 nên ta có phương trình:\n45 / (1 + 4x) = 9/13\n⇔ 9(1 + 4x) = 45 . 13\n⇔ 1 + 4x = 65\n⇔ 4x = 64 ⇔ x = 16.\nSuy ra y = 50 – 2 . 16 = 18.\nVậy x = 16 và y = 18."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thiết lập mô hình xác suất cổ điển kết hợp giải phương trình để tìm ẩn số thực tế",
+      "final_answer": "$x = 16$, $y = 18$",
+      "strategy_steps": [
+        "Thiết lập phương trình ban đầu $2x + y = 50$",
+        "Biểu diễn số lượng khách nữ và tổng số lượng khách sau 1 giờ theo biến x",
+        "Thiết lập tỉ số xác suất chọn khách nữ bằng $9/13$ và giải phương trình tìm x",
+        "Suy ra giá trị của y và kết luận"
+      ],
+      "methods": [
+        {
+          "method_name": "Lập phương trình từ công thức xác suất cổ điển",
+          "checkpoints": [
+            {
+              "step_description": "Thiết lập hệ thức 2x + y = 50 và biểu diễn số khách sau 1 giờ",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Tính được số khách nữ là 45 và tổng số khách là 1 + 4x",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Giải phương trình 45 / (1 + 4x) = 9/13 tìm được x = 16 và y = 18",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai tổng số khách sau khi có người về và người đến",
+        "Nhầm lẫn giữa số khách nam ra về và số khách nữ đến thêm"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C09_B27_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 9: Tính xác suất theo định nghĩa cổ điển",
+      "sub_topic": "Bài 27: Thực hành tính xác suất theo định nghĩa cổ điển",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-9-8-trang-66-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "xác suất chọn học sinh",
+        "học sinh thuận tay trái",
+        "tổ hợp",
+        "quy tắc nhân"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 27: Thực hành tính xác suất theo định nghĩa cổ điển. Lớp có 40 học sinh (16 nam, 24 nữ). Nam có 3 em thuận tay trái; nữ có 2 em thuận tay trái. Chọn 2 em. Tính xác suất chọn được 1 nữ không thuận tay trái và 1 nam thuận tay trái. Phương pháp: n(Ω) = C_40^2 = 780, n(A) = 22 . 3 = 66, P(A) = 11/130."
+    },
+    "raw_data": {
+      "raw_problem": "Một lớp có 40 học sinh trong đó có 16 nam. Trong các em nam có 3 em thuận tay trái. Trong các em nữ có 2 em thuận tay trái. Chọn ngẫu nhiên hai em. Tính xác suất để hai em chọn được có một em nữ không thuận tay trái và một em nam thuận tay trái.",
+      "official_solution": "Số cách chọn ngẫu nhiên 2 em học sinh từ 40 học sinh là số tổ hợp chập 2 của 40:\nn(Ω) = C_40^2 = 40! / (2! . 38!) = 780.\nPhân loại học sinh trong lớp:\n- Tổng số học sinh nữ là: 40 – 16 = 24 (em).\n- Số học sinh nữ không thuận tay trái là: 24 – 2 = 22 (em).\n- Số học sinh nam thuận tay trái là: 3 (em).\nGọi A là biến cố: “Hai em chọn được có một em nữ không thuận tay trái và một em nam thuận tay trái”.\nSố cách chọn 1 em nữ không thuận tay trái là: C_22^1 = 22 (cách).\nSố cách chọn 1 em nam thuận tay trái là: C_3^1 = 3 (cách).\nTheo quy tắc nhân, số kết quả thuận lợi cho biến cố A là:\nn(A) = 22 . 3 = 66.\nXác suất của biến cố A là:\nP(A) = n(A) / n(Ω) = 66 / 780 = 11/130."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính xác suất cổ điển sử dụng tổ hợp và quy tắc nhân để đếm số phần tử thuận lợi",
+      "final_answer": "$\\frac{11}{130}$",
+      "strategy_steps": [
+        "Tính số phần tử của không gian mẫu $n(\\Omega) = C_{40}^2 = 780$",
+        "Xác định số học sinh nữ không thuận tay trái ($24 - 2 = 22$) và số học sinh nam thuận tay trái ($3$)",
+        "Áp dụng quy tắc nhân tính số kết quả thuận lợi $n(A) = 22 \\cdot 3 = 66$",
+        "Tính xác suất $P(A) = \\frac{n(A)}{n(\\Omega)}$ và rút gọn"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tổ hợp và quy tắc nhân tính xác suất",
+          "checkpoints": [
+            {
+              "step_description": "Tính đúng số phần tử của không gian mẫu n(Ω) = C_40^2 = 780",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Xác định đúng số học sinh nữ không thuận tay trái là 22 và số học sinh nam thuận tay trái là 3",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Tính n(A) = 22 . 3 = 66 và xác suất P(A) = 66/780 = 11/130",
+              "sub_points": 0.4
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính nhầm số nữ không thuận tay trái (dùng 24 thay vì 22)",
+        "Quên rút gọn phân số 66/780 về tối giản 11/130"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C09_B27_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 9: Tính xác suất theo định nghĩa cổ điển",
+      "sub_topic": "Bài 27: Thực hành tính xác suất theo định nghĩa cổ điển",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-9-9-trang-66-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "sơ đồ hình cây",
+        "biến cố đối",
+        "ít nhất một viên bi đỏ",
+        "rút bi từ ba hộp"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 27: Thực hành tính xác suất theo định nghĩa cổ điển. Ba hộp bi: Hộp I (Đ, X, V), Hộp II (X, V), Hộp III (Đ, X). a) Sơ đồ hình cây, n(Ω) = 12. b) Tính xác suất có ít nhất 1 bi đỏ qua biến cố đối: P = 1 - 4/12 = 2/3."
+    },
+    "raw_data": {
+      "raw_problem": "Có ba chiếc hộp trong đó hộp I có một viên bi đỏ, một viên bi xanh, một viên bi vàng; hộp II có một viên bi xanh, một viên bi vàng, hộp III có một viên bi đỏ và một viên bi xanh. Tất cả các viên bi đều có cùng kích thước. Từ mỗi hộp rút ngẫu nhiên một viên bi.\na) Vẽ sơ đồ hình cây mô tả các phần tử của không gian mẫu.\nb) Tính xác suất để trong ba viên bi rút ra có ít nhất một viên bi đỏ bằng cách tính gián tiếp thông qua tính xác suất của biến cố đối.",
+      "official_solution": "Kí hiệu Đ, X, V tương ứng là viên bi màu đỏ, xanh, vàng.\na) Sơ đồ hình cây mô tả không gian mẫu gồm 3 tầng nhánh (hộp I có 3 nhánh, từ mỗi nhánh chia 2 nhánh hộp II, từ mỗi nhánh chia 2 nhánh hộp III).\nKhông gian mẫu là tập hợp 12 kết quả:\nΩ = {ĐXĐ, ĐXX, ĐVĐ, ĐVX, XXĐ, XXX, XVĐ, XVX, VXĐ, VXX, VVĐ, VVX}.\nVậy n(Ω) = 3 . 2 . 2 = 12.\nb) Gọi A là biến cố: “Trong ba viên bi rút ra có ít nhất một viên bi đỏ”.\nBiến cố đối \\bar{A} là: “Trong ba viên bi rút ra không có viên bi nào màu đỏ”.\nCác kết quả thuận lợi cho \\bar{A} là lấy các bi không phải màu đỏ từ cả 3 hộp (hộp I lấy X hoặc V; hộp II lấy X hoặc V; hộp III chỉ lấy X):\n\\bar{A} = {XXX, XVX, VXX, VVX} ⇒ n(\\bar{A}) = 4.\nXác suất của biến cố đối là:\nP(\\bar{A}) = n(\\bar{A}) / n(Ω) = 4/12 = 1/3.\nÁp dụng công thức biến cố đối, xác suất của biến cố A là:\nP(A) = 1 – P(\\bar{A}) = 1 – 1/3 = 2/3."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô tả không gian mẫu bằng sơ đồ hình cây và tính xác suất biến cố thông qua biến cố đối $P(A) = 1 - P(\\overline{A})$",
+      "final_answer": "$a)$ Không gian mẫu gồm $12$ phần tử; $b)$ $P(A) = \\frac{2}{3}$",
+      "strategy_steps": [
+        "Ý a: Lập sơ đồ hình cây theo 3 tầng lựa chọn từ ba hộp và liệt kê 12 kết quả của $\\Omega$",
+        "Ý b: Xác định biến cố đối $\\overline{A}$ là không có viên bi đỏ nào",
+        "Ý b: Liệt kê các phần tử của $\\overline{A}$, tính $P(\\overline{A}) = 4/12 = 1/3$",
+        "Ý b: Tính $P(A) = 1 - P(\\overline{A}) = 2/3$"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng sơ đồ hình cây và công thức xác suất biến cố đối",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Mô tả sơ đồ hình cây và liệt kê đúng 12 phần tử của không gian mẫu Ω",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Ý b: Xác định biến cố đối không có bi đỏ nào gồm 4 phần tử {XXX, XVX, VXX, VVX}",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Ý b: Tính P(A đối) = 1/3 và suy ra P(A) = 1 - 1/3 = 2/3",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính trực tiếp biến cố A thay vì tính gián tiếp qua biến cố đối theo đúng yêu cầu đề bài",
+        "Liệt kê thiếu kết quả trong không gian mẫu"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C09_B27_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 9: Tính xác suất theo định nghĩa cổ điển",
+      "sub_topic": "Bài 27: Thực hành tính xác suất theo định nghĩa cổ điển",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-9-10-trang-66-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "xác suất cổ điển",
+        "tổng ba số là số lẻ",
+        "tính chẵn lẻ của tổng",
+        "rút thẻ từ ba hộp"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 27: Thực hành tính xác suất theo định nghĩa cổ điển. Ba hộp thẻ: hộp I {1; 2; 3}, hộp II {2; 4; 6; 8}, hộp III {1; 3; 5; 7; 9; 11}. Tính xác suất để tổng ba số là số lẻ. Phương pháp: n(Ω) = 72, tổng là số lẻ khi số rút từ hộp I là số chẵn (a = 2), n(A) = 1 . 4 . 6 = 24, P(A) = 1/3."
+    },
+    "raw_data": {
+      "raw_problem": "Có ba hộp đựng thẻ. Hộp I chứa các tấm thẻ đánh số {1; 2; 3}. Hộp II chứa các tấm thẻ đánh số {2; 4; 6; 8}. Hộp III chứa các tấm thẻ đánh số {1; 3; 5; 7; 9; 11}. Từ mỗi hộp rút ngẫu nhiên một tấm thẻ rồi cộng ba số trên ba tấm thẻ với nhau. Tính xác suất để kết quả là một số lẻ.",
+      "official_solution": "Gọi a, b, c lần lượt là số ghi trên tấm thẻ rút được từ hộp I, hộp II, hộp III.\nTa có: a ∈ {1; 2; 3}, b ∈ {2; 4; 6; 8}, c ∈ {1; 3; 5; 7; 9; 11}.\nSố phần tử của không gian mẫu là:\nn(Ω) = 3 . 4 . 6 = 72.\nGọi A là biến cố: “Tổng ba số trên ba tấm thẻ là số lẻ”, tức a + b + c là số lẻ.\nNhận xét tính chẵn lẻ:\n- b luôn là số chẵn (thuộc {2; 4; 6; 8}).\n- c luôn là số lẻ (thuộc {1; 3; 5; 7; 9; 11}).\nSuy ra b + c luôn là số lẻ (chẵn + lẻ = lẻ).\nĐể tổng a + b + c là số lẻ thì a phải là số chẵn (chẵn + lẻ = lẻ).\nTrong hộp I chỉ có 1 số chẵn là a = 2.\nDo đó số kết quả thuận lợi cho biến cố A là:\nn(A) = 1 . 4 . 6 = 24.\nXác suất của biến cố A là:\nP(A) = n(A) / n(Ω) = 24 / 72 = 1/3."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng tính chất chẵn lẻ của phép cộng số nguyên để rút ngắn phép đếm xác suất cổ điển",
+      "final_answer": "$\\frac{1}{3}$",
+      "strategy_steps": [
+        "Tính số phần tử của không gian mẫu $n(\\Omega) = 3 \\cdot 4 \\cdot 6 = 72$",
+        "Lập luận tính chẵn lẻ: b chẵn, c lẻ nên $b + c$ lẻ; do đó $a + b + c$ lẻ khi và chỉ khi a chẵn",
+        "Xác định chỉ có $a = 2$ thỏa mãn và tính số kết quả thuận lợi $n(A) = 1 \\cdot 4 \\cdot 6 = 24$",
+        "Tính xác suất $P(A) = \\frac{24}{72} = \\frac{1}{3}$"
+      ],
+      "methods": [
+        {
+          "method_name": "Lập luận tính chẵn lẻ và áp dụng định nghĩa cổ điển",
+          "checkpoints": [
+            {
+              "step_description": "Tính đúng số phần tử của không gian mẫu n(Ω) = 72",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Lập luận b chẵn, c lẻ nên a phải là số chẵn (a = 2), tính n(A) = 24",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Tính đúng xác suất P(A) = 24/72 = 1/3",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Liệt kê từng trường hợp thủ công dẫn đến mất nhiều thời gian và dễ đếm thiếu",
+        "Nhầm lẫn quy tắc chẵn lẻ: chẵn + lẻ = lẻ, lẻ + lẻ = chẵn"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C09_B27_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 9: Tính xác suất theo định nghĩa cổ điển",
+      "sub_topic": "Bài 27: Thực hành tính xác suất theo định nghĩa cổ điển",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-9-11-trang-66-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "sơ đồ hình cây",
+        "xác suất cổ điển",
+        "chọn quán ăn",
+        "cùng vào một quán",
+        "không chọn quán C"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 27: Thực hành tính xác suất theo định nghĩa cổ điển. Hai bạn Văn và Hải mỗi người chọn 1 trong 3 quán A, B, C. a) Sơ đồ hình cây, n(Ω) = 9. b) Xác suất cùng vào 1 quán: P(E) = 3/9 = 1/3; cả hai không chọn quán C: P(F) = 4/9."
+    },
+    "raw_data": {
+      "raw_problem": "Trên một dãy phố có 3 quán ăn A, B, C. Hai bạn Văn và Hải mỗi người chọn ngẫu nhiên một quán để ăn trưa.\na) Vẽ sơ đồ hình cây mô tả các phần tử của không gian mẫu.\nb) Tính xác suất của các biến cố sau:\nE: “Hai người cùng vào một quán”.\nF: “Cả hai không chọn quán C”.",
+      "official_solution": "a) Sơ đồ hình cây gồm 2 tầng nhánh: tầng 1 là lựa chọn quán của bạn Văn (3 nhánh A, B, C), từ mỗi nhánh rẽ tiếp 3 nhánh là lựa chọn quán của bạn Hải (A, B, C).\nKhông gian mẫu là tập hợp 9 kết quả:\nΩ = {AA, AB, AC, BA, BB, BC, CA, CB, CC}.\nSố phần tử của không gian mẫu là: n(Ω) = 3 . 3 = 9.\nb)\n- Biến cố E: “Hai người cùng vào một quán”:\nE = {AA, BB, CC} ⇒ n(E) = 3.\nXác suất của biến cố E là:\nP(E) = n(E) / n(Ω) = 3/9 = 1/3.\n- Biến cố F: “Cả hai không chọn quán C”:\nCác kết quả chỉ gồm các quán A và B:\nF = {AA, AB, BA, BB} ⇒ n(F) = 4.\nXác suất của biến cố F là:\nP(F) = n(F) / n(Ω) = 4/9."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô tả không gian mẫu bằng sơ đồ hình cây và tính xác suất các biến cố cơ bản",
+      "final_answer": "$a)$ Không gian mẫu gồm $9$ phần tử; $b)$ $P(E) = \\frac{1}{3}$, $P(F) = \\frac{4}{9}$",
+      "strategy_steps": [
+        "Ý a: Lập sơ đồ hình cây thể hiện lựa chọn quán ăn của 2 bạn và liệt kê 9 phần tử của không gian mẫu",
+        "Ý b: Xác định tập hợp các kết quả thuận lợi cho biến cố E (hai người cùng quán) và tính $P(E)$",
+        "Ý b: Xác định tập hợp các kết quả thuận lợi cho biến cố F (không chọn quán C) và tính $P(F)$"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng sơ đồ hình cây và định nghĩa cổ điển",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Vẽ mô tả sơ đồ hình cây và viết đúng không gian mẫu Ω gồm 9 phần tử",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Ý b: Xác định đúng biến cố E gồm 3 phần tử và tính P(E) = 1/3",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Ý b: Xác định đúng biến cố F gồm 4 phần tử và tính P(F) = 4/9",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nghĩ rằng AB và BA là cùng một kết quả (đây là 2 người phân biệt nên AB khác BA)"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C09_B27_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 9: Tính xác suất theo định nghĩa cổ điển",
+      "sub_topic": "Bài 27: Thực hành tính xác suất theo định nghĩa cổ điển",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-9-12-trang-66-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "sơ đồ hình cây",
+        "xác suất cổ điển",
+        "bốn người chọn hai quán",
+        "phân phối số người vào quán"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 27: Thực hành tính xác suất theo định nghĩa cổ điển. Bốn bạn chọn 2 quán A và B. a) Sơ đồ hình cây, n(Ω) = 16. b) Tính xác suất: tất cả cùng 1 quán (1/8); mỗi quán 2 bạn (3/8); quán A có 3 bạn, quán B có 1 bạn (1/4); một quán có 3 bạn, quán kia có 1 bạn (1/2)."
+    },
+    "raw_data": {
+      "raw_problem": "Trên một phố có hai quán ăn A, B. Bốn bạn Sơn, Hải, Văn, Đạo mỗi người chọn ngẫu nhiên một quán ăn.\na) Vẽ sơ đồ hình cây mô tả các phần tử của không gian mẫu.\nb) Tính xác suất để:\n• Tất cả đều vào một quán;\n• Mỗi quán có đúng 2 bạn vào;\n• Quán A có 3 bạn vào, quán B có 1 bạn vào;\n• Một quán có 3 bạn vào, quán kia có 1 bạn vào.",
+      "official_solution": "a) Sơ đồ hình cây gồm 4 tầng nhánh tương ứng với lựa chọn của Sơn, Hải, Văn, Đạo (mỗi tầng có 2 nhánh A hoặc B).\nKhông gian mẫu gồm 2^4 = 16 kết quả:\nΩ = {AAAA, AAAB, AABA, AABB, ABAA, ABAB, ABBA, ABBB, BAAA, BAAB, BABA, BABB, BBAA, BBAB, BBBA, BBBB}.\nVậy n(Ω) = 16.\nb)\n- Biến cố E: “Tất cả đều vào một quán”:\nE = {AAAA, BBBB} ⇒ n(E) = 2.\nXác suất: P(E) = 2/16 = 1/8.\n- Biến cố F: “Mỗi quán có đúng 2 bạn vào” (chọn 2 bạn vào quán A, 2 bạn còn lại vào quán B, có C_4^2 = 6 cách):\nF = {AABB, ABAB, ABBA, BAAB, BABA, BBAA} ⇒ n(F) = 6.\nXác suất: P(F) = 6/16 = 3/8.\n- Biến cố G: “Quán A có 3 bạn vào, quán B có 1 bạn vào” (chọn 1 bạn vào quán B, có C_4^1 = 4 cách):\nG = {AAAB, AABA, ABAA, BAAA} ⇒ n(G) = 4.\nXác suất: P(G) = 4/16 = 1/4.\n- Biến cố K: “Một quán có 3 bạn vào, quán kia có 1 bạn vào”:\nGồm trường hợp quán A có 3 bạn và trường hợp quán B có 3 bạn (mỗi trường hợp 4 kết quả):\nK = {AAAB, AABA, ABAA, BAAA, BBBA, BBAB, BABB, ABBB} ⇒ n(K) = 4 + 4 = 8.\nXác suất: P(K) = 8/16 = 1/2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô tả không gian mẫu 4 tầng bằng sơ đồ hình cây và tính xác suất theo định nghĩa cổ điển cho các biến cố phân phối",
+      "final_answer": "$a)$ Không gian mẫu gồm $16$ phần tử; $b)$ $P(E) = \\frac{1}{8}$; $P(F) = \\frac{3}{8}$; $P(G) = \\frac{1}{4}$; $P(K) = \\frac{1}{2}$",
+      "strategy_steps": [
+        "Ý a: Lập sơ đồ hình cây mô tả 16 kết quả lựa chọn của 4 người",
+        "Ý b: Xác định số phần tử thuận lợi cho từng biến cố E (2 phần tử), F (6 phần tử), G (4 phần tử), K (8 phần tử)",
+        "Ý b: Tính xác suất của từng biến cố bằng tỉ số với n(Ω) = 16"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng sơ đồ hình cây và đếm số phần tử thuận lợi",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Mô tả đúng sơ đồ hình cây và liệt kê 16 kết quả của không gian mẫu",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Ý b: Tính đúng xác suất tất cả cùng 1 quán P(E) = 2/16 = 1/8",
+              "sub_points": 0.15
+            },
+            {
+              "step_description": "Ý b: Tính đúng xác suất mỗi quán đúng 2 bạn P(F) = 6/16 = 3/8",
+              "sub_points": 0.2
+            },
+            {
+              "step_description": "Ý b: Tính đúng xác suất quán A có 3 bạn, quán B có 1 bạn P(G) = 4/16 = 1/4",
+              "sub_points": 0.15
+            },
+            {
+              "step_description": "Ý b: Tính đúng xác suất một quán có 3 bạn, quán kia có 1 bạn P(K) = 8/16 = 1/2",
+              "sub_points": 0.2
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa biến cố G (chỉ đích danh quán A có 3 bạn) và biến cố K (bất kì một quán nào có 3 bạn)",
+        "Đếm thiếu các hoán vị của 2 quán A và B"
+      ]
+    }
+  }
+]

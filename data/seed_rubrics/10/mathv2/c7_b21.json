@@ -1,0 +1,538 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B21_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 21: Đường tròn trong mặt phẳng toạ độ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-19-trang-41-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Đường tròn trong mặt phẳng toạ độ",
+        "Xác định tâm và bán kính đường",
+        "phương trình đường tròn",
+        "tâm và bán kính đường tròn",
+        "tiếp tuyến đường tròn"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 21: Đường tròn trong mặt phẳng toạ độ. Đề bài: Tìm tâm và bán kính của đường tròn (C) trong các trường hợp sau: a) (x – 2)^2 + (y – 8)^2 = 49; b) (x + 3)^2 + (y – 4)^2 = 23.. Khái niệm/Phương pháp: Xác định tâm và bán kính đường tròn từ phương trình chính tắc $(x - a)^2 + (y - b)^2 = R^2$."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm tâm và bán kính của đường tròn (C) trong các trường hợp sau:\na) (x – 2)^2 + (y – 8)^2 = 49;\nb) (x + 3)^2 + (y – 4)^2 = 23.",
+      "official_solution": "Phương trình đường tròn có dạng: (x – a)^2 + (y – b)^2 = R^2 với I(a; b) là tọa độ tâm và R > 0 là bán kính.\na) (x – 2)^2 + (y – 8)^2 = 49 có a = 2, b = 8, R^2 = 49 ⇒ R = 7. Vậy đường tròn (C) có tâm I(2; 8) và bán kính R = 7.\nb) (x + 3)^2 + (y – 4)^2 = 23 có a = –3, b = 4, R^2 = 23 ⇒ R = √23. Vậy đường tròn (C) có tâm I(–3; 4) và bán kính R = √23."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định tâm và bán kính đường tròn từ phương trình chính tắc $(x - a)^2 + (y - b)^2 = R^2$",
+      "final_answer": "$a)$ Tâm $I(2; 8)$, bán kính $R = 7$; $b)$ Tâm $I(-3; 4)$, bán kính $R = \\sqrt{23}$",
+      "strategy_steps": [
+        "Đối chiếu phương trình đã cho với dạng chính tắc $(x - a)^2 + (y - b)^2 = R^2$",
+        "Xác định tọa độ tâm $I(a; b)$ và căn bậc hai của hằng số vế phải để tìm $R$"
+      ],
+      "methods": [
+        {
+          "method_name": "Đồng nhất hệ số với phương trình chính tắc của đường tròn",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Tìm đúng tâm I(2; 8) và bán kính R = 7",
+              "sub_points": 0.5
+            },
+            {
+              "step_description": "Ý b: Tìm đúng tâm I(-3; 4) và bán kính R = √23",
+              "sub_points": 0.5
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm dấu tọa độ tâm (ví dụ x + 3 tương ứng với a = -3)",
+        "Quên lấy căn bậc hai của vế phải (nhầm R^2 thành R)"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B21_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 21: Đường tròn trong mặt phẳng toạ độ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-20-trang-41-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Đường tròn trong mặt phẳng toạ độ",
+        "Điều kiện để phương trình bậc ",
+        "phương trình đường tròn",
+        "tâm và bán kính đường tròn",
+        "tiếp tuyến đường tròn"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 21: Đường tròn trong mặt phẳng toạ độ. Đề bài: Phương trình nào dưới đây là phương trình của một đường tròn? Khi đó hãy tìm tâm và bán kính của nó. a) x^2 + 2y^2 – 4x – 2y + 1 = 0. b) x^2 + y^2 – 4. Khái niệm/Phương pháp: Điều kiện để phương trình bậc hai $x^2 + y^2 - 2ax - 2by + c = 0$ là phương trình của một đường tròn ($a^2 + b^2 - c > 0$)."
+    },
+    "raw_data": {
+      "raw_problem": "Phương trình nào dưới đây là phương trình của một đường tròn? Khi đó hãy tìm tâm và bán kính của nó.\na) x^2 + 2y^2 – 4x – 2y + 1 = 0.\nb) x^2 + y^2 – 4x + 3y + 2xy = 0.\nc) x^2 + y^2 – 8x – 6y + 26 = 0.\nd) x^2 + y^2 + 6x – 4y + 13 = 0.\ne) x^2 + y^2 – 4x + 2y + 1 = 0.",
+      "official_solution": "a) Không là phương trình đường tròn vì hệ số của x^2 và y^2 không bằng nhau (1 ≠ 2).\nb) Không là phương trình đường tròn vì có số hạng tích xy.\nc) Có a = 4, b = 3, c = 26 ⇒ a^2 + b^2 – c = 16 + 9 – 26 = –1 < 0 nên không là phương trình đường tròn.\nd) Có a = –3, b = 2, c = 13 ⇒ a^2 + b^2 – c = 9 + 4 – 13 = 0 nên không là phương trình đường tròn.\ne) Có a = 2, b = –1, c = 1 ⇒ a^2 + b^2 – c = 4 + 1 – 1 = 4 > 0 nên đây là phương trình đường tròn có tâm I(2; –1) và bán kính R = √4 = 2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện để phương trình bậc hai $x^2 + y^2 - 2ax - 2by + c = 0$ là phương trình của một đường tròn ($a^2 + b^2 - c > 0$)",
+      "final_answer": "Chỉ có phương trình $e)$ là phương trình đường tròn, có tâm $I(2; -1)$ và bán kính $R = 2$",
+      "strategy_steps": [
+        "Kiểm tra điều kiện cần: hệ số của x^2 và y^2 bằng nhau và không có số hạng xy",
+        "Kiểm tra điều kiện đủ: tính $a^2 + b^2 - c > 0$",
+        "Xác định tâm $I(a; b)$ và bán kính $R = \\sqrt{a^2 + b^2 - c}$ cho phương trình thỏa mãn"
+      ],
+      "methods": [
+        {
+          "method_name": "Kiểm tra điều kiện phương trình đường tròn dạng khai triển",
+          "checkpoints": [
+            {
+              "step_description": "Nhận xét đúng các trường hợp a và b không phải đường tròn do vi phạm cấu trúc hệ số",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Tính đúng a^2 + b^2 - c cho các câu c, d và kết luận không phải đường tròn",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Khẳng định phương trình e là đường tròn với tâm I(2; -1) và bán kính R = 2",
+              "sub_points": 0.4
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn a^2 + b^2 - c = 0 là đường tròn (đây chỉ là điểm duy nhất)",
+        "Xác định nhầm dấu của tọa độ tâm khi chia hệ số của x, y cho -2"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B21_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 21: Đường tròn trong mặt phẳng toạ độ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-21-trang-41-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Đường tròn trong mặt phẳng toạ độ",
+        "Lập phương trình đường tròn tr",
+        "phương trình đường tròn",
+        "tâm và bán kính đường tròn",
+        "tiếp tuyến đường tròn"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 21: Đường tròn trong mặt phẳng toạ độ. Đề bài: Viết phương trình của đường tròn (C) trong các trường hợp sau. a) Có tâm I(3; 1) và có bán kính R = 2. b) Có tâm I(3; 1) và đi qua điểm M(–1; 7). c) C. Khái niệm/Phương pháp: Lập phương trình đường tròn trong các trường hợp cơ bản (biết tâm và bán kính, qua điểm, tiếp xúc đường thẳng, biết đường kính)."
+    },
+    "raw_data": {
+      "raw_problem": "Viết phương trình của đường tròn (C) trong các trường hợp sau.\na) Có tâm I(3; 1) và có bán kính R = 2.\nb) Có tâm I(3; 1) và đi qua điểm M(–1; 7).\nc) Có tâm I(2; –4) và tiếp xúc với đường thẳng Δ: 3x – 2y – 1 = 0.\nd) Có đường kính AB với A(4; 1), B(–2; –5).",
+      "official_solution": "a) (x – 3)^2 + (y – 1)^2 = 2^2 ⇔ (x – 3)^2 + (y – 1)^2 = 4.\nb) Bán kính R = IM = √( (–1 – 3)^2 + (7 – 1)^2 ) = √(16 + 36) = √52 = 2√13.\nPhương trình đường tròn: (x – 3)^2 + (y – 1)^2 = 52.\nc) Bán kính R = d(I, Δ) = |3.2 – 2.(–4) – 1| / √(3^2 + (–2)^2) = 13 / √13 = √13.\nPhương trình đường tròn: (x – 2)^2 + (y + 4)^2 = 13.\nd) Tâm I là trung điểm của AB: x_I = (4 – 2)/2 = 1; y_I = (1 – 5)/2 = –2 ⇒ I(1; –2).\nBán kính R = AB / 2 = √( (–2 – 4)^2 + (–5 – 1)^2 ) / 2 = √72 / 2 = 3√2.\nPhương trình đường tròn: (x – 1)^2 + (y + 2)^2 = 18."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lập phương trình đường tròn trong các trường hợp cơ bản (biết tâm và bán kính, qua điểm, tiếp xúc đường thẳng, biết đường kính)",
+      "final_answer": "$a)$ $(x - 3)^2 + (y - 1)^2 = 4$; $b)$ $(x - 3)^2 + (y - 1)^2 = 52$; $c)$ $(x - 2)^2 + (y + 4)^2 = 13$; $d)$ $(x - 1)^2 + (y + 2)^2 = 18$",
+      "strategy_steps": [
+        "Ý a: Áp dụng trực tiếp công thức phương trình chính tắc",
+        "Ý b: Tính bán kính $R = IM$ rồi lập phương trình",
+        "Ý c: Tính bán kính $R = d(I, \\Delta)$ rồi lập phương trình",
+        "Ý d: Tìm tâm I là trung điểm AB và tính bán kính $R = AB/2$ rồi lập phương trình"
+      ],
+      "methods": [
+        {
+          "method_name": "Lập phương trình đường tròn theo tâm và bán kính",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Lập đúng phương trình (x - 3)^2 + (y - 1)^2 = 4",
+              "sub_points": 0.25
+            },
+            {
+              "step_description": "Ý b: Tính bán kính R = √52 và lập đúng (x - 3)^2 + (y - 1)^2 = 52",
+              "sub_points": 0.25
+            },
+            {
+              "step_description": "Ý c: Tính khoảng cách R = d(I, Δ) = √13 và lập đúng (x - 2)^2 + (y + 4)^2 = 13",
+              "sub_points": 0.25
+            },
+            {
+              "step_description": "Ý d: Tìm tâm I(1; -2), bán kính R = 3√2 và lập đúng (x - 1)^2 + (y + 2)^2 = 18",
+              "sub_points": 0.25
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai khoảng cách d(I, Δ) ở câu c",
+        "Quên chia 2 khi tính bán kính từ đường kính AB ở câu d"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B21_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 21: Đường tròn trong mặt phẳng toạ độ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-22-trang-41-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Đường tròn trong mặt phẳng toạ độ",
+        "Lập phương trình đường tròn có",
+        "phương trình đường tròn",
+        "tâm và bán kính đường tròn",
+        "tiếp tuyến đường tròn"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 21: Đường tròn trong mặt phẳng toạ độ. Đề bài: Viết phương trình đường tròn (C) có tâm thuộc đường thẳng Δ: x + y – 1 = 0 và đi qua hai điểm A(6; 2), B(–1; 3).. Khái niệm/Phương pháp: Lập phương trình đường tròn có tâm thuộc đường thẳng và đi qua hai điểm."
+    },
+    "raw_data": {
+      "raw_problem": "Viết phương trình đường tròn (C) có tâm thuộc đường thẳng Δ: x + y – 1 = 0 và đi qua hai điểm A(6; 2), B(–1; 3).",
+      "official_solution": "Gọi I là tâm của đường tròn (C). Do I ∈ Δ nên I có tọa độ dạng I(t; 1 – t).\nVì đường tròn đi qua A và B nên IA = IB ⇔ IA^2 = IB^2.\nTa có: (t – 6)^2 + (1 – t – 2)^2 = (t + 1)^2 + (1 – t – 3)^2\n⇔ (t – 6)^2 + (–1 – t)^2 = (t + 1)^2 + (–2 – t)^2\n⇔ (t – 6)^2 + (t + 1)^2 = (t + 1)^2 + (t + 2)^2\n⇔ (t – 6)^2 = (t + 2)^2 ⇔ t^2 – 12t + 36 = t^2 + 4t + 4 ⇔ 16t = 32 ⇔ t = 2.\nSuy ra tâm I(2; –1).\nBán kính R = IA = √( (6 – 2)^2 + (2 – (–1))^2 ) = √(16 + 9) = 5.\nPhương trình của đường tròn (C) là: (x – 2)^2 + (y + 1)^2 = 25."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lập phương trình đường tròn có tâm thuộc đường thẳng và đi qua hai điểm",
+      "final_answer": "$(x - 2)^2 + (y + 1)^2 = 25$",
+      "strategy_steps": [
+        "Tham số hóa tọa độ tâm I theo phương trình đường thẳng $\\Delta$: $I(t; 1 - t)$",
+        "Thiết lập phương trình $IA^2 = IB^2$, giải tìm tham số $t$",
+        "Xác định tọa độ tâm I và tính bán kính $R = IA$",
+        "Viết phương trình đường tròn"
+      ],
+      "methods": [
+        {
+          "method_name": "Tham số hóa tọa độ tâm đường tròn",
+          "checkpoints": [
+            {
+              "step_description": "Tham số hóa I(t; 1 - t) và lập phương trình khoảng cách IA^2 = IB^2",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Giải đúng phương trình tìm được t = 2 và suy ra tâm I(2; -1)",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Tính bán kính R = 5 và viết đúng phương trình (x - 2)^2 + (y + 1)^2 = 25",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Khai triển sai hằng đẳng thức khi giải phương trình IA^2 = IB^2",
+        "Tính sai bán kính R"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B21_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 21: Đường tròn trong mặt phẳng toạ độ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-23-trang-42-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Đường tròn trong mặt phẳng toạ độ",
+        "Lập phương trình tiếp tuyến củ",
+        "phương trình đường tròn",
+        "tâm và bán kính đường tròn",
+        "tiếp tuyến đường tròn"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 21: Đường tròn trong mặt phẳng toạ độ. Đề bài: Cho đường tròn (C) có phương trình x^2 + y^2 + 6x – 4y – 12 = 0. Viết phương trình tiếp tuyến Δ của (C) tại điểm M(0; –2).. Khái niệm/Phương pháp: Lập phương trình tiếp tuyến của đường tròn tại một điểm thuộc đường tròn (sử dụng VTPT $\\vec{IM}$)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho đường tròn (C) có phương trình x^2 + y^2 + 6x – 4y – 12 = 0. Viết phương trình tiếp tuyến Δ của (C) tại điểm M(0; –2).",
+      "official_solution": "Xét đường tròn (C): x^2 + y^2 + 6x – 4y – 12 = 0 có tâm I(–3; 2).\nĐiểm M(0; –2) thuộc đường tròn (C) vì 0^2 + (–2)^2 + 6.0 – 4.(–2) – 12 = 4 + 8 – 12 = 0.\nTiếp tuyến Δ của (C) tại M nhận vectơ IM làm vectơ pháp tuyến:\nIM = (0 – (–3); –2 – 2) = (3; –4).\nPhương trình của tiếp tuyến Δ đi qua M(0; –2) là:\n3(x – 0) – 4(y + 2) = 0 ⇔ 3x – 4y – 8 = 0."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lập phương trình tiếp tuyến của đường tròn tại một điểm thuộc đường tròn (sử dụng VTPT $\\vec{IM}$)",
+      "final_answer": "$\\Delta: 3x - 4y - 8 = 0$",
+      "strategy_steps": [
+        "Xác định tọa độ tâm $I(-3; 2)$ của đường tròn (C)",
+        "Tính vectơ $\\vec{IM}$ và chỉ ra đây là một vectơ pháp tuyến của tiếp tuyến tại M",
+        "Viết phương trình tổng quát của đường thẳng tiếp tuyến đi qua M"
+      ],
+      "methods": [
+        {
+          "method_name": "Lập phương trình tiếp tuyến tại tiếp điểm",
+          "checkpoints": [
+            {
+              "step_description": "Xác định đúng tâm I(-3; 2)",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Tính vectơ IM = (3; -4) làm VTPT",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Lập đúng phương trình 3(x - 0) - 4(y + 2) = 0 ⇔ 3x - 4y - 8 = 0",
+              "sub_points": 0.4
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Xác định sai dấu tọa độ tâm I",
+        "Tính sai tọa độ vectơ IM"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B21_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 21: Đường tròn trong mặt phẳng toạ độ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-24-trang-42-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Đường tròn trong mặt phẳng toạ độ",
+        "Ứng dụng tính chất tiếp tuyến ",
+        "phương trình đường tròn",
+        "tâm và bán kính đường tròn",
+        "tiếp tuyến đường tròn"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 21: Đường tròn trong mặt phẳng toạ độ. Đề bài: Cho điểm A(4; 2) và hai đường thẳng d: 3x + 4y – 20 = 0, d’: 2x + y = 0. a) Viết phương trình đường thẳng Δ đi qua A và vuông góc với d. b) Viết phươn. Khái niệm/Phương pháp: Ứng dụng tính chất tiếp tuyến của đường tròn để xác định tâm (tâm nằm trên đường vuông góc tại tiếp điểm)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho điểm A(4; 2) và hai đường thẳng d: 3x + 4y – 20 = 0, d’: 2x + y = 0.\na) Viết phương trình đường thẳng Δ đi qua A và vuông góc với d.\nb) Viết phương trình đường tròn (C) có tâm thuộc đường thẳng d' và tiếp xúc với d tại điểm A.",
+      "official_solution": "a) Đường thẳng Δ đi qua A(4; 2) và vuông góc với d nên nhận VTCP của d là u_d = (4; –3) làm VTPT.\nPhương trình của Δ là: 4(x – 4) – 3(y – 2) = 0 ⇔ 4x – 3y – 10 = 0.\nb) Gọi I là tâm của đường tròn (C). Vì d tiếp xúc với (C) tại A nên IA ⊥ d, do đó I thuộc đường thẳng Δ. Mặt khác, I thuộc đường thẳng d'.\nTọa độ tâm I là nghiệm của hệ phương trình:\n{ 4x – 3y = 10\n{ 2x + y = 0\nNhân phương trình thứ hai với 3 rồi cộng lại: 10x = 10 ⇒ x = 1, y = –2. Vậy I(1; –2).\nBán kính R = IA = √( (4 – 1)^2 + (2 – (–2))^2 ) = √(9 + 16) = 5.\nPhương trình đường tròn (C) là: (x – 1)^2 + (y + 2)^2 = 25."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng tính chất tiếp tuyến của đường tròn để xác định tâm (tâm nằm trên đường vuông góc tại tiếp điểm)",
+      "final_answer": "$a)$ $\\Delta: 4x - 3y - 10 = 0$; $b)$ $(x - 1)^2 + (y + 2)^2 = 25$",
+      "strategy_steps": [
+        "Ý a: Lập phương trình đường thẳng $\\Delta$ đi qua A và vuông góc với d",
+        "Ý b: Nhận xét tâm I là giao điểm của $\\Delta$ (đường pháp tuyến tại tiếp điểm) và $d'$",
+        "Ý b: Giải hệ phương trình tìm I, tính bán kính $R = IA$ và viết phương trình đường tròn"
+      ],
+      "methods": [
+        {
+          "method_name": "Lập đường vuông góc và giải hệ tọa độ tâm",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Lập đúng phương trình Δ: 4x - 3y - 10 = 0",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Ý b: Giải hệ phương trình tìm được tâm I(1; -2)",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Ý b: Tính bán kính R = 5 và viết đúng phương trình (x - 1)^2 + (y + 2)^2 = 25",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lập sai phương trình đường vuông góc ở câu a",
+        "Nhầm lẫn điểm A thuộc d' thay vì I thuộc d'"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B21_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 21: Đường tròn trong mặt phẳng toạ độ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-25-trang-42-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Đường tròn trong mặt phẳng toạ độ",
+        "Điều kiện tiếp xúc của đường t",
+        "phương trình đường tròn",
+        "tâm và bán kính đường tròn",
+        "tiếp tuyến đường tròn"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 21: Đường tròn trong mặt phẳng toạ độ. Đề bài: Cho đường tròn (C), đường thẳng Δ có phương trình lần lượt là: (x – 1)^2 + (y + 1)^2 = 2; x + y + 2 = 0. a) Chứng minh rằng Δ là một tiếp tuyến của đư. Khái niệm/Phương pháp: Điều kiện tiếp xúc của đường thẳng và đường tròn ($d(I, \\Delta) = R$) và lập phương trình tiếp tuyến song song."
+    },
+    "raw_data": {
+      "raw_problem": "Cho đường tròn (C), đường thẳng Δ có phương trình lần lượt là:\n(x – 1)^2 + (y + 1)^2 = 2; x + y + 2 = 0.\na) Chứng minh rằng Δ là một tiếp tuyến của đường tròn (C).\nb) Viết phương trình tiếp tuyến d của (C), biết rằng d song song với đường thẳng Δ.",
+      "official_solution": "Đường tròn (C) có tâm I(1; –1) và bán kính R = √2.\na) Khoảng cách từ I đến Δ là:\nd(I, Δ) = |1 + (–1) + 2| / √(1^2 + 1^2) = 2 / √2 = √2 = R.\nVì d(I, Δ) = R nên Δ là một tiếp tuyến của đường tròn (C).\nb) Vì d song song với Δ nên phương trình của d có dạng: x + y + m = 0 (m ≠ 2).\nĐường thẳng d là tiếp tuyến của (C) khi và chỉ khi:\nd(I, d) = R ⇔ |1 + (–1) + m| / √(1^2 + 1^2) = √2 ⇔ |m| / √2 = √2 ⇔ |m| = 2 ⇔ m = 2 hoặc m = –2.\nDo m ≠ 2 nên m = –2.\nVậy phương trình tiếp tuyến d là: x + y – 2 = 0."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện tiếp xúc của đường thẳng và đường tròn ($d(I, \\Delta) = R$) và lập phương trình tiếp tuyến song song",
+      "final_answer": "$a)$ Đã chứng minh $d(I, \\Delta) = \\sqrt{2} = R$; $b)$ $d: x + y - 2 = 0$",
+      "strategy_steps": [
+        "Ý a: Xác định tâm I và bán kính R của (C), tính khoảng cách $d(I, \\Delta)$ và so sánh với R",
+        "Ý b: Đặt phương trình tiếp tuyến song song dạng $x + y + m = 0$ ($m \\ne 2$)",
+        "Ý b: Áp dụng điều kiện tiếp xúc $d(I, d) = R$, giải tìm m và loại nghiệm trùng"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng điều kiện tiếp xúc giữa đường thẳng và đường tròn",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Xác định I(1; -1), R = √2, tính d(I, Δ) = √2 = R và kết luận tiếp tuyến",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Ý b: Đặt phương trình d: x + y + m = 0 (m ≠ 2) và thiết lập |m| = 2",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Ý b: Loại m = 2, chọn m = -2 và kết luận phương trình x + y - 2 = 0",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên điều kiện m khác 2 dẫn đến nhận thừa đường thẳng Δ ban đầu"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B21_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 21: Đường tròn trong mặt phẳng toạ độ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-26-trang-42-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Đường tròn trong mặt phẳng toạ độ",
+        "Tính khoảng cách có chứa tham ",
+        "phương trình đường tròn",
+        "tâm và bán kính đường tròn",
+        "tiếp tuyến đường tròn"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 21: Đường tròn trong mặt phẳng toạ độ. Đề bài: Cho đường thẳng Δ: x . sin α° + y . cos α° – 1 = 0, trong đó α là một số thực thuộc khoảng (0; 180). a) Tính khoảng cách từ gốc toạ độ O đến đường thẳ. Khái niệm/Phương pháp: Tính khoảng cách có chứa tham số lượng giác và chứng minh đường thẳng luôn tiếp xúc với một đường tròn cố định."
+    },
+    "raw_data": {
+      "raw_problem": "Cho đường thẳng Δ: x . sin α° + y . cos α° – 1 = 0, trong đó α là một số thực thuộc khoảng (0; 180).\na) Tính khoảng cách từ gốc toạ độ O đến đường thẳng Δ.\nb) Chứng minh rằng khi α thay đổi, tồn tại một đường tròn cố định luôn tiếp xúc với đường thẳng Δ.",
+      "official_solution": "a) Khoảng cách từ gốc tọa độ O(0; 0) đến đường thẳng Δ là:\nd(O, Δ) = |0 . sin α° + 0 . cos α° – 1| / √( (sin α°)^2 + (cos α°)^2 ) = |-1| / √1 = 1.\nb) Xét đường tròn (C) có tâm là gốc tọa độ O(0; 0) và bán kính R = 1.\nVì d(O, Δ) = 1 = R không đổi với mọi α ∈ (0; 180) nên đường thẳng Δ luôn tiếp xúc với đường tròn cố định (C): x^2 + y^2 = 1."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính khoảng cách có chứa tham số lượng giác và chứng minh đường thẳng luôn tiếp xúc với một đường tròn cố định",
+      "final_answer": "$a)$ $d(O, \\Delta) = 1$; $b)$ Đường tròn cố định là $x^2 + y^2 = 1$",
+      "strategy_steps": [
+        "Ý a: Áp dụng công thức khoảng cách từ O(0; 0) đến Δ và sử dụng đẳng thức lượng giác $\\sin^2 \\alpha + \\cos^2 \\alpha = 1$",
+        "Ý b: Nhận xét khoảng cách từ O đến Δ không đổi bằng 1, suy ra Δ luôn tiếp xúc với đường tròn tâm O bán kính 1"
+      ],
+      "methods": [
+        {
+          "method_name": "Công thức khoảng cách và tìm tập hợp điểm tiếp xúc cố định",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Thay tọa độ O vào công thức khoảng cách, dùng sin^2 α + cos^2 α = 1 để tính d(O, Δ) = 1",
+              "sub_points": 0.5
+            },
+            {
+              "step_description": "Ý b: Chỉ ra d(O, Δ) = 1 không đổi nên Δ luôn tiếp xúc với đường tròn cố định tâm O bán kính 1: x^2 + y^2 = 1",
+              "sub_points": 0.5
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lúng túng khi gặp tham số lượng giác sin α°, cos α°",
+        "Quên viết phương trình đường tròn cố định x^2 + y^2 = 1"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B21_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 21: Đường tròn trong mặt phẳng toạ độ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-27-trang-42-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Đường tròn trong mặt phẳng toạ độ",
+        "Tìm quỹ đạo đường tròn từ tọa ",
+        "phương trình đường tròn",
+        "tâm và bán kính đường tròn",
+        "tiếp tuyến đường tròn"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 21: Đường tròn trong mặt phẳng toạ độ. Đề bài: Vị trí của một chất điểm M tại thời điểm t (t trong khoảng thời gian từ 0 phút đến 180 phút) có toạ độ là (3 + 5sin t°; 4 + 5cos t°). Tìm toạ độ của c. Khái niệm/Phương pháp: Tìm quỹ đạo đường tròn từ tọa độ tham số lượng giác và bài toán khoảng cách cực đại."
+    },
+    "raw_data": {
+      "raw_problem": "Vị trí của một chất điểm M tại thời điểm t (t trong khoảng thời gian từ 0 phút đến 180 phút) có toạ độ là (3 + 5sin t°; 4 + 5cos t°). Tìm toạ độ của chất điểm M khi M ở cách xa gốc toạ độ nhất.",
+      "official_solution": "Tọa độ của chất điểm M là x = 3 + 5sin t°, y = 4 + 5cos t°.\nTa có: x – 3 = 5sin t° và y – 4 = 5cos t°.\nSuy ra: (x – 3)^2 + (y – 4)^2 = (5sin t°)^2 + (5cos t°)^2 = 25(sin^2 t° + cos^2 t°) = 25.\nVậy chất điểm M luôn di chuyển trên đường tròn (C) có tâm I(3; 4) và bán kính R = √25 = 5.\nNhận thấy khoảng cách từ O(0; 0) đến tâm I là OI = √(3^2 + 4^2) = 5 = R, nghĩa là gốc tọa độ O nằm trên đường tròn (C).\nDo đó khoảng cách từ O đến M lớn nhất khi đoạn thẳng OM là đường kính của (C), nghĩa là I là trung điểm của OM.\nKhi đó: x_M = 2x_I – x_O = 2.3 – 0 = 6; y_M = 2y_I – y_O = 2.4 – 0 = 8.\nThử lại với M(6; 8): 5sin t° = 3 ⇒ sin t° = 3/5 > 0; 5cos t° = 4 ⇒ cos t° = 4/5 > 0, thỏa mãn t ∈ [0; 180].\nVậy tọa độ điểm M khi cách xa gốc tọa độ nhất là M(6; 8)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tìm quỹ đạo đường tròn từ tọa độ tham số lượng giác và bài toán khoảng cách cực đại",
+      "final_answer": "$M(6; 8)$",
+      "strategy_steps": [
+        "Biến đổi khử tham số t để tìm phương trình quỹ đạo đường tròn của M: $(x - 3)^2 + (y - 4)^2 = 25$",
+        "Nhận xét vị trí của điểm O đối với đường tròn (O thuộc đường tròn)",
+        "Xác định vị trí M cách xa O nhất khi OM là đường kính (I là trung điểm OM)",
+        "Tính tọa độ điểm M và kiểm tra điều kiện của tham số t"
+      ],
+      "methods": [
+        {
+          "method_name": "Khử tham số đưa về phương trình quỹ đạo đường tròn và xét cực trị hình học",
+          "checkpoints": [
+            {
+              "step_description": "Biến đổi chứng minh M thuộc đường tròn (C) tâm I(3; 4), bán kính R = 5",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Chỉ ra O thuộc đường tròn, OM lớn nhất khi OM là đường kính của đường tròn",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Tìm được tọa độ M(6; 8) và kiểm tra tính hợp lệ với t thuộc [0; 180]",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nhận ra quỹ đạo của M là đường tròn mà cố gắng dùng bất đẳng thức đại số phức tạp",
+        "Quên kiểm tra lại xem có tồn tại góc t trong khoảng [0; 180] hay không"
+      ]
+    }
+  }
+]

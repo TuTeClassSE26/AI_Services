@@ -1,0 +1,491 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C01_B01_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 1: Mệnh đề",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-1-1-trang-7-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tính đúng sai của mệnh đề",
+        "số nguyên tố chẵn",
+        "phương trình vô nghiệm",
+        "số nguyên lẻ"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 1: Mệnh đề. Bài toán yêu cầu xác định tính đúng, sai của ba khẳng định liên quan đến số nguyên tố, nghiệm nguyên của phương trình bậc hai và tính chia hết của số nguyên lẻ. Phương pháp then chốt là kiểm tra tính đúng đắn về mặt số học và đại số, chỉ ra phản ví dụ đối với khẳng định sai."
+    },
+    "raw_data": {
+      "raw_problem": "Xác định tính đúng, sai của các mệnh đề sau:\na) Các số nguyên tố đều là số lẻ;\nb) Phương trình $x^2 + 1 = 0$ có hai nghiệm nguyên phân biệt;\nc) Mọi số nguyên lẻ đều không chia hết cho $2$.",
+      "official_solution": "a) Mệnh đề “Các số nguyên tố đều là số lẻ” là mệnh đề sai do số nguyên tố $2$ là số chẵn.\nb) Ta có $x^2 \\ge 0,\\ \\forall x \\in \\mathbb{R}$ nên $x^2 + 1 > 0,\\ \\forall x \\in \\mathbb{R}$. Suy ra phương trình $x^2 + 1 = 0$ vô nghiệm, do đó không có nghiệm nguyên nào. Vì vậy mệnh đề “Phương trình $x^2 + 1 = 0$ có hai nghiệm nguyên phân biệt” là mệnh đề sai.\nc) Theo định nghĩa, số nguyên chia hết cho $2$ là số chẵn, do đó mọi số nguyên lẻ đều không chia hết cho $2$. Mệnh đề “Mọi số nguyên lẻ đều không chia hết cho $2$” là mệnh đề đúng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mệnh đề đúng là khẳng định đúng, mệnh đề sai là khẳng định sai. Để bác bỏ một khẳng định tổng quát cần chỉ ra ít nhất một phản ví dụ.",
+      "final_answer": "$a)$ Sai; $b)$ Sai; $c)$ Đúng.",
+      "strategy_steps": [
+        "Bước 1: Xét mệnh đề a, kiểm tra tính chẵn lẻ của tập hợp số nguyên tố và chỉ ra phản ví dụ số 2.",
+        "Bước 2: Xét mệnh đề b, đánh giá biểu thức $x^2 + 1$ để xác định số nghiệm nguyên của phương trình.",
+        "Bước 3: Xét mệnh đề c, sử dụng định nghĩa số nguyên lẻ và tính chia hết cho 2 để kết luận."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Kiểm tra trực tiếp tính đúng sai của từng khẳng định",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra mệnh đề a",
+              "expected_outcome": "Chỉ ra số $2$ là số nguyên tố chẵn (phản ví dụ), kết luận mệnh đề a) Sai.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra mệnh đề b",
+              "expected_outcome": "Lập luận $x^2 \\ge 0 \\Rightarrow x^2 + 1 > 0,\\ \\forall x \\in \\mathbb{R}$ nên phương trình $x^2 + 1 = 0$ vô nghiệm, không thể có hai nghiệm nguyên phân biệt, kết luận mệnh đề b) Sai.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra mệnh đề c",
+              "expected_outcome": "Sử dụng định nghĩa số nguyên chẵn chia hết cho $2$, suy ra số nguyên lẻ không chia hết cho $2$, kết luận mệnh đề c) Đúng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên mất số 2 là số nguyên tố chẵn duy nhất.",
+        "Nhầm lẫn giữa phương trình vô nghiệm trên tập số thực với việc có nghiệm nguyên."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C01_B01_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 1: Mệnh đề",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-1-2-trang-7-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "mệnh đề phủ định",
+        "hợp số",
+        "tổng ba góc trong tam giác",
+        "phủ định vị ngữ"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 1: Mệnh đề. Bài toán yêu cầu phát biểu mệnh đề phủ định của hai khẳng định liên quan đến tính hợp số của số 106 và định lí tổng ba góc trong tam giác. Phương pháp then chốt là thêm hoặc bớt từ phủ định trước vị ngữ của mệnh đề đã cho."
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu mệnh đề phủ định của các mệnh đề sau:\na) $106$ là hợp số;\nb) Tổng số đo ba góc trong một tam giác bằng $180^\\circ$.",
+      "official_solution": "a) Mệnh đề phủ định của mệnh đề “$106$ là hợp số” là mệnh đề “$106$ không phải là hợp số”.\nb) Mệnh đề phủ định của mệnh đề “Tổng số đo ba góc trong một tam giác bằng $180^\\circ$” là mệnh đề “Tổng số đo ba góc trong một tam giác không bằng $180^\\circ$”."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mệnh đề phủ định của mệnh đề $P$ kí hiệu là $\\overline{P}$, được thành lập bằng cách thêm hoặc bớt từ 'không' hoặc 'không phải' trước vị ngữ của mệnh đề $P$.",
+      "final_answer": "$a)$ “$106$ không phải là hợp số”; $b)$ “Tổng số đo ba góc trong một tam giác không bằng $180^\\circ$”.",
+      "strategy_steps": [
+        "Bước 1: Xác định cấu trúc khẳng định của mệnh đề ở ý a và thêm từ phủ định 'không phải là' trước vị ngữ.",
+        "Bước 2: Xác định khẳng định ở ý b và phủ định bằng cách thêm từ 'không bằng' (hoặc 'khác')."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phủ định vị ngữ của mệnh đề",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phát biểu mệnh đề phủ định của ý a",
+              "expected_outcome": "Phát biểu chính xác mệnh đề phủ định: “$106$ không phải là hợp số” (hoặc “$106$ không là hợp số”).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Phát biểu mệnh đề phủ định của ý b",
+              "expected_outcome": "Phát biểu chính xác mệnh đề phủ định: “Tổng số đo ba góc trong một tam giác không bằng $180^\\circ$” (hoặc “Tổng số đo ba góc trong một tam giác khác $180^\\circ$”).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tự ý đổi vị ngữ thành khẳng định đối lập không chuẩn xác như “106 là số nguyên tố” thay vì dùng từ phủ định.",
+        "Quên đơn vị độ ($^\\circ$) hoặc phủ định sai số đo góc."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C01_B01_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 1: Mệnh đề",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-1-3-trang-7-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "mệnh đề kéo theo",
+        "mệnh đề đảo",
+        "hình bình hành",
+        "dấu hiệu nhận biết hình bình hành"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 1: Mệnh đề. Bài toán yêu cầu phát biểu mệnh đề kéo theo P kéo theo Q và mệnh đề đảo tương ứng về dấu hiệu hình bình hành. Phương pháp then chốt là sử dụng cấu trúc 'Nếu... thì...' cho mệnh đề kéo theo và hoán đổi vị trí giả thiết - kết luận cho mệnh đề đảo."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hai mệnh đề sau:\n$P$: “Tứ giác $ABCD$ là hình bình hành”.\n$Q$: “Tứ giác $ABCD$ có $AB \\parallel CD$ và $AB = CD$”.\nHãy phát biểu mệnh đề $P \\Rightarrow Q$ và mệnh đề đảo của mệnh đề đó.",
+      "official_solution": "Mệnh đề $P \\Rightarrow Q$ là: “Nếu tứ giác $ABCD$ là hình bình hành thì tứ giác $ABCD$ có $AB \\parallel CD$ và $AB = CD$”.\nMệnh đề đảo của mệnh đề $P \\Rightarrow Q$ là mệnh đề $Q \\Rightarrow P$.\nMệnh đề $Q \\Rightarrow P$ là: “Nếu tứ giác $ABCD$ có $AB \\parallel CD$ và $AB = CD$ thì tứ giác $ABCD$ là hình bình hành”."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mệnh đề kéo theo $P \\Rightarrow Q$ có dạng 'Nếu $P$ thì $Q$'. Mệnh đề đảo của $P \\Rightarrow Q$ là $Q \\Rightarrow P$, có dạng 'Nếu $Q$ thì $P$'.",
+      "final_answer": "Mệnh đề $P \\Rightarrow Q$: “Nếu tứ giác $ABCD$ là hình bình hành thì tứ giác $ABCD$ có $AB \\parallel CD$ và $AB = CD$”; Mệnh đề đảo $Q \\Rightarrow P$: “Nếu tứ giác $ABCD$ có $AB \\parallel CD$ và $AB = CD$ thì tứ giác $ABCD$ là hình bình hành”.",
+      "strategy_steps": [
+        "Bước 1: Ghép mệnh đề giả thiết $P$ và kết luận $Q$ theo cấu trúc 'Nếu $P$ thì $Q$' để được mệnh đề $P \\Rightarrow Q$.",
+        "Bước 2: Đổi vị trí của $P$ và $Q$ để thành lập mệnh đề đảo $Q \\Rightarrow P$ theo cấu trúc 'Nếu $Q$ thì $P$'."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phát biểu theo cấu trúc mệnh đề kéo theo và mệnh đề đảo",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phát biểu mệnh đề kéo theo P => Q",
+              "expected_outcome": "Phát biểu chuẩn xác mệnh đề kéo theo: “Nếu tứ giác $ABCD$ là hình bình hành thì tứ giác $ABCD$ có $AB \\parallel CD$ và $AB = CD$”.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Phát biểu mệnh đề đảo Q => P",
+              "expected_outcome": "Xác định mệnh đề đảo là $Q \\Rightarrow P$ và phát biểu chuẩn xác: “Nếu tứ giác $ABCD$ có $AB \\parallel CD$ và $AB = CD$ thì tứ giác $ABCD$ là hình bình hành”.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa mệnh đề đảo $Q \\Rightarrow P$ với mệnh đề phủ định $\\overline{P}$.",
+        "Phát biểu nhầm thành mệnh đề tương đương 'khi và chỉ khi'."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C01_B01_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 1: Mệnh đề",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-1-4-trang-7-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "điều kiện cần",
+        "góc đối đỉnh",
+        "dấu hiệu chia hết cho 3",
+        "mệnh đề kéo theo"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 1: Mệnh đề. Bài toán yêu cầu phát biểu hai mệnh đề cho trước dưới dạng điều kiện cần. Phương pháp then chốt là xác định giả thiết P và kết luận Q trong mệnh đề kéo theo P kéo theo Q, từ đó dùng cấu trúc 'Q là điều kiện cần để có P' hoặc 'Điều kiện cần để có P là Q'."
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu dưới dạng điều kiện cần đối với các mệnh đề sau:\na) Hai góc đối đỉnh thì bằng nhau;\nb) Số tự nhiên có tổng các chữ số của nó chia hết cho $3$ thì chia hết cho $3$.",
+      "official_solution": "a) Điều kiện cần để hai góc là đối đỉnh là hai góc đó bằng nhau (hoặc: Hai góc bằng nhau là điều kiện cần để hai góc đó đối đỉnh).\nb) Điều kiện cần để một số tự nhiên có tổng các chữ số của nó chia hết cho $3$ là số đó chia hết cho $3$ (hoặc: Một số tự nhiên chia hết cho $3$ là điều kiện cần để số đó có tổng các chữ số chia hết cho $3$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trong mệnh đề kéo theo $P \\Rightarrow Q$, $Q$ được gọi là điều kiện cần để có $P$ (ta có thể phát biểu: 'Điều kiện cần để có $P$ là $Q$' hoặc '$Q$ là điều kiện cần để có $P$').",
+      "final_answer": "$a)$ “Điều kiện cần để hai góc đối đỉnh là hai góc đó bằng nhau” (hoặc “Hai góc bằng nhau là điều kiện cần để hai góc đó là đối đỉnh”); $b)$ “Điều kiện cần để một số tự nhiên có tổng các chữ số của nó chia hết cho $3$ là số đó chia hết cho $3$” (hoặc “Một số tự nhiên chia hết cho $3$ là điều kiện cần để số đó có tổng các chữ số chia hết cho $3$”).",
+      "strategy_steps": [
+        "Bước 1: Phân tích mệnh đề ở ý a dưới dạng $P \\Rightarrow Q$, chỉ ra giả thiết $P$ (hai góc đối đỉnh) và kết luận $Q$ (hai góc bằng nhau).",
+        "Bước 2: Áp dụng cấu trúc diễn đạt điều kiện cần để phát biểu lại ý a.",
+        "Bước 3: Phân tích mệnh đề ở ý b dưới dạng $P \\Rightarrow Q$, chỉ ra giả thiết $P$ (tổng chữ số chia hết cho 3) và kết luận $Q$ (số đó chia hết cho 3).",
+        "Bước 4: Áp dụng cấu trúc diễn đạt điều kiện cần để phát biểu lại ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng thuật ngữ điều kiện cần trong mệnh đề kéo theo",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phát biểu dưới dạng điều kiện cần cho ý a",
+              "expected_outcome": "Xác định kết luận là 'hai góc bằng nhau'. Phát biểu đúng cấu trúc: “Điều kiện cần để hai góc đối đỉnh là hai góc đó bằng nhau” hoặc “Hai góc bằng nhau là điều kiện cần để hai góc đó đối đỉnh”.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Phát biểu dưới dạng điều kiện cần cho ý b",
+              "expected_outcome": "Xác định kết luận là 'số đó chia hết cho 3'. Phát biểu đúng cấu trúc: “Điều kiện cần để một số tự nhiên có tổng các chữ số của nó chia hết cho $3$ là số đó chia hết cho $3$” hoặc “Số tự nhiên chia hết cho $3$ là điều kiện cần để nó có tổng các chữ số chia hết cho $3$”.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa điều kiện cần ($Q$) và điều kiện đủ ($P$), dẫn đến phát biểu ngược giả thiết và kết luận.",
+        "Dùng sai cấu trúc ngữ pháp làm mất ý nghĩa kéo theo của mệnh đề."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C01_B01_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 1: Mệnh đề",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-1-5-trang-7-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tính đúng sai của mệnh đề đảo",
+        "phản ví dụ số học",
+        "hiệu hai lập phương",
+        "bất đẳng thức"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 1: Mệnh đề. Bài toán yêu cầu xác định tính đúng sai của mệnh đề đảo đối với hai mệnh đề chứa điều kiện số học và bất đẳng thức đại số. Phương pháp then chốt là lập mệnh đề đảo Q kéo theo P, sau đó chỉ ra phản ví dụ cụ thể cho mệnh đề sai và biến đổi đại số chứng minh cho mệnh đề đúng."
+    },
+    "raw_data": {
+      "raw_problem": "Xác định tính đúng sai của mệnh đề đảo của các mệnh đề sau:\na) Nếu số tự nhiên $n$ có tổng các chữ số bằng $6$ thì số tự nhiên $n$ chia hết cho $3$;\nb) Nếu $x > y$ thì $x^3 > y^3$.",
+      "official_solution": "a) Mệnh đề đảo của mệnh đề “Nếu số tự nhiên $n$ có tổng các chữ số bằng $6$ thì số tự nhiên $n$ chia hết cho $3$” là mệnh đề: “Nếu số tự nhiên $n$ chia hết cho $3$ thì số tự nhiên $n$ có tổng các chữ số bằng $6$”.\nMệnh đề đảo này là mệnh đề sai, vì một số tự nhiên chia hết cho $3$ chỉ cần có tổng các chữ số chia hết cho $3$, chứ không nhất thiết tổng các chữ số phải bằng $6$. Phản ví dụ: lấy $n = 9$ (hoặc $n = 12$) chia hết cho $3$ nhưng $n$ có tổng các chữ số bằng $9 \\ne 6$ (hoặc $1 + 2 = 3 \\ne 6$). Do đó mệnh đề đảo là mệnh đề sai.\n\nb) Mệnh đề đảo của mệnh đề “Nếu $x > y$ thì $x^3 > y^3$” là mệnh đề: “Nếu $x^3 > y^3$ thì $x > y$”.\nTa có: $x^3 > y^3 \\Leftrightarrow x^3 - y^3 > 0 \\Leftrightarrow (x - y)(x^2 + xy + y^2) > 0$.\nMặt khác: $x^2 + xy + y^2 = x^2 + 2 \\cdot x \\cdot \\frac{y}{2} + \\frac{y^2}{4} + \\frac{3y^2}{4} = \\left(x + \\frac{y}{2}\\right)^2 + \\frac{3y^2}{4} > 0$ với mọi $x, y$ không đồng thời bằng $0$.\nVì $x^2 + xy + y^2 > 0$ nên $(x - y)(x^2 + xy + y^2) > 0 \\Leftrightarrow x - y > 0 \\Leftrightarrow x > y$.\nVậy mệnh đề đảo “Nếu $x^3 > y^3$ thì $x > y$” là mệnh đề đúng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mệnh đề đảo của $P \\Rightarrow Q$ là $Q \\Rightarrow P$. Để khẳng định một mệnh đề sai cần đưa ra một phản ví dụ cụ thể; để chứng minh một mệnh đề đúng cần lập luận chặt chẽ bằng định lí hoặc phép biến đổi tương đương.",
+      "final_answer": "$a)$ Mệnh đề đảo: “Nếu số tự nhiên $n$ chia hết cho $3$ thì số tự nhiên $n$ có tổng các chữ số bằng $6$” — Sai; $b)$ Mệnh đề đảo: “Nếu $x^3 > y^3$ thì $x > y$” — Đúng.",
+      "strategy_steps": [
+        "Bước 1: Thành lập mệnh đề đảo cho ý a theo cấu trúc 'Nếu $Q$ thì $P$'.",
+        "Bước 2: Tìm phản ví dụ cụ thể (số tự nhiên chia hết cho 3 nhưng có tổng chữ số khác 6) để khẳng định mệnh đề đảo ở ý a sai.",
+        "Bước 3: Thành lập mệnh đề đảo cho ý b.",
+        "Bước 4: Sử dụng hằng đẳng thức $x^3 - y^3 = (x - y)(x^2 + xy + y^2)$ và chứng minh $x^2 + xy + y^2 > 0$ để suy ra tính đúng của mệnh đề đảo ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập mệnh đề đảo và xét tính đúng sai bằng phản ví dụ và biến đổi đại số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thành lập và xét tính đúng sai của mệnh đề đảo ý a",
+              "expected_outcome": "Phát biểu mệnh đề đảo: “Nếu số tự nhiên $n$ chia hết cho $3$ thì số tự nhiên $n$ có tổng các chữ số bằng $6$”. Đưa ra phản ví dụ cụ thể (ví dụ $n = 9$ chia hết cho $3$ nhưng tổng các chữ số là $9 \\ne 6$, hoặc $n = 12$ có tổng chữ số là $3 \\ne 6$) và kết luận mệnh đề đảo là Sai.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thành lập và xét tính đúng sai của mệnh đề đảo ý b",
+              "expected_outcome": "Phát biểu mệnh đề đảo: “Nếu $x^3 > y^3$ thì $x > y$”. Biến đổi $x^3 - y^3 = (x - y)\\left[\\left(x + \\frac{y}{2}\\right)^2 + \\frac{3y^2}{4}\\right] > 0$, chứng minh biểu thức trong ngoặc luôn dương nên $x - y > 0 \\Leftrightarrow x > y$, kết luận mệnh đề đảo là Đúng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên lập mệnh đề đảo mà đi xét ngay tính đúng sai của mệnh đề thuận ban đầu.",
+        "Ở ý a, chỉ khẳng định mệnh đề đảo sai mà không nêu được phản ví dụ cụ thể.",
+        "Biến đổi sai dấu hằng đẳng thức hiệu hai lập phương ở ý b."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C01_B01_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 1: Mệnh đề",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-1-6-trang-7-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "mệnh đề tương đương",
+        "xét tính đúng sai",
+        "tổng hai bình phương",
+        "phản ví dụ"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 1: Mệnh đề. Bài toán yêu cầu phát biểu mệnh đề tương đương P tương đương Q và xét tính đúng sai của chúng trong hai trường hợp đại số. Phương pháp then chốt là sử dụng liên từ 'khi và chỉ khi' và xét tính đúng sai của cả hai mệnh đề kéo theo P kéo theo Q và Q kéo theo P."
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu mệnh đề $P \\Leftrightarrow Q$ và xét tính đúng sai của chúng:\na) $P$: “$x^2 + y^2 = 0$”; $Q$: “$x = 0$ và $y = 0$”;\nb) $P$: “$x^2 > 0$”; $Q$: “$x > 0$”.",
+      "official_solution": "a) Mệnh đề $P \\Leftrightarrow Q$ là: “$x^2 + y^2 = 0$ khi và chỉ khi $x = 0$ và $y = 0$” (hoặc “$x^2 + y^2 = 0$ tương đương với $x = 0$ và $y = 0$”).\nXét mệnh đề $P \\Rightarrow Q$: “Nếu $x^2 + y^2 = 0$ thì $x = 0$ và $y = 0$”. Vì $x^2 \\ge 0$ và $y^2 \\ge 0$ với mọi $x, y \\in \\mathbb{R}$ nên $x^2 + y^2 \\ge 0$, dấu bằng xảy ra khi và chỉ khi $x^2 = 0$ và $y^2 = 0$, tức là $x = 0$ và $y = 0$. Do đó $P \\Rightarrow Q$ là mệnh đề đúng.\nXét mệnh đề $Q \\Rightarrow P$: “Nếu $x = 0$ và $y = 0$ thì $x^2 + y^2 = 0$”. Mệnh đề này đúng vì khi $x = 0$ và $y = 0$ thì $0^2 + 0^2 = 0$.\nVì cả hai mệnh đề kéo theo $P \\Rightarrow Q$ và $Q \\Rightarrow P$ đều đúng nên mệnh đề tương đương $P \\Leftrightarrow Q$ là mệnh đề đúng.\n\nb) Mệnh đề $P \\Leftrightarrow Q$ là: “$x^2 > 0$ khi và chỉ khi $x > 0$”.\nXét mệnh đề kéo theo $P \\Rightarrow Q$: “Nếu $x^2 > 0$ thì $x > 0$”. Mệnh đề này sai vì với $x = -2$, ta có $(-2)^2 = 4 > 0$ nhưng không có $-2 > 0$ (phản ví dụ: chọn số thực âm bất kì $x < 0$).\nVì mệnh đề kéo theo $P \\Rightarrow Q$ sai nên mệnh đề tương đương $P \\Leftrightarrow Q$ là mệnh đề sai."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mệnh đề tương đương $P \\Leftrightarrow Q$ đúng khi và chỉ khi cả hai mệnh đề kéo theo $P \\Rightarrow Q$ và $Q \\Rightarrow P$ đều đúng. Nếu một trong hai mệnh đề kéo theo sai thì mệnh đề tương đương sai.",
+      "final_answer": "$a)$ Phát biểu: “$x^2 + y^2 = 0$ khi và chỉ khi $x = 0$ và $y = 0$” — Đúng; $b)$ Phát biểu: “$x^2 > 0$ khi và chỉ khi $x > 0$” — Sai.",
+      "strategy_steps": [
+        "Bước 1: Phát biểu mệnh đề tương đương $P \\Leftrightarrow Q$ ở ý a bằng liên từ 'khi và chỉ khi' hoặc 'tương đương'.",
+        "Bước 2: Xét tính đúng sai của hai mệnh đề kéo theo $P \\Rightarrow Q$ và $Q \\Rightarrow P$ ở ý a để kết luận tính đúng sai của $P \\Leftrightarrow Q$.",
+        "Bước 3: Phát biểu mệnh đề tương đương $P \\Leftrightarrow Q$ ở ý b.",
+        "Bước 4: Xét tính đúng sai của mệnh đề kéo theo $P \\Rightarrow Q$ ở ý b (bằng phản ví dụ số âm) để kết luận tính đúng sai của $P \\Leftrightarrow Q$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phát biểu mệnh đề tương đương và xét tính đúng sai qua hai mệnh đề kéo theo thuận - đảo",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phát biểu và xét tính đúng sai ở ý a",
+              "expected_outcome": "Phát biểu được $P \\Leftrightarrow Q$: “$x^2 + y^2 = 0$ khi và chỉ khi $x = 0$ và $y = 0$”. Lập luận $x^2 \\ge 0,\\ y^2 \\ge 0 \\Rightarrow x^2 + y^2 = 0 \\Leftrightarrow x = y = 0$, chứng minh cả hai chiều kéo theo đều đúng, kết luận $P \\Leftrightarrow Q$ là Đúng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Phát biểu và xét tính đúng sai ở ý b",
+              "expected_outcome": "Phát biểu được $P \\Leftrightarrow Q$: “$x^2 > 0$ khi và chỉ khi $x > 0$”. Chỉ ra phản ví dụ mệnh đề kéo theo $P \\Rightarrow Q$ sai (chọn số âm, ví dụ $x = -2 \\Rightarrow x^2 = 4 > 0$ nhưng $x = -2 < 0$), kết luận $P \\Leftrightarrow Q$ là Sai.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ở ý a chỉ xét một chiều kéo theo mà quên không khẳng định chiều ngược lại để kết luận tính tương đương.",
+        "Nhầm lẫn nghiệm của bất phương trình $x^2 > 0$ là $x > 0$ thay vì $x \\ne 0$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C01_B01_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 1: Mệnh đề",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-1-7-trang-7-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "mệnh đề chứa lượng từ tồn tại",
+        "mệnh đề phủ định",
+        "lượng từ với mọi",
+        "bất đẳng thức lũy thừa"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 1: Mệnh đề. Bài toán yêu cầu xét tính đúng sai của mệnh đề chứa lượng từ tồn tại P và tìm mệnh đề phủ định của nó. Phương pháp then chốt là chỉ ra một giá trị x thực thỏa mãn bất đẳng thức x mũ 4 bé hơn x bình phương để chứng minh P đúng, sau đó đổi lượng từ tồn tại thành với mọi và phủ định dấu bất đẳng thức để tìm mệnh đề phủ định."
+    },
+    "raw_data": {
+      "raw_problem": "Xác định tính đúng, sai của mệnh đề sau và tìm mệnh đề phủ định của nó:\n$P$: “$\\exists x \\in \\mathbb{R},\\ x^4 < x^2$”.",
+      "official_solution": "Với $x = \\frac{1}{2} \\in \\mathbb{R}$, ta có $x^4 = \\left(\\frac{1}{2}\\right)^4 = \\frac{1}{16}$ và $x^2 = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$.\nVì $\\frac{1}{16} < \\frac{1}{4}$ nên $x^4 < x^2$.\nDo tồn tại ít nhất một giá trị $x = \\frac{1}{2} \\in \\mathbb{R}$ thỏa mãn $x^4 < x^2$ nên mệnh đề $P$ là mệnh đề đúng.\nMệnh đề phủ định của mệnh đề $P$ là $\\overline{P}$: “$\\forall x \\in \\mathbb{R},\\ x^4 \\ge x^2$”."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mệnh đề $\\exists x \\in X, P(x)$ là đúng nếu chỉ ra được ít nhất một phần tử $x_0 \\in X$ sao cho $P(x_0)$ đúng. Phủ định của mệnh đề $\\exists x \\in X, P(x)$ là mệnh đề $\\forall x \\in X, \\overline{P(x)}$.",
+      "final_answer": "Mệnh đề $P$ là đúng; Mệnh đề phủ định là $\\overline{P}$: “$\\forall x \\in \\mathbb{R},\\ x^4 \\ge x^2$”.",
+      "strategy_steps": [
+        "Bước 1: Chọn một giá trị số thực $x \\in (-1; 1) \\setminus \\{0\\}$ (ví dụ $x = \\frac{1}{2}$) để so sánh $x^4$ với $x^2$.",
+        "Bước 2: Kết luận tính đúng đắn của mệnh đề chứa lượng từ tồn tại $P$.",
+        "Bước 3: Thực hiện phủ định mệnh đề: chuyển lượng từ $\\exists$ thành $\\forall$ và phủ định điều kiện $x^4 < x^2$ thành $x^4 \\ge x^2$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Chỉ ra giá trị cụ thể để kiểm tra mệnh đề tồn tại và áp dụng quy tắc phủ định lượng từ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xét tính đúng sai của mệnh đề P",
+              "expected_outcome": "Chỉ ra giá trị cụ thể, chẳng hạn $x = \\frac{1}{2} \\in \\mathbb{R}$ có $x^4 = \\frac{1}{16} < x^2 = \\frac{1}{4}$, kết luận mệnh đề $P$ là Đúng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm mệnh đề phủ định",
+              "expected_outcome": "Đổi lượng từ $\\exists$ thành $\\forall$ và đổi dấu $<$ thành $\\ge$, phát biểu đúng mệnh đề phủ định: $\\overline{P}$: “$\\forall x \\in \\mathbb{R},\\ x^4 \\ge x^2$”.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nghĩ rằng $x^4 < x^2$ vô nghiệm do số mũ $4 > 2$ mà quên mất tính chất lũy thừa của các số thực trong khoảng $(-1; 1) \\setminus \\{0\\}$.",
+        "Phủ định sai dấu bất đẳng thức thành $>$ thay vì $\\ge$ hoặc quên đổi lượng từ $\\exists$ sang $\\forall$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C01_B01_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 1: Mệnh đề",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-1-8-trang-7-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "mệnh đề phủ định",
+        "lượng từ mọi",
+        "lượng từ tồn tại",
+        "chia hết cho 10"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 1: Mệnh đề. Bài toán yêu cầu phát biểu mệnh đề phủ định của một mệnh đề chứa lượng từ 'mọi' về tính chia hết cho 10. Phương pháp then chốt là chuyển lượng từ 'mọi' thành 'tồn tại' (hoặc 'có ít nhất một') và phủ định vị ngữ 'chia hết cho 10' thành 'không chia hết cho 10'."
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu mệnh đề phủ định của mệnh đề: “Mọi số tự nhiên có chữ số tận cùng bằng $0$ đều chia hết cho $10$”.",
+      "official_solution": "Mệnh đề phủ định của mệnh đề “Mọi số tự nhiên có chữ số tận cùng bằng $0$ đều chia hết cho $10$” là mệnh đề: “Tồn tại một số tự nhiên có chữ số tận cùng bằng $0$ không chia hết cho $10$” (hoặc “Có ít nhất một số tự nhiên có chữ số tận cùng bằng $0$ không chia hết cho $10$”)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phủ định của mệnh đề chứa lượng từ 'mọi' là mệnh đề chứa lượng từ 'tồn tại' (hoặc 'có ít nhất một') kết hợp với việc phủ định tính chất (vị ngữ) của đối tượng.",
+      "final_answer": "“Tồn tại một số tự nhiên có chữ số tận cùng bằng $0$ không chia hết cho $10$” (hoặc “Có ít nhất một số tự nhiên có chữ số tận cùng bằng $0$ không chia hết cho $10$”).",
+      "strategy_steps": [
+        "Bước 1: Phân tích mệnh đề gốc có dạng 'Với mọi đối tượng thỏa mãn $A$ thì có tính chất $B$'.",
+        "Bước 2: Thay lượng từ 'mọi' bằng 'tồn tại' (hoặc 'có ít nhất một') và phủ định tính chất 'chia hết cho 10' thành 'không chia hết cho 10'."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phủ định mệnh đề chứa lượng từ phát biểu bằng lời",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phát biểu mệnh đề phủ định",
+              "expected_outcome": "Đổi lượng từ “mọi” thành “tồn tại” (hoặc “có ít nhất một”) và thêm từ phủ định “không chia hết cho 10”, thu được mệnh đề: “Tồn tại một số tự nhiên có chữ số tận cùng bằng $0$ không chia hết cho $10$” (hoặc “Có ít nhất một số tự nhiên có chữ số tận cùng bằng $0$ không chia hết cho $10$”).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Giữ nguyên lượng từ 'mọi' và chỉ phủ định vị ngữ (thành: 'Mọi số tự nhiên có chữ số tận cùng bằng 0 đều không chia hết cho 10').",
+        "Quên phủ định vị ngữ khi đã đổi lượng từ."
+      ]
+    }
+  }
+]

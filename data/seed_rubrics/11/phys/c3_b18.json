@@ -1,0 +1,767 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B18_001",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-18-1-trang-34-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 18: Điện trường đều",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cường độ điện trường đều giữa hai bản kim loại phẳng song song được nối với nguồn điện có hiệu điện thế U sẽ giảm đi khi",
+      "options": {
+        "A": "tăng hiệu điện thế giữa hai bản phẳng.",
+        "B": "tăng khoảng cách giữa hai bản phẳng.",
+        "C": "tăng diện tích của hai bản phẳng.",
+        "D": "giảm diện tích của hai bản phẳng."
+      },
+      "official_solution": "Đáp án đúng là B\nCông thức: E=Ud nên cường độ điện trường đều giữa hai bản kim loại phẳng song song được nối với nguồn điện có hiệu điện thế U sẽ giảm đi khi tăng khoảng cách giữa hai bản phẳng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cường độ điện trường đều giữa hai bản cực song song: $E = \\frac{U}{d}$. Khi $U$ không đổi, $E$ tỉ lệ nghịch với khoảng cách $d$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: tăng khoảng cách giữa hai bản phẳng.",
+      "explanation": "Từ hệ thức $E = \\frac{U}{d}$, với hiệu điện thế $U$ không đổi, khi tăng khoảng cách $d$ giữa hai bản phẳng thì cường độ điện trường đều $E$ sẽ giảm đi.",
+      "common_pitfalls": "Nghĩ rằng diện tích các bản phẳng ảnh hưởng tới cường độ điện trường khi hiệu điện thế $U$ đã được cố định."
+    },
+    "id": "VATLI_11_SBT_C03_B18_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B18_002",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-18-2-trang-35-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 18: Điện trường đều",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Điện trường đều tồn tại ở",
+      "options": {
+        "A": "xung quanh một vật hình cầu tích điện đều.",
+        "B": "xung quanh một vật hình cầu chỉ tích điện đều trên bề mặt.",
+        "C": "xung quanh hai bản kim loại phẳng, song song, có kích thước bằng nhau.",
+        "D": "trong một vùng không gian hẹp gần mặt đất."
+      },
+      "official_solution": "Đáp án đúng là D\nĐiện trường đều tồn tại ở trong một vùng không gian hẹp gần mặt đất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các vùng tồn tại điện trường đều trong thực tế: giữa hai bản kim loại phẳng tích điện trái dấu hoặc trong một khoảng không gian hẹp gần mặt đất.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: trong một vùng không gian hẹp gần mặt đất.",
+      "explanation": "Ở gần mặt đất trong một phạm vi không gian hẹp, điện trường Trái Đất có phương thẳng đứng hướng xuống dưới với độ lớn gần như không đổi, coi xấp xỉ là một điện trường đều.",
+      "common_pitfalls": "Nhầm xung quanh quả cầu tích điện là điện trường đều (điện trường quanh quả cầu là điện trường xuyên tâm không đều, giảm theo $1/r^2$)."
+    },
+    "id": "VATLI_11_SBT_C03_B18_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B18_003",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-18-3-trang-35-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 18: Điện trường đều",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Các đường sức điện trong điện trường đều",
+      "options": {
+        "A": "chỉ có phương là không đổi.",
+        "B": "chỉ có chiều là không đổi.",
+        "C": "là các đường thẳng song song cách đều.",
+        "D": "là những đường thẳng đồng quy."
+      },
+      "official_solution": "Đáp án đúng là C\nCác đường sức điện trong điện trường đều là các đường thẳng song song cách đều."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc điểm của đường sức điện trường đều: là các đường thẳng song song cách đều nhau.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: là các đường thẳng song song cách đều.",
+      "explanation": "Điện trường đều có vectơ cường độ điện trường $\\vec{E}$ như nhau tại mọi điểm, do đó đường sức điện là các đường thẳng song song cùng chiều và cách đều nhau.",
+      "common_pitfalls": "Chỉ nhớ tính chất song song mà quên tính chất 'cách đều' (thể hiện độ lớn $E$ bằng nhau tại mọi điểm)."
+    },
+    "id": "VATLI_11_SBT_C03_B18_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B18_004",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-18-4-trang-35-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 18: Điện trường đều",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Khoảng cách giữa hai cực của ống phóng tia X (Hình 18.1) bằng 2 cm, hiệu điện thế giữa hai cực là 100 kV. Cường độ điện trường giữa hai cực bằng\n\nHình 18.1. Ống phóng tia X trong máy chụp X quang chẩn đoán hình ảnh",
+      "options": {
+        "A": "200 V/m.",
+        "B": "50 V/m.",
+        "C": "2000 V/m.",
+        "D": "5000000 V/m."
+      },
+      "official_solution": "Đáp án đúng là D\nE=Ud=1000000,02=5.106 V/m"
+    },
+    "distilled_rubric": {
+      "core_concept": "Hệ thức liên hệ giữa cường độ điện trường và hiệu điện thế: $E = \\frac{U}{d}$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: 5000000 V/m.",
+      "explanation": "Đổi $d = 2\\text{ cm} = 0,02\\text{ m}$, $U = 100\\text{ kV} = 100\\ 000\\text{ V}$. Cường độ điện trường: $E = \\frac{U}{d} = \\frac{100\\ 000}{0,02} = 5 \\cdot 10^6\\text{ V/m} = 5\\ 000\\ 000\\text{ V/m}$.",
+      "common_pitfalls": "Quên đổi kV sang V hoặc cm sang mét."
+    },
+    "id": "VATLI_11_SBT_C03_B18_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B18_005",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-18-5-trang-35-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 18: Điện trường đều",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong ống phóng tia X ở Bài 18.4, một electron có điện tích e=−1,6.10−19C bật ra khỏi bản cực âm (catôt) bay vào điện trường giữa hai bản cực. Lực điện tác dụng lên electron đó bằng",
+      "options": {
+        "A": "8.10-13 N.",
+        "B": "8.10-18 N.",
+        "C": "3,2.10-17 N.",
+        "D": "8.10-15 N."
+      },
+      "official_solution": "Đáp án đúng là A\nF = qE = 1,6.10-19.5.106 = 8.10-13N"
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ lớn lực điện tác dụng lên điện tích trong điện trường: $F = |q|E$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 8.10-13 N.",
+      "explanation": "Độ lớn lực điện tác dụng lên electron: $F = |e|E = 1,6 \\cdot 10^{-19} \\cdot 5 \\cdot 10^6 = 8 \\cdot 10^{-13}\\text{ N}$.",
+      "common_pitfalls": "Nhầm số mũ khi nhân $10^{-19} \\times 10^6$ thành $10^{-15}$ hoặc $10^{-18}$."
+    },
+    "id": "VATLI_11_SBT_C03_B18_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B18_006",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-18-6-trang-35-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 18: Điện trường đều",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Ion âm OH- được phát ra từ một máy lọc không khí ở nơi có điện trường trái đất bằng 120 V/m hướng thẳng đứng từ trên xuống dưới. Hãy xác định lực điện của Trái Đất tác dụng lên ion âm nói trên và vẽ hình minh hoạ.",
+      "official_solution": "F = qE = 1,6.10-19.120 = 192.10-19 N, có phương thẳng đứng, hướng lên trên (Hình 18.1G)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lực điện tác dụng lên điện tích âm trong điện trường: $\\vec{F} = q\\vec{E}$, do $q < 0$ nên $\\vec{F}$ ngược chiều với $\\vec{E}$.",
+      "final_answer": "Lực điện có phương thẳng đứng, chiều hướng lên trên, độ lớn $F = 1,92 \\cdot 10^{-17}\\text{ N}$ (hay $192 \\cdot 10^{-19}\\text{ N}$).",
+      "strategy_steps": [
+        "Xác định điện tích ion âm $\\text{OH}^-$: $q = -1,6 \\cdot 10^{-19}\\text{ C}$.",
+        "Xác định phương chiều của lực điện: vì $q < 0$ nên $\\vec{F}$ ngược chiều $\\vec{E}$, tức hướng thẳng đứng lên trên.",
+        "Tính độ lớn lực điện $F = |q|E$."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương chiều và độ lớn của lực điện",
+          "checkpoints": [
+            {
+              "step_description": "Xác định phương chiều: Điện trường $\\vec{E}$ hướng thẳng đứng từ trên xuống dưới, ion mang điện tích âm $q = -1,6 \\cdot 10^{-19}\\text{ C}$ nên lực điện $\\vec{F} = q\\vec{E}$ có phương thẳng đứng, chiều hướng lên trên.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tính độ lớn lực điện: $F = |q|E = 1,6 \\cdot 10^{-19} \\cdot 120 = 1,92 \\cdot 10^{-17}\\text{ N} = 192 \\cdot 10^{-19}\\text{ N}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Xác định nhầm chiều lực điện cùng chiều điện trường (hướng xuống)."
+    },
+    "id": "VATLI_11_SBT_C03_B18_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B18_007",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-18-7-trang-35-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 18: Điện trường đều",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong cơ thể sống, có nhiều loại tế bào, màng tế bào có nhiệm vụ kiểm soát các chất và ion ra vào tế bào đảm bảo cho quá trình trao đổi chất và bảo vệ tế bào trước các tác nhân có hại của môi trường. Một tế bào có màng dày khoảng 8.10-9 m, mặt trong của màng tế bào mang điện tích âm, mặt ngoài mang điện tích dương. Hiệu điện thế giữa hai mặt này bằng 0,07 V. Hãy tính cường độ điện trường trong màng tế bào trên.",
+      "official_solution": "Áp dụng công thức E=U d ta tính được cường độ điện trường trong màng tế bào bằng: E=0,078.10−9=8,75.106 V/m"
+    },
+    "distilled_rubric": {
+      "core_concept": "Cường độ điện trường qua màng tế bào: $E = \\frac{U}{d}$.",
+      "final_answer": "$E = 8,75 \\cdot 10^6\\text{ V/m}$",
+      "strategy_steps": [
+        "Áp dụng hệ thức liên hệ giữa cường độ điện trường và hiệu điện thế $E = \\frac{U}{d}$.",
+        "Thay số: $U = 0,07\\text{ V}$, $d = 8 \\cdot 10^{-9}\\text{ m}$ để tính $E$."
+      ],
+      "methods": [
+        {
+          "method_name": "Công thức cường độ điện trường đều",
+          "checkpoints": [
+            {
+              "step_description": "Tính cường độ điện trường trong màng tế bào: $E = \\frac{U}{d} = \\frac{0,07}{8 \\cdot 10^{-9}} = 8,75 \\cdot 10^6\\text{ V/m}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Bấm máy tính nhầm số mũ của bề dày màng $10^{-9}$."
+    },
+    "id": "VATLI_11_SBT_C03_B18_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B18_008",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-18-8-trang-35-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 18: Điện trường đều",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một ion âm có điện tích −3,2⋅10−19C đi vào trong màng tế bào ở câu 7. Hãy xác định xem ion âm sẽ bị đẩy ra khỏi tế bào hay đẩy vào trong tế bào và lực điện tác dụng lên ion âm bằng bao nhiêu.",
+      "official_solution": "Điện trường trong màng tế bào sẽ hướng từ phía ngoài vào trong. Vì lực tác dụng lên ion âm ngược chiều với cường độ điện trường nên lực điện sẽ đẩy ion âm ra phía ngoài tế bào. Độ lớn của lực điện bằng: F = qE = 3,2.10-19.8,75.106 = 28.10-13 N."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lực điện tác dụng lên ion âm trong màng tế bào: hướng ngược chiều điện trường (từ mặt trong tích điện âm ra mặt ngoài tích điện dương), đẩy ion ra khỏi tế bào; độ lớn $F = |q|E$.",
+      "final_answer": "Ion âm bị đẩy ra phía ngoài tế bào; độ lớn lực điện là $F = 2,8 \\cdot 10^{-12}\\text{ N} = 28 \\cdot 10^{-13}\\text{ N}$",
+      "strategy_steps": [
+        "Xác định chiều của điện trường trong màng tế bào: hướng từ mặt ngoài (+) vào mặt trong (-).",
+        "Xác định chiều lực tác dụng lên ion âm ($q < 0$): $\\vec{F}$ ngược chiều $\\vec{E}$, do đó lực hướng từ trong ra ngoài (đẩy ion ra khỏi tế bào).",
+        "Tính độ lớn lực điện $F = |q|E$."
+      ],
+      "methods": [
+        {
+          "method_name": "Xác định chiều và độ lớn lực điện",
+          "checkpoints": [
+            {
+              "step_description": "Xác định chiều: Mặt ngoài màng mang điện dương, mặt trong mang điện âm nên vectơ điện trường $\\vec{E}$ hướng từ ngoài vào trong. Lực điện tác dụng lên ion âm $\\vec{F} = q\\vec{E}$ ngược chiều với $\\vec{E}$, nghĩa là hướng từ trong ra ngoài, do đó ion âm bị đẩy ra phía ngoài tế bào.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tính độ lớn lực điện: $F = |q|E = 3,2 \\cdot 10^{-19} \\cdot 8,75 \\cdot 10^6 = 2,8 \\cdot 10^{-12}\\text{ N} = 28 \\cdot 10^{-13}\\text{ N}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Xác định nhầm chiều điện trường (điện trường phải hướng từ bản dương sang bản âm)."
+    },
+    "id": "VATLI_11_SBT_C03_B18_008"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B18_009",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-18-9-trang-36-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 18: Điện trường đều",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho hai tấm kim loại phẳng rộng, đặt nằm ngang, song song với nhau và cách nhau d = 5 cm. Hiệu điện thế giữa hai tấm đó bằng 500 V.\na) Tính cường độ điện trường trong khoảng giữa hai bản phẳng.\nb) Khi một electron bật ra khỏi bản nhiễm điện âm và đi vào khoảng giữa hai bản phẳng với tốc độ ban đầu v0≈0, hãy tính động năng của electron trước khi va chạm với bản nhiễm điện dương.",
+      "official_solution": "a) Điện trường ở giữa hai tấm kim loại là điện trường đều, các đường sức song song và cách đều nhau và có cường độ điện trường bằng: E=Ud=5000,05=10000 V/m\nb) Động năng của electron trước khi va chạm với bản nhiễm điện dương sẽ bằng công của lực điện trường cung cấp cho electron trong dịch chuyển từ bản nhiễm điện âm sang bản nhiễm điện dương\nW = A = Fd = |q|Ed = 1,6.10-19.104.0,05 = 8.10-17J."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cường độ điện trường đều $E = \\frac{U}{d}$; định lí biến thiên động năng: $W_d - W_{d0} = A = |q|U$.",
+      "final_answer": "$a) E = 10\\ 000\\text{ V/m}; b) W_d = 8 \\cdot 10^{-17}\\text{ J}$",
+      "strategy_steps": [
+        "Tính cường độ điện trường giữa hai bản phẳng $E = \\frac{U}{d}$.",
+        "Áp dụng định lí biến thiên động năng: động năng lúc chạm bản dương bằng công của lực điện trường $W_d = A = |q|U = |q|Ed$."
+      ],
+      "methods": [
+        {
+          "method_name": "Điện trường đều và định lí động năng",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Cường độ điện trường giữa hai bản: $E = \\frac{U}{d} = \\frac{500}{0,05} = 10\\ 000\\text{ V/m} = 10^4\\text{ V/m}$.",
+              "sub_items": [
+                "a) Tính cường độ điện trường"
+              ]
+            },
+            {
+              "step_description": "Ý b: Theo định lí động năng với $v_0 \\approx 0$: $W_d = A = |e|U = 1,6 \\cdot 10^{-19} \\cdot 500 = 8 \\cdot 10^{-17}\\text{ J}$.",
+              "sub_items": [
+                "b) Tính động năng của electron trước khi va chạm"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên đổi khoảng cách $5\\text{ cm} = 0,05\\text{ m}$."
+    },
+    "id": "VATLI_11_SBT_C03_B18_009"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B18_010",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-18-10-trang-36-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 18: Điện trường đều",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Khi một điện tích chuyển động vào điện trường đều theo phương vuông góc với đường sức điện thì yếu tố nào sẽ luôn giữ không đổi?",
+      "options": {
+        "A": "Gia tốc của chuyển động.",
+        "B": "Phương của chuyển động.",
+        "C": "Tốc độ của chuyển động.",
+        "D": "Độ dịch chuyển sau một đơn vị thời gian."
+      },
+      "official_solution": "Đáp án đúng là A\nKhi một điện tích chuyển động vào điện trường đều theo phương vuông góc với đường sức điện thì gia tốc của chuyển động sẽ luôn giữ không đổi."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuyển động của điện tích bay vuông góc vào điện trường đều: lực điện chỉ tác dụng theo phương song song với đường sức điện, gây ra gia tốc theo phương này; không có lực tác dụng theo phương vuông góc.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Gia tốc theo phương vuông góc với đường sức điện.",
+      "explanation": "Lực điện $\\vec{F} = q\\vec{E}$ có phương song song với các đường sức điện, do đó chỉ gây ra gia tốc theo phương của đường sức điện. Gia tốc theo phương vuông góc với đường sức điện luôn bằng 0.",
+      "common_pitfalls": "Nhầm gia tốc theo phương đường sức với phương vuông góc với đường sức."
+    },
+    "id": "VATLI_11_SBT_C03_B18_010"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B18_011",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-18-11-trang-36-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 18: Điện trường đều",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Khi một điện tích chuyển động vào điện trường đều theo phương vuông góc với đường sức điện thì điện trường sẽ không ảnh hưởng tới",
+      "options": {
+        "A": "gia tốc của chuyển động.",
+        "B": "thành phần vận tốc theo phương vuông góc với đường sức điện.",
+        "C": "thành phần vận tốc theo phương song song với đường sức điện.",
+        "D": "quỹ đạo của chuyển động."
+      },
+      "official_solution": "Đáp án đúng là B\nKhi một điện tích chuyển động vào điện trường đều theo phương vuông góc với đường sức điện thì điện trường sẽ không ảnh hưởng tới thành phần vận tốc theo phương vuông góc với đường sức điện."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính độc lập của các chuyển động thành phần: điện trường không tác dụng lực theo phương vuông góc với đường sức nên thành phần vận tốc theo phương này không đổi ($v_x = v_0 = \\text{const}$).",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: thành phần vận tốc theo phương vuông góc với đường sức điện.",
+      "explanation": "Do không có lực tác dụng theo phương vuông góc với đường sức điện ($F_x = 0$) nên thành phần vận tốc của điện tích theo phương này được bảo toàn ($v_x = v_0$).",
+      "common_pitfalls": "Nghĩ rằng toàn bộ vận tốc bị thay đổi cả về hướng lẫn các thành phần."
+    },
+    "id": "VATLI_11_SBT_C03_B18_011"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B18_012",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-18-12-trang-36-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 18: Điện trường đều",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Quỹ đạo chuyển động của một điện tích điểm q bay vào một điện trường đều E→ theo phương vuông góc với đường sức không phụ thuộc vào yếu tố nào sau đây?",
+      "options": {
+        "A": "Độ lớn của điện tích q.",
+        "B": "Cường độ điện trường E.",
+        "C": "Vị trí của điện tích q bắt đầu bay vào điện trường.",
+        "D": "Khối lượng m của điện tích."
+      },
+      "official_solution": "Đáp án đúng là C\nQuỹ đạo chuyển động của một điện tích điểm q bay vào một điện trường đều E→ theo phương vuông góc với đường sức không phụ thuộc vào vị trí của điện tích q bắt đầu bay vào điện trường."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình quỹ đạo dạng parabol $y = \\frac{qE}{2mv_0^2}x^2$: hình dạng quỹ đạo phụ thuộc vào $q, m, E, v_0$, không phụ thuộc vào vị trí bắt đầu bay vào điện trường đều.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Vị trí của điện tích q bắt đầu bay vào điện trường.",
+      "explanation": "Dạng quỹ đạo parabol của điện tích trong điện trường đều được xác định bởi độ lớn điện tích $q$, khối lượng $m$, vận tốc ban đầu $v_0$ và cường độ điện trường $E$, không phụ thuộc vào toạ độ vị trí bắt đầu bay vào.",
+      "common_pitfalls": "Nhầm tưởng vị trí ban đầu làm thay đổi hình dạng parabol quỹ đạo."
+    },
+    "id": "VATLI_11_SBT_C03_B18_012"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B18_013",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-18-13-trang-36-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 18: Điện trường đều",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Máy gia tốc có thể gia tốc cho các hạt mang điện tới tốc độ đủ lớn rồi cho va chạm (hay còn gọi là tán xạ) với hạt khác mà người ta gọi là hạt bia để tạo ra các hạt mới giúp tìm hiểu cấu trúc của vật chất. Trong một quá trình tán xạ như vậy, người ta cho các hạt mới sinh ra đi qua điện trường đều E→ để kiểm tra điện tích của chúng và xác định được quỹ đạo chuyển động như Hình 18.2. Hãy cho biết đánh giá nào dưới đây là đúng.\n\nHình 18.2. Quỹ đạo chuyển động của ba hạt sinh ra sau tán xạ đi trong điện trường đều E→",
+      "options": {
+        "A": "Hạt (1) không mang điện, hạt (2) mang điện dương, hạt (3) mang điện âm.",
+        "B": "Hạt (1) không mang điện, hạt (2) mang điện âm, hạt (3) mang điện đương.",
+        "C": "Cả 3 hạt cùng không mang điện.",
+        "D": "Cả 3 đánh giá A, B, C đều có thể xảy ra."
+      },
+      "official_solution": "Đáp án đúng là C\nQuỹ đạo chuyển động của các hạt là đường thẳng nên cả 3 hạt không mang điện."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hạt không mang điện chuyển động thẳng trong điện trường đều vì không chịu tác dụng của lực điện trường ($F = qE = 0$).",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Cả 3 hạt cùng không mang điện.",
+      "explanation": "Nếu hạt mang điện, khi bay vào điện trường đều sẽ bị lệch theo quỹ đạo parabol. Vì cả 3 hạt đều tiếp tục chuyển động thẳng chứng tỏ chúng không chịu lực điện, tức cả 3 hạt đều không mang điện ($q = 0$).",
+      "common_pitfalls": "Nghĩ rằng các hạt mang điện bằng nhau nhưng điện tích trung hoà lẫn nhau."
+    },
+    "id": "VATLI_11_SBT_C03_B18_013"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B18_014",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-18-14-trang-37-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 18: Điện trường đều",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Kết quả tán xạ của hạt electron q1=−1,6.10−19C và positron q2=+1,6⋅10−19C trong máy gia tốc ở năng lượng cao cho ra hai hạt. Để xác định điện tích và khối lượng của hai hạt này người ta cho chúng đi vào hai buồng đo có điện trường đều và cường độ điện trường E→ như nhau theo phương vuông góc với đường sức. Hình ảnh quỹ đạo trong 1 s ngay sau quá trình tán xạ với cùng tỉ lệ kích thước như Hình 18.3. Hai quỹ đạo cho ta biết\n\nHình 18.3. Quỹ đạo chuyển động của hai hạt trong một giây sau tán xạ ở hai buồng đo với cùng tỉ lệ kích thước",
+      "options": {
+        "A": "hạt (1) có điện tích âm, hạt (2) có điện tích dương, độ lớn hai điện tích khác nhau.",
+        "B": "hạt (1) có điện tích dương, hạt (2) có điện tích âm, độ lớn hai điện tích khác nhau.",
+        "C": "hạt (1) có điện tích âm, hạt (2) có điện tích dương, hai hạt khác nhau về khối lượng.",
+        "D": "hạt (1) có điện tích âm, hạt (2) có điện tích dương, độ lớn điện tích của hạt (2) lớn hơn độ lớn điện tích hạt (1)."
+      },
+      "official_solution": "Đáp án đúng là C\nHạt 1 có quỹ đạo hướng lên do đó nó mang điện âm, ngược lại hạt 2 mang điện dương, hình dạng quỹ đạo khác nhau nên chúng khác nhau về khối lượng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhận biết dấu điện tích qua hướng lệch quỹ đạo và so sánh khối lượng qua độ cong của quỹ đạo parabol: $y = \\frac{qE}{2mv_0^2}x^2$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: hạt (1) có điện tích âm, hạt (2) có điện tích dương, hai hạt khác nhau về khối lượng.",
+      "explanation": "Hạt (1) bị lệch lên trên ngược chiều điện trường nên mang điện tích âm, hạt (2) bị lệch xuống dưới cùng chiều điện trường nên mang điện tích dương. Hai quỹ đạo có độ cong khác nhau trong cùng điều kiện vận tốc và điện trường chứng tỏ gia tốc $a = \\frac{|q|E}{m}$ khác nhau, do đó hai hạt khác nhau về khối lượng.",
+      "common_pitfalls": "Cho rằng độ lớn hai điện tích khác nhau mà quên rằng độ cong phụ thuộc vào tỉ số điện tích trên khối lượng $q/m$."
+    },
+    "id": "VATLI_11_SBT_C03_B18_014"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B18_015",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-18-15-trang-37-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 18: Điện trường đều",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hãy cho ví dụ về ứng dụng thực tiễn tác dụng của điện trường đối với chuyển động của điện tích bay vào điện trường đều theo phương vuông góc với đường sức.",
+      "official_solution": "- Máy lọc không khí sử dụng công nghệ ion âm sẽ phát ra các ion âm vào trong không khí. Điện trường đều của Trái Đất làm phân tán rộng chùm ion âm này và hướng chúng lên phía trên. Tác dụng này làm tăng khả năng để các ion âm kết hợp được với các hạt bụi mịn mang điện dương tức là tăng khả năng lọc bụi mịn.\n- Trong dao động kí, điện trường đều của các bản lái tia có tác dụng điều chỉnh hướng đi của các tia điện tử (electron)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng thực tiễn của sự lệch hướng hạt mang điện trong điện trường đều: ống phóng điện tử (CRT) trong dao động kí, máy in phun tĩnh điện, máy lọc bụi tĩnh điện.",
+      "final_answer": "$1)$ Bản làm lệch trong dao động kí điện tử (điều khiển chùm electron quét màn huỳnh quang); $2)$ Máy lọc không khí/máy lọc bụi tĩnh điện (phân tán và hướng chùm ion để lọc bụi mịn).",
+      "strategy_steps": [
+        "Nêu ít nhất một hoặc hai thiết bị công nghệ ứng dụng tác dụng làm lệch của điện trường đều.",
+        "Giải thích ngắn gọn cơ chế hoạt động của điện trường đều trong thiết bị đó."
+      ],
+      "methods": [
+        {
+          "method_name": "Nêu ứng dụng thực tiễn",
+          "checkpoints": [
+            {
+              "step_description": "Ứng dụng 1: Trong dao động kí điện tử, các bản lái tia tạo ra điện trường đều làm lệch hướng chùm tia electron theo phương ngang và phương thẳng đứng để vẽ dạng sóng tín hiệu lên màn hình.",
+              "sub_items": [
+                "Ý 1: Ứng dụng trong dao động kí điện tử"
+              ]
+            },
+            {
+              "step_description": "Ứng dụng 2: Trong máy lọc không khí tĩnh điện, điện trường làm phân tán và hướng chùm ion âm bay lên kết hợp với hạt bụi mịn để giữ chúng lại ở các tấm lọc.",
+              "sub_items": [
+                "Ý 2: Ứng dụng trong lọc bụi tĩnh điện"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nêu ví dụ về dòng điện chạy qua dây dẫn thông thường thay vì chuyển động của điện tích bay trong điện trường."
+    },
+    "id": "VATLI_11_SBT_C03_B18_015"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B18_016",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-18-16-trang-37-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 18: Điện trường đều",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một electron bay vào điện trường đều E→ của Trái Đất với vận tốc ban đầu v0 theo phương vuông góc với đường sức. Chọn gốc toạ độ là điểm bắt đầu chuyển động của electron trong điện trường đều, trục Oy thẳng đứng hướng lên trên, trục Ox lấy theo chiều v0. Viết phương trình quỹ đạo của chuyển động trong điện trường đều.",
+      "official_solution": "Dựa vào công thức (3) đã được xây dựng trong SGK trang 73 ta có:\ny=12⋅qUmdxv02=12⋅qEmxv02=12⋅−1,6⋅10−19⋅E9,1⋅10−31v02x2=−8,79⋅1010Ev02x2m\nChú ý rằng E sẽ có giá trị âm vì ngược chiều với chiều chọn trục toạ độ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lập phương trình quỹ đạo của hạt electron bay vuông góc vào điện trường đều: $x = v_0 t, y = \\frac{1}{2}at^2 \\Rightarrow y = \\frac{|e|E}{2m v_0^2}x^2$.",
+      "final_answer": "$y = 8,79 \\cdot 10^{10} \\frac{E}{v_0^2} x^2\\text{ (m)}$",
+      "strategy_steps": [
+        "Viết phương trình chuyển động theo phương Ox: $x = v_0 t \\Rightarrow t = \\frac{x}{v_0}$.",
+        "Xác định gia tốc theo phương Oy: điện trường Trái Đất hướng xuống dưới, electron mang điện âm nên lực điện $\\vec{F} = -e\\vec{E}$ hướng lên trên cùng chiều Oy, do đó $a_y = \\frac{|e|E}{m}$.",
+        "Viết phương trình $y = \\frac{1}{2}a_y t^2$ và thay $t = \\frac{x}{v_0}$ vào để được phương trình quỹ đạo.",
+        "Thay giá trị $|e| = 1,6 \\cdot 10^{-19}\\text{ C}$ và $m = 9,1 \\cdot 10^{-31}\\text{ kg}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương trình quỹ đạo chuyển động trong điện trường đều",
+          "checkpoints": [
+            {
+              "step_description": "Chuyển động thành phần: Theo phương Ox: $x = v_0 t \\Rightarrow t = \\frac{x}{v_0}$. Theo phương Oy: Lực điện hướng thẳng đứng lên trên cùng chiều trục Oy nên gia tốc $a_y = \\frac{|e|E}{m}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Phương trình quỹ đạo: $y = \\frac{1}{2}a_y t^2 = \\frac{|e|E}{2m v_0^2}x^2 = \\frac{1,6 \\cdot 10^{-19}E}{2 \\cdot 9,1 \\cdot 10^{-31} v_0^2} x^2 \\approx 8,79 \\cdot 10^{10} \\frac{E}{v_0^2} x^2\\text{ (m)}$. (Nếu quy ước đại số vectơ $\\vec{E}$ hướng ngược chiều Oy thì dấu âm được bù trừ với điện tích âm của electron).",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm lẫn dấu của gia tốc do quên electron mang điện tích âm nên lực điện ngược chiều với điện trường."
+    },
+    "id": "VATLI_11_SBT_C03_B18_016"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B18_017",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-18-17-trang-38-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 18: Điện trường đều",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hai bản phẳng nhiễm điện trái dấu có kích thước lớn và bằng nhau, đặt song song với nhau, cách nhau một khoảng d = 12 cm. Hiệu điện thế giữa hai bản phẳng là 24 V (Hình 18.4). Một electron bay vào chính giữa hai bản phẳng theo phương vuông góc với các đường sức điện trường với vận tốc 20000 m/s. Chọn gốc toạ độ đúng tại điểm electron bắt đầu bay vào điện trường đều. Bỏ qua điện trường của Trái Đất, lực cản môi trường. Hãy tính tầm xa theo phương Ox mà electron chuyển động được.\n\nHình18.4. Electron bay vào điện trường đều giữa hai bản phẳng nhiễm điện trái dấu",
+      "official_solution": "Sử dụng công thức E=Ud ta tính được cường độ điện trường giữa hai bản phẳng là: \nE=2412.10−2=200 V/m\nChú ý rằng cường độ điện trường có chiều ngược với trục Oy nên khi chiếu lên phương Oy sẽ lấy giá trị đại số là số âm.\nTừ công thức định nghĩa cường độ điện trường E→=F→q ta tìm được công thức tính lực tác dụng lên một điện tích q đặt trong điện trường: F→=qE→.\nLực điện tác dụng lên electron có độ lớn bằng:\nF = qE = (-1,6.10-19).(-200) = +3,2.10-17 N\nLực điện tác dụng lên electron cùng phương với cường độ điện trường E→ nên cùng phương với Oy. Dấu dương (+) ở kết quả thể hiện lực tác dụng hướng lên phía trên cùng chiều Oy.\nTheo phương Ox: Hình chiếu của lực điện bằng 0 nên electron chuyển động đều với phương trình chuyển động: x = v0t = 20000t (m) (1)\nTheo phương Oy: Hình chiếu của lực điện tác dụng bằng +3,2.10-17 (N) không đổi nên electron sẽ chuyển động nhanh dần đều với gia tốc:\na=Fm=3,2⋅10−179,1⋅10−31=+3,516⋅1013m/s2\nPhương trình chuyển động theo phương Oy sẽ là: y=12at 2=1,758.1013t2m(2)\nTừ (1) ta rút ra t=x20000 rồi thay vào (2) ta thu được phương trình quỹ đạo của chuyển động: y=12at2=1,758.1013x200002=4,395.104x2m\nKết quả cho thấy electron sẽ chuyển động theo cung parabol hướng lên bản phẳng nhiễm điện dương và khi gặp bản phẳng này chuyển động sẽ kết thúc. Ở điểm cuối cùng của chuyển động, hoành độ sẽ đạt giá trị cực đại, lúc này tung độ của electron là: y = 6 cm.\nTừ phương trình quỹ đạo ta xác định được tầm xa theo phương Ox mà electron đạt được: 6.10-2 = 4,395.104.xmax2\nNên xmax = 1,16839.10-3 (m)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính tầm xa chuyển động của electron trong điện trường đều giữa hai bản tụ: tìm thời điểm chạm bản dương tại độ lệch $y = \\frac{d}{2}$ từ phương trình quỹ đạo.",
+      "final_answer": "$x_{\\max} \\approx 1,17 \\cdot 10^{-3}\\text{ m} = 1,17\\text{ mm}$",
+      "strategy_steps": [
+        "Tính cường độ điện trường giữa hai bản: $E = \\frac{U}{d}$.",
+        "Tính gia tốc của electron theo phương Oy: $a_y = \\frac{|e|E}{m}$.",
+        "Viết phương trình quỹ đạo $y = \\frac{1}{2} \\frac{a_y}{v_0^2} x^2$.",
+        "Electron bắt đầu ở chính giữa hai bản nên va chạm với bản dương khi độ dịch chuyển theo Oy là $y = \\frac{d}{2} = 6\\text{ cm} = 0,06\\text{ m}$.",
+        "Giải phương trình tìm tầm xa $x_{\\max}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Chuyển động ném ngang trong điện trường đều",
+          "checkpoints": [
+            {
+              "step_description": "Tính cường độ điện trường: $E = \\frac{U}{d} = \\frac{24}{0,12} = 200\\text{ V/m}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tính gia tốc theo phương Oy: $a_y = \\frac{|e|E}{m} = \\frac{1,6 \\cdot 10^{-19} \\cdot 200}{9,1 \\cdot 10^{-31}} \\approx 3,516 \\cdot 10^{13}\\text{ m/s}^2$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Phương trình quỹ đạo: $y = \\frac{a_y}{2v_0^2} x^2 = \\frac{3,516 \\cdot 10^{13}}{2 \\cdot (20000)^2} x^2 \\approx 4,395 \\cdot 10^4 x^2\\text{ (m)}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tính tầm xa: Khi electron chạm bản dương, $y = \\frac{d}{2} = 6\\text{ cm} = 0,06\\text{ m}$. Suy ra $0,06 = 4,395 \\cdot 10^4 x_{\\max}^2 \\Rightarrow x_{\\max} = \\sqrt{\\frac{0,06}{4,395 \\cdot 10^4}} \\approx 1,168 \\cdot 10^{-3}\\text{ m} \\approx 1,17\\text{ mm}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Lấy $y = d = 12\\text{ cm}$ thay vì $y = d/2 = 6\\text{ cm}$ (vì electron bay vào chính giữa hai bản)."
+    },
+    "id": "VATLI_11_SBT_C03_B18_017"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B18_018",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-18-18-trang-38-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 18: Điện trường đều",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hãy tính vận tốc theo phương Oy và động năng của electron khi va chạm với bản phẳng nhiễm điện dương ở bài 18.17.",
+      "official_solution": "Vận tốc theo phương Oy của electron trước lúc va chạm với bản nhiễm điện dương là: vy=at=3,516⋅1013xmax20000=2,054⋅106m/s\nĐộng năng của electron trước khi va chạm với bản nhiễm điện dương (vx = 0) là:\nW=12mv2=12mvy2+vx2=12⋅9,1⋅10−31⋅4,22⋅1012=19⋅2⋅10−19 J."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vận tốc và động năng của hạt mang điện trong điện trường đều: $v_y = a_y t = a_y \\frac{x_{\\max}}{v_0}$ và định lí động năng $W_d = \\frac{1}{2}m v_0^2 + |e|E\\frac{d}{2}$.",
+      "final_answer": "$v_y \\approx 2,05 \\cdot 10^6\\text{ m/s}; W_d \\approx 1,92 \\cdot 10^{-18}\\text{ J} = 19,2 \\cdot 10^{-19}\\text{ J}$",
+      "strategy_steps": [
+        "Tính vận tốc theo phương Oy tại thời điểm va chạm: $v_y = a_y t = a_y \\frac{x_{\\max}}{v_0}$.",
+        "Tính động năng của electron khi va chạm: $W_d = \\frac{1}{2}m(v_x^2 + v_y^2) \\approx \\frac{1}{2}m v_y^2$ (hoặc dùng định lí biến thiên động năng $W_d = W_{d0} + A$).",
+        "Kết luận vận tốc và động năng."
+      ],
+      "methods": [
+        {
+          "method_name": "Động học và năng lượng trong điện trường đều",
+          "checkpoints": [
+            {
+              "step_description": "Vận tốc theo phương Oy: $v_y = a_y t = a_y \\frac{x_{\\max}}{v_0} = 3,516 \\cdot 10^{13} \\cdot \\frac{1,1684 \\cdot 10^{-3}}{20000} \\approx 2,054 \\cdot 10^6\\text{ m/s}$.",
+              "sub_items": [
+                "Ý 1: Tính vận tốc theo phương Oy"
+              ]
+            },
+            {
+              "step_description": "Động năng khi va chạm: Vì $v_y \\gg v_0$ ($2,054 \\cdot 10^6\\text{ m/s} \\gg 2 \\cdot 10^4\\text{ m/s}$) nên $v^2 \\approx v_y^2$. Động năng: $W_d = \\frac{1}{2}m v^2 \\approx \\frac{1}{2} \\cdot 9,1 \\cdot 10^{-31} \\cdot (2,054 \\cdot 10^6)^2 \\approx 1,92 \\cdot 10^{-18}\\text{ J} = 19,2 \\cdot 10^{-19}\\text{ J}$. (Cách khác: $W_d = \\frac{1}{2}m v_0^2 + |e|E\\frac{d}{2} \\approx 1,6 \\cdot 10^{-19} \\cdot 200 \\cdot 0,06 = 1,92 \\cdot 10^{-18}\\text{ J}$).",
+              "sub_items": [
+                "Ý 2: Tính động năng khi va chạm"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Bỏ qua thành phần vận tốc ban đầu khi tính năng lượng nếu không lập luận $v_y \\gg v_0$."
+    },
+    "id": "VATLI_11_SBT_C03_B18_018"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B18_019",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-18-19-trang-38-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 18: Điện trường đều",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Đặt vào hai bản kim loại phẳng song song, cách nhau 2 cm một hiệu điện thế U = 500 V. Người ta có thể tạo ra ion bằng cách thổi hơi ẩm vào giữa hai bản phẳng này. Giả sử hơi ẩm được thổi vào với vận tốc 50 m/s, một phân tử H2O ở vị trí cách đều hai bản phẳng bị tách thành một ion OH- (khối lượng m1=2,833⋅10−26 kg, điện tích q1=−1,6⋅10−19C) và một ion H+ (khối lượng m2=0,1678⋅10−26 kg, điện tích q2=+1,6⋅10−19C). Bỏ qua các loại lực cản môi trường, hãy xác định phương trình quỹ đạo cho chuyển động tiếp theo của hai ion này và vẽ hình minh hoạ.",
+      "official_solution": "Chọn gốc toạ độ là điểm ion hoá, trục Oy theo chiều thẳng đứng hướng lên trên. Phương trình quỹ đạo của ion âm OH- là:\ny=−12⋅q1Um1dxv02=2,824⋅107⋅x2m\nPhương trình quỹ đạo của ion dương H+ là:\ny=−12⋅q2Um2dxv02=−47,6758⋅107x2(m)"
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình quỹ đạo chuyển động của ion trong điện trường đều: $y = \\frac{qE}{2mv_0^2}x^2$, trong đó $E = \\frac{U}{d}$. Hai ion trái dấu lệch về hai phía đối nhau.",
+      "final_answer": "Phương trình quỹ đạo của $\\text{OH}^-$: $y = 2,824 \\cdot 10^7 x^2\\text{ (m)}$; phương trình quỹ đạo của $\\text{H}^+$: $y = -47,68 \\cdot 10^7 x^2\\text{ (m)}$ (với quy ước trục Oy hướng về phía bản cực dương).",
+      "strategy_steps": [
+        "Tính cường độ điện trường giữa hai bản: $E = \\frac{U}{d} = \\frac{500}{0,02} = 25\\ 000\\text{ V/m}$.",
+        "Thiết lập công thức tổng quát của quỹ đạo hạt bay vuông góc vào điện trường đều: $y = \\frac{qE}{2mv_0^2} x^2$.",
+        "Thay số tính toán hệ số quỹ đạo cho ion $\\text{OH}^-$ ($q_1 = -1,6 \\cdot 10^{-19}\\text{ C}, m_1 = 2,833 \\cdot 10^{-26}\\text{ kg}$).",
+        "Thay số tính toán hệ số quỹ đạo cho ion $\\text{H}^+$ ($q_2 = +1,6 \\cdot 10^{-19}\\text{ C}, m_2 = 0,1678 \\cdot 10^{-26}\\text{ kg}$)."
+      ],
+      "methods": [
+        {
+          "method_name": "Lập phương trình quỹ đạo cho từng ion",
+          "checkpoints": [
+            {
+              "step_description": "Tính cường độ điện trường: $E = \\frac{U}{d} = \\frac{500}{0,02} = 25\\ 000\\text{ V/m}$. Phương trình quỹ đạo tổng quát: $y = \\frac{a_y}{2v_0^2} x^2 = \\frac{qE}{2m v_0^2} x^2$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Đối với ion âm $\\text{OH}^-$: Lệch về phía bản dương (chọn Oy hướng về bản dương): $a_1 = \\frac{|q_1|E}{m_1} = \\frac{1,6 \\cdot 10^{-19} \\cdot 25000}{2,833 \\cdot 10^{-26}} \\approx 1,412 \\cdot 10^{11}\\text{ m/s}^2$. Phương trình quỹ đạo: $y_1 = \\frac{a_1}{2v_0^2} x^2 = \\frac{1,412 \\cdot 10^{11}}{2 \\cdot (50)^2} x^2 \\approx 2,824 \\cdot 10^7 x^2\\text{ (m)}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Đối với ion dương $\\text{H}^+$: Lệch về phía bản âm (ngược chiều Oy): $a_2 = \\frac{|q_2|E}{m_2} = \\frac{1,6 \\cdot 10^{-19} \\cdot 25000}{0,1678 \\cdot 10^{-26}} \\approx 2,384 \\cdot 10^{12}\\text{ m/s}^2$. Phương trình quỹ đạo: $y_2 = -\\frac{a_2}{2v_0^2} x^2 = -\\frac{2,384 \\cdot 10^{12}}{2 \\cdot (50)^2} x^2 \\approx -4,768 \\cdot 10^8 x^2 = -47,68 \\cdot 10^7 x^2\\text{ (m)}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên dấu ngược nhau giữa hai ion tích điện trái dấu hoặc nhầm số mũ khối lượng của proton và ion."
+    },
+    "id": "VATLI_11_SBT_C03_B18_019"
+  }
+]

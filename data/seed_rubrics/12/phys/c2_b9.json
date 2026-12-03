@@ -1,0 +1,571 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 9: Định luật Boyle",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-9-1-trang-26-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đẳng quá trình",
+        "định luật Boyle",
+        "khí lý tưởng"
+      ],
+      "embedding_text": "Quá trình nào sau đây là đẳng quá trình?"
+    },
+    "raw_data": {
+      "raw_problem": "Quá trình nào sau đây là đẳng quá trình?",
+      "options": {
+        "A": "Khí được đun nóng trong một bình kín.",
+        "B": "Khí trong một xi lanh được đun nóng đẩy pit-tông chuyển động.",
+        "C": "Không khí trong quả bóng bay được phơi ra nắng.",
+        "D": "Khí trong quả bóng thám không khi đang bay lên cao."
+      },
+      "official_solution": "Đáp án đúng là A. B – thể tích thay đổi. C – thể tích thay đổi. D – áp suất thay đổi."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đẳng quá trình trong khí lý tưởng.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Khí được đun nóng trong một bình kín.",
+      "explanation": "Đáp án A là đúng vì trong quá trình này, thể tích của khí không thay đổi, do đó đây là một đẳng quá trình. Các phương án B, C, D đều có sự thay đổi về thể tích hoặc áp suất.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các quá trình có sự thay đổi thể tích và áp suất."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B09_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 9: Định luật Boyle",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-9-2-trang-26-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật Boyle",
+        "khí lý tưởng",
+        "áp suất",
+        "thể tích"
+      ],
+      "embedding_text": "Hệ thức nào sau đây là của định luật Boyle?"
+    },
+    "raw_data": {
+      "raw_problem": "Hệ thức nào sau đây là của định luật Boyle?",
+      "options": {
+        "A": "$p_{1}V_{2}=p_{2}V_{1}.$",
+        "B": "$pV=$ hằng số.",
+        "C": "$\\frac{p}{V}=$ hằng số.",
+        "D": "$\\frac{V}{p}=$ hằng số."
+      },
+      "official_solution": "Đáp án đúng là B"
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật Boyle",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $pV=$ hằng số.",
+      "explanation": "Định luật Boyle phát biểu rằng áp suất của một khối khí lý tưởng tỉ lệ nghịch với thể tích của nó khi nhiệt độ không đổi.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các hệ thức khác nhau của định luật Boyle."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B09_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 9: Định luật Boyle",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-9-3-trang-27-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật Boyle",
+        "áp suất",
+        "thể tích",
+        "khí lý tưởng"
+      ],
+      "embedding_text": "Đường biểu diễn mối liên hệ giữa thể tích và áp suất trong quá trình đẳng nhiệt."
+    },
+    "raw_data": {
+      "raw_problem": "Đường biểu diễn nào sau đây biểu diễn mối liên hệ giữa thể tích V và áp suất của một lượng khí xác định trong quá trình đẳng nhiệt?",
+      "options": {
+        "A": "Chỉ đường 1.",
+        "B": "Đường 1, 2 và 3.",
+        "C": "Đường 2, 3 và 4.",
+        "D": "Đường 1, 3 và 4."
+      },
+      "official_solution": "Đáp án đúng là A. Đường 2 – đẳng áp. Đường 3, 4 – biểu diễn sai mối quan hệ giữa p và V trong quá trình đẳng nhiệt."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật Boyle",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Chỉ đường 1.",
+      "explanation": "Đường 1 biểu diễn đúng mối quan hệ giữa thể tích và áp suất trong quá trình đẳng nhiệt, trong khi các đường 2, 3 và 4 không đúng.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đường biểu diễn khác nhau."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B09_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 9: Định luật Boyle",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-9-4-trang-27-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đường đẳng nhiệt",
+        "diện tích hình chữ nhật",
+        "khí lí tưởng"
+      ],
+      "embedding_text": "Hình 9.2 là đồ thị biểu diễn đường đẳng nhiệt của một lượng khí lí tưởng."
+    },
+    "raw_data": {
+      "raw_problem": "Hình 9.2 là đồ thị biểu diễn đường đẳng nhiệt của một lượng khí lí tưởng. Sự so sánh nào sau đây giữa diện tích S1 của hình chữ nhật OABC với diện tích S2 của hình chữ nhật ODEF là đúng?",
+      "options": {
+        "A": "S_{1} > S_{2}.",
+        "B": "S_{1} < S_{2}.",
+        "C": "S_{1} \\approx S_{2}.",
+        "D": "S_{1} = S_{2}."
+      },
+      "official_solution": "Đáp án đúng là D. Tại B và E thì tích p.V bằng nhau nên diện tích OABC bằng diện tích ODEF."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật Boyle",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: S_{1} = S_{2}.",
+      "explanation": "Tại B và E, tích p.V bằng nhau nên diện tích OABC bằng diện tích ODEF.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các diện tích hình chữ nhật",
+        "Không hiểu rõ định luật Boyle"
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B09_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 9: Định luật Boyle",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-9-5-trang-27-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật Boyle",
+        "áp suất",
+        "thể tích",
+        "khí lý tưởng"
+      ],
+      "embedding_text": "Hãy dùng các số liệu trong bảng ghi kết quả thí nghiệm về quá trình đẳng nhiệt của một lượng khí không đổi để xác định mối quan hệ giữa áp suất và thể tích."
+    },
+    "raw_data": {
+      "raw_problem": "Hãy dùng các số liệu trong bảng ghi kết quả thí nghiệm về quá trình đẳng nhiệt của một lượng khí không đổi ở hình bên để xác định mối quan hệ giữa áp suất và thể tích của lượng khí và vẽ đồ thị biểu diễn mối quan hệ này.",
+      "official_solution": "– Tích pV của 4 trường hợp đều có giá trị xấp xỉ 20 Pa.cm^{3}, nên kết luận: pV ~ hằng số. – Đồ thị là hình hyperbol."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật Boyle: pV = hằng số",
+      "final_answer": "pV ~ hằng số; Đồ thị là hình hyperbol.",
+      "strategy_steps": [
+        "Bước 1: Xác định các giá trị áp suất và thể tích từ bảng số liệu.",
+        "Bước 2: Tính tích pV cho từng trường hợp.",
+        "Bước 3: Vẽ đồ thị với trục hoành là thể tích và trục tung là áp suất."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính toán và vẽ đồ thị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tích pV",
+              "expected_outcome": "Tính toán giá trị pV cho từng trường hợp và xác nhận rằng nó xấp xỉ 20 Pa.cm^{3}.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Vẽ đồ thị",
+              "expected_outcome": "Vẽ đồ thị với trục hoành là thể tích và trục tung là áp suất, thể hiện mối quan hệ giữa p và V.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không tính đúng giá trị pV",
+        "Vẽ đồ thị không chính xác"
+      ],
+      "correction_notes": "Sửa lỗi chính tả trong lời giải gốc: 'xấp xỉ 20 Pa.cm ^{3}' thành 'xấp xỉ 20 Pa.cm^{3}'."
+    },
+    "id": "VATLI_12_SBT_C02_B09_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C02_B09_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 9: Định luật Boyle",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-9-6-trang-27-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật Boyle",
+        "quá trình đẳng nhiệt",
+        "nén khí",
+        "pit-tông",
+        "áp suất khí"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 9: Định luật Boyle. Đề bài về nén chậm khí nitrogen trong xi lanh ở nhiệt độ không đổi từ 1,2 atm lên 3,2 atm. Yêu cầu giải thích vì sao phải nén chậm, quy tắc đơn vị trong định luật Boyle và tính thể tích cuối của khí. Phương pháp áp dụng định luật Boyle p1V1 = p2V2."
+    },
+    "raw_data": {
+      "raw_problem": "Một xi lanh chứa $0,80\\text{ dm}^3$ khí nitrogen ở áp suất $1,2\\text{ atm}$. Dùng pit-tông nén chậm khí này để tăng áp suất của nó lên $3,2\\text{ atm}$. Coi quá trình là đẳng nhiệt.\n1. Tại sao phải nén chậm khí?\n2. Khi áp dụng biểu thức của định luật Boyle, có cần đổi đơn vị thể tích ra $\\text{m}^3$ và đơn vị áp suất ra $\\text{Pa}$ không? Tại sao?\n3. Xác định thể tích cuối của khí.",
+      "official_solution": "1. Phải nén chậm để khí kịp trao đổi nhiệt với môi trường bên ngoài, giữ cho nhiệt độ của khối khí không đổi (quá trình đẳng nhiệt).\n2. Không cần đổi đơn vị vì phương trình $p_1 V_1 = p_2 V_2$ là tỉ lệ đồng bậc, chỉ cần áp suất ở hai vế cùng đơn vị (atm) và thể tích ở hai vế cùng đơn vị ($\\text{dm}^3$).\n3. Áp dụng định luật Boyle: $p_1 V_1 = p_2 V_2 \\Rightarrow V_2 = \\frac{p_1 V_1}{p_2} = \\frac{1,2 \\cdot 0,80}{3,2} = 0,30\\text{ dm}^3$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật Boyle cho quá trình đẳng nhiệt: tích của áp suất và thể tích của một lượng khí xác định là một hằng số ($p_1 V_1 = p_2 V_2$).",
+      "final_answer": "$1)$ Nén chậm để nhiệt độ của khí không đổi; $2)$ Không cần đổi đơn vị vì hai vế cùng bậc; $3)$ $V_2 = 0,30\\text{ dm}^3$.",
+      "strategy_steps": [
+        "Bước 1: Giải thích ý nghĩa của việc nén chậm để đảm bảo điều kiện đẳng nhiệt.",
+        "Bước 2: Lập luận về quy tắc đồng nhất đơn vị hai vế trong đẳng thức tỉ lệ $p_1 V_1 = p_2 V_2$.",
+        "Bước 3: Áp dụng công thức định luật Boyle $p_1 V_1 = p_2 V_2$ để tính thể tích cuối $V_2$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Vận dụng định luật Boyle",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải thích nén chậm",
+              "expected_outcome": "Nêu được nén chậm để nhiệt độ khí không đổi (đảm bảo quá trình đẳng nhiệt).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích quy ước đơn vị",
+              "expected_outcome": "Khẳng định không cần đổi ra đơn vị chuẩn vì chỉ cần các đại lượng hai vế cùng đơn vị đo.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính thể tích cuối",
+              "expected_outcome": "$V_2 = \\frac{p_1 V_1}{p_2} = \\frac{1,2 \\cdot 0,80}{3,2} = 0,30\\text{ dm}^3$ (hoặc $0,30\\text{ lít}$, $3\\cdot 10^{-4}\\text{ m}^3$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên nêu điều kiện nhiệt độ không đổi khi giải thích nén chậm.",
+        "Tính nhầm phép chia tỉ lệ áp suất và thể tích."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 9: Định luật Boyle",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-9-7-trang-28-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "độ sâu hồ",
+        "áp suất khí quyển",
+        "định luật Boyle"
+      ],
+      "embedding_text": "Để xác định độ sâu của một hồ nước, một người đã dùng cách cầm ngược một ống nghiệm theo phương thẳng đứng rồi lặn xuống đáy hồ và ghi lại mực nước dâng lên trong ống nghiệm khi ở đáy hồ."
+    },
+    "raw_data": {
+      "raw_problem": "Để xác định độ sâu của một hồ nước, một người đã dùng cách cầm ngược một ống nghiệm theo phương thẳng đứng rồi lặn xuống đáy hồ và ghi lại mực nước dâng lên trong ống nghiệm khi ở đáy hồ. Hãy chứng minh rằng độ sâu của hồ sẽ được xác định bằng công thức:  $x=\\frac{ph_{1}−h_{2}}{Dgh_{2}}$ Trong đó: x là độ sâu của hồ; p là áp suất khí quyển; D là khối lượng riêng của nước; g là gia tốc trọng trường; h _{1} là độ cao của ống nghiệm tức độ cao của cột khí trong ống nghiệm khi chưa lặn và h _{2} là độ cao của cột khí trong ống nghiệm khi ở đáy hồ.",
+      "official_solution": "Khi chưa lặn, áp suất không khí trong ống nghiệm bằng áp suất khí quyển $p_{1} = p$; thể tích của không khí trong ống nghiệm là $V_{1} = h_{1} S$. Ở đáy hồ, áp suất của không khí trong ống nghiệm: $p_{2} = p + p_{n}$ với $p_{n} = Dgx$; thể tích của không khí trong ống nghiệm là $V_{2} = h_{2} S$. Áp dụng định luật Boyle cho lượng không khí trong ống khi chưa lặn và khí ở đáy hồ sẽ tìm được giá trị của $x$. $p_{1}V_{1}=p_{2}V_{2}⇒p.h_{1}S=(p+Dgx).h_{2}S⇒ph_{1}=ph_{2}+Dgx.h_{2}⇒x=\\frac{p(h_{1}−h_{2})}{Dgh_{2}}$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật Boyle",
+      "final_answer": "$x=\\frac{p(h_{1}−h_{2})}{Dgh_{2}}$",
+      "strategy_steps": [
+        "Bước 1: Xác định áp suất không khí trong ống nghiệm khi chưa lặn.",
+        "Bước 2: Xác định áp suất không khí trong ống nghiệm khi ở đáy hồ.",
+        "Bước 3: Áp dụng định luật Boyle để tìm mối quan hệ giữa các đại lượng.",
+        "Bước 4: Giải phương trình để tìm công thức cho độ sâu của hồ."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng định luật Boyle",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính áp suất không khí trong ống nghiệm khi chưa lặn",
+              "expected_outcome": "Áp suất không khí trong ống nghiệm bằng áp suất khí quyển.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính áp suất không khí trong ống nghiệm khi ở đáy hồ",
+              "expected_outcome": "Áp suất không khí trong ống nghiệm bằng áp suất khí quyển cộng với áp suất nước.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Áp dụng định luật Boyle",
+              "expected_outcome": "Thiết lập phương trình giữa áp suất và thể tích không khí.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa áp suất khí quyển và áp suất nước.",
+        "Không xác định đúng thể tích không khí trong ống nghiệm."
+      ],
+      "correction_notes": "Sửa lại công thức cho chính xác và rõ ràng hơn."
+    },
+    "id": "VATLI_12_SBT_C02_B09_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 9: Định luật Boyle",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-9-8-trang-28-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "Định luật Boyle",
+        "áp suất khí",
+        "thể tích khí",
+        "bơm xe đạp"
+      ],
+      "embedding_text": "Người ta dùng bơm có pit-tông diện tích 8 cm^2 và khoảng chạy 25 cm để bơm một bánh xe đạp..."
+    },
+    "raw_data": {
+      "raw_problem": "Người ta dùng bơm có pit-tông diện tích 8 cm ^{2} và khoảng chạy 25 cm để bơm một bánh xe đạp sao cho khi áp lực của bánh lên mặt đường là 350 N thì diện tích tiếp xúc của bánh với mặt đường là 50 cm ^{2} . Ban đầu bánh chứa không khí có áp suất p _{0} = 10 ^{5} Pa và thể tích V _{0} = 1 500 cm ^{3} . Giả thiết khi áp suất không khí trong bánh vượt quá 1,5p _{0} thì thể tích trong của xăm là 2 000 cm ^{3} và nhiệt độ không khí trong xăm không đổi. 1. Phải đẩy bơm tối thiểu bao nhiêu lần? 2. Nếu do bơm hở nên mỗi lần đẩy bơm chỉ đưa được 100 cm ^{3} không khí vào bánh xe thì phải đẩy bao nhiêu lần.",
+      "official_solution": "1. Áp suất không khí trong bánh khi bơm xong: $p=p_{0}+p'$ với $p'=\frac{350}{0,005}=0,7⋅10^{5}Pa$ $⇒p=1,7⋅10^{5}Pa>1,5p_{0}.$ Do đó sau khi bơm: $V_{2}=2000cm^{3}.$ Mỗi lần đẩy có 8.25 = 200 cm ^{3} không khí được đưa vào bánh. Trạng thái 1: p _{1} = 10 ^{5} Pa; V _{1} = (1500 + 200n); T _{1} = T Trạng thái 2: p _{2} = 1,7.10 ^{5} Pa; V _{2} = 2 000 cm ^{3} ; T _{2} =T. Áp dụng định luật Boyle sẽ xác định được $p_{1}V_{1}=p_{2}V_{2}⇒$ $n=\frac{19}{2}≈10$ lần. 2. Nếu bơm không khí mỗi lần đẩy đưa được 200 cm ^{3} không khí vào bánh xe, thì khi bơm hở mỗi lần đẩy chỉ đưa được 100 cm ^{3} vào bánh nên V _{1} = (1500 + 100n). Do đó $n'=2n=\frac{19.2}{2}=19$ lần."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật Boyle",
+      "final_answer": "$1)$ 10 lần; $2)$ 19 lần.",
+      "strategy_steps": [
+        "Bước 1: Tính áp suất khí trong bánh sau khi bơm.",
+        "Bước 2: Áp dụng định luật Boyle để tính số lần đẩy bơm cần thiết."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng định luật Boyle",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính áp suất khí trong bánh sau khi bơm",
+              "expected_outcome": "Tính được áp suất $p$ và thể tích $V_{2}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính số lần đẩy bơm cần thiết",
+              "expected_outcome": "Sử dụng công thức $p_{1}V_{1}=p_{2}V_{2}$ để tìm $n$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa thể tích khí và thể tích bơm.",
+        "Không tính đúng áp suất sau khi bơm."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B09_008"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 9: Định luật Boyle",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-9-9-trang-28-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "xi lanh",
+        "khí",
+        "áp suất",
+        "thể tích",
+        "định luật Boyle"
+      ],
+      "embedding_text": "Một xi lanh chứa khí có pit-tông có thể trượt không ma sát dọc theo xi lanh."
+    },
+    "raw_data": {
+      "raw_problem": "Một xi lanh chứa khí có pit-tông có thể trượt không ma sát dọc theo xi lanh. Biết pit-tông có khối lượng m, diện tích S, khí có thể tích ban đầu V và áp suất khí quyển là p0. Xác định thể tích của khí khi xi lanh chuyển động theo phương thẳng đứng với gia tốc a. Coi nhiệt độ khí không đổi.",
+      "official_solution": "Pit-tông ở trạng thái cân bằng chịu tác dụng của áp lực không khí trong xi lanh: $P + f_{1} + f_{2} = 0 \\Rightarrow P + f_{1} = f_{2} \\Rightarrow mg + p_{0}S = pS \\Rightarrow p = p_{0} + \\frac{mg}{S}$ (1). Đây là quá trình đẳng tích nên: $pV = p'V'$ (2). Trong đó $p, V$ là áp suất và thể tích của khí khi xi lanh đứng yên; $p', V'$ là áp suất và thể tích của khí khi xi lanh chuyển động. Khi xi lanh chuyển động lên trên với gia tốc $a$ thì nó chịu tác dụng thêm lực $f_{a}$ có chiều từ dưới lên. Do đó: $P + f_{1} + f_{a} = f_{2} \\Rightarrow m(g + a) + p_{0}S = p'S \\Rightarrow p' = p_{0} + \\frac{m(g + a)}{S}$ (3). Từ (1), (2), (3) rút ra: $V' = \\frac{mg + p_{0}S}{m(g + a) + p_{0}S}V$. Khi xi lanh chuyển động xuống dưới thì: $V' = \\frac{mg + p_{0}S}{m(g - a) + p_{0}S}V$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật Boyle và áp suất khí trong xi lanh",
+      "final_answer": "Khi xi lanh chuyển động lên: $V' = \\frac{mg + p_{0}S}{m(g + a) + p_{0}S}V$; Khi xi lanh chuyển động xuống: $V' = \\frac{mg + p_{0}S}{m(g - a) + p_{0}S}V$.",
+      "strategy_steps": [
+        "Bước 1: Xác định các lực tác dụng lên pit-tông.",
+        "Bước 2: Thiết lập phương trình cân bằng lực.",
+        "Bước 3: Áp dụng định luật Boyle để liên hệ giữa áp suất và thể tích."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích lực và áp dụng định luật Boyle",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra lực tác dụng lên pit-tông khi đứng yên",
+              "expected_outcome": "Xác định được áp suất khí trong xi lanh khi đứng yên.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính toán áp suất khí khi xi lanh chuyển động",
+              "expected_outcome": "Xác định được áp suất khí khi xi lanh chuyển động lên và xuống.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính toán thể tích khí tương ứng",
+              "expected_outcome": "Tính được thể tích khí khi xi lanh chuyển động lên và xuống.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa áp suất khí khi đứng yên và khi chuyển động.",
+        "Không áp dụng đúng định luật Boyle trong quá trình tính toán."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B09_009"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 9: Định luật Boyle",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-9-10-trang-28-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật Boyle",
+        "cơ chế nổi chìm của cá",
+        "bong bóng cá"
+      ],
+      "embedding_text": "Một quan niệm khác về cơ chế nổi lên và chìm xuống của cá."
+    },
+    "raw_data": {
+      "raw_problem": "Một quan niệm khác về cơ chế nổi lên và chìm xuống của cá. Đoạn văn sau đây có nội dung dựa theo bài “Công dụng của bong bóng cá” trong sách Vật lí vui của Ia. I.Perelman (NXB Giáo Dục, năm 2010). Quan niệm sau đây về cơ chế nổi lên và chìm xuống của cá đã được nhà khoa học Borenli người Italia nêu lên từ năm 1685. Muốn nổi lên, cá làm cho bóng bóng trong bụng phồng lên để lực đẩy Archimede tác dụng lên cá trở thành lớn hơn trọng lượng cá. Ngược lại, muốn chìm xuống, cá làm cho bong bóng xẹp xuống để lực đẩy Archimede tác dụng lên cá trở thành nhỏ hơn trọng lượng cá. Mọi người đều nghĩ quan niệm trên là đúng. Phải hơn 200 năm sau mới có người đưa ra một quan niệm khác về cơ chế này. Cá không thể chủ động làm thay đổi thể tích của bong bóng cá vì khi giải phẫu bong bóng cá, người ta không thấy có mô cơ. Sự thay đổi thể tích của bóng bóng cá do đó là tự động tuân theo các định luật về chất khí, cụ thể là định luật Boyle. Hãy dựa vào đoạn văn trên để trả lời các câu hỏi sau: 1. Để giải thích cơ chế nổi lên và chìm xuống của cá: A. Chỉ cần dùng định luật Boyle. B. Chỉ cần dùng định luật Archimede. C. Chỉ cần dùng tính chất phụ thuộc vào độ sâu của áp suất chất lỏng. D. Cần sử dụng tất cả các nội dung trên. 2. Nội dung câu nào dưới đây là đúng, sai? Nội dung Đánh giá Đúng Sai a) Bong bóng cá không có tác dụng gì trong việc làm cho cá nổi lên hoặc chìm xuống. b) Khi cá dùng vây và đuôi để bơi lên thì bong bóng cá phồng lên làm cho lực đẩy Archimede tác dụng lên cá tăng giúp cá bơi lên mạnh hơn. Khi cá dùng vây và đuôi để lặn xuống thì bong bóng cá xẹp xuống làm cho lực đẩy Archimede tác dụng lên cá giảm giúp cá lặn xuống mạnh hơn. c) Cá chủ động bơi lên hoặc lặn xuống được chủ yếu là nhờ lực của vây và đuôi. Bong bóng cá chỉ có tác dụng hỗ trợ thêm cho việc bơi lên hoặc lặn xuống của cá. 3. Hãy dùng định luật Boyle để giải thích tại sao khi cá bơi lên thì bong bóng cá lại tự động phồng lên và ngược lại khi cá lặn xuống. 4. Hãy kể một hiện tượng thực tế chứng tỏ bong bóng cá phồng lên hay xẹp xuống là tự động tuân theo định luật Boyle.",
+      "official_solution": "1. Đáp án đúng là D. 2. a) sai. b) đúng. c) đúng. 3. Khi cá dùng đuôi và vây bơi lên thì vì áp suất của nước giảm theo độ sâu nên áp suất bên ngoài bong bóng cá giảm làm cho áp suất bên trong bong bóng cá giảm theo dẫn đến thể tích của bong bóng cá tăng và lực đẩy Archimede tác dụng lên cá cũng tăng giúp cá bơi lên mạnh hơn, ngược lại với trường hợp cá lặn xuống. 4. Ví dụ: Bong bóng cá là một bộ phận chứa khí. Khi con cá bị lưới kéo nhanh từ dưới sâu lên mặt nước, bong bóng cá sẽ bị vỡ. Giải thích: Áp suất chất lỏng được tính theo công thức p = pgh với h là khoảng cách từ điểm đang xét đến mặt chất lỏng. Do đó, càng lên cao, áp suất càng giảm, mà theo định luật Boyle thì áp suất tỉ lệ thuận với thể tích cho nên với lượng khí không đổi trong bong bóng cá thì khi càng lên cao thể tích càng giảm và sự thay đổi đột ngột sẽ làm cho nó bị vỡ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật Boyle và lực đẩy Archimede",
+      "final_answer": "1) D; 2) a) sai; b) đúng; c) đúng; 3) Khi cá bơi lên, bong bóng cá phồng lên do áp suất bên ngoài giảm; 4) Bong bóng cá bị vỡ khi kéo nhanh lên mặt nước.",
+      "strategy_steps": [
+        "Bước 1: Phân tích cơ chế nổi và chìm của cá.",
+        "Bước 2: Áp dụng định luật Boyle để giải thích sự thay đổi thể tích bong bóng cá.",
+        "Bước 3: Đưa ra ví dụ thực tế minh họa."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải thích cơ chế nổi và chìm của cá",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý 1 / Giải thích cơ chế nổi lên và chìm xuống của cá.",
+              "expected_outcome": "Sử dụng định luật Boyle và lực đẩy Archimede để giải thích.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý 2 / Đánh giá đúng sai các nội dung.",
+              "expected_outcome": "Đưa ra đánh giá đúng sai cho từng nội dung.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý 3 / Giải thích sự phồng xẹp của bong bóng cá.",
+              "expected_outcome": "Giải thích dựa trên định luật Boyle.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý 4 / Đưa ra ví dụ thực tế.",
+              "expected_outcome": "Cung cấp ví dụ thực tế chứng minh.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa lực đẩy Archimede và trọng lực.",
+        "Không hiểu rõ định luật Boyle."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B09_010"
+  }
+]

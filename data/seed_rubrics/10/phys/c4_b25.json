@@ -1,0 +1,486 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B25_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 25: Động năng, thế năng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-25-1-trang-47-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "động năng",
+        "tính động năng",
+        "đổi tấn sang kg",
+        "đổi km/h sang m/s"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 25: Động năng, thế năng. Câu hỏi trắc nghiệm tính động năng của vật khối lượng 1 tấn chuyển động với tốc độ 72 km/h. Phương pháp: đổi đơn vị m = 1000 kg, v = 20 m/s và dùng công thức Wđ = 1/2 m v^2."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật có khối lượng $1\\ \\text{tấn}$ đang chuyển động với tốc độ $72\\ \\text{km/h}$ thì động năng của nó bằng",
+      "options": {
+        "A": "$7\\ 200\\ \\text{J}$.",
+        "B": "$200\\ \\text{J}$.",
+        "C": "$200\\ \\text{kJ}$.",
+        "D": "$72\\ \\text{kJ}$."
+      },
+      "official_solution": "Đáp án đúng là: C. Đổi $m = 1\\ \\text{tấn} = 1000\\ \\text{kg}$; $v = 72\\ \\text{km/h} = 20\\ \\text{m/s}$. Động năng: $W_đ = \\frac{1}{2}mv^2 = \\frac{1}{2} \\cdot 1000 \\cdot 20^2 = 200000\\ \\text{J} = 200\\ \\text{kJ}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Động năng là năng lượng mà vật có được do chuyển động: $W_đ = \\frac{1}{2}mv^2$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $200\\ \\text{kJ}$.",
+      "explanation": "Đổi các đại lượng về đơn vị chuẩn SI: $m = 1\\ \\text{tấn} = 1000\\ \\text{kg}$, $v = 72\\ \\text{km/h} = 20\\ \\text{m/s}$. Động năng của vật là $W_đ = \\frac{1}{2}mv^2 = \\frac{1}{2} \\cdot 1000 \\cdot 20^2 = 200\\ 000\\ \\text{J} = 200\\ \\text{kJ}$.",
+      "common_pitfalls": [
+        "Quên đổi đơn vị tấn sang kg hoặc giữ nguyên đơn vị km/h mà không đổi sang m/s.",
+        "Nhầm lẫn đơn vị giữa J và kJ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B25_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 25: Động năng, thế năng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-25-2-trang-47-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định lí biến thiên động năng",
+        "công tăng tốc",
+        "mô tô tăng tốc"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 25: Động năng, thế năng. Bài toán tính công cần thực hiện để tăng tốc xe mô tô 220 kg từ 14 m/s lên 19 m/s. Phương pháp: áp dụng định lí biến thiên động năng A = 1/2 m (v2^2 - v1^2)."
+    },
+    "raw_data": {
+      "raw_problem": "Một chiếc xe mô tô có khối lượng $220\\ \\text{kg}$ đang chạy với tốc độ $14\\ \\text{m/s}$. Công cần thực hiện để tăng tốc xe lên tốc độ $19\\ \\text{m/s}$ là bao nhiêu?",
+      "options": {
+        "A": "$18150\\ \\text{J}$.",
+        "B": "$21560\\ \\text{J}$.",
+        "C": "$39710\\ \\text{J}$.",
+        "D": "$2750\\ \\text{J}$."
+      },
+      "official_solution": "Đáp án đúng là: A. Công cần thực hiện bằng độ biến thiên động năng của xe: $A = \\Delta W_đ = \\frac{1}{2}mv_2^2 - \\frac{1}{2}mv_1^2 = \\frac{1}{2} \\cdot 220 \\cdot (19^2 - 14^2) = 110 \\cdot (361 - 196) = 18150\\ \\text{J}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lí biến thiên động năng: Công của ngoại lực tác dụng lên vật bằng độ biến thiên động năng của vật: $A = W_{đ2} - W_{đ1}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $18150\\ \\text{J}$.",
+      "explanation": "Theo định lí biến thiên động năng: $A = \\frac{1}{2}mv_2^2 - \\frac{1}{2}mv_1^2 = \\frac{1}{2} \\cdot 220 \\cdot (19^2 - 14^2) = 110 \\cdot 165 = 18150\\ \\text{J}$.",
+      "common_pitfalls": [
+        "Tính sai theo công thức $\\frac{1}{2}m(v_2 - v_1)^2$ thay vì lấy hiệu bình phương $\\frac{1}{2}m(v_2^2 - v_1^2)$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B25_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 25: Động năng, thế năng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-25-3-trang-47-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "thế năng trọng trường",
+        "độ tăng thế năng",
+        "vận động viên cử tạ",
+        "nâng tạ"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 25: Động năng, thế năng. Bài toán tính độ tăng thế năng khi nâng quả tạ 200 kg từ mặt đất lên độ cao 1,5 m với g = 9,8 m/s^2. Phương pháp: độ tăng thế năng bằng Delta Wt = mgh."
+    },
+    "raw_data": {
+      "raw_problem": "Một vận động viên cử tạ nâng quả tạ khối lượng $200\\ \\text{kg}$ từ mặt đất lên độ cao $1,5\\ \\text{m}$. Lấy gia tốc trọng trường là $g = 9,8\\ \\text{m/s}^2$. Độ tăng thế năng của tạ là",
+      "options": {
+        "A": "$1962\\ \\text{J}$.",
+        "B": "$2940\\ \\text{J}$.",
+        "C": "$800\\ \\text{J}$.",
+        "D": "$3000\\ \\text{J}$."
+      },
+      "official_solution": "Đáp án đúng là: B. Độ tăng thế năng của quả tạ bằng công của lực nâng: $\\Delta W_t = mgh = 200 \\cdot 9,8 \\cdot 1,5 = 2940\\ \\text{J}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thế năng trọng trường được xác định bởi $W_t = mgh$; độ tăng thế năng khi nâng vật lên cao $h$ là $\\Delta W_t = mgh$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $2940\\ \\text{J}$.",
+      "explanation": "Độ tăng thế năng của quả tạ khi nâng lên độ cao $h = 1,5\\ \\text{m}$ là: $\\Delta W_t = mgh = 200 \\cdot 9,8 \\cdot 1,5 = 2940\\ \\text{J}$.",
+      "common_pitfalls": [
+        "Lấy nhầm giá trị $g = 10\\ \\text{m/s}^2$ cho ra $3000\\ \\text{J}$ thay vì dùng $g = 9,8\\ \\text{m/s}^2$ của đề bài."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B25_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 25: Động năng, thế năng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-25-4-trang-47-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "vận tốc lớn nhất",
+        "công của lực",
+        "động năng lớn nhất",
+        "mặt phẳng ngang nhẵn"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 25: Động năng, thế năng. Bài tập vật 3 kg đứng yên chịu lực 15 N trong 3 s trên mặt phẳng nhẵn nằm ngang. Yêu cầu tính vận tốc lớn nhất, công thực hiện và động năng lớn nhất. Phương pháp: tính gia tốc a = F/m, vận tốc v = at, quãng đường s = 1/2 at^2 và công A = Fs."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật nặng $3\\ \\text{kg}$ đang đứng yên trên mặt phẳng nhẵn nằm ngang thì bị tác dụng bởi một lực có độ lớn $15\\ \\text{N}$ theo phương song song với mặt ngang trong thời gian $3\\ \\text{s}$. Tính:\n$a)$ Vận tốc lớn nhất của vật.\n$b)$ Công mà lực đã thực hiện.\n$c)$ Động năng lớn nhất của vật.",
+      "official_solution": "a. Gia tốc của vật: $a = \\frac{F}{m} = \\frac{15}{3} = 5\\ \\text{m/s}^2$.\nVận tốc lớn nhất đạt được sau 3 s: $v_{\\text{max}} = v_0 + at = 0 + 5 \\cdot 3 = 15\\ \\text{m/s}$.\nb. Quãng đường vật di chuyển trong 3 s: $s = \\frac{1}{2}at^2 = \\frac{1}{2} \\cdot 5 \\cdot 3^2 = 22,5\\ \\text{m}$.\nCông mà lực đã thực hiện: $A = F \\cdot s = 15 \\cdot 22,5 = 337,5\\ \\text{J}$.\nc. Động năng lớn nhất của vật: $W_{đ\\text{max}} = \\frac{1}{2}mv_{\\text{max}}^2 = \\frac{1}{2} \\cdot 3 \\cdot 15^2 = 337,5\\ \\text{J}$.\n(Có thể sử dụng định lí biến thiên động năng: $W_{đ\\text{max}} - W_{đ0} = A \\Rightarrow W_{đ\\text{max}} = A = 337,5\\ \\text{J}$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật II Newton: $a = \\frac{F}{m}$; công thức động học biến đổi đều và định lí động năng $W_đ = A$.",
+      "final_answer": "$a)\\ v_{\\text{max}} = 15\\ \\text{m/s};\\ b)\\ A = 337,5\\ \\text{J};\\ c)\\ W_{đ\\text{max}} = 337,5\\ \\text{J}$.",
+      "strategy_steps": [
+        "Bước 1: Tính gia tốc $a = \\frac{F}{m}$ và vận tốc cuối thời gian tác dụng lực $v = at$.",
+        "Bước 2: Tính quãng đường di chuyển $s = \\frac{1}{2}at^2$ và công của lực $A = F \\cdot s$.",
+        "Bước 3: Tính động năng lớn nhất qua công thức $W_{đ\\text{max}} = \\frac{1}{2}mv^2$ hoặc theo định lí động năng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phối hợp động học, định luật Newton và định lí động năng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính gia tốc và vận tốc lớn nhất (ý a)",
+              "expected_outcome": "Gia tốc $a = \\frac{F}{m} = \\frac{15}{3} = 5\\ \\text{m/s}^2$; vận tốc cực đại $v_{\\text{max}} = a \\cdot t = 5 \\cdot 3 = 15\\ \\text{m/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính quãng đường và công của lực (ý b)",
+              "expected_outcome": "Quãng đường $s = \\frac{1}{2}at^2 = \\frac{1}{2} \\cdot 5 \\cdot 3^2 = 22,5\\ \\text{m}$; công $A = F \\cdot s = 15 \\cdot 22,5 = 337,5\\ \\text{J}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính động năng lớn nhất (ý c)",
+              "expected_outcome": "Động năng cực đại $W_{đ\\text{max}} = \\frac{1}{2}mv_{\\text{max}}^2 = \\frac{1}{2} \\cdot 3 \\cdot 15^2 = 337,5\\ \\text{J}$ (hoặc lập luận bằng công $A = 337,5\\ \\text{J}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm công thức quãng đường $s = vt$ thay vì chuyển động biến đổi đều $s = \\frac{1}{2}at^2$.",
+        "Gõ nhầm thời gian tính toán ở bước vận tốc."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B25_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 25: Động năng, thế năng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-25-5-trang-47-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "so sánh động năng",
+        "tỉ lệ động năng",
+        "thứ tự tăng dần",
+        "khối lượng và vận tốc"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 25: Động năng, thế năng. Câu hỏi so sánh động năng 3 xe: Xe A (m, v), Xe B (m/2, 3v), Xe C (3m, v/2). Phương pháp: biểu diễn động năng từng xe theo 1/2 m v^2 và sắp xếp tăng dần."
+    },
+    "raw_data": {
+      "raw_problem": "Có ba chiếc xe ô tô với khối lượng và vận tốc lần lượt là:\nXe A: $m, v$\nXe B: $\\frac{m}{2}, 3v$\nXe C: $3m, \\frac{v}{2}$\nThứ tự các xe theo thứ tự động năng tăng dần là",
+      "options": {
+        "A": "(A, B, C).",
+        "B": "(B, C, A).",
+        "C": "(C, A, B).",
+        "D": "(C, B, A)."
+      },
+      "official_solution": "Đáp án đúng là: C.\nĐộng năng xe A: $W_{đA} = \\frac{1}{2}mv^2$.\nĐộng năng xe B: $W_{đB} = \\frac{1}{2} \\cdot \\frac{m}{2} \\cdot (3v)^2 = \\frac{9}{4} \\left(\\frac{1}{2}mv^2\\right) = 2,25 W_{đA}$.\nĐộng năng xe C: $W_{đC} = \\frac{1}{2} \\cdot 3m \\cdot \\left(\\frac{v}{2}\\right)^2 = \\frac{3}{4} \\left(\\frac{1}{2}mv^2\\right) = 0,75 W_{đA}$.\nSắp xếp theo thứ tự động năng tăng dần: C, A, B."
+    },
+    "distilled_rubric": {
+      "core_concept": "Động năng tỉ lệ bậc nhất với khối lượng và tỉ lệ với bình phương vận tốc: $W_đ = \\frac{1}{2}mv^2$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: (C, A, B).",
+      "explanation": "Tính động năng của ba xe theo $W_0 = \\frac{1}{2}mv^2$:\n- Xe A: $W_{đA} = W_0$.\n- Xe B: $W_{đB} = \\frac{1}{2} \\cdot \\frac{m}{2} \\cdot (3v)^2 = 2,25 W_0$.\n- Xe C: $W_{đC} = \\frac{1}{2} \\cdot 3m \\cdot \\left(\\frac{v}{2}\\right)^2 = 0,75 W_0$.\nVì $0,75 W_0 < W_0 < 2,25 W_0$ nên thứ tự tăng dần là (C, A, B).",
+      "common_pitfalls": [
+        "Quên bình phương vận tốc khi tính động năng.",
+        "Sắp xếp theo thứ tự giảm dần thay vì tăng dần."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B25_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 25: Động năng, thế năng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-25-6-trang-47-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "máy bay chạy trên đường băng",
+        "tính tốc độ từ động năng",
+        "tốc độ tăng gấp 3",
+        "động năng tăng gấp 9"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 25: Động năng, thế năng. Bài tập máy bay 690 kg có động năng 25.10^3 J. Yêu cầu tính tốc độ và tính động năng khi tốc độ tăng gấp 3. Phương pháp: rút v = sqrt(2 Wd / m) và dùng tính chất Wd tỉ lệ với v^2."
+    },
+    "raw_data": {
+      "raw_problem": "Một máy bay nhỏ có khối lượng $690\\ \\text{kg}$ đang chạy trên đường băng để cất cánh với động năng $25 \\cdot 10^3\\ \\text{J}$.\n$a)$ Tính tốc độ của máy bay.\n$b)$ Khi bắt đầu cất cánh, tốc độ máy bay tăng gấp 3 lần giá trị trên. Tính động năng của máy bay khi đó.",
+      "official_solution": "a. Tốc độ của máy bay: $W_đ = \\frac{1}{2}mv^2 \\Rightarrow v = \\sqrt{\\frac{2W_đ}{m}} = \\sqrt{\\frac{2 \\cdot 25 \\cdot 10^3}{690}} \\approx 8,5\\ \\text{m/s}$.\nb. Theo giả thiết: $v' = 3v = 3 \\cdot 8,5 = 25,5\\ \\text{m/s}$. Động năng khi đó: $W_đ' = \\frac{1}{2}m(v')^2 = \\frac{1}{2} \\cdot 690 \\cdot 25,5^2 \\approx 224336\\ \\text{J}$ (hoặc áp dụng tính chất động năng tỉ lệ với bình phương vận tốc: $W_đ' = 3^2 \\cdot W_đ = 9 \\cdot 25 \\cdot 10^3 = 225000\\ \\text{J} = 225\\ \\text{kJ}$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức động năng $W_đ = \\frac{1}{2}mv^2$; khi vận tốc tăng gấp $n$ lần thì động năng tăng gấp $n^2$ lần.",
+      "final_answer": "$a)\\ v \\approx 8,5\\ \\text{m/s};\\ b)\\ W_đ' \\approx 225\\ \\text{kJ}$ (hoặc $224336\\ \\text{J}$).",
+      "strategy_steps": [
+        "Bước 1: Từ công thức động năng $W_đ = \\frac{1}{2}mv^2$, suy ra biểu thức tốc độ $v = \\sqrt{\\frac{2W_đ}{m}}$.",
+        "Bước 2: Thay số tính tốc độ ban đầu của máy bay.",
+        "Bước 3: Tính động năng lúc sau khi tốc độ tăng gấp 3 lần bằng cách thay số hoặc nhân động năng ban đầu với $3^2 = 9$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng định nghĩa và tính chất của động năng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tốc độ ban đầu (ý a)",
+              "expected_outcome": "$v = \\sqrt{\\frac{2W_đ}{m}} = \\sqrt{\\frac{2 \\cdot 25 \\cdot 10^3}{690}} \\approx 8,5\\ \\text{m/s}$ (chính xác $\\approx 8,51\\ \\text{m/s}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính động năng khi cất cánh (ý b)",
+              "expected_outcome": "Vì tốc độ tăng gấp 3 nên $W_đ' = 9 W_đ = 9 \\cdot 25 \\cdot 10^3 = 225000\\ \\text{J} = 225\\ \\text{kJ}$ (hoặc tính qua $v' = 25,5\\ \\text{m/s} \\Rightarrow W_đ' \\approx 224336\\ \\text{J}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên căn bậc hai khi tính $v$ từ $v^2$.",
+        "Cho rằng khi tốc độ tăng 3 lần thì động năng chỉ tăng 3 lần thay vì 9 lần."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B25_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 25: Động năng, thế năng",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-25-7-trang-48-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "động năng nhỏ nhất",
+        "ném xiên",
+        "mặt phẳng nghiêng",
+        "Hình 25.1",
+        "đỉnh quỹ đạo"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 25: Động năng, thế năng. Bài toán quả bóng 200 g đẩy với vận tốc 2,5 m/s lên mặt phẳng nghiêng dài 0,5 m góc 30 độ (Hình 25.1), rồi bay ra ngoài như vật bị ném. Tìm động năng nhỏ nhất. Phương pháp: bảo toàn cơ năng tìm vận tốc ở đỉnh dốc, tại điểm cao nhất vận tốc cực tiểu v = v_B cos 30 độ."
+    },
+    "raw_data": {
+      "raw_problem": "Một quả bóng khối lượng $200\\ \\text{g}$ được đẩy với vận tốc ban đầu $2,5\\ \\text{m/s}$ lên một mặt phẳng nghiêng, nhẵn, dài $0,5\\ \\text{m}$, hợp với phương nằm ngang góc $30^\\circ$ (Hình 25.1). Quả bóng chuyển động như một vật bị ném. Bỏ qua lực cản của không khí và lấy $g = 9,8\\ \\text{m/s}^2$. Tìm giá trị nhỏ nhất của động năng quả bóng trong quá trình nó chuyển động.",
+      "official_solution": "Đổi $m = 200\\ \\text{g} = 0,2\\ \\text{kg}$. Chọn gốc thế năng tại chân mặt phẳng nghiêng (điểm A). Độ cao của đỉnh dốc (điểm B): $h_B = L \\cdot \\sin 30^\\circ = 0,5 \\cdot 0,5 = 0,25\\ \\text{m}$.\nVì bỏ qua mọi lực cản nên cơ năng tại A bằng cơ năng tại B:\n$W_A = W_B \\Leftrightarrow \\frac{1}{2}mv_A^2 = \\frac{1}{2}mv_B^2 + mgh_B \\Rightarrow v_B^2 = v_A^2 - 2gh_B = 2,5^2 - 2 \\cdot 9,8 \\cdot 0,25 = 6,25 - 4,9 = 1,35\\ \\text{m}^2/\\text{s}^2$.\nKhi rời đỉnh B, vật bay như một vật bị ném xiên góc $30^\\circ$. Thành phần vận tốc theo phương ngang không đổi: $v_x = v_B \\cos 30^\\circ$.\nỞ điểm cao nhất của quỹ đạo (điểm C), vận tốc theo phương thẳng đứng $v_y = 0$, nên tốc độ của vật nhỏ nhất và bằng $v_C = v_x = v_B \\cos 30^\\circ$.\nĐộng năng cực tiểu của quả bóng:\n$W_{đ\\text{min}} = \\frac{1}{2}mv_C^2 = \\frac{1}{2}m(v_B \\cos 30^\\circ)^2 = \\frac{1}{2} \\cdot 0,2 \\cdot 1,35 \\cdot \\left(\\frac{\\sqrt{3}}{2}\\right)^2 = 0,1 \\cdot 1,35 \\cdot 0,75 = 0,10125\\ \\text{J} \\approx 0,10\\ \\text{J}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bảo toàn cơ năng trên mặt phẳng nghiêng; chuyển động ném xiên có tốc độ cực tiểu tại đỉnh quỹ đạo bằng thành phần vận tốc nằm ngang $v_x = v_0 \\cos\\alpha$.",
+      "final_answer": "$W_{đ\\text{min}} \\approx 0,10\\ \\text{J}$.",
+      "strategy_steps": [
+        "Bước 1: Tính độ cao đỉnh dốc $h_B = L \\sin 30^\\circ$.",
+        "Bước 2: Áp dụng bảo toàn cơ năng tìm vận tốc $v_B$ (hoặc $v_B^2$) của quả bóng khi lên đến đỉnh dốc.",
+        "Bước 3: Xác định vận tốc cực tiểu ở đỉnh quỹ đạo ném xiên: $v_{\\text{min}} = v_B \\cos 30^\\circ$.",
+        "Bước 4: Tính động năng cực tiểu $W_{đ\\text{min}} = \\frac{1}{2}mv_{\\text{min}}^2$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Bảo toàn cơ năng kết hợp tính chất chuyển động ném xiên",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính độ cao đỉnh dốc và cơ năng tại B",
+              "expected_outcome": "Độ cao $h_B = 0,5 \\cdot \\sin 30^\\circ = 0,25\\ \\text{m}$; áp dụng bảo toàn cơ năng: $v_B^2 = v_A^2 - 2gh_B = 2,5^2 - 2 \\cdot 9,8 \\cdot 0,25 = 1,35\\ \\text{m}^2/\\text{s}^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định vận tốc nhỏ nhất",
+              "expected_outcome": "Tại điểm cao nhất của quỹ đạo ném xiên, vận tốc thẳng đứng triệt tiêu, $v_{\\text{min}} = v_B \\cos 30^\\circ$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính động năng nhỏ nhất",
+              "expected_outcome": "$W_{đ\\text{min}} = \\frac{1}{2}m (v_B \\cos 30^\\circ)^2 = \\frac{1}{2} \\cdot 0,2 \\cdot 1,35 \\cdot \\frac{3}{4} \\approx 0,10\\ \\text{J}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm tưởng tại điểm cao nhất động năng bằng 0 (quên thành phần vận tốc theo phương ngang khác 0 trong chuyển động ném xiên).",
+        "Quên đổi khối lượng từ gam sang kilôgam ($200\\ \\text{g} = 0,2\\ \\text{kg}$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B25_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 25: Động năng, thế năng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-25-8-trang-48-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tàu vũ trụ Skylab",
+        "tính động năng",
+        "mảnh vỡ va chạm"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 25: Động năng, thế năng. Bài tập tính động năng mảnh vỡ tàu vũ trụ Skylab có khối lượng 1770 kg va chạm với tốc độ 120 m/s. Phương pháp: dùng công thức Wd = 1/2 m v^2."
+    },
+    "raw_data": {
+      "raw_problem": "Ngày 11/7/1979, tàu vũ trụ Skylab quay trở lại bầu khí quyển của Trái Đất và bị nổ thành nhiều mảnh. Mảnh vỡ lớn nhất có khối lượng $1770\\ \\text{kg}$ và nó va chạm vào bề mặt trái đất với tốc độ $120\\ \\text{m/s}$. Tính động năng của mảnh vỡ này.",
+      "official_solution": "Động năng của mảnh vỡ khi va chạm vào bề mặt Trái Đất: $W_đ = \\frac{1}{2}mv^2 = \\frac{1}{2} \\cdot 1770 \\cdot 120^2 = 12744000\\ \\text{J} \\approx 12,7 \\cdot 10^6\\ \\text{J}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Động năng của vật có khối lượng $m$ chuyển động với tốc độ $v$: $W_đ = \\frac{1}{2}mv^2$.",
+      "final_answer": "$W_đ \\approx 12,7 \\cdot 10^6\\ \\text{J}$ (hoặc $12744000\\ \\text{J}$).",
+      "strategy_steps": [
+        "Bước 1: Áp dụng công thức tính động năng $W_đ = \\frac{1}{2}mv^2$.",
+        "Bước 2: Thay số tính toán và viết kết quả dưới dạng số chuẩn hoặc lũy thừa cơ số 10."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính trực tiếp từ công thức định nghĩa",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thay số và tính động năng",
+              "expected_outcome": "$W_đ = \\frac{1}{2} \\cdot 1770 \\cdot 120^2 = 12744000\\ \\text{J} \\approx 12,7 \\cdot 10^6\\ \\text{J}$ (hay $12,7\\ \\text{MJ}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên bình phương vận tốc khi tính động năng.",
+        "Sai sót khi nhân số lớn."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B25_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 25: Động năng, thế năng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-25-9-trang-48-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "công tối thiểu",
+        "bế em bé",
+        "độ tăng thế năng",
+        "đổi cm sang m"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 25: Động năng, thế năng. Bài tập tính công tối thiểu bố bế em bé 4,2 kg từ giường cao 40 cm lên độ cao 1,5 m với g = 9,8 m/s^2. Phương pháp: công tối thiểu bằng độ tăng thế năng A = mg(h2 - h1)."
+    },
+    "raw_data": {
+      "raw_problem": "Một em bé có khối lượng $4,2\\ \\text{kg}$ đang nằm trên giường có độ cao $40\\ \\text{cm}$ so với mặt sàn thì được bố bế lên đến độ cao $1,5\\ \\text{m}$ so với mặt sàn. Lấy gia tốc trọng trường $g = 9,8\\ \\text{m/s}^2$. Tính công tối thiểu mà người bố đã thực hiện.",
+      "official_solution": "Đổi $h_1 = 40\\ \\text{cm} = 0,4\\ \\text{m}$. Để nâng em bé lên đều (công tối thiểu), lực nâng cân bằng với trọng lượng. Công tối thiểu bằng độ tăng thế năng trọng trường: $A = \\Delta W_t = W_{t2} - W_{t1} = mg(h_2 - h_1) = 4,2 \\cdot 9,8 \\cdot (1,5 - 0,4) \\approx 45,3\\ \\text{J}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công tối thiểu để nâng đều một vật bằng độ tăng thế năng của vật trong trọng trường: $A_{\\text{min}} = mg(h_2 - h_1)$.",
+      "final_answer": "$A \\approx 45,3\\ \\text{J}$.",
+      "strategy_steps": [
+        "Bước 1: Đổi đơn vị độ cao ban đầu từ cm sang m: $40\\ \\text{cm} = 0,4\\ \\text{m}$.",
+        "Bước 2: Xác định độ chênh lệch độ cao $\\Delta h = h_2 - h_1$.",
+        "Bước 3: Tính công tối thiểu $A = mg\\Delta h$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính công nâng qua độ tăng thế năng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đổi đơn vị và xác định độ nâng cao",
+              "expected_outcome": "Đổi $h_1 = 0,4\\ \\text{m}$; độ cao nâng thêm $\\Delta h = 1,5 - 0,4 = 1,1\\ \\text{m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính công tối thiểu",
+              "expected_outcome": "Áp dụng $A = mg\\Delta h = 4,2 \\cdot 9,8 \\cdot 1,1 \\approx 45,3\\ \\text{J}$ (chính xác $45,276\\ \\text{J}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên trừ độ cao ban đầu của giường ($h_1 = 0,4\\ \\text{m}$) mà lấy luôn độ cao $1,5\\ \\text{m}$.",
+        "Quên đổi đơn vị cm sang m."
+      ]
+    }
+  }
+]

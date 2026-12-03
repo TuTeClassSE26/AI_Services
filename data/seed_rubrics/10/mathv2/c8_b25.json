@@ -1,0 +1,299 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C08_B25_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 8: Đại số tổ hợp",
+      "sub_topic": "Bài 25: Nhị thức Newton",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-8-13-trang-57-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "khai triển nhị thức Newton",
+        "công thức nhị thức Newton bậc 4 bậc 5",
+        "hệ số tổ hợp"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 25: Nhị thức Newton. Khai triển các đa thức: a) (x - 2)^4; b) (x + 2)^5; c) (2x + 3y)^4; d) (2x - y)^5. Phương pháp: áp dụng công thức nhị thức Newton với n = 4 và n = 5."
+    },
+    "raw_data": {
+      "raw_problem": "Khai triển các đa thức\na) (x – 2)^4;\nb) (x + 2)^5;\nc) (2x + 3y)^4;\nd) (2x – y)^5.",
+      "official_solution": "a) (x – 2)^4 = [x + (–2)]^4\n= C_4^0 x^4 + C_4^1 x^3 (–2) + C_4^2 x^2 (–2)^2 + C_4^3 x (–2)^3 + C_4^4 (–2)^4\n= x^4 – 8x^3 + 24x^2 – 32x + 16.\nb) (x + 2)^5\n= C_5^0 x^5 + C_5^1 x^4 . 2 + C_5^2 x^3 . 2^2 + C_5^3 x^2 . 2^3 + C_5^4 x . 2^4 + C_5^5 . 2^5\n= x^5 + 10x^4 + 40x^3 + 80x^2 + 80x + 32.\nc) (2x + 3y)^4\n= C_4^0 (2x)^4 + C_4^1 (2x)^3 (3y) + C_4^2 (2x)^2 (3y)^2 + C_4^3 (2x) (3y)^3 + C_4^4 (3y)^4\n= 16x^4 + 4 . 8x^3 . 3y + 6 . 4x^2 . 9y^2 + 4 . 2x . 27y^3 + 81y^4\n= 16x^4 + 96x^3 y + 216x^2 y^2 + 216xy^3 + 81y^4.\nd) (2x – y)^5 = [2x + (–y)]^5\n= C_5^0 (2x)^5 + C_5^1 (2x)^4 (–y) + C_5^2 (2x)^3 (–y)^2 + C_5^3 (2x)^2 (–y)^3 + C_5^4 (2x) (–y)^4 + C_5^5 (–y)^5\n= 32x^5 – 80x^4 y + 80x^3 y^2 – 40x^2 y^3 + 10xy^4 – y^5."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khai triển nhị thức Newton $(a + b)^n$ với $n = 4$ và $n = 5$",
+      "final_answer": "$a)$ $x^4 - 8x^3 + 24x^2 - 32x + 16$; $b)$ $x^5 + 10x^4 + 40x^3 + 80x^2 + 80x + 32$; $c)$ $16x^4 + 96x^3 y + 216x^2 y^2 + 216xy^3 + 81y^4$; $d)$ $32x^5 - 80x^4 y + 80x^3 y^2 - 40x^2 y^3 + 10xy^4 - y^5$",
+      "strategy_steps": [
+        "Xác định $a, b$ và bậc $n$ tương ứng trong mỗi biểu thức",
+        "Áp dụng công thức khai triển nhị thức Newton $(a + b)^n = \\sum_{k=0}^n C_n^k a^{n-k} b^k$",
+        "Khai triển lũy thừa, nhân hệ số và rút gọn đa thức"
+      ],
+      "methods": [
+        {
+          "method_name": "Khai triển theo công thức nhị thức Newton",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Khai triển đúng (x - 2)^4 = x^4 - 8x^3 + 24x^2 - 32x + 16",
+              "sub_points": 0.25
+            },
+            {
+              "step_description": "Ý b: Khai triển đúng (x + 2)^5 = x^5 + 10x^4 + 40x^3 + 80x^2 + 80x + 32",
+              "sub_points": 0.25
+            },
+            {
+              "step_description": "Ý c: Khai triển đúng (2x + 3y)^4 = 16x^4 + 96x^3 y + 216x^2 y^2 + 216xy^3 + 81y^4",
+              "sub_points": 0.25
+            },
+            {
+              "step_description": "Ý d: Khai triển đúng (2x - y)^5 = 32x^5 - 80x^4 y + 80x^3 y^2 - 40x^2 y^3 + 10xy^4 - y^5",
+              "sub_points": 0.25
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Sai dấu của các số hạng chứa lũy thừa bậc lẻ của số âm (ví dụ (-2)^3 = -8, (-y)^3 = -y^3)",
+        "Quên nâng lũy thừa hệ số của biến (ví dụ nhầm (2x)^4 thành 2x^4)"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C08_B25_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 8: Đại số tổ hợp",
+      "sub_topic": "Bài 25: Nhị thức Newton",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-8-14-trang-57-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "nhị thức Newton",
+        "hạng tử theo lũy thừa tăng dần",
+        "hạng tử thứ hai"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 25: Nhị thức Newton. Trong khai triển (5x - 2)^5, số mũ của x sắp xếp theo lũy thừa tăng dần, tìm hạng tử thứ hai. Phương pháp: viết ( -2 + 5x )^5, hạng tử thứ hai là C_5^1 (-2)^4 (5x) = 400x."
+    },
+    "raw_data": {
+      "raw_problem": "Trong khai triển của (5x – 2)^5, số mũ của x được sắp xếp theo luỹ thừa tăng dần, hãy tìm hạng tử thứ hai.",
+      "official_solution": "Để sắp xếp theo lũy thừa tăng dần của x, ta viết (5x – 2)^5 = (–2 + 5x)^5.\nÁp dụng công thức khai triển nhị thức Newton với a = –2 và b = 5x:\n(–2 + 5x)^5 = C_5^0 (–2)^5 + C_5^1 (–2)^4 (5x) + C_5^2 (–2)^3 (5x)^2 + C_5^3 (–2)^2 (5x)^3 + C_5^4 (–2) (5x)^4 + C_5^5 (5x)^5\n= –32 + 5 . 16 . 5x – 10 . 8 . 25x^2 + 10 . 4 . 125x^3 – 5 . 2 . 625x^4 + 3 125x^5\n= –32 + 400x – 2 000x^2 + 5 000x^3 – 6 250x^4 + 3 125x^5.\nVậy, hạng tử thứ hai trong khai triển theo số mũ tăng dần của x là 400x."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tìm số hạng trong khai triển nhị thức Newton sắp xếp theo thứ tự số mũ tăng dần của biến",
+      "final_answer": "$400x$",
+      "strategy_steps": [
+        "Đổi thứ tự biểu thức thành $(-2 + 5x)^5$ để các số hạng có bậc của x tăng dần ($x^0, x^1, x^2, \\dots$)",
+        "Xác định hạng tử thứ hai ứng với $k = 1$: $C_5^1 (-2)^4 (5x)$",
+        "Tính toán hệ số và kết luận hạng tử"
+      ],
+      "methods": [
+        {
+          "method_name": "Xác định số hạng theo số mũ tăng dần của biến",
+          "checkpoints": [
+            {
+              "step_description": "Viết nhị thức dưới dạng (-2 + 5x)^5 hoặc xác định số hạng thứ hai theo bậc tăng dần chứa x^1",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Thiết lập công thức C_5^1 (-2)^4 (5x)",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Tính đúng kết quả 400x",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy nhầm hạng tử thứ hai theo lũy thừa giảm dần (là -6250x^4) do không đọc kĩ yêu cầu 'lũy thừa tăng dần'",
+        "Tính sai dấu khi tính (-2)^4 = 16"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C08_B25_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 8: Đại số tổ hợp",
+      "sub_topic": "Bài 25: Nhị thức Newton",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-8-15-trang-57-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "nhị thức Newton",
+        "tính giá trị gần đúng",
+        "sai số tuyệt đối",
+        "1.03^4"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 25: Nhị thức Newton. Sử dụng ba số hạng đầu tiên trong khai triển của (1 + 0,03)^4 để tính giá trị gần đúng của 1,03^4 và xác định sai số tuyệt đối. Phương pháp: khai triển ba số hạng đầu được 1,1254, sai số tuyệt đối là 0,00010881."
+    },
+    "raw_data": {
+      "raw_problem": "Hãy sử dụng ba số hạng đầu tiên trong khai triển của (1 + 0,03)^4 để tính giá trị gần đúng của 1,03^4. Xác định sai số tuyệt đối.",
+      "official_solution": "Khai triển (1 + 0,03)^4 với a = 1, b = 0,03:\n(1 + 0,03)^4 = 1^4 + 4 . 1^3 . 0,03 + 6 . 1^2 . (0,03)^2 + 4 . 1 . (0,03)^3 + (0,03)^4.\nBa số hạng đầu tiên trong khai triển là:\n1^4 + 4 . 1^3 . 0,03 + 6 . 1^2 . (0,03)^2 = 1 + 0,12 + 6 . 0,0009 = 1 + 0,12 + 0,0054 = 1,1254.\nDo đó giá trị gần đúng của 1,03^4 là 1,1254.\nGiá trị đúng tính bằng máy tính là: 1,03^4 = 1,12550881.\nSai số tuyệt đối là:\nΔ = |1,1254 – 1,12550881| = 0,00010881."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng nhị thức Newton tính gần đúng và tính sai số tuyệt đối",
+      "final_answer": "Giá trị gần đúng: $1{,}1254$; Sai số tuyệt đối: $0{,}00010881$",
+      "strategy_steps": [
+        "Viết công thức khai triển của $(1 + 0{,}03)^4$ và lấy tổng ba số hạng đầu tiên",
+        "Tính giá trị gần đúng từ ba số hạng đó",
+        "Tính giá trị đúng $1{,}03^4$ và tính sai số tuyệt đối $|\\text{gần đúng} - \\text{đúng}|$"
+      ],
+      "methods": [
+        {
+          "method_name": "Tính giá trị gần đúng bằng nhị thức Newton",
+          "checkpoints": [
+            {
+              "step_description": "Xác định ba số hạng đầu: 1 + 4(0,03) + 6(0,03)^2",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Tính đúng giá trị gần đúng = 1,1254",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Tính đúng sai số tuyệt đối Δ = |1,1254 - 1,12550881| = 0,00010881",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai lũy thừa (0,03)^2 = 0,0009",
+        "Quên lấy trị tuyệt đối khi tính sai số tuyệt đối"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C08_B25_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 8: Đại số tổ hợp",
+      "sub_topic": "Bài 25: Nhị thức Newton",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-8-16-trang-57-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "nhị thức Newton",
+        "hạng tử không chứa x",
+        "số hạng độc lập với x"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 25: Nhị thức Newton. Xác định hạng tử không chứa x trong khai triển của (x + 2/x)^4. Phương pháp: khai triển số hạng tổng quát C_4^k x^(4-k) (2/x)^k, cho 4 - 2k = 0 suy ra k = 2, hạng tử không chứa x là 24."
+    },
+    "raw_data": {
+      "raw_problem": "Xác định hạng tử không chứa x trong khai triển của (x + 2/x)^4.",
+      "official_solution": "Áp dụng công thức khai triển nhị thức Newton cho (x + 2/x)^4:\n(x + 2/x)^4 = C_4^0 x^4 + C_4^1 x^3 (2/x) + C_4^2 x^2 (2/x)^2 + C_4^3 x (2/x)^3 + C_4^4 (2/x)^4\n= x^4 + 4x^3 . (2/x) + 6x^2 . (4/x^2) + 4x . (8/x^3) + (16/x^4)\n= x^4 + 8x^2 + 24 + 32/x^2 + 16/x^4.\nVậy hạng tử không chứa x trong khai triển là 24."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tìm số hạng không chứa biến (số hạng độc lập với biến) trong khai triển nhị thức Newton",
+      "final_answer": "$24$",
+      "strategy_steps": [
+        "Khai triển nhị thức Newton $(x + 2/x)^4$ theo công thức tổng quát",
+        "Rút gọn các số hạng",
+        "Xác định hạng tử có số mũ của x bằng 0 (hạng tử không chứa x)"
+      ],
+      "methods": [
+        {
+          "method_name": "Khai triển và tìm hạng tử độc lập với x",
+          "checkpoints": [
+            {
+              "step_description": "Viết đúng công thức khai triển nhị thức Newton cho (x + 2/x)^4",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Rút gọn các số hạng: x^4 + 8x^2 + 24 + 32/x^2 + 16/x^4",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Chỉ ra hạng tử không chứa x là 24",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên bình phương số 2 trong (2/x)^2 (nhầm thành 2/x^2 thay vì 4/x^2)",
+        "Nhầm lẫn giữa hệ số và hạng tử"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C08_B25_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 8: Đại số tổ hợp",
+      "sub_topic": "Bài 25: Nhị thức Newton",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-8-17-trang-57-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "khai triển đa thức ba số hạng",
+        "nhị thức Newton",
+        "(z^2 + 1 + 1/z)^4",
+        "nhóm số hạng"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 25: Nhị thức Newton. Khai triển đa thức (z^2 + 1 + 1/z)^4. Phương pháp: nhóm a = z^2 + 1 và b = 1/z, áp dụng công thức nhị thức Newton hai lần."
+    },
+    "raw_data": {
+      "raw_problem": "Khai triển (z^2 + 1 + 1/z)^4.",
+      "official_solution": "Đặt a = z^2 + 1 và b = 1/z. Khai triển theo công thức nhị thức Newton bậc 4:\n(a + b)^4 = a^4 + 4a^3 b + 6a^2 b^2 + 4a b^3 + b^4.\nTrong đó:\n- a^4 = (z^2 + 1)^4 = z^8 + 4z^6 + 6z^4 + 4z^2 + 1.\n- 4a^3 b = 4(z^2 + 1)^3 (1/z) = 4(z^6 + 3z^4 + 3z^2 + 1) (1/z) = 4z^5 + 12z^3 + 12z + 4/z.\n- 6a^2 b^2 = 6(z^2 + 1)^2 (1/z^2) = 6(z^4 + 2z^2 + 1) (1/z^2) = 6z^2 + 12 + 6/z^2.\n- 4a b^3 = 4(z^2 + 1) (1/z^3) = 4/z + 4/z^3.\n- b^4 = 1/z^4.\nCộng lại và thu gọn các hạng tử đồng dạng theo lũy thừa giảm dần của z:\n(z^2 + 1 + 1/z)^4 = z^8 + 4z^6 + 4z^5 + 6z^4 + 12z^3 + 10z^2 + 12z + 13 + 8/z + 6/z^2 + 4/z^3 + 1/z^4."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khai triển đa thức chứa 3 số hạng bằng phương pháp nhóm và áp dụng nhị thức Newton lặp",
+      "final_answer": "$z^8 + 4z^6 + 4z^5 + 6z^4 + 12z^3 + 10z^2 + 12z + 13 + \\frac{8}{z} + \\frac{6}{z^2} + \\frac{4}{z^3} + \\frac{1}{z^4}$",
+      "strategy_steps": [
+        "Nhóm đa thức thành tổng của hai số hạng: $a = z^2 + 1$ và $b = 1/z$",
+        "Áp dụng khai triển $(a + b)^4 = a^4 + 4a^3 b + 6a^2 b^2 + 4ab^3 + b^4$",
+        "Khai triển tiếp $(z^2 + 1)^4$, $(z^2 + 1)^3$, $(z^2 + 1)^2$ bằng nhị thức Newton",
+        "Nhân với các lũy thừa của $1/z$, cộng lại và rút gọn các hạng tử đồng dạng"
+      ],
+      "methods": [
+        {
+          "method_name": "Nhóm số hạng và khai triển nhị thức Newton hai lần",
+          "checkpoints": [
+            {
+              "step_description": "Nhóm a = z^2 + 1, b = 1/z và thiết lập công thức (a + b)^4",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Khai triển từng thành phần a^4, 4a^3 b, 6a^2 b^2, 4ab^3, b^4 chính xác",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Thu gọn đúng đa thức cuối cùng: z^8 + 4z^6 + 4z^5 + 6z^4 + 12z^3 + 10z^2 + 12z + 13 + 8/z + 6/z^2 + 4/z^3 + 1/z^4",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cộng nhầm các hạng tử đồng dạng (ví dụ 4/z + 4/z = 8/z, 4z^2 + 6z^2 = 10z^2, 1 + 12 = 13)",
+        "Bỏ sót số hạng khi nhân phân phối"
+      ]
+    }
+  }
+]

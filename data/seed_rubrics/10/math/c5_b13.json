@@ -1,0 +1,318 @@
+[
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C05_B13_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 13: Các số đặc trưng đo xu thế trung tâm",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-5-7-trang-82-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "số trung bình",
+        "trung vị",
+        "mốt",
+        "tứ phân vị",
+        "mẫu số liệu"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 5.7 thuộc Chương 5, Bài 13 về các số đặc trưng đo xu thế trung tâm. Bài toán yêu cầu tính số trung bình, trung vị, mốt và các tứ phân vị cho ba mẫu số liệu về điểm bóng rổ, giá giày và số kênh truyền hình. Phương pháp chính là sắp xếp số liệu theo thứ tự không giảm, tính trung bình cộng, xác định trung vị, mốt và chia mẫu thành hai nửa để tìm Q1, Q3."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm số trung bình, trung vị, mốt và tứ phân vị của mỗi mẫu số liệu sau đây: a) Số điểm mà năm vận động viên bóng rổ ghi được trong một trận đấu: 9; 8; 15; 8; 20. b) Giá của một số loại giày (đơn vị nghìn đồng): 350; 300; 650; 300; 450; 500; 300; 250. c) Số kênh được chiếu của một số hãng truyền hình cáp: 36; 38; 33; 34; 32; 30; 34; 35.",
+      "official_solution": "a) Với mẫu số liệu 9; 8; 15; 8; 20, tổng các giá trị là 60 nên số trung bình là $60:5=12$. Sắp xếp được $8;8;9;15;20$. Vì có 5 số liệu nên trung vị là $9$, do đó $Q_2=9$. Nửa dưới là $8;8$ nên $Q_1=8$. Nửa trên là $15;20$ nên $Q_3=17,5$. Giá trị xuất hiện nhiều nhất là $8$, nên mốt là $8$. b) Tổng các giá trị là $2800$ nghìn đồng nên số trung bình là $2800:8=350$ nghìn đồng. Sắp xếp được $250;300;300;300;350;450;500;650$. Trung vị là $(300+350):2=325$, nên $Q_2=325$. Nửa dưới $250;300;300;300$ có trung vị $Q_1=(300+300):2=300$. Nửa trên $350;450;500;650$ có trung vị $Q_3=(450+500):2=475$. Mốt là $300$. c) Tổng các giá trị là $272$, nên số trung bình là $272:8=34$. Sắp xếp được $30;32;33;34;34;35;36;38$. Trung vị là $(34+34):2=34$, nên $Q_2=34$. Nửa dưới $30;32;33;34$ cho $Q_1=(32+33):2=32,5$. Nửa trên $34;35;36;38$ cho $Q_3=(35+36):2=35,5$. Mốt là $34$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Số trung bình được tính bằng tổng các giá trị chia cho số lượng số liệu; trung vị được xác định sau khi sắp xếp mẫu; mốt là giá trị có tần số xuất hiện lớn nhất; $Q_1$, $Q_2$, $Q_3$ lần lượt là trung vị của mẫu phía dưới, toàn bộ mẫu và mẫu phía trên.",
+      "final_answer": "$a)$ Số trung bình $=12$, trung vị $=9$, mốt $=8$, $Q_1=8$, $Q_2=9$, $Q_3=17,5$; $b)$ Số trung bình $=350$ nghìn đồng, trung vị $=325$ nghìn đồng, mốt $=300$ nghìn đồng, $Q_1=300$, $Q_2=325$, $Q_3=475$; $c)$ Số trung bình $=34$, trung vị $=34$, mốt $=34$, $Q_1=32,5$, $Q_2=34$, $Q_3=35,5$.",
+      "strategy_steps": [
+        "Bước 1: Với từng mẫu số liệu, tính tổng các giá trị và chia cho số lượng số liệu để tìm số trung bình.",
+        "Bước 2: Sắp xếp từng mẫu theo thứ tự không giảm.",
+        "Bước 3: Xác định trung vị $Q_2$ dựa vào số lượng phần tử.",
+        "Bước 4: Chia mẫu thành hai nửa thích hợp và tính trung vị của mỗi nửa để xác định $Q_1$ và $Q_3$.",
+        "Bước 5: Đếm tần số xuất hiện của các giá trị để xác định mốt."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính các số đặc trưng đo xu thế trung tâm và tứ phân vị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Từ mẫu $9;8;15;8;20$, có $\\bar{x}=12$. Sau khi sắp xếp $8;8;9;15;20$, xác định $Q_2=9$, $Q_1=8$, $Q_3=(15+20):2=17,5$ và mốt là $8$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Từ mẫu $350;300;650;300;450;500;300;250$, có $\\bar{x}=350$. Sau khi sắp xếp $250;300;300;300;350;450;500;650$, xác định $Q_2=325$, $Q_1=300$, $Q_3=475$ và mốt là $300$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "Từ mẫu $36;38;33;34;32;30;34;35$, có $\\bar{x}=34$. Sau khi sắp xếp $30;32;33;34;34;35;36;38$, xác định $Q_2=34$, $Q_1=32,5$, $Q_3=35,5$ và mốt là $34$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không sắp xếp mẫu số liệu trước khi xác định trung vị và tứ phân vị.",
+        "Nhầm trung vị của mẫu có số phần tử chẵn với một giá trị nằm chính giữa.",
+        "Đưa $Q_2$ vào cả hai nửa khi xác định $Q_1$ và $Q_3$.",
+        "Nhầm mốt với trung vị hoặc số trung bình.",
+        "Quên đơn vị nghìn đồng trong mẫu giá giày."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C05_B13_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 13: Các số đặc trưng đo xu thế trung tâm",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-5-8-trang-82-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chọn số đặc trưng đo xu thế trung tâm",
+        "số trung bình",
+        "trung vị",
+        "giá trị bất thường",
+        "mẫu số liệu"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 5.8 yêu cầu lựa chọn số đặc trưng đo xu thế trung tâm phù hợp cho bốn mẫu số liệu: số mặt trăng của các hành tinh, số đường chuyền thành công, chỉ số IQ và sai số phép đo. Phương pháp là quan sát mức độ phân tán, sự xuất hiện của giá trị bất thường và tính số trung bình hoặc trung vị phù hợp."
+    },
+    "raw_data": {
+      "raw_problem": "Hãy chọn số đặc trưng đo xu thế trung tâm của mỗi mẫu số liệu sau. Giải thích và tính giá trị của số đặc trưng đó. a) Số mặt trăng đã biết của các hành tinh: $0;0;1;2;13;27;34;63$. b) Số đường chuyền thành công trong một trận đấu của một số cầu thủ bóng đá: $32;24;20;14;23$. c) Chỉ số IQ của một nhóm học sinh: $80;102;83;103;108;94;110;106;104;100$. d) Các sai số trong một phép đo: $10;15;18;15;14;13;42;15;12;14;42$.",
+      "official_solution": "a) Sắp xếp được $0;0;1;2;13;27;34;63$. Các số liệu tăng dần, không có giá trị bất thường nổi bật theo cách lựa chọn trong bài, nên dùng số trung bình. Ta có $\\bar{x}=(0+0+1+2+13+27+34+63):8=17,5$. Trung vị là $7,5$, chênh lệch đáng kể so với nhóm số liệu bên phải nên không được chọn làm đại diện tốt bằng số trung bình. b) Các giá trị $32;24;20;14;23$ tương đối gần nhau và không có giá trị lặp, nên chọn số trung bình. Ta có $\\bar{x}=(32+24+20+14+23):5=22,6$. c) Các chỉ số IQ không có giá trị quá khác biệt và không có giá trị trùng nhau, nên chọn số trung bình. Tổng các chỉ số là $990$, do đó $\\bar{x}=990:10=99$. d) Hai giá trị $42$ lớn hơn rõ rệt so với phần lớn các sai số còn lại và được xem là giá trị bất thường. Vì vậy nên chọn trung vị. Sắp xếp được $10;12;13;14;14;15;15;15;18;42;42$. Có 11 số liệu nên trung vị là giá trị thứ 6, bằng $15$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Việc chọn số đặc trưng đo xu thế trung tâm phụ thuộc vào dạng phân bố của mẫu: số trung bình phù hợp khi số liệu tương đối đồng đều và không có giá trị bất thường nổi bật; trung vị phù hợp khi mẫu có giá trị bất thường làm ảnh hưởng mạnh đến số trung bình.",
+      "final_answer": "$a)$ Chọn số trung bình, $\\bar{x}=17,5$; $b)$ Chọn số trung bình, $\\bar{x}=22,6$; $c)$ Chọn số trung bình, $\\bar{x}=99$; $d)$ Chọn trung vị, $M_e=15$.",
+      "strategy_steps": [
+        "Bước 1: Quan sát mức độ tập trung, phân tán và các giá trị bất thường của từng mẫu.",
+        "Bước 2: Với các mẫu không có giá trị bất thường nổi bật, chọn số trung bình và tính tổng chia cho số phần tử.",
+        "Bước 3: Với mẫu có giá trị bất thường, sắp xếp số liệu và chọn trung vị làm đại diện.",
+        "Bước 4: Tính và kết luận giá trị số đặc trưng cho từng ý."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lựa chọn số đặc trưng dựa trên đặc điểm mẫu số liệu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Dãy $0;0;1;2;13;27;34;63$ tăng dần; chọn số trung bình và tính $\\bar{x}=17,5$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Các số liệu $32;24;20;14;23$ tương đối gần nhau, không có giá trị lặp; chọn số trung bình và tính $\\bar{x}=22,6$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "Các chỉ số IQ không có giá trị bất thường nổi bật và không có giá trị trùng; chọn số trung bình, với tổng $990$ nên $\\bar{x}=99$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý d",
+              "expected_outcome": "Hai giá trị $42$ lớn bất thường so với các giá trị còn lại; chọn trung vị. Sau khi sắp xếp, giá trị thứ 6 là $15$, nên $M_e=15$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Luôn chọn số trung bình mà không xem xét giá trị bất thường.",
+        "Nhầm giá trị bất thường với mốt.",
+        "Tính sai tổng hoặc số lượng phần tử khi tính số trung bình.",
+        "Xác định sai vị trí trung vị khi mẫu có số phần tử lẻ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C05_B13_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 13: Các số đặc trưng đo xu thế trung tâm",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-5-9-trang-83-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "số học sinh giỏi Quốc gia",
+        "số trung bình",
+        "mốt",
+        "tứ phân vị",
+        "trung vị"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 5.9 cho mẫu số liệu về số học sinh giỏi Quốc gia của 10 trường và yêu cầu tính số trung bình, mốt, các tứ phân vị, đồng thời giải thích vì sao tứ phân vị thứ nhất trùng trung vị. Phương pháp là tính trung bình cộng, xác định giá trị có tần số lớn nhất, sắp xếp mẫu và tìm các trung vị của toàn bộ mẫu và hai nửa."
+    },
+    "raw_data": {
+      "raw_problem": "Số học sinh giỏi Quốc gia năm 2018 – 2019 của 10 trường Trung học phổ thông được cho như sau: $0;0;4;0;0;0;10;0;6;0$. a) Tìm số trung bình, mốt, các tứ phân vị của mẫu số liệu trên. b) Giải thích tại sao tứ phân vị thứ nhất và trung vị trùng nhau.",
+      "official_solution": "a) Tổng số học sinh là $20$ nên số trung bình là $20:10=2$. Giá trị $0$ xuất hiện nhiều nhất nên mốt là $0$. Sắp xếp mẫu được $0;0;0;0;0;0;0;4;6;10$. Vì có 10 số liệu, $Q_2=(0+0):2=0$. Nửa dưới gồm $0;0;0;0;0$ nên $Q_1=0$. Nửa trên gồm $0;0;4;6;10$ nên $Q_3=4$. b) Trong nửa số liệu bên trái của trung vị, tất cả các giá trị đều bằng $0$, vì vậy trung vị của nửa này cũng bằng $0$. Do đó $Q_1=Q_2=0$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tứ phân vị được xác định bằng trung vị của toàn bộ mẫu và của hai nửa mẫu; khi một nửa mẫu gồm toàn bộ các giá trị giống nhau thì tứ phân vị tương ứng bằng chính giá trị đó.",
+      "final_answer": "$a)$ Số trung bình $=2$, mốt $=0$, $Q_1=0$, $Q_2=0$, $Q_3=4$; $b)$ $Q_1$ trùng $Q_2$ vì nửa mẫu bên trái của trung vị đều gồm các giá trị $0$.",
+      "strategy_steps": [
+        "Bước 1: Tính tổng các số liệu và số trung bình.",
+        "Bước 2: Đếm tần số để xác định mốt.",
+        "Bước 3: Sắp xếp mẫu theo thứ tự không giảm.",
+        "Bước 4: Tìm $Q_2$ từ hai giá trị chính giữa.",
+        "Bước 5: Tìm $Q_1$ và $Q_3$ từ trung vị của hai nửa mẫu.",
+        "Bước 6: Giải thích sự trùng nhau của $Q_1$ và $Q_2$ dựa trên các giá trị trong nửa trái."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính trung bình, mốt và tứ phân vị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a - số trung bình",
+              "expected_outcome": "Tổng mẫu bằng $20$, có $10$ số liệu nên $\\bar{x}=20:10=2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý a - mốt",
+              "expected_outcome": "Giá trị $0$ xuất hiện nhiều nhất trong mẫu nên mốt là $0$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý a - các tứ phân vị",
+              "expected_outcome": "Sau khi sắp xếp $0;0;0;0;0;0;0;4;6;10$, có $Q_2=0$, $Q_1=0$ từ nửa dưới $0;0;0;0;0$, và $Q_3=4$ từ nửa trên $0;0;4;6;10$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Nửa mẫu bên trái của $Q_2$ là $0;0;0;0;0$, nên trung vị của nửa này bằng $0$. Vì $Q_2=0$ nên $Q_1=Q_2=0$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đếm sai số lần xuất hiện của $0$ khi tìm mốt.",
+        "Xác định sai hai giá trị chính giữa của mẫu có 10 phần tử.",
+        "Chia hai nửa mẫu không đúng khi tìm $Q_1$ và $Q_3$.",
+        "Không giải thích nguyên nhân $Q_1$ trùng $Q_2$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C05_B13_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 13: Các số đặc trưng đo xu thế trung tâm",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-5-10-trang-83-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "số chỗ ngồi sân vận động",
+        "số trung bình",
+        "trung vị",
+        "mốt",
+        "giá trị bất thường"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 5.10 yêu cầu phân tích ảnh hưởng của việc loại bỏ số chỗ ngồi của Sân vận động Quốc gia Mỹ Đình đối với số trung bình, trung vị và mốt của mẫu số liệu. Phương pháp là tính các số đặc trưng trước và sau khi loại bỏ giá trị 37 546, rồi so sánh sự thay đổi."
+    },
+    "raw_data": {
+      "raw_problem": "Bảng sau đây cho biết số chỗ ngồi của một số sân vận động được sử dụng trong Giải Bóng đá Vô địch Quốc gia Việt Nam năm 2018 (số liệu gần đúng): $20\\ 120;20\\ 120;21\\ 315;23\\ 405;37\\ 546$. Các giá trị số trung bình, trung vị, mốt bị ảnh hưởng thế nào nếu bỏ đi số liệu chỗ ngồi của Sân vận động Quốc gia Mỹ Đình?",
+      "official_solution": "Với đầy đủ 5 số liệu, tổng là $122\\ 506$ nên số trung bình là $122\\ 506:5=24\\ 501,2$. Dãy đã được sắp xếp theo thứ tự không giảm: $20\\ 120;20\\ 120;21\\ 315;23\\ 405;37\\ 546$. Vì có 5 số liệu nên trung vị là $21\\ 315$. Giá trị $20\\ 120$ xuất hiện nhiều nhất nên mốt là $20\\ 120$. Khi bỏ số liệu của Sân vận động Quốc gia Mỹ Đình, mẫu còn $20\\ 120;20\\ 120;21\\ 315;23\\ 405$. Tổng mới là $84\\ 960$, nên số trung bình là $84\\ 960:4=21\\ 240$. Vì có 4 số liệu, trung vị mới là $(20\\ 120+21\\ 315):2=20\\ 717,5$. Mốt vẫn là $20\\ 120$ vì giá trị này tiếp tục xuất hiện hai lần, nhiều hơn các giá trị khác. Do đó số trung bình giảm từ $24\\ 501,2$ xuống $21\\ 240$, trung vị giảm từ $21\\ 315$ xuống $20\\ 717,5$, còn mốt không thay đổi."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giá trị lớn bất thường có thể kéo số trung bình lên cao; khi loại bỏ giá trị đó, số trung bình và trung vị có thể thay đổi, trong khi mốt chỉ thay đổi nếu tần số xuất hiện lớn nhất thay đổi.",
+      "final_answer": "$a)$ Trước khi bỏ số liệu Mỹ Đình: số trung bình $=24\\ 501,2$, trung vị $=21\\ 315$, mốt $=20\\ 120$; $b)$ Sau khi bỏ số liệu Mỹ Đình $37\\ 546$: số trung bình $=21\\ 240$, trung vị $=20\\ 717,5$, mốt $=20\\ 120$; $c)$ Số trung bình và trung vị giảm, còn mốt không đổi.",
+      "strategy_steps": [
+        "Bước 1: Sắp xếp mẫu số liệu ban đầu và tính số trung bình, trung vị, mốt.",
+        "Bước 2: Xác định số liệu của Sân vận động Quốc gia Mỹ Đình là $37\\ 546$.",
+        "Bước 3: Loại bỏ giá trị $37\\ 546$ và lập mẫu số liệu mới.",
+        "Bước 4: Tính lại số trung bình của mẫu mới.",
+        "Bước 5: Tính lại trung vị của mẫu mới dựa trên 4 phần tử.",
+        "Bước 6: Xác định mốt mới và so sánh ba số đặc trưng trước và sau khi loại bỏ số liệu."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "So sánh số đặc trưng trước và sau khi loại bỏ giá trị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra mẫu ban đầu",
+              "expected_outcome": "Với mẫu $20\\ 120;20\\ 120;21\\ 315;23\\ 405;37\\ 546$, tính được số trung bình $24\\ 501,2$, trung vị $21\\ 315$ và mốt $20\\ 120$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra giá trị Mỹ Đình",
+              "expected_outcome": "Giá trị cần loại bỏ là $37\\ 546$, là số liệu lớn nhất trong mẫu.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra số trung bình sau khi loại bỏ",
+              "expected_outcome": "Mẫu mới có tổng $84\\ 960$ với 4 số liệu, nên số trung bình mới là $21\\ 240$, thấp hơn $24\\ 501,2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra trung vị sau khi loại bỏ",
+              "expected_outcome": "Mẫu mới là $20\\ 120;20\\ 120;21\\ 315;23\\ 405$, nên trung vị mới là $(20\\ 120+21\\ 315):2=20\\ 717,5$, thấp hơn $21\\ 315$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Kiểm tra mốt sau khi loại bỏ",
+              "expected_outcome": "$20\\ 120$ vẫn xuất hiện hai lần và nhiều hơn mọi giá trị khác, nên mốt vẫn là $20\\ 120$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Kiểm tra kết luận so sánh",
+              "expected_outcome": "Sau khi bỏ $37\\ 546$, số trung bình giảm từ $24\\ 501,2$ xuống $21\\ 240$, trung vị giảm từ $21\\ 315$ xuống $20\\ 717,5$, còn mốt giữ nguyên ở $20\\ 120$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên loại bỏ đúng giá trị $37\\ 546$ khi lập mẫu mới.",
+        "Tính trung vị của mẫu 4 phần tử như một giá trị duy nhất ở giữa.",
+        "Cho rằng mốt luôn thay đổi khi bỏ một phần tử.",
+        "Không so sánh trực tiếp giá trị trước và sau khi loại bỏ."
+      ]
+    }
+  }
+]

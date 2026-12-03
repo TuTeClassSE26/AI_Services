@@ -1,0 +1,577 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B19_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 19: Lực cản và lực nâng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-19-1-trang-35-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực cản không khí",
+        "lực cản của nước",
+        "hình dạng vật"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 19: Lực cản và lực nâng. Câu hỏi nêu ví dụ cho thấy lực cản của không khí và của nước phụ thuộc hình dạng vật. Ý chính: tờ giấy vo tròn rơi nhanh hơn tờ giấy phẳng; bơi dễ hơn lội khi nước ngập ngang bụng."
+    },
+    "raw_data": {
+      "raw_problem": "Hãy nêu một số ví dụ cho thấy lực cản của không khí và của nước phụ thuộc vào hình dạng của vật.",
+      "official_solution": "- Ví dụ cho thấy lực cản của không khí phụ thuộc vào hình dạng của vật: thả cùng lúc một tờ giấy được vo tròn, một tờ giấy để phẳng. Kết quả tờ giấy vo tròn rơi chạm đất trước so với tờ giấy để phẳng. Nguyên nhân là do tờ giấy để phẳng chịu tác dụng của lực cản không khí lớn hơn. - Ví dụ cho thấy lực cản của nước phụ thuộc vào hình dạng của vật: khi đi qua chỗ nước ngập ngang bụng, nếu bơi thì sẽ thấy dễ hơn so với việc lội. Nguyên nhân khi lội, hình dạng của cơ thể tiếp xúc với nước lớn hơn nên lực cản của nước tác dụng lên cơ thể lớn hơn. Chứng tỏ lực cản của không khí và của nước phụ thuộc vào hình dạng của vật."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lực cản của môi trường (không khí, nước) phụ thuộc hình dạng và diện tích mặt cản của vật: diện tích tiếp xúc theo hướng chuyển động càng lớn thì lực cản càng lớn.",
+      "final_answer": "Ví dụ về không khí: tờ giấy để phẳng rơi chậm hơn tờ giấy vo tròn vì chịu lực cản không khí lớn hơn. Ví dụ về nước: khi nước ngập ngang bụng, bơi dễ hơn lội vì khi lội diện tích cơ thể tiếp xúc với nước lớn hơn nên lực cản lớn hơn.",
+      "strategy_steps": [
+        "Bước 1: Nêu một ví dụ về lực cản không khí và giải thích bằng hình dạng vật.",
+        "Bước 2: Nêu một ví dụ về lực cản của nước và giải thích.",
+        "Bước 3: Kết luận lực cản phụ thuộc hình dạng của vật."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Nêu ví dụ và giải thích",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Ví dụ về lực cản không khí",
+              "expected_outcome": "Thả cùng lúc tờ giấy vo tròn và tờ giấy để phẳng: tờ vo tròn rơi chạm đất trước vì tờ giấy phẳng chịu lực cản không khí lớn hơn.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Ví dụ về lực cản của nước",
+              "expected_outcome": "Ở chỗ nước ngập ngang bụng, bơi dễ hơn lội vì khi lội diện tích cơ thể tiếp xúc với nước lớn hơn nên lực cản của nước lớn hơn.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nêu ví dụ nhưng không chỉ ra hình dạng làm thay đổi lực cản.",
+        "Cho rằng lực cản chỉ phụ thuộc khối lượng của vật."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B19_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 19: Lực cản và lực nâng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-19-2-trang-35-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực cản không khí",
+        "dù",
+        "nhảy dù"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 19: Lực cản và lực nâng. Câu hỏi hỏi lực không khí tác dụng lên dù khi người nhảy dù là lực cản hay lực nâng. Ý chính: là lực cản."
+    },
+    "raw_data": {
+      "raw_problem": "Khi một người nhảy dù thì lực không khí tác dụng lên dù là lực cản hay lực nâng?",
+      "official_solution": "Khi một người nhảy dù thì lực không khí tác dụng lên dù là lực cản."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lực cản của không khí ngược chiều chuyển động, làm giảm tốc độ rơi của người nhảy dù.",
+      "final_answer": "Lực không khí tác dụng lên dù là lực cản.",
+      "strategy_steps": [
+        "Bước 1: Xác định hướng chuyển động của dù (rơi xuống).",
+        "Bước 2: Kết luận lực không khí là lực cản (ngược chiều chuyển động)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân loại lực của không khí",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kết luận",
+              "expected_outcome": "Lực không khí tác dụng lên dù là lực cản (ngược chiều chuyển động rơi, làm giảm tốc độ rơi).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho rằng đó là lực nâng.",
+        "Không nêu được lực này ngược chiều chuyển động."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B19_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 19: Lực cản và lực nâng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-19-3-trang-35-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tên gọi các lực",
+        "lực đẩy Archimedes",
+        "lực ma sát",
+        "trọng lực",
+        "phản lực",
+        "lực căng",
+        "lực nâng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 19: Lực cản và lực nâng. Bài tập gọi tên sáu lực theo mô tả: lực của chất lỏng lên vật, lực làm mòn hai bề mặt, lực làm quả táo rơi, lực giữ người đứng yên, lực giữ quả cầu treo, lực do chênh lệch áp suất trên cánh máy bay. Đáp án gồm lực đẩy Archimedes, lực ma sát, trọng lực, phản lực, lực căng, lực nâng."
+    },
+    "raw_data": {
+      "raw_problem": "Gọi tên các lực sau: a) Lực do chất lỏng tác dụng lên một vật nằm trong lòng chất lỏng đứng yên. b) Lực làm mòn hai bề mặt tiếp xúc nhau. c) Lực tác dụng lên một quả táo chín rời cành làm nó rơi xuống đất. d) Lực giữ bạn đứng yên trên sàn nhà. e) Lực giữ quả cầu treo dưới một sợi dây khi cân bằng. g) Lực được tạo ra do sự chênh lệch áp suất giữa hai bề mặt ở phía trên và phía dưới cánh máy bay khi máy bay đang bay.",
+      "official_solution": "a) Lực đẩy Archimedes. b) Lực ma sát. c) Trọng lực. d) Phản lực. e) Lực căng. g) Lực nâng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mỗi loại lực có tên gọi riêng theo nguồn gốc và tác dụng: lực đẩy Archimedes (chất lỏng), lực ma sát (hai bề mặt tiếp xúc), trọng lực (Trái Đất hút), phản lực (mặt sàn), lực căng (dây), lực nâng (chênh lệch áp suất).",
+      "final_answer": "$a)$ Lực đẩy Archimedes; $b)$ Lực ma sát; $c)$ Trọng lực; $d)$ Phản lực; $e)$ Lực căng; $g)$ Lực nâng.",
+      "strategy_steps": [
+        "Bước 1: Xác định vật tác dụng và đối tượng chịu lực ở từng mô tả.",
+        "Bước 2: Gọi tên lực tương ứng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Nhận diện tên gọi các lực",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Lực do chất lỏng tác dụng lên vật trong lòng chất lỏng đứng yên là lực đẩy Archimedes.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Lực làm mòn hai bề mặt tiếp xúc nhau là lực ma sát.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "Lực làm quả táo rơi xuống đất là trọng lực.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý d",
+              "expected_outcome": "Lực giữ người đứng yên trên sàn nhà là phản lực của sàn.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Kiểm tra ý e",
+              "expected_outcome": "Lực giữ quả cầu treo cân bằng dưới sợi dây là lực căng dây.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Kiểm tra ý g",
+              "expected_outcome": "Lực do chênh lệch áp suất giữa mặt trên và mặt dưới cánh máy bay là lực nâng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lực đẩy Archimedes với lực nâng của cánh máy bay.",
+        "Nhầm phản lực với trọng lực của người.",
+        "Nhầm lực căng với trọng lực."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B19_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 19: Lực cản và lực nâng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-19-4-trang-36-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "biểu diễn lực",
+        "quả cầu lông",
+        "lực cản không khí",
+        "ném thẳng đứng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 19: Lực cản và lực nâng. Bài tập biểu diễn các lực tác dụng lên quả cầu lông ném thẳng đứng lên khi đi lên và khi rơi xuống. Ý chính: có trọng lực hướng xuống và lực cản không khí ngược chiều chuyển động (hướng xuống khi đi lên, hướng lên khi rơi xuống)."
+    },
+    "raw_data": {
+      "raw_problem": "Khi ném một quả cầu lông theo phương thẳng đứng lên cao trong không khí, hãy biểu diễn các lực tác dụng lên quả cầu lông khi nó a) di chuyển lên trên. b) rơi xuống dưới.",
+      "official_solution": "Lời giải gốc là hình vẽ: a) khi đi lên, quả cầu lông chịu trọng lực $\\vec{P}$ hướng xuống và lực cản không khí $\\vec{F}_C$ hướng xuống (ngược chiều chuyển động). b) khi rơi xuống, quả cầu lông chịu trọng lực $\\vec{P}$ hướng xuống và lực cản không khí $\\vec{F}_C$ hướng lên (ngược chiều chuyển động)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lực cản của không khí luôn ngược chiều chuyển động của vật; trọng lực luôn hướng xuống.",
+      "final_answer": "$a)$ Đi lên: $\\vec{P}$ hướng xuống, $\\vec{F}_C$ hướng xuống; $b)$ rơi xuống: $\\vec{P}$ hướng xuống, $\\vec{F}_C$ hướng lên.",
+      "strategy_steps": [
+        "Bước 1: Xác định các lực tác dụng lên quả cầu lông (trọng lực, lực cản không khí).",
+        "Bước 2: Xác định hướng lực cản ngược với chiều chuyển động trong từng giai đoạn.",
+        "Bước 3: Vẽ các vectơ lực tương ứng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Biểu diễn lực theo chiều chuyển động",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Ý a: đi lên",
+              "expected_outcome": "Có hai lực: trọng lực hướng xuống và lực cản không khí hướng xuống (ngược chiều chuyển động đi lên).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Ý b: rơi xuống",
+              "expected_outcome": "Có hai lực: trọng lực hướng xuống và lực cản không khí hướng lên (ngược chiều chuyển động đi xuống).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Vẽ lực cản cùng chiều chuyển động.",
+        "Quên vẽ lực cản không khí (chỉ vẽ trọng lực).",
+        "Vẽ lực cản hướng lên cả khi đi lên."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B19_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 19: Lực cản và lực nâng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-19-5-trang-36-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "rơi tự do",
+        "lực cản không khí",
+        "hòn đá lớn và nhỏ"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 19: Lực cản và lực nâng. Câu hỏi hỏi thả hai hòn đá lớn và nhỏ từ đỉnh toà nhà cao tầng thì hòn nào chạm đất trước. Ý chính: gần như cùng lúc vì trọng lượng lớn hơn rất nhiều lực cản không khí."
+    },
+    "raw_data": {
+      "raw_problem": "Nếu em thả rơi một hòn đá lớn và một hòn đá nhỏ từ đỉnh một toà nhà cao tầng thì hòn đá nào sẽ chạm đất trước? Hãy giải thích câu trả lời của em.",
+      "official_solution": "Hòn đá lớn và hòn đá nhỏ chạm đất gần như cùng một lúc. Vì khi đó trọng lượng của vật lớn hơn rất nhiều so với lực cản của không khí (lực cản coi không đáng kể)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khi lực cản không khí rất nhỏ so với trọng lực thì vật rơi gần như rơi tự do, gia tốc bằng $g$ không phụ thuộc khối lượng.",
+      "final_answer": "Hai hòn đá chạm đất gần như cùng một lúc vì trọng lượng của mỗi hòn lớn hơn rất nhiều so với lực cản của không khí (coi lực cản không đáng kể) nên cả hai rơi gần như tự do với cùng gia tốc.",
+      "strategy_steps": [
+        "Bước 1: Kết luận hai hòn đá chạm đất gần như cùng lúc.",
+        "Bước 2: Giải thích bằng trọng lực lớn hơn rất nhiều lực cản nên rơi gần như rơi tự do."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Rơi tự do và lực cản không đáng kể",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kết luận",
+              "expected_outcome": "Hòn đá lớn và hòn đá nhỏ chạm đất gần như cùng một lúc.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích",
+              "expected_outcome": "Trọng lượng của đá lớn hơn rất nhiều lực cản của không khí nên lực cản coi như không đáng kể, hai hòn đá rơi gần như rơi tự do với cùng gia tốc $g$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho rằng hòn đá lớn rơi nhanh hơn vì nặng hơn.",
+        "Cho rằng hòn đá nhỏ rơi nhanh hơn vì lực cản nhỏ hơn.",
+        "Không giải thích bằng lực cản không đáng kể."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B19_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 19: Lực cản và lực nâng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-19-6-trang-36-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực đẩy",
+        "lực cản",
+        "gia tốc",
+        "ô tô"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 19: Lực cản và lực nâng. Bài tập ô tô 550 kg (cả người), lực đẩy động cơ 300 N, tổng lực cản 200 N; biểu diễn hai lực và tính gia tốc. Phương pháp là hợp lực F = F đẩy - F cản rồi a = F/m."
+    },
+    "raw_data": {
+      "raw_problem": "Một chiếc xe ô tô có khối lượng tổng cộng người và xe là $550\\ \\text{kg}$ đang chuyển động trên mặt đường nằm ngang. Biết lực đẩy gây ra bởi động cơ tác dụng lên ô tô là $300\\ \\text{N}$ và tổng lực cản của môi trường lên ô tô là $200\\ \\text{N}$. Biểu diễn hai lực trên tác dụng lên ô tô và tính gia tốc của ô tô.",
+      "official_solution": "Hai lực được biểu diễn theo phương nằm ngang: lực đẩy hướng theo chiều chuyển động, lực cản ngược chiều chuyển động. Chọn chiều dương là chiều của lực đẩy, ta có: $F = F_{đẩy} - F_{cản} = 300 - 200 = 100\\ \\text{N}$ (cùng hướng với lực đẩy). $\\Rightarrow a = \\frac{F}{m} = \\frac{100}{550} \\approx 0,18\\ \\text{m/s}^2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Theo định luật 2 Newton, gia tốc bằng hợp lực chia khối lượng; lực cản ngược chiều lực đẩy nên hợp lực bằng hiệu hai độ lớn.",
+      "final_answer": "Hợp lực $F = 100\\ \\text{N}$ cùng hướng lực đẩy; gia tốc $a \\approx 0,18\\ \\text{m/s}^2$.",
+      "strategy_steps": [
+        "Bước 1: Biểu diễn lực đẩy (theo chiều chuyển động) và lực cản (ngược chiều).",
+        "Bước 2: Tính hợp lực $F = F_{đẩy} - F_{cản}$.",
+        "Bước 3: Tính $a = \\frac{F}{m}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Hợp lực và định luật 2 Newton",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Biểu diễn lực",
+              "expected_outcome": "Lực đẩy hướng theo chiều chuyển động; lực cản ngược chiều chuyển động (hai lực cùng phương ngược chiều).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính hợp lực",
+              "expected_outcome": "$F = 300 - 200 = 100\\ \\text{N}$, cùng hướng lực đẩy.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính gia tốc",
+              "expected_outcome": "$a = \\frac{100}{550} \\approx 0,18\\ \\text{m/s}^2$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cộng hai lực $300 + 200 = 500\\ \\text{N}$.",
+        "Dùng $a = \\frac{300}{550}$ (bỏ qua lực cản).",
+        "Vẽ lực cản cùng chiều lực đẩy."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B19_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 19: Lực cản và lực nâng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-19-7-trang-36-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực cản không khí",
+        "tốc độ tối đa",
+        "xe thể thao"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 19: Lực cản và lực nâng. Bài tập xe thể thao có lực đẩy tối đa 500 N, lực cản không khí F = 0,2 v^2; tìm tốc độ tối đa. Phương pháp là tốc độ tối đa khi lực cản bằng lực đẩy tối đa."
+    },
+    "raw_data": {
+      "raw_problem": "Lực đẩy tối đa có thể tác dụng lên một chiếc xe thể thao để nó chuyển động trên mặt đường nằm ngang là $500\\ \\text{N}$. Biết lực cản của không khí tác dụng lên xe phụ thuộc vào vận tốc ($v$) theo công thức $F = 0,2v^2$. Hãy xác định tốc độ tối đa của xe.",
+      "official_solution": "Áp dụng công thức: $F = 0,2v^2 \\Rightarrow v = \\sqrt{\\frac{F}{0,2}} = \\sqrt{\\frac{500}{0,2}} = 50\\ \\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xe đạt tốc độ tối đa khi lực cản của không khí cân bằng với lực đẩy tối đa của động cơ ($a = 0$): $0,2v^2 = 500$.",
+      "final_answer": "Tốc độ tối đa của xe $v = 50\\ \\text{m/s}$.",
+      "strategy_steps": [
+        "Bước 1: Nhận ra tốc độ tối đa khi hợp lực bằng 0 nên $F_{cản} = F_{đẩy\\ max} = 500\\ \\text{N}$.",
+        "Bước 2: Giải $0,2v^2 = 500$ để tính $v$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tốc độ tối đa khi lực cản cân bằng lực đẩy",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Điều kiện tốc độ tối đa",
+              "expected_outcome": "Hợp lực bằng 0 nên $F_{cản} = F_{đẩy\\ max} = 500\\ \\text{N}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tốc độ",
+              "expected_outcome": "$0,2v^2 = 500 \\Rightarrow v = \\sqrt{2500} = 50\\ \\text{m/s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên lấy căn bậc hai nên ra $v = 2500\\ \\text{m/s}$.",
+        "Chia $500$ cho $0,2$ mà không khai căn.",
+        "Không chỉ ra điều kiện cân bằng lực."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B19_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 19: Lực cản và lực nâng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-19-8-trang-36-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực nâng",
+        "máy bay",
+        "cân bằng lực",
+        "trọng lượng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 19: Lực cản và lực nâng. Bài tập máy bay 77 tấn bay ngang ở độ cao ổn định với tốc độ không đổi (Hình 19.1), tính lực nâng, g = 10 m/s2. Phương pháp là lực nâng cân bằng với trọng lượng."
+    },
+    "raw_data": {
+      "raw_problem": "Trên Hình 19.1 biểu diễn các vectơ lực tác dụng lên một máy bay đang bay ngang ở độ cao ổn định với tốc độ không đổi. Nếu khối lượng tổng cộng của máy bay là $77$ tấn thì lực nâng có độ lớn bằng bao nhiêu? Lấy $g = 10\\ \\text{m/s}^2$.",
+      "official_solution": "Lực nâng có độ lớn bằng trọng lượng của máy bay: $F_{nâng} = P = mg = 77000 \\cdot 10 = 770000\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Máy bay bay ngang ở độ cao ổn định với tốc độ không đổi nên hợp lực bằng 0: lực nâng cân bằng với trọng lực.",
+      "final_answer": "Lực nâng $F_{nâng} = 770000\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Nhận ra máy bay chuyển động thẳng đều nên các lực cân bằng.",
+        "Bước 2: Theo phương thẳng đứng $F_{nâng} = P = mg$ rồi thay số."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Cân bằng lực theo phương thẳng đứng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Điều kiện cân bằng",
+              "expected_outcome": "Máy bay bay đều ở độ cao ổn định nên theo phương thẳng đứng lực nâng bằng trọng lượng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính lực nâng",
+              "expected_outcome": "$F_{nâng} = mg = 77000 \\cdot 10 = 770000\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi 77 tấn ra $77000\\ \\text{kg}$.",
+        "Cho lực nâng bằng lực đẩy của động cơ.",
+        "Quên nhân với $g$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B19_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 19: Lực cản và lực nâng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-19-9-trang-37-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hợp lực",
+        "lực đẩy",
+        "lực ma sát",
+        "lực cản không khí",
+        "thuyền máy"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 19: Lực cản và lực nâng. Bài tập thuyền máy chạy về phía tây với lực đẩy 560 N, lực ma sát với nước 180 N, lực cản không khí 60 N hướng đông (Hình 19.2); biểu diễn các lực theo phương ngang và tính hợp lực. Phương pháp là chọn chiều dương theo chiều chuyển động rồi cộng đại số."
+    },
+    "raw_data": {
+      "raw_problem": "Một chiếc thuyền máy đang được lái về phía tây dọc theo một con sông. Lực đẩy gây ra bởi động cơ là $560\\ \\text{N}$ hướng về phía tây. Lực ma sát giữa thuyền và mặt nước là $180\\ \\text{N}$, lực cản của không khí lên thuyền là $60\\ \\text{N}$ hướng về phía đông (Hình 19.2). a) Biểu diễn các lực tác dụng lên thuyền theo phương ngang. b) Xác định lực tổng hợp tác dụng lên thuyền máy theo phương ngang.",
+      "official_solution": "a) Biểu diễn theo phương ngang: lực đẩy $560\\ \\text{N}$ hướng tây; lực ma sát $180\\ \\text{N}$ và lực cản không khí $60\\ \\text{N}$ cùng hướng đông (ngược chiều chuyển động). b) Chọn chiều dương là chiều chuyển động của con thuyền, ta có: $F_{hl} = 560 - 180 - 60 = 320\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các lực cùng phương được tổng hợp đại số sau khi chọn chiều dương; lực cản và lực ma sát ngược chiều chuyển động nên mang dấu âm.",
+      "final_answer": "$a)$ Lực đẩy $560\\ \\text{N}$ hướng tây; lực ma sát $180\\ \\text{N}$ và lực cản không khí $60\\ \\text{N}$ hướng đông; $b)$ hợp lực $F = 320\\ \\text{N}$ hướng tây.",
+      "strategy_steps": [
+        "Bước 1: Biểu diễn ba lực theo phương ngang đúng hướng.",
+        "Bước 2: Chọn chiều dương là chiều tây (chiều chuyển động).",
+        "Bước 3: Tính $F_{hl} = 560 - 180 - 60$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tổng hợp các lực cùng phương",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Lực đẩy 560 N hướng tây; lực ma sát 180 N và lực cản không khí 60 N hướng đông (ngược chiều chuyển động).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Chọn chiều dương là chiều chuyển động: $F_{hl} = 560 - 180 - 60 = 320\\ \\text{N}$, hướng tây.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cộng cả ba lực $560 + 180 + 60 = 800\\ \\text{N}$.",
+        "Chỉ trừ lực ma sát mà quên lực cản không khí.",
+        "Quên nêu hướng của hợp lực."
+      ]
+    }
+  }
+]

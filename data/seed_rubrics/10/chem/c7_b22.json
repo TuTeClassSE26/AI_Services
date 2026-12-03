@@ -1,0 +1,788 @@
+[
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_001",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-1-trang-68-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Ở trạng thái lỏng, giữa các phân tử hydrogen halide nào sau đây tạo được liên kết hydrogen mạnh?",
+      "options": {
+        "A": "$\\text{HCl}$",
+        "B": "$\\text{HBr}$",
+        "C": "$\\text{HF}$",
+        "D": "$\\text{HI}$"
+      },
+      "official_solution": "Đáp án đúng là: C\nFluorine có độ âm điện rất lớn (3,98) và bán kính nguyên tử nhỏ, do đó liên kết H-F phân cực rất mạnh, giữa các phân tử HF ở trạng thái lỏng hình thành liên kết hydrogen liên phân tử bền vững."
+    },
+    "distilled_rubric": {
+      "core_concept": "Liên kết hydrogen liên phân tử trong hydrogen halide",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $\\text{HF}$",
+      "explanation": "Trong số các hydrogen halide, chỉ có nguyên tử fluorine có độ âm điện đủ lớn và kích thước đủ nhỏ để tạo liên kết hydrogen liên phân tử mạnh ($\\... \\text{H}-\\text{F} \\... \\text{H}-\\text{F} \\...$).",
+      "common_pitfalls": "Nghĩ rằng các hydrogen halide khác như HCl hay HBr cũng tạo được liên kết hydrogen mạnh."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_002",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-2-trang-68-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Hydrogen halide nào sau đây có nhiệt độ sôi cao nhất ở áp suất thường?",
+      "options": {
+        "A": "$\\text{HCl}$",
+        "B": "$\\text{HBr}$",
+        "C": "$\\text{HF}$",
+        "D": "$\\text{HI}$"
+      },
+      "official_solution": "Đáp án đúng là: C\nHF có nhiệt độ sôi cao bất thường ($19,5^\\circ\\text{C}$) so với các hydrogen halide khác (đều có nhiệt độ sôi dưới $0^\\circ\\text{C}$) do giữa các phân tử HF hình thành liên kết hydrogen liên phân tử mạnh."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt độ sôi bất thường của HF do liên kết hydrogen",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $\\text{HF}$",
+      "explanation": "Mặc dù có khối lượng phân tử nhỏ nhất trong dãy nhưng HF lại có nhiệt độ sôi cao nhất ($19,5^\\circ\\text{C}$, trong khi HCl là $-85^\\circ\\text{C}$, HBr là $-67^\\circ\\text{C}$, HI là $-35^\\circ\\text{C}$) do cần năng lượng lớn để phá vỡ các liên kết hydrogen liên phân tử.",
+      "common_pitfalls": "Nghĩ rằng HI có khối lượng phân tử lớn nhất thì nhiệt độ sôi phải cao nhất."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_003",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-3-trang-68-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong dãy hydrogen halide, từ HF đến HI, độ bền liên kết biến đổi như thế nào?",
+      "options": {
+        "A": "Tăng dần",
+        "B": "Giảm dần",
+        "C": "Không đổi",
+        "D": "Tuần hoàn"
+      },
+      "official_solution": "Đáp án đúng là: B\nTừ F đến I, bán kính nguyên tử tăng dần làm độ dài liên kết H-X tăng dần, dẫn đến năng lượng liên kết giảm dần, do đó độ bền liên kết giảm dần từ HF đến HI."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy luật biến đổi độ bền liên kết H-X trong dãy hydrogen halide",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Giảm dần",
+      "explanation": "Độ dài liên kết tăng dần theo sự tăng bán kính nguyên tử của halogen ($r_{\\text{F}} < r_{\\text{Cl}} < r_{\\text{Br}} < r_{\\text{I}}$), năng lượng liên kết $E_b$ giảm dần từ $565\\text{ kJ/mol}$ (HF) xuống $299\\text{ kJ/mol}$ (HI), do đó độ bền liên kết nhiệt giảm dần.",
+      "common_pitfalls": "Nhầm lẫn giữa độ bền liên kết (giảm dần) với tính acid trong dung dịch nước (tăng dần)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_004",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-4-trang-68-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Dung dịch hydrohalic acid nào sau đây có tính acid yếu?",
+      "options": {
+        "A": "$\\text{HF}$",
+        "B": "$\\text{HCl}$",
+        "C": "$\\text{HBr}$",
+        "D": "$\\text{HI}$"
+      },
+      "official_solution": "Đáp án đúng là: A\nTrong dung dịch nước, HF phân li một phần (hằng số phân li acid nhỏ) nên là acid yếu. Các acid HCl, HBr, HI phân li hoàn toàn nên đều là các acid mạnh."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân loại độ mạnh của các hydrohalic acid",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $\\text{HF}$",
+      "explanation": "Hydrofluoric acid (HF) là acid yếu do liên kết H-F rất bền và liên kết hydrogen giữa các phân tử HF trong dung dịch cản trở sự phân li ion $\\text{H}^+$. Các dung dịch HCl, HBr, HI là các acid mạnh (tính acid tăng dần: $\\text{HF} \\ll \\text{HCl} < \\text{HBr} < \\text{HI}$).",
+      "common_pitfalls": "Nghĩ rằng do fluorine có độ âm điện lớn nhất nên HF phải là acid mạnh nhất."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_005",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-5-trang-68-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nhỏ vài giọt dung dịch nào sau đây vào dung dịch $\\text{AgNO}_3$ thu được kết tủa màu vàng nhạt?",
+      "options": {
+        "A": "$\\text{NaF}$",
+        "B": "$\\text{NaBr}$",
+        "C": "$\\text{NaCl}$",
+        "D": "$\\text{NaI}$"
+      },
+      "official_solution": "Đáp án đúng là: B\nKhi cho NaBr tác dụng với AgNO3 thu được kết tủa AgBr có màu vàng nhạt:\nNaBr + AgNO3 -> AgBr↓ (vàng nhạt) + NaNO3."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhận biết ion halide bằng dung dịch silver nitrate",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $\\text{NaBr}$",
+      "explanation": "Màu sắc kết tủa với ion $\\text{Ag}^+$: $\\text{AgF}$ tan (không kết tủa), $\\text{AgCl}$ kết tủa trắng, $\\text{AgBr}$ kết tủa vàng nhạt, $\\text{AgI}$ kết tủa vàng đậm. Do đó dung dịch $\\text{NaBr}$ tạo kết tủa màu vàng nhạt.",
+      "common_pitfalls": "Nhầm kết tủa vàng nhạt của AgBr với kết tủa vàng đậm của AgI."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_006",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-6-trang-68-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong điều kiện không có không khí, đinh sắt tác dụng với dung dịch $\\text{HCl}$ thu được sản phẩm là",
+      "options": {
+        "A": "$\\text{FeCl}_3$ và $\\text{H}_2$",
+        "B": "$\\text{FeCl}_3$ và $\\text{H}_2\\text{O}$",
+        "C": "$\\text{FeCl}_2$ và $\\text{H}_2\\text{O}$",
+        "D": "$\\text{FeCl}_2$ và $\\text{H}_2$"
+      },
+      "official_solution": "Đáp án đúng là: D\nPhương trình phản ứng: Fe + 2HCl -> FeCl2 + H2↑. Ion H+ trong dung dịch HCl chỉ oxi hóa Fe lên mức oxi hóa +2 (tạo muối iron(II) chloride và khí hydrogen)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng của hydrochloric acid với kim loại",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: $\\text{FeCl}_2$ và $\\text{H}_2$",
+      "explanation": "Kim loại Fe khi tác dụng với dung dịch acid loại 1 như HCl chỉ bị oxi hóa lên sắt(II) tạo muối $\\text{FeCl}_2$ và giải phóng khí $\\text{H}_2$ (khác với khi tác dụng với khí $\\text{Cl}_2$ khô nung nóng oxi hóa lên $\\text{FeCl}_3$).",
+      "common_pitfalls": "Nhầm sản phẩm thành muối sắt(III) $\\text{FeCl}_3$."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_007",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-7-trang-68-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Hydrohalic acid thường được dùng để đánh sạch bề mặt kim loại trước khi sơn, hàn, mạ điện là",
+      "options": {
+        "A": "$\\text{HF}$",
+        "B": "$\\text{HBr}$",
+        "C": "$\\text{HI}$",
+        "D": "$\\text{HCl}$"
+      },
+      "official_solution": "Đáp án đúng là: D\nHydrochloric acid (HCl) được dùng phổ biến trong công nghiệp luyện kim để tẩy gỉ, đánh sạch lớp oxide kim loại trên bề mặt thép trước khi sơn, mạ, hàn."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng thực tế của hydrochloric acid trong công nghiệp",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: $\\text{HCl}$",
+      "explanation": "Dung dịch $\\text{HCl}$ phản ứng nhanh với các màng gỉ sắt oxide ($\\text{Fe}_2\\text{O}_3, \\text{Fe}_3\\text{O}_4, \\text{FeO}$) tạo muối tan và nước, làm sạch bề mặt kim loại hiệu quả với chi phí rẻ.",
+      "common_pitfalls": "Nhầm với HF (dùng ăn mòn thủy tinh)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_008",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-8-trang-68-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Hydrohalic acid được dùng làm nguyên liệu để sản xuất hợp chất chống dính teflon là",
+      "options": {
+        "A": "$\\text{HF}$",
+        "B": "$\\text{HCl}$",
+        "C": "$\\text{HBr}$",
+        "D": "$\\text{HI}$"
+      },
+      "official_solution": "Đáp án đúng là: A\nHydrofluoric acid (HF) là nguyên liệu cơ bản trong công nghiệp để tổng hợp chất chống dính teflon (polytetrafluoroethylene - PTFE) và chất làm lạnh."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng của hydrofluoric acid",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $\\text{HF}$",
+      "explanation": "Teflon là polyme chứa fluorine ($(-\\text{CF}_2-\\text{CF}_2-)_n$), được sản xuất từ nguyên liệu ban đầu có nguồn gốc từ acid $\\text{HF}$.",
+      "common_pitfalls": "Nhầm với $\\text{HCl}$ do tính phổ biến của $\\text{HCl}$."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_009",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-9-trang-68-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Dung dịch nào sau đây có thể phân biệt được các ion $\\text{F}^-$, $\\text{Cl}^-$, $\\text{Br}^-$, $\\text{I}^-$ trong dung dịch muối?",
+      "options": {
+        "A": "$\\text{Ba(OH)}_2$",
+        "B": "$\\text{Ca(OH)}_2$",
+        "C": "$\\text{AgNO}_3$",
+        "D": "$\\text{NaOH}$"
+      },
+      "official_solution": "Đáp án đúng là: C\nDùng dung dịch AgNO3 để phân biệt:\n- F-: Không có hiện tượng (AgF tan).\n- Cl-: Xuất hiện kết tủa trắng AgCl.\n- Br-: Xuất hiện kết tủa vàng nhạt AgBr.\n- I-: Xuất hiện kết tủa vàng đậm AgI."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thuốc thử đặc trưng nhận biết các ion halide",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $\\text{AgNO}_3$",
+      "explanation": "Thuốc thử $\\text{AgNO}_3$ tạo các hiện tượng khác biệt đặc trưng với 4 ion halide: không kết tủa ($\\text{F}^-$), kết tủa trắng ($\\text{Cl}^-$), kết tủa vàng nhạt ($\\text{Br}^-$), kết tủa vàng đậm ($\\text{I}^-$).",
+      "common_pitfalls": "Chọn dung dịch kiềm (không tạo kết tủa phân biệt với các anion halide)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_010",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-10-trang-68-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "KBr thể hiện tính khử khi đun nóng với dung dịch nào sau đây?",
+      "options": {
+        "A": "$\\text{HCl}$",
+        "B": "$\\text{H}_2\\text{SO}_4\\text{ đặc}$",
+        "C": "$\\text{H}_3\\text{PO}_4$",
+        "D": "$\\text{HNO}_3\\text{ loãng}$"
+      },
+      "official_solution": "Đáp án đúng là: B\nKhi đun nóng với dung dịch H2SO4 đặc, ion Br- có tính khử mạnh khử S(+6) xuống S(+4) trong SO2, bản thân Br- bị oxi hóa thành đơn chất Br2 màu nâu đỏ:\n2KBr + 2H2SO4 (đặc) -> K2SO4 + Br2 + SO2↑ + 2H2O."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính khử của ion halide với sulfuric acid đặc",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $\\text{H}_2\\text{SO}_4\\text{ đặc}$",
+      "explanation": "Ion $\\text{Br}^-$ có tính khử đủ mạnh để bị oxi hóa bởi $\\text{H}_2\\text{SO}_4$ đặc nóng tạo khí $\\text{SO}_2$ và hơi $\\text{Br}_2$ màu nâu đỏ, thể hiện rõ tính khử của muối bromide.",
+      "common_pitfalls": "Nhầm với acid HCl (không có tính oxi hóa đối với ion bromide)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_011",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-11-trang-69-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong dãy hydrogen halide, từ $\\text{HCl}$ đến $\\text{HI}$, nhiệt độ sôi tăng dần chủ yếu do nguyên nhân nào sau đây?",
+      "options": {
+        "A": "tương tác van der Waals giữa các phân tử tăng dần.",
+        "B": "độ phân cực liên kết tăng.",
+        "C": "khối lượng phân tử giảm.",
+        "D": "bán kính nguyên tử giảm."
+      },
+      "official_solution": "Đáp án đúng là: A\nTừ HCl đến HI, kích thước phân tử và số lượng electron trong phân tử tăng lên, làm tăng độ phân cực tạm thời và làm tăng tương tác van der Waals giữa các phân tử, dẫn đến nhiệt độ sôi tăng dần."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giải thích sự biến đổi nhiệt độ sôi từ HCl đến HI theo tương tác van der Waals",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: tương tác van der Waals giữa các phân tử tăng dần.",
+      "explanation": "Đi từ $\\text{HCl}$ đến $\\text{HI}$, không có liên kết hydrogen liên phân tử, yếu tố quyết định nhiệt độ sôi là lực tương tác van der Waals. Vì số electron và kích thước phân tử tăng từ $\\text{HCl}$ đến $\\text{HI}$, tương tác van der Waals tăng dần dẫn đến nhiệt độ sôi tăng dần.",
+      "common_pitfalls": "Nghĩ rằng do liên kết cộng hóa trị bên trong phân tử bền hơn."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_012",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-12-trang-69-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong dãy hydrogen halide, từ HF đến HI, độ phân cực của liên kết biến đổi như thế nào?",
+      "options": {
+        "A": "tăng dần",
+        "B": "không đổi",
+        "C": "giảm dần",
+        "D": "tuần hoàn"
+      },
+      "official_solution": "Đáp án đúng là: C\nĐộ âm điện giảm dần từ F (3,98) đến I (2,66) trong khi độ âm điện của H không đổi (2,20). Do đó hiệu độ âm điện giữa halogen và hydrogen giảm dần, làm độ phân cực của liên kết H-X giảm dần từ HF đến HI."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sự biến đổi độ phân cực của liên kết H-X",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: giảm dần",
+      "explanation": "Hiệu độ âm điện: $\\Delta \\chi(\\text{H}-\\text{F}) = 1,78 > \\Delta \\chi(\\text{H}-\\text{Cl}) = 0,96 > \\Delta \\chi(\\text{H}-\\text{Br}) = 0,76 > \\Delta \\chi(\\text{H}-\\text{I}) = 0,46$. Do đó độ phân cực của liên kết giảm dần từ HF đến HI.",
+      "common_pitfalls": "Nhầm lẫn độ phân cực liên kết với tính acid."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_013",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-13-trang-69-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Hydrochloric acid đặc thể hiện tính khử khi tác dụng với chất nào sau đây?",
+      "options": {
+        "A": "$\\text{Fe}$",
+        "B": "$\\text{CuO}$",
+        "C": "$\\text{CaCO}_3$",
+        "D": "$\\text{MnO}_2$"
+      },
+      "official_solution": "Đáp án đúng là: D\nPhản ứng: MnO2 + 4HCl (đặc) -> MnCl2 + Cl2↑ + 2H2O. Số oxi hóa của Cl tăng từ -1 lên 0 trong Cl2, do đó HCl thể hiện tính khử."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính khử của hydrochloric acid khi tác dụng với chất oxi hóa mạnh",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: $\\text{MnO}_2$",
+      "explanation": "Khi tác dụng với các chất oxi hóa mạnh như $\\text{MnO}_2, \\text{KMnO}_4, \\text{KClO}_3$, ion $\\text{Cl}^-$ trong $\\text{HCl}$ bị oxi hóa lên đơn chất $\\text{Cl}_2$, thể hiện tính khử của acid.",
+      "common_pitfalls": "Nhầm với phản ứng giữa Fe và HCl (trong đó H+ thể hiện tính oxi hóa, Fe là chất khử)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_014",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-14-trang-69-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Hydrochloric acid loãng thể hiện tính oxi hóa khi tác dụng với chất nào sau đây?",
+      "options": {
+        "A": "$\\text{Fe}_2\\text{O}_3$",
+        "B": "$\\text{Fe}$",
+        "C": "$\\text{NaOH}$",
+        "D": "$\\text{AgNO}_3$"
+      },
+      "official_solution": "Đáp án đúng là: B\nPhản ứng: Fe + 2HCl -> FeCl2 + H2↑. Ion H+ trong HCl có số oxi hóa giảm từ +1 xuống 0 trong H2 (nhận electron), do đó HCl thể hiện tính oxi hóa."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính oxi hóa của ion H+ trong hydrochloric acid",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $\\text{Fe}$",
+      "explanation": "Khi phản ứng với kim loại đứng trước hydrogen trong dãy hoạt động hóa học, ion $\\text{H}^+$ của acid nhận electron để tạo khí $\\text{H}_2$, thể hiện tính oxi hóa.",
+      "common_pitfalls": "Nhầm các phản ứng trao đổi (với NaOH, CuO, AgNO3) là phản ứng oxi hóa - khử."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_015",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-15-trang-69-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Thuốc thử nào sau đây phân biệt được hai dung dịch $\\text{HCl}$ và $\\text{NaCl}$?",
+      "options": {
+        "A": "$\\text{AgNO}_3$",
+        "B": "$\\text{BaCl}_2$",
+        "C": "Quỳ tím",
+        "D": "Phenolphthalein"
+      },
+      "official_solution": "Đáp án đúng là: C\nQuỳ tím chuyển sang màu đỏ khi gặp dung dịch acid HCl, và không đổi màu khi gặp dung dịch muối trung tính NaCl."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân biệt dung dịch acid và dung dịch muối halide bằng chỉ thị màu",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Quỳ tím",
+      "explanation": "$\\text{HCl}$ có môi trường acid làm quỳ tím hóa đỏ; $\\text{NaCl}$ là muối tạo bởi base mạnh và acid mạnh có môi trường trung tính ($\text{pH} \\approx 7$) không làm đổi màu quỳ tím. Dùng $\\text{AgNO}_3$ cả hai đều cho kết tủa trắng $\\text{AgCl}$ nên không phân biệt được.",
+      "common_pitfalls": "Chọn thuốc thử $\\text{AgNO}_3$ mà không nhận ra cả hai chất đều có chứa ion chloride $\\text{Cl}^-$."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_016",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-16-trang-69-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Dung dịch HF có khả năng ăn mòn thủy tinh là do xảy ra phản ứng hóa học nào sau đây?",
+      "options": {
+        "A": "$\\text{SiO}_2 + 4\\text{HF} \\rightarrow \\text{SiF}_4 + 2\\text{H}_2\\text{O}$",
+        "B": "$\\text{SiO}_2 + 2\\text{HF} \\rightarrow \\text{SiF}_2 + \\text{H}_2\\text{O}_2$",
+        "C": "$\\text{Si} + 4\\text{HF} \\rightarrow \\text{SiF}_4 + 2\\text{H}_2$",
+        "D": "$\\text{Na}_2\\text{SiO}_3 + 2\\text{HF} \\rightarrow 2\\text{NaF} + \\text{H}_2\\text{SiO}_3$"
+      },
+      "official_solution": "Đáp án đúng là: A\nThành phần chính của thủy tinh là silicon dioxide (SiO2). HF tác dụng hòa tan SiO2 theo phản ứng: SiO2 + 4HF -> SiF4↑ + 2H2O (silicon tetrafluoride dạng khí), do đó HF có tính chất đặc biệt là ăn mòn thủy tinh."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khả năng ăn mòn thủy tinh của hydrofluoric acid",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $\\text{SiO}_2 + 4\\text{HF} \\rightarrow \\text{SiF}_4 + 2\\text{H}_2\\text{O}$",
+      "explanation": "Liên kết Si-F rất bền vững nên $\\text{SiO}_2$ dễ dàng phản ứng với acid $\\text{HF}$ tạo khí $\\text{SiF}_4$ và $\\text{H}_2\\text{O}$, làm thủy tinh bị ăn mòn. Vì vậy acid HF phải được đựng trong chai nhựa chuyên dụng bằng polyethylene hoặc teflon, không được đựng trong bình thủy tinh.",
+      "common_pitfalls": "Nhầm công thức silicon tetrafluoride $\\text{SiF}_4$ thành $\\text{SiF}_2$."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_017",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-17-trang-69-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong dãy hydrohalic acid, từ HF đến HI, tính acid tăng dần do nguyên nhân chính là",
+      "options": {
+        "A": "độ phân cực liên kết tăng dần.",
+        "B": "tương tác van der Waals tăng dần.",
+        "C": "độ âm điện của halogen tăng dần.",
+        "D": "độ bền liên kết H-X giảm dần."
+      },
+      "official_solution": "Đáp án đúng là: D\nTừ HF đến HI, bán kính nguyên tử halogen tăng làm độ dài liên kết H-X tăng, năng lượng liên kết H-X giảm mạnh (độ bền liên kết giảm dần), phân tử càng dễ bị phân li ra ion H+ trong dung dịch nước, do đó tính acid tăng dần."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nguyên nhân biến đổi tính acid của hydrohalic acid",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: độ bền liên kết H-X giảm dần.",
+      "explanation": "Khả năng phân li giải phóng proton $\\text{H}^+$ trong dung dịch phụ thuộc trực tiếp vào năng lượng liên kết $\\text{H}-\\text{X}$. Năng lượng liên kết giảm mạnh từ $565\\text{ kJ/mol}$ (HF) xuống $299\\text{ kJ/mol}$ (HI), làm cho liên kết $\\text{H}-\\text{X}$ càng lỏng lẻo và dễ phân li, dẫn đến tính acid tăng dần: $\\text{HF} < \\text{HCl} < \\text{HBr} < \\text{HI}$.",
+      "common_pitfalls": "Nhầm lẫn nguyên nhân do độ phân cực liên kết (thực tế độ phân cực giảm dần từ HF đến HI)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_018",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-18-trang-69-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho muối halide nào sau đây tác dụng với dung dịch $\\text{H}_2\\text{SO}_4$ đặc, nóng thì chỉ xảy ra phản ứng trao đổi?",
+      "options": {
+        "A": "$\\text{NaBr}$",
+        "B": "$\\text{NaI}$",
+        "C": "$\\text{NaCl}$",
+        "D": "$\\text{KBr}$"
+      },
+      "official_solution": "Đáp án đúng là: C\nIon Cl- có tính khử yếu nên không khử được H2SO4 đặc, do đó chỉ xảy ra phản ứng trao đổi tạo khí HCl (phương pháp sulfate điều chế HCl): NaCl (rắn) + H2SO4 (đặc) -> NaHSO4 + HCl↑."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp sulfate điều chế hydrogen chloride và phản ứng của muối halide với H2SO4 đặc",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $\\text{NaCl}$",
+      "explanation": "Muối NaBr và NaI có tính khử mạnh, khi gặp $\\text{H}_2\\text{SO}_4$ đặc nóng sẽ xảy ra phản ứng oxi hóa - khử tạo $\\text{Br}_2$ và $\\text{I}_2$. Muối $\\text{NaCl}$ không thể hiện tính khử với $\\text{H}_2\\text{SO}_4$ nên chỉ xảy ra phản ứng trao đổi.",
+      "common_pitfalls": "Nghĩ rằng NaBr cũng chỉ xảy ra phản ứng trao đổi tương tự NaCl."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_019",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-19-trang-70-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu nào sau đây không đúng?",
+      "options": {
+        "A": "Dung dịch HF có khả năng ăn mòn thủy tinh.",
+        "B": "Dung dịch AgNO3 tác dụng với dung dịch NaCl tạo kết tủa trắng.",
+        "C": "Dung dịch AgNO3 tác dụng với dung dịch NaI tạo kết tủa vàng đậm.",
+        "D": "Dung dịch NaF tạo kết tủa trắng với dung dịch AgNO3."
+      },
+      "official_solution": "Đáp án đúng là: D\nPhát biểu D sai vì muối AgF tan rất tốt trong nước, do đó khi cho dung dịch NaF tác dụng với dung dịch AgNO3 thì không xuất hiện kết tủa."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ tan đặc trưng của muối silver fluoride so với các silver halide khác",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Dung dịch NaF tạo kết tủa trắng với dung dịch AgNO3.",
+      "explanation": "Trong số các silver halide, $\\text{AgF}$ là chất tan tốt trong nước, không tạo kết tủa. Các chất $\\text{AgCl}$ (trắng), $\\text{AgBr}$ (vàng nhạt), $\\text{AgI}$ (vàng đậm) đều là các kết tủa không tan trong nước và acid mạnh.",
+      "common_pitfalls": "Suy diễn tương tự các muối halide khác rằng AgF cũng là kết tủa không tan."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_020",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-20-trang-70-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Dung dịch nào sau đây có thể phân biệt hai dung dịch $\\text{NaF}$ và $\\text{NaCl}$?",
+      "options": {
+        "A": "$\\text{NaOH}$",
+        "B": "$\\text{HCl}$",
+        "C": "$\\text{AgNO}_3$",
+        "D": "$\\text{Ba(OH)}_2$"
+      },
+      "official_solution": "Đáp án đúng là: C\nDùng dung dịch AgNO3:\n- Dung dịch NaCl tạo kết tủa trắng AgCl (Ag+ + Cl- -> AgCl↓).\n- Dung dịch NaF không có hiện tượng do AgF tan tốt trong nước."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân biệt muối fluoride và chloride",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $\\text{AgNO}_3$",
+      "explanation": "Thuốc thử $\\text{AgNO}_3$ cho kết tủa trắng với $\\text{NaCl}$ nhưng không tạo kết tủa với $\\text{NaF}$ vì $\\text{AgF}$ tan hoàn toàn trong nước.",
+      "common_pitfalls": "Nhầm tưởng $\\text{Ba(OH)}_2$ tạo kết tủa với fluoride."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_021",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-21-trang-70-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Thực hiện thí nghiệm thử tính tan của hydrogen chloride theo các bước sau:\n- Bước 1: Chuẩn bị một bình khô chứa khí $\\text{HCl}$, đậy bình bằng nút cao su có ống thủy tinh vuốt nhọn xuyên qua và một chậu nước có pha vài giọt quỳ tím.\n- Bước 2: Nhúng đầu ống thủy tinh vào chậu nước, thấy nước trong chậu phun mạnh vào bình thành các tia nước có màu đỏ.\na) Hiện tượng nước phun vào bình cho thấy áp suất khí trong bình đã tăng hay giảm rất nhanh? Giải thích.\nb) Sự biến đổi áp suất như vậy đã chứng tỏ tính chất gì của khí $\\text{HCl}$?",
+      "official_solution": "a) Hiện tượng nước phun mạnh vào bình chứng tỏ áp suất khí trong bình đã giảm rất nhanh.\nGiải thích: Khí HCl tiếp xúc với nước ở đầu ống thủy tinh và hòa tan cực kì nhanh, làm giảm đột ngột số mol khí trong bình kín, dẫn đến áp suất khí bên trong bình giảm mạnh so với áp suất khí quyển bên ngoài. Áp suất khí quyển ép nước từ chậu phun mạnh qua ống thủy tinh vào bình.\nb) Sự giảm áp suất rất nhanh chứng tỏ khí hydrogen chloride tan rất nhiều và rất nhanh trong nước (ở điều kiện thường, 1 lít nước có thể hòa tan tới gần 500 lít khí HCl tạo dung dịch hydrochloric acid có tính acid làm quỳ tím chuyển màu đỏ)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính tan cực tốt của khí hydrogen chloride trong nước và cơ chế chênh lệch áp suất",
+      "final_answer": "$a)$ Áp suất khí trong bình giảm rất nhanh do khí $\\text{HCl}$ hòa tan nhanh vào nước tạo khoảng chân không tương đối; $b)$ Chứng tỏ khí $\\text{HCl}$ tan rất nhiều và rất nhanh trong nước.",
+      "strategy_steps": [
+        "Ý a: Xác định đúng áp suất khí trong bình giảm rất nhanh.",
+        "Ý a: Giải thích cơ chế chênh lệch áp suất giữa bên trong bình và áp suất khí quyển bên ngoài.",
+        "Ý b: Kết luận tính chất vật lý đặc trưng: khí HCl tan rất nhiều và rất nhanh trong nước."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập hydrogen halide và muối halide",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Khẳng định đúng áp suất trong bình giảm rất nhanh"
+            },
+            {
+              "step_description": "Ý a: Giải thích chính xác: khí HCl hòa tan làm số mol khí giảm đột ngột, áp suất khí quyển bên ngoài lớn hơn đẩy nước phun vào"
+            },
+            {
+              "step_description": "Ý b: Nêu đúng kết luận: chứng tỏ khí HCl tan rất nhiều và rất nhanh trong nước"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nghĩ rằng áp suất trong bình tăng lên đẩy nước; quên không giải thích nguyên nhân do HCl tan nhiều làm giảm số mol khí."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_022",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-22-trang-70-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong cơ thể người, dịch vị dạ dày có môi trường acid ($\\text{HCl}$), $\\text{pH} = 1,6 - 2,4$ giúp hỗ trợ tiêu hóa thức ăn.\na) Một bệnh nhân bị đau dạ dày do dư thừa acid được kê đơn thuốc uống có chứa $\\text{NaHCO}_3$. Viết phản ứng minh họa tác dụng của thuốc.\nb) Ở $37^\\circ\\text{C}$, tinh bột bị thủy phân thành glucose trong môi trường acid ($\\text{HCl}$) có xúc tác enzyme. Viết phương trình hóa học của phản ứng xảy ra.",
+      "official_solution": "a) Tác dụng của thuốc chứa NaHCO3 trong dạ dày:\nSodium hydrogencarbonate (baking soda) phản ứng trung hòa acid HCl dư trong dịch vị dạ dày giúp nâng độ pH về mức an toàn, làm giảm triệu chứng ợ chua và đau rát dạ dày.\nPhương trình phản ứng:\n$$\\text{NaHCO}_3 + \\text{HCl} \\rightarrow \\text{NaCl} + \\text{CO}_2 \\uparrow + \\text{H}_2\\text{O}$$\nb) Phản ứng thủy phân tinh bột thành glucose dưới xúc tác acid và enzyme:\n$$(\\text{C}_6\\text{H}_{10}\\text{O}_5)_n + n\\text{H}_2\\text{O} \\xrightarrow{\\text{HCl, enzyme},\\, 37^\\circ\\text{C}} n\\text{C}_6\\text{H}_{12}\\text{O}_6$$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng y học của phản ứng trung hòa acid dạ dày và phản ứng thủy phân tinh bột trong tiêu hóa",
+      "final_answer": "$a)$ $\\text{NaHCO}_3 + \\text{HCl} \\rightarrow \\text{NaCl} + \\text{CO}_2 + \\text{H}_2\\text{O}$; $b)$ $(\\text{C}_6\\text{H}_{10}\\text{O}_5)_n + n\\text{H}_2\\text{O} \\xrightarrow{\\text{HCl, enzyme}} n\\text{C}_6\\text{H}_{12}\\text{O}_6$.",
+      "strategy_steps": [
+        "Ý a: Viết phương trình phản ứng trao đổi trung hòa giữa NaHCO3 và HCl.",
+        "Ý b: Viết phương trình thủy phân tinh bột tạo glucose có điều kiện xúc tác acid và nhiệt độ cơ thể 37 °C."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập hydrogen halide và muối halide",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Viết đúng phương trình hóa học: NaHCO3 + HCl -> NaCl + CO2 + H2O"
+            },
+            {
+              "step_description": "Ý a: Nêu được ý nghĩa giảm nồng độ acid dư trong dịch vị"
+            },
+            {
+              "step_description": "Ý b: Viết đúng phương trình hóa học thủy phân tinh bột: (C6H10O5)n + nH2O -> nC6H12O6 có ghi điều kiện xúc tác acid HCl"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Viết sai công thức phân tử của tinh bột (nhầm với cellulose hoặc glucose); quên hệ số n trong phương trình polime."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_023",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-23-trang-70-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Có hai ống nghiệm, mỗi ống chứa $2\\text{ mL}$ dung dịch muối của sodium.\nCho vài giọt dung dịch $\\text{AgNO}_3$ vào ống thứ nhất, thu được kết tủa màu vàng nhạt. Nhỏ vài giọt nước $\\text{Cl}_2$ vào ống thứ hai, lắc nhẹ, thêm $1\\text{ mL}$ benzene và lắc đều, thấy lớp benzene từ không màu chuyển sang màu da cam. Xác định công thức của muối sodium và viết phương trình hóa học của các phản ứng xảy ra.",
+      "official_solution": "Xác định muối sodium:\n- Ở ống nghiệm thứ nhất: Dung dịch muối tác dụng với AgNO3 tạo kết tủa màu vàng nhạt là AgBr $\\Rightarrow$ Muối chứa anion bromide ($\\text{Br}^-$).\n- Ở ống nghiệm thứ hai: Nước chlorine oxi hóa ion $\\text{Br}^-$ thành đơn chất $\\text{Br}_2$. Đơn chất bromine tan tốt trong dung môi hữu cơ không phân cực (benzene) hơn trong nước làm lớp benzene chuyển sang màu da cam đặc trưng của bromine.\nKết luận: Muối sodium là sodium bromide ($\\text{NaBr}$).\nPhương trình hóa học của các phản ứng:\n- Ở ống thứ nhất:\n$$\\text{NaBr} + \\text{AgNO}_3 \\rightarrow \\text{AgBr} \\downarrow\\text{ (vàng nhạt)} + \\text{NaNO}_3$$\n- Ở ống thứ hai:\n$$2\\text{NaBr} + \\text{Cl}_2 \\rightarrow 2\\text{NaCl} + \\text{Br}_2$$\n$$(\\text{Br}_2\\text{ tan vào benzene làm lớp dung môi có màu da cam})$$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhận biết muối bromide qua phản ứng tạo kết tủa với $\\text{Ag}^+$ và phản ứng oxi hóa bởi $\\text{Cl}_2$ chiết vào dung môi hữu cơ",
+      "final_answer": "Công thức của muối là $\\text{NaBr}$; Các phương trình: $\\text{NaBr} + \\text{AgNO}_3 \\rightarrow \\text{AgBr} \\downarrow + \\text{NaNO}_3$ và $2\\text{NaBr} + \\text{Cl}_2 \\rightarrow 2\\text{NaCl} + \\text{Br}_2$.",
+      "strategy_steps": [
+        "Dựa vào màu vàng nhạt của kết tủa với AgNO3 để suy ra ion Br-.",
+        "Dựa vào phản ứng với nước Cl2 và hiện tượng lớp benzene đổi màu da cam để xác nhận tạo ra Br2.",
+        "Kết luận muối sodium là NaBr.",
+        "Viết phương trình phản ứng hóa học cho cả hai thí nghiệm."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập hydrogen halide và muối halide",
+          "checkpoints": [
+            {
+              "step_description": "Xác định đúng kết tủa vàng nhạt là AgBr và lớp benzene màu da cam là do Br2 hòa tan"
+            },
+            {
+              "step_description": "Kết luận chính xác công thức muối sodium là NaBr (sodium bromide)"
+            },
+            {
+              "step_description": "Viết đúng phương trình phản ứng tạo kết tủa: NaBr + AgNO3 -> AgBr + NaNO3"
+            },
+            {
+              "step_description": "Viết đúng phương trình phản ứng oxi hóa - khử: 2NaBr + Cl2 -> 2NaCl + Br2"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm kết tủa vàng nhạt của AgBr với kết tủa vàng đậm của AgI (AgI chiết vào benzene sẽ có màu tím đỏ)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C07_B22_024",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-22-24-trang-71-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 7: Nguyên tố nhóm halogen",
+      "sub_topic": "Bài 22: Hydrogen halide. Muối halide",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các dung dịch hydrochloric acid, sodium chloride, iodine, kí hiệu ngẫu nhiên là X, Y, Z.\nMột số kết quả thí nghiệm được ghi lại ở bảng sau:\n- Chất thử X với thuốc thử Hồ tinh bột: Xuất hiện màu xanh tím.\n- Chất thử Z với thuốc thử Baking soda ($\\text{NaHCO}_3$): Có bọt khí bay ra.\nCác dung dịch ban đầu được kí hiệu tương ứng là",
+      "options": {
+        "A": "Z, Y, X",
+        "B": "Y, X, Z",
+        "C": "Y, Z, X",
+        "D": "X, Z, Y"
+      },
+      "official_solution": "Đáp án đúng là: A\n- X làm hồ tinh bột chuyển sang màu xanh tím nên X là dung dịch iodine.\n- Z tác dụng với NaHCO3 giải phóng bọt khí CO2 nên Z là hydrochloric acid (HCl):\nNaHCO3 + HCl -> NaCl + CO2↑ + H2O\n- Còn lại Y là dung dịch sodium chloride (NaCl).\nThứ tự các dung dịch hydrochloric acid, sodium chloride, iodine tương ứng với kí hiệu là: Z, Y, X."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhận biết và xác định dung dịch hóa chất dựa vào các phản ứng đặc trưng",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Z, Y, X",
+      "explanation": "X tác dụng với hồ tinh bột tạo màu xanh tím $\\Rightarrow$ X là iodine. Z tác dụng với baking soda $\\text{NaHCO}_3$ tạo bọt khí $\\text{CO}_2 \\Rightarrow$ Z là hydrochloric acid. Dung dịch còn lại Y là sodium chloride. Đề bài hỏi thứ tự tương ứng của (hydrochloric acid, sodium chloride, iodine) nên thứ tự kí hiệu là Z, Y, X.",
+      "common_pitfalls": "Đọc không kĩ thứ tự chất được hỏi trong câu kết luận (nhầm thứ tự X, Y, Z thay vì Z, Y, X)."
+    }
+  }
+]

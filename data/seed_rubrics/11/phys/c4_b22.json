@@ -1,0 +1,162 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B22_001",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-22-1-trang-50-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 22: Cường độ dòng điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Dòng điện trong kim loại là",
+      "options": {
+        "A": "dòng dịch chuyển của điện tích.",
+        "B": "dòng dịch chuyển có hướng của các điện tích tự do.",
+        "C": "dòng dịch chuyển có hướng của các hạt mang điện.",
+        "D": "dòng dịch chuyển có hướng của các ion dương và âm."
+      },
+      "official_solution": "Đáp án đúng là B\nDòng điện trong kim loại là dòng dịch chuyển có hướng của các điện tích tự do."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bản chất dòng điện trong kim loại: là dòng dịch chuyển có hướng của các electron tự do (các hạt mang điện tích tự do).",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: dòng dịch chuyển có hướng của các điện tích tự do.",
+      "explanation": "Trong kim loại, các electron hóa trị tách khỏi nguyên tử trở thành các electron tự do. Dòng điện trong kim loại là dòng dịch chuyển có hướng của các electron tự do (điện tích tự do) dưới tác dụng của điện trường.",
+      "common_pitfalls": "Nhầm lẫn với bản chất dòng điện trong chất điện phân (dòng dịch chuyển có hướng của các ion dương và âm)."
+    },
+    "id": "VATLI_11_SBT_C04_B22_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B22_002",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-22-2-trang-50-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 22: Cường độ dòng điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Quy ước chiều dòng điện là",
+      "options": {
+        "A": "chiều dịch chuyển của các electron.",
+        "B": "chiều dịch chuyển của các ion.",
+        "C": "chiều dịch chuyển của các ion âm.",
+        "D": "chiều dịch chuyển của các điện tích dương."
+      },
+      "official_solution": "Đáp án đúng là D\nQuy ước chiều dòng điện là chiều dịch chuyển của các điện tích dương."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy ước chiều dòng điện: là chiều dịch chuyển có hướng của các điện tích dương (ngược chiều dịch chuyển của các electron tự do trong kim loại).",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: chiều dịch chuyển của các điện tích dương.",
+      "explanation": "Theo quy ước quốc tế trong vật lí, chiều dòng điện được quy ước là chiều dịch chuyển có hướng của các điện tích dương (từ cực dương qua dây dẫn và thiết bị điện về cực âm của nguồn điện).",
+      "common_pitfalls": "Nhầm chiều dòng điện với chiều chuyển động của electron tự do (thực tế electron tự do mang điện tích âm và dịch chuyển từ cực âm về cực dương)."
+    },
+    "id": "VATLI_11_SBT_C04_B22_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B22_003",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-22-3-trang-50-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 22: Cường độ dòng điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Dòng điện không đổi là",
+      "options": {
+        "A": "dòng điện có chiều không thay đổi theo thời gian.",
+        "B": "dòng điện có cường độ thay đổi theo thời gian.",
+        "C": "dòng điện có điện lượng chuyển qua tiết diện thẳng của dây thay đổi theo thời gian.",
+        "D": "dòng điện có chiều và cường độ không thay đổi theo thời gian."
+      },
+      "official_solution": "Đáp án đúng là D\nDòng điện không đổi là dòng điện có chiều và cường độ không thay đổi theo thời gian."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa dòng điện không đổi: là dòng điện có cả chiều và cường độ không thay đổi theo thời gian ($I = \\text{const}$).",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: dòng điện có chiều và cường độ không thay đổi theo thời gian.",
+      "explanation": "Dòng điện không đổi là dòng điện có chiều và cường độ không đổi theo thời gian. Cường độ dòng điện không đổi được xác định bằng công thức: $I = \\frac{q}{t}$.",
+      "common_pitfalls": "Nhầm lẫn giữa dòng điện một chiều (chỉ yêu cầu chiều không đổi, cường độ có thể biến thiên) với dòng điện không đổi (cả chiều và cường độ đều không đổi)."
+    },
+    "id": "VATLI_11_SBT_C04_B22_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B22_004",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-22-4-trang-50-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 22: Cường độ dòng điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cường độ dòng điện được xác định theo biểu thức nào sau đây?",
+      "options": {
+        "A": "$I = \\Delta q \\cdot \\Delta t$.",
+        "B": "$I = \\frac{\\Delta q}{\\Delta t}$.",
+        "C": "$I = \\frac{\\Delta t}{\\Delta q}$.",
+        "D": "$I = \\frac{\\Delta q}{e}$."
+      },
+      "official_solution": "Đáp án đúng là B\nCường độ dòng điện được xác định theo biểu thức I=ΔqΔt."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa và công thức cường độ dòng điện trung bình: $I = \\frac{\\Delta q}{\\Delta t}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $I = \\frac{\\Delta q}{\\Delta t}$.",
+      "explanation": "Cường độ dòng điện là đại lượng đặc trưng cho tác dụng mạnh hay yếu của dòng điện, được đo bằng thương số giữa điện lượng $\\Delta q$ dịch chuyển qua tiết diện thẳng của vật dẫn trong khoảng thời gian $\\Delta t$ và khoảng thời gian đó: $I = \\frac{\\Delta q}{\\Delta t}$.",
+      "common_pitfalls": "Nhầm lẫn phép chia và phép nhân, hoặc nhầm giữa $\\frac{\\Delta q}{\\Delta t}$ và $\\frac{\\Delta t}{\\Delta q}$."
+    },
+    "id": "VATLI_11_SBT_C04_B22_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B22_005",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-22-5-trang-50-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 22: Cường độ dòng điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Chỉ ra câu sai.",
+      "options": {
+        "A": "Cường độ dòng điện được đo bằng ampe kế.",
+        "B": "Để đo cường độ dòng điện, phải mắc nối tiếp ampe kế với mạch điện.",
+        "C": "Dòng điện chạy qua ampe kế đi vào chốt dương, đi ra chốt âm của ampe kế.",
+        "D": "Dòng điện chạy qua ampe kế đi vào chốt âm, đi ra chốt dương của ampe kế."
+      },
+      "official_solution": "Đáp án đúng là D\nQuy ước chiều dòng điện chạy qua ampe kế đi vào chốt dương, đi ra chốt âm của ampe kế."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc mắc và chiều dòng điện qua ampe kế: ampe kế mắc nối tiếp, dòng điện phải đi vào chốt dương (+) và đi ra từ chốt âm (-).",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Dòng điện chạy qua ampe kế đi vào chốt âm, đi ra chốt dương của ampe kế.",
+      "explanation": "Khi sử dụng ampe kế để đo cường độ dòng điện, cần mắc nối tiếp ampe kế với đoạn mạch cần đo và mắc sao cho dòng điện đi vào chốt dương (+) và đi ra ở chốt âm (-). Do đó phát biểu D là sai.",
+      "common_pitfalls": "Mắc sai cực ampe kế làm kim chỉ thị lệch ngược hoặc gây hỏng thiết bị đo."
+    },
+    "id": "VATLI_11_SBT_C04_B22_005"
+  }
+]

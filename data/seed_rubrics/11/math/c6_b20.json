@@ -1,0 +1,652 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B20_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 20: Hàm số mũ và hàm số lôgarit",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-21-trang-14-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "vẽ đồ thị hàm số mũ",
+        "bảng giá trị",
+        "đồng biến nghịch biến",
+        "tiệm cận ngang"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 20: Hàm số mũ và hàm số lôgarit. Bài 6.21: Vẽ đồ thị các hàm số mũ: a) y = (sqrt(3))^x; b) y = (1/4)^x."
+    },
+    "raw_data": {
+      "raw_problem": "Vẽ đồ thị của các hàm số mũ sau:\n$a)$ $y = \\left(\\sqrt{3}\\right)^x$;\n$b)$ $y = \\left(\\frac{1}{4}\\right)^x$.",
+      "official_solution": "a) Hàm số $y = \\left(\\sqrt{3}\\right)^x$ có cơ số $\\sqrt{3} > 1$ nên đồng biến trên $\\mathbb{R}$.\nBảng giá trị:\n- $x = -2 \\implies y = \\frac{1}{3}$\n- $x = -1 \\implies y = \\frac{1}{\\sqrt{3}} \\approx 0,58$\n- $x = 0 \\implies y = 1$\n- $x = 1 \\implies y = \\sqrt{3} \\approx 1,73$\n- $x = 2 \\implies y = 3$\nĐồ thị đi qua các điểm trên, nằm hoàn toàn phía trên trục hoành và nhận trục $Ox$ làm tiệm cận ngang về phía trái.\n\nb) Hàm số $y = \\left(\\frac{1}{4}\\right)^x$ có cơ số $0 < \\frac{1}{4} < 1$ nên nghịch biến trên $\\mathbb{R}$.\nBảng giá trị:\n- $x = -1 \\implies y = 4$\n- $x = 0 \\implies y = 1$\n- $x = 1 \\implies y = \\frac{1}{4} = 0,25$\n- $x = 2 \\implies y = \\frac{1}{16}$\nĐồ thị đi qua các điểm trên, nằm phía trên trục hoành và nhận trục $Ox$ làm tiệm cận ngang về phía phải."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các bước khảo sát và vẽ đồ thị hàm số mũ $y = a^x$: xác định tính đơn điệu theo cơ số $a$, lập bảng giá trị các điểm đặc biệt và vẽ đường cong tiệm cận trục $Ox$.",
+      "final_answer": "$a)$ Đồ thị đồng biến qua $(0, 1), (1, \\sqrt{3}), (2, 3)$; $b)$ Đồ thị nghịch biến qua $(-1, 4), (0, 1), (1, \\frac{1}{4})$",
+      "strategy_steps": [
+        "Ý a: Xác định tính đồng biến do cơ số căn 3 > 1, lập bảng giá trị và vẽ đồ thị.",
+        "Ý b: Xác định tính nghịch biến do cơ số 1/4 < 1, lập bảng giá trị và vẽ đồ thị."
+      ],
+      "methods": [
+        {
+          "method_name": "Lập bảng giá trị và vẽ đồ thị hàm số mũ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Vẽ đồ thị hàm số câu a",
+              "sub_question": "a",
+              "step_description": "Nêu tính đồng biến, lập bảng giá trị ít nhất 3 điểm và vẽ đồ thị đúng",
+              "expected_outcome": "Đồ thị $y = (\\sqrt{3})^x$ đi qua $(0, 1), (1, \\sqrt{3}), (2, 3)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Vẽ đồ thị hàm số câu b",
+              "sub_question": "b",
+              "step_description": "Nêu tính nghịch biến, lập bảng giá trị ít nhất 3 điểm và vẽ đồ thị đúng",
+              "expected_outcome": "Đồ thị $y = (1/4)^x$ đi qua $(-1, 4), (0, 1), (1, 1/4)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Vẽ đồ thị cắt trục hoành $Ox$ (hàm số mũ luôn nhận giá trị dương $y > 0$).",
+        "Xác định sai chiều đồng biến / nghịch biến của hàm số."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B20_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 20: Hàm số mũ và hàm số lôgarit",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-22-trang-14-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "vẽ đồ thị hàm số lôgarit",
+        "bảng giá trị",
+        "tiệm cận đứng Oy"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 20: Hàm số mũ và hàm số lôgarit. Bài 6.22: Vẽ đồ thị các hàm số lôgarit: a) y = log_(sqrt(3)) x; b) y = log_(2/3) x."
+    },
+    "raw_data": {
+      "raw_problem": "Vẽ đồ thị của các hàm số lôgarit sau:\n$a)$ $y = \\log_{\\sqrt{3}} x$;\n$b)$ $y = \\log_{\\frac{2}{3}} x$.",
+      "official_solution": "a) Tập xác định: $D = (0; +\\infty)$. Cơ số $\\sqrt{3} > 1$ nên hàm số đồng biến trên $(0; +\\infty)$.\nBảng giá trị:\n- $x = \\frac{1}{3} \\implies y = -2$\n- $x = \\frac{1}{\\sqrt{3}} \\implies y = -1$\n- $x = 1 \\implies y = 0$\n- $x = \\sqrt{3} \\approx 1,73 \\implies y = 1$\n- $x = 3 \\implies y = 2$\nĐồ thị nằm phía bên phải trục tung, nhận trục $Oy$ làm tiệm cận đứng.\n\nb) Tập xác định: $D = (0; +\\infty)$. Cơ số $0 < \\frac{2}{3} < 1$ nên hàm số nghịch biến trên $(0; +\\infty)$.\nBảng giá trị:\n- $x = \\frac{4}{9} \\implies y = 2$\n- $x = \\frac{2}{3} \\implies y = 1$\n- $x = 1 \\implies y = 0$\n- $x = \\frac{3}{2} \\implies y = -1$\n- $x = \\frac{9}{4} \\implies y = -2$\nĐồ thị nằm phía bên phải trục tung, nhận trục $Oy$ làm tiệm cận đứng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các bước khảo sát và vẽ đồ thị hàm số lôgarit $y = \\log_a x$: tập xác định $x > 0$, tính đơn điệu, bảng giá trị và tiệm cận đứng $Oy$.",
+      "final_answer": "$a)$ Đồ thị đồng biến qua $(1, 0), (\\sqrt{3}, 1), (3, 2)$; $b)$ Đồ thị nghịch biến qua $(1, 0), (\\frac{2}{3}, 1), (\\frac{4}{9}, 2)$",
+      "strategy_steps": [
+        "Ý a: Nêu TXĐ x > 0, tính đồng biến (căn 3 > 1), lập bảng giá trị và vẽ đồ thị.",
+        "Ý b: Nêu TXĐ x > 0, tính nghịch biến (2/3 < 1), lập bảng giá trị và vẽ đồ thị."
+      ],
+      "methods": [
+        {
+          "method_name": "Lập bảng giá trị và vẽ đồ thị hàm số lôgarit",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Vẽ đồ thị hàm số câu a",
+              "sub_question": "a",
+              "step_description": "Nêu TXĐ, tính đồng biến, lập bảng giá trị và vẽ đồ thị đúng tiệm cận đứng Oy",
+              "expected_outcome": "Đồ thị $y = \\log_{\\sqrt{3}} x$ đi qua $(1, 0), (\\sqrt{3}, 1), (3, 2)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Vẽ đồ thị hàm số câu b",
+              "sub_question": "b",
+              "step_description": "Nêu TXĐ, tính nghịch biến, lập bảng giá trị và vẽ đồ thị đúng",
+              "expected_outcome": "Đồ thị $y = \\log_{2/3} x$ đi qua $(1, 0), (2/3, 1), (4/9, 2)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Vẽ nhánh đồ thị vượt sang bên trái trục tung $Oy$ ($x \\le 0$).",
+        "Nhầm tiệm cận đứng thành tiệm cận ngang."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B20_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 20: Hàm số mũ và hàm số lôgarit",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-23-trang-14-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tính chất hàm số mũ",
+        "chứng minh đẳng thức f(x) = a^x",
+        "phép nhân chia lũy thừa"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 20: Hàm số mũ và hàm số lôgarit. Bài 6.23: Cho hàm số f(x) = a^x (a > 0). Chứng minh: a) f(x+1)/f(x) = a; b) f(-x) = 1/f(x); c) f(x1 + x2) = f(x1) * f(x2)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm số mũ $f(x) = a^x$ ($a > 0$). Chứng minh rằng:\n$a)$ $\\frac{f(x + 1)}{f(x)} = a$;\n$b)$ $f(-x) = \\frac{1}{f(x)}$;\n$c)$ $f(x_1 + x_2) = f(x_1) \\cdot f(x_2)$.",
+      "official_solution": "a) Ta có:\n$\\frac{f(x + 1)}{f(x)} = \\frac{a^{x + 1}}{a^x} = \\frac{a \\cdot a^x}{a^x} = a$.\n\nb) Ta có:\n$f(-x) = a^{-x} = \\frac{1}{a^x} = \\frac{1}{f(x)}$.\n\nc) Ta có:\n$f(x_1 + x_2) = a^{x_1 + x_2} = a^{x_1} \\cdot a^{x_2} = f(x_1) \\cdot f(x_2)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các tính chất đặc trưng của hàm số mũ: biến đổi phép cộng biến số thành phép nhân giá trị hàm số.",
+      "final_answer": "Cả ba đẳng thức đều được chứng minh",
+      "strategy_steps": [
+        "Ý a: Thay f(x+1) = a^(x+1) và f(x) = a^x rồi rút gọn tỉ số.",
+        "Ý b: Thay f(-x) = a^(-x) và dùng quy tắc số mũ âm.",
+        "Ý c: Áp dụng quy tắc cộng số mũ a^(x1 + x2) = a^x1 * a^x2."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng quy tắc phép tính lũy thừa",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh câu a",
+              "sub_question": "a",
+              "step_description": "Biến đổi a^(x+1)/a^x = a",
+              "expected_outcome": "$\\frac{f(x+1)}{f(x)} = a$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh câu b",
+              "sub_question": "b",
+              "step_description": "Biến đổi a^(-x) = 1/a^x = 1/f(x)",
+              "expected_outcome": "$f(-x) = \\frac{1}{f(x)}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chứng minh câu c",
+              "sub_question": "c",
+              "step_description": "Biến đổi a^(x1+x2) = a^x1 * a^x2 = f(x1)*f(x2)",
+              "expected_outcome": "$f(x_1 + x_2) = f(x_1)f(x_2)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa $f(x_1 + x_2)$ và $f(x_1) + f(x_2)$.",
+        "Quên viết điều kiện cơ số $a > 0$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B20_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 20: Hàm số mũ và hàm số lôgarit",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-24-trang-14-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tìm tập xác định",
+        "hàm số lôgarit",
+        "điều kiện biểu thức dưới dấu log"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 20: Hàm số mũ và hàm số lôgarit. Bài 6.24: Tìm tập xác định của các hàm số: a) y = log_3(x + 1); b) y = log_(1/2)|x - 1| (hoặc log_(1/2)(x - 1))."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm tập xác định của các hàm số sau:\n$a)$ $y = \\log_3 (x + 1)$;\n$b)$ $y = \\log_{\\frac{1}{2}} |x - 1|$.",
+      "official_solution": "a) Hàm số xác định khi và chỉ khi:\n$x + 1 > 0 \\iff x > -1$.\nVậy tập xác định của hàm số là $D = (-1; +\\infty)$.\n\nb) Hàm số xác định khi và chỉ khi:\n$|x - 1| > 0 \\iff x - 1 \\ne 0 \\iff x \\ne 1$.\nVậy tập xác định của hàm số là $D = \\mathbb{R} \\setminus \\{1\\}$.\n(Lưu ý: Nếu đề bài là $y = \\log_{\\frac{1}{2}} (x - 1)$ không có trị tuyệt đối thì điều kiện là $x - 1 > 0 \\iff x > 1$, khi đó $D = (1; +\\infty)$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện xác định của hàm số lôgarit $y = \\log_a u(x)$ là $u(x) > 0$.",
+      "final_answer": "$a)$ $D = (-1; +\\infty)$; $b)$ $D = \\mathbb{R} \\setminus \\{1\\}$ (hoặc $D = (1; +\\infty)$ nếu không có trị tuyệt đối)",
+      "strategy_steps": [
+        "Ý a: Đặt điều kiện x + 1 > 0 và giải ra x > -1.",
+        "Ý b: Đặt điều kiện |x - 1| > 0 và giải ra x khác 1."
+      ],
+      "methods": [
+        {
+          "method_name": "Giải bất phương trình tìm tập xác định",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm TXĐ câu a",
+              "sub_question": "a",
+              "step_description": "Giải điều kiện x + 1 > 0 được D = (-1; +\\infty)",
+              "expected_outcome": "$D = (-1; +\\infty)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm TXĐ câu b",
+              "sub_question": "b",
+              "step_description": "Giải điều kiện biểu thức dương và kết luận tập xác định",
+              "expected_outcome": "$D = \\mathbb{R} \\setminus \\{1\\}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Bao gồm cả dấu bằng $x + 1 \\ge 0$ (lôgarit không xác định tại 0).",
+        "Quên rằng $|x - 1| > 0$ chỉ loại bỏ điểm $x = 1$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B20_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 20: Hàm số mũ và hàm số lôgarit",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-25-trang-14-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tính chất hàm số lôgarit",
+        "chứng minh đẳng thức f(x) = log_a x",
+        "lôgarit của lũy thừa"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 20: Hàm số mũ và hàm số lôgarit. Bài 6.25: Cho f(x) = log_a x (0 < a != 1). Chứng minh: a) f(1/x) = -f(x); b) f(x^alpha) = alpha * f(x)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm số lôgarit $f(x) = \\log_a x$ ($0 < a \\ne 1$). Chứng minh rằng:\n$a)$ $f\\left(\\frac{1}{x}\\right) = -f(x)$ ($x > 0$);\n$b)$ $f\\left(x^\\alpha\\right) = \\alpha f(x)$ ($x > 0, \\alpha \\in \\mathbb{R}$).",
+      "official_solution": "a) Với $x > 0$, ta có $\\frac{1}{x} = x^{-1}$. Do đó:\n$f\\left(\\frac{1}{x}\\right) = \\log_a \\frac{1}{x} = \\log_a x^{-1} = -\\log_a x = -f(x)$.\n\nb) Với $x > 0$ và $\\alpha \\in \\mathbb{R}$, áp dụng tính chất của lôgarit đối với lũy thừa, ta có:\n$f\\left(x^\\alpha\\right) = \\log_a \\left(x^\\alpha\\right) = \\alpha \\log_a x = \\alpha f(x)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các tính chất đặc trưng của hàm số lôgarit: đưa số mũ ra ngoài dấu lôgarit $\\log_a x^\\alpha = \\alpha \\log_a x$.",
+      "final_answer": "Cả hai đẳng thức đều được chứng minh",
+      "strategy_steps": [
+        "Ý a: Biểu diễn 1/x = x^(-1) rồi đưa số mũ -1 ra trước dấu lôgarit.",
+        "Ý b: Áp dụng công thức lôgarit của lũy thừa đưa alpha ra trước dấu lôgarit."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tính chất lũy thừa trong lôgarit",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh câu a",
+              "sub_question": "a",
+              "step_description": "Biến đổi log_a(1/x) = log_a(x^(-1)) = -log_a(x) = -f(x)",
+              "expected_outcome": "$f\\left(\\frac{1}{x}\\right) = -f(x)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh câu b",
+              "sub_question": "b",
+              "step_description": "Biến đổi log_a(x^alpha) = alpha * log_a(x) = alpha * f(x)",
+              "expected_outcome": "$f(x^\\alpha) = \\alpha f(x)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên điều kiện $x > 0$.",
+        "Nhầm lẫn công thức đưa số mũ ở cơ số với đưa số mũ ở biểu thức dưới dấu lôgarit."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B20_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 20: Hàm số mũ và hàm số lôgarit",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-26-trang-14-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hàm hyperbolic",
+        "sinh x hàm lẻ",
+        "cosh x hàm chẵn",
+        "cosh^2 - sinh^2 = 1"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 20: Hàm số mũ và hàm số lôgarit. Bài 6.26: Định nghĩa sinh x = (e^x - e^(-x))/2, cosh x = (e^x + e^(-x))/2. Chứng minh: a) sinh x lẻ; b) cosh x chẵn; c) cosh^2 x - sinh^2 x = 1."
+    },
+    "raw_data": {
+      "raw_problem": "Ta định nghĩa các hàm sin hyperbolic và hàm côsin hyperbolic như sau:\n$$\\sinh x = \\frac{1}{2}\\left(e^x - e^{-x}\\right); \\quad \\cosh x = \\frac{1}{2}\\left(e^x + e^{-x}\\right)$$\nChứng minh rằng:\n$a)$ $\\sinh x$ là hàm số lẻ;\n$b)$ $\\cosh x$ là hàm số chẵn;\n$c)$ $(\\cosh x)^2 - (\\sinh x)^2 = 1$ với mọi $x$.",
+      "official_solution": "a) Hàm số $f(x) = \\sinh x = \\frac{1}{2}\\left(e^x - e^{-x}\\right)$ có tập xác định $D = \\mathbb{R}$ (tập đối xứng: $\\forall x \\in D \\implies -x \\in D$).\nTa có:\n$f(-x) = \\frac{1}{2}\\left(e^{-x} - e^{-(-x)}\\right) = \\frac{1}{2}\\left(e^{-x} - e^x\\right) = -\\frac{1}{2}\\left(e^x - e^{-x}\\right) = -f(x)$.\nDo đó, $\\sinh x$ là hàm số lẻ.\n\nb) Hàm số $g(x) = \\cosh x = \\frac{1}{2}\\left(e^x + e^{-x}\\right)$ có tập xác định $D = \\mathbb{R}$.\nTa có:\n$g(-x) = \\frac{1}{2}\\left(e^{-x} + e^{-(-x)}\\right) = \\frac{1}{2}\\left(e^{-x} + e^x\\right) = \\frac{1}{2}\\left(e^x + e^{-x}\\right) = g(x)$.\nDo đó, $\\cosh x$ là hàm số chẵn.\n\nc) Với mọi $x \\in \\mathbb{R}$, ta có:\n$(\\cosh x)^2 - (\\sinh x)^2 = \\left[\\frac{1}{2}\\left(e^x + e^{-x}\\right)\\right]^2 - \\left[\\frac{1}{2}\\left(e^x - e^{-x}\\right)\\right]^2$\n$= \\frac{1}{4}\\left(e^{2x} + 2e^x \\cdot e^{-x} + e^{-2x}\\right) - \\frac{1}{4}\\left(e^{2x} - 2e^x \\cdot e^{-x} + e^{-2x}\\right)$\n$= \\frac{1}{4}\\left(e^{2x} + 2 + e^{-2x} - e^{2x} + 2 - e^{-2x}\\right) = \\frac{1}{4} \\cdot 4 = 1$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa hàm số chẵn, hàm số lẻ và các hằng đẳng thức mở rộng của hàm hyperbolic.",
+      "final_answer": "Cả ba khẳng định đều được chứng minh",
+      "strategy_steps": [
+        "Ý a: Tính sinh(-x) và chứng minh sinh(-x) = -sinh(x).",
+        "Ý b: Tính cosh(-x) và chứng minh cosh(-x) = cosh(x).",
+        "Ý c: Khai triển bình phương hiệu hai phân thức theo hằng đẳng thức và rút gọn bằng 1."
+      ],
+      "methods": [
+        {
+          "method_name": "Kiểm tra tính chẵn lẻ và khai triển hằng đẳng thức",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh tính lẻ của sinh x",
+              "sub_question": "a",
+              "step_description": "Chứng minh f(-x) = -f(x) với mọi x thuộc R",
+              "expected_outcome": "$\\sinh(-x) = -\\sinh x$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh tính chẵn của cosh x",
+              "sub_question": "b",
+              "step_description": "Chứng minh g(-x) = g(x) với mọi x thuộc R",
+              "expected_outcome": "$\\cosh(-x) = \\cosh x$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chứng minh hằng đẳng thức",
+              "sub_question": "c",
+              "step_description": "Khai triển bình phương rút gọn (cosh x)^2 - (sinh x)^2 = 1",
+              "expected_outcome": "$(\\cosh x)^2 - (\\sinh x)^2 = 1$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên kiểm tra tập đối xứng $D = \\mathbb{R}$.",
+        "Khai triển sai tích chéo $e^x \\cdot e^{-x} = e^0 = 1$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B20_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 20: Hàm số mũ và hàm số lôgarit",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-27-trang-15-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "ánh sáng truyền qua ô kính",
+        "hàm số mũ",
+        "bài toán thực tế"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 20: Hàm số mũ và hàm số lôgarit. Bài 6.27: p(n) = 100 * (0.97)^n. a) Phần trăm ánh sáng qua 10 ô kính. b) Phần trăm ánh sáng qua 25 ô kính."
+    },
+    "raw_data": {
+      "raw_problem": "Nếu một ô kính ngăn khoảng $3\\%$ ánh sáng truyền qua nó thì phần trăm ánh sáng $p$ truyền qua $n$ ô kính liên tiếp được cho gần đúng bởi hàm số: $p(n) = 100 \\times (0,97)^n$.\n$a)$ Có bao nhiêu phần trăm ánh sáng sẽ truyền qua $10$ ô kính?\n$b)$ Có bao nhiêu phần trăm ánh sáng sẽ truyền qua $25$ ô kính?\n(Kết quả làm tròn đến hàng đơn vị).",
+      "official_solution": "a) Với $n = 10$, phần trăm ánh sáng truyền qua $10$ ô kính là:\n$p(10) = 100 \\times (0,97)^{10} \\approx 73,74\\% \\approx 74\\%$.\n\nb) Với $n = 25$, phần trăm ánh sáng truyền qua $25$ ô kính là:\n$p(25) = 100 \\times (0,97)^{25} \\approx 46,69\\% \\approx 47\\%$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính giá trị của hàm số mũ trong mô hình suy giảm ánh sáng.",
+      "final_answer": "$a)$ Khoảng $74\\%$; $b)$ Khoảng $47\\%$",
+      "strategy_steps": [
+        "Ý a: Thay n = 10 vào công thức p(n) và làm tròn hàng đơn vị.",
+        "Ý b: Thay n = 25 vào công thức p(n) và làm tròn hàng đơn vị."
+      ],
+      "methods": [
+        {
+          "method_name": "Thay giá trị vào hàm số mũ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính phần trăm ánh sáng qua 10 ô kính",
+              "sub_question": "a",
+              "step_description": "Tính p(10) = 100 * (0.97)^10 xấp xỉ 74%",
+              "expected_outcome": "$p(10) \\approx 74\\%$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính phần trăm ánh sáng qua 25 ô kính",
+              "sub_question": "b",
+              "step_description": "Tính p(25) = 100 * (0.97)^25 xấp xỉ 47%",
+              "expected_outcome": "$p(25) \\approx 47\\%$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Làm tròn sai quy tắc hàng đơn vị (73.74 làm tròn thành 73).",
+        "Quên đơn vị phần trăm %."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B20_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 20: Hàm số mũ và hàm số lôgarit",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-28-trang-15-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "lãi kép hằng quý",
+        "lãi kép hằng tháng",
+        "lãi kép liên tục",
+        "A = Pe^(rt)"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 20: Hàm số mũ và hàm số lôgarit. Bài 6.28: Gửi 120 triệu đồng, lãi suất 6%/năm sau 5 năm tính lãi kép: a) hằng quý; b) hằng tháng; c) liên tục."
+    },
+    "raw_data": {
+      "raw_problem": "Số tiền ban đầu $120$ triệu đồng được gửi tiết kiệm với lãi suất năm không đổi là $6\\%$. Tính số tiền (cả vốn lẫn lãi) thu được sau $5$ năm nếu nó được tính lãi kép:\n$a)$ hằng quý;\n$b)$ hằng tháng;\n$c)$ liên tục.\n(Kết quả tính theo đơn vị triệu đồng và làm tròn đến chữ số thập phân thứ ba).",
+      "official_solution": "a) Lãi kép hằng quý: một năm có $4$ quý nên $n = 4$, sau $5$ năm số quý là $t = 5 \\times 4 = 20$.\nSố tiền thu được là:\n$A = P\\left(1 + \\frac{r}{n}\\right)^t = 120 \\cdot \\left(1 + \\frac{0,06}{4}\\right)^{20} = 120 \\cdot (1,015)^{20} \\approx 161,623$ (triệu đồng).\n\nb) Lãi kép hằng tháng: một năm có $12$ tháng nên $n = 12$, sau $5$ năm số tháng là $t = 5 \\times 12 = 60$.\nSố tiền thu được là:\n$A = P\\left(1 + \\frac{r}{n}\\right)^t = 120 \\cdot \\left(1 + \\frac{0,06}{12}\\right)^{60} = 120 \\cdot (1,005)^{60} \\approx 161,862$ (triệu đồng).\n\nc) Lãi kép liên tục: áp dụng công thức $A = P e^{rt}$ với $P = 120, r = 0,06, t = 5$:\n$A = 120 \\cdot e^{0,06 \\times 5} = 120 \\cdot e^{0,3} \\approx 161,983$ (triệu đồng)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức lãi kép theo chu kì $A = P\\left(1 + \\frac{r}{n}\\right)^{nt}$ và lãi kép liên tục $A = P e^{rt}$.",
+      "final_answer": "$a)$ Khoảng $161,623$ triệu đồng; $b)$ Khoảng $161,862$ triệu đồng; $c)$ Khoảng $161,983$ triệu đồng",
+      "strategy_steps": [
+        "Ý a: Xác định n = 4, t = 20 thay vào công thức lãi kép theo kì hạn.",
+        "Ý b: Xác định n = 12, t = 60 thay vào công thức lãi kép theo kì hạn.",
+        "Ý c: Áp dụng công thức lãi kép liên tục A = P * e^(rt)."
+      ],
+      "methods": [
+        {
+          "method_name": "Áp dụng các công thức tính lãi kép",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính lãi kép hằng quý",
+              "sub_question": "a",
+              "step_description": "Tính A = 120 * (1 + 0.06/4)^20 xấp xỉ 161.623 triệu đồng",
+              "expected_outcome": "$A \\approx 161,623$ triệu đồng",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính lãi kép hằng tháng",
+              "sub_question": "b",
+              "step_description": "Tính A = 120 * (1 + 0.06/12)^60 xấp xỉ 161.862 triệu đồng",
+              "expected_outcome": "$A \\approx 161,862$ triệu đồng",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính lãi kép liên tục",
+              "sub_question": "c",
+              "step_description": "Tính A = 120 * e^(0.3) xấp xỉ 161.983 triệu đồng",
+              "expected_outcome": "$A \\approx 161,983$ triệu đồng",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm số kì tính lãi trong năm của quý là 3 thay vì 4.",
+        "Dùng nhầm công thức lãi kép thường cho câu c (lãi kép liên tục)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B20_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 20: Hàm số mũ và hàm số lôgarit",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-29-trang-15-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "chu kì bán rã",
+        "đồng vị phóng xạ Radi 226",
+        "mô hình phân rã hạt nhân"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 20: Hàm số mũ và hàm số lôgarit. Bài 6.29: Radi 226 có m = 25 * (1/2)^(t/1600). a) Khối lượng ban đầu khi t = 0. b) Sau 2500 năm khối lượng còn lại."
+    },
+    "raw_data": {
+      "raw_problem": "Chu kì bán rã của đồng vị phóng xạ Radi 226 là khoảng $1\\,600$ năm. Giả sử khối lượng $m$ (tính bằng gam) còn lại sau $t$ năm của một lượng Radi 226 được cho bởi công thức: $m = 25 \\cdot \\left(\\frac{1}{2}\\right)^{\\frac{t}{1\\,600}}$.\n$a)$ Khối lượng ban đầu (khi $t = 0$) của lượng Radi 226 đó là bao nhiêu?\n$b)$ Sau $2\\,500$ năm khối lượng của lượng Radi 226 đó là bao nhiêu?",
+      "official_solution": "a) Khối lượng ban đầu ứng với $t = 0$ là:\n$m = 25 \\cdot \\left(\\frac{1}{2}\\right)^{\\frac{0}{1\\,600}} = 25 \\cdot 1 = 25$ (g).\nVậy khối lượng ban đầu là $25$ gam.\n\nb) Sau $t = 2\\,500$ năm, khối lượng còn lại là:\n$m = 25 \\cdot \\left(\\frac{1}{2}\\right)^{\\frac{2\\,500}{1\\,600}} = 25 \\cdot \\left(\\frac{1}{2}\\right)^{\\frac{25}{16}} \\approx 8,46$ (g).\nVậy sau $2\\,500$ năm khối lượng Radi 226 còn lại khoảng $8,46$ gam."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô hình hàm số mũ trong định luật phân rã phóng xạ nguyên tử.",
+      "final_answer": "$a)$ $25$ gam; $b)$ Khoảng $8,46$ gam",
+      "strategy_steps": [
+        "Ý a: Thay t = 0 vào công thức tính m.",
+        "Ý b: Thay t = 2500 vào công thức và tính giá trị xấp xỉ."
+      ],
+      "methods": [
+        {
+          "method_name": "Thay giá trị vào công thức phân rã phóng xạ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khối lượng ban đầu",
+              "sub_question": "a",
+              "step_description": "Thay t = 0 tính được m = 25 g",
+              "expected_outcome": "$m = 25$ g",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính khối lượng sau 2500 năm",
+              "sub_question": "b",
+              "step_description": "Thay t = 2500 tính được m xấp xỉ 8.46 g",
+              "expected_outcome": "$m \\approx 8,46$ g",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm $(1/2)^0 = 0$ thay vì 1.",
+        "Bấm máy tính sai phân số số mũ 2500/1600."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B20_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 20: Hàm số mũ và hàm số lôgarit",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-30-trang-15-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "mức cường độ âm deciben",
+        "L = 10 log(I/I0)",
+        "cường độ âm chuẩn"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 20: Hàm số mũ và hàm số lôgarit. Bài 6.30: L = 10*log(I/I0) với I0 = 10^(-12) W/m^2. a) Tính L khi I = 10^(-7) W/m^2. b) Khi cường độ âm tăng 1000 lần thì L thay đổi thế nào?"
+    },
+    "raw_data": {
+      "raw_problem": "Trong Vật lí, mức cường độ âm (tính bằng deciben, kí hiệu là dB) được tính bởi công thức $L = 10\\log \\frac{I}{I_0}$, trong đó $I$ là cường độ âm tính theo $\\text{W/m}^2$ và $I_0 = 10^{-12}\\text{ W/m}^2$ là cường độ âm chuẩn.\n$a)$ Tính mức cường độ âm của một cuộc trò chuyện bình thường có cường độ âm là $10^{-7}\\text{ W/m}^2$.\n$b)$ Khi cường độ âm tăng lên $1\\,000$ lần thì mức cường độ âm thay đổi thế nào?",
+      "official_solution": "a) Với $I = 10^{-7}\\text{ W/m}^2$, mức cường độ âm là:\n$L = 10\\log \\frac{10^{-7}}{10^{-12}} = 10\\log 10^5 = 10 \\cdot 5 = 50$ (dB).\nVậy mức cường độ âm của cuộc trò chuyện bình thường là $50$ dB.\n\nb) Khi cường độ âm tăng lên $1\\,000$ lần ($I' = 1\\,000I$):\n$L' = 10\\log \\frac{1\\,000I}{I_0} = 10\\left(\\log 1\\,000 + \\log \\frac{I}{I_0}\\right) = 10\\left(3 + \\log \\frac{I}{I_0}\\right) = 30 + 10\\log \\frac{I}{I_0} = 30 + L$.\nDo đó mức cường độ âm tăng thêm $30$ dB."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất của hàm số lôgarit thập phân trong thang đo deciben âm học.",
+      "final_answer": "$a)$ $50$ dB; $b)$ Mức cường độ âm tăng thêm $30$ dB",
+      "strategy_steps": [
+        "Ý a: Thay I = 10^(-7) và I_0 = 10^(-12) vào tính L = 50 dB.",
+        "Ý b: Sử dụng tính chất log(1000 * x) = log 1000 + log x = 3 + log x để suy ra mức tăng 30 dB."
+      ],
+      "methods": [
+        {
+          "method_name": "Ứng dụng công thức mức cường độ âm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính mức cường độ âm câu a",
+              "sub_question": "a",
+              "step_description": "Thay số và tính được L = 50 dB",
+              "expected_outcome": "$L = 50$ dB",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính độ biến thiên mức cường độ âm câu b",
+              "sub_question": "b",
+              "step_description": "Tách lôgarit của tích và kết luận mức cường độ âm tăng thêm 30 dB",
+              "expected_outcome": "Mức cường độ âm tăng thêm $30$ dB",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính nhầm $(-7) - (-12) = -19$ thay vì $5$.",
+        "Hiểu lầm cường độ âm tăng 1000 lần thì mức cường độ âm cũng tăng 1000 lần."
+      ]
+    }
+  }
+]

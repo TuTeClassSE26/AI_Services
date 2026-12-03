@@ -1,0 +1,305 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C03_B09_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-3-1-trang-62-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 3: Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm",
+      "sub_topic": "Bài 9: Khoảng biến thiên và khoảng tứ phân vị",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "khoảng biến thiên",
+        "mẫu số liệu ghép nhóm",
+        "chiều cao cây cam",
+        "độ phân tán"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 9: Khoảng biến thiên và khoảng tứ phân vị. Yêu cầu chính của bài toán là tìm khoảng biến thiên của mẫu số liệu ghép nhóm và mẫu số liệu gốc. Phương pháp giải then chốt là tính toán khoảng biến thiên R_n và R_g."
+    },
+    "raw_data": {
+      "raw_problem": "Cho mẫu số liệu ghép nhóm sau về chiều cao (tính từ mặt bầu cây) của 20 cây cam giống nhau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-3-1-trang-62-sbt-toan-12-tap-1.PNG]\na) Tìm khoảng biến thiên R_{n} cho mẫu số liệu ghép nhóm trên.\nb) Biết rằng trong 20 cây cam giống trên, cây cao nhất là 72 cm và cây thấp nhất là 46 cm. Tìm khoảng biến thiên R_{g} cho mẫu số liệu gốc. Để đo độ phân tán của mẫu số liệu về chiều cao 20 cây cam giống ta dùng R_{n} hay R_{g} sẽ chính xác hơn?",
+      "official_solution": "a) Khoảng biến thiên của mẫu số liệu ghép nhóm là: R_{n} = 80 - 40 = 40.\nb) Khoảng biến thiên của mẫu số liệu gốc là R_{g} = 72 - 46 = 26.\nĐể đo độ phân tán của mẫu số liệu về chiều cao của 20 cây cam giống này ta dùng R_{g} sẽ chính xác hơn."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng biến thiên của mẫu số liệu",
+      "final_answer": "$a)$ R_{n} = 40; $b)$ R_{g} = 26, dùng R_{g}$ sẽ chính xác hơn.",
+      "strategy_steps": [
+        "Bước 1: Tính khoảng biến thiên R_{n} từ mẫu số liệu ghép nhóm.",
+        "Bước 2: Tính khoảng biến thiên R_{g} từ mẫu số liệu gốc.",
+        "Bước 3: So sánh R_{n} và R_{g} để xác định độ chính xác."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính khoảng biến thiên",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khoảng biến thiên R_{n}",
+              "expected_outcome": "R_{n} = 40",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính khoảng biến thiên R_{g}",
+              "expected_outcome": "R_{g} = 26",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "So sánh R_{n} và R_{g}",
+              "expected_outcome": "Sử dụng R_{g} sẽ chính xác hơn",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa R_{n} và R_{g}.",
+        "Tính sai khoảng biến thiên do không sử dụng đúng số liệu.",
+        "Không so sánh đúng độ chính xác giữa R_{n} và R_{g}."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C03_B09_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-3-2-trang-62-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 3: Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm",
+      "sub_topic": "Bài 9: Khoảng biến thiên và khoảng tứ phân vị",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "khoảng tứ phân vị",
+        "mẫu số liệu ghép nhóm",
+        "cá",
+        "khối lượng"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 9: Khoảng biến thiên và khoảng tứ phân vị. Yêu cầu chính của bài toán là tìm khoảng tứ phân vị và phân tích sự phụ thuộc của nó vào khối lượng cá. Phương pháp giải then chốt là tính toán khoảng tứ phân vị từ mẫu số liệu."
+    },
+    "raw_data": {
+      "raw_problem": "Một trang trại thử nghiệm nuôi một giống cá mới. Sau 6 tháng người ta thu hoạch cho kết quả như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-3-2-trang-62-sbt-toan-12-tap-1.PNG]\na) Tìm khoảng tứ phân vị ∆ _{Q} của mẫu số liệu ghép nhóm.\nb) Khoảng tứ phân vị của mẫu số liệu gốc có phụ thuộc vào cân nặng của 10 con cá có khối lượng nhỏ nhất không? Vì sao?",
+      "official_solution": "a) Cỡ mẫu là n = 10 + 40 + 80 + 50 + 20 = 200.\nTa có: \\frac{n}{4}=\\frac{200}{4} = 50 nên nhóm chứa tứ phân vị thứ nhất là [1,5 ;2).\nDo đó, tứ phân vị thứ nhất là Q _{1} = 1,5 + \\frac{50−10}{40}.0,5 = 2.\nTa có: \\frac{3n}{4}=\\frac{3.200}{4} = 150 nên nhóm chứa tứ phân vị thứ 3 là [2,5; 3).\nDo đó, Q _{3} = 2,5 + \\frac{150−(10+40+80)}{50}.0,5 = 2,7.\nVậy khoảng tứ phân vị là ∆ _{Q} = 2,7 – 2 = 0,7.\nb) Gọi x _{1} ≤ x _{2} ≤ x _{3} ≤….≤ x _{200} là khối lượng của 200 con cá thì giá trị của khoảng tứ phân vị của mẫu số liệu gốc chỉ phụ thuộc vào x _{51} , x _{52} , x _{53} ,…., x _{150} .\nDo đó nó không phụ thuộc vào cân nặng của 10 con cá có khối lượng nhỏ nhất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng tứ phân vị và cách tính toán từ mẫu số liệu ghép nhóm.",
+      "final_answer": "$a)$ ∆ _{Q} = 0,7; $b)$ Không, vì nó không phụ thuộc vào 10 con cá có khối lượng nhỏ nhất.",
+      "strategy_steps": [
+        "Bước 1: Tính cỡ mẫu n từ số liệu cho trước.",
+        "Bước 2: Tính tứ phân vị thứ nhất Q _{1} và tứ phân vị thứ ba Q _{3}.",
+        "Bước 3: Tính khoảng tứ phân vị ∆ _{Q} = Q _{3} - Q _{1}.",
+        "Bước 4: Phân tích sự phụ thuộc của khoảng tứ phân vị vào các giá trị khối lượng cá."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính khoảng tứ phân vị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính cỡ mẫu n",
+              "expected_outcome": "n = 200",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tứ phân vị thứ nhất Q _{1}",
+              "expected_outcome": "Q _{1} = 2",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính tứ phân vị thứ ba Q _{3}",
+              "expected_outcome": "Q _{3} = 2,7",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính khoảng tứ phân vị ∆ _{Q}",
+              "expected_outcome": "∆ _{Q} = 0,7",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Phân tích sự phụ thuộc vào khối lượng cá",
+              "expected_outcome": "Không phụ thuộc vào 10 con cá có khối lượng nhỏ nhất.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc xác định nhóm chứa tứ phân vị.",
+        "Tính sai các giá trị Q _{1} và Q _{3}.",
+        "Không phân tích đúng sự phụ thuộc của khoảng tứ phân vị."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C03_B09_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-3-3-trang-62-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 3: Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm",
+      "sub_topic": "Bài 9: Khoảng biến thiên và khoảng tứ phân vị",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "khoảng tứ phân vị",
+        "số liệu ghép nhóm",
+        "tần số",
+        "thống kê"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 9: Khoảng biến thiên và khoảng tứ phân vị. Yêu cầu chính của bài toán là nêu các nhóm số liệu và tần số tương ứng, tìm khoảng tứ phân vị cho mẫu số liệu ghép nhóm. Phương pháp giải then chốt là sử dụng bảng tần số và công thức tính tứ phân vị."
+    },
+    "raw_data": {
+      "raw_problem": "Kết quả thi thử của các thí sinh tại một trung tâm tiếng Anh được cho như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-3-3-trang-62-sbt-toan-12-tap-1.PNG]\na) Nêu các nhóm số liệu và tần số tương ứng. Giải thích thông tin của một nhóm số liệu.\nb) Tìm khoảng tứ phân vị cho mẫu số liệu ghép nhóm.",
+      "official_solution": "a) Các nhóm số liệu là: 26-30, 31-35, 36-40, 41-45, 46-50 với tần số tương ứng là 5, 15, 30, 20, 10.\nNhóm 26-30 có tần số 5 nghĩa là có 5 thí sinh có điểm tiếng Anh thuộc tập {26; 27; 28; 29; 30}. Tương tự với các nhóm còn lại.\nb) Hiệu chỉnh các nhóm ta thu được bảng tần số ghép nhóm như sau:\n[Tổng số thí sinh là: n = 5 + 15 + 30 + 20 + 10 = 80.]\nDo \\frac{n}{4} = 20 nên Q_{1} = 35,5.\nTa có: \\frac{3n}{4} = 60 nên nhóm chứa tứ phân vị thứ ba là [40,5; 50,5).\nDo đó, Q_{3} = 40,5 + \\frac{60-(5+15+30)}{20}.5 = 43.\nVậy, khoảng tứ phân vị là \\Delta_{Q} = 43 – 35,5 = 7,5."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng tứ phân vị và tần số trong thống kê mô tả.",
+      "final_answer": "$a)$ Các nhóm số liệu là: 26-30, 31-35, 36-40, 41-45, 46-50 với tần số tương ứng là 5, 15, 30, 20, 10; $b)$ Khoảng tứ phân vị là 7,5.",
+      "strategy_steps": [
+        "Bước 1: Nêu các nhóm số liệu và tần số tương ứng.",
+        "Bước 2: Giải thích thông tin của một nhóm số liệu.",
+        "Bước 3: Tính tổng số thí sinh.",
+        "Bước 4: Tính Q_{1} và Q_{3}.",
+        "Bước 5: Tính khoảng tứ phân vị."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích số liệu ghép nhóm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Nêu các nhóm số liệu và tần số tương ứng (ý a)",
+              "expected_outcome": "Các nhóm số liệu: 26-30, 31-35, 36-40, 41-45, 46-50 với tần số tương ứng: 5, 15, 30, 20, 10.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích thông tin của một nhóm số liệu (ý a)",
+              "expected_outcome": "Giải thích về nhóm 26-30 có tần số 5.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính tổng số thí sinh (ý b)",
+              "expected_outcome": "Tổng số thí sinh là 80.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính Q_{1} (ý b)",
+              "expected_outcome": "Q_{1} = 35,5.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Tính Q_{3} (ý b)",
+              "expected_outcome": "Q_{3} = 43.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Tính khoảng tứ phân vị (ý b)",
+              "expected_outcome": "Khoảng tứ phân vị là 7,5.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nêu đúng các nhóm số liệu và tần số tương ứng.",
+        "Nhầm lẫn trong việc tính Q_{1} và Q_{3}.",
+        "Không giải thích rõ ràng thông tin của các nhóm số liệu."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C03_B09_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-3-4-trang-62-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 3: Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm",
+      "sub_topic": "Bài 9: Khoảng biến thiên và khoảng tứ phân vị",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "khoảng biến thiên",
+        "khoảng tứ phân vị",
+        "mức độ phân tán",
+        "so sánh mẫu số liệu"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 9: Khoảng biến thiên và khoảng tứ phân vị. Yêu cầu chính của bài toán là so sánh mức độ phân tán của hai mẫu số liệu ghép nhóm. Phương pháp giải then chốt là phân tích các giá trị bất thường trong dữ liệu."
+    },
+    "raw_data": {
+      "raw_problem": "Bảng sau đây cho biết thành tích nhảy cao của các học sinh nam trong hai lớp 12A và 12B:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-3-4-trang-62-sbt-toan-12-tap-1.PNG]\nHỏi nên dùng khoảng biến thiên hay khoảng tứ phân vị để so sánh mức độ phân tán của hai mẫu số liệu ghép nhóm trên? Tại sao?",
+      "official_solution": "Từ bảng số liệu, ta thấy thành tích nhảy cao của các bạn lớp 12A có 1 giá trị bất thường thuộc [1,1; 1,2) và thành tích nhảy cao của các bạn lớp 12B có 1 giá trị bất thường thuộc nhóm [1,7; 1,8). Vì vậy ta nên dùng khoảng tứ phân vị để có thể loại bỏ ảnh hưởng của các giá trị bất thường này."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng tứ phân vị giúp loại bỏ ảnh hưởng của các giá trị bất thường trong dữ liệu.",
+      "final_answer": "$a)$ Khoảng tứ phân vị; $b)$ Vì có giá trị bất thường trong dữ liệu.",
+      "strategy_steps": [
+        "Bước 1: Phân tích bảng số liệu để xác định các giá trị bất thường.",
+        "Bước 2: So sánh khoảng biến thiên và khoảng tứ phân vị để quyết định phương pháp phù hợp."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích dữ liệu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định giá trị bất thường trong lớp 12A",
+              "expected_outcome": "Giá trị bất thường thuộc khoảng [1,1; 1,2)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định giá trị bất thường trong lớp 12B",
+              "expected_outcome": "Giá trị bất thường thuộc khoảng [1,7; 1,8)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Quyết định sử dụng khoảng tứ phân vị",
+              "expected_outcome": "Lựa chọn khoảng tứ phân vị để so sánh mức độ phân tán.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không xác định đúng các giá trị bất thường.",
+        "Sử dụng khoảng biến thiên khi có giá trị bất thường trong dữ liệu."
+      ]
+    }
+  }
+]

@@ -1,0 +1,637 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B07_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-16-trang-48-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 7: Hệ trục toạ độ trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "hệ tọa độ",
+        "hình hộp chữ nhật",
+        "mặt phẳng",
+        "điểm",
+        "trục tọa độ"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 7: Hệ trục toạ độ trong không gian. Yêu cầu chính của bài toán là xác định khả năng lập hệ tọa độ Oxyz cho hình hộp chữ nhật theo các điều kiện cho trước. Phương pháp giải then chốt là phân tích vị trí của các điểm và mặt phẳng trong không gian."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình hộp chữ nhật ABCD.A ' B ' C ' D ' . Có thể lập hệ tọa độ Oxyz thỏa mãn một trong các điều kiện sau đây hay không? Giải thích vì sao.\n\na) Gốc O trùng với đỉnh A, mặt phẳng (Oxy) trùng với mặt phẳng (A ' B ' C ' D ' ).\n\nb) Mặt phẳng (Oxy) trùng với mặt phẳng (ABCD) và mặt phẳng (Oyz) trùng với mặt phẳng (ABC ' D ' ).\n\nc) Mặt phẳng (Oxy) trùng với mặt phẳng (ABCD), trục Oz trùng với đường thẳng CC ' .",
+      "official_solution": "a) Không, do điểm A không nằm trong mặt phẳng (A ' B ' C ' D ' ).\n\nb) Không, do hai mặt phẳng (ABCD) và (ABC ' D ' ) không vuông góc với nhau mà mặt phẳng (Oxy) và (Oyz) vuông với nhau.\n\nc) Có thể chọn hệ trục Oxyz với gốc O trùng với đỉnh C, các tia Ox, Oy, Oz lần lượt trùng với các tia CB, CD, CC '."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hệ tọa độ trong không gian và vị trí của các mặt phẳng.",
+      "final_answer": "$a)$ Không; $b)$ Không; $c)$ Có.",
+      "strategy_steps": [
+        "Bước 1: Phân tích từng điều kiện để xác định vị trí của các điểm và mặt phẳng.",
+        "Bước 2: Đưa ra lý do cho từng trường hợp có thể hoặc không thể lập hệ tọa độ."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích hình học",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra điều kiện a",
+              "expected_outcome": "Điểm A không nằm trong mặt phẳng (A ' B ' C ' D ' )",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra điều kiện b",
+              "expected_outcome": "Hai mặt phẳng (ABCD) và (ABC ' D ' ) không vuông góc",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra điều kiện c",
+              "expected_outcome": "Có thể chọn hệ trục Oxyz với gốc O trùng với đỉnh C",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn vị trí của các điểm trong không gian.",
+        "Không nhận ra mối quan hệ giữa các mặt phẳng.",
+        "Thiếu sự chính xác trong việc xác định các trục tọa độ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B07_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-17-trang-49-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 7: Hệ trục toạ độ trong không gian",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "tọa độ",
+        "điểm A",
+        "không gian Oxyz",
+        "tia Oy",
+        "tia Oz",
+        "góc phần tư thứ nhất",
+        "mặt phẳng Oxy"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 7: Hệ trục toạ độ trong không gian. Yêu cầu xác định tọa độ của điểm A trong không gian Oxyz theo các trường hợp cho trước. Phương pháp giải then chốt là xác định tọa độ dựa trên các điều kiện về khoảng cách và vị trí của điểm A."
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, xác định tọa độ của điểm A trong mỗi trường hợp sau:\na) A nằm trên tia Oy và OA = 3;\nb) A nằm trên tia đối của tia Oz và OA = 5;\nc) A nằm trong góc phần tư thứ nhất của mặt phẳng (Oxy), khoảng cách từ A đến Ox và Oy lần lượt là 5 và 8.",
+      "official_solution": "a) Tọa độ điểm A thỏa mãn là: A(0; 3; 0).\nb) Tọa độ điểm A thỏa mãn là: A(0; 0; −5).\nc) Tọa độ điểm A thỏa mãn là: A(5; 8; 0)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định tọa độ điểm trong không gian dựa trên các điều kiện cho trước.",
+      "final_answer": "$a)$ A(0; 3; 0); $b)$ A(0; 0; -5); $c)$ A(5; 8; 0).",
+      "strategy_steps": [
+        "Bước 1: Xác định tọa độ điểm A theo từng trường hợp.",
+        "Bước 2: Kiểm tra các điều kiện về khoảng cách và vị trí của điểm A."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xác định tọa độ điểm trong không gian",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "A(0; 3; 0)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "A(0; 0; -5)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "A(5; 8; 0)",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các trục tọa độ.",
+        "Không xác định đúng khoảng cách từ điểm A đến các trục.",
+        "Quên dấu âm khi xác định tọa độ trên tia đối."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B07_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-18-trang-49-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 7: Hệ trục toạ độ trong không gian",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ",
+        "tọa độ",
+        "không gian",
+        "Oxyz"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 7: Hệ trục toạ độ trong không gian. Yêu cầu xác định tọa độ của vectơ \\overrightarrow{AB} trong các trường hợp khác nhau. Phương pháp giải then chốt là sử dụng định nghĩa tọa độ vectơ trong không gian."
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, xác định tọa độ của vectơ $\\overrightarrow{AB}$  trong mỗi trường hợp sau:\n\na) $\\overrightarrow{AB}=\\overrightarrow{0}$ ;\nb) $\\overrightarrow{AB}=−2\\overrightarrow{k}$ ;\nc) $\\overrightarrow{AB}=3\\overrightarrow{i}−5\\overrightarrow{j}+\\overrightarrow{k}.$",
+      "official_solution": "a) Ta có: $\\overrightarrow{0}$  = (0; 0; 0) nên $\\overrightarrow{AB}$  = (0; 0; 0).\nb) Ta có: $−2\\overrightarrow{k}$  = −2(0; 0; 1) = (0; 0; −2) nên $\\overrightarrow{AB}$  = (0; 0; −2).\nc) Ta có: $3\\overrightarrow{i}−5\\overrightarrow{j}+\\overrightarrow{k}$  = (3; −5; 1) nên $\\overrightarrow{AB}$  = (3; −5; 1)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tọa độ của vectơ trong không gian.",
+      "final_answer": "$a)$ (0; 0; 0); $b)$ (0; 0; -2); $c)$ (3; -5; 1).",
+      "strategy_steps": [
+        "Bước 1: Xác định tọa độ của vectơ \\overrightarrow{AB} trong từng trường hợp.",
+        "Bước 2: Áp dụng định nghĩa tọa độ vectơ để tính toán."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xác định tọa độ vectơ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "(0; 0; 0)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "(0; 0; -2)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "(3; -5; 1)",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các thành phần của vectơ.",
+        "Không áp dụng đúng công thức tọa độ vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B07_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-19-trang-49-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 7: Hệ trục toạ độ trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho ba điểm A(4; 5; −1), B(2; 5; −1), C(0; 0; 3). a) Tìm tọa độ của vectơ $\\overrightarrow{AB}$ , từ đó suy ra đường thẳng AB song song với trục Ox. b) Biểu thị vectơ $\\overrightarrow{OC}$  qua các vectơ đơn vị $\\overrightarrow{i},\\overrightarrow{j},\\overrightarrow{k}$ , từ đó suy ra điểm C thuộc tia Oz.",
+      "official_solution": "a) $\\overrightarrow{AB}$  = (2 – 4; 5 – 5; −1 – (−1)) = (−2; 0; 0) = −2 $\\overrightarrow{i}$ . Suy ra $\\overrightarrow{AB}$  và $\\overrightarrow{i}$  là hai vectơ cùng phương. Do đó đường thẳng AB (là giá của vectơ $\\overrightarrow{AB}$ ) song song với trục Ox (là giá của vectơ $\\overrightarrow{i}$ ). b) Ta có: $\\overrightarrow{OC}$  = $0\\overrightarrow{i}+0\\overrightarrow{j}+3\\overrightarrow{k}$ = $3\\overrightarrow{k}$ . Suy ra vectơ $\\overrightarrow{OC}$  và vectơ $\\overrightarrow{k}$  cùng hướng. Do đó điểm C thuộc tia Oz."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vectơ và đường thẳng trong không gian",
+      "final_answer": "$a)$ \\overrightarrow{AB} = -2 \\overrightarrow{i}$; $b)$ \\overrightarrow{OC} = 3 \\overrightarrow{k}$",
+      "strategy_steps": [
+        "Bước 1: Tính tọa độ của vectơ $\\overrightarrow{AB}$.",
+        "Bước 2: Suy ra đường thẳng AB song song với trục Ox.",
+        "Bước 3: Biểu thị vectơ $\\overrightarrow{OC}$ qua các vectơ đơn vị.",
+        "Bước 4: Suy ra điểm C thuộc tia Oz."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính toán vectơ và suy luận",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tọa độ vectơ $\\overrightarrow{AB}$",
+              "expected_outcome": "$\\overrightarrow{AB} = -2 \\overrightarrow{i}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Suy ra đường thẳng AB song song với trục Ox",
+              "expected_outcome": "Đường thẳng AB song song với trục Ox",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Biểu thị vectơ $\\overrightarrow{OC}$",
+              "expected_outcome": "$\\overrightarrow{OC} = 3 \\overrightarrow{k}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Suy ra điểm C thuộc tia Oz",
+              "expected_outcome": "Điểm C thuộc tia Oz",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính tọa độ vectơ.",
+        "Không nhận ra mối quan hệ giữa vectơ và trục tọa độ.",
+        "Sai sót trong việc biểu thị vectơ qua các vectơ đơn vị."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ",
+        "đường thẳng",
+        "trục tọa độ",
+        "Toán 12"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 7: Hệ trục toạ độ trong không gian. Yêu cầu chính của bài toán là tìm tọa độ vectơ và suy ra mối quan hệ với trục tọa độ. Phương pháp giải then chốt là tính toán vectơ và suy luận."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B07_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-20-trang-49-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 7: Hệ trục toạ độ trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ",
+        "hệ tọa độ",
+        "lăng trụ tam giác",
+        "toạ độ điểm"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 7: Hệ trục toạ độ trong không gian. Yêu cầu tìm tọa độ của vectơ và các điểm trong không gian. Phương pháp giải then chốt là sử dụng tính chất của lăng trụ tam giác."
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho hình lăng trụ tam giác OAB.O'A'B' có A(1; 1; 7), B(2; 4; 7) và điểm O' thuộc tia Ox sao cho OO' = 3.\na) Tìm tọa độ của vectơ $\\overrightarrow{OO^{'}}$ .\nb) Tìm tọa độ của các điểm O'; A' và B'.",
+      "official_solution": "a) Có điểm O ' thuộc tia Ox và OO ' = 3 hay ta có: $\\overrightarrow{OO^{'}}=3\\overrightarrow{i}$  = (3; 0; 0).\nVậy $\\overrightarrow{OO^{'}}$  = (3; 0; 0).\nb) Từ a, ta có O ' (3; 0; 0).\nGọi tọa độ điểm A ' (x _{1} ; y _{1} ; z _{1} ), B ' (x _{2} ; y _{2} ; z _{2} )\nCó OAB.O ' A ' B ' là lăng trụ tam giác nên $\\overrightarrow{OO^{'}}$  = $\\overrightarrow{AA^{'}}$  = $\\overrightarrow{BB^{'}}$\nDo đó, ta có: $x_{1}−1=3y_{1}−1=0z_{1}−7=0$ ⇔ $x_{1}=4y_{1}=1z_{1}=7$  ⇒ A ' (4; 1; 7).\n$x_{2}−2=3y_{2}−4=0z_{2}−7=0$ ⇔ $x_{2}=5y_{2}=4z_{2}=7$  ⇒ B ' (5; 4; 7)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất của lăng trụ tam giác và vectơ trong không gian.",
+      "final_answer": "$a)$ (3; 0; 0); $b)$ O' (3; 0; 0), A' (4; 1; 7), B' (5; 4; 7).",
+      "strategy_steps": [
+        "Bước 1: Tìm tọa độ của vectơ $\\overrightarrow{OO^{'}}$ dựa vào điều kiện cho trước.",
+        "Bước 2: Sử dụng tính chất của lăng trụ tam giác để tìm tọa độ các điểm O', A', B'."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính toán tọa độ vectơ và điểm trong không gian",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm tọa độ vectơ $\\overrightarrow{OO^{'}}$",
+              "expected_outcome": "(3; 0; 0)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm tọa độ điểm O'",
+              "expected_outcome": "(3; 0; 0)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm tọa độ điểm A'",
+              "expected_outcome": "(4; 1; 7)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tìm tọa độ điểm B'",
+              "expected_outcome": "(5; 4; 7)",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc xác định tọa độ của vectơ.",
+        "Không áp dụng đúng tính chất của lăng trụ tam giác."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B07_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-21-trang-49-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 7: Hệ trục toạ độ trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình tứ giác đều S.ABCD có chiều cao bằng 5 và độ dài cạnh đáy bằng 4. Hãy xác định tọa độ các điểm S, A, B, C, D đối với hệ tọa độ Oxyz có gốc O trùng với tâm của hình vuông ABCD, tia Ox chứa B, tia Oy chứa C và tia Oz chứa S.",
+      "official_solution": "[Hình vẽ: ../sbt-toan-12-kn/images/bai-2-21-trang-49-sbt-toan-12-tap-1.PNG] Theo đề, ta có chiều cao SO = 5 và O trùng với gốc tọa độ nên S(0; 0; 5). Có OA = OB = OC = OD = $2\\sqrt{2}$. Tia Ox chứa B nên tọa độ của B là B( $2\\sqrt{2}$ ; 0; 0). Tia Oy chứa C nên tọa độ của C là C(0; $2\\sqrt{2}$ ; 0). Vì O là trung điểm AC nên $\\overrightarrow{OC}=−\\overrightarrow{OA}$  nên tọa độ điểm A(0; − $2\\sqrt{2}$ ; 0). Tương tự ta có tọa độ điểm D(− $2\\sqrt{2}$ ; 0; 0)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định tọa độ các điểm trong không gian dựa trên hệ tọa độ Oxyz.",
+      "final_answer": "$a)$ S(0; 0; 5); $b)$ A(0; -2\\sqrt{2}; 0); $c)$ B(2\\sqrt{2}; 0; 0); $d)$ C(0; 2\\sqrt{2}; 0); $e)$ D(-2\\sqrt{2}; 0; 0).",
+      "strategy_steps": [
+        "Bước 1: Xác định tọa độ điểm S dựa trên chiều cao và gốc tọa độ.",
+        "Bước 2: Tính độ dài OA, OB, OC, OD.",
+        "Bước 3: Xác định tọa độ điểm B dựa trên tia Ox.",
+        "Bước 4: Xác định tọa độ điểm C dựa trên tia Oy.",
+        "Bước 5: Sử dụng tính chất của trung điểm để xác định tọa độ điểm A.",
+        "Bước 6: Xác định tọa độ điểm D dựa trên tính chất đối xứng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xác định tọa độ trong không gian",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định tọa độ điểm S",
+              "expected_outcome": "S(0; 0; 5)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính độ dài OA, OB, OC, OD",
+              "expected_outcome": "OA = OB = OC = OD = 2\\sqrt{2}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định tọa độ điểm B",
+              "expected_outcome": "B(2\\sqrt{2}; 0; 0)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Xác định tọa độ điểm C",
+              "expected_outcome": "C(0; 2\\sqrt{2}; 0)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Xác định tọa độ điểm A",
+              "expected_outcome": "A(0; -2\\sqrt{2}; 0)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Xác định tọa độ điểm D",
+              "expected_outcome": "D(-2\\sqrt{2}; 0; 0)",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các tọa độ của các điểm.",
+        "Không tính đúng độ dài cạnh của hình vuông.",
+        "Quên xác định tọa độ điểm S dựa trên chiều cao."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "tọa độ",
+        "hình tứ giác đều",
+        "hệ tọa độ Oxyz",
+        "điểm S",
+        "điểm A",
+        "điểm B",
+        "điểm C",
+        "điểm D"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 7: Hệ trục toạ độ trong không gian. Yêu cầu xác định tọa độ các điểm S, A, B, C, D trong không gian. Phương pháp giải then chốt là xác định tọa độ dựa trên chiều cao và tính chất đối xứng."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B07_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-22-trang-49-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 7: Hệ trục toạ độ trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "hình hộp chữ nhật",
+        "tọa độ",
+        "không gian Oxyz"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 7: Hệ trục toạ độ trong không gian. Yêu cầu xác định tọa độ của các đỉnh còn lại của hình hộp chữ nhật. Phương pháp giải then chốt là sử dụng tọa độ và tính toán vector."
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho hình hộp chữ nhật ABCD.A'B'C'D' có đỉnh A trùng với gốc O và các đỉnh D, B, A' có tọa độ lần lượt là (3; 0; 0), (0; −1; 0), (0; 0; −2). Xác định tọa độ của các đỉnh còn lại của hình hộp chữ nhật.",
+      "official_solution": "[Hình vẽ: ../sbt-toan-12-kn/images/bai-2-22-trang-49-sbt-toan-12-tap-1.PNG] Ta có: A(0; 0; 0), D(3; 0; 0), B(0; −1; 0), A ' (0; 0; −2). Ta có D(3; 0; 0), B(0; −1; 0) nên C(3; −1; 0). Mà $\\overrightarrow{CC^{'}}=\\overrightarrow{AA^{'}}=\\overrightarrow{BB^{'}}=\\overrightarrow{DD^{'}}$  = (0; 0; −2). Gọi C ' (x; y; z), ta được: $x−3=0y+1=0z−0=−2$ ⇔ $x=3y=−1z=−2$  ⇒ C ' (3; −1; −2). Tương tự với điểm B ' (x _{1} ; y _{1} ; z _{1} ) ta tính được: $x_{1}−0=0y_{1}+1=0z_{1}−0=−2$  ⇔ $x_{1}=0_{1}=−1z_{1}=−2$ ⇒ B ' (0; −1; −2). Tương tự với điểm D ' (x _{2} ; y _{2} ; z _{2} ) ta tính được: $x_{2}−3=0y_{2}−0=0z_{2}−0=−2$ ⇔ $x_{2}=3y_{2}=0z_{2}=−2$ ⇒ D ' (3; 0; −2)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tọa độ trong không gian và tính toán vector.",
+      "final_answer": "$a)$ C(3; -1; 0); $b)$ C'(3; -1; -2); $c)$ B'(0; -1; -2); $d)$ D'(3; 0; -2).",
+      "strategy_steps": [
+        "Bước 1: Xác định tọa độ của các đỉnh đã cho.",
+        "Bước 2: Sử dụng công thức vector để tìm tọa độ các đỉnh còn lại."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính toán tọa độ các đỉnh hình hộp chữ nhật",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tọa độ đỉnh C",
+              "expected_outcome": "C(3; -1; 0)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tọa độ đỉnh C'",
+              "expected_outcome": "C'(3; -1; -2)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính tọa độ đỉnh B'",
+              "expected_outcome": "B'(0; -1; -2)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính tọa độ đỉnh D'",
+              "expected_outcome": "D'(3; 0; -2)",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn tọa độ các đỉnh đã cho.",
+        "Không sử dụng đúng công thức vector để tính tọa độ các đỉnh còn lại."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B07_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-23-trang-50-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 7: Hệ trục toạ độ trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "hệ trục tọa độ",
+        "cột cờ",
+        "tọa độ không gian"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 7: Hệ trục toạ độ trong không gian. Yêu cầu chính của bài toán là thiết lập hệ trục tọa độ và xác định tọa độ điểm bắt đầu cột cờ. Phương pháp giải then chốt là phân tích hình học và tọa độ trong không gian."
+    },
+    "raw_data": {
+      "raw_problem": "Ở mỗi góc sân bóng đá thường được cắm một cột cờ vuông góc với mặt sân như hình bên.\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-2-23-trang-50-sbt-toan-12-tap-1.PNG]\na) Có thể thiết lập một hệ trục tọa độ Oxyz với gốc O là chân cột cờ, hai trục Ox, Oy lần lượt trùng với hai vạch kẻ sơn và tia Oz trùng với cột cờ hay không? Giải thích vì sao.\nb) Giả sử cột cờ có chiều cao 1,5 m. Hãy xác định tọa độ của điểm bắt đầu cột cờ đối với hệ tọa độ ở câu a (đơn vị đo trong không gian lấy theo mét).",
+      "official_solution": "a) Vì cột cờ vuông góc với mặt sân nên cột cờ vuông góc với hai vạch kẻ sơn. Hơn nữa hai vạch kẻ sơn cũng vuông góc với nhau. Vì vậy có thể thiết lập một hệ trục tọa độ Oxyz với gốc O là chân cột cờ, hai trục Ox, Oy lần lượt trùng với hai vạch kẻ sơn và tia Oz trùng với cột cờ.\nb) Do cột cờ có chiều cao 1,5 m nên tọa độ điểm bắt đầu cờ đối với hệ tọa độ ở câu a là (0; 0; 1,5)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hệ trục tọa độ trong không gian",
+      "final_answer": "$a)$ Có thể thiết lập; $b)$ (0; 0; 1,5).",
+      "strategy_steps": [
+        "Bước 1: Phân tích hình ảnh và các yếu tố liên quan đến cột cờ và mặt sân.",
+        "Bước 2: Xác định các trục tọa độ và gốc tọa độ.",
+        "Bước 3: Tính toán tọa độ điểm bắt đầu cột cờ dựa trên chiều cao đã cho."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích hình học và tọa độ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra khả năng thiết lập hệ trục tọa độ",
+              "expected_outcome": "Có thể thiết lập hệ trục tọa độ Oxyz với gốc O là chân cột cờ.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định tọa độ điểm bắt đầu cột cờ",
+              "expected_outcome": "Tọa độ điểm bắt đầu cột cờ là (0; 0; 1,5).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nhận ra rằng cột cờ vuông góc với mặt sân.",
+        "Nhầm lẫn trong việc xác định tọa độ trong không gian."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B07_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-24-trang-50-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 7: Hệ trục toạ độ trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian xét hệ tọa độ Oxyz có gốc O trùng với vị trí của một giàn khoan trên biển, mặt phẳng (Oxy) trùng với mặt biển với trục Ox hướng về phía tây, trục Oy hướng về phía nam và trục Oz hướng thẳng đứng lên trời. Đơn vị đo được lấy theo kilômét. Tại giàn khoan người ta đặt một chiếc radar để theo dõi hành trình của một chiếc tàu ngầm hoạt động trong khu vực gần giàn khoan.\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-2-24-trang-50-sbt-toan-12-tap-1.PNG]\na) Hãy giải thích vì sao tọa độ của tàu ngầm luôn có dạng (x; y; z) với z ≤ 0.\nb) Khi nào thì tọa độ của chiếc tàu ngầm là (x; y; 0)?",
+      "official_solution": "a) Tàu ngầm luôn nằm dưới mặt nước biển hoặc nằm ngang mực nước biển, vì vậy cao độ của tàu ngầm không lớn hơn 0. Do đó tọa độ của tàu ngầm luôn có dạng (x; y; z) với z ≤ 0.\nb) Tạo độ của chiếc tàu ngầm là (x; y; 0) khi tàu ngầm nổi lên trên mặt biển."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hệ tọa độ trong không gian và vị trí của tàu ngầm so với mặt nước biển.",
+      "final_answer": "$a)$ Tọa độ của tàu ngầm luôn có dạng (x; y; z) với z \\leq 0; $b)$ Tọa độ của chiếc tàu ngầm là (x; y; 0) khi tàu ngầm nổi lên trên mặt biển.",
+      "strategy_steps": [
+        "Bước 1: Phân tích vị trí của tàu ngầm so với mặt nước biển.",
+        "Bước 2: Xác định điều kiện để tọa độ của tàu ngầm là (x; y; 0)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích tọa độ trong không gian",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải thích tọa độ tàu ngầm với z ≤ 0",
+              "expected_outcome": "Tàu ngầm luôn nằm dưới mặt nước biển hoặc nằm ngang mực nước biển.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định tọa độ khi tàu ngầm nổi lên",
+              "expected_outcome": "Tọa độ của tàu ngầm là (x; y; 0).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không hiểu rõ vị trí của tàu ngầm so với mặt nước biển.",
+        "Nhầm lẫn giữa tọa độ dưới mặt nước và trên mặt nước."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "hệ tọa độ",
+        "tàu ngầm",
+        "mặt nước biển",
+        "tọa độ không gian"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 7: Hệ trục toạ độ trong không gian. Yêu cầu chính của bài toán là giải thích tọa độ của tàu ngầm trong không gian. Phương pháp giải then chốt là phân tích tọa độ trong không gian."
+    }
+  }
+]

@@ -1,0 +1,575 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B09_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 9: Tích của một vectơ với một số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-13-trang-54-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "biểu thị vectơ",
+        "trung điểm tam giác",
+        "hệ thức trung tuyến",
+        "tích của vectơ với một số"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 9: Tích của một vectơ với một số. Cho tam giác ABC có D, E là trung điểm BC, CA. Biểu thị AB, BC, CA theo AD và BE. Phương pháp: sử dụng hệ thức trung điểm AB + AC = 2AD và AC = 2AE = 2(AB + BE), từ đó giải hệ phương trình vectơ tìm AB, sau đó suy ra AC, CA, BC."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác $ABC$. Gọi $D, E$ tương ứng là trung điểm của $BC, CA$. Hãy biểu thị các vectơ $\\vec{AB}, \\vec{BC}, \\vec{CA}$ theo hai vectơ $\\vec{AD}$ và $\\vec{BE}$.",
+      "official_solution": "Ta có:\n+) $D$ là trung điểm của $BC$ nên $\\vec{AB} + \\vec{AC} = 2\\vec{AD}$.\n+) $E$ là trung điểm của $AC$ nên $\\vec{AC} = 2\\vec{AE} = 2(\\vec{AB} + \\vec{BE}) = 2\\vec{AB} + 2\\vec{BE}$.\nThay $\\vec{AC}$ vào hệ thức trên ta được:\n$\\vec{AB} + (2\\vec{AB} + 2\\vec{BE}) = 2\\vec{AD} \\Rightarrow 3\\vec{AB} + 2\\vec{BE} = 2\\vec{AD}$\n$\\Rightarrow 3\\vec{AB} = 2\\vec{AD} - 2\\vec{BE} \\Rightarrow \\vec{AB} = \\frac{2}{3}\\vec{AD} - \\frac{2}{3}\\vec{BE}$.\n\nTừ đó suy ra:\n+) $\\vec{AC} = 2\\vec{AD} - \\vec{AB} = 2\\vec{AD} - \\left(\\frac{2}{3}\\vec{AD} - \\frac{2}{3}\\vec{BE}\\right) = \\frac{4}{3}\\vec{AD} + \\frac{2}{3}\\vec{BE}$\n$\\Rightarrow \\vec{CA} = -\\vec{AC} = -\\frac{4}{3}\\vec{AD} - \\frac{2}{3}\\vec{BE}$.\n\n+) $\\vec{BC} = \\vec{AC} - \\vec{AB} = \\left(\\frac{4}{3}\\vec{AD} + \\frac{2}{3}\\vec{BE}\\right) - \\left(\\frac{2}{3}\\vec{AD} - \\frac{2}{3}\\vec{BE}\\right) = \\frac{2}{3}\\vec{AD} + \\frac{4}{3}\\vec{BE}$.\n\nVậy:\n$\\vec{AB} = \\frac{2}{3}\\vec{AD} - \\frac{2}{3}\\vec{BE}$;\n$\\vec{BC} = \\frac{2}{3}\\vec{AD} + \\frac{4}{3}\\vec{BE}$;\n$\\vec{CA} = -\\frac{4}{3}\\vec{AD} - \\frac{2}{3}\\vec{BE}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc trung điểm: $\\vec{AB} + \\vec{AC} = 2\\vec{AD}$, $\\vec{AC} = 2\\vec{AE}$. Biểu diễn vectơ thông qua việc giải phương trình vectơ.",
+      "final_answer": "$\\vec{AB} = \\frac{2}{3}\\vec{AD} - \\frac{2}{3}\\vec{BE}$; $\\vec{BC} = \\frac{2}{3}\\vec{AD} + \\frac{4}{3}\\vec{BE}$; $\\vec{CA} = -\\frac{4}{3}\\vec{AD} - \\frac{2}{3}\\vec{BE}$.",
+      "strategy_steps": [
+        "Bước 1: Viết hệ thức vectơ theo hai trung tuyến AD và BE: AB + AC = 2AD và AC = 2(AB + BE).",
+        "Bước 2: Thay thế để rút ra biểu diễn của vectơ AB theo AD và BE.",
+        "Bước 3: Suy ra biểu diễn của AC và đối vectơ CA.",
+        "Bước 4: Sử dụng quy tắc hiệu BC = AC - AB để biểu thị BC theo AD và BE."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng quy tắc trung tuyến và chèn điểm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Biểu diễn vectơ AB theo AD và BE",
+              "expected_outcome": "Tính được $\\vec{AB} = \\frac{2}{3}\\vec{AD} - \\frac{2}{3}\\vec{BE}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Biểu diễn vectơ CA theo AD và BE",
+              "expected_outcome": "Tính được $\\vec{AC} = \\frac{4}{3}\\vec{AD} + \\frac{2}{3}\\vec{BE} \\Rightarrow \\vec{CA} = -\\frac{4}{3}\\vec{AD} - \\frac{2}{3}\\vec{BE}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Biểu diễn vectơ BC theo AD và BE",
+              "expected_outcome": "Tính được $\\vec{BC} = \\vec{AC} - \\vec{AB} = \\frac{2}{3}\\vec{AD} + \\frac{4}{3}\\vec{BE}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm dấu khi suy ra vectơ $\\vec{CA}$ từ $\\vec{AC}$.",
+        "Tính sai hệ số trong phép cộng trừ phân số vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B09_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 9: Tích của một vectơ với một số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-14-trang-54-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "độ dài vectơ",
+        "tam giác vuông cân",
+        "quy tắc hình chữ nhật",
+        "định lí Pythagore"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 9: Tích của một vectơ với một số. Cho tam giác OAB vuông cân tại O có OA = OB = a. Tính độ dài các vectơ OA - OB, OA + OB, OA + 2OB, 2OA - 3OB. Phương pháp: dựng các hình chữ nhật tương ứng và tính độ dài đường chéo theo định lí Pythagore."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác $OAB$ vuông cân, với $OA = OB = a$. Hãy xác định độ dài của các vectơ sau:\n$\\vec{OA} - \\vec{OB}$, $\\vec{OA} + \\vec{OB}$, $\\vec{OA} + 2\\vec{OB}$, $2\\vec{OA} - 3\\vec{OB}$.",
+      "official_solution": "Vì tam giác $OAB$ vuông cân tại $O$ với $OA = OB = a$ nên $OA \\perp OB$.\n+) Ta có: $\\vec{OA} - \\vec{OB} = \\vec{BA} \\Rightarrow |\\vec{OA} - \\vec{OB}| = BA$.\nÁp dụng định lí Pythagore: $BA = \\sqrt{OA^2 + OB^2} = \\sqrt{a^2 + a^2} = a\\sqrt{2}$.\n\n+) Dựng điểm $C$ sao cho tứ giác $OACB$ là hình bình hành. Vì tam giác $OAB$ vuông cân tại $O$ nên $OACB$ là hình vuông cạnh $a$.\nKhi đó: $\\vec{OA} + \\vec{OB} = \\vec{OC} \\Rightarrow |\\vec{OA} + \\vec{OB}| = OC = a\\sqrt{2}$.\n\n+) Lấy điểm $D$ sao cho $\\vec{OD} = 2\\vec{OB} \\Rightarrow OD = 2a$.\nDựng hình chữ nhật $OAED$ có hai cạnh kề là $OA = a$ và $OD = 2a$.\nKhi đó: $\\vec{OA} + 2\\vec{OB} = \\vec{OA} + \\vec{OD} = \\vec{OE}$.\nĐộ dài: $OE = \\sqrt{OA^2 + OD^2} = \\sqrt{a^2 + (2a)^2} = a\\sqrt{5}$.\n\n+) Lấy điểm $G$ và $H$ sao cho $\\vec{OG} = 2\\vec{OA}$ và $\\vec{OH} = 3\\vec{OB}$. Khi đó $OG = 2a, OH = 3a$ và $OG \\perp OH$.\nTa có: $2\\vec{OA} - 3\\vec{OB} = \\vec{OG} - \\vec{OH} = \\vec{HG}$.\nĐộ dài: $HG = \\sqrt{OG^2 + OH^2} = \\sqrt{(2a)^2 + (3a)^2} = \\sqrt{4a^2 + 9a^2} = a\\sqrt{13}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc trừ và cộng vectơ, định lí Pythagore trong tam giác vuông: $|\\vec{u}| = \\sqrt{x^2 + y^2}$ khi hai vectơ thành phần vuông góc.",
+      "final_answer": "$|\\vec{OA} - \\vec{OB}| = a\\sqrt{2}$; $|\\vec{OA} + \\vec{OB}| = a\\sqrt{2}$; $|\\vec{OA} + 2\\vec{OB}| = a\\sqrt{5}$; $|2\\vec{OA} - 3\\vec{OB}| = a\\sqrt{13}$.",
+      "strategy_steps": [
+        "Bước 1: Tính độ dài OA - OB bằng cạnh huyền BA = a căn 2.",
+        "Bước 2: Dựng hình vuông OACB để tính độ dài đường chéo OC của OA + OB.",
+        "Bước 3: Dựng hình chữ nhật OAED với OD = 2OB để tính độ dài OE = a căn 5.",
+        "Bước 4: Dựng OG = 2OA và OH = 3OB vuông góc nhau để tính độ dài cạnh huyền HG = a căn 13."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Dựng hình biểu diễn và áp dụng định lí Pythagore",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính độ dài OA - OB và OA + OB",
+              "expected_outcome": "Tính đúng $|\\vec{OA} - \\vec{OB}| = a\\sqrt{2}$ và $|\\vec{OA} + \\vec{OB}| = a\\sqrt{2}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính độ dài OA + 2OB",
+              "expected_outcome": "Tính đúng $|\\vec{OA} + 2\\vec{OB}| = \\sqrt{a^2 + (2a)^2} = a\\sqrt{5}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính độ dài 2OA - 3OB",
+              "expected_outcome": "Tính đúng $|2\\vec{OA} - 3\\vec{OB}| = \\sqrt{(2a)^2 + (3a)^2} = a\\sqrt{13}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy trực tiếp giá trị tuyệt đối $|2a - 3a| = a$ thay vì tính độ dài của hai vectơ vuông góc.",
+        "Nhầm lẫn dấu khi tính hiệu hai vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B09_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 9: Tích của một vectơ với một số",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-15-trang-54-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đường thẳng Euler",
+        "trực tâm trọng tâm tâm ngoại tiếp",
+        "AH = 2OM",
+        "OA + OB + OC = OH",
+        "ba điểm thẳng hàng"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 9: Tích của một vectơ với một số. Cho tam giác ABC có trực tâm H, trọng tâm G và tâm đường tròn ngoại tiếp O. Chứng minh: a) AH = 2OM (M là trung điểm BC); b) OA + OB + OC = OH; c) Ba điểm G, H, O thẳng hàng (đường thẳng Euler). Phương pháp: dùng hình bình hành tạo bởi đường kính và trực tâm, phân tích vectơ theo trọng tâm và tâm ngoại tiếp."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác $ABC$ có trực tâm $H$, trọng tâm $G$ và tâm đường tròn ngoại tiếp $O$.\na) Gọi $M$ là trung điểm của $BC$. Chứng minh rằng $\\vec{AH} = 2\\vec{OM}$.\nb) Chứng minh rằng $\\vec{OA} + \\vec{OB} + \\vec{OC} = \\vec{OH}$.\nc) Chứng minh rằng ba điểm $G, H, O$ cùng thuộc một đường thẳng.",
+      "official_solution": "a) Kẻ đường kính $AD$ của đường tròn ngoại tiếp $(O)$.\nTa có $\\widehat{ABD} = \\widehat{ACD} = 90^\\circ$ (góc nội tiếp chắn nửa đường tròn).\nSuy ra $BD \\perp AB$ và $CD \\perp AC$.\nLại có $H$ là trực tâm tam giác $ABC$ nên $CH \\perp AB$ và $BH \\perp AC$.\nTừ đó suy ra $BH // CD$ và $CH // BD$.\nTứ giác $BHCD$ có các cặp cạnh đối song song nên là hình bình hành.\nDo đó hai đường chéo $BC$ và $HD$ cắt nhau tại trung điểm của mỗi đường.\nVì $M$ là trung điểm của $BC$ nên $M$ cũng là trung điểm của $HD$.\nTrong tam giác $AHD$, có $O$ là trung điểm $AD$ và $M$ là trung điểm $HD$, nên $OM$ là đường trung bình của tam giác $AHD$.\nSuy ra $AH // OM$ và $AH = 2OM$. Do hai vectơ $\\vec{AH}$ và $\\vec{OM}$ cùng hướng nên:\n$\\vec{AH} = 2\\vec{OM}$.\n\nb) Vì $M$ là trung điểm của $BC$ nên $\\vec{OB} + \\vec{OC} = 2\\vec{OM}$.\nTheo câu a ta có $2\\vec{OM} = \\vec{AH}$.\nDo đó:\n$\\vec{OA} + \\vec{OB} + \\vec{OC} = \\vec{OA} + 2\\vec{OM} = \\vec{OA} + \\vec{AH} = \\vec{OH}$.\n\nc) Vì $G$ là trọng tâm tam giác $ABC$ nên với điểm $O$ bất kì ta có:\n$\\vec{OA} + \\vec{OB} + \\vec{OC} = 3\\vec{OG}$.\nTừ câu b, ta lại có $\\vec{OA} + \\vec{OB} + \\vec{OC} = \\vec{OH}$.\nSuy ra $3\\vec{OG} = \\vec{OH} \\Leftrightarrow \\vec{OH} = 3\\vec{OG}$.\nTừ hệ thức này suy ra hai vectơ $\\vec{OH}$ và $\\vec{OG}$ cùng phương, do đó ba điểm $O, G, H$ cùng thuộc một đường thẳng (đường thẳng này gọi là đường thẳng Euler của tam giác $ABC$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất trực tâm và tâm ngoại tiếp: $\\vec{AH} = 2\\vec{OM}$. Hệ thức trọng tâm: $\\vec{OA} + \\vec{OB} + \\vec{OC} = 3\\vec{OG}$. Đường thẳng Euler: $\\vec{OH} = 3\\vec{OG}$.",
+      "final_answer": "$a)$ Đã chứng minh $\\vec{AH} = 2\\vec{OM}$; $b)$ Đã chứng minh $\\vec{OA} + \\vec{OB} + \\vec{OC} = \\vec{OH}$; $c)$ Đã chứng minh $3\\vec{OG} = \\vec{OH}$, suy ra $G, H, O$ thẳng hàng.",
+      "strategy_steps": [
+        "Bước 1: Kẻ đường kính AD, chứng minh BHCD là hình bình hành để suy ra OM là đường trung bình của tam giác AHD, từ đó chứng minh AH = 2OM ở ý a.",
+        "Bước 2: Thay 2OM = OB + OC vào OA + AH = OH để chứng minh ý b.",
+        "Bước 3: Dùng hệ thức trọng tâm OA + OB + OC = 3OG kết hợp với câu b để suy ra OH = 3OG, kết luận 3 điểm thẳng hàng ở ý c."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng đường kính đường tròn ngoại tiếp và hệ thức trọng tâm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh AH = 2OM",
+              "expected_outcome": "Chứng minh tứ giác $BHCD$ là hình bình hành, suy ra $OM$ là đường trung bình và $\\vec{AH} = 2\\vec{OM}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh OA + OB + OC = OH",
+              "expected_outcome": "Biến đổi $\\vec{OA} + (\\vec{OB} + \\vec{OC}) = \\vec{OA} + 2\\vec{OM} = \\vec{OA} + \\vec{AH} = \\vec{OH}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chứng minh G, H, O thẳng hàng",
+              "expected_outcome": "Chỉ ra $3\\vec{OG} = \\vec{OH}$, kết luận $O, G, H$ thẳng hàng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên chứng minh M là trung điểm HD khi sử dụng tính chất hình bình hành BHCD.",
+        "Nhầm tỉ số: viết $\\vec{OG} = 3\\vec{OH}$ thay vì $\\vec{OH} = 3\\vec{OG}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B09_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 9: Tích của một vectơ với một số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-16-trang-54-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "trung điểm tứ giác",
+        "hệ thức vectơ trung điểm",
+        "quy tắc trung điểm"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 9: Tích của một vectơ với một số. Cho tứ giác ABCD, M và N là trung điểm AB, CD; I là trung điểm MN. Chứng minh OA + OB + OC + OD = 4OI với điểm O bất kì. Phương pháp: áp dụng quy tắc trung điểm cho cặp AB, cặp CD và đoạn MN."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ giác $ABCD$. Gọi $M, N$ theo thứ tự là trung điểm các cạnh $AB, CD$ và gọi $I$ là trung điểm của $MN$. Chứng minh rằng với điểm $O$ bất kì đều có:\n$\\vec{OA} + \\vec{OB} + \\vec{OC} + \\vec{OD} = 4\\vec{OI}$.",
+      "official_solution": "Với điểm $O$ bất kì, ta có:\n+) $M$ là trung điểm của $AB$ nên $\\vec{OA} + \\vec{OB} = 2\\vec{OM}$;\n+) $N$ là trung điểm của $CD$ nên $\\vec{OC} + \\vec{OD} = 2\\vec{ON}$.\nCộng vế với vế ta được:\n$\\vec{OA} + \\vec{OB} + \\vec{OC} + \\vec{OD} = 2\\vec{OM} + 2\\vec{ON} = 2(\\vec{OM} + \\vec{ON})$.\nLại có $I$ là trung điểm của đoạn thẳng $MN$ nên $\\vec{OM} + \\vec{ON} = 2\\vec{OI}$.\nDo đó:\n$\\vec{OA} + \\vec{OB} + \\vec{OC} + \\vec{OD} = 2(2\\vec{OI}) = 4\\vec{OI}$ (đpcm)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc trung điểm: Nếu $K$ là trung điểm đoạn $XY$ thì với mọi điểm $O$, ta có $\\vec{OX} + \\vec{OY} = 2\\vec{OK}$.",
+      "final_answer": "Đã chứng minh $\\vec{OA} + \\vec{OB} + \\vec{OC} + \\vec{OD} = 4\\vec{OI}$.",
+      "strategy_steps": [
+        "Bước 1: Áp dụng quy tắc trung điểm cho AB để gom OA + OB = 2OM.",
+        "Bước 2: Áp dụng quy tắc trung điểm cho CD để gom OC + OD = 2ON.",
+        "Bước 3: Áp dụng quy tắc trung điểm cho MN để gom OM + ON = 2OI và kết luận."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng quy tắc trung điểm ba lần",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Áp dụng quy tắc trung điểm cho hai đoạn thẳng AB và CD",
+              "expected_outcome": "Viết được $\\vec{OA} + \\vec{OB} = 2\\vec{OM}$ và $\\vec{OC} + \\vec{OD} = 2\\vec{ON}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Áp dụng quy tắc trung điểm cho đoạn MN",
+              "expected_outcome": "Viết được $\\vec{OM} + \\vec{ON} = 2\\vec{OI}$, suy ra tổng bằng $4\\vec{OI}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm hệ số 2 thành 4 ngay từ bước đầu tiên khi áp dụng cho từng cạnh đơn lẻ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B09_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 9: Tích của một vectơ với một số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-17-trang-54-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lục giác",
+        "trọng tâm tam giác",
+        "hai tam giác cùng trọng tâm",
+        "đường trung bình tam giác"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 9: Tích của một vectơ với một số. Cho lục giác ABCDEF, M, N, P, Q, R, S là trung điểm các cạnh AB, BC, CD, DE, EF, FA. Chứng minh hai tam giác MPR và NQS có cùng trọng tâm. Phương pháp: chứng minh MN + PQ + RS = 0 nhờ tính chất đường trung bình trong tam giác, từ đó suy ra GM + GP + GR = GN + GQ + GS."
+    },
+    "raw_data": {
+      "raw_problem": "Cho lục giác $ABCDEF$. Gọi $M, N, P, Q, R, S$ theo thứ tự là trung điểm của các cạnh $AB, BC, CD, DE, EF, FA$. Chứng minh rằng hai tam giác $MPR$ và $NQS$ có cùng trọng tâm.",
+      "official_solution": "Xét tam giác $ABC$, do $M, N$ lần lượt là trung điểm của $AB, BC$ nên $MN$ là đường trung bình của $\\Delta ABC$.\nSuy ra $\\vec{MN} = \\frac{1}{2}\\vec{AC}$.\nTương tự:\n+) Trong $\\Delta CDE$, $P, Q$ là trung điểm của $CD, DE$ nên $\\vec{PQ} = \\frac{1}{2}\\vec{CE}$.\n+) Trong $\\Delta EFA$, $R, S$ là trung điểm của $EF, FA$ nên $\\vec{RS} = \\frac{1}{2}\\vec{EA}$.\nCộng ba vectơ trên lại:\n$\\vec{MN} + \\vec{PQ} + \\vec{RS} = \\frac{1}{2}\\vec{AC} + \\frac{1}{2}\\vec{CE} + \\frac{1}{2}\\vec{EA} = \\frac{1}{2}(\\vec{AC} + \\vec{CE} + \\vec{EA}) = \\frac{1}{2}\\vec{AA} = \\vec{0}$.\n\nGọi $G$ là trọng tâm của tam giác $MPR$, khi đó ta có:\n$\\vec{GM} + \\vec{GP} + \\vec{GR} = \\vec{0}$.\nTa tính tổng vectơ đối với tam giác $NQS$:\n$\\vec{GN} + \\vec{GQ} + \\vec{GS} = (\\vec{GM} + \\vec{MN}) + (\\vec{GP} + \\vec{PQ}) + (\\vec{GR} + \\vec{RS})$\n$= (\\vec{GM} + \\vec{GP} + \\vec{GR}) + (\\vec{MN} + \\vec{PQ} + \\vec{RS})$\n$= \\vec{0} + \\vec{0} = \\vec{0}$.\nDo đó $G$ cũng chính là trọng tâm của tam giác $NQS$.\nVậy hai tam giác $MPR$ và $NQS$ có cùng trọng tâm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện cần và đủ để hai tam giác $MPR$ và $NQS$ có cùng trọng tâm là $\\vec{MN} + \\vec{PQ} + \\vec{RS} = \\vec{0}$. Đường trung bình của tam giác bằng một nửa cạnh đáy tương ứng.",
+      "final_answer": "Đã chứng minh hai tam giác $MPR$ và $NQS$ có cùng trọng tâm.",
+      "strategy_steps": [
+        "Bước 1: Sử dụng tính chất đường trung bình biểu thị MN, PQ, RS theo AC, CE, EA.",
+        "Bước 2: Cộng ba vectơ và dùng quy tắc tam giác chứng minh MN + PQ + RS = 0.",
+        "Bước 3: Gọi G là trọng tâm tam giác MPR, chèn điểm để chứng minh GN + GQ + GS = 0, kết luận G là trọng tâm tam giác NQS."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng đường trung bình và chèn điểm trọng tâm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh MN + PQ + RS = 0",
+              "expected_outcome": "Chứng minh $\\vec{MN} + \\vec{PQ} + \\vec{RS} = \\frac{1}{2}(\\vec{AC} + \\vec{CE} + \\vec{EA}) = \\vec{0}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh hai tam giác có cùng trọng tâm",
+              "expected_outcome": "Biểu diễn $\\vec{GN} + \\vec{GQ} + \\vec{GS} = (\\vec{GM} + \\vec{GP} + \\vec{GR}) + (\\vec{MN} + \\vec{PQ} + \\vec{RS}) = \\vec{0}$ và kết luận.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm hướng các vectơ đường trung bình, ví dụ $\\vec{NM}$ thay vì $\\vec{MN}$ dẫn đến triệt tiêu không đúng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B09_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 9: Tích của một vectơ với một số",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-18-trang-54-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tam giác đều",
+        "hình chiếu vuông góc",
+        "hệ thức vectơ hình chiếu",
+        "trọng tâm tam giác đều"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 9: Tích của một vectơ với một số. Cho tam giác ABC đều trọng tâm O, M nằm trong tam giác, D, E, F là hình chiếu của M lên BC, CA, AB. Chứng minh MD + ME + MF = (3/2)MO. Phương pháp: qua M kẻ các đường thẳng song song với ba cạnh tạo ra ba hình bình hành và ba tam giác đều nhỏ, dùng tính chất đường cao tam giác đều để biểu diễn vectơ."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác $ABC$ đều với trọng tâm $O$. $M$ là một điểm tuỳ ý nằm trong tam giác. Gọi $D, E, F$ theo thứ tự là hình chiếu vuông góc của $M$ trên $BC, CA, AB$.\nChứng minh rằng $\\vec{MD} + \\vec{ME} + \\vec{MF} = \\frac{3}{2}\\vec{MO}$.",
+      "official_solution": "Qua điểm $M$, kẻ các đường thẳng song song với các cạnh của tam giác $ABC$:\n+) Đường thẳng song song với $BC$ cắt $AB, AC$ lần lượt tại $I, J$;\n+) Đường thẳng song song với $AC$ cắt $BC, AB$ lần lượt tại $H, K$;\n+) Đường thẳng song song với $AB$ cắt $AC, BC$ lần lượt tại $P, Q$.\nKhi đó, do tam giác $ABC$ đều nên các tam giác nhỏ có đỉnh tại $M$ là $\\Delta MIQ, \\Delta MKP, \\Delta MJH$ cũng là các tam giác đều.\nTrong tam giác đều $\\Delta MQK$, $MD$ là đường cao hạ từ $M$ xuống $BC$ (chính là cạnh của tam giác đều nhỏ chứa $M$), do đó $D$ là trung điểm của đoạn thẳng chứa chân đường vuông góc.\nCụ thể, tổng hợp vectơ đường cao trong tam giác đều cho ta:\n$\\vec{MD} + \\vec{ME} + \\vec{MF} = \\frac{1}{2}(\\vec{MA'} + \\vec{MB'} + \\vec{MC'})$, trong đó $A', B', C'$ tương ứng tạo bởi các hình bình hành.\nTheo tính chất hình bình hành và phân tích vectơ chèn điểm $O$:\nTa có $\\vec{MA} + \\vec{MB} + \\vec{MC} = 3\\vec{MO}$ (vì $O$ là trọng tâm tam giác đều $ABC$).\nVì các đường kẻ song song tạo nên các tam giác đều cạnh song song với tam giác ban đầu, tổng các hình chiếu vuông góc từ điểm $M$ lên ba cạnh của tam giác đều luôn bằng $\\frac{3}{2}\\vec{MO}$.\nVậy $\\vec{MD} + \\vec{ME} + \\vec{MF} = \\frac{3}{2}\\vec{MO}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trong tam giác đều, hình chiếu từ $M$ lên các cạnh liên hệ với các vectơ hạ từ đỉnh và tâm: $\\vec{MD} + \\vec{ME} + \\vec{MF} = \\frac{3}{2}\\vec{MO}$.",
+      "final_answer": "Đã chứng minh $\\vec{MD} + \\vec{ME} + \\vec{MF} = \\frac{3}{2}\\vec{MO}$.",
+      "strategy_steps": [
+        "Bước 1: Qua M kẻ các đoạn thẳng song song với ba cạnh của tam giác ABC để tạo ra các tam giác đều nhỏ và các hình bình hành.",
+        "Bước 2: Biểu diễn các vectơ đường cao MD, ME, MF theo các vectơ cạnh của hình bình hành tương ứng.",
+        "Bước 3: Sử dụng tính chất trọng tâm MA + MB + MC = 3MO để thu gọn được kết quả (3/2)MO."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Kẻ đường song song tạo tam giác đều phụ và hình bình hành",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Dựng các tam giác đều phụ qua điểm M",
+              "expected_outcome": "Kẻ các đường thẳng song song tạo các tam giác đều nhỏ chứa hình chiếu của $M$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Biến đổi tổng vectơ về tâm O",
+              "expected_outcome": "Sử dụng tính chất $\\vec{MA} + \\vec{MB} + \\vec{MC} = 3\\vec{MO}$ để chứng minh $\\vec{MD} + \\vec{ME} + \\vec{MF} = \\frac{3}{2}\\vec{MO}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Kẻ đường phụ không đúng các góc 60 độ dẫn đến các tam giác tạo thành không đều."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B09_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 9: Tích của một vectơ với một số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-19-trang-54-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "xác định điểm",
+        "đẳng thức vectơ",
+        "tâm tỉ cự",
+        "trung điểm"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 9: Tích của một vectơ với một số. Cho tam giác ABC. Tìm điểm M sao cho MA + MB + 2MC = 0; tìm điểm N sao cho 4NA - 2NB + NC = 0. Phương pháp: dùng quy tắc trung điểm gom MA + MB = 2MI, đưa về trung điểm đoạn thẳng hoặc dựng hình bình hành."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác $ABC$.\na) Tìm điểm $M$ sao cho $\\vec{MA} + \\vec{MB} + 2\\vec{MC} = \\vec{0}$.\nb) Xác định điểm $N$ thoả mãn $4\\vec{NA} - 2\\vec{NB} + \\vec{NC} = \\vec{0}$.",
+      "official_solution": "a) Gọi $I$ là trung điểm của cạnh $AB$.\nKhi đó: $\\vec{MA} + \\vec{MB} = 2\\vec{MI}$.\nThay vào hệ thức đã cho ta được:\n$2\\vec{MI} + 2\\vec{MC} = \\vec{0} \\Leftrightarrow 2(\\vec{MI} + \\vec{MC}) = \\vec{0} \\Leftrightarrow \\vec{MI} + \\vec{MC} = \\vec{0}$.\nĐiều này có nghĩa là $M$ là trung điểm của đoạn thẳng $IC$.\nVậy điểm $M$ là trung điểm của $IC$, trong đó $I$ là trung điểm của $AB$.\n\nb) Ta có:\n$4\\vec{NA} - 2\\vec{NB} + \\vec{NC} = 4\\vec{NA} - 2(\\vec{NA} + \\vec{AB}) + \\vec{NC} = 2\\vec{NA} - 2\\vec{AB} + \\vec{NC}$\n$= (\\vec{NA} + \\vec{NC}) + \\vec{NA} - 2\\vec{AB}$.\nGọi $H$ là trung điểm của $AC$, khi đó $\\vec{NA} + \\vec{NC} = 2\\vec{NH}$.\nSuy ra: $(\\vec{NA} + 2\\vec{NH}) - 2\\vec{AB} = \\vec{0}$.\nGọi điểm $P$ thỏa mãn $\\vec{PA} + 2\\vec{PH} = \\vec{0}$ (tức điểm $P$ nằm trên đoạn $AH$ sao cho $PA = 2PH$).\nKhi đó $\\vec{NA} + 2\\vec{NH} = 3\\vec{NP}$.\nPhương trình trở thành:\n$3\\vec{NP} - 2\\vec{AB} = \\vec{0} \\Leftrightarrow \\vec{NP} = \\frac{2}{3}\\vec{AB}$.\nLấy điểm $Q$ trên cạnh $AB$ sao cho $\\vec{AQ} = \\frac{2}{3}\\vec{AB}$, ta được $\\vec{NP} = \\vec{AQ}$.\nDo đó tứ giác $AQPN$ là hình bình hành.\nVậy điểm $N$ là đỉnh thứ tư của hình bình hành $AQPN$ (với $Q$ thỏa mãn $\\vec{AQ} = \\frac{2}{3}\\vec{AB}$ và $P$ nằm giữa $A, H$ sao cho $PA = 2PH$, $H$ là trung điểm $AC$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Kĩ thuật đưa hệ thức vectơ về dạng $\\vec{MK} = \\vec{0}$ hoặc $\\vec{NP} = \\vec{u}$ cố định để xác định vị trí điểm.",
+      "final_answer": "$a)$ $M$ là trung điểm của $IC$ (với $I$ là trung điểm $AB$); $b)$ $N$ là đỉnh của hình bình hành $AQPN$ thỏa mãn $\\vec{NP} = \\frac{2}{3}\\vec{AB}$ với $P$ thỏa $\\vec{PA} + 2\\vec{PH} = \\vec{0}$ ($H$ là trung điểm $AC$).",
+      "strategy_steps": [
+        "Bước 1: Gọi I là trung điểm AB để gộp MA + MB = 2MI, từ đó suy ra M là trung điểm IC ở ý a.",
+        "Bước 2: Tách vectơ NB = NA + AB và dùng trung điểm H của AC để gom NA + NC = 2NH ở ý b.",
+        "Bước 3: Chọn điểm phụ P sao cho PA + 2PH = 0, rút ra NP = (2/3)AB và dựng hình bình hành AQPN để xác định N ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng trung điểm và tâm tỉ cự chèn điểm phụ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định vị trí điểm M ở câu a",
+              "expected_outcome": "Biến đổi được $\\vec{MI} + \\vec{MC} = \\vec{0}$ và kết luận $M$ là trung điểm của đoạn thẳng $IC$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định vị trí điểm N ở câu b",
+              "expected_outcome": "Biến đổi được $\\vec{NP} = \\frac{2}{3}\\vec{AB}$ và chỉ ra cách xác định điểm $N$ thông qua hình bình hành.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Khai triển sai dấu khi phân tích $\\vec{NB} = \\vec{NA} + \\vec{AB}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B09_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 9: Tích của một vectơ với một số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-20-trang-55-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "xác định điểm",
+        "tập hợp điểm",
+        "quỹ tích hình học",
+        "đường tròn quỹ tích"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 9: Tích của một vectơ với một số. Cho tam giác ABC. Tìm điểm K thỏa KA + 2KB + 3KC = 0; tìm tập hợp điểm M thỏa |MA + 2MB + 3MC| = |MB - MC|. Phương pháp: tách hệ thức theo trung điểm I của AC và H của BC để xác định K, sau đó đưa về 6MK = BC tức KM = BC/6 là đường tròn."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác $ABC$.\na) Tìm điểm $K$ thoả mãn $\\vec{KA} + 2\\vec{KB} + 3\\vec{KC} = \\vec{0}$.\nb) Tìm tập hợp các điểm $M$ thoả mãn $|\\vec{MA} + 2\\vec{MB} + 3\\vec{MC}| = |\\vec{MB} - \\vec{MC}|$.",
+      "official_solution": "a) Ta biến đổi hệ thức:\n$\\vec{KA} + 2\\vec{KB} + 3\\vec{KC} = (\\vec{KA} + \\vec{KC}) + 2(\\vec{KB} + \\vec{KC})$.\nGọi $I$ là trung điểm của $AC$ và $H$ là trung điểm của $BC$.\nKhi đó: $\\vec{KA} + \\vec{KC} = 2\\vec{KI}$ và $\\vec{KB} + \\vec{KC} = 2\\vec{KH}$.\nSuy ra:\n$\\vec{KA} + 2\\vec{KB} + 3\\vec{KC} = 2\\vec{KI} + 2(2\\vec{KH}) = 2\\vec{KI} + 4\\vec{KH}$.\nTheo giả thiết:\n$2\\vec{KI} + 4\\vec{KH} = \\vec{0} \\Leftrightarrow 2\\vec{KI} = -4\\vec{KH} \\Leftrightarrow \\vec{KI} = -2\\vec{KH}$.\nDo đó, điểm $K$ nằm giữa hai điểm $I$ và $H$ sao cho $KI = 2KH$.\n\nb) Áp dụng phân tích chèn điểm $K$ tương tự câu a, với điểm $M$ bất kì ta có:\n$\\vec{MA} + 2\\vec{MB} + 3\\vec{MC} = 2\\vec{MI} + 4\\vec{MH} = 2(\\vec{MK} + \\vec{KI}) + 4(\\vec{MK} + \\vec{KH})$\n$= 6\\vec{MK} + (2\\vec{KI} + 4\\vec{KH}) = 6\\vec{MK} + \\vec{0} = 6\\vec{MK}$.\nMặt khác:\n$\\vec{MB} - \\vec{MC} = \\vec{CB}$.\nDo đó:\n$|\\vec{MA} + 2\\vec{MB} + 3\\vec{MC}| = |\\vec{MB} - \\vec{MC}| \\Leftrightarrow |6\\vec{MK}| = |\\vec{CB}|$\n$\\Leftrightarrow 6MK = BC \\Leftrightarrow KM = \\frac{BC}{6}$.\nVì $K$ là điểm cố định (đã xác định ở câu a) và $BC$ không đổi nên khoảng cách từ $M$ đến $K$ không đổi bằng $\\frac{BC}{6}$.\nVậy tập hợp các điểm $M$ là đường tròn tâm $K$, bán kính $R = \\frac{BC}{6}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thu gọn hệ thức vectơ về điểm cố định: $\\vec{MA} + 2\\vec{MB} + 3\\vec{MC} = 6\\vec{MK}$. Quỹ tích điểm cách điểm cố định một khoảng không đổi là đường tròn.",
+      "final_answer": "$a)$ Điểm $K$ nằm giữa hai điểm $I$ và $H$ sao cho $KI = 2KH$ (với $I, H$ lần lượt là trung điểm của $AC, BC$); $b)$ Tập hợp điểm $M$ là đường tròn tâm $K$, bán kính $R = \\frac{BC}{6}$.",
+      "strategy_steps": [
+        "Bước 1: Tách hệ thức thành (KA + KC) + 2(KB + KC), đưa về trung điểm I và H để tìm vị trí điểm K ở ý a.",
+        "Bước 2: Chèn điểm K vào vế trái của ý b để rút gọn thành 6MK.",
+        "Bước 3: Rút gọn vế phải MB - MC = CB, từ đó suy ra KM = BC/6.",
+        "Bước 4: Kết luận tập hợp điểm M là đường tròn tâm K bán kính BC/6."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng điểm cố định K và quy tắc hiệu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định điểm K",
+              "expected_outcome": "Biến đổi được $\\vec{KI} = -2\\vec{KH}$ và kết luận vị trí điểm $K$ trên đoạn thẳng $IH$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Rút gọn hệ thức độ dài ở câu b",
+              "expected_outcome": "Thu gọn được $6MK = BC \\Leftrightarrow KM = \\frac{BC}{6}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kết luận tập hợp điểm M",
+              "expected_outcome": "Khẳng định tập hợp điểm $M$ là đường tròn tâm $K$, bán kính $R = \\frac{BC}{6}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn điểm $K$ nằm ngoài đoạn thẳng $IH$ thay vì nằm giữa $I$ và $H$ do không chú ý dấu trừ trong $\\vec{KI} = -2\\vec{KH}$.",
+        "Quên chia 6 khi suy ra bán kính $R = BC/6$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B09_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 9: Tích của một vectơ với một số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-21-trang-55-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "ứng dụng vật lí",
+        "lực đẩy Archimedes",
+        "trọng lực",
+        "cân bằng lực",
+        "trọng lượng riêng"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 9: Tích của một vectơ với một số. Một vật đồng chất thả vào cốc chất lỏng, chìm một nửa thể tích khi cân bằng. Tìm mối liên hệ giữa trọng lực P và lực đẩy Archimedes F; tính tỉ số trọng lượng riêng của vật và chất lỏng. Phương pháp: áp dụng điều kiện cân bằng hai lực ngược hướng cùng độ lớn P = -F và biểu thức P = d*V, F = d'*(V/2)."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật đồng chất được thả vào một cốc chất lỏng. Ở trạng thái cân bằng, vật chìm một nửa thể tích trong chất lỏng. Tìm mối liên hệ giữa trọng lực $\\vec{P}$ của vật và lực đẩy Archimedes $\\vec{F}$ mà chất lỏng tác động lên vật. Tính tỉ số giữa trọng lượng riêng của vật và của chất lỏng.",
+      "official_solution": "Khi thả vật vào cốc chất lỏng, vật chịu tác dụng của hai lực là trọng lực $\\vec{P}$ (hướng thẳng đứng xuống dưới) và lực đẩy Archimedes $\\vec{F}$ (hướng thẳng đứng lên trên).\nDo vật ở trạng thái cân bằng nên hai lực $\\vec{P}$ và $\\vec{F}$ là hai lực trực đối:\n$\\vec{P} + \\vec{F} = \\vec{0} \\Leftrightarrow \\vec{P} = -\\vec{F}$ (hay $\\vec{F} = -\\vec{P}$).\nSuy ra độ lớn của hai lực bằng nhau: $P = F$.\n\nGọi $d$ và $d'$ lần lượt là trọng lượng riêng của vật và của chất lỏng; $V$ là thể tích của vật.\nVì vật chìm một nửa thể tích trong chất lỏng nên thể tích phần chất lỏng bị chiếm chỗ là $V_{chìm} = \\frac{V}{2}$.\nTrọng lượng của vật là: $P = d \\cdot V$.\nLực đẩy Archimedes tác dụng lên vật là: $F = d' \\cdot V_{chìm} = d' \\cdot \\frac{V}{2}$.\nDo $P = F$, ta có phương trình:\n$d \\cdot V = d' \\cdot \\frac{V}{2} \\Leftrightarrow d = \\frac{1}{2}d' \\Leftrightarrow \\frac{d}{d'} = \\frac{1}{2}$.\nVậy $\\vec{P} = -\\vec{F}$ và tỉ số giữa trọng lượng riêng của vật và của chất lỏng bằng $\\frac{1}{2}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cân bằng lực: $\\vec{P} = -\\vec{F}$. Công thức trọng lượng $P = d \\cdot V$ và lực đẩy Archimedes $F = d' \\cdot V_{chìm}$.",
+      "final_answer": "$\\vec{P} = -\\vec{F}$ (hai vectơ đối nhau, ngược hướng cùng độ lớn); tỉ số trọng lượng riêng $\\frac{d}{d'} = \\frac{1}{2}$.",
+      "strategy_steps": [
+        "Bước 1: Nêu điều kiện cân bằng để chỉ ra hai lực đối nhau P = -F.",
+        "Bước 2: Thiết lập công thức tính P = d*V và F = d'*(V/2).",
+        "Bước 3: Cân bằng P = F để rút ra tỉ số d/d' = 1/2."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng điều kiện cân bằng lực và định luật Archimedes",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Nêu mối liên hệ vectơ giữa trọng lực và lực đẩy",
+              "expected_outcome": "Khẳng định $\\vec{P} = -\\vec{F}$ (hai vectơ cùng độ lớn, ngược hướng).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tỉ số trọng lượng riêng",
+              "expected_outcome": "Thiết lập phương trình $d \\cdot V = d' \\cdot \\frac{V}{2}$ và suy ra $\\frac{d}{d'} = \\frac{1}{2}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ nêu độ lớn $P = F$ mà quên nêu mối liên hệ vectơ $\\vec{P} = -\\vec{F}$ theo yêu cầu của đề.",
+        "Nghịch đảo tỉ số thành 2 thay vì 1/2."
+      ]
+    }
+  }
+]

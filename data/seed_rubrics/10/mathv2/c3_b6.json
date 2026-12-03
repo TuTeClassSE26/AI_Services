@@ -1,0 +1,647 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C03_B06_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 6: Hệ thức lượng trong tam giác",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-3-7-trang-38-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định lí sin",
+        "giải tam giác",
+        "bán kính đường tròn ngoại tiếp",
+        "diện tích và đường cao"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hệ thức lượng trong tam giác. Cho tam giác ABC có góc A = 45 độ, góc C = 30 độ và cạnh c = 12. Bài toán yêu cầu tính các cạnh còn lại, bán kính R đường tròn ngoại tiếp, diện tích S và các đường cao ha, hb, hc. Phương pháp then chốt là dùng định lí sin và các công thức diện tích tam giác."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác $ABC$ có $\\widehat{A} = 45^\\circ, \\widehat{C} = 30^\\circ$ và $c = 12$.\na) Tính độ dài các cạnh còn lại của tam giác;\nb) Tính độ dài bán kính đường tròn ngoại tiếp của tam giác;\nc) Tính diện tích của tam giác;\nd) Tính độ dài các đường cao của tam giác.",
+      "official_solution": "a) Trong tam giác $ABC$, ta có:\n$\\widehat{B} = 180^\\circ - \\widehat{A} - \\widehat{C} = 180^\\circ - 45^\\circ - 30^\\circ = 105^\\circ$.\nÁp dụng định lí sin: $\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C}$, ta có:\n- $a = \\frac{c \\cdot \\sin A}{\\sin C} = \\frac{12 \\cdot \\sin 45^\\circ}{\\sin 30^\\circ} = \\frac{12 \\cdot \\frac{\\sqrt{2}}{2}}{\\frac{1}{2}} = 12\\sqrt{2}$.\n- $b = \\frac{c \\cdot \\sin B}{\\sin C} = \\frac{12 \\cdot \\sin 105^\\circ}{\\sin 30^\\circ} = \\frac{12 \\cdot \\frac{\\sqrt{6} + \\sqrt{2}}{4}}{\\frac{1}{2}} = 6\\sqrt{6} + 6\\sqrt{2}$.\n\nb) Theo định lí sin, ta có $\\frac{c}{\\sin C} = 2R \\Rightarrow R = \\frac{c}{2\\sin C} = \\frac{12}{2 \\cdot \\sin 30^\\circ} = \\frac{12}{2 \\cdot \\frac{1}{2}} = 12$.\n\nc) Áp dụng công thức diện tích:\n$S = \\frac{1}{2}bc \\sin A = \\frac{1}{2} \\cdot (6\\sqrt{6} + 6\\sqrt{2}) \\cdot 12 \\cdot \\sin 45^\\circ = 6(6\\sqrt{6} + 6\\sqrt{2}) \\cdot \\frac{\\sqrt{2}}{2} = 36\\sqrt{3} + 36$.\n\nd) Áp dụng công thức $S = \\frac{1}{2}ah_a = \\frac{1}{2}bh_b = \\frac{1}{2}ch_c$, ta có:\n- $h_a = \\frac{2S}{a} = \\frac{2(36\\sqrt{3} + 36)}{12\\sqrt{2}} = 3\\sqrt{6} + 3\\sqrt{2}$;\n- $h_b = \\frac{2S}{b} = \\frac{2(36\\sqrt{3} + 36)}{6\\sqrt{6} + 6\\sqrt{2}} = 6\\sqrt{2}$;\n- $h_c = \\frac{2S}{c} = \\frac{2(36\\sqrt{3} + 36)}{12} = 6\\sqrt{3} + 6$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lí sin: $\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R$. Diện tích tam giác: $S = \\frac{1}{2}bc \\sin A = \\frac{1}{2}ah_a$.",
+      "final_answer": "$a)$ $a = 12\\sqrt{2},\\ b = 6\\sqrt{6} + 6\\sqrt{2}$; $b)$ $R = 12$; $c)$ $S = 36\\sqrt{3} + 36$; $d)$ $h_a = 3\\sqrt{6} + 3\\sqrt{2},\\ h_b = 6\\sqrt{2},\\ h_c = 6\\sqrt{3} + 6$.",
+      "strategy_steps": [
+        "Bước 1: Tính góc B từ tổng ba góc trong tam giác bằng 180 độ, áp dụng định lí sin để tính cạnh a và b ở ý a.",
+        "Bước 2: Dùng hệ thức c / (2 sin C) để tính bán kính R ở ý b.",
+        "Bước 3: Dùng công thức S = (1/2) bc sin A để tính diện tích ở ý c.",
+        "Bước 4: Dùng hệ thức h = 2S / cạnh đáy tương ứng để tính ba đường cao ở ý d."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng định lí sin và các công thức tính diện tích, đường cao trong tam giác",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính các cạnh còn lại của tam giác",
+              "expected_outcome": "Tính đúng $\\widehat{B} = 105^\\circ$ và các cạnh $a = 12\\sqrt{2},\\ b = 6\\sqrt{6} + 6\\sqrt{2}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính bán kính đường tròn ngoại tiếp R",
+              "expected_outcome": "Tính đúng $R = \\frac{12}{2\\sin 30^\\circ} = 12$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính diện tích tam giác S",
+              "expected_outcome": "Tính đúng $S = 36\\sqrt{3} + 36$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính các đường cao",
+              "expected_outcome": "Tính đúng $h_a = 3\\sqrt{6} + 3\\sqrt{2},\\ h_b = 6\\sqrt{2},\\ h_c = 6\\sqrt{3} + 6$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai $\\sin 105^\\circ = \\frac{\\sqrt{6} + \\sqrt{2}}{4}$.",
+        "Quên nhân 2 trong công thức tính đường cao $h = \\frac{2S}{a}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C03_B06_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 6: Hệ thức lượng trong tam giác",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-3-8-trang-38-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định lí cosin",
+        "công thức Heron",
+        "bán kính đường tròn nội tiếp",
+        "đường cao tam giác"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hệ thức lượng trong tam giác. Cho tam giác ABC biết ba cạnh a = 19, b = 6, c = 15. Bài toán yêu cầu tính cosA, diện tích tam giác theo công thức Heron, đường cao hc và bán kính đường tròn nội tiếp r. Phương pháp then chốt là hệ quả định lí cosin và công thức Heron S = sqrt(p(p-a)(p-b)(p-c))."
+    },
+    "raw_data": {
+      "raw_problem": "Tam giác $ABC$ có $a = 19, b = 6$ và $c = 15$.\na) Tính $\\cos A$;\nb) Tính diện tích tam giác;\nc) Tính độ dài đường cao $h_c$;\nd) Tính độ dài bán kính đường tròn nội tiếp của tam giác.",
+      "official_solution": "a) Áp dụng định lí côsin cho tam giác $ABC$:\n$\\cos A = \\frac{b^2 + c^2 - a^2}{2bc} = \\frac{6^2 + 15^2 - 19^2}{2 \\cdot 6 \\cdot 15} = \\frac{36 + 225 - 361}{180} = \\frac{-100}{180} = -\\frac{5}{9}$.\n\nb) Nửa chu vi của tam giác $ABC$ là:\n$p = \\frac{a + b + c}{2} = \\frac{19 + 6 + 15}{2} = 20$.\nTa có: $p - a = 20 - 19 = 1$; $p - b = 20 - 6 = 14$; $p - c = 20 - 15 = 5$.\nÁp dụng công thức Heron:\n$S = \\sqrt{p(p - a)(p - b)(p - c)} = \\sqrt{20 \\cdot 1 \\cdot 14 \\cdot 5} = \\sqrt{1400} = 10\\sqrt{14}$.\n\nc) Áp dụng công thức diện tích $S = \\frac{1}{2}c h_c$:\n$h_c = \\frac{2S}{c} = \\frac{2 \\cdot 10\\sqrt{14}}{15} = \\frac{4\\sqrt{14}}{3}$.\n\nd) Áp dụng công thức diện tích $S = pr$:\n$r = \\frac{S}{p} = \\frac{10\\sqrt{14}}{20} = \\frac{\\sqrt{14}}{2}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hệ quả định lí cosin: $\\cos A = \\frac{b^2 + c^2 - a^2}{2bc}$. Công thức Heron tính diện tích: $S = \\sqrt{p(p-a)(p-b)(p-c)}$. Bán kính đường tròn nội tiếp: $r = \\frac{S}{p}$.",
+      "final_answer": "$a)$ $\\cos A = -\\frac{5}{9}$; $b)$ $S = 10\\sqrt{14}$; $c)$ $h_c = \\frac{4\\sqrt{14}}{3}$; $d)$ $r = \\frac{\\sqrt{14}}{2}$.",
+      "strategy_steps": [
+        "Bước 1: Áp dụng hệ quả định lí cosin tính cos A ở ý a.",
+        "Bước 2: Tính nửa chu vi p và áp dụng công thức Heron tính diện tích S ở ý b.",
+        "Bước 3: Dùng công thức hc = 2S / c để tính đường cao ở ý c.",
+        "Bước 4: Dùng công thức r = S / p để tính bán kính đường tròn nội tiếp ở ý d."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng định lí cosin và công thức Heron cho tam giác biết ba cạnh",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính cos A",
+              "expected_outcome": "Tính đúng $\\cos A = -\\frac{5}{9}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính diện tích tam giác theo công thức Heron",
+              "expected_outcome": "Tính đúng $p = 20$ và diện tích $S = 10\\sqrt{14}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính đường cao hc",
+              "expected_outcome": "Tính đúng $h_c = \\frac{2S}{c} = \\frac{4\\sqrt{14}}{3}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính bán kính đường tròn nội tiếp r",
+              "expected_outcome": "Tính đúng $r = \\frac{S}{p} = \\frac{\\sqrt{14}}{2}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Sai dấu khi tính $\\cos A$ (do $a^2 = 19^2 = 361 > b^2 + c^2$ nên $\\cos A < 0$).",
+        "Nhầm lẫn giữa nửa chu vi $p$ và chu vi $2p$ trong công thức Heron."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C03_B06_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 6: Hệ thức lượng trong tam giác",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-3-9-trang-39-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định lí cosin",
+        "công thức đường trung tuyến",
+        "diện tích tam giác",
+        "giải tam giác"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hệ thức lượng trong tam giác. Cho tam giác ABC có a = 4, b = 5 và góc C = 60 độ. Yêu cầu tính cạnh c và các góc A, B, tính diện tích tam giác và độ dài đường trung tuyến ma kẻ từ đỉnh A. Phương pháp then chốt là định lí cosin và công thức ma^2 = (2b^2 + 2c^2 - a^2)/4."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác $ABC$ có $a = 4, \\widehat{C} = 60^\\circ, b = 5$.\na) Tính các góc và cạnh còn lại của tam giác;\nb) Tính diện tích của tam giác;\nc) Tính độ dài đường trung tuyến kẻ từ đỉnh $A$ của tam giác.",
+      "official_solution": "a) Áp dụng định lí côsin cho tam giác $ABC$:\n$c^2 = a^2 + b^2 - 2ab \\cos C = 4^2 + 5^2 - 2 \\cdot 4 \\cdot 5 \\cdot \\cos 60^\\circ = 16 + 25 - 40 \\cdot \\frac{1}{2} = 21$.\n$\\Rightarrow c = \\sqrt{21}$.\nÁp dụng định lí sin: $\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C}$, ta có:\n- $\\sin B = \\frac{b \\cdot \\sin C}{c} = \\frac{5 \\cdot \\sin 60^\\circ}{\\sqrt{21}} = \\frac{5\\sqrt{7}}{14} \\Rightarrow \\widehat{B} \\approx 70^\\circ 53'$.\n- $\\sin A = \\frac{a \\cdot \\sin C}{c} = \\frac{4 \\cdot \\sin 60^\\circ}{\\sqrt{21}} = \\frac{2\\sqrt{7}}{7} \\Rightarrow \\widehat{A} \\approx 49^\\circ 7'$ (hoặc $\\widehat{A} = 180^\\circ - 60^\\circ - 70^\\circ 53' = 49^\\circ 7'$).\n\nb) Áp dụng công thức diện tích tam giác:\n$S = \\frac{1}{2}ab \\sin C = \\frac{1}{2} \\cdot 4 \\cdot 5 \\cdot \\sin 60^\\circ = 10 \\cdot \\frac{\\sqrt{3}}{2} = 5\\sqrt{3}$.\n\nc) Áp dụng công thức độ dài đường trung tuyến kẻ từ đỉnh $A$:\n$m_a^2 = \\frac{2(b^2 + c^2) - a^2}{4} = \\frac{b^2 + c^2}{2} - \\frac{a^2}{4} = \\frac{5^2 + (\\sqrt{21})^2}{2} - \\frac{4^2}{4} = \\frac{25 + 21}{2} - 4 = 23 - 4 = 19$.\n$\\Rightarrow m_a = \\sqrt{19}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lí côsin: $c^2 = a^2 + b^2 - 2ab\\cos C$. Diện tích: $S = \\frac{1}{2}ab\\sin C$. Công thức đường trung tuyến: $m_a^2 = \\frac{2(b^2 + c^2) - a^2}{4}$.",
+      "final_answer": "$a)$ $c = \\sqrt{21},\\ \\widehat{A} \\approx 49^\\circ 7',\\ \\widehat{B} \\approx 70^\\circ 53'$; $b)$ $S = 5\\sqrt{3}$; $c)$ $m_a = \\sqrt{19}$.",
+      "strategy_steps": [
+        "Bước 1: Dùng định lí cosin tính cạnh c, sau đó dùng định lí sin tính các góc A và B ở ý a.",
+        "Bước 2: Dùng công thức S = (1/2) ab sin C tính diện tích tam giác ở ý b.",
+        "Bước 3: Dùng công thức độ dài đường trung tuyến ma^2 = (2b^2 + 2c^2 - a^2)/4 để tính ma ở ý c."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải tam giác bằng định lí cosin, sin và công thức đường trung tuyến",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính cạnh c và các góc A, B",
+              "expected_outcome": "Tính đúng $c = \\sqrt{21}$, $\\widehat{A} \\approx 49^\\circ 7'$ và $\\widehat{B} \\approx 70^\\circ 53'$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính diện tích tam giác S",
+              "expected_outcome": "Tính đúng $S = 5\\sqrt{3}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính độ dài đường trung tuyến ma",
+              "expected_outcome": "Tính đúng $m_a = \\sqrt{19}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên lấy căn bậc hai khi tính $c = \\sqrt{21}$ và $m_a = \\sqrt{19}$.",
+        "Nhầm lẫn hệ số trong công thức đường trung tuyến $\\frac{2(b^2+c^2)-a^2}{4}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C03_B06_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 6: Hệ thức lượng trong tam giác",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-3-10-trang-39-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bài toán thực tế tàu biển",
+        "hướng di chuyển la bàn",
+        "định lí cosin",
+        "định lí sin tính hướng"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hệ thức lượng trong tam giác. Bài toán thực tế chuyển động của tàu cá từ đảo A theo hướng N24°E đi 50 km đến B, rồi rẽ hướng N36°W đi 130 km đến C. Yêu cầu tính khoảng cách AC và hướng đi từ A đến C. Phương pháp then chốt là xác định góc B = 120 độ và áp dụng định lí cosin, sin."
+    },
+    "raw_data": {
+      "raw_problem": "Một tàu cá xuất phát từ đảo A, chạy 50 km theo hướng N$24^\\circ$E đến đảo B để lấy thêm ngư cụ, rồi chuyển hướng N$36^\\circ$W chạy tiếp 130 km đến ngư trường C.\na) Tính khoảng cách từ vị trí xuất phát A đến C (làm tròn đến hàng đơn vị theo đơn vị đo kilômét);\nb) Tìm hướng từ A đến C (làm tròn đến hàng đơn vị, theo đơn vị độ).",
+      "official_solution": "Mô hình hóa ba vị trí đảo A, đảo B và ngư trường C thành tam giác $ABC$ với $AB = 50$ km, $BC = 130$ km.\n- Góc chuyển hướng tại B: Tia $BA$ có hướng ngược lại của N$24^\\circ$E, tạo với phương Bắc góc $180^\\circ - 24^\\circ$. Kết hợp góc của tia $BC$ theo hướng N$36^\\circ$W, ta có:\n$\\widehat{ABC} = (90^\\circ - 24^\\circ) + (90^\\circ - 36^\\circ) = 66^\\circ + 54^\\circ = 120^\\circ$.\n\na) Áp dụng định lí côsin cho tam giác $ABC$:\n$AC^2 = AB^2 + BC^2 - 2AB \\cdot BC \\cos \\widehat{ABC}$\n$= 50^2 + 130^2 - 2 \\cdot 50 \\cdot 130 \\cdot \\cos 120^\\circ$\n$= 2500 + 16900 - 13000 \\cdot \\left(-\\frac{1}{2}\\right) = 19400 + 6500 = 25900$.\n$\\Rightarrow AC = \\sqrt{25900} = 10\\sqrt{259} \\approx 161$ (km).\nVậy khoảng cách từ đảo A đến ngư trường C khoảng 161 km.\n\nb) Áp dụng định lí sin cho tam giác $ABC$:\n$\\frac{BC}{\\sin \\widehat{BAC}} = \\frac{AC}{\\sin \\widehat{ABC}} \\Rightarrow \\sin \\widehat{BAC} = \\frac{BC \\cdot \\sin \\widehat{ABC}}{AC} \\approx \\frac{130 \\cdot \\sin 120^\\circ}{161} \\approx 0{,}6993$\n$\\Rightarrow \\widehat{BAC} \\approx 44^\\circ$.\nVì tia $AB$ lệch về phía Đông $24^\\circ$ so với hướng Bắc, nên tia $AC$ sẽ lệch về phía Tây một góc là: $44^\\circ - 24^\\circ = 20^\\circ$ so với hướng Bắc.\nVậy hướng từ đảo A đến ngư trường C là hướng N$20^\\circ$W."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô hình hóa bài toán thực tế bằng tam giác: xác định góc $\\widehat{ABC} = 120^\\circ$ từ các hướng la bàn, áp dụng định lí côsin tính khoảng cách $AC$ và định lí sin tính góc $\\widehat{BAC}$ để kết luận hướng N$\\theta$W.",
+      "final_answer": "$a)$ Khoảng cách $AC \\approx 161$ km; $b)$ Hướng từ A đến C là N$20^\\circ$W.",
+      "strategy_steps": [
+        "Bước 1: Vẽ hình và tính góc tạo bởi hai đoạn hành trình tại B: góc ABC = 120 độ.",
+        "Bước 2: Áp dụng định lí cosin trong tam giác ABC tính độ dài đoạn AC ở ý a.",
+        "Bước 3: Áp dụng định lí sin tính góc BAC trong tam giác ABC.",
+        "Bước 4: Trừ đi góc lệch ban đầu 24 độ để xác định hướng la bàn từ A đến C ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Mô hình hóa vectơ/hình học tam giác và sử dụng định lí cosin, sin",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định góc B và tính khoảng cách AC",
+              "expected_outcome": "Tính đúng $\\widehat{ABC} = 120^\\circ$ và tính ra $AC = \\sqrt{25900} \\approx 161$ km.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính góc BAC và xác định hướng từ A đến C",
+              "expected_outcome": "Tính đúng $\\widehat{BAC} \\approx 44^\\circ$, suy ra góc lệch Tây $44^\\circ - 24^\\circ = 20^\\circ$ và kết luận hướng N$20^\\circ$W.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai góc giữa hai hướng di chuyển tại đỉnh B (lấy $36^\\circ - 24^\\circ$ thay vì tính bù qua hệ trục Bắc - Nam).",
+        "Quên trừ góc lệch $24^\\circ$ ban đầu khi kết luận hướng la bàn N...W."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C03_B06_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 6: Hệ thức lượng trong tam giác",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-3-11-trang-39-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tàu du lịch Đồ Sơn Cát Bà",
+        "chuyển hướng hành trình",
+        "định lí cosin thực tế",
+        "khoảng cách tới điểm xuất phát"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hệ thức lượng trong tam giác. Tàu du lịch chạy từ Đồ Sơn theo hướng N80°E với vận tốc 20 km/h trong 30 phút, rồi đổi hướng E20°S chạy trong 36 phút đến Cát Bà. Yêu cầu tính khoảng cách từ tàu đến vị trí xuất phát. Phương pháp then chốt là tính độ dài hai cạnh AB, BC, xác định góc ABC = 150 độ và dùng định lí cosin."
+    },
+    "raw_data": {
+      "raw_problem": "Một tàu du lịch xuất phát từ bãi biển Đồ Sơn (Hải Phòng), chạy theo hướng N$80^\\circ$E với vận tốc 20 km/h. Sau khi đi được 30 phút, tàu chuyển sang hướng E$20^\\circ$S giữ nguyên vận tốc và chạy tiếp 36 phút nữa đến đảo Cát Bà. Hỏi khi đó tàu du lịch cách vị trí xuất phát bao nhiêu kilômét?",
+      "official_solution": "Gọi $A$ là vị trí xuất phát tại Đồ Sơn, $B$ là vị trí tàu chuyển hướng, $C$ là đảo Cát Bà.\n- Quãng đường $AB$ tàu đi được trong $30$ phút ($= 0{,}5$ giờ) là: $AB = 20 \\cdot 0{,}5 = 10$ (km).\n- Quãng đường $BC$ tàu đi được trong $36$ phút ($= \\frac{36}{60} = 0{,}6$ giờ) là: $BC = 20 \\cdot 0{,}6 = 12$ (km).\n- Xác định góc $\\widehat{ABC}$:\nTia $AB$ có hướng N$80^\\circ$E nghĩa là hợp với phương Đông một góc $90^\\circ - 80^\\circ = 10^\\circ$ (về phía Bắc).\nTia $BC$ có hướng E$20^\\circ$S nghĩa là hợp với phương Đông một góc $20^\\circ$ (về phía Nam).\nDo đó góc giữa hai hướng chuyển động tại $B$ là:\n$\\widehat{ABC} = 180^\\circ - 10^\\circ - 20^\\circ = 150^\\circ$.\n\nÁp dụng định lí côsin cho tam giác $ABC$:\n$AC^2 = AB^2 + BC^2 - 2AB \\cdot BC \\cos \\widehat{ABC}$\n$= 10^2 + 12^2 - 2 \\cdot 10 \\cdot 12 \\cdot \\cos 150^\\circ$\n$= 100 + 144 - 240 \\cdot \\left(-\\frac{\\sqrt{3}}{2}\\right) = 244 + 120\\sqrt{3} \\approx 451{,}85$.\n$\\Rightarrow AC = \\sqrt{244 + 120\\sqrt{3}} \\approx 21{,}26$ (km).\nVậy khi đến đảo Cát Bà, tàu du lịch cách vị trí xuất phát khoảng $21{,}26$ km."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuyển đổi bài toán chuyển động thực tế thành bài toán tam giác: tính độ dài các cạnh bằng $s = v \\cdot t$, xác định góc $\\widehat{ABC} = 150^\\circ$ từ các hướng địa lí, và dùng định lí côsin tính khoảng cách $AC$.",
+      "final_answer": "Khoảng $21{,}26$ km (hoặc $\\sqrt{244 + 120\\sqrt{3}}$ km).",
+      "strategy_steps": [
+        "Bước 1: Đổi thời gian sang giờ và tính độ dài hai đoạn đường AB, BC.",
+        "Bước 2: Dựa vào các góc chỉ hướng la bàn để tính góc ABC = 150 độ.",
+        "Bước 3: Áp dụng định lí côsin trong tam giác ABC để tính AC và làm tròn số."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Mô hình hóa hình học chuyển động và áp dụng định lí cosin",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính độ dài quãng đường AB, BC và góc ABC",
+              "expected_outcome": "Tính đúng $AB = 10$ km, $BC = 12$ km và xác định đúng $\\widehat{ABC} = 150^\\circ$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính khoảng cách AC",
+              "expected_outcome": "Áp dụng định lí cosin tính đúng $AC^2 = 244 + 120\\sqrt{3}$ và kết luận $AC \\approx 21{,}26$ km.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đổi thời gian phút ra giờ khi tính quãng đường.",
+        "Xác định sai góc $\\widehat{ABC}$ do nhầm phương Đông và phương Bắc."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C03_B06_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 6: Hệ thức lượng trong tam giác",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-3-12-trang-39-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bài toán thực tế đo chiều cao cây",
+        "độ dốc con dốc",
+        "góc nâng",
+        "định lí sin tính chiều cao"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hệ thức lượng trong tam giác. Bài toán thực tế đo chiều cao cây cổ thụ mọc thẳng đứng bên con dốc có độ dốc 10 độ, từ điểm cách gốc cây 31 m nhìn ngọn cây góc 40 độ so với phương ngang. Phương pháp then chốt là xác định góc trong tam giác ABC và áp dụng định lí sin để tính chiều cao BC."
+    },
+    "raw_data": {
+      "raw_problem": "Một cây cổ thụ mọc thẳng đứng bên lề một con dốc có độ dốc $10^\\circ$ so với phương nằm ngang. Từ một điểm dưới chân dốc, cách gốc cây 31 m người ta nhìn đỉnh ngọn cây dưới một góc $40^\\circ$ so với phương nằm ngang. Hãy tính chiều cao của cây (làm tròn đến hai chữ số thập phân).",
+      "official_solution": "Gọi $A$ là điểm quan sát dưới chân dốc, $B$ là gốc cây, $C$ là đỉnh ngọn cây.\nTam giác $ABC$ có cạnh $AB = 31$ m nằm trên mặt dốc, cạnh $BC$ là chiều cao của cây mọc thẳng đứng vuông góc với phương nằm ngang.\n- Vì con dốc nghiêng $10^\\circ$ so với phương ngang và tia ngắm $AC$ nghiêng $40^\\circ$ so với phương ngang nên:\n$\\widehat{BAC} = 40^\\circ - 10^\\circ = 30^\\circ$.\n- Do cây mọc thẳng đứng (vuông góc với phương nằm ngang) và tia ngắm $AC$ nghiêng $40^\\circ$ so với phương nằm ngang nên tam giác vuông chứa cây cho ta:\n$\\widehat{ACB} = 90^\\circ - 40^\\circ = 50^\\circ$.\n\nÁp dụng định lí sin cho tam giác $ABC$:\n$\\frac{BC}{\\sin \\widehat{BAC}} = \\frac{AB}{\\sin \\widehat{ACB}} \\Rightarrow BC = \\frac{AB \\cdot \\sin \\widehat{BAC}}{\\sin \\widehat{ACB}} = \\frac{31 \\cdot \\sin 30^\\circ}{\\sin 50^\\circ} = \\frac{31 \\cdot 0{,}5}{\\sin 50^\\circ} = \\frac{15{,}5}{\\sin 50^\\circ} \\approx 20{,}23$ (m).\nVậy chiều cao của cây cổ thụ là khoảng $20{,}23$ m."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô hình hóa hình học thực tế: góc giữa hai tia trên cùng một góc nhìn $\\widehat{BAC} = 40^\\circ - 10^\\circ = 30^\\circ$, góc phụ tại đỉnh cây $\\widehat{ACB} = 90^\\circ - 40^\\circ = 50^\\circ$, dùng định lí sin tính chiều cao $BC = \\frac{AB \\cdot \\sin \\widehat{BAC}}{\\sin \\widehat{ACB}}$.",
+      "final_answer": "Chiều cao của cây khoảng $20{,}23$ m.",
+      "strategy_steps": [
+        "Bước 1: Phân tích góc tạo bởi tia ngắm và mặt dốc để tìm góc BAC = 30 độ.",
+        "Bước 2: Dùng tính chất cây mọc thẳng đứng vuông góc phương ngang để tính góc ACB = 50 độ.",
+        "Bước 3: Áp dụng định lí sin trong tam giác ABC để tính độ dài BC và làm tròn số."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Mô hình hóa tam giác thực tế và áp dụng định lí sin",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định các góc trong tam giác ABC",
+              "expected_outcome": "Tính đúng $\\widehat{BAC} = 30^\\circ$ và $\\widehat{ACB} = 50^\\circ$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính chiều cao BC",
+              "expected_outcome": "Áp dụng định lí sin tính đúng $BC = \\frac{31 \\sin 30^\\circ}{\\sin 50^\\circ} \\approx 20{,}23$ m.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy nhầm góc $40^\\circ$ làm góc trong của tam giác thay vì trừ đi $10^\\circ$ độ dốc.",
+        "Nhầm cây mọc vuông góc với mặt dốc thay vì thẳng đứng vuông góc với phương nằm ngang."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C03_B06_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 6: Hệ thức lượng trong tam giác",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-3-13-trang-39-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chứng minh hệ thức lượng tam giác",
+        "tổng cotan các góc",
+        "tổng bình phương trung tuyến",
+        "diện tích tam giác"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hệ thức lượng trong tam giác. Yêu cầu chứng minh hai hệ thức lượng trong tam giác ABC: cotA + cotB + cotC = (a^2 + b^2 + c^2)/(4S) và ma^2 + mb^2 + mc^2 = (3/4)(a^2 + b^2 + c^2). Phương pháp then chốt là sử dụng cotA = cosA / sinA kết hợp định lí cosin, công thức diện tích và công thức trung tuyến."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác $ABC$. Chứng minh rằng:\na) $\\cot A + \\cot B + \\cot C = \\frac{a^2 + b^2 + c^2}{4S}$;\nb) $m_a^2 + m_b^2 + m_c^2 = \\frac{3}{4}(a^2 + b^2 + c^2)$.",
+      "official_solution": "a) Theo định lí côsin, ta có $\\cos A = \\frac{b^2 + c^2 - a^2}{2bc}$.\nTheo công thức diện tích, ta có $S = \\frac{1}{2}bc \\sin A \\Rightarrow \\sin A = \\frac{2S}{bc}$.\nDo đó:\n$\\cot A = \\frac{\\cos A}{\\sin A} = \\frac{b^2 + c^2 - a^2}{2bc} : \\frac{2S}{bc} = \\frac{b^2 + c^2 - a^2}{2bc} \\cdot \\frac{bc}{2S} = \\frac{b^2 + c^2 - a^2}{4S}$.\nChứng minh hoàn toàn tương tự, ta có:\n$\\cot B = \\frac{a^2 + c^2 - b^2}{4S}$ và $\\cot C = \\frac{a^2 + b^2 - c^2}{4S}$.\nCộng vế với vế của ba đẳng thức trên:\n$\\cot A + \\cot B + \\cot C = \\frac{(b^2 + c^2 - a^2) + (a^2 + c^2 - b^2) + (a^2 + b^2 - c^2)}{4S} = \\frac{a^2 + b^2 + c^2}{4S}$ (đpcm).\n\nb) Áp dụng công thức độ dài đường trung tuyến cho ba đỉnh của tam giác:\n$m_a^2 = \\frac{2(b^2 + c^2) - a^2}{4}$; $m_b^2 = \\frac{2(a^2 + c^2) - b^2}{4}$; $m_c^2 = \\frac{2(a^2 + b^2) - c^2}{4}$.\nCộng vế theo vế ba đẳng thức trên, ta được:\n$m_a^2 + m_b^2 + m_c^2 = \\frac{2(b^2 + c^2) - a^2 + 2(a^2 + c^2) - b^2 + 2(a^2 + b^2) - c^2}{4}$\n$= \\frac{4(a^2 + b^2 + c^2) - (a^2 + b^2 + c^2)}{4} = \\frac{3(a^2 + b^2 + c^2)}{4} = \\frac{3}{4}(a^2 + b^2 + c^2)$ (đpcm)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức biến đổi lượng giác kết hợp hệ thức hình học: $\\cot A = \\frac{\\cos A}{\\sin A} = \\frac{b^2 + c^2 - a^2}{4S}$ và cộng đại số các công thức độ dài đường trung tuyến trong tam giác.",
+      "final_answer": "$a)$ Đã chứng minh; $b)$ Đã chứng minh.",
+      "strategy_steps": [
+        "Bước 1: Biểu diễn cos A theo định lí cosin và sin A theo diện tích S để rút ra công thức cot A.",
+        "Bước 2: Viết biểu thức tương tự cho cot B, cot C và cộng vế để hoàn thành ý a.",
+        "Bước 3: Viết ba công thức độ dài đường trung tuyến ma^2, mb^2, mc^2.",
+        "Bước 4: Cộng ba biểu thức lại và rút gọn để hoàn thành ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Biểu diễn cotan qua diện tích và cộng các công thức trung tuyến",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh ý a",
+              "expected_outcome": "Chứng minh được $\\cot A = \\frac{b^2 + c^2 - a^2}{4S}$ và cộng ba đẳng thức suy ra $\\cot A + \\cot B + \\cot C = \\frac{a^2 + b^2 + c^2}{4S}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh ý b",
+              "expected_outcome": "Cộng ba công thức đường trung tuyến và rút gọn thành công về $\\frac{3}{4}(a^2 + b^2 + c^2)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chia nhầm khi rút gọn phân số tầng: $\\frac{b^2+c^2-a^2}{2bc} : \\frac{2S}{bc}$ nhầm thành mẫu $2S$ thay vì $4S$.",
+        "Cộng nhầm hệ số của $a^2, b^2, c^2$ khi tính tổng ba đường trung tuyến."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C03_B06_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 6: Hệ thức lượng trong tam giác",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-3-14-trang-39-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hai trung tuyến vuông góc",
+        "trọng tâm tam giác",
+        "định lí Pythagore",
+        "hệ thức cotan"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hệ thức lượng trong tam giác. Cho tam giác ABC có hai đường trung tuyến kẻ từ A và B vuông góc với nhau. Chứng minh rằng a^2 + b^2 = 5c^2 và cotC = 2(cotA + cotB). Phương pháp then chốt là sử dụng định lí Pythagore trong tam giác vuông tạo bởi trọng tâm G và công thức cot theo diện tích."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác $ABC$ có hai trung tuyến kẻ từ $A$ và $B$ vuông góc.\nChứng minh rằng:\na) $a^2 + b^2 = 5c^2$;\nb) $\\cot C = 2(\\cot A + \\cot B)$.",
+      "official_solution": "a) Gọi $M, N$ lần lượt là trung điểm của $BC, AC$ và $G$ là trọng tâm của tam giác $ABC$.\nTheo tính chất trọng tâm: $AG = \\frac{2}{3}AM = \\frac{2}{3}m_a$ và $BG = \\frac{2}{3}BN = \\frac{2}{3}m_b$.\nVì hai trung tuyến kẻ từ $A$ và $B$ vuông góc nên tam giác $ABG$ vuông tại $G$.\nÁp dụng định lí Pythagore cho tam giác $ABG$ vuông tại $G$:\n$c^2 = AB^2 = AG^2 + BG^2 = \\frac{4}{9}m_a^2 + \\frac{4}{9}m_b^2 = \\frac{4}{9}(m_a^2 + m_b^2)$.\nThay công thức độ dài đường trung tuyến $m_a^2 = \\frac{2b^2 + 2c^2 - a^2}{4}$ và $m_b^2 = \\frac{2a^2 + 2c^2 - b^2}{4}$:\n$c^2 = \\frac{4}{9} \\left( \\frac{2b^2 + 2c^2 - a^2 + 2a^2 + 2c^2 - b^2}{4} \\right) = \\frac{4}{9} \\left( \\frac{a^2 + b^2 + 4c^2}{4} \\right) = \\frac{a^2 + b^2 + 4c^2}{9}$.\n$\\Rightarrow 9c^2 = a^2 + b^2 + 4c^2 \\Rightarrow a^2 + b^2 = 5c^2$ (đpcm).\n\nb) Theo kết quả bài 3.13, ta có: $\\cot C = \\frac{a^2 + b^2 - c^2}{4S}$.\nThay $a^2 + b^2 = 5c^2$ vào biểu thức của $\\cot C$:\n$\\cot C = \\frac{5c^2 - c^2}{4S} = \\frac{4c^2}{4S} = \\frac{c^2}{S}$ (1).\nMặt khác:\n$\\cot A + \\cot B = \\frac{b^2 + c^2 - a^2}{4S} + \\frac{a^2 + c^2 - b^2}{4S} = \\frac{2c^2}{4S} = \\frac{c^2}{2S}$.\n$\\Rightarrow 2(\\cot A + \\cot B) = 2 \\cdot \\frac{c^2}{2S} = \\frac{c^2}{S}$ (2).\nTừ (1) và (2) suy ra: $\\cot C = 2(\\cot A + \\cot B)$ (đpcm)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khi hai trung tuyến kẻ từ $A$ và $B$ vuông góc tại $G$, ta có $AG^2 + BG^2 = AB^2 \\Leftrightarrow \\frac{4}{9}(m_a^2 + m_b^2) = c^2$, dẫn đến $a^2 + b^2 = 5c^2$. Kết hợp công thức $\\cot X = \\frac{\\text{tổng bình phương cạnh kề} - \\text{đối}}{4S}$ để suy ra hệ thức cotan.",
+      "final_answer": "$a)$ Đã chứng minh; $b)$ Đã chứng minh.",
+      "strategy_steps": [
+        "Bước 1: Gọi G là trọng tâm tam giác, áp dụng định lí Pythagore trong tam giác vuông ABG.",
+        "Bước 2: Thay công thức ma^2 và mb^2, quy đồng biến đổi suy ra a^2 + b^2 = 5c^2 ở ý a.",
+        "Bước 3: Sử dụng biểu thức cot C qua diện tích S và thay a^2 + b^2 = 5c^2.",
+        "Bước 4: Tính tổng cot A + cot B qua diện tích S và so sánh để hoàn thành ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng tính chất trọng tâm, định lí Pythagore và biến đổi hệ thức cotan",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh ý a",
+              "expected_outcome": "Thiết lập $c^2 = \\frac{4}{9}(m_a^2 + m_b^2)$ và biến đổi thành công ra $a^2 + b^2 = 5c^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh ý b",
+              "expected_outcome": "Tính được $\\cot C = \\frac{c^2}{S}$ và $2(\\cot A + \\cot B) = \\frac{c^2}{S}$, kết luận hai vế bằng nhau.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm tỉ số trọng tâm $AG = \\frac{1}{3}AM$ thay vì $\\frac{2}{3}AM$, dẫn đến sai hệ số bình phương $\\frac{4}{9}$.",
+        "Biến đổi nhầm lẫn dấu khi cộng $m_a^2 + m_b^2$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C03_B06_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 6: Hệ thức lượng trong tam giác",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-3-15-trang-39-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tính các góc của tam giác",
+        "dãy tỉ số bằng nhau sin",
+        "định lí sin",
+        "định lí Pythagore đảo"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hệ thức lượng trong tam giác. Cho tam giác ABC thỏa mãn dãy tỉ số sinA / 1 = sinB / 2 = sinC / sqrt(3). Yêu cầu tính số đo các góc của tam giác. Phương pháp then chốt là dùng định lí sin suy ra tỉ lệ cạnh a : b : c = 1 : 2 : sqrt(3), nhận diện tam giác vuông bằng Pythagore đảo."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác $ABC$ có các góc thoả mãn $\\frac{\\sin A}{1} = \\frac{\\sin B}{2} = \\frac{\\sin C}{\\sqrt{3}}$. Tính số đo các góc của tam giác.",
+      "official_solution": "Áp dụng định lí sin cho tam giác $ABC$, ta có:\n$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R \\Rightarrow \\sin A = \\frac{a}{2R}, \\sin B = \\frac{b}{2R}, \\sin C = \\frac{c}{2R}$.\nTheo giả thiết:\n$\\frac{\\sin A}{1} = \\frac{\\sin B}{2} = \\frac{\\sin C}{\\sqrt{3}} \\Rightarrow \\frac{a}{1} = \\frac{b}{2} = \\frac{c}{\\sqrt{3}}$.\nĐặt $\\frac{a}{1} = \\frac{b}{2} = \\frac{c}{\\sqrt{3}} = t$ ($t > 0$), suy ra:\n$a = t$, $b = 2t$, $c = t\\sqrt{3}$.\nKhi đó:\n$a^2 = t^2$, $b^2 = 4t^2$, $c^2 = 3t^2$.\nNhận thấy: $a^2 + c^2 = t^2 + 3t^2 = 4t^2 = b^2$.\nTheo định lí Pythagore đảo, tam giác $ABC$ vuông tại $B$, suy ra $\\widehat{B} = 90^\\circ$.\nKhi đó:\n- $\\sin A = \\frac{a}{b} = \\frac{t}{2t} = \\frac{1}{2} \\Rightarrow \\widehat{A} = 30^\\circ$.\n- $\\sin C = \\frac{c}{b} = \\frac{t\\sqrt{3}}{2t} = \\frac{\\sqrt{3}}{2} \\Rightarrow \\widehat{C} = 60^\\circ$.\nVậy các góc của tam giác $ABC$ là: $\\widehat{A} = 30^\\circ, \\widehat{B} = 90^\\circ, \\widehat{C} = 60^\\circ$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Theo định lí sin, tỉ lệ giữa các sin góc bằng tỉ lệ giữa các cạnh đối diện: $a : b : c = \\sin A : \\sin B : \\sin C$. Sử dụng định lí Pythagore đảo khi tỉ lệ các bình phương cạnh thỏa mãn $a^2 + c^2 = b^2$ để khẳng định tam giác vuông và tìm số đo các góc.",
+      "final_answer": "$\\widehat{A} = 30^\\circ, \\widehat{B} = 90^\\circ, \\widehat{C} = 60^\\circ$.",
+      "strategy_steps": [
+        "Bước 1: Áp dụng định lí sin chuyển tỉ số lượng giác về tỉ số giữa ba cạnh a : b : c = 1 : 2 : căn 3.",
+        "Bước 2: Bình phương các cạnh và dùng định lí Pythagore đảo chứng minh tam giác vuông tại B.",
+        "Bước 3: Tính số đo các góc nhọn A và C từ tỉ số lượng giác trong tam giác vuông."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Chuyển tỉ lệ sin về tỉ lệ cạnh qua định lí sin và áp dụng định lí Pythagore đảo",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chuyển đổi tỉ lệ cạnh và chứng minh tam giác vuông",
+              "expected_outcome": "Rút ra tỉ lệ $a : b : c = 1 : 2 : \\sqrt{3}$, chứng minh $a^2 + c^2 = b^2$ suy ra $\\widehat{B} = 90^\\circ$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính số đo các góc còn lại",
+              "expected_outcome": "Tính đúng $\\widehat{A} = 30^\\circ$ và $\\widehat{C} = 60^\\circ$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nhận ra quan hệ Pythagore đảo $1^2 + (\\sqrt{3})^2 = 2^2$ mà dùng định lí cosin phức tạp.",
+        "Xác định nhầm đỉnh vuông là A hoặc C thay vì đỉnh đối diện cạnh lớn nhất là B."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C03_B06_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 6: Hệ thức lượng trong tam giác",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-3-16-trang-39-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chứng minh tam giác vuông",
+        "diện tích qua bán kính R",
+        "định lí sin",
+        "sinC bằng 1"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hệ thức lượng trong tam giác. Cho tam giác ABC có S = 2R^2 sinA sinB. Chứng minh tam giác ABC là tam giác vuông. Phương pháp then chốt là sử dụng công thức diện tích S = abc / (4R) kết hợp định lí sin a = 2R sinA, b = 2R sinB, c = 2R sinC để rút ra sinC = 1."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác $ABC$ có $S = 2R^2 \\sin A \\sin B$. Chứng minh rằng tam giác $ABC$ là một tam giác vuông.",
+      "official_solution": "Áp dụng định lí sin cho tam giác $ABC$:\n$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R$\n$\\Rightarrow a = 2R \\sin A;\\ b = 2R \\sin B;\\ c = 2R \\sin C$.\n\nThay $a, b, c$ vào công thức tính diện tích $S = \\frac{abc}{4R}$:\n$S = \\frac{(2R \\sin A)(2R \\sin B)(2R \\sin C)}{4R} = \\frac{8R^3 \\sin A \\sin B \\sin C}{4R} = 2R^2 \\sin A \\sin B \\sin C$.\n\nTheo giả thiết đề bài: $S = 2R^2 \\sin A \\sin B$.\nDo đó:\n$2R^2 \\sin A \\sin B \\sin C = 2R^2 \\sin A \\sin B$.\nVì $R > 0$, trong tam giác thì $\\sin A > 0$ và $\\sin B > 0$, nên ta có thể chia cả hai vế cho $2R^2 \\sin A \\sin B$, thu được:\n$\\sin C = 1$.\nVì góc $C$ là góc trong tam giác ($0^\\circ < \\widehat{C} < 180^\\circ$) nên $\\sin C = 1 \\Leftrightarrow \\widehat{C} = 90^\\circ$.\nVậy tam giác $ABC$ vuông tại $C$ (đpcm)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sử dụng công thức diện tích $S = \\frac{abc}{4R}$ và định lí sin $a = 2R\\sin A, b = 2R\\sin B, c = 2R\\sin C$ để biến đổi diện tích về dạng $S = 2R^2 \\sin A \\sin B \\sin C$. So sánh với giả thiết để rút ra $\\sin C = 1 \\Leftrightarrow \\widehat{C} = 90^\\circ$.",
+      "final_answer": "Tam giác $ABC$ vuông tại $C$ (đã chứng minh).",
+      "strategy_steps": [
+        "Bước 1: Biểu diễn các cạnh a, b, c theo R và sin của các góc tương ứng nhờ định lí sin.",
+        "Bước 2: Thay vào công thức diện tích S = abc / (4R) để thu được biểu thức S = 2R^2 sin A sin B sin C.",
+        "Bước 3: Đồng nhất với giả thiết S = 2R^2 sin A sin B để suy ra sin C = 1 và kết luận tam giác vuông tại C."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Biểu diễn diện tích theo bán kính đường tròn ngoại tiếp và các góc",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Biến đổi diện tích theo R và các góc",
+              "expected_outcome": "Chứng minh được công thức $S = 2R^2 \\sin A \\sin B \\sin C$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Suy ra sin C = 1 và kết luận tam giác vuông",
+              "expected_outcome": "Đồng nhất giả thiết suy ra $\\sin C = 1 \\Leftrightarrow \\widehat{C} = 90^\\circ$, kết luận tam giác $ABC$ vuông tại $C$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên điều kiện $\\sin A > 0, \\sin B > 0$ khi rút gọn chia hai vế.",
+        "Kết luận tam giác vuông nhưng không chỉ rõ vuông tại đỉnh $C$."
+      ]
+    }
+  }
+]

@@ -1,0 +1,660 @@
+[
+  {
+    "id": "HOAHOC_12_SBT_C06_B20_001",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-20-1-trang-69-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Chất nào dưới đây là thành phần chính của quặng hematite?",
+      "options": {
+        "A": "Iron(II) oxide.",
+        "B": "Iron(III) oxide.",
+        "C": "Iron(II) carbonate.",
+        "D": "Iron(II) sulfide."
+      },
+      "official_solution": "Đáp án đúng là: B\nQuặng hematite đỏ có thành phần chính là Fe2O3 (iron(III) oxide) khan; hematite nâu là Fe2O3.nH2O."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thành phần hóa học chính của các quặng sắt trong tự nhiên",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Iron(III) oxide.",
+      "explanation": "Quặng hematite có thành phần hóa học chính là $Fe_2O_3$ (iron(III) oxide). Magnetite là $Fe_3O_4$, siderite là $FeCO_3$, pyrite là $FeS_2$.",
+      "common_pitfalls": "Nhầm hematite với siderite ($FeCO_3$) hoặc pyrite ($FeS_2$)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B20_002",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-20-2-trang-69-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Kim loại nào sau đây thường có ở dạng đơn chất trong tự nhiên?",
+      "options": {
+        "A": "Al.",
+        "B": "Fe.",
+        "C": "Au.",
+        "D": "Na."
+      },
+      "official_solution": "Đáp án đúng là: C\nVàng (Au) là kim loại rất kém hoạt động hóa học, có thế điện cực chuẩn rất lớn nên trơ về mặt hóa học, hầu như chỉ tồn tại ở dạng đơn chất trong tự nhiên."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trạng thái tự nhiên của các kim loại",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Au.",
+      "explanation": "Các kim loại hoạt động mạnh và trung bình (như Na, Al, Fe) chỉ tồn tại ở dạng hợp chất (quặng oxide, muối, silicate). Các kim loại quý trơ về mặt hóa học như vàng (Au), bạch kim (Pt) tồn tại chủ yếu ở dạng đơn chất tự do.",
+      "common_pitfalls": "Nhầm Fe hoặc Al có thể tồn tại dạng đơn chất tự do trong tự nhiên."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B20_003",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-20-3-trang-69-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Kim loại nào sau đây có thể được điều chế từ hợp chất của nó bằng cách nung nóng đơn giản?",
+      "options": {
+        "A": "Hg.",
+        "B": "Zn.",
+        "C": "Fe.",
+        "D": "Al."
+      },
+      "official_solution": "Đáp án đúng là: A\nThủy ngân (Hg) là kim loại kém hoạt động, hợp chất oxide HgO hoặc quặng cinnabar (HgS) kém bền nhiệt, dễ bị phân hủy đơn giản khi nung nóng để giải phóng Hg: 2HgO -t0-> 2Hg + O2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp nhiệt phân trực tiếp điều chế kim loại kém hoạt động",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Hg.",
+      "explanation": "Các kim loại rất kém hoạt động như Hg, Ag có oxide hoặc muối kém bền nhiệt, có thể điều chế trực tiếp bằng cách nhiệt phân mà không cần chất khử: $2HgO \\xrightarrow{t^\\circ} 2Hg + O_2$.",
+      "common_pitfalls": "Nhầm Zn hoặc Fe có thể điều chế bằng nhiệt phân đơn giản (cần chất khử C, CO, H2)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B20_004",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-20-4-trang-69-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phương pháp thích hợp để điều chế Mg từ MgCl2 là",
+      "options": {
+        "A": "nhiệt luyện.",
+        "B": "điện phân nóng chảy.",
+        "C": "thuỷ luyện.",
+        "D": "điện phân dung dịch."
+      },
+      "official_solution": "Đáp án đúng là: B\nMagnesium (Mg) là kim loại hoạt động mạnh (đứng trước Al trong dãy điện hóa), do đó phương pháp duy nhất thích hợp để điều chế Mg từ muối MgCl2 là điện phân nóng chảy: MgCl2 -dpnc-> Mg + Cl2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp điều chế kim loại kiềm thổ",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: điện phân nóng chảy.",
+      "explanation": "Các kim loại nhóm IA, IIA và Al có tính khử mạnh, ion của chúng không bị khử trong dung dịch nước, vì vậy phải dùng dòng điện mạnh trong phương pháp điện phân nóng chảy.",
+      "common_pitfalls": "Nhầm điện phân dung dịch MgCl2 (chỉ thu được H2 và Mg(OH)2)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B20_005",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-20-5-trang-70-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Có thể thu được kim loại nào trong số các kim loại sau: Cu, Na, Ca, Al bằng cả ba phương pháp điều chế kim loại: nhiệt luyện, thuỷ luyện, điện phân?",
+      "options": {
+        "A": "Na.",
+        "B": "Ca.",
+        "C": "Cu.",
+        "D": "Al."
+      },
+      "official_solution": "Đáp án đúng là: C\nĐồng (Cu) là kim loại có tính khử trung bình - yếu (sau Al), có thể điều chế bằng cả ba phương pháp:\n- Thủy luyện: Fe + CuSO4 -> FeSO4 + Cu\n- Nhiệt luyện: CuO + H2/CO -t0-> Cu + H2O/CO2\n- Điện phân: điện phân dung dịch CuSO4 (2CuSO4 + 2H2O -> 2Cu + 2H2SO4 + O2)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phạm vi áp dụng của các phương pháp điều chế kim loại",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Cu.",
+      "explanation": "Các kim loại đứng sau Al trong dãy hoạt động hóa học như Cu có thể được điều chế linh hoạt bằng cả nhiệt luyện, thủy luyện và điện phân (dung dịch hoặc nóng chảy). Các kim loại Na, Ca, Al chỉ điều chế được bằng điện phân nóng chảy.",
+      "common_pitfalls": "Chọn Na, Ca hoặc Al (các kim loại mạnh không thể điều chế bằng thủy luyện hoặc nhiệt luyện)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B20_006",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-20-6-trang-70-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phản ứng nào sau đây không điều chế được kim loại Cu?",
+      "options": {
+        "A": "CuCl2 -dpdd-> Cu + Cl2",
+        "B": "Cu + 2AgNO3 -> Cu(NO3)2 + 2Ag",
+        "C": "Fe + CuSO4 -> FeSO4 + Cu",
+        "D": "CO + CuO -t0-> Cu + CO2"
+      },
+      "official_solution": "Đáp án đúng là: B\nPhản ứng B (Cu + 2AgNO3 -> Cu(NO3)2 + 2Ag) là phản ứng dùng Cu để điều chế kim loại Ag, không phải phản ứng điều chế Cu."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định phản ứng điều chế kim loại",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Cu + 2AgNO3 -> Cu(NO3)2 + 2Ag",
+      "explanation": "Phản ứng A là điện phân dung dịch điều chế Cu. Phản ứng C là thủy luyện điều chế Cu. Phản ứng D là nhiệt luyện điều chế Cu. Phản ứng B tiêu tốn Cu để điều chế Ag.",
+      "common_pitfalls": "Đọc lướt không để ý chất sản phẩm kim loại sinh ra trong phản ứng B là Ag chứ không phải Cu."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B20_007",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-20-7-trang-70-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong công nghiệp, nhôm được tách ra từ quặng bauxite bằng cách nào sau đây?",
+      "options": {
+        "A": "Nung nóng quặng bauxite với than cốc.",
+        "B": "Cho quặng bauxite tác dụng với dung dịch kiềm, sau đó nung nóng kết tủa thu được.",
+        "C": "Điện phân dung dịch AlCl3.",
+        "D": "Điện phân Al2O3 nóng chảy."
+      },
+      "official_solution": "Đáp án đúng là: D\nTrong công nghiệp, nhôm được sản xuất bằng cách tinh chế quặng bauxite thành Al2O3 nguyên chất, sau đó hòa tan trong criolit nóng chảy và tiến hành điện phân nóng chảy Al2O3: 2Al2O3 -dpnc, criolit-> 4Al + 3O2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy trình công nghệ sản xuất nhôm từ quặng bauxite",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Điện phân Al2O3 nóng chảy.",
+      "explanation": "Nhôm oxit có liên kết ion rất bền vững, không bị khử bởi than cốc ở nhiệt độ thường gặp và không thể điện phân dung dịch. Phương pháp công nghiệp duy nhất là điện phân Al2O3 nóng chảy có mặt criolit Na3AlF6.",
+      "common_pitfalls": "Nhầm phản ứng B (đó chỉ là giai đoạn tinh chế bauxite thành Al2O3, chưa tách ra nhôm kim loại)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B20_008",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-20-8-trang-70-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phương pháp nào sau đây có thể tách được sodium kim loại?",
+      "options": {
+        "A": "Nhiệt phân NaCl.",
+        "B": "Dùng H2 khử Na2O ở nhiệt độ cao.",
+        "C": "Điện phân dung dịch NaCl.",
+        "D": "Điện phân nóng chảy NaCl."
+      },
+      "official_solution": "Đáp án đúng là: D\nSodium (Na) là kim loại kiềm có tính khử rất mạnh, chỉ có thể điều chế bằng phương pháp điện phân nóng chảy hợp chất của nó (thường là điện phân nóng chảy NaCl): 2NaCl -dpnc-> 2Na + Cl2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp điều chế kim loại kiềm",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Điện phân nóng chảy NaCl.",
+      "explanation": "Kim loại kiềm Na chỉ được điều chế bằng phương pháp điện phân nóng chảy muối halide hoặc hydroxide nóng chảy ($2NaCl \\xrightarrow{dpnc} 2Na + Cl_2$). Không thể khử bằng H2 hoặc điện phân dung dịch vì H2O bị điện phân trước.",
+      "common_pitfalls": "Nhầm điện phân dung dịch NaCl (tạo NaOH, Cl2, H2 chứ không tạo Na)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B20_009",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-20-9-trang-70-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho ba kim loại được tách từ quặng của chúng theo các cách tương ứng sau:\n\n| Kim loại | Phương pháp tách thông dụng |\n| --- | --- |\n| X | Điện phân |\n| Y | Nhiệt phân, nung nóng trực tiếp |\n| Z | Nung nóng với carbon |\n\nKhả năng hoạt động hoá học của các kim loại giảm dần theo thứ tự nào sau đây?",
+      "options": {
+        "A": "X, Z, Y.",
+        "B": "Y, Z, X.",
+        "C": "X, Y, Z.",
+        "D": "Z, Y, X."
+      },
+      "official_solution": "Đáp án đúng là: A\n- X cần dùng phương pháp điện phân nóng chảy nên X là kim loại hoạt động mạnh (như Na, Mg, Al).\n- Z nung nóng với carbon (phương pháp nhiệt luyện) nên Z là kim loại hoạt động trung bình (như Zn, Fe).\n- Y nhiệt phân trực tiếp nên Y là kim loại rất kém hoạt động (như Hg, Ag).\nVậy khả năng hoạt động hóa học giảm dần là: X > Z > Y."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa phương pháp điều chế và mức độ hoạt động hóa học của kim loại",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: X, Z, Y.",
+      "explanation": "Kim loại hoạt động mạnh (đứng trước Al) bắt buộc phải dùng điện phân nóng chảy (X). Kim loại hoạt động trung bình (sau Al đến Cu) được điều chế bằng nhiệt luyện nung với than cốc C hoặc CO (Z). Kim loại rất kém hoạt động (Hg, Ag) chỉ cần nhiệt phân đơn giản (Y). Thứ tự hoạt động giảm dần: X > Z > Y.",
+      "common_pitfalls": "Đảo ngược trật tự giữa kim loại nhiệt luyện (Z) và kim loại nhiệt phân (Y)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B20_010",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-20-10-trang-70-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các oxide kim loại sau: (1) Silver oxide; (2) Calcium oxide và (3) Iron(III) oxide. Kim loại tương ứng với oxide nào có thể được tách bằng phương pháp nhiệt luyện?",
+      "options": {
+        "A": "(1) và (2).",
+        "B": "(2) và (3).",
+        "C": "Chỉ (3).",
+        "D": "(1), (2) và (3).",
+        "E": "(1) và (3)."
+      },
+      "official_solution": "Đáp án đúng là: C\n- Calcium oxide (CaO): Ca là kim loại mạnh, không thể tách bằng nhiệt luyện (phải dùng điện phân nóng chảy CaCl2).\n- Silver oxide (Ag2O): Ag là kim loại kém hoạt động, oxide phân hủy trực tiếp khi đun nóng nhẹ (nhiệt phân).\n- Iron(III) oxide (Fe2O3): Sắt là kim loại trung bình, tách bằng phương pháp nhiệt luyện (khử bằng CO hoặc than cốc trong lò cao: Fe2O3 + 3CO -> 2Fe + 3CO2)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện áp dụng của phương pháp nhiệt luyện",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Chỉ (3).",
+      "explanation": "Phương pháp nhiệt luyện (dùng chất khử C, CO, H2, Al khử oxide kim loại ở nhiệt độ cao) áp dụng để điều chế các kim loại có mức độ hoạt động trung bình như Zn, Fe, Sn, Pb (từ sau Al đến trước H). Do đó chỉ có Fe2O3 được tách bằng phương pháp nhiệt luyện.",
+      "common_pitfalls": "Nghĩ rằng Ag2O cũng cần chất khử của nhiệt luyện (thực tế Ag2O tự phân hủy mà không cần chất khử)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B20_011",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-20-11-trang-71-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các phát biểu về tách kim loại:\n(1) Đồng có thể được tách từ copper(II) oxide bằng cách đun nóng với than cốc.\n(2) Bạc có thể được tách từ silver oxide bằng cách đun nóng.\n(3) Nhôm có thể được tách từ quặng bauxite bằng phản ứng nhiệt nhôm.\n(4) Kim loại kiềm có thể được tách bằng phương pháp nhiệt luyện.\nNhững phát biểu đúng là",
+      "options": {
+        "A": "(1), (2), (3), (4).",
+        "B": "(1), (3).",
+        "C": "(1), (2).",
+        "D": "(2), (3)."
+      },
+      "official_solution": "Đáp án đúng là: C\nPhát biểu (1) đúng: CuO + C -t0-> Cu + CO (nhiệt luyện).\nPhát biểu (2) đúng: 2Ag2O -t0-> 4Ag + O2 (nhiệt phân).\nPhát biểu (3) sai: Phản ứng nhiệt nhôm dùng Al để điều chế kim loại khác (như Fe, Cr), không thể dùng để điều chế chính Al.\nPhát biểu (4) sai: Kim loại kiềm chỉ điều chế bằng điện phân nóng chảy."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đánh giá tính đúng đắn của các phương pháp tách kim loại trong thực tế",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: (1), (2).",
+      "explanation": "Đồng có thể điều chế bằng nhiệt luyện với C: (1) đúng. Bạc oxit dễ nhiệt phân thành kim loại: (2) đúng. Nhôm không thể tự tách bằng nhiệt nhôm: (3) sai. Kim loại kiềm không thể điều chế bằng nhiệt luyện: (4) sai.",
+      "common_pitfalls": "Nhầm lẫn khái niệm phản ứng nhiệt nhôm (dùng nhôm làm chất khử, không phải điều chế nhôm)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B20_012",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-20-12-trang-71-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Để khử hoàn toàn một lượng oxide kim loại thành kim loại cần vừa đủ V lít khí CO (đkc), sau phản ứng thu được 11,2 gam kim loại và 4,958 lít khí CO2 (đkc). Giá trị của V là",
+      "options": {
+        "A": "2,479.",
+        "B": "7,437.",
+        "C": "4,958.",
+        "D": "9,916."
+      },
+      "official_solution": "Đáp án đúng là: C\nPhản ứng khử oxide kim loại bằng khí CO:\nCO + [O] -> CO2.\nTheo bảo toàn nguyên tố C: n_CO phản ứng = n_CO2 tạo thành = 4,958 / 24,79 = 0,2 mol.\nDo đó thể tích khí CO cần dùng ở cùng điều kiện bằng thể tích khí CO2 tạo thành: V = 4,958 lít."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bảo toàn nguyên tố Carbon trong phản ứng khử oxide kim loại bằng CO",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 4,958.",
+      "explanation": "Trong mọi phản ứng khử oxide kim loại bằng khí CO: $CO + O_\\text{trong oxit} \\rightarrow CO_2$. Tỉ lệ mol giữa CO phản ứng và CO2 sinh ra luôn là $1:1$. Vì vậy $n_{CO} = n_{CO_2} \\Rightarrow V_{CO} = V_{CO_2} = 4,958$ lít.",
+      "common_pitfalls": "Tính toán phức tạp không cần thiết hoặc quên định luật bảo toàn nguyên tố C."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B20_013",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-20-13-trang-71-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho khí CO (dư) đi qua ống sứ nung nóng đựng hỗn hợp X gồm Al2O3, MgO, Fe2O3, CuO thu được chất rắn Y. Cho Y vào dung dịch NaOH dư, khuấy đều, thấy còn lại phần không tan Z. Giả sử các phản ứng xảy ra hoàn toàn. Phần không tan Z gồm",
+      "options": {
+        "A": "MgO, Fe, Cu.",
+        "B": "Mg, Fe, Cu.",
+        "C": "Fe, Cu.",
+        "D": "Al2O3, Fe, Cu."
+      },
+      "official_solution": "Đáp án đúng là: A\nKhí CO chỉ khử được các oxide kim loại đứng sau Al trong dãy điện hóa (Fe2O3, CuO), không khử được Al2O3 và MgO.\nDo đó chất rắn Y gồm: Al2O3, MgO, Fe, Cu.\nKhi cho Y vào dung dịch NaOH dư:\nAl2O3 tan trong NaOH dư: Al2O3 + 2NaOH -> 2NaAlO2 + H2O.\nPhần không tan Z còn lại gồm: MgO, Fe, Cu."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phạm vi khử oxide kim loại của khí CO kết hợp tính lưỡng tính của Al2O3",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: MgO, Fe, Cu.",
+      "explanation": "CO chỉ khử oxide của kim loại đứng sau Al (khử Fe2O3 thành Fe, CuO thành Cu). Al2O3 và MgO không bị khử bởi CO. Khi cho hỗn hợp qua dung dịch NaOH dư, Al2O3 tan hết tạo muối aluminate, còn lại MgO, Fe và Cu không tan.",
+      "common_pitfalls": "Nhầm CO khử được MgO thành Mg, hoặc quên Al2O3 tan trong dung dịch NaOH dư."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B20_014",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-20-14-trang-71-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "a) Các kim loại Fe, Al, Cu đều có thể điều chế bằng phương pháp dùng CO khử oxide kim loại tương ứng.\nb) Trong công nghiệp, kim loại Al chỉ có thể điều chế được bằng phương pháp điện phân.\nc) Để tách Ag khỏi các tạp chất Fe, Cu ta có thể cho hỗn hợp vào dung dịch AgNO3 dư.\nd) Trong công nghiệp, kim loại Na được điều chế bằng cách điện phân dung dịch NaCl.",
+      "official_solution": "a) Sai. Khí CO không khử được Al2O3 để tạo kim loại Al.\nb) Đúng. Al chỉ có thể điều chế bằng phương pháp điện phân nóng chảy Al2O3.\nc) Đúng. Fe và Cu tác dụng với dung dịch AgNO3 dư tạo thành muối tan (Fe(NO3)2, Cu(NO3)2) và giải phóng Ag kim loại bám vào. Lọc kết tủa thu được Ag tinh khiết.\nd) Sai. Trong công nghiệp, kim loại Na được điều chế bằng phương pháp điện phân nóng chảy muối NaCl (điện phân dung dịch NaCl sinh ra NaOH, Cl2, H2)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các nguyên tắc và phương pháp tách, điều chế kim loại trong thực tế",
+      "final_answer": "$a)$ Sai; $b)$ Đúng; $c)$ Đúng; $d)$ Sai.",
+      "strategy_steps": [
+        "Bước 1: Xét khả năng khử oxit kim loại bằng CO (CO không khử được oxit của kim loại đứng trước Zn như Al2O3).",
+        "Bước 2: Xác định phương pháp điều chế nhôm trong công nghiệp (chỉ dùng điện phân nóng chảy).",
+        "Bước 3: Đánh giá phương pháp làm sạch bạc bằng dung dịch muối bạc dư (dựa trên phản ứng kim loại mạnh đẩy kim loại yếu).",
+        "Bước 4: Xác định phương pháp sản xuất natri trong công nghiệp (điện phân nóng chảy NaCl, không phải điện phân dung dịch).",
+        "Bước 5: Kết luận từng ý a, b, c, d."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp chuẩn giải quyết bài toán",
+          "checkpoints": [
+            {
+              "checkpoint_id": "CP1",
+              "description": "Ý a: Sai. CO chỉ khử được oxit kim loại đứng sau Al (như Fe2O3, CuO), không khử được Al2O3.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP2",
+              "description": "Ý b: Đúng. Do nhôm hoạt động mạnh, trong công nghiệp chỉ có thể điều chế nhôm bằng điện phân nóng chảy Al2O3 có mặt criolit.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP3",
+              "description": "Ý c: Đúng. Fe và Cu phản ứng với AgNO3 dư tan thành dung dịch, phần kết tủa không tan chỉ còn lại bạc nguyên chất.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP4",
+              "description": "Ý d: Sai. Kim loại Na chỉ điều chế được bằng điện phân nóng chảy NaCl; điện phân dung dịch NaCl không tạo kim loại Na.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nghĩ rằng Al2O3 bị CO khử ở nhiệt độ rất cao, hoặc nhầm điện phân dung dịch NaCl thu được kim loại Na."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B20_015",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-20-15-trang-71-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Dẫn khí CO dư qua ống sứ đựng 16 g Fe2O3 nung nóng, sau khi phản ứng xảy ra hoàn toàn thu được m gam kim loại. Giá trị của m là bao nhiêu?",
+      "official_solution": "Đáp án đúng là: 11,2 g\nPhương trình hóa học: Fe2O3 + 3CO -t0-> 2Fe + 3CO2\nSố mol Fe2O3 = 16 / 160 = 0,1 mol.\nTheo bảo toàn nguyên tố Fe: n_Fe = 2 . n_Fe2O3 = 2 . 0,1 = 0,2 mol.\nKhối lượng kim loại Fe thu được: m = 0,2 . 56 = 11,2 gam."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bảo toàn nguyên tố kim loại trong phản ứng nhiệt luyện",
+      "final_answer": "$11,2$ gam.",
+      "strategy_steps": [
+        "Bước 1: Tính số mol $Fe_2O_3 = 16 / 160 = 0,1$ mol.",
+        "Bước 2: Áp dụng bảo toàn nguyên tố Fe: $n_{Fe} = 2 \\cdot n_{Fe_2O_3} = 0,2$ mol.",
+        "Bước 3: Tính khối lượng kim loại Fe thu được: $m = 0,2 \\cdot 56 = 11,2$ g."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp chuẩn giải quyết bài toán",
+          "checkpoints": [
+            {
+              "checkpoint_id": "CP1",
+              "description": "Tính số mol Fe2O3: $n_{Fe_2O_3} = \\frac{16}{160} = 0,1$ mol.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP2",
+              "description": "Bảo toàn nguyên tố Fe: $n_{Fe} = 2 \\cdot 0,1 = 0,2$ mol.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP3",
+              "description": "Tính khối lượng Fe: $m = 0,2 \\cdot 56 = 11,2$ gam.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên nhân 2 nguyên tử Fe trong phân tử Fe2O3."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B20_016",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-20-16-trang-72-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho 14 g bột Fe vào 400 mL dung dịch X gồm AgNO3 0,5 M và Cu(NO3)2 x M. Khuấy nhẹ cho tới khi phản ứng kết thúc thu được dung dịch Y và 30,4 g chất rắn Z. Giá trị của x là",
+      "options": {
+        "A": "0,15.",
+        "B": "0,125.",
+        "C": "0,2.",
+        "D": "0,1."
+      },
+      "official_solution": "Đáp án đúng là: B\nn_Fe ban đầu = 14 / 56 = 0,25 mol.\nn_AgNO3 = 0,4 . 0,5 = 0,2 mol => m_Ag = 0,2 . 108 = 21,6 g < 30,4 g.\nVậy Ag+ phản ứng hết, Cu2+ đã phản ứng tạo Cu. Chất rắn Z có Ag (0,2 mol), Cu và có thể có Fe dư.\nGiả sử Fe phản ứng hết, Cu2+ còn dư:\nKhi đó dung dịch chứa Fe2+ (0,25 mol) và Cu2+ dư (a mol).\nBảo toàn điện tích: 2a + 2(0,25) = n_NO3- = 0,2 + 0,8x => 0,4x - a = 0,15 => n_Cu tạo thành = 0,4x - a = 0,15 mol.\nKhi đó m_Z = 21,6 + 0,15 . 64 = 31,2 g > 30,4 g (loại).\nVậy Cu2+ phản ứng hết (tạo 0,4x mol Cu) và Fe còn dư.\nKhối lượng chất rắn Z: m_Ag + m_Cu + m_Fe dư = 30,4 g\n21,6 + 64(0,4x) + 56(0,25 - n_Fe pư) = 30,4\nVới n_Fe pư = 0,5 . n_Ag+ + n_Cu2+ = 0,1 + 0,4x.\n=> 21,6 + 25,6x + 56(0,15 - 0,4x) = 30,4\n=> 21,6 + 8,4 + 3,2x = 30,4 => 3,2x = 0,4 => x = 0,125."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bài toán kim loại sắt tác dụng với hỗn hợp dung dịch muối AgNO3 và Cu(NO3)2",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 0,125.",
+      "explanation": "So sánh khối lượng kết tủa xác định được Ag+ và Cu2+ đều đã phản ứng hết, kim loại Fe còn dư trong chất rắn Z. Thiết lập phương trình khối lượng chất rắn: $21,6 + 64(0,4x) + 56(0,15 - 0,4x) = 30,4$, giải ra $x = 0,125$.",
+      "common_pitfalls": "Giả thiết sai Fe phản ứng hết dẫn đến tính toán mâu thuẫn."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B20_017",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-20-17-trang-72-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Điện phân 200 mL dung dịch chứa hai muối Cu(NO3)2 x M và AgNO3 y M với cường độ dòng điện 0,804 A. Sau thời gian điện phân là 2 giờ, khối lượng cathode tăng thêm 3,44 g và bắt đầu thoát khí.\na) Kim loại nào có nồng độ cao hơn sẽ được tạo thành trước.\nb) Giá trị của x và y đều bằng 0,1.\nc) Sau 2 giờ trong bình điện phân chỉ còn 1 chất tan.\nd) Số mol khí thoát ra ở anode sau 2 giờ điện phân là 0,2.",
+      "official_solution": "a) Sai. Thứ tự tạo thành kim loại ở cathode phụ thuộc vào tính oxi hóa của cation (thế điện cực chuẩn), ion có thế điện cực chuẩn lớn hơn (Ag+ > Cu2+) sẽ bị khử trước, không phụ thuộc vào nồng độ.\nb) Đúng. Khí bắt đầu thoát ra ở cathode khi cả Ag+ (0,2y mol) và Cu2+ (0,2x mol) vừa bị điện phân hết.\nn_e = (0,804 . 2 . 3600) / 96500 = 0,06 mol.\nBảo toàn electron: n_Ag + 2n_Cu = 0,2y + 2(0,2x) = 0,06 => 2x + y = 0,3.\nKhối lượng cathode tăng: 108(0,2y) + 64(0,2x) = 3,44 g => 12,8x + 21,6y = 3,44.\nGiải hệ phương trình được: x = 0,1 và y = 0,1.\nc) Đúng. Sau 2 giờ, toàn bộ cation kim loại Cu2+ và Ag+ đã bị khử thành kim loại, trong dung dịch chỉ còn lại chất tan duy nhất là acid HNO3.\nd) Sai. Khí thoát ra ở anode là O2: 2H2O -> O2 + 4H+ + 4e => n_O2 = n_e / 4 = 0,06 / 4 = 0,015 mol (không phải 0,2)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân tích quá trình điện phân dung dịch hỗn hợp muối",
+      "final_answer": "$a)$ Sai; $b)$ Đúng; $c)$ Đúng; $d)$ Sai.",
+      "strategy_steps": [
+        "Bước 1: Xác định nguyên tắc điện phân ở cathode (ion có thế điện cực chuẩn lớn hơn bị khử trước, không phụ thuộc nồng độ).",
+        "Bước 2: Tính số mol electron trao đổi $n_e = \\frac{I \\cdot t}{F} = 0,06$ mol.",
+        "Bước 3: Lập hệ phương trình khối lượng kim loại cathode và bảo toàn electron: $\\begin{cases} 2x + y = 0,3 \\\\ 12,8x + 21,6y = 3,44 \\end{cases} \\Rightarrow x = 0,1; y = 0,1$.",
+        "Bước 4: Xác định chất tan duy nhất sau điện phân là $HNO_3$.",
+        "Bước 5: Tính số mol khí $O_2$ ở anode: $n_{O_2} = n_e / 4 = 0,015$ mol.",
+        "Bước 6: Kết luận từng ý a, b, c, d."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp chuẩn giải quyết bài toán",
+          "checkpoints": [
+            {
+              "checkpoint_id": "CP1",
+              "description": "Ý a: Sai. Thứ tự điện phân tại cathode phụ thuộc vào tính oxi hóa của cation (thế điện cực chuẩn E0), không phụ thuộc vào nồng độ chất tan.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP2",
+              "description": "Ý b: Đúng. Giải hệ phương trình $n_e = 0,06$ mol và $\\Delta m = 3,44$ g tìm được $x = 0,1$ và $y = 0,1$.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP3",
+              "description": "Ý c: Đúng. Toàn bộ Cu2+ và Ag+ kết tủa hết thành kim loại, dung dịch sau điện phân chỉ còn lại HNO3.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP4",
+              "description": "Ý d: Sai. Số mol khí O2 ở anode là $n_{O_2} = \\frac{0,06}{4} = 0,015$ mol.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nghĩ rằng kim loại có nồng độ cao hơn sẽ điện phân trước, hoặc tính sai số mol O2 ở anode."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B20_018",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-20-18-trang-72-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho 4,958 lít khí CO (ở đkc) từ từ đi qua ống sứ nung nóng đựng 8 g một oxide sắt đến khi phản ứng xảy ra hoàn toàn. Khí thu được sau phản ứng có tỉ khối so với H2 bằng 20.\na) Công thức của oxide sắt là Fe2O3.\nb) Phần trăm thể tích CO2 trong hỗn hợp khí sau phản ứng là 75%.\nc) Hỗn hợp khí sau phản ứng có thể tích 4,958 lít (ở đkc).\nd) Khối lượng chất rắn thu được là 5,6 g.",
+      "official_solution": "a) Đúng. n_CO ban đầu = 4,958 / 24,79 = 0,2 mol.\nKhí sau phản ứng gồm CO dư và CO2, có M_trung_bình = 20 . 2 = 40 g/mol.\nÁp dụng sơ đồ đường chéo: n_CO / n_CO2 = (44 - 40) / (40 - 28) = 4 / 12 = 1/3.\nTổng số mol khí không đổi = 0,2 mol => n_CO dư = 0,05 mol; n_CO2 = 0,15 mol.\nBảo toàn nguyên tố O: n_O(oxide) = n_CO2 = 0,15 mol.\nKhối lượng Fe trong oxide: m_Fe = 8 - 0,15 . 16 = 5,6 g => n_Fe = 5,6 / 56 = 0,1 mol.\nTỉ lệ n_Fe : n_O = 0,1 : 0,15 = 2 : 3 => Công thức là Fe2O3.\nb) Đúng. %V_CO2 = (0,15 / 0,2) . 100% = 75%.\nc) Đúng. Vì mỗi phân tử CO phản ứng sinh ra 1 phân tử CO2 nên tổng số mol và thể tích hỗn hợp khí không đổi, bằng 4,958 lít (ở đkc).\nd) Đúng. Phản ứng xảy ra hoàn toàn khử oxide thành Fe kim loại: m_Fe = 5,6 g."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khử oxide sắt bằng khí CO và xác định công thức hóa học",
+      "final_answer": "$a)$ Đúng; $b)$ Đúng; $c)$ Đúng; $d)$ Đúng.",
+      "strategy_steps": [
+        "Bước 1: Tính số mol khí CO ban đầu ở đkc: $n_{CO} = 4,958 / 24,79 = 0,2$ mol.",
+        "Bước 2: Sử dụng quy tắc đường chéo với khối lượng mol trung bình 40 g/mol tính số mol $CO$ dư ($0,05$ mol) và $CO_2$ ($0,15$ mol).",
+        "Bước 3: Xác định tỉ lệ phần trăm thể tích $CO_2$ là $75\\%$.",
+        "Bước 4: Nhận xét thể tích khí trước và sau phản ứng không đổi ($4,958$ lít).",
+        "Bước 5: Bảo toàn khối lượng và nguyên tố tìm công thức oxide là $Fe_2O_3$ và khối lượng Fe kim loại là $5,6$ g.",
+        "Bước 6: Kết luận cả 4 phát biểu a, b, c, d đều đúng."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp chuẩn giải quyết bài toán",
+          "checkpoints": [
+            {
+              "checkpoint_id": "CP1",
+              "description": "Ý a: Đúng. Từ số mol CO2 sinh ra ($0,15$ mol), tính được $n_O = 0,15$ mol và $n_{Fe} = 0,1$ mol, tỉ lệ $n_{Fe} : n_O = 2 : 3$ nên công thức là Fe2O3.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP2",
+              "description": "Ý b: Đúng. $\\%V_{CO_2} = \\frac{0,15}{0,2} \\cdot 100\\% = 75\\%$.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP3",
+              "description": "Ý c: Đúng. Do $n_{CO\\text{ pư}} = n_{CO_2\\text{ sinh ra}}$, tổng số mol khí không đổi nên thể tích khí sau phản ứng vẫn là 4,958 lít.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP4",
+              "description": "Ý d: Đúng. Oxide bị khử hoàn toàn thành kim loại Fe với khối lượng $m_{Fe} = 0,1 \\cdot 56 = 5,6$ gam.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Dùng 22,4 thay cho 24,79 khi tính số mol CO ở đkc."
+    }
+  }
+]

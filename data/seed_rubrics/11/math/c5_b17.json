@@ -1,0 +1,324 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B17_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 17: Hàm số liên tục",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-21-trang-86-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hàm số liên tục",
+        "tính liên tục của thương hai hàm số",
+        "liên tục tại một điểm"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 17: Hàm số liên tục. Bài 5.21: Cho g(x) liên tục trên R trừ điểm x = 0. Xét tính liên tục của f(x) = g(x)/x tại x = 1."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm số $g(x)$ liên tục trên $\\mathbb{R}$ trừ điểm $x = 0$. Xét tính liên tục của hàm số $f(x) = \\frac{g(x)}{x}$ tại $x = 1$.",
+      "official_solution": "Do hàm số $g(x)$ liên tục trên $\\mathbb{R} \\setminus \\{0\\}$ nên $g(x)$ liên tục tại $x = 1$.\nXét hàm số $h(x) = x$ là hàm đa thức, xác định và liên tục trên toàn bộ $\\mathbb{R}$, do đó $h(x)$ cũng liên tục tại $x = 1$.\nLại có $h(1) = 1 \\ne 0$.\nTheo định lý về tính liên tục của thương hai hàm số, hàm số $f(x) = \\frac{g(x)}{h(x)} = \\frac{g(x)}{x}$ liên tục tại điểm $x = 1$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lý về các phép toán của hàm số liên tục: thương $\\frac{g(x)}{h(x)}$ của hai hàm số liên tục tại $x_0$ cũng liên tục tại $x_0$ nếu mẫu số $h(x_0) \\ne 0$.",
+      "final_answer": "Hàm số $f(x)$ liên tục tại $x = 1$",
+      "strategy_steps": [
+        "Chứng minh tử số g(x) liên tục tại x = 1.",
+        "Chứng minh mẫu số h(x) = x liên tục tại x = 1 và khác 0 tại điểm này.",
+        "Áp dụng định lý tính liên tục của thương hai hàm số."
+      ],
+      "methods": [
+        {
+          "method_name": "Định lý về tính liên tục của thương hai hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xét tính liên tục của tử và mẫu tại x = 1",
+              "step_description": "Chỉ ra g(x) liên tục tại x = 1 và h(x) = x liên tục tại x = 1",
+              "expected_outcome": "$g(x)$ và $h(x)$ liên tục tại $x = 1$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Điều kiện mẫu khác 0 và kết luận",
+              "step_description": "Chỉ ra mẫu tại x = 1 khác 0 và kết luận f(x) liên tục tại x = 1",
+              "expected_outcome": "$f(x)$ liên tục tại $x = 1$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên kiểm tra điều kiện mẫu số $h(1) \\ne 0$.",
+        "Không giải thích tính liên tục của hàm số $h(x) = x$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B17_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 17: Hàm số liên tục",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-22-trang-86-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hàm số liên tục trên R",
+        "hàm phân nhánh",
+        "tìm tham số a và b",
+        "hệ phương trình"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 17: Hàm số liên tục. Bài 5.22: Xác định a, b để hàm số f(x) = 3 nếu x <= 1; ax + b nếu 1 < x < 2; 5 nếu x >= 2 liên tục trên R."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm số:\n$$f(x) = \\begin{cases} 3 & \\text{nếu } x \\le 1 \\\\ ax + b & \\text{nếu } 1 < x < 2 \\\\ 5 & \\text{nếu } x \\ge 2 \\end{cases}$$\nXác định $a, b$ để hàm số liên tục trên $\\mathbb{R}$.",
+      "official_solution": "- Với $x < 1$: $f(x) = 3$ là hàm hằng nên liên tục trên $(-\\infty; 1)$.\n- Với $1 < x < 2$: $f(x) = ax + b$ là hàm đa thức nên liên tục trên $(1; 2)$.\n- Với $x > 2$: $f(x) = 5$ là hàm hằng nên liên tục trên $(2; +\\infty)$.\nDo đó, hàm số liên tục trên $\\mathbb{R}$ khi và chỉ khi nó liên tục tại hai điểm ghép nối $x = 1$ và $x = 2$.\n\nTại $x = 1$:\n$f(1) = 3$, $\\lim_{x \\to 1^-} f(x) = \\lim_{x \\to 1^-} 3 = 3$, $\\lim_{x \\to 1^+} f(x) = \\lim_{x \\to 1^+} (ax + b) = a + b$.\nHàm số liên tục tại $x = 1$ khi và chỉ khi: $a + b = 3$ (1).\n\nTại $x = 2$:\n$f(2) = 5$, $\\lim_{x \\to 2^+} f(x) = \\lim_{x \\to 2^+} 5 = 5$, $\\lim_{x \\to 2^-} f(x) = \\lim_{x \\to 2^-} (ax + b) = 2a + b$.\nHàm số liên tục tại $x = 2$ khi và chỉ khi: $2a + b = 5$ (2).\n\nTừ (1) và (2) ta có hệ phương trình:\n$$\\begin{cases} a + b = 3 \\\\ 2a + b = 5 \\end{cases} \\iff \\begin{cases} a = 2 \\\\ b = 1 \\end{cases}$$\nVậy $a = 2$ và $b = 1$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hàm số ghép nhiều nhánh liên tục trên toàn miền xác định khi và chỉ khi nó liên tục trên từng khoảng mở và liên tục tại các điểm phân nhánh nối.",
+      "final_answer": "$a = 2, b = 1$",
+      "strategy_steps": [
+        "Khẳng định tính liên tục trên các khoảng mở (-inf, 1), (1, 2), (2, +inf).",
+        "Thiết lập điều kiện liên tục tại x = 1: a + b = 3.",
+        "Thiết lập điều kiện liên tục tại x = 2: 2a + b = 5.",
+        "Giải hệ phương trình bậc nhất hai ẩn tìm a và b."
+      ],
+      "methods": [
+        {
+          "method_name": "Thiết lập và giải hệ phương trình liên tục",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xét tính liên tục tại các khoảng và tại x = 1",
+              "step_description": "Khẳng định liên tục trên các khoảng mở và lập phương trình a + b = 3",
+              "expected_outcome": "$a + b = 3$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xét tính liên tục tại x = 2",
+              "step_description": "Lập phương trình 2a + b = 5 từ tính liên tục tại x = 2",
+              "expected_outcome": "$2a + b = 5$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải hệ phương trình",
+              "step_description": "Giải hệ hai phương trình tìm được a = 2 và b = 1",
+              "expected_outcome": "$a = 2, b = 1$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Bỏ qua bước khẳng định tính liên tục trên các khoảng mở mà chỉ xét tại hai điểm x = 1 và x = 2.",
+        "Giải nhầm hệ phương trình dẫn đến sai giá trị của a hoặc b."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B17_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 17: Hàm số liên tục",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-23-trang-86-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tham số m",
+        "hàm số liên tục",
+        "giới hạn một bên",
+        "khử dạng vô định"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 17: Hàm số liên tục. Bài 5.23: Tìm tham số m để hàm số f(x) = (x^2 - 1)/(x - 1) nếu x < 1; mx + 1 nếu x >= 1 liên tục trên R."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm tham số $m$ để hàm số:\n$$f(x) = \\begin{cases} \\frac{x^2 - 1}{x - 1} & \\text{nếu } x < 1 \\\\ mx + 1 & \\text{nếu } x \\ge 1 \\end{cases}$$\nliên tục trên $\\mathbb{R}$.",
+      "official_solution": "- Với $x < 1$: $f(x) = \\frac{x^2 - 1}{x - 1}$ là phân thức hữu tỉ có mẫu khác $0$ trên $(-\\infty; 1)$ nên liên tục trên $(-\\infty; 1)$.\n- Với $x > 1$: $f(x) = mx + 1$ là hàm đa thức nên liên tục trên $(1; +\\infty)$.\nDo đó hàm số liên tục trên $\\mathbb{R}$ khi và chỉ khi liên tục tại $x = 1$.\n\nTại $x = 1$:\n$f(1) = m \\cdot 1 + 1 = m + 1$.\n$\\lim_{x \\to 1^+} f(x) = \\lim_{x \\to 1^+} (mx + 1) = m + 1$.\n$\\lim_{x \\to 1^-} f(x) = \\lim_{x \\to 1^-} \\frac{x^2 - 1}{x - 1} = \\lim_{x \\to 1^-} \\frac{(x - 1)(x + 1)}{x - 1} = \\lim_{x \\to 1^-} (x + 1) = 1 + 1 = 2$.\nHàm số liên tục tại $x = 1$ khi và chỉ khi:\n$\\lim_{x \\to 1^+} f(x) = \\lim_{x \\to 1^-} f(x) = f(1) \\iff m + 1 = 2 \\iff m = 1$.\nVậy $m = 1$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hàm số liên tục tại một điểm $x_0$ khi và chỉ khi $\\lim_{x \\to x_0^+} f(x) = \\lim_{x \\to x_0^-} f(x) = f(x_0)$.",
+      "final_answer": "$m = 1$",
+      "strategy_steps": [
+        "Khẳng định tính liên tục trên hai khoảng mở (-inf, 1) và (1, +inf).",
+        "Tính giới hạn trái tại x = 1 bằng cách khử nhân tử (x - 1) để được 2.",
+        "Tính giới hạn phải và f(1) được m + 1.",
+        "Cân bằng hai vế m + 1 = 2 để tìm m = 1."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng điều kiện liên tục tại điểm phân nhánh",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính giới hạn trái tại x = 1",
+              "sub_question": "a",
+              "step_description": "Rút gọn nhân tử (x - 1) và tính được lim x->1- f(x) = 2",
+              "expected_outcome": "$\\lim_{x \\to 1^-} f(x) = 2$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giới hạn phải và tìm m",
+              "sub_question": "b",
+              "step_description": "Tính f(1) = lim x->1+ f(x) = m + 1, cho m + 1 = 2 giải ra m = 1",
+              "expected_outcome": "$m = 1$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không rút gọn nhân tử $(x - 1)$ mà thế trực tiếp vào phân thức gây ra lỗi chia cho 0.",
+        "Quên đối chiếu với giá trị $f(1)$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B17_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 17: Hàm số liên tục",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-24-trang-86-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tập xác định",
+        "tính liên tục của phân thức",
+        "hàm lượng giác liên tục"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 17: Hàm số liên tục. Bài 5.24: Xét tính liên tục của các hàm số sau trên tập xác định của chúng: a) f(x) = (x^3 + x + 1)/(x^2 - 3x + 2); b) g(x) = cos x / (x^2 + 3x - 4)."
+    },
+    "raw_data": {
+      "raw_problem": "Xét tính liên tục của các hàm số sau trên tập xác định của chúng:\n$a)$ $f(x) = \\frac{x^3 + x + 1}{x^2 - 3x + 2}$;\n$b)$ $g(x) = \\frac{\\cos x}{x^2 + 3x - 4}$.",
+      "official_solution": "Áp dụng định lý: Các hàm số sơ cấp (phân thức hữu tỉ, lượng giác) liên tục trên các khoảng của tập xác định của chúng.\n\na) $f(x) = \\frac{x^3 + x + 1}{x^2 - 3x + 2}$.\nĐiều kiện xác định: $x^2 - 3x + 2 \\ne 0 \\iff (x - 1)(x - 2) \\ne 0 \\iff x \\ne 1$ và $x \\ne 2$.\nTập xác định: $D = (-\\infty; 1) \\cup (1; 2) \\cup (2; +\\infty)$.\nVì $f(x)$ là hàm phân thức hữu tỉ nên $f(x)$ liên tục trên từng khoảng xác định: $(-\\infty; 1)$, $(1; 2)$ và $(2; +\\infty)$.\n\nb) $g(x) = \\frac{\\cos x}{x^2 + 3x - 4}$.\nĐiều kiện xác định: $x^2 + 3x - 4 \\ne 0 \\iff (x - 1)(x + 4) \\ne 0 \\iff x \\ne 1$ và $x \\ne -4$.\nTập xác định: $D = (-\\infty; -4) \\cup (-4; 1) \\cup (1; +\\infty)$.\nHàm số $\\cos x$ liên tục trên $\\mathbb{R}$ và mẫu thức $x^2 + 3x - 4$ là hàm đa thức liên tục trên $\\mathbb{R}$, khác $0$ trên $D$.\nDo đó hàm số $g(x)$ liên tục trên từng khoảng xác định: $(-\\infty; -4)$, $(-4; 1)$ và $(1; +\\infty)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lý tính liên tục của các hàm số sơ cấp cơ bản trên từng khoảng xác định của chúng.",
+      "final_answer": "$a)$ Liên tục trên $(-\\infty; 1)$, $(1; 2)$, $(2; +\\infty)$; $b)$ Liên tục trên $(-\\infty; -4)$, $(-4; 1)$, $(1; +\\infty)$",
+      "strategy_steps": [
+        "Tìm điều kiện xác định và tập xác định của mỗi hàm số.",
+        "Áp dụng định lý hàm phân thức hữu tỉ và lượng giác liên tục trên từng khoảng của tập xác định."
+      ],
+      "methods": [
+        {
+          "method_name": "Xác định tập xác định và áp dụng định lý tính liên tục",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xét tính liên tục câu a",
+              "sub_question": "a",
+              "step_description": "Tìm TXĐ: R \\ {1, 2} và kết luận liên tục trên (-inf; 1), (1; 2), (2; +inf)",
+              "expected_outcome": "Liên tục trên $(-\\infty; 1)$, $(1; 2)$ và $(2; +\\infty)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xét tính liên tục câu b",
+              "sub_question": "b",
+              "step_description": "Tìm TXĐ: R \\ {-4, 1} và kết luận liên tục trên (-inf; -4), (-4; 1), (1; +inf)",
+              "expected_outcome": "Liên tục trên $(-\\infty; -4)$, $(-4; 1)$ và $(1; +\\infty)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Kết luận hàm số liên tục trên hợp của các khoảng: viết kí hiệu hợp $\\cup$ trong kết luận tính liên tục là sai quy chuẩn.",
+        "Tìm sai nghiệm của phương trình mẫu số."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B17_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 17: Hàm số liên tục",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-25-trang-86-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "chứng minh phương trình có nghiệm",
+        "định lý giá trị trung gian",
+        "f(a) * f(b) < 0"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 17: Hàm số liên tục. Bài 5.25: Chứng tỏ rằng các phương trình sau có nghiệm trong khoảng tương ứng: a) x^2 = sqrt(x + 1) trong (1; 2); b) cos x = x trong (0; 1)."
+    },
+    "raw_data": {
+      "raw_problem": "Chứng tỏ rằng các phương trình sau có nghiệm trong khoảng tương ứng:\n$a)$ $x^2 = \\sqrt{x + 1}$, trong khoảng $(1; 2)$;\n$b)$ $\\cos x = x$, trong khoảng $(0; 1)$.",
+      "official_solution": "a) Phương trình tương đương với $x^2 - \\sqrt{x + 1} = 0$.\nXét hàm số $f(x) = x^2 - \\sqrt{x + 1}$, xác định trên $[-1; +\\infty)$.\nDo đó $f(x)$ liên tục trên đoạn $[1; 2]$.\nTa có:\n$f(1) = 1^2 - \\sqrt{1 + 1} = 1 - \\sqrt{2} < 0$,\n$f(2) = 2^2 - \\sqrt{2 + 1} = 4 - \\sqrt{3} > 0$.\nSuy ra $f(1) \\cdot f(2) < 0$.\nTheo định lý về giá trị trung gian của hàm số liên tục, tồn tại ít nhất một số $c \\in (1; 2)$ sao cho $f(c) = 0$.\nVậy phương trình $x^2 = \\sqrt{x + 1}$ có nghiệm trong khoảng $(1; 2)$.\n\nb) Phương trình tương đương với $\\cos x - x = 0$.\nXét hàm số $g(x) = \\cos x - x$, xác định và liên tục trên $\\mathbb{R}$, do đó liên tục trên đoạn $[0; 1]$.\nTa có:\n$g(0) = \\cos 0 - 0 = 1 > 0$,\n$g(1) = \\cos 1 - 1$.\nVì $0 < 1 < \\frac{\\pi}{2}$ nên $0 < \\cos 1 < 1 \\implies \\cos 1 - 1 < 0$.\nSuy ra $g(0) \\cdot g(1) < 0$.\nTheo định lý về giá trị trung gian của hàm số liên tục, tồn tại ít nhất một số $c \\in (0; 1)$ sao cho $g(c) = 0$.\nVậy phương trình $\\cos x = x$ có nghiệm trong khoảng $(0; 1)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lý giá trị trung gian: Nếu hàm số $y = f(x)$ liên tục trên đoạn $[a; b]$ và $f(a) \\cdot f(b) < 0$ thì tồn tại ít nhất một điểm $c \\in (a; b)$ sao cho $f(c) = 0$.",
+      "final_answer": "Cả hai phương trình đều có ít nhất một nghiệm trong khoảng tương ứng do thỏa mãn điều kiện $f(a) \\cdot f(b) < 0$ và hàm số liên tục trên đoạn $[a; b]$",
+      "strategy_steps": [
+        "Chuyển vế phương trình về dạng f(x) = 0.",
+        "Khẳng định tính liên tục của hàm số trên đoạn đóng tương ứng.",
+        "Tính giá trị tại hai đầu mút và chứng minh tích của chúng mang dấu âm.",
+        "Áp dụng định lý kết luận phương trình có nghiệm trong khoảng mở."
+      ],
+      "methods": [
+        {
+          "method_name": "Định lý giá trị trung gian",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh phương trình câu a có nghiệm",
+              "sub_question": "a",
+              "step_description": "Xét f(x) = x^2 - sqrt(x+1) liên tục trên [1; 2], chỉ ra f(1)*f(2) < 0 và kết luận có nghiệm trong (1; 2)",
+              "expected_outcome": "Phương trình $x^2 = \\sqrt{x + 1}$ có nghiệm trong $(1; 2)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh phương trình câu b có nghiệm",
+              "sub_question": "b",
+              "step_description": "Xét g(x) = cos x - x liên tục trên [0; 1], chỉ ra g(0)*g(1) < 0 và kết luận có nghiệm trong (0; 1)",
+              "expected_outcome": "Phương trình $\\cos x = x$ có nghiệm trong $(0; 1)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên khẳng định hàm số liên tục trên đoạn đóng $[a; b]$ trước khi áp dụng định lý.",
+        "Tính giá trị hàm lượng giác $\\cos 1$ bằng độ thay vì radian (ở đây 1 là số thực radian)."
+      ]
+    }
+  }
+]

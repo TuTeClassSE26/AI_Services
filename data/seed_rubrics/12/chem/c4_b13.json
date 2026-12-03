@@ -1,0 +1,940 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C04_B13_001",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-13-1-trang-42-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 4: Polymer",
+      "sub_topic": "Bài 13: Vật liệu polymer",
+      "question_type": "mcq"
+    },
+    "search_context": {
+      "keywords": [
+        "polypropylene",
+        "chất dẻo PP",
+        "trùng hợp propylene"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 4",
+        "Bài 13",
+        "Chất dẻo PP",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Polypropylene là chất dẻo được sử dụng phổ biến thứ 2 sau polyethylene. Trùng hợp chất nào sau đây thu được polypropylene?",
+      "options": {
+        "A": "\\text{CH}_2=\\text{CH–Cl}.",
+        "B": "\\text{CH}_2=\\text{CH}_2.",
+        "C": "\\text{CH}_2=\\text{CH–C}_6\\text{H}_5.",
+        "D": "\\text{CH}_2=\\text{CH–CH}_3."
+      },
+      "official_solution": "Đáp án đúng là: D\nTrùng hợp CH2=CH–CH3 thu được polypropylene:\nn CH2=CH-CH3 -(to, xt, p)-> (-CH2-CH(CH3)-)n"
+    },
+    "distilled_rubric": {
+      "core_concept": "Monomer tương ứng để tổng hợp chất dẻo Polypropylene (PP) là propylene (CH2=CH-CH3).",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: \\text{CH}_2=\\text{CH–CH}_3.",
+      "explanation": "Polypropylene (PP) được điều chế bằng phản ứng trùng hợp propylene (\\text{CH}_2=\\text{CH–CH}_3). A là vinyl chloride (tạo PVC), B là ethylene (tạo PE), C là styrene (tạo PS).",
+      "common_pitfalls": [
+        "Nhầm monomer của PP với PE."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C04_B13_002",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-13-2-trang-42-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 4: Polymer",
+      "sub_topic": "Bài 13: Vật liệu polymer",
+      "question_type": "mcq"
+    },
+    "search_context": {
+      "keywords": [
+        "trùng hợp vinyl chloride",
+        "PVC",
+        "poly vinyl chloride",
+        "chất dẻo"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 4",
+        "Bài 13",
+        "Chất dẻo PVC",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Trùng hợp monomer \\text{CH}_2=\\text{CH–Cl} thu được chất dẻo nào sau đây?",
+      "options": {
+        "A": "PE.",
+        "B": "PP.",
+        "C": "PVC.",
+        "D": "PS."
+      },
+      "official_solution": "Đáp án đúng là: C\nn CH2=CH-Cl -(to, xt, p)-> (-CH2-CH(Cl)-)n (PVC)"
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng trùng hợp vinyl chloride thu được poly(vinyl chloride) (PVC).",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: PVC.",
+      "explanation": "Trùng hợp vinyl chloride (\\text{CH}_2=\\text{CH-Cl}) thu được poly(vinyl chloride), kí hiệu là PVC: $n\\,\\text{CH}_2=\\text{CH-Cl} \\xrightarrow{t^o, xt, p} -(-\\text{CH}_2-\\text{CH(Cl)}-)_n$.",
+      "common_pitfalls": [
+        "Nhầm giữa PVC và PS."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C04_B13_003",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-13-3-trang-42-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 4: Polymer",
+      "sub_topic": "Bài 13: Vật liệu polymer",
+      "question_type": "mcq"
+    },
+    "search_context": {
+      "keywords": [
+        "tơ tự nhiên",
+        "sợi bông",
+        "phân loại tơ sợi",
+        "tơ hóa học"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 4",
+        "Bài 13",
+        "Phân loại tơ",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Tơ sợi nào sau đây thuộc loại tơ tự nhiên?",
+      "options": {
+        "A": "Sợi bông.",
+        "B": "Nitron.",
+        "C": "Nylon-6,6.",
+        "D": "Cellulose acetate."
+      },
+      "official_solution": "Đáp án đúng là: A\nSợi bông thuộc loại tơ tự nhiên."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân loại tơ: Tơ thiên nhiên (sợi bông, tơ tằm, len lông cừu), tơ hóa học gồm tơ tổng hợp (nitron, nylon-6,6) và tơ bán tổng hợp (cellulose acetate, visco).",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Sợi bông.",
+      "explanation": "Sợi bông có nguồn gốc tự nhiên (chứa gần 98% cellulose). Nitron và nylon-6,6 là tơ tổng hợp; cellulose acetate là tơ nhân tạo (bán tổng hợp).",
+      "common_pitfalls": [
+        "Nhầm tơ bán tổng hợp (cellulose acetate) là tơ tự nhiên vì có nguồn gốc từ cellulose."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C04_B13_004",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-13-4-trang-42-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 4: Polymer",
+      "sub_topic": "Bài 13: Vật liệu polymer",
+      "question_type": "mcq"
+    },
+    "search_context": {
+      "keywords": [
+        "cao su lưu hóa",
+        "lưu huỳnh sulfur",
+        "cầu nối disulfide"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 4",
+        "Bài 13",
+        "Cao su lưu hóa",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Cao su lưu hóa thu được khi cho cao su tác dụng với chất nào sau đây?",
+      "options": {
+        "A": "Lưu huỳnh.",
+        "B": "\\text{Na}_2\\text{SO}_3.",
+        "C": "\\text{Na}_2\\text{SO}_4.",
+        "D": "Styrene."
+      },
+      "official_solution": "Đáp án đúng là: A\nCao su lưu hóa thu được khi cho cao su tác dụng với lưu huỳnh."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bản chất quá trình lưu hóa cao su: đun nóng cao su thô với lưu huỳnh (sulfur) để tạo các cầu nối disulfide (-S-S-).",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Lưu huỳnh.",
+      "explanation": "Khi đun nóng cao su với sulfur (lưu huỳnh) ở nhiệt độ thích hợp (khoảng 130 - 150 °C), lưu huỳnh mở vòng và tạo cầu nối disulfide giữa các mạch polyisoprene, tạo cao su lưu hóa có độ đàn hồi và độ bền cơ học cao hơn.",
+      "common_pitfalls": [
+        "Nhầm lưu huỳnh đơn chất với các hợp chất muối chứa sulfur như Na2SO3 hay Na2SO4."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C04_B13_005",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-13-5-trang-42-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 4: Polymer",
+      "sub_topic": "Bài 13: Vật liệu polymer",
+      "question_type": "mcq"
+    },
+    "search_context": {
+      "keywords": [
+        "tơ nitron",
+        "tơ olon",
+        "polyacrylonitrile",
+        "vinyl cyanide"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 4",
+        "Bài 13",
+        "Tơ nitron",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Trùng hợp chất nào sau đây thu được polyacrylonitrile dùng để sản xuất tơ nitron?",
+      "options": {
+        "A": "\\text{CH}_2=\\text{CH–Cl}.",
+        "B": "\\text{CH}_2=\\text{CH–CN}.",
+        "C": "\\text{CH}_2=\\text{CH}_2.",
+        "D": "\\text{CH}_2=\\text{CH–CH}_3."
+      },
+      "official_solution": "Đáp án đúng là: B\nTrùng hợp CH2=CH–CN thu được polyacrylonitrile dùng để sản xuất tơ nitron."
+    },
+    "distilled_rubric": {
+      "core_concept": "Monomer sản xuất tơ nitron (olon): acrylonitrile (vinyl cyanide, CH2=CH-CN).",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: \\text{CH}_2=\\text{CH–CN}.",
+      "explanation": "Tơ nitron (hay olon) được sản xuất từ polyacrylonitrile (PAN), là sản phẩm của phản ứng trùng hợp acrylonitrile (\\text{CH}_2=\\text{CH-CN}).",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa tơ nitron và tơ nylon."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C04_B13_006",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-13-6-trang-42-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 4: Polymer",
+      "sub_topic": "Bài 13: Vật liệu polymer",
+      "question_type": "mcq"
+    },
+    "search_context": {
+      "keywords": [
+        "cao su buna",
+        "buta-1,3-diene",
+        "trùng hợp cao su"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 4",
+        "Bài 13",
+        "Cao su buna",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Trùng hợp chất nào sau đây thu được cao su buna?",
+      "options": {
+        "A": "\\text{CH}_2=\\text{CH–CH}=\\text{CH}_2.",
+        "B": "\\text{CH}_2=\\text{CCl–CH}=\\text{CH}_2.",
+        "C": "\\text{CH}_2=\\text{C(CH}_3\\text{)–CH}=\\text{CH}_2.",
+        "D": "\\text{CH}_2=\\text{C(CH}_3\\text{)–CCl}=\\text{CH}_2."
+      },
+      "official_solution": "Đáp án đúng là: A\nTrùng hợp buta – 1,3 – diene (CH2=CH–CH=CH2) thu được cao su buna."
+    },
+    "distilled_rubric": {
+      "core_concept": "Monomer điều chế cao su buna là buta-1,3-diene (CH2=CH-CH=CH2) dưới xúc tác Na (buna).",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: \\text{CH}_2=\\text{CH–CH}=\\text{CH}_2.",
+      "explanation": "Cao su buna được tổng hợp bằng phản ứng trùng hợp buta-1,3-diene (\\text{CH}_2=\\text{CH-CH}=\\text{CH}_2) có xúc tác Na. B là chloroprene tạo cao su cloropren, C là isoprene tạo cao su buna/isoprene.",
+      "common_pitfalls": [
+        "Nhầm giữa monomer buta-1,3-diene và isoprene."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C04_B13_007",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-13-7-trang-42-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 4: Polymer",
+      "sub_topic": "Bài 13: Vật liệu polymer",
+      "question_type": "mcq"
+    },
+    "search_context": {
+      "keywords": [
+        "khả năng trùng hợp",
+        "liên kết đôi C=C",
+        "trùng ngưng"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 4",
+        "Bài 13",
+        "Phản ứng trùng hợp",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Cho các chất sau: \\text{CH}_2=\\text{CHCl}; \\text{CH}_2=\\text{CHCH}_3; \\text{CH}_2=\\text{CH–CH}=\\text{CH}_2; \\text{H}_2\\text{N}[\\text{CH}_2]_5\\text{COOH}. Số chất có khả năng tham gia phản ứng trùng hợp là",
+      "options": {
+        "A": "3.",
+        "B": "1.",
+        "C": "4.",
+        "D": "2."
+      },
+      "official_solution": "Đáp án đúng là: A\nCó 3 chất có khả năng tham gia phản ứng trùng hợp là: CH2=CHCl; CH2=CHCH3; CH2=CH–CH=CH2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân biệt monomer tham gia phản ứng trùng hợp (chứa liên kết C=C) và phản ứng trùng ngưng (chứa ít nhất hai nhóm chức có khả năng phản ứng).",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 3.",
+      "explanation": "Các chất có liên kết C=C tham gia phản ứng trùng hợp gồm: \\text{CH}_2=\\text{CHCl} (vinyl chloride), \\text{CH}_2=\\text{CH-CH}_3 (propylene), \\text{CH}_2=\\text{CH-CH}=\\text{CH}_2 (buta-1,3-diene) (tổng cộng 3 chất). Chất \\text{H}_2\\text{N}[\\text{CH}_2]_5\\text{COOH} tham gia phản ứng trùng ngưng, không phải trùng hợp.",
+      "common_pitfalls": [
+        "Tính cả axit 6-aminohexanoic vào các chất trùng hợp."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C04_B13_008",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-13-8-trang-42-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 4: Polymer",
+      "sub_topic": "Bài 13: Vật liệu polymer",
+      "question_type": "mcq"
+    },
+    "search_context": {
+      "keywords": [
+        "kí hiệu tái chế số 6 PS",
+        "hộp xốp cách nhiệt",
+        "styrene",
+        "polystyrene"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 4",
+        "Bài 13",
+        "Mã tái chế PS",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Trên hộp xốp cách nhiệt, hộp đựng thức ăn mang về, cốc, chén đĩa dùng một lần,... thường được in kí hiệu tam giác số 6 (PS). Polymer dùng làm các đồ dùng đó được tổng hợp từ monomer nào sau đây?",
+      "options": {
+        "A": "\\text{CH}_2=\\text{CH}_2.",
+        "B": "\\text{CH}_2=\\text{CHCH}_3.",
+        "C": "\\text{CH}_2=\\text{CHC}_6\\text{H}_5.",
+        "D": "\\text{CH}_2=\\text{CHCl}."
+      },
+      "official_solution": "Đáp án đúng là: C\nSố 6 (PS) chính là polystyrene được trùng hợp từ các phân tử styrene CH2=CHC6H5."
+    },
+    "distilled_rubric": {
+      "core_concept": "Kí hiệu tái chế số 6 (PS) là polystyrene, được tổng hợp bằng phản ứng trùng hợp styrene (CH2=CH-C6H5).",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: \\text{CH}_2=\\text{CHC}_6\\text{H}_5.",
+      "explanation": "Kí hiệu tái chế số 6 (PS) biểu thị nhựa polystyrene, được tổng hợp từ phản ứng trùng hợp monomer styrene (\\text{CH}_2=\\text{CH-C}_6\\text{H}_5).",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các mã tái chế: 1 PET, 2 HDPE, 3 PVC, 4 LDPE, 5 PP, 6 PS."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C04_B13_009",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-13-9-trang-43-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 4: Polymer",
+      "sub_topic": "Bài 13: Vật liệu polymer",
+      "question_type": "mcq"
+    },
+    "search_context": {
+      "keywords": [
+        "thành phần nguyên tố polymer",
+        "polypropylene",
+        "hai loại nguyên tố"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 4",
+        "Bài 13",
+        "Thành phần nguyên tố",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Phân tử polymer nào sau đây chỉ chứa hai loại nguyên tố?",
+      "options": {
+        "A": "Poly(methyl methacrylate).",
+        "B": "Poly(vinyl chloride).",
+        "C": "Polyacrylonitrile.",
+        "D": "Polypropylene."
+      },
+      "official_solution": "Đáp án đúng là: D"
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhận biết polymer hydrocarbon chỉ chứa carbon và hydrogen: Polypropylene (PP) có công thức mắt xích (-CH2-CH(CH3)-)n.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Polypropylene.",
+      "explanation": "Polypropylene (-CH2-CH(CH3)-)n chỉ gồm hai nguyên tố là carbon và hydrogen. PMMA chứa C, H, O. PVC chứa C, H, Cl. Polyacrylonitrile chứa C, H, N.",
+      "common_pitfalls": [
+        "Nhầm sang polyacrylonitrile hoặc poly(methyl methacrylate)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C04_B13_010",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-13-10-trang-43-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 4: Polymer",
+      "sub_topic": "Bài 13: Vật liệu polymer",
+      "question_type": "mcq"
+    },
+    "search_context": {
+      "keywords": [
+        "chất dẻo",
+        "cao su",
+        "polybuta-1,3-diene",
+        "phân loại vật liệu polymer"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 4",
+        "Bài 13",
+        "Phân loại vật liệu polymer",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Polymer nào sau đây không thuộc loại chất dẻo?",
+      "options": {
+        "A": "Poly(methyl methacrylate).",
+        "B": "Poly(vinyl chloride).",
+        "C": "Polystyrene.",
+        "D": "Polybuta-1,3-diene."
+      },
+      "official_solution": "Đáp án đúng là: D\nPolybuta-1,3-diene là cao su không thuộc loại chất dẻo."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân loại các nhóm vật liệu polymer: chất dẻo, tơ sợi, cao su, keo dán. Polybuta-1,3-diene là cao su buna có tính đàn hồi cao.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Polybuta-1,3-diene.",
+      "explanation": "Polybuta-1,3-diene có tính đàn hồi đặc trưng nên thuộc loại vật liệu cao su (cao su buna), không phải là chất dẻo. PMMA, PVC, PS đều là các chất dẻo thông dụng.",
+      "common_pitfalls": [
+        "Đồng nhất khái niệm polymer nói chung với chất dẻo."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C04_B13_011",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-13-11-trang-43-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 4: Polymer",
+      "sub_topic": "Bài 13: Vật liệu polymer",
+      "question_type": "mcq"
+    },
+    "search_context": {
+      "keywords": [
+        "cao su buna-S",
+        "cao su SBR",
+        "đồng trùng hợp",
+        "buta-1,3-diene và styrene"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 4",
+        "Bài 13",
+        "Cao su buna-S",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Cao su buna-S (hay còn gọi là cao su SBR) là loại cao su tổng hợp được sử dụng rất phổ biến, ước tính 50% lốp xe được làm từ SBR. Thực hiện phản ứng trùng hợp các chất nào dưới đây thu được sản phẩm là cao su buna-S?",
+      "options": {
+        "A": "\\text{CH}_2=\\text{CHCH}=\\text{CH}_2 và \\text{C}_6\\text{H}_5\\text{CH}=\\text{CH}_2.",
+        "B": "\\text{CH}_2=\\text{CHCH}=\\text{CH}_2 và sulfur.",
+        "C": "\\text{CH}_2=\\text{CHCH}=\\text{CH}_2 và \\text{CH}_2=\\text{CHCl}.",
+        "D": "\\text{CH}_2=\\text{CHCH}=\\text{CH}_2 và \\text{CH}_2=\\text{CHCN}."
+      },
+      "official_solution": "Đáp án đúng là: A\nCao su buna-S được tạo thành từ phản ứng trùng hợp giữa CH2=CHCH=CH2 và C6H5CH=CH2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cao su buna-S (Styrene-Butadiene Rubber - SBR) là sản phẩm đồng trùng hợp giữa buta-1,3-diene và styrene.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: \\text{CH}_2=\\text{CHCH}=\\text{CH}_2 và \\text{C}_6\\text{H}_5\\text{CH}=\\text{CH}_2.",
+      "explanation": "Chữ S trong buna-S là viết tắt của monomer Styrene (\\text{C}_6\\text{H}_5\\text{CH}=\\text{CH}_2), không phải sulfur (lưu huỳnh). Phản ứng đồng trùng hợp buta-1,3-diene và styrene tạo nên cao su buna-S (SBR).",
+      "common_pitfalls": [
+        "Hiểu nhầm chữ 'S' trong cao su buna-S là sulfur (lưu huỳnh)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C04_B13_012",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-13-12-trang-43-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 4: Polymer",
+      "sub_topic": "Bài 13: Vật liệu polymer",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "tính chất vật liệu polymer",
+        "chất dẻo biến dạng",
+        "tơ polyamide",
+        "tính đàn hồi cao su",
+        "composite",
+        "đúng sai"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 4",
+        "Bài 13",
+        "Vật liệu polymer",
+        "Đúng sai",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Hãy chọn đúng hoặc sai cho mỗi phát biểu sau:\na) Chất dẻo dễ bị biến dạng ở nhiệt độ cao.\nb) Tơ polyamide thuộc loại tơ bán tổng hợp.\nc) Cao su là những vật liệu polymer bị biến dạng dưới tác dụng của lực bên ngoài và vẫn giữ nguyên biến dạng đó khi thôi tác dụng.\nd) Vật liệu composite thường gồm hai thành phần chính là vật liệu cốt và vật liệu nền.",
+      "official_solution": "a) Đúng. Vì chất dẻo bị biến dạng khi chịu tác dụng của nhiệt độ.\nb) Sai. Tơ polyamide có thể là tơ tổng hợp như nylon-6,6.\nc) Sai. Cao su biến dạng khi chịu lực tác dụng bên ngoài và trở lại dạng ban đầu khi lực đó thôi tác dụng.\nd) Đúng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa và đặc tính của chất dẻo, tơ tổng hợp (polyamide), tính đàn hồi của cao su và cấu tạo của vật liệu composite.",
+      "final_answer": "$a)$ Đúng; $b)$ Sai; $c)$ Sai; $d)$ Đúng.",
+      "strategy_steps": [
+        "Xét ý a: Tính dẻo là tính chất bị biến dạng dưới tác dụng của nhiệt độ và áp lực mà vẫn giữ nguyên biến dạng khi thôi tác dụng -> Đúng.",
+        "Xét ý b: Tơ polyamide (như nylon-6, nylon-6,6, tơ capron) là tơ tổng hợp, không phải tơ bán tổng hợp -> Sai.",
+        "Xét ý c: Cao su có tính đàn hồi (biến dạng khi chịu lực và tự phục hồi hình dạng ban đầu khi thôi tác dụng lực), phát biểu nói 'vẫn giữ nguyên biến dạng' là định nghĩa của tính dẻo -> Sai.",
+        "Xét ý d: Vật liệu composite cấu tạo từ hai thành phần chính: vật liệu nền (chất phân tán liên kết) và vật liệu cốt (chất gia cường) -> Đúng."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích tính đúng sai các phát biểu vật liệu polymer",
+          "checkpoints": [
+            {
+              "description": "Ý a: Xác định chất dẻo dễ biến dạng ở nhiệt độ cao là Đúng.",
+              "points": 0.25,
+              "is_mandatory": true
+            },
+            {
+              "description": "Ý b: Xác định tơ polyamide là tơ tổng hợp (không phải bán tổng hợp) -> Sai.",
+              "points": 0.25,
+              "is_mandatory": true
+            },
+            {
+              "description": "Ý c: Xác định phát biểu về tính đàn hồi của cao su là Sai (cao su trở lại hình dạng ban đầu khi thôi tác dụng).",
+              "points": 0.25,
+              "is_mandatory": true
+            },
+            {
+              "description": "Ý d: Xác định vật liệu composite gồm hai thành phần vật liệu cốt và vật liệu nền là Đúng.",
+              "points": 0.25,
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa tính dẻo (plasticity) và tính đàn hồi (elasticity)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C04_B13_013",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-13-13-trang-43-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 4: Polymer",
+      "sub_topic": "Bài 13: Vật liệu polymer",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "gỗ nhựa",
+        "composite",
+        "vật liệu cốt bột gỗ",
+        "vật liệu nền polyethylene"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 4",
+        "Bài 13",
+        "Vật liệu composite",
+        "Tự luận",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Gỗ nhựa hiện nay được dùng phổ biến để thay thế gỗ tự nhiên do có một số tính chất ưu việt. Một loại gỗ nhựa được làm từ bột gỗ và nhựa polyethylene tái chế. Xác định vật liệu cốt và vật liệu nền trong loại gỗ nhựa đó.",
+      "official_solution": "Vật liệu cốt: Bột gỗ\nVật liệu nền: Nhựa polyethylene"
+    },
+    "distilled_rubric": {
+      "core_concept": "Thành phần của vật liệu composite gỗ nhựa (WPC - Wood Plastic Composite): vật liệu cốt (chất gia cường) và vật liệu nền (chất kết dính).",
+      "final_answer": "- Vật liệu cốt: Bột gỗ.\n- Vật liệu nền: Nhựa polyethylene (PE) tái chế.",
+      "strategy_steps": [
+        "Nêu vai trò trong vật liệu composite: Chất độn/gia cường đóng vai trò là vật liệu cốt; chất nhựa polyme bao quanh liên kết các hạt cốt đóng vai trò là vật liệu nền.",
+        "Xác định bột gỗ là chất phân tán gia cường -> vật liệu cốt.",
+        "Xác định nhựa polyethylene là pha liên tục kết dính -> vật liệu nền."
+      ],
+      "methods": [
+        {
+          "method_name": "Xác định thành phần vật liệu composite",
+          "checkpoints": [
+            {
+              "description": "Xác định đúng vật liệu cốt là bột gỗ.",
+              "points": 0.5,
+              "is_mandatory": true
+            },
+            {
+              "description": "Xác định đúng vật liệu nền là nhựa polyethylene (PE).",
+              "points": 0.5,
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đảo ngược vai trò giữa vật liệu cốt (bột gỗ) và vật liệu nền (nhựa PE)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C04_B13_014",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-13-14-trang-43-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 4: Polymer",
+      "sub_topic": "Bài 13: Vật liệu polymer",
+      "question_type": "mcq"
+    },
+    "search_context": {
+      "keywords": [
+        "cao su butyl",
+        "monomer isobutylene",
+        "monomer isoprene",
+        "xác định monomer"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 4",
+        "Bài 13",
+        "Cao su butyl",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Cao su butyl có khả năng chống thấm tốt, chống chịu hóa chất nên được sử dụng làm lớp lót trong săm lốp, găng tay cao su,… Cao su butyl thường được sản xuất bằng cách đồng trùng hợp 98% monomer X với 2% monomer Y. Dưới đây là một đoạn mạch của cao su butyl:\n~CH2-C(CH3)2-[CH2-C(CH3)2]n-CH2-C(CH3)=CH-CH2-CH2-C(CH3)2~\nX và Y lần lượt là các chất nào sau đây?",
+      "options": {
+        "A": "\\text{C(CH}_3\\text{)}_2=\\text{CH-CH}=\\text{CH}_2 và \\text{CH}_2=\\text{CH(CH}_3\\text{)}.",
+        "B": "\\text{CH}_2=\\text{C(CH}_3\\text{)}_2 và \\text{CH}_2=\\text{C(CH}_3\\text{)–CH}=\\text{CH}_2.",
+        "C": "\\text{CH}_2=\\text{C(CH}_3\\text{)–CH}=\\text{CH}_2 và \\text{CH}_2=\\text{C(CH}_3\\text{)}_2.",
+        "D": "\\text{CH}_2=\\text{C(CH}_3\\text{)}_2 và \\text{C(CH}_3\\text{)}_2=\\text{CH-CH}=\\text{CH}_2."
+      },
+      "official_solution": "Đáp án đúng là: B\nDựa vào đoạn mạch của cao su butyl, xác định được X và Y là: CH2=C(CH3)2 và CH2=C(CH3)–CH=CH2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cấu tạo và monomer của cao su butyl (IIR): sản phẩm đồng trùng hợp giữa isobutylene (98%) và isoprene (2%).",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: \\text{CH}_2=\\text{C(CH}_3\\text{)}_2 và \\text{CH}_2=\\text{C(CH}_3\\text{)–CH}=\\text{CH}_2.",
+      "explanation": "Đoạn mạch lặp lại chính chứa mắt xích -[CH2-C(CH3)2]- tương ứng với monomer X là isobutylene (2-methylpropene, CH2=C(CH3)2). Mắt xích chứa liên kết đôi -CH2-C(CH3)=CH-CH2- tương ứng với monomer Y là isoprene (2-methylbuta-1,3-diene, CH2=C(CH3)-CH=CH2).",
+      "common_pitfalls": [
+        "Nhầm thứ tự giữa X (isobutylene chiếm đa số 98%) và Y (isoprene chiếm 2%)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C04_B13_015",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-13-15-trang-44-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 4: Polymer",
+      "sub_topic": "Bài 13: Vật liệu polymer",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "polymer nhiệt dẻo",
+        "tơ sợi",
+        "cao su lưu hóa mạng không gian",
+        "vật liệu cốt nền",
+        "đúng sai"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 4",
+        "Bài 13",
+        "Vật liệu polymer",
+        "Đúng sai",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Hãy chọn đúng hoặc sai cho mỗi phát biểu sau:\na) Các polymer nhiệt dẻo đều có thể tái chế do chúng bị nóng chảy ở nhiệt độ cao.\nb) Các polymer có mạch không phân nhánh đều có thể dùng làm tơ.\nc) Cao su lưu hoá có cấu trúc mạng lưới không gian.\nd) Vật liệu nền đảm bảo cho composite có đặc tính cơ học cần thiết.",
+      "official_solution": "a) Đúng\nb) Sai. Những vật liệu polymer có dạng sợi mảnh và có độ bền nhất định được dùng làm tơ.\nc) Đúng\nd) Sai. Vật liệu cốt có vai trò đảm bảo cho composite có được các đặc tính cơ học cần thiết. Vật liệu nền có vai trò đảm bảo cho các thành phần cốt của composite liên kết với nhau nhằm tạo tính thống nhất cho vật liệu composite."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất tái chế của nhựa nhiệt dẻo, điều kiện để polymer chế tạo tơ, cấu trúc mạng không gian của cao su lưu hóa, và phân định vai trò giữa vật liệu cốt và vật liệu nền trong composite.",
+      "final_answer": "$a)$ Đúng; $b)$ Sai; $c)$ Đúng; $d)$ Sai.",
+      "strategy_steps": [
+        "Xét ý a: Polymer nhiệt dẻo có khả năng nóng chảy và đúc khuôn lại khi hạ nhiệt độ nên có thể tái chế -> Đúng.",
+        "Xét ý b: Không phải mọi polymer mạch không phân nhánh đều làm tơ được (cần có dạng sợi mảnh, mềm dai, bền nhiệt, không độc hại) -> Sai.",
+        "Xét ý c: Cao su lưu hóa có các cầu nối disulfide liên kết các mạch tạo cấu trúc mạng không gian 3 chiều -> Đúng.",
+        "Xét ý d: Vật liệu cốt (chất độn gia cường) mới là thành phần quyết định đặc tính cơ học; vật liệu nền đóng vai trò kết dính liên kết các cốt -> Sai."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích tính đúng sai các phát biểu",
+          "checkpoints": [
+            {
+              "description": "Ý a: Xác định polymer nhiệt dẻo có thể tái chế là Đúng.",
+              "points": 0.25,
+              "is_mandatory": true
+            },
+            {
+              "description": "Ý b: Xác định phát biểu mọi polymer không phân nhánh đều làm tơ là Sai.",
+              "points": 0.25,
+              "is_mandatory": true
+            },
+            {
+              "description": "Ý c: Xác định cao su lưu hóa có cấu trúc không gian là Đúng.",
+              "points": 0.25,
+              "is_mandatory": true
+            },
+            {
+              "description": "Ý d: Xác định phát biểu vật liệu nền quyết định đặc tính cơ học là Sai (vật liệu cốt mới quyết định).",
+              "points": 0.25,
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn vai trò cơ học giữa vật liệu cốt (chịu lực chính) và vật liệu nền (truyền lực, bảo vệ cốt)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C04_B13_016",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-13-16-trang-44-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 4: Polymer",
+      "sub_topic": "Bài 13: Vật liệu polymer",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "PBAT",
+        "poly butylene adipate terephthalate",
+        "nhựa phân hủy sinh học",
+        "phản ứng trùng ngưng",
+        "đúng sai"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 4",
+        "Bài 13",
+        "PBAT",
+        "Đúng sai",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Poly(butylene adipate terephthalate) (PBAT) là một loại polymer có khả năng phân huỷ sinh học, có tên thương mại là Ecoflex. PBAT có đặc tính tương tự như polyethylene mật độ thấp (LDPE) nên nó được sử dụng làm túi nylon, bao bì thực phẩm phân huỷ sinh học. PBAT được điều chế từ ba monomer sau: terephthalic acid (HOOC-C6H4-COOH), butane-1,4-diol (HO-[CH2]4-OH) và adipic acid (HOOC-[CH2]4-COOH).\nHãy chọn đúng hoặc sai cho mỗi phát biểu sau:\na) PBAT thuộc loại polyester.\nb) Phản ứng tổng hợp PBAT thuộc loại phản ứng trùng hợp.\nc) Một mắt xích PBAT gồm 3 nhóm ester.\nd) Túi nylon làm từ PBAT thân thiện với môi trường hơn so với LDPE.",
+      "official_solution": "a) Đúng\nb) Sai. Phản ứng tổng hợp PBAT thuộc loại phản ứng trùng ngưng (VietJack ghi nhầm là trùng hợp)\nc) Sai. Một mắt xích PBAT gồm 2 nhóm ester (hoặc 4 nhóm ester nếu tính đơn vị lặp kép copolyester)\nd) Đúng"
+    },
+    "distilled_rubric": {
+      "core_concept": "Cấu tạo và tính chất của PBAT (copolyester phân hủy sinh học): đồng trùng ngưng từ diol và 2 dicarboxylic acid, thân thiện môi trường.",
+      "final_answer": "$a)$ Đúng; $b)$ Sai; $c)$ Sai; $d)$ Đúng.",
+      "strategy_steps": [
+        "Xét ý a: PBAT được tạo từ butane-1,4-diol và các dicarboxylic acid tạo các liên kết ester -COO- nên thuộc loại polyester -> Đúng.",
+        "Xét ý b: Phản ứng giữa diol và dicarboxylic acid giải phóng nước nên thuộc loại phản ứng trùng ngưng (đồng trùng ngưng), không phải phản ứng trùng hợp -> Sai.",
+        "Xét ý c: Mỗi phân đoạn ester hóa 1 phân tử diol với 1 phân tử diacid tạo 2 nhóm ester trong một đơn vị lặp, không phải 3 nhóm ester -> Sai.",
+        "Xét ý d: PBAT có khả năng phân hủy sinh học bởi vi sinh vật trong môi trường tự nhiên, phân hủy nhanh hơn nhiều so với LDPE khó phân hủy -> Đúng."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích cấu tạo và tính chất của copolyester PBAT",
+          "checkpoints": [
+            {
+              "description": "Ý a: Xác định PBAT thuộc loại polyester là Đúng.",
+              "points": 0.25,
+              "is_mandatory": true
+            },
+            {
+              "description": "Ý b: Xác định phản ứng tổng hợp PBAT thuộc loại phản ứng trùng ngưng (không phải trùng hợp) -> Sai.",
+              "points": 0.25,
+              "is_mandatory": true
+            },
+            {
+              "description": "Ý c: Xác định phát biểu một mắt xích PBAT gồm 3 nhóm ester là Sai.",
+              "points": 0.25,
+              "is_mandatory": true
+            },
+            {
+              "description": "Ý d: Xác định PBAT thân thiện môi trường hơn LDPE do phân hủy sinh học được là Đúng.",
+              "points": 0.25,
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm phản ứng tạo polyester là phản ứng trùng hợp.",
+        "Lưu ý lỗi chính tả trên VietJack tại ý b (VietJack ghi Sai nhưng giải thích lặp lại từ 'trùng hợp' thay vì 'trùng ngưng')."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C04_B13_017",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-13-17-trang-44-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 4: Polymer",
+      "sub_topic": "Bài 13: Vật liệu polymer",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "poly ester amide",
+        "giải phóng thuốc có kiểm soát",
+        "bốn monomer cấu thành",
+        "leucine",
+        "succinic acid",
+        "ethylene glycol"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 4",
+        "Bài 13",
+        "Poly ester amide",
+        "Tự luận",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Polymer A thuộc loại poly(ester amide) được sử dụng trong dược phẩm để giải phóng thuốc có kiểm soát. Sau khi uống, các enzyme của cơ thể nhận biết các amino acid tự nhiên trong mạch polymer và phân cắt tại các vị trí này làm thuốc được giải phóng một cách từ từ. A được tổng hợp từ bốn monomer gồm hai monomer đa chức, hai monomer là amino acid và dẫn xuất của amino acid. A có công thức cấu tạo là phân đoạn mạch chứa các mắt xích liên kết ester và amide.\nXác định công thức cấu tạo của bốn monomer cấu thành nên A.",
+      "official_solution": "A là poly(ester amide) nên trong phân tử sẽ có các liên kết: liên kết peptide -CO-NH- và liên kết trong nhóm chức ester (-COO-). Khi phân cắt tại các vị trí liên kết ester và peptide thu được 4 monomer:\n1. Leucine: H2N-CH(CH2-CH(CH3)2)-COOH\n2. Succinic acid: HOOC-CH2-CH2-COOH\n3. Dẫn xuất của lysine (Lysine benzyl ester): H2N-(CH2)4-CH(NH2)-COOCH2C6H5\n4. Ethylene glycol: HO-CH2-CH2-OH"
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân tích cấu trúc phân đoạn mạch của poly(ester amide), xác định vị trí các liên kết ester (-COO-) và amide (-CONH-) bị thủy phân để tìm ra 4 monomer tương ứng.",
+      "final_answer": "Công thức cấu tạo của bốn monomer cấu thành nên A:\n1. Leucine: $\\text{H}_2\\text{N-CH(CH}_2\\text{-CH(CH}_3\\text{)}_2\\text{)-COOH}$\n2. Succinic acid (butanedioic acid): $\\text{HOOC-CH}_2\\text{-CH}_2\\text{-COOH}$\n3. Dẫn xuất của lysine (Lysine benzyl ester): $\\text{H}_2\\text{N-(CH}_2\\text{)}_4\\text{-CH(NH}_2\\text{)-COOCH}_2\\text{C}_6\\text{H}_5$\n4. Ethylene glycol (ethane-1,2-diol): $\\text{HO-CH}_2\\text{-CH}_2\\text{-OH}$",
+      "strategy_steps": [
+        "Xác định bản chất polymer A là poly(ester amide) chứa đồng thời liên kết amide (-CO-NH-) và liên kết ester (-COO-).",
+        "Cắt đứt các liên kết -CO-NH- (thêm OH vào nhóm C=O tạo -COOH, thêm H vào nhóm -NH- tạo -NH2).",
+        "Cắt đứt các liên kết ester -COO- (thêm OH vào C=O tạo -COOH, thêm H vào -O- tạo nhóm alcohol -OH).",
+        "Liệt kê và gọi tên công thức cấu tạo của 4 monomer thu được: leucine, succinic acid, lysine benzyl ester và ethylene glycol."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân cắt liên kết peptide và ester để tìm monomer ban đầu",
+          "checkpoints": [
+            {
+              "description": "Xác định đúng monomer amino acid tự nhiên là leucine: H2N-CH(CH2-CH(CH3)2)-COOH.",
+              "points": 0.25,
+              "is_mandatory": true
+            },
+            {
+              "description": "Xác định đúng monomer dicarboxylic acid là succinic acid: HOOC-CH2-CH2-COOH.",
+              "points": 0.25,
+              "is_mandatory": true
+            },
+            {
+              "description": "Xác định đúng monomer dẫn xuất amino acid là lysine benzyl ester: H2N-(CH2)4-CH(NH2)-COOCH2C6H5.",
+              "points": 0.25,
+              "is_mandatory": true
+            },
+            {
+              "description": "Xác định đúng monomer diol là ethylene glycol: HO-CH2-CH2-OH.",
+              "points": 0.25,
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cắt sót nhóm ester bảo vệ benzyl (-COOCH2C6H5) trên gốc lysine.",
+        "Nhầm lẫn giữa leucine và isoleucine hoặc valine."
+      ]
+    }
+  }
+]

@@ -1,0 +1,913 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B14_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 14: Từ trường",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-14-1-trang-41-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "từ trường",
+        "trắc nghiệm vật lí 12",
+        "lý thuyết từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 14: Từ trường. Câu hỏi trắc nghiệm về từ trường. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Tương tác từ không xảy ra trong trường hợp nào dưới đây?",
+      "options": {
+        "A": "Một thanh nam châm và một dòng điện không đổi đặt gần nhau.",
+        "B": "Hai thanh nam châm đặt gần nhau.",
+        "C": "Một thanh nam châm và một thanh đồng đặt gần nhau.",
+        "D": "Một thanh nam châm và một thanh sắt non đặt gần nhau."
+      },
+      "official_solution": "Đáp án đúng là C\nĐồng không phải là vật liệu từ, không có từ tính."
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ trường",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Một thanh nam châm và một thanh đồng đặt gần nhau.",
+      "explanation": "Đồng không phải là vật liệu từ, không có từ tính.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đặc điểm tương tự trong lý thuyết về từ trường.",
+        "Đọc không kĩ yêu cầu đề bài (hỏi nhận định đúng hay sai)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B14_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 14: Từ trường",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-14-2-trang-41-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "từ trường",
+        "trắc nghiệm vật lí 12",
+        "lý thuyết từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 14: Từ trường. Câu hỏi trắc nghiệm về từ trường. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Xung quanh vật nào sau đây không có từ trường?",
+      "options": {
+        "A": "Dòng điện không đổi.",
+        "B": "Hạt mang điện chuyển động.",
+        "C": "Hạt mang điện đứng yên.",
+        "D": "Nam châm hình chữ U."
+      },
+      "official_solution": "Đáp án đúng là C\nXung quanh hạt mang điện đứng yên không có từ trường, chỉ có điện trường."
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ trường",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Hạt mang điện đứng yên.",
+      "explanation": "Xung quanh hạt mang điện đứng yên không có từ trường, chỉ có điện trường.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đặc điểm tương tự trong lý thuyết về từ trường.",
+        "Đọc không kĩ yêu cầu đề bài (hỏi nhận định đúng hay sai)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B14_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 14: Từ trường",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-14-3-trang-41-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "từ trường",
+        "trắc nghiệm vật lí 12",
+        "lý thuyết từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 14: Từ trường. Câu hỏi trắc nghiệm về từ trường. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Đặt một kim nam châm song song với dòng điện. Khi cho dòng điện chạy qua dây dẫn, ta thấy",
+      "options": {
+        "A": "kim nam châm lệch một góc so với phương ban đầu.",
+        "B": "kim nam châm đứng yên.",
+        "C": "kim nam châm quay tròn xung quanh trục.",
+        "D": "kim nam châm quay trái, quay phải liên tục."
+      },
+      "official_solution": "Đáp án đúng là A\nĐặt một kim nam châm song song với dòng điện. Khi cho dòng điện chạy qua dây dẫn, ta thấy kim nam châm lệch một góc so với phương ban đầu. Vì xung quanh nam châm và dòng điện có từ trường."
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ trường",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: kim nam châm lệch một góc so với phương ban đầu.",
+      "explanation": "Đặt một kim nam châm song song với dòng điện. Khi cho dòng điện chạy qua dây dẫn, ta thấy kim nam châm lệch một góc so với phương ban đầu. Vì xung quanh nam châm và dòng điện có từ trường.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đặc điểm tương tự trong lý thuyết về từ trường.",
+        "Đọc không kĩ yêu cầu đề bài (hỏi nhận định đúng hay sai)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B14_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 14: Từ trường",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-14-4-trang-41-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "từ trường",
+        "trắc nghiệm vật lí 12",
+        "lý thuyết từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 14: Từ trường. Câu hỏi trắc nghiệm về từ trường. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Khi nói về tương tác từ, điều nào sau đây đúng?",
+      "options": {
+        "A": "Các cực cùng tên của nam châm thì hút nhau.",
+        "B": "Hai dòng điện không đổi, đặt song song cùng chiều thì hút nhau.",
+        "C": "Các cực khác tên của nam châm thì đẩy nhau.",
+        "D": "Nếu cực bắc của một nam châm hút một thanh sắt thì cực nam của thanh nam châm đẩy thanh sắt."
+      },
+      "official_solution": "Đáp án đúng là B\nA, C – sai vì các cực cùng tên đẩy nhau, khác tên hút nhau.\nD – sai vì mọi vị trí trên thanh nam châm đều hút thanh sắt."
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ trường",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Hai dòng điện không đổi, đặt song song cùng chiều thì hút nhau.",
+      "explanation": "A, C – sai vì các cực cùng tên đẩy nhau, khác tên hút nhau.\nD – sai vì mọi vị trí trên thanh nam châm đều hút thanh sắt.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đặc điểm tương tự trong lý thuyết về từ trường.",
+        "Đọc không kĩ yêu cầu đề bài (hỏi nhận định đúng hay sai)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B14_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 14: Từ trường",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-14-5-trang-42-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "từ trường",
+        "trắc nghiệm vật lí 12",
+        "lý thuyết từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 14: Từ trường. Câu hỏi trắc nghiệm về từ trường. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Chỉ ra câu sai.",
+      "options": {
+        "A": "Các đường mạt sắt của từ phổ cho biết dạng của đường sức từ.",
+        "B": "Các đường sức từ của từ trường đều là những đường thẳng song song, cách đều nhau.",
+        "C": "Nói chung các đường sức điện thì không kín, còn các đường sức từ là những đường cong kín.",
+        "D": "Một hạt mang điện chuyển động theo quỹ đạo tròn trong từ trường thì quỹ đạo của nó là một đường sức từ của từ trường."
+      },
+      "official_solution": "Đáp án đúng là D"
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ trường",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Một hạt mang điện chuyển động theo quỹ đạo tròn trong từ trường thì quỹ đạo của nó là một đường sức từ của từ trường.",
+      "explanation": "Theo lí thuyết về từ trường, phương án D là phương án chính xác.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đặc điểm tương tự trong lý thuyết về từ trường.",
+        "Đọc không kĩ yêu cầu đề bài (hỏi nhận định đúng hay sai)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B14_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 14: Từ trường",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-14-6-trang-42-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "từ trường",
+        "trắc nghiệm vật lí 12",
+        "lý thuyết từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 14: Từ trường. Câu hỏi trắc nghiệm về từ trường. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Có hai thanh kim loại bằng sắt, bề ngoài giống nhau. Khi đặt chúng gần nhau thì chúng hút nhau. Kết luận nào sau đây về hai thanh đó là đúng?",
+      "options": {
+        "A": "Đó là hai thanh nam châm.",
+        "B": "Một thanh là nam châm, thanh còn lại là thanh sắt.",
+        "C": "Có thể là hai thanh nam châm, cũng có thể là hai thanh sắt.",
+        "D": "Có thể là hai thanh nam châm, cũng có thể là một thanh nam châm và một thanh sắt."
+      },
+      "official_solution": "Đáp án đúng là D"
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ trường",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Có thể là hai thanh nam châm, cũng có thể là một thanh nam châm và một thanh sắt.",
+      "explanation": "Theo lí thuyết về từ trường, phương án D là phương án chính xác.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đặc điểm tương tự trong lý thuyết về từ trường.",
+        "Đọc không kĩ yêu cầu đề bài (hỏi nhận định đúng hay sai)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B14_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 14: Từ trường",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-14-7-trang-42-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "từ trường",
+        "trắc nghiệm vật lí 12",
+        "lý thuyết từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 14: Từ trường. Câu hỏi trắc nghiệm về từ trường. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Từ trường của một nam châm thẳng giống",
+      "options": {
+        "A": "một dây dẫn thẳng có dòng điện chạy qua.",
+        "B": "một ống dây có dòng điện chạy qua.",
+        "C": "một nam châm hình hình chữ U.",
+        "D": "một vòng dây tròn có dòng điện chạy qua."
+      },
+      "official_solution": "Đáp án đúng là B\nTừ trường của một nam châm thẳng giống một ống dây có dòng điện chạy qua."
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ trường",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: một ống dây có dòng điện chạy qua.",
+      "explanation": "Từ trường của một nam châm thẳng giống một ống dây có dòng điện chạy qua.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đặc điểm tương tự trong lý thuyết về từ trường.",
+        "Đọc không kĩ yêu cầu đề bài (hỏi nhận định đúng hay sai)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B14_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 14: Từ trường",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-14-8-trang-42-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "từ trường",
+        "trắc nghiệm vật lí 12",
+        "lý thuyết từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 14: Từ trường. Câu hỏi trắc nghiệm về từ trường. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Các đường sức từ xung quanh dây dẫn thẳng có dòng điện không đổi chạy qua có dạng là",
+      "options": {
+        "A": "những đường thẳng song song với dòng điện.",
+        "B": "những đường thẳng vuông góc với dòng điện.",
+        "C": "những vòng tròn đồng tâm với tâm nằm tại vị trí nơi dòng điện chạy qua.",
+        "D": "những đường xoắn ốc đồng trục với trục là dòng điện."
+      },
+      "official_solution": "Đáp án đúng là C\nCác đường sức từ xung quanh dây dẫn thẳng có dòng điện không đổi chạy qua có dạng là những vòng tròn đồng tâm với tâm nằm tại vị trí nơi dòng điện chạy qua."
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ trường",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: những vòng tròn đồng tâm với tâm nằm tại vị trí nơi dòng điện chạy qua.",
+      "explanation": "Các đường sức từ xung quanh dây dẫn thẳng có dòng điện không đổi chạy qua có dạng là những vòng tròn đồng tâm với tâm nằm tại vị trí nơi dòng điện chạy qua.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đặc điểm tương tự trong lý thuyết về từ trường.",
+        "Đọc không kĩ yêu cầu đề bài (hỏi nhận định đúng hay sai)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B14_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 14: Từ trường",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-14-9-trang-42-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "từ trường",
+        "trắc nghiệm vật lí 12",
+        "lý thuyết từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 14: Từ trường. Câu hỏi trắc nghiệm về từ trường. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Từ phổ là",
+      "options": {
+        "A": "hình ảnh của các đường mạt sắt cho ta hình ảnh của các đường sức từ của từ trường.",
+        "B": "hình ảnh tương tác của hai nam châm với nhau.",
+        "C": "hình ảnh tương tác giữa dòng điện và nam châm.",
+        "D": "hình ảnh tương tác của hai dòng điện chạy trong hai dây dẫn thẳng song song."
+      },
+      "official_solution": "Đáp án đúng là A\nTừ phổ là hình ảnh của các đường mạt sắt cho ta hình ảnh của các đường sức từ của từ trường."
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ trường",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: hình ảnh của các đường mạt sắt cho ta hình ảnh của các đường sức từ của từ trường.",
+      "explanation": "Từ phổ là hình ảnh của các đường mạt sắt cho ta hình ảnh của các đường sức từ của từ trường.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đặc điểm tương tự trong lý thuyết về từ trường.",
+        "Đọc không kĩ yêu cầu đề bài (hỏi nhận định đúng hay sai)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B14_010",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 14: Từ trường",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-14-10-trang-43-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "từ trường",
+        "trắc nghiệm vật lí 12",
+        "lý thuyết từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 14: Từ trường. Câu hỏi trắc nghiệm về từ trường. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu nào sau đây không đúng?",
+      "options": {
+        "A": "Qua bất kì điểm nào trong từ trường, ta cũng có thể vẽ được một đường sức từ.",
+        "B": "Đường sức từ do nam châm thẳng tạo ra xung quanh nó là những đường thẳng.",
+        "C": "Đường sức từ mau hơn ở nơi có từ trường lớn, đường sức thưa hơn ở nơi có từ trường nhỏ hơn.",
+        "D": "Các đường sức từ là những đường cong kín."
+      },
+      "official_solution": "Đáp án đúng là B\nB – sai vì đường sức từ do nam châm thẳng tạo ra là những đường cong."
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ trường",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Đường sức từ do nam châm thẳng tạo ra xung quanh nó là những đường thẳng.",
+      "explanation": "B – sai vì đường sức từ do nam châm thẳng tạo ra là những đường cong.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đặc điểm tương tự trong lý thuyết về từ trường.",
+        "Đọc không kĩ yêu cầu đề bài (hỏi nhận định đúng hay sai)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B14_011",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 14: Từ trường",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-14-11-trang-43-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "từ trường",
+        "tự luận vật lí 12",
+        "bài tập từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 14: Từ trường. Bài tập tự luận về từ trường. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Chỉ ra câu đúng, sai trong các câu sau\n[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-11-trang-43-sbt-vat-li-12.PNG]",
+      "official_solution": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-11-trang-43-sbt-vat-li-12-1.PNG]\nGiải thích:\n- Các đường sức từ là những đường cong khép kín, các đường sức điện là những đường cong không kín, xuất phát từ điện tích dương, đi vào điện tích âm.\n- Qua mỗi điểm chỉ vẽ được duy nhất một đường sức từ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ trường",
+      "final_answer": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-11-trang-43-sbt-vat-li-12-1.PNG]\nGiải thích:\n- Các đường sức từ là những đường cong khép kín, các đường sức điện là những đường cong không kín, xuất phát từ điện tích dương, đi vào điện tích âm.\n- Qua mỗi điểm chỉ vẽ được duy nhất một đường sức từ.",
+      "strategy_steps": [
+        "Bước 1: Phân tích từng nhận định/mệnh đề vật lí trong bài.",
+        "Bước 2: Đối chiếu với định nghĩa và tính chất lý thuyết để kết luận Đúng hoặc Sai cho từng ý."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đánh giá tính đúng sai",
+              "expected_outcome": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-11-trang-43-sbt-vat-li-12-1.PNG]\nGiải thích:\n- Các đường sức từ là những đường cong khép kín, các đường sức điện là những đường cong không kín, xuất phát từ điện tích dương, đi vào điện tích âm.\n- Qua mỗi điểm chỉ vẽ được duy nhất một đường sức từ.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị về hệ SI chuẩn trước khi tính toán.",
+        "Nhầm lẫn chiều của vectơ hoặc góc hợp bởi các vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B14_012",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 14: Từ trường",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-14-12-trang-43-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "từ trường",
+        "tự luận vật lí 12",
+        "bài tập từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 14: Từ trường. Bài tập tự luận về từ trường. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Các tương tác sau đây, tương tác nào là tương tác từ?\n[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-12-trang-43-sbt-vat-li-12.PNG]",
+      "official_solution": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-12-trang-43-sbt-vat-li-12-1.PNG]"
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ trường",
+      "final_answer": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-12-trang-43-sbt-vat-li-12-1.PNG]",
+      "strategy_steps": [
+        "Bước 1: Xác định các đại lượng đã biết và đổi về đơn vị chuẩn.",
+        "Bước 2: Áp dụng công thức và định luật vật lí tương ứng.",
+        "Bước 3: Thay số, tính toán kết quả và ghi kèm đơn vị đo."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập biểu thức và tính toán",
+              "expected_outcome": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-12-trang-43-sbt-vat-li-12-1.PNG]",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị về hệ SI chuẩn trước khi tính toán.",
+        "Nhầm lẫn chiều của vectơ hoặc góc hợp bởi các vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B14_013",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 14: Từ trường",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-14-13-trang-43-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "từ trường",
+        "tự luận vật lí 12",
+        "bài tập từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 14: Từ trường. Bài tập tự luận về từ trường. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Chỉ ra câu đúng, sai trong các câu sau.\nCác đường sức từ là các đường cong vẽ trong không gian có từ trường sao cho\n[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-13-trang-43-sbt-vat-li-12.PNG]",
+      "official_solution": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-13-trang-43-sbt-vat-li-12-1.PNG]"
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ trường",
+      "final_answer": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-13-trang-43-sbt-vat-li-12-1.PNG]",
+      "strategy_steps": [
+        "Bước 1: Phân tích từng nhận định/mệnh đề vật lí trong bài.",
+        "Bước 2: Đối chiếu với định nghĩa và tính chất lý thuyết để kết luận Đúng hoặc Sai cho từng ý."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đánh giá tính đúng sai",
+              "expected_outcome": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-13-trang-43-sbt-vat-li-12-1.PNG]",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị về hệ SI chuẩn trước khi tính toán.",
+        "Nhầm lẫn chiều của vectơ hoặc góc hợp bởi các vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B14_014",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 14: Từ trường",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-14-14-trang-44-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "từ trường",
+        "tự luận vật lí 12",
+        "bài tập từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 14: Từ trường. Bài tập tự luận về từ trường. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Nhận xét nào sau đây là không đúng khi nói về tương tác từ giữa các vật?\n[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-14-trang-44-sbt-vat-li-12.PNG]",
+      "official_solution": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-14-trang-44-sbt-vat-li-12-1.PNG]"
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ trường",
+      "final_answer": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-14-trang-44-sbt-vat-li-12-1.PNG]",
+      "strategy_steps": [
+        "Bước 1: Xác định các đại lượng đã biết và đổi về đơn vị chuẩn.",
+        "Bước 2: Áp dụng công thức và định luật vật lí tương ứng.",
+        "Bước 3: Thay số, tính toán kết quả và ghi kèm đơn vị đo."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập biểu thức và tính toán",
+              "expected_outcome": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-14-trang-44-sbt-vat-li-12-1.PNG]",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị về hệ SI chuẩn trước khi tính toán.",
+        "Nhầm lẫn chiều của vectơ hoặc góc hợp bởi các vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B14_015",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 14: Từ trường",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-14-15-trang-44-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "từ trường",
+        "tự luận vật lí 12",
+        "bài tập từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 14: Từ trường. Bài tập tự luận về từ trường. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Lựa chọn từ hoặc cụm từ cho trong ngoặc (dòng điện; nam châm; lực từ; dòng điện) để điền vào chỗ trống.\nTừ trường là trường lực gây ra bởi ...(1)... hoặc ...(2)..., là một dạng của vật chất tồn tại xung quanh dòng điện hoặc nam châm mà biểu hiện cụ thể là sự xuất hiện của ...(3)... tác dụng lên một ...(4)... hay một nam châm khác đặt trong nó.",
+      "official_solution": "(1) – nam châm; (2) – dòng điện; (3) – lực từ; (4) – dòng điện."
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ trường",
+      "final_answer": "(1) – nam châm; (2) – dòng điện; (3) – lực từ; (4) – dòng điện.",
+      "strategy_steps": [
+        "Bước 1: Đọc kĩ ngữ cảnh câu văn và các từ khóa cho trong ngoặc.",
+        "Bước 2: Lựa chọn từ ngữ chính xác về mặt thuật ngữ vật lí để điền vào từng vị trí."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Lựa chọn từ điền vị trí",
+              "expected_outcome": "(1) – nam châm; (2) – dòng điện; (3) – lực từ; (4) – dòng điện.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị về hệ SI chuẩn trước khi tính toán.",
+        "Nhầm lẫn chiều của vectơ hoặc góc hợp bởi các vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B14_016",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 14: Từ trường",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-14-16-trang-44-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "từ trường",
+        "tự luận vật lí 12",
+        "bài tập từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 14: Từ trường. Bài tập tự luận về từ trường. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Lựa chọn từ hoặc cụm từ cho trong ngoặc (lực từ; kim nam châm; từ trường hạt mang điện) để điền vào chỗ trống.\nTính chất cơ bản của từ trường là nó gây ra ...(1)... tác dụng lên một nam châm, một ...(2)... chuyển động hay một ...(3)... đặt trong nó. Nhờ tính chất này, người ta dùng ...(4)..., gọi là nam châm thử để phát hiện sự tồn tại của ...(5)....",
+      "official_solution": "(1) – lực từ; (2) – hạt mang điện; (3), (4) – kim nam châm; (5) từ trường."
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ trường",
+      "final_answer": "(1) – lực từ; (2) – hạt mang điện; (3), (4) – kim nam châm; (5) từ trường.",
+      "strategy_steps": [
+        "Bước 1: Đọc kĩ ngữ cảnh câu văn và các từ khóa cho trong ngoặc.",
+        "Bước 2: Lựa chọn từ ngữ chính xác về mặt thuật ngữ vật lí để điền vào từng vị trí."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Lựa chọn từ điền vị trí",
+              "expected_outcome": "(1) – lực từ; (2) – hạt mang điện; (3), (4) – kim nam châm; (5) từ trường.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị về hệ SI chuẩn trước khi tính toán.",
+        "Nhầm lẫn chiều của vectơ hoặc góc hợp bởi các vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B14_017",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 14: Từ trường",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-14-17-trang-44-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "từ trường",
+        "tự luận vật lí 12",
+        "bài tập từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 14: Từ trường. Bài tập tự luận về từ trường. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Lựa chọn từ hoặc cụm từ cho trong ngoặc (phương; đường sức từ; từ trường; tiếp tuyến) để điền vào chỗ trống.\nĐường sức từ là những đường vẽ ở trong không gian có ...(1)... sao cho ... (2)... với nó tại mỗi điểm trùng với ...(3)... của vectơ cảm ứng từ tại điểm đó. Chiều của ...(4)... là chiều của vectơ cảm ứng từ.",
+      "official_solution": "(1) – từ trường; (2) – tiếp tuyến; (3) – phương; (4) – đường sức từ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ trường",
+      "final_answer": "(1) – từ trường; (2) – tiếp tuyến; (3) – phương; (4) – đường sức từ.",
+      "strategy_steps": [
+        "Bước 1: Đọc kĩ ngữ cảnh câu văn và các từ khóa cho trong ngoặc.",
+        "Bước 2: Lựa chọn từ ngữ chính xác về mặt thuật ngữ vật lí để điền vào từng vị trí."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Lựa chọn từ điền vị trí",
+              "expected_outcome": "(1) – từ trường; (2) – tiếp tuyến; (3) – phương; (4) – đường sức từ.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị về hệ SI chuẩn trước khi tính toán.",
+        "Nhầm lẫn chiều của vectơ hoặc góc hợp bởi các vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B14_018",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 14: Từ trường",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-14-18-trang-44-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "từ trường",
+        "tự luận vật lí 12",
+        "bài tập từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 14: Từ trường. Bài tập tự luận về từ trường. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Xác định chiều dòng điện chạy qua dây dẫn và qua ống dây của Hình 14.1. Giải thích cách xác định.\n[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-18-trang-44-sbt-vat-li-12.PNG]",
+      "official_solution": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-18-trang-44-sbt-vat-li-12-1.PNG]\ndụng quy tắc nắm bàn tay phải."
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ trường",
+      "final_answer": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-18-trang-44-sbt-vat-li-12-1.PNG]\ndụng quy tắc nắm bàn tay phải.",
+      "strategy_steps": [
+        "Bước 1: Xác định các đại lượng đã biết và đổi về đơn vị chuẩn.",
+        "Bước 2: Áp dụng công thức và định luật vật lí tương ứng.",
+        "Bước 3: Thay số, tính toán kết quả và ghi kèm đơn vị đo."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập biểu thức và tính toán",
+              "expected_outcome": "[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-18-trang-44-sbt-vat-li-12-1.PNG]\ndụng quy tắc nắm bàn tay phải.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị về hệ SI chuẩn trước khi tính toán.",
+        "Nhầm lẫn chiều của vectơ hoặc góc hợp bởi các vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C03_B14_019",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 3: Từ trường",
+      "sub_topic": "Bài 14: Từ trường",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-14-19-trang-45-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "từ trường",
+        "tự luận vật lí 12",
+        "bài tập từ trường"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 14: Từ trường. Bài tập tự luận về từ trường. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Hãy xác định cực của các kim nam châm trong Hình 14.2.\n[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-19-trang-45-sbt-vat-li-12.PNG]",
+      "official_solution": "Sử dụng quy tắc nắm bàn tay phải để xác định chiều của đường sức từ trong từng trường hợp.\n[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-19-trang-45-sbt-vat-li-12-1.PNG]"
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ trường",
+      "final_answer": "Sử dụng quy tắc nắm bàn tay phải để xác định chiều của đường sức từ trong từng trường hợp.\n[Hình vẽ: ../sbt-vat-li-12-kn",
+      "strategy_steps": [
+        "Bước 1: Xác định các đại lượng đã biết và đổi về đơn vị chuẩn.",
+        "Bước 2: Áp dụng công thức và định luật vật lí tương ứng.",
+        "Bước 3: Thay số, tính toán kết quả và ghi kèm đơn vị đo."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập biểu thức và tính toán",
+              "expected_outcome": "Sử dụng quy tắc nắm bàn tay phải để xác định chiều của đường sức từ trong từng trường hợp.\n[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-14-19-trang-45-sbt-vat-li-12-1.PNG]",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị về hệ SI chuẩn trước khi tính toán.",
+        "Nhầm lẫn chiều của vectơ hoặc góc hợp bởi các vectơ."
+      ]
+    }
+  }
+]

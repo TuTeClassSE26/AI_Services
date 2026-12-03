@@ -1,0 +1,476 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B23_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 23: Đường thẳng vuông góc với mặt phẳng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-6-trang-28-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "đường thẳng vuông góc mặt phẳng",
+        "hình chóp tam giác",
+        "tam giác vuông",
+        "chứng minh vuông góc"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 23: Đường thẳng vuông góc với mặt phẳng. Bài 7.6: S.ABC có SA vuông góc (ABC), đáy ABC vuông tại B. Kẻ AM vuông góc SB, AN vuông góc SC. Chứng minh BC vuông góc (SAB), AM vuông góc (SBC), SC vuông góc (AMN)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABC$ có $SA$ vuông góc với mặt phẳng $(ABC)$ và đáy là tam giác $ABC$ vuông tại $B$. Kẻ $AM$ vuông góc với $SB$ tại $M$ và $AN$ vuông góc với $SC$ tại $N$. Chứng minh rằng:\na) $BC \\perp (SAB)$;\nb) $AM \\perp (SBC)$;\nc) $SC \\perp (AMN)$.",
+      "official_solution": "a) Vì $SA \\perp (ABC)$ nên $SA \\perp BC$ mà $AB \\perp BC$ (do tam giác $ABC$ vuông tại $B$). Do đó $BC \\perp (SAB)$.\nb) Vì $BC \\perp (SAB)$ nên $BC \\perp AM$, mà $AM \\perp SB$ (giả thiết). Do đó $AM \\perp (SBC)$.\nc) Vì $AM \\perp (SBC)$ nên $AM \\perp SC$, mà $AN \\perp SC$ (giả thiết). Do đó $SC \\perp (AMN)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện để đường thẳng vuông góc với mặt phẳng: đường thẳng vuông góc với hai đường thẳng cắt nhau cùng nằm trong mặt phẳng.",
+      "final_answer": "a) Đã chứng minh $BC \\perp (SAB)$; b) Đã chứng minh $AM \\perp (SBC)$; c) Đã chứng minh $SC \\perp (AMN)$",
+      "strategy_steps": [
+        "Ý a: Chỉ ra BC vuông góc SA và AB, suy ra $BC \\perp (SAB)$.",
+        "Ý b: Sử dụng $BC \\perp (SAB) \\implies BC \\perp AM$, kết hợp $AM \\perp SB$ suy ra $AM \\perp (SBC)$.",
+        "Ý c: Từ $AM \\perp (SBC) \\implies AM \\perp SC$, kết hợp $AN \\perp SC$ suy ra $SC \\perp (AMN)$."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng định lí đường thẳng vuông góc với mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh BC vuông góc (SAB)",
+              "sub_question": "a",
+              "step_description": "Lập luận $SA \\perp (ABC) \\implies SA \\perp BC$. Kết hợp $AB \\perp BC$ (do $\\triangle ABC$ vuông tại B) suy ra $BC \\perp (SAB)$.",
+              "expected_outcome": "$BC \\perp (SAB)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh AM vuông góc (SBC)",
+              "sub_question": "b",
+              "step_description": "Từ $BC \\perp (SAB) \\implies BC \\perp AM$. Kết hợp $AM \\perp SB$ (giả thiết), suy ra $AM \\perp (SBC)$.",
+              "expected_outcome": "$AM \\perp (SBC)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chứng minh SC vuông góc (AMN)",
+              "sub_question": "c",
+              "step_description": "Từ $AM \\perp (SBC) \\implies AM \\perp SC$. Kết hợp $AN \\perp SC$ (giả thiết), suy ra $SC \\perp (AMN)$.",
+              "expected_outcome": "$SC \\perp (AMN)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên chỉ ra hai đường thẳng nằm trong mặt phẳng phải cắt nhau.",
+        "Nhầm lẫn giữa quan hệ vuông góc giữa hai đường thẳng và đường thẳng vuông góc với mặt phẳng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B23_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 23: Đường thẳng vuông góc với mặt phẳng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-7-trang-28-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tứ diện vuông",
+        "trực tâm",
+        "hệ thức lượng trong tứ diện vuông",
+        "đường cao"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 23: Đường thẳng vuông góc với mặt phẳng. Bài 7.7: Tứ diện OABC có OA, OB, OC đôi một vuông góc. H là hình chiếu của O lên (ABC). Chứng minh BC vuông góc (OAH), H là trực tâm tam giác ABC, 1/OH^2 = 1/OA^2 + 1/OB^2 + 1/OC^2."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ diện $OABC$ có ba cạnh $OA$, $OB$, $OC$ đôi một vuông góc với nhau. Gọi $H$ là chân đường vuông góc hạ từ $O$ đến mặt phẳng $(ABC)$. Chứng minh rằng:\na) $BC \\perp (OAH)$;\nb) $H$ là trực tâm của tam giác $ABC$;\nc) $\\frac{1}{OH^{2}}=\\frac{1}{OA^{2}}+\\frac{1}{OB^{2}}+\\frac{1}{OC^{2}}$.",
+      "official_solution": "a) Vì $OA \\perp OB$, $OA \\perp OC$ nên $OA \\perp (OBC)$. Suy ra $OA \\perp BC$.\nMà $OH \\perp (ABC)$ nên $OH \\perp BC$. Do đó $BC \\perp (OAH)$.\nb) Vì $BC \\perp (OAH)$ nên $BC \\perp AH$, do đó $AH$ là đường cao của tam giác $ABC$. (1)\nCó $OH \\perp (ABC)$ nên $OH \\perp AC$.\nCó $OB \\perp OA$, $OB \\perp OC$ nên $OB \\perp (OAC)$ nên $OB \\perp AC$ mà $OH \\perp AC$, từ đó suy ra $AC \\perp (OBH)$, suy ra $AC \\perp BH$, do đó $BH$ là đường cao của tam giác $ABC$. (2)\nTừ (1) và (2) suy ra $H$ là giao hai đường cao của tam giác $ABC$.\nDo đó $H$ là trực tâm của tam giác $ABC$.\nc) Gọi $K$ là giao điểm của $AH$ với $BC$.\nVì $OA \\perp (OBC)$ nên $OA \\perp OK$.\nXét tam giác $OAK$ vuông tại $O$, có $OH$ là đường cao nên $\\frac{1}{OH^{2}}=\\frac{1}{OA^{2}}+\\frac{1}{OK^{2}}$.\nVì $AK \\perp BC$ mà $OA \\perp BC$ nên $BC \\perp (OAK)$, suy ra $OK \\perp BC$.\nXét tam giác $OBC$ vuông tại $O$, có $OK$ là đường cao nên $\\frac{1}{OK^{2}}=\\frac{1}{OB^{2}}+\\frac{1}{OC^{2}}$.\nDo đó $\\frac{1}{OH^{2}}=\\frac{1}{OA^{2}}+\\frac{1}{OB^{2}}+\\frac{1}{OC^{2}}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất tứ diện vuông, mối quan hệ giữa đường cao hạ từ đỉnh vuông và trực tâm mặt đối diện, hệ thức lượng trong tứ diện vuông.",
+      "final_answer": "a) Đã chứng minh $BC \\perp (OAH)$; b) Đã chứng minh $H$ là trực tâm tam giác $ABC$; c) Đã chứng minh $\\frac{1}{OH^2} = \\frac{1}{OA^2} + \\frac{1}{OB^2} + \\frac{1}{OC^2}$",
+      "strategy_steps": [
+        "Chứng minh $BC \\perp (OAH)$ qua $BC \\perp OA$ và $BC \\perp OH$.",
+        "Chứng minh $AH \\perp BC$ và $BH \\perp AC$ suy ra H là trực tâm tam giác ABC.",
+        "Gọi K là giao điểm của AH với BC, áp dụng hệ thức lượng cho tam giác vuông OAK và OBC."
+      ],
+      "methods": [
+        {
+          "method_name": "Chứng minh hình học không gian và hệ thức lượng tam giác vuông",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh BC vuông góc (OAH)",
+              "sub_question": "a",
+              "step_description": "Chỉ ra $OA \\perp (OBC) \\implies OA \\perp BC$; kết hợp $OH \\perp (ABC) \\implies OH \\perp BC$ suy ra $BC \\perp (OAH)$.",
+              "expected_outcome": "$BC \\perp (OAH)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh H là trực tâm tam giác ABC",
+              "sub_question": "b",
+              "step_description": "Từ $BC \\perp (OAH) \\implies BC \\perp AH$. Tương tự chỉ ra $AC \\perp (OBH) \\implies AC \\perp BH$. Kết luận H là trực tâm tam giác ABC.",
+              "expected_outcome": "H là trực tâm tam giác ABC",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chứng minh hệ thức 1/OH^2 = 1/OA^2 + 1/OB^2 + 1/OC^2",
+              "sub_question": "c",
+              "step_description": "Gọi $K = AH \\cap BC$, chứng minh $OK \\perp BC$, áp dụng hệ thức lượng $\\frac{1}{OH^2} = \\frac{1}{OA^2} + \\frac{1}{OK^2}$ và $\\frac{1}{OK^2} = \\frac{1}{OB^2} + \\frac{1}{OC^2}$ để đi đến kết luận.",
+              "expected_outcome": "$\\frac{1}{OH^2} = \\frac{1}{OA^2} + \\frac{1}{OB^2} + \\frac{1}{OC^2}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chưa chứng minh $OK \\perp BC$ mà đã vội áp dụng hệ thức lượng cho tam giác vuông OBC.",
+        "Nhầm lẫn các đỉnh và mặt phẳng đối diện."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B23_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 23: Đường thẳng vuông góc với mặt phẳng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-8-trang-28-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tứ diện",
+        "tam giác cân",
+        "hai đường thẳng vuông góc",
+        "đường cao đồng thời là trung tuyến"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 23: Đường thẳng vuông góc với mặt phẳng. Bài 7.8: Cho tứ diện ABCD có AB = AC và DB = DC. Chứng minh rằng AD vuông góc BC."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ diện $ABCD$ có $AB = AC$ và $DB = DC$. Chứng minh rằng $AD \\perp BC$.",
+      "official_solution": "Gọi $M$ là trung điểm của $BC$.\nXét tam giác $ABC$ có $AB = AC$ và $AM$ là trung tuyến nên $AM$ là đường cao.\nDo đó $AM \\perp BC$. (1)\nXét tam giác $BCD$ có $DC = DB$ và $DM$ là trung tuyến nên $DM$ là đường cao.\nDo đó $DM \\perp BC$. (2)\nTừ (1) và (2) có: $BC \\perp (ADM)$. Suy ra $BC \\perp AD$ hay $AD \\perp BC$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đường thẳng vuông góc với mặt phẳng thì vuông góc với mọi đường thẳng nằm trong mặt phẳng đó.",
+      "final_answer": "Đã chứng minh $AD \\perp BC$",
+      "strategy_steps": [
+        "Lấy trung điểm M của cạnh chung BC.",
+        "Dùng tính chất tam giác cân để suy ra $AM \\perp BC$ và $DM \\perp BC$.",
+        "Suy ra $BC \\perp (ADM)$, từ đó kết luận $AD \\perp BC$."
+      ],
+      "methods": [
+        {
+          "method_name": "Chứng minh đường thẳng vuông góc mặt phẳng chứa đường thẳng kia",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh BC vuông góc với AM và DM",
+              "step_description": "Gọi M là trung điểm BC. Chứng minh $AM \\perp BC$ (do $\\triangle ABC$ cân tại A) và $DM \\perp BC$ (do $\\triangle DBC$ cân tại D).",
+              "expected_outcome": "$AM \\perp BC$ và $DM \\perp BC$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kết luận AD vuông góc BC",
+              "step_description": "Từ $AM \\perp BC$ và $DM \\perp BC$ suy ra $BC \\perp (ADM)$. Vì $AD \\subset (ADM)$ nên $AD \\perp BC$.",
+              "expected_outcome": "$AD \\perp BC$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không gọi rõ điểm phụ M là trung điểm của BC.",
+        "Quên nêu điều kiện AM và DM cắt nhau tại M trong mặt phẳng (ADM)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B23_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 23: Đường thẳng vuông góc với mặt phẳng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-9-trang-28-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình lăng trụ đứng",
+        "đường thẳng vuông góc mặt phẳng",
+        "mặt phẳng song song",
+        "cạnh bên lăng trụ"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 23: Đường thẳng vuông góc với mặt phẳng. Bài 7.9: Cho lăng trụ tam giác ABC.A'B'C' có AA' vuông góc (ABC) và đáy ABC vuông tại B. Chứng minh BB' vuông góc (A'B'C') và B'C' vuông góc (ABB'A')."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình lăng trụ tam giác $ABC.A'B'C'$ có $AA'$ vuông góc với mặt phẳng $(ABC)$ và đáy là tam giác $ABC$ vuông tại $B$. Chứng minh rằng:\na) $BB' \\perp (A'B'C')$;\nb) $B'C' \\perp (ABB'A')$.",
+      "official_solution": "a) Vì $AA' // BB'$; $AA' \\perp (ABC)$ và $(ABC) // (A'B'C')$ nên $BB' \\perp (A'B'C')$.\nb) Vì $BC \\perp AB$ (do tam giác $ABC$ vuông tại $B$).\nVì $AA' // BB'$; $AA' \\perp (ABC)$ nên $BB' \\perp (ABC)$, suy ra $BC \\perp BB'$ mà $BC \\perp AB$ nên $BC \\perp (ABB'A')$.\nLại có $BC // B'C'$ nên $B'C' \\perp (ABB'A')$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất quan hệ song song và vuông góc giữa đường thẳng và mặt phẳng trong hình lăng trụ đứng.",
+      "final_answer": "a) Đã chứng minh $BB' \\perp (A'B'C')$; b) Đã chứng minh $B'C' \\perp (ABB'A')$",
+      "strategy_steps": [
+        "Chứng minh $BB' \\perp (A'B'C')$ dựa vào tính chất đường thẳng song song và hai mặt phẳng song song.",
+        "Chứng minh $BC \\perp (ABB'A')$, sau đó dùng quan hệ $BC // B'C'$ để kết luận $B'C' \\perp (ABB'A')$."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tính chất song song và vuông góc",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh BB' vuông góc (A'B'C')",
+              "sub_question": "a",
+              "step_description": "Sử dụng $BB' // AA'$, $AA' \\perp (ABC)$ và $(ABC) // (A'B'C')$ suy ra $BB' \\perp (A'B'C')$.",
+              "expected_outcome": "$BB' \\perp (A'B'C')$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh B'C' vuông góc (ABB'A')",
+              "sub_question": "b",
+              "step_description": "Chỉ ra $BC \\perp AB$ và $BC \\perp BB'$, từ đó suy ra $BC \\perp (ABB'A')$. Vì $B'C' // BC$ nên $B'C' \\perp (ABB'A')$.",
+              "expected_outcome": "$B'C' \\perp (ABB'A')$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Thiếu bước lập luận $B'C' // BC$ khi chuyển từ $BC \\perp (ABB'A')$ sang $B'C' \\perp (ABB'A').$",
+        "Nhầm lẫn giữa các mặt bên của hình lăng trụ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B23_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 23: Đường thẳng vuông góc với mặt phẳng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-10-trang-28-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình chóp đáy hình thoi",
+        "cạnh bên bằng nhau",
+        "đường cao hình chóp",
+        "đường chéo hình thoi vuông góc"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 23: Đường thẳng vuông góc với mặt phẳng. Bài 7.10: Cho hình chóp S.ABCD đáy ABCD hình thoi tâm O, SA = SC, SB = SD. Chứng minh SO vuông góc (ABCD); AC vuông góc (SBD) và BD vuông góc (SAC)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi tâm $O$ và $SA = SC$, $SB = SD$. Chứng minh rằng:\na) $SO \\perp (ABCD)$;\nb) $AC \\perp (SBD)$ và $BD \\perp (SAC)$.",
+      "official_solution": "a) Vì $ABCD$ là hình thoi, $O$ là giao điểm của $AC$ và $BD$ nên $O$ là trung điểm của $AC$, $BD$.\nXét tam giác $SAC$ có $SA = SC$, $SO$ là trung tuyến nên $SO$ là đường cao hay $SO \\perp AC$.\nXét tam giác $SBD$ có $SB = SD$, $SO$ là trung tuyến nên $SO$ là đường cao hay $SO \\perp BD$.\nDo đó $SO \\perp (ABCD)$.\nb) Do ABCD là hình thoi nên $AC \\perp BD$. (1)\nMà $SO \\perp (ABCD)$ nên $AC \\perp SO$ (2) và $BD \\perp SO$ (3).\nTừ (1) và (2), suy ra $AC \\perp (SBD)$.\nTừ (1) và (3), suy ra $BD \\perp (SAC)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất hình chóp có các cạnh bên bằng nhau đôi một và tính chất vuông góc của hai đường chéo hình thoi.",
+      "final_answer": "a) Đã chứng minh $SO \\perp (ABCD)$; b) Đã chứng minh $AC \\perp (SBD)$ và $BD \\perp (SAC)$",
+      "strategy_steps": [
+        "Chứng minh $SO \\perp AC$ và $SO \\perp BD$ nhờ các tam giác cân SAC và SBD có trung tuyến SO.",
+        "Từ $SO \\perp (ABCD)$, kết hợp với $AC \\perp BD$ để chứng minh $AC \\perp (SBD)$ và $BD \\perp (SAC)$."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tính chất tam giác cân và đường chéo hình thoi",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh SO vuông góc (ABCD)",
+              "sub_question": "a",
+              "step_description": "Chỉ ra O là trung điểm AC, BD. Tam giác SAC cân tại S nên $SO \\perp AC$; tam giác SBD cân tại S nên $SO \\perp BD$. Do đó $SO \\perp (ABCD)$.",
+              "expected_outcome": "$SO \\perp (ABCD)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh AC vuông góc (SBD) và BD vuông góc (SAC)",
+              "sub_question": "b",
+              "step_description": "Do ABCD là hình thoi nên $AC \\perp BD$. Do $SO \\perp (ABCD)$ nên $SO \\perp AC$ và $SO \\perp BD$. Suy ra $AC \\perp (SBD)$ và $BD \\perp (SAC)$.",
+              "expected_outcome": "$AC \\perp (SBD)$ và $BD \\perp (SAC)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên chứng minh O là trung điểm AC và BD trước khi kết luận SO là đường cao.",
+        "Nhầm hình thoi với hình chữ nhật."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B23_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 23: Đường thẳng vuông góc với mặt phẳng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-11-trang-28-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "trực tâm tam giác",
+        "đường thẳng đồng quy",
+        "chứng minh vuông góc",
+        "hình chóp tam giác"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 23: Đường thẳng vuông góc với mặt phẳng. Bài 7.11: Cho chóp S.ABC có SA vuông góc (ABC), H, K là trực tâm tam giác ABC và SBC. Chứng minh BC vuông góc (SAH), AH, BC, SK đồng quy, SB vuông góc (CHK) và HK vuông góc (SBC)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABC$ có $SA \\perp (ABC)$, tam giác $ABC$ nhọn. Gọi $H$, $K$ lần lượt là trực tâm của tam giác $ABC$ và $SBC$. Chứng minh rằng:\na) $BC \\perp (SAH)$ và các đường thẳng $AH$, $BC$, $SK$ đồng quy;\nb) $SB \\perp (CHK)$ và $HK \\perp (SBC)$.",
+      "official_solution": "a) Vì $H$ là trực tâm tam giác $ABC$ nên $BC \\perp AH$, mà $SA \\perp (ABC)$ nên $SA \\perp BC$. Do đó $BC \\perp (SAH)$.\nGọi $M$ là giao điểm của $AH$ và $BC$, ta có $BC \\perp (SAM)$ nên $BC \\perp SM$.\nMặt khác, $K$ là trực tâm của tam giác $SBC$ nên $SM$ đi qua $K$.\nDo đó $AH$, $BC$, $SK$ đồng quy.\nb) Vì $SA \\perp (ABC)$ nên $SA \\perp CH$, mà $CH \\perp AB$, suy ra $CH \\perp (SAB)$.\nDo đó $CH \\perp SB$.\nLại có $SB \\perp CK$ nên $SB \\perp (CHK)$.\nXét tam giác $SBC$, $K$ là trực tâm nên $BK \\perp SC$.\nVì $SA \\perp (ABC)$ nên $SA \\perp BH$ mà $BH \\perp CA$ nên $BH \\perp (SAC)$, suy ra $BH \\perp SC$.\nVì $BK \\perp SC$ và $BH \\perp SC$ nên $SC \\perp (BHK)$, suy ra $SC \\perp HK$.\nMà $SB \\perp HK$ (vì $SB \\perp (CHK)$). Do đó $HK \\perp (SBC)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất trực tâm tam giác, mối quan hệ vuông góc giữa đường thẳng và mặt phẳng, sự đồng quy của các đường thẳng.",
+      "final_answer": "a) Đã chứng minh $BC \\perp (SAH)$ và $AH$, $BC$, $SK$ đồng quy; b) Đã chứng minh $SB \\perp (CHK)$ và $HK \\perp (SBC)$",
+      "strategy_steps": [
+        "Chứng minh $BC \\perp (SAH)$ nhờ $BC \\perp AH$ và $BC \\perp SA$.",
+        "Gọi M là giao của AH và BC, chứng minh $SM \\perp BC$, từ đó suy ra SM chứa K, dẫn tới ba đường đồng quy tại M.",
+        "Chứng minh $CH \\perp (SAB) \\implies CH \\perp SB$, kết hợp $CK \\perp SB$ để suy ra $SB \\perp (CHK)$.",
+        "Chứng minh tương tự $SC \\perp (BHK) \\implies SC \\perp HK$, kết hợp $SB \\perp HK$ để suy ra $HK \\perp (SBC)$."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tính chất đường vuông góc mặt phẳng và trực tâm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh BC vuông góc (SAH)",
+              "sub_question": "a",
+              "step_description": "Lập luận $BC \\perp AH$ và $SA \\perp BC$ suy ra $BC \\perp (SAH)$.",
+              "expected_outcome": "$BC \\perp (SAH)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh AH, BC, SK đồng quy",
+              "sub_question": "a",
+              "step_description": "Đặt $M = AH \\cap BC$, suy ra $BC \\perp (SAM) \\implies BC \\perp SM$. Vì K là trực tâm $\\triangle SBC$ nên K thuộc đường cao SM. Vậy AH, BC, SK đồng quy tại M.",
+              "expected_outcome": "AH, BC, SK đồng quy tại M",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chứng minh SB vuông góc (CHK)",
+              "sub_question": "b",
+              "step_description": "Chứng minh $CH \\perp (SAB) \\implies CH \\perp SB$. Kết hợp $CK \\perp SB$ suy ra $SB \\perp (CHK)$.",
+              "expected_outcome": "$SB \\perp (CHK)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Chứng minh HK vuông góc (SBC)",
+              "sub_question": "b",
+              "step_description": "Chứng minh tương tự $BH \\perp (SAC) \\implies BH \\perp SC$. Kết hợp $BK \\perp SC$ suy ra $SC \\perp (BHK) \\implies SC \\perp HK$. Do $HK \\perp SB$ và $HK \\perp SC$ nên $HK \\perp (SBC)$.",
+              "expected_outcome": "$HK \\perp (SBC)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không giải thích vì sao K lại nằm trên đường thẳng SM (định nghĩa trực tâm).",
+        "Nhầm lẫn giữa các mặt phẳng (CHK) và (BHK)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B23_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 23: Đường thẳng vuông góc với mặt phẳng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-12-trang-28-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "bài toán thực tế",
+        "dây dọi",
+        "cột vuông góc sàn",
+        "hai đường thẳng song song"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 23: Đường thẳng vuông góc với mặt phẳng. Bài 7.12: Một cây cột được dựng trên một sàn phẳng. Người ta thả dây dọi và ngắm thấy cột song song với dây dọi. Hỏi có thể khẳng định rằng cây cột vuông góc với sàn hay không? Vì sao?"
+    },
+    "raw_data": {
+      "raw_problem": "Một cây cột được dựng trên một sàn phẳng. Người ta thả dây dọi và ngắm thấy cột song song với dây dọi. Hỏi có thể khẳng định rằng cây cột vuông góc với sàn hay không? Vì sao?",
+      "official_solution": "Có thể khẳng định cây cột vuông góc với sàn phẳng (nằm ngang). Vì dây dọi có phương thẳng đứng nên vuông góc với mặt sàn nằm ngang, mà cây cột song song với dây dọi nên cây cột cũng vuông góc với mặt sàn."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất: Nếu hai đường thẳng song song mà một đường vuông góc với mặt phẳng thì đường thẳng kia cũng vuông góc với mặt phẳng đó.",
+      "final_answer": "Có thể khẳng định cây cột vuông góc với sàn phẳng (nằm ngang), vì dây dọi vuông góc với sàn và cột song song với dây dọi.",
+      "strategy_steps": [
+        "Xác định phương của dây dọi vuông góc với mặt phẳng sàn nằm ngang.",
+        "Áp dụng tính chất: Hai đường thẳng song song, đường này vuông góc với mặt phẳng thì đường kia cũng vuông góc với mặt phẳng đó."
+      ],
+      "methods": [
+        {
+          "method_name": "Lập luận hình học thực tế",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Khẳng định cây cột vuông góc với sàn",
+              "step_description": "Khẳng định có thể kết luận cây cột vuông góc với sàn (với sàn phẳng nằm ngang).",
+              "expected_outcome": "Khẳng định có thể kết luận cây cột vuông góc với sàn",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích bằng tính chất song song và vuông góc",
+              "step_description": "Giải thích: dây dọi có phương thẳng đứng nên vuông góc với mặt sàn; cây cột song song với dây dọi nên theo tính chất hai đường thẳng song song, cây cột cũng vuông góc với mặt sàn phẳng đó.",
+              "expected_outcome": "Giải thích rõ ràng căn cứ vào phương thẳng đứng của dây dọi và tính chất hai đường thẳng song song",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ trả lời Có/Không mà không giải thích căn cứ tính chất hai đường thẳng song song.",
+        "Bỏ qua giả thiết sàn phẳng nằm ngang."
+      ]
+    }
+  }
+]

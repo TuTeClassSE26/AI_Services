@@ -1,0 +1,643 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B15_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 15: Giới hạn của dãy số",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-1-trang-77-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "giới hạn dãy số",
+        "chia cả tử và mẫu",
+        "lũy thừa bậc cao nhất",
+        "cơ số lớn nhất"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 15: Giới hạn của dãy số. Bài 5.1: Tính giới hạn: a) lim (n^2 + 1)/(2n^2 + n + 2); b) lim (2^n + 3)/(1 + 3^n)."
+    },
+    "raw_data": {
+      "raw_problem": "Tính các giới hạn sau:\n$a)$ $\\lim_{n \\to +\\infty} \\frac{n^2 + 1}{2n^2 + n + 2}$;\n$b)$ $\\lim_{n \\to +\\infty} \\frac{2^n + 3}{1 + 3^n}$.",
+      "official_solution": "a) Chia cả tử và mẫu cho $n^2$, ta được:\n$\\lim_{n \\to +\\infty} \\frac{n^2 + 1}{2n^2 + n + 2} = \\lim_{n \\to +\\infty} \\frac{1 + \\frac{1}{n^2}}{2 + \\frac{1}{n} + \\frac{2}{n^2}} = \\frac{1 + 0}{2 + 0 + 0} = \\frac{1}{2}$.\n\nb) Chia cả tử và mẫu cho $3^n$, ta được:\n$\\lim_{n \\to +\\infty} \\frac{2^n + 3}{1 + 3^n} = \\lim_{n \\to +\\infty} \\frac{\\left(\\frac{2}{3}\\right)^n + 3 \\cdot \\left(\\frac{1}{3}\\right)^n}{\\left(\\frac{1}{3}\\right)^n + 1} = \\frac{0 + 0}{0 + 1} = 0$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp tính giới hạn dãy phân thức đa thức bằng cách chia cho lũy thừa cao nhất và phân thức mũ bằng cách chia cho lũy thừa cơ số lớn nhất.",
+      "final_answer": "$a)$ $\\frac{1}{2}$; $b)$ $0$",
+      "strategy_steps": [
+        "Ý a: Chia cả tử và mẫu cho n^2 rồi áp dụng giới hạn cơ bản lim (1/n^k) = 0.",
+        "Ý b: Chia cả tử và mẫu cho 3^n rồi áp dụng lim q^n = 0 khi |q| < 1."
+      ],
+      "methods": [
+        {
+          "method_name": "Chia cho lũy thừa bậc cao nhất",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính giới hạn câu a",
+              "sub_question": "a",
+              "step_description": "Chia cả tử và mẫu cho n^2 và tính giới hạn được 1/2",
+              "expected_outcome": "$\\lim_{n \\to +\\infty} \\frac{n^2 + 1}{2n^2 + n + 2} = \\frac{1}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giới hạn câu b",
+              "sub_question": "b",
+              "step_description": "Chia cả tử và mẫu cho 3^n và tính giới hạn được 0",
+              "expected_outcome": "$\\lim_{n \\to +\\infty} \\frac{2^n + 3}{1 + 3^n} = 0$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ở câu a, chia nhầm cho n thay vì n^2 dẫn đến dạng vô định.",
+        "Ở câu b, chia cho 2^n thay vì 3^n làm mẫu tiến tới vô cùng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B15_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 15: Giới hạn của dãy số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-2-trang-78-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "giới hạn vô cực",
+        "nhân liên hợp",
+        "dạng vô định vô cùng trừ vô cùng",
+        "đặt nhân tử chung"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 15: Giới hạn của dãy số. Bài 5.2: Tính giới hạn: a) lim (sqrt(n^2 + 2n) - n - 2); b) lim (2 + n^2 - sqrt(n^4 + 1)); c) lim (sqrt(n^2 - n + 2) + n); d) lim (3n - sqrt(4n^2 + 1))."
+    },
+    "raw_data": {
+      "raw_problem": "Tính các giới hạn sau:\n$a)$ $\\lim_{n \\to +\\infty} (\\sqrt{n^2 + 2n} - n - 2)$;\n$b)$ $\\lim_{n \\to +\\infty} (2 + n^2 - \\sqrt{n^4 + 1})$;\n$c)$ $\\lim_{n \\to +\\infty} (\\sqrt{n^2 - n + 2} + n)$;\n$d)$ $\\lim_{n \\to +\\infty} (3n - \\sqrt{4n^2 + 1})$.",
+      "official_solution": "a) $\\lim_{n \\to +\\infty} (\\sqrt{n^2 + 2n} - (n + 2)) = \\lim_{n \\to +\\infty} \\frac{(n^2 + 2n) - (n + 2)^2}{\\sqrt{n^2 + 2n} + n + 2} = \\lim_{n \\to +\\infty} \\frac{-2n - 4}{\\sqrt{n^2 + 2n} + n + 2} = \\lim_{n \\to +\\infty} \\frac{-2 - \\frac{4}{n}}{\\sqrt{1 + \\frac{2}{n}} + 1 + \\frac{2}{n}} = \\frac{-2}{1 + 1} = -1$.\n\nb) $\\lim_{n \\to +\\infty} ((n^2 + 2) - \\sqrt{n^4 + 1}) = \\lim_{n \\to +\\infty} \\frac{(n^2 + 2)^2 - (n^4 + 1)}{n^2 + 2 + \\sqrt{n^4 + 1}} = \\lim_{n \\to +\\infty} \\frac{4n^2 + 3}{n^2 + 2 + \\sqrt{n^4 + 1}} = \\lim_{n \\to +\\infty} \\frac{4 + \\frac{3}{n^2}}{1 + \\frac{2}{n^2} + \\sqrt{1 + \\frac{1}{n^4}}} = \\frac{4}{1 + 1} = 2$.\n\nc) $\\lim_{n \\to +\\infty} (\\sqrt{n^2 - n + 2} + n) = \\lim_{n \\to +\\infty} n \\left( \\sqrt{1 - \\frac{1}{n} + \\frac{2}{n^2}} + 1 \\right) = +\\infty$ (vì $\\lim n = +\\infty$ và $\\lim (\\sqrt{...} + 1) = 2 > 0$).\n\nd) $\\lim_{n \\to +\\infty} (3n - \\sqrt{4n^2 + 1}) = \\lim_{n \\to +\\infty} n \\left( 3 - \\sqrt{4 + \\frac{1}{n^2}} \\right) = +\\infty$ (vì $\\lim n = +\\infty$ và $\\lim (3 - \\sqrt{4 + \\frac{1}{n^2}}) = 3 - 2 = 1 > 0$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Kỹ thuật nhân lượng liên hợp khử dạng vô định $\\infty - \\infty$ và kỹ thuật đặt nhân tử chung đưa về dạng tích $\\infty \\cdot L$.",
+      "final_answer": "$a)$ $-1$; $b)$ $2$; $c)$ $+\\infty$; $d)$ $+\\infty$",
+      "strategy_steps": [
+        "Ý a & b: Dạng vô định $\\infty - \\infty$ có hệ số triệt tiêu nhau, nhân lượng liên hợp rồi chia cho bậc cao nhất.",
+        "Ý c: Dạng vô cùng cộng vô cùng, đặt n ra ngoài làm nhân tử chung.",
+        "Ý d: Hệ số của n là 3 khác căn bậc hai của 4 (là 2), không triệt tiêu nên đặt n làm nhân tử chung."
+      ],
+      "methods": [
+        {
+          "method_name": "Nhân liên hợp và đặt nhân tử chung",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính giới hạn câu a",
+              "sub_question": "a",
+              "step_description": "Nhân liên hợp biểu thức và rút gọn được -1",
+              "expected_outcome": "$\\lim_{n \\to +\\infty} (\\sqrt{n^2 + 2n} - n - 2) = -1$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giới hạn câu b",
+              "sub_question": "b",
+              "step_description": "Nhân liên hợp biểu thức bậc 4 và rút gọn được 2",
+              "expected_outcome": "$\\lim_{n \\to +\\infty} (2 + n^2 - \\sqrt{n^4 + 1}) = 2$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính giới hạn câu c",
+              "sub_question": "c",
+              "step_description": "Đặt n làm nhân tử chung và suy ra giới hạn bằng +\\infty",
+              "expected_outcome": "$\\lim_{n \\to +\\infty} (\\sqrt{n^2 - n + 2} + n) = +\\infty$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính giới hạn câu d",
+              "sub_question": "d",
+              "step_description": "Đặt n làm nhân tử chung và suy ra giới hạn bằng +\\infty",
+              "expected_outcome": "$\\lim_{n \\to +\\infty} (3n - \\sqrt{4n^2 + 1}) = +\\infty$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm câu c và d là dạng vô định và nhân liên hợp không cần thiết dẫn đến phức tạp.",
+        "Quên đổi dấu khi khai triển $(n+2)^2$ trong liên hợp ở câu a."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B15_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 15: Giới hạn của dãy số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-3-trang-78-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tổng cấp số nhân",
+        "giới hạn q^n",
+        "cấp số nhân lùi vô hạn"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 15: Giới hạn của dãy số. Bài 5.3: Cho u_n = (1 + a + ... + a^n)/(1 + b + ... + b^n) với |a| < 1, |b| < 1. Tính lim u_n."
+    },
+    "raw_data": {
+      "raw_problem": "Cho $u_n = \\frac{1 + a + a^2 + \\dots + a^n}{1 + b + b^2 + \\dots + b^n}$ với $a, b$ là các số thực thỏa mãn $|a| < 1, |b| < 1$. Tính $\\lim_{n \\to +\\infty} u_n$.",
+      "official_solution": "Áp dụng công thức tính tổng $n+1$ số hạng đầu của cấp số nhân, ta có:\n$1 + a + a^2 + \\dots + a^n = \\frac{1 - a^{n+1}}{1 - a}$,\n$1 + b + b^2 + \\dots + b^n = \\frac{1 - b^{n+1}}{1 - b}$.\nDo đó:\n$u_n = \\frac{\\frac{1 - a^{n+1}}{1 - a}}{\\frac{1 - b^{n+1}}{1 - b}} = \\frac{1 - b}{1 - a} \\cdot \\frac{1 - a^{n+1}}{1 - b^{n+1}}$.\nVì $|a| < 1$ và $|b| < 1$ nên $\\lim_{n \\to +\\infty} a^{n+1} = 0$ và $\\lim_{n \\to +\\infty} b^{n+1} = 0$.\nVậy:\n$\\lim_{n \\to +\\infty} u_n = \\frac{1 - b}{1 - a} \\cdot \\frac{1 - 0}{1 - 0} = \\frac{1 - b}{1 - a}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tổng các số hạng của cấp số nhân hữu hạn và giới hạn của dãy số mũ khi công bội có trị tuyệt đối bé hơn 1.",
+      "final_answer": "$\\frac{1 - b}{1 - a}$",
+      "strategy_steps": [
+        "Biểu diễn tử và mẫu thành dạng rút gọn theo công thức cấp số nhân.",
+        "Áp dụng tính chất lim q^n = 0 khi |q| < 1 để tính giới hạn tỉ số."
+      ],
+      "methods": [
+        {
+          "method_name": "Rút gọn bằng công thức cấp số nhân",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Rút gọn biểu thức u_n",
+              "step_description": "Áp dụng công thức tổng cấp số nhân cho tử và mẫu, biến đổi thành dạng gọn",
+              "expected_outcome": "$u_n = \\frac{1 - b}{1 - a} \\cdot \\frac{1 - a^{n+1}}{1 - b^{n+1}}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giới hạn",
+              "step_description": "Lập luận lim a^(n+1) = 0 và lim b^(n+1) = 0 khi |a| < 1, |b| < 1 rồi suy ra kết quả",
+              "expected_outcome": "$\\lim_{n \\to +\\infty} u_n = \\frac{1 - b}{1 - a}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đếm sai số số hạng của cấp số nhân (tổng từ 1 đến a^n có n+1 số hạng).",
+        "Quên điều kiện $|a| < 1, |b| < 1$ dẫn tới không khử được số hạng mũ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B15_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 15: Giới hạn của dãy số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-4-trang-78-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tổng cấp số cộng",
+        "tổng các số lẻ liên tiếp",
+        "giới hạn dãy phân thức"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 15: Giới hạn của dãy số. Bài 5.4: Tính lim [1 + 3 + 5 + ... + (2n - 1)] / (n^2 + 2n)."
+    },
+    "raw_data": {
+      "raw_problem": "Tính $\\lim_{n \\to +\\infty} \\frac{1 + 3 + 5 + \\dots + (2n - 1)}{n^2 + 2n}$.",
+      "official_solution": "Ta có $1, 3, 5, \\dots, 2n - 1$ là một cấp số cộng gồm $n$ số hạng với số hạng đầu $u_1 = 1$, công sai $d = 2$.\nKhi đó: $1 + 3 + 5 + \\dots + (2n - 1) = \\frac{n(1 + 2n - 1)}{2} = n^2$.\nDo đó:\n$\\lim_{n \\to +\\infty} \\frac{1 + 3 + 5 + \\dots + (2n - 1)}{n^2 + 2n} = \\lim_{n \\to +\\infty} \\frac{n^2}{n^2 + 2n} = \\lim_{n \\to +\\infty} \\frac{1}{1 + \\frac{2}{n}} = 1$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính tổng n số hạng đầu của cấp số cộng và tính giới hạn dãy phân thức.",
+      "final_answer": "$1$",
+      "strategy_steps": [
+        "Tính tổng ở tử số bằng công thức tổng n số hạng đầu của cấp số cộng: S = n^2.",
+        "Chia tử và mẫu cho n^2 để tìm giới hạn."
+      ],
+      "methods": [
+        {
+          "method_name": "Rút gọn tử số bằng cấp số cộng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thu gọn tử số",
+              "step_description": "Nhận ra cấp số cộng với u1 = 1, d = 2 và tính tổng bằng n^2",
+              "expected_outcome": "$1 + 3 + \\dots + (2n-1) = n^2$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giới hạn phân thức",
+              "step_description": "Chia cả tử và mẫu cho n^2 để suy ra kết quả bằng 1",
+              "expected_outcome": "$\\lim_{n \\to +\\infty} \\frac{n^2}{n^2 + 2n} = 1$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy trực tiếp giới hạn từng số hạng ở tử khi số lượng số hạng phụ thuộc vào n.",
+        "Nhầm lẫn công thức tính tổng cấp số cộng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B15_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 15: Giới hạn của dãy số",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-5-trang-78-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cấp số nhân lùi vô hạn",
+        "tổng lùi vô hạn",
+        "công bội q"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 15: Giới hạn của dãy số. Bài 5.5: Tính tổng S = -1 + 1/5 - 1/5^2 + ... + (-1)^n * 1/5^(n-1) + ..."
+    },
+    "raw_data": {
+      "raw_problem": "Tính tổng $S = -1 + \\frac{1}{5} - \\frac{1}{5^2} + \\dots + (-1)^n \\frac{1}{5^{n-1}} + \\dots$",
+      "official_solution": "Nhận thấy $S$ là tổng của cấp số nhân lùi vô hạn $(u_n)$ với số hạng đầu $u_1 = -1$ và công bội $q = -\\frac{1}{5}$ (thỏa mãn $|q| = \\frac{1}{5} < 1$).\nDo đó:\n$S = \\frac{u_1}{1 - q} = \\frac{-1}{1 - \\left(-\\frac{1}{5}\\right)} = \\frac{-1}{\\frac{6}{5}} = -\\frac{5}{6}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính tổng của cấp số nhân lùi vô hạn: $S = \\frac{u_1}{1 - q}$ khi $|q| < 1$.",
+      "final_answer": "$-\\frac{5}{6}$",
+      "strategy_steps": [
+        "Xác định số hạng đầu u1 và công bội q của cấp số nhân lùi vô hạn.",
+        "Áp dụng công thức S = u1 / (1 - q)."
+      ],
+      "methods": [
+        {
+          "method_name": "Công thức tổng cấp số nhân lùi vô hạn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định u1 và q",
+              "step_description": "Chỉ ra dãy là CSN lùi vô hạn với u1 = -1 và q = -1/5",
+              "expected_outcome": "$u_1 = -1$, $q = -\\frac{1}{5}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tổng S",
+              "step_description": "Thay vào công thức S = u1 / (1 - q) và tính ra -5/6",
+              "expected_outcome": "$S = -\\frac{5}{6}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Xác định sai dấu của công bội q (lấy q = 1/5 thay vì -1/5).",
+        "Quên kiểm tra điều kiện $|q| < 1$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B15_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 15: Giới hạn của dãy số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-6-trang-78-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "số thập phân vô hạn tuần hoàn",
+        "đổi sang phân số",
+        "cấp số nhân lùi vô hạn"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 15: Giới hạn của dãy số. Bài 5.6: Viết các số thập phân vô hạn tuần hoàn sau dưới dạng phân số: a) 1,(03); b) 3,(23)."
+    },
+    "raw_data": {
+      "raw_problem": "Viết các số thập phân vô hạn tuần hoàn sau dưới dạng phân số:\n$a)$ $1,(03)$;\n$b)$ $3,(23)$.",
+      "official_solution": "a) Ta có:\n$1,(03) = 1 + 0,03 + 0,0003 + \\dots + 0,00\\dots03 + \\dots$\n$= 1 + \\frac{3}{100} + \\frac{3}{100^2} + \\dots + \\frac{3}{100^n} + \\dots$\nPhần thập phân là tổng của cấp số nhân lùi vô hạn với $u_1 = \\frac{3}{100}$, $q = \\frac{1}{100}$.\nDo đó: $1,(03) = 1 + \\frac{\\frac{3}{100}}{1 - \\frac{1}{100}} = 1 + \\frac{3}{99} = 1 + \\frac{1}{33} = \\frac{34}{33}$.\n\nb) Ta có:\n$3,(23) = 3 + 0,23 + 0,0023 + \\dots + 0,00\\dots23 + \\dots$\n$= 3 + \\frac{23}{100} + \\frac{23}{100^2} + \\dots + \\frac{23}{100^n} + \\dots$\nPhần thập phân là tổng cấp số nhân lùi vô hạn với $u_1 = \\frac{23}{100}$, $q = \\frac{1}{100}$.\nDo đó: $3,(23) = 3 + \\frac{\\frac{23}{100}}{1 - \\frac{1}{100}} = 3 + \\frac{23}{99} = \\frac{320}{99}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Biểu diễn số thập phân vô hạn tuần hoàn thành tổng cấp số nhân lùi vô hạn để đưa về phân số.",
+      "final_answer": "$a)$ $\\frac{34}{33}$; $b)$ $\\frac{320}{99}$",
+      "strategy_steps": [
+        "Tách phần nguyên và phần chu kỳ tuần hoàn.",
+        "Biểu diễn phần chu kỳ tuần hoàn dưới dạng tổng cấp số nhân lùi vô hạn và tính tổng."
+      ],
+      "methods": [
+        {
+          "method_name": "Ứng dụng cấp số nhân lùi vô hạn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chuyển đổi số 1,(03)",
+              "sub_question": "a",
+              "step_description": "Biểu diễn phần chu kỳ thành CSN lùi vô hạn và tính được phân số 34/33",
+              "expected_outcome": "$1,(03) = \\frac{34}{33}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chuyển đổi số 3,(23)",
+              "sub_question": "b",
+              "step_description": "Biểu diễn phần chu kỳ thành CSN lùi vô hạn và tính được phân số 320/99",
+              "expected_outcome": "$3,(23) = \\frac{320}{99}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Xác định sai công bội q (ví dụ chu kỳ có 2 chữ số thì q = 1/100, không phải 1/10).",
+        "Quên cộng lại phần nguyên ban đầu."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B15_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 15: Giới hạn của dãy số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-7-trang-78-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "định lý kẹp",
+        "giới hạn kẹp",
+        "cos n / n^2",
+        "giới hạn dãy số lượng giác"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 15: Giới hạn của dãy số. Bài 5.7: Cho dãy số (u_n) với u_n = cos n / n^2. Tính lim u_n."
+    },
+    "raw_data": {
+      "raw_problem": "Cho dãy số $(u_n)$ với $u_n = \\frac{\\cos n}{n^2}$. Tính $\\lim_{n \\to +\\infty} u_n$.",
+      "official_solution": "Ta có $|\\cos n| \\le 1$ với mọi $n \\in \\mathbb{N}^*$.\nSuy ra: $0 \\le |u_n| = \\left| \\frac{\\cos n}{n^2} \\right| = \\frac{|\\cos n|}{n^2} \\le \\frac{1}{n^2}$.\nVì $\\lim_{n \\to +\\infty} \\frac{1}{n^2} = 0$, theo định lý kẹp (hoặc định lý về dãy số có trị tuyệt đối dần về 0) suy ra:\n$\\lim_{n \\to +\\infty} |u_n| = 0 \\implies \\lim_{n \\to +\\infty} u_n = 0$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sử dụng tính bị chặn của hàm lượng giác $|\\cos n| \\le 1$ và định lý kẹp để tính giới hạn.",
+      "final_answer": "$0$",
+      "strategy_steps": [
+        "Đánh giá trị tuyệt đối |u_n| theo bất đẳng thức |cos n| <= 1.",
+        "Áp dụng định lý kẹp với lim (1/n^2) = 0 để kết luận lim u_n = 0."
+      ],
+      "methods": [
+        {
+          "method_name": "Định lý kẹp",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đánh giá bất đẳng thức kẹp",
+              "step_description": "Chỉ ra 0 <= |u_n| <= 1/n^2 với mọi n",
+              "expected_outcome": "$|u_n| \\le \\frac{1}{n^2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Áp dụng định lý kẹp",
+              "step_description": "Do lim (1/n^2) = 0 nên kết luận lim u_n = 0",
+              "expected_outcome": "$\\lim_{n \\to +\\infty} u_n = 0$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Bỏ qua dấu giá trị tuyệt đối (như cách VietJack viết sai thành u_n <= 1/n^2 mà không chặn dưới bởi -1/n^2).",
+        "Cho rằng cos n tiến tới một giới hạn cụ thể khi n ra vô cùng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B15_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 15: Giới hạn của dãy số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-8-trang-78-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tam giác trung điểm",
+        "diện tích tam giác con",
+        "cấp số nhân lùi vô hạn",
+        "tổng diện tích"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 15: Giới hạn của dãy số. Bài 5.8: Tam giác A1B1C1 có diện tích 3. Dựng tam giác A2B2C2 nối trung điểm các cạnh... Kí hiệu s_n là diện tích AnBnCn. a) Tính s_n. b) Tính s_1 + s_2 + ... + s_n + ..."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác $A_1B_1C_1$ có diện tích là $3$ (đơn vị diện tích). Dựng tam giác $A_2B_2C_2$ bằng cách nối các trung điểm của các cạnh $B_1C_1, C_1A_1, A_1B_1$. Tiếp tục quá trình này, ta có các tam giác $A_3B_3C_3, \\dots, A_nB_nC_n, \\dots$ Kí hiệu $s_n$ là diện tích của tam giác $A_nB_nC_n$.\n$a)$ Tính $s_n$.\n$b)$ Tính tổng $s_1 + s_2 + \\dots + s_n + \\dots$",
+      "official_solution": "a) Theo cách dựng, tam giác $A_2B_2C_2$ đồng dạng với tam giác $A_1B_1C_1$ theo tỉ số $\\frac{1}{2}$, nên tỉ số diện tích là $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$.\nDo đó: $s_2 = \\frac{1}{4} s_1$.\nTương tự: $s_3 = \\frac{1}{4} s_2, \\dots, s_n = \\frac{1}{4} s_{n-1}$.\nDo đó dãy $(s_n)$ là cấp số nhân với $s_1 = 3$ và công bội $q = \\frac{1}{4}$.\nSố hạng tổng quát: $s_n = s_1 \\cdot q^{n-1} = 3 \\cdot \\left(\\frac{1}{4}\\right)^{n-1}$.\n\nb) Tổng $s_1 + s_2 + \\dots + s_n + \\dots$ là tổng của cấp số nhân lùi vô hạn với $s_1 = 3$ và công bội $q = \\frac{1}{4}$.\nDo đó:\n$S = \\frac{s_1}{1 - q} = \\frac{3}{1 - \\frac{1}{4}} = \\frac{3}{\\frac{3}{4}} = 4$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ tỉ số diện tích của tam giác tạo bởi các đường trung bình và tổng cấp số nhân lùi vô hạn.",
+      "final_answer": "$a)$ $s_n = 3 \\cdot \\left(\\frac{1}{4}\\right)^{n-1}$; $b)$ $4$",
+      "strategy_steps": [
+        "Ý a: Chứng minh diện tích tam giác sau bằng 1/4 diện tích tam giác trước và suy ra công thức số hạng tổng quát của CSN.",
+        "Ý b: Nhận ra tổng chuỗi là cấp số nhân lùi vô hạn và áp dụng công thức S = s1 / (1 - q)."
+      ],
+      "methods": [
+        {
+          "method_name": "Ứng dụng cấp số nhân vào hình học",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định quy luật và tính s_n",
+              "sub_question": "a",
+              "step_description": "Chứng minh s_k = 1/4 s_(k-1) và suy ra s_n = 3 * (1/4)^(n-1)",
+              "expected_outcome": "$s_n = 3 \\left(\\frac{1}{4}\\right)^{n-1}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tổng vô hạn",
+              "sub_question": "b",
+              "step_description": "Áp dụng công thức tổng CSN lùi vô hạn tính ra tổng bằng 4",
+              "expected_outcome": "$s_1 + s_2 + \\dots = 4$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm tỉ số diện tích là 1/2 thay vì 1/4 (tỉ số diện tích bằng bình phương tỉ số đồng dạng).",
+        "Ghi sai số mũ của công thức cấp số nhân thành (1/4)^n thay vì (1/4)^(n-1)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B15_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 15: Giới hạn của dãy số",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-9-trang-78-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "dãy số sai phân",
+        "tổng sai phân",
+        "tính u_n theo n",
+        "giới hạn dãy số truy hồi"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 15: Giới hạn của dãy số. Bài 5.9: Cho u_1 = 2, u_(n+1) = u_n + 2/3^n, v_n = u_(n+1) - u_n. a) Tính v_1 + ... + v_n. b) Tính u_n theo n. c) Tính lim u_n."
+    },
+    "raw_data": {
+      "raw_problem": "Cho dãy số $(u_n)$ với $u_1 = 2$, $u_{n+1} = u_n + \\frac{2}{3^n}$, $n \\ge 1$. Đặt $v_n = u_{n+1} - u_n$.\n$a)$ Tính $v_1 + v_2 + \\dots + v_n$ theo $n$.\n$b)$ Tính $u_n$ theo $n$.\n$c)$ Tính $\\lim_{n \\to +\\infty} u_n$.",
+      "official_solution": "a) Ta có $v_n = u_{n+1} - u_n = \\frac{2}{3^n}$.\nDo đó:\n$v_1 + v_2 + \\dots + v_n = \\frac{2}{3} + \\frac{2}{3^2} + \\dots + \\frac{2}{3^n} = 2 \\cdot \\frac{\\frac{1}{3} \\left(1 - \\left(\\frac{1}{3}\\right)^n\\right)}{1 - \\frac{1}{3}} = 1 - \\frac{1}{3^n}$.\n(Lưu ý: Lời giải trên VietJack tính sai hệ số cấp số nhân thành $3(1 - 1/3^{n+1})$).\n\nb) Với $n \\ge 2$, ta có tổng sai phân:\n$v_1 + v_2 + \\dots + v_{n-1} = (u_2 - u_1) + (u_3 - u_2) + \\dots + (u_n - u_{n-1}) = u_n - u_1$.\nSuy ra:\n$u_n = u_1 + (v_1 + v_2 + \\dots + v_{n-1}) = 2 + \\left(1 - \\frac{1}{3^{n-1}}\\right) = 3 - \\frac{1}{3^{n-1}}$.\nCông thức này cũng đúng với $n = 1$ ($u_1 = 3 - 1 = 2$).\nVậy $u_n = 3 - \\frac{1}{3^{n-1}}$.\n\nc) Ta có:\n$\\lim_{n \\to +\\infty} u_n = \\lim_{n \\to +\\infty} \\left( 3 - \\frac{1}{3^{n-1}} \\right) = 3 - 0 = 3$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp tổng sai phân (telescoping sum) xác định số hạng tổng quát của dãy số truy hồi và tính giới hạn dãy số.",
+      "final_answer": "$a)$ $1 - \\frac{1}{3^n}$; $b)$ $u_n = 3 - \\frac{1}{3^{n-1}}$; $c)$ $3$",
+      "strategy_steps": [
+        "Ý a: Tính tổng cấp số nhân v_1 + ... + v_n với số hạng đầu 2/3 và công bội 1/3.",
+        "Ý b: Sử dụng đẳng thức telescoping u_n = u_1 + sum_{k=1}^{n-1} v_k để tìm u_n.",
+        "Ý c: Cho n tiến tới vô cùng, áp dụng lim (1/3)^(n-1) = 0 để tìm lim u_n."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp sai phân",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tổng v_1 + ... + v_n",
+              "sub_question": "a",
+              "step_description": "Áp dụng công thức tổng cấp số nhân tính được 1 - 1/3^n",
+              "expected_outcome": "$v_1 + v_2 + \\dots + v_n = 1 - \\frac{1}{3^n}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm công thức số hạng tổng quát u_n",
+              "sub_question": "b",
+              "step_description": "Biểu diễn u_n = u_1 + sum_{k=1}^{n-1} v_k và tính ra u_n = 3 - 1/3^(n-1)",
+              "expected_outcome": "$u_n = 3 - \\frac{1}{3^{n-1}}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính giới hạn dãy số",
+              "sub_question": "c",
+              "step_description": "Tính giới hạn của u_n khi n -> +\\infty được 3",
+              "expected_outcome": "$\\lim_{n \\to +\\infty} u_n = 3$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai tổng cấp số nhân (như lời giải của VietJack ra sai 3(1 - 1/3^(n+1))).",
+        "Nhầm tổng từ 1 đến n thay vì n - 1 khi biểu diễn u_n."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B15_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 15: Giới hạn của dãy số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-10-trang-78-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "định lý kẹp",
+        "hiệu hai dãy số",
+        "giới hạn dãy số"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 15: Giới hạn của dãy số. Bài 5.10: Cho dãy số (u_n) có tính chất |u_n - n/(n+1)| <= 1/n^2. Tính lim u_n."
+    },
+    "raw_data": {
+      "raw_problem": "Cho dãy số $(u_n)$ có tính chất $\\left| u_n - \\frac{n}{n + 1} \\right| \\le \\frac{1}{n^2}$. Tính $\\lim_{n \\to +\\infty} u_n$.",
+      "official_solution": "Ta có $0 \\le \\left| u_n - \\frac{n}{n + 1} \\right| \\le \\frac{1}{n^2}$.\nVì $\\lim_{n \\to +\\infty} \\frac{1}{n^2} = 0$, theo định lý kẹp ta có:\n$\\lim_{n \\to +\\infty} \\left( u_n - \\frac{n}{n + 1} \\right) = 0$.\nMặt khác:\n$\\lim_{n \\to +\\infty} \\left( u_n - \\frac{n}{n + 1} \\right) = \\lim_{n \\to +\\infty} u_n - \\lim_{n \\to +\\infty} \\frac{n}{n + 1} = \\lim_{n \\to +\\infty} u_n - 1$.\nDo đó:\n$\\lim_{n \\to +\\infty} u_n - 1 = 0 \\implies \\lim_{n \\to +\\infty} u_n = 1$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sử dụng định lý kẹp và định lý về giới hạn của hiệu hai dãy số.",
+      "final_answer": "$1$",
+      "strategy_steps": [
+        "Áp dụng định lý kẹp suy ra lim (u_n - n/(n+1)) = 0.",
+        "Tách giới hạn và sử dụng lim n/(n+1) = 1 để tìm lim u_n."
+      ],
+      "methods": [
+        {
+          "method_name": "Định lý kẹp",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giới hạn của biểu thức hiệu",
+              "step_description": "Áp dụng định lý kẹp chứng minh lim (u_n - n/(n+1)) = 0",
+              "expected_outcome": "$\\lim_{n \\to +\\infty} \\left( u_n - \\frac{n}{n+1} \\right) = 0$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính lim u_n",
+              "step_description": "Tính lim n/(n+1) = 1 và suy ra lim u_n = 1",
+              "expected_outcome": "$\\lim_{n \\to +\\infty} u_n = 1$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đề bài trên VietJack viết thiếu dấu giá trị tuyệt đối, dẫn đến không đủ điều kiện kẹp dưới.",
+        "Quên chứng minh giới hạn của hiệu bằng 0 trước khi kết luận."
+      ]
+    }
+  }
+]

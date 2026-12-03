@@ -1,0 +1,628 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B07_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 7: Cấp số nhân",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-21-trang-39-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cấp số nhân",
+        "chứng minh cấp số nhân",
+        "tỉ số u_{n+1}/u_n",
+        "công bội q"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 7: Cấp số nhân. Bài 2.21: Chứng minh các dãy số là cấp số nhân và tìm u_1, q: a) u_n = -3(1/2)^n; b) u_n = 2^n / 3^{n-1}."
+    },
+    "raw_data": {
+      "raw_problem": "Chứng minh rằng mỗi dãy số $(u_n)$ sau là một cấp số nhân. Hãy tìm số hạng đầu và công bội của nó.\n$a)$ $u_n = -3\\left(\\frac{1}{2}\\right)^n$;\n$b)$ $u_n = \\frac{2^n}{3^{n-1}}$.",
+      "official_solution": "a) Từ $u_n = -3\\left(\\frac{1}{2}\\right)^n$, ta có:\n$u_{n+1} = -3\\left(\\frac{1}{2}\\right)^{n+1} = -3\\left(\\frac{1}{2}\\right)^n \\cdot \\frac{1}{2}$.\nXét tỉ số:\n$\\frac{u_{n+1}}{u_n} = \\frac{-3\\left(\\frac{1}{2}\\right)^n \\cdot \\frac{1}{2}}{-3\\left(\\frac{1}{2}\\right)^n} = \\frac{1}{2}$ không đổi với mọi $n \\ge 1$.\nVậy dãy số $(u_n)$ là một cấp số nhân có số hạng đầu $u_1 = -3\\left(\\frac{1}{2}\\right)^1 = -\\frac{3}{2}$ và công bội $q = \\frac{1}{2}$.\n\nb) Từ $u_n = \\frac{2^n}{3^{n-1}}$, ta có:\n$u_{n+1} = \\frac{2^{n+1}}{3^{(n+1)-1}} = \\frac{2 \\cdot 2^n}{3^n} = \\frac{2 \\cdot 2^n}{3 \\cdot 3^{n-1}} = \\frac{2}{3} \\cdot \\frac{2^n}{3^{n-1}}$.\nXét tỉ số:\n$\\frac{u_{n+1}}{u_n} = \\frac{\\frac{2}{3} \\cdot \\frac{2^n}{3^{n-1}}}{\\frac{2^n}{3^{n-1}}} = \\frac{2}{3}$ không đổi với mọi $n \\ge 1$.\nVậy dãy số $(u_n)$ là một cấp số nhân có số hạng đầu $u_1 = \\frac{2^1}{3^0} = 2$ và công bội $q = \\frac{2}{3}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa cấp số nhân: tỉ số u_{n+1}/u_n là hằng số không đổi q với mọi n >= 1.",
+      "final_answer": "$a)$ Là cấp số nhân với $u_1 = -\\frac{3}{2}, q = \\frac{1}{2}$; $b)$ Là cấp số nhân với $u_1 = 2, q = \\frac{2}{3}$",
+      "strategy_steps": [
+        "Ý a: Lập tỉ số u_{n+1}/u_n = 1/2 (hằng số), kết luận cấp số nhân với u_1 = -3/2, q = 1/2.",
+        "Ý b: Lập tỉ số u_{n+1}/u_n = 2/3 (hằng số), kết luận cấp số nhân với u_1 = 2, q = 2/3."
+      ],
+      "methods": [
+        {
+          "method_name": "Xét tỉ số hai số hạng liên tiếp u_{n+1}/u_n",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh cấp số nhân ý a",
+              "sub_question": "a",
+              "step_description": "Lập tỉ số u_{n+1}/u_n = 1/2 và tìm đúng u_1 = -3/2, q = 1/2",
+              "expected_outcome": "Cấp số nhân có $u_1 = -\\frac{3}{2}, q = \\frac{1}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh cấp số nhân ý b",
+              "sub_question": "b",
+              "step_description": "Lập tỉ số u_{n+1}/u_n = 2/3 và tìm đúng u_1 = 2, q = 2/3",
+              "expected_outcome": "Cấp số nhân có $u_1 = 2, q = \\frac{2}{3}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm số hạng đầu u_1 khi tính với n = 1 (ví dụ tính nhầm u_1 = -3 thay vì -3/2).",
+        "Chia nhầm số mũ của lũy thừa."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B07_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 7: Cấp số nhân",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-22-trang-39-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cấp số nhân",
+        "số hạng thứ 10",
+        "công bội âm",
+        "u_n = u_1 * q^{n-1}"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 7: Cấp số nhân. Bài 2.22: Tìm số hạng thứ 10 của cấp số nhân 64, -32, 16, -8, ..."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm số hạng thứ 10 của cấp số nhân 64, – 32, 16, – 8, ...",
+      "official_solution": "Cấp số nhân đã cho có số hạng đầu $u_1 = 64$ và công bội:\n$q = \\frac{-32}{64} = -\\frac{1}{2}$.\nSố hạng thứ 10 của cấp số nhân là:\n$u_{10} = u_1 \\cdot q^{10-1} = u_1 \\cdot q^9 = 64 \\cdot \\left(-\\frac{1}{2}\\right)^9 = 2^6 \\cdot \\left(-\\frac{1}{2^9}\\right) = -\\frac{1}{2^3} = -\\frac{1}{8}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức số hạng tổng quát của cấp số nhân: u_n = u_1 * q^{n-1}.",
+      "final_answer": "$u_{10} = -\\frac{1}{8}$",
+      "strategy_steps": [
+        "Xác định số hạng đầu u_1 = 64 và công bội q = -32/64 = -1/2.",
+        "Áp dụng công thức u_{10} = u_1 * q^9 để tính kết quả."
+      ],
+      "methods": [
+        {
+          "method_name": "Áp dụng công thức số hạng tổng quát",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định u_1 và q",
+              "step_description": "Xác định đúng u_1 = 64 và q = -1/2",
+              "expected_outcome": "$u_1 = 64, q = -\\frac{1}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính u_{10}",
+              "step_description": "Tính đúng u_{10} = 64 * (-1/2)^9 = -1/8",
+              "expected_outcome": "$u_{10} = -\\frac{1}{8}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên dấu âm khi nâng lên lũy thừa lẻ của (-1/2)^9.",
+        "Dùng nhầm số mũ 10 thay vì n - 1 = 9."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B07_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 7: Cấp số nhân",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-23-trang-39-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cấp số nhân",
+        "số hạng dương",
+        "tìm số hạng thứ 14",
+        "hệ phương trình cấp số nhân"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 7: Cấp số nhân. Bài 2.23: Cấp số nhân có các số hạng đều dương. u_4 = 125, u_{10} = 125/64. Tìm u_{14}."
+    },
+    "raw_data": {
+      "raw_problem": "Cho một cấp số nhân với tất cả các các số hạng đều dương. Số hạng thứ 4 của cấp số nhân là 125 và số hạng thứ 10 là $\\frac{125}{64}$. Tìm số hạng thứ 14 của cấp số nhân này.",
+      "official_solution": "Theo giả thiết ta có:\n$\\begin{cases} u_4 = u_1 q^3 = 125 \\\\ u_{10} = u_1 q^9 = \\frac{125}{64} \\end{cases}$\nChia vế theo vế phương trình thứ hai cho phương trình thứ nhất, ta được:\n$\\frac{u_1 q^9}{u_1 q^3} = \\frac{\\frac{125}{64}}{125} \\Leftrightarrow q^6 = \\frac{1}{64} \\Leftrightarrow q = \\pm \\frac{1}{2}$.\nVì tất cả các số hạng của cấp số nhân đều dương nên $q > 0 \\Rightarrow q = \\frac{1}{2}$.\nTừ đó suy ra:\n$u_1 = \\frac{125}{q^3} = \\frac{125}{\\left(\\frac{1}{2}\\right)^3} = 125 \\times 8 = 1\\,000$.\nSố hạng thứ 14 của cấp số nhân là:\n$u_{14} = u_1 q^{13} = 1\\,000 \\cdot \\left(\\frac{1}{2}\\right)^{13} = \\frac{1\\,000}{8\\,192} = \\frac{125}{1\\,024}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tìm u_1, q từ hai số hạng bất kì và tính số hạng thứ n của cấp số nhân.",
+      "final_answer": "$u_{14} = \\frac{125}{1\\,024}$",
+      "strategy_steps": [
+        "Lập tỉ số u_{10}/u_4 = q^6 = 1/64, suy ra q = 1/2 (loại q = -1/2 do các số hạng dương).",
+        "Tính u_1 = 125 / (1/2)^3 = 1000.",
+        "Tính u_{14} = u_1 * q^{13} = 125/1024."
+      ],
+      "methods": [
+        {
+          "method_name": "Lập tỉ số các số hạng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm công bội q và u_1",
+              "step_description": "Giải đúng q^6 = 1/64, chọn q = 1/2 và tính u_1 = 1000",
+              "expected_outcome": "$q = \\frac{1}{2}, u_1 = 1\\,000$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính số hạng thứ 14",
+              "step_description": "Tính đúng u_{14} = 1000 * (1/2)^{13} = 125/1024",
+              "expected_outcome": "$u_{14} = \\frac{125}{1\\,024}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên loại nghiệm âm q = -1/2 khi bài cho 'tất cả các số hạng đều dương'.",
+        "Nhầm số mũ của u_4 thành q^4 thay vì q^3."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B07_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 7: Cấp số nhân",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-24-trang-39-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cấp số nhân",
+        "ba số hạng liên tiếp",
+        "tính chất cấp số nhân",
+        "u_k^2 = u_{k-1} * u_{k+1}"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 7: Cấp số nhân. Bài 2.24: Tìm x sao cho x, x + 2, x + 3 là ba số hạng liên tiếp của một cấp số nhân."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm $x$ sao cho $x$, $x + 2$, $x + 3$ là ba số hạng liên tiếp của một cấp số nhân.",
+      "official_solution": "Vì $x$, $x + 2$, $x + 3$ là ba số hạng liên tiếp của một cấp số nhân nên ta có tính chất:\n$(x + 2)^2 = x(x + 3)$\n$\\Leftrightarrow x^2 + 4x + 4 = x^2 + 3x$\n$\\Leftrightarrow 4x - 3x = -4$\n$\\Leftrightarrow x = -4$.\nThử lại, với $x = -4$, ba số là $-4; -2; -1$ tạo thành một cấp số nhân có công bội $q = \\frac{1}{2}$ thỏa mãn.\nVậy $x = -4$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất của ba số hạng liên tiếp của cấp số nhân: bình phương số ở giữa bằng tích hai số hai bên.",
+      "final_answer": "$x = -4$",
+      "strategy_steps": [
+        "Áp dụng hệ thức (x + 2)^2 = x(x + 3).",
+        "Khai triển, rút gọn x^2 và giải phương trình bậc nhất tìm x = -4."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tính chất số hạng liền kề của cấp số nhân",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập phương trình",
+              "step_description": "Lập đúng phương trình (x + 2)^2 = x(x + 3)",
+              "expected_outcome": "$x^2 + 4x + 4 = x^2 + 3x$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải tìm x",
+              "step_description": "Rút gọn và giải đúng x = -4",
+              "expected_outcome": "$x = -4$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Khai triển sai hằng đẳng thức (x + 2)^2.",
+        "Nhầm lẫn tính chất cấp số nhân với tính chất cấp số cộng (nhầm thành cộng thay vì nhân)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B07_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 7: Cấp số nhân",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-25-trang-39-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cấp số nhân",
+        "tổng n số hạng đầu",
+        "S_n",
+        "công bội q"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 7: Cấp số nhân. Bài 2.25: Tính các tổng: a) 1 + 4 + 16 + ... + 4^9; b) 1/3 + 2/3 + 2^2/3 + ... + 2^{12}/3."
+    },
+    "raw_data": {
+      "raw_problem": "Tính các tổng sau:\n$a)$ $1 + 4 + 16 + 64 + \\dots + 4^9$;\n$b)$ $\\frac{1}{3} + \\frac{2}{3} + \\frac{2^2}{3} + \\dots + \\frac{2^{12}}{3}$.",
+      "official_solution": "a) Tổng $S = 1 + 4 + 16 + 64 + \\dots + 4^9 = 4^0 + 4^1 + 4^2 + \\dots + 4^9$.\nĐây là tổng của một cấp số nhân có số hạng đầu $u_1 = 1$, công bội $q = 4$ và số số hạng là $n = 9 - 0 + 1 = 10$.\nÁp dụng công thức tính tổng $n$ số hạng đầu của cấp số nhân:\n$S_{10} = \\frac{u_1(1 - q^{10})}{1 - q} = \\frac{1(1 - 4^{10})}{1 - 4} = \\frac{4^{10} - 1}{3} = \\frac{1\\,048\\,576 - 1}{3} = 349\\,525$.\n\nb) Tổng $S = \\frac{1}{3} + \\frac{2}{3} + \\frac{2^2}{3} + \\dots + \\frac{2^{12}}{3}$.\nĐây là tổng của một cấp số nhân có số hạng đầu $u_1 = \\frac{1}{3}$, công bội $q = 2$ và số số hạng là $n = 12 - 0 + 1 = 13$.\nÁp dụng công thức tính tổng:\n$S_{13} = \\frac{u_1(1 - q^{13})}{1 - q} = \\frac{\\frac{1}{3}(1 - 2^{13})}{1 - 2} = \\frac{\\frac{1}{3}(1 - 8\\,192)}{-1} = \\frac{8\\,191}{3}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính tổng n số hạng đầu của cấp số nhân: S_n = u_1(1 - q^n)/(1 - q).",
+      "final_answer": "$a)$ $349\\,525$; $b)$ $\\frac{8\\,191}{3}$",
+      "strategy_steps": [
+        "Ý a: Xác định u_1 = 1, q = 4, số số hạng n = 10, áp dụng công thức tính tổng S_{10} = 349 525.",
+        "Ý b: Xác định u_1 = 1/3, q = 2, số số hạng n = 13, áp dụng công thức tính tổng S_{13} = 8191/3."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng công thức tổng cấp số nhân",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tổng ý a",
+              "sub_question": "a",
+              "step_description": "Xác định đúng n = 10, u_1 = 1, q = 4 và tính đúng S = 349 525",
+              "expected_outcome": "$349\\,525$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tổng ý b",
+              "sub_question": "b",
+              "step_description": "Xác định đúng n = 13, u_1 = 1/3, q = 2 và tính đúng S = 8191/3",
+              "expected_outcome": "$\\frac{8\\,191}{3}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đếm nhầm số số hạng: lấy n = 9 ở câu a (quên tính số hạng 4^0 = 1, thực chất có 10 số hạng) hoặc n = 12 ở câu b.",
+        "Sai dấu khi tính mẫu số 1 - q."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B07_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 7: Cấp số nhân",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-26-trang-39-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cấp số nhân",
+        "lây lan dịch bệnh",
+        "bệnh truyền nhiễm",
+        "u_{10}"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 7: Cấp số nhân. Bài 2.26: Tuần 1 có 5 người nhiễm, mỗi người lây cho 4 người vào cuối tuần tiếp theo. Đến hết tuần 10 có bao nhiêu người bị lây?"
+    },
+    "raw_data": {
+      "raw_problem": "Các bệnh truyền nhiễm có thể lây lan rất nhanh. Giả sử có năm người bị bệnh trong tuần đầu tiên của một đợt dịch, và mỗi người bị bệnh sẽ lây bệnh cho bốn người vào cuối tuần tiếp theo. Tính đến hết tuần thứ 10 của đợt dịch, có bao nhiêu người đã bị lây bởi căn bệnh này?",
+      "official_solution": "Gọi $u_n$ là số người bị bệnh ở tuần thứ $n$.\nTheo đề bài, có 5 người bị bệnh trong tuần đầu tiên, suy ra $u_1 = 5$.\nCứ mỗi người bị bệnh sẽ lây bệnh cho 4 người vào cuối tuần tiếp theo, do đó số người bị bệnh ở mỗi tuần lập thành một cấp số nhân với công bội $q = 4$.\nĐến hết tuần thứ 10 của đợt dịch, số người bị ảnh hưởng bởi dịch bệnh là:\n$u_{10} = u_1 \\cdot q^{10-1} = u_1 \\cdot q^9 = 5 \\times 4^9 = 5 \\times 262\\,144 = 1\\,310\\,720$ (người)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô hình hóa cấp số nhân trong bài toán lây lan dịch bệnh truyền nhiễm.",
+      "final_answer": "$1\\,310\\,720$ người",
+      "strategy_steps": [
+        "Xác định dãy số biểu diễn số người nhiễm bệnh lập thành cấp số nhân với u_1 = 5 và q = 4.",
+        "Áp dụng công thức số hạng thứ 10: u_{10} = u_1 * q^9 = 1 310 720 người."
+      ],
+      "methods": [
+        {
+          "method_name": "Mô hình hóa cấp số nhân",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định u_1 và q",
+              "step_description": "Xác định đúng cấp số nhân có u_1 = 5 và công bội q = 4",
+              "expected_outcome": "$u_1 = 5, q = 4$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính số người ở tuần 10",
+              "step_description": "Tính đúng u_{10} = 5 * 4^9 = 1 310 720 người",
+              "expected_outcome": "$1\\,310\\,720$ người",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm số mũ của tuần 10 thành q^{10} thay vì q^9.",
+        "Nhầm lẫn giữa số người nhiễm ở tuần 10 với tổng số ca tích lũy."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B07_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 7: Cấp số nhân",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-27-trang-40-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cấp số nhân",
+        "tăng lương hàng năm",
+        "mức lương năm thứ sáu",
+        "u_6"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 7: Cấp số nhân. Bài 2.27: Kĩ sư lương 180 triệu/năm, tăng 5%/năm. Mức lương khi bắt đầu năm thứ sáu là bao nhiêu?"
+    },
+    "raw_data": {
+      "raw_problem": "Nếu một kĩ sư được một công ty thuê với mức lương hằng năm là 180 triệu đồng và nhận được mức tăng lương hàng năm là 5%, thì mức lương của người kĩ sư đó là bao nhiêu khi bắt đầu năm thứ sáu làm việc cho công ty?",
+      "official_solution": "Gọi $u_n$ là mức lương (triệu đồng) mà người kĩ sư nhận được ở năm thứ $n$.\nNăm đầu tiên, mức lương là $u_1 = 180$ triệu đồng.\nVì mỗi năm lương tăng thêm 5% so với năm trước đó, nên mức lương các năm lập thành một cấp số nhân với công bội:\n$q = 1 + 5\\% = 1{,}05$.\nKhi bắt đầu năm thứ sáu làm việc cho công ty, mức lương của người kĩ sư là:\n$u_6 = u_1 \\cdot q^{6-1} = u_1 \\cdot q^5 = 180 \\times (1{,}05)^5 \\approx 229{,}73$ (triệu đồng).\nVậy khi bắt đầu năm thứ sáu, mức lương của người kĩ sư là khoảng $229{,}73$ triệu đồng (khoảng 229 triệu 730 nghìn đồng)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bài toán tăng trưởng lương hàng năm theo cấp số nhân.",
+      "final_answer": "Khoảng $229{,}73$ triệu đồng",
+      "strategy_steps": [
+        "Xác định cấp số nhân có u_1 = 180 và công bội q = 1 + 5% = 1,05.",
+        "Áp dụng công thức u_6 = u_1 * q^5 để tính mức lương năm thứ sáu."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng công thức số hạng tổng quát cấp số nhân",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định công bội q và công thức u_6",
+              "step_description": "Xác định đúng q = 1,05 và thiết lập u_6 = 180 * (1,05)^5",
+              "expected_outcome": "$u_6 = 180 \\times (1{,}05)^5$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giá trị u_6",
+              "step_description": "Tính đúng kết quả và làm tròn xấp xỉ 229,73 triệu đồng",
+              "expected_outcome": "$\\approx 229{,}73$ triệu đồng",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy nhầm công bội q = 0,05 thay vì 1 + 0,05 = 1,05.",
+        "Dùng nhầm số mũ 6 thay vì n - 1 = 5."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B07_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 7: Cấp số nhân",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-28-trang-40-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cấp số nhân",
+        "tiết kiệm gửi góp hàng tháng",
+        "tích lũy tiền học đại học",
+        "lãi kép"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 7: Cấp số nhân. Bài 2.28: Mỗi tháng gửi 500 nghìn đồng, lãi 0,5%/tháng. Bắt đầu từ khi con 3 tuổi. Tính số tiền ở lần gửi thứ 180 và tuổi của con gái lúc đó."
+    },
+    "raw_data": {
+      "raw_problem": "Để tích luỹ tiền cho việc học đại học của con gái, cô Hoa quyết định hàng tháng bỏ ra 500 nghìn đồng vào tài khoản tiết kiệm, được trả lãi 0,5% cộng dồn hàng tháng. Cô bắt đầu chương trình tích lũy này khi con gái cô tròn 3 tuổi. Cô ấy sẽ tích luỹ được bao nhiêu tiên vào thời điểm gửi khoản tiền thứ 180? Lúc này con gái cô Hoa bao nhiêu tuổi?",
+      "official_solution": "Gọi $u_n$ là số tiền (triệu đồng) mà cô Hoa có trong tài khoản ở lần gửi thứ $n$ (vào đầu tháng thứ $n$).\nKí hiệu số tiền gửi mỗi tháng là $a = 0{,}5$ triệu đồng, lãi suất mỗi tháng $r = 0{,}5\\% = 0{,}005$.\n- Đầu tháng 1, số tiền là: $u_1 = a$.\n- Đầu tháng 2, số tiền cả gốc và lãi tháng trước cộng thêm khoản mới là:\n$u_2 = u_1(1 + r) + a = a(1 + r) + a$.\n- Đầu tháng 3, số tiền là:\n$u_3 = u_2(1 + r) + a = a(1 + r)^2 + a(1 + r) + a$.\n- Tương tự, vào thời điểm gửi khoản tiền thứ $n$ (đầu tháng thứ $n$):\n$u_n = a[(1 + r)^{n-1} + (1 + r)^{n-2} + \\dots + (1 + r) + 1] = a \\cdot \\frac{(1 + r)^n - 1}{(1 + r) - 1} = a \\frac{(1 + r)^n - 1}{r}$.\nVào thời điểm gửi khoản tiền thứ 180 ($n = 180$):\n$u_{180} = 0{,}5 \\times \\frac{(1 + 0{,}005)^{180} - 1}{0{,}005} \\approx 145{,}41$ (triệu đồng).\nThời gian từ lúc bắt đầu gửi đến lần thứ 180 là 180 tháng, tương ứng với $180 : 12 = 15$ năm.\nKhi đó, tuổi của con gái cô Hoa là: $3 + 15 = 18$ (tuổi)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bài toán gửi tiết kiệm tích lũy định kì (niên kim đầu kì/cuối kì) ứng dụng tổng cấp số nhân.",
+      "final_answer": "Khoảng $145{,}41$ triệu đồng; con gái cô Hoa $18$ tuổi",
+      "strategy_steps": [
+        "Thiết lập công thức tổng số tiền u_n sau n lần gửi dựa trên tổng cấp số nhân u_n = a * ((1+r)^n - 1) / r.",
+        "Thay a = 0,5 triệu đồng, r = 0,5%, n = 180 tính u_{180} ≈ 145,41 triệu đồng.",
+        "Tính tuổi con gái cô Hoa: 3 + 180 / 12 = 18 tuổi."
+      ],
+      "methods": [
+        {
+          "method_name": "Thiết lập mô hình tổng cấp số nhân",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập công thức tích lũy u_n",
+              "step_description": "Xây dựng đúng công thức u_n = a * ((1+r)^n - 1) / r",
+              "expected_outcome": "$u_n = a\\frac{(1 + r)^n - 1}{r}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính số tiền tích lũy u_180",
+              "step_description": "Thay số và tính đúng u_{180} ≈ 145,41 triệu đồng",
+              "expected_outcome": "$\\approx 145{,}41$ triệu đồng",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính tuổi con gái",
+              "step_description": "Tính đúng tuổi của con gái lúc đó là 18 tuổi",
+              "expected_outcome": "$18$ tuổi",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa thời điểm vừa gửi khoản tiền thứ 180 với thời điểm kết thúc tháng thứ 180 (có nhân thêm 1+r hay không).",
+        "Quên cộng thêm 3 tuổi ban đầu của người con."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B07_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 7: Cấp số nhân",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-29-trang-40-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cấp số nhân",
+        "hình vuông lồng nhau",
+        "tam giác tô màu",
+        "tổng diện tích"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 7: Cấp số nhân. Bài 2.29: Hình vuông cạnh 16 cm. Nối trung điểm các cạnh tạo hình vuông mới, tô màu 2 tam giác ở góc. Lặp lại 5 lần nữa, tính tổng diện tích phần tô màu."
+    },
+    "raw_data": {
+      "raw_problem": "Các cạnh của hình vuông ban đầu có chiều dài 16 cm. Một hình vuông mới được hình thành bằng cách nối các điểm giữa của các cạnh của hình vuông ban đầu và hai trong số các hình tam giác kết quả được tô màu (hình vẽ dưới). Nếu quá trình này được lặp lại năm lần nữa, hãy xác định tổng diện tích của vùng được tô màu.",
+      "official_solution": "Gọi $a = 16\\text{ cm}$ là độ dài cạnh hình vuông ban đầu.\nỞ mỗi bước, hai tam giác được tô màu là hai tam giác vuông cân có cạnh góc vuông bằng một nửa cạnh hình vuông tại bước đó.\n- Ở lần 1: Độ dài cạnh tam giác vuông cân là $\\frac{a}{2}$. Diện tích hai tam giác tô màu là:\n$u_1 = 2 \\times \\left[\\frac{1}{2} \\left(\\frac{a}{2}\\right)^2\\right] = \\frac{a^2}{4} = \\frac{16^2}{4} = 64\\text{ cm}^2$.\nĐộ dài cạnh hình vuông mới tạo thành là $\\sqrt{\\left(\\frac{a}{2}\\right)^2 + \\left(\\frac{a}{2}\\right)^2} = \\frac{a\\sqrt{2}}{2}$.\n- Ở lần 2: Diện tích hình vuông giảm đi một nửa, do đó diện tích hai tam giác tô màu là:\n$u_2 = \\frac{u_1}{2} = 32\\text{ cm}^2$.\nCứ tiếp tục như vậy, diện tích hai tam giác tô màu ở mỗi lần lập thành một cấp số nhân có số hạng đầu $u_1 = 64\\text{ cm}^2$ và công bội $q = \\frac{1}{2}$.\nTổng diện tích vùng được tô màu sau 5 lần thực hiện (hoặc 6 lần nếu tính cả lần đầu và 5 lần lặp lại, theo lời giải VietJack tính tổng 5 lần thực hiện):\n$S_5 = u_1 \\frac{1 - q^5}{1 - q} = 64 \\times \\frac{1 - \\left(\\frac{1}{2}\\right)^5}{1 - \\frac{1}{2}} = 64 \\times \\frac{1 - \\frac{1}{32}}{\\frac{1}{2}} = 128 \\times \\frac{31}{32} = 124\\text{ cm}^2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng hình học fractal cấp số nhân để tính tổng diện tích các phần tô màu liên tiếp.",
+      "final_answer": "$124\\text{ cm}^2$ (hoặc $126\\text{ cm}^2$ nếu tính đủ 6 lần)",
+      "strategy_steps": [
+        "Tính diện tích hai tam giác được tô màu ở lần đầu tiên u_1 = 64 cm^2.",
+        "Chứng minh diện tích tô màu ở các lần tiếp theo giảm một nửa, tức lập thành cấp số nhân với q = 1/2.",
+        "Áp dụng công thức tổng cấp số nhân S_5 = 124 cm^2."
+      ],
+      "methods": [
+        {
+          "method_name": "Mô hình hóa cấp số nhân trong hình học",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính u_1 và xác định công bội q",
+              "step_description": "Tính đúng diện tích lần đầu u_1 = 64 cm^2 và công bội q = 1/2",
+              "expected_outcome": "$u_1 = 64\\text{ cm}^2, q = \\frac{1}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tổng diện tích",
+              "step_description": "Tính đúng tổng diện tích S_5 = 124 cm^2 (hoặc S_6 = 126 cm^2)",
+              "expected_outcome": "$S = 124\\text{ cm}^2$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính nhầm diện tích của 1 tam giác thay vì cả 2 tam giác tô màu ở mỗi bước.",
+        "Nhầm lẫn công bội diện tích là 1/4 thay vì 1/2 (vì diện tích hình vuông nội tiếp bằng 1/2 diện tích hình vuông ngoại tiếp)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B07_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 7: Cấp số nhân",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-30-trang-40-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cấp số nhân",
+        "trung bình nhân",
+        "chèn k trung bình nhân",
+        "công bội q"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 7: Cấp số nhân. Bài 2.30: Chèn k trung bình nhân. a) Chèn 2 trung bình nhân giữa 3 và 24; b) Chèn 3 trung bình nhân giữa 2,25 và 576."
+    },
+    "raw_data": {
+      "raw_problem": "Nếu $p$, $m$ và $q$ lập thành một cấp số nhân thì dễ thấy $m^2 = p \\cdot q$. Số $m$ được gọi là trung bình nhân của $p$ và $q$. Cho hai số $p$ và $q$, nếu ta tìm được $k$ số khác $m_1, m_2, \\dots, m_k$ sao cho $p, m_1, m_2, \\dots, m_k, q$ lập thành một cấp số nhân thì chúng ta nói rằng đã “chèn $k$ trung bình nhân vào giữa $p$ và $q$”. Hãy\n$a)$ Chèn hai trung bình nhân vào giữa 3 và 24;\n$b)$ Chèn ba trung bình nhân vào giữa 2,25 và 576.",
+      "official_solution": "a) Chèn hai trung bình nhân vào giữa 3 và 24, ta được cấp số nhân có $2 + 2 = 4$ số hạng với $u_1 = 3$ và số hạng thứ tư $u_4 = 24$.\nTheo công thức số hạng tổng quát:\n$u_4 = u_1 q^3 \\Leftrightarrow 24 = 3q^3 \\Leftrightarrow q^3 = 8 \\Leftrightarrow q = 2$.\nCác số xen giữa là:\n$u_2 = u_1 q = 3 \\times 2 = 6$;\n$u_3 = u_2 q = 6 \\times 2 = 12$.\nVậy hai trung bình nhân cần chèn là $6$ và $12$ (cấp số nhân là $3, 6, 12, 24$).\n\nb) Chèn ba trung bình nhân vào giữa 2,25 và 576, ta được cấp số nhân có $3 + 2 = 5$ số hạng với $u_1 = 2{,}25$ và số hạng thứ năm $u_5 = 576$.\nTheo công thức số hạng tổng quát:\n$u_5 = u_1 q^4 \\Leftrightarrow 576 = 2{,}25 q^4 \\Leftrightarrow q^4 = \\frac{576}{2{,}25} = 256 \\Leftrightarrow q = \\pm 4$.\n- Với $q = 4$, ta có các số hạng xen giữa:\n$u_2 = 2{,}25 \\times 4 = 9$;\n$u_3 = 9 \\times 4 = 36$;\n$u_4 = 36 \\times 4 = 144$.\nCấp số nhân là $2{,}25; 9; 36; 144; 576$.\n- Với $q = -4$, ta có các số hạng xen giữa:\n$u_2 = 2{,}25 \\times (-4) = -9$;\n$u_3 = (-9) \\times (-4) = 36$;\n$u_4 = 36 \\times (-4) = -144$.\nCấp số nhân là $2{,}25; -9; 36; -144; 576$.\nVậy có hai bộ ba trung bình nhân có thể chèn là: $(9; 36; 144)$ hoặc $(-9; 36; -144)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khái niệm chèn k trung bình nhân vào giữa hai số bằng cách thiết lập cấp số nhân gồm k + 2 số hạng.",
+      "final_answer": "$a)$ $6$ và $12$; $b)$ $(9, 36, 144)$ hoặc $(-9, 36, -144)$",
+      "strategy_steps": [
+        "Ý a: Thiết lập cấp số nhân gồm 4 số hạng với u_1 = 3, u_4 = 24, tìm q = 2 và tính u_2 = 6, u_3 = 12.",
+        "Ý b: Thiết lập cấp số nhân gồm 5 số hạng với u_1 = 2,25, u_5 = 576, tìm q = ±4 và tính hai trường hợp của 3 số xen giữa."
+      ],
+      "methods": [
+        {
+          "method_name": "Tìm công bội q của cấp số nhân có k + 2 số hạng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chèn hai trung bình nhân ý a",
+              "sub_question": "a",
+              "step_description": "Tìm đúng q = 2 và hai số cần chèn là 6 và 12",
+              "expected_outcome": "$6$ và $12$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chèn ba trung bình nhân ý b",
+              "sub_question": "b",
+              "step_description": "Tìm đúng q = ±4 và hai bộ ba số cần chèn là (9, 36, 144) và (-9, 36, -144)",
+              "expected_outcome": "$(9, 36, 144)$ hoặc $(-9, 36, -144)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên trường hợp công bội âm q = -4 ở ý b (vì q^4 = 256 có hai nghiệm thực ±4).",
+        "Nhầm số số hạng là k thay vì k + 2."
+      ]
+    }
+  }
+]

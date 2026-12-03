@@ -1,0 +1,512 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B25_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 25: Hai mặt phẳng vuông góc",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-19-trang-34-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tứ diện đều",
+        "hai mặt phẳng vuông góc",
+        "góc giữa hai mặt phẳng",
+        "côsin góc giữa hai mặt phẳng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 25: Hai mặt phẳng vuông góc. Bài 7.19: Cho tứ diện đều ABCD cạnh a, M là trung điểm CD, AH vuông góc BM tại H. Chứng minh AH vuông góc (BCD), tính côsin góc giữa (BCD) và (ACD)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ diện đều $ABCD$ có độ dài các cạnh bằng $a$. Gọi $M$ là trung điểm của $CD$, kẻ $AH$ vuông góc với $BM$ tại $H$.\na) Chứng minh rằng $AH \\perp (BCD)$.\nb) Tính côsin của góc giữa mặt phẳng $(BCD)$ và mặt phẳng $(ACD)$.",
+      "official_solution": "a) Vì $M$ là trung điểm của $CD$ và tam giác $BCD$ đều nên $BM \\perp CD$.\nTương tự tam giác $ACD$ đều nên $AM \\perp CD$.\nDo đó $CD \\perp (ABM) \\implies CD \\perp AH$.\nMà $AH \\perp BM$ (giả thiết) nên $AH \\perp (BCD)$.\nb) Vì $AM \\perp CD$ và $BM \\perp CD$ nên góc giữa hai mặt phẳng $(BCD)$ và $(ACD)$ bằng góc giữa hai đường thẳng $AM$ và $BM$, mà $(AM, BM) = \\widehat{AMB}$.\nVì tam giác $BCD$ đều cạnh $a$ nên $BM = \\frac{a\\sqrt{3}}{2}$, $H$ là trọng tâm tam giác $BCD$ nên $HM = \\frac{1}{3}BM = \\frac{a\\sqrt{3}}{6}$.\nTam giác $ACD$ đều cạnh $a$ nên $AM = \\frac{a\\sqrt{3}}{2}$.\nXét tam giác $AHM$ vuông tại $H$, ta có:\n$\\cos \\widehat{AMB} = \\cos \\widehat{AMH} = \\frac{HM}{AM} = \\frac{\\frac{a\\sqrt{3}}{6}}{\\frac{a\\sqrt{3}}{2}} = \\frac{1}{3}$.\nVậy côsin của góc giữa mặt phẳng $(BCD)$ và mặt phẳng $(ACD)$ bằng $\\frac{1}{3}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đường thẳng vuông góc với mặt phẳng và góc giữa hai mặt phẳng có chung giao tuyến.",
+      "final_answer": "a) Đã chứng minh $AH \\perp (BCD)$; b) Côsin của góc giữa $(BCD)$ và $(ACD)$ bằng $\\frac{1}{3}$",
+      "strategy_steps": [
+        "Ý a: Chứng minh $CD \\perp (ABM) \\implies CD \\perp AH$, kết hợp $AH \\perp BM$ suy ra $AH \\perp (BCD)$.",
+        "Ý b: Xác định góc giữa hai mặt phẳng là góc AMB (do AM và BM cùng vuông góc giao tuyến CD), tính côsin trong tam giác vuông AHM."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tính chất tứ diện đều và góc phẳng của góc nhị diện",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh AH vuông góc (BCD)",
+              "sub_question": "a",
+              "step_description": "Chứng minh $CD \\perp BM$ và $CD \\perp AM \\implies CD \\perp (ABM) \\implies CD \\perp AH$. Kết hợp $AH \\perp BM$ suy ra $AH \\perp (BCD)$.",
+              "expected_outcome": "$AH \\perp (BCD)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính côsin góc giữa (BCD) và (ACD)",
+              "sub_question": "b",
+              "step_description": "Xác định góc giữa hai mặt phẳng là $\\widehat{AMB}$. Tính $HM = \\frac{a\\sqrt{3}}{6}$, $AM = \\frac{a\\sqrt{3}}{2}$ và $\\cos\\widehat{AMB} = \\frac{HM}{AM} = \\frac{1}{3}$.",
+              "expected_outcome": "$\\cos((BCD), (ACD)) = \\frac{1}{3}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên chứng minh $CD \\perp (ABM)$ trước khi kết luận $CD \\perp AH$.",
+        "Tính nhầm tỉ số độ dài đoạn HM (H là trọng tâm tam giác đều BCD)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B25_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 25: Hai mặt phẳng vuông góc",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-20-trang-34-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tứ diện",
+        "hai tam giác cân chung đáy",
+        "hai mặt phẳng vuông góc",
+        "đường thẳng vuông góc mặt phẳng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 25: Hai mặt phẳng vuông góc. Bài 7.20: Tứ diện ABCD có AC = BC, AD = BD. M là trung điểm AB. Chứng minh rằng (CDM) vuông góc (ABC) và (CDM) vuông góc (ABD)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ diện $ABCD$ có $AC = BC$, $AD = BD$. Gọi $M$ là trung điểm của $AB$. Chứng minh rằng $(CDM) \\perp (ABC)$ và $(CDM) \\perp (ABD)$.",
+      "official_solution": "Xét tam giác $ABC$ có $AC = BC$ nên tam giác $ABC$ cân tại $C$, mà $CM$ là trung tuyến nên $CM$ là đường cao hay $CM \\perp AB$.\nXét tam giác $ADB$ có $AD = BD$ nên tam giác $ABD$ cân tại $D$, mà $DM$ là trung tuyến nên $DM$ là đường cao hay $DM \\perp AB$.\nDo đó $AB \\perp (CDM)$.\nMà $AB \\subset (ABC)$ nên $(CDM) \\perp (ABC)$.\nLại có $AB \\subset (ABD)$ nên $(CDM) \\perp (ABD)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện để hai mặt phẳng vuông góc: một mặt phẳng chứa đường thẳng vuông góc với mặt phẳng kia.",
+      "final_answer": "Đã chứng minh $(CDM) \\perp (ABC)$ và $(CDM) \\perp (ABD)$",
+      "strategy_steps": [
+        "Chứng minh $AB \\perp CM$ và $AB \\perp DM$ từ tính chất tam giác cân.",
+        "Suy ra $AB \\perp (CDM)$.",
+        "Vì AB lần lượt chứa trong (ABC) và (ABD) nên cả hai mặt phẳng này đều vuông góc với (CDM)."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng định lí hai mặt phẳng vuông góc",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh AB vuông góc (CDM)",
+              "step_description": "Chứng minh $CM \\perp AB$ (do $\\triangle ABC$ cân tại C) và $DM \\perp AB$ (do $\\triangle ABD$ cân tại D), suy ra $AB \\perp (CDM)$.",
+              "expected_outcome": "$AB \\perp (CDM)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kết luận hai mặt phẳng vuông góc",
+              "step_description": "Vì $AB \\subset (ABC) \\implies (CDM) \\perp (ABC)$; và $AB \\subset (ABD) \\implies (CDM) \\perp (ABD)$.",
+              "expected_outcome": "$(CDM) \\perp (ABC)$ và $(CDM) \\perp (ABD)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ chỉ ra $AB \\perp CM$ mà chưa chứng minh $AB \\perp (CDM)$.",
+        "Nhầm lẫn các cạnh đáy của tam giác cân."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B25_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 25: Hai mặt phẳng vuông góc",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-21-trang-34-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình chóp đáy hình thoi",
+        "hai mặt phẳng vuông góc",
+        "góc giữa hai mặt phẳng",
+        "đường cao hình chóp"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 25: Hai mặt phẳng vuông góc. Bài 7.21: S.ABCD đáy hình thoi tâm O cạnh a, góc BAD=60, SA vuông góc đáy, SA = a căn 6 / 2, OH vuông góc SC. Chứng minh (SBD) vuông góc (SAC), (SBC) vuông góc (BDH), (SBC) vuông góc (SCD)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi tâm $O$, cạnh bằng $a$, góc $BAD$ bằng $60^\\circ$. Kẻ $OH$ vuông góc với $SC$ tại $H$. Biết $SA \\perp (ABCD)$ và $SA = \\frac{a\\sqrt{6}}{2}$. Chứng minh rằng:\na) $(SBD) \\perp (SAC)$;\nb) $(SBC) \\perp (BDH)$;\nc) $(SBC) \\perp (SCD)$.",
+      "official_solution": "a) Ta có $SA \\perp (ABCD) \\implies SA \\perp BD$, mà $BD \\perp AC$ (do $ABCD$ là hình thoi).\nDo đó $BD \\perp (SAC)$. Mà $BD \\subset (SBD)$ nên $(SBD) \\perp (SAC)$.\nb) Vì $BD \\perp (SAC)$ nên $BD \\perp SC$, mà $SC \\perp OH$ (giả thiết) nên $SC \\perp (BDH)$.\nVì $SC \\subset (SBC)$ nên $(SBC) \\perp (BDH)$.\nc) Tam giác $ABD$ có $AB = AD = a$ và $\\widehat{BAD} = 60^\\circ$ nên tam giác $ABD$ đều $\\implies BD = a$.\nVì $ABCD$ là hình thoi nên $AC$ là phân giác $\\widehat{BAD} \\implies \\widehat{DAO} = 30^\\circ$.\nXét tam giác $ADO$ vuông tại $O$, có $AO = AD \\cdot \\cos 30^\\circ = \\frac{a\\sqrt{3}}{2} \\implies AC = a\\sqrt{3}$, $CO = \\frac{a\\sqrt{3}}{2}$.\nXét tam giác $SAC$ vuông tại $A$, có $SC = \\sqrt{SA^2 + AC^2} = \\sqrt{\\frac{6a^2}{4} + 3a^2} = \\frac{3a\\sqrt{2}}{2}$.\nVì $\\triangle CHO \\backsim \\triangle CAS$ (g-g) nên $\\frac{HO}{AS} = \\frac{CO}{CS} \\implies HO = \\frac{CO \\cdot AS}{CS} = \\frac{\\frac{a\\sqrt{3}}{2} \\cdot \\frac{a\\sqrt{6}}{2}}{\\frac{3a\\sqrt{2}}{2}} = \\frac{a}{2}$.\nDo đó trong tam giác $BDH$, trung tuyến $HO = \\frac{a}{2} = \\frac{BD}{2}$, suy ra tam giác $BDH$ vuông tại $H$, tức $\\widehat{BHD} = 90^\\circ$.\nVì $SC \\perp (BDH)$ nên $BH \\perp SC$ và $DH \\perp SC$.\nDo đó góc giữa hai mặt phẳng $(SBC)$ và $(SCD)$ là góc giữa hai đường thẳng $BH$ và $DH$, mà $(BH, DH) = \\widehat{BHD} = 90^\\circ$.\nVậy $(SBC) \\perp (SCD)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quan hệ vuông góc giữa đường thẳng và mặt phẳng, điều kiện hai mặt phẳng vuông góc, xác định góc giữa hai mặt phẳng.",
+      "final_answer": "a) Đã chứng minh $(SBD) \\perp (SAC)$; b) Đã chứng minh $(SBC) \\perp (BDH)$; c) Đã chứng minh $(SBC) \\perp (SCD)$",
+      "strategy_steps": [
+        "Ý a: Chứng minh $BD \\perp (SAC)$, suy ra $(SBD) \\perp (SAC)$.",
+        "Ý b: Chứng minh $SC \\perp (BDH)$, suy ra $(SBC) \\perp (BDH)$.",
+        "Ý c: Tính độ dài HO bằng tam giác đồng dạng, chỉ ra $HO = BD/2 \\implies \\widehat{BHD} = 90^\\circ$, từ đó suy ra $(SBC) \\perp (SCD)$."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng điều kiện vuông góc và góc phẳng của góc nhị diện",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh (SBD) vuông góc (SAC)",
+              "sub_question": "a",
+              "step_description": "Chứng minh $BD \\perp SA$ và $BD \\perp AC \\implies BD \\perp (SAC) \\implies (SBD) \\perp (SAC)$.",
+              "expected_outcome": "$(SBD) \\perp (SAC)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh (SBC) vuông góc (BDH)",
+              "sub_question": "b",
+              "step_description": "Từ $BD \\perp (SAC) \\implies BD \\perp SC$. Kết hợp $SC \\perp OH$ suy ra $SC \\perp (BDH) \\implies (SBC) \\perp (BDH)$.",
+              "expected_outcome": "$(SBC) \\perp (BDH)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chứng minh (SBC) vuông góc (SCD)",
+              "sub_question": "c",
+              "step_description": "Tính $HO = \\frac{a}{2} = \\frac{BD}{2}$ suy ra $\\triangle BHD$ vuông tại H. Do $BH \\perp SC, DH \\perp SC$ nên góc giữa (SBC) và (SCD) bằng $90^\\circ$, suy ra $(SBC) \\perp (SCD)$.",
+              "expected_outcome": "$(SBC) \\perp (SCD)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai cạnh SC hoặc HO do nhầm lẫn tỉ số đồng dạng.",
+        "Quên chứng minh $SC \\perp DH$ khi xác định góc phẳng giữa (SBC) và (SCD)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B25_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 25: Hai mặt phẳng vuông góc",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-22-trang-34-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình chóp đều",
+        "côsin góc giữa hai mặt phẳng",
+        "mặt bên và mặt đáy",
+        "hai mặt bên kề nhau"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 25: Hai mặt phẳng vuông góc. Bài 7.22: Cho hình chóp đều S.ABCD có tất cả các cạnh bằng a. Tính côsin góc giữa (SAB) và (ABCD); côsin góc giữa (SAB) và (SBC)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp đều $S.ABCD$ có tất cả các cạnh bằng $a$. Tính côsin góc giữa hai mặt phẳng sau:\na) Mặt phẳng $(SAB)$ và mặt phẳng $(ABCD)$;\nb) Mặt phẳng $(SAB)$ và mặt phẳng $(SBC)$.",
+      "official_solution": "a) Gọi $O$ là giao điểm của $AC$ và $BD$, vì $S.ABCD$ đều nên $SO \\perp (ABCD)$.\nKẻ $OH \\perp AB$ tại $H$, do $SO \\perp AB$ nên $AB \\perp (SOH) \\implies AB \\perp SH$.\nDo đó góc giữa $(SAB)$ và $(ABCD)$ bằng góc giữa $SH$ và $OH$, mà $(SH, OH) = \\widehat{SHO}$.\nVì $O$ là tâm hình vuông $ABCD$ nên $OH = \\frac{BC}{2} = \\frac{a}{2}$.\nTam giác $SAB$ đều cạnh $a$ nên $SH = \\frac{a\\sqrt{3}}{2}$.\nXét tam giác $SHO$ vuông tại $O$, có: $\\cos \\widehat{SHO} = \\frac{OH}{SH} = \\frac{\\frac{a}{2}}{\\frac{a\\sqrt{3}}{2}} = \\frac{\\sqrt{3}}{3}$.\nVậy côsin góc giữa mặt phẳng $(SAB)$ và $(ABCD)$ là $\\frac{\\sqrt{3}}{3}$.\nb) Gọi $K$ là trung điểm của $SB$.\nVì tam giác $SAB$ đều nên trung tuyến $AK$ là đường cao $\\implies AK \\perp SB$.\nVì tam giác $SBC$ đều nên trung tuyến $CK$ là đường cao $\\implies CK \\perp SB$.\nDo đó góc giữa $(SAB)$ và $(SBC)$ bằng góc giữa hai đường thẳng $AK$ và $CK$.\nTa có $AK = CK = \\frac{a\\sqrt{3}}{2}$ và $AC = a\\sqrt{2}$.\nÁp dụng định lí côsin trong tam giác $ACK$, ta có:\n$\\cos \\widehat{AKC} = \\frac{AK^2 + CK^2 - AC^2}{2 \\cdot AK \\cdot CK} = \\frac{\\frac{3a^2}{4} + \\frac{3a^2}{4} - 2a^2}{2 \\cdot \\frac{3a^2}{4}} = \\frac{-\\frac{a^2}{2}}{\\frac{3a^2}{2}} = -\\frac{1}{3}$.\nSuy ra $\\cos(AK, CK) = |\\cos \\widehat{AKC}| = \\frac{1}{3}$.\nVậy côsin góc giữa mặt phẳng $(SAB)$ và mặt phẳng $(SBC)$ bằng $\\frac{1}{3}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cách xác định góc giữa hai mặt phẳng: góc giữa hai đường thẳng cùng vuông góc với giao tuyến tại một điểm.",
+      "final_answer": "a) Côsin góc giữa $(SAB)$ và $(ABCD)$ bằng $\\frac{\\sqrt{3}}{3}$; b) Côsin góc giữa $(SAB)$ và $(SBC)$ bằng $\\frac{1}{3}$",
+      "strategy_steps": [
+        "Ý a: Dựng góc giữa mặt bên và đáy bằng cách kẻ đường cao mặt bên SH và đoạn nối tâm OH, tính côsin trong tam giác vuông SOH.",
+        "Ý b: Lấy trung điểm K của giao tuyến SB, chứng minh $AK \\perp SB$ và $CK \\perp SB$, tính côsin góc AKC bằng định lí côsin rồi lấy trị tuyệt đối."
+      ],
+      "methods": [
+        {
+          "method_name": "Xác định góc phẳng của góc nhị diện và áp dụng hệ thức lượng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính côsin góc giữa (SAB) và (ABCD)",
+              "sub_question": "a",
+              "step_description": "Xác định góc giữa (SAB) và (ABCD) là $\\widehat{SHO}$. Tính $OH = \\frac{a}{2}, SH = \\frac{a\\sqrt{3}}{2}$ và $\\cos\\widehat{SHO} = \\frac{\\sqrt{3}}{3}$.",
+              "expected_outcome": "$\\cos((SAB), (ABCD)) = \\frac{\\sqrt{3}}{3}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính côsin góc giữa (SAB) và (SBC)",
+              "sub_question": "b",
+              "step_description": "Gọi K là trung điểm SB, chứng minh góc giữa hai mặt phẳng là góc giữa AK và CK. Áp dụng định lí côsin tính $\\cos\\widehat{AKC} = -\\frac{1}{3} \\implies \\cos((SAB), (SBC)) = \\frac{1}{3}$.",
+              "expected_outcome": "$\\cos((SAB), (SBC)) = \\frac{1}{3}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên lấy giá trị tuyệt đối của côsin khi góc tam giác $\\widehat{AKC}$ là góc tù (góc giữa hai mặt phẳng luôn không vượt quá 90 độ).",
+        "Tính sai độ dài AC của hình vuông đáy."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B25_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 25: Hai mặt phẳng vuông góc",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-23-trang-34-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình lập phương",
+        "góc giữa hai mặt phẳng",
+        "góc nhị diện",
+        "định lí côsin"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 25: Hai mặt phẳng vuông góc. Bài 7.23: Cho hình lập phương ABCD.A'B'C'D' cạnh a. Tính côsin góc giữa (A'BD) và (ABCD); tính côsin số đo góc nhị diện [A', BD, C']."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$.\na) Tính côsin của góc giữa hai mặt phẳng $(A'BD)$ và $(ABCD)$.\nb) Tính côsin của số đo góc nhị diện $[A', BD, C']$.",
+      "official_solution": "a) Gọi $O$ là giao điểm của $AC$ và $BD$, suy ra $O$ là trung điểm của $AC$, $BD$.\nVì $ABCD$ là hình vuông nên $AO \\perp BD$.\nXét tam giác $A'AB$ và $A'AD$ vuông tại $A$, có $A'B = A'D = a\\sqrt{2}$.\nDo đó tam giác $A'BD$ cân tại $A'$, có trung tuyến $A'O$ đồng thời là đường cao $\\implies A'O \\perp BD$.\nKhi đó góc giữa hai mặt phẳng $(A'BD)$ và $(ABCD)$ bằng góc giữa $AO$ và $A'O$, mà $(AO, A'O) = \\widehat{AOA'}$.\nTa có $AO = \\frac{a\\sqrt{2}}{2}$, $A'A = a$.\nXét tam giác $A'AO$ vuông tại $A$, có: $A'O = \\sqrt{AA'^2 + AO^2} = \\frac{a\\sqrt{6}}{2}$.\n$\\cos \\widehat{AOA'} = \\frac{AO}{A'O} = \\frac{\\frac{a\\sqrt{2}}{2}}{\\frac{a\\sqrt{6}}{2}} = \\frac{\\sqrt{3}}{3}$.\nVậy côsin của góc giữa hai mặt phẳng $(A'BD)$ và $(ABCD)$ bằng $\\frac{\\sqrt{3}}{3}$.\nb) Tương tự, tam giác $C'BD$ cân tại $C'$ có $C'O \\perp BD$.\nVì $A'O \\perp BD$ và $C'O \\perp BD$ nên góc phẳng của góc nhị diện $[A', BD, C']$ là $\\widehat{A'OC'}$.\nTa có $OA' = OC' = \\frac{a\\sqrt{6}}{2}$ và $A'C' = a\\sqrt{2}$.\nÁp dụng định lí côsin trong tam giác $A'OC'$:\n$\\cos \\widehat{A'OC'} = \\frac{OA'^2 + OC'^2 - A'C'^2}{2 \\cdot OA' \\cdot OC'} = \\frac{\\frac{6a^2}{4} + \\frac{6a^2}{4} - 2a^2}{2 \\cdot \\frac{6a^2}{4}} = \\frac{a^2}{3a^2} = \\frac{1}{3}$.\nVậy côsin của số đo góc nhị diện $[A', BD, C']$ bằng $\\frac{1}{3}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định góc giữa hai mặt phẳng và số đo góc nhị diện thông qua góc phẳng vuông góc với cạnh nhị diện.",
+      "final_answer": "a) Côsin của góc giữa $(A'BD)$ và $(ABCD)$ bằng $\\frac{\\sqrt{3}}{3}$; b) Côsin của số đo góc nhị diện $[A', BD, C']$ bằng $\\frac{1}{3}$",
+      "strategy_steps": [
+        "Ý a: Tìm giao tuyến BD, chỉ ra $AO \\perp BD$ và $A'O \\perp BD$, góc giữa hai mặt phẳng là góc AOA', tính côsin trong tam giác vuông AOA'.",
+        "Ý b: Chỉ ra $C'O \\perp BD$, góc nhị diện $[A', BD, C']$ là góc A'OC', dùng định lí côsin trong tam giác A'OC' để tính."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng góc phẳng của góc nhị diện",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính côsin góc giữa (A'BD) và (ABCD)",
+              "sub_question": "a",
+              "step_description": "Chứng minh $AO \\perp BD$ và $A'O \\perp BD$, xác định góc là $\\widehat{AOA'}$. Tính $AO = \\frac{a\\sqrt{2}}{2}, A'O = \\frac{a\\sqrt{6}}{2}$ và $\\cos\\widehat{AOA'} = \\frac{\\sqrt{3}}{3}$.",
+              "expected_outcome": "$\\cos((A'BD), (ABCD)) = \\frac{\\sqrt{3}}{3}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính côsin số đo góc nhị diện [A', BD, C']",
+              "sub_question": "b",
+              "step_description": "Chứng minh $C'O \\perp BD$, suy ra góc phẳng nhị diện là $\\widehat{A'OC'}$. Áp dụng định lí côsin cho $\\triangle A'OC'$ tính được $\\cos\\widehat{A'OC'} = \\frac{1}{3}$.",
+              "expected_outcome": "$\\cos[A', BD, C'] = \\frac{1}{3}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm góc giữa hai mặt phẳng với góc nhị diện (góc giữa hai mặt phẳng luôn nhọn hoặc vuông, góc nhị diện có thể tù).",
+        "Tính sai độ dài đường chéo mặt A'C'."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B25_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 25: Hai mặt phẳng vuông góc",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-24-trang-34-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình chóp đáy hình vuông",
+        "hai mặt bên cùng vuông góc đáy",
+        "góc nhị diện",
+        "côsin góc nhị diện"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 25: Hai mặt phẳng vuông góc. Bài 7.24: Cho hình chóp S.ABCD đáy ABCD hình vuông cạnh a, (SAB) vuông góc (ABCD), (SAD) vuông góc (ABCD) và SA = a. Tính côsin số đo góc nhị diện [S, BD, C] và [B, SC, D]."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, biết $(SAB) \\perp (ABCD)$, $(SAD) \\perp (ABCD)$ và $SA = a$. Tính côsin của số đo góc nhị diện $[S, BD, C]$ và góc nhị diện $[B, SC, D]$.",
+      "official_solution": "1) Vì $(SAB) \\perp (ABCD)$ và $(SAD) \\perp (ABCD)$ nên giao tuyến $SA \\perp (ABCD)$.\nGọi $O$ là giao điểm của $AC$ và $BD$.\nTa có $BD \\perp AC$ và $BD \\perp SA$ nên $BD \\perp (SAC) \\implies BD \\perp SO$.\nVì $SO \\perp BD$ và $CO \\perp BD$ nên góc nhị diện $[S, BD, C]$ có góc phẳng là $\\widehat{SOC}$.\nXét tam giác $SAO$ vuông tại $A$, có $AO = \\frac{a\\sqrt{2}}{2}, SA = a \\implies SO = \\sqrt{a^2 + \\frac{a^2}{2}} = \\frac{a\\sqrt{6}}{2}$.\nTa có $\\cos \\widehat{SOA} = \\frac{AO}{SO} = \\frac{\\frac{a\\sqrt{2}}{2}}{\\frac{a\\sqrt{6}}{2}} = \\frac{\\sqrt{3}}{3}$.\nVì $\\widehat{SOC} = 180^\\circ - \\widehat{SOA}$ nên $\\cos \\widehat{SOC} = -\\cos \\widehat{SOA} = -\\frac{\\sqrt{3}}{3}$.\nVậy côsin của số đo góc nhị diện $[S, BD, C]$ bằng $-\\frac{\\sqrt{3}}{3}$.\n\n2) Kẻ $BM \\perp SC$ tại $M$.\nVì $BD \\perp (SAC)$ nên $BD \\perp SC$, kết hợp với $BM \\perp SC$ suy ra $SC \\perp (BDM) \\implies SC \\perp DM$.\nDo đó góc phẳng của góc nhị diện $[B, SC, D]$ là $\\widehat{BMD}$.\nDo tính đối xứng qua mặt phẳng $(SAC)$, ta có $\\triangle SAB = \\triangle SAD$ nên $SB = SD = \\sqrt{SA^2 + AB^2} = a\\sqrt{2}$.\nTrong tam giác vuông $SBC$ vuông tại $B$ (vì $BC \\perp (SAB)$), có $SB = a\\sqrt{2}, BC = a \\implies SC = a\\sqrt{3}$.\nĐường cao $BM = \\frac{SB \\cdot BC}{SC} = \\frac{a\\sqrt{2} \\cdot a}{a\\sqrt{3}} = \\frac{a\\sqrt{6}}{3}$. Tương tự $DM = \\frac{a\\sqrt{6}}{3}$.\nÁp dụng định lí côsin trong tam giác $BDM$ với $BD = a\\sqrt{2}$:\n$\\cos \\widehat{BMD} = \\frac{BM^2 + DM^2 - BD^2}{2 \\cdot BM \\cdot DM} = \\frac{\\frac{2a^2}{3} + \\frac{2a^2}{3} - 2a^2}{2 \\cdot \\frac{2a^2}{3}} = \\frac{-\\frac{2a^2}{3}}{\\frac{4a^2}{3}} = -\\frac{1}{2}$.\nVậy côsin của số đo góc nhị diện $[B, SC, D]$ bằng $-\\frac{1}{2}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất giao tuyến của hai mặt phẳng cùng vuông góc với mặt phẳng thứ ba, xác định góc nhị diện và tính côsin của góc tù.",
+      "final_answer": "Côsin góc nhị diện $[S, BD, C]$ bằng $-\\frac{\\sqrt{3}}{3}$; côsin góc nhị diện $[B, SC, D]$ bằng $-\\frac{1}{2}$",
+      "strategy_steps": [
+        "Chứng minh $SA \\perp (ABCD)$.",
+        "Xác định góc phẳng của góc nhị diện $[S, BD, C]$ là góc bù của SOA trong tam giác SAO, tính côsin ra âm.",
+        "Kẻ $BM \\perp SC$, chứng minh $DM \\perp SC$, suy ra góc nhị diện $[B, SC, D]$ là góc BMD, tính BM, DM và áp dụng định lí côsin."
+      ],
+      "methods": [
+        {
+          "method_name": "Xác định góc phẳng của góc nhị diện và tính toán lượng giác",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính côsin góc nhị diện [S, BD, C]",
+              "step_description": "Chỉ ra $SA \\perp (ABCD)$, góc nhị diện $[S, BD, C]$ là $\\widehat{SOC} = 180^\\circ - \\widehat{SOA}$. Tính $\\cos\\widehat{SOC} = -\\frac{\\sqrt{3}}{3}$.",
+              "expected_outcome": "$\\cos[S, BD, C] = -\\frac{\\sqrt{3}}{3}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính côsin góc nhị diện [B, SC, D]",
+              "step_description": "Kẻ $BM \\perp SC \\implies SC \\perp (BDM) \\implies DM \\perp SC$. Tính $BM = DM = \\frac{a\\sqrt{6}}{3}$, $BD = a\\sqrt{2}$ và $\\cos\\widehat{BMD} = -\\frac{1}{2}$.",
+              "expected_outcome": "$\\cos[B, SC, D] = -\\frac{1}{2}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm số đo góc nhị diện (có thể là góc tù nên cos âm) với góc giữa hai mặt phẳng (luôn nhọn hoặc vuông nên cos không âm).",
+        "Quên chứng minh $DM \\perp SC$ khi dựng BM vuông góc SC."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B25_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 25: Hai mặt phẳng vuông góc",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-25-trang-35-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình chóp có mặt bên vuông góc đáy",
+        "tam giác đều vuông góc đáy",
+        "góc giữa đường thẳng và mặt phẳng",
+        "hai mặt phẳng vuông góc"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 25: Hai mặt phẳng vuông góc. Bài 7.25: Cho hình chóp S.ABCD đáy ABCD hình vuông cạnh a, tam giác SAD đều và vuông góc đáy. H, M là trung điểm AD, AB. Tính côsin góc giữa SC và đáy; chứng minh (SMD) vuông góc (SHC)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, tam giác $SAD$ đều và nằm trong mặt phẳng vuông góc với mặt đáy $(ABCD)$. Gọi $H$, $M$ lần lượt là trung điểm của các cạnh $AD$ và $AB$.\na) Tính côsin của góc giữa đường thẳng $SC$ và mặt đáy $(ABCD)$.\nb) Chứng minh rằng $(SMD) \\perp (SHC)$.",
+      "official_solution": "a) Vì tam giác $SAD$ đều cạnh $a$ và $H$ là trung điểm $AD$ nên $SH \\perp AD$ và $SH = \\frac{a\\sqrt{3}}{2}$.\nVì $(SAD) \\perp (ABCD)$ theo giao tuyến $AD$ nên $SH \\perp (ABCD)$.\nDo đó $CH$ là hình chiếu vuông góc của $SC$ trên $(ABCD)$, góc giữa $SC$ và mặt đáy là $(SC, CH) = \\widehat{SCH}$.\nXét tam giác $CDH$ vuông tại $D$, có $DH = \\frac{a}{2}, CD = a \\implies CH = \\sqrt{a^2 + \\frac{a^2}{4}} = \\frac{a\\sqrt{5}}{2}$.\nXét tam giác $SHC$ vuông tại $H$, có $SC = \\sqrt{SH^2 + CH^2} = \\sqrt{\\frac{3a^2}{4} + \\frac{5a^2}{4}} = a\\sqrt{2}$.\nTa có $\\cos \\widehat{SCH} = \\frac{CH}{SC} = \\frac{\\frac{a\\sqrt{5}}{2}}{a\\sqrt{2}} = \\frac{\\sqrt{10}}{4}$.\nVậy côsin của góc giữa đường thẳng $SC$ và mặt đáy $(ABCD)$ bằng $\\frac{\\sqrt{10}}{4}$.\nb) Vì $ABCD$ là hình vuông, $M$ và $H$ lần lượt là trung điểm của $AB$ và $AD$ nên $DH = AM = \\frac{a}{2}$.\nXét $\\triangle CDH$ và $\\triangle DAM$ có: $CD = DA = a$, $\\widehat{CDH} = \\widehat{DAM} = 90^\\circ$, $DH = AM = \\frac{a}{2}$.\nDo đó $\\triangle CDH = \\triangle DAM$ (c-g-c) $\\implies \\widehat{CHD} = \\widehat{DMA}$.\nTừ đó $\\widehat{HDM} + \\widehat{DHC} = \\widehat{HDM} + \\widehat{DMA} = 90^\\circ \\implies DM \\perp CH$.\nMặt khác $SH \\perp (ABCD) \\implies SH \\perp DM$.\nVì $DM \\perp CH$ và $DM \\perp SH$ nên $DM \\perp (SHC)$.\nMà $DM \\subset (SMD)$ nên $(SMD) \\perp (SHC)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mặt bên vuông góc với mặt đáy, góc giữa đường thẳng và mặt đáy, điều kiện hai mặt phẳng vuông góc.",
+      "final_answer": "a) Côsin của góc giữa $SC$ và $(ABCD)$ bằng $\\frac{\\sqrt{10}}{4}$; b) Đã chứng minh $(SMD) \\perp (SHC)$",
+      "strategy_steps": [
+        "Ý a: Chứng minh $SH \\perp (ABCD)$, xác định hình chiếu của SC là CH, tính SH, CH và côsin góc SCH.",
+        "Ý b: Chứng minh $DM \\perp CH$ trong mặt phẳng đáy qua các tam giác bằng nhau, kết hợp $DM \\perp SH$ suy ra $DM \\perp (SHC)$, từ đó suy ra $(SMD) \\perp (SHC)$."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng đường cao hình chóp và chứng minh vuông góc ở đáy",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính côsin góc giữa SC và mặt đáy",
+              "sub_question": "a",
+              "step_description": "Chỉ ra $SH \\perp (ABCD)$ nên góc cần tìm là $\\widehat{SCH}$. Tính $CH = \\frac{a\\sqrt{5}}{2}, SC = a\\sqrt{2}$ và $\\cos\\widehat{SCH} = \\frac{\\sqrt{10}}{4}$.",
+              "expected_outcome": "$\\cos(SC, (ABCD)) = \\frac{\\sqrt{10}}{4}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh (SMD) vuông góc (SHC)",
+              "sub_question": "b",
+              "step_description": "Chứng minh $\\triangle CDH = \\triangle DAM \\implies DM \\perp CH$. Kết hợp $DM \\perp SH$ suy ra $DM \\perp (SHC) \\implies (SMD) \\perp (SHC)$.",
+              "expected_outcome": "$(SMD) \\perp (SHC)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không chứng minh $SH \\perp (ABCD)$ từ giả thiết $(SAD) \\perp (ABCD)$.",
+        "Quên chứng minh $DM \\perp CH$ bằng hình học phẳng trước khi chuyển sang không gian."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B25_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 25: Hai mặt phẳng vuông góc",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-26-trang-35-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "bài toán thực tế",
+        "viên bi lăn trên mặt phẳng nghiêng",
+        "trọng lực và phản lực",
+        "đường thẳng vuông góc giao tuyến"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 25: Hai mặt phẳng vuông góc. Bài 7.26: Viên bi lăn trên mặt phẳng nghiêng chịu lực hút Trái Đất và phản lực. Giải thích vì sao viên bi di chuyển trên một đường thẳng vuông góc với giao tuyến của mặt phẳng nghiêng và mặt phẳng nằm ngang."
+    },
+    "raw_data": {
+      "raw_problem": "Một viên bi được thả lăn trên một mặt phẳng nằm nghiêng (so với mặt phẳng nằm ngang). Coi viên bi chịu tác dụng của hai lực chính là lực hút của Trái Đất (theo phương thẳng đứng, hướng xuống dưới) và phản lực, vuông góc với mặt phẳng nằm nghiêng, hướng lên trên. Giải thích vì sao viên bi di chuyển trên một đường thẳng vuông góc với giao tuyến của mặt phẳng nằm nghiêng và mặt phẳng nằm ngang.",
+      "official_solution": "Gọi $a$ là giao tuyến của mặt phẳng nằm ngang và mặt phẳng nằm nghiêng.\nPhương của lực hút Trái Đất vuông góc với mặt phẳng nằm ngang nên vuông góc với đường thẳng $a$.\nPhương của phản lực vuông góc với mặt phẳng nằm nghiêng nên cũng vuông góc với đường thẳng $a$.\nDo đó, đường thẳng $a$ vuông góc với mặt phẳng $(P)$ chứa hai phương của hai lực nói trên.\nTổng hợp lực của trọng lực và phản lực là một lực có phương nằm trong mặt phẳng $(P)$, do đó phương của hợp lực vuông góc với đường thẳng $a$.\nVì viên bi bắt đầu lăn dưới tác dụng của hợp lực này nên nó di chuyển dọc theo đường thẳng vuông góc với giao tuyến $a$ của hai mặt phẳng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng hình học không gian trong cơ học: Nếu đường thẳng vuông góc với hai đường thẳng cắt nhau thì vuông góc với mặt phẳng chứa chúng.",
+      "final_answer": "Phương của trọng lực và phản lực cùng vuông góc với giao tuyến $a$, nên mặt phẳng $(P)$ chứa hai lực vuông góc với $a$. Hợp lực nằm trong $(P)$ nên vuông góc với $a$, khiến viên bi lăn vuông góc với giao tuyến $a$.",
+      "strategy_steps": [
+        "Gọi $a$ là giao tuyến của mặt phẳng nằm ngang và mặt phẳng nghiêng.",
+        "Chỉ ra phương của trọng lực và phản lực đều vuông góc với $a$, nên mặt phẳng (P) chứa hai lực vuông góc với $a$.",
+        "Hợp lực tác dụng lên viên bi nằm trong (P) nên có phương vuông góc với $a$, dẫn đến quỹ đạo chuyển động vuông góc với $a$."
+      ],
+      "methods": [
+        {
+          "method_name": "Lập luận hình học không gian kết hợp cơ học vecto lực",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh giao tuyến vuông góc với mặt phẳng chứa hai lực",
+              "step_description": "Gọi giao tuyến là a. Chỉ ra trọng lực vuông góc với sàn ngang nên vuông góc với a; phản lực vuông góc với mặt nghiêng nên vuông góc với a. Suy ra $a \\perp (P)$ với (P) là mặt phẳng chứa hai lực.",
+              "expected_outcome": "Giao tuyến $a \\perp (P)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kết luận hướng chuyển động của viên bi",
+              "step_description": "Hợp lực tác dụng lên viên bi nằm trong mặt phẳng (P) nên có phương vuông góc với a. Do đó viên bi lăn theo đường thẳng vuông góc với giao tuyến a.",
+              "expected_outcome": "Viên bi chuyển động trên đường thẳng vuông góc với giao tuyến a",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ giải thích theo trực giác cơ học mà không lập luận hình học không gian về tính vuông góc của đường thẳng với mặt phẳng.",
+        "Không gọi tên giao tuyến của hai mặt phẳng."
+      ]
+    }
+  }
+]

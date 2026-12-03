@@ -1,0 +1,678 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B02_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-11-trang-14-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "giá trị lớn nhất",
+        "giá trị nhỏ nhất",
+        "cực trị",
+        "đồ thị hàm số"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số. Yêu cầu xác định giá trị lớn nhất, giá trị nhỏ nhất và cực trị của hàm số tại các điểm cho trước. Phương pháp giải then chốt là phân tích đồ thị hàm số."
+    },
+    "raw_data": {
+      "raw_problem": "Sử dụng đồ thị dưới đây, xác định xem hàm số $y = f(x)$ có giá trị lớn nhất, giá trị nhỏ nhất hay cực trị tại mỗi điểm $x_{1}$, $x_{2}$, $x_{3}$, $x_{4}$, $x_{5}$, $x_{6}$, $x_{7}$, $x_{8}$ hay không. [Hình vẽ: ../sbt-toan-12-kn/images/bai-1-11-trang-14-sbt-toan-12-tap-1.PNG]",
+      "official_solution": "Quan sát đồ thị, ta thấy: Hàm số đạt giá trị lớn nhất tại điểm $x_{8}$. Hàm số đạt giá trị nhỏ nhất tại điểm $x_{7}$. Hàm số đạt cực đại tại điểm $x_{6}$. Hàm số đạt cực tiểu tại điểm $x_{4}$ và $x_{7}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giá trị lớn nhất, giá trị nhỏ nhất và cực trị của hàm số.",
+      "final_answer": "$a)$ Giá trị lớn nhất tại $x_{8}$; $b)$ Giá trị nhỏ nhất tại $x_{7}$; $c)$ Cực đại tại $x_{6}$; $d)$ Cực tiểu tại $x_{4}$ và $x_{7}$.",
+      "strategy_steps": [
+        "Bước 1: Quan sát đồ thị hàm số.",
+        "Bước 2: Xác định các điểm cực trị và giá trị lớn nhất, nhỏ nhất dựa trên hình vẽ."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích đồ thị hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định giá trị lớn nhất tại $x_{8}$",
+              "expected_outcome": "Giá trị lớn nhất tại $x_{8}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định giá trị nhỏ nhất tại $x_{7}$",
+              "expected_outcome": "Giá trị nhỏ nhất tại $x_{7}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định cực đại tại $x_{6}$",
+              "expected_outcome": "Cực đại tại $x_{6}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Xác định cực tiểu tại $x_{4}$ và $x_{7}$",
+              "expected_outcome": "Cực tiểu tại $x_{4}$ và $x_{7}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa giá trị lớn nhất và cực đại.",
+        "Không xác định đúng các điểm cực trị.",
+        "Bỏ sót các điểm cần kiểm tra."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B02_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-12-trang-14-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "giá trị lớn nhất",
+        "giá trị nhỏ nhất",
+        "hàm số",
+        "đạo hàm"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số. Yêu cầu chính của bài toán: Tìm giá trị lớn nhất và giá trị nhỏ nhất của các hàm số. Phương pháp giải then chốt: Sử dụng đạo hàm để khảo sát hàm số."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm giá trị lớn nhất và giá trị nhỏ nhất (nếu có) của các hàm số sau:\na) $y = 3x^{4} - 4x^{3}$ ;\nb) $y = \\frac{x^{2}}{x - 1}$ , $x > 1$.",
+      "official_solution": "a) $y = 3x^{4} - 4x^{3}$\nTập xác định: $D = \\mathbb{R}$.\nTa có: $y' = 12x^{3} - 12x^{2}$\n$y' = 0 \\Leftrightarrow 12x^{3} - 12x^{2} = 0 \\Leftrightarrow x = 0 \\text{ hoặc } x = 1$.\nTừ bảng biến thiên, ta được $\\underset{\\mathbb{R}}{min}y = y_{1} = -1$.\nHàm số không có giá trị lớn nhất.\nb) $y = \\frac{x^{2}}{x - 1}$ , $x > 1$.\nTập xác định: $D = (1; +\\infty)$.\nTa có: $y' = \\frac{2x(x - 1) - x^{2}}{(x - 1)^{2}} = \\frac{x^{2} - 2x}{(x - 1)^{2}}$\n$y' = 0 \\Leftrightarrow \\frac{x^{2} - 2x}{(x - 1)^{2}} = 0 \\Leftrightarrow x = 2 \\text{ hoặc } x = 0$.\nDo $x > 1$ nên $x = 0$ loại.\nTừ bảng biến thiên, ta được: $\\underset{1; +\\infty}{min}y = y_{2} = 4$.\nHàm số không có giá trị lớn nhất trên khoảng $(1; +\\infty)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giá trị lớn nhất và giá trị nhỏ nhất của hàm số.",
+      "final_answer": "$a)$ Hàm số không có giá trị lớn nhất, $\\underset{\\mathbb{R}}{min}y = -1$; $b)$ Hàm số không có giá trị lớn nhất trên khoảng $(1; +\\infty)$, $\\underset{1; +\\infty}{min}y = 4$.",
+      "strategy_steps": [
+        "Bước 1: Tìm tập xác định của hàm số.",
+        "Bước 2: Tính đạo hàm và tìm các điểm tới hạn.",
+        "Bước 3: Lập bảng biến thiên để xác định giá trị lớn nhất và nhỏ nhất."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng đạo hàm để khảo sát hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Hàm số không có giá trị lớn nhất, $\\underset{\\mathbb{R}}{min}y = -1$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Hàm số không có giá trị lớn nhất trên khoảng $(1; +\\infty)$, $\\underset{1; +\\infty}{min}y = 4$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không xác định đúng tập xác định của hàm số.",
+        "Bỏ sót các điểm tới hạn khi giải phương trình đạo hàm.",
+        "Không lập bảng biến thiên chính xác."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B02_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-13-trang-14-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "giá trị lớn nhất",
+        "giá trị nhỏ nhất",
+        "hàm số",
+        "đạo hàm"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số. Yêu cầu tìm giá trị lớn nhất và nhỏ nhất của các hàm số cho trước. Phương pháp giải then chốt là sử dụng đạo hàm để khảo sát biến thiên của hàm số."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm giá trị lớn nhất và giá trị nhỏ nhất (nếu có) của các hàm số sau:\na) y = −x ^{3} + 3x ^{2} + 2;\nb) $y=\\frac{x}{x^{2}+2}$ .",
+      "official_solution": "a) y = −x ^{3} + 3x ^{2} + 2\nTập xác định: D = ℝ.\nTa có: y ' = −3x ^{2} + 6x\ny ' = 0 ⇔ −3x ^{2} + 6x = 0 ⇔ x = 0 hoặc x = 2.\nTa có bảng biến thiên như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-13-trang-14-sbt-toan-12-tap-1.PNG]\nTừ bảng biến thiên, ta thấy hàm số không có cả giá trị lớn nhất và giá trị nhỏ nhất.\nb) $y=\\frac{x}{x^{2}+2}$\nTập xác định: D = ℝ.\nTa có: y ' = $\\frac{x^{2}+2−2x^{2}}{x^{2}+2^{2}}$  = $\\frac{2−x^{2}}{x^{2}+2^{2}}$\ny ' = 0 ⇔ $\\frac{2−x^{2}}{x^{2}+2^{2}}$  = 0 ⇔ x = ± $\\sqrt{2}$ .\nTa có bảng biến thiên như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-13-trang-14-sbt-toan-12-tap-1-1.PNG]\nTừ bảng biến thiên, ta được:\n$\\underset{ℝ}{min}y=y−\\sqrt{2}=−\\frac{\\sqrt{2}}{4}$ ; $\\underset{ℝ}{max}y=y\\sqrt{2}=\\frac{\\sqrt{2}}{4}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giá trị lớn nhất và giá trị nhỏ nhất của hàm số thông qua đạo hàm.",
+      "final_answer": "$a)$ Không có giá trị lớn nhất và nhỏ nhất; $b)$ $\\underset{ℝ}{min}y=−\\frac{\\sqrt{2}}{4}$ ; $\\underset{ℝ}{max}y=\\frac{\\sqrt{2}}{4}$ .",
+      "strategy_steps": [
+        "Bước 1: Tìm đạo hàm của hàm số.",
+        "Bước 2: Giải phương trình đạo hàm bằng 0 để tìm các điểm cực trị.",
+        "Bước 3: Lập bảng biến thiên để xác định giá trị lớn nhất và nhỏ nhất."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng đạo hàm để khảo sát hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Không có giá trị lớn nhất và nhỏ nhất.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "$\\underset{ℝ}{min}y=−\\frac{\\sqrt{2}}{4}$ ; $\\underset{ℝ}{max}y=\\frac{\\sqrt{2}}{4}$ .",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không xác định đúng tập xác định của hàm số.",
+        "Nhầm lẫn trong việc tính đạo hàm.",
+        "Không lập bảng biến thiên chính xác."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B02_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-14-trang-14-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Tìm giá trị lớn nhất và giá trị nhỏ nhất (nếu có) của các hàm số sau:\na) $f(x)=x\\sqrt{4−x^{2}}$ , −2 ≤ x ≤ 2;\nb) f(x) = x – cosx, $−\\frac{\\pi}{2}≤x≤\\frac{\\pi}{2}$ .",
+      "official_solution": "a) $f(x)=x\\sqrt{4−x^{2}}$ , −2 ≤ x ≤ 2\nTa có: f ' (x) = $\\sqrt{4−x^{2}}+\\frac{−x^{2}}{\\sqrt{4−x^{2}}}$  = $\\frac{4−2x^{2}}{\\sqrt{4−x^{2}}}$ ;\nf ' (x) = 0 ⇔ x = ± $\\sqrt{2}$ .\nTa tính được các giá trị: f(−2) = f(2) = 0; f(− $\\sqrt{2}$ ) = −2; f( $\\sqrt{2}$ ) = 2.\nDo đó, $\\underset{−2;2}{min}fx=f−\\sqrt{2}=−2$ ; $\\underset{−2;2}{max}fx=f\\sqrt{2}=2$ .\nb) f(x) = x – cosx,  $−\\frac{\\pi}{2}≤x≤\\frac{\\pi}{2}$\nTa có: f ' (x) = 1 + sinx\nf ' (x) = 0 ⇔ 1 + sinx = 0 ⇔ x = $−\\frac{\\pi}{2}+k2\\pi$  (k ∈ ℤ).\nDo $−\\frac{\\pi}{2}≤x≤\\frac{\\pi}{2}$  nên x =  (với k = 0).\nTa tính được các giá trị: $f\\frac{\\pi}{2}=\\frac{\\pi}{2}$ ; $f−\\frac{\\pi}{2}=\\frac{\\pi}{2}$ .\nVậy $\\underset{−\\frac{\\pi}{2};\\frac{\\pi}{2}}{min}fx=f−\\frac{\\pi}{2}=−\\frac{\\pi}{2}$ , $\\underset{−\\frac{\\pi}{2};\\frac{\\pi}{2}}{max}fx=f\\frac{\\pi}{2}=\\frac{\\pi}{2}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+      "final_answer": "$a)$ $\\underset{−2;2}{min}fx=f−\\sqrt{2}=−2$ ; $\\underset{−2;2}{max}fx=f\\sqrt{2}=2$ ; $b)$ $\\underset{−\\frac{\\pi}{2};\\frac{\\pi}{2}}{min}fx=f−\\frac{\\pi}{2}=−\\frac{\\pi}{2}$ , $\\underset{−\\frac{\\pi}{2};\\frac{\\pi}{2}}{max}fx=f\\frac{\\pi}{2}=\\frac{\\pi}{2}$ .",
+      "strategy_steps": [
+        "Bước 1: Tính đạo hàm của hàm số và tìm các điểm cực trị.",
+        "Bước 2: Tính giá trị của hàm số tại các điểm biên và các điểm cực trị.",
+        "Bước 3: So sánh các giá trị để tìm giá trị lớn nhất và nhỏ nhất."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tìm giá trị lớn nhất và nhỏ nhất của hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Giá trị lớn nhất và nhỏ nhất của hàm số $f(x)=x\\sqrt{4−x^{2}}$ trong khoảng [−2, 2]",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Giá trị lớn nhất và nhỏ nhất của hàm số $f(x)=x - cosx$ trong khoảng $[−\\frac{\\pi}{2}, \\frac{\\pi}{2}]$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không tính đúng đạo hàm của hàm số.",
+        "Bỏ sót các điểm biên khi so sánh giá trị.",
+        "Nhầm lẫn trong việc xác định khoảng giá trị của hàm số."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "giá trị lớn nhất",
+        "giá trị nhỏ nhất",
+        "hàm số",
+        "đạo hàm"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số. Yêu cầu chính của bài toán: Tìm giá trị lớn nhất và nhỏ nhất của các hàm số. Phương pháp giải then chốt: Tính đạo hàm và so sánh giá trị tại các điểm biên và cực trị."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B02_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-15-trang-15-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Tìm giá trị lớn nhất và giá trị nhỏ nhất của hàm số sau:\n$f(x)=2x−1 \\text{ nếu } 0≤ x ≤2; \\quad x^{2}−5x+9 \\text{ nếu } 2 < x ≤3.$",
+      "official_solution": "Xét x ∈ (0; 2), ta có: f(x) = 2x – 1\nf ' (x) = 2 > 0 với mọi x ∈ (0; 2).\nMặt khác, ta có: f(0) = −1, f(2) = 3.\nXét x ∈ (2; 3), ta có: f(x) = x^{2} – 5x + 9\nf ' (x) = 2x – 5\nf ' (x) = 0 ⇔ x = \\frac{5}{2}  (thỏa mãn).\nMặt khác, f(\\frac{5}{2}) = \\frac{11}{4}; f(3) = 3.\nVậy \\underset{0;3}{min}f(x) = f(0) = −1; \\underset{0;3}{max}f(x) = f(2) = f(3) = 3."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giá trị lớn nhất và giá trị nhỏ nhất của hàm số.",
+      "final_answer": "$a)$ \\underset{0;3}{min}f(x) = -1; $b)$ \\underset{0;3}{max}f(x) = 3.",
+      "strategy_steps": [
+        "Bước 1: Xét hàm số f(x) trên từng khoảng xác định.",
+        "Bước 2: Tính đạo hàm và tìm các điểm cực trị.",
+        "Bước 3: So sánh giá trị hàm số tại các điểm biên và điểm cực trị để xác định giá trị lớn nhất và nhỏ nhất."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tìm giá trị lớn nhất và nhỏ nhất của hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a: Tìm giá trị nhỏ nhất của hàm số trên khoảng (0, 3)",
+              "expected_outcome": "Giá trị nhỏ nhất là -1 tại x = 0.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b: Tìm giá trị lớn nhất của hàm số trên khoảng (0, 3)",
+              "expected_outcome": "Giá trị lớn nhất là 3 tại x = 2 và x = 3.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không xét đầy đủ các khoảng xác định của hàm số.",
+        "Bỏ qua việc kiểm tra giá trị tại các điểm biên.",
+        "Tính sai đạo hàm hoặc không tìm được điểm cực trị."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "giá trị lớn nhất",
+        "giá trị nhỏ nhất",
+        "hàm số",
+        "đạo hàm"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số. Yêu cầu chính của bài toán: Tìm giá trị lớn nhất và nhỏ nhất của hàm số. Phương pháp giải then chốt: Tìm giá trị lớn nhất và nhỏ nhất của hàm số bằng cách xét đạo hàm và các điểm biên."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B02_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-16-trang-15-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "lợi nhuận",
+        "quảng cáo",
+        "giá trị lớn nhất",
+        "đạo hàm"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số. Yêu cầu tìm số tiền công ty phải chi cho quảng cáo để mang lại lợi nhuận tối đa và phân tích sự thay đổi lợi nhuận. Phương pháp giải then chốt là sử dụng đạo hàm để tìm cực trị."
+    },
+    "raw_data": {
+      "raw_problem": "Lợi nhuận thu được P của một công ty khi dùng số tiền s chi cho quảng cáo được cho bởi công thức\nP = P(s) = $−\\frac{1}{10}$ s ^{3} + 6s ^{2} + 400, s ≥ 0.\nỞ đây các số được tính bằng đơn vị nghìn USD.\na) Tìm số tiền công ty phải chi cho quảng cáo để mang lại lợi nhuận tối đa.\nb) Lợi nhuận thu được của công ty thay đổi thế nào khi số tiền chi cho quảng cáo thay đổi?",
+      "official_solution": "a) Ta có: P ' = $−\\frac{3}{10}$ s ^{2} + 12s\nP ' = 0 ⇔ $−\\frac{3}{10}$ s ^{2} + 12s = 0 ⇔ s = 0 hoặc s = 40.\nTa có bảng biến thiên:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-16-trang-15-sbt-toan-12-tap-1.PNG]\nVậy để mang lại lợi nhuận tối đa, số tiền công ty phải chi cho quảng cáo là 40 nghìn USD.\nb) Từ bảng biến thiên, suy ra:\nLợi nhuận của công ty tăng dần khi số tiền chi cho quảng cáo tăng từ 0 đến 40 nghìn USD\nLợi nhuận của công ty giảm dần khi số tiền chi cho quảng cáo lớn hơn 40 nghìn USD và khi đó, càng tăng tiền quảng cáo thì lợi nhuận càng giảm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giá trị lớn nhất và giá trị nhỏ nhất của hàm số thông qua đạo hàm.",
+      "final_answer": "$a)$ 40 nghìn USD; $b)$ Lợi nhuận tăng dần từ 0 đến 40 nghìn USD và giảm dần khi lớn hơn 40 nghìn USD.",
+      "strategy_steps": [
+        "Bước 1: Tính đạo hàm của hàm lợi nhuận P(s).",
+        "Bước 2: Giải phương trình P' = 0 để tìm các giá trị của s.",
+        "Bước 3: Phân tích bảng biến thiên để xác định số tiền chi cho quảng cáo mang lại lợi nhuận tối đa.",
+        "Bước 4: Phân tích sự thay đổi của lợi nhuận khi số tiền chi cho quảng cáo thay đổi."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tìm cực trị của hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính đạo hàm P'(s)",
+              "expected_outcome": "$P' = -\\frac{3}{10} s^{2} + 12s$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải phương trình P' = 0",
+              "expected_outcome": "s = 0 hoặc s = 40",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Phân tích bảng biến thiên",
+              "expected_outcome": "Lợi nhuận tối đa đạt được tại s = 40 nghìn USD",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Suy ra sự thay đổi lợi nhuận",
+              "expected_outcome": "Lợi nhuận tăng dần từ 0 đến 40 nghìn USD và giảm dần khi lớn hơn 40 nghìn USD.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không tính đúng đạo hàm của hàm lợi nhuận.",
+        "Bỏ sót các giá trị của s khi giải phương trình P' = 0.",
+        "Phân tích sai bảng biến thiên dẫn đến kết luận không chính xác về lợi nhuận."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B02_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-17-trang-15-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "chi phí nhiên liệu",
+        "tốc độ xe tải",
+        "giá trị lớn nhất",
+        "giá trị nhỏ nhất"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số. Yêu cầu chính của bài toán là tìm tốc độ xe tải để tiết kiệm chi phí nhiên liệu. Phương pháp giải then chốt là sử dụng đạo hàm để khảo sát hàm chi phí."
+    },
+    "raw_data": {
+      "raw_problem": "Giả sử một chiếc xe tải khi di chuyển với tốc độ x dặm/giờ sẽ tiêu thụ nhiên liệu ở mức \\frac{1}{200}\\frac{2500}{x}+x  gallon/dặm. Nếu giá nhiên liệu là 3,6 USD/gallon thì chi phí nhiên liệu C (tính bằng USD) khi lái xe 200 dặm với tốc dộ x dặm/giờ được cho bởi công thức C = C(x) = 3,6.\\frac{2500}{x}+x . Ở đây, dặm và gallon là những đơn vị đo lường phổ biến của Mỹ. Biết rằng tốc độ (dặm/giờ) của xe tải trên một tuyến đường cao tốc bị hạn chế trong khoảng [10; 75]. Hỏi: a) Lái xe ở tốc độ nào thì chi phí nhiên liệu sẽ ít nhất? b) Nếu người lái xe tải được trả lương 28 USD/ giờ và tiền lương được cộng vào chi phí nhiên liệu thì tốc độ di chuyển của xe tải là bao nhiêu để chi phí tiết kiệm nhất (tức là tổng chi phí mà công ty phải trả cho lái xe và chi phí nhiên liệu là nhỏ nhất)?",
+      "official_solution": "a) Ta có: C = C(x) = 3,6.\\frac{2500}{x}+x  với x ∈ [10; 75]. C ' (x) = 3,6. \\text{-}\\frac{2500}{x^{2}}+1 C ' (x) = 0 ⇔ x = 50 (do x ∈[10; 75]). Xét trên đoạn [10; 75], ta tính được: C(10) = 936; C(50) = 360; C(75) = 390. Vậy xe tải đi với tốc độ 50 dặm/giờ thì chi phí nhiên liệu sẽ ít nhất. b) Trong trường hợp người lái xe tải được trả lương 28 USD/giờ (khi xe chạy) thì chi phí C(X) khi lái xe s dặm là: C(x) = 28. \\frac{s}{x}  + \\frac{s}{200}\\frac{2500}{x}+x  = s.\\frac{81}{2x}+\\frac{x}{200} . Ta có: C ' (x) = s-\\frac{81}{2x^{2}}+\\frac{1}{100} . Suy ra C ' (x) < 0 với mọi x ∈ [10; 75], tức là hàm số C(x) nghịch biến trên đoạn [10; 75] Vậy xe phải di chuyển với tốc độ 72 dặm/ giờ thì tiết kiệm chi phí nhất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giá trị lớn nhất và giá trị nhỏ nhất của hàm số.",
+      "final_answer": "$a)$ 50 dặm/giờ; $b)$ 72 dặm/giờ.",
+      "strategy_steps": [
+        "Bước 1: Tính đạo hàm của hàm chi phí C(x) để tìm điểm cực trị.",
+        "Bước 2: Xét giá trị của hàm chi phí tại các điểm biên và điểm cực trị để tìm giá trị nhỏ nhất.",
+        "Bước 3: Tính toán chi phí khi có thêm lương lái xe để tìm tốc độ tiết kiệm nhất."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng đạo hàm để khảo sát hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính đạo hàm C'(x) và tìm x tại điểm cực trị",
+              "expected_outcome": "x = 50",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giá trị C(10), C(50), C(75) để so sánh",
+              "expected_outcome": "C(50) = 360 là giá trị nhỏ nhất",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính đạo hàm C'(x) trong trường hợp có lương lái xe",
+              "expected_outcome": "C'(x) < 0 cho mọi x ∈ [10; 75]",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tìm tốc độ tối ưu để tiết kiệm chi phí",
+              "expected_outcome": "Tốc độ 72 dặm/giờ",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không tính đúng đạo hàm của hàm chi phí.",
+        "Bỏ qua việc kiểm tra giá trị tại các điểm biên.",
+        "Nhầm lẫn trong việc tính toán chi phí khi có lương lái xe."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B02_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-18-trang-15-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "cường độ nhiệt",
+        "hàm số",
+        "giá trị nhỏ nhất",
+        "đạo hàm"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số. Yêu cầu chính của bài toán là tìm điểm P trên đoạn AB sao cho nhiệt độ thấp nhất. Phương pháp giải then chốt là sử dụng đạo hàm để khảo sát hàm số."
+    },
+    "raw_data": {
+      "raw_problem": "Hai nguồn nhiệt đặt cách nhau s mét, một nguồn có cường độ a đặt ở điểm A và một nguồn có cường độ b đặt ở điểm B. Cường độ nhiệt tại điểm P nằm trên đoạn thẳng nối A và B được tính theo công thức $I=\\frac{a}{x^{2}}+\\frac{b}{s−x^{2}}$ trong đó x (m) là khoảng cách giữa P và A. Tại điểm nào nằm giữa A và B nhiệt độ sẽ thấp nhất?",
+      "official_solution": "Xét hàm số: $I=\\frac{a}{x^{2}}+\\frac{b}{s−x^{2}}$, 0 < x < s. Ta có: I ' = $−\\frac{2a}{x^{3}}+\\frac{2b}{s−x} = \\frac{2bx^{3}−as−x^{3}}{x^{3}s−x^{3}}$, 0 < x < s. Do đó: I ' = 0 ⇔ $\\frac{x}{s−x}=\\frac{\\sqrt[3]{a}}{\\sqrt[3]{b}}$ ⇔ x = $\\frac{s\\sqrt[3]{a}}{\\sqrt[3]{a}+\\sqrt[3]{b}}$. Vậy tại điểm P trên AB và cách A một khoảng PA = x = $\\frac{s\\sqrt[3]{a}}{\\sqrt[3]{a}+\\sqrt[3]{b}}$ (m) thì nhiệt độ thấp nhất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đạo hàm và khảo sát hàm số để tìm giá trị nhỏ nhất.",
+      "final_answer": "$a)$ x = $\\frac{s\\sqrt[3]{a}}{\\sqrt[3]{a}+\\sqrt[3]{b}}$.",
+      "strategy_steps": [
+        "Bước 1: Xét hàm số $I=\\frac{a}{x^{2}}+\\frac{b}{s−x^{2}}$ và tính đạo hàm.",
+        "Bước 2: Giải phương trình $I' = 0$ để tìm x.",
+        "Bước 3: Xác định giá trị x tại điểm P sao cho nhiệt độ thấp nhất."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Khảo sát hàm số bằng đạo hàm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính đạo hàm của hàm số I",
+              "expected_outcome": "I' = $−\\frac{2a}{x^{3}}+\\frac{2b}{s−x}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải phương trình I' = 0",
+              "expected_outcome": "x = $\\frac{s\\sqrt[3]{a}}{\\sqrt[3]{a}+\\sqrt[3]{b}}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không xác định đúng miền xác định của x.",
+        "Nhầm lẫn trong việc tính đạo hàm.",
+        "Không kiểm tra điều kiện cần và đủ để xác định giá trị nhỏ nhất."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B02_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-19-trang-16-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một vật được phóng lên trời theo một góc xiên θ (45° ≤ θ ≤ 90°) so với phương ngang với vận tốc ban đầu v_{0} (feet/giây) tính từ chân mặt phẳng nghiêng tạo một góc 45° so với phương ngang (xem hình vẽ). Nếu bỏ qua sức cản của không khí thì quãng đường R (tính bằng feet, 1 feet = 0,3048 m) mà vật di chuyển lên mặt phẳng nghiêng được cho bởi hàm số R(θ) = \\frac{v_{0}^{2}\\sqrt{2}}{16}\\cosθ\\sinθ−\\cosθ. Góc nén θ nào làm cho quãng đường R lớn nhất? Giá trị lớn nhất của R là bao nhiêu?",
+      "official_solution": "Ta có: R(θ) = \\frac{v_{0}^{2}\\sqrt{2}}{16}\\cosθ\\sinθ−\\cos^{2}θ = \\frac{v_{0}^{2}\\sqrt{2}}{32}\\sin2θ−\\cos2θ−1, 45° ≤ θ ≤ 90°. Do đó: R' (θ) = \\frac{v_{0}^{2}\\sqrt{2}}{16}\\cos2θ+\\sin2θ. R' (θ) = 0 ⇔ 2θ = 135° ⇔ θ = 67,5° (do 45° ≤ θ ≤ 90°). Mặt khác, R(45°) = 0; R(67,5°) = \\frac{v_{0}^{2}2−\\sqrt{2}}{32}; R(90°) = 0. Vậy khi góc ném θ = 67,5° thì quãng đường R là lớn nhất và bằng \\frac{v_{0}^{2}2−\\sqrt{2}}{32} feet, trong đó v_{0} (feet/giây) là vận tốc ban đầu của vật."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giá trị lớn nhất và giá trị nhỏ nhất của hàm số.",
+      "final_answer": "$a)$ \\theta = 67,5°; $b)$ R_{max} = \\frac{v_{0}^{2}2−\\sqrt{2}}{32}$.",
+      "strategy_steps": [
+        "Bước 1: Viết hàm số R(θ) và xác định miền xác định.",
+        "Bước 2: Tính đạo hàm R'(θ) và tìm các giá trị θ tại đó R'(θ) = 0.",
+        "Bước 3: Tính giá trị R(θ) tại các điểm biên và điểm cực trị để so sánh."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tìm giá trị lớn nhất của hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính đạo hàm R'(θ)",
+              "expected_outcome": "R'(θ) = \\frac{v_{0}^{2}\\sqrt{2}}{16}\\cos2θ + \\sin2θ",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải phương trình R'(θ) = 0",
+              "expected_outcome": "θ = 67,5°",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính giá trị R(θ) tại các điểm cần thiết",
+              "expected_outcome": "R(45°) = 0, R(67,5°) = \\frac{v_{0}^{2}2−\\sqrt{2}}{32}, R(90°) = 0",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không tính đúng đạo hàm của hàm số.",
+        "Bỏ qua các điểm biên khi so sánh giá trị.",
+        "Nhầm lẫn trong việc xác định miền xác định của θ."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "giá trị lớn nhất",
+        "giá trị nhỏ nhất",
+        "hàm số",
+        "đạo hàm",
+        "quãng đường"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số. Yêu cầu chính của bài toán là tìm góc nén θ làm cho quãng đường R lớn nhất và giá trị lớn nhất của R. Phương pháp giải then chốt là sử dụng đạo hàm để tìm cực trị."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B02_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-20-trang-16-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một chiếc xe nhỏ chuyển động không có ma sát, gắn vào tường bằng một lò xo (xem hình vẽ), được kéo ra khỏi vị trí đứng yên 10 cm rồi thả ra tại thời điểm ban đầu t = 0 giây để chuyển động trong 4 giây. Vị trí s (cm) tại thời điểm t giây là s = 10cos\\pi t.\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-20-trang-16-sbt-toan-12-tap-1.PNG]\na) Tốc độ lớn nhất của xe là bao nhiêu? Khi nào xe chuyển động với tốc độ như vậy, khi đó xe đang ở vị trí nào và gia tốc lúc đó có độ lớn là bao nhiêu?\nb) Xe ở đâu khi độ lớn gia tốc là lớn nhất? Khi đó vận tốc của xe là bao nhiêu?",
+      "official_solution": "a) Vận tốc của xe là v(t) = s ' (t) = −10\\pi sin\\pi t (cm/s).\nDo đó, gia tốc của xe là a(t) = v ' (t) = −10\\pi ^{2} cos\\pi t (cm/s ^{2} ).\nTa có: v ' (t) = 0 ⇔ t ∈ \\{\\frac{1}{2};\\frac{3}{2};\\frac{5}{2};\\frac{7}{2}\\}  (do t ∈ [0; 4]).\nMặt khác, v(0) = v(4) = 0; v \\frac{1}{2}  = v \\frac{3}{2}  = v \\frac{5}{2}  = v \\frac{7}{2}  = −10\\pi.\nTốc độ của độ lớn của vận tốc, tức là $vt$ .\nVậy tốc độ lớn nhất của xe là 10\\pi (cm/s), đạt được tại các thời điểm: \\frac{1}{2};\\frac{3}{2};\\frac{5}{2};\\frac{7}{2}  giây.\nTại các thời điểm đó, xe đều có gia tốc bằng 0 và tại các vị trí s = 0 (tức là ở vị trí xe đứng yên, khi mà chưa kéo lò xo).\nb) Ta có: a ' (t) = 10\\pi ^{3} sin\\pi t\na ' (t) = 0 ⇔ t ∈ \\{0; 1; 2; 3; 4\\}.\nKhi đó, a(0) = a(2) = a(4) = −10\\pi ^{2} ; a(1) = a(3) = 10\\pi ^{2} .\nĐộ lớn gia tốc của xe là $at$ .\nDo đó, độ lớn gia tốc là lớn nhất tại các thời điểm 0; 1; 2; 3; 4 giây.\nKhi t = 0; 2; 4 giây, xe ở vị trí s = 10 (cm); khi t = 1; 3 giây, xe ở vị trí s = −10 (cm).\nVậy độ lớn của gia tốc của xe lớn nhất tại các vị trí s = 10 (cm) hoặc s = −10 (cm) (tức là khi xe ở mép phải hoặc mép trái của quãng đường dao động) và tại các vị trí đó, vận tốc của xe đều bằng 0."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đạo hàm và ứng dụng trong chuyển động cơ học.",
+      "final_answer": "$a)$ 10\\pi (cm/s), tại các thời điểm \\frac{1}{2};\\frac{3}{2};\\frac{5}{2};\\frac{7}{2} \\text{ giây, vị trí } s = 0, a = 0; $b)$ s = 10 (cm) hoặc s = -10 (cm), v = 0.$",
+      "strategy_steps": [
+        "Bước 1: Tính vận tốc và gia tốc của xe.",
+        "Bước 2: Tìm thời điểm và vị trí khi vận tốc đạt giá trị lớn nhất.",
+        "Bước 3: Tìm thời điểm và vị trí khi gia tốc đạt giá trị lớn nhất."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đạo hàm để tìm cực trị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính vận tốc v(t)",
+              "expected_outcome": "v(t) = -10\\pi sin\\pi t",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm thời điểm v'(t) = 0",
+              "expected_outcome": "t ∈ \\{\\frac{1}{2};\\frac{3}{2};\\frac{5}{2};\\frac{7}{2}\\}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính gia tốc a(t)",
+              "expected_outcome": "a(t) = -10\\pi^{2} cos\\pi t",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tìm thời điểm a'(t) = 0",
+              "expected_outcome": "t ∈ \\{0; 1; 2; 3; 4\\}",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa vận tốc và gia tốc.",
+        "Không xác định đúng thời điểm cực trị.",
+        "Quên kiểm tra giá trị tại các biên của khoảng thời gian."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "vận tốc",
+        "gia tốc",
+        "cực trị",
+        "đạo hàm",
+        "chuyển động cơ học"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số. Yêu cầu chính của bài toán là tìm vận tốc và gia tốc của xe trong chuyển động. Phương pháp giải then chốt là sử dụng đạo hàm để tìm cực trị."
+    }
+  }
+]

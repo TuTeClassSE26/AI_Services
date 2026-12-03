@@ -1,0 +1,502 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B31_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 31: Động học của chuyển động tròn đều",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-31-1-trang-59-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động tròn đều",
+        "ví dụ thực tế",
+        "đu quay",
+        "bánh xe hãm phanh"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 31: Động học của chuyển động tròn đều. Câu hỏi trắc nghiệm nhận biết ví dụ về chuyển động tròn đều trong đời sống: điểm treo các ghế ngồi trên chiếc đu quay đang quay đều."
+    },
+    "raw_data": {
+      "raw_problem": "Chuyển động của vật nào dưới đây được coi là chuyển động tròn đều?",
+      "options": {
+        "A": "Chuyển động quay của bánh xe ô tô khi đang hãm phanh.",
+        "B": "Chuyển động của một quả bóng đang lăn đều trên mặt sân.",
+        "C": "Chuyển động quay của điểm treo các ghế ngồi trên chiếc đu quay đang quay đều.",
+        "D": "Chuyển động quay của cánh quạt khi vừa tắt điện."
+      },
+      "official_solution": "Đáp án đúng là: C\nChuyển động tròn đều là chuyển động có quỹ đạo tròn và có tốc độ không đổi.\n- Phương án A và D: chuyển động có tốc độ thay đổi (chậm dần).\n- Phương án B: quỹ đạo thẳng (không phải quỹ đạo tròn).\n- Phương án C: quỹ đạo tròn và tốc độ không đổi nên là chuyển động tròn đều."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc điểm của chuyển động tròn đều: quỹ đạo là đường tròn và tốc độ không đổi theo thời gian.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Chuyển động quay của điểm treo các ghế ngồi trên chiếc đu quay đang quay đều.",
+      "explanation": "Chuyển động tròn đều thỏa mãn hai điều kiện: quỹ đạo tròn và tốc độ chuyển động không đổi. Điểm treo ghế ngồi trên đu quay đang quay đều có quỹ đạo tròn và độ lớn vận tốc không đổi.",
+      "common_pitfalls": [
+        "Nhầm quả bóng lăn đều là chuyển động tròn đều (thực chất là chuyển động tịnh tiến thẳng đều)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B31_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 31: Động học của chuyển động tròn đều",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-31-2-trang-59-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đặc trưng chuyển động tròn đều",
+        "tốc độ dài phụ thuộc bán kính",
+        "vectơ vận tốc",
+        "tốc độ góc"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 31: Động học của chuyển động tròn đều. Câu hỏi trắc nghiệm thông hiểu về đặc điểm của chuyển động tròn đều: với cùng tốc độ góc, tốc độ v = omega*r phụ thuộc vào bán kính quỹ đạo."
+    },
+    "raw_data": {
+      "raw_problem": "Chuyển động tròn đều có",
+      "options": {
+        "A": "vectơ vận tốc không đổi.",
+        "B": "tốc độ phụ thuộc vào bán kính quỹ đạo.",
+        "C": "tốc độ góc phụ thuộc vào bán kính quỹ đạo.",
+        "D": "chu kì tỉ lệ với thời gian chuyển động."
+      },
+      "official_solution": "Đáp án đúng là: B\nA – sai vì trong chuyển động tròn đều vectơ vận tốc luôn đổi hướng (luôn tiếp tuyến với quỹ đạo tròn).\nB – đúng vì hệ thức liên hệ giữa tốc độ dài và bán kính quỹ đạo là $v = \\omega r$, với cùng tốc độ góc thì tốc độ phụ thuộc vào bán kính quỹ đạo.\nC – sai vì tốc độ góc $\\omega = \\frac{\\theta}{t}$ không phụ thuộc bán kính.\nD – sai vì chu kì $T = \\frac{2\\pi}{\\omega}$ là hằng số đặc trưng cho chuyển động tròn đều, không phụ thuộc vào thời gian chuyển động."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các đại lượng đặc trưng của chuyển động tròn đều: vectơ vận tốc có hướng luôn đổi; tốc độ dài liên hệ với bán kính qua $v = \\omega r$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Tốc độ phụ thuộc vào bán kính quỹ đạo.",
+      "explanation": "Trong chuyển động tròn đều, vectơ vận tốc luôn đổi phương tiếp tuyến nên không thể không đổi. Tốc độ dài $v = \\omega r$ tỉ lệ với bán kính quỹ đạo $r$ ở một tốc độ góc xác định.",
+      "common_pitfalls": [
+        "Nghĩ rằng vectơ vận tốc không đổi vì nhầm giữa độ lớn vận tốc (tốc độ) và vectơ vận tốc."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B31_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 31: Động học của chuyển động tròn đều",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-31-3-trang-59-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "kim giờ",
+        "kim phút",
+        "tốc độ góc đồng hồ",
+        "chu kì quay của kim"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 31: Động học của chuyển động tròn đều. Câu hỏi trắc nghiệm tính tốc độ góc của kim giờ (T = 12h = 43200s => omega = 1,45.10^-4 rad/s) và kim phút (T = 1h = 3600s => omega = 1,74.10^-3 rad/s)."
+    },
+    "raw_data": {
+      "raw_problem": "Trên mặt một chiếc đồng hồ treo tường, kim giờ dài $10\\ \\text{cm}$, kim phút dài $15\\ \\text{cm}$. Tốc độ góc của kim giờ và kim phút là",
+      "options": {
+        "A": "$1,52 \\cdot 10^{-4}\\ \\text{rad/s}$; $1,82 \\cdot 10^{-3}\\ \\text{rad/s}$.",
+        "B": "$1,45 \\cdot 10^{-4}\\ \\text{rad/s}$; $1,74 \\cdot 10^{-3}\\ \\text{rad/s}$.",
+        "C": "$1,54 \\cdot 10^{-4}\\ \\text{rad/s}$; $1,91 \\cdot 10^{-3}\\ \\text{rad/s}$.",
+        "D": "$1,48 \\cdot 10^{-4}\\ \\text{rad/s}$; $1,78 \\cdot 10^{-3}\\ \\text{rad/s}$."
+      },
+      "official_solution": "Đáp án đúng là: B\n- Kim giờ quay một vòng hết $12\\ \\text{h} = 43200\\ \\text{s}$:\n$\\omega_h = \\frac{2\\pi}{T_h} = \\frac{2\\pi}{43200} \\approx 1,45 \\cdot 10^{-4}\\ \\text{rad/s}$.\n- Kim phút quay một vòng hết $1\\ \\text{h} = 3600\\ \\text{s}$:\n$\\omega_{ph} = \\frac{2\\pi}{T_{ph}} = \\frac{2\\pi}{3600} \\approx 1,74 \\cdot 10^{-3}\\ \\text{rad/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính tốc độ góc $\\omega = \\frac{2\\pi}{T}$; chu kì kim giờ $T_h = 12\\ \\text{h} = 43200\\ \\text{s}$, chu kì kim phút $T_{ph} = 1\\ \\text{h} = 3600\\ \\text{s}$. Tốc độ góc không phụ thuộc chiều dài kim.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $1,45 \\cdot 10^{-4}\\ \\text{rad/s}$; $1,74 \\cdot 10^{-3}\\ \\text{rad/s}$.",
+      "explanation": "Chu kì của kim giờ là $T_h = 12 \\cdot 3600 = 43200\\ \\text{s} \\Rightarrow \\omega_h = \\frac{2\\pi}{43200} \\approx 1,45 \\cdot 10^{-4}\\ \\text{rad/s}$. Chu kì kim phút là $T_p = 3600\\ \\text{s} \\Rightarrow \\omega_p = \\frac{2\\pi}{3600} \\approx 1,74 \\cdot 10^{-3}\\ \\text{rad/s}$. Chiều dài của kim là dữ kiện thừa khi tính tốc độ góc.",
+      "common_pitfalls": [
+        "Lấy chu kì kim giờ là 24 giờ thay vì 12 giờ.",
+        "Nhầm giữa tốc độ dài và tốc độ góc (dùng chiều dài kim để tính sai)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B31_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 31: Động học của chuyển động tròn đều",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-31-4-trang-59-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "công thức chuyển động tròn đều",
+        "tần số f",
+        "chu kì T",
+        "tốc độ góc omega"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 31: Động học của chuyển động tròn đều. Câu hỏi trắc nghiệm nhận biết công thức sai giữa các đại lượng: f = v / (2*pi*r) chứ không phải f = 2*pi*r / v."
+    },
+    "raw_data": {
+      "raw_problem": "Công thức nào sau đây biểu diễn không đúng quan hệ giữa các đại lượng đặc trưng của một vật chuyển động tròn đều?",
+      "options": {
+        "A": "$f = \\frac{2\\pi r}{v}$.",
+        "B": "$T = \\frac{2\\pi r}{v}$.",
+        "C": "$v = \\omega r$.",
+        "D": "$\\omega = \\frac{2\\pi}{T}$."
+      },
+      "official_solution": "Đáp án đúng là: A\nTa có: $T = \\frac{2\\pi r}{v} \\Rightarrow f = \\frac{1}{T} = \\frac{v}{2\\pi r}$.\nDo đó công thức $f = \\frac{2\\pi r}{v}$ ở phương án A là sai."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa chu kì, tần số, tốc độ góc và tốc độ dài: $T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi r}{v}$ và $f = \\frac{1}{T} = \\frac{\\omega}{2\\pi} = \\frac{v}{2\\pi r}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $f = \\frac{2\\pi r}{v}$.",
+      "explanation": "Phương án A biểu diễn sai vì tần số $f = \\frac{1}{T} = \\frac{v}{2\\pi r}$, trong khi công thức ở phương án A bị đảo ngược tử và mẫu.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa công thức tính chu kì T và công thức tính tần số f."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B31_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 31: Động học của chuyển động tròn đều",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-31-5-trang-60-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hòn đá buộc dây",
+        "quay đều 60 vòng/phút",
+        "thời gian quay 1 vòng",
+        "tính tốc độ"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 31: Động học của chuyển động tròn đều. Câu hỏi trắc nghiệm tính chu kì và tốc độ dài của hòn đá buộc sợi dây dài 1 m quay với tốc độ 60 vòng/phút. T = 1 s, v = 6,28 m/s."
+    },
+    "raw_data": {
+      "raw_problem": "Một hòn đá buộc vào sợi dây có chiều dài $1\\ \\text{m}$, quay đều trong mặt phẳng thẳng đứng với tốc độ $60\\ \\text{vòng/phút}$. Thời gian để hòn đá quay hết một vòng và tốc độ của nó là:",
+      "options": {
+        "A": "$1\\ \\text{s}$; $6,28\\ \\text{m/s}$.",
+        "B": "$1\\ \\text{s}$; $2\\ \\text{m/s}$.",
+        "C": "$3,14\\ \\text{s}$; $1\\ \\text{m/s}$.",
+        "D": "$6,28\\ \\text{s}$; $3,14\\ \\text{m/s}$."
+      },
+      "official_solution": "Đáp án đúng là: A\nTốc độ góc: $\\omega = 60\\ \\text{vòng/phút} = \\frac{60 \\cdot 2\\pi}{60} = 2\\pi\\ \\text{rad/s}$.\nThời gian để hòn đá quay hết một vòng (chu kì): $T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{2\\pi} = 1\\ \\text{s}$.\nTốc độ: $v = \\omega r = 2\\pi \\cdot 1 \\approx 6,28\\ \\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chu kì $T = \\frac{60}{N}\\ \\text{s}$; tốc độ góc $\\omega = \\frac{2\\pi}{T}$; tốc độ dài $v = \\omega r$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $1\\ \\text{s}$; $6,28\\ \\text{m/s}$.",
+      "explanation": "Vật quay 60 vòng trong 60 giây nên thời gian quay 1 vòng là $T = 1\\ \\text{s}$. Tốc độ góc $\\omega = 2\\pi\\ \\text{rad/s}$. Tốc độ dài $v = \\omega r = 2\\pi \\cdot 1 \\approx 6,28\\ \\text{m/s}$.",
+      "common_pitfalls": [
+        "Quên đổi 1 phút = 60 giây khi đổi vòng/phút sang vòng/giây."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B31_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 31: Động học của chuyển động tròn đều",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-31-6-trang-60-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "vệ tinh nhân tạo",
+        "chu kì quay quanh Trái Đất",
+        "độ cao bằng bán kính R",
+        "gia tốc hướng tâm"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 31: Động học của chuyển động tròn đều. Câu hỏi trắc nghiệm tính chu kì quay quanh Trái Đất của vệ tinh ở độ cao h = R. Lấy g = 10 m/s^2, R = 6400 km. Áp dụng a_ht = g và bán kính quỹ đạo r = 2R cho kết quả T = 1 giờ 59 phút."
+    },
+    "raw_data": {
+      "raw_problem": "Một vệ tinh nhân tạo chuyển động tròn đều quanh Trái Đất ở độ cao bằng bán kính $R$ của Trái Đất. Lấy gia tốc rơi tự do tại mặt đất là $g = 10\\ \\text{m/s}^2$ và bán kính của Trái Đất bằng $R = 6400\\ \\text{km}$. Chu kì quay quanh Trái Đất của vệ tinh là",
+      "options": {
+        "A": "2 giờ 48 phút.",
+        "B": "1 giờ 59 phút.",
+        "C": "3 giờ 57 phút.",
+        "D": "1 giờ 24 phút."
+      },
+      "official_solution": "Đáp án đúng là: B\nBán kính quỹ đạo của vệ tinh là: $r = R + h = 2R = 2 \\cdot 6400\\ \\text{km} = 12800\\ \\text{km} = 12,8 \\cdot 10^6\\ \\text{m}$.\nTheo mô hình bài toán quy ước gia tốc hướng tâm bằng gia tốc trọng trường $a_{ht} = g = 10\\ \\text{m/s}^2$:\n$a_{ht} = \\omega^2 r = \\left(\\frac{2\\pi}{T}\\right)^2 r \\Rightarrow T = 2\\pi \\sqrt{\\frac{r}{g}} = 2\\pi \\sqrt{\\frac{12,8 \\cdot 10^6}{10}} \\approx 7108\\ \\text{s} \\approx 1\\ \\text{giờ}\\ 59\\ \\text{phút}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chu kì chuyển động tròn đều: $T = 2\\pi \\sqrt{\\frac{r}{a_{ht}}}$; với bán kính quỹ đạo $r = R + h = 2R$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 1 giờ 59 phút.",
+      "explanation": "Bán kính quỹ đạo của vệ tinh là $r = R + h = 2R = 12,8 \\cdot 10^6\\ \\text{m}$. Với gia tốc hướng tâm lấy theo đề bài $a_{ht} = g = 10\\ \\text{m/s}^2$, chu kì quay của vệ tinh là $T = 2\\pi \\sqrt{\\frac{2R}{g}} = 2\\pi \\sqrt{\\frac{12,8 \\cdot 10^6}{10}} \\approx 7108\\ \\text{s} = 1\\ \\text{h}\\ 58\\text{m}\\ 28\\text{s} \\approx 1\\ \\text{giờ}\\ 59\\ \\text{phút}$.",
+      "common_pitfalls": [
+        "Lấy bán kính quỹ đạo r = R (bay sát mặt đất) dẫn đến tính ra 1 giờ 24 phút (đáp án D).",
+        "Tính đến sự giảm của trọng lực theo độ cao ($g_h = g/4$) cho ra đáp án 3 giờ 57 phút (đáp án C)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B31_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 31: Động học của chuyển động tròn đều",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-31-7-trang-60-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "cánh quạt",
+        "3000 vòng/phút",
+        "tính chu kì quay",
+        "tần số chuyển động tròn"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 31: Động học của chuyển động tròn đều. Bài tập tự luận tính chu kì quay của cánh quạt có tốc độ quay 3000 vòng/phút. Tần số f = 50 Hz => Chu kì T = 0,02 s."
+    },
+    "raw_data": {
+      "raw_problem": "Một cánh quạt có tốc độ quay $3000\\ \\text{vòng/phút}$. Tính chu kì quay của nó.",
+      "official_solution": "Cách 1:\nTần số quay của cánh quạt là: $f = \\frac{3000\\ \\text{vòng}}{60\\ \\text{s}} = 50\\ \\text{vòng/s} = 50\\ \\text{Hz}$.\nChu kì quay của cánh quạt là: $T = \\frac{1}{f} = \\frac{1}{50} = 0,02\\ \\text{s}$.\n\nCách 2:\nTốc độ góc: $\\omega = \\frac{3000 \\cdot 2\\pi}{60} = 100\\pi\\ \\text{rad/s}$.\nChu kì quay: $T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{100\\pi} = 0,02\\ \\text{s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa tốc độ quay $n$ (vòng/phút) với tần số $f = \\frac{n}{60}$ và chu kì $T = \\frac{1}{f}$.",
+      "final_answer": "$T = 0,02\\ \\text{s}$.",
+      "strategy_steps": [
+        "Bước 1: Đổi tốc độ quay từ đơn vị vòng/phút sang tần số $f$ (vòng/giây hay Hz) hoặc sang tốc độ góc $\\omega$ (rad/s).",
+        "Bước 2: Tính chu kì quay theo công thức $T = \\frac{1}{f}$ hoặc $T = \\frac{2\\pi}{\\omega}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính tần số rồi suy ra chu kì",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tần số quay hoặc tốc độ góc",
+              "expected_outcome": "Tần số $f = \\frac{3000}{60} = 50\\ \\text{Hz}$ (hoặc $\\omega = 100\\pi\\ \\text{rad/s}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính chu kì quay",
+              "expected_outcome": "Chu kì $T = \\frac{1}{f} = \\frac{1}{50} = 0,02\\ \\text{s}$ (hoặc $T = \\frac{2\\pi}{100\\pi} = 0,02\\ \\text{s}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đổi phút ra giây, lấy trực tiếp $T = \\frac{1}{3000}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B31_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 31: Động học của chuyển động tròn đều",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-31-8-trang-60-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tỉ số tốc độ hai đầu kim",
+        "kim giờ dài 3cm",
+        "kim phút dài 4cm",
+        "tốc độ dài"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 31: Động học của chuyển động tròn đều. Bài tập tự luận tính tỉ số giữa tốc độ của hai đầu kim của đồng hồ có kim giờ 3 cm, kim phút 4 cm. Tỉ số vp / vh = (omega_p * rp) / (omega_h * rh) = 12 * (4/3) = 16."
+    },
+    "raw_data": {
+      "raw_problem": "Một đồng hồ có kim giờ dài $3\\ \\text{cm}$, kim phút dài $4\\ \\text{cm}$. Tính tỉ số giữa tốc độ của hai đầu kim.",
+      "official_solution": "Chu kì quay của kim phút: $T_p = 1\\ \\text{h} = 3600\\ \\text{s}$.\nChu kì quay của kim giờ: $T_h = 12\\ \\text{h} = 43200\\ \\text{s}$.\nTỉ số tốc độ góc của hai kim: $\\frac{\\omega_p}{\\omega_h} = \\frac{T_h}{T_p} = \\frac{12}{1} = 12$.\nTốc độ dài ở đầu kim phút: $v_p = \\omega_p \\cdot r_p$.\nTốc độ dài ở đầu kim giờ: $v_h = \\omega_h \\cdot r_h$.\nTỉ số giữa tốc độ của đầu kim phút và đầu kim giờ là:\n$\\frac{v_p}{v_h} = \\frac{\\omega_p \\cdot r_p}{\\omega_h \\cdot r_h} = 12 \\cdot \\frac{4}{3} = 16$ (hoặc $\\frac{v_h}{v_p} = \\frac{1}{16} = 0,0625$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tốc độ dài $v = \\omega r = \\frac{2\\pi r}{T}$; tỉ số tốc độ hai đầu kim là $\\frac{v_p}{v_h} = \\frac{T_h \\cdot r_p}{T_p \\cdot r_h}$.",
+      "final_answer": "$\\frac{v_p}{v_h} = 16$ (tốc độ đầu kim phút gấp 16 lần đầu kim giờ).",
+      "strategy_steps": [
+        "Bước 1: Xác định chu kì quay và tỉ số tốc độ góc giữa kim phút và kim giờ.",
+        "Bước 2: Viết công thức tính tốc độ dài ở đầu mỗi kim $v = \\omega r$.",
+        "Bước 3: Lập tỉ số và thay các giá trị chiều dài để tính ra kết quả."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập tỉ số tốc độ dài qua tốc độ góc và bán kính",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định tỉ số tốc độ góc",
+              "expected_outcome": "Chu kì $T_h = 12\\ \\text{h}, T_p = 1\\ \\text{h} \\Rightarrow \\frac{\\omega_p}{\\omega_h} = \\frac{T_h}{T_p} = 12$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Lập và tính tỉ số tốc độ dài",
+              "expected_outcome": "$\\frac{v_p}{v_h} = \\frac{\\omega_p r_p}{\\omega_h r_h} = 12 \\cdot \\frac{4}{3} = 16$ (hoặc tỉ số $\\frac{v_h}{v_p} = \\frac{1}{16}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy chu kì kim giờ là 24h thay vì 12h.",
+        "Đảo ngược tỉ số giữa kim phút và kim giờ mà không ghi rõ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B31_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 31: Động học của chuyển động tròn đều",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-31-9-trang-60-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "cùng chu kì",
+        "tốc độ dài",
+        "bán kính R1 = 3R2",
+        "tốc độ vật B"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 31: Động học của chuyển động tròn đều. Bài tập tự luận tìm tốc độ vật B biết vật A và B có cùng chu kì, R1 = 3*R2 và vA = 15 m/s. vB = vA / 3 = 5 m/s."
+    },
+    "raw_data": {
+      "raw_problem": "Hai vật A và B chuyển động tròn đều lần lượt trên hai đường tròn có bán kính khác nhau với $R_1 = 3R_2$, nhưng có cùng chu kì. Nếu vật A chuyển động với tốc độ bằng $15\\ \\text{m/s}$, thì tốc độ của vật B là bao nhiêu?",
+      "official_solution": "Vì hai vật có cùng chu kì ($T_1 = T_2$) nên tốc độ góc của hai vật bằng nhau:\n$\\omega_1 = \\omega_2 = \\omega$\nTốc độ của vật A: $v_1 = \\omega R_1$.\nTốc độ của vật B: $v_2 = \\omega R_2$.\nLập tỉ số:\n$\\frac{v_1}{v_2} = \\frac{R_1}{R_2} = 3 \\Rightarrow v_2 = \\frac{v_1}{3} = \\frac{15}{3} = 5\\ \\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cùng chu kì thì cùng tốc độ góc: $T_1 = T_2 \\Rightarrow \\omega_1 = \\omega_2$; tốc độ dài tỉ lệ thuận với bán kính: $\\frac{v_1}{v_2} = \\frac{R_1}{R_2}$.",
+      "final_answer": "$v_B = 5\\ \\text{m/s}$.",
+      "strategy_steps": [
+        "Bước 1: Từ dữ kiện hai vật có cùng chu kì, suy ra hai vật có cùng tốc độ góc.",
+        "Bước 2: Viết công thức liên hệ giữa tốc độ dài và bán kính cho từng vật.",
+        "Bước 3: Lập tỉ số và tính tốc độ của vật B."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "So sánh thông qua tốc độ góc và bán kính",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Nhận xét về tốc độ góc",
+              "expected_outcome": "Vì $T_1 = T_2$ nên $\\omega_1 = \\omega_2 = \\omega$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Lập tỉ số và tính vận tốc vật B",
+              "expected_outcome": "$\\frac{v_1}{v_2} = \\frac{R_1}{R_2} = 3 \\Rightarrow v_2 = \\frac{15}{3} = 5\\ \\text{m/s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nghĩ rằng cùng chu kì thì cùng tốc độ dài."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B31_010",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 31: Động học của chuyển động tròn đều",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-31-10-trang-60-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hai đường tròn tiếp xúc nhau",
+        "thời gian ngắn nhất gặp nhau",
+        "chu kì 6s và 3s",
+        "chuyển động ngược chiều"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 31: Động học của chuyển động tròn đều. Bài tập tự luận tìm khoảng thời gian ngắn nhất để hai vật A (TA = 6s) và B (TB = 3s) chuyển động ngược chiều từ điểm tiếp xúc của hai đường tròn gặp lại nhau. BCNN(6, 3) = 6 s."
+    },
+    "raw_data": {
+      "raw_problem": "Hai vật A và B chuyển động tròn đều trên hai đường tròn tiếp xúc nhau. Chu kì của A là $6\\ \\text{s}$, còn chu kì của B là $3\\ \\text{s}$. Biết rằng tại thời điểm ban đầu chúng xuất phát cùng một lúc từ điểm tiếp xúc của hai đường tròn và chuyển động ngược chiều nhau. Tính khoảng thời gian ngắn nhất để hai vật gặp nhau.",
+      "official_solution": "Hai đường tròn tiếp xúc nhau nên chúng chỉ có duy nhất một điểm chung là điểm tiếp xúc ban đầu. Do đó, hai vật chỉ có thể gặp nhau tại điểm tiếp xúc này.\n- Thời gian để vật A quay trở lại điểm tiếp xúc là bội số của $T_A$: $t_A = k_A T_A = 6k_A$ ($k_A = 1, 2, 3, \\dots$).\n- Thời gian để vật B quay trở lại điểm tiếp xúc là bội số của $T_B$: $t_B = k_B T_B = 3k_B$ ($k_B = 1, 2, 3, \\dots$).\nĐể hai vật gặp lại nhau lần đầu tiên kể từ lúc xuất phát, khoảng thời gian trôi qua phải là bội chung nhỏ nhất của $T_A$ và $T_B$:\n$\\Delta t_{\\min} = \\text{BCNN}(T_A, T_B) = \\text{BCNN}(6, 3) = 6\\ \\text{s}$.\n(Khi đó, vật A quay được đúng $1$ vòng và vật B quay được đúng $2$ vòng)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất hình học của hai đường tròn tiếp xúc ngoài chỉ có một điểm chung duy nhất; thời gian gặp lại ngắn nhất là bội chung nhỏ nhất của hai chu kì quay: $\\Delta t_{\\min} = \\text{BCNN}(T_A, T_B)$.",
+      "final_answer": "$\\Delta t_{\\min} = 6\\ \\text{s}$.",
+      "strategy_steps": [
+        "Bước 1: Nhận xét rằng hai vật chỉ có thể gặp nhau tại điểm tiếp xúc duy nhất giữa hai đường tròn.",
+        "Bước 2: Lập luận điều kiện để từng vật quay về điểm tiếp xúc theo chu kì quay của mỗi vật.",
+        "Bước 3: Xác định khoảng thời gian ngắn nhất bằng cách tìm bội chung nhỏ nhất của hai chu kì."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập luận điểm gặp duy nhất và tìm BCNN của hai chu kì",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định vị trí gặp nhau",
+              "expected_outcome": "Chỉ ra hai đường tròn tiếp xúc nhau chỉ có 1 điểm chung duy nhất nên hai vật chỉ có thể gặp lại nhau tại điểm tiếp xúc xuất phát.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm khoảng thời gian ngắn nhất",
+              "expected_outcome": "Điều kiện gặp nhau: $\\Delta t = k_A T_A = k_B T_B \\Rightarrow \\Delta t_{\\min} = \\text{BCNN}(6, 3) = 6\\ \\text{s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn bài toán với hai vật chuyển động trên cùng một đường tròn rồi dùng công thức tính thời gian đuổi kịp nhau."
+      ]
+    }
+  }
+]

@@ -1,0 +1,704 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B21_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 21: Phương trình, bất phương trình mũ và lôgarit",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-31-trang-19-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "giải phương trình mũ",
+        "đưa về cùng cơ số",
+        "phương trình mũ cơ bản"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 21: Phương trình, bất phương trình mũ và lôgarit. Bài 6.31: Giải các phương trình mũ: a) 4^(2x - 1) = 8^(x + 3); b) 9^(2x) * 27^(x^2) = 1/3; c) (e^4)^x * e^(x^2) = e^12; d) 5^(2x - 1) = 20."
+    },
+    "raw_data": {
+      "raw_problem": "Giải các phương trình mũ sau:\n$a)$ $4^{2x - 1} = 8^{x + 3}$;\n$b)$ $9^{2x} \\cdot 27^{x^2} = \\frac{1}{3}$;\n$c)$ $\\left(e^4\\right)^x \\cdot e^{x^2} = e^{12}$;\n$d)$ $5^{2x - 1} = 20$.",
+      "official_solution": "a) $4^{2x - 1} = 8^{x + 3} \\iff 2^{2(2x - 1)} = 2^{3(x + 3)} \\iff 4x - 2 = 3x + 9 \\iff x = 11$.\n\nb) $9^{2x} \\cdot 27^{x^2} = \\frac{1}{3} \\iff 3^{4x} \\cdot 3^{3x^2} = 3^{-1} \\iff 3^{3x^2 + 4x} = 3^{-1} \\iff 3x^2 + 4x + 1 = 0 \\iff x = -\\frac{1}{3}$ hoặc $x = -1$.\n\nc) $\\left(e^4\\right)^x \\cdot e^{x^2} = e^{12} \\iff e^{x^2 + 4x} = e^{12} \\iff x^2 + 4x - 12 = 0 \\iff (x - 2)(x + 6) = 0 \\iff x = 2$ hoặc $x = -6$.\n\nd) $5^{2x - 1} = 20 \\iff 2x - 1 = \\log_5 20 \\iff 2x = \\log_5 20 + 1 \\iff x = \\frac{1}{2}(\\log_5 20 + 1) = \\frac{1}{2}\\log_5 100 = \\log_5 10$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp đưa phương trình mũ về cùng cơ số $a^{u(x)} = a^{v(x)} \\iff u(x) = v(x)$ và lôgarit hóa $a^x = b \\iff x = \\log_a b$.",
+      "final_answer": "$a)$ $x = 11$; $b)$ $x \\in \\left\\{-1; -\\frac{1}{3}\\right\\}$; $c)$ $x \\in \\{-6; 2\\}$; $d)$ $x = \\frac{1}{2}(\\log_5 20 + 1)$ (hoặc $\\log_5 10$)",
+      "strategy_steps": [
+        "Ý a: Đưa 4 và 8 về cơ số 2.",
+        "Ý b: Đưa 9, 27 và 1/3 về cơ số 3, giải phương trình bậc hai.",
+        "Ý c: Đưa về cơ số e, giải phương trình bậc hai.",
+        "Ý d: Lấy lôgarit cơ số 5 hai vế để tìm x."
+      ],
+      "methods": [
+        {
+          "method_name": "Đưa về cùng cơ số và giải phương trình",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải phương trình câu a",
+              "sub_question": "a",
+              "step_description": "Đưa về cơ số 2 và tìm được x = 11",
+              "expected_outcome": "$x = 11$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải phương trình câu b",
+              "sub_question": "b",
+              "step_description": "Đưa về cơ số 3 giải pt bậc hai được x = -1 và x = -1/3",
+              "expected_outcome": "$x \\in \\{-1; -\\frac{1}{3}\\}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải phương trình câu c",
+              "sub_question": "c",
+              "step_description": "Đưa về cơ số e giải pt bậc hai được x = 2 và x = -6",
+              "expected_outcome": "$x \\in \\{-6; 2\\}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Giải phương trình câu d",
+              "sub_question": "d",
+              "step_description": "Lấy lôgarit cơ số 5 tìm được x = 1/2 * (log_5 20 + 1)",
+              "expected_outcome": "$x = \\frac{1}{2}(\\log_5 20 + 1)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhân sai số mũ ở câu a: $2(2x - 1) = 4x - 2$, tránh quên nhân với -1.",
+        "Quên lấy lôgarit ở câu d khi hai vế không cùng cơ số nguyên."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B21_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 21: Phương trình, bất phương trình mũ và lôgarit",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-32-trang-19-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "giải phương trình lôgarit",
+        "đặt điều kiện xác định",
+        "loại nghiệm ngoại lai"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 21: Phương trình, bất phương trình mũ và lôgarit. Bài 6.32: Giải các phương trình lôgarit: a) log_3(4x - 1) = 2; b) log_2(x^2 - 1) = log_2(3x + 3); c) log_x 81 = 2; d) log_2(8^x) = -3."
+    },
+    "raw_data": {
+      "raw_problem": "Giải các phương trình lôgarit sau:\n$a)$ $\\log_3 (4x - 1) = 2$;\n$b)$ $\\log_2 (x^2 - 1) = \\log_2 (3x + 3)$;\n$c)$ $\\log_x 81 = 2$;\n$d)$ $\\log_2 8^x = -3$.",
+      "official_solution": "a) Điều kiện: $4x - 1 > 0 \\iff x > \\frac{1}{4}$.\nPhương trình tương đương: $4x - 1 = 3^2 = 9 \\iff 4x = 10 \\iff x = \\frac{5}{2}$ (thỏa mãn điều kiện).\nVậy nghiệm là $x = \\frac{5}{2}$.\n\nb) Điều kiện: $\\begin{cases} x^2 - 1 > 0 \\\\ 3x + 3 > 0 \\end{cases} \\iff \\begin{cases} x < -1 \\text{ hoặc } x > 1 \\\\ x > -1 \\end{cases} \\iff x > 1$.\nPhương trình tương đương: $x^2 - 1 = 3x + 3 \\iff x^2 - 3x - 4 = 0 \\iff (x + 1)(x - 4) = 0$.\nNghiệm $x = -1$ bị loại, nghiệm $x = 4$ thỏa mãn.\nVậy nghiệm là $x = 4$.\n\nc) Điều kiện: $0 < x \\ne 1$.\nPhương trình tương đương: $x^2 = 81 \\iff x = 9$ (thỏa mãn) hoặc $x = -9$ (loại).\nVậy nghiệm là $x = 9$.\n\nd) Ta có $\\log_2 8^x = \\log_2 \\left(2^{3x}\\right) = 3x$.\nPhương trình trở thành: $3x = -3 \\iff x = -1$.\nVậy nghiệm là $x = -1$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giải phương trình lôgarit cơ bản và phương trình đưa về cùng cơ số, bắt buộc đặt điều kiện xác định và đối chiếu nghiệm.",
+      "final_answer": "$a)$ $x = \\frac{5}{2}$; $b)$ $x = 4$; $c)$ $x = 9$; $d)$ $x = -1$",
+      "strategy_steps": [
+        "Ý a: Đặt điều kiện x > 1/4, giải phương trình mũ hóa.",
+        "Ý b: Đặt điều kiện x > 1, giải phương trình bậc hai và loại nghiệm x = -1.",
+        "Ý c: Đặt điều kiện cơ số 0 < x != 1, giải x^2 = 81.",
+        "Ý d: Thu gọn log_2(8^x) = 3x và giải phương trình bậc nhất."
+      ],
+      "methods": [
+        {
+          "method_name": "Đặt điều kiện và mũ hóa phương trình lôgarit",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải phương trình câu a",
+              "sub_question": "a",
+              "step_description": "Đặt ĐK x > 1/4 và giải ra x = 5/2",
+              "expected_outcome": "$x = \\frac{5}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải phương trình câu b",
+              "sub_question": "b",
+              "step_description": "Đặt ĐK x > 1, giải ra x = 4 và loại nghiệm x = -1",
+              "expected_outcome": "$x = 4$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải phương trình câu c",
+              "sub_question": "c",
+              "step_description": "Đặt ĐK 0 < x != 1, giải x^2 = 81 loại x = -9 nhận x = 9",
+              "expected_outcome": "$x = 9$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Giải phương trình câu d",
+              "sub_question": "d",
+              "step_description": "Rút gọn 3x = -3 và tìm được x = -1",
+              "expected_outcome": "$x = -1$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đặt điều kiện xác định dẫn đến nhận nhầm nghiệm ngoại lai $x = -1$ ở câu b.",
+        "Quên điều kiện cơ số $x > 0$ ở câu c dẫn đến nhận cả $x = -9$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B21_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 21: Phương trình, bất phương trình mũ và lôgarit",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-33-trang-19-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "giải bất phương trình mũ",
+        "đổi chiều bất đẳng thức cơ số nhỏ hơn 1",
+        "đặt ẩn phụ"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 21: Phương trình, bất phương trình mũ và lôgarit. Bài 6.33: Giải các bất phương trình mũ: a) 2^(2x-3) > 1/4; b) (1/2)^(x^2) >= (1/2)^(5x-6); c) 25^x <= 5^(4x-3); d) 9^x - 3^x - 6 <= 0."
+    },
+    "raw_data": {
+      "raw_problem": "Giải các bất phương trình mũ sau:\n$a)$ $2^{2x - 3} > \\frac{1}{4}$;\n$b)$ $\\left(\\frac{1}{2}\\right)^{x^2} \\ge \\left(\\frac{1}{2}\\right)^{5x - 6}$;\n$c)$ $25^x \\le 5^{4x - 3}$;\n$d)$ $9^x - 3^x - 6 \\le 0$.",
+      "official_solution": "a) $2^{2x - 3} > \\frac{1}{4} = 2^{-2} \\iff 2x - 3 > -2 \\iff 2x > 1 \\iff x > \\frac{1}{2}$.\nVậy tập nghiệm là $\\left(\\frac{1}{2}; +\\infty\\right)$.\n\nb) Vì cơ số $0 < \\frac{1}{2} < 1$ nên bất đẳng thức đổi chiều:\n$\\left(\\frac{1}{2}\\right)^{x^2} \\ge \\left(\\frac{1}{2}\\right)^{5x - 6} \\iff x^2 \\le 5x - 6 \\iff x^2 - 5x + 6 \\le 0 \\iff 2 \\le x \\le 3$.\nVậy tập nghiệm là $[2; 3]$.\n\nc) $25^x \\le 5^{4x - 3} \\iff 5^{2x} \\le 5^{4x - 3} \\iff 2x \\le 4x - 3 \\iff 2x \\ge 3 \\iff x \\ge \\frac{3}{2} = 1,5$.\nVậy tập nghiệm là $[1,5; +\\infty)$.\n\nd) Đặt $t = 3^x$ ($t > 0$). Bất phương trình trở thành:\n$t^2 - t - 6 \\le 0 \\iff (t - 3)(t + 2) \\le 0 \\iff -2 \\le t \\le 3$.\nKết hợp với điều kiện $t > 0$, ta có $0 < t \\le 3$.\nSuy ra: $3^x \\le 3 = 3^1 \\iff x \\le 1$.\nVậy tập nghiệm là $(-\\infty; 1]$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc giải bất phương trình mũ: giữ nguyên chiều khi cơ số $a > 1$, đổi chiều khi $0 < a < 1$, và phương pháp đặt ẩn phụ.",
+      "final_answer": "$a)$ $\\left(\\frac{1}{2}; +\\infty\\right)$; $b)$ $[2; 3]$; $c)$ $[1,5; +\\infty)$; $d)$ $(-\\infty; 1]$",
+      "strategy_steps": [
+        "Ý a: Đưa về cùng cơ số 2 > 1.",
+        "Ý b: Đưa về cùng cơ số 1/2 < 1 và đổi chiều bất đẳng thức.",
+        "Ý c: Đưa về cùng cơ số 5 > 1.",
+        "Ý d: Đặt t = 3^x > 0 giải bất phương trình bậc hai."
+      ],
+      "methods": [
+        {
+          "method_name": "Đưa về cùng cơ số và phương pháp đặt ẩn phụ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải bất phương trình câu a",
+              "sub_question": "a",
+              "step_description": "Giải 2x - 3 > -2 được x > 1/2",
+              "expected_outcome": "$x > \\frac{1}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải bất phương trình câu b",
+              "sub_question": "b",
+              "step_description": "Đổi chiều x^2 <= 5x - 6 giải ra 2 <= x <= 3",
+              "expected_outcome": "$x \\in [2; 3]$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải bất phương trình câu c",
+              "sub_question": "c",
+              "step_description": "Giải 2x <= 4x - 3 được x >= 1.5",
+              "expected_outcome": "$x \\in [1,5; +\\infty)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Giải bất phương trình câu d",
+              "sub_question": "d",
+              "step_description": "Đặt t = 3^x giải ra 0 < t <= 3 suy ra x <= 1",
+              "expected_outcome": "$x \\in (-\\infty; 1]$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đổi chiều bất đẳng thức khi cơ số là $\\frac{1}{2} < 1$ ở câu b.",
+        "Quên điều kiện $t > 0$ khi đặt ẩn phụ ở câu d."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B21_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 21: Phương trình, bất phương trình mũ và lôgarit",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-34-trang-19-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "giải bất phương trình lôgarit",
+        "kết hợp điều kiện xác định",
+        "đổi chiều cơ số 1/2"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 21: Phương trình, bất phương trình mũ và lôgarit. Bài 6.34: Giải các bất phương trình lôgarit: a) log_3(2x+1) >= 2; b) log_2(3x-1) < log_2(9-2x); c) log_(1/2)(x+1) <= log_(1/2)(4x-5); d) log_2(2x-1) <= log_4(x+1)^2."
+    },
+    "raw_data": {
+      "raw_problem": "Giải các bất phương trình lôgarit sau:\n$a)$ $\\log_3 (2x + 1) \\ge 2$;\n$b)$ $\\log_2 (3x - 1) < \\log_2 (9 - 2x)$;\n$c)$ $\\log_{\\frac{1}{2}} (x + 1) \\le \\log_{\\frac{1}{2}} (4x - 5)$;\n$d)$ $\\log_2 (2x - 1) \\le \\log_4 (x + 1)^2$.",
+      "official_solution": "a) Điều kiện: $2x + 1 > 0 \\iff x > -\\frac{1}{2}$.\nBPT tương đương: $2x + 1 \\ge 3^2 = 9 \\iff 2x \\ge 8 \\iff x \\ge 4$ (thỏa mãn điều kiện).\nVậy tập nghiệm là $[4; +\\infty)$.\n\nb) Điều kiện: $\\begin{cases} 3x - 1 > 0 \\\\ 9 - 2x > 0 \\end{cases} \\iff \\frac{1}{3} < x < \\frac{9}{2}$.\nBPT tương đương: $3x - 1 < 9 - 2x \\iff 5x < 10 \\iff x < 2$.\nKết hợp điều kiện: $\\frac{1}{3} < x < 2$.\nVậy tập nghiệm là $\\left(\\frac{1}{3}; 2\\right)$.\n\nc) Điều kiện: $\\begin{cases} x + 1 > 0 \\\\ 4x - 5 > 0 \\end{cases} \\iff x > \\frac{5}{4}$.\nVì cơ số $\\frac{1}{2} < 1$ nên BPT đổi chiều:\n$x + 1 \\ge 4x - 5 \\iff 3x \\le 6 \\iff x \\le 2$.\nKết hợp điều kiện: $\\frac{5}{4} < x \\le 2$.\nVậy tập nghiệm là $\\left(\\frac{5}{4}; 2\\right]$.\n\nd) Điều kiện: $\\begin{cases} 2x - 1 > 0 \\\\ (x + 1)^2 > 0 \\end{cases} \\iff x > \\frac{1}{2}$.\nTa có $\\log_4 (x + 1)^2 = \\frac{1}{2}\\log_2 (x + 1)^2 = \\log_2 |x + 1|$. Vì $x > \\frac{1}{2}$ nên $|x + 1| = x + 1$.\nBPT trở thành: $\\log_2 (2x - 1) \\le \\log_2 (x + 1) \\iff 2x - 1 \\le x + 1 \\iff x \\le 2$.\nKết hợp điều kiện: $\\frac{1}{2} < x \\le 2$.\nVậy tập nghiệm là $\\left(\\frac{1}{2}; 2\\right]$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giải bất phương trình lôgarit: bắt buộc tìm điều kiện xác định, chú ý đổi chiều khi cơ số nhỏ hơn 1 và giao với điều kiện xác định.",
+      "final_answer": "$a)$ $[4; +\\infty)$; $b)$ $\\left(\\frac{1}{3}; 2\\right)$; $c)$ $\\left(\\frac{5}{4}; 2\\right]$; $d)$ $\\left(\\frac{1}{2}; 2\\right]$",
+      "strategy_steps": [
+        "Ý a: Đặt điều kiện x > -1/2, mũ hóa cơ số 3.",
+        "Ý b: Đặt điều kiện 1/3 < x < 9/2, giữ nguyên chiều do cơ số 2 > 1.",
+        "Ý c: Đặt điều kiện x > 5/4, đổi chiều bất đẳng thức do cơ số 1/2 < 1.",
+        "Ý d: Đặt điều kiện x > 1/2, biến đổi cơ số 4 về 2 rồi giải bất phương trình bậc nhất."
+      ],
+      "methods": [
+        {
+          "method_name": "Đặt điều kiện và biến đổi bất phương trình lôgarit",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải bất phương trình câu a",
+              "sub_question": "a",
+              "step_description": "Đặt ĐK và giải ra x >= 4",
+              "expected_outcome": "$x \\in [4; +\\infty)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải bất phương trình câu b",
+              "sub_question": "b",
+              "step_description": "Đặt ĐK và giải ra 1/3 < x < 2",
+              "expected_outcome": "$x \\in \\left(\\frac{1}{3}; 2\\right)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải bất phương trình câu c",
+              "sub_question": "c",
+              "step_description": "Đặt ĐK, đổi chiều giải ra 5/4 < x <= 2",
+              "expected_outcome": "$x \\in \\left(\\frac{5}{4}; 2\\right]$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Giải bất phương trình câu d",
+              "sub_question": "d",
+              "step_description": "Đưa về cùng cơ số 2 và giải ra 1/2 < x <= 2",
+              "expected_outcome": "$x \\in \\left(\\frac{1}{2}; 2\\right]$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đặt điều kiện xác định dẫn đến tập nghiệm mở rộng không đúng (ví dụ câu b lấy $x < 2$ thay vì $1/3 < x < 2$).",
+        "Quên đổi chiều ở câu c khi cơ số là $\\frac{1}{2} < 1$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B21_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 21: Phương trình, bất phương trình mũ và lôgarit",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-35-trang-19-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tìm tập xác định",
+        "điều kiện phân thức",
+        "điều kiện dưới dấu lôgarit",
+        "mẫu thức chứa log"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 21: Phương trình, bất phương trình mũ và lôgarit. Bài 6.35: Tìm tập xác định của các hàm số: a) y = 1/(3^x - 9); b) y = ln(4 - x^2); c) y = log(1/(5 - x)); d) y = 2/log_4(x - 1)."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm tập xác định của các hàm số sau:\n$a)$ $y = \\frac{1}{3^x - 9}$;\n$b)$ $y = \\ln (4 - x^2)$;\n$c)$ $y = \\log \\frac{1}{5 - x}$;\n$d)$ $y = \\frac{2}{\\log_4 (x - 1)}$.",
+      "official_solution": "a) Điều kiện: $3^x - 9 \\ne 0 \\iff 3^x \\ne 9 = 3^2 \\iff x \\ne 2$.\nVậy $D = \\mathbb{R} \\setminus \\{2\\}$.\n\nb) Điều kiện: $4 - x^2 > 0 \\iff x^2 < 4 \\iff -2 < x < 2$.\nVậy $D = (-2; 2)$.\n\nc) Điều kiện: $\\frac{1}{5 - x} > 0 \\iff 5 - x > 0 \\iff x < 5$.\nVậy $D = (-\\infty; 5)$.\n\nd) Điều kiện: $\\begin{cases} x - 1 > 0 \\\\ \\log_4 (x - 1) \\ne 0 \\end{cases} \\iff \\begin{cases} x > 1 \\\\ x - 1 \\ne 1 \\end{cases} \\iff \\begin{cases} x > 1 \\\\ x \\ne 2 \\end{cases}$.\nVậy $D = (1; +\\infty) \\setminus \\{2\\}$ (hoặc $(1; 2) \\cup (2; +\\infty)$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tìm tập xác định kết hợp điều kiện phân thức mẫu khác 0 và biểu thức dưới dấu lôgarit dương.",
+      "final_answer": "$a)$ $D = \\mathbb{R} \\setminus \\{2\\}$; $b)$ $D = (-2; 2)$; $c)$ $D = (-\\infty; 5)$; $d)$ $D = (1; +\\infty) \\setminus \\{2\\}$",
+      "strategy_steps": [
+        "Ý a: Cho mẫu số khác 0 giải ra x != 2.",
+        "Ý b: Cho biểu thức trong ln dương giải bất phương trình bậc hai.",
+        "Ý c: Cho phân thức trong log dương giải ra x < 5.",
+        "Ý d: Đặt điều kiện x - 1 > 0 và mẫu log_4(x - 1) != 0."
+      ],
+      "methods": [
+        {
+          "method_name": "Thiết lập và giải hệ điều kiện xác định",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm TXĐ câu a",
+              "sub_question": "a",
+              "step_description": "Giải điều kiện 3^x != 9 được D = R \\ {2}",
+              "expected_outcome": "$D = \\mathbb{R} \\setminus \\{2\\}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm TXĐ câu b",
+              "sub_question": "b",
+              "step_description": "Giải điều kiện 4 - x^2 > 0 được D = (-2; 2)",
+              "expected_outcome": "$D = (-2; 2)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm TXĐ câu c",
+              "sub_question": "c",
+              "step_description": "Giải điều kiện 5 - x > 0 được D = (-inf; 5)",
+              "expected_outcome": "$D = (-\\infty; 5)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tìm TXĐ câu d",
+              "sub_question": "d",
+              "step_description": "Giải điều kiện x > 1 và x != 2 được D = (1; +inf) \\ {2}",
+              "expected_outcome": "$D = (1; +\\infty) \\setminus \\{2\\}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên điều kiện mẫu khác 0 ở câu d: $\\log_4(x - 1) \\ne 0 \\iff x \\ne 2$.",
+        "Nhầm bất đẳng thức $4 - x^2 > 0$ thành $x > 2$ hoặc $x < -2$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B21_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 21: Phương trình, bất phương trình mũ và lôgarit",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-36-trang-19-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "áp suất khí quyển p(h)",
+        "độ cao h",
+        "hàm số mũ tự nhiên e^(-0.145h)"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 21: Phương trình, bất phương trình mũ và lôgarit. Bài 6.36: p(h) = 760 * e^(-0.145h). a) Áp suất 320 mmHg, tìm h. b) Áp suất 667 mmHg, tìm h."
+    },
+    "raw_data": {
+      "raw_problem": "Áp suất khí quyển $p$ lên một vật giảm khi độ cao tăng dần. Giả sử áp suất này (tính bằng milimét thủy ngân) được biểu diễn theo độ cao $h$ (tính bằng kilômét) so với mực nước biển bằng công thức $p(h) = 760 \\cdot e^{-0,145h}$.\n$a)$ Một máy bay đang chịu áp suất khí quyển $320$ mmHg. Tìm độ cao của máy bay đó.\n$b)$ Một người đứng trên đỉnh của một ngọn núi và chịu áp suất khí quyển $667$ mmHg. Tìm chiều cao của ngọn núi này.",
+      "official_solution": "a) Với $p = 320$ mmHg, ta có phương trình:\n$760 \\cdot e^{-0,145h} = 320 \\iff e^{-0,145h} = \\frac{320}{760} = \\frac{8}{19}$\n$\\iff -0,145h = \\ln \\frac{8}{19} \\iff h = \\frac{\\ln \\frac{8}{19}}{-0,145} \\approx 5,965$ (km).\nVậy độ cao của máy bay khoảng $5,965$ km.\n\nb) Với $p = 667$ mmHg, ta có phương trình:\n$760 \\cdot e^{-0,145h} = 667 \\iff e^{-0,145h} = \\frac{667}{760}$\n$\\iff -0,145h = \\ln \\frac{667}{760} \\iff h = \\frac{\\ln \\frac{667}{760}}{-0,145} \\approx 0,900$ (km).\nVậy ngọn núi cao khoảng $0,9$ km."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giải phương trình hàm số mũ tự nhiên $e^{-kh} = c$ bằng cách lấy lôgarit tự nhiên $\\ln$.",
+      "final_answer": "$a)$ Khoảng $5,965$ km; $b)$ Khoảng $0,9$ km",
+      "strategy_steps": [
+        "Ý a: Thay p = 320, chia 760 rồi lấy ln giải tìm h.",
+        "Ý b: Thay p = 667, chia 760 rồi lấy ln giải tìm h."
+      ],
+      "methods": [
+        {
+          "method_name": "Lấy lôgarit tự nhiên giải phương trình áp suất",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm độ cao máy bay",
+              "sub_question": "a",
+              "step_description": "Giải phương trình tìm được h xấp xỉ 5.965 km",
+              "expected_outcome": "$h \\approx 5,965$ km",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm chiều cao ngọn núi",
+              "sub_question": "b",
+              "step_description": "Giải phương trình tìm được h xấp xỉ 0.9 km",
+              "expected_outcome": "$h \\approx 0,9$ km",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên dấu âm ở số mũ dẫn đến tính ra độ cao âm.",
+        "Chia nhầm 760/320 thay vì 320/760."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B21_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 21: Phương trình, bất phương trình mũ và lôgarit",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-37-trang-19-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "khấu hao giá trị xe ô tô",
+        "giải phương trình mũ",
+        "tính tròn năm"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 21: Phương trình, bất phương trình mũ và lôgarit. Bài 6.37: V(t) = 730 * (0.82)^t. a) Xe có giá trị 500 triệu khi nào? b) Xe có giá trị 200 triệu khi nào? (tính tròn năm)."
+    },
+    "raw_data": {
+      "raw_problem": "Giả sử giá trị còn lại $V$ (triệu đồng) của một chiếc ô tô nào đó sau $t$ năm được cho bằng công thức $V(t) = 730 \\cdot (0,82)^t$.\n$a)$ Theo mô hình này, khi nào chiếc xe có giá trị $500$ triệu đồng?\n$b)$ Theo mô hình này, khi nào chiếc xe có giá trị $200$ triệu đồng?\n(Kết quả tính tròn năm).",
+      "official_solution": "a) Với $V = 500$, ta có phương trình:\n$730 \\cdot (0,82)^t = 500 \\iff (0,82)^t = \\frac{500}{730} = \\frac{50}{73}$\n$\\iff t = \\log_{0,82} \\frac{50}{73} \\approx 1,91$ (năm).\nLàm tròn đến năm, sau khoảng $2$ năm chiếc xe có giá trị $500$ triệu đồng.\n\nb) Với $V = 200$, ta có phương trình:\n$730 \\cdot (0,82)^t = 200 \\iff (0,82)^t = \\frac{200}{730} = \\frac{20}{73}$\n$\\iff t = \\log_{0,82} \\frac{20}{73} \\approx 6,52$ (năm).\nLàm tròn đến năm, sau khoảng $7$ năm chiếc xe có giá trị $200$ triệu đồng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giải phương trình mũ trong bài toán khấu hao tài sản và quy tắc làm tròn số.",
+      "final_answer": "$a)$ Sau khoảng $2$ năm; $b)$ Sau khoảng $7$ năm",
+      "strategy_steps": [
+        "Ý a: Thiết lập phương trình 730 * (0.82)^t = 500, lấy lôgarit tìm t xấp xỉ 1.91 và làm tròn thành 2 năm.",
+        "Ý b: Thiết lập phương trình 730 * (0.82)^t = 200, lấy lôgarit tìm t xấp xỉ 6.52 và làm tròn thành 7 năm."
+      ],
+      "methods": [
+        {
+          "method_name": "Lấy lôgarit giải phương trình khấu hao",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính thời gian xe còn 500 triệu",
+              "sub_question": "a",
+              "step_description": "Giải phương trình tìm t xấp xỉ 1.91 và làm tròn 2 năm",
+              "expected_outcome": "Sau khoảng $2$ năm",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính thời gian xe còn 200 triệu",
+              "sub_question": "b",
+              "step_description": "Giải phương trình tìm t xấp xỉ 6.52 và làm tròn 7 năm",
+              "expected_outcome": "Sau khoảng $7$ năm",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên làm tròn kết quả đến số nguyên (năm) theo yêu cầu đề bài.",
+        "Nhầm cơ số lôgarit là 730 thay vì 0,82."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B21_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 21: Phương trình, bất phương trình mũ và lôgarit",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-38-trang-20-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tổng chi phí hoạt động",
+        "hàm số mũ",
+        "bài toán kinh tế"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 21: Phương trình, bất phương trình mũ và lôgarit. Bài 6.38: C(t) = 90 - 50*e^(-t). Tính chi phí vào năm thứ 10 sau khi thành lập (làm tròn 3 chữ số thập phân)."
+    },
+    "raw_data": {
+      "raw_problem": "Giả sử tổng chi phí hoạt động (đơn vị tỉ đồng) trong một năm của một công ty được tính bằng công thức $C(t) = 90 - 50e^{-t}$, trong đó $t$ là thời gian tính bằng năm kể từ khi công ty được thành lập. Tính chi phí hoạt động của công ty đó vào năm thứ $10$ sau khi thành lập (làm tròn kết quả đến chữ số thập phân thứ ba).",
+      "official_solution": "Thay $t = 10$ vào công thức tính chi phí, ta được:\n$C(10) = 90 - 50e^{-10} \\approx 89,998$ (tỉ đồng).\nVậy chi phí hoạt động của công ty đó vào năm thứ $10$ khoảng $89,998$ tỉ đồng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính giá trị hàm số mũ tự nhiên tại một thời điểm cho trước.",
+      "final_answer": "Khoảng $89,998$ tỉ đồng",
+      "strategy_steps": [
+        "Thay t = 10 vào công thức C(t) = 90 - 50*e^(-10).",
+        "Tính giá trị và làm tròn đến 3 chữ số thập phân."
+      ],
+      "methods": [
+        {
+          "method_name": "Thay số và tính giá trị hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thay t = 10 và tính giá trị",
+              "step_description": "Thay t = 10 và bấm máy tính ra 89.998",
+              "expected_outcome": "$C(10) \\approx 89,998$ tỉ đồng",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Bấm máy tính nhầm $e^{10}$ thay vì $e^{-10}$.",
+        "Quên đơn vị tỉ đồng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B21_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 21: Phương trình, bất phương trình mũ và lôgarit",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-39-trang-20-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "độ pH",
+        "nồng độ ion H+",
+        "bất phương trình kép lôgarit"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 21: Phương trình, bất phương trình mũ và lôgarit. Bài 6.39: pH = -log[H+]. Máu người có pH từ 7.30 đến 7.45. Hỏi nồng độ ion H+ trong máu nhận giá trị trong đoạn nào?"
+    },
+    "raw_data": {
+      "raw_problem": "Nhắc lại rằng độ pH của một dung dịch được tính bằng công thức $\\text{pH} = -\\log[\\text{H}^+]$, ở đó $[\\text{H}^+]$ là nồng độ ion hydrogen của dung dịch tính bằng mol/lít. Biết rằng máu của người bình thường có độ pH từ $7,30$ đến $7,45$. Hỏi nồng độ ion hydrogen trong máu người bình thường nhận giá trị trong đoạn nào?",
+      "official_solution": "Theo giả thiết:\n$7,30 \\le -\\log[\\text{H}^+] \\le 7,45 \\iff -7,45 \\le \\log[\\text{H}^+] \\le -7,30$.\nLấy mũ cơ số $10$ các vế (do cơ số $10 > 1$ nên bất đẳng thức giữ nguyên chiều):\n$10^{-7,45} \\le [\\text{H}^+] \\le 10^{-7,30}$.\nSử dụng máy tính:\n$10^{-7,45} \\approx 3,55 \\cdot 10^{-8}$ và $10^{-7,30} \\approx 5,01 \\cdot 10^{-8}$.\nVậy nồng độ ion hydrogen trong máu người bình thường nhận giá trị trong đoạn $\\left[3,55 \\cdot 10^{-8}; 5,01 \\cdot 10^{-8}\\right]$ mol/lít."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giải bất phương trình kép liên quan đến hàm số lôgarit thập phân trong ứng dụng hóa học / sinh học.",
+      "final_answer": "$\\left[3,55 \\cdot 10^{-8}; 5,01 \\cdot 10^{-8}\\right]$ mol/lít (hoặc $\\left[10^{-7,45}; 10^{-7,30}\\right]$ mol/lít)",
+      "strategy_steps": [
+        "Thiết lập bất phương trình kép 7.30 <= -log[H+] <= 7.45.",
+        "Nhân với -1 và đổi chiều: -7.45 <= log[H+] <= -7.30.",
+        "Mũ hóa cơ số 10 để tìm khoảng nồng độ [H+]."
+      ],
+      "methods": [
+        {
+          "method_name": "Giải bất phương trình kép lôgarit",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Biến đổi bất phương trình",
+              "step_description": "Chuyển thành -7.45 <= log[H+] <= -7.30",
+              "expected_outcome": "$-7,45 \\le \\log[\\text{H}^+] \\le -7,30$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Mũ hóa và tính khoảng giá trị",
+              "step_description": "Mũ hóa cơ số 10 tính được [3.55*10^(-8); 5.01*10^(-8)] mol/lít",
+              "expected_outcome": "$[\\text{H}^+] \\in [3,55 \\cdot 10^{-8}; 5,01 \\cdot 10^{-8}]$ mol/lít",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đổi chiều bất đẳng thức khi nhân với dấu trừ của pH.",
+        "Đổi nhầm đầu mút: viết $[5,01 \\cdot 10^{-8}; 3,55 \\cdot 10^{-8}]$ là sai quy tắc đoạn số thực."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B21_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 21: Phương trình, bất phương trình mũ và lôgarit",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-40-trang-20-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cường độ âm",
+        "mức cường độ âm",
+        "bất phương trình lôgarit",
+        "dB"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 21: Phương trình, bất phương trình mũ và lôgarit. Bài 6.40: L = 10*log(I/I0) với I0 = 10^(-12) W/m^2. a) L = 100 dB, tính I. b) L từ 70 đến 85 dB, tìm đoạn giá trị của I."
+    },
+    "raw_data": {
+      "raw_problem": "Nhắc lại rằng mức cường độ âm (đo bằng dB) được tính bởi công thức $L = 10\\log \\frac{I}{I_0}$, trong đó $I$ là cường độ âm tính theo $\\text{W/m}^2$ và $I_0 = 10^{-12}\\text{ W/m}^2$.\n$a)$ Tính cường độ âm của âm thanh tàu điện ngầm có mức cường độ âm là $100$ dB.\n$b)$ Âm thanh trên một tuyến đường giao thông có mức cường độ âm thay đổi từ $70$ dB đến $85$ dB. Hỏi cường độ âm thay đổi trong đoạn nào?",
+      "official_solution": "a) Với $L = 100$ dB, ta có phương trình:\n$100 = 10\\log \\frac{I}{10^{-12}} \\iff \\log \\frac{I}{10^{-12}} = 10 \\iff \\frac{I}{10^{-12}} = 10^{10} \\iff I = 10^{10} \\cdot 10^{-12} = 10^{-2} = 0,01\\text{ W/m}^2$.\nVậy cường độ âm là $0,01\\text{ W/m}^2$.\n\nb) Với $70 \\le L \\le 85$, ta có bất phương trình kép:\n$70 \\le 10\\log \\frac{I}{10^{-12}} \\le 85 \\iff 7 \\le \\log \\frac{I}{10^{-12}} \\le 8,5$\n$\\iff 10^7 \\le \\frac{I}{10^{-12}} \\le 10^{8,5} \\iff 10^7 \\cdot 10^{-12} \\le I \\le 10^{8,5} \\cdot 10^{-12}$\n$\\iff 10^{-5} \\le I \\le 10^{-3,5} \\approx 3,16 \\cdot 10^{-4}\\text{ W/m}^2$.\nVậy cường độ âm thay đổi trong đoạn $\\left[10^{-5}; 10^{-3,5}\\right]\\text{ W/m}^2$ (khoảng $\\left[10^{-5}; 3,16 \\cdot 10^{-4}\\right]\\text{ W/m}^2$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giải phương trình và bất phương trình lôgarit ứng dụng trong vật lí âm học.",
+      "final_answer": "$a)$ $0,01\\text{ W/m}^2$; $b)$ $\\left[10^{-5}; 10^{-3,5}\\right]\\text{ W/m}^2$",
+      "strategy_steps": [
+        "Ý a: Thay L = 100, chia 10 rồi mũ hóa cơ số 10 tìm I = 0.01 W/m^2.",
+        "Ý b: Thiết lập bất phương trình kép 70 <= L <= 85, chia 10 rồi mũ hóa tìm khoảng của I."
+      ],
+      "methods": [
+        {
+          "method_name": "Mũ hóa giải phương trình và bất phương trình",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính cường độ âm câu a",
+              "sub_question": "a",
+              "step_description": "Giải log(I / 10^-12) = 10 tìm được I = 0.01 W/m^2",
+              "expected_outcome": "$I = 0,01\\text{ W/m}^2$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm đoạn biến thiên cường độ âm câu b",
+              "sub_question": "b",
+              "step_description": "Giải bất phương trình kép tìm được đoạn [10^-5; 10^-3.5] W/m^2",
+              "expected_outcome": "$I \\in \\left[10^{-5}; 10^{-3,5}\\right]\\text{ W/m}^2$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhân số mũ sai $10^7 \\cdot 10^{-12} = 10^{-5}$ (nhầm thành $10^{-19}$).",
+        "Quên chia 10 trước khi mũ hóa."
+      ]
+    }
+  }
+]

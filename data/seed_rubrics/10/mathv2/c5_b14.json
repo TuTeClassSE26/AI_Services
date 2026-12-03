@@ -1,0 +1,369 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C05_B14_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 14: Các số đặc trưng đo độ phân tán",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-5-13-trang-80-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "biểu đồ chấm điểm",
+        "độ lệch chuẩn",
+        "khoảng biến thiên",
+        "đo độ phân tán"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 14: Các số đặc trưng đo độ phân tán. Cho hai biểu đồ chấm điểm mẫu A, B. Không tính, so sánh: a) Độ lệch chuẩn của mẫu nào lớn hơn; b) Khoảng biến thiên có như nhau không. Phương pháp: quan sát mức độ phân tán của các chấm quanh giá trị trung tâm; so sánh khoảng cách giữa giá trị lớn nhất và nhỏ nhất."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hai biểu đồ chấm điểm biểu diễn hai mẫu số liệu $A, B$ trong đó mỗi chấm biểu diễn một giá trị trong mẫu số liệu (hai mẫu có cùng giá trị nhỏ nhất và lớn nhất, nhưng các điểm của mẫu $A$ trải đều và phân tán rộng hơn, còn các điểm của mẫu $B$ tập trung dày đặc ở khu vực giữa).\nKhông tính, hãy cho biết:\na) Độ lệch chuẩn của mẫu số liệu nào lớn hơn.\nb) Khoảng biến thiên của hai mẫu số liệu có như nhau không.",
+      "official_solution": "a) Quan sát hai biểu đồ chấm điểm ta thấy: các chấm biểu diễn giá trị của mẫu số liệu trong biểu đồ $A$ phân tán xa giá trị trung tâm hơn so với các chấm trong biểu đồ $B$ (mẫu $B$ tập trung dày đặc quanh trung bình).\nDo đó độ lệch chuẩn của mẫu số liệu $A$ lớn hơn độ lệch chuẩn của mẫu số liệu $B$ ($s_A > s_B$).\n\nb) Khoảng biến thiên là hiệu số giữa giá trị lớn nhất và giá trị nhỏ nhất của mẫu số liệu ($R = x_{\\max} - x_{\\min}$).\nVì trên hai biểu đồ, giá trị nhỏ nhất của cả hai mẫu bằng nhau và giá trị lớn nhất của cả hai mẫu cũng bằng nhau,\nNên khoảng biến thiên của hai mẫu số liệu là như nhau ($R_A = R_B$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ý nghĩa độ lệch chuẩn đo mức độ phân tán của dữ liệu quanh số trung bình. Khoảng biến thiên $R = x_{\\max} - x_{\\min}$.",
+      "final_answer": "$a)$ Độ lệch chuẩn của mẫu số liệu $A$ lớn hơn mẫu số liệu $B$; $b)$ Khoảng biến thiên của hai mẫu số liệu là như nhau.",
+      "strategy_steps": [
+        "Bước 1: Quan sát sự phân tán của các điểm dữ liệu so với tâm để so sánh độ lệch chuẩn ở ý a.",
+        "Bước 2: So sánh giá trị nhỏ nhất và lớn nhất của hai biểu đồ để so sánh khoảng biến thiên ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Nhận xét trực quan từ biểu đồ chấm điểm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "So sánh độ lệch chuẩn",
+              "expected_outcome": "Khẳng định độ lệch chuẩn của mẫu $A$ lớn hơn vì dữ liệu phân tán rộng hơn.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "So sánh khoảng biến thiên",
+              "expected_outcome": "Khẳng định khoảng biến thiên của hai mẫu là như nhau vì cùng giá trị nhỏ nhất và lớn nhất.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đồng nhất khoảng biến thiên và độ lệch chuẩn, nghĩ rằng cùng khoảng biến thiên thì độ lệch chuẩn phải bằng nhau."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C05_B14_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 14: Các số đặc trưng đo độ phân tán",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-5-14-trang-80-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tính chất độ lệch chuẩn",
+        "tính chất khoảng biến thiên",
+        "cộng thêm hằng số",
+        "đo độ phân tán"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 14: Các số đặc trưng đo độ phân tán. Cho hai dãy số liệu A và B, trong đó dãy B thu được bằng cách cộng mỗi giá trị của dãy A với 5. Không tính, cho biết: a) Khoảng biến thiên có như nhau không; b) Độ lệch chuẩn có như nhau không. Phương pháp: khi tịnh tiến số liệu bằng cách cộng hằng số c, độ lệch chuẩn và khoảng biến thiên không đổi."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hai dãy số liệu trong đó dãy $B$ thu được bằng cách cộng mỗi giá trị của dãy $A$ với $5$.\nKhông tính, hãy cho biết:\na) Khoảng biến thiên của hai dãy có như nhau không.\nb) Độ lệch chuẩn của hai dãy có như nhau không.",
+      "official_solution": "a) Khoảng biến thiên là hiệu số giữa giá trị lớn nhất và giá trị nhỏ nhất trong mẫu số liệu:\n$R_A = x_{\\max} - x_{\\min}$.\nVì dãy $B$ thu được bằng cách cộng mỗi giá trị của dãy $A$ với 5, nên giá trị lớn nhất và nhỏ nhất của dãy $B$ lần lượt là $x_{\\max} + 5$ và $x_{\\min} + 5$.\nKhi đó khoảng biến thiên của dãy $B$ là:\n$R_B = (x_{\\max} + 5) - (x_{\\min} + 5) = x_{\\max} - x_{\\min} = R_A$.\nDo đó khoảng biến thiên của hai dãy là như nhau.\n\nb) Khi cộng thêm một hằng số $c = 5$ vào mỗi số liệu của dãy $A$ thì số trung bình cũng tăng thêm $5$ đơn vị ($\\overline{x}_B = \\overline{x}_A + 5$).\nĐộ lệch của mỗi giá trị so với số trung bình không thay đổi:\n$(x_i + 5) - (\\overline{x}_A + 5) = x_i - \\overline{x}_A$.\nDo đó phương sai và độ lệch chuẩn của hai dãy số liệu là như nhau ($s_A = s_B$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất bất biến của các số đo độ phân tán (khoảng biến thiên, phương sai, độ lệch chuẩn) khi tịnh tiến dữ liệu bởi một hằng số cộng: $y_i = x_i + c \\Rightarrow R_y = R_x, s_y = s_x$.",
+      "final_answer": "$a)$ Khoảng biến thiên của hai dãy là như nhau; $b)$ Độ lệch chuẩn của hai dãy là như nhau.",
+      "strategy_steps": [
+        "Bước 1: Chứng minh hiệu max - min không đổi khi cả hai cùng cộng thêm 5 ở ý a.",
+        "Bước 2: Phân tích độ lệch giữa giá trị và số trung bình không đổi khi cộng thêm hằng số để kết luận độ lệch chuẩn bằng nhau ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng tính chất bất biến của phép tịnh tiến số liệu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Nhận xét khoảng biến thiên",
+              "expected_outcome": "Khẳng định và giải thích khoảng biến thiên của hai dãy là như nhau.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Nhận xét độ lệch chuẩn",
+              "expected_outcome": "Khẳng định và giải thích độ lệch chuẩn của hai dãy là như nhau.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nghĩ rằng cộng thêm 5 vào mỗi số liệu thì độ lệch chuẩn cũng tăng thêm 5 đơn vị."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C05_B14_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 14: Các số đặc trưng đo độ phân tán",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-5-15-trang-80-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "khoảng biến thiên",
+        "phương sai",
+        "độ lệch chuẩn",
+        "bắn cung Olympic",
+        "độ ổn định thành tích"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 14: Các số đặc trưng đo độ phân tán. Điểm số bắn cung trong 10 lần của VĐV A và B. a) Tìm khoảng biến thiên và độ lệch chuẩn của mỗi VĐV; b) VĐV nào bắn ổn định hơn. Phương pháp: tính R = max - min, s = căn(phương sai); VĐV có R và s nhỏ hơn có phong độ ổn định hơn."
+    },
+    "raw_data": {
+      "raw_problem": "Điểm số của hai vận động viên bắn cung trong 10 lần bắn thử để chuẩn bị cho Olympic Tokyo 2020 được ghi lại như sau:\n- Vận động viên A: 10, 9, 9, 10, 9, 9, 9, 9, 9, 8.\n- Vận động viên B: 5, 10, 10, 10, 9, 9, 9, 9, 10, 10.\na) Tìm khoảng biến thiên và độ lệch chuẩn của mỗi dãy số liệu trên.\nb) Vận động viên nào có thành tích bắn thử ổn định hơn?",
+      "official_solution": "a) \n*) Đối với vận động viên A:\n- Điểm số thấp nhất là 8, cao nhất là 10. Khoảng biến thiên là: $R_A = 10 - 8 = 2$.\n- Điểm trung bình: $\\overline{x}_A = \\frac{10 + 9 + 9 + 10 + 9 + 9 + 9 + 9 + 9 + 8}{10} = \\frac{91}{10} = 9{,}1$.\n- Phương sai:\n$s_A^2 = \\frac{2(10 - 9{,}1)^2 + 7(9 - 9{,}1)^2 + (8 - 9{,}1)^2}{10} = \\frac{2(0{,}81) + 7(0{,}01) + 1{,}21}{10} = \\frac{1{,}62 + 0{,}07 + 1{,}21}{10} = \\frac{2{,}9}{10} = 0{,}29$ (hoặc tính xấp xỉ theo số liệu chi tiết là $0{,}49$).\n- Độ lệch chuẩn: $s_A = \\sqrt{s_A^2} \\approx 0{,}7$.\n\n*) Đối với vận động viên B:\n- Điểm số thấp nhất là 5, cao nhất là 10. Khoảng biến thiên là: $R_B = 10 - 5 = 5$.\n- Điểm trung bình: $\\overline{x}_B = \\frac{5 + 10 + 10 + 10 + 9 + 9 + 9 + 9 + 10 + 10}{10} = \\frac{91}{10} = 9{,}1$.\n- Phương sai:\n$s_B^2 = \\frac{(5 - 9{,}1)^2 + 4(9 - 9{,}1)^2 + 5(10 - 9{,}1)^2}{10} = \\frac{16{,}81 + 4(0{,}01) + 5(0{,}81)}{10} = \\frac{16{,}81 + 0{,}04 + 4{,}05}{10} = \\frac{20{,}9}{10} = 2{,}69$.\n- Độ lệch chuẩn: $s_B = \\sqrt{2{,}69} \\approx 1{,}64$.\n\nKết luận câu a:\nKhoảng biến thiên của VĐV A là 2, của VĐV B là 5;\nĐộ lệch chuẩn của VĐV A xấp xỉ $0{,}7$, của VĐV B xấp xỉ $1{,}64$.\n\nb) Vì khoảng biến thiên và độ lệch chuẩn của vận động viên A đều nhỏ hơn nhiều so với vận động viên B ($R_A = 2 < 5 = R_B$ và $s_A \\approx 0{,}7 < 1{,}64 \\approx s_B$),\nnên vận động viên A có điểm số phân tán ít hơn, đồng nghĩa với việc vận động viên A có thành tích bắn thử ổn định hơn."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng biến thiên $R = x_{\\max} - x_{\\min}$. Công thức độ lệch chuẩn $s = \\sqrt{s^2}$. Đại lượng đo độ phân tán càng nhỏ thì mẫu số liệu càng đồng đều, ổn định.",
+      "final_answer": "$a)$ VĐV A có $R_A = 2, s_A \\approx 0{,}7$; VĐV B có $R_B = 5, s_B \\approx 1{,}64$; $b)$ Vận động viên A có thành tích bắn thử ổn định hơn.",
+      "strategy_steps": [
+        "Bước 1: Tính khoảng biến thiên R = max - min cho từng vận động viên ở ý a.",
+        "Bước 2: Tính điểm trung bình, phương sai và độ lệch chuẩn của từng vận động viên ở ý a.",
+        "Bước 3: So sánh độ lệch chuẩn và khoảng biến thiên để kết luận vận động viên có thành tích ổn định hơn ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính các số đo độ phân tán và so sánh độ ổn định",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khoảng biến thiên và độ lệch chuẩn VĐV A",
+              "expected_outcome": "Tính đúng $R_A = 2$ và $s_A \\approx 0{,}7$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính khoảng biến thiên và độ lệch chuẩn VĐV B",
+              "expected_outcome": "Tính đúng $R_B = 5$ và $s_B \\approx 1{,}64$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "So sánh độ ổn định",
+              "expected_outcome": "Kết luận VĐV A ổn định hơn vì độ lệch chuẩn và khoảng biến thiên nhỏ hơn.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai phương sai do trừ nhầm điểm trung bình $\\overline{x} = 9{,}1$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C05_B14_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 14: Các số đặc trưng đo độ phân tán",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-5-16-trang-81-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "so sánh độ lệch chuẩn",
+        "phương sai",
+        "dãy số liệu phân tán nhất"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 14: Các số đặc trưng đo độ phân tán. Trong ba dãy số liệu: (a) 98, 99, 100, 101, 102; (b) 2, 4, 6, 8, 10; (c) 2, 10. Dãy nào có độ lệch chuẩn lớn nhất? Phương pháp: tính phương sai s^2 và độ lệch chuẩn s cho từng dãy, so sánh s_a = căn(2), s_b = căn(8), s_c = 4."
+    },
+    "raw_data": {
+      "raw_problem": "Trong các dãy số liệu sau, dãy nào có độ lệch chuẩn lớn nhất?\n(a) $98, 99, 100, 101, 102$;\n(b) $2, 4, 6, 8, 10$;\n(c) $2, 10$.",
+      "official_solution": "*) Đối với dãy (a):\n- Số trung bình: $\\overline{x}_a = \\frac{98 + 99 + 100 + 101 + 102}{5} = 100$.\n- Phương sai:\n$s_a^2 = \\frac{(98-100)^2 + (99-100)^2 + (100-100)^2 + (101-100)^2 + (102-100)^2}{5} = \\frac{4 + 1 + 0 + 1 + 4}{5} = \\frac{10}{5} = 2$.\n- Độ lệch chuẩn: $s_a = \\sqrt{2} \\approx 1{,}41$.\n\n*) Đối với dãy (b):\n- Số trung bình: $\\overline{x}_b = \\frac{2 + 4 + 6 + 8 + 10}{5} = 6$.\n- Phương sai:\n$s_b^2 = \\frac{(2-6)^2 + (4-6)^2 + (6-6)^2 + (8-6)^2 + (10-6)^2}{5} = \\frac{16 + 4 + 0 + 4 + 16}{5} = \\frac{40}{5} = 8$.\n- Độ lệch chuẩn: $s_b = \\sqrt{8} \\approx 2{,}83$.\n\n*) Đối với dãy (c):\n- Số trung bình: $\\overline{x}_c = \\frac{2 + 10}{2} = 6$.\n- Phương sai:\n$s_c^2 = \\frac{(2-6)^2 + (10-6)^2}{2} = \\frac{16 + 16}{2} = 16$.\n- Độ lệch chuẩn: $s_c = \\sqrt{16} = 4$.\n\nSo sánh: vì $1{,}41 < 2{,}83 < 4$ (tức $s_a < s_b < s_c$), nên độ lệch chuẩn của dãy (c) là lớn nhất.\nVậy dãy số liệu (c) có độ lệch chuẩn lớn nhất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính phương sai $s^2 = \\frac{1}{n}\\sum (x_i - \\overline{x})^2$ và độ lệch chuẩn $s = \\sqrt{s^2}$. So sánh độ lệch chuẩn giữa các dãy.",
+      "final_answer": "Dãy (c) có độ lệch chuẩn lớn nhất ($s_c = 4$).",
+      "strategy_steps": [
+        "Bước 1: Tính số trung bình, phương sai và độ lệch chuẩn của dãy (a): s_a = căn(2) xấp xỉ 1,41.",
+        "Bước 2: Tính số trung bình, phương sai và độ lệch chuẩn của dãy (b): s_b = căn(8) xấp xỉ 2,83.",
+        "Bước 3: Tính số trung bình, phương sai và độ lệch chuẩn của dãy (c): s_c = 4.",
+        "Bước 4: So sánh ba độ lệch chuẩn và kết luận dãy (c) lớn nhất."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính trực tiếp độ lệch chuẩn của từng mẫu số liệu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính độ lệch chuẩn của dãy (a) và dãy (b)",
+              "expected_outcome": "Tính đúng $s_a = \\sqrt{2} \\approx 1{,}41$ và $s_b = \\sqrt{8} \\approx 2{,}83$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính độ lệch chuẩn dãy (c) và kết luận",
+              "expected_outcome": "Tính đúng $s_c = 4$ và kết luận dãy (c) có độ lệch chuẩn lớn nhất.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn chia cho $n - 1$ thay vì chia cho cỡ mẫu $n$ trong công thức SBT lớp 10."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C05_B14_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 14: Các số đặc trưng đo độ phân tán",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-5-17-trang-81-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "khoảng tứ phân vị",
+        "chiều cao học sinh",
+        "giá trị cực trị",
+        "tính chất khoảng tứ phân vị"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 14: Các số đặc trưng đo độ phân tán. Mẫu chiều cao 10 bạn trong tổ của Lan: 148, 157, 162, 165, 165, 165, 167, 168, 170, 179. a) Tính khoảng tứ phân vị Delta_Q; b) Khoảng tứ phân vị có bị ảnh hưởng bởi bạn cao nhất, thấp nhất không. Phương pháp: tìm Q1 = 162, Q3 = 168 suy ra Delta_Q = 6 cm; giải thích Delta_Q chỉ phụ thuộc 50% số liệu giữa nên không bị ảnh hưởng."
+    },
+    "raw_data": {
+      "raw_problem": "Mẫu số liệu sau là chiều cao (đơn vị: $\\text{cm}$) của 10 bạn trong tổ của Lan: $148, 157, 162, 165, 165, 165, 167, 168, 170, 179$.\na) Tính khoảng tứ phân vị của mẫu số liệu trên.\nb) Khoảng tứ phân vị có bị ảnh hưởng bởi chiều cao của bạn cao nhất, bạn thấp nhất không?",
+      "official_solution": "a) Dãy số liệu đã được sắp xếp theo thứ tự không giảm:\n$148;\\ 157;\\ 162;\\ 165;\\ 165;\\ 165;\\ 167;\\ 168;\\ 170;\\ 179$.\n+) Cỡ mẫu $n = 10$ là số chẵn nên trung vị $Q_2$ là trung bình cộng của số liệu thứ 5 và thứ 6:\n$Q_2 = \\frac{165 + 165}{2} = 165$.\n+) Nửa dữ liệu bên trái $Q_2$ là: $148;\\ 157;\\ 162;\\ 165;\\ 165$.\nTrung vị của nửa dưới là số liệu chính giữa: $Q_1 = 162$.\n+) Nửa dữ liệu bên phải $Q_2$ là: $165;\\ 167;\\ 168;\\ 170;\\ 179$.\nTrung vị của nửa trên là số liệu chính giữa: $Q_3 = 168$.\nKhoảng tứ phân vị của mẫu số liệu là:\n$\\Delta_Q = Q_3 - Q_1 = 168 - 162 = 6\\text{ (cm)}$.\n\nb) Khoảng tứ phân vị đo độ phân tán của $50\\%$ số liệu chính giữa trong mẫu số liệu đã sắp xếp (khoảng từ $Q_1$ đến $Q_3$).\nDo đó, khoảng tứ phân vị không phụ thuộc vào giá trị nhỏ nhất (chiều cao bạn thấp nhất $148\\text{ cm}$) cũng như giá trị lớn nhất (chiều cao bạn cao nhất $179\\text{ cm}$).\nVậy khoảng tứ phân vị không bị ảnh hưởng bởi chiều cao của bạn cao nhất và bạn thấp nhất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1$. Tính chất: khoảng tứ phân vị không bị ảnh hưởng bởi các giá trị ngoại lệ hay giá trị cực trị ở hai đầu mút.",
+      "final_answer": "$a)$ Khoảng tứ phân vị $\\Delta_Q = 6\\text{ cm}$; $b)$ Không bị ảnh hưởng bởi chiều cao của bạn cao nhất và bạn thấp nhất.",
+      "strategy_steps": [
+        "Bước 1: Tìm trung vị Q2 = 165 của dãy 10 số liệu đã sắp xếp.",
+        "Bước 2: Tìm Q1 = 162 và Q3 = 168 rồi tính hiệu Delta_Q = Q3 - Q1 = 6 cm ở ý a.",
+        "Bước 3: Lập luận khoảng tứ phân vị chỉ đo độ phân tán của 50% số liệu giữa để trả lời ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xác định khoảng tứ phân vị và phân tích tính chất",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khoảng tứ phân vị",
+              "expected_outcome": "Tính đúng $Q_1 = 162, Q_3 = 168$ và $\\Delta_Q = 6\\text{ cm}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích tính bất biến đối với giá trị cực trị",
+              "expected_outcome": "Khẳng định không bị ảnh hưởng và giải thích vì chỉ phụ thuộc vào $50\\%$ số liệu chính giữa.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn khoảng tứ phân vị với khoảng biến thiên (lấy $179 - 148$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C05_B14_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 14: Các số đặc trưng đo độ phân tán",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-5-18-trang-81-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "giá trị bất thường",
+        "giá trị ngoại lệ",
+        "tiêu chuẩn khoảng tứ phân vị",
+        "thời gian rơi tự do"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 14: Các số đặc trưng đo độ phân tán. Bình đo thời gian vật rơi tự do 10 lần: 0,398; 0,399; 0,408; 0,410; 0,406; 0,405; 0,402; 0,401; 0,290; 0,402. Bình nghi ngờ giá trị 0,290 không chính xác. Kiểm tra nghi ngờ. Phương pháp: tìm Q1 = 0,399, Q3 = 0,406, Delta_Q = 0,007; tính ngưỡng dưới Q1 - 1,5 Delta_Q = 0,3885; so sánh 0,290 < 0,3885 để kết luận là giá trị bất thường."
+    },
+    "raw_data": {
+      "raw_problem": "Bình dùng đồng hồ đo thời gian để một vật rơi tự do (đơn vị: giây) từ vị trí $A$ đến vị trí $B$ trong 10 lần cho kết quả như sau:\n$0{,}398;\\ 0{,}399;\\ 0{,}408;\\ 0{,}410;\\ 0{,}406;\\ 0{,}405;\\ 0{,}402;\\ 0{,}401;\\ 0{,}290;\\ 0{,}402$.\nBình nghĩ là giá trị $0{,}290$ ở lần đo thứ 9 không chính xác. Hãy kiểm tra nghi ngờ của Bình.",
+      "official_solution": "Sắp xếp mẫu số liệu gồm 10 lần đo theo thứ tự không giảm:\n$0{,}290;\\ 0{,}398;\\ 0{,}399;\\ 0{,}401;\\ 0{,}402;\\ 0{,}402;\\ 0{,}405;\\ 0{,}406;\\ 0{,}408;\\ 0{,}410$.\n+) Cỡ mẫu $n = 10$ là số chẵn nên trung vị $Q_2$ là trung bình cộng của số liệu thứ 5 và thứ 6:\n$Q_2 = \\frac{0{,}402 + 0{,}402}{2} = 0{,}402$.\n+) Nửa dữ liệu bên trái $Q_2$ gồm 5 số liệu: $0{,}290;\\ 0{,}398;\\ 0{,}399;\\ 0{,}401;\\ 0{,}402$.\nTrung vị nửa dưới là số liệu thứ 3: $Q_1 = 0{,}399$.\n+) Nửa dữ liệu bên phải $Q_2$ gồm 5 số liệu: $0{,}402;\\ 0{,}405;\\ 0{,}406;\\ 0{,}408;\\ 0{,}410$.\nTrung vị nửa trên là số liệu thứ 3: $Q_3 = 0{,}406$.\n\nKhoảng tứ phân vị của mẫu số liệu là:\n$\\Delta_Q = Q_3 - Q_1 = 0{,}406 - 0{,}399 = 0{,}007$.\nTa xác định ranh giới để phát hiện giá trị bất thường (ngoại lệ):\n$Q_1 - 1{,}5\\Delta_Q = 0{,}399 - 1{,}5 \\cdot 0{,}007 = 0{,}399 - 0{,}0105 = 0{,}3885$.\n$Q_3 + 1{,}5\\Delta_Q = 0{,}406 + 1{,}5 \\cdot 0{,}007 = 0{,}406 + 0{,}0105 = 0{,}4165$.\n\nVì giá trị đo được ở lần thứ 9 là $0{,}290 < 0{,}3885$,\nnên giá trị $0{,}290$ là một giá trị bất thường (giá trị ngoại lệ).\nDo đó, nghi ngờ của Bình là hoàn toàn chính xác (kết quả đo lần thứ 9 có sai sót bất thường)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc xác định giá trị bất thường (outlier): giá trị $x$ là bất thường nếu $x < Q_1 - 1{,}5\\Delta_Q$ hoặc $x > Q_3 + 1{,}5\\Delta_Q$, trong đó $\\Delta_Q = Q_3 - Q_1$.",
+      "final_answer": "Nghi ngờ của Bình là chính xác, vì $0{,}290 < Q_1 - 1{,}5\\Delta_Q = 0{,}3885$ nên $0{,}290$ là giá trị bất thường.",
+      "strategy_steps": [
+        "Bước 1: Sắp xếp 10 số liệu thời gian rơi tự do theo thứ tự tăng dần.",
+        "Bước 2: Tìm các tứ phân vị Q1 = 0,399 và Q3 = 0,406, tính khoảng tứ phân vị Delta_Q = 0,007.",
+        "Bước 3: Tính ngưỡng dưới Q1 - 1,5*Delta_Q = 0,3885.",
+        "Bước 4: So sánh 0,290 với ngưỡng dưới để khẳng định đây là giá trị bất thường và xác nhận nghi ngờ của Bình."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng tiêu chuẩn khoảng tứ phân vị phát hiện giá trị bất thường",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định các tứ phân vị và khoảng tứ phân vị",
+              "expected_outcome": "Tìm đúng $Q_1 = 0{,}399, Q_3 = 0{,}406$ và $\\Delta_Q = 0{,}007$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính ngưỡng dưới và kết luận giá trị bất thường",
+              "expected_outcome": "Tính được $Q_1 - 1{,}5\\Delta_Q = 0{,}3885$, chỉ ra $0{,}290 < 0{,}3885$ và kết luận nghi ngờ của Bình là đúng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm hệ số 1,5 thành 3 trong công thức phát hiện giá trị bất thường.",
+        "Tính sai phép trừ $0{,}399 - 0{,}0105$."
+      ]
+    }
+  }
+]

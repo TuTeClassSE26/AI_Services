@@ -1,0 +1,458 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C08_B24_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 8: Đại số tổ hợp",
+      "sub_topic": "Bài 24: Hoán vị, chỉnh hợp và tổ hợp",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-8-5-trang-55-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "hoán vị",
+        "xếp thư vào phong bì",
+        "giai thừa",
+        "P_n = n!"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 24: Hoán vị, chỉnh hợp và tổ hợp. Có bao nhiêu cách xếp 6 lá thư khác nhau vào 6 chiếc phong bì khác nhau? Phương pháp: số hoán vị P_6 = 6!."
+    },
+    "raw_data": {
+      "raw_problem": "Có bao nhiêu cách xếp 6 lá thư khác nhau vào 6 chiếc phong bì khác nhau (mỗi lá thư vào trong một phong bì) ?",
+      "official_solution": "Mỗi cách xếp 6 lá thư khác nhau vào 6 chiếc phong bì khác nhau tương ứng với một hoán vị của 6 phần tử.\nDo đó, số cách xếp là:\nP_6 = 6! = 6 . 5 . 4 . 3 . 2 . 1 = 720 (cách)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa và công thức tính số hoán vị của n phần tử $P_n = n!$",
+      "final_answer": "$720$ cách",
+      "strategy_steps": [
+        "Nhận diện bài toán xếp 6 phần tử phân biệt vào 6 vị trí là một bài toán hoán vị",
+        "Áp dụng công thức $P_6 = 6!$ và tính kết quả"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng công thức số hoán vị",
+          "checkpoints": [
+            {
+              "step_description": "Nhận diện số cách xếp là một hoán vị của 6 phần tử",
+              "sub_points": 0.5
+            },
+            {
+              "step_description": "Áp dụng công thức P_6 = 6! = 720 cách",
+              "sub_points": 0.5
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm sang chỉnh hợp hoặc tổ hợp"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C08_B24_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 8: Đại số tổ hợp",
+      "sub_topic": "Bài 24: Hoán vị, chỉnh hợp và tổ hợp",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-8-6-trang-55-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "chỉnh hợp",
+        "trao giải cuộc thi",
+        "giải Nhất Nhì Ba",
+        "A_n^k"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 24: Hoán vị, chỉnh hợp và tổ hợp. Có 12 thí sinh tham gia cuộc thi âm nhạc. Có bao nhiêu cách trao ba giải Nhất, Nhì và Ba? Phương pháp: số chỉnh hợp chập 3 của 12."
+    },
+    "raw_data": {
+      "raw_problem": "Có 12 thí sinh tham gia một cuộc thi âm nhạc. Hỏi có bao nhiêu cách trao ba giải cao nhất: Nhất, Nhì và Ba của cuộc thi cho các thí sinh ?",
+      "official_solution": "Số cách trao ba giải cao nhất (Nhất, Nhì, Ba) chính là số cách chọn ra 3 thí sinh từ 12 thí sinh và xếp thứ tự 3 giải đó.\nDo đó, số cách trao giải là số chỉnh hợp chập 3 của 12 phần tử:\nA_12^3 = 12! / (12 – 3)! = 12 . 11 . 10 = 1 320 (cách)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khái niệm chỉnh hợp chập k của n phần tử (chọn có thứ tự)",
+      "final_answer": "$1\\,320$ cách",
+      "strategy_steps": [
+        "Nhận định việc trao 3 giải Nhất, Nhì, Ba là chọn 3 người từ 12 người và có phân biệt thứ tự (chỉnh hợp)",
+        "Áp dụng công thức $A_n^k = \\frac{n!}{(n - k)!}$ để tính kết quả"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng công thức số chỉnh hợp",
+          "checkpoints": [
+            {
+              "step_description": "Nhận diện việc trao giải là một chỉnh hợp chập 3 của 12 phần tử",
+              "sub_points": 0.5
+            },
+            {
+              "step_description": "Tính đúng A_12^3 = 12 . 11 . 10 = 1320 cách",
+              "sub_points": 0.5
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn sang tổ hợp C_12^3 (do quên rằng ba giải Nhất, Nhì, Ba có thứ tự phân biệt)"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C08_B24_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 8: Đại số tổ hợp",
+      "sub_topic": "Bài 24: Hoán vị, chỉnh hợp và tổ hợp",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-8-7-trang-55-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "tổ hợp",
+        "mời bạn đi xem bóng đá",
+        "chọn không thứ tự",
+        "C_n^k"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 24: Hoán vị, chỉnh hợp và tổ hợp. Minh có 4 vé xem bóng đá và có 6 người bạn thích bóng đá. Hỏi Minh có bao nhiêu cách mời 3 bạn đi xem bóng đá cùng mình? Phương pháp: số tổ hợp chập 3 của 6."
+    },
+    "raw_data": {
+      "raw_problem": "Minh có 4 vé xem bóng đá và muốn mời thêm các bạn đi xem cùng. Nhưng Minh có tới 6 người bạn thích bóng đá. Hỏi Minh có bao nhiêu cách mời 3 bạn để đi xem bóng đá cùng mình ?",
+      "official_solution": "Minh có 4 vé xem bóng đá và tự giữ 1 vé cho mình nên cần mời thêm 3 bạn trong số 6 người bạn.\nMỗi cách chọn 3 bạn trong 6 bạn đi xem cùng (không phân biệt thứ tự) là một tổ hợp chập 3 của 6 phần tử.\nDo đó, số cách mời là:\nC_6^3 = 6! / (3! . 3!) = (6 . 5 . 4) / (3 . 2 . 1) = 20 (cách)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khái niệm tổ hợp chập k của n phần tử (chọn tập con không phân biệt thứ tự)",
+      "final_answer": "$20$ cách",
+      "strategy_steps": [
+        "Xác định Minh cần mời 3 bạn từ 6 người bạn (vì Minh đã giữ 1 vé)",
+        "Nhận định việc chọn 3 bạn không tính thứ tự là một tổ hợp",
+        "Áp dụng công thức $C_6^3$ và tính kết quả"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng công thức số tổ hợp",
+          "checkpoints": [
+            {
+              "step_description": "Xác định cần chọn 3 bạn từ 6 người bạn",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Nhận diện việc chọn là một tổ hợp chập 3 của 6",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Tính đúng C_6^3 = 20 cách",
+              "sub_points": 0.4
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chọn 4 bạn thay vì 3 bạn (quên rằng Minh đã giữ 1 vé)",
+        "Dùng nhầm chỉnh hợp A_6^3 thay vì tổ hợp C_6^3"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C08_B24_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 8: Đại số tổ hợp",
+      "sub_topic": "Bài 24: Hoán vị, chỉnh hợp và tổ hợp",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-8-8-trang-55-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "chỉnh hợp và tổ hợp",
+        "sơn nhà 4 tầng",
+        "màu sơn khác nhau",
+        "màu nhạt dần từ thấp lên cao"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 24: Hoán vị, chỉnh hợp và tổ hợp. Sơn ngôi nhà 4 tầng từ 10 màu xanh. a) 2 tầng khác nhau có màu khác nhau: A_10^4. b) Các tầng có màu nhạt dần từ thấp lên cao: C_10^4."
+    },
+    "raw_data": {
+      "raw_problem": "Ông An quyết định sơn ngôi nhà 4 tầng mới xây của mình bằng gam màu xanh. Hãng sơn mà ông An chọn có gam màu xanh với 10 màu xanh có mức độ đậm nhạt khác nhau.\na) Ông An có bao nhiêu cách sơn nhà sao cho 2 tầng khác nhau có màu khác nhau?\nb) Sau khi tham khảo ý kiến của mọi người, ông điều chỉnh ý định ban đầu và bây giờ muốn các tầng sơn màu nhạt dần từ thấp lên cao. Số cách sơn nhà theo yêu cầu mới là bao nhiêu?",
+      "official_solution": "a) Mỗi cách sơn nhà sao cho 2 tầng khác nhau có màu khác nhau là việc chọn ra 4 màu từ 10 màu và xếp thứ tự cho 4 tầng (tầng 1, 2, 3, 4).\nDo đó, số cách sơn là số chỉnh hợp chập 4 của 10 phần tử:\nA_10^4 = 10! / (10 – 4)! = 10 . 9 . 8 . 7 = 5 040 (cách).\nb) Với yêu cầu các tầng có màu nhạt dần từ thấp lên cao: Với mỗi bộ 4 màu bất kì được chọn ra từ 10 màu, chỉ có duy nhất 1 cách sắp xếp theo thứ tự độ đậm giảm dần từ tầng 1 lên tầng 4.\nDo đó, số cách sơn nhà chính là số cách chọn 4 màu từ 10 màu (không kể thứ tự), tức là số tổ hợp chập 4 của 10:\nC_10^4 = 10! / (4! . 6!) = (10 . 9 . 8 . 7) / (4 . 3 . 2 . 1) = 210 (cách)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân biệt chỉnh hợp (có thứ tự) và tổ hợp (thứ tự đã được cố định theo một quy luật duy nhất)",
+      "final_answer": "$a)$ $5\\,040$ cách; $b)$ $210$ cách",
+      "strategy_steps": [
+        "Ý a: Nhận diện việc gán 4 màu cho 4 tầng khác nhau là có phân biệt thứ tự $\\implies$ dùng chỉnh hợp $A_{10}^4$",
+        "Ý b: Nhận định khi đã chọn 4 màu thì chỉ có duy nhất 1 cách xếp thứ tự nhạt dần từ thấp lên cao $\\implies$ dùng tổ hợp $C_{10}^4$"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng chỉnh hợp và tổ hợp",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Nhận diện số cách sơn là chỉnh hợp chập 4 của 10, tính A_10^4 = 5040 cách",
+              "sub_points": 0.5
+            },
+            {
+              "step_description": "Ý b: Lập luận mỗi bộ 4 màu chỉ có duy nhất 1 cách xếp thứ tự nhạt dần, tính C_10^4 = 210 cách",
+              "sub_points": 0.5
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ở câu b, dùng chỉnh hợp A_10^4 do không nhận ra thứ tự đã bị cố định bởi quy luật 'nhạt dần'"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C08_B24_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 8: Đại số tổ hợp",
+      "sub_topic": "Bài 24: Hoán vị, chỉnh hợp và tổ hợp",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-8-9-trang-55-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "chỉnh hợp",
+        "quy tắc nhân",
+        "xếp chỗ ngồi xe buýt",
+        "ghế cạnh cửa sổ"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 24: Hoán vị, chỉnh hợp và tổ hợp. Nhóm 2 nam, 3 nữ lên xe buýt có 10 ghế trống (5 ghế cạnh cửa sổ). a) Số cách ngồi bất kì: A_10^5. b) Nữ ngồi cạnh cửa sổ: A_5^3 . A_7^2."
+    },
+    "raw_data": {
+      "raw_problem": "Một nhóm hành khách, gồm 2 nam và 3 nữ, lên một chiếc xe buýt. Trên xe có 10 ghế trống, trong đó có 5 ghế cạnh cửa sổ.\na) Hỏi họ có bao nhiêu cách ngồi?\nb) Các hành khách nữ mong muốn ngồi cạnh cửa sổ. Hỏi số cách ngồi của họ là bao nhiêu?",
+      "official_solution": "a) Số cách xếp 5 hành khách vào 10 chiếc ghế trống (có phân biệt vị trí) là số chỉnh hợp chập 5 của 10 phần tử:\nA_10^5 = 10! / (10 – 5)! = 10 . 9 . 8 . 7 . 6 = 30 240 (cách).\nb) Xếp chỗ cho nhóm khách được chia thành 2 công đoạn:\n- Công đoạn 1: Xếp 3 hành khách nữ vào 3 trong 5 chiếc ghế cạnh cửa sổ, số cách xếp là:\nA_5^3 = 5! / (5 – 3)! = 5 . 4 . 3 = 60 (cách).\n- Công đoạn 2: Xếp 2 hành khách nam vào 2 trong số 10 – 3 = 7 chiếc ghế còn lại, số cách xếp là:\nA_7^2 = 7! / (7 – 2)! = 7 . 6 = 42 (cách).\nTheo quy tắc nhân, số cách xếp thỏa mãn yêu cầu là:\n60 . 42 = 2 520 (cách)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng chỉnh hợp và quy tắc nhân để giải bài toán phân phối chỗ ngồi có điều kiện",
+      "final_answer": "$a)$ $30\\,240$ cách; $b)$ $2\\,520$ cách",
+      "strategy_steps": [
+        "Ý a: Chọn và xếp 5 người vào 10 ghế trống bất kì bằng chỉnh hợp $A_{10}^5$",
+        "Ý b: Chia làm 2 công đoạn: xếp 3 nữ vào 5 ghế cửa sổ ($A_5^3$), sau đó xếp 2 nam vào 7 ghế còn lại ($A_7^2$)",
+        "Áp dụng quy tắc nhân để tính kết quả câu b"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng chỉnh hợp và quy tắc nhân",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Tính đúng số cách ngồi tùy ý là A_10^5 = 30 240 cách",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Ý b: Tính số cách xếp 3 nữ vào 5 ghế cửa sổ là A_5^3 = 60 cách",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Ý b: Tính số cách xếp 2 nam vào 7 ghế còn lại là A_7^2 = 42 cách và nhân lại được 2 520 cách",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ở câu b, tính nhầm số ghế còn lại cho nam là 5 ghế thay vì 7 ghế (10 - 3 = 7)",
+        "Dùng tổ hợp thay vì chỉnh hợp (người ngồi vào ghế là có phân biệt thứ tự)"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C08_B24_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 8: Đại số tổ hợp",
+      "sub_topic": "Bài 24: Hoán vị, chỉnh hợp và tổ hợp",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-8-10-trang-55-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "chỉnh hợp",
+        "quy tắc nhân",
+        "chọn trang phục hề",
+        "mũ tóc giả mũi quần áo"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 24: Hoán vị, chỉnh hợp và tổ hợp. 3 anh hề chọn trang phục từ: 10 mũ, 6 tóc giả, 5 mũi hề, 8 bộ quần áo. Phương pháp: áp dụng chỉnh hợp cho từng món đồ rồi nhân lại: A_10^3 . A_6^3 . A_5^3 . A_8^3."
+    },
+    "raw_data": {
+      "raw_problem": "Để chuẩn bị cho buổi biểu diễn, 3 anh hề phải chọn trang phục biểu diễn cho mình gồm mũ, tóc giả, mũi và quần áo. Đoàn xiếc có 10 chiếc mũ, 6 bộ tóc giả, 5 cái mũi hề và 8 bộ quần áo hề. Hỏi các anh hề có bao nhiêu cách chọn trang phục biểu diễn ?",
+      "official_solution": "Để chuẩn bị trang phục biểu diễn cho 3 anh hề, ta thực hiện 4 công đoạn liên tiếp:\n- Công đoạn 1: Chọn và phân phát mũ cho 3 anh hề từ 10 chiếc mũ, có A_10^3 = 10 . 9 . 8 = 720 (cách).\n- Công đoạn 2: Chọn và phân phát tóc giả cho 3 anh hề từ 6 bộ tóc giả, có A_6^3 = 6 . 5 . 4 = 120 (cách).\n- Công đoạn 3: Chọn và phân phát mũi hề cho 3 anh hề từ 5 cái mũi hề, có A_5^3 = 5 . 4 . 3 = 60 (cách).\n- Công đoạn 4: Chọn và phân phát quần áo cho 3 anh hề từ 8 bộ quần áo, có A_8^3 = 8 . 7 . 6 = 336 (cách).\nTheo quy tắc nhân, tổng số cách chọn trang phục cho 3 anh hề là:\n720 . 120 . 60 . 336 = 1 741 824 000 (cách)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Kết hợp chỉnh hợp và quy tắc nhân để giải bài toán phân phối nhiều loại đồ vật cho các đối tượng phân biệt",
+      "final_answer": "$1\\,741\\,824\\,000$ cách",
+      "strategy_steps": [
+        "Nhận định với mỗi món đồ, việc chia cho 3 anh hề phân biệt là một chỉnh hợp chập 3",
+        "Tính số cách chọn cho từng món: mũ ($A_{10}^3$), tóc giả ($A_6^3$), mũi giả ($A_5^3$), quần áo ($A_8^3$)",
+        "Áp dụng quy tắc nhân cho 4 công đoạn"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng chỉnh hợp và quy tắc nhân",
+          "checkpoints": [
+            {
+              "step_description": "Tính đúng số cách chọn mũ A_10^3 = 720 và tóc giả A_6^3 = 120",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Tính đúng số cách chọn mũi A_5^3 = 60 và quần áo A_8^3 = 336",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Nhân các kết quả tính được 1 741 824 000 cách",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm số cách chọn tóc giả thành A_5^3 (đoàn xiếc có 6 bộ tóc giả)",
+        "Dùng tổ hợp thay vì chỉnh hợp (các anh hề là các cá nhân phân biệt)"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C08_B24_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 8: Đại số tổ hợp",
+      "sub_topic": "Bài 24: Hoán vị, chỉnh hợp và tổ hợp",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-8-11-trang-55-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "đếm số tự nhiên",
+        "chứa đúng một chữ số 1 và 2",
+        "chỉnh hợp",
+        "quy tắc nhân"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 24: Hoán vị, chỉnh hợp và tổ hợp. Trong các số tự nhiên từ 1 đến 999 999, có bao nhiêu số chứa đúng một chữ số 1 và đúng một chữ số 2? Phương pháp: biểu diễn dưới dạng 6 chữ số abcdef, chọn vị trí cho 1 và 2 bằng A_6^2, 4 vị trí còn lại mỗi vị trí có 8 cách."
+    },
+    "raw_data": {
+      "raw_problem": "Trong các số tự nhiên từ 1 đến 999 999, có bao nhiêu số chứa đúng một chữ số 1 và đúng một chữ số 2.",
+      "official_solution": "Các số tự nhiên từ 1 đến 999 999 có thể được viết dưới dạng số có 6 chữ số abcdef, trong đó các chữ số đầu có thể bằng 0 (ví dụ số 001234 chính là số 1234, riêng số 000000 không được tính vì xét từ 1, nhưng số 000000 không chứa chữ số 1 và 2 nên không ảnh hưởng).\nĐể tạo thành số chứa đúng một chữ số 1 và đúng một chữ số 2, ta thực hiện 2 công đoạn:\n- Công đoạn 1: Chọn 2 vị trí trong 6 vị trí để đặt chữ số 1 và 2 (có thứ tự phân biệt vị trí nào đặt 1, vị trí nào đặt 2), số cách chọn là:\nA_6^2 = 6 . 5 = 30 (cách).\n- Công đoạn 2: Điền 4 vị trí còn lại bằng các chữ số thuộc tập hợp {0; 3; 4; 5; 6; 7; 8; 9} (gồm 8 chữ số, không chứa 1 và 2). Mỗi vị trí có 8 cách chọn, do đó có:\n8 . 8 . 8 . 8 = 8^4 = 4 096 (cách).\nTheo quy tắc nhân, số các số thỏa mãn yêu cầu là:\n30 . 4 096 = 122 880 (số)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Biểu diễn số dạng xâu kí tự độ dài cố định kết hợp chỉnh hợp và quy tắc nhân để đếm số tự nhiên",
+      "final_answer": "$122\\,880$ số",
+      "strategy_steps": [
+        "Mô hình hóa số tự nhiên từ 1 đến 999 999 dưới dạng xâu 6 kí tự $abcdef$ (cho phép chữ số 0 ở đầu)",
+        "Chọn 2 vị trí để đặt chữ số 1 và chữ số 2 bằng số chỉnh hợp $A_6^2$",
+        "Điền 4 vị trí còn lại từ 8 chữ số khác 1 và 2: mỗi vị trí có 8 cách $\\implies 8^4$",
+        "Nhân các kết quả theo quy tắc nhân"
+      ],
+      "methods": [
+        {
+          "method_name": "Mô hình hóa xâu kí tự và áp dụng chỉnh hợp",
+          "checkpoints": [
+            {
+              "step_description": "Mô hình hóa số dưới dạng xâu 6 chữ số abcdef",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Tính số cách chọn vị trí cho chữ số 1 và 2 là A_6^2 = 30 cách",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Tính số cách điền 4 vị trí còn lại là 8^4 = 4 096 và nhân ra 122 880 số",
+              "sub_points": 0.4
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng tổ hợp C_6^2 mà quên nhân 2 (vì chữ số 1 và 2 là hai chữ số khác nhau)",
+        "Bỏ quên chữ số 0 trong tập các chữ số còn lại (tính 7 chữ số thay vì 8 chữ số)"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C08_B24_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 8: Đại số tổ hợp",
+      "sub_topic": "Bài 24: Hoán vị, chỉnh hợp và tổ hợp",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-8-12-trang-55-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "hoán vị",
+        "chỉnh hợp",
+        "xếp chữ cái KHIÊNG",
+        "phụ âm đứng đầu",
+        "phụ âm đứng liền nhau"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 24: Hoán vị, chỉnh hợp và tổ hợp. Sắp xếp các chữ cái của từ KHIÊNG (4 phụ âm K, H, N, G và 2 nguyên âm I, Ê). a) Tùy ý: 6! = 720. b) Hai chữ cái đầu là phụ âm: A_4^2 . 4! = 288. c) Các phụ âm đứng liên tiếp: 3 . 4! . 2! = 144."
+    },
+    "raw_data": {
+      "raw_problem": "Cho từ “KHIÊNG”.\na) Có bao nhiêu cách sắp xếp các chữ cái của từ “KHIÊNG” thành một dãy kí tự gồm 6 chữ cái khác nhau (có thể là vô nghĩa) ?\nb) Cùng câu hỏi như a) nhưng yêu cầu hai chữ cái đầu tiên là các phụ âm ?\nc) Giống câu hỏi a) nhưng yêu cầu các phụ âm phải đứng liên tiếp với nhau.",
+      "official_solution": "Từ “KHIÊNG” có 6 chữ cái khác nhau gồm 4 phụ âm (K, H, N, G) và 2 nguyên âm (I, Ê).\na) Số cách sắp xếp 6 chữ cái khác nhau vào 6 vị trí là số các hoán vị của 6 phần tử:\n6! = 720 (cách).\nb) Xếp 6 chữ cái sao cho 2 chữ cái đầu là phụ âm:\n- Công đoạn 1: Chọn 2 trong 4 phụ âm xếp vào 2 vị trí đầu tiên, có A_4^2 = 12 (cách).\n- Công đoạn 2: Xếp 4 chữ cái còn lại vào 4 vị trí sau, có 4! = 24 (cách).\nTheo quy tắc nhân, số cách sắp xếp là: 12 . 24 = 288 (cách).\nc) Yêu cầu 4 phụ âm đứng liên tiếp nhau:\nXem khối 4 phụ âm là 1 phần tử X. Cùng với 2 nguyên âm, ta có 3 phần tử cần sắp xếp, có 3! = 6 cách xếp (tương ứng với 3 vị trí bắt đầu của khối phụ âm là vị trí 1, 2 hoặc 3).\nTrong mỗi cách xếp, có 4! = 24 cách hoán vị nội bộ 4 phụ âm và 2! = 2 cách hoán vị 2 nguyên âm.\nTheo quy tắc nhân, số cách sắp xếp là: 3 . 4! . 2! = 3 . 24 . 2 = 144 (cách)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bài toán hoán vị có điều kiện ràng buộc vị trí và phương pháp 'buộc phần tử' (khối liên tiếp)",
+      "final_answer": "$a)$ $720$ cách; $b)$ $288$ cách; $c)$ $144$ cách",
+      "strategy_steps": [
+        "Ý a: Áp dụng trực tiếp công thức hoán vị $6!$",
+        "Ý b: Chọn 2 phụ âm xếp vào 2 vị trí đầu ($A_4^2$), sau đó hoán vị 4 chữ cái còn lại ($4!$)",
+        "Ý c: Coi 4 phụ âm đứng liền nhau là 1 khối; có 3 vị trí đặt khối, nhân với $4!$ cách hoán vị các phụ âm và $2!$ cách hoán vị các nguyên âm"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng hoán vị, chỉnh hợp và phương pháp khối phần tử liên tiếp",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Tính đúng số cách hoán vị tùy ý 6! = 720 cách",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Ý b: Tính đúng số cách chọn 2 phụ âm đầu A_4^2 = 12, hoán vị 4 chữ cái còn lại 4! = 24 và nhân lại được 288 cách",
+              "sub_points": 0.35
+            },
+            {
+              "step_description": "Ý c: Lập luận số vị trí khối phụ âm là 3, tính 3 . 4! . 2! = 144 cách",
+              "sub_points": 0.35
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ở câu c, quên nhân hoán vị nội bộ 4! của 4 phụ âm",
+        "Nhầm lẫn số lượng phụ âm và nguyên âm trong từ KHIÊNG"
+      ]
+    }
+  }
+]

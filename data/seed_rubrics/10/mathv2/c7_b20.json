@@ -1,0 +1,541 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B20_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 20: Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-10-trang-37-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+        "Xét vị trí tương đối của hai đ",
+        "vị trí tương đối hai đường thẳng",
+        "góc giữa hai đường thẳng",
+        "khoảng cách từ điểm đến đường thẳng"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 20: Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách. Đề bài: Xét vị trí tương đối của các cặp đường thẳng sau: a) m: x + y – 2 = 0 và k: 2x + 2y – 4 = 0. b) a: { x = 1 + 2t; y = 3 } và b: { x = 3t'; y = 1 + t' }. Khái niệm/Phương pháp: Xét vị trí tương đối của hai đường thẳng (cắt nhau, song song, trùng nhau) dựa vào vectơ chỉ phương/pháp tuyến và tỉ số hệ số."
+    },
+    "raw_data": {
+      "raw_problem": "Xét vị trí tương đối của các cặp đường thẳng sau:\na) m: x + y – 2 = 0 và k: 2x + 2y – 4 = 0.\nb) a: { x = 1 + 2t; y = 3 } và b: { x = 3t'; y = 1 + t' }.\nc) d_1: x – 2y – 1 = 0 và d_2: { x = 1 – 2t; y = 2 – t }.",
+      "official_solution": "a) Xét m: x + y – 2 = 0 và k: 2x + 2y – 4 = 0 ta có:\na_1/a_2 = 1/2; b_1/b_2 = 1/2; c_1/c_2 = (–2)/(–4) = 1/2. Vì a_1/a_2 = b_1/b_2 = c_1/c_2 nên đường thẳng m trùng với đường thẳng k.\nb) Đường thẳng a có VTCP u_a = (2; 0). Đường thẳng b có VTCP u_b = (3; 1).\nVì 2/3 ≠ 0/1 nên hai vectơ chỉ phương không cùng phương. Do đó, hai đường thẳng a và b cắt nhau.\nc) d_1 có VTPT n_1 = (1; –2). d_2 có VTCP u_2 = (–2; –1) nên có VTPT n_2 = (1; –2).\nVì n_1 = n_2 nên d_1 và d_2 song song hoặc trùng nhau.\nLấy điểm M(1; 2) thuộc d_2, thay vào phương trình d_1: 1 – 2.2 – 1 = –4 ≠ 0, suy ra M ∉ d_1.\nVậy hai đường thẳng d_1 và d_2 song song với nhau."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xét vị trí tương đối của hai đường thẳng (cắt nhau, song song, trùng nhau) dựa vào vectơ chỉ phương/pháp tuyến và tỉ số hệ số",
+      "final_answer": "$a)$ $m$ trùng $k$; $b)$ $a$ và $b$ cắt nhau; $c)$ $d_1 \\parallel d_2$",
+      "strategy_steps": [
+        "Ý a: So sánh tỉ số các hệ số a1/a2, b1/b2, c1/c2",
+        "Ý b: So sánh hai vectơ chỉ phương để kiểm tra tính cùng phương",
+        "Ý c: So sánh hai vectơ pháp tuyến và kiểm tra một điểm thuộc đường này có thuộc đường kia không"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng vectơ chỉ phương, vectơ pháp tuyến và tỉ số hệ số",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Chỉ ra các tỉ số bằng nhau (1/2 = 1/2 = 1/2), kết luận m trùng k",
+              "sub_points": 0.35
+            },
+            {
+              "step_description": "Ý b: Xác định u_a = (2; 0) và u_b = (3; 1) không cùng phương, kết luận a cắt b",
+              "sub_points": 0.35
+            },
+            {
+              "step_description": "Ý c: Nhận xét n_1 = n_2 = (1; -2) và điểm (1; 2) thuộc d_2 nhưng không thuộc d_1, kết luận d_1 // d_2",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ở câu c, chỉ kết luận d1 và d2 cùng phương mà không kiểm tra điểm dẫn đến không phân biệt được song song hay trùng nhau"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B20_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 20: Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-11-trang-38-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+        "Tính góc giữa hai đường thẳng ",
+        "vị trí tương đối hai đường thẳng",
+        "góc giữa hai đường thẳng",
+        "khoảng cách từ điểm đến đường thẳng"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 20: Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách. Đề bài: Tính góc giữa các cặp đường thẳng sau: a) d: y – 1 = 0 và k: x – y + 4 = 0; b) a: { x = 1 + t; y = 2 + 2t } và b: 3x + y + 1 = 0; c) m: { x = t; y = 1. Khái niệm/Phương pháp: Tính góc giữa hai đường thẳng bằng công thức cosin góc giữa hai VTPT hoặc hai VTCP."
+    },
+    "raw_data": {
+      "raw_problem": "Tính góc giữa các cặp đường thẳng sau:\na) d: y – 1 = 0 và k: x – y + 4 = 0;\nb) a: { x = 1 + t; y = 2 + 2t } và b: 3x + y + 1 = 0;\nc) m: { x = t; y = 1 + √3 t } và n: { x = 1 – t'; y = √3 t' }.",
+      "official_solution": "a) d có n_d = (0; 1), k có n_k = (1; –1).\ncos φ = |0.1 + 1.(–1)| / ( √(0^2 + 1^2) . √(1^2 + (–1)^2) ) = 1 / (1 . √2) = √2/2 ⇒ φ = 45°.\nb) a có u_a = (1; 2); b có n_b = (3; 1) ⇒ u_b = (1; –3).\ncos φ = |1.1 + 2.(–3)| / ( √(1^2 + 2^2) . √(1^2 + (–3)^2) ) = 5 / (√5 . √10) = 5 / (5√2) = √2/2 ⇒ φ = 45°.\nc) m có u_m = (1; √3); n có u_n = (–1; √3).\ncos φ = |1.(–1) + √3 . √3| / ( √(1^2 + 3) . √(1^2 + 3) ) = 2 / (2 . 2) = 1/2 ⇒ φ = 60°."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính góc giữa hai đường thẳng bằng công thức cosin góc giữa hai VTPT hoặc hai VTCP",
+      "final_answer": "$a)$ $\\varphi = 45^\\circ$; $b)$ $\\varphi = 45^\\circ$; $c)$ $\\varphi = 60^\\circ$",
+      "strategy_steps": [
+        "Xác định hai vectơ cùng loại (cùng là VTPT hoặc cùng là VTCP) của từng cặp đường thẳng",
+        "Áp dụng công thức $\\cos \\varphi = \\frac{|\\vec{u}_1 \\cdot \\vec{u}_2|}{|\\vec{u}_1| \\cdot |\\vec{u}_2|}$ với $0^\\circ \\le \\varphi \\le 90^\\circ$",
+        "Suy ra số đo góc $\\varphi$"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng công thức tính góc giữa hai đường thẳng",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Xác định VTPT hai đường thẳng, tính cos φ = √2/2 và kết luận φ = 45°",
+              "sub_points": 0.35
+            },
+            {
+              "step_description": "Ý b: Đưa về cùng VTCP u_a = (1; 2), u_b = (1; -3), tính cos φ = √2/2 và kết luận φ = 45°",
+              "sub_points": 0.35
+            },
+            {
+              "step_description": "Ý c: Xác định u_m = (1; √3), u_n = (-1; √3), tính cos φ = 1/2 và kết luận φ = 60°",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên dấu giá trị tuyệt đối ở tử số dẫn đến góc tù (góc giữa hai đường thẳng luôn $\\le 90^\\circ$)",
+        "Áp dụng trực tiếp công thức khi một đường dùng VTCP, đường kia dùng VTPT mà không chuyển đổi"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B20_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 20: Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-12-trang-38-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+        "Tìm tọa độ giao điểm của hai đ",
+        "vị trí tương đối hai đường thẳng",
+        "góc giữa hai đường thẳng",
+        "khoảng cách từ điểm đến đường thẳng"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 20: Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách. Đề bài: Cho hai đường thẳng d: 2x + y + 1 = 0 và k: 2x + 5y – 3 = 0. a) Chứng minh rằng hai đường thẳng cắt nhau. Tìm giao điểm của hai đường thẳng đó. b) Tín. Khái niệm/Phương pháp: Tìm tọa độ giao điểm của hai đường thẳng và tính tang của góc giữa hai đường thẳng."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hai đường thẳng d: 2x + y + 1 = 0 và k: 2x + 5y – 3 = 0.\na) Chứng minh rằng hai đường thẳng cắt nhau. Tìm giao điểm của hai đường thẳng đó.\nb) Tính tang của góc giữa hai đường thẳng.",
+      "official_solution": "a) Xét d: 2x + y + 1 = 0 và k: 2x + 5y – 3 = 0 có: a_1/a_2 = 2/2 = 1; b_1/b_2 = 1/5. Vì a_1/a_2 ≠ b_1/b_2 nên hai đường thẳng d và k cắt nhau.\nTọa độ giao điểm là nghiệm của hệ phương trình:\n{ 2x + y = –1\n{ 2x + 5y = 3\nTrừ vế theo vế: 4y = 4 ⇔ y = 1. Thay vào tìm được x = –1.\nVậy tọa độ giao điểm là (–1; 1).\nb) Gọi φ là góc giữa hai đường thẳng d và k. Ta có n_d = (2; 1) và n_k = (2; 5).\ncos φ = |2.2 + 1.5| / ( √(2^2 + 1^2) . √(2^2 + 5^2) ) = 9 / (√5 . √29) = 9 / √145.\nVì 0° < φ < 90° nên tan φ > 0. Ta có: 1 + tan^2 φ = 1 / cos^2 φ = 145 / 81\n⇒ tan^2 φ = 145/81 – 1 = 64/81 ⇒ tan φ = 8/9."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tìm tọa độ giao điểm của hai đường thẳng và tính tang của góc giữa hai đường thẳng",
+      "final_answer": "$a)$ Hai đường thẳng cắt nhau tại $(-1; 1)$; $b)$ $\\tan \\varphi = \\frac{8}{9}$",
+      "strategy_steps": [
+        "Ý a: Chứng minh hai đường thẳng cắt nhau bằng tỉ số hệ số, sau đó giải hệ phương trình tìm tọa độ giao điểm",
+        "Ý b: Tính $\\cos \\varphi$ giữa hai đường thẳng, sau đó dùng hệ thức $1 + \\tan^2 \\varphi = \\frac{1}{\\cos^2 \\varphi}$ để tính $\\tan \\varphi$"
+      ],
+      "methods": [
+        {
+          "method_name": "Giải hệ phương trình bậc nhất hai ẩn và sử dụng hệ thức lượng giác",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Chỉ ra 2/2 ≠ 1/5 nên hai đường thẳng cắt nhau",
+              "sub_points": 0.25
+            },
+            {
+              "step_description": "Ý a: Giải hệ phương trình tìm được tọa độ giao điểm (-1; 1)",
+              "sub_points": 0.35
+            },
+            {
+              "step_description": "Ý b: Tính cos φ = 9/√145; từ 1 + tan^2 φ = 1/cos^2 φ tính ra tan φ = 8/9",
+              "sub_points": 0.4
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Giải sai nghiệm hệ phương trình",
+        "Lấy nhầm dấu âm của tan φ (chú ý góc giữa hai đường thẳng nhọn nên tan φ > 0)"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B20_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 20: Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-13-trang-38-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+        "Áp dụng công thức khoảng cách ",
+        "vị trí tương đối hai đường thẳng",
+        "góc giữa hai đường thẳng",
+        "khoảng cách từ điểm đến đường thẳng"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 20: Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách. Đề bài: Trong mặt phẳng Oxy, tìm điểm M thuộc trục Ox sao cho khoảng cách từ M đến đường thẳng ∆: 3x + y – 3 = 0 bằng √10.. Khái niệm/Phương pháp: Áp dụng công thức khoảng cách từ một điểm đến đường thẳng."
+    },
+    "raw_data": {
+      "raw_problem": "Trong mặt phẳng Oxy, tìm điểm M thuộc trục Ox sao cho khoảng cách từ M đến đường thẳng ∆: 3x + y – 3 = 0 bằng √10.",
+      "official_solution": "Do M thuộc trục Ox nên tọa độ của M có dạng M(m; 0).\nKhoảng cách từ M đến ∆ là:\nd(M, ∆) = |3m + 0 – 3| / √(3^2 + 1^2) = |3m – 3| / √10.\nTheo giả thiết d(M, ∆) = √10 ⇔ |3m – 3| / √10 = √10 ⇔ |3m – 3| = 10.\n- TH1: 3m – 3 = 10 ⇔ 3m = 13 ⇔ m = 13/3.\n- TH2: 3m – 3 = –10 ⇔ 3m = –7 ⇔ m = –7/3.\nVậy có hai điểm thỏa mãn là M_1(13/3; 0) và M_2(–7/3; 0)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Áp dụng công thức khoảng cách từ một điểm đến đường thẳng",
+      "final_answer": "$M_1\\left(\\frac{13}{3}; 0\\right)$ và $M_2\\left(-\\frac{7}{3}; 0\\right)$",
+      "strategy_steps": [
+        "Tham số hóa tọa độ điểm M thuộc trục hoành: $M(m; 0)$",
+        "Áp dụng công thức khoảng cách $d(M, \\Delta) = \\frac{|Ax_M + By_M + C|}{\\sqrt{A^2 + B^2}}$",
+        "Giải phương trình chứa dấu giá trị tuyệt đối $|3m - 3| = 10$ tìm $m$ và kết luận tọa độ"
+      ],
+      "methods": [
+        {
+          "method_name": "Công thức khoảng cách từ điểm đến đường thẳng",
+          "checkpoints": [
+            {
+              "step_description": "Xác định tọa độ M(m; 0) và lập công thức khoảng cách d(M, Δ) = |3m - 3| / √10",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Thiết lập phương trình |3m - 3| = 10 và giải ra m = 13/3, m = -7/3",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Kết luận hai điểm M_1(13/3; 0) và M_2(-7/3; 0)",
+              "sub_points": 0.2
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên một trường hợp của phương trình giá trị tuyệt đối",
+        "Nhầm lẫn điểm thuộc trục Ox có dạng (0; m) thay vì (m; 0)"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B20_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 20: Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-14-trang-38-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+        "Lập phương trình đường thẳng s",
+        "vị trí tương đối hai đường thẳng",
+        "góc giữa hai đường thẳng",
+        "khoảng cách từ điểm đến đường thẳng"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 20: Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách. Đề bài: Trong mặt phẳng Oxy, cho đường thẳng ∆: 2x + y – 5 = 0. a) Viết phương trình đường thẳng d qua điểm A(3; 1) và song song với đường thẳng ∆. b) Viết ph. Khái niệm/Phương pháp: Lập phương trình đường thẳng song song, vuông góc và cách một điểm một khoảng cho trước."
+    },
+    "raw_data": {
+      "raw_problem": "Trong mặt phẳng Oxy, cho đường thẳng ∆: 2x + y – 5 = 0.\na) Viết phương trình đường thẳng d qua điểm A(3; 1) và song song với đường thẳng ∆.\nb) Viết phương trình đường thẳng k đi qua điểm B(–1; 0) và vuông góc với đường thẳng ∆.\nc) Lập phương trình đường thẳng a song song với đường thẳng ∆ và cách điểm O một khoảng bằng √5.",
+      "official_solution": "a) Đường thẳng d qua A(3; 1) và song song với ∆ nên nhận VTPT của ∆ là n = (2; 1) làm VTPT.\nPhương trình d là: 2(x – 3) + 1(y – 1) = 0 ⇔ 2x + y – 7 = 0.\nb) Đường thẳng k đi qua B(–1; 0) và vuông góc với ∆ nên nhận VTCP của ∆ (hoặc vectơ vuông góc với VTPT của ∆) là n' = (1; –2) làm VTPT.\nPhương trình k là: 1.[x – (–1)] – 2(y – 0) = 0 ⇔ x – 2y + 1 = 0.\nc) Đường thẳng a song song với ∆ nên có phương trình dạng: 2x + y + c = 0 (c ≠ –5).\nKhoảng cách từ O(0; 0) đến a bằng √5:\nd(O, a) = |2.0 + 0 + c| / √(2^2 + 1^2) = |c| / √5 = √5 ⇔ |c| = 5 ⇔ c = 5 hoặc c = –5.\nVì c ≠ –5 nên c = 5.\nVậy phương trình đường thẳng a là: 2x + y + 5 = 0."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lập phương trình đường thẳng song song, vuông góc và cách một điểm một khoảng cho trước",
+      "final_answer": "$a)$ $d: 2x + y - 7 = 0$; $b)$ $k: x - 2y + 1 = 0$; $c)$ $a: 2x + y + 5 = 0$",
+      "strategy_steps": [
+        "Ý a: Dùng cùng VTPT $\\vec{n} = (2; 1)$ và đi qua A(3; 1)",
+        "Ý b: Dùng VTPT vuông góc $\\vec{n}' = (1; -2)$ và đi qua B(-1; 0)",
+        "Ý c: Gọi phương trình dạng $2x + y + c = 0$ ($c \\ne -5$), dùng công thức khoảng cách tìm c và loại nghiệm vi phạm điều kiện song song"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tính chất song song, vuông góc và công thức khoảng cách",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Lập đúng phương trình d: 2x + y - 7 = 0",
+              "sub_points": 0.35
+            },
+            {
+              "step_description": "Ý b: Lập đúng phương trình k: x - 2y + 1 = 0",
+              "sub_points": 0.35
+            },
+            {
+              "step_description": "Ý c: Đặt phương trình a: 2x + y + c = 0 (c ≠ -5); giải ra c = 5 và kết luận 2x + y + 5 = 0",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ở câu c, quên loại nghiệm c = -5 (khi đó đường thẳng a trùng với đường thẳng ∆ chứ không song song)"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B20_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 20: Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-15-trang-38-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+        "Tính đường cao bằng khoảng các",
+        "vị trí tương đối hai đường thẳng",
+        "góc giữa hai đường thẳng",
+        "khoảng cách từ điểm đến đường thẳng"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 20: Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách. Đề bài: Trong mặt phẳng Oxy, cho tam giác ABC có A(2; –1), B(2; –2) và C(0; –1). a) Tính độ dài đường cao của tam giác ABC kẻ từ A. b) Tính diện tích tam giác. Khái niệm/Phương pháp: Tính đường cao bằng khoảng cách, tính diện tích tam giác và bán kính đường tròn nội tiếp."
+    },
+    "raw_data": {
+      "raw_problem": "Trong mặt phẳng Oxy, cho tam giác ABC có A(2; –1), B(2; –2) và C(0; –1).\na) Tính độ dài đường cao của tam giác ABC kẻ từ A.\nb) Tính diện tích tam giác ABC.\nc) Tính bán kính đường tròn nội tiếp tam giác ABC.",
+      "official_solution": "a) Độ dài đường cao kẻ từ A là khoảng cách từ A đến đường thẳng BC.\nBC = (0 – 2; –1 – (–2)) = (–2; 1) ⇒ VTPT của BC là n = (1; 2).\nPhương trình đường thẳng BC qua B(2; –2) là:\n1(x – 2) + 2(y + 2) = 0 ⇔ x + 2y + 2 = 0.\nh_a = d(A, BC) = |2 + 2.(–1) + 2| / √(1^2 + 2^2) = 2 / √5.\nb) BC = √( (–2)^2 + 1^2 ) = √5.\nS_ABC = (1/2) . h_a . BC = (1/2) . (2/√5) . √5 = 1.\nc) AB = √( (2 – 2)^2 + (–2 – (–1))^2 ) = 1.\nAC = √( (0 – 2)^2 + (–1 – (–1))^2 ) = 2.\nNửa chu vi tam giác: p = (AB + BC + CA) / 2 = (1 + √5 + 2) / 2 = (3 + √5) / 2.\nBán kính đường tròn nội tiếp:\nr = S_ABC / p = 1 / [ (3 + √5) / 2 ] = 2 / (3 + √5) = 2(3 – √5) / 4 = (3 – √5) / 2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính đường cao bằng khoảng cách, tính diện tích tam giác và bán kính đường tròn nội tiếp",
+      "final_answer": "$a)$ $h_a = \\frac{2}{\\sqrt{5}}$; $b)$ $S_{ABC} = 1$; $c)$ $r = \\frac{3-\\sqrt{5}}{2}$",
+      "strategy_steps": [
+        "Ý a: Lập phương trình đường thẳng BC và tính khoảng cách từ A đến BC để tìm chiều cao $h_a$",
+        "Ý b: Tính độ dài cạnh BC và diện tích $S = \\frac{1}{2} h_a \\cdot BC$",
+        "Ý c: Tính độ dài các cạnh AB, AC, BC, suy ra nửa chu vi $p$ và bán kính nội tiếp $r = \\frac{S}{p}$"
+      ],
+      "methods": [
+        {
+          "method_name": "Ứng dụng tọa độ và khoảng cách trong tam giác",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Lập phương trình BC: x + 2y + 2 = 0 và tính h_a = d(A, BC) = 2/√5",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Ý b: Tính BC = √5 và diện tích tam giác S_ABC = 1",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Ý c: Tính AB = 1, AC = 2, nửa chu vi p = (3 + √5)/2 và bán kính r = (3 - √5)/2",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai phương trình cạnh BC",
+        "Quên trục căn thức ở mẫu khi tính bán kính r"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B20_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 20: Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-16-trang-38-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+        "Tìm hình chiếu vuông góc và đi",
+        "vị trí tương đối hai đường thẳng",
+        "góc giữa hai đường thẳng",
+        "khoảng cách từ điểm đến đường thẳng"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 20: Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách. Đề bài: Cho đường thẳng d: x – 2y + 1 = 0 và điểm A(–2; 2). a) Chứng minh A không thuộc đường thẳng d. b) Tìm toạ độ hình chiếu vuông góc của A trên đường thẳ. Khái niệm/Phương pháp: Tìm hình chiếu vuông góc và điểm đối xứng của một điểm qua một đường thẳng."
+    },
+    "raw_data": {
+      "raw_problem": "Cho đường thẳng d: x – 2y + 1 = 0 và điểm A(–2; 2).\na) Chứng minh A không thuộc đường thẳng d.\nb) Tìm toạ độ hình chiếu vuông góc của A trên đường thẳng d.\nc) Xác định điểm đối xứng của A qua đường thẳng d.",
+      "official_solution": "a) Thay tọa độ A(–2; 2) vào phương trình đường thẳng d: –2 – 2.2 + 1 = –5 ≠ 0. Vậy A ∉ d.\nb) Đường thẳng Δ đi qua A và vuông góc với d nhận VTCP của d là u = (2; 1) làm VTPT.\nPhương trình Δ: 2(x + 2) + 1(y – 2) = 0 ⇔ 2x + y + 2 = 0.\nHình chiếu H của A lên d là giao điểm của d và Δ, tọa độ H thỏa mãn hệ:\n{ x – 2y = –1\n{ 2x + y = –2\nGiải hệ được x = –1, y = 0. Vậy H(–1; 0).\nc) Gọi A'(x'; y') là điểm đối xứng của A qua d thì H là trung điểm của AA'.\nx' = 2x_H – x_A = 2.(–1) – (–2) = 0;\ny' = 2y_H – y_A = 2.0 – 2 = –2.\nVậy điểm đối xứng A'(0; –2)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tìm hình chiếu vuông góc và điểm đối xứng của một điểm qua một đường thẳng",
+      "final_answer": "$a)$ Đã chứng minh $A \\notin d$; $b)$ $H(-1; 0)$; $c)$ $A'(0; -2)$",
+      "strategy_steps": [
+        "Ý a: Thay tọa độ điểm A vào phương trình d chứng minh vế trái khác 0",
+        "Ý b: Lập phương trình đường thẳng vuông góc với d đi qua A, giải hệ tìm giao điểm H",
+        "Ý c: Áp dụng công thức trung điểm để tìm tọa độ điểm đối xứng A'"
+      ],
+      "methods": [
+        {
+          "method_name": "Lập đường vuông góc và sử dụng công thức trung điểm",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Thay tọa độ điểm A vào kiểm tra -5 ≠ 0, kết luận A không thuộc d",
+              "sub_points": 0.2
+            },
+            {
+              "step_description": "Ý b: Lập phương trình đường vuông góc 2x + y + 2 = 0 và giải hệ tìm được H(-1; 0)",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Ý c: Sử dụng hệ thức trung điểm tìm được A'(0; -2)",
+              "sub_points": 0.4
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lập sai phương trình đường thẳng vuông góc qua A",
+        "Nhầm lẫn công thức tìm tọa độ điểm đối xứng qua trung điểm: $x_{A'} = 2x_H - x_A$"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B20_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 20: Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-17-trang-38-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+        "Vị trí tương đối của hai điểm ",
+        "vị trí tương đối hai đường thẳng",
+        "góc giữa hai đường thẳng",
+        "khoảng cách từ điểm đến đường thẳng"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 20: Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách. Đề bài: Trong mặt phẳng Oxy, cho hai điểm A(–3; 0), B(1; –2) và đường thẳng d: x + y – 1 = 0. a) Chứng minh rằng hai điểm A và B nằm cùng phía so với đường th. Khái niệm/Phương pháp: Vị trí tương đối của hai điểm so với đường thẳng và bài toán cực trị hình học tìm điểm trên đường thẳng sao cho tổng khoảng cách nhỏ nhất."
+    },
+    "raw_data": {
+      "raw_problem": "Trong mặt phẳng Oxy, cho hai điểm A(–3; 0), B(1; –2) và đường thẳng d: x + y – 1 = 0.\na) Chứng minh rằng hai điểm A và B nằm cùng phía so với đường thẳng d.\nb) Điểm M thay đổi trên đường thẳng d. Tìm giá trị nhỏ nhất của chu vi tam giác ABM.",
+      "official_solution": "a) Xét giá trị biểu thức f(x, y) = x + y – 1 tại hai điểm A và B:\nf(A) = –3 + 0 – 1 = –4;\nf(B) = 1 + (–2) – 1 = –2.\nVì f(A).f(B) = (–4).(–2) = 8 > 0 nên hai điểm A và B nằm cùng phía so với đường thẳng d.\nb) Chu vi tam giác ABM là AB + MA + MB. Vì AB không đổi nên chu vi nhỏ nhất khi và chỉ khi MA + MB nhỏ nhất.\nLấy điểm A' đối xứng với A qua d. Khi đó với mọi M ∈ d, MA = MA' nên MA + MB = MA' + MB ≥ A'B.\nDấu '=' xảy ra khi M là giao điểm của đường thẳng A'B và d.\nĐường thẳng vuông góc với d đi qua A(–3; 0) có VTPT là u_d = (1; –1), phương trình: 1(x + 3) – 1(y – 0) = 0 ⇔ x – y + 3 = 0.\nHình chiếu H của A lên d thỏa mãn hệ: { x + y = 1; x – y = –3 } ⇒ H(–1; 2).\nĐiểm A' đối xứng với A qua H: x_A' = 2.(–1) – (–3) = 1; y_A' = 2.2 – 0 = 4 ⇒ A'(1; 4).\nPhương trình đường thẳng A'B qua A'(1; 4) và B(1; –2) là đường thẳng thẳng đứng: x = 1.\nTọa độ M là giao điểm của A'B và d: { x = 1; x + y – 1 = 0 } ⇒ M(1; 0).\nKhi đó giá trị nhỏ nhất của chu vi tam giác ABM là:\nAB + A'B = √( (1 – (–3))^2 + (–2 – 0)^2 ) + √( (1 – 1)^2 + (–2 – 4)^2 ) = √(16 + 4) + 6 = 2√5 + 6."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vị trí tương đối của hai điểm so với đường thẳng và bài toán cực trị hình học tìm điểm trên đường thẳng sao cho tổng khoảng cách nhỏ nhất",
+      "final_answer": "$a)$ Đã chứng minh $A, B$ cùng phía vì $f(A)f(B) = 8 > 0$; $b)$ Giá trị nhỏ nhất của chu vi tam giác $ABM$ là $2\\sqrt{5} + 6$ đạt được khi $M(1; 0)$",
+      "strategy_steps": [
+        "Ý a: Tính tích f(A).f(B), do tích dương nên kết luận hai điểm nằm cùng phía so với đường thẳng d",
+        "Ý b: Tìm điểm A' đối xứng với A qua d",
+        "Ý b: Sử dụng bất đẳng thức tam giác MA + MB = MA' + MB ≥ A'B, tìm giao điểm M = A'B ∩ d",
+        "Ý b: Tính độ dài AB và A'B để suy ra giá trị nhỏ nhất của chu vi"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng điểm đối xứng qua đường thẳng và bất đẳng thức tam giác",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Tính f(A) = -4, f(B) = -2, f(A)f(B) = 8 > 0 nên A và B cùng phía",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Ý b: Tìm điểm đối xứng A'(1; 4) của A qua d",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Ý b: Lập phương trình A'B: x = 1, tìm giao điểm M(1; 0) và tính chu vi nhỏ nhất = 2√5 + 6",
+              "sub_points": 0.4
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên tìm điểm đối xứng mà áp dụng trực tiếp MA + MB ≥ AB dẫn đến sai bản chất khi A, B cùng phía",
+        "Tính sai tọa độ điểm đối xứng A'"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B20_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 20: Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-18-trang-39-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+        "Ứng dụng hệ bất phương trình b",
+        "vị trí tương đối hai đường thẳng",
+        "góc giữa hai đường thẳng",
+        "khoảng cách từ điểm đến đường thẳng"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 20: Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách. Đề bài: Trong một hoạt động ngoại khoá của trường, lớp Việt định mở một gian hàng bán bánh mì và nước khoáng. Biết rằng giá gốc một bánh mì là 15 000 đồng, mộ. Khái niệm/Phương pháp: Ứng dụng hệ bất phương trình bậc nhất hai ẩn và quy hoạch tuyến tính vào bài toán kinh tế tối ưu lợi nhuận."
+    },
+    "raw_data": {
+      "raw_problem": "Trong một hoạt động ngoại khoá của trường, lớp Việt định mở một gian hàng bán bánh mì và nước khoáng. Biết rằng giá gốc một bánh mì là 15 000 đồng, một chai nước là 5 000 đồng. Các bạn dự kiến bán bánh mì với giá 20 000 đồng/1 bánh mì và nước giá 8 000 đồng/1 chai. Dựa vào thống kê số người tham gia hoạt động và nhu cầu thực tế các bạn dự kiến tổng số bánh mì và số chai nước không vượt qua 200. Theo quỹ lớp thì số tiền lớp Việt được dùng không quá 2 000 000 đồng. Hỏi lớp Việt có thể đạt được tối đa lợi nhuận là bao nhiêu?",
+      "official_solution": "Gọi x, y lần lượt là số chiếc bánh mì và số chai nước khoáng mà lớp Việt định mua để bán (x, y ∈ ℕ).\nLợi nhuận trên một chiếc bánh mì là: 20 000 – 15 000 = 5 000 (đồng).\nLợi nhuận trên một chai nước là: 8 000 – 5 000 = 3 000 (đồng).\nTổng lợi nhuận thu được là: L(x, y) = 5x + 3y (nghìn đồng).\nTheo đề bài, các điều kiện ràng buộc gồm:\n{ x + y ≤ 200\n{ 15 000x + 5 000y ≤ 2 000 000 ⇔ 3x + y ≤ 400\n{ x ≥ 0, y ≥ 0\nMiền nghiệm của hệ bất phương trình là miền tứ giác OABC (kể cả biên) với tọa độ các đỉnh:\nO(0; 0);\nA(0; 200);\nB là giao điểm của x + y = 200 và 3x + y = 400 ⇒ B(100; 100);\nC là giao điểm của 3x + y = 400 với trục Ox ⇒ C(400/3; 0).\nTính giá trị lợi nhuận tại các điểm đỉnh nguyên:\n- Tại O(0; 0): L = 0 nghìn đồng.\n- Tại A(0; 200): L = 5.0 + 3.200 = 600 nghìn đồng.\n- Tại B(100; 100): L = 5.100 + 3.100 = 800 nghìn đồng.\n- Tại điểm nguyên biên gần C nhất (133; 0): L = 5.133 = 665 nghìn đồng.\nVậy lợi nhuận tối đa mà lớp Việt có thể đạt được là 800 000 đồng khi bán 100 chiếc bánh mì và 100 chai nước."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng hệ bất phương trình bậc nhất hai ẩn và quy hoạch tuyến tính vào bài toán kinh tế tối ưu lợi nhuận",
+      "final_answer": "Lợi nhuận tối đa là $800\\,000$ đồng (đạt được khi bán $100$ chiếc bánh mì và $100$ chai nước khoáng)",
+      "strategy_steps": [
+        "Gọi ẩn $x, y \\in \\mathbb{N}$ là số bánh mì và chai nước cần mua",
+        "Thiết lập hàm mục tiêu lợi nhuận $L(x, y) = 5x + 3y$ (nghìn đồng)",
+        "Thiết lập hệ bất phương trình ràng buộc về số lượng và số vốn",
+        "Xác định miền nghiệm tứ giác $OABC$ và tính giá trị lợi nhuận tại các đỉnh để tìm giá trị lớn nhất"
+      ],
+      "methods": [
+        {
+          "method_name": "Quy hoạch tuyến tính trên miền nghiệm đa giác",
+          "checkpoints": [
+            {
+              "step_description": "Thiết lập hệ bất phương trình: x + y ≤ 200, 3x + y ≤ 400, x ≥ 0, y ≥ 0 và hàm lợi nhuận L = 5x + 3y",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Xác định tọa độ đỉnh B(100; 100) là giao điểm của hai đường biên",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Tính giá trị lợi nhuận tại các đỉnh và kết luận lợi nhuận tối đa là 800 nghìn đồng",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lập hàm doanh thu thay vì hàm lợi nhuận (dùng 20x + 8y thay vì 5x + 3y)",
+        "Tính sai tọa độ giao điểm B của hai đường thẳng biên"
+      ]
+    }
+  }
+]

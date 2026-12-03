@@ -1,0 +1,604 @@
+[
+  {
+    "id": "HOAHOC_10_SBT_C02_B08_001",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 8: Định luật tuần hoàn. Ý nghĩa của bảng tuần hoàn các nguyên tố hóa học",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-8-1-trang-21-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nguyên tố X ở chu kì 3, nhóm IIA của bảng tuần hoàn. Cấu hình electron của nguyên tử nguyên tố X là",
+      "options": {
+        "A": "1s^2 2s^2 2p^6",
+        "B": "1s^2 2s^2 2p^6 3s^2 3p^1",
+        "C": "1s^2 2s^2 2p^6 3s^3",
+        "D": "1s^2 2s^2 2p^6 3s^2"
+      },
+      "official_solution": "Đáp án đúng là: D\n- Nguyên tố X ở chu kì 3 ⇒ Có 3 lớp electron.\n- Nguyên tố X thuộc nhóm IIA ⇒ Lớp ngoài cùng có 2 electron (ở phân lớp s, cấu hình phân lớp ngoài cùng là 3s^2).\nVậy cấu hình electron của nguyên tử X là: 1s^2 2s^2 2p^6 3s^2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định cấu hình electron từ vị trí chu kì và nhóm trong bảng tuần hoàn",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: 1s^2 2s^2 2p^6 3s^2",
+      "explanation": "X ở chu kì 3 nên có 3 lớp electron; thuộc nhóm IIA nên là nguyên tố s với 2 electron ở lớp ngoài cùng ($3s^2$). Cấu hình electron đầy đủ là $1s^2 2s^2 2p^6 3s^2$ (Magnesium).",
+      "common_pitfalls": "Nhầm sang nhóm IIIA (phương án B) hoặc viết sai số electron tối đa của phân lớp s (phương án C viết 3s^3)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B08_002",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 8: Định luật tuần hoàn. Ý nghĩa của bảng tuần hoàn các nguyên tố hóa học",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-8-2-trang-21-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Chromium được sử dụng nhiều trong luyện kim để chế tạo hợp kim chống ăn mòn và đánh bóng bề mặt. Nguyên tử chromium có cấu hình electron viết gọn là [Ar]3d^5 4s^1. Vị trí của chromium trong bảng tuần hoàn là",
+      "options": {
+        "A": "ô số 17, chu kì 4, nhóm IA.",
+        "B": "ô số 24, chu kì 4, nhóm VIB.",
+        "C": "ô số 24, chu kì 4, nhóm VIA.",
+        "D": "ô số 24, chu kì 3, nhóm VIB."
+      },
+      "official_solution": "Đáp án đúng là: B\nNguyên tử chromium có cấu hình electron viết gọn là [Ar]3d^5 4s^1. Suy ra:\n- Số electron = 18 + 5 + 1 = 24 ⇒ ô số 24.\n- Có 4 lớp electron ⇒ chu kì 4.\n- Là nguyên tố d có tổng số electron hóa trị (ở 3d và 4s) là 5 + 1 = 6 ⇒ nhóm VIB.\nVậy vị trí là ô số 24, chu kì 4, nhóm VIB."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định vị trí của nguyên tố kim loại chuyển tiếp Chromium (Cr) trong bảng tuần hoàn",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: ô số 24, chu kì 4, nhóm VIB.",
+      "explanation": "Cr có cấu hình $[Ar]3d^5 4s^1$: $Z = 24$ (ô 24); có 4 lớp electron (chu kì 4); là nguyên tố d có tổng electron hóa trị ở phân lớp $3d$ và $4s$ là $5 + 1 = 6$ nên thuộc nhóm VIB.",
+      "common_pitfalls": "Nhầm sang nhóm VIA (nguyên tố p) hoặc nhóm IA do chỉ nhìn vào $4s^1$ ngoài cùng."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B08_003",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 8: Định luật tuần hoàn. Ý nghĩa của bảng tuần hoàn các nguyên tố hóa học",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-8-3-trang-21-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho cấu hình electron nguyên tử của các nguyên tố sau:\nX (1s^2 2s^2 2p^6 3s^1); Y (1s^2 2s^2 2p^6 3s^2) và Z (1s^2 2s^2 2p^6 3s^2 3p^1).\nDãy các nguyên tố xếp theo chiều tăng dần tính kim loại từ trái sang phải là",
+      "options": {
+        "A": "Z, Y, X",
+        "B": "X, Y, Z",
+        "C": "Y, Z, X",
+        "D": "Z, X, Y"
+      },
+      "official_solution": "Đáp án đúng là: A\nDựa vào cấu hình electron ta biết được X, Y, Z đều thuộc chu kì 3, số đơn vị điện tích hạt nhân tăng dần: Z_X (11) < Z_Y (12) < Z_Z (13).\nTrong một chu kì, theo chiều tăng của điện tích hạt nhân, tính kim loại của các nguyên tố giảm dần: X > Y > Z.\n⇒ Chiều tăng dần tính kim loại từ trái sang phải là: Z, Y, X."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh tính kim loại của các nguyên tố trong cùng chu kì 3",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Z, Y, X",
+      "explanation": "X (Na, $Z=11$), Y (Mg, $Z=12$), Z (Al, $Z=13$) cùng thuộc chu kì 3. Đi từ trái sang phải theo chiều tăng điện tích hạt nhân, tính kim loại giảm dần ($Na > Mg > Al$). Do đó chiều tăng dần tính kim loại là $Al < Mg < Na$, tức Z, Y, X.",
+      "common_pitfalls": "Đọc lướt yêu cầu đề bài chọn chiều 'tăng dần' thành 'giảm dần' nên chọn B."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B08_004",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 8: Định luật tuần hoàn. Ý nghĩa của bảng tuần hoàn các nguyên tố hóa học",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-8-4-trang-21-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Anion X^{2-} có cấu hình electron [Ne]3s^2 3p^6. Nguyên tố X có tính chất nào sau đây?",
+      "options": {
+        "A": "Kim loại",
+        "B": "Phi kim",
+        "C": "Trơ của khí hiếm",
+        "D": "Lưỡng tính"
+      },
+      "official_solution": "Đáp án đúng là: B\nNguyên tử X nhận thêm 2 electron để trở thành ion X^{2-} ⇒ Cấu hình electron của nguyên tử X là [Ne]3s^2 3p^4.\nNguyên tử X có 6 electron ở lớp ngoài cùng ⇒ X là một phi kim (X là lưu huỳnh, S)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định tính chất kim loại/phi kim từ cấu hình ion",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Phi kim",
+      "explanation": "Từ cấu hình ion $X^{2-}$ là $[Ne]3s^2 3p^6$, suy ra cấu hình electron của nguyên tử X là $[Ne]3s^2 3p^4$ (có 6 electron lớp ngoài cùng). Nguyên tử có 6 electron lớp ngoài cùng thể hiện tính chất phi kim.",
+      "common_pitfalls": "Nhìn cấu hình ion $3s^2 3p^6$ (có 8 electron ngoài cùng) rồi nhầm tưởng X là khí hiếm."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B08_005",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 8: Định luật tuần hoàn. Ý nghĩa của bảng tuần hoàn các nguyên tố hóa học",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-8-5-trang-21-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cation R^{3+} có cấu hình electron ở phân lớp ngoài cùng là 2p^6. Công thức oxide ứng với hóa trị cao nhất, hydroxide tương ứng của R và tính acid – base của chúng là",
+      "options": {
+        "A": "R_2O_3, R(OH)_3 (đều lưỡng tính)",
+        "B": "RO_3 (acidic oxide), H_2RO_4 (acid).",
+        "C": "RO_2 (acidic oxide), H_2RO_3 (acid).",
+        "D": "R_2O_3, R(OH)_3 (đều là base)."
+      },
+      "official_solution": "Đáp án đúng là: A\nNguyên tử R nhường 3 electron để tạo thành cation R^{3+} ⇒ Nguyên tử R có cấu hình electron là 1s^2 2s^2 2p^6 3s^2 3p^1.\n⇒ R có 3 electron lớp ngoài cùng, thuộc nhóm IIIA (R là Al).\n- Công thức oxide ứng với hóa trị cao nhất là R_2O_3 (Al_2O_3).\n- Hydroxide tương ứng là R(OH)_3 (Al(OH)_3).\nAl_2O_3 và Al(OH)_3 đều có tính lưỡng tính."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định oxide cao nhất, hydroxide và tính lưỡng tính của Aluminium",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: R_2O_3, R(OH)_3 (đều lưỡng tính)",
+      "explanation": "Cation $R^{3+}$ có cấu hình $2p^6 \\Rightarrow$ nguyên tử R có cấu hình $1s^2 2s^2 2p^6 3s^2 3p^1$ (thuộc nhóm IIIA, Al). Oxide cao nhất là $Al_2O_3$ và hydroxide tương ứng là $Al(OH)_3$, cả hai đều có tính chất lưỡng tính.",
+      "common_pitfalls": "Nghĩ Al là kim loại thì oxide và hydroxide chỉ có tính base."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B08_006",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 8: Định luật tuần hoàn. Ý nghĩa của bảng tuần hoàn các nguyên tố hóa học",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-8-6-trang-21-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nguyên tử nguyên tố X có phân lớp electron ngoài cùng là 3p^4. Công thức oxide ứng với hóa trị cao nhất của X, hydroxide tương ứng và tính acid – base của chúng là",
+      "options": {
+        "A": "X_2O_3, X(OH)_3, tính lưỡng tính.",
+        "B": "XO_3, H_2XO_4, tính acid.",
+        "C": "XO_2, H_2XO_3, tính acid.",
+        "D": "XO_3, H_2XO_4, tính base."
+      },
+      "official_solution": "Đáp án đúng là: B\nNguyên tử nguyên tố X có phân lớp electron ngoài cùng là 3p^4 ⇒ Cấu hình electron là 1s^2 2s^2 2p^6 3s^2 3p^4.\n⇒ X có 6 electron lớp ngoài cùng, thuộc nhóm VIA (X là lưu huỳnh, S).\n- Hóa trị cao nhất trong oxide là VI ⇒ Công thức oxide cao nhất là XO_3 (SO_3).\n- Hydroxide tương ứng là H_2XO_4 (H_2SO_4).\nSO_3 là acidic oxide và H_2SO_4 là acid."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định oxide cao nhất, hydroxide và tính acid của nhóm VIA",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: XO_3, H_2XO_4, tính acid.",
+      "explanation": "X có phân lớp ngoài cùng là $3p^4$ nên cấu hình lớp ngoài cùng là $3s^2 3p^4$ (nhóm VIA). Hóa trị cao nhất là VI nên oxide cao nhất là $XO_3$ và hydroxide tương ứng là $H_2XO_4$, cả hai đều có tính acid.",
+      "common_pitfalls": "Chỉ lấy số electron phân lớp 3p là 4 rồi xác định công thức $XO_2$."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B08_007",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 8: Định luật tuần hoàn. Ý nghĩa của bảng tuần hoàn các nguyên tố hóa học",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-8-7-trang-22-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "X, Y và Z là các nguyên tố thuộc cùng chu kì của bảng tuần hoàn. Oxide của X tan trong nước tạo thành dung dịch làm hồng giấy quỳ tím. Oxide của Y phản ứng với nước tạo thành dung dịch làm xanh quỳ tím. Oxide của Z phản ứng được với cả acid lẫn base. Cách phân loại X, Y, Z nào sau đây là đúng?",
+      "options": {
+        "A": "X là kim loại; Y là chất lưỡng tính; Z là phi kim.",
+        "B": "X là phi kim; Y là chất lưỡng tính; Z là kim loại.",
+        "C": "X là kim loại; Z là chất lưỡng tính; Y là phi kim.",
+        "D": "X là phi kim; Z là chất lưỡng tính; Y là kim loại."
+      },
+      "official_solution": "Đáp án đúng là: D\n- Oxide của X tan trong nước tạo thành dung dịch làm hồng giấy quỳ tím ⇒ Oxide của X có tính acid ⇒ X là phi kim.\n- Oxide của Y phản ứng với nước tạo thành dung dịch làm xanh quỳ tím ⇒ Oxide của Y có tính base ⇒ Y là kim loại.\n- Oxide của Z phản ứng được với cả acid lẫn base ⇒ Oxide của Z có tính lưỡng tính ⇒ Z là nguyên tố có tính lưỡng tính (như Al, Zn).\nVậy phân loại đúng là: X là phi kim; Z là chất lưỡng tính; Y là kim loại."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân loại nguyên tố dựa vào tính chất acid - base của oxide",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: X là phi kim; Z là chất lưỡng tính; Y là kim loại.",
+      "explanation": "Oxide của X tạo dung dịch acid (làm hồng quỳ tím) => X là phi kim. Oxide của Y tạo dung dịch base (làm xanh quỳ tím) => Y là kim loại. Oxide của Z phản ứng với cả acid và base => Z có oxide lưỡng tính. Do đó thứ tự phân loại là: X là phi kim, Z là chất lưỡng tính, Y là kim loại.",
+      "common_pitfalls": "Nhầm lẫn giữa chất làm đổi màu quỳ sang hồng (acid) và sang xanh (base)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B08_008",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 8: Định luật tuần hoàn. Ý nghĩa của bảng tuần hoàn các nguyên tố hóa học",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-8-8-trang-22-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Nguyên tố X nằm ở chu kì 4, nhóm VIIA của bảng tuần hoàn.\na) Viết cấu hình electron nguyên tử của X.\nb) Nguyên tử của X có bao nhiêu electron thuộc lớp ngoài cùng?\nc) Electron lớp ngoài cùng thuộc những phân lớp nào?\nd) X là kim loại hay phi kim?",
+      "official_solution": "a) Nguyên tố X nằm ở chu kì 4 ⇒ có 4 lớp electron. X thuộc nhóm VIIA ⇒ có 7 electron hóa trị ở lớp ngoài cùng.\nCấu hình electron nguyên tử của X là: 1s^2 2s^2 2p^6 3s^2 3p^6 3d^{10} 4s^2 4p^5 (hoặc [Ar]3d^{10} 4s^2 4p^5).\nb) Nguyên tử của X có 7 electron thuộc lớp ngoài cùng (lớp n = 4).\nc) Các electron lớp ngoài cùng thuộc các phân lớp 4s (2 electron) và 4p (5 electron).\nd) Do có 7 electron ở lớp ngoài cùng nên X là một phi kim (X là Bromine, Br)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Suy luận cấu hình electron, số electron ngoài cùng và tính chất phi kim từ vị trí chu kì 4 nhóm VIIA",
+      "final_answer": "$a)$ 1s^2 2s^2 2p^6 3s^2 3p^6 3d^{10} 4s^2 4p^5; $b)$ 7 electron; $c)$ Phân lớp 4s và 4p; $d)$ Phi kim.",
+      "strategy_steps": [
+        "Từ chu kì 4 và nhóm VIIA viết cấu hình electron đầy đủ.",
+        "Đếm số electron lớp ngoài cùng (lớp 4).",
+        "Chỉ rõ các phân lớp chứa electron lớp ngoài cùng.",
+        "Kết luận tính kim loại/phi kim dựa vào số electron ngoài cùng."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích cấu trúc vỏ electron từ vị trí",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Viết cấu hình electron nguyên tử",
+              "expected_output": "Cấu hình electron của X: $1s^2 2s^2 2p^6 3s^2 3p^6 3d^{10} 4s^2 4p^5$ (hoặc $[Ar]3d^{10} 4s^2 4p^5$)."
+            },
+            {
+              "step_description": "Ý b: Xác định số electron lớp ngoài cùng",
+              "expected_output": "Lớp ngoài cùng (lớp thứ 4) có $2 + 5 = 7$ electron."
+            },
+            {
+              "step_description": "Ý c: Phân lớp của electron lớp ngoài cùng",
+              "expected_output": "Electron lớp ngoài cùng thuộc phân lớp $4s$ (chứa 2 electron) và phân lớp $4p$ (chứa 5 electron)."
+            },
+            {
+              "step_description": "Ý d: Kết luận kim loại hay phi kim",
+              "expected_output": "X có 7 electron lớp ngoài cùng nên X là phi kim."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên phân lớp $3d^{10}$ khi viết cấu hình electron của nguyên tố chu kì 4 nhóm VIIA."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B08_009",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 8: Định luật tuần hoàn. Ý nghĩa của bảng tuần hoàn các nguyên tố hóa học",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-8-9-trang-22-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Các nguyên tố X, Y, Z, T có số hiệu nguyên tử lần lượt là 5, 11, 13, 19.\na) Viết cấu hình electron của chúng và xác định vị trí mỗi nguyên tố trong bảng tuần hoàn.\nb) Xếp các nguyên tố trên theo thứ tự tính kim loại tăng dần. Giải thích.",
+      "official_solution": "a) Cấu hình electron và vị trí trong bảng tuần hoàn:\n- _5X: 1s^2 2s^2 2p^1 ⇒ ô số 5, chu kì 2, nhóm IIIA (nguyên tố phi kim B).\n- _{11}Y: 1s^2 2s^2 2p^6 3s^1 ⇒ ô số 11, chu kì 3, nhóm IA (kim loại Na).\n- _{13}Z: 1s^2 2s^2 2p^6 3s^2 3p^1 ⇒ ô số 13, chu kì 3, nhóm IIIA (kim loại Al).\n- _{19}T: 1s^2 2s^2 2p^6 3s^2 3p^6 4s^1 ⇒ ô số 19, chu kì 4, nhóm IA (kim loại K).\nb) Giải thích và sắp xếp:\n- X (B) là phi kim nên tính kim loại yếu nhất trong 4 nguyên tố.\n- Trong chu kì 3, từ trái qua phải tính kim loại giảm: Y (Na) > Z (Al).\n- Trong nhóm IA, từ trên xuống dưới tính kim loại tăng: T (K) > Y (Na).\n⇒ Thứ tự tính kim loại tăng dần: X < Z < Y < T (B < Al < Na < K)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định cấu hình, vị trí và so sánh tính kim loại kết hợp chu kì và nhóm A",
+      "final_answer": "$a)$ X: ô 5, chu kì 2, nhóm IIIA; Y: ô 11, chu kì 3, nhóm IA; Z: ô 13, chu kì 3, nhóm IIIA; T: ô 19, chu kì 4, nhóm IA; $b)$ X < Z < Y < T.",
+      "strategy_steps": [
+        "Viết cấu hình electron và xác định ô, chu kì, nhóm của 4 nguyên tố.",
+        "Nhận định tính chất kim loại/phi kim (X là phi kim, Y, Z, T là kim loại).",
+        "So sánh tính kim loại giữa Y và Z (cùng chu kì 3), giữa Y và T (cùng nhóm IA).",
+        "Sắp xếp thứ tự tăng dần."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích cấu hình và quy luật định kì",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Cấu hình và vị trí của 4 nguyên tố",
+              "expected_output": "X: $1s^2 2s^2 2p^1$ (ô 5, chu kì 2, nhóm IIIA); Y: $[Ne]3s^1$ (ô 11, chu kì 3, nhóm IA); Z: $[Ne]3s^2 3p^1$ (ô 13, chu kì 3, nhóm IIIA); T: $[Ar]4s^1$ (ô 19, chu kì 4, nhóm IA)."
+            },
+            {
+              "step_description": "Ý b: Giải thích và sắp xếp tính kim loại tăng dần",
+              "expected_output": "X là phi kim nên tính kim loại kém nhất. Trong chu kì 3: tính kim loại $Z < Y$. Trong nhóm IA: tính kim loại $Y < T$. Thứ tự tăng dần: $X < Z < Y < T$."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm B (X) là kim loại do cùng nhóm IIIA với Al."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B08_010",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 8: Định luật tuần hoàn. Ý nghĩa của bảng tuần hoàn các nguyên tố hóa học",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-8-10-trang-22-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Các nguyên tố A, D, E, G có số hiệu nguyên tử lần lượt là 6, 9, 14, 17.\na) Viết cấu hình electron của chúng và xác định vị trí mỗi nguyên tố trong bảng tuần hoàn.\nb) Xếp các nguyên tố trên theo thứ tự tính phi kim giảm dần (biết độ âm điện của G lớn hơn A).",
+      "official_solution": "a) Cấu hình electron và vị trí trong bảng tuần hoàn:\n- _6A: 1s^2 2s^2 2p^2 ⇒ ô số 6, chu kì 2, nhóm IVA (C).\n- _9D: 1s^2 2s^2 2p^5 ⇒ ô số 9, chu kì 2, nhóm VIIA (F).\n- _{14}E: 1s^2 2s^2 2p^6 3s^2 3p^2 ⇒ ô số 14, chu kì 3, nhóm IVA (Si).\n- _{17}G: 1s^2 2s^2 2p^6 3s^2 3p^5 ⇒ ô số 17, chu kì 3, nhóm VIIA (Cl).\nb) Thứ tự tính phi kim giảm dần: D > G > A > E (F > Cl > C > Si).\nGiải thích:\n- Nhóm VIIA có tính phi kim mạnh hơn nhóm IVA: D, G > A, E.\n- Trong nhóm VIIA: D (chu kì 2) > G (chu kì 3) ⇒ D > G.\n- Trong nhóm IVA: A (chu kì 2) > E (chu kì 3) ⇒ A > E.\n- Đề bài cho độ âm điện của G lớn hơn A nên tính phi kim G > A.\n⇒ Thứ tự giảm dần tính phi kim: D > G > A > E."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định cấu hình, vị trí và so sánh tính phi kim giảm dần",
+      "final_answer": "$a)$ A: ô 6, chu kì 2, nhóm IVA; D: ô 9, chu kì 2, nhóm VIIA; E: ô 14, chu kì 3, nhóm IVA; G: ô 17, chu kì 3, nhóm VIIA; $b)$ D > G > A > E.",
+      "strategy_steps": [
+        "Viết cấu hình electron và xác định vị trí ô, chu kì, nhóm của 4 nguyên tố.",
+        "So sánh tính phi kim giữa hai nguyên tố nhóm VIIA (D > G).",
+        "So sánh tính phi kim giữa hai nguyên tố nhóm IVA (A > E).",
+        "Kết hợp dữ kiện độ âm điện G > A để xếp thứ tự hoàn chỉnh."
+      ],
+      "methods": [
+        {
+          "method_name": "So sánh theo nhóm và chu kì",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Xác định cấu hình và vị trí",
+              "expected_output": "A ($Z=6$): $[He]2s^2 2p^2$ (ô 6, chu kì 2, nhóm IVA); D ($Z=9$): $[He]2s^2 2p^5$ (ô 9, chu kì 2, nhóm VIIA); E ($Z=14$): $[Ne]3s^2 3p^2$ (ô 14, chu kì 3, nhóm IVA); G ($Z=17$): $[Ne]3s^2 3p^5$ (ô 17, chu kì 3, nhóm VIIA)."
+            },
+            {
+              "step_description": "Ý b: Sắp xếp tính phi kim giảm dần",
+              "expected_output": "D (F) là phi kim mạnh nhất, trong nhóm VIIA $D > G$. Trong nhóm IVA $A > E$. Vì độ âm điện $G > A$ nên tính phi kim $G > A$. Thứ tự giảm dần: $D > G > A > E$."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Sắp xếp ngược chiều từ nhỏ đến lớn hoặc nhầm vị trí giữa G (Cl) và A (C)."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B08_011",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 8: Định luật tuần hoàn. Ý nghĩa của bảng tuần hoàn các nguyên tố hóa học",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-8-11-trang-22-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cấu hình electron theo lớp của năm nguyên tố X, Q, Z, A, D như sau:\nX: 2, 2; Q: 2, 8, 8, 2; Z: 2, 7;\nA: 2, 8, 8, 7; D: 2\na) Nêu vị trí của mỗi nguyên tố trong bảng tuần hoàn.\nb) Xác định kim loại mạnh nhất, phi kim mạnh nhất, nguyên tố kém hoạt động nhất trong số chúng. Giải thích.",
+      "official_solution": "a) Vị trí trong bảng tuần hoàn:\n- X (Z = 4): ô số 4, chu kì 2, nhóm IIA.\n- Q (Z = 20): ô số 20, chu kì 4, nhóm IIA.\n- Z (Z = 9): ô số 9, chu kì 2, nhóm VIIA.\n- A (Z = 25): ô số 25, chu kì 4, nhóm VIIB.\n- D (Z = 2): ô số 2, chu kì 1, nhóm VIIIA.\nb) - Kim loại mạnh nhất là Q: X và Q cùng ở nhóm IIA, trong nhóm tính kim loại tăng theo chiều Z tăng nên tính kim loại Q > X (Q là Ca, X là Be). A là kim loại chuyển tiếp nhóm VIIB (Mn) có tính kim loại kém hơn kim loại kiềm thổ Q.\n- Phi kim mạnh nhất là Z (F): Z thuộc nhóm VIIA, có độ âm điện lớn nhất.\n- Nguyên tố kém hoạt động nhất là D (He): D có cấu hình electron bão hòa 1s^2 của khí hiếm nên trơ về mặt hóa học."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định vị trí từ phân bố electron theo lớp và đánh giá hoạt tính kim loại, phi kim, khí hiếm",
+      "final_answer": "$a)$ X: ô 4, chu kì 2, nhóm IIA; Q: ô 20, chu kì 4, nhóm IIA; Z: ô 9, chu kì 2, nhóm VIIA; A: ô 25, chu kì 4, nhóm VIIB; D: ô 2, chu kì 1, nhóm VIIIA; $b)$ Kim loại mạnh nhất là Q, phi kim mạnh nhất là Z, kém hoạt động nhất là D.",
+      "strategy_steps": [
+        "Tính tổng electron từng nguyên tố để tìm số thứ tự ô, số lớp electron để tìm chu kì, cấu hình hóa trị để tìm nhóm.",
+        "So sánh tính kim loại giữa các kim loại trong nhóm IIA để chọn kim loại mạnh nhất (Q).",
+        "Xác định phi kim duy nhất/mạnh nhất (Z).",
+        "Chỉ ra khí hiếm có lớp electron bão hòa là nguyên tố kém hoạt động nhất (D)."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích cấu trúc electron theo lớp",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Vị trí của 5 nguyên tố trong bảng tuần hoàn",
+              "expected_output": "X: ô 4, chu kì 2, nhóm IIA; Q: ô 20, chu kì 4, nhóm IIA; Z: ô 9, chu kì 2, nhóm VIIA; A: ô 25, chu kì 4, nhóm VIIB; D: ô 2, chu kì 1, nhóm VIIIA."
+            },
+            {
+              "step_description": "Ý b1: Xác định và giải thích kim loại mạnh nhất",
+              "expected_output": "Kim loại mạnh nhất là Q (Ca). Cùng nhóm IIA với X (Be), Q ở chu kì 4 có bán kính lớn hơn nên dễ nhường electron hơn ($Q > X$)."
+            },
+            {
+              "step_description": "Ý b2: Xác định và giải thích phi kim mạnh nhất",
+              "expected_output": "Phi kim mạnh nhất là Z (F) thuộc nhóm VIIA, có bán kính nhỏ và độ âm điện lớn nhất."
+            },
+            {
+              "step_description": "Ý b3: Xác định và giải thích nguyên tố kém hoạt động nhất",
+              "expected_output": "Nguyên tố kém hoạt động nhất là D (He), có 2 electron bão hòa lớp vỏ ngoài cùng của khí hiếm nên trơ về mặt hóa học."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Xác định nhầm D có 2 electron ngoài cùng là kim loại nhóm IIA (quên D là Helium ở nhóm VIIIA)."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B08_012",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 8: Định luật tuần hoàn. Ý nghĩa của bảng tuần hoàn các nguyên tố hóa học",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-8-12-trang-23-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một nguyên tử A có tổng số các hạt là 108. Số hạt mang điện nhiều hơn số hạt không mang điện là 24 hạt.\na) Viết cấu hình electron của nguyên tử A. Xác định vị trí của A trong bảng tuần hoàn.\nb) Viết công thức oxide ứng với hóa trị cao nhất, hydroxide tương ứng của A và nêu tính acid – base của chúng.",
+      "official_solution": "Ta có hệ phương trình: 2p + n = 108 và 2p – n = 24 ⇒ p = 33, n = 42. A là 33As (arsenic).\na) Cấu hình electron: 1s^2 2s^2 2p^6 3s^2 3p^6 3d^{10} 4s^2 4p^3 (hoặc [Ar]3d^{10} 4s^2 4p^3).\nVị trí trong bảng tuần hoàn: ô số 33, chu kì 4, nhóm VA.\nb) - A thuộc nhóm VA nên hóa trị cao nhất trong oxide là V ⇒ Oxide cao nhất là As_2O_5 (acidic oxide).\n- Hydroxide tương ứng là H_3AsO_4 (acid)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tìm số hiệu nguyên tử từ hệ phương trình hạt, xác định vị trí và công thức oxide, hydroxide của Arsenic",
+      "final_answer": "$a)$ Cấu hình: [Ar]3d^{10} 4s^2 4p^3, vị trí: ô 33, chu kì 4, nhóm VA; $b)$ Oxide: As_2O_5 (acidic oxide), hydroxide: H_3AsO_4 (acid).",
+      "strategy_steps": [
+        "Lập và giải hệ phương trình số hạt tìm p và n.",
+        "Viết cấu hình electron và xác định vị trí của A trong bảng tuần hoàn.",
+        "Xác định công thức oxide cao nhất và hydroxide tương ứng.",
+        "Nêu tính chất acid - base của chúng."
+      ],
+      "methods": [
+        {
+          "method_name": "Giải hệ phương trình hạt và suy luận định kì",
+          "checkpoints": [
+            {
+              "step_description": "Ý a1: Lập và giải hệ phương trình số hạt",
+              "expected_output": "Hệ phương trình: $\\begin{cases} 2p + n = 108 \\\\ 2p - n = 24 \\end{cases} \\Rightarrow \\begin{cases} p = 33 \\\\ n = 42 \\end{cases}$. Số hiệu nguyên tử $Z = 33$."
+            },
+            {
+              "step_description": "Ý a2: Cấu hình và vị trí của A",
+              "expected_output": "Cấu hình electron: $[Ar]3d^{10} 4s^2 4p^3$. Vị trí: ô số 33, chu kì 4, nhóm VA."
+            },
+            {
+              "step_description": "Ý b: Oxide cao nhất, hydroxide và tính acid - base",
+              "expected_output": "Oxide cao nhất: $As_2O_5$ (acidic oxide); hydroxide tương ứng: $H_3AsO_4$ (acid)."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Viết thiếu phân lớp $3d^{10}$ trong cấu hình của $Z = 33$."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B08_013",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 8: Định luật tuần hoàn. Ý nghĩa của bảng tuần hoàn các nguyên tố hóa học",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-8-13-trang-23-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Ion M^{3+} có phân lớp electron ngoài cùng là 3d^5. Ion Y^- có cấu hình electron ngoài cùng là 4p^6.\na) Xác định cấu hình electron của nguyên tử M và nguyên tử Y.\nb) Xác định vị trí của M, Y trong bảng tuần hoàn.",
+      "official_solution": "a) - M → M^{3+} + 3e. Ion M^{3+} có cấu hình [Ar]3d^5 nên nguyên tử M có cấu hình là [Ar]3d^6 4s^2 (khi tạo ion nhường 2e ở 4s và 1e ở 3d).\n- Y + 1e → Y^-. Ion Y^- có phân lớp ngoài cùng là 4p^6 nên nguyên tử Y có phân lớp ngoài cùng là 4p^5. Cấu hình electron đầy đủ của Y là [Ar]3d^{10} 4s^2 4p^5.\nb) Vị trí trong bảng tuần hoàn:\n- M (Z = 26): ô số 26, chu kì 4, nhóm VIIIB (Fe).\n- Y (Z = 35): ô số 35, chu kì 4, nhóm VIIA (Br)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phục hồi cấu hình electron nguyên tử từ ion chuyển tiếp và ion halogen, xác định vị trí",
+      "final_answer": "$a)$ M: [Ar]3d^6 4s^2; Y: [Ar]3d^{10} 4s^2 4p^5; $b)$ M: ô 26, chu kì 4, nhóm VIIIB; Y: ô 35, chu kì 4, nhóm VIIA.",
+      "strategy_steps": [
+        "Lập luận quá trình nhường electron của kim loại chuyển tiếp M (nhường từ 4s trước rồi đến 3d).",
+        "Lập luận quá trình nhận 1 electron của phi kim Y vào phân lớp 4p.",
+        "Viết cấu hình electron đầy đủ của M và Y.",
+        "Xác định vị trí ô, chu kì, nhóm của M và Y."
+      ],
+      "methods": [
+        {
+          "method_name": "Phục hồi cấu hình từ ion",
+          "checkpoints": [
+            {
+              "step_description": "Ý a1: Cấu hình electron của M",
+              "expected_output": "$M \\rightarrow M^{3+} + 3e$. Khôi phục 2 electron vào $4s$ và 1 electron vào $3d$: Cấu hình nguyên tử M là $[Ar]3d^6 4s^2$ ($Z = 26$)."
+            },
+            {
+              "step_description": "Ý a2: Cấu hình electron của Y",
+              "expected_output": "$Y + 1e \\rightarrow Y^-$. Bớt 1 electron ở phân lớp $4p$: Cấu hình nguyên tử Y là $[Ar]3d^{10} 4s^2 4p^5$ ($Z = 35$)."
+            },
+            {
+              "step_description": "Ý b: Xác định vị trí của M và Y",
+              "expected_output": "M: ô 26, chu kì 4, nhóm VIIIB. Y: ô 35, chu kì 4, nhóm VIIA."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Khôi phục 3 electron của $M^{3+}$ vào phân lớp 3d thành $3d^8$ thay vì điền $4s^2$ trước."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B08_014",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 8: Định luật tuần hoàn. Ý nghĩa của bảng tuần hoàn các nguyên tố hóa học",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-8-14-trang-23-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Nguyên tố A là thành phần thiết yếu cho mọi sự sống. D là nguyên tố rất quan trọng trong nhiều ngành công nghiệp: đồ gốm, men sứ, thủy tinh, vật liệu bán dẫn, vật liệu y tế, … Oxide ứng với hóa trị cao nhất của hai nguyên tố A và D đều có dạng RO_2. Hợp chất khí với hydrogen của A chứa 25% hydrogen về khối lượng, còn hợp chất khí với hydrogen của D chứa 87,5% D về khối lượng.\na) Viết công thức hợp chất khí với hydrogen của các nguyên tố A và D.\nb) Viết công thức oxide ứng với hóa trị cao nhất của A, D và hydroxide tương ứng. So sánh tính acid – base giữa các oxide, hydroxide đó. Giải thích.",
+      "official_solution": "a) Oxide cao nhất có dạng RO_2 ⇒ A và D đều thuộc nhóm IVA. Hợp chất khí với hydrogen có dạng AH_4 và DH_4.\n- Hợp chất khí của A: %m_H = (4 / (A + 4)) * 100% = 25% ⇒ A / 4 = 75 / 25 ⇒ A = 12 (Carbon, C). Công thức là CH_4.\n- Hợp chất khí của D: %m_D = (D / (D + 4)) * 100% = 87,5% ⇒ D / 4 = 87,5 / 12,5 ⇒ D = 28 (Silicon, Si). Công thức là SiH_4.\nb) - Oxide cao nhất: CO_2 và SiO_2 đều là acidic oxide. Do C có tính phi kim mạnh hơn Si nên tính acid của CO_2 mạnh hơn SiO_2.\n- Hydroxide tương ứng: H_2CO_3 và H_2SiO_3 đều là acid. C và Si cùng thuộc nhóm IVA; trong một nhóm từ trên xuống dưới tính phi kim giảm dần nên tính acid giảm dần: H_2CO_3 > H_2SiO_3."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định hai nguyên tố nhóm IVA từ thành phần hydride và so sánh tính acid của oxide, hydroxide",
+      "final_answer": "$a)$ CH_4 và SiH_4; $b)$ Oxide: CO_2 và SiO_2 (CO_2 có tính acid mạnh hơn SiO_2); hydroxide: H_2CO_3 và H_2SiO_3 (H_2CO_3 có tính acid mạnh hơn H_2SiO_3).",
+      "strategy_steps": [
+        "Từ oxide $RO_2$ suy ra nhóm IVA và công thức hydride dạng $RH_4$.",
+        "Tính nguyên tử khối của A ($A = 12$, C) và D ($D = 28$, Si).",
+        "Viết công thức oxide cao nhất ($CO_2, SiO_2$) và hydroxide tương ứng ($H_2CO_3, H_2SiO_3$).",
+        "So sánh tính acid dựa vào xu hướng biến đổi trong nhóm IVA."
+      ],
+      "methods": [
+        {
+          "method_name": "Tính toán theo phần trăm hydride và suy luận nhóm IVA",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Tìm A, D và công thức hydride",
+              "expected_output": "Nhóm IVA $\\Rightarrow RH_4$. Với A: $\\frac{4}{A+4} = 0,25 \\Rightarrow A = 12$ (C), hydride là $CH_4$. Với D: $\\frac{D}{D+4} = 0,875 \\Rightarrow D = 28$ (Si), hydride là $SiH_4$."
+            },
+            {
+              "step_description": "Ý b1: Viết công thức oxide và hydroxide",
+              "expected_output": "Oxide cao nhất: $CO_2$ và $SiO_2$; hydroxide tương ứng: $H_2CO_3$ và $H_2SiO_3$."
+            },
+            {
+              "step_description": "Ý b2: So sánh tính acid và giải thích",
+              "expected_output": "C và Si cùng thuộc nhóm IVA. Đi từ trên xuống dưới tính phi kim giảm nên tính acid giảm dần: tính acid của $CO_2 > SiO_2$ và $H_2CO_3 > H_2SiO_3$."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lập nhầm phần trăm của A thành $\\frac{A}{A+4} = 0,25$ (đề bài cho 25% hydrogen)."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B08_015",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 8: Định luật tuần hoàn. Ý nghĩa của bảng tuần hoàn các nguyên tố hóa học",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-8-15-trang-23-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Kim loại M thuộc nhóm IIA của bảng tuần hoàn, là một thành phần dinh dưỡng quan trọng. Sự thiếu hụt rất nhỏ của nó đã ảnh hưởng tới sự hình thành và phát triển của xương, răng. Thừa M có thể dẫn đến sỏi thận. Cho 1,2 g M tác dụng hết với dung dịch HCl, thu được 0,7437 L khí (đo ở 25 °C và 1 bar).\na) Xác định M và cho biết vị trí của M trong bảng tuần hoàn.\nb) So sánh tính kim loại của M với _{19}K và _{12}Mg. Giải thích.",
+      "official_solution": "a) Ở 25 °C và 1 bar (điều kiện chuẩn mới), 1 mol khí chiếm thể tích 24,79 L.\nSố mol khí H2 = 0,7437 / 24,79 = 0,03 mol.\nPhương trình hóa học: M + 2HCl → MCl_2 + H_2↑\nSố mol M = n_{H2} = 0,03 mol ⇒ M_M = 1,2 / 0,03 = 40 (g/mol). Vậy M là calcium (Ca).\nCấu hình electron: 1s^2 2s^2 2p^6 3s^2 3p^6 4s^2 (hoặc [Ar]4s^2).\nVị trí trong bảng tuần hoàn: ô số 20, chu kì 4, nhóm IIA.\nb) - So sánh với _{19}K: Ca và K cùng thuộc chu kì 4; từ trái sang phải theo chiều tăng Z tính kim loại giảm nên tính kim loại: Ca < K.\n- So sánh với _{12}Mg: Ca và Mg cùng thuộc nhóm IIA; từ trên xuống dưới theo chiều tăng Z tính kim loại tăng nên tính kim loại: Ca > Mg."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính toán kim loại nhóm IIA tác dụng với acid ở điều kiện chuẩn (bar, 25°C) và so sánh tính kim loại",
+      "final_answer": "$a)$ M là Calcium (Ca), ô 20, chu kì 4, nhóm IIA; $b)$ Tính kim loại: Mg < Ca < K.",
+      "strategy_steps": [
+        "Tính số mol khí $H_2$ ở điều kiện chuẩn ($25^\\circ\\text{C}, 1\\text{ bar}$) bằng $V / 24,79$.",
+        "Dựa vào PTHH $M + 2HCl \\rightarrow MCl_2 + H_2$ tính khối lượng mol của M và xác định M là Ca.",
+        "Viết cấu hình electron và chỉ ra vị trí của Ca trong bảng tuần hoàn.",
+        "So sánh tính kim loại của Ca với K (cùng chu kì 4) và với Mg (cùng nhóm IIA)."
+      ],
+      "methods": [
+        {
+          "method_name": "Tính toán hóa học lượng chất và suy luận bảng tuần hoàn",
+          "checkpoints": [
+            {
+              "step_description": "Ý a1: Tính số mol H_2 và tìm kim loại M",
+              "expected_output": "$n_{H_2} = \\frac{0,7437}{24,79} = 0,03\\text{ mol}$. Phương trình: $M + 2HCl \\rightarrow MCl_2 + H_2 \\Rightarrow n_M = 0,03\\text{ mol}$. Khối lượng mol $M = \\frac{1,2}{0,03} = 40\\text{ g/mol} \\Rightarrow M$ là Calcium (Ca)."
+            },
+            {
+              "step_description": "Ý a2: Xác định vị trí của Ca trong bảng tuần hoàn",
+              "expected_output": "Cấu hình electron: $[Ar]4s^2$. Vị trí: ô số 20, chu kì 4, nhóm IIA."
+            },
+            {
+              "step_description": "Ý b: So sánh tính kim loại với K và Mg kèm giải thích",
+              "expected_output": "Trong chu kì 4: tính kim loại giảm từ trái sang phải $\\Rightarrow Ca < K$. Trong nhóm IIA: tính kim loại tăng từ trên xuống dưới $\\Rightarrow Ca > Mg$. Kết luận: $Mg < Ca < K$."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng thể tích mol khí ở đktc cũ ($22,4\\text{ L}$) thay vì điều kiện chuẩn mới ($24,79\\text{ L}$ ở $25^\\circ\\text{C}, 1\\text{ bar}$)."
+      ]
+    }
+  }
+]

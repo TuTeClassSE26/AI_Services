@@ -1,0 +1,824 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B17_001",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-17-1-trang-31-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 17: Khái niệm điện trường",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Điện trường được tạo ra bởi điện tích, là dạng vật chất tồn tại quanh điện tích và",
+      "options": {
+        "A": "tác dụng lực lên mọi vật đặt trong nó.",
+        "B": "tác dụng lực điện lên mọi vật đặt trong nó.",
+        "C": "truyền lực cho các điện tích.",
+        "D": "truyền tương tác giữa các điện tích."
+      },
+      "official_solution": "Đáp án đúng là D\nĐiện trường được tạo ra bởi điện tích, là dạng vật chất tồn tại quanh điện tích và truyền tương tác giữa các điện tích."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khái niệm điện trường: Điện trường là dạng vật chất bao quanh điện tích và truyền tương tác giữa các điện tích.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: truyền tương tác giữa các điện tích.",
+      "explanation": "Điện trường được tạo ra bởi điện tích, là dạng vật chất tồn tại quanh điện tích và có tính chất cơ bản là truyền tương tác giữa các điện tích (tác dụng lực điện lên các điện tích khác đặt trong nó).",
+      "common_pitfalls": "Nhầm rằng điện trường tác dụng lực lên mọi vật (điện trường chỉ tác dụng lực điện lên vật mang điện tích)."
+    },
+    "id": "VATLI_11_SBT_C03_B17_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B17_002",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-17-2-trang-32-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 17: Khái niệm điện trường",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cường độ điện trường tại một điểm đặc trưng cho điện trường tại điểm đó về",
+      "options": {
+        "A": "phương của vectơ cường độ điện trường.",
+        "B": "chiều của vectơ cường độ điện trường.",
+        "C": "phương diện tác dụng lực.",
+        "D": "độ lớn của lực điện."
+      },
+      "official_solution": "Đáp án đúng là C\nCường độ điện trường tại một điểm đặc trưng cho điện trường tại điểm đó về phương diện tác dụng lực"
+    },
+    "distilled_rubric": {
+      "core_concept": "Ý nghĩa vật lí của cường độ điện trường: đặc trưng cho điện trường về phương diện tác dụng lực.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: phương diện tác dụng lực.",
+      "explanation": "Cường độ điện trường tại một điểm là đại lượng đặc trưng cho tác dụng lực của điện trường tại điểm đó.",
+      "common_pitfalls": "Đồng nhất cường độ điện trường với độ lớn lực điện (lực điện còn phụ thuộc vào độ lớn điện tích thử $q$)."
+    },
+    "id": "VATLI_11_SBT_C03_B17_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B17_003",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-17-3-trang-32-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 17: Khái niệm điện trường",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Đơn vị của cường độ điện trường là",
+      "options": {
+        "A": "N.",
+        "B": "N/m.",
+        "C": "V/m.",
+        "D": "V."
+      },
+      "official_solution": "Đáp án đúng là C\nĐơn vị của cường độ điện trường là V/m hoặc N/C."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đơn vị của cường độ điện trường trong hệ SI là V/m (vôn trên mét) hoặc N/C (niutơn trên culông).",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: V/m.",
+      "explanation": "Trong hệ SI, đơn vị đo cường độ điện trường là vôn trên mét (V/m).",
+      "common_pitfalls": "Nhầm lẫn với đơn vị lực (N) hoặc điện thế (V)."
+    },
+    "id": "VATLI_11_SBT_C03_B17_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B17_004",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-17-4-trang-32-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 17: Khái niệm điện trường",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Đại lượng nào dưới đây không liên quan tới cường độ điện trường của một điện tích điểm Q đặt tại một điểm trong chân không?",
+      "options": {
+        "A": "Khoảng cách r từ Q đến điểm quan sát.",
+        "B": "Hằng số điện của chân không.",
+        "C": "Độ lớn của điện tích Q.",
+        "D": "Độ lớn của điện tích Q đặt tại điểm quan sát."
+      },
+      "official_solution": "Đáp án đúng là D"
+    },
+    "distilled_rubric": {
+      "core_concept": "Cường độ điện trường do điện tích điểm $Q$ gây ra tại khoảng cách $r$: $E = k\\frac{|Q|}{r^2}$, chỉ phụ thuộc vào $Q$, $r$ và môi trường, không phụ thuộc vào điện tích thử $q$ đặt tại điểm quan sát.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Độ lớn của điện tích thử đặt tại điểm quan sát.",
+      "explanation": "Cường độ điện trường tại một điểm do điện tích $Q$ sinh ra không phụ thuộc vào điện tích thử đặt tại điểm quan sát đó.",
+      "common_pitfalls": "Nhầm công thức định nghĩa $E = F/q$ mà nghĩ rằng $E$ phụ thuộc vào $q$."
+    },
+    "id": "VATLI_11_SBT_C03_B17_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B17_005",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-17-5-trang-32-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 17: Khái niệm điện trường",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Một điện tích điểm Q<0 đặt trong chân không. Cường độ điện trường do điện tích Q gây ra tại một điểm M cách Q một khoảng r có phương là đường thẳng nối Q với M và",
+      "options": {
+        "A": "chiều hướng từ M tới Q với độ lớn bằng Q4πε0r2.",
+        "B": "chiều hướng từ M ra xa khỏi Q với độ lớn bằng Q4πε0r2.",
+        "C": "chiều hướng từ M tới Q với độ lớn bằng −Q4πε0r2.",
+        "D": "chiều hướng từ M ra xa khỏi Q với độ lớn bằng −Q4πε0r2."
+      },
+      "official_solution": "Đáp án đúng là C\nMột điện tích điểm Q<0 đặt trong chân không. Cường độ điện trường do điện tích Q gây ra tại một điểm M cách Q một khoảng r có phương là đường thẳng nối Q với M và chiều hướng từ M tới Q với độ lớn bằng −Q4πε0r2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vectơ cường độ điện trường do điện tích âm gây ra: hướng về phía điện tích âm; độ lớn $|Q| = -Q$ khi $Q < 0$: $E = \\frac{-Q}{4\\pi \\varepsilon_0 r^2}$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: chiều hướng từ M tới Q với độ lớn bằng -Q/(4πε0r²).",
+      "explanation": "Vì $Q < 0$ nên vectơ cường độ điện trường tại M hướng về phía $Q$ (từ M tới Q). Độ lớn cường độ điện trường là $E = \\frac{|Q|}{4\\pi\\varepsilon_0 r^2} = \\frac{-Q}{4\\pi\\varepsilon_0 r^2}$ (vì $Q < 0$ nên $|Q| = -Q$).",
+      "common_pitfalls": "Quên phá dấu giá trị tuyệt đối khi $Q < 0$ dẫn đến chọn nhầm A."
+    },
+    "id": "VATLI_11_SBT_C03_B17_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B17_006",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-17-6-trang-32-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 17: Khái niệm điện trường",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong chân không đặt cố định một điện tích điểm Q=2⋅10−13C.Cường độ điện trường tại một điểm M cách Q một khoảng 2 cm có giá trị bằng",
+      "options": {
+        "A": "2,25 V/m.",
+        "B": "4,5 V/m.",
+        "C": "2,25.10-4 V/m.",
+        "D": "4,5.10-4 V/m."
+      },
+      "official_solution": "Đáp án đúng là B\nCường độ điện trường tại M là:"
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính độ lớn cường độ điện trường của điện tích điểm: $E = k\\frac{|Q|}{r^2}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 4,5 V/m.",
+      "explanation": "Đổi $r = 2\\text{ cm} = 0,02\\text{ m}$. Cường độ điện trường tại M: $E = k\\frac{|Q|}{r^2} = 9 \\cdot 10^9 \\cdot \\frac{2 \\cdot 10^{-13}}{(0,02)^2} = \\frac{1,8 \\cdot 10^{-3}}{4 \\cdot 10^{-4}} = 4,5\\text{ V/m}$.",
+      "common_pitfalls": "Quên đổi đơn vị khoảng cách từ cm sang mét dẫn đến sai bậc độ lớn."
+    },
+    "id": "VATLI_11_SBT_C03_B17_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B17_007",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-17-7-trang-32-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 17: Khái niệm điện trường",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong chân không đặt cố định một điện tích điểm Q. Một điểm M cách Q một khoảng r. Tập hợp những điểm có độ lớn cường độ điện trường bằng độ lớn cường độ điện trường tại M là",
+      "options": {
+        "A": "mặt cầu tâm Q và đi qua M.",
+        "B": "một đường tròn đi qua M.",
+        "C": "một mặt phẳng đi qua M.",
+        "D": "các mặt cầu đi qua M."
+      },
+      "official_solution": "Đáp án đúng là A\nTập hợp những điểm có độ lớn cường độ điện trường bằng độ lớn cường độ điện trường tại Mlà mặt cầu tâm Qvà đi qua M."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính đối xứng cầu của điện trường điện tích điểm: các điểm cách điện tích $Q$ cùng khoảng cách $r$ có độ lớn cường độ điện trường bằng nhau, tạo thành một mặt cầu tâm $Q$ bán kính $r$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: mặt cầu tâm Q và đi qua M.",
+      "explanation": "Độ lớn cường độ điện trường $E = k\\frac{|Q|}{r^2}$ chỉ phụ thuộc vào khoảng cách $r$ đến điện tích $Q$. Trong không gian 3 chiều, tập hợp các điểm cách đều điểm $Q$ một khoảng $r$ là mặt cầu tâm $Q$ bán kính $r$ (đi qua M).",
+      "common_pitfalls": "Chọn đường tròn (chỉ đúng trên một mặt phẳng) thay vì mặt cầu trong không gian."
+    },
+    "id": "VATLI_11_SBT_C03_B17_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B17_008",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-17-8-trang-33-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 17: Khái niệm điện trường",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Khi làm thực nghiệm xác định điện trường tại một điểm M gần mặt đất, người ta dùng điện tích thử q = 4.10-16C xác định được lực điện tác dụng lên điện tích q có giá trị bằng 5.10-14 N, có phương thẳng đứng hướng từ trên xuống dưới. Hãy tính độ lớn cường độ điện trường tại điểm M.",
+      "official_solution": "Độ lớn cường độ điện trường tại điểm M có giá trị bằng:\nE=Fq=5⋅10−144⋅10−16=125 V/m."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức định nghĩa cường độ điện trường: $E = \\frac{F}{q}$.",
+      "final_answer": "$E = 125\\text{ V/m}$",
+      "strategy_steps": [
+        "Áp dụng hệ thức định nghĩa cường độ điện trường $E = \\frac{F}{q}$.",
+        "Thay số tính toán độ lớn cường độ điện trường tại M."
+      ],
+      "methods": [
+        {
+          "method_name": "Công thức định nghĩa cường độ điện trường",
+          "checkpoints": [
+            {
+              "step_description": "Áp dụng công thức và tính toán: $E = \\frac{F}{q} = \\frac{5 \\cdot 10^{-14}}{4 \\cdot 10^{-16}} = 125\\text{ V/m}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Bấm máy tính nhầm số mũ âm."
+    },
+    "id": "VATLI_11_SBT_C03_B17_008"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B17_009",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-17-9-trang-33-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 17: Khái niệm điện trường",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Khi phát hiện một đám mây dông có kích thước nhỏ, một trạm quan sát thời tiết đã đo được khoảng cách từ đám mây đó đến trạm cỡ bằng 6350 m, người ta cũng xác định được cường độ điện trường do nó gây ra tại trạm cỡ bằng 450 V/m. Hãy ước lượng độ lớn điện tích của đám mây dông đó. Coi đám mây như một điện tích điểm.",
+      "official_solution": "Điện tích Q của đám mây dông có thể ước lượng theo công thức"
+    },
+    "distilled_rubric": {
+      "core_concept": "Ước lượng điện tích điểm từ cường độ điện trường và khoảng cách: $E = k\\frac{|Q|}{r^2} \\Rightarrow |Q| = \\frac{Er^2}{k}$.",
+      "final_answer": "$|Q| \\approx 2,02\\text{ C}$ (Lưu ý: Lời giải VietJack bỏ lửng công thức và không ghi kết quả)",
+      "strategy_steps": [
+        "Coi đám mây như một điện tích điểm, viết công thức cường độ điện trường $E = k\\frac{|Q|}{r^2}$.",
+        "Rút ra biểu thức tính độ lớn điện tích $|Q| = \\frac{Er^2}{k}$.",
+        "Thay số: $E = 450\\text{ V/m}$, $r = 6350\\text{ m}$, $k = 9 \\cdot 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$ để tính $|Q|$."
+      ],
+      "methods": [
+        {
+          "method_name": "Ước lượng điện tích qua cường độ điện trường",
+          "checkpoints": [
+            {
+              "step_description": "Biểu thức cường độ điện trường: $E = k\\frac{|Q|}{r^2} \\Rightarrow |Q| = \\frac{E \\cdot r^2}{k}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Thay số: $|Q| = \\frac{450 \\cdot (6350)^2}{9 \\cdot 10^9} = \\frac{450 \\cdot 40\\ 322\\ 500}{9 \\cdot 10^9} \\approx 2,016\\text{ C} \\approx 2,02\\text{ C}$. (Lưu ý: Lời giải trên trang VietJack để trống mục công thức và số liệu).",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên bình phương khoảng cách $r$ khi tính điện tích."
+    },
+    "id": "VATLI_11_SBT_C03_B17_009"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B17_010",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-17-10-trang-33-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 17: Khái niệm điện trường",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cường độ điện trường của Trái Đất tại điểm M có giá trị bằng 120V/m. Một electron có điện tích bằng 1,6.10-19C và khối lượng bằng 9,1.10-31kg. Chứng minh rằng, trọng lực có thể được bỏ qua so với lực điện mà Trái Đất tác dụng lên electron. Lấy g = 9,8m/s2.",
+      "official_solution": "Lực điện tác dụng lên electron có giá trị bằng:\nFd = qE = 1,6.10-19.120 = 19,2.10-18N\nTrọng lực tác dụng lên electron có giá trị bằng:\nP = mg = 9,1.10-31.9,8 = 89,18.10-31N\nTừ kết quả tính được ta thấy lực điện có giá trị lớn hơn rất nhiều (hàng nghìn tỉ lần) so với trọng lực. Do đó chúng ta có thể bỏ qua trọng lực trong bài toán trên."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh độ lớn giữa lực điện trường $F_d = |q|E$ và trọng lực $P = mg$ tác dụng lên hạt vi mô (electron).",
+      "final_answer": "$F_d = 1,92 \\cdot 10^{-17}\\text{ N} \\gg P = 8,918 \\cdot 10^{-30}\\text{ N}$ (gấp khoảng $2 \\cdot 10^{12}$ lần) nên trọng lực hoàn toàn có thể bỏ qua.",
+      "strategy_steps": [
+        "Tính độ lớn lực điện trường tác dụng lên electron: $F_d = |q|E$.",
+        "Tính độ lớn trọng lực tác dụng lên electron: $P = mg$.",
+        "Lập tỉ số $\\frac{F_d}{P}$ và kết luận trọng lực nhỏ hơn hàng nghìn tỉ lần so với lực điện nên bỏ qua được."
+      ],
+      "methods": [
+        {
+          "method_name": "So sánh lực điện và trọng lực",
+          "checkpoints": [
+            {
+              "step_description": "Tính lực điện: $F_d = |q|E = 1,6 \\cdot 10^{-19} \\cdot 120 = 1,92 \\cdot 10^{-17}\\text{ N}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tính trọng lực: $P = mg = 9,1 \\cdot 10^{-31} \\cdot 9,8 \\approx 8,918 \\cdot 10^{-30}\\text{ N}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "So sánh tỉ số: $\\frac{F_d}{P} = \\frac{1,92 \\cdot 10^{-17}}{8,918 \\cdot 10^{-30}} \\approx 2,15 \\cdot 10^{12}$ lần. Vì lực điện lớn hơn trọng lực hơn 2000 tỉ lần nên có thể bỏ qua trọng lực.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên nhân gia tốc trọng trường $g$ khi tính trọng lực $P$."
+    },
+    "id": "VATLI_11_SBT_C03_B17_010"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B17_011",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-17-11-trang-33-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 17: Khái niệm điện trường",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cường độ điện trường tại một điểm trong điện trường bất kì là đại lượng",
+      "options": {
+        "A": "vectơ, có phương, chiều và độ lớn phụ thuộc vào vị trí của điểm M.",
+        "B": "vectơ, chỉ có độ lớn phụ thuộc vào vị trí của điểm M.",
+        "C": "vô hướng, có giá trị luôn dương.",
+        "D": "vô hướng, có thể có giá trị âm hoặc dương."
+      },
+      "official_solution": "Đáp án đúng là A\nCường độ điện trường tại một điểm M trong điện trường bất kì là đại lượng vectơ, có phương, chiều và độ lớn phụ thuộc vào vị trí của điểm M."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bản chất vectơ của cường độ điện trường: là đại lượng vectơ có phương, chiều và độ lớn phụ thuộc vào vị trí của điểm khảo sát trong điện trường.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: vectơ, có phương, chiều và độ lớn phụ thuộc vào vị trí của điểm M.",
+      "explanation": "Cường độ điện trường tại mỗi điểm trong điện trường bất kì là một đại lượng vectơ $\\vec{E}$, cả phương, chiều và độ lớn của nó nói chung đều thay đổi theo toạ độ vị trí của điểm M.",
+      "common_pitfalls": "Cho rằng cường độ điện trường là đại lượng vô hướng hoặc chỉ có độ lớn thay đổi."
+    },
+    "id": "VATLI_11_SBT_C03_B17_011"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B17_012",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-17-12-trang-33-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 17: Khái niệm điện trường",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Những đường sức điện của điện trường xung quanh một điện tích điểm Q<0 có dạng là",
+      "options": {
+        "A": "những đường cong và đường thẳng có chiều đi vào điện tích Q.",
+        "B": "những đường thẳng có chiều đi vào điện tích Q.",
+        "C": "những đường cong và đường thẳng có chiều đi ra khỏi điện tích Q.",
+        "D": "những đường thẳng có chiều đi ra khỏi điện tích Q."
+      },
+      "official_solution": "Đáp án đúng là B\nNhững đường sức điện của điện trường xung quanh một điện tích điểm Q<0 có dạng là những đường thẳng có chiều đi vào điện tích Q."
+    },
+    "distilled_rubric": {
+      "core_concept": "Dạng đường sức điện trường của điện tích điểm: các đường sức điện xuất phát từ điện tích dương ra vô cùng, hoặc từ vô cùng đi vào điện tích âm.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: những đường thẳng có chiều đi vào điện tích Q.",
+      "explanation": "Xung quanh một điện tích điểm âm ($Q < 0$), các đường sức điện là các nửa đường thẳng xuyên tâm hướng từ vô cùng hội tụ đi vào điện tích $Q$.",
+      "common_pitfalls": "Nhầm chiều đường sức đi ra khỏi điện tích âm (chiều đi ra là của điện tích dương)."
+    },
+    "id": "VATLI_11_SBT_C03_B17_012"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B17_013",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-17-13-trang-33-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 17: Khái niệm điện trường",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Đường sức điện cho chúng ta biết về",
+      "options": {
+        "A": "độ lớn của cường độ điện trường của các điểm trên đường sức điện.",
+        "B": "phương và chiều của cường độ điện trường tại mỗi điểm trên đường sức điện.",
+        "C": "độ lớn của lực điện tác dụng lên điện tích thử q.",
+        "D": "độ mạnh yếu của điện trường."
+      },
+      "official_solution": "Đáp án đúng là B\nĐường sức điện cho chúng ta biết về phương và chiều của cường độ điện trường tại mỗi điểm trên đường sức điện."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa đường sức điện: đường sức điện là đường mà tiếp tuyến tại mỗi điểm trùng với phương và cùng chiều với vectơ cường độ điện trường tại điểm đó.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: phương và chiều của cường độ điện trường tại mỗi điểm trên đường sức điện.",
+      "explanation": "Đặc điểm cơ bản của đường sức điện là cho biết phương (tiếp tuyến với đường sức) và chiều của vectơ cường độ điện trường tại mỗi điểm trong điện trường.",
+      "common_pitfalls": "Chọn nhầm độ lớn cường độ điện trường (độ lớn chỉ được ước lượng qua mật độ đường sức chứ đường sức riêng lẻ không chỉ trực tiếp giá trị độ lớn)."
+    },
+    "id": "VATLI_11_SBT_C03_B17_013"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B17_014",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-17-14-trang-33-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 17: Khái niệm điện trường",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hãy vẽ hệ đường sức điện của điện trường xung quanh một điện tích âm đặt trong chân không và nhận xét vị trí có điện trường mạnh.",
+      "official_solution": "Vẽ hệ đường sức điện của một điện tích âm Q<0 đặt trong chân không.\n\nNhững điểm gần điện tích Q có điện trường mạnh hơn những điểm ở xa, khoảng cách càng gần thì điện trường càng mạnh."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hình dạng phổ đường sức điện trường của điện tích âm cô lập và quy luật độ mạnh yếu của điện trường theo mật độ đường sức.",
+      "final_answer": "$a)$ Hệ đường sức điện là các đường thẳng xuyên tâm có mũi tên hướng từ vô cùng về phía điện tích âm $Q$; $b)$ Nơi có điện trường mạnh là các vị trí ở gần điện tích $Q$, càng gần $Q$ thì mật độ đường sức càng dày và điện trường càng mạnh.",
+      "strategy_steps": [
+        "Mô tả hình dạng và chiều mũi tên của đường sức điện xung quanh điện tích âm $Q < 0$.",
+        "Nhận xét mối quan hệ giữa mật độ đường sức và khoảng cách tới điện tích để chỉ ra vị trí điện trường mạnh."
+      ],
+      "methods": [
+        {
+          "method_name": "Mô tả hệ đường sức và phân tích độ mạnh yếu",
+          "checkpoints": [
+            {
+              "step_description": "Mô tả đường sức: Hệ đường sức là các đường thẳng hướng tâm, có chiều mũi tên chỉ từ ngoài vào điện tích âm.",
+              "sub_items": [
+                "Ý 1: Vẽ/mô tả hệ đường sức"
+              ]
+            },
+            {
+              "step_description": "Nhận xét độ mạnh yếu: Càng gần điện tích $Q$ thì các đường sức càng mau (dày đặc), điện trường tại đó càng mạnh. Càng ra xa điện tích, các đường sức càng thưa, điện trường càng yếu.",
+              "sub_items": [
+                "Ý 2: Nhận xét vị trí có điện trường mạnh"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Vẽ chiều mũi tên hướng ra ngoài thay vì hướng vào trong điện tích âm."
+    },
+    "id": "VATLI_11_SBT_C03_B17_014"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B17_015",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-17-15-trang-33-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 17: Khái niệm điện trường",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hãy vẽ hệ đường sức điện của điện trường xung quanh hệ hai điện tích âm bằng nhau và xác định những vị trí có điện trường yếu.",
+      "official_solution": "Vẽ hệ đường sức điện của hệ hai điện tích âm bằng nhau Q1=Q2<0.\n\nĐiện trường ở vùng giữa hai điện tích là rất nhỏ, đồng thời điện trường ở cách xa hai điện tích cũng sẽ giảm dần theo khoảng cách."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đường sức điện của hệ hai điện tích âm bằng nhau: đối xứng qua trung trực, không cắt nhau; điện trường ở trung điểm nối hai điện tích triệt tiêu bằng 0.",
+      "final_answer": "Đường sức điện hướng vào hai điện tích âm và uốn cong tránh nhau; vị trí điện trường yếu nhất là ở vùng trung điểm giữa hai điện tích (tại trung điểm $E = 0$) và các vùng ở rất xa hai điện tích.",
+      "strategy_steps": [
+        "Mô tả phổ đường sức của hai điện tích cùng dấu âm: các đường cong hướng vào hai điện tích và đối xứng qua mặt phẳng trung trực.",
+        "Chỉ ra vị trí có điện trường yếu: vùng ở giữa hai điện tích (điện trường bị triệt tiêu đối kháng) và vùng xa vô cùng."
+      ],
+      "methods": [
+        {
+          "method_name": "Mô tả phổ đường sức hệ hai điện tích cùng dấu",
+          "checkpoints": [
+            {
+              "step_description": "Mô tả đường sức: Hệ hai điện tích âm $Q_1 = Q_2 < 0$ có các đường sức cong hướng vào mỗi điện tích và tản ra ngoài, không cắt nhau và không đi qua đường trung trực.",
+              "sub_items": [
+                "Ý 1: Vẽ/mô tả hệ đường sức"
+              ]
+            },
+            {
+              "step_description": "Xác định vị trí điện trường yếu: Tại trung điểm của đoạn thẳng nối hai điện tích, hai vectơ điện trường trực đối triệt tiêu nhau nên cường độ điện trường tổng hợp bằng 0; xung quanh trung điểm điện trường rất nhỏ (yếu); ngoài ra điện trường cũng giảm dần về 0 khi ở rất xa hai điện tích.",
+              "sub_items": [
+                "Ý 2: Xác định vị trí có điện trường yếu"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Vẽ đường sức nối liền giữa hai điện tích âm (đường sức chỉ nối giữa điện tích dương và âm)."
+    },
+    "id": "VATLI_11_SBT_C03_B17_015"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B17_016",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-17-16-trang-34-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 17: Khái niệm điện trường",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Vào một ngày đẹp trời đo đạc thực nghiệm cho thấy gần bề mặt Trái Đất ở một khu vực tại Hà Nội tồn tại điện trường theo phương thẳng đứng, hướng từ trên xuống dưới, có độ lớn cường độ điện trường không đổi trong khu vực khảo sát và bằng 114 V/m.\na) Hãy vẽ hệ đường sức điện của điện trường trái đất ở khu vực đó.\nb) Một hạt bụi mịn có điện tích 6,4.10-19C sẽ chịu tác dụng của lực điện có phương, chiều và độ lớn như thế nào?",
+      "official_solution": "a) Vẽ hệ đường sức điện của điện trường trái đất.\n\nb) Lực điện sẽ có phương thẳng đứng, chiều hướng xuống dưới theo phương và chiều của điện trường. Độ lớn của lực điện bằng: F = qE = 6,4.10-19.114 = 729,6.10-19N"
+    },
+    "distilled_rubric": {
+      "core_concept": "Điện trường đều của Trái Đất và lực điện tác dụng lên hạt mang điện: $\\vec{F} = q\\vec{E}$.",
+      "final_answer": "$a)$ Hệ đường sức điện là các đường thẳng song song, cách đều nhau, hướng thẳng đứng từ trên xuống dưới; $b)$ Lực điện có phương thẳng đứng, chiều hướng xuống dưới, độ lớn $F = 7,296 \\cdot 10^{-17}\\text{ N}$ (hay $729,6 \\cdot 10^{-19}\\text{ N}$).",
+      "strategy_steps": [
+        "Mô tả hệ đường sức điện trường đều: các đường thẳng song song cách đều hướng thẳng đứng xuống dưới.",
+        "Xác định phương, chiều lực điện: vì $q > 0$ nên $\\vec{F}$ cùng chiều với $\\vec{E}$ (hướng thẳng đứng xuống dưới).",
+        "Tính độ lớn lực điện $F = qE$."
+      ],
+      "methods": [
+        {
+          "method_name": "Đặc trưng điện trường đều và tính lực điện",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Vì điện trường không đổi nên là điện trường đều. Hệ đường sức điện là các đường thẳng song song cách đều nhau, có phương thẳng đứng và mũi tên hướng từ trên xuống dưới.",
+              "sub_items": [
+                "a) Vẽ/mô tả hệ đường sức điện của điện trường trái đất"
+              ]
+            },
+            {
+              "step_description": "Ý b: Do điện tích hạt bụi $q = 6,4 \\cdot 10^{-19}\\text{ C} > 0$ nên lực điện $\\vec{F} = q\\vec{E}$ cùng phương, cùng chiều với $\\vec{E}$ (phương thẳng đứng, chiều từ trên xuống dưới).",
+              "sub_items": [
+                "b) Phương, chiều và độ lớn của lực điện"
+              ]
+            },
+            {
+              "step_description": "Tính độ lớn lực điện: $F = qE = 6,4 \\cdot 10^{-19} \\cdot 114 = 7,296 \\cdot 10^{-17}\\text{ N} = 729,6 \\cdot 10^{-19}\\text{ N}$.",
+              "sub_items": [
+                "b) Phương, chiều và độ lớn của lực điện"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên xác định phương chiều của lực điện mà chỉ tính độ lớn."
+    },
+    "id": "VATLI_11_SBT_C03_B17_016"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B17_017",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-17-17-trang-34-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 17: Khái niệm điện trường",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Đặt điện tích Q1=+6⋅10−8C tại điểm A và điện tích Q2=−2⋅10−8C tại điểm B cách A một khoảng bằng 3 cm. Hãy xác định những điểm mà cường độ điện trường tại đó bằng 0.",
+      "official_solution": "Tại một điểm bất kì M trong không gian luôn tồn tại điện trường E1→ do điện tích Q1 gây ra và điện trường E2→ do điện tích Q2 gây ra. Để cường độ điện trường tại M bằng 0 thì: E1→ = -E2→ (Hình 17.4G).\n- Để E1→, E2→ cùng phương thì điểm M phải nằm trên đường thẳng đi qua hai điểm A và B.\n- Để E1→, E2→ ngược chiều thì điểm M phải nằm ngoài đoạn thẳng AB.\n- Để E1 = E2 ⇔ .\nVì |Q1|>|Q2| nên r1>r2 (tức là điểm M phải nằm phía ngoài điểm B).\nĐặt BM = r(cm), ta có AM = 3+r (cm)\nVà \nGiải ra ta được: r=31+32cm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vị trí có cường độ điện trường tổng hợp bằng 0 của hai điện tích trái dấu: điểm M phải nằm trên đường thẳng AB, ngoài đoạn AB và về phía điện tích có độ lớn nhỏ hơn.",
+      "final_answer": "Điểm M nằm trên đường thẳng AB, ngoài đoạn AB về phía B, cách B một khoảng $MB = \\frac{3(\\sqrt{3}+1)}{2}\\text{ cm} \\approx 4,1\\text{ cm}$ và cách A một khoảng $MA \\approx 7,1\\text{ cm}$",
+      "strategy_steps": [
+        "Thiết lập điều kiện triệt tiêu điện trường: $\\vec{E}_1 + \\vec{E}_2 = \\vec{0} \\Rightarrow \\vec{E}_1 = -\\vec{E}_2$.",
+        "Lập luận vị trí của M: M thuộc đường thẳng AB, nằm ngoài đoạn AB về phía điện tích $Q_2$ (vì $|Q_2| < |Q_1|$).",
+        "Thiết lập phương trình cân bằng độ lớn: $\\frac{|Q_1|}{(AB + r)^2} = \\frac{|Q_2|}{r^2}$.",
+        "Giải phương trình tìm khoảng cách $r = MB$."
+      ],
+      "methods": [
+        {
+          "method_name": "Nguyên lí chồng chất điện trường",
+          "checkpoints": [
+            {
+              "step_description": "Điều kiện triệt tiêu: $\\vec{E}_M = \\vec{E}_1 + \\vec{E}_2 = \\vec{0} \\Rightarrow \\vec{E}_1 = -\\vec{E}_2$. Vì $Q_1$ và $Q_2$ trái dấu nên để $\\vec{E}_1, \\vec{E}_2$ ngược chiều thì M phải nằm ngoài đoạn AB. Vì $|Q_1| = 6 \\cdot 10^{-8}\\text{ C} > |Q_2| = 2 \\cdot 10^{-8}\\text{ C}$ nên M phải nằm gần B hơn (ngoài phía B).",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Cân bằng độ lớn: $E_1 = E_2 \\Leftrightarrow k\\frac{|Q_1|}{(AB + r)^2} = k\\frac{|Q_2|}{r^2} \\Leftrightarrow \\frac{6 \\cdot 10^{-8}}{(3 + r)^2} = \\frac{2 \\cdot 10^{-8}}{r^2} \\Leftrightarrow \\frac{3 + r}{r} = \\sqrt{3}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Giải ra: $r(\\sqrt{3} - 1) = 3 \\Rightarrow r = MB = \\frac{3}{\\sqrt{3} - 1} = \\frac{3(\\sqrt{3}+1)}{2}\\text{ cm} \\approx 4,1\\text{ cm}$, suy ra $MA = 3 + 4,1 = 7,1\\text{ cm}$. (Lưu ý: Lời giải VietJack gõ thiếu căn và ngoặc thành 31+32cm).",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Đặt điểm M nằm giữa A và B (khi đó hai vectơ điện trường cùng chiều nên không thể triệt tiêu)."
+    },
+    "id": "VATLI_11_SBT_C03_B17_017"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B17_018",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-17-18-trang-34-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 17: Khái niệm điện trường",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác ABC vuông tại A có AB = 3 cm và AC = 4 cm. Tại B ta đặt điện tích Q1=4,5⋅10−8C, tại C, ta đặt điện tích Q2=2⋅10−8C.Hãy tính độ lớn của cường độ điện trường do hai điện tích này gây ra tại A.",
+      "official_solution": "Sử dụng công thức  ta tính được:\nĐiện trường E→1 do Q1 gây ra tại A có độ lớn bằng:\nE1=4,5.10−84πε03.10−22=450000 V/m\nĐiện trường E→2 do Q2 gây ra tại A có độ lớn bằng:\nE2=2.10−84πε04.10−22=112500 V/m\nTa thấy E→1 vuông góc với E→2 (Hình 17.5G) nên điện trường tổng hợp E→A tính được là: EA=E12+E22=463849 V/m"
+    },
+    "distilled_rubric": {
+      "core_concept": "Tổng hợp vectơ điện trường vuông góc: $E_A = \\sqrt{E_1^2 + E_2^2}$.",
+      "final_answer": "$E_A = 463\\ 849\\text{ V/m} \\approx 4,64 \\cdot 10^5\\text{ V/m}$",
+      "strategy_steps": [
+        "Tính độ lớn điện trường $\\vec{E}_1$ do $Q_1$ gây ra tại A: $E_1 = k\\frac{|Q_1|}{AB^2}$.",
+        "Tính độ lớn điện trường $\\vec{E}_2$ do $Q_2$ gây ra tại A: $E_2 = k\\frac{|Q_2|}{AC^2}$.",
+        "Nhận xét tam giác ABC vuông tại A nên $\\vec{E}_1 \\perp \\vec{E}_2$, tính cường độ điện trường tổng hợp $E_A = \\sqrt{E_1^2 + E_2^2}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Tổng hợp điện trường theo định lí Pythagore",
+          "checkpoints": [
+            {
+              "step_description": "Tính $E_1$: $E_1 = k\\frac{|Q_1|}{AB^2} = 9 \\cdot 10^9 \\cdot \\frac{4,5 \\cdot 10^{-8}}{(0,03)^2} = 450\\ 000\\text{ V/m}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tính $E_2$: $E_2 = k\\frac{|Q_2|}{AC^2} = 9 \\cdot 10^9 \\cdot \\frac{2 \\cdot 10^{-8}}{(0,04)^2} = 112\\ 500\\text{ V/m}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tính $E_A$: Vì tam giác ABC vuông tại A nên $\\vec{E}_1 \\perp \\vec{E}_2$, do đó $E_A = \\sqrt{E_1^2 + E_2^2} = \\sqrt{(450000)^2 + (112500)^2} = 112500\\sqrt{17} \\approx 463\\ 849\\text{ V/m}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên đổi khoảng cách cm sang m trước khi bình phương."
+    },
+    "id": "VATLI_11_SBT_C03_B17_018"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B17_019",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-17-19-trang-34-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 17: Khái niệm điện trường",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hai điểm A và B cách nhau 6 cm. Tại A, đặt điện tích Q1=+8⋅10−10C. Tại B, đặt điện tích Q2=+2⋅10−10C.Hãy xác định những điểm mà cường độ điện trường tại đó bằng 0.",
+      "official_solution": "Do điện tích Q1 và Q2 cùng dấu nên vị trí cần tìm nằm giữa A và B.\nĐể E1=E2⇔.\nĐặt BM = r(cm), ta có AM = 6-r (cm)\nVà  r = 2 cm = BM ⇒AM = 4 cm\nVậy cường độ điện trường bằng 0 tại điểm M trong đoạn thẳng AB, với MA = 4 cm và MB = 2 cm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điểm có cường độ điện trường bằng 0 của hai điện tích cùng dấu nằm trong đoạn thẳng nối hai điện tích.",
+      "final_answer": "Điểm M nằm trên đoạn thẳng nối AB, cách A một khoảng $MA = 4\\text{ cm}$ và cách B một khoảng $MB = 2\\text{ cm}$",
+      "strategy_steps": [
+        "Lập luận vị trí điểm M: vì hai điện tích cùng dấu dương nên M phải nằm giữa đoạn thẳng AB để hai vectơ điện trường ngược chiều nhau.",
+        "Thiết lập điều kiện cân bằng độ lớn: $E_1 = E_2 \\Leftrightarrow \\frac{Q_1}{(AB - r)^2} = \\frac{Q_2}{r^2}$.",
+        "Giải phương trình tìm khoảng cách $r = MB$ và suy ra $MA$."
+      ],
+      "methods": [
+        {
+          "method_name": "Nguyên lí chồng chất điện trường",
+          "checkpoints": [
+            {
+              "step_description": "Lập luận vị trí: Để $\\vec{E}_M = \\vec{E}_1 + \\vec{E}_2 = \\vec{0}$, hai vectơ $\\vec{E}_1$ và $\\vec{E}_2$ phải cùng phương, ngược chiều và cùng độ lớn. Do $Q_1, Q_2 > 0$ nên điểm M phải thuộc đoạn thẳng AB.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Thiết lập phương trình độ lớn: $k\\frac{Q_1}{(6 - r)^2} = k\\frac{Q_2}{r^2} \\Leftrightarrow \\frac{8 \\cdot 10^{-10}}{(6 - r)^2} = \\frac{2 \\cdot 10^{-10}}{r^2} \\Leftrightarrow \\frac{6 - r}{r} = \\sqrt{\\frac{8}{2}} = 2$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Giải tìm toạ độ: $6 - r = 2r \\Rightarrow 3r = 6 \\Rightarrow r = 2\\text{ cm} = MB$, suy ra $MA = 6 - 2 = 4\\text{ cm}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm vị trí điểm M nằm ngoài đoạn AB."
+    },
+    "id": "VATLI_11_SBT_C03_B17_019"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B17_020",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-17-20-trang-34-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 17: Khái niệm điện trường",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong thí nghiệm về điện trường (Hình 17.1), người ta tạo ra một điện trường giống nhau tại mọi điểm giữa hai bản kim loại hình tròn với E = 105 V/m, có phương nằm ngang và hướng từ tấm bên phải (+) sang tấm bên trái (-). Một viên bi nhỏ khối lượng 0,1 g, tích điện âm q = -10-8C được móc bằng hai dây chỉ và treo vào giá như hình. Hãy tính góc lệch của mặt phẳng tạo bởi hai dây treo và mặt phẳng thẳng đứng. Lấy g = 10 m/s2.\n\nThí nghiệm về điện trường",
+      "official_solution": "Góc lệch giữa dây treo và phương thẳng đứng thoả mãn công thức:\ntanα=FdP=qEmg=10−8.1050,1.10−3.10=1⇒α=45°"
+    },
+    "distilled_rubric": {
+      "core_concept": "Cân bằng của điện tích trong điện trường đều nằm ngang: góc lệch của dây treo so với phương thẳng đứng thoả mãn $\\tan\\alpha = \\frac{F_d}{P} = \\frac{|q|E}{mg}$.",
+      "final_answer": "$\\alpha = 45^\\circ$",
+      "strategy_steps": [
+        "Phân tích các lực tác dụng lên viên bi: trọng lực $\\vec{P}$ thẳng đứng xuống dưới, lực điện $\\vec{F}_d$ nằm ngang hướng sang trái (vì $q < 0$), lực căng dây $\\vec{T}$.",
+        "Thiết lập điều kiện cân bằng: $\\tan\\alpha = \\frac{F_d}{P} = \\frac{|q|E}{mg}$.",
+        "Đổi các đại lượng ra chuẩn SI và tính góc lệch $\\alpha$."
+      ],
+      "methods": [
+        {
+          "method_name": "Điều kiện cân bằng tĩnh học trong điện trường đều",
+          "checkpoints": [
+            {
+              "step_description": "Phân tích lực và thiết lập công thức góc lệch: $\\tan\\alpha = \\frac{F_d}{P} = \\frac{|q|E}{mg}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Thay số: $m = 0,1\\text{ g} = 10^{-4}\\text{ kg}$, $|q| = 10^{-8}\\text{ C}$, $E = 10^5\\text{ V/m}$, $g = 10\\text{ m/s}^2$: $\\tan\\alpha = \\frac{10^{-8} \\cdot 10^5}{10^{-4} \\cdot 10} = \\frac{10^{-3}}{10^{-3}} = 1 \\Rightarrow \\alpha = 45^\\circ$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên đổi khối lượng $0,1\\text{ g} = 10^{-4}\\text{ kg}$ sang kg."
+    },
+    "id": "VATLI_11_SBT_C03_B17_020"
+  }
+]

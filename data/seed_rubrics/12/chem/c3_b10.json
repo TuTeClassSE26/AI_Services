@@ -1,0 +1,759 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C03_B10_001",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-10-1-trang-34-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 3: Hợp chất chứa nitrogen",
+      "sub_topic": "Bài 10: Protein và enzyme",
+      "question_type": "mcq"
+    },
+    "search_context": {
+      "keywords": [
+        "chuỗi polypeptide",
+        "cấu tạo protein",
+        "alpha-amino acid",
+        "liên kết peptide"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 3",
+        "Bài 10",
+        "Polypeptide",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Mỗi chuỗi polypeptide gồm các đơn vị ...(1)... liên kết với nhau qua ...(2)... theo một trật tự nhất định. Các cụm từ phù hợp cho mỗi khoảng trống trong câu trên lần lượt là",
+      "options": {
+        "A": "\\alpha-amino acid và liên kết peptide.",
+        "B": "monosaccharide và liên kết glycoside.",
+        "C": "\\beta-amino acid và liên kết glycoside.",
+        "D": "monosaccharide và liên kết peptide."
+      },
+      "official_solution": "Đáp án đúng là: A\nMỗi chuỗi polypeptide gồm các đơn vị (1) α-amino acid liên kết với nhau qua (2) liên kết peptide theo một trật tự nhất định."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cấu tạo chuỗi polypeptide gồm các đơn vị α-amino acid liên kết với nhau bằng liên kết peptide.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: \\alpha-amino acid và liên kết peptide.",
+      "explanation": "Theo định nghĩa, polypeptide là chuỗi polyme sinh học gồm nhiều đơn vị α-amino acid liên kết với nhau bằng các liên kết peptide (-CO-NH-).",
+      "common_pitfalls": [
+        "Nhầm với liên kết glycoside của polysaccharide."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C03_B10_002",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-10-2-trang-34-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 3: Hợp chất chứa nitrogen",
+      "sub_topic": "Bài 10: Protein và enzyme",
+      "question_type": "mcq"
+    },
+    "search_context": {
+      "keywords": [
+        "protein phức tạp",
+        "thành phần phi protein",
+        "conjugated protein"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 3",
+        "Bài 10",
+        "Phân loại protein",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Loại hợp chất nào sau đây chứa các thành phần \"phi protein\" như nucleic acid, lipid, carbohydrate?",
+      "options": {
+        "A": "Protein đơn giản.",
+        "B": "Protein phức tạp.",
+        "C": "Chất béo.",
+        "D": "Polysaccharide."
+      },
+      "official_solution": "Đáp án đúng là: B\nProtein chứa các thành phần \"phi protein\" như nucleic acid, lipid, carbohydrate."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân loại protein: protein đơn giản (chỉ chứa các chuỗi polypeptide) và protein phức tạp (chứa thêm thành phần phi protein).",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Protein phức tạp.",
+      "explanation": "Protein phức tạp là loại protein mà ngoài chuỗi polypeptide còn liên kết với các thành phần \"phi protein\" (nhóm ngoại) như nucleic acid (nucleoprotein), carbohydrate (glycoprotein), lipid (lipoprotein), kim loại,...",
+      "common_pitfalls": [
+        "Nhầm giữa protein đơn giản và protein phức tạp."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C03_B10_003",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-10-3-trang-34-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 3: Hợp chất chứa nitrogen",
+      "sub_topic": "Bài 10: Protein và enzyme",
+      "question_type": "mcq"
+    },
+    "search_context": {
+      "keywords": [
+        "tính chất hóa học protein",
+        "phản ứng màu biuret",
+        "phản ứng xanthoproteic",
+        "phản ứng thủy phân"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 3",
+        "Bài 10",
+        "Tính chất protein",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Protein không tham gia loại phản ứng nào dưới đây?",
+      "options": {
+        "A": "Phản ứng thuỷ phân.",
+        "B": "Phản ứng màu với \\text{Cu(OH)}_2.",
+        "C": "Phản ứng màu với \\text{HNO}_3.",
+        "D": "Phản ứng khử thành alcohol."
+      },
+      "official_solution": "Đáp án đúng là: D\nProtein không tham gia phản ứng khử thành alcohol."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các phản ứng đặc trưng của protein: thủy phân, phản ứng màu biuret (Cu(OH)2), phản ứng xanthoproteic (HNO3). Protein không bị khử thành alcohol.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Phản ứng khử thành alcohol.",
+      "explanation": "Protein tham gia phản ứng thủy phân (xúc tác acid, base hoặc enzyme) tạo các amino acid; phản ứng màu biuret với Cu(OH)2 tạo màu tím; phản ứng màu với HNO3 đặc tạo kết tủa màu vàng (phản ứng xanthoproteic). Protein không tham gia phản ứng khử thành alcohol.",
+      "common_pitfalls": [
+        "Không nắm vững các phản ứng màu đặc trưng của protein."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C03_B10_004",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-10-4-trang-34-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 3: Hợp chất chứa nitrogen",
+      "sub_topic": "Bài 10: Protein và enzyme",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "phát biểu về protein",
+        "đông tụ protein",
+        "phản ứng nitric acid màu vàng",
+        "đúng sai"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 3",
+        "Bài 10",
+        "Tính chất protein",
+        "Đúng sai",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Các phát biểu về protein:\na) Protein phản ứng với nitric acid tạo chất rắn màu đỏ.\nb) Protein phản ứng với copper(II) hydroxide tạo sản phẩm màu tím.\nc) Phản ứng đông tụ của protein có thể xảy ra dưới tác động của nhiệt độ.\nd) Quá trình thuỷ phân hoàn toàn protein đơn giản tạo thành các \\alpha-amino acid.",
+      "official_solution": "a) Sai: Protein phản ứng với nitric acid tạo chất rắn màu vàng.\nb), c), d): đúng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất hóa học và vật lí của protein: phản ứng màu xanthoproteic (với HNO3 tạo màu vàng), phản ứng màu biuret (với Cu(OH)2 tạo màu tím), sự đông tụ bởi nhiệt, thủy phân protein đơn giản.",
+      "final_answer": "$a)$ Sai; $b)$ Đúng; $c)$ Đúng; $d)$ Đúng.",
+      "strategy_steps": [
+        "Xét ý a: Protein chứa gốc amino acid có vòng thơm phản ứng với HNO3 đặc tạo kết tủa/chất rắn màu vàng (phản ứng xanthoproteic), không phải màu đỏ -> Sai.",
+        "Xét ý b: Protein có nhiều liên kết peptide phản ứng với Cu(OH)2 trong môi trường kiềm tạo phức màu tím -> Đúng.",
+        "Xét ý c: Đun nóng làm biến tính và đông tụ protein (ví dụ luộc trứng, nấu riêu cua) -> Đúng.",
+        "Xét ý d: Thủy phân hoàn toàn protein đơn giản chỉ thu được hỗn hợp các α-amino acid -> Đúng."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích tính đúng sai từng phát biểu",
+          "checkpoints": [
+            {
+              "description": "Ý a: Xác định phản ứng của protein với HNO3 tạo kết tủa màu vàng (không phải màu đỏ) -> Sai.",
+              "points": 0.25,
+              "is_mandatory": true
+            },
+            {
+              "description": "Ý b: Xác định protein phản ứng với Cu(OH)2 tạo dung dịch/sản phẩm màu tím là Đúng.",
+              "points": 0.25,
+              "is_mandatory": true
+            },
+            {
+              "description": "Ý c: Xác định sự đông tụ protein xảy ra dưới tác động của nhiệt độ là Đúng.",
+              "points": 0.25,
+              "is_mandatory": true
+            },
+            {
+              "description": "Ý d: Xác định thủy phân hoàn toàn protein đơn giản tạo các alpha-amino acid là Đúng.",
+              "points": 0.25,
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn màu sản phẩm giữa phản ứng xanthoproteic (màu vàng) và các phản ứng màu khác."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C03_B10_005",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-10-5-trang-34-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 3: Hợp chất chứa nitrogen",
+      "sub_topic": "Bài 10: Protein và enzyme",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "enzyme",
+        "chất xúc tác sinh học",
+        "tính chọn lọc cao",
+        "hoạt tính xúc tác",
+        "đúng sai"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 3",
+        "Bài 10",
+        "Enzyme",
+        "Đúng sai",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Các phát biểu về enzyme:\na) Phần lớn enzyme là những protein xúc tác cho các phản ứng hoá học và sinh hoá.\nb) Mỗi enzyme chỉ xúc tác cho một hoặc một số phản ứng nhất định.\nc) Enzyme có hoạt tính xúc tác cao hơn xúc tác hoá học của cùng quá trình.\nd) Enzyme có nhiều ứng dụng trong công nghệ sinh học.",
+      "official_solution": "Cả 4 phát biểu đều đúng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc điểm bản chất và vai trò của enzyme: bản chất hầu hết là protein, tính chọn lọc/đặc hiệu cao, hiệu quả xúc tác vượt trội so với xúc tác vô cơ thông thường, và ứng dụng thực tiễn.",
+      "final_answer": "$a)$ Đúng; $b)$ Đúng; $c)$ Đúng; $d)$ Đúng.",
+      "strategy_steps": [
+        "Xét ý a: Bản chất enzyme hầu hết là protein có khả năng xúc tác sinh học -> Đúng.",
+        "Xét ý b: Enzyme có tính đặc hiệu rất cao, chỉ xúc tác cho một loại phản ứng hoặc một cơ chất nhất định -> Đúng.",
+        "Xét ý c: Tốc độ phản ứng khi có xúc tác enzyme thường lớn hơn nhiều lần (10^6 - 10^12 lần) so với xúc tác hóa học thông thường -> Đúng.",
+        "Xét ý d: Enzyme được ứng dụng rộng rãi trong công nghiệp thực phẩm, y dược, xử lý môi trường, công nghệ sinh học -> Đúng."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích tính đúng sai từng phát biểu về enzyme",
+          "checkpoints": [
+            {
+              "description": "Ý a: Xác định phần lớn enzyme là protein xúc tác cho các phản ứng hóa học và sinh hóa là Đúng.",
+              "points": 0.25,
+              "is_mandatory": true
+            },
+            {
+              "description": "Ý b: Xác định tính đặc hiệu (chỉ xúc tác cho một hoặc một số phản ứng) của enzyme là Đúng.",
+              "points": 0.25,
+              "is_mandatory": true
+            },
+            {
+              "description": "Ý c: Xác định hoạt tính xúc tác của enzyme cao hơn xúc tác hóa học thông thường là Đúng.",
+              "points": 0.25,
+              "is_mandatory": true
+            },
+            {
+              "description": "Ý d: Xác định enzyme có nhiều ứng dụng trong công nghệ sinh học là Đúng.",
+              "points": 0.25,
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nghĩ rằng enzyme xúc tác được cho mọi phản ứng hóa học mà không có tính chọn lọc."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C03_B10_006",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-10-6-trang-35-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 3: Hợp chất chứa nitrogen",
+      "sub_topic": "Bài 10: Protein và enzyme",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "độ tan protein",
+        "protein dạng hình sợi",
+        "protein dạng hình cầu",
+        "dung dịch keo",
+        "albumin",
+        "hemoglobin"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 3",
+        "Bài 10",
+        "Độ tan của protein",
+        "Tự luận",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Cho các protein sau: keratin (có ở tóc, móng); collagen (có ở da, sụn); myosin (có ở cơ bắp); hemoglobin (có ở máu) và albumin (có ở lòng trắng trứng). Có bao nhiêu protein có thể tan được trong nước tạo dung dịch keo?",
+      "official_solution": "Đáp số: 2\nCác protein hemoglobin (có ở máu) và albumin (có ở lòng trắng trứng) có thể tan được trong nước tạo dung dịch keo."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân loại protein theo hình dạng và tính tan: protein dạng hình cầu tan trong nước tạo dung dịch keo; protein dạng sợi không tan trong nước.",
+      "final_answer": "Có 2 protein tan được trong nước tạo dung dịch keo là hemoglobin và albumin.",
+      "strategy_steps": [
+        "Phân loại hình thái của các protein đã cho:",
+        "+ Protein dạng hình sợi: keratin (tóc, móng), collagen (da, sụn), myosin (cơ bắp) -> không tan trong nước.",
+        "+ Protein dạng hình cầu: hemoglobin (máu), albumin (lòng trắng trứng) -> tan được trong nước tạo dung dịch keo.",
+        "Đếm số lượng protein thỏa mãn điều kiện tan trong nước."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân loại tính tan dựa vào cấu trúc hình học",
+          "checkpoints": [
+            {
+              "description": "Chỉ ra keratin, collagen, myosin là protein dạng hình sợi không tan trong nước.",
+              "points": 0.4,
+              "is_mandatory": true
+            },
+            {
+              "description": "Chỉ ra hemoglobin và albumin là protein dạng hình cầu tan được trong nước tạo dung dịch keo.",
+              "points": 0.4,
+              "is_mandatory": true
+            },
+            {
+              "description": "Kết luận đáp số đúng là 2.",
+              "points": 0.2,
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn myosin hoặc collagen tan được trong nước."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C03_B10_007",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-10-7-trang-35-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 3: Hợp chất chứa nitrogen",
+      "sub_topic": "Bài 10: Protein và enzyme",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "sự đông tụ protein",
+        "yếu tố gây đông tụ",
+        "acid base nhiệt độ ion kim loại nặng"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 3",
+        "Bài 10",
+        "Đông tụ protein",
+        "Tự luận",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Cho các điều kiện sau: (1) môi trường acid; (2) môi trường base; (3) đun nóng và (4) sự có mặt của ion kim loại nặng. Có bao nhiêu điều kiện gây ra sự đông tụ của protein?",
+      "official_solution": "Đáp số: 4\nCả 4 điều kiện đều gây ra sự đông tụ của protein."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các tác nhân vật lí và hóa học gây biến tính và đông tụ protein (nhiệt độ, pH acid, pH base, muối/ion kim loại nặng).",
+      "final_answer": "Có 4 điều kiện gây ra sự đông tụ của protein (cả 4 điều kiện).",
+      "strategy_steps": [
+        "Xét từng yếu tố tác động lên cấu trúc không gian bậc cao của protein:",
+        "(1) Môi trường acid làm thay đổi điện tích bề mặt của protein, phá vỡ liên kết ion và liên kết hydrogen -> gây đông tụ.",
+        "(2) Môi trường base tương tự làm biến tính và đông tụ protein.",
+        "(3) Đun nóng làm đứt gãy các tương tác yếu giữ cấu trúc bậc 2, 3, 4 -> gây đông tụ thuận nghịch/bất thuận nghịch.",
+        "(4) Ion kim loại nặng (Pb2+, Cu2+, Hg2+,...) kết tủa protein do tạo phức khó tan và làm biến tính cấu trúc.",
+        "Kết luận cả 4 điều kiện đều gây đông tụ protein."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích tác nhân gây đông tụ protein",
+          "checkpoints": [
+            {
+              "description": "Giải thích hoặc xác định được cả 4 tác nhân (acid, base, đun nóng, ion kim loại nặng) đều gây đông tụ protein.",
+              "points": 0.7,
+              "is_mandatory": true
+            },
+            {
+              "description": "Kết luận đáp số đúng là 4.",
+              "points": 0.3,
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nghĩ rằng chỉ có đun nóng mới làm đông tụ protein mà bỏ qua acid, base và ion kim loại nặng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C03_B10_008",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-10-8-trang-35-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 3: Hợp chất chứa nitrogen",
+      "sub_topic": "Bài 10: Protein và enzyme",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "vai trò của protein",
+        "xây dựng tế bào",
+        "vận chuyển chất",
+        "xúc tác sinh học",
+        "hệ miễn dịch"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 3",
+        "Bài 10",
+        "Vai trò sinh học của protein",
+        "Tự luận",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Cho các vai trò với sự sống của chất như: (1) tham gia xây dựng tế bào; (2) vận chuyển các chất trong cơ thể; (3) điều hoà quá trình trao đổi chất; (4) xúc tác cho các phản ứng hoá sinh; (5) giúp cơ thể chống lại tác nhân có hại. Protein có thể đảm nhận bao nhiêu vai trò?",
+      "official_solution": "Đáp số: 5\nProtein có thể đảm nhận cả 5 vai trò trên."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các chức năng sinh học đa dạng của protein trong cơ thể sinh vật.",
+      "final_answer": "Protein có thể đảm nhận cả 5 vai trò trên (Đáp số: 5).",
+      "strategy_steps": [
+        "Xét từng vai trò cụ thể của protein:",
+        "+ (1) Cấu trúc/xây dựng tế bào: collagen, keratin, màng tế bào.",
+        "+ (2) Vận chuyển: hemoglobin vận chuyển O2 và CO2 trong máu.",
+        "+ (3) Điều hòa trao đổi chất: các hormone có bản chất protein/peptide như insulin, glucagon.",
+        "+ (4) Xúc tác sinh hóa: các enzyme.",
+        "+ (5) Bảo vệ/miễn dịch: các kháng thể (immunoglobulin).",
+        "Kết luận protein có thể đảm nhận cả 5 vai trò."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích chức năng sinh học của protein",
+          "checkpoints": [
+            {
+              "description": "Chỉ ra được protein đảm nhận tất cả 5 vai trò sinh học nêu trong đề bài.",
+              "points": 0.7,
+              "is_mandatory": true
+            },
+            {
+              "description": "Kết luận đáp số đúng là 5.",
+              "points": 0.3,
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Bỏ sót vai trò điều hòa (hormone) hoặc vai trò bảo vệ (kháng thể) của protein."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C03_B10_009",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-10-9-trang-35-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 3: Hợp chất chứa nitrogen",
+      "sub_topic": "Bài 10: Protein và enzyme",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "vai trò enzyme amylase",
+        "enzyme maltase",
+        "tiêu hóa tinh bột",
+        "thủy phân tạo glucose"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 3",
+        "Bài 10",
+        "Vai trò enzyme",
+        "Tự luận",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Nêu vai trò chính của các enzyme amylase (tạo ra ở nước bọt và tuyến tụy) và maltase (tạo ra ở niêm mạc ruột non) trong cơ thể người.",
+      "official_solution": "Enzyme amylase và maltase đều đóng vai trò trong việc chuyển hoá thức ăn thành các chất dinh dưỡng cần thiết cho hoạt động sống của cơ thể, đảm bảo sức khoẻ cho con người. Ví dụ như amylase xúc tác cho quá trình thuỷ phân tinh bột, còn maltase xúc tác cho quá trình thuỷ phân maltose, đều tạo sản phẩm chính là glucose."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vai trò xúc tác sinh hóa của amylase (thủy phân tinh bột thành maltose/dextrin) và maltase (thủy phân maltose thành glucose) trong hệ tiêu hóa của người.",
+      "final_answer": "Enzyme amylase và maltase xúc tác cho quá trình phân giải carbohydrate thành chất dinh dưỡng đơn giản hấp thụ được:\n- Amylase xúc tác cho quá trình thủy phân tinh bột thành các đoạn dextrin ngắn hơn và maltose.\n- Maltase xúc tác cho quá trình thủy phân maltose thành glucose để cơ thể hấp thụ vào máu.",
+      "strategy_steps": [
+        "Nêu vai trò chung: xúc tác cho sự tiêu hóa và chuyển hóa carbohydrate trong thức ăn thành glucose cung cấp năng lượng cho cơ thể.",
+        "Nêu vai trò cụ thể của amylase: xúc tác thủy phân tinh bột (tại khoang miệng nhờ nước bọt và tại ruột non nhờ dịch tụy).",
+        "Nêu vai trò cụ thể của maltase: xúc tác thủy phân maltose thành glucose tại niêm mạc ruột non."
+      ],
+      "methods": [
+        {
+          "method_name": "Trình bày vai trò sinh hóa của enzyme",
+          "checkpoints": [
+            {
+              "description": "Nêu đúng vai trò của amylase trong việc xúc tác thủy phân tinh bột.",
+              "points": 0.5,
+              "is_mandatory": true
+            },
+            {
+              "description": "Nêu đúng vai trò của maltase trong việc xúc tác thủy phân maltose thành glucose.",
+              "points": 0.5,
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nói chung chung là 'tiêu hóa thức ăn' mà không nêu cụ thể cơ chất phản ứng (tinh bột, maltose) và sản phẩm sinh ra (glucose)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C03_B10_010",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-10-10-trang-35-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 3: Hợp chất chứa nitrogen",
+      "sub_topic": "Bài 10: Protein và enzyme",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "không dung nạp lactose",
+        "thiếu hụt enzyme lactase",
+        "tiêu hóa sữa"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 3",
+        "Bài 10",
+        "Không dung nạp lactose",
+        "Tự luận",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Tại sao một số người không thể tiêu hoá sữa?",
+      "official_solution": "Một số người không thể tiêu hoá sữa do mắc chứng không dung nạp lactose (một loại đường có trong sữa). Nguyên nhân chính là do sự thiếu hụt enzyme lactase - một loại enzyme được sản xuất trong ruột non của người. Khi con người ăn hay uống các sản phẩm từ sữa mà không thể tiêu hoá hoàn toàn lactose, hậu quả là họ bị tiêu chảy và đầy hơi sau khi ăn hoặc uống các sản phẩm từ sữa."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cơ chế của hội chứng không dung nạp lactose do cơ thể thiếu hụt enzyme lactase thủy phân lactose trong ruột non.",
+      "final_answer": "Một số người không thể tiêu hóa sữa do cơ thể bị thiếu hụt enzyme lactase (enzym xúc tác thủy phân đường lactose có trong sữa thành glucose và galactose). Khi lactose không được phân giải và hấp thụ ở ruột non, nó chuyển xuống đại tràng bị vi khuẩn lên men gây ra các triệu chứng đầy hơi, đau bụng, tiêu chảy (hội chứng không dung nạp lactose).",
+      "strategy_steps": [
+        "Chỉ ra đường chính có trong sữa là lactose.",
+        "Chỉ ra nguyên nhân sinh hóa: cơ thể thiếu hoặc không sản xuất đủ enzyme lactase ở ruột non.",
+        "Hậu quả: đường lactose không bị thủy phân được lên men bởi vi khuẩn đường ruột gây ra đầy hơi, tiêu chảy."
+      ],
+      "methods": [
+        {
+          "method_name": "Giải thích nguyên nhân sinh học và hóa học",
+          "checkpoints": [
+            {
+              "description": "Nêu được nguyên nhân do thiếu hụt enzyme lactase thủy phân đường lactose có trong sữa.",
+              "points": 0.5,
+              "is_mandatory": true
+            },
+            {
+              "description": "Mô tả được cơ chế hoặc biểu hiện (không tiêu hóa được lactose dẫn đến đầy hơi, tiêu chảy - hội chứng không dung nạp lactose).",
+              "points": 0.5,
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa dị ứng đạm sữa (dị ứng protein sữa) và không dung nạp đường lactose (thiếu enzyme lactase)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C03_B10_011",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-10-11-trang-35-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 3: Hợp chất chứa nitrogen",
+      "sub_topic": "Bài 10: Protein và enzyme",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "đa dạng khẩu phần ăn",
+        "thịt cá trứng sữa",
+        "amino acid thiết yếu",
+        "dinh dưỡng cân đối"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 3",
+        "Bài 10",
+        "Dinh dưỡng protein",
+        "Tự luận",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Tại sao cần có sự đa dạng thịt, cá, trứng, sữa trong khẩu phần ăn?",
+      "official_solution": "Sự đa dạng trong thịt, cá, trứng và sữa cung cấp cho cơ thể đầy đủ những nguồn protein, khoáng chất và vitamin. Điều này giúp xây dựng và duy trì cơ bắp, hỗ trợ sự phát triển, củng cố hệ thống miễn dịch và duy trì sức khoẻ. Mỗi nguồn thực phẩm đều cung cấp một hỗn hợp riêng biệt của chất dinh dưỡng, giúp đảm bảo cơ thể nhận được đầy đủ các yếu tố cần thiết cho sự phát triển và hoạt động hằng ngày."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tầm quan trọng của việc kết hợp đa dạng các nguồn protein để cung cấp đầy đủ và cân đối các loại amino acid thiết yếu, vitamin và khoáng chất cho cơ thể.",
+      "final_answer": "Cần đa dạng thịt, cá, trứng, sữa trong khẩu phần ăn vì:\n- Mỗi loại thực phẩm có thành phần và tỉ lệ các amino acid khác nhau. Sự đa dạng giúp cung cấp đầy đủ, cân đối các amino acid thiết yếu mà cơ thể không tự tổng hợp được.\n- Ngoài protein, các thực phẩm này còn cung cấp các vitamin, khoáng chất và lipid thiết yếu riêng biệt, giúp cơ thể phát triển toàn diện và duy trì hệ miễn dịch khỏe mạnh.",
+      "strategy_steps": [
+        "Nêu đặc điểm của các nguồn protein: không có một loại thực phẩm đơn lẻ nào chứa hoàn hảo và cân đối toàn bộ các amino acid thiết yếu.",
+        "Giải thích sự kết hợp đa dạng giúp bù đắp sự thiếu hụt amino acid của từng nguồn.",
+        "Bổ sung vai trò cung cấp các vi chất dinh dưỡng đi kèm (vitamin, khoáng chất)."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích giá trị dinh dưỡng của protein",
+          "checkpoints": [
+            {
+              "description": "Nêu được việc phối hợp giúp cung cấp đầy đủ và cân đối các amino acid thiết yếu.",
+              "points": 0.5,
+              "is_mandatory": true
+            },
+            {
+              "description": "Nêu được vai trò bổ sung các vi chất, khoáng chất, vitamin cần thiết cho sự phát triển và miễn dịch của cơ thể.",
+              "points": 0.5,
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ trả lời chung chung 'để ăn ngon miệng hơn' hoặc 'để đủ chất' mà không đề cập tới các amino acid thiết yếu."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C03_B10_012",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-10-12-trang-35-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 3: Hợp chất chứa nitrogen",
+      "sub_topic": "Bài 10: Protein và enzyme",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình phản ứng enzyme",
+        "thủy phân tinh bột",
+        "lên men rượu",
+        "lên men giấm",
+        "thủy phân maltose"
+      ],
+      "tags": [
+        "Hóa 12",
+        "Chương 3",
+        "Bài 10",
+        "Phản ứng xúc tác enzyme",
+        "Tự luận",
+        "SBT Kết nối tri thức"
+      ]
+    },
+    "raw_data": {
+      "raw_problem": "Viết phương trình hoá học của bốn phản ứng có xúc tác enzyme mà em đã học.",
+      "official_solution": "(1) (C6H10O5)n + nH2O -(enzyme amylase)-> nC6H12O6\n(2) C12H22O11 + H2O -(maltase)-> 2C6H12O6\n(3) C6H12O6 -(enzyme)-> 2C2H5OH + 2CO2\n(4) C2H5OH + O2 -(enzyme)-> CH3COOH + H2O"
+    },
+    "distilled_rubric": {
+      "core_concept": "Viết phương trình phản ứng hóa học có xúc tác enzyme (thủy phân polysaccharide/disaccharide, lên men rượu, lên men giấm).",
+      "final_answer": "Bốn phương trình hóa học có xúc tác enzyme đã học:\n$(1)\\ (\\text{C}_6\\text{H}_{10}\\text{O}_5)_n + n\\text{H}_2\\text{O} \\xrightarrow{\\text{amylase}} n\\text{C}_6\\text{H}_{12}\\text{O}_6$\n$(2)\\ \\text{C}_{12}\\text{H}_{22}\\text{O}_{11} + \\text{H}_2\\text{O} \\xrightarrow{\\text{maltase}} 2\\text{C}_6\\text{H}_{12}\\text{O}_6$\n$(3)\\ \\text{C}_6\\text{H}_{12}\\text{O}_6 \\xrightarrow{\\text{men rượu}} 2\\text{C}_2\\text{H}_5\\text{OH} + 2\\text{CO}_2\\uparrow$\n$(4)\\ \\text{C}_2\\text{H}_5\\text{OH} + \\text{O}_2 \\xrightarrow{\\text{men giấm}} \\text{CH}_3\\text{COOH} + \\text{H}_2\\text{O}$",
+      "strategy_steps": [
+        "Lựa chọn 4 phản ứng có xúc tác enzyme trong chương trình Hóa học 12 (thủy phân tinh bột, thủy phân maltose hoặc saccharose, lên men glucose thành ethanol, lên men giấm ethanol thành acetic acid).",
+        "Viết đúng công thức phân tử, hệ số cân bằng và điều kiện xúc tác enzyme cho từng phản ứng."
+      ],
+      "methods": [
+        {
+          "method_name": "Viết và cân bằng phương trình phản ứng có điều kiện enzyme",
+          "checkpoints": [
+            {
+              "description": "Viết đúng phương trình thủy phân tinh bột (xúc tác amylase).",
+              "points": 0.25,
+              "is_mandatory": true
+            },
+            {
+              "description": "Viết đúng phương trình thủy phân maltose (xúc tác maltase) hoặc saccharose (xúc tác sucrase).",
+              "points": 0.25,
+              "is_mandatory": true
+            },
+            {
+              "description": "Viết đúng phương trình lên men rượu từ glucose (xúc tác enzyme zymase/men rượu).",
+              "points": 0.25,
+              "is_mandatory": true
+            },
+            {
+              "description": "Viết đúng phương trình lên men giấm từ ethanol (xúc tác men giấm).",
+              "points": 0.25,
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên ghi điều kiện xúc tác enzyme trên mũi tên phản ứng hoặc quên cân bằng phương trình."
+      ]
+    }
+  }
+]

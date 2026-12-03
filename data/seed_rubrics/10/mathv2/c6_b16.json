@@ -1,0 +1,639 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B16_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 16: Hàm số bậc hai",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-11-trang-13-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị hàm số bậc hai",
+        "tọa độ đỉnh parabol",
+        "đồng biến nghịch biến",
+        "giá trị lớn nhất nhỏ nhất",
+        "tập xác định và tập giá trị"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 16: Hàm số bậc hai. Cho hai đồ thị parabol Hình 6.14 (bề lõm xuống, đỉnh (3; 4)) và Hình 6.15 (bề lõm lên, đỉnh (2; -1)). Với mỗi đồ thị: a) Tìm toạ độ đỉnh; b) Tìm khoảng đồng biến, nghịch biến; c) Tìm GTLN hoặc GTNN; d) Tìm TXĐ và tập giá trị. Phương pháp: đọc trực tiếp các yếu tố hình học của parabol từ đồ thị."
+    },
+    "raw_data": {
+      "raw_problem": "Cho đồ thị của hai hàm số bậc hai như dưới đây (Hình 6.14 có bề lõm quay xuống dưới với đỉnh tại $(3; 4)$; Hình 6.15 có bề lõm quay lên trên với đỉnh tại $(2; -1)$).\nVới mỗi đồ thị, hãy:\na) Tìm toạ độ đỉnh của đồ thị;\nb) Tìm khoảng đồng biến và khoảng nghịch biến của hàm số;\nc) Tìm giá trị lớn nhất hoặc giá trị nhỏ nhất của hàm số;\nd) Tìm tập xác định và tập giá trị của hàm số.",
+      "official_solution": "* Đối với Hình 6.14 (parabol có bề lõm quay xuống dưới):\na) Toạ độ đỉnh của parabol là $I(3; 4)$.\nb) Đồ thị đi lên từ trái sang phải trên $(-\\infty; 3)$ và đi xuống trên $(3; +\\infty)$, do đó hàm số đồng biến trên khoảng $(-\\infty; 3)$ và nghịch biến trên khoảng $(3; +\\infty)$.\nc) Vì parabol có bề lõm quay xuống dưới nên đỉnh $I(3; 4)$ là điểm cao nhất của đồ thị. Hàm số đạt giá trị lớn nhất bằng $4$ tại $x = 3$ (hàm số không có giá trị nhỏ nhất).\nd) Tập xác định của hàm số là $D = \\mathbb{R}$. Tập giá trị là $T = (-\\infty; 4]$.\n\n* Đối với Hình 6.15 (parabol có bề lõm quay lên trên):\na) Toạ độ đỉnh của parabol là $I(2; -1)$.\nb) Đồ thị đi xuống từ trái sang phải trên $(-\\infty; 2)$ và đi lên trên $(2; +\\infty)$, do đó hàm số nghịch biến trên khoảng $(-\\infty; 2)$ và đồng biến trên khoảng $(2; +\\infty)$.\nc) Vì parabol có bề lõm quay lên trên nên đỉnh $I(2; -1)$ là điểm thấp nhất của đồ thị. Hàm số đạt giá trị nhỏ nhất bằng $-1$ tại $x = 2$ (hàm số không có giá trị lớn nhất).\nd) Tập xác định của hàm số là $D = \\mathbb{R}$. Tập giá trị là $T = [-1; +\\infty)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất của hàm số bậc hai $y = ax^2 + bx + c$: toạ độ đỉnh $I(-b/(2a); -\\Delta/(4a))$, bề lõm quyết định GTLN/GTNN, khoảng đồng biến và nghịch biến, tập giá trị.",
+      "final_answer": "Hình 6.14: Đỉnh $(3; 4)$, đồng biến trên $(-\\infty; 3)$, nghịch biến trên $(3; +\\infty)$, $\\max y = 4$, $D = \\mathbb{R}, T = (-\\infty; 4]$; Hình 6.15: Đỉnh $(2; -1)$, nghịch biến trên $(-\\infty; 2)$, đồng biến trên $(2; +\\infty)$, $\\min y = -1$, $D = \\mathbb{R}, T = [-1; +\\infty)$.",
+      "strategy_steps": [
+        "Bước 1: Xác định toạ độ đỉnh I của từng parabol ở ý a.",
+        "Bước 2: Dựa vào chiều đi lên/đi xuống của nhánh đồ thị xác định khoảng đồng biến, nghịch biến ở ý b.",
+        "Bước 3: Xác định GTLN hoặc GTNN tương ứng với tung độ đỉnh ở ý c.",
+        "Bước 4: Nêu tập xác định D = R và tập giá trị tương ứng ở ý d."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đọc tính chất hàm số bậc hai trực quan từ đồ thị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm toạ độ đỉnh hai đồ thị",
+              "expected_outcome": "Xác định đúng đỉnh $(3; 4)$ ở Hình 6.14 và $(2; -1)$ ở Hình 6.15.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chỉ ra khoảng đồng biến, nghịch biến",
+              "expected_outcome": "Xác định đúng các khoảng biến thiên cho cả hai hàm số.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm GTLN/GTNN, TXĐ và tập giá trị",
+              "expected_outcome": "Chỉ đúng $\\max y = 4$ ($T = (-\\infty; 4]$) cho Hình 6.14 và $\\min y = -1$ ($T = [-1; +\\infty)$) cho Hình 6.15.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm khoảng đồng biến nghịch biến là theo biến y thay vì theo biến x."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B16_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 16: Hàm số bậc hai",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-12-trang-14-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "dạng chính tắc parabol",
+        "y = a(x - h)^2 + k",
+        "giá trị lớn nhất nhỏ nhất",
+        "vẽ đồ thị parabol"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 16: Hàm số bậc hai. Cho y = f(x) = -x^2 - x + 1 và y = g(x) = x^2 - 8x + 8. Yêu cầu: a) Viết dưới dạng y = a(x - h)^2 + k; b) Tìm GTLN hoặc GTNN; c) Vẽ đồ thị. Phương pháp: biến đổi hằng đẳng thức thêm bớt để đưa về bình phương nhị thức, đọc đỉnh (h; k)."
+    },
+    "raw_data": {
+      "raw_problem": "Với mỗi hàm số bậc hai cho dưới đây:\n$y = f(x) = -x^2 - x + 1$; $y = g(x) = x^2 - 8x + 8$;\nhãy thực hiện các yêu cầu sau:\na) Viết lại hàm số bậc hai dưới dạng $y = a(x - h)^2 + k$;\nb) Tìm giá trị lớn nhất hoặc giá trị nhỏ nhất của hàm số;\nc) Vẽ đồ thị của hàm số.",
+      "official_solution": "*) Xét hàm số $y = f(x) = -x^2 - x + 1$:\na) Biến đổi đưa về dạng bình phương:\n$f(x) = -\\left(x^2 + x - 1\\right) = -\\left(x^2 + 2 \\cdot \\frac{1}{2}x + \\frac{1}{4} - \\frac{1}{4} - 1\\right) = -\\left[\\left(x + \\frac{1}{2}\\right)^2 - \\frac{5}{4}\\right] = -\\left(x + \\frac{1}{2}\\right)^2 + \\frac{5}{4}$.\nVậy $h = -\\frac{1}{2}, k = \\frac{5}{4}$, dạng viết lại là: $y = -\\left(x + \\frac{1}{2}\\right)^2 + \\frac{5}{4}$.\nb) Vì $-\\left(x + \\frac{1}{2}\\right)^2 \\le 0$ với mọi $x$, nên $f(x) \\le \\frac{5}{4}$.\nVậy hàm số có giá trị lớn nhất bằng $\\frac{5}{4}$ khi $x = -\\frac{1}{2}$.\nc) Vẽ đồ thị: Đồ thị là parabol có đỉnh $I\\left(-\\frac{1}{2}; \\frac{5}{4}\\right)$, trục đối xứng $x = -\\frac{1}{2}$, bề lõm quay xuống dưới, cắt $Oy$ tại $(0; 1)$, đi qua điểm $(-1; 1)$.\n\n*) Xét hàm số $y = g(x) = x^2 - 8x + 8$:\na) Biến đổi đưa về dạng bình phương:\n$g(x) = x^2 - 2 \\cdot 4x + 16 - 16 + 8 = (x - 4)^2 - 8$.\nVậy $h = 4, k = -8$, dạng viết lại là: $y = (x - 4)^2 - 8$.\nb) Vì $(x - 4)^2 \\ge 0$ với mọi $x$, nên $g(x) \\ge -8$.\nVậy hàm số có giá trị nhỏ nhất bằng $-8$ khi $x = 4$.\nc) Vẽ đồ thị: Đồ thị là parabol có đỉnh $I(4; -8)$, trục đối xứng $x = 4$, bề lõm quay lên trên, cắt $Oy$ tại $(0; 8)$, đi qua các điểm $(2; -4), (6; -4)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đưa tam thức bậc hai về dạng chính tắc $y = a(x - h)^2 + k$. Đỉnh parabol là $(h; k)$; nếu $a < 0$ thì $\\max y = k$, nếu $a > 0$ thì $\\min y = k$.",
+      "final_answer": "$f(x) = -\\left(x + \\frac{1}{2}\\right)^2 + \\frac{5}{4}$, $\\max f(x) = \\frac{5}{4}$ tại $x = -\\frac{1}{2}$; $g(x) = (x - 4)^2 - 8$, $\\min g(x) = -8$ tại $x = 4$.",
+      "strategy_steps": [
+        "Bước 1: Tách hằng đẳng thức để đưa hàm f(x) và g(x) về dạng a(x - h)^2 + k ở ý a.",
+        "Bước 2: Đánh giá bất đẳng thức bình phương để kết luận GTLN của f(x) và GTNN của g(x) ở ý b.",
+        "Bước 3: Xác định đỉnh, trục đối xứng và các điểm đặc biệt để vẽ parabol ở ý c."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tách bình phương chính tắc và vẽ đồ thị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Viết dạng chính tắc của f(x) và g(x)",
+              "expected_outcome": "Biến đổi đúng $f(x) = -\\left(x + \\frac{1}{2}\\right)^2 + \\frac{5}{4}$ và $g(x) = (x - 4)^2 - 8$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm GTLN/GTNN của f(x) và g(x)",
+              "expected_outcome": "Kết luận đúng $\\max f(x) = \\frac{5}{4}$ và $\\min g(x) = -8$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Vẽ đồ thị parabol",
+              "expected_outcome": "Xác định đúng đỉnh, trục đối xứng và hướng bề lõm khi vẽ đồ thị.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm dấu khi đặt dấu trừ ra ngoài ngoặc: $-x^2 - x = -(x^2 + x)$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B16_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 16: Hàm số bậc hai",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-13-trang-14-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tập xác định",
+        "tập giá trị",
+        "hàm số bậc hai",
+        "đỉnh parabol"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 16: Hàm số bậc hai. Tìm tập xác định và tập giá trị của: a) f(x) = -x^2 + 4x - 3; b) f(x) = x^2 - 7x + 12. Phương pháp: TXĐ D = R, tìm tung độ đỉnh để suy ra tập giá trị T = (-inf; y_I] hoặc [y_I; +inf)."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm tập xác định và tập giá trị của các hàm số bậc hai sau:\na) $f(x) = -x^2 + 4x - 3$;\nb) $f(x) = x^2 - 7x + 12$.",
+      "official_solution": "a) Xét hàm số $f(x) = -x^2 + 4x - 3$:\n- Tập xác định: $D = \\mathbb{R}$.\n- Ta có: $f(x) = -(x^2 - 4x + 4) + 1 = -(x - 2)^2 + 1$.\nVì $-(x - 2)^2 \\le 0$ với mọi $x \\in \\mathbb{R}$ nên $-(x - 2)^2 + 1 \\le 1$.\nDo đó $f(x) \\le 1$ với mọi $x \\in \\mathbb{R}$.\nVậy tập giá trị của hàm số là $T = (-\\infty; 1]$.\n\nb) Xét hàm số $f(x) = x^2 - 7x + 12$:\n- Tập xác định: $D = \\mathbb{R}$.\n- Ta có: $f(x) = x^2 - 2 \\cdot \\frac{7}{2}x + \\frac{49}{4} - \\frac{49}{4} + 12 = \\left(x - \\frac{7}{2}\\right)^2 - \\frac{1}{4}$.\nVì $\\left(x - \\frac{7}{2}\\right)^2 \\ge 0$ với mọi $x \\in \\mathbb{R}$ nên $\\left(x - \\frac{7}{2}\\right)^2 - \\frac{1}{4} \\ge -\\frac{1}{4}$.\nDo đó $f(x) \\ge -\\frac{1}{4}$ với mọi $x \\in \\mathbb{R}$.\nVậy tập giá trị của hàm số là $T = \\left[-\\frac{1}{4}; +\\infty\\right)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hàm số bậc hai luôn có $D = \\mathbb{R}$. Nếu $a < 0$, tập giá trị là $T = (-\\infty; y_I]$; nếu $a > 0$, tập giá trị là $T = [y_I; +\\infty)$, với $y_I = -\\Delta/(4a)$.",
+      "final_answer": "$a)$ $D = \\mathbb{R}, T = (-\\infty; 1]$; $b)$ $D = \\mathbb{R}, T = \\left[-\\frac{1}{4}; +\\infty\\right)$.",
+      "strategy_steps": [
+        "Bước 1: Nêu tập xác định D = R cho hàm đa thức bậc hai.",
+        "Bước 2: Tìm tung độ đỉnh parabol hoặc biến đổi hằng đẳng thức để tìm khoảng chặn của f(x).",
+        "Bước 3: Kết luận tập giá trị T."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tách hằng đẳng thức tìm tập giá trị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm TXĐ và tập giá trị của câu a",
+              "expected_outcome": "Chỉ ra $D = \\mathbb{R}$ và $T = (-\\infty; 1]$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm TXĐ và tập giá trị của câu b",
+              "expected_outcome": "Chỉ ra $D = \\mathbb{R}$ và $T = \\left[-\\frac{1}{4}; +\\infty\\right)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn khoảng mở và nửa khoảng đóng khi viết tập giá trị."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B16_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 16: Hàm số bậc hai",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-14-trang-14-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "xác định parabol",
+        "hệ số a b",
+        "điểm thuộc parabol",
+        "trục đối xứng",
+        "đỉnh parabol"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 16: Hàm số bậc hai. Tìm parabol y = ax^2 + bx + 2 biết: a) đi qua M(1; 5) và N(-2; 8); b) đi qua A(3; -4) và có trục đối xứng x = -3/2; c) có đỉnh I(2; -2). Phương pháp: thay toạ độ điểm và dùng công thức trục đối xứng -b/(2a) lập hệ phương trình tìm a, b."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm parabol $y = ax^2 + bx + 2$, biết rằng parabol đó:\na) đi qua hai điểm $M(1; 5)$ và $N(-2; 8)$;\nb) đi qua điểm $A(3; -4)$ và có trục đối xứng $x = -\\frac{3}{2}$;\nc) có đỉnh $I(2; -2)$.",
+      "official_solution": "a) Parabol đi qua hai điểm $M(1; 5)$ và $N(-2; 8)$ nên toạ độ của chúng thỏa mãn phương trình:\n$\\begin{cases} a \\cdot 1^2 + b \\cdot 1 + 2 = 5 \\\\ a \\cdot (-2)^2 + b \\cdot (-2) + 2 = 8 \\end{cases} \\Leftrightarrow \\begin{cases} a + b = 3 \\\\ 4a - 2b = 6 \\end{cases} \\Leftrightarrow \\begin{cases} a + b = 3 \\\\ 2a - b = 3 \\end{cases} \\Leftrightarrow \\begin{cases} a = 2 \\\\ b = 1 \\end{cases}$.\nVậy parabol cần tìm là $y = 2x^2 + x + 2$ (hoặc giải hệ $a=1, b=2$ nếu $4a-2b=6 \\Rightarrow 3a=6 \\Rightarrow a=2$).\nKiểm tra lại: $a + b = 3$ và $2a - b = 3 \\Rightarrow 3a = 6 \\Rightarrow a = 2, b = 1$. Thử lại $M(1; 5): 2(1) + 1 + 2 = 5$; $N(-2; 8): 2(4) - 2 + 2 = 8$.\n\nb) Parabol có trục đối xứng $x = -\\frac{3}{2} \\Leftrightarrow -\\frac{b}{2a} = -\\frac{3}{2} \\Leftrightarrow b = 3a$.\nParabol đi qua $A(3; -4)$:\n$a \\cdot 3^2 + b \\cdot 3 + 2 = -4 \\Leftrightarrow 9a + 3b = -6 \\Leftrightarrow 3a + b = -2$.\nThay $b = 3a$ vào:\n$3a + 3a = -2 \\Leftrightarrow 6a = -2 \\Leftrightarrow a = -\\frac{1}{3} \\Rightarrow b = 3\\left(-\\frac{1}{3}\\right) = -1$.\nVậy parabol là $y = -\\frac{1}{3}x^2 - x + 2$.\n\nc) Parabol có đỉnh $I(2; -2)$ nên hoành độ đỉnh là $x = 2$ và điểm $I$ thuộc parabol:\n$\\begin{cases} -\\frac{b}{2a} = 2 \\\\ a \\cdot 2^2 + b \\cdot 2 + 2 = -2 \\end{cases} \\Leftrightarrow \\begin{cases} b = -4a \\\\ 4a + 2b = -4 \\end{cases} \\Leftrightarrow \\begin{cases} b = -4a \\\\ 4a + 2(-4a) = -4 \\end{cases} \\Leftrightarrow \\begin{cases} -4a = -4 \\\\ b = -4a \\end{cases} \\Leftrightarrow \\begin{cases} a = 1 \\\\ b = -4 \\end{cases}$.\nVậy parabol là $y = x^2 - 4x + 2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện điểm thuộc đồ thị và công thức toạ độ đỉnh/trục đối xứng: $x_I = -\\frac{b}{2a}$. Thiết lập và giải hệ phương trình bậc nhất hai ẩn $a, b$.",
+      "final_answer": "$a)$ $y = 2x^2 + x + 2$; $b)$ $y = -\\frac{1}{3}x^2 - x + 2$; $c)$ $y = x^2 - 4x + 2$.",
+      "strategy_steps": [
+        "Bước 1: Thay toạ độ 2 điểm M và N để lập hệ 2 phương trình tìm a, b ở ý a.",
+        "Bước 2: Sử dụng công thức trục đối xứng -b/(2a) = -3/2 kết hợp toạ độ điểm A để tìm a, b ở ý b.",
+        "Bước 3: Sử dụng toạ độ đỉnh -b/(2a) = 2 và y(2) = -2 để tìm a, b ở ý c."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập và giải hệ phương trình xác định hệ số parabol",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm parabol ở câu a",
+              "expected_outcome": "Tìm đúng $a = 2, b = 1 \\Rightarrow y = 2x^2 + x + 2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm parabol ở câu b",
+              "expected_outcome": "Tìm đúng $a = -\\frac{1}{3}, b = -1 \\Rightarrow y = -\\frac{1}{3}x^2 - x + 2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm parabol ở câu c",
+              "expected_outcome": "Tìm đúng $a = 1, b = -4 \\Rightarrow y = x^2 - 4x + 2$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm dấu trong công thức trục đối xứng: viết $b/(2a)$ thay vì $-b/(2a)$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B16_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 16: Hàm số bậc hai",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-15-trang-14-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình parabol",
+        "đỉnh parabol",
+        "hệ phương trình ba ẩn",
+        "tìm parabol"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 16: Hàm số bậc hai. Tìm phương trình parabol y = ax^2 + bx + c có đỉnh I(-1; 2) và đi qua điểm A(1; 6). Phương pháp: lập hệ ba phương trình: -b/(2a) = -1, y(-1) = 2, y(1) = 6 để giải tìm a, b, c."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm phương trình của parabol có đỉnh $I(-1; 2)$ và đi qua điểm $A(1; 6)$.",
+      "official_solution": "Gọi phương trình của parabol là $y = ax^2 + bx + c$ ($a \\ne 0$).\n+) Parabol có đỉnh $I(-1; 2)$ nên:\n- Hoành độ đỉnh: $-\\frac{b}{2a} = -1 \\Leftrightarrow b = 2a \\Leftrightarrow 2a - b = 0$ (1)\n- Đỉnh $I$ thuộc parabol: $a(-1)^2 + b(-1) + c = 2 \\Leftrightarrow a - b + c = 2$ (2)\n+) Parabol đi qua điểm $A(1; 6)$ nên:\n$a(1)^2 + b(1) + c = 6 \\Leftrightarrow a + b + c = 6$ (3)\n\nTừ (3) và (2) trừ vế theo vế ta được:\n$(a + b + c) - (a - b + c) = 6 - 2 \\Leftrightarrow 2b = 4 \\Leftrightarrow b = 2$.\nThay $b = 2$ vào (1): $2a - 2 = 0 \\Leftrightarrow a = 1$.\nThay $a = 1, b = 2$ vào (3): $1 + 2 + c = 6 \\Leftrightarrow c = 3$.\nCác hệ số đều thỏa mãn $a = 1 \\ne 0$.\nVậy phương trình của parabol là $y = x^2 + 2x + 3$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Parabol $y = ax^2 + bx + c$ có đỉnh $I(x_I; y_I)$ thì $-\\frac{b}{2a} = x_I$ và $y(x_I) = y_I$. Giải hệ ba phương trình bậc nhất ba ẩn.",
+      "final_answer": "$y = x^2 + 2x + 3$.",
+      "strategy_steps": [
+        "Bước 1: Gọi phương trình tổng quát y = ax^2 + bx + c (a khác 0).",
+        "Bước 2: Lập hệ 3 phương trình từ toạ độ đỉnh I(-1; 2) và điểm A(1; 6).",
+        "Bước 3: Giải hệ phương trình tìm được a = 1, b = 2, c = 3 và kết luận phương trình."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập hệ phương trình ba ẩn xác định các hệ số a, b, c",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập hệ ba phương trình",
+              "expected_outcome": "Lập đúng hệ: $2a - b = 0$, $a - b + c = 2$, $a + b + c = 6$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải hệ và kết luận",
+              "expected_outcome": "Tìm ra $a = 1, b = 2, c = 3$ và kết luận $y = x^2 + 2x + 3$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm dấu khi thay $(-1)^2$: tính $-1^2 = -1$ thay vì $(-1)^2 = 1$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B16_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 16: Hàm số bậc hai",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-16-trang-14-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "dấu hệ số a b c",
+        "dấu biệt thức delta",
+        "nhận dạng đồ thị parabol",
+        "giao điểm trục toạ độ"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 16: Hàm số bậc hai. Xác định dấu của các hệ số a, b, c và biệt thức Delta = b^2 - 4ac từ đồ thị Hình 6.16. Phương pháp: bề lõm lên => a > 0; giao Oy ở phía trên gốc O => c > 0; đỉnh có hoành độ dương => -b/(2a) > 0 => b < 0; cắt Ox tại 2 điểm phân biệt => Delta > 0."
+    },
+    "raw_data": {
+      "raw_problem": "Xác định dấu của các hệ số $a, b, c$ và dấu của biệt thức $\\Delta = b^2 - 4ac$ của hàm số bậc hai $y = ax^2 + bx + c$, biết đồ thị của nó có dạng như Hình 6.16 (parabol có bề lõm quay lên trên, cắt trục tung tại điểm có tung độ dương, đỉnh nằm ở góc phần tư thứ tư với hoành độ dương, và cắt trục hoành tại hai điểm phân biệt).",
+      "official_solution": "Từ đồ thị hàm số ở Hình 6.16, ta nhận thấy:\n1. Bề lõm của parabol quay lên trên nên hệ số $a > 0$.\n2. Đồ thị cắt trục tung $Oy$ tại điểm có toạ độ $(0; c)$. Điểm này nằm phía trên trục hoành ($y > 0$), nên $c > 0$.\n3. Đỉnh của parabol có hoành độ $x_I = -\\frac{b}{2a} > 0$.\nVì $a > 0$ nên để $-\\frac{b}{2a} > 0$ thì tử số $-b > 0 \\Leftrightarrow b < 0$.\n4. Đồ thị cắt trục hoành $Ox$ tại hai điểm phân biệt, do đó phương trình $ax^2 + bx + c = 0$ có hai nghiệm phân biệt, suy ra $\\Delta > 0$.\n\nKết luận:\n$a > 0$; $b < 0$; $c > 0$ và $\\Delta > 0$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cách xác định dấu các đại lượng từ đồ thị parabol: $a$ (hướng bề lõm), $c$ (giao điểm với $Oy$), $b$ (vị trí hoành độ đỉnh so với $a$), $\\Delta$ (số giao điểm với $Ox$).",
+      "final_answer": "$a > 0, b < 0, c > 0, \\Delta > 0$.",
+      "strategy_steps": [
+        "Bước 1: Nhận xét hướng bề lõm để xác định dấu a.",
+        "Bước 2: Quan sát giao điểm với Oy để xác định dấu c.",
+        "Bước 3: Quan sát hoành độ đỉnh x_I = -b/(2a) kết hợp với dấu a để xác định dấu b.",
+        "Bước 4: Quan sát số giao điểm của đồ thị với Ox để xác định dấu Delta."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích các yếu tố hình học của đồ thị để suy ra dấu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định dấu của a và c",
+              "expected_outcome": "Khẳng định $a > 0$ và $c > 0$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định dấu của b và Delta",
+              "expected_outcome": "Khẳng định $b < 0$ và $\\Delta > 0$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm dấu của $b$: vì đỉnh nằm bên phải trục tung ($x > 0$) nên $-b/(2a) > 0 \\Rightarrow b$ và $a$ trái dấu ($b < 0$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B16_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 16: Hàm số bậc hai",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-17-trang-14-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "rào vườn hình chữ nhật",
+        "diện tích lớn nhất",
+        "hàm số bậc hai diện tích",
+        "cực trị parabol"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 16: Hàm số bậc hai. Dùng 200m hàng rào thép gai rào mảnh đất hình chữ nhật. a) Tìm công thức S(x) theo chiều rộng x; b) Tìm kích thước mảnh vườn có diện tích lớn nhất. Phương pháp: nửa chu vi là 100m => chiều dài là 100 - x; S(x) = x(100 - x) = -x^2 + 100x; GTLN tại x = 50m."
+    },
+    "raw_data": {
+      "raw_problem": "Bác Hùng dùng 200 m hàng rào dây thép gai để rào miếng đất đủ rộng thành một mảnh vườn hình chữ nhật.\na) Tìm công thức tính diện tích $S(x)$ của mảnh vườn hình chữ nhật rào được theo chiều rộng $x\\text{ (m)}$ của mảnh vườn đó.\nb) Tìm kích thước của mảnh vườn hình chữ nhật có diện tích lớn nhất có thể rào được.",
+      "official_solution": "a) Chiều dài dây thép gai $200\\text{ m}$ chính là chu vi của mảnh vườn hình chữ nhật.\nNửa chu vi của mảnh vườn là:\n$200 : 2 = 100\\text{ (m)}$.\nGọi chiều rộng của mảnh vườn là $x\\text{ (m)}$ ($0 < x < 50$ hoặc $0 < x < 100$).\nKhi đó chiều dài của mảnh vườn là: $100 - x\\text{ (m)}$.\nCông thức tính diện tích của mảnh vườn theo $x$ là:\n$S(x) = x(100 - x) = -x^2 + 100x\\text{ (m}^2\\text{)}$.\n\nb) Hàm số $S(x) = -x^2 + 100x$ là một hàm số bậc hai có hệ số $a = -1 < 0$ nên đồ thị là parabol có bề lõm quay xuống dưới.\nDiện tích $S(x)$ đạt giá trị lớn nhất tại hoành độ đỉnh của parabol:\n$x = -\\frac{b}{2a} = -\\frac{100}{2(-1)} = 50\\text{ (m)}$.\nKhi chiều rộng $x = 50\\text{ m}$ thì chiều dài mảnh vườn là $100 - 50 = 50\\text{ m}$.\nKhi đó mảnh vườn là hình vuông cạnh $50\\text{ m}$, và diện tích lớn nhất đạt được là:\n$S_{\\max} = 50 \\cdot 50 = 2\\,500\\text{ (m}^2\\text{)}$.\nVậy để diện tích mảnh vườn lớn nhất thì kích thước của mảnh vườn là $50\\text{ m} \\times 50\\text{ m}$ (mảnh vườn hình vuông có cạnh $50\\text{ m}$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô hình hóa bài toán thực tế bằng hàm số bậc hai $S(x) = -x^2 + 100x$. GTLN của hàm số bậc hai với $a < 0$ đạt tại đỉnh $x = -b/(2a)$.",
+      "final_answer": "$a)$ $S(x) = -x^2 + 100x\\text{ (m}^2\\text{)}$ với $0 < x < 100$; $b)$ Mảnh vườn có kích thước $50\\text{ m} \\times 50\\text{ m}$ (diện tích lớn nhất bằng $2\\,500\\text{ m}^2$).",
+      "strategy_steps": [
+        "Bước 1: Tính nửa chu vi 100 m và biểu diễn chiều dài 100 - x theo chiều rộng x ở ý a.",
+        "Bước 2: Thiết lập công thức diện tích S(x) = -x^2 + 100x.",
+        "Bước 3: Tìm hoành độ đỉnh x = -b/(2a) = 50 m để diện tích đạt giá trị lớn nhất ở ý b.",
+        "Bước 4: Kết luận kích thước dài, rộng và diện tích cực đại."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập hàm số bậc hai và tìm cực trị tại đỉnh parabol",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Lập công thức diện tích S(x)",
+              "expected_outcome": "Viết đúng $S(x) = -x^2 + 100x$ với điều kiện $0 < x < 100$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm kích thước để diện tích lớn nhất",
+              "expected_outcome": "Tính được $x = 50\\text{ m}$ và kết luận kích thước $50\\text{ m} \\times 50\\text{ m}$, $S_{\\max} = 2\\,500\\text{ m}^2$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm chu vi 200m thành nửa chu vi, dẫn đến viết $S(x) = x(200 - x)$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B16_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 16: Hàm số bậc hai",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-18-trang-15-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "ném bóng thẳng đứng",
+        "độ cao lớn nhất",
+        "thời gian chạm đất",
+        "hàm số bậc hai chuyển động"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 16: Hàm số bậc hai. Quả bóng ném lên từ mặt đất v0 = 14,7 m/s, độ cao h(t) = -4,9t^2 + 14,7t. a) Sau bao lâu đạt độ cao lớn nhất; b) Tìm độ cao lớn nhất; c) Sau bao lâu bóng chạm đất. Phương pháp: tìm đỉnh parabol t = -b/(2a) = 1,5s, h(1,5) = 11,025m; giải h(t) = 0."
+    },
+    "raw_data": {
+      "raw_problem": "Một quả bóng được ném lên trên theo phương thẳng đứng từ mặt đất với vận tốc ban đầu $14{,}7\\text{ m/s}$. Khi bỏ qua sức cản của không khí, độ cao của quả bóng so với mặt đất (tính bằng mét) có thể mô tả bởi phương trình:\n$h(t) = -4{,}9t^2 + 14{,}7t$.\na) Sau khi ném bao nhiêu giây thì quả bóng đạt độ cao lớn nhất?\nb) Tìm độ cao lớn nhất của quả bóng.\nc) Sau khi ném bao nhiêu giây thì quả bóng rơi chạm đất?",
+      "official_solution": "Hàm số $h(t) = -4{,}9t^2 + 14{,}7t$ là một hàm số bậc hai với biến $t$, có các hệ số $a = -4{,}9 < 0, b = 14{,}7, c = 0$.\n\na) Vì $a = -4{,}9 < 0$ nên đồ thị hàm số là parabol có bề lõm quay xuống dưới. Quả bóng đạt độ cao lớn nhất tại đỉnh của parabol, ứng với thời điểm:\n$t = -\\frac{b}{2a} = -\\frac{14{,}7}{2(-4{,}9)} = 1{,}5\\text{ (giây)}$.\nVậy sau $1{,}5$ giây kể từ khi ném thì quả bóng đạt độ cao lớn nhất.\n\nb) Độ cao lớn nhất của quả bóng là giá trị của hàm số tại $t = 1{,}5\\text{ s}$:\n$h_{\\max} = h(1{,}5) = -4{,}9 \\cdot (1{,}5)^2 + 14{,}7 \\cdot 1{,}5 = -4{,}9 \\cdot 2{,}25 + 22{,}05 = -11{,}025 + 22{,}05 = 11{,}025\\text{ (m)}$.\nVậy độ cao lớn nhất của quả bóng là $11{,}025\\text{ m}$.\n\nc) Quả bóng rơi chạm đất khi độ cao so với mặt đất bằng 0, tức là $h(t) = 0$:\n$-4{,}9t^2 + 14{,}7t = 0 \\Leftrightarrow t(-4{,}9t + 14{,}7) = 0 \\Leftrightarrow \\left[\\begin{array}{l} t = 0 \\\\ t = 3 \\end{array}\\right.$.\nThời điểm $t = 0$ là lúc bắt đầu ném bóng, thời điểm $t = 3$ là lúc bóng rơi chạm đất.\nVậy sau $3$ giây kể từ khi ném thì quả bóng rơi chạm đất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuyển động ném thẳng đứng mô hình hóa bởi hàm số bậc hai. Độ cao lớn nhất đạt tại đỉnh parabol $t = -b/(2a)$. Thời điểm chạm đất giải phương trình $h(t) = 0$.",
+      "final_answer": "$a)$ Sau $1{,}5$ giây; $b)$ Độ cao lớn nhất là $11{,}025\\text{ m}$; $c)$ Sau $3$ giây.",
+      "strategy_steps": [
+        "Bước 1: Tính thời điểm đạt độ cao cực đại bằng hoành độ đỉnh t = -b/(2a) = 1,5 s ở ý a.",
+        "Bước 2: Thay t = 1,5 s vào hàm h(t) để tính độ cao lớn nhất h_max = 11,025 m ở ý b.",
+        "Bước 3: Giải phương trình h(t) = 0 tìm nghiệm t > 0 là thời điểm bóng rơi chạm đất ở ý c."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng đỉnh parabol và giải phương trình bậc hai tìm thời điểm chạm đất",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm thời điểm đạt độ cao cực đại",
+              "expected_outcome": "Tính đúng $t = 1{,}5\\text{ s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính độ cao lớn nhất",
+              "expected_outcome": "Tính đúng $h_{\\max} = 11{,}025\\text{ m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm thời gian bóng rơi chạm đất",
+              "expected_outcome": "Giải phương trình $h(t) = 0$ tìm được $t = 3\\text{ s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy nghiệm $t = 0$ ở ý c (đây là thời điểm bắt đầu ném từ mặt đất, không phải thời điểm rơi lại xuống đất)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B16_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 16: Hàm số bậc hai",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-19-trang-15-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động hòn đá",
+        "tìm phương trình parabol",
+        "độ cao ban đầu",
+        "thời gian chạm đất"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 16: Hàm số bậc hai. Hòn đá ném lên y = -4,9t^2 + mt + n. Điểm ném cách đất 1,5m, đạt độ cao cực đại sau 1,2s. a) Tìm phương trình; b) Độ cao sau 2s; c) Thời gian rơi xuống đất. Phương pháp: n = 1,5, -m/(2*(-4,9)) = 1,2 => m = 11,76; tính y(2); giải y = 0."
+    },
+    "raw_data": {
+      "raw_problem": "Một hòn đá được ném lên trên theo phương thẳng đứng. Khi bỏ qua sức cản không khí, chuyển động của hòn đá tuân theo phương trình sau:\n$y = -4{,}9t^2 + mt + n$\nvới $m, n$ là các hằng số. Ở đây $t = 0$ là thời điểm hòn đá được ném lên, $y(t)$ là độ cao của hòn đá tại thời điểm $t$ (giây) sau khi ném và $y = 0$ ứng với lúc hòn đá chạm đất.\na) Tìm phương trình chuyển động của hòn đá, biết rằng điểm ném cách mặt đất $1{,}5\\text{ m}$ và thời gian để hòn đá đạt độ cao lớn nhất là $1{,}2$ giây sau khi ném.\nb) Tìm độ cao của hòn đá sau $2$ giây kể từ khi bắt đầu ném.\nc) Sau bao lâu kể từ khi ném, hòn đá rơi xuống mặt đất (kết quả làm tròn đến chữ số thập phân thứ hai)?",
+      "official_solution": "a) Theo giả thiết:\n- Tại thời điểm ban đầu $t = 0$, điểm ném ở độ cao $1{,}5\\text{ m}$ so với mặt đất, nên $y(0) = n = 1{,}5$.\n- Đồ thị hàm số bậc hai $y = -4{,}9t^2 + mt + 1{,}5$ là parabol có $a = -4{,}9 < 0$, đạt giá trị lớn nhất tại hoành độ đỉnh:\n$t_0 = -\\frac{b}{2a} = -\\frac{m}{2(-4{,}9)} = 1{,}2 \\Leftrightarrow m = 1{,}2 \\cdot 9{,}8 = 11{,}76$.\nVậy phương trình chuyển động của hòn đá là:\n$y = -4{,}9t^2 + 11{,}76t + 1{,}5$.\n\nb) Độ cao của hòn đá sau $2$ giây kể từ khi ném là:\n$y(2) = -4{,}9 \\cdot 2^2 + 11{,}76 \\cdot 2 + 1{,}5 = -4{,}9 \\cdot 4 + 23{,}52 + 1{,}5 = -19{,}6 + 23{,}52 + 1{,}5 = 5{,}42\\text{ (m)}$.\nVậy sau $2$ giây, hòn đá ở độ cao $5{,}42\\text{ m}$.\n\nc) Hòn đá rơi xuống mặt đất khi $y = 0$:\n$-4{,}9t^2 + 11{,}76t + 1{,}5 = 0$.\nGiải phương trình bậc hai ta được:\n$\\Delta' = (5{,}88)^2 - (-4{,}9)(1{,}5) = 34{,}5744 + 7{,}35 = 41{,}9244 > 0$.\n$t = \\frac{-5{,}88 \\pm \\sqrt{41{,}9244}}{-4{,}9} \\Rightarrow \\left[\\begin{array}{l} t \\approx 2{,}52 \\\\ t \\approx -0{,}12 \\text{ (loại vì } t > 0) \\end{array}\\right.$.\nVậy sau khoảng $2{,}52$ giây kể từ khi ném thì hòn đá rơi xuống mặt đất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định các hệ số của hàm số bậc hai từ điều kiện ban đầu $y(0)$ và hoành độ đỉnh. Giải phương trình bậc hai để tìm thời gian chuyển động.",
+      "final_answer": "$a)$ $y = -4{,}9t^2 + 11{,}76t + 1{,}5$; $b)$ $5{,}42\\text{ m}$; $c)$ Khoảng $2{,}52$ giây.",
+      "strategy_steps": [
+        "Bước 1: Tìm n = 1,5 từ độ cao ban đầu và tìm m = 11,76 từ hoành độ đỉnh t = 1,2 s ở ý a.",
+        "Bước 2: Thay t = 2 s vào phương trình chuyển động để tính độ cao y(2) = 5,42 m ở ý b.",
+        "Bước 3: Giải phương trình y = 0, loại nghiệm âm để tìm thời gian chạm đất xấp xỉ 2,52 s ở ý c."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xác định phương trình chuyển động từ đỉnh parabol và giải phương trình rơi tự do",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm phương trình chuyển động",
+              "expected_outcome": "Xác định đúng $n = 1{,}5, m = 11{,}76$ và viết $y = -4{,}9t^2 + 11{,}76t + 1{,}5$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính độ cao sau 2 giây",
+              "expected_outcome": "Tính đúng $y(2) = 5{,}42\\text{ m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm thời điểm rơi xuống đất",
+              "expected_outcome": "Giải phương trình và làm tròn đúng $t \\approx 2{,}52\\text{ s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ghi nhầm hệ số tự do $n = 15$ thay vì $1{,}5$ khi tính toán."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B16_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 16: Hàm số bậc hai",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-20-trang-15-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bài toán kinh tế",
+        "tối ưu hóa doanh thu",
+        "giá vé rạp chiếu phim",
+        "doanh thu lớn nhất",
+        "hàm số bậc hai cực trị"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 16: Hàm số bậc hai. Rạp phim giá 40k bán 300 vé/ngày, cứ giảm 10k thì tăng 100 người. a) Tìm hàm doanh thu R(x) với giá vé x nghìn đồng; b) Tìm giá vé để doanh thu lớn nhất. Phương pháp: số người là 300 + 10(40 - x) = 700 - 10x; R(x) = x(700 - 10x) = -10x^2 + 700x; đỉnh x = 35 nghìn đồng, doanh thu max 12 250 nghìn đồng."
+    },
+    "raw_data": {
+      "raw_problem": "Một rạp chiếu phim có sức chứa 1 000 người. Với giá vé là 40 000 đồng, trung bình sẽ có khoảng 300 người đến rạp xem phim mỗi ngày. Để tăng số lượng vé bán ra, rạp chiếu phim đã khảo sát thị trường và thấy rằng nếu giá vé cứ giảm 10 000 đồng thì sẽ có thêm 100 người đến rạp mỗi ngày.\na) Tìm công thức của hàm số $R(x)$ mô tả doanh thu từ tiền bán vé mỗi ngày của rạp chiếu phim khi giá vé là $x$ nghìn đồng.\nb) Tìm mức giá vé để doanh thu từ tiền bán vé mỗi ngày của rạp là lớn nhất.",
+      "official_solution": "a) Đơn vị tiền tệ: nghìn đồng.\nGọi giá vé là $x$ (nghìn đồng), điều kiện $0 < x \\le 40$.\nSố tiền giảm giá của mỗi vé so với mức giá cũ 40 nghìn đồng là: $40 - x$ (nghìn đồng).\nVì cứ giảm $10$ nghìn đồng thì tăng thêm $100$ người, nên cứ giảm $1$ nghìn đồng sẽ tăng thêm $\\frac{100}{10} = 10$ người.\nSố lượng người tăng thêm sau khi giảm giá là: $10(40 - x)$ (người).\nSố lượng người đến rạp mỗi ngày ở mức giá $x$ nghìn đồng là:\n$N(x) = 300 + 10(40 - x) = 300 + 400 - 10x = 700 - 10x$ (người).\nDoanh thu từ tiền bán vé mỗi ngày là tích của giá vé và số lượng người:\n$R(x) = x \\cdot N(x) = x(700 - 10x) = -10x^2 + 700x$ (nghìn đồng).\n\nb) Hàm số doanh thu $R(x) = -10x^2 + 700x$ là hàm số bậc hai có hệ số $a = -10 < 0$ nên đồ thị là một parabol có bề lõm quay xuống dưới.\nDo đó, doanh thu đạt giá trị lớn nhất tại hoành độ đỉnh của parabol:\n$x = -\\frac{b}{2a} = -\\frac{700}{2(-10)} = 35$ (nghìn đồng).\nKhi đó, số lượng người đến rạp là $700 - 10(35) = 350$ người (thỏa mãn sức chứa $\\le 1\\,000$ người).\nDoanh thu lớn nhất đạt được là:\n$R(35) = -10(35)^2 + 700(35) = -12\\,250 + 24\\,500 = 12\\,250$ (nghìn đồng) = $12\\,250\\,000$ đồng.\nVậy mức giá vé để doanh thu mỗi ngày đạt lớn nhất là $35\\,000$ đồng/vé (khi đó doanh thu lớn nhất là $12\\,250\\,000$ đồng/ngày)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô hình hóa doanh thu $R(x) = \\text{đơn giá} \\times \\text{số lượng} = -10x^2 + 700x$. GTLN của hàm số bậc hai đạt tại đỉnh $x = -b/(2a)$.",
+      "final_answer": "$a)$ $R(x) = -10x^2 + 700x$ (nghìn đồng); $b)$ Giá vé $35\\,000$ đồng/vé thì doanh thu đạt lớn nhất là $12\\,250\\,000$ đồng/ngày.",
+      "strategy_steps": [
+        "Bước 1: Tính số người đến rạp theo giá vé x: N(x) = 300 + 10(40 - x) = 700 - 10x ở ý a.",
+        "Bước 2: Viết công thức hàm doanh thu R(x) = x*(700 - 10x) = -10x^2 + 700x.",
+        "Bước 3: Tìm hoành độ đỉnh x = -b/(2a) = 35 nghìn đồng để doanh thu cực đại ở ý b.",
+        "Bước 4: Tính doanh thu lớn nhất R(35) = 12 250 nghìn đồng và kết luận."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập hàm số bậc hai mô tả doanh thu và tìm cực trị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Lập công thức hàm doanh thu R(x)",
+              "expected_outcome": "Viết đúng $R(x) = -10x^2 + 700x$ (nghìn đồng).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm mức giá vé và doanh thu lớn nhất",
+              "expected_outcome": "Tìm đúng giá vé $35\\,000$ đồng và doanh thu tối đa $12\\,250\\,000$ đồng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính nhầm tỉ lệ số người tăng thêm: viết $100(40 - x)$ thay vì $\\frac{100}{10}(40 - x) = 10(40 - x)$."
+      ]
+    }
+  }
+]

@@ -1,0 +1,283 @@
+[
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C07_B20_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 20: Đường thẳng trong mặt phẳng tọa độ",
+      "difficulty_level": "Nhận biết",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "song song",
+        "vuông góc",
+        "hai đường thẳng"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 7, Bài 20. Nhận biết điều kiện song song và vuông góc của hai đường thẳng."
+    },
+    "raw_data": {
+      "raw_problem": "Cho $d_1: 2x-y+1=0$ và $d_2: 4x-2y-3=0$. Hai đường thẳng này song song, trùng nhau hay cắt nhau?",
+      "official_solution": "Pháp tuyến $\\vec{n_1}=(2;-1)$, $\\vec{n_2}=(4;-2)=2\\vec{n_1}$ nên song song hoặc trùng. Vì $\\dfrac{2}{4}=\\dfrac{-1}{-2}\\ne\\dfrac{1}{-3}$ nên $d_1$ song song với $d_2$ và không trùng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hai đường thẳng song song khi pháp tuyến cùng phương nhưng khác nhau bởi hằng số tự do; trùng khi các hệ số tỉ lệ nhau hoàn toàn.",
+      "final_answer": "Song song và không trùng.",
+      "strategy_steps": [
+        "Bước 1: So sánh tỉ lệ hệ số a,b.",
+        "Bước 2: So sánh với hệ số c."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "So sánh hệ số phương trình",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tỉ lệ a,b",
+              "expected_outcome": "$\\dfrac{2}{4}=\\dfrac{-1}{-2}$ nên cùng phương.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "So với c",
+              "expected_outcome": "$\\dfrac{1}{-3}$ khác tỉ lệ nên song song không trùng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Kết luận trùng khi chỉ a,b tỉ lệ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C07_B20_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 20: Đường thẳng trong mặt phẳng tọa độ",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "vuông góc",
+        "tích vô hướng pháp tuyến"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 7, Bài 20. Kiểm tra hai đường thẳng vuông góc."
+    },
+    "raw_data": {
+      "raw_problem": "Chứng minh rằng $d_1: x+2y-1=0$ và $d_2: 2x-y+3=0$ vuông góc.",
+      "official_solution": "$\\vec{n_1}=(1;2)$, $\\vec{n_2}=(2;-1)$. $\\vec{n_1}\\cdot\\vec{n_2}=2-2=0$ nên hai pháp tuyến vuông góc, suy ra hai đường thẳng vuông góc."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hai đường thẳng vuông góc khi tích vô hướng hai vectơ pháp tuyến bằng 0 (tương đương $a_1a_2+b_1b_2=0$).",
+      "final_answer": "Hai đường thẳng vuông góc vì $1\\cdot 2+2\\cdot(-1)=0$.",
+      "strategy_steps": [
+        "Bước 1: Lấy pháp tuyến.",
+        "Bước 2: Tính tích vô hướng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tích vô hướng pháp tuyến",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Pháp tuyến",
+              "expected_outcome": "$\\vec{n_1}=(1;2)$, $\\vec{n_2}=(2;-1)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tích vô hướng",
+              "expected_outcome": "$1\\cdot 2+2\\cdot(-1)=0$ nên vuông góc.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng điều kiện song song để kết luận vuông góc."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C07_B20_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 20: Đường thẳng trong mặt phẳng tọa độ",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "giao điểm hai đường thẳng",
+        "hệ phương trình"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 7, Bài 20. Tìm giao điểm của hai đường thẳng bằng hệ phương trình."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm giao điểm của $d_1: x+y-3=0$ và $d_2: x-y+1=0$.",
+      "official_solution": "Cộng hai phương trình: $2x-2=0\\Leftrightarrow x=1$. Thay vào $d_1$: $1+y-3=0\\Leftrightarrow y=2$. Giao điểm $M(1;2)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giao điểm của hai đường thẳng là nghiệm của hệ hai phương trình tổng quát.",
+      "final_answer": "$M(1;2)$.",
+      "strategy_steps": [
+        "Bước 1: Lập hệ phương trình.",
+        "Bước 2: Giải hệ."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải hệ hai phương trình",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải hệ",
+              "expected_outcome": "Được $x=1$, $y=2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kết luận",
+              "expected_outcome": "Giao điểm là $M(1;2)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Sai dấu khi trừ hai phương trình."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C07_B20_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 20: Đường thẳng trong mặt phẳng tọa độ",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "đường thẳng song song",
+        "đi qua một điểm"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 7, Bài 20. Viết phương trình đường thẳng đi qua một điểm và song song với đường thẳng cho trước."
+    },
+    "raw_data": {
+      "raw_problem": "Viết phương trình đường thẳng đi qua $M(2;-1)$ và song song với $d: 3x-y+4=0$.",
+      "official_solution": "Đường thẳng cần tìm có dạng $3x-y+c=0$. Thay $M$: $6-(-1)+c=0\\Leftrightarrow c=-7$. Vậy $3x-y-7=0$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đường thẳng song song với $ax+by+c=0$ có dạng $ax+by+c'=0$; hệ số $c'$ xác định bởi điểm đã cho.",
+      "final_answer": "$3x-y-7=0$.",
+      "strategy_steps": [
+        "Bước 1: Giữ hệ số a,b.",
+        "Bước 2: Thay điểm để tìm c'."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Dạng song song ax+by+c'=0",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Dạng tổng quát",
+              "expected_outcome": "Lấy $3x-y+c=0$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thay điểm",
+              "expected_outcome": "Được $c=-7$, phương trình $3x-y-7=0$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy nhầm pháp tuyến vuông góc thay vì song song."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C07_B20_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 20: Đường thẳng trong mặt phẳng tọa độ",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "góc giữa hai đường thẳng",
+        "hệ số góc"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 7, Bài 20. Tính góc giữa hai đường thẳng khi biết hệ số góc."
+    },
+    "raw_data": {
+      "raw_problem": "Cho $d_1: y=2x+1$ và $d_2: y=-\\dfrac{1}{2}x+3$. Chứng minh $d_1$ vuông góc $d_2$.",
+      "official_solution": "Hệ số góc $k_1=2$, $k_2=-\\dfrac{1}{2}$. Có $k_1k_2=2\\cdot\\left(-\\dfrac{1}{2}\\right)=-1$ nên hai đường thẳng vuông góc."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hai đường thẳng có hệ số góc $k_1,k_2$ vuông góc khi $k_1k_2=-1$.",
+      "final_answer": "Vuông góc vì $k_1k_2=-1$.",
+      "strategy_steps": [
+        "Bước 1: Đọc hệ số góc.",
+        "Bước 2: Kiểm tra tích bằng -1."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Điều kiện k1*k2=-1",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Hệ số góc",
+              "expected_outcome": "$k_1=2$, $k_2=-1/2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra",
+              "expected_outcome": "$k_1k_2=-1$ nên vuông góc.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng $k_1=k_2$ để kết luận vuông góc."
+      ]
+    }
+  }
+]

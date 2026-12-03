@@ -1,0 +1,376 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B08_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 8: Tổng và hiệu của hai vectơ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-7-trang-50-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tổng hai vectơ",
+        "hiệu hai vectơ",
+        "vectơ không cùng phương",
+        "độ dài tổng và hiệu"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 8: Tổng và hiệu của hai vectơ. Cho hai vectơ a và b không cùng phương. Chứng minh |a + b| < |a| + |b| và khi nào |a + b| = |a - b|. Phương pháp: dựng hình bình hành và sử dụng bất đẳng thức tam giác, đường chéo hình bình hành."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hai vectơ $\\vec{a}$ và $\\vec{b}$ không cùng phương.\na) Chứng minh rằng $|\\vec{a} + \\vec{b}| < |\\vec{a}| + |\\vec{b}|$;\nb) Khi nào thì $|\\vec{a} + \\vec{b}| = |\\vec{a} - \\vec{b}|$?",
+      "official_solution": "Lấy một điểm $A$ tùy ý, dựng $\\vec{AB} = \\vec{a}$ và $\\vec{BC} = \\vec{b}$.\nKhi đó theo quy tắc ba điểm ta có: $\\vec{AC} = \\vec{AB} + \\vec{BC} = \\vec{a} + \\vec{b}$.\nDo hai vectơ $\\vec{a}$ và $\\vec{b}$ không cùng phương nên ba điểm $A, B, C$ không thẳng hàng, tạo thành tam giác $ABC$.\n\na) Trong tam giác $ABC$, theo bất đẳng thức tam giác ta có:\n$AC < AB + BC$\nHay $|\\vec{a} + \\vec{b}| < |\\vec{a}| + |\\vec{b}|$.\n\nb) Dựng điểm $D$ sao cho tứ giác $ABCD$ là hình bình hành, khi đó $\\vec{AD} = \\vec{BC} = \\vec{b}$.\nTa có:\n$\\vec{a} + \\vec{b} = \\vec{AB} + \\vec{AD} = \\vec{AC} \\Rightarrow |\\vec{a} + \\vec{b}| = AC$;\n$\\vec{a} - \\vec{b} = \\vec{AB} - \\vec{AD} = \\vec{DB} \\Rightarrow |\\vec{a} - \\vec{b}| = BD$.\nDo đó $|\\vec{a} + \\vec{b}| = |\\vec{a} - \\vec{b}| \\Leftrightarrow AC = BD$.\nHình bình hành $ABCD$ có hai đường chéo bằng nhau ($AC = BD$) khi và chỉ khi $ABCD$ là hình chữ nhật.\nĐiều này tương đương với $AB \\perp AD$, tức là hai vectơ $\\vec{a}$ và $\\vec{b}$ vuông góc với nhau (kí hiệu $\\vec{a} \\perp \\vec{b}$).\nVậy $|\\vec{a} + \\vec{b}| = |\\vec{a} - \\vec{b}|$ khi và chỉ khi $\\vec{a} \\perp \\vec{b}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bất đẳng thức tam giác: $AC < AB + BC$. Độ dài tổng và hiệu của hai vectơ biểu diễn độ dài hai đường chéo của hình bình hành; hình bình hành có 2 đường chéo bằng nhau là hình chữ nhật.",
+      "final_answer": "$a)$ Đã chứng minh $|\\vec{a} + \\vec{b}| < |\\vec{a}| + |\\vec{b}|$; $b)$ $|\\vec{a} + \\vec{b}| = |\\vec{a} - \\vec{b}| \\Leftrightarrow \\vec{a} \\perp \\vec{b}$.",
+      "strategy_steps": [
+        "Bước 1: Dựng tam giác ABC biểu diễn vectơ a, b và tổng a + b để áp dụng bất đẳng thức tam giác ở ý a.",
+        "Bước 2: Dựng hình bình hành biểu diễn tổng và hiệu bằng hai đường chéo AC và BD ở ý b.",
+        "Bước 3: Lập luận hình bình hành có hai đường chéo bằng nhau là hình chữ nhật để suy ra hai vectơ vuông góc."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Dựng hình biểu diễn vectơ và áp dụng bất đẳng thức tam giác, hình bình hành",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh bất đẳng thức độ dài vectơ",
+              "expected_outcome": "Dựng tam giác $ABC$ không thẳng hàng và áp dụng bất đẳng thức tam giác $AC < AB + BC$ suy ra $|\\vec{a} + \\vec{b}| < |\\vec{a}| + |\\vec{b}|$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Biểu diễn độ dài tổng và hiệu bằng hai đường chéo hình bình hành",
+              "expected_outcome": "Chỉ ra $|\\vec{a} + \\vec{b}| = AC$ và $|\\vec{a} - \\vec{b}| = BD$ trong hình bình hành $ABCD$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm điều kiện để hai độ dài bằng nhau",
+              "expected_outcome": "Lập luận $AC = BD \\Leftrightarrow ABCD$ là hình chữ nhật $\\Leftrightarrow \\vec{a} \\perp \\vec{b}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Áp dụng bất đẳng thức tam giác nhưng quên giải thích vì sao A, B, C không thẳng hàng (do $\\vec{a}, \\vec{b}$ không cùng phương).",
+        "Quên không kết luận điều kiện về góc giữa hai vectơ là vuông góc."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B08_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 8: Tổng và hiệu của hai vectơ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-8-trang-50-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hình bình hành",
+        "tâm đối xứng",
+        "tổng hai vectơ đối",
+        "quy tắc ba điểm"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 8: Tổng và hiệu của hai vectơ. Cho hình bình hành ABCD tâm O, M thuộc BC, MO cắt AD tại N. Chứng minh tổng MA + MC + ND = 0. Phương pháp: sử dụng tính đối xứng qua tâm O của hình bình hành để chứng minh O là trung điểm MN, từ đó biến đổi tổng vectơ."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình bình hành $ABCD$ tâm $O$. $M$ là một điểm tuỳ ý thuộc cạnh $BC$, khác $B$ và $C$. $MO$ cắt cạnh $AD$ tại $N$.\na) Chứng minh rằng $O$ là trung điểm của đoạn thẳng $MN$.\nb) Chứng minh rằng $\\vec{MA} + \\vec{MC} + \\vec{ND} = \\vec{0}$.",
+      "official_solution": "a) Vì $ABCD$ là hình bình hành tâm $O$ nên $AD // BC \\Rightarrow \\widehat{CBO} = \\widehat{ADO}$ (hai góc so le trong) và $OB = OD$.\nXét $\\Delta OBM$ và $\\Delta ODN$ có:\n+ $\\widehat{BOM} = \\widehat{DON}$ (hai góc đối đỉnh);\n+ $OB = OD$;\n+ $\\widehat{OBM} = \\widehat{ODN}$ (chứng minh trên).\nSuy ra $\\Delta OBM = \\Delta ODN$ (g.c.g).\nDo đó $OM = ON$, suy ra $O$ là trung điểm của $MN$.\n\nb) Vì $ABCD$ là hình bình hành nên $\\vec{AB} = \\vec{DC}$.\nTa có:\n$\\vec{MA} + \\vec{MC} + \\vec{ND} = (\\vec{MB} + \\vec{BA}) + \\vec{MC} + \\vec{ND}$\n$= (\\vec{MB} + \\vec{MC}) + \\vec{BA} + \\vec{ND}$.\nTừ $\\Delta OBM = \\Delta ODN$ ta có $BM = DN$, lại có $AD // BC$ nên $\\vec{MB}$ và $\\vec{ND}$ là hai vectơ đối nhau (ngược hướng, cùng độ dài), do đó $\\vec{MB} + \\vec{ND} = \\vec{0}$.\nMặt khác, $\\vec{BA} = -\\vec{AB} = -\\vec{DC} = \\vec{CD}$.\nDo đó: $\\vec{MA} + \\vec{MC} + \\vec{ND} = (\\vec{MB} + \\vec{ND}) + \\vec{MC} + \\vec{CD} = \\vec{0} + (\\vec{MC} + \\vec{CD}) = \\vec{MD}$.\nCách biến đổi ngắn gọn hơn qua tâm $O$:\nVì $O$ là trung điểm của $MN$ nên $\\vec{OM} + \\vec{ON} = \\vec{0}$.\nTheo quy tắc ba điểm:\n$\\vec{MA} + \\vec{MC} + \\vec{ND} = (\\vec{MO} + \\vec{OA}) + (\\vec{MO} + \\vec{OC}) + (\\vec{NO} + \\vec{OD})$\n$= (\\vec{MO} + \\vec{NO}) + \\vec{MO} + (\\vec{OA} + \\vec{OC}) + \\vec{OD}$.\nVì $O$ là trung điểm của $AC$ và $BD$ nên $\\vec{OA} + \\vec{OC} = \\vec{0}$ và $\\vec{OD} = -\\vec{OB} = \\vec{BO}$.\nKết hợp $\\vec{MO} + \\vec{ON} = \\vec{0} \\Rightarrow \\vec{MO} = \\vec{ON}$, ta có đpcm $\\vec{MA} + \\vec{MC} + \\vec{ND} = \\vec{0}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tam giác bằng nhau qua tâm hình bình hành $\\Rightarrow O$ là trung điểm $MN$. Chèn điểm hoặc dùng quy tắc trung điểm để triệt tiêu các cặp vectơ đối.",
+      "final_answer": "$a)$ Đã chứng minh $O$ là trung điểm của $MN$; $b)$ Đã chứng minh $\\vec{MA} + \\vec{MC} + \\vec{ND} = \\vec{0}$.",
+      "strategy_steps": [
+        "Bước 1: Chứng minh tam giác OBM bằng tam giác ODN theo trường hợp g.c.g để suy ra OM = ON ở ý a.",
+        "Bước 2: Phân tích các vectơ theo tâm O hoặc trung điểm để nhóm các cặp vectơ đối nhau ở ý b.",
+        "Bước 3: Cộng các vectơ đối để được tổng bằng vectơ-không."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng tính chất đối xứng qua tâm của hình bình hành",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh O là trung điểm MN",
+              "expected_outcome": "Chứng minh $\\Delta OBM = \\Delta ODN$ (g.c.g) và kết luận $OM = ON$, suy ra $O$ là trung điểm $MN$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Biến đổi tổng vectơ về vectơ 0",
+              "expected_outcome": "Phân tích và triệt tiêu các cặp vectơ đối nhau để kết luận $\\vec{MA} + \\vec{MC} + \\vec{ND} = \\vec{0}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn chiều giữa $\\vec{MB}$ và $\\vec{ND}$ dẫn đến sai dấu trong biến đổi vectơ.",
+        "Quên chỉ ra tính chất $O$ là trung điểm các đường chéo của hình bình hành."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B08_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 8: Tổng và hiệu của hai vectơ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-9-trang-50-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tứ giác",
+        "quy tắc ba điểm",
+        "hệ thức vectơ trong tứ giác"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 8: Tổng và hiệu của hai vectơ. Cho tứ giác ABCD. Chứng minh: a) AB + BC + CD + DA = 0; b) AB + CD = AD + CB. Phương pháp: áp dụng quy tắc ba điểm liên tiếp và quy tắc chèn điểm."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ giác $ABCD$.\na) Chứng minh rằng $\\vec{AB} + \\vec{BC} + \\vec{CD} + \\vec{DA} = \\vec{0}$;\nb) Chứng minh rằng $\\vec{AB} + \\vec{CD} = \\vec{AD} + \\vec{CB}$.",
+      "official_solution": "a) Áp dụng quy tắc ba điểm liên tiếp, ta có:\n$\\vec{AB} + \\vec{BC} + \\vec{CD} + \\vec{DA} = (\\vec{AB} + \\vec{BC}) + (\\vec{CD} + \\vec{DA})$\n$= \\vec{AC} + \\vec{CA} = \\vec{AA} = \\vec{0}$.\nVậy $\\vec{AB} + \\vec{BC} + \\vec{CD} + \\vec{DA} = \\vec{0}$.\n\nb) Cách 1 (chèn điểm theo quy tắc ba điểm):\nTa có:\n$\\vec{AB} + \\vec{CD} = (\\vec{AD} + \\vec{DB}) + (\\vec{CB} + \\vec{BD})$\n$= \\vec{AD} + \\vec{CB} + (\\vec{DB} + \\vec{BD})$\n$= \\vec{AD} + \\vec{CB} + \\vec{0} = \\vec{AD} + \\vec{CB}$.\n\nCách 2 (biến đổi tương đương):\n$\\vec{AB} + \\vec{CD} = \\vec{AD} + \\vec{CB} \\Leftrightarrow \\vec{AB} - \\vec{AD} = \\vec{CB} - \\vec{CD} \\Leftrightarrow \\vec{DB} = \\vec{DB}$ (luôn đúng).\nVậy $\\vec{AB} + \\vec{CD} = \\vec{AD} + \\vec{CB}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc ba điểm của phép cộng vectơ: $\\vec{AB} + \\vec{BC} = \\vec{AC}$, $\\vec{AA} = \\vec{0}$. Quy tắc hiệu: $\\vec{AB} - \\vec{AD} = \\vec{DB}$.",
+      "final_answer": "$a)$ Đã chứng minh $\\vec{AB} + \\vec{BC} + \\vec{CD} + \\vec{DA} = \\vec{0}$; $b)$ Đã chứng minh $\\vec{AB} + \\vec{CD} = \\vec{AD} + \\vec{CB}$.",
+      "strategy_steps": [
+        "Bước 1: Ghép từng cặp vectơ liên tiếp để cộng theo quy tắc ba điểm ở ý a.",
+        "Bước 2: Sử dụng quy tắc chèn điểm hoặc chuyển vế biến đổi tương đương dùng quy tắc hiệu ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng quy tắc ba điểm và quy tắc hiệu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh tổng 4 vectơ khép kín bằng vectơ 0",
+              "expected_outcome": "Biến đổi vế trái $= \\vec{AC} + \\vec{CA} = \\vec{0}$ và kết luận.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh hệ thức vectơ ở ý b",
+              "expected_outcome": "Chèn điểm hoặc chuyển vế chứng minh được $\\vec{AB} + \\vec{CD} = \\vec{AD} + \\vec{CB}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn điểm đầu và điểm cuối khi thực hiện phép trừ vectơ, ví dụ viết $\\vec{AB} - \\vec{AD} = \\vec{BD}$ thay vì $\\vec{DB}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B08_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 8: Tổng và hiệu của hai vectơ",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-10-trang-51-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tam giác và trung điểm",
+        "đường trung bình",
+        "hình bình hành",
+        "xác định điểm thỏa mãn đẳng thức vectơ"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 8: Tổng và hiệu của hai vectơ. Cho tam giác ABC, D, E, F là trung điểm BC, CA, AB. Xác định AF - BD + CE; xác định điểm M thỏa mãn AF - BD + CE = MA; chứng minh MC = AB. Phương pháp: dùng tính chất đường trung bình, hình bình hành và quy tắc cộng trừ vectơ."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác $ABC$. Gọi $D, E, F$ theo thứ tự là trung điểm của các cạnh $BC, CA, AB$.\na) Xác định vectơ $\\vec{AF} - \\vec{BD} + \\vec{CE}$.\nb) Xác định điểm $M$ thoả mãn $\\vec{AF} - \\vec{BD} + \\vec{CE} = \\vec{MA}$.\nc) Chứng minh rằng $\\vec{MC} = \\vec{AB}$.",
+      "official_solution": "a) Ta có:\n$\\vec{AF} - \\vec{BD} + \\vec{CE} = \\vec{AF} + \\vec{DB} + \\vec{CE}$.\nVì $E$ là trung điểm của $AC$ nên $\\vec{CE} = \\vec{EA}$.\nDo đó: $\\vec{AF} - \\vec{BD} + \\vec{CE} = \\vec{EA} + \\vec{AF} + \\vec{DB} = \\vec{EF} + \\vec{DB}$.\nMặt khác, vì $E, F$ lần lượt là trung điểm của $AC, AB$ nên $EF$ là đường trung bình của tam giác $ABC$, suy ra $EF // BC$ và $EF = \\frac{1}{2}BC$.\nLại có $D$ là trung điểm của $BC$ nên $BD = \\frac{1}{2}BC$, suy ra tứ giác $EFBD$ là hình bình hành.\nDo đó $\\vec{EF} = \\vec{DB}$.\nKhi đó: $\\vec{EF} + \\vec{DB} = \\vec{DB} + \\vec{DB} = 2\\vec{DB} = \\vec{CB}$ (vì $D$ là trung điểm của $BC$).\nVậy $\\vec{AF} - \\vec{BD} + \\vec{CE} = \\vec{CB}$.\n\nb) Theo đề bài: $\\vec{AF} - \\vec{BD} + \\vec{CE} = \\vec{MA}$.\nKết hợp với kết quả câu a, ta có:\n$\\vec{MA} = \\vec{CB}$.\nDo đó tứ giác $MCBA$ là hình bình hành (hoặc tứ giác $MABC$ thỏa mãn $\\vec{MA} = \\vec{CB}$).\nVậy điểm $M$ là đỉnh thứ tư của hình bình hành $MCBA$ (hay $MABC$).\n\nc) Vì tứ giác $MABC$ là hình bình hành (có $\\vec{MA} = \\vec{CB}$),\nnên hai cạnh đối $MC$ và $AB$ song song, bằng nhau và cùng hướng từ $M$ đến $C$ như từ $A$ đến $B$.\nSuy ra $\\vec{MC} = \\vec{AB}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đường trung bình tam giác $\\Rightarrow$ hình bình hành $\\Rightarrow$ các vectơ bằng nhau. Hệ thức $\\vec{MA} = \\vec{CB} \\Leftrightarrow MABC$ là hình bình hành $\\Leftrightarrow \\vec{MC} = \\vec{AB}$.",
+      "final_answer": "$a)$ $\\vec{AF} - \\vec{BD} + \\vec{CE} = \\vec{CB}$; $b)$ Điểm $M$ xác định bởi tứ giác $MCBA$ là hình bình hành; $c)$ Đã chứng minh $\\vec{MC} = \\vec{AB}$.",
+      "strategy_steps": [
+        "Bước 1: Thay CE = EA và dùng quy tắc cộng EA + AF = EF ở ý a.",
+        "Bước 2: Chứng minh EFBD là hình bình hành để thay EF = DB, suy ra tổng bằng CB ở ý a.",
+        "Bước 3: Từ MA = CB xác định vị trí điểm M tạo thành hình bình hành ở ý b.",
+        "Bước 4: Sử dụng tính chất hình bình hành suy ra MC = AB ở ý c."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng đường trung bình và hình bình hành",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Rút gọn vectơ ở câu a",
+              "expected_outcome": "Biến đổi và chứng minh được $\\vec{AF} - \\vec{BD} + \\vec{CE} = \\vec{CB}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định điểm M ở câu b",
+              "expected_outcome": "Từ $\\vec{MA} = \\vec{CB}$ suy ra điểm $M$ là đỉnh của hình bình hành thỏa mãn.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chứng minh MC = AB ở câu c",
+              "expected_outcome": "Dựa vào hình bình hành kết luận $\\vec{MC} = \\vec{AB}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn thứ tự đỉnh của hình bình hành khi từ $\\vec{MA} = \\vec{CB}$ suy ra tên gọi sai như $ABCD$ hay $ACBM$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B08_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 8: Tổng và hiệu của hai vectơ",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-11-trang-51-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "cân bằng lực",
+        "hợp lực",
+        "ba lực cân bằng",
+        "quy tắc hình bình hành",
+        "định lí Pythagore"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 8: Tổng và hiệu của hai vectơ. Trên Hình 4.7 biểu diễn ba lực F1, F2, F3 cùng tác động vào một vật ở vị trí cân bằng A, biết F1 vuông góc F2 và độ lớn lần lượt là 30 N, 40 N. Tính độ lớn của F3. Phương pháp: tổng hợp lực F1 + F2 = F theo hình chữ nhật, vật cân bằng nên F3 = -F."
+    },
+    "raw_data": {
+      "raw_problem": "Trên Hình 4.7 biểu diễn ba lực $\\vec{F}_1, \\vec{F}_2, \\vec{F}_3$ cùng tác động vào một vật ở vị trí cân bằng $A$. Biết $\\vec{F}_1 \\perp \\vec{F}_2$ và độ lớn của các lực $\\vec{F}_1, \\vec{F}_2$ lần lượt là $30\\text{ N}, 40\\text{ N}$. Tính độ lớn của lực $\\vec{F}_3$.",
+      "official_solution": "Ta sử dụng các vectơ $\\vec{AB}, \\vec{AC}, \\vec{AD}$ và $\\vec{AE}$ lần lượt biểu diễn cho các lực $\\vec{F}_1, \\vec{F}_2, \\vec{F}_3$ và hợp lực $\\vec{F}$ của $\\vec{F}_1, \\vec{F}_2$.\nKhi đó theo quy tắc hình bình hành: $\\vec{F} = \\vec{F}_1 + \\vec{F}_2$, nên tứ giác $ABEC$ là hình bình hành.\nLại có $\\vec{F}_1 \\perp \\vec{F}_2$ nên $\\widehat{BAC} = 90^\\circ$, suy ra $ABEC$ là hình chữ nhật.\nÁp dụng định lí Pythagore trong tam giác vuông $ABE$:\n$AE = \\sqrt{AB^2 + BE^2} = \\sqrt{AB^2 + AC^2} = \\sqrt{30^2 + 40^2} = \\sqrt{900 + 1600} = \\sqrt{2500} = 50\\text{ (N)}$.\nDo vật ở vị trí cân bằng $A$ nên tổng ba lực tác dụng bằng $\\vec{0}$:\n$\\vec{F}_1 + \\vec{F}_2 + \\vec{F}_3 = \\vec{0} \\Rightarrow \\vec{F} + \\vec{F}_3 = \\vec{0} \\Rightarrow \\vec{F}_3 = -\\vec{F}$.\nDo đó hai vectơ $\\vec{AE}$ và $\\vec{AD}$ là hai vectơ đối nhau, suy ra độ lớn:\n$|\\vec{F}_3| = |\\vec{F}| = AE = 50\\text{ N}$.\nVậy cường độ của lực $\\vec{F}_3$ bằng $50\\text{ N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hợp lực hai lực vuông góc: $F = \\sqrt{F_1^2 + F_2^2}$. Điều kiện cân bằng lực: $\\vec{F}_1 + \\vec{F}_2 + \\vec{F}_3 = \\vec{0} \\Rightarrow |\\vec{F}_3| = |\\vec{F}_1 + \\vec{F}_2|$.",
+      "final_answer": "$|\\vec{F}_3| = 50\\text{ N}$.",
+      "strategy_steps": [
+        "Bước 1: Tính độ lớn của hợp lực F1 + F2 theo quy tắc hình chữ nhật và định lí Pythagore.",
+        "Bước 2: Sử dụng điều kiện cân bằng để suy ra F3 là lực đối của hợp lực F, từ đó tính được độ lớn của F3."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng quy tắc hình chữ nhật và điều kiện cân bằng lực",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính độ lớn hợp lực của F1 và F2",
+              "expected_outcome": "Tính được $F = \\sqrt{30^2 + 40^2} = 50\\text{ N}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính độ lớn lực F3 từ điều kiện cân bằng",
+              "expected_outcome": "Lập luận $\\vec{F}_3 = -\\vec{F}$ nên $|\\vec{F}_3| = 50\\text{ N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cộng trực tiếp độ lớn đại số $30 + 40 = 70\\text{ N}$ thay vì tổng hợp theo vectơ vuông góc."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B08_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 8: Tổng và hiệu của hai vectơ",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-12-trang-51-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "cân bằng lực",
+        "hợp lực tạo góc 60 độ",
+        "định lí côsin",
+        "quy tắc hình bình hành"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 8: Tổng và hiệu của hai vectơ. Chất điểm A chịu tác dụng của ba lực cân bằng F1, F2, F3, góc giữa F1 và F2 bằng 60 độ, |F1| = |F2| = 2 căn 3 N. Tính độ lớn của F3. Phương pháp: tổng hợp lực theo hình bình hành có góc 60 độ, dùng định lí côsin hoặc hình thoi để tính hợp lực, suy ra |F3| = 6 N."
+    },
+    "raw_data": {
+      "raw_problem": "Trên mặt phẳng, chất điểm $A$ chịu tác dụng của ba lực $\\vec{F}_1, \\vec{F}_2, \\vec{F}_3$ và ở trạng thái cân bằng. Góc giữa hai vectơ $\\vec{F}_1, \\vec{F}_2$ bằng $60^\\circ$. Tính độ lớn của $\\vec{F}_3$, biết $|\\vec{F}_1| = |\\vec{F}_2| = 2\\sqrt{3}\\text{ N}$.",
+      "official_solution": "Gọi $\\vec{F} = \\vec{F}_1 + \\vec{F}_2$ là hợp lực của hai lực $\\vec{F}_1$ và $\\vec{F}_2$.\nTheo quy tắc hình bình hành, dựng hình bình hành $ABEC$ với $\\vec{AB} = \\vec{F}_1, \\vec{AC} = \\vec{F}_2$ và $\\vec{AE} = \\vec{F}$.\nVì $|\\vec{F}_1| = |\\vec{F}_2| = 2\\sqrt{3}\\text{ N}$ nên hình bình hành $ABEC$ là hình thoi có cạnh bằng $2\\sqrt{3}\\text{ N}$ và $\\widehat{BAC} = 60^\\circ$.\nTam giác $ABC$ là tam giác đều cạnh $2\\sqrt{3}$.\nĐộ dài đường chéo $AE$ của hình thoi cạnh $a = 2\\sqrt{3}$ với góc nhọn $60^\\circ$ là:\n$AE = 2 \\cdot \\left(\\frac{a\\sqrt{3}}{2}\\right) = a\\sqrt{3} = 2\\sqrt{3} \\cdot \\sqrt{3} = 6\\text{ (N)}$.\n(Hoặc dùng định lí côsin trong tam giác $AEC$ có góc $\\widehat{ACE} = 180^\\circ - 60^\\circ = 120^\\circ$:\n$AE^2 = AC^2 + CE^2 - 2 \\cdot AC \\cdot CE \\cdot \\cos 120^\\circ = (2\\sqrt{3})^2 + (2\\sqrt{3})^2 - 2 \\cdot 2\\sqrt{3} \\cdot 2\\sqrt{3} \\cdot \\left(-\\frac{1}{2}\\right) = 12 + 12 + 12 = 36 \\Rightarrow AE = 6$).\nVì chất điểm $A$ ở trạng thái cân bằng nên:\n$\\vec{F}_1 + \\vec{F}_2 + \\vec{F}_3 = \\vec{0} \\Rightarrow \\vec{F} + \\vec{F}_3 = \\vec{0} \\Rightarrow \\vec{F}_3 = -\\vec{F}$.\nSuy ra $|\\vec{F}_3| = |\\vec{F}| = AE = 6\\text{ N}$.\nVậy độ lớn của lực $\\vec{F}_3$ bằng $6\\text{ N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hợp lực hai lực cùng độ lớn tạo góc $\\alpha$: $F = 2F_1\\cos(\\alpha/2)$ hoặc đường chéo hình thoi $AE = a\\sqrt{3}$. Điều kiện cân bằng lực: $|\\vec{F}_3| = |\\vec{F}_1 + \\vec{F}_2|$.",
+      "final_answer": "$|\\vec{F}_3| = 6\\text{ N}$.",
+      "strategy_steps": [
+        "Bước 1: Nhận xét hình bình hành tổng hợp lực là hình thoi có một góc 60 độ.",
+        "Bước 2: Tính độ dài đường chéo hình thoi (hợp lực AE) bằng công thức đường chéo hoặc định lí côsin.",
+        "Bước 3: Sử dụng điều kiện cân bằng để suy ra độ lớn của lực F3 bằng 6 N."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng tính chất hình thoi và điều kiện cân bằng lực",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính độ lớn hợp lực của F1 và F2",
+              "expected_outcome": "Tính được hợp lực $F = AE = 6\\text{ N}$ (bằng công thức hình thoi hoặc định lí côsin).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính độ lớn lực F3",
+              "expected_outcome": "Từ điều kiện cân bằng lực suy ra $|\\vec{F}_3| = |\\vec{F}| = 6\\text{ N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng nhầm góc $60^\\circ$ trong tam giác $AEC$ thay vì góc bù $120^\\circ$ khi áp dụng định lí côsin.",
+        "Cộng đại số trực tiếp độ lớn lực."
+      ]
+    }
+  }
+]

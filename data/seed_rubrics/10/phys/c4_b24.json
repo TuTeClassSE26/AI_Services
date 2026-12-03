@@ -1,0 +1,532 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B24_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 24: Công suất",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-24-1-trang-45-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "công suất",
+        "công cơ học",
+        "thời gian thực hiện công",
+        "công thức tính công suất"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 24: Công suất. Câu hỏi trắc nghiệm nhận biết công thức định nghĩa công suất khi lực sinh công A trong khoảng thời gian t. Phương pháp: công suất bằng công thực hiện chia cho thời gian thực hiện công, P = A / t."
+    },
+    "raw_data": {
+      "raw_problem": "Gọi A là công mà một lực đã sinh ra trong thời gian t để vật đi được quãng đường s. Công suất là",
+      "options": {
+        "A": "$\\mathcal{P} = \\frac{A}{t}$.",
+        "B": "$\\mathcal{P} = \\frac{t}{A}$.",
+        "C": "$\\mathcal{P} = \\frac{A}{s}$.",
+        "D": "$\\mathcal{P} = \\frac{s}{A}$."
+      },
+      "official_solution": "Đáp án đúng là: A. Công suất: $\\mathcal{P} = \\frac{A}{t}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công suất là đại lượng đặc trưng cho tốc độ sinh công, được xác định bằng công sinh ra trong một đơn vị thời gian: $\\mathcal{P} = \\frac{A}{t}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $\\mathcal{P} = \\frac{A}{t}$.",
+      "explanation": "Theo định nghĩa, công suất $\\mathcal{P}$ là tỉ số giữa công thực hiện $A$ và khoảng thời gian $t$ thực hiện công đó: $\\mathcal{P} = \\frac{A}{t}$.",
+      "common_pitfalls": [
+        "Lấy nghịch đảo $\\frac{t}{A}$ hoặc nhầm lẫn chia cho quãng đường $s$ thay vì thời gian $t$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B24_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 24: Công suất",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-24-2-trang-45-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đơn vị công suất",
+        "Watt",
+        "Joule trên giây",
+        "hệ SI"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 24: Công suất. Câu hỏi trắc nghiệm nhận biết mối quan hệ đơn vị: 1 W bằng bao nhiêu. Phương pháp: 1 W = 1 J / 1 s = 1 J/s."
+    },
+    "raw_data": {
+      "raw_problem": "$1\\ \\text{W}$ bằng",
+      "options": {
+        "A": "$1\\ \\text{J}\\cdot\\text{s}$.",
+        "B": "$1\\ \\text{J/s}$.",
+        "C": "$10\\ \\text{J}\\cdot\\text{s}$.",
+        "D": "$10\\ \\text{J/s}$."
+      },
+      "official_solution": "Đáp án đúng là: B. Vì $\\mathcal{P} = \\frac{A}{t} \\Leftrightarrow 1\\ \\text{W} = \\frac{1\\ \\text{J}}{1\\ \\text{s}} = 1\\ \\text{J/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đơn vị đo công suất trong hệ SI là Oát (Watt, kí hiệu W): $1\\ \\text{W} = 1\\ \\text{J/s}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $1\\ \\text{J/s}$.",
+      "explanation": "Từ công thức $\\mathcal{P} = \\frac{A}{t}$, đơn vị của công suất là Joule trên giây $(\\text{J/s})$, được gọi là Watt $(\\text{W})$: $1\\ \\text{W} = 1\\ \\text{J/s}$.",
+      "common_pitfalls": [
+        "Nhầm phép chia thành phép nhân $(\\text{J}\\cdot\\text{s})$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B24_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 24: Công suất",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-24-3-trang-45-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "điều kiện sinh công",
+        "vật không chuyển động",
+        "quãng đường bằng không",
+        "công bằng không"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 24: Công suất. Câu hỏi trắc nghiệm kiểm tra điều kiện sinh công khi có lực tác dụng nhưng vật không chuyển động. Phương pháp: quãng đường dịch chuyển s = 0 nên công thực hiện A = 0 (lực không sinh công)."
+    },
+    "raw_data": {
+      "raw_problem": "Một lực tác dụng vào một vật nhưng vật đó không chuyển động. Điều này có nghĩa là",
+      "options": {
+        "A": "lực đã sinh công.",
+        "B": "lực không sinh công.",
+        "C": "lực đã sinh công suất.",
+        "D": "lực không sinh công suất."
+      },
+      "official_solution": "Đáp án đúng là: B. Lực tác dụng vào vật nhưng vật đó không chuyển động, nên lực trong trường hợp này không sinh công."
+    },
+    "distilled_rubric": {
+      "core_concept": "Để lực thực hiện công cơ học thì điểm đặt của lực phải dịch chuyển ($s > 0$). Nếu vật đứng yên ($s = 0$) thì lực không sinh công ($A = 0$).",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: lực không sinh công.",
+      "explanation": "Công cơ học được xác định bởi $A = F \\cdot s \\cdot \\cos\\alpha$. Khi vật không chuyển động thì $s = 0$, dẫn đến công $A = 0$, tức là lực không sinh công.",
+      "common_pitfalls": [
+        "Nghĩ rằng chỉ cần có lực tác dụng là đã sinh công cơ học."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B24_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 24: Công suất",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-24-4-trang-46-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "công suất toàn phần",
+        "công suất có ích",
+        "hiệu suất động cơ",
+        "kéo thùng than"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 24: Công suất. Bài toán kéo thùng than 400 kg từ độ sâu 200 m trong 2 phút với hiệu suất 80%. Yêu cầu tính công suất toàn phần. Phương pháp: tính công suất có ích P_ci = mgh/t, sau đó tính P_tp = P_ci / H."
+    },
+    "raw_data": {
+      "raw_problem": "Một động cơ điện được thiết kế để kéo một thùng than nặng $400\\ \\text{kg}$ từ dưới mỏ có độ sâu $200\\ \\text{m}$ lên mặt đất trong thời gian $2\\ \\text{phút}$. Hiệu suất của động cơ là $80\\%$. Công suất toàn phần của động cơ là",
+      "options": {
+        "A": "$8,2\\ \\text{kW}$.",
+        "B": "$6,5\\ \\text{kW}$.",
+        "C": "$82\\ \\text{kW}$.",
+        "D": "$65\\ \\text{kW}$."
+      },
+      "official_solution": "Đáp án đúng là: A. Lực kéo có độ lớn tối thiểu bằng trọng lượng của vật: $F = P = mg$. Đổi $2\\ \\text{phút} = 120\\ \\text{s}$. Công suất có ích: $\\mathcal{P}_{ci} = \\frac{A}{t} = \\frac{mgh}{t} = \\frac{400 \\cdot 9,8 \\cdot 200}{120} \\approx 6533,3\\ \\text{W}$. Công suất toàn phần của động cơ: $\\mathcal{P}_{tp} = \\frac{\\mathcal{P}_{ci}}{H} = \\frac{6533,3}{0,8} \\approx 8166,7\\ \\text{W} \\approx 8,2\\ \\text{kW}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối liên hệ giữa công suất có ích, công suất toàn phần và hiệu suất: $\\mathcal{P}_{ci} = \\frac{mgh}{t}$, $\\mathcal{P}_{tp} = \\frac{\\mathcal{P}_{ci}}{H}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $8,2\\ \\text{kW}$.",
+      "explanation": "Đổi $t = 2\\ \\text{phút} = 120\\ \\text{s}$. Công suất có ích để nâng đều thùng than là $\\mathcal{P}_{ci} = \\frac{mgh}{t} = \\frac{400 \\cdot 9,8 \\cdot 200}{120} \\approx 6533,3\\ \\text{W}$. Công suất toàn phần của động cơ là $\\mathcal{P}_{tp} = \\frac{\\mathcal{P}_{ci}}{H} = \\frac{6533,3}{0,8} \\approx 8166,7\\ \\text{W} \\approx 8,2\\ \\text{kW}$.",
+      "common_pitfalls": [
+        "Quên đổi thời gian $2\\ \\text{phút}$ ra $120\\ \\text{s}$.",
+        "Nhân với hiệu suất thay vì chia cho hiệu suất (lấy $\\mathcal{P}_{ci} \\cdot 80\\%$ thay vì $\\mathcal{P}_{ci} / 0,8$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B24_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 24: Công suất",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-24-5-trang-46-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "thời gian thắp sáng",
+        "bóng đèn sợi đốt",
+        "năng lượng tiêu thụ",
+        "công suất"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 24: Công suất. Bài toán tính thời gian thắp sáng bóng đèn 100 W khi tiêu thụ năng lượng 1000 J. Phương pháp: dùng công thức t = A / P."
+    },
+    "raw_data": {
+      "raw_problem": "Một bóng đèn sợi đốt có công suất $100\\ \\text{W}$ tiêu thụ năng lượng $1000\\ \\text{J}$, thời gian thắp sáng bóng đèn là:",
+      "options": {
+        "A": "$1\\ \\text{s}$.",
+        "B": "$10\\ \\text{s}$.",
+        "C": "$100\\ \\text{s}$.",
+        "D": "$1000\\ \\text{s}$."
+      },
+      "official_solution": "Đáp án đúng là: B. Thời gian thắp sáng bóng đèn: $t = \\frac{A}{\\mathcal{P}} = \\frac{1000}{100} = 10\\ \\text{s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thời gian hoạt động khi biết năng lượng tiêu thụ $A$ và công suất $\\mathcal{P}$: $t = \\frac{A}{\\mathcal{P}}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $10\\ \\text{s}$.",
+      "explanation": "Áp dụng hệ thức liên hệ giữa công suất, công và thời gian: $\\mathcal{P} = \\frac{A}{t} \\Rightarrow t = \\frac{A}{\\mathcal{P}} = \\frac{1000}{100} = 10\\ \\text{s}$.",
+      "common_pitfalls": [
+        "Tính nhầm lấy $\\mathcal{P} / A$ hoặc lấy $\\mathcal{P} \\cdot A$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B24_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 24: Công suất",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-24-6-trang-46-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "công suất tối thiểu",
+        "kéo khối gạch",
+        "chuyển động đều",
+        "động cơ điện"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 24: Công suất. Bài tập tính công suất tối thiểu của động cơ kéo khối gạch 85 kg lên độ cao 10,7 m trong thời gian 23,2 s với g = 9,8 m/s^2. Phương pháp: lực kéo tối thiểu bằng trọng lượng, P = mgh / t."
+    },
+    "raw_data": {
+      "raw_problem": "Trên công trường xây dựng, một người thợ sử dụng động cơ điện để kéo một khối gạch nặng $85\\ \\text{kg}$ lên độ cao $10,7\\ \\text{m}$ trong thời gian $23,2\\ \\text{s}$. Giả thiết khối gạch chuyển động đều. Tính công suất tối thiểu của động cơ. Lấy $g = 9,8\\ \\text{m/s}^2$.",
+      "official_solution": "Khối gạch chuyển động đều nên lực kéo có độ lớn bằng trọng lượng của khối gạch: $F = P = mg$. Công suất tối thiểu của động cơ: $\\mathcal{P} = \\frac{A}{t} = \\frac{mgh}{t} = \\frac{85 \\cdot 9,8 \\cdot 10,7}{23,2} \\approx 384,2\\ \\text{W}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khi nâng đều vật lên cao, lực kéo tối thiểu cân bằng với trọng lực ($F = mg$); công suất tối thiểu $\\mathcal{P} = \\frac{mgh}{t}$.",
+      "final_answer": "$\\mathcal{P} \\approx 384,2\\ \\text{W}$.",
+      "strategy_steps": [
+        "Bước 1: Xác định lực nâng tối thiểu để khối gạch chuyển động thẳng đều: $F = P = mg$.",
+        "Bước 2: Tính công thực hiện để nâng vật lên độ cao $h$: $A = F \\cdot h = mgh$.",
+        "Bước 3: Tính công suất tối thiểu của động cơ: $\\mathcal{P} = \\frac{A}{t}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính công suất qua công cơ học",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định lực nâng và công thực hiện",
+              "expected_outcome": "Khối gạch chuyển động đều nên $F = P = mg = 85 \\cdot 9,8 = 833\\ \\text{N}$; công nâng $A = F \\cdot h = 833 \\cdot 10,7 = 8913,1\\ \\text{J}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính công suất tối thiểu của động cơ",
+              "expected_outcome": "Áp dụng $\\mathcal{P} = \\frac{A}{t} = \\frac{8913,1}{23,2} \\approx 384,2\\ \\text{W}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy nhầm giá trị $g = 10\\ \\text{m/s}^2$ thay vì đề bài cho $g = 9,8\\ \\text{m/s}^2$.",
+        "Sai sót khi nhân chia số thập phân."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B24_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 24: Công suất",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-24-7-trang-46-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "công suất động cơ máy bay",
+        "lực kéo và vận tốc",
+        "công thức P = Fv"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 24: Công suất. Bài tập tính công suất động cơ máy bay khi bay với tốc độ 250 m/s dưới lực kéo 2.10^6 N. Phương pháp: áp dụng công thức P = F.v."
+    },
+    "raw_data": {
+      "raw_problem": "Tính công suất của động cơ máy bay biết rằng nó đang bay với tốc độ $250\\ \\text{m/s}$ và động cơ sinh ra lực kéo $2 \\cdot 10^6\\ \\text{N}$ để duy trì tốc độ này của máy bay.",
+      "official_solution": "Công suất động cơ: $\\mathcal{P} = F \\cdot v = 2 \\cdot 10^6 \\cdot 250 = 5 \\cdot 10^8\\ \\text{W}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức liên hệ giữa công suất, lực tác dụng và vận tốc tức thời khi lực cùng phương chuyển động: $\\mathcal{P} = F \\cdot v$.",
+      "final_answer": "$\\mathcal{P} = 5 \\cdot 10^8\\ \\text{W}$.",
+      "strategy_steps": [
+        "Bước 1: Sử dụng công thức tính công suất khi vật chuyển động thẳng với vận tốc không đổi: $\\mathcal{P} = F \\cdot v$.",
+        "Bước 2: Thay số tính toán kết quả ra đơn vị W."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng công thức P = F.v",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Áp dụng công thức và tính toán",
+              "expected_outcome": "$\\mathcal{P} = F \\cdot v = (2 \\cdot 10^6) \\cdot 250 = 5 \\cdot 10^8\\ \\text{W}$ (hoặc $500\\ \\text{MW}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn khi nhân số mũ lũy thừa của $10$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B24_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 24: Công suất",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-24-8-trang-46-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "leo cầu thang",
+        "công suất trung bình",
+        "đổi phút giây",
+        "chiều cao bậc thang"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 24: Công suất. Bài toán tính công suất trung bình của vận động viên nặng 70 kg leo 1576 bậc thang (mỗi bậc 20 cm) trong 9 phút 33 giây. Phương pháp: tính độ cao h, công A = mgh và chia thời gian t."
+    },
+    "raw_data": {
+      "raw_problem": "Kỉ lục trong leo cầu thang được xác lập vào ngày 4/2/2003. Theo đó một vận động viên đã leo 86 tầng với $1576$ bậc cầu thang trong $9\\ \\text{phút}\\ 33\\ \\text{giây}$. Mỗi bậc cầu thang cao $20\\ \\text{cm}$ và vận động viên nặng $70\\ \\text{kg}$. Tính công suất trung bình của vận động viên này.",
+      "official_solution": "Chiều cao của 86 tầng (tổng độ cao leo được): $h = 1576 \\cdot 0,2 = 315,2\\ \\text{m}$. Thời gian leo: $t = 9 \\cdot 60 + 33 = 573\\ \\text{s}$. Công suất trung bình của vận động viên: $\\mathcal{P} = \\frac{A}{t} = \\frac{mgh}{t} = \\frac{70 \\cdot 9,8 \\cdot 315,2}{573} \\approx 377,4\\ \\text{W}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công suất trung bình bằng tổng công thực hiện chia cho tổng thời gian: $\\mathcal{P} = \\frac{mgh}{t}$.",
+      "final_answer": "$\\mathcal{P} \\approx 377,4\\ \\text{W}$.",
+      "strategy_steps": [
+        "Bước 1: Đổi đơn vị chiều cao mỗi bậc sang mét và tính tổng chiều cao $h = N \\cdot h_{\\text{bậc}}$.",
+        "Bước 2: Đổi thời gian $9\\ \\text{phút}\\ 33\\ \\text{giây}$ sang giây.",
+        "Bước 3: Tính công nâng cơ thể người $A = mgh$ và suy ra công suất trung bình $\\mathcal{P} = \\frac{A}{t}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính qua công nâng trọng lượng cơ thể",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tổng độ cao leo được",
+              "expected_outcome": "Đổi $20\\ \\text{cm} = 0,2\\ \\text{m}$; tổng độ cao $h = 1576 \\cdot 0,2 = 315,2\\ \\text{m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Đổi thời gian sang giây",
+              "expected_outcome": "Thời gian $t = 9 \\cdot 60 + 33 = 573\\ \\text{s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính công suất trung bình",
+              "expected_outcome": "$\\mathcal{P} = \\frac{mgh}{t} = \\frac{70 \\cdot 9,8 \\cdot 315,2}{573} \\approx 377,4\\ \\text{W}$ (nếu lấy $g = 9,8\\ \\text{m/s}^2$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đổi đơn vị chiều cao bậc cầu thang từ cm sang m.",
+        "Đổi sai thời gian từ phút giây sang giây."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B24_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 24: Công suất",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-24-9-trang-46-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "cá hồi bơi",
+        "công suất trung bình",
+        "lực trung bình",
+        "đổi ngày sang giây"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 24: Công suất. Bài toán cá hồi bơi quãng đường 3000 km trong 90 ngày sinh công 1,7.10^6 J. Yêu cầu tính công suất trung bình và lực trung bình. Phương pháp: đổi ngày sang giây, tính P = A/t và F = A/s."
+    },
+    "raw_data": {
+      "raw_problem": "Trong mùa sinh sản, cá hồi bơi dọc theo con sông dài $3000\\ \\text{km}$ trong $90\\ \\text{ngày}$ để đến thượng nguồn của con sông. Trong suốt quá trình này, trung bình mỗi con cá hồi phải sinh công $1,7 \\cdot 10^6\\ \\text{J}$.\n$a)$ Tính công suất trung bình của cá hồi.\n$b)$ Tính lực trung bình của cá hồi khi bơi.",
+      "official_solution": "a. Đổi $90\\ \\text{ngày} = 90 \\cdot 86400 = 7776000\\ \\text{s}$. Công suất trung bình của cá hồi: $\\mathcal{P} = \\frac{A}{t} = \\frac{1,7 \\cdot 10^6}{7776000} \\approx 0,22\\ \\text{W}$.\nb. Tốc độ trung bình của cá hồi: $v = \\frac{s}{t} = \\frac{3000000}{7776000} \\approx 0,39\\ \\text{m/s}$. Lực trung bình của cá hồi khi bơi: $F = \\frac{\\mathcal{P}}{v} \\approx \\frac{0,22}{0,39} \\approx 0,56\\ \\text{N}$ (hoặc tính trực tiếp $F = \\frac{A}{s} = \\frac{1,7 \\cdot 10^6}{3 \\cdot 10^6} \\approx 0,57\\ \\text{N}$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công suất trung bình $\\mathcal{P} = \\frac{A}{t}$; lực trung bình $F = \\frac{A}{s} = \\frac{\\mathcal{P}}{v}$.",
+      "final_answer": "$a)\\ \\mathcal{P} \\approx 0,22\\ \\text{W};\\ b)\\ F \\approx 0,56\\ \\text{N}\\ \\text{đến}\\ 0,57\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Đổi thời gian $90\\ \\text{ngày}$ sang giây ($1\\ \\text{ngày} = 86400\\ \\text{s}$).",
+        "Bước 2: Tính công suất trung bình $\\mathcal{P} = \\frac{A}{t}$.",
+        "Bước 3: Đổi quãng đường $3000\\ \\text{km}$ sang mét và tính lực trung bình $F = \\frac{A}{s}$ (hoặc qua tốc độ trung bình)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính công suất và lực từ định nghĩa công",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đổi thời gian và tính công suất (ý a)",
+              "expected_outcome": "Đổi $t = 90 \\cdot 86400 = 7776000\\ \\text{s}$; công suất trung bình $\\mathcal{P} = \\frac{A}{t} = \\frac{1,7 \\cdot 10^6}{7776000} \\approx 0,22\\ \\text{W}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính lực tác dụng trung bình (ý b)",
+              "expected_outcome": "Đổi $s = 3000\\ \\text{km} = 3 \\cdot 10^6\\ \\text{m}$; lực trung bình $F = \\frac{A}{s} = \\frac{1,7 \\cdot 10^6}{3 \\cdot 10^6} \\approx 0,57\\ \\text{N}$ (hoặc tính qua $F = \\frac{\\mathcal{P}}{v} \\approx 0,56\\ \\text{N}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đổi đơn vị thời gian ngày sang giây hoặc đổi km sang m.",
+        "Ghi nhầm đơn vị công suất là Joule (J) thay vì Oát (W)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B24_010",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 24: Công suất",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-24-10-trang-46-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "máy bay Airbus A320",
+        "công suất mã lực HP",
+        "lực kéo theo tốc độ",
+        "đổi km/h sang m/s"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 24: Công suất. Bài toán máy bay Airbus A320 công suất 384 HP tính lực kéo ở 3 tốc độ: 308 km/h, 1005 km/h và 968 km/h. Phương pháp: đổi HP sang W và km/h sang m/s rồi dùng F = P / v."
+    },
+    "raw_data": {
+      "raw_problem": "Động cơ của máy bay Airbus A320 có công suất $384\\ \\text{HP}$. Để cất cánh tốt nhất, máy bay cần đạt tốc độ $308\\ \\text{km/h}$. Khi bay ở độ cao ổn định, tốc độ trung bình của máy bay là $1005\\ \\text{km/h}$ và để tiết kiệm nhiên liệu thì tốc độ trung bình là $968\\ \\text{km/h}$. Tính lực kéo máy bay trong từng trường hợp trên. Biết $1\\ \\text{HP} \\approx 746\\ \\text{W}$.",
+      "official_solution": "Công suất của động cơ: $\\mathcal{P} = 384 \\cdot 746 = 286464\\ \\text{W}$.\nLực kéo của động cơ máy bay trong từng trường hợp:\n- Khi cất cánh ở tốc độ $v_1 = 308\\ \\text{km/h} \\approx 85,6\\ \\text{m/s}$:\n$F_1 = \\frac{\\mathcal{P}}{v_1} = \\frac{286464}{85,6} \\approx 3346,5\\ \\text{N}$.\n- Khi bay ở độ cao ổn định với $v_2 = 1005\\ \\text{km/h} \\approx 279,2\\ \\text{m/s}$:\n$F_2 = \\frac{\\mathcal{P}}{v_2} = \\frac{286464}{279,2} \\approx 1026\\ \\text{N}$.\n- Khi bay tiết kiệm nhiên liệu với $v_3 = 968\\ \\text{km/h} \\approx 268,9\\ \\text{m/s}$:\n$F_3 = \\frac{\\mathcal{P}}{v_3} = \\frac{286464}{268,9} \\approx 1065,3\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa công suất và lực kéo: $F = \\frac{\\mathcal{P}}{v}$. Với công suất không đổi, khi tốc độ tăng thì lực kéo của động cơ giảm.",
+      "final_answer": "$F_1 \\approx 3346,5\\ \\text{N};\\ F_2 \\approx 1026\\ \\text{N};\\ F_3 \\approx 1065,3\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Đổi công suất từ HP sang Watt: $\\mathcal{P} = 384 \\cdot 746 = 286464\\ \\text{W}$.",
+        "Bước 2: Đổi các vận tốc từ km/h sang m/s bằng cách chia cho 3,6.",
+        "Bước 3: Áp dụng công thức $F = \\frac{\\mathcal{P}}{v}$ để tính lực kéo trong từng trường hợp."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đổi đơn vị và áp dụng công thức F = P/v",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đổi công suất sang Watt",
+              "expected_outcome": "$\\mathcal{P} = 384 \\cdot 746 = 286464\\ \\text{W}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính lực kéo khi cất cánh",
+              "expected_outcome": "Đổi $v_1 = 308\\ \\text{km/h} \\approx 85,6\\ \\text{m/s}$; $F_1 = \\frac{286464}{85,6} \\approx 3346,5\\ \\text{N}$ (hoặc $\\approx 3348\\ \\text{N}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính lực kéo ở độ cao ổn định",
+              "expected_outcome": "Đổi $v_2 = 1005\\ \\text{km/h} \\approx 279,2\\ \\text{m/s}$; $F_2 = \\frac{286464}{279,2} \\approx 1026\\ \\text{N}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính lực kéo khi tiết kiệm nhiên liệu",
+              "expected_outcome": "Đổi $v_3 = 968\\ \\text{km/h} \\approx 268,9\\ \\text{m/s}$; $F_3 = \\frac{286464}{268,9} \\approx 1065,3\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đổi mã lực HP sang Watt.",
+        "Để nguyên đơn vị km/h khi chia cho công suất (quên đổi km/h sang m/s)."
+      ]
+    }
+  }
+]

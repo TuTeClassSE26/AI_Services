@@ -1,0 +1,418 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B04_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 4: Phương trình lượng giác cơ bản",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-25-trang-24-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình lượng giác cơ bản",
+        "phương trình sin",
+        "phương trình cos",
+        "phương trình tan",
+        "phương trình cot"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 4: Phương trình lượng giác cơ bản. Giải các phương trình: a) 2sin(x/3 + 15°) + sqrt(2) = 0; b) cos(2x + π/5) + 1 = 0; c) 3tan 2x + sqrt(3) = 0; d) cot(x - π/6) = sqrt(3). Phương pháp đưa về phương trình lượng giác cơ bản sin u = sin v, cos u = cos v, tan u = tan v, cot u = cot v."
+    },
+    "raw_data": {
+      "raw_problem": "Giải các phương trình sau:\na) $2\\sin\\left(\\frac{x}{3} + 15^\\circ\\right) + \\sqrt{2} = 0$;\nb) $\\cos\\left(2x + \\frac{\\pi}{5}\\right) + 1 = 0$;\nc) $3\\tan 2x + \\sqrt{3} = 0$;\nd) $\\cot\\left(x - \\frac{\\pi}{6}\\right) = \\sqrt{3}$.",
+      "official_solution": "a) $2\\sin\\left(\\frac{x}{3} + 15^\\circ\\right) + \\sqrt{2} = 0 \\Leftrightarrow \\sin\\left(\\frac{x}{3} + 15^\\circ\\right) = -\\frac{\\sqrt{2}}{2} = \\sin(-45^\\circ)$\n$\\Leftrightarrow \\left[\\begin{array}{l} \\frac{x}{3} + 15^\\circ = -45^\\circ + k360^\\circ \\\\ \\frac{x}{3} + 15^\\circ = 180^\\circ - (-45^\\circ) + k360^\\circ \\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l} \\frac{x}{3} = -60^\\circ + k360^\\circ \\\\ \\frac{x}{3} = 210^\\circ + k360^\\circ \\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l} x = -180^\\circ + k1080^\\circ \\\\ x = 630^\\circ + k1080^\\circ \\end{array}\\right.$ ($k \\in \\mathbb{Z}$).\n\nb) $\\cos\\left(2x + \\frac{\\pi}{5}\\right) + 1 = 0 \\Leftrightarrow \\cos\\left(2x + \\frac{\\pi}{5}\\right) = -1$\n$\\Leftrightarrow 2x + \\frac{\\pi}{5} = \\pi + k2\\pi \\Leftrightarrow 2x = \\frac{4\\pi}{5} + k2\\pi \\Leftrightarrow x = \\frac{2\\pi}{5} + k\\pi$ ($k \\in \\mathbb{Z}$).\n\nc) $3\\tan 2x + \\sqrt{3} = 0 \\Leftrightarrow \\tan 2x = -\\frac{\\sqrt{3}}{3} = \\tan\\left(-\\frac{\\pi}{6}\\right)$\n$\\Leftrightarrow 2x = -\\frac{\\pi}{6} + k\\pi \\Leftrightarrow x = -\\frac{\\pi}{12} + k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$).\n\nd) $\\cot\\left(x - \\frac{\\pi}{6}\\right) = \\sqrt{3} = \\cot\\frac{\\pi}{6}$\n$\\Leftrightarrow x - \\frac{\\pi}{6} = \\frac{\\pi}{6} + k\\pi \\Leftrightarrow x = \\frac{\\pi}{3} + k\\pi$ ($k \\in \\mathbb{Z}$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nghiệm phương trình lượng giác cơ bản: $\\sin u = \\sin v \\Leftrightarrow u = v + k2\\pi$ hoặc $u = \\pi - v + k2\\pi$; $\\cos u = -1 \\Leftrightarrow u = \\pi + k2\\pi$; $\\tan u = \\tan v \\Leftrightarrow u = v + k\\pi$; $\\cot u = \\cot v \\Leftrightarrow u = v + k\\pi$ ($k \\in \\mathbb{Z}$).",
+      "final_answer": "$a)$ $x = -180^\\circ + k1080^\\circ$ hoặc $x = 630^\\circ + k1080^\\circ$ ($k \\in \\mathbb{Z}$); $b)$ $x = \\frac{2\\pi}{5} + k\\pi$ ($k \\in \\mathbb{Z}$); $c)$ $x = -\\frac{\\pi}{12} + k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$); $d)$ $x = \\frac{\\pi}{3} + k\\pi$ ($k \\in \\mathbb{Z}$).",
+      "strategy_steps": [
+        "Bước 1: Chuyển vế, đưa từng phương trình về dạng lượng giác cơ bản.",
+        "Bước 2: Sử dụng công thức nghiệm tổng quát tương ứng cho $\\sin$, $\\cos$, $\\tan$, $\\cot$.",
+        "Bước 3: Giải tìm $x$ và viết họ nghiệm kèm điều kiện $k \\in \\mathbb{Z}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đưa về phương trình lượng giác cơ bản",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải phương trình ý a",
+              "expected_outcome": "Đưa về $\\sin\\left(\\frac{x}{3} + 15^\\circ\\right) = \\sin(-45^\\circ)$, suy ra $x = -180^\\circ + k1080^\\circ$ hoặc $x = 630^\\circ + k1080^\\circ$ ($k \\in \\mathbb{Z}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải phương trình ý b",
+              "expected_outcome": "$\\cos\\left(2x + \\frac{\\pi}{5}\\right) = -1 \\Leftrightarrow 2x + \\frac{\\pi}{5} = \\pi + k2\\pi \\Leftrightarrow x = \\frac{2\\pi}{5} + k\\pi$ ($k \\in \\mathbb{Z}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải phương trình ý c",
+              "expected_outcome": "$\\tan 2x = -\\frac{\\sqrt{3}}{3} \\Leftrightarrow 2x = -\\frac{\\pi}{6} + k\\pi \\Leftrightarrow x = -\\frac{\\pi}{12} + k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Giải phương trình ý d",
+              "expected_outcome": "$\\cot\\left(x - \\frac{\\pi}{6}\\right) = \\sqrt{3} \\Leftrightarrow x - \\frac{\\pi}{6} = \\frac{\\pi}{6} + k\\pi \\Leftrightarrow x = \\frac{\\pi}{3} + k\\pi$ ($k \\in \\mathbb{Z}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên nhân 3 vào chu kì đuôi $k360^\\circ$ thành $k1080^\\circ$ ở câu a.",
+        "Nhầm đuôi chu kì của $\\tan$ và $\\cot$ thành $k2\\pi$ thay vì $k\\pi$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B04_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 4: Phương trình lượng giác cơ bản",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-26-trang-24-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "giải phương trình lượng giác",
+        "quan hệ góc phụ",
+        "quan hệ góc bù",
+        "tan x + cot x"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 4: Phương trình lượng giác cơ bản. Giải các phương trình: a) sin(2x + 15°) + cos(2x - 15°) = 0; b) cos(2x + π/5) + cos(3x - π/6) = 0; c) tan x + cot x = 0; d) sin x + tan x = 0. Phương pháp dùng công thức góc phụ hoặc bù để chuyển về cùng hàm lượng giác, phân tích nhân tử."
+    },
+    "raw_data": {
+      "raw_problem": "Giải các phương trình sau:\na) $\\sin(2x + 15^\\circ) + \\cos(2x - 15^\\circ) = 0$;\nb) $\\cos\\left(2x + \\frac{\\pi}{5}\\right) + \\cos\\left(3x - \\frac{\\pi}{6}\\right) = 0$;\nc) $\\tan x + \\cot x = 0$;\nd) $\\sin x + \\tan x = 0$.",
+      "official_solution": "a) Ta có:\n$\\sin(2x + 15^\\circ) + \\cos(2x - 15^\\circ) = 0 \\Leftrightarrow \\sin(2x + 15^\\circ) = -\\cos(2x - 15^\\circ)$\n$\\Leftrightarrow \\sin(2x + 15^\\circ) = -\\sin[90^\\circ - (2x - 15^\\circ)] = \\sin[-(90^\\circ - 2x + 15^\\circ)] = \\sin(2x - 105^\\circ)$\n$\\Leftrightarrow \\left[\\begin{array}{l} 2x + 15^\\circ = 2x - 105^\\circ + k360^\\circ \\\\ 2x + 15^\\circ = 180^\\circ - (2x - 105^\\circ) + k360^\\circ \\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l} 120^\\circ = k360^\\circ \\text{ (vô nghiệm)} \\\\ 4x = 270^\\circ + k360^\\circ \\end{array}\\right. \\Leftrightarrow x = 67,5^\\circ + k90^\\circ$ ($k \\in \\mathbb{Z}$).\n\nb) $\\cos\\left(2x + \\frac{\\pi}{5}\\right) + \\cos\\left(3x - \\frac{\\pi}{6}\\right) = 0 \\Leftrightarrow \\cos\\left(2x + \\frac{\\pi}{5}\\right) = -\\cos\\left(3x - \\frac{\\pi}{6}\\right)$\n$\\Leftrightarrow \\cos\\left(2x + \\frac{\\pi}{5}\\right) = \\cos\\left(\\pi - \\left(3x - \\frac{\\pi}{6}\\right)\\right) = \\cos\\left(\\frac{7\\pi}{6} - 3x\\right)$\n$\\Leftrightarrow \\left[\\begin{array}{l} 2x + \\frac{\\pi}{5} = \\frac{7\\pi}{6} - 3x + k2\\pi \\\\ 2x + \\frac{\\pi}{5} = -\\left(\\frac{7\\pi}{6} - 3x\\right) + k2\\pi \\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l} 5x = \\frac{29\\pi}{30} + k2\\pi \\\\ -x = -\\frac{41\\pi}{30} + k2\\pi \\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l} x = \\frac{29\\pi}{150} + k\\frac{2\\pi}{5} \\\\ x = \\frac{41\\pi}{30} - k2\\pi \\end{array}\\right.$ ($k \\in \\mathbb{Z}$).\n\nc) Điều kiện xác định: $\\begin{cases} \\cos x \\ne 0 \\\\ \\sin x \\ne 0 \\end{cases} \\Leftrightarrow \\sin 2x \\ne 0 \\Leftrightarrow x \\ne k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$).\nTa có $\\tan x + \\cot x = 0 \\Leftrightarrow \\tan x = -\\cot x = \\tan\\left(x + \\frac{\\pi}{2}\\right)$\n$\\Leftrightarrow x = x + \\frac{\\pi}{2} + k\\pi \\Leftrightarrow 0 = \\frac{\\pi}{2} + k\\pi$ (vô nghiệm).\nVậy phương trình đã cho vô nghiệm.\n\nd) Điều kiện xác định: $\\cos x \\ne 0 \\Leftrightarrow x \\ne \\frac{\\pi}{2} + k\\pi$ ($k \\in \\mathbb{Z}$).\nTa có $\\sin x + \\tan x = 0 \\Leftrightarrow \\sin x + \\frac{\\sin x}{\\cos x} = 0 \\Leftrightarrow \\sin x\\left(1 + \\frac{1}{\\cos x}\\right) = 0$\n$\\Leftrightarrow \\sin x \\cdot \\frac{\\cos x + 1}{\\cos x} = 0 \\Leftrightarrow \\left[\\begin{array}{l} \\sin x = 0 \\\\ \\cos x = -1 \\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l} x = k\\pi \\\\ x = \\pi + k2\\pi \\end{array}\\right. \\Leftrightarrow x = k\\pi$ ($k \\in \\mathbb{Z}$).\nĐối chiếu điều kiện ta thấy $x = k\\pi$ thỏa mãn."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sử dụng tính chất đối, phụ, bù để đưa về dạng $\\sin u = \\sin v$ hoặc $\\cos u = \\cos v$; phân tích thành nhân tử kết hợp đặt điều kiện xác định cho $\\tan$ và $\\cot$.",
+      "final_answer": "$a)$ $x = 67,5^\\circ + k90^\\circ$ ($k \\in \\mathbb{Z}$); $b)$ $x = \\frac{29\\pi}{150} + k\\frac{2\\pi}{5}$ hoặc $x = \\frac{41\\pi}{30} + k2\\pi$ ($k \\in \\mathbb{Z}$); $c)$ Vô nghiệm; $d)$ $x = k\\pi$ ($k \\in \\mathbb{Z}$).",
+      "strategy_steps": [
+        "Bước 1: Ở ý a, chuyển vế $-\\cos$ thành $\\sin$ qua góc phụ và đối dấu, giải phương trình $\\sin u = \\sin v$.",
+        "Bước 2: Ở ý b, chuyển $-\\cos$ thành $\\cos$ qua góc bù $\\cos(\\pi - \\alpha)$ và giải phương trình $\\cos u = \\cos v$.",
+        "Bước 3: Ở ý c, đặt điều kiện xác định $\\sin 2x \\ne 0$, biến đổi $\\tan x + \\cot x = 0$ và chỉ ra vô nghiệm.",
+        "Bước 4: Ở ý d, đặt điều kiện $\\cos x \\ne 0$, đặt nhân tử chung $\\sin x$, giải ra họ nghiệm $x = k\\pi$ và đối chiếu điều kiện."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Biến đổi góc liên kết và phân tích nhân tử",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải phương trình ý a",
+              "expected_outcome": "Đưa về $\\sin(2x + 15^\\circ) = \\sin(2x - 105^\\circ) \\Rightarrow x = 67,5^\\circ + k90^\\circ$ ($k \\in \\mathbb{Z}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải phương trình ý b",
+              "expected_outcome": "Đưa về $\\cos\\left(2x + \\frac{\\pi}{5}\\right) = \\cos\\left(\\frac{7\\pi}{6} - 3x\\right) \\Rightarrow x = \\frac{29\\pi}{150} + k\\frac{2\\pi}{5}$ hoặc $x = \\frac{41\\pi}{30} + k2\\pi$ ($k \\in \\mathbb{Z}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải phương trình ý c",
+              "expected_outcome": "ĐK $x \\ne k\\frac{\\pi}{2}$; biến đổi $\\tan x = \\tan\\left(x + \\frac{\\pi}{2}\\right)$ dẫn tới phương trình vô nghiệm.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Giải phương trình ý d",
+              "expected_outcome": "ĐK $\\cos x \\ne 0$; phân tích $\\sin x(1 + \\cos x) = 0 \\Rightarrow x = k\\pi$ ($k \\in \\mathbb{Z}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đặt điều kiện xác định cho hàm $\\tan$ và $\\cot$ ở câu c và d.",
+        "Nhầm họ nghiệm $\\cos x = -1$ và $\\sin x = 0$ không kết hợp thành họ nghiệm gọn $x = k\\pi$ ở câu d."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B04_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 4: Phương trình lượng giác cơ bản",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-27-trang-24-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình tích",
+        "công thức nhân đôi",
+        "hằng đẳng thức lượng giác",
+        "điều kiện xác định"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 4: Phương trình lượng giác cơ bản. Giải các phương trình: a) (2 + cos x)(3cos 2x - 1) = 0; b) 2sin 2x - sin 4x = 0; c) cos^6 x - sin^6 x = 0; d) tan 2x cot x = 1. Phương pháp đưa về phương trình tích hoặc dùng công thức nhân đôi, hằng đẳng thức."
+    },
+    "raw_data": {
+      "raw_problem": "Giải các phương trình sau:\na) $(2 + \\cos x)(3\\cos 2x - 1) = 0$;\nb) $2\\sin 2x - \\sin 4x = 0$;\nc) $\\cos^6 x - \\sin^6 x = 0$;\nd) $\\tan 2x \\cot x = 1$.",
+      "official_solution": "a) Ta có $(2 + \\cos x)(3\\cos 2x - 1) = 0$.\n- Vì $-1 \\le \\cos x \\le 1$ nên $2 + \\cos x \\ge 1 > 0$, do đó $2 + \\cos x = 0$ vô nghiệm.\n- Gọi $\\alpha$ là góc thỏa mãn $\\cos \\alpha = \\frac{1}{3}$. Khi đó:\n$3\\cos 2x - 1 = 0 \\Leftrightarrow \\cos 2x = \\frac{1}{3} = \\cos \\alpha \\Leftrightarrow 2x = \\pm \\alpha + k2\\pi \\Leftrightarrow x = \\pm \\frac{\\alpha}{2} + k\\pi$ ($k \\in \\mathbb{Z}$).\nVậy nghiệm là $x = \\pm \\frac{1}{2}\\arccos\\frac{1}{3} + k\\pi$ ($k \\in \\mathbb{Z}$).\n\nb) Áp dụng công thức nhân đôi $\\sin 4x = 2\\sin 2x \\cos 2x$:\n$2\\sin 2x - \\sin 4x = 0 \\Leftrightarrow 2\\sin 2x - 2\\sin 2x \\cos 2x = 0 \\Leftrightarrow 2\\sin 2x(1 - \\cos 2x) = 0$\n$\\Leftrightarrow \\left[\\begin{array}{l} \\sin 2x = 0 \\\\ \\cos 2x = 1 \\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l} 2x = k\\pi \\\\ 2x = k2\\pi \\end{array}\\right. \\Leftrightarrow 2x = k\\pi \\Leftrightarrow x = k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$).\n\nc) Áp dụng hằng đẳng thức hiệu hai lập phương:\n$\\cos^6 x - \\sin^6 x = (\\cos^2 x - \\sin^2 x)(\\cos^4 x + \\cos^2 x \\sin^2 x + \\sin^4 x) = 0$.\nDo $\\cos^4 x + \\cos^2 x \\sin^2 x + \\sin^4 x = (\\cos^2 x + \\sin^2 x)^2 - \\cos^2 x \\sin^2 x = 1 - \\frac{1}{4}\\sin^2 2x \\ge \\frac{3}{4} > 0$ với mọi $x$,\nnên phương trình tương đương với:\n$\\cos^2 x - \\sin^2 x = 0 \\Leftrightarrow \\cos 2x = 0 \\Leftrightarrow 2x = \\frac{\\pi}{2} + k\\pi \\Leftrightarrow x = \\frac{\\pi}{4} + k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$).\n\nd) Điều kiện xác định: $\\begin{cases} \\cos 2x \\ne 0 \\\\ \\sin x \\ne 0 \\end{cases}$.\nVới điều kiện trên, ta có $\\tan 2x \\cot x = 1 \\Leftrightarrow \\tan 2x = \\frac{1}{\\cot x} = \\tan x$\n$\\Leftrightarrow 2x = x + k\\pi \\Leftrightarrow x = k\\pi$ ($k \\in \\mathbb{Z}$).\nThay $x = k\\pi$ vào ta thấy $\\sin(k\\pi) = 0$ (không thỏa mãn điều kiện xác định $\\sin x \\ne 0$).\nVậy phương trình đã cho vô nghiệm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp giải phương trình tích, công thức nhân đôi $\\sin 2u = 2\\sin u \\cos u$, biến đổi hằng đẳng thức và bắt buộc kiểm tra điều kiện xác định loại nghiệm ngoại lai.",
+      "final_answer": "$a)$ $x = \\pm \\frac{1}{2}\\arccos\\frac{1}{3} + k\\pi$ ($k \\in \\mathbb{Z}$); $b)$ $x = k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$); $c)$ $x = \\frac{\\pi}{4} + k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$); $d)$ Vô nghiệm.",
+      "strategy_steps": [
+        "Bước 1: Ở ý a, đánh giá $2 + \\cos x > 0$ vô nghiệm và giải $3\\cos 2x - 1 = 0$ qua góc $\\alpha$ hoặc $\\arccos$.",
+        "Bước 2: Ở ý b, khai triển nhân đôi $\\sin 4x = 2\\sin 2x \\cos 2x$, đặt nhân tử chung và gộp nghiệm.",
+        "Bước 3: Ở ý c, phân tích thành nhân tử $(\\cos^2 x - \\sin^2 x)$, chỉ ra nhân tử thứ hai luôn dương và giải $\\cos 2x = 0$.",
+        "Bước 4: Ở ý d, đặt điều kiện xác định, biến đổi về $\\tan 2x = \\tan x$, giải ra nghiệm và đối chiếu điều kiện để kết luận vô nghiệm."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích nhân tử và đối chiếu điều kiện xác định",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải phương trình ý a",
+              "expected_outcome": "Đánh giá $2 + \\cos x > 0$; giải $\\cos 2x = \\frac{1}{3} \\Rightarrow x = \\pm \\frac{1}{2}\\arccos\\frac{1}{3} + k\\pi$ ($k \\in \\mathbb{Z}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải phương trình ý b",
+              "expected_outcome": "$2\\sin 2x(1 - \\cos 2x) = 0 \\Rightarrow 2x = k\\pi \\Rightarrow x = k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải phương trình ý c",
+              "expected_outcome": "Chỉ ra $\\cos^4 x + \\cos^2 x \\sin^2 x + \\sin^4 x > 0$; giải $\\cos 2x = 0 \\Rightarrow x = \\frac{\\pi}{4} + k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Giải phương trình ý d",
+              "expected_outcome": "ĐK $\\sin x \\ne 0, \\cos 2x \\ne 0$; giải $\\tan 2x = \\tan x \\Rightarrow x = k\\pi$, loại do vi phạm ĐK $\\Rightarrow$ Vô nghiệm.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên loại nghiệm $x = k\\pi$ vi phạm điều kiện $\\sin x \\ne 0$ ở câu d.",
+        "Không chứng minh nhân tử bậc 4 ở câu c luôn dương mà lại chia cả hai vế khi chưa khẳng định khác 0."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B04_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 4: Phương trình lượng giác cơ bản",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-28-trang-24-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "giá trị hàm số bằng nhau",
+        "phương trình hoành độ giao điểm",
+        "phương trình sin",
+        "phương trình cos"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 4: Phương trình lượng giác cơ bản. Tìm x để giá trị tương ứng của hai hàm số bằng nhau: a) y = cos(2x - π/3) và y = cos(x - π/4); b) y = sin(3x - π/4) và y = sin(x - π/6). Phương pháp giải phương trình hoành độ cos u = cos v và sin u = sin v."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm các giá trị của $x$ để giá trị tương ứng của các hàm số sau bằng nhau:\na) $y = \\cos\\left(2x - \\frac{\\pi}{3}\\right)$ và $y = \\cos\\left(x - \\frac{\\pi}{4}\\right)$;\nb) $y = \\sin\\left(3x - \\frac{\\pi}{4}\\right)$ và $y = \\sin\\left(x - \\frac{\\pi}{6}\\right)$.",
+      "official_solution": "a) Giá trị tương ứng của hai hàm số bằng nhau khi và chỉ khi:\n$\\cos\\left(2x - \\frac{\\pi}{3}\\right) = \\cos\\left(x - \\frac{\\pi}{4}\\right)$\n$\\Leftrightarrow \\left[\\begin{array}{l} 2x - \\frac{\\pi}{3} = x - \\frac{\\pi}{4} + k2\\pi \\\\ 2x - \\frac{\\pi}{3} = -\\left(x - \\frac{\\pi}{4}\\right) + k2\\pi \\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l} x = \\frac{\\pi}{3} - \\frac{\\pi}{4} + k2\\pi \\\\ 3x = \\frac{\\pi}{3} + \\frac{\\pi}{4} + k2\\pi \\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l} x = \\frac{\\pi}{12} + k2\\pi \\\\ x = \\frac{7\\pi}{36} + k\\frac{2\\pi}{3} \\end{array}\\right.$ ($k \\in \\mathbb{Z}$).\n\nb) Giá trị tương ứng của hai hàm số bằng nhau khi và chỉ khi:\n$\\sin\\left(3x - \\frac{\\pi}{4}\\right) = \\sin\\left(x - \\frac{\\pi}{6}\\right)$\n$\\Leftrightarrow \\left[\\begin{array}{l} 3x - \\frac{\\pi}{4} = x - \\frac{\\pi}{6} + k2\\pi \\\\ 3x - \\frac{\\pi}{4} = \\pi - \\left(x - \\frac{\\pi}{6}\\right) + k2\\pi \\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l} 2x = \\frac{\\pi}{4} - \\frac{\\pi}{6} + k2\\pi \\\\ 4x = \\frac{7\\pi}{6} + \\frac{\\pi}{4} + k2\\pi \\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l} 2x = \\frac{\\pi}{12} + k2\\pi \\\\ 4x = \\frac{17\\pi}{12} + k2\\pi \\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l} x = \\frac{\\pi}{24} + k\\pi \\\\ x = \\frac{17\\pi}{48} + k\\frac{\\pi}{2} \\end{array}\\right.$ ($k \\in \\mathbb{Z}$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Để giá trị của hai hàm số bằng nhau, ta lập phương trình hoành độ giao điểm $f(x) = g(x)$ và áp dụng công thức nghiệm của phương trình lượng giác cơ bản.",
+      "final_answer": "$a)$ $x = \\frac{\\pi}{12} + k2\\pi$ hoặc $x = \\frac{7\\pi}{36} + k\\frac{2\\pi}{3}$ ($k \\in \\mathbb{Z}$); $b)$ $x = \\frac{\\pi}{24} + k\\pi$ hoặc $x = \\frac{17\\pi}{48} + k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$).",
+      "strategy_steps": [
+        "Bước 1: Thiết lập phương trình $\\cos\\left(2x - \\frac{\\pi}{3}\\right) = \\cos\\left(x - \\frac{\\pi}{4}\\right)$ cho ý a và giải hai trường hợp nghiệm đối nhau.",
+        "Bước 2: Thiết lập phương trình $\\sin\\left(3x - \\frac{\\pi}{4}\\right) = \\sin\\left(x - \\frac{\\pi}{6}\\right)$ cho ý b và giải hai trường hợp nghiệm bù nhau."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập phương trình hoành độ và áp dụng công thức nghiệm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải phương trình cos ở ý a",
+              "expected_outcome": "$\\left[\\begin{array}{l} x = \\frac{\\pi}{12} + k2\\pi \\\\ x = \\frac{7\\pi}{36} + k\\frac{2\\pi}{3} \\end{array}\\right.$ ($k \\in \\mathbb{Z}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải phương trình sin ở ý b",
+              "expected_outcome": "$\\left[\\begin{array}{l} x = \\frac{\\pi}{24} + k\\pi \\\\ x = \\frac{17\\pi}{48} + k\\frac{\\pi}{2} \\end{array}\\right.$ ($k \\in \\mathbb{Z}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên chia hệ số $3$ hoặc $4$ cho chu kì $k2\\pi$ dẫn đến sai chu kì nghiệm.",
+        "Quy đồng nhầm mẫu số khi cộng trừ các phân số chứa $\\pi$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B04_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 4: Phương trình lượng giác cơ bản",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-29-trang-24-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bài toán thực tế",
+        "guồng nước quay đều",
+        "vị trí cao nhất và thấp nhất",
+        "khoảng cách đến mặt nước"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 4: Phương trình lượng giác cơ bản. Guồng nước hình tròn R = 2,5 m, trục cách mặt nước 2 m. Chiều cao gầu y = 2 + 2,5 sin 2π(x - 1/4) với x >= 0 (phút). Tìm thời điểm gầu ở vị trí cao nhất, thấp nhất và khoảng cách đến mặt nước bằng 2 m. Phương pháp giải phương trình lượng giác sin = 1, sin = -1 và |y| = 2."
+    },
+    "raw_data": {
+      "raw_problem": "Một chiếc guồng nước có dạng hình tròn bán kính $2,5\\text{ m}$; trục của nó đặt cách mặt nước $2\\text{ m}$. Khi guồng quay đều, khoảng cách $h$ (mét) tính từ một chiếc gầu gắn tại điểm $A$ trên guồng đến mặt nước là $h = |y|$ trong đó $y = 2 + 2,5\\sin 2\\pi\\left(x - \\frac{1}{4}\\right)$, với $x \\ge 0$ là thời gian quay của guồng tính bằng phút; ta quy ước $y > 0$ khi gầu ở trên mặt nước và $y < 0$ khi gầu ở dưới mặt nước.\na) Khi nào chiếc gầu ở vị trí cao nhất? Thấp nhất?\nb) Chiếc gầu cách mặt nước $2\\text{ m}$ lần đầu tiên khi nào?",
+      "official_solution": "a) Vì $-1 \\le \\sin 2\\pi\\left(x - \\frac{1}{4}\\right) \\le 1$ nên:\n$-2,5 \\le 2,5\\sin 2\\pi\\left(x - \\frac{1}{4}\\right) \\le 2,5 \\Leftrightarrow -0,5 \\le y \\le 4,5$.\n- Gầu ở vị trí cao nhất khi $\\sin 2\\pi\\left(x - \\frac{1}{4}\\right) = 1$:\n$\\Leftrightarrow 2\\pi\\left(x - \\frac{1}{4}\\right) = \\frac{\\pi}{2} + k2\\pi \\Leftrightarrow x - \\frac{1}{4} = \\frac{1}{4} + k \\Leftrightarrow x = \\frac{1}{2} + k$ ($k \\in \\mathbb{Z}$).\nDo $x \\ge 0$ nên $x = \\frac{1}{2} + k$ ($k \\in \\mathbb{N}$). Vậy gầu ở vị trí cao nhất tại các thời điểm $0,5; 1,5; 2,5; \\dots$ phút (lúc đó cách mặt nước $4,5\\text{ m}$).\n- Gầu ở vị trí thấp nhất khi $\\sin 2\\pi\\left(x - \\frac{1}{4}\\right) = -1$:\n$\\Leftrightarrow 2\\pi\\left(x - \\frac{1}{4}\\right) = -\\frac{\\pi}{2} + k2\\pi \\Leftrightarrow x - \\frac{1}{4} = -\\frac{1}{4} + k \\Leftrightarrow x = k$ ($k \\in \\mathbb{Z}$).\nDo $x \\ge 0$ nên gầu ở vị trí thấp nhất tại các thời điểm $x = k$ ($k \\in \\mathbb{N}^*$), tức là tại $1, 2, 3, \\dots$ phút (lúc đó $y = -0,5\\text{ m}$, gầu chìm dưới mặt nước $0,5\\text{ m}$).\n\nb) Chiếc gầu cách mặt nước $2\\text{ m}$ khi $h = |y| = 2 \\Leftrightarrow y = 2$ hoặc $y = -2$.\n- Trường hợp 1: $y = 2 \\Leftrightarrow 2 + 2,5\\sin 2\\pi\\left(x - \\frac{1}{4}\\right) = 2 \\Leftrightarrow \\sin 2\\pi\\left(x - \\frac{1}{4}\\right) = 0$\n$\\Leftrightarrow 2\\pi\\left(x - \\frac{1}{4}\\right) = k\\pi \\Leftrightarrow x - \\frac{1}{4} = \\frac{k}{2} \\Leftrightarrow x = \\frac{1}{4} + \\frac{k}{2}$ ($k \\in \\mathbb{Z}$).\nVì $x \\ge 0$, nghiệm nhỏ nhất là khi $k = 0 \\Rightarrow x = \\frac{1}{4} = 0,25\\text{ (phút)} = 15\\text{ giây}$.\n- Trường hợp 2: $y = -2 \\Leftrightarrow 2 + 2,5\\sin 2\\pi\\left(x - \\frac{1}{4}\\right) = -2 \\Leftrightarrow \\sin 2\\pi\\left(x - \\frac{1}{4}\\right) = -1,6$ (phương trình vô nghiệm vì $\\sin \\ge -1$).\nVậy chiếc gầu cách mặt nước $2\\text{ m}$ lần đầu tiên tại thời điểm $x = 0,25\\text{ phút}$ ($15\\text{ giây}$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đánh giá cực trị của biểu thức lượng giác và giải phương trình chứa dấu giá trị tuyệt đối $h = |y| = 2$ với điều kiện thời gian thực tế $x \\ge 0$.",
+      "final_answer": "$a)$ Cao nhất tại $x = \\frac{1}{2} + k$ phút ($k \\in \\mathbb{N}$); thấp nhất tại $x = k$ phút ($k \\in \\mathbb{N}^*$); $b)$ Lần đầu tiên cách mặt nước $2\\text{ m}$ tại thời điểm $x = 0,25\\text{ phút}$ ($15\\text{ giây}$).",
+      "strategy_steps": [
+        "Bước 1: Đánh giá miền giá trị $-0,5 \\le y \\le 4,5$ để xác định điều kiện đạt vị trí cao nhất ($\\sin = 1$) và thấp nhất ($\\sin = -1$).",
+        "Bước 2: Giải các phương trình lượng giác để tìm thời điểm $x \\ge 0$ ở ý a.",
+        "Bước 3: Lập phương trình $|y| = 2$, giải tìm nghiệm $x \\ge 0$ nhỏ nhất cho ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải phương trình lượng giác ứng với bài toán thực tế",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm thời điểm gầu ở vị trí cao nhất",
+              "expected_outcome": "$\\sin 2\\pi\\left(x - \\frac{1}{4}\\right) = 1 \\Rightarrow x = \\frac{1}{2} + k$ phút ($k \\in \\mathbb{N}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm thời điểm gầu ở vị trí thấp nhất",
+              "expected_outcome": "$\\sin 2\\pi\\left(x - \\frac{1}{4}\\right) = -1 \\Rightarrow x = k$ phút ($k \\in \\mathbb{N}^*$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm thời điểm cách mặt nước 2 m lần đầu tiên",
+              "expected_outcome": "$|y| = 2 \\Rightarrow \\sin 2\\pi\\left(x - \\frac{1}{4}\\right) = 0 \\Rightarrow x = 0,25\\text{ phút}$ (lần đầu tiên).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên điều kiện $x \\ge 0$ nên để nghiệm $k \\in \\mathbb{Z}$ chứa các giá trị âm.",
+        "Quên xét trường hợp $y = -2$ khi giải phương trình trị tuyệt đối $|y| = 2$ (mặc dù trường hợp này vô nghiệm nhưng vẫn cần lập luận)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B04_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 4: Phương trình lượng giác cơ bản",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-30-trang-25-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "số giờ ánh sáng mặt trời",
+        "mô hình lượng giác",
+        "ngày trong năm",
+        "phương trình sin"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 4: Phương trình lượng giác cơ bản. Số giờ có ánh sáng mặt trời L(t) = 12 + 2,83 sin[(2π/365)(t - 80)] với 0 < t <= 365. Tìm ngày ít giờ ánh sáng nhất, nhiều giờ ánh sáng nhất và ngày có khoảng 10 giờ ánh sáng. Phương pháp giải phương trình lượng giác sin = -1, sin = 1 và L(t) = 10 trên khoảng (0; 365]."
+    },
+    "raw_data": {
+      "raw_problem": "Số giờ có ánh sáng mặt trời của một thành phố A trong ngày thứ $t$ (ở đây $t$ là số ngày tính từ ngày 1 tháng giêng) của một năm không nhuận được mô hình hóa bởi hàm số:\n$L(t) = 12 + 2,83\\sin\\left(\\frac{2\\pi}{365}(t - 80)\\right)$ với $t \\in \\mathbb{Z}$ và $0 < t \\le 365$.\na) Vào ngày nào trong năm thì thành phố A có ít giờ có ánh sáng mặt trời nhất?\nb) Vào ngày nào trong năm thì thành phố A có nhiều giờ có ánh sáng mặt trời nhất?\nc) Vào ngày nào trong năm thì thành phố A có khoảng $10\\text{ giờ}$ có ánh sáng mặt trời?",
+      "official_solution": "Vì $-1 \\le \\sin\\left(\\frac{2\\pi}{365}(t - 80)\\right) \\le 1$ nên:\n$12 - 2,83 \\le L(t) \\le 12 + 2,83 \\Leftrightarrow 9,17 \\le L(t) \\le 14,83$.\n\na) Thành phố A có ít giờ có ánh sáng mặt trời nhất khi $\\sin\\left(\\frac{2\\pi}{365}(t - 80)\\right) = -1$\n$\\Leftrightarrow \\frac{2\\pi}{365}(t - 80) = -\\frac{\\pi}{2} + k2\\pi \\Leftrightarrow t - 80 = -\\frac{365}{4} + 365k = -91,25 + 365k \\Leftrightarrow t = -11,25 + 365k$ ($k \\in \\mathbb{Z}$).\nVì $0 < t \\le 365$ và $t \\in \\mathbb{Z}$, ta chọn $k = 1 \\Rightarrow t = 353,75 \\approx 354$.\nVậy vào ngày thứ 354 trong năm (tức ngày 20 tháng 12) thì thành phố A có ít giờ có ánh sáng mặt trời nhất ($9,17\\text{ giờ}$).\n\nb) Thành phố A có nhiều giờ có ánh sáng mặt trời nhất khi $\\sin\\left(\\frac{2\\pi}{365}(t - 80)\\right) = 1$\n$\\Leftrightarrow \\frac{2\\pi}{365}(t - 80) = \\frac{\\pi}{2} + k2\\pi \\Leftrightarrow t - 80 = \\frac{365}{4} + 365k = 91,25 + 365k \\Leftrightarrow t = 171,25 + 365k$ ($k \\in \\mathbb{Z}$).\nVì $0 < t \\le 365$ và $t \\in \\mathbb{Z}$, ta chọn $k = 0 \\Rightarrow t = 171,25 \\approx 171$.\nVậy vào ngày thứ 171 trong năm (tức ngày 20 tháng 6) thì thành phố A có nhiều giờ có ánh sáng mặt trời nhất ($14,83\\text{ giờ}$).\n\nc) Thành phố A có khoảng $10\\text{ giờ}$ có ánh sáng mặt trời khi:\n$12 + 2,83\\sin\\left(\\frac{2\\pi}{365}(t - 80)\\right) = 10 \\Leftrightarrow \\sin\\left(\\frac{2\\pi}{365}(t - 80)\\right) = -\\frac{2}{2,83} \\approx -0,7067$\n$\\Leftrightarrow \\left[\\begin{array}{l} \\frac{2\\pi}{365}(t - 80) \\approx -0,785 + k2\\pi \\\\ \\frac{2\\pi}{365}(t - 80) \\approx \\pi - (-0,785) + k2\\pi = 3,927 + k2\\pi \\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l} t \\approx 34,4 + 365k \\\\ t \\approx 307,9 + 365k \\end{array}\\right.$ ($k \\in \\mathbb{Z}$).\nVì $0 < t \\le 365$ và $t \\in \\mathbb{Z}$, ta nhận được $t \\approx 34$ hoặc $t \\approx 35$ (ngày 3 hoặc 4 tháng 2) và $t \\approx 308$ (ngày 4 tháng 11)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng phương trình lượng giác vào mô hình chu kì ngày đêm trong năm: tìm cực trị bằng $\\sin = \\pm 1$ và giải phương trình $\\sin u = c$ trên miền nguyên $0 < t \\le 365$.",
+      "final_answer": "$a)$ Ngày thứ 354 (ngày 20 tháng 12); $b)$ Ngày thứ 171 (ngày 20 tháng 6); $c)$ Ngày thứ 34, 35 (đầu tháng 2) và ngày thứ 307, 308 (đầu tháng 11).",
+      "strategy_steps": [
+        "Bước 1: Giải phương trình $\\sin = -1$ với điều kiện $0 < t \\le 365$ để tìm ngày ít giờ chiếu sáng nhất ở câu a.",
+        "Bước 2: Giải phương trình $\\sin = 1$ với điều kiện $0 < t \\le 365$ để tìm ngày nhiều giờ chiếu sáng nhất ở câu b.",
+        "Bước 3: Lập phương trình $L(t) = 10$, tính xấp xỉ góc qua $\\arcsin$ và tìm các ngày nguyên $t$ tương ứng trong năm."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải phương trình lượng giác trên khoảng nguyên hữu hạn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm ngày ít giờ có ánh sáng nhất",
+              "expected_outcome": "$\\sin = -1 \\Rightarrow t \\approx 354$ (ngày 20 tháng 12).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm ngày nhiều giờ có ánh sáng nhất",
+              "expected_outcome": "$\\sin = 1 \\Rightarrow t \\approx 171$ (ngày 20 tháng 6).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm các ngày có khoảng 10 giờ ánh sáng",
+              "expected_outcome": "$L(t) = 10 \\Rightarrow t \\approx 34$ hoặc $35$ và $t \\approx 307$ hoặc $308$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên giới hạn $0 < t \\le 365$ dẫn đến không chọn được giá trị cụ thể của $k$.",
+        "Làm tròn sai ngày nguyên hoặc quên trường hợp thứ hai của hàm sin ở ý c."
+      ]
+    }
+  }
+]

@@ -1,0 +1,1226 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_001",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-1-trang-81-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Công thức tổng quát của hợp chất carbonyl no, đơn chức, mạch hở là",
+      "options": {
+        "A": "CnH2nO (n >= 1).",
+        "B": "CnH2n+2O (n >= 1).",
+        "C": "CnH2n-2O (n >= 3).",
+        "D": "CnH2nO2 (n >= 1)."
+      },
+      "official_solution": "Đáp án đúng là: A\nHợp chất carbonyl no, đơn chức, mạch hở có công thức tổng quát là CnH2nO (với aldehyde thì n >= 1, với ketone thì n >= 3)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tổng quát của aldehyde và ketone no, đơn chức, mạch hở",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: CnH2nO (n >= 1).",
+      "explanation": "Hợp chất carbonyl no, đơn chức, mạch hở chứa 1 liên kết đôi $\\text{C}=\\text{O}$ trong nhóm chức và gốc hydrocarbon no, do đó độ bất bão hoà $k = 1$. Công thức chung tương ứng là $\\text{C}_n\\text{H}_{2n}\\text{O}$ (với aldehyde $n \\ge 1$, với ketone $n \\ge 3$).",
+      "common_pitfalls": [
+        "Nhầm lẫn với alcohol no đơn chức (CnH2n+2O) hoặc carboxylic acid (CnH2nO2)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_002",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-2-trang-81-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong những cặp chất sau đây, cặp chất nào thuộc loại hợp chất carbonyl?",
+      "options": {
+        "A": "C2H5OH và CH3CHO.",
+        "B": "CH3COOH và CH3COCH3.",
+        "C": "CH3OCH3 và HCHO.",
+        "D": "CH3CHO và CH3COCH3."
+      },
+      "official_solution": "Đáp án đúng là: D\nCH3CHO (acetaldehyde) và CH3COCH3 (acetone) đều là hợp chất carbonyl."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhận biết hợp chất carbonyl (aldehyde và ketone)",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: CH3CHO và CH3COCH3.",
+      "explanation": "Hợp chất carbonyl là các hợp chất hữu cơ trong phân tử có chứa nhóm chức carbonyl ($>\\text{C}=\\text{O}$), bao gồm aldehyde và ketone. $\\text{CH}_3\\text{CHO}$ là aldehyde và $\\text{CH}_3\\text{COCH}_3$ là ketone, cả hai đều thuộc loại hợp chất carbonyl.",
+      "common_pitfalls": [
+        "Nhầm lẫn nhóm carboxyl (-COOH) hoặc nhóm alcohol (-OH) với nhóm carbonyl."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_003",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-3-trang-81-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Số đồng phân cấu tạo hợp chất carbonyl có công thức phân tử C5H10O là",
+      "options": {
+        "A": "5.",
+        "B": "6.",
+        "C": "7.",
+        "D": "8."
+      },
+      "official_solution": "Đáp án đúng là: C\nC5H10O có 7 đồng phân carbonyl gồm 4 đồng phân aldehyde và 3 đồng phân ketone."
+    },
+    "distilled_rubric": {
+      "core_concept": "Viết đồng phân aldehyde và ketone của C5H10O",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 7.",
+      "explanation": "Ứng với công thức $\\text{C}_5\\text{H}_{10}\\text{O}$ có:\n- 4 đồng phân aldehyde: pentanal, 2-methylbutanal, 3-methylbutanal, 2,2-dimethylpropanal.\n- 3 đồng phân ketone: pentan-2-one, pentan-3-one, 3-methylbutan-2-one.\nTổng cộng có $4 + 3 = 7$ đồng phân cấu tạo hợp chất carbonyl.",
+      "common_pitfalls": [
+        "Chỉ đếm các đồng phân aldehyde hoặc chỉ đếm các đồng phân ketone."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_004",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-4-trang-81-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Hợp chất nào sau đây có tên gọi là butanal?",
+      "options": {
+        "A": "CH3CH2COCH3.",
+        "B": "CH3CH2CH2CH2OH.",
+        "C": "CH3CH2CH2CHO.",
+        "D": "(CH3)2CHCHO."
+      },
+      "official_solution": "Đáp án đúng là: C\nButanal là aldehyde no, đơn chức, mạch thẳng có 4 nguyên tử carbon: CH3CH2CH2CHO."
+    },
+    "distilled_rubric": {
+      "core_concept": "Danh pháp thay thế của aldehyde",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: CH3CH2CH2CHO.",
+      "explanation": "Butanal là aldehyde có mạch chính 4 carbon không phân nhánh, có công thức cấu tạo là $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CHO}$. Hợp chất A là butanone; B là butan-1-ol; D là 2-methylpropanal.",
+      "common_pitfalls": [
+        "Nhầm lẫn butanal (aldehyde) với butan-1-ol (alcohol) hoặc butanone (ketone)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_005",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-5-trang-81-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho hợp chất carbonyl có công thức khung phân tử: (CH3)2CH-CO-CH3. Tên gọi theo danh pháp thay thế của hợp chất trên là",
+      "options": {
+        "A": "2-methylbutan-3-one.",
+        "B": "3-methylbutan-2-one.",
+        "C": "isopropyl methyl ketone.",
+        "D": "3-methylbutan-2-al."
+      },
+      "official_solution": "Đáp án đúng là: B\nĐánh số từ đầu gần nhóm C=O hơn: C2 là C=O, C3 có nhánh methyl -> 3-methylbutan-2-one."
+    },
+    "distilled_rubric": {
+      "core_concept": "Danh pháp thay thế của ketone phân nhánh",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 3-methylbutan-2-one.",
+      "explanation": "Mạch chính dài nhất chứa nhóm carbonyl gồm 4 carbon (butan). Đánh số mạch chính từ phía gần nhóm $\\text{C}=\\text{O}$ hơn (từ phải sang trái): C2 là nhóm carbonyl, C3 gắn nhóm methyl. Tên thay thế là 3-methylbutan-2-one. Isopropyl methyl ketone là tên gốc - chức.",
+      "common_pitfalls": [
+        "Đánh số từ phía nhánh methyl dẫn đến tên sai 2-methylbutan-3-one."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_006",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-6-trang-83-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho ba hợp chất hữu cơ có phân tử khối tương đương: (1) propan-1-ol (M = 60); (2) acetone (M = 58); (3) propanal (M = 58). Thứ tự giảm dần nhiệt độ sôi của các chất trên là",
+      "options": {
+        "A": "(1) > (2) > (3).",
+        "B": "(1) > (3) > (2).",
+        "C": "(2) > (3) > (1).",
+        "D": "(3) > (2) > (1)."
+      },
+      "official_solution": "Đáp án đúng là: A\nPropan-1-ol có liên kết hydrogen liên phân tử nên nhiệt độ sôi cao nhất. Acetone phân cực hơn propanal nên có nhiệt độ sôi cao hơn propanal: (1) > (2) > (3)."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh nhiệt độ sôi giữa alcohol, ketone và aldehyde cùng phân tử khối",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: (1) > (2) > (3).",
+      "explanation": "Propan-1-ol tạo được liên kết hydrogen liên phân tử nên có nhiệt độ sôi cao nhất ($97,2^\\circ\\text{C}$). Hợp chất carbonyl không tạo được liên kết hydrogen liên phân tử với nhau nên có nhiệt độ sôi thấp hơn alcohol. Do nhóm carbonyl của ketone phân cực hơn aldehyde và tương tác lưỡng cực - lưỡng cực mạnh hơn, acetone ($56,2^\\circ\\text{C}$) có nhiệt độ sôi cao hơn propanal ($48,8^\\circ\\text{C}$). Thứ tự giảm dần: (1) > (2) > (3).",
+      "common_pitfalls": [
+        "Cho rằng aldehyde và ketone có nhiệt độ sôi cao hơn alcohol có cùng phân tử khối."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_007",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-7-trang-83-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Thực hiện phản ứng khử hợp chất carbonyl sau: CH3COCH2CH3 + 2[H] -> (NaBH4) ? Sản phẩm thu được là",
+      "options": {
+        "A": "butan-1-ol.",
+        "B": "butane.",
+        "C": "but-2-ene.",
+        "D": "butan-2-ol."
+      },
+      "official_solution": "Đáp án đúng là: D\nKhử ketone (butanone) bằng NaBH4 thu được alcohol bậc II tương ứng là butan-2-ol."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng khử ketone bằng tác nhân khử NaBH4",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: butan-2-ol.",
+      "explanation": "Tác nhân khử hydride như $\\text{NaBH}_4$ hoặc $\\text{LiAlH}_4$ khử nhóm carbonyl của ketone thành nhóm alcohol bậc II: $\\text{CH}_3-\\text{CO}-\\text{CH}_2-\\text{CH}_3 + 2[\\text{H}] \\xrightarrow{\\text{NaBH}_4} \\text{CH}_3-\\text{CH(OH)}-\\text{CH}_2-\\text{CH}_3$ (butan-2-ol).",
+      "common_pitfalls": [
+        "Nhầm sản phẩm khử là alcohol bậc I (butan-1-ol)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_008",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-8-trang-83-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Số đồng phân có cùng công thức phân tử C4H8O, có khả năng tham gia phản ứng tráng bạc là",
+      "options": {
+        "A": "2.",
+        "B": "3.",
+        "C": "4.",
+        "D": "1."
+      },
+      "official_solution": "Đáp án đúng là: A\nChất tham gia phản ứng tráng bạc phải là aldehyde. C4H8O có 2 đồng phân aldehyde là butanal và 2-methylpropanal."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đồng phân aldehyde tham gia phản ứng tráng bạc của C4H8O",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 2.",
+      "explanation": "Hợp chất có công thức $\\text{C}_4\\text{H}_8\\text{O}$ tham gia phản ứng tráng bạc phải chứa nhóm chức aldehyde ($-\\text{CHO}$). Gốc propyl có 2 đồng phân nên có 2 aldehyde thoả mãn: (1) $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CHO}$ (butanal) và (2) $(\\text{CH}_3)_2\\text{CHCHO}$ (2-methylpropanal). Đồng phân ketone butanone không tham gia phản ứng tráng bạc.",
+      "common_pitfalls": [
+        "Tính cả đồng phân ketone (butanone không phản ứng với thuốc thử Tollens)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_009",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-9-trang-83-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Khử hợp chất hữu cơ X bằng LiAlH4, thu được (CH3)2CH-CH2-CH2OH. Chất X có tên là",
+      "options": {
+        "A": "3-methylbutanal.",
+        "B": "2-methylbutanal.",
+        "C": "3-methylbutan-2-one.",
+        "D": "pentanal."
+      },
+      "official_solution": "Đáp án đúng là: A\n(CH3)2CH-CH2-CH2OH là alcohol bậc I nên chất X ban đầu phải là aldehyde tương ứng: (CH3)2CH-CH2-CHO (3-methylbutanal)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định hợp chất carbonyl ban đầu từ sản phẩm khử alcohol",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 3-methylbutanal.",
+      "explanation": "Sản phẩm thu được là 3-methylbutan-1-ol ($(\\text{CH}_3)_2\\text{CH}-\\text{CH}_2-\\text{CH}_2\\text{OH}$), đây là một alcohol bậc I có nhóm $-\\text{CH}_2\\text{OH}$. Khử aldehyde bằng $\\text{LiAlH}_4$ cho alcohol bậc I, do đó hợp chất carbonyl X tương ứng phải là aldehyde 3-methylbutanal ($(\\text{CH}_3)_2\\text{CH}-\\text{CH}_2-\\text{CHO}$).",
+      "common_pitfalls": [
+        "Chọn 3-methylbutan-2-one (khử ra alcohol bậc II) hoặc 2-methylbutanal."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_010",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-10-trang-83-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phản ứng CH3-CH=O + HCN -> CH3CH(OH)CN thuộc loại phản ứng nào sau đây?",
+      "options": {
+        "A": "Phản ứng thế.",
+        "B": "Phản ứng cộng.",
+        "C": "Phản ứng tách.",
+        "D": "Phản ứng oxi hoá - khử."
+      },
+      "official_solution": "Đáp án đúng là: B\nPhân tử HCN cộng vào liên kết đôi C=O của acetaldehyde nên đây là phản ứng cộng (cộng nucleophile)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng cộng nucleophile vào nhóm carbonyl",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Phản ứng cộng.",
+      "explanation": "Trong phản ứng $\\text{CH}_3\\text{CHO} + \\text{HCN} \\rightarrow \\text{CH}_3\\text{CH(OH)CN}$, liên kết đôi $\\text{C}=\\text{O}$ bị đứt ra, nguyên tử H gắn vào oxygen và nhóm $-\\text{CN}$ gắn vào carbon của nhóm carbonyl để tạo cyanohydrin. Hai phân tử kết hợp thành một phân tử duy nhất, đây là phản ứng cộng.",
+      "common_pitfalls": [
+        "Nhầm lẫn với phản ứng thế."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_011",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-11-trang-83-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong các hợp chất sau, hợp chất nào tham gia phản ứng iodoform?",
+      "options": {
+        "A": "HCHO.",
+        "B": "CH3CH2CHO.",
+        "C": "CH3CH2COCH2CH3.",
+        "D": "CH3COCH3."
+      },
+      "official_solution": "Đáp án đúng là: D\nHợp chất có chứa nhóm CH3-C=O (như acetone CH3COCH3) tham gia được phản ứng tạo iodoform (CHI3 kết tủa vàng)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện tham gia phản ứng tạo iodoform (haloform)",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: CH3COCH3.",
+      "explanation": "Hợp chất carbonyl có nhóm methyl ketone ($\\text{CH}_3-\\text{C}=\\text{O}$) hoặc acetaldehyde ($\\text{CH}_3-\\text{CHO}$) sẽ tham gia phản ứng với $\\text{I}_2$ trong môi trường kiềm $\\text{NaOH}$ tạo kết tủa màu vàng nhạt iodoform ($\\text{CHI}_3$). Acetone ($\\text{CH}_3\\text{COCH}_3$) có nhóm $\\text{CH}_3-\\text{CO}-$ nên phản ứng được. HCHO, $\\text{CH}_3\\text{CH}_2\\text{CHO}$ và $\\text{CH}_3\\text{CH}_2\\text{COCH}_2\\text{CH}_3$ không có nhóm $\\text{CH}_3-\\text{CO}-$ nên không tham gia phản ứng.",
+      "common_pitfalls": [
+        "Nghĩ rằng hễ là aldehyde hoặc ketone thì đều phản ứng được với I2/NaOH."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_012",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-12-trang-83-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Để phân biệt ba hợp chất HCHO, CH3CHO, CH3COCH3, một học sinh tiến hành thí nghiệm thu được kết quả như sau: Chất 1 phản ứng với thuốc thử Tollens nhưng không phản ứng với I2/NaOH; Chất 2 không phản ứng với thuốc thử Tollens nhưng phản ứng với I2/NaOH; Chất 3 phản ứng với cả hai thuốc thử trên. Các chất 1, 2, 3 lần lượt là",
+      "options": {
+        "A": "HCHO, CH3CHO, CH3COCH3.",
+        "B": "CH3CHO, CH3COCH3, HCHO.",
+        "C": "HCHO, CH3COCH3, CH3CHO.",
+        "D": "CH3COCH3, HCHO, CH3CHO."
+      },
+      "official_solution": "Đáp án đúng là: C\nChất 1 phản ứng với Tollens, không phản ứng với I2/NaOH là HCHO.\nChất 2 không phản ứng với Tollens, phản ứng với I2/NaOH là CH3COCH3.\nChất 3 phản ứng với cả hai là CH3CHO."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân biệt aldehyde và ketone bằng thuốc thử Tollens và phản ứng iodoform",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: HCHO, CH3COCH3, CH3CHO.",
+      "explanation": "HCHO là aldehyde tráng bạc được nhưng không có nhóm $\\text{CH}_3-\\text{C}=\\text{O}$ nên không cho phản ứng iodoform (Chất 1). $\\text{CH}_3\\text{COCH}_3$ là ketone không tráng bạc được nhưng có nhóm $\\text{CH}_3-\\text{C}=\\text{O}$ nên cho phản ứng iodoform (Chất 2). $\\text{CH}_3\\text{CHO}$ vừa là aldehyde tráng bạc được vừa chứa nhóm $\\text{CH}_3-\\text{CH}=\\text{O}$ cho phản ứng iodoform (Chất 3).",
+      "common_pitfalls": [
+        "Quên rằng CH3CHO vừa tráng bạc vừa tham gia được phản ứng iodoform."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_013",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-13-trang-83-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Formalin có tác dụng diệt khuẩn nên được dùng để bảo quản mẫu sinh vật, tẩy uế, khử trùng,... Formalin là",
+      "options": {
+        "A": "dung dịch 5 - 10% formaldehyde trong nước.",
+        "B": "dung dịch 37 - 40% formaldehyde trong nước.",
+        "C": "dung dịch 37 - 40% acetaldehyde trong nước.",
+        "D": "dung dịch bão hoà của acetone trong nước."
+      },
+      "official_solution": "Đáp án đúng là: B\nFormalin (hay formol) là dung dịch chứa khoảng 37 - 40% formaldehyde (HCHO) trong nước."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thành phần và nồng độ của dung dịch formalin (formol)",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: dung dịch 37 - 40% formaldehyde trong nước.",
+      "explanation": "Dung dịch formaldehyde có nồng độ khoảng 37% - 40% khối lượng trong nước được gọi thương phẩm là formalin hoặc formol, thường được dùng để ngâm xác ướp, bảo quản tiêu bản sinh vật và khử trùng y tế.",
+      "common_pitfalls": [
+        "Nhầm lẫn nồng độ formalin với giấm ăn (4 - 8%) hoặc cồn sát trùng (70%)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_014",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-14-trang-83-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Viết phương trình hoá học để hoàn thành sơ đồ chuyển hoá sau: CH3-CH3 -> (+Br2, hv, tỉ lệ 1:1) X -> (+NaOH, t°) Y -> (+CuO, t°) Z -> (+thuốc thử Tollens) T.",
+      "official_solution": "(1) CH3-CH3 + Br2 -> (hv) CH3CH2Br + HBr (X là bromoethane)\n(2) CH3CH2Br + NaOH -> (t°) CH3CH2OH + NaBr (Y là ethanol)\n(3) CH3CH2OH + CuO -> (t°) CH3CHO + Cu + H2O (Z là acetaldehyde)\n(4) CH3CHO + 2[Ag(NH3)2]OH -> (t°) CH3COONH4 + 2Ag↓ + 3NH3 + H2O (T là CH3COONH4)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuỗi phản ứng chuyển hoá từ alkane qua dẫn xuất halogen, alcohol đến aldehyde và phản ứng tráng bạc",
+      "final_answer": "Các chất lần lượt là: X là $\\text{CH}_3\\text{CH}_2\\text{Br}$, Y là $\\text{CH}_3\\text{CH}_2\\text{OH}$, Z là $\\text{CH}_3\\text{CHO}$, T là $\\text{CH}_3\\text{COONH}_4$. Phương trình hoá học:\n(1) $\\text{CH}_3-\\text{CH}_3 + \\text{Br}_2 \\xrightarrow{h\\nu} \\text{CH}_3\\text{CH}_2\\text{Br} + \\text{HBr}$;\n(2) $\\text{CH}_3\\text{CH}_2\\text{Br} + \\text{NaOH} \\xrightarrow{t^\\circ} \\text{CH}_3\\text{CH}_2\\text{OH} + \\text{NaBr}$;\n(3) $\\text{CH}_3\\text{CH}_2\\text{OH} + \\text{CuO} \\xrightarrow{t^\\circ} \\text{CH}_3\\text{CHO} + \\text{Cu} + \\text{H}_2\\text{O}$;\n(4) $\\text{CH}_3\\text{CHO} + 2[\\text{Ag}(\\text{NH}_3)_2]\\text{OH} \\xrightarrow{t^\\circ} \\text{CH}_3\\text{COONH}_4 + 2\\text{Ag}\\downarrow + 3\\text{NH}_3 + \\text{H}_2\\text{O}$.",
+      "strategy_steps": [
+        "Xác định chất X là sản phẩm thế monobromo của ethane.",
+        "Xác định chất Y là alcohol qua phản ứng thuỷ phân ethyl bromide trong dung dịch kiềm.",
+        "Xác định chất Z là aldehyde ethanal qua phản ứng oxi hoá ethanol bằng CuO đun nóng.",
+        "Xác định chất T là muối ammonium acetate qua phản ứng tráng bạc với thuốc thử Tollens.",
+        "Viết 4 phương trình hoá học kèm điều kiện phản ứng."
+      ],
+      "methods": [
+        {
+          "method_name": "Xác định các chất trong chuỗi và viết phương trình",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phương trình tạo X và Y",
+              "expected_outcome": "Viết đúng phản ứng thế $\\text{Br}_2$ vào ethane tạo $\\text{CH}_3\\text{CH}_2\\text{Br}$ và thuỷ phân thành $\\text{CH}_3\\text{CH}_2\\text{OH}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Quên điều kiện ánh sáng (hv) hoặc nhiệt độ."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Phương trình tạo Z và T",
+              "expected_outcome": "Viết đúng phản ứng oxi hoá bằng CuO tạo $\\text{CH}_3\\text{CHO}$ và phản ứng tráng bạc với thuốc thử Tollens tạo muối $\\text{CH}_3\\text{COONH}_4$ cùng kim loại bạc kết tủa.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Cân bằng sai phương trình phản ứng với phức bạc [Ag(NH3)2]OH."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Viết sai công thức của phức chất Tollens hoặc quên tạo kết tủa bạc Ag."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_015",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-15-trang-83-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Hợp chất CH3CH=CHCHO có danh pháp thay thế là",
+      "options": {
+        "A": "but-2-enal.",
+        "B": "but-2-en-4-al.",
+        "C": "buten-1-al.",
+        "D": "butenal."
+      },
+      "official_solution": "Đáp án đúng là: A\nĐánh số từ carbon của nhóm -CHO: C1 là CHO, liên kết đôi ở C2 -> but-2-enal."
+    },
+    "distilled_rubric": {
+      "core_concept": "Danh pháp thay thế của aldehyde không no",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: but-2-enal.",
+      "explanation": "Mạch chính có 4 nguyên tử carbon mang liên kết đôi và nhóm aldehyde ($\\text{CH}_3-\\text{CH}=\\text{CH}-\\text{CHO}$). Nhóm $-\\text{CHO}$ luôn nằm ở đầu mạch và được quy ước là C1. Liên kết đôi nằm giữa C2 và C3. Do đó tên gọi thay thế là but-2-enal (crotonaldehyde).",
+      "common_pitfalls": [
+        "Đánh số từ phía ngược lại gọi là but-2-en-4-al."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_016",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-16-trang-83-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong các hợp chất hữu cơ có công thức phân tử sau đây, chất nào không thể là aldehyde?",
+      "options": {
+        "A": "CH2O.",
+        "B": "C2H4O.",
+        "C": "C3H6O.",
+        "D": "C3H8O."
+      },
+      "official_solution": "Đáp án đúng là: D\nC3H8O có độ bất bão hoà k = 0 nên chỉ có thể là alcohol no hoặc ether no, không thể chứa liên kết đôi C=O của aldehyde."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ bất bão hoà và điều kiện tồn tại nhóm chức aldehyde",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: C3H8O.",
+      "explanation": "Phân tử aldehyde đơn chức luôn chứa một liên kết đôi $\\text{C}=\\text{O}$ nên độ bất bão hoà phải thoả mãn $k \\ge 1$. Hợp chất $\\text{C}_3\\text{H}_8\\text{O}$ có $k = \\frac{2 \\times 3 + 2 - 8}{2} = 0$, là hợp chất no chỉ chứa các liên kết đơn, do đó chỉ có thể là alcohol no hoặc ether no, không thể là aldehyde.",
+      "common_pitfalls": [
+        "Không tính độ bất bão hoà k khi xác định loại nhóm chức."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_017",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-17-trang-83-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "X là hợp chất no, mạch hở, chỉ chứa nhóm chức aldehyde và có công thức phân tử là C3H4O2. Cho 1 mol X phản ứng hoàn toàn với lượng dư thuốc thử Tollens thì thu được tối đa bao nhiêu mol Ag?",
+      "options": {
+        "A": "1 mol.",
+        "B": "2 mol.",
+        "C": "3 mol.",
+        "D": "4 mol."
+      },
+      "official_solution": "Đáp án đúng là: D\nC3H4O2 no, mạch hở chứa nhóm aldehyde có CTCT là OHC-CH2-CHO (aldehyde 2 chức). Mỗi nhóm -CHO tráng gương tạo 2 Ag => 1 mol X tạo tối đa 4 mol Ag."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng tráng bạc của dialdehyde no (propanedial)",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: 4 mol.",
+      "explanation": "X no, mạch hở chỉ chứa nhóm chức aldehyde với 2 nguyên tử oxygen nên X là dialdehyde: $\\text{OHC}-\\text{CH}_2-\\text{CHO}$ (propanedial). Một nhóm $-\\text{CHO}$ phản ứng với thuốc thử Tollens sinh ra $2\\text{ mol Ag}$. Do phân tử có 2 nhóm $-\\text{CHO}$, $1\\text{ mol X}$ phản ứng sinh ra tối đa $4\\text{ mol Ag}$.",
+      "common_pitfalls": [
+        "Nghĩ rằng chỉ có HCHO mới tạo được tỉ lệ 1 mol chất ra 4 mol Ag."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_018",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-18-trang-83-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Số đồng phân có cùng công thức phân tử C5H10O có khả năng tham gia phản ứng iodoform là",
+      "options": {
+        "A": "1.",
+        "B": "2.",
+        "C": "3.",
+        "D": "4."
+      },
+      "official_solution": "Đáp án đúng là: B\nCác chất tham gia phản ứng iodoform phải có nhóm CH3-C=O. Với C5H10O, có 2 methyl ketone thoả mãn là pentan-2-one (CH3COCH2CH2CH3) và 3-methylbutan-2-one (CH3COCH(CH3)2)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đồng phân carbonyl C5H10O tham gia phản ứng iodoform",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 2.",
+      "explanation": "Hợp chất carbonyl tham gia phản ứng iodoform phải có cấu tạo dạng $\\text{CH}_3-\\text{C}(=\\text{O})-\\text{R}$. Với $\\text{C}_5\\text{H}_{10}\\text{O}$, gốc $-\\text{R}$ là $-\\text{C}_3\\text{H}_7$. Gốc $-\\text{C}_3\\text{H}_7$ có 2 đồng phân là propyl và isopropyl, do đó có 2 methyl ketone thoả mãn: (1) $\\text{CH}_3-\\text{CO}-\\text{CH}_2-\\text{CH}_2-\\text{CH}_3$ (pentan-2-one) và (2) $\\text{CH}_3-\\text{CO}-\\text{CH(CH}_3)_2$ (3-methylbutan-2-one). Các aldehyde C5H10O không có nhóm $\\text{CH}_3-\\text{CHO}$ (chỉ có acetaldehyde mới phản ứng).",
+      "common_pitfalls": [
+        "Đếm cả pentan-3-one (không có nhóm CH3-CO-)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_019",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-19-trang-83-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phản ứng giữa CH3CHO với NaBH4 và với Cu(OH)2 đun nóng chứng tỏ rằng CH3CHO",
+      "options": {
+        "A": "chỉ có tính oxi hoá.",
+        "B": "chỉ có tính khử.",
+        "C": "vừa có tính oxi hoá vừa có tính khử.",
+        "D": "không có tính oxi hoá và không có tính khử."
+      },
+      "official_solution": "Đáp án đúng là: C\nKhi phản ứng với NaBH4 (chất khử), CH3CHO đóng vai trò chất oxi hoá; khi phản ứng với Cu(OH)2 đun nóng (chất oxi hoá), CH3CHO đóng vai trò chất khử."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất oxi hoá - khử của aldehyde",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: vừa có tính oxi hoá vừa có tính khử.",
+      "explanation": "Trong phân tử aldehyde $\\text{CH}_3\\text{CHO}$, nguyên tử carbon của nhóm carbonyl có số oxi hoá trung gian (+1). Khi phản ứng với $\\text{NaBH}_4$ tạo ethanol (số oxi hoá C giảm xuống -1), $\\text{CH}_3\\text{CHO}$ thể hiện tính oxi hoá. Khi phản ứng với $\\text{Cu(OH)}_2$ tạo muối acid (số oxi hoá C tăng lên +3) và kết tủa đỏ gạch $\\text{Cu}_2\\text{O}$, $\\text{CH}_3\\text{CHO}$ thể hiện tính khử. Vì vậy aldehyde vừa có tính oxi hoá vừa có tính khử.",
+      "common_pitfalls": [
+        "Chỉ coi aldehyde là chất khử mà quên tính oxi hoá khi bị khử thành alcohol."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_020",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-20-trang-84-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nhiều vụ ngộ độc rượu do sử dụng rượu có lẫn methanol. Khi hấp thụ vào cơ thể, ban đầu methanol được chuyển hoá ở gan tạo thành chất X gây tổn thương gan, thị giác và thần kinh. Chất X là",
+      "options": {
+        "A": "acetaldehyde.",
+        "B": "formaldehyde.",
+        "C": "acetone.",
+        "D": "acetic acid."
+      },
+      "official_solution": "Đáp án đúng là: B\nMethanol bị enzyme alcohol dehydrogenase ở gan oxi hoá thành formaldehyde (HCHO) cực độc, sau đó tiếp tục tạo formic acid."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độc tính sinh học của methanol và formaldehyde",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: formaldehyde.",
+      "explanation": "Methanol ($-\\text{CH}_3\\text{OH}$) khi đi vào cơ thể sẽ bị enzyme alcohol dehydrogenase (ADH) trong gan oxi hoá không hoàn toàn thành formaldehyde ($\\text{HCHO}$). Formaldehyde liên kết với các protein làm biến tính và phá huỷ mô bào, gây độc tế bào cấp tính, mù loà và tử vong.",
+      "common_pitfalls": [
+        "Nhầm lẫn sản phẩm chuyển hoá ban đầu của methanol với ethanol (acetaldehyde)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_021",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-21-trang-84-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho phản ứng sau: (CH3)2CHCOCH3 + 2[H] -> (LiAlH4) ? Sản phẩm của phản ứng là",
+      "options": {
+        "A": "2-methylbutan-1-ol.",
+        "B": "3-methylbutan-2-ol.",
+        "C": "2-methylbutan-2-ol.",
+        "D": "3-methylbutan-1-ol."
+      },
+      "official_solution": "Đáp án đúng là: B\n(CH3)2CHCOCH3 + 2[H] -> (LiAlH4) (CH3)2CHCH(OH)CH3 (3-methylbutan-2-ol)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng khử ketone 3-methylbutan-2-one bằng LiAlH4",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 3-methylbutan-2-ol.",
+      "explanation": "Khử nhóm ketone $\\text{C}=\\text{O}$ của $(\\text{CH}_3)_2\\text{CH}-\\text{CO}-\\text{CH}_3$ bằng tác nhân hydride $\\text{LiAlH}_4$ thu được alcohol bậc II tương ứng: $(\\text{CH}_3)_2\\text{CH}-\\text{CH(OH)}-\\text{CH}_3$, có tên gọi là 3-methylbutan-2-ol.",
+      "common_pitfalls": [
+        "Đánh số từ phía nhánh methyl gọi sai thành 2-methylbutan-3-ol."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_022",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-22-trang-84-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Oxi hoá alcohol nào sau đây bằng CuO tạo thành sản phẩm có phản ứng iodoform?",
+      "options": {
+        "A": "methanol.",
+        "B": "propan-2-ol.",
+        "C": "propan-1-ol.",
+        "D": "butan-1-ol."
+      },
+      "official_solution": "Đáp án đúng là: B\nPropan-2-ol bị CuO oxi hoá thành acetone (CH3COCH3), acetone có phản ứng tạo iodoform."
+    },
+    "distilled_rubric": {
+      "core_concept": "Oxi hoá alcohol tạo hợp chất có phản ứng iodoform",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: propan-2-ol.",
+      "explanation": "Propan-2-ol là alcohol bậc II: $\\text{CH}_3-\\text{CH(OH)}-\\text{CH}_3 + \\text{CuO} \\xrightarrow{t^\\circ} \\text{CH}_3-\\text{CO}-\\text{CH}_3\\text{ (acetone)} + \\text{Cu} + \\text{H}_2\\text{O}$. Acetone chứa nhóm $\\text{CH}_3-\\text{C}=\\text{O}$ nên tham gia phản ứng iodoform với $\\text{I}_2/\\text{NaOH}$ tạo kết tủa vàng $\\text{CHI}_3$. Methanol tạo HCHO, propan-1-ol tạo propanal, butan-1-ol tạo butanal (đều không cho phản ứng iodoform).",
+      "common_pitfalls": [
+        "Chọn propan-1-ol (oxi hoá ra propanal CH3CH2CHO không có phản ứng iodoform)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_023",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-23-trang-84-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Chất nào sau đây vừa phản ứng được với thuốc thử Tollens vừa phản ứng tạo iodoform?",
+      "options": {
+        "A": "methanal.",
+        "B": "ethanal.",
+        "C": "propanal.",
+        "D": "acetone."
+      },
+      "official_solution": "Đáp án đúng là: B\nEthanal (CH3CHO) vừa có nhóm aldehyde -CHO (phản ứng với thuốc thử Tollens) vừa có nhóm CH3-C=O (phản ứng tạo iodoform)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc điểm phản ứng đặc trưng của ethanal (acetaldehyde)",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: ethanal.",
+      "explanation": "Để phản ứng với thuốc thử Tollens, chất phải là aldehyde (có nhóm $-\\text{CHO}$). Để tham gia phản ứng tạo iodoform, chất phải có nhóm $\\text{CH}_3-\\text{C}=\\text{O}$. Ethanal ($-\\text{CH}_3-\\text{CH}=\\text{O}-$) là aldehyde duy nhất thoả mãn đồng thời cả hai điều kiện trên.",
+      "common_pitfalls": [
+        "Chọn acetone (chỉ phản ứng iodoform, không phản ứng với Tollens) hoặc methanal (chỉ phản ứng Tollens)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_024",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-24-trang-84-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong công nghiệp, quy trình cumene dùng để điều chế phenol và chất nào sau đây?",
+      "options": {
+        "A": "formaldehyde.",
+        "B": "acetaldehyde.",
+        "C": "ethanol.",
+        "D": "acetone."
+      },
+      "official_solution": "Đáp án đúng là: D\nQuy trình cumene oxi hoá isopropylbenzene để đồng sản xuất phenol và acetone."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sản xuất đồng thời phenol và acetone trong công nghiệp",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: acetone.",
+      "explanation": "Trong quy trình cumene, cumene được oxi hoá bằng $\\text{O}_2$ không khí tạo cumene hydroperoxide, sau đó bị phân cắt bằng dung dịch $\\text{H}_2\\text{SO}_4$ loãng để tạo thành đồng thời hai sản phẩm công nghiệp có giá trị lớn là phenol ($\\text{C}_6\\text{H}_5\\text{OH}$) và acetone ($\\text{CH}_3\\text{COCH}_3$).",
+      "common_pitfalls": [
+        "Nhầm sản phẩm phụ là acetaldehyde."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_025",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-25-trang-84-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nhận xét nào sau đây không đúng?",
+      "options": {
+        "A": "Aldehyde và ketone đều chứa nhóm chức carbonyl.",
+        "B": "Formaldehyde ở thể khí ở điều kiện thường.",
+        "C": "Các hợp chất carbonyl mạch ngắn tan tốt trong nước nhờ tạo liên kết hydrogen với phân tử nước.",
+        "D": "Nhiệt độ sôi của aldehyde cao hơn alcohol có cùng số nguyên tử carbon."
+      },
+      "official_solution": "Đáp án đúng là: D\nNhiệt độ sôi của aldehyde thấp hơn alcohol có cùng số nguyên tử carbon do alcohol tạo được liên kết hydrogen liên phân tử."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh tính chất vật lí của hợp chất carbonyl và alcohol",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Nhiệt độ sôi của aldehyde cao hơn alcohol có cùng số nguyên tử carbon.",
+      "explanation": "Aldehyde không có nguyên tử hydrogen linh động liên kết với nguyên tử mang độ âm điện lớn (O) nên không tạo được liên kết hydrogen liên phân tử giữa các phân tử aldehyde với nhau. Trong khi đó, alcohol tạo được liên kết hydrogen liên phân tử bền vững. Do đó, nhiệt độ sôi của aldehyde luôn thấp hơn alcohol có cùng số carbon hoặc cùng phân tử khối.",
+      "common_pitfalls": [
+        "Nghĩ rằng aldehyde tạo được liên kết hydrogen liên phân tử giữa các phân tử cùng loại."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_026",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-26-trang-84-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trước đây, người ta thường cho formol vào bánh phở, bún để làm trắng và tạo độ dai, tuy nhiên do formol có tác hại với sức khoẻ nên hiện nay đã bị cấm sử dụng trong thực phẩm. Tác hại chính của formol là",
+      "options": {
+        "A": "làm thức ăn khó tiêu hoá.",
+        "B": "gây thừa cân béo phì.",
+        "C": "gây tổn thương niêm mạc, biến tính protein và tăng nguy cơ ung thư.",
+        "D": "làm mất hương vị của thực phẩm."
+      },
+      "official_solution": "Đáp án đúng là: C\nFormol làm biến tính protein, đông tụ tế bào niêm mạc, gây tổn thương đường tiêu hoá và làm tăng nguy cơ ung thư."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tác hại của formol đối với sức khoẻ con người",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: gây tổn thương niêm mạc, biến tính protein và tăng nguy cơ ung thư.",
+      "explanation": "Formol (dung dịch formaldehyde) có tính sát khuẩn cao do khả năng phản ứng với các nhóm amin trong protein làm biến tính và đông tụ chất đạm. Khi xâm nhập vào cơ thể qua đường ăn uống, nó gây bỏng loét niêm mạc dạ dày, ruột, phá huỷ tế bào gan thận và là tác nhân gây đột biến gene, dẫn đến nguy cơ ung thư cao.",
+      "common_pitfalls": [
+        "Đánh giá thấp tính độc hại và khả năng gây ung thư của formol."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_027",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-27-trang-84-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Geraniol là một alcohol không no có trong tinh dầu hoa hồng, có công thức phân tử là C10H18O. Geraniol có thể thu được bằng phản ứng khử geranial (chất có công thức (CH3)2C=CH-CH2-CH2-C(CH3)=CH-CHO) bằng LiAlH4.\na) Viết công thức cấu tạo của geraniol.\nb) Geraniol có đồng phân hình học hay không? Nếu có hãy biểu diễn các đồng phân hình học đó.",
+      "official_solution": "a) Khử nhóm -CHO của geranial thành nhóm -CH2OH mà không làm ảnh hưởng đến các liên kết đôi C=C:\nCông thức cấu tạo của geraniol: (CH3)2C=CH-CH2-CH2-C(CH3)=CH-CH2OH.\nb) Geraniol có đồng phân hình học tại liên kết đôi C=C mang nhóm methyl và nhóm -CH2OH (liên kết đôi C2=C3): đồng phân cis (geraniol) và đồng phân trans (nerol)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cấu tạo và đồng phân hình học của geraniol tạo từ phản ứng khử geranial",
+      "final_answer": "$a)$ Công thức cấu tạo của geraniol: $(\\text{CH}_3)_2\\text{C}=\\text{CH}-\\text{CH}_2-\\text{CH}_2-\\text{C}(\\text{CH}_3)=\\text{CH}-\\text{CH}_2\\text{OH}$; $b)$ Geraniol có đồng phân hình học tại liên kết đôi mang nhóm $-\\text{CH}_2\\text{OH}$ (vị trí C2=C3) vì mỗi carbon của liên kết đôi này đều liên kết với hai nhóm thế khác nhau ($-\\text{H} \\ne -\\text{CH}_2\\text{OH}$ và $-\\text{CH}_3 \\ne -\\text{R}$).",
+      "strategy_steps": [
+        "Xác định sản phẩm khử nhóm -CHO bằng LiAlH4 thành nhóm -CH2OH giữ nguyên liên kết đôi C=C.",
+        "Viết công thức cấu tạo của geraniol.",
+        "Xét điều kiện xuất hiện đồng phân hình học quanh hai liên kết đôi C=C trong phân tử.",
+        "Chỉ ra liên kết đôi C2=C3 thoả mãn điều kiện có đồng phân cis - trans."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích phản ứng khử chọn lọc và điều kiện đồng phân hình học",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Viết công thức cấu tạo geraniol phần a",
+              "expected_outcome": "Viết đúng công thức cấu tạo: $(\\text{CH}_3)_2\\text{C}=\\text{CH}-\\text{CH}_2-\\text{CH}_2-\\text{C}(\\text{CH}_3)=\\text{CH}-\\text{CH}_2\\text{OH}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Khử nhầm liên kết đôi C=C thành liên kết đơn C-C."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Biện luận đồng phân hình học phần b",
+              "expected_outcome": "Chỉ ra liên kết đôi $\\text{C}=\\text{C}$ ở đầu mạch có hai nhóm $-\\text{CH}_3$ giống nhau nên không có đồng phân hình học; liên kết đôi $\\text{C}=\\text{C}$ thứ hai có 4 nhóm thế khác nhau từng đôi một nên có đồng phân hình học (cis - trans).",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Cho rằng liên kết đôi ở đầu mạch (CH3)2C=CH- có đồng phân hình học."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Khử mất liên kết đôi C=C của geranial khi dùng LiAlH4."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_028",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-28-trang-85-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Ba hợp chất hữu cơ A, B, C có công thức dạng C6H5CHxO. Phổ IR của A có peak đặc trưng 3 300 cm-1, phổ IR của B có peak đặc trưng 1 700 cm-1, phổ IR của C có peak đặc trưng 1 250 cm-1. Xác định công thức cấu tạo của A, B, C.",
+      "official_solution": "- Phổ IR của A có peak đặc trưng 3 300 cm-1 chứng tỏ A chứa nhóm -OH alcohol => A là C6H5CH2OH (benzyl alcohol).\n- Phổ IR của B có peak đặc trưng 1 700 cm-1 chứng tỏ B chứa nhóm C=O aldehyde => B là C6H5CHO (benzaldehyde).\n- Phổ IR của C có peak đặc trưng 1 250 cm-1 chứng tỏ C chứa liên kết C-O-C của ether => C là C6H5OCH3 (anisole / methyl phenyl ether)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định công thức cấu tạo hợp chất thơm qua peak hấp thụ đặc trưng trên phổ IR",
+      "final_answer": "A là benzyl alcohol ($\\text{C}_6\\text{H}_5\\text{CH}_2\\text{OH}$); B là benzaldehyde ($\\text{C}_6\\text{H}_5\\text{CHO}$); C là anisole ($\\text{C}_6\\text{H}_5\\text{OCH}_3$).",
+      "strategy_steps": [
+        "Peak hấp thụ rộng ở 3300 cm-1 đặc trưng cho dao động hoá trị của liên kết O-H alcohol.",
+        "Peak hấp thụ mạnh ở 1700 cm-1 đặc trưng cho dao động hoá trị của liên kết C=O carbonyl.",
+        "Peak hấp thụ ở 1250 cm-1 đặc trưng cho liên kết C-O ether thơm.",
+        "Xác định công thức cấu tạo của A, B, C phù hợp với dạng C6H5CHxO."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích số sóng hấp thụ đặc trưng trên phổ hồng ngoại",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định cấu tạo chất A và B",
+              "expected_outcome": "Peak $3\\,300\\text{ cm}^{-1}$ quy về nhóm $-\\text{OH} \\Rightarrow$ A là $\\text{C}_6\\text{H}_5\\text{CH}_2\\text{OH}$; Peak $1\\,700\\text{ cm}^{-1}$ quy về nhóm $\\text{C}=\\text{O} \\Rightarrow$ B là $\\text{C}_6\\text{H}_5\\text{CHO}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Nhầm chất A với hợp chất phenol."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định cấu tạo chất C",
+              "expected_outcome": "Peak $1\\,250\\text{ cm}^{-1}$ quy về liên kết $\\text{C}-\\text{O}$ của ether $\\Rightarrow$ C là $\\text{C}_6\\text{H}_5\\text{OCH}_3$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Gán sai peak 1250 cm-1 cho nhóm este hoặc alcohol."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn vùng hấp thụ của liên kết O-H với C=O hoặc C-O."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_029",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-29-trang-85-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Ở các vùng nông thôn, miền núi, để chống mối mọt cho các đồ dùng đan bằng tre, nứa (rổ, rá, nong, nia,...), người ta thường gác chúng lên dàn bếp để hun khói. Hãy giải thích cơ sở khoa học của phương pháp này.",
+      "official_solution": "Khi đun nấu bằng củi, khói bếp sinh ra có chứa các hợp chất carbonyl (như formaldehyde, acetaldehyde,...) và các acid hữu cơ, hợp chất phenolic sinh ra do sự nhiệt phân không hoàn toàn của gỗ, rơm rạ.\nCác chất này bám vào bề mặt nan tre, nứa có tác dụng diệt khuẩn, ức chế nấm mốc và xua đuổi côn trùng, mối mọt; đồng thời nhiệt độ của khói bếp giúp làm khô triệt để độ ẩm trong tre nứa, ngăn ngừa mối mọt phát triển."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cơ sở hoá học của phương pháp hun khói bảo quản tre nứa",
+      "final_answer": "Khói bếp sinh ra từ quá trình đốt cháy không hoàn toàn của rơm rạ, củi chứa một lượng nhỏ các hợp chất aldehyde (như formaldehyde $\\text{HCHO}$, acetaldehyde $\\text{CH}_3\\text{CHO}$), các acid hữu cơ và hợp chất phenolic. Các chất này có tính sát trùng, diệt khuẩn, làm biến tính protein của vi sinh vật và chống mối mọt hiệu quả; kết hợp với nhiệt độ của khói làm khô nan tre nứa giúp đồ dùng bền chắc lâu dài.",
+      "strategy_steps": [
+        "Nêu thành phần của khói bếp sinh ra từ đốt củi, rơm rạ chứa các aldehyde (HCHO, CH3CHO), acid và phenolic.",
+        "Giải thích tác dụng sát trùng, diệt khuẩn, xua đuổi côn trùng và chống mối mọt của các hợp chất này.",
+        "Nêu tác dụng làm khô độ ẩm của nhiệt độ khói bếp."
+      ],
+      "methods": [
+        {
+          "method_name": "Giải thích theo ứng dụng hoá học đời sống",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Nêu thành phần hợp chất có trong khói bếp",
+              "expected_outcome": "Chỉ ra khói bếp chứa formaldehyde ($\\text{HCHO}$), acetaldehyde cùng các dẫn xuất acid và phenolic.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Chỉ nói khói bếp làm khô mà không nêu các chất hoá học có tác dụng sát khuẩn."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích cơ chế bảo vệ chống mối mọt",
+              "expected_outcome": "Giải thích được formaldehyde và các hợp chất có tính diệt khuẩn, diệt nấm mốc, chống mối mọt ăn mòn cellulose.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Thiếu ý nghĩa sát khuẩn của aldehyde."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đề cập đến sự có mặt của các aldehyde trong khói bếp."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_030",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-30-trang-85-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Tiến hành thí nghiệm phản ứng tráng bạc bằng cách lấy 50 mL dung dịch CH3CHO 1M phản ứng với thuốc thử Tollens dư, đun nóng nhẹ. Tính khối lượng bạc kim loại thu được, giả thiết phản ứng xảy ra hoàn toàn.",
+      "official_solution": "Số mol CH3CHO: n = 0,05 * 1 = 0,05 mol.\nPhương trình hoá học:\nCH3CHO + 2[Ag(NH3)2]OH -> (t°) CH3COONH4 + 2Ag↓ + 3NH3 + H2O\nTheo phương trình: n(Ag) = 2 * n(CH3CHO) = 2 * 0,05 = 0,1 mol.\nKhối lượng Ag kim loại thu được: m(Ag) = 0,1 * 108 = 10,8 g."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính khối lượng Ag tạo thành trong phản ứng tráng bạc của acetaldehyde",
+      "final_answer": "Khối lượng bạc kim loại thu được là $10,8\\text{ g}$.",
+      "strategy_steps": [
+        "Tính số mol CH3CHO từ nồng độ và thể tích dung dịch.",
+        "Viết phương trình phản ứng tráng bạc giữa CH3CHO và thuốc thử Tollens.",
+        "Áp dụng tỉ lệ mol 1 mol CH3CHO sinh 2 mol Ag để tính số mol bạc.",
+        "Tính khối lượng bạc kim loại."
+      ],
+      "methods": [
+        {
+          "method_name": "Tính theo phương trình phản ứng tráng bạc",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phương trình phản ứng và số mol aldehyde",
+              "expected_outcome": "Tính được $n_{\\text{CH}_3\\text{CHO}} = 0,05\\text{ L} \\times 1\\text{ M} = 0,05\\text{ mol}$ và viết đúng phương trình phản ứng tráng bạc với tỉ lệ $1 : 2$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Quên đổi 50 mL ra 0,05 L."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Tính khối lượng bạc",
+              "expected_outcome": "Tính được $n_{\\text{Ag}} = 2 \\times 0,05 = 0,1\\text{ mol} \\Rightarrow m_{\\text{Ag}} = 0,1 \\times 108 = 10,8\\text{ g}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Lấy tỉ lệ mol 1 : 1 thay vì 1 : 2."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm tỉ lệ mol tráng bạc của CH3CHO thành 1 : 1 hoặc 1 : 4."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_031",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-31-trang-85-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một học sinh tiến hành thí nghiệm như hình dưới đây:\n- Đốt nóng sợi dây đồng trên ngọn lửa đèn cồn rồi nhúng ngay vào ống nghiệm chứa ethanol (lặp lại nhiều lần).\n- Chia dung dịch thu được vào 2 ống nghiệm C và D:\n  + Ống nghiệm C: Thêm thuốc thử Tollens và đun nóng nhẹ.\n  + Ống nghiệm D: Thêm dung dịch I2/NaOH và đun nóng nhẹ.\nNêu hiện tượng quan sát được ở các bước thí nghiệm và viết các phương trình hoá học giải thích.",
+      "official_solution": "- Khi đốt dây đồng trên ngọn lửa đèn cồn, Cu tác dụng với O2 tạo CuO màu đen: 2Cu + O2 -> 2CuO.\n- Nhúng dây đồng nóng đen vào ethanol, CuO bị khử thành Cu màu đỏ sáng bóng, dung dịch có mùi sốc của acetaldehyde: CH3CH2OH + CuO -> (t°) CH3CHO + Cu + H2O.\n- Ống C: Thêm thuốc thử Tollens đun nóng xuất hiện lớp kim loại Ag sáng bóng bám vào thành ống nghiệm: CH3CHO + 2[Ag(NH3)2]OH -> (t°) CH3COONH4 + 2Ag↓ + 3NH3 + H2O.\n- Ống D: Thêm I2/NaOH xuất hiện kết tủa màu vàng nhạt của iodoform (CHI3) có mùi sát trùng: CH3CHO + 3I2 + 4NaOH -> HCOONa + CHI3↓ + 3NaI + 3H2O."
+    },
+    "distilled_rubric": {
+      "core_concept": "Oxi hoá ethanol bằng CuO tạo acetaldehyde và nhận biết bằng phản ứng tráng bạc, phản ứng iodoform",
+      "final_answer": "Hiện tượng: Dây đồng đốt nóng hoá đen do tạo $\\text{CuO}$; nhúng vào ethanol dây đồng chuyển lại màu đỏ của $\\text{Cu}$ và dung dịch sinh ra có mùi xốc của $\\text{CH}_3\\text{CHO}$: $\\text{C}_2\\text{H}_5\\text{OH} + \\text{CuO} \\xrightarrow{t^\\circ} \\text{CH}_3\\text{CHO} + \\text{Cu} + \\text{H}_2\\text{O}$. Ống C: Xuất hiện lớp bạc sáng bóng tráng lên thành ống nghiệm: $\\text{CH}_3\\text{CHO} + 2[\\text{Ag}(\\text{NH}_3)_2]\\text{OH} \\xrightarrow{t^\\circ} \\text{CH}_3\\text{COONH}_4 + 2\\text{Ag}\\downarrow + 3\\text{NH}_3 + \\text{H}_2\\text{O}$. Ống D: Xuất hiện kết tủa màu vàng nhạt $\\text{CHI}_3$: $\\text{CH}_3\\text{CHO} + 3\\text{I}_2 + 4\\text{NaOH} \\rightarrow \\text{HCOONa} + \\text{CHI}_3\\downarrow + 3\\text{NaI} + 3\\text{H}_2\\text{O}$.",
+      "strategy_steps": [
+        "Nêu hiện tượng đổi màu của dây đồng khi đốt nóng và khi nhúng vào ethanol kèm phương trình oxi hoá alcohol bậc I.",
+        "Nêu hiện tượng và phương trình tạo Ag kim loại trong ống C với thuốc thử Tollens.",
+        "Nêu hiện tượng và phương trình tạo kết tủa vàng iodoform trong ống D với dung dịch I2/NaOH."
+      ],
+      "methods": [
+        {
+          "method_name": "Mô tả hiện tượng và viết phương trình hoá học",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Hiện tượng và phản ứng oxi hoá ethanol",
+              "expected_outcome": "Nêu được: dây đồng chuyển từ đỏ sang đen do tạo $\\text{CuO}$, sau đó chuyển lại màu đỏ sáng bóng của $\\text{Cu}$ do phản ứng $\\text{C}_2\\text{H}_5\\text{OH} + \\text{CuO} \\xrightarrow{t^\\circ} \\text{CH}_3\\text{CHO} + \\text{Cu} + \\text{H}_2\\text{O}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Quên nêu hiện tượng đổi màu của dây đồng Cu."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Hiện tượng và phương trình ở ống C và D",
+              "expected_outcome": "Nêu đúng: ống C tạo kết tủa bạc sáng bóng; ống D xuất hiện kết tủa màu vàng nhạt của $\\text{CHI}_3$ kèm các phương trình phản ứng tương ứng.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Nhầm màu kết tủa iodoform CHI3."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không viết được phương trình tạo kết tủa iodoform với I2/NaOH."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C06_B23_032",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 6: Hợp chất carbonyl - carboxylic acid",
+      "sub_topic": "Bài 23: Hợp chất carbonyl",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-23-32-trang-86-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Quế có vị cay, mùi thơm nồng, được sử dụng phổ biến làm gia vị, vị thuốc trong Đông y. Hợp chất hữu cơ X tạo nên mùi thơm đặc trưng của quế là cinnamaldehyde có công thức cấu tạo: C6H5-CH=CH-CHO.\na) Xác định công thức phân tử của X.\nb) X có thể tham gia những phản ứng hoá học nào trong số các phản ứng sau: phản ứng với thuốc thử Tollens; phản ứng làm mất màu dung dịch bromine; phản ứng tạo iodoform? Giải thích.\nc) Cinnamaldehyde có đồng phân hình học hay không? Giải thích.",
+      "official_solution": "a) Công thức phân tử của cinnamaldehyde là C9H8O.\nb) - Phản ứng với thuốc thử Tollens: Có, do chứa nhóm chức aldehyde -CHO.\n- Phản ứng làm mất màu dung dịch bromine: Có, do chứa liên kết đôi C=C và nhóm -CHO có tính khử.\n- Phản ứng tạo iodoform: Không, do không có nhóm CH3-C=O.\nc) Cinnamaldehyde có đồng phân hình học (cis và trans) do ở liên kết đôi C=C, nguyên tử carbon thứ nhất đính với -H và -C6H5, nguyên tử carbon thứ hai đính với -H và -CHO (đều là hai nhóm thế khác nhau)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cấu tạo và tính chất hoá học đặc trưng của cinnamaldehyde",
+      "final_answer": "$a)$ Công thức phân tử: $\\text{C}_9\\text{H}_8\\text{O}$; $b)$ Tham gia phản ứng với thuốc thử Tollens (do có nhóm $-\\text{CHO}$) và làm mất màu dung dịch bromine (do có liên kết đôi $\\text{C}=\\text{C}$ và nhóm $-\\text{CHO}$); không tham gia phản ứng iodoform (do không có nhóm $\\text{CH}_3-\\text{C}=\\text{O}$); $c)$ Có đồng phân hình học cis - trans quanh liên kết đôi $\\text{C}=\\text{C}$ vì cả 2 nguyên tử carbon liên kết đôi đều liên kết với hai nhóm thế khác nhau ($-\\text{H} \\ne -\\text{C}_6\\text{H}_5$ và $-\\text{H} \\ne -\\text{CHO}$).",
+      "strategy_steps": [
+        "Đếm số nguyên tử C, H, O từ công thức cấu tạo để suy ra công thức phân tử C9H8O.",
+        "Phân tích từng nhóm chức trong phân tử: nhóm -CHO tráng bạc và khử Br2; liên kết đôi C=C cộng Br2; không có methyl ketone nên không tạo iodoform.",
+        "Xét điều kiện xuất hiện đồng phân cis - trans quanh liên kết đôi."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích cấu tạo và dự đoán tính chất hoá học",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Công thức phân tử phần a",
+              "expected_outcome": "Xác định đúng công thức phân tử là $\\text{C}_9\\text{H}_8\\text{O}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Đếm sai số nguyên tử H trên vòng benzene hoặc mạch nhánh."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Dự đoán khả năng phản ứng phần b",
+              "expected_outcome": "Chỉ ra phản ứng được với thuốc thử Tollens và dung dịch bromine; không phản ứng tạo iodoform kèm lời giải thích theo nhóm chức.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Cho rằng cinnamaldehyde phản ứng được với I2/NaOH."
+              ]
+            },
+            {
+              "step_order": 3,
+              "name": "Biện luận đồng phân hình học phần c",
+              "expected_outcome": "Giải thích rõ điều kiện hình học: $\\text{H} \\ne \\text{C}_6\\text{H}_5$ và $\\text{H} \\ne \\text{CHO}$ nên cinnamaldehyde có đồng phân cis - trans.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Quên điều kiện hai nhóm thế gắn vào mỗi carbon liên kết đôi phải khác nhau."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đếm sai số nguyên tử H của vòng thơm dẫn đến công thức phân tử sai."
+      ]
+    }
+  }
+]

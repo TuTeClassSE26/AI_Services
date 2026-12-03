@@ -1,0 +1,650 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B06_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 6: Cấp số cộng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-11-trang-36-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cấp số cộng",
+        "nhận biết cấp số cộng",
+        "công sai d",
+        "số hạng đầu"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 6: Cấp số cộng. Bài 2.11: Nhận biết cấp số cộng: a) u_n = 4 - 3n; b) u_n = n^2 + 1; c) u_n = 2n + 5; d) u_1 = 3, u_{n+1} = u_n + n. Tìm u_1 và d nếu có."
+    },
+    "raw_data": {
+      "raw_problem": "Mỗi dãy số $(u_n)$ sau có phải là một cấp số cộng hay không? Nếu có, hãy tìm số hạng đầu và công sai của nó:\n$a)$ $u_n = 4 - 3n$;\n$b)$ $u_n = n^2 + 1$;\n$c)$ $u_n = 2n + 5$;\n$d)$ $u_1 = 3, u_{n+1} = u_n + n$.",
+      "official_solution": "a) Từ $u_n = 4 - 3n$, xét hiệu:\n$u_{n+1} - u_n = [4 - 3(n+1)] - (4 - 3n) = (1 - 3n) - (4 - 3n) = -3$ không đổi với mọi $n \\ge 1$.\nVậy dãy số là cấp số cộng có số hạng đầu $u_1 = 4 - 3(1) = 1$ và công sai $d = -3$.\n\nb) Từ $u_n = n^2 + 1$, xét hiệu:\n$u_{n+1} - u_n = [(n+1)^2 + 1] - (n^2 + 1) = 2n + 1$ phụ thuộc vào $n$.\nVậy dãy số không phải là cấp số cộng.\n\nc) Từ $u_n = 2n + 5$, xét hiệu:\n$u_{n+1} - u_n = [2(n+1) + 5] - (2n + 5) = 2$ không đổi với mọi $n \\ge 1$.\nVậy dãy số là cấp số cộng có số hạng đầu $u_1 = 2(1) + 5 = 7$ và công sai $d = 2$.\n\nd) Từ hệ thức truy hồi $u_{n+1} = u_n + n$, ta có $u_{n+1} - u_n = n$ phụ thuộc vào $n$.\nVậy dãy số không phải là cấp số cộng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa cấp số cộng: hiệu u_{n+1} - u_n là hằng số không đổi d với mọi n >= 1.",
+      "final_answer": "$a)$ Là cấp số cộng với $u_1 = 1, d = -3$; $b)$ Không phải cấp số cộng; $c)$ Là cấp số cộng với $u_1 = 7, d = 2$; $d)$ Không phải cấp số cộng",
+      "strategy_steps": [
+        "Ý a: Lập hiệu u_{n+1} - u_n = -3 (hằng số), kết luận cấp số cộng với u_1 = 1, d = -3.",
+        "Ý b: Lập hiệu u_{n+1} - u_n = 2n + 1 (phụ thuộc n), kết luận không phải cấp số cộng.",
+        "Ý c: Lập hiệu u_{n+1} - u_n = 2 (hằng số), kết luận cấp số cộng với u_1 = 7, d = 2.",
+        "Ý d: Từ u_{n+1} - u_n = n (phụ thuộc n), kết luận không phải cấp số cộng."
+      ],
+      "methods": [
+        {
+          "method_name": "Xét hiệu hai số hạng liên tiếp u_{n+1} - u_n",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xét dãy số ý a",
+              "sub_question": "a",
+              "step_description": "Chứng minh hiệu u_{n+1} - u_n = -3 và kết luận cấp số cộng với u_1 = 1, d = -3",
+              "expected_outcome": "Là cấp số cộng với $u_1 = 1, d = -3$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xét dãy số ý b",
+              "sub_question": "b",
+              "step_description": "Chứng minh hiệu u_{n+1} - u_n = 2n + 1 phụ thuộc vào n, kết luận không là cấp số cộng",
+              "expected_outcome": "Không phải cấp số cộng",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xét dãy số ý c",
+              "sub_question": "c",
+              "step_description": "Chứng minh hiệu u_{n+1} - u_n = 2 và kết luận cấp số cộng với u_1 = 7, d = 2",
+              "expected_outcome": "Là cấp số cộng với $u_1 = 7, d = 2$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Xét dãy số ý d",
+              "sub_question": "d",
+              "step_description": "Chỉ ra u_{n+1} - u_n = n phụ thuộc vào n, kết luận không là cấp số cộng",
+              "expected_outcome": "Không phải cấp số cộng",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ tính một vài số hạng đầu rồi vội kết luận mà không chứng minh với tổng quát n.",
+        "Nhầm số hạng đầu u_1 khi thay n = 1."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B06_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 6: Cấp số cộng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-12-trang-36-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cấp số cộng",
+        "hệ phương trình tìm u_1 và d",
+        "số hạng tổng quát",
+        "hệ thức truy hồi"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 6: Cấp số cộng. Bài 2.12: Số hạng thứ tám u_8 = 75, u_{20} = 39. a) Tìm u_1 và d; b) Hệ thức truy hồi; c) Công thức số hạng thứ n."
+    },
+    "raw_data": {
+      "raw_problem": "Số hạng thứ tám của một cấp số cộng là 75 và số hạng thứ hai mươi là 39.\n$a)$ Tìm số hạng đầu và công sai của cấp số cộng.\n$b)$ Tìm hệ thức truy hồi cho cấp số cộng.\n$c)$ Tìm công thức số hạng thứ $n$ của cấp số cộng.",
+      "official_solution": "a) Theo đề bài ta có số hạng thứ tám là 75 và số hạng thứ hai mươi là 39, suy ra hệ phương trình:\n$\\begin{cases} u_8 = 75 \\\\ u_{20} = 39 \\end{cases} \\Leftrightarrow \\begin{cases} u_1 + 7d = 75 \\\\ u_1 + 19d = 39 \\end{cases} \\Leftrightarrow \\begin{cases} 12d = -36 \\\\ u_1 = 75 - 7d \\end{cases} \\Leftrightarrow \\begin{cases} d = -3 \\\\ u_1 = 96 \\end{cases}$.\nVậy cấp số cộng có số hạng đầu $u_1 = 96$ và công sai $d = -3$.\n\nb) Hệ thức truy hồi của cấp số cộng:\n$\\begin{cases} u_1 = 96 \\\\ u_{n+1} = u_n + d = u_n - 3 \\end{cases}$ với $n \\ge 1$.\n\nc) Công thức số hạng thứ $n$ (số hạng tổng quát):\n$u_n = u_1 + (n - 1)d = 96 + (n - 1)(-3) = 96 - 3n + 3 = 99 - 3n$ ($n \\ge 1$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tìm các yếu tố của cấp số cộng từ hệ hai phương trình bậc nhất và lập công thức tổng quát, hệ thức truy hồi.",
+      "final_answer": "$a)$ $u_1 = 96, d = -3$; $b)$ $u_1 = 96, u_{n+1} = u_n - 3$; $c)$ $u_n = 99 - 3n$",
+      "strategy_steps": [
+        "Ý a: Lập hệ phương trình u_1 + 7d = 75 và u_1 + 19d = 39, giải hệ tìm được u_1 = 96, d = -3.",
+        "Ý b: Viết hệ thức truy hồi u_1 = 96, u_{n+1} = u_n - 3.",
+        "Ý c: Áp dụng công thức số hạng tổng quát u_n = u_1 + (n - 1)d = 99 - 3n."
+      ],
+      "methods": [
+        {
+          "method_name": "Lập hệ phương trình bậc nhất",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm u_1 và d",
+              "sub_question": "a",
+              "step_description": "Thiết lập hệ phương trình và giải đúng u_1 = 96, d = -3",
+              "expected_outcome": "$u_1 = 96, d = -3$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Hệ thức truy hồi",
+              "sub_question": "b",
+              "step_description": "Viết đúng hệ thức truy hồi của cấp số cộng",
+              "expected_outcome": "$u_1 = 96, u_{n+1} = u_n - 3$ ($n \\ge 1$)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Công thức số hạng thứ n",
+              "sub_question": "c",
+              "step_description": "Tìm đúng công thức số hạng tổng quát u_n = 99 - 3n",
+              "expected_outcome": "$u_n = 99 - 3n$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm số hạng thứ 8 là u_1 + 8d thay vì u_1 + 7d.",
+        "Sai dấu khi giải công sai d âm."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B06_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 6: Cấp số cộng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-13-trang-36-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cấp số cộng",
+        "tổng n số hạng đầu",
+        "tìm số hạng đầu u_1",
+        "S_n"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 6: Cấp số cộng. Bài 2.13: Tổng 20 số hạng đầu của cấp số cộng có d = 3 là 650. Tìm số hạng đầu u_1."
+    },
+    "raw_data": {
+      "raw_problem": "Tổng 20 số hạng đầu của một cấp số cộng với công sai bằng 3 là 650. Tìm số hạng đầu của cấp số cộng này.",
+      "official_solution": "Áp dụng công thức tính tổng $n$ số hạng đầu của cấp số cộng:\n$S_n = \\frac{n}{2}[2u_1 + (n - 1)d]$.\nVới $n = 20$, $d = 3$ và $S_{20} = 650$, ta có:\n$650 = \\frac{20}{2}[2u_1 + (20 - 1) \\cdot 3]$\n$\\Leftrightarrow 650 = 10(2u_1 + 57)$\n$\\Leftrightarrow 2u_1 + 57 = 65$\n$\\Leftrightarrow 2u_1 = 8 \\Leftrightarrow u_1 = 4$.\nVậy số hạng đầu của cấp số cộng đã cho là $u_1 = 4$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Áp dụng công thức tính tổng n số hạng đầu của cấp số cộng để tìm số hạng đầu.",
+      "final_answer": "$u_1 = 4$",
+      "strategy_steps": [
+        "Thay n = 20, d = 3, S_20 = 650 vào công thức S_n = (n/2)[2u_1 + (n-1)d].",
+        "Giải phương trình bậc nhất một ẩn tìm u_1."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng công thức tổng cấp số cộng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập phương trình tổng S_20",
+              "step_description": "Thay số đúng vào công thức S_20 = (20/2)[2u_1 + 19 * 3] = 650",
+              "expected_outcome": "$10(2u_1 + 57) = 650$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải tìm u_1",
+              "step_description": "Giải đúng phương trình bậc nhất tìm u_1 = 4",
+              "expected_outcome": "$u_1 = 4$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm công thức tổng thành S_n = n[u_1 + (n-1)d] (thiếu chia 2).",
+        "Tính nhầm 19 * 3 = 57."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B06_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 6: Cấp số cộng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-14-trang-37-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cấp số cộng",
+        "ba số hạng liên tiếp",
+        "tính chất cấp số cộng",
+        "tìm x"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 6: Cấp số cộng. Bài 2.14: Tìm x để 2x, 3x + 2 và 5x + 3 là ba số hạng liên tiếp của một cấp số cộng."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm $x$ để $2x$, $3x + 2$ và $5x + 3$ là các số hạng liên tiếp của một cấp số cộng.",
+      "official_solution": "Ba số $2x$, $3x + 2$, $5x + 3$ là ba số hạng liên tiếp của một cấp số cộng khi và chỉ khi:\n$(3x + 2) - 2x = (5x + 3) - (3x + 2)$\n(hoặc áp dụng tính chất $u_{k-1} + u_{k+1} = 2u_k$:\n$2x + (5x + 3) = 2(3x + 2)$)\n$\\Leftrightarrow 7x + 3 = 6x + 4$\n$\\Leftrightarrow x = 1$.\nThử lại với $x = 1$, ba số là $2, 5, 8$ có công sai $d = 3$ thỏa mãn.\nVậy $x = 1$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất của ba số hạng liên tiếp của cấp số cộng: số ở giữa bằng trung bình cộng hai số hai bên.",
+      "final_answer": "$x = 1$",
+      "strategy_steps": [
+        "Áp dụng điều kiện 2(3x + 2) = 2x + (5x + 3) hoặc (3x + 2) - 2x = (5x + 3) - (3x + 2).",
+        "Giải phương trình bậc nhất tìm x = 1 và thử lại."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tính chất số hạng liền kề",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập phương trình",
+              "step_description": "Lập đúng phương trình theo tính chất cấp số cộng 2(3x + 2) = 2x + 5x + 3",
+              "expected_outcome": "$6x + 4 = 7x + 3$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm x",
+              "step_description": "Giải đúng giá trị x = 1",
+              "expected_outcome": "$x = 1$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên nhân hệ số 2 vào số hạng ở giữa khi dùng công thức 2u_2 = u_1 + u_3.",
+        "Sai dấu khi chuyển vế rút gọn phương trình."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B06_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 6: Cấp số cộng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-15-trang-37-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cấp số cộng",
+        "tổng n số hạng",
+        "giải phương trình bậc hai tìm n",
+        "S_n = 702"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 6: Cấp số cộng. Bài 2.15: Cấp số cộng có u_1 = 78, d = -4. Cần lấy bao nhiêu số hạng đầu để tổng là 702?"
+    },
+    "raw_data": {
+      "raw_problem": "Phải lấy tổng của bao nhiêu số hạng đầu của một cấp số cộng có số hạng đầu là 78 và công sai là – 4 để được tổng là 702?",
+      "official_solution": "Áp dụng công thức tính tổng của $n$ số hạng đầu của cấp số cộng:\n$S_n = \\frac{n}{2}[2u_1 + (n - 1)d]$.\nVới $u_1 = 78$, $d = -4$, $S_n = 702$, ta có:\n$702 = \\frac{n}{2}[2 \\cdot 78 + (n - 1)(-4)]$\n$\\Leftrightarrow 702 = \\frac{n}{2}(156 - 4n + 4)$\n$\\Leftrightarrow 702 = \\frac{n}{2}(160 - 4n)$\n$\\Leftrightarrow 702 = n(80 - 2n)$\n$\\Leftrightarrow 2n^2 - 80n + 702 = 0$\n$\\Leftrightarrow n^2 - 40n + 351 = 0$\nGiải phương trình bậc hai ta được:\n$n = 13$ hoặc $n = 27$ (cả hai giá trị đều thỏa mãn $n \\in \\mathbb{N}^*$).\nVậy ta cần lấy tổng của 13 hoặc 27 số hạng đầu."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giải phương trình bậc hai tìm số số hạng n khi biết tổng S_n, u_1 và d của cấp số cộng.",
+      "final_answer": "$n = 13$ hoặc $n = 27$",
+      "strategy_steps": [
+        "Thiết lập phương trình S_n = (n/2)[2 * 78 + (n - 1)(-4)] = 702.",
+        "Rút gọn về phương trình bậc hai n^2 - 40n + 351 = 0.",
+        "Giải phương trình tìm ra hai nghiệm nguyên dương n = 13 và n = 27."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp đại số quy về phương trình bậc hai",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập phương trình bậc hai",
+              "step_description": "Lập đúng phương trình n^2 - 40n + 351 = 0 (hoặc 4n^2 - 160n + 1404 = 0)",
+              "expected_outcome": "$n^2 - 40n + 351 = 0$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải tìm nghiệm n",
+              "step_description": "Giải đúng hai nghiệm nguyên dương n = 13 hoặc n = 27 và kết luận",
+              "expected_outcome": "$n = 13$ hoặc $n = 27$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên nhân công sai âm d = -4 dẫn đến sai dấu trong phương trình bậc hai.",
+        "Loại nhầm một nghiệm n = 27 vì nghĩ rằng tổng chỉ đạt được tại một giá trị (do d âm nên sau một số số hạng âm tổng lại quay về 702)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B06_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 6: Cấp số cộng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-16-trang-37-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cấp số cộng",
+        "bức tường trang trí hình thang",
+        "ốp gạch",
+        "ứng dụng thực tế"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 6: Cấp số cộng. Bài 2.16: Bức tường hình thang rộng 2,4 m ở đáy và 1,2 m ở đỉnh, gạch vuông 10 cm x 10 cm, mỗi hàng trên ít hơn hàng dưới 1 viên. Cần bao nhiêu viên gạch?"
+    },
+    "raw_data": {
+      "raw_problem": "Một bức tường trang trí có dạng hình thang, rộng 2,4 m ở đáy và rộng 1,2 m ở đỉnh (hình vẽ bên). Các viên gạch hình vuông có kích thước 10 cm × 10 cm phải được đặt sao cho mỗi hàng ở phía trên chứa ít hơn một viên so với hàng ở ngay phía dưới nó. Hỏi sẽ cần bao nhiêu viên gạch hình vuông như vậy để ốp hết bức tường đó?",
+      "official_solution": "Đổi đơn vị: $2{,}4\\text{ m} = 240\\text{ cm}$; $1{,}2\\text{ m} = 120\\text{ cm}$.\n- Số viên gạch ở hàng đầu tiên (ứng với đáy lớn) là:\n$u_1 = 240 : 10 = 24$ (viên).\n- Số viên gạch ở hàng trên cùng (ứng với đáy nhỏ) là:\n$u_n = 120 : 10 = 12$ (viên).\nVì mỗi hàng ở phía trên chứa ít hơn một viên so với hàng ở ngay phía dưới nó nên số viên gạch ở mỗi hàng (tính từ dưới lên) lập thành một cấp số cộng có số hạng đầu $u_1 = 24$ và công sai $d = -1$.\nTa có: $u_n = u_1 + (n - 1)d \\Leftrightarrow 12 = 24 + (n - 1)(-1) \\Leftrightarrow 12 = 25 - n \\Leftrightarrow n = 13$ (hàng).\nTổng số viên gạch cần dùng là tổng của 13 số hạng đầu:\n$S_{13} = \\frac{13}{2}(u_1 + u_{13}) = \\frac{13}{2}(24 + 12) = \\frac{13 \\times 36}{2} = 234$ (viên gạch)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng cấp số cộng vào bài toán thực tế sắp xếp gạch ốp tường hình thang.",
+      "final_answer": "$234$ viên gạch",
+      "strategy_steps": [
+        "Đổi đơn vị m sang cm và tính số viên gạch ở hàng đáy lớn u_1 = 24 viên và hàng đỉnh u_n = 12 viên.",
+        "Xác định cấp số cộng với u_1 = 24, d = -1, giải tìm số hàng gạch n = 13.",
+        "Tính tổng số gạch bằng công thức S_{13} = 13(u_1 + u_{13})/2 = 234 viên."
+      ],
+      "methods": [
+        {
+          "method_name": "Mô hình hóa cấp số cộng thực tế",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định số viên gạch đáy lớn, đỉnh và số hàng",
+              "step_description": "Tính đúng u_1 = 24 viên, u_n = 12 viên và xác định được n = 13 hàng",
+              "expected_outcome": "$u_1 = 24, u_n = 12 \\Rightarrow n = 13$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tổng số viên gạch",
+              "step_description": "Tính đúng tổng số gạch S_{13} = 234 viên",
+              "expected_outcome": "$S_{13} = 234$ viên gạch",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đổi đơn vị m sang cm khi chia cho kích thước viên gạch 10 cm.",
+        "Tính nhầm số hàng n: lấy 24 - 12 = 12 hàng thay vì (24 - 12) + 1 = 13 hàng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B06_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 6: Cấp số cộng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-17-trang-37-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cấp số cộng",
+        "cầu thang gạch",
+        "số viên gạch",
+        "tổng cấp số cộng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 6: Cấp số cộng. Bài 2.17: Cầu thang 30 bậc, bậc dưới cùng 100 viên, mỗi bậc tiếp theo ít hơn 2 viên. a) Số gạch bậc trên cùng; b) Tổng số gạch xây cầu thang."
+    },
+    "raw_data": {
+      "raw_problem": "Một cầu thang bằng gạch có tổng cộng 30 bậc. Bậc dưới cùng cần 100 viên gạch. Mỗi bậc tiếp theo cần ít hơn hai viên gạch so với bậc ngay trước nó.\n$a)$ Cần bao nhiêu viên gạch cho bậc trên cùng?\n$b)$ Cần bao nhiêu viên gạch để xây cầu thang?",
+      "official_solution": "Số viên gạch ở mỗi bậc cầu thang (tính từ dưới lên) lập thành một cấp số cộng có $n = 30$ số hạng với số hạng đầu $u_1 = 100$ và công sai $d = -2$.\n\na) Bậc trên cùng là bậc thứ 30. Số viên gạch cho bậc trên cùng là:\n$u_{30} = u_1 + (30 - 1)d = 100 + 29 \\times (-2) = 100 - 58 = 42$ (viên gạch).\n\nb) Tổng số viên gạch cần dùng để xây cầu thang là:\n$S_{30} = \\frac{30}{2}(u_1 + u_{30}) = 15 \\times (100 + 42) = 15 \\times 142 = 2\\,130$ (viên gạch)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính số hạng thứ n và tổng n số hạng đầu của cấp số cộng trong bài toán thực tế.",
+      "final_answer": "$a)$ $42$ viên gạch; $b)$ $2\\,130$ viên gạch",
+      "strategy_steps": [
+        "Ý a: Xác định cấp số cộng có u_1 = 100, d = -2, tính u_30 = u_1 + 29d = 42 viên.",
+        "Ý b: Áp dụng công thức S_{30} = 15(u_1 + u_30) = 2130 viên."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng công thức cấp số cộng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Số gạch bậc trên cùng",
+              "sub_question": "a",
+              "step_description": "Tính đúng số gạch bậc thứ 30 u_30 = 42 viên",
+              "expected_outcome": "$u_{30} = 42$ viên gạch",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tổng số gạch toàn bộ cầu thang",
+              "sub_question": "b",
+              "step_description": "Tính đúng tổng số gạch S_30 = 2 130 viên",
+              "expected_outcome": "$S_{30} = 2\\,130$ viên gạch",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm công sai d = 2 thay vì d = -2 (vì mỗi bậc ít hơn 2 viên).",
+        "Tính nhầm số hạng bậc 30 thành u_1 + 30d."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B06_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 6: Cấp số cộng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-18-trang-37-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cấp số cộng",
+        "hàng ghế khán đài",
+        "chỗ ngồi sân vận động",
+        "tìm số hàng ghế n"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 6: Cấp số cộng. Bài 2.18: Khán đài 2040 chỗ, hàng đầu 10 chỗ, mỗi hàng sau thêm 4 chỗ. Có bao nhiêu hàng ghế?"
+    },
+    "raw_data": {
+      "raw_problem": "Có bao nhiêu hàng ghế trong một góc khán đài của một sân vận động, biết rằng góc khán đài đó có 2 040 chỗ ngồi, hàng ghế đầu tiên có 10 chỗ ngồi và mỗi hàng ghế sau có thêm 4 chỗ ngồi so với hàng ghế ngay trước nó?",
+      "official_solution": "Số chỗ ngồi ở mỗi hàng ghế lập thành một cấp số cộng với số hạng đầu $u_1 = 10$ và công sai $d = 4$.\nTổng số chỗ ngồi của $n$ hàng ghế là $S_n = 2\\,040$.\nÁp dụng công thức tính tổng cấp số cộng:\n$S_n = \\frac{n}{2}[2u_1 + (n - 1)d]$\n$\\Leftrightarrow 2\\,040 = \\frac{n}{2}[2 \\times 10 + (n - 1) \\times 4]$\n$\\Leftrightarrow 2\\,040 = \\frac{n}{2}(16 + 4n)$\n$\\Leftrightarrow 2\\,040 = n(8 + 2n) = 2n^2 + 8n$\n$\\Leftrightarrow 2n^2 + 8n - 2\\,040 = 0$\n$\\Leftrightarrow n^2 + 4n - 1\\,020 = 0$\nGiải phương trình bậc hai ta được:\n$n = 30$ hoặc $n = -34$ (loại vì $n \\in \\mathbb{N}^*$).\nVậy góc khán đài đó có 30 hàng ghế."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô hình hóa số chỗ ngồi theo tổng cấp số cộng và giải phương trình bậc hai tìm số số hạng n.",
+      "final_answer": "$30$ hàng ghế",
+      "strategy_steps": [
+        "Xác định cấp số cộng có u_1 = 10, d = 4, S_n = 2040.",
+        "Lập phương trình bậc hai n^2 + 4n - 1020 = 0 và giải tìm nghiệm nguyên dương n = 30."
+      ],
+      "methods": [
+        {
+          "method_name": "Lập và giải phương trình bậc hai theo tổng cấp số cộng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập phương trình tổng S_n",
+              "step_description": "Lập đúng phương trình n^2 + 4n - 1020 = 0 (hoạt 4n^2 + 16n - 4080 = 0)",
+              "expected_outcome": "$n^2 + 4n - 1\\,020 = 0$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm số hàng ghế",
+              "step_description": "Giải đúng n = 30 (loại n = -34) và kết luận",
+              "expected_outcome": "$n = 30$ hàng ghế",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên nhân 2 sang vế trái khi biến đổi (n/2).",
+        "Không loại nghiệm âm n = -34."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B06_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 6: Cấp số cộng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-19-trang-37-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cấp số cộng",
+        "tiền lương",
+        "tăng lương định kì",
+        "tổng thu nhập"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 6: Cấp số cộng. Bài 2.19: Lương khởi điểm 35000 đô la/năm, tăng 1400 đô la/năm. Mất bao nhiêu năm để tổng lương nhận được là 319200 đô la?"
+    },
+    "raw_data": {
+      "raw_problem": "Nếu anh Nam nhận được lời mời làm việc cho một công ty nước ngoài với mức lương khởi điểm là 35 000 đô la mỗi năm và được tăng thêm 1 400 đô la lương mỗi năm, thì sẽ mất bao nhiêu năm làm việc để tổng lương mà anh Nam nhận được là 319 200 đô la?",
+      "official_solution": "Lương mỗi năm của anh Nam lập thành một cấp số cộng với số hạng đầu $u_1 = 35\\,000$ và công sai $d = 1\\,400$.\nTổng lương nhận được sau $n$ năm là $S_n = 319\\,200$ đô la.\nÁp dụng công thức tính tổng $n$ số hạng đầu của cấp số cộng:\n$S_n = \\frac{n}{2}[2u_1 + (n - 1)d]$\n$\\Leftrightarrow 319\\,200 = \\frac{n}{2}[2 \\times 35\\,000 + (n - 1) \\times 1\\,400]$\n$\\Leftrightarrow 319\\,200 = \\frac{n}{2}(70\\,000 + 1\\,400n - 1\\,400)$\n$\\Leftrightarrow 319\\,200 = n(34\\,300 + 700n) = 700n^2 + 34\\,300n$\n$\\Leftrightarrow 700n^2 + 34\\,300n - 319\\,200 = 0$\nChia cả hai vế cho 700:\n$n^2 + 49n - 456 = 0$\nGiải phương trình bậc hai ta được:\n$n = 8$ hoặc $n = -57$ (loại vì $n \\in \\mathbb{N}^*$).\nVậy sau 8 năm làm việc thì tổng lương anh Nam nhận được là 319 200 đô la."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô hình hóa tổng thu nhập theo cấp số cộng và giải phương trình bậc hai tìm số năm làm việc.",
+      "final_answer": "$8$ năm",
+      "strategy_steps": [
+        "Xác định u_1 = 35 000, d = 1 400, S_n = 319 200.",
+        "Thiết lập phương trình tổng S_n và rút gọn về n^2 + 49n - 456 = 0.",
+        "Giải phương trình tìm nghiệm nguyên dương n = 8."
+      ],
+      "methods": [
+        {
+          "method_name": "Lập và giải phương trình theo tổng cấp số cộng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập phương trình tổng lương",
+              "step_description": "Lập đúng phương trình n^2 + 49n - 456 = 0 (hoặc 1400n^2 + 68600n - 638400 = 0)",
+              "expected_outcome": "$n^2 + 49n - 456 = 0$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm số năm",
+              "step_description": "Giải đúng n = 8 (loại n = -57) và kết luận",
+              "expected_outcome": "$8$ năm",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm số tiền lương của năm thứ n với tổng lương nhận được trong n năm.",
+        "Sai sót khi rút gọn các hệ số lớn của phương trình bậc hai."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B06_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 6: Cấp số cộng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-20-trang-37-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "cấp số cộng",
+        "trung bình cộng",
+        "chèn k trung bình cộng",
+        "công sai d"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 6: Cấp số cộng. Bài 2.20: Định nghĩa chèn k trung bình cộng vào giữa p và q. a) Chèn 3 trung bình cộng vào giữa 4 và 12; b) Tìm 4 trung bình cộng nằm giữa 16 và 91."
+    },
+    "raw_data": {
+      "raw_problem": "Nếu $p$, $m$ và $q$ lập thành một cấp số cộng thì dễ thấy $m = \\frac{p + q}{2}$. Số $m$ gọi là trung bình cộng của $p$ và $q$. Cho hai số $p$ và $q$, nếu ta tìm được $k$ số khác $m_1, m_2, \\dots, m_k$ sao cho $p, m_1, m_2, \\dots, m_k, q$ lập thành một cấp số cộng, chúng ta nói rằng chúng ta đã “chèn $k$ trung bình cộng vào giữa $p$ và $q$”.\n$a)$ Hãy chèn ba trung bình cộng vào giữa 4 và 12.\n$b)$ Tìm bốn trung bình cộng nằm giữa 16 và 91.",
+      "official_solution": "a) Chèn 3 trung bình cộng vào giữa 4 và 12, ta được một cấp số cộng gồm $3 + 2 = 5$ số hạng với số hạng đầu $u_1 = 4$ và số hạng thứ năm $u_5 = 12$.\nTa có: $u_5 = u_1 + (5 - 1)d \\Leftrightarrow 12 = 4 + 4d \\Leftrightarrow 4d = 8 \\Leftrightarrow d = 2$.\nCác số hạng xen giữa là:\n$u_2 = u_1 + d = 4 + 2 = 6$;\n$u_3 = u_2 + d = 6 + 2 = 8$;\n$u_4 = u_3 + d = 8 + 2 = 10$.\nVậy ba trung bình cộng cần chèn là $6, 8, 10$ (cấp số cộng tạo thành là $4, 6, 8, 10, 12$).\n\nb) Chèn 4 trung bình cộng vào giữa 16 và 91, ta được một cấp số cộng gồm $4 + 2 = 6$ số hạng với số hạng đầu $u_1 = 16$ và số hạng thứ sáu $u_6 = 91$.\nTa có: $u_6 = u_1 + (6 - 1)d \\Leftrightarrow 91 = 16 + 5d \\Leftrightarrow 5d = 75 \\Leftrightarrow d = 15$.\nCác số hạng xen giữa là:\n$u_2 = u_1 + d = 16 + 15 = 31$;\n$u_3 = u_2 + d = 31 + 15 = 46$;\n$u_4 = u_3 + d = 46 + 15 = 61$;\n$u_5 = u_4 + d = 61 + 15 = 76$.\nVậy bốn trung bình cộng cần tìm là $31, 46, 61, 76$ (cấp số cộng tạo thành là $16, 31, 46, 61, 76, 91$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khái niệm chèn k trung bình cộng vào giữa hai số cho trước bằng cách thiết lập cấp số cộng có k + 2 số hạng.",
+      "final_answer": "$a)$ $6, 8, 10$; $b)$ $31, 46, 61, 76$",
+      "strategy_steps": [
+        "Ý a: Thiết lập cấp số cộng có 5 số hạng với u_1 = 4, u_5 = 12, tìm d = 2 và tính 3 số hạng xen giữa.",
+        "Ý b: Thiết lập cấp số cộng có 6 số hạng với u_1 = 16, u_6 = 91, tìm d = 15 và tính 4 số hạng xen giữa."
+      ],
+      "methods": [
+        {
+          "method_name": "Tìm công sai d của cấp số cộng có k + 2 số hạng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chèn ba trung bình cộng ý a",
+              "sub_question": "a",
+              "step_description": "Tìm đúng công sai d = 2 và ba số trung bình cộng cần chèn là 6, 8, 10",
+              "expected_outcome": "$6, 8, 10$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chèn bốn trung bình cộng ý b",
+              "sub_question": "b",
+              "step_description": "Tìm đúng công sai d = 15 và bốn số trung bình cộng cần chèn là 31, 46, 61, 76",
+              "expected_outcome": "$31, 46, 61, 76$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm tổng số số hạng là k thay vì k + 2 (ví dụ coi 12 là u_3 hoặc u_4 thay vì u_5).",
+        "Quên kiểm tra lại dãy tạo thành có đúng khoảng cách công sai d hay không."
+      ]
+    }
+  }
+]

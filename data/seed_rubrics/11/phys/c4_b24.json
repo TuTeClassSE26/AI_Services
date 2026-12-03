@@ -1,0 +1,748 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B24_001",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-24-1-trang-58-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 24: Nguồn điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Kết luận nào sau đây đúng khi nói về tác dụng của nguồn điện?",
+      "options": {
+        "A": "dùng để tạo ra và duy trì hiệu điện thế nhằm duy trì dòng điện trong mạch.",
+        "B": "dùng để tạo ra các ion âm.",
+        "C": "dùng để tạo ra các ion dương.",
+        "D": "dùng để tạo ra các ion âm chạy trong vật dẫn."
+      },
+      "official_solution": "Đáp án đúng là A\nNguồn điện dùng để tạo ra và duy trì hiệu điện thế nhằm duy trì dòng điện trong mạch."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tác dụng của nguồn điện: duy trì hiệu điện thế giữa hai cực để duy trì dòng điện trong mạch kín.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: dùng để tạo ra và duy trì hiệu điện thế nhằm duy trì dòng điện trong mạch.",
+      "explanation": "Nguồn điện là thiết bị tạo ra và duy trì sự chênh lệch điện thế (hiệu điện thế) giữa hai cực của nó, nhờ đó tạo ra điện trường duy trì sự dịch chuyển có hướng của các điện tích (dòng điện) trong mạch kín.",
+      "common_pitfalls": "Nghĩ rằng nguồn điện sinh ra các hạt điện tích (thực tế các hạt mang điện đã có sẵn trong vật dẫn)."
+    },
+    "id": "VATLI_11_SBT_C04_B24_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B24_002",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-24-2-trang-58-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 24: Nguồn điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Kết luận nào sau đây sai khi nói về suất điện động của nguồn điện?",
+      "options": {
+        "A": "Suất điện động của nguồn điện đặc trưng cho khả năng thực hiện công của nguồn điện.",
+        "B": "Suất điện động của nguồn điện được đo bằng thương số $\\frac{A}{q}$.",
+        "C": "Đơn vị của suất điện động là vôn (V).",
+        "D": "Suất điện động của nguồn điện đặc trưng cho khả năng tích điện của nguồn điện."
+      },
+      "official_solution": "Đáp án đúng là D\nD – sai vì suất điện động của nguồn điện đặc trưng cho khả năng thực hiện công của nguồn điện."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa và ý nghĩa vật lí của suất điện động của nguồn điện: đặc trưng cho khả năng thực hiện công của nguồn điện, $\\mathcal{E} = \\frac{A}{q}$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Suất điện động của nguồn điện đặc trưng cho khả năng tích điện của nguồn điện.",
+      "explanation": "Suất điện động của nguồn điện đặc trưng cho khả năng thực hiện công của nguồn điện (thực hiện bởi các lực lạ), chứ không đặc trưng cho khả năng tích điện (đại lượng đặc trưng cho khả năng tích điện là điện dung C). Do đó phát biểu D là sai.",
+      "common_pitfalls": "Nhầm lẫn suất điện động với điện dung của tụ điện."
+    },
+    "id": "VATLI_11_SBT_C04_B24_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B24_003",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-24-3-trang-58-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 24: Nguồn điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Biểu thức tính công của nguồn điện có dòng điện không đổi là",
+      "options": {
+        "A": "$A = UIt$.",
+        "B": "$A = \\mathcal{E}It$.",
+        "C": "$\\mathcal{E}It - rI^2t$.",
+        "D": "$\\mathcal{E}It + rI^2t$."
+      },
+      "official_solution": "Đáp án đúng là B\nBiểu thức công của nguồn điện có dòng điện không đổi là A = EIt."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính công của toàn bộ nguồn điện khi có dòng điện không đổi: $A = q\\mathcal{E} = \\mathcal{E}It$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $A = \\mathcal{E}It$.",
+      "explanation": "Công của nguồn điện sản ra trong thời gian $t$ bằng tích của suất điện động $\\mathcal{E}$, cường độ dòng điện $I$ và thời gian $t$: $A = \\mathcal{E}It$. Công thức $A = UIt$ là công tiêu thụ ở một đoạn mạch ngoài.",
+      "common_pitfalls": "Nhầm lẫn giữa công của toàn mạch do nguồn sinh ra ($A_{ng} = \\mathcal{E}It$) với công tiêu thụ ở đoạn mạch ($A = UIt$)."
+    },
+    "id": "VATLI_11_SBT_C04_B24_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B24_004",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-24-4-trang-58-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 24: Nguồn điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Khi nói về nguồn điện, phát biểu nào dưới đây sai?",
+      "options": {
+        "A": "Mỗi nguồn có hai cực luôn ở trạng thái nhiễm điện khác nhau.",
+        "B": "Nguồn điện là cơ cấu để tạo ra và duy trì hiệu điện thế nhằm duy trì dòng điện trong đoạn mạch.",
+        "C": "Để tạo ra các cực nhiễm điện, cần phải có lực thực hiện công tách và chuyển các electron hoặc ion dương ra khỏi điện cực, lực này gọi là lực lạ.",
+        "D": "Nguồn điện là pin có lực lạ là lực tĩnh điện."
+      },
+      "official_solution": "Đáp án đúng là D\nD – sai vì lực lạ không phải là lực tính điện."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bản chất của lực lạ bên trong nguồn điện: không phải là lực tĩnh điện (trong pin là lực hóa học).",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Nguồn điện là pin có lực lạ là lực tĩnh điện.",
+      "explanation": "Bên trong nguồn điện, các hạt mang điện phải chuyển động ngược chiều điện trường tĩnh điện, vì vậy lực thực hiện việc này (lực lạ) có bản chất phi tĩnh điện (trong pin, acquy là lực tương tác hóa học). Do đó phát biểu D là sai.",
+      "common_pitfalls": "Nghĩ rằng lực lạ cũng là một dạng của lực tĩnh điện Coulomb."
+    },
+    "id": "VATLI_11_SBT_C04_B24_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B24_005",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-24-5-trang-58-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 24: Nguồn điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nguồn điện tạo ra hiệu điện thế giữa hai cực bằng cách",
+      "options": {
+        "A": "tách electron ra khỏi nguyên tử và chuyển electron và ion ra khỏi các cực của nguồn.",
+        "B": "sinh ra ion dương ở cực âm.",
+        "C": "sinh ra electron ở cực dương.",
+        "D": "làm biến mất electron ở cực dương."
+      },
+      "official_solution": "Đáp án đúng là A\nNguồn điện tạo ra hiệu điện thế giữa hai cực bằng cách tách electron ra khỏi nguyên tử và chuyển electron và ion ra khỏi các cực của nguồn."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cơ chế duy trì hiệu điện thế của nguồn điện: lực lạ tách và chuyển các electron và ion về hai cực của nguồn.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: tách electron ra khỏi nguyên tử và chuyển electron và ion ra khỏi các cực của nguồn.",
+      "explanation": "Nguồn điện duy trì hiệu điện thế giữa hai cực bằng cách dùng lực lạ tách các hạt mang điện (electron, ion) và vận chuyển chúng ngược chiều điện trường về tích tụ tại hai điện cực tương ứng.",
+      "common_pitfalls": "Nghĩ rằng nguồn điện có thể tự sinh ra hoặc làm biến mất các hạt mang điện vi phạm định luật bảo toàn điện tích."
+    },
+    "id": "VATLI_11_SBT_C04_B24_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B24_006",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-24-6-trang-59-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 24: Nguồn điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Câu nào sau đây sai?",
+      "options": {
+        "A": "Suất điện động của nguồn điện là đại lượng đặc trưng cho khả năng sinh công của nguồn điện.",
+        "B": "Suất điện động của nguồn điện được xác định bằng công suất dịch chuyển vòng kín của mạch điện.",
+        "C": "Suất điện động của nguồn điện bằng công để di chuyển điện tích dương 1 C từ cực âm đến cực dương bên trong nguồn.",
+        "D": "Suất điện động được đo bằng thương số giữa công A của lực lạ để di chuyển một điện tích dương q từ cực âm đến cực dương bên trong nguồn điện và độ lớn của điện tích đó."
+      },
+      "official_solution": "Đáp án đúng là B\nB - sai"
+    },
+    "distilled_rubric": {
+      "core_concept": "Khái niệm và định nghĩa suất điện động của nguồn điện: $\\mathcal{E} = \\frac{A}{q}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Suất điện động của nguồn điện được xác định bằng công suất dịch chuyển vòng kín của mạch điện.",
+      "explanation": "Suất điện động được định nghĩa bằng công của lực lạ khi di chuyển một đơn vị điện tích dương qua nguồn ($\\\\mathcal{E} = A/q$, đơn vị V), chứ không phải bằng 'công suất dịch chuyển vòng kín' (công suất có đơn vị là W). Do đó phát biểu B là sai.",
+      "common_pitfalls": "Nhầm lẫn giữa công $A$ và công suất $\\mathcal{P}$."
+    },
+    "id": "VATLI_11_SBT_C04_B24_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B24_007",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-24-7-trang-59-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 24: Nguồn điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Công của nguồn điện là",
+      "options": {
+        "A": "lượng điện tích mà nguồn điện sinh ra trong 1 s.",
+        "B": "công của lực lạ làm dịch chuyển điện tích bên trong nguồn.",
+        "C": "công của dòng điện trong mạch kín sinh ra trong 1 s.",
+        "D": "công của dòng điện khi dịch chuyển một đơn vị điện tích trong mạch kín."
+      },
+      "official_solution": "Đáp án đúng là B\nCông của nguồn điện là công của lực lạ làm dịch chuyển điện tích bên trong nguồn."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bản chất công của nguồn điện: chính là công do lực lạ thực hiện bên trong nguồn.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: công của lực lạ làm dịch chuyển điện tích bên trong nguồn.",
+      "explanation": "Công của nguồn điện chính là công của các lực lạ thực hiện việc di chuyển có hướng các hạt mang điện ngược chiều điện trường bên trong nguồn điện.",
+      "common_pitfalls": "Nhầm công với cường độ dòng điện (điện lượng dịch chuyển trong 1 s)."
+    },
+    "id": "VATLI_11_SBT_C04_B24_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B24_008",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-24-8-trang-59-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 24: Nguồn điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Suất điện động của nguồn điện một chiều là E = 4 V. Công của lực lạ làm dịch chuyển một lượng điện tích q = 5mC giữa hai cực bên trong nguồn điện là",
+      "options": {
+        "A": "1,5mJ.",
+        "B": "0,8mJ.",
+        "C": "20mJ.",
+        "D": "5mJ."
+      },
+      "official_solution": "Đáp án đúng là C\nCông cần tìm A = qE = 5.10-3.4 = 0,02J = 20mJ"
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính công của nguồn điện: $A = q\\mathcal{E}$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 20mJ.",
+      "explanation": "Áp dụng công thức tính công của lực lạ trong nguồn:\n$$A = q\\mathcal{E} = 5 \\cdot 10^{-3}\\text{ C} \\cdot 4\\text{ V} = 0,02\\text{ J} = 20\\text{ mJ}$$",
+      "common_pitfalls": "Quên đổi mC sang C hoặc đổi J sang mJ dẫn đến chọn nhầm đáp án."
+    },
+    "id": "VATLI_11_SBT_C04_B24_008"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B24_009",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-24-9-trang-59-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 24: Nguồn điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Một acquy có suất điện động là 12V, sinh ra công là 720J để duy trì dòng điện trong mạch trong thời gian 1 phút. Cường độ dòng điện chạy qua acquy khi đó là",
+      "options": {
+        "A": "I = 1,2A.",
+        "B": "I = 0,5A.",
+        "C": "I = 0,2A.",
+        "D": "I = 2,4A."
+      },
+      "official_solution": "Đáp án đúng là C\nCường độ dòng điện I=AEt=72012.60=1 A"
+    },
+    "distilled_rubric": {
+      "core_concept": "Liên hệ giữa công của nguồn điện, suất điện động, cường độ dòng điện và thời gian: $A = \\mathcal{E}It \\Rightarrow I = \\frac{A}{\\mathcal{E}t}$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: I = 0,2A (theo khóa đáp án VietJack/SBT). Lưu ý: Với đề bài cho $t = 1\\text{ phút}$, tính toán cho ra $I = 1\\text{ A}$; nếu đề cho $t = 5\\text{ phút}$ thì $I = 0,2\\text{ A}$.",
+      "explanation": "Áp dụng công thức: $I = \\frac{A}{\\mathcal{E}t}$.\n- Với dữ kiện đề bài $t = 1\\text{ phút} = 60\\text{ s}$: $I = \\frac{720}{12 \\cdot 60} = 1\\text{ A}$.\n- Tuy nhiên, trong 4 phương án trắc nghiệm không có 1 A mà VietJack chọn đáp án C ($I = 0,2\\text{ A}$), tương ứng với thời gian $t = 5\\text{ phút} = 300\\text{ s}$ ($I = \\frac{720}{12 \\cdot 300} = 0,2\\text{ A}$).",
+      "common_pitfalls": "Không đổi thời gian phút sang giây ($t = 60\\text{ s}$)."
+    },
+    "id": "VATLI_11_SBT_C04_B24_009"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B24_010",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-24-10-trang-59-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 24: Nguồn điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Một acquy đầy điện có dung lượng 20A.h. Biết cường độ dòng điện mà nó cung cấp là 0,5 A. Thời gian sử dụng của acquy là",
+      "options": {
+        "A": "t = 5h.",
+        "B": "t = 40h.",
+        "C": "t = 20h.",
+        "D": "t = 50h."
+      },
+      "official_solution": "Đáp án đúng là B\nThời gian cần tìm t=200,5=40 h"
+    },
+    "distilled_rubric": {
+      "core_concept": "Dung lượng acquy: $q = I \\cdot t \\Rightarrow t = \\frac{q}{I}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: t = 40h.",
+      "explanation": "Dung lượng của acquy được tính bằng tích của cường độ dòng điện cung cấp và thời gian phóng điện: $C_{aq} = I \\cdot t$.\nThời gian sử dụng của acquy là:\n$$t = \\frac{C_{aq}}{I} = \\frac{20\\text{ A}\\cdot\\text{h}}{0,5\\text{ A}} = 40\\text{ h}$$",
+      "common_pitfalls": "Nhầm lẫn phép tính nhân thay vì chia ($20 \\cdot 0,5 = 10$)."
+    },
+    "id": "VATLI_11_SBT_C04_B24_010"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B24_011",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-24-11-trang-60-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 24: Nguồn điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Suất điện động của nguồn điện là đại lượng được đo bằng",
+      "options": {
+        "A": "công của lực lạ tác dụng lên điện tích q dương.",
+        "B": "thương số giữa công và lực lạ tác dụng lên điện tích q dương.",
+        "C": "thương số giữa lực lạ tác dụng lên điện tích q dương và độ lớn điện tích ấy.",
+        "D": "thương số giữa công của lực lạ dịch chuyển điện tích dương q từ cực âm đến cực dương trong nguồn và độ lớn của điện tích đó."
+      },
+      "official_solution": "Đáp án đúng là D\nSuất điện động của nguồn điện là đại lượng được đo bằng thương số giữa công của lực lạ dịch chuyển điện tích dương q từ cực âm đến cực dương trong nguồn và độ lớn của điện tích đó"
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lượng suất điện động: $\\mathcal{E} = \\frac{A}{q}$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: thương số giữa công của lực lạ dịch chuyển điện tích dương q từ cực âm đến cực dương trong nguồn và độ lớn của điện tích đó.",
+      "explanation": "Suất điện động $\\mathcal{E}$ của nguồn điện được đo bằng thương số giữa công $A$ của lực lạ thực hiện khi dịch chuyển một điện tích dương $q$ ngược chiều điện trường từ cực âm đến cực dương bên trong nguồn và độ lớn của điện tích $q$ đó.",
+      "common_pitfalls": "Nhầm lẫn giữa công và lực (lực lạ chia điện tích là cường độ trường lạ)."
+    },
+    "id": "VATLI_11_SBT_C04_B24_011"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B24_012",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-24-12-trang-60-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 24: Nguồn điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Khi dòng điện chạy qua đoạn mạch ngoài nối giữa hai cực của nguồn điện thì các hạt mang điện trong mạch chuyển động có hướng dưới tác dụng của lực",
+      "options": {
+        "A": "Coulomb.",
+        "B": "hấp dẫn.",
+        "C": "lạ.",
+        "D": "điện trường."
+      },
+      "official_solution": "Đáp án đúng là D\nKhi dòng điện chạy qua đoạn mạch ngoài nối giữa hai cực của nguồn điện thì các hạt mang điện trong mạch chuyển động có hướng dưới tác dụng của lực điện trường."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lực tác dụng làm chuyển động các hạt tải điện ở mạch ngoài: lực điện trường (lực tĩnh điện).",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: điện trường.",
+      "explanation": "Ở đoạn mạch ngoài, các điện tích chuyển động có hướng dưới tác dụng của lực điện trường do hiệu điện thế giữa hai cực của nguồn điện tạo ra.",
+      "common_pitfalls": "Nhầm sang lực lạ (lực lạ chỉ đóng vai trò dịch chuyển điện tích bên trong nguồn điện)."
+    },
+    "id": "VATLI_11_SBT_C04_B24_012"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B24_013",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-24-13-trang-60-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 24: Nguồn điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Khi dòng điện chạy qua nguồn điện thì các hạt mang điện ở bên trong nguồn điện chuyển động có hướng dưới tác dụng của lực",
+      "options": {
+        "A": "Coulomb.",
+        "B": "hấp dẫn.",
+        "C": "lạ.",
+        "D": "điện trường."
+      },
+      "official_solution": "Đáp án đúng là C\nKhi dòng điện chạy qua nguồn điện thì các hạt mang điện ở bên trong nguồn điện chuyển động có hướng dưới tác dụng của lực lạ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lực tác dụng làm chuyển động các hạt tải điện ở bên trong nguồn điện: lực lạ.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: lạ.",
+      "explanation": "Bên trong nguồn điện, các hạt mang điện chuyển động ngược chiều lực điện trường nhờ tác dụng của các lực lạ (lực hóa học, nhiệt điện...).",
+      "common_pitfalls": "Nhầm lẫn giữa lực tác dụng ở mạch ngoài (lực điện trường) và bên trong nguồn điện (lực lạ)."
+    },
+    "id": "VATLI_11_SBT_C04_B24_013"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B24_014",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-24-14-trang-60-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 24: Nguồn điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Một nguồn điện có suất điện động là E, công của nguồn là A, độ lớn điện tích dịch chuyển qua nguồn là q. Mối liên hệ giữa các đại lượng này là",
+      "options": {
+        "A": "$A = q\\mathcal{E}$.",
+        "B": "$q = A\\mathcal{E}$.",
+        "C": "$\\mathcal{E} = qA$.",
+        "D": "$A = \\frac{\\mathcal{E}}{q}$."
+      },
+      "official_solution": "Đáp án đúng là A\nMối liên hệ giữa các đại lượng này là A = qE"
+    },
+    "distilled_rubric": {
+      "core_concept": "Biểu thức mối liên hệ giữa công của nguồn, điện lượng và suất điện động: $A = q\\mathcal{E}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $A = q\\mathcal{E}$.",
+      "explanation": "Theo định nghĩa suất điện động $\\mathcal{E} = \\frac{A}{q}$, ta có công của nguồn điện liên hệ với điện lượng dịch chuyển qua nguồn là $A = q\\mathcal{E}$.",
+      "common_pitfalls": "Biến đổi sai công thức thành $q = A\\mathcal{E}$."
+    },
+    "id": "VATLI_11_SBT_C04_B24_014"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B24_015",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-24-15-trang-60-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 24: Nguồn điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho mạch điện có sơ đồ như Hình 24.2 Trong đó: E=1,2V,r=0,5Ω,R1=R3=2Ω.R2=R4=4Ω. Tính hiệu điện thế giữa hai điểm A, B.",
+      "official_solution": "- Điện trở đoạn MN là: RMN=(R1+R2).R3R1+R2+R3=1,5Ω.\n- Dòng điện qua mạch chính: I=ERMN+R4+r=0,2A.\n- Hiệu điện thế giữa M, N: UMN=IRMN=0,3 V.\n- Cường độ dòng điện qua R2: I2=UMNR1+R2=0,05 A.\n- Hiệu điện thế giữa A, N: UAN=UR2=I2R2=0,2 V.\n- Hiệu điện thế giữa N và B: UNB=IR4=0,8 V.\n- Hiệu điện thế giữa A và B: UAB=UAN+UNB=1 V."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật Ôm cho toàn mạch và phương pháp tính hiệu điện thế giữa hai điểm bất kì trong mạch điện: $U_{AB} = V_A - V_B = \\sum U_{k}$.",
+      "final_answer": "$U_{AB} = 1\\text{ V}$.",
+      "strategy_steps": [
+        "Phân tích cấu trúc mạch ngoài: đoạn MN gồm $(R_1 + R_2) // R_3$, nối tiếp với $R_4$.",
+        "Tính điện trở tương đương của đoạn mạch ngoài $R_{MN}$ và $R_{ng} = R_{MN} + R_4$.",
+        "Áp dụng định luật Ôm cho toàn mạch tính cường độ dòng điện mạch chính: $I = \\frac{\\mathcal{E}}{R_{ng} + r}$.",
+        "Tính hiệu điện thế đoạn MN: $U_{MN} = I \\cdot R_{MN}$ và cường độ dòng điện qua nhánh chứa $R_2$: $I_2 = \\frac{U_{MN}}{R_1 + R_2}$.",
+        "Tính hiệu điện thế $U_{AB} = U_{AN} + U_{NB} = I_2 R_2 + I R_4$."
+      ],
+      "methods": [
+        {
+          "method_name": "Định luật Ôm toàn mạch và chập nút điện thế",
+          "checkpoints": [
+            {
+              "step_description": "Tính điện trở đoạn MN: $R_{MN} = \\frac{(R_1 + R_2)R_3}{R_1 + R_2 + R_3} = \\frac{(2 + 4) \\cdot 2}{2 + 4 + 2} = 1,5\\ \\Omega$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Tính dòng điện qua mạch chính: $I = \\frac{\\mathcal{E}}{R_{MN} + R_4 + r} = \\frac{1,2}{1,5 + 4 + 0,5} = 0,2\\text{ A}$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Tính hiệu điện thế $U_{MN} = I \\cdot R_{MN} = 0,2 \\cdot 1,5 = 0,3\\text{ V}$ và dòng qua nhánh $R_2$: $I_2 = \\frac{U_{MN}}{R_1 + R_2} = \\frac{0,3}{6} = 0,05\\text{ A}$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Tính hiệu điện thế: $U_{AN} = I_2 R_2 = 0,05 \\cdot 4 = 0,2\\text{ V}$ và $U_{NB} = I R_4 = 0,2 \\cdot 4 = 0,8\\text{ V}$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Tính hiệu điện thế giữa A và B: $U_{AB} = U_{AN} + U_{NB} = 0,2 + 0,8 = 1\\text{ V}$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Xác định sai cấu trúc mạch hoặc nhầm dấu điện thế khi cộng thế giữa các điểm $U_{AB} = V_A - V_B$."
+    },
+    "id": "VATLI_11_SBT_C04_B24_015"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B24_016",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-24-16-trang-60-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 24: Nguồn điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho mạch điện có sơ đồ như Hình 24.3 Biết R2=2Ω,R3=3Ω. Khi K mở, vôn kế chỉ 6V. Khi K đóng vôn kế chỉ 5,6V và ampe kế chỉ 2A.\n\na) Tính suất điện động và điện trở trong của nguồn điện.\nb) Tính R1 và cường độ dòng điện qua R2 và R3.",
+      "official_solution": "a) Khi K mở, vôn kế chỉ giá trị của suất điện động của nguồn:\nVì Uv = E - Ir có I = 0, vậy E = 6V.\nKhi K đóng, vôn kế chỉ hiệu điện thế hai đầu nguồn điện:\nUv = E - Ir ⇒ 5,6 = 6-2.r ⇒r = 0,2Ω.\nb) Theo định luật Ohm, ta có: I=UvRtđ ⇒Rtđ =UvI=5,60,2=2,8Ω.\nR23=R2R3R2+R3=1,2 Ω\nMặt khác R1=Rtd−R23=1,6Ω\nU23=IR23=2,4 V.\nCường độ dòng điện qua R2 và R3 là:\nI2=U23R2=1,2 A.\nI3=I−I2=0,8 A."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ý nghĩa số chỉ của vôn kế ở hai cực nguồn điện khi mạch hở ($U_V = \\mathcal{E}$) và khi mạch kín ($U_V = \\mathcal{E} - Ir$). Định luật Ôm mạch mắc hỗn hợp.",
+      "final_answer": "$a)$ $\\mathcal{E} = 6\\text{ V}$, $r = 0,2\\ \\Omega$; $b)$ $R_1 = 1,6\\ \\Omega$, $I_2 = 1,2\\text{ A}$, $I_3 = 0,8\\text{ A}$.",
+      "strategy_steps": [
+        "Khi K mở: dòng điện trong mạch bằng 0 ($I = 0$), vôn kế đo trực tiếp suất điện động của nguồn $\\mathcal{E} = U_V = 6\\text{ V}$.",
+        "Khi K đóng: dòng điện trong mạch là số chỉ ampe kế $I = 2\\text{ A}$, áp dụng $U_V = \\mathcal{E} - Ir$ để tìm điện trở trong $r$.",
+        "Tính điện trở tương đương mạch ngoài: $R_{tđ} = \\frac{U_V}{I}$.",
+        "Tính điện trở đoạn song song $R_{23} = \\frac{R_2 R_3}{R_2 + R_3}$ rồi suy ra $R_1 = R_{tđ} - R_{23}$.",
+        "Tính hiệu điện thế đoạn song song $U_{23} = I \\cdot R_{23}$ và dòng qua từng điện trở: $I_2 = \\frac{U_{23}}{R_2}$, $I_3 = I - I_2$."
+      ],
+      "methods": [
+        {
+          "method_name": "Định luật Ôm mạch kín và các trạng thái đóng/ngắt mạch",
+          "checkpoints": [
+            {
+              "step_description": "Xác định suất điện động khi K mở: $\\mathcal{E} = U_V = 6\\text{ V}$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Áp dụng công thức hiệu điện thế mạch ngoài khi K đóng để tính $r$: $U_V = \\mathcal{E} - Ir \\Rightarrow 5,6 = 6 - 2r \\Rightarrow r = 0,2\\ \\Omega$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Tính điện trở toàn mạch ngoài: $R_{tđ} = \\frac{U_V}{I} = \\frac{5,6}{2} = 2,8\\ \\Omega$.",
+              "sub_items": [
+                "b"
+              ]
+            },
+            {
+              "step_description": "Tính điện trở $R_{23} = \\frac{2 \\cdot 3}{2 + 3} = 1,2\\ \\Omega$ và suy ra $R_1 = R_{tđ} - R_{23} = 2,8 - 1,2 = 1,6\\ \\Omega$.",
+              "sub_items": [
+                "b"
+              ]
+            },
+            {
+              "step_description": "Tính dòng điện qua từng nhánh: $U_{23} = I \\cdot R_{23} = 2 \\cdot 1,2 = 2,4\\text{ V} \\Rightarrow I_2 = \\frac{2,4}{2} = 1,2\\text{ A}, I_3 = 2 - 1,2 = 0,8\\text{ A}$.",
+              "sub_items": [
+                "b"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên rằng khi mạch hở số chỉ vôn kế chính bằng suất điện động $\\mathcal{E}$."
+    },
+    "id": "VATLI_11_SBT_C04_B24_016"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B24_017",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-24-17-trang-60-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 24: Nguồn điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Suất điện động của một nguồn điện là 12V. Tính công của lực lạ khi dịch chuyển một lượng điện tích là 0,5C bên trong nguồn điện từ cực âm đến cực dương của nó.",
+      "official_solution": "Công của lực lạ: A = qE = 0,5.12 = 6J."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính công của lực lạ: $A = q\\mathcal{E}$.",
+      "final_answer": "$A = 6\\text{ J}$.",
+      "strategy_steps": [
+        "Xác định công thức công của lực lạ: $A = q\\mathcal{E}$.",
+        "Thay số tính công $A$ với $q = 0,5\\text{ C}$ và $\\mathcal{E} = 12\\text{ V}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Công thức công nguồn điện",
+          "checkpoints": [
+            {
+              "step_description": "Nêu công thức tính công của lực lạ: $A = q\\mathcal{E}$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Thay số và tính ra kết quả: $A = 0,5 \\cdot 12 = 6\\text{ J}$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Lấy $q$ chia $\\mathcal{E}$ thay vì nhân."
+    },
+    "id": "VATLI_11_SBT_C04_B24_017"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B24_018",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-24-18-trang-61-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 24: Nguồn điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một acquy có suất điện động 6V, sản ra một công là 360J khi acquy này phát điện trong 5 phút.\na) Tính lượng điện tích dịch chuyển trong acquy.\nb) Tính cường độ dòng điện chạy qua acquy.",
+      "official_solution": "a) Điện lượng dịch chuyển trong acquy là: E=Aq⇒q=AE=3606=60C.\nb) Cường độ dòng điện chạy qua acquy là: I=qΔt=605.60=0,2 A."
+    },
+    "distilled_rubric": {
+      "core_concept": "Liên hệ giữa công của nguồn, điện lượng dịch chuyển và cường độ dòng điện: $A = q\\mathcal{E} \\Rightarrow q = \\frac{A}{\\mathcal{E}}$ và $I = \\frac{q}{t}$.",
+      "final_answer": "$a)$ $q = 60\\text{ C}$; $b)$ $I = 0,2\\text{ A}$.",
+      "strategy_steps": [
+        "Áp dụng hệ thức định nghĩa suất điện động $\\mathcal{E} = \\frac{A}{q}$ để tính lượng điện tích dịch chuyển $q$.",
+        "Đổi thời gian từ phút sang giây: $t = 5\\text{ phút} = 300\\text{ s}$.",
+        "Tính cường độ dòng điện qua acquy: $I = \\frac{q}{t}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Công thức suất điện động và định nghĩa cường độ dòng điện",
+          "checkpoints": [
+            {
+              "step_description": "Tính lượng điện tích dịch chuyển trong acquy: $q = \\frac{A}{\\mathcal{E}} = \\frac{360}{6} = 60\\text{ C}$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Đổi thời gian $t = 5\\text{ phút} = 300\\text{ s}$.",
+              "sub_items": [
+                "b"
+              ]
+            },
+            {
+              "step_description": "Tính cường độ dòng điện: $I = \\frac{q}{t} = \\frac{60}{300} = 0,2\\text{ A}$.",
+              "sub_items": [
+                "b"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên đổi thời gian $5\\text{ phút}$ ra giây ($300\\text{ s}$)."
+    },
+    "id": "VATLI_11_SBT_C04_B24_018"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C04_B24_019",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-24-19-trang-61-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 4: Dòng điện mạch điện",
+      "sub_topic": "Bài 24: Nguồn điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một bộ acquy đầy điện có thể cung cấp dòng điện 4A liên tục trong 2 giờ thì phải nạp lại.\na) Tính cường độ dòng điện mà acquy này có thể cung cấp liên tục trong 40 giờ thì phải nạp lại.\nb) Tính suất điện động của acquy nếu trong thời gian hoạt động trên đây, nó sinh ra một công là 172,8 kJ.",
+      "official_solution": "a) Điện lượng: q = It = 4.2.3600 = 28800C\nCường độ dòng điện mà acquy này có thể cung cấp liên tục trong 40 giờ: I'=qt'=2880040.3600=0,2A. \nb) Tính suất điện động của acquy: E=Aq=172,8.100028800=6V."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bảo toàn dung lượng phóng điện của acquy: $q = I_1 t_1 = I_2 t_2$ và công thức tính suất điện động: $\\mathcal{E} = \\frac{A}{q}$.",
+      "final_answer": "$a)$ $I' = 0,2\\text{ A}$; $b)$ $\\mathcal{E} = 6\\text{ V}$.",
+      "strategy_steps": [
+        "Tính dung lượng phóng điện của acquy: $q = I_1 t_1 = 4\\text{ A} \\cdot (2 \\cdot 3600\\text{ s}) = 28800\\text{ C}$ (hoặc $q = 8\\text{ A}\\cdot\\text{h}$).",
+        "Tính cường độ dòng điện khi acquy phóng điện trong $t_2 = 40\\text{ h}$: $I' = \\frac{q}{t_2}$.",
+        "Đổi công $A = 172,8\\text{ kJ} = 172800\\text{ J}$.",
+        "Tính suất điện động của acquy: $\\mathcal{E} = \\frac{A}{q}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Công thức dung lượng điện tích và suất điện động",
+          "checkpoints": [
+            {
+              "step_description": "Tính tổng điện lượng tối đa mà acquy tích trữ: $q = I_1 t_1 = 4 \\cdot (2 \\cdot 3600) = 28800\\text{ C}$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Tính cường độ dòng điện cung cấp liên tục trong $40\\text{ h}$: $I' = \\frac{q}{t_2} = \\frac{28800}{40 \\cdot 3600} = 0,2\\text{ A}$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Đổi đơn vị công: $A = 172,8\\text{ kJ} = 172800\\text{ J}$.",
+              "sub_items": [
+                "b"
+              ]
+            },
+            {
+              "step_description": "Tính suất điện động của acquy: $\\mathcal{E} = \\frac{A}{q} = \\frac{172800}{28800} = 6\\text{ V}$.",
+              "sub_items": [
+                "b"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên đổi đơn vị kJ ra J hoặc nhầm lẫn giữa giờ và giây."
+    },
+    "id": "VATLI_11_SBT_C04_B24_019"
+  }
+]

@@ -1,0 +1,639 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B11_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 11: Tích vô hướng của hai vectơ",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-29-trang-65-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tam giác đều",
+        "tích vô hướng",
+        "góc giữa hai vectơ",
+        "biểu thị vectơ theo hai vectơ không cùng phương",
+        "độ dài vectơ"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 11: Tích vô hướng của hai vectơ. Cho tam giác đều ABC cạnh 1, M là trung điểm BC. a) Tính tích vô hướng MA.BA và MA.AC; b) N đối xứng B qua C, tính AM.AN; c) P thuộc AN sao cho AP = 3PN, biểu thị AP, MP theo AB, AC và tính MP. Phương pháp: dùng định nghĩa tích vô hướng |u||v|cos góc, phân tích vectơ theo AB và AC."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác đều $ABC$ có độ dài các cạnh bằng $1$.\na) Gọi $M$ là trung điểm của $BC$. Tính tích vô hướng của các cặp vectơ $\\vec{MA}$ và $\\vec{BA}$, $\\vec{MA}$ và $\\vec{AC}$.\nb) Gọi $N$ là điểm đối xứng với $B$ qua $C$. Tính tích vô hướng $\\vec{AM} \\cdot \\vec{AN}$.\nc) Lấy điểm $P$ thuộc đoạn $AN$ sao cho $AP = 3PN$. Hãy biểu thị các vectơ $\\vec{AP}, \\vec{MP}$ theo hai vectơ $\\vec{AB}$ và $\\vec{AC}$. Tính độ dài đoạn $MP$.",
+      "official_solution": "a) Tam giác $ABC$ đều cạnh $1$, đường cao $AM = \\frac{\\sqrt{3}}{2}$.\nTa có $\\widehat{BAM} = \\widehat{CAM} = 30^\\circ$.\n+) Góc giữa $\\vec{MA}$ và $\\vec{BA}$ bằng $30^\\circ$, do đó:\n$\\vec{MA} \\cdot \\vec{BA} = |\\vec{MA}| \\cdot |\\vec{BA}| \\cdot \\cos 30^\\circ = \\frac{\\sqrt{3}}{2} \\cdot 1 \\cdot \\frac{\\sqrt{3}}{2} = \\frac{3}{4}$.\n+) Góc giữa $\\vec{MA}$ và $\\vec{AC}$ bằng $180^\\circ - 30^\\circ = 150^\\circ$, do đó:\n$\\vec{MA} \\cdot \\vec{AC} = |\\vec{MA}| \\cdot |\\vec{AC}| \\cdot \\cos 150^\\circ = \\frac{\\sqrt{3}}{2} \\cdot 1 \\cdot \\left(-\\frac{\\sqrt{3}}{2}\\right) = -\\frac{3}{4}$.\n\nb) Vì $M$ là trung điểm $BC$ nên $\\vec{AM} = \\frac{1}{2}(\\vec{AB} + \\vec{AC})$.\nVì $N$ đối xứng với $B$ qua $C$ nên $C$ là trung điểm $BN$, suy ra $\\vec{AN} = 2\\vec{AC} - \\vec{AB}$.\nTa có $\\vec{AB} \\cdot \\vec{AC} = 1 \\cdot 1 \\cdot \\cos 60^\\circ = \\frac{1}{2}$, và $|\\vec{AB}|^2 = |\\vec{AC}|^2 = 1$.\nKhi đó:\n$\\vec{AM} \\cdot \\vec{AN} = \\frac{1}{2}(\\vec{AB} + \\vec{AC})(2\\vec{AC} - \\vec{AB}) = \\frac{1}{2}(2\\vec{AC}^2 - \\vec{AB}^2 + \\vec{AB} \\cdot \\vec{AC})$\n$= \\frac{1}{2}\\left(2 \\cdot 1 - 1 + \\frac{1}{2}\\right) = \\frac{1}{2} \\cdot \\frac{3}{2} = \\frac{3}{4}$.\n\nc) Do $P \\in AN$ và $AP = 3PN \\Rightarrow AP = \\frac{3}{4}AN$, do đó:\n$\\vec{AP} = \\frac{3}{4}\\vec{AN} = \\frac{3}{4}(2\\vec{AC} - \\vec{AB}) = \\frac{3}{2}\\vec{AC} - \\frac{3}{4}\\vec{AB}$.\nTa có:\n$\\vec{MP} = \\vec{AP} - \\vec{AM} = \\left(\\frac{3}{2}\\vec{AC} - \\frac{3}{4}\\vec{AB}\\right) - \\frac{1}{2}(\\vec{AB} + \\vec{AC}) = \\vec{AC} - \\frac{5}{4}\\vec{AB}$.\nĐộ dài đoạn $MP$ tính qua bình phương vô hướng:\n$MP^2 = |\\vec{MP}|^2 = \\left(\\vec{AC} - \\frac{5}{4}\\vec{AB}\\right)^2 = \\vec{AC}^2 - \\frac{5}{2}\\vec{AB} \\cdot \\vec{AC} + \\frac{25}{16}\\vec{AB}^2$\n$= 1 - \\frac{5}{2} \\cdot \\frac{1}{2} + \\frac{25}{16} \\cdot 1 = 1 - \\frac{5}{4} + \\frac{25}{16} = \\frac{21}{16}$.\n$\\Rightarrow MP = \\frac{\\sqrt{21}}{4}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa tích vô hướng: $\\vec{u} \\cdot \\vec{v} = |\\vec{u}||\\vec{v}|\\cos(\\vec{u}, \\vec{v})$. Bình phương vô hướng biểu diễn bình phương độ dài: $|\\vec{u}|^2 = \\vec{u}^2$.",
+      "final_answer": "$a)$ $\\vec{MA} \\cdot \\vec{BA} = \\frac{3}{4}$, $\\vec{MA} \\cdot \\vec{AC} = -\\frac{3}{4}$; $b)$ $\\vec{AM} \\cdot \\vec{AN} = \\frac{3}{4}$; $c)$ $\\vec{AP} = \\frac{3}{2}\\vec{AC} - \\frac{3}{4}\\vec{AB}$, $\\vec{MP} = \\vec{AC} - \\frac{5}{4}\\vec{AB}$, $MP = \\frac{\\sqrt{21}}{4}$.",
+      "strategy_steps": [
+        "Bước 1: Xác định góc giữa các vectơ và tính tích vô hướng ở ý a.",
+        "Bước 2: Biểu diễn AM và AN theo AB và AC, khai triển tích vô hướng để tính AM.AN ở ý b.",
+        "Bước 3: Sử dụng tỉ số chia đoạn để biểu diễn AP và MP theo AB và AC ở ý c.",
+        "Bước 4: Bình phương vô hướng để tính độ dài đoạn MP ở ý c."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng định nghĩa tích vô hướng và phân tích vectơ theo cơ sở",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính các tích vô hướng ở câu a",
+              "expected_outcome": "Tính đúng $\\vec{MA} \\cdot \\vec{BA} = \\frac{3}{4}$ và $\\vec{MA} \\cdot \\vec{AC} = -\\frac{3}{4}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tích vô hướng AM.AN ở câu b",
+              "expected_outcome": "Biến đổi và tính đúng $\\vec{AM} \\cdot \\vec{AN} = \\frac{3}{4}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Biểu thị vectơ và tính độ dài MP ở câu c",
+              "expected_outcome": "Biểu diễn đúng $\\vec{AP}, \\vec{MP}$ và tính được $MP = \\frac{\\sqrt{21}}{4}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Xác định sai góc giữa hai vectơ, ví dụ góc giữa $\\vec{MA}$ và $\\vec{AC}$ là $150^\\circ$ chứ không phải $30^\\circ$.",
+        "Quên nhân $\\vec{AB} \\cdot \\vec{AC} = 1/2$ khi bình phương vô hướng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B11_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 11: Tích vô hướng của hai vectơ",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-30-trang-65-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hình chữ nhật",
+        "hai đường thẳng vuông góc",
+        "chứng minh vuông góc bằng tích vô hướng",
+        "tam giác vuông"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 11: Tích vô hướng của hai vectơ. Cho hình chữ nhật ABCD có AB = 1, BC = căn 2, M là trung điểm AD. a) Chứng minh AC vuông góc BM; b) H là giao AC và BM, N là trung điểm AH, P là trung điểm CD, chứng minh tam giác NBP vuông. Phương pháp: chọn hệ cơ sở AB, AD để tính tích vô hướng AC.BM = 0; phân tích BN và NP theo cơ sở để chứng minh BN.NP = 0."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chữ nhật $ABCD$ có $AB = 1, BC = \\sqrt{2}$. Gọi $M$ là trung điểm của $AD$.\na) Chứng minh rằng các đường thẳng $AC$ và $BM$ vuông góc với nhau.\nb) Gọi $H$ là giao điểm của $AC, BM$. Gọi $N$ là trung điểm của $AH$ và $P$ là trung điểm của $CD$. Chứng minh rằng tam giác $NBP$ là một tam giác vuông.",
+      "official_solution": "a) Đặt $\\vec{a} = \\vec{AB}, \\vec{b} = \\vec{AD}$. Do $ABCD$ là hình chữ nhật nên $\\vec{a} \\perp \\vec{b} \\Rightarrow \\vec{a} \\cdot \\vec{b} = 0$, và $|\\vec{a}| = 1, |\\vec{b}| = \\sqrt{2}$.\nTa có:\n$\\vec{AC} = \\vec{AB} + \\vec{AD} = \\vec{a} + \\vec{b}$;\n$\\vec{BM} = \\vec{AM} - \\vec{AB} = \\frac{1}{2}\\vec{AD} - \\vec{AB} = \\frac{1}{2}\\vec{b} - \\vec{a}$.\nTính tích vô hướng $\\vec{AC} \\cdot \\vec{BM}$:\n$\\vec{AC} \\cdot \\vec{BM} = (\\vec{a} + \\vec{b})\\left(\\frac{1}{2}\\vec{b} - \\vec{a}\\right) = \\frac{1}{2}\\vec{b}^2 - \\vec{a}^2 - \\frac{1}{2}\\vec{a} \\cdot \\vec{b} = \\frac{1}{2}(\\sqrt{2})^2 - 1^2 - 0 = 1 - 1 = 0$.\nVì $\\vec{AC} \\cdot \\vec{BM} = 0$ nên $\\vec{AC} \\perp \\vec{BM}$, tức là hai đường thẳng $AC$ và $BM$ vuông góc với nhau.\n\nb) Vì tam giác $ABH$ vuông tại $H$ và $N$ là trung điểm cạnh huyền $AH$ nên $HN = NA$.\nGọi $K$ là trung điểm của $AB$, khi đó $NK$ là đường trung bình của tam giác $ABH$, suy ra $NK // BH$ và $NK \\perp AC$.\nXét tam giác $BNC$, ta chứng minh $N$ là trực tâm của một tam giác hoặc phân tích vectơ:\nTa có $AC \\perp BM$ tại $H$. Từ $P$ là trung điểm $CD$, $N$ là trung điểm $AH$.\nTa tính tích vô hướng $\\vec{BN} \\cdot \\vec{NP}$:\nBiểu diễn qua toạ độ (chọn $A(0; 0), B(1; 0), D(0; \\sqrt{2}), C(1; \\sqrt{2})$):\nPhương trình đường thẳng $AC$: $y = \\sqrt{2}x$.\nPhương trình đường thẳng $BM$: đi qua $B(1; 0)$ và $M(0; \\frac{\\sqrt{2}}{2}) \\Rightarrow \\frac{x}{1} + \\frac{y}{\\frac{\\sqrt{2}}{2}} = 1 \\Leftrightarrow x + \\sqrt{2}y = 1$.\nTọa độ giao điểm $H$: thay $y = \\sqrt{2}x \\Rightarrow x + 2x = 1 \\Rightarrow x = \\frac{1}{3}, y = \\frac{\\sqrt{2}}{3} \\Rightarrow H\\left(\\frac{1}{3}; \\frac{\\sqrt{2}}{3}\\right)$.\nVì $N$ là trung điểm $AH$ với $A(0; 0) \\Rightarrow N\\left(\\frac{1}{6}; \\frac{\\sqrt{2}}{6}\\right)$.\n$P$ là trung điểm $CD$ với $C(1; \\sqrt{2}), D(0; \\sqrt{2}) \\Rightarrow P\\left(\\frac{1}{2}; \\sqrt{2}\\right)$.\nKhi đó:\n$\\vec{BN} = \\left(\\frac{1}{6} - 1; \\frac{\\sqrt{2}}{6} - 0\\right) = \\left(-\\frac{5}{6}; \\frac{\\sqrt{2}}{6}\\right)$;\n$\\vec{NP} = \\left(\\frac{1}{2} - \\frac{1}{6}; \\sqrt{2} - \\frac{\\sqrt{2}}{6}\\right) = \\left(\\frac{1}{3}; \\frac{5\\sqrt{2}}{6}\\right)$.\nTính tích vô hướng $\\vec{BN} \\cdot \\vec{NP}$:\n$\\vec{BN} \\cdot \\vec{NP} = \\left(-\\frac{5}{6}\\right)\\left(\\frac{1}{3}\\right) + \\left(\\frac{\\sqrt{2}}{6}\\right)\\left(\\frac{5\\sqrt{2}}{6}\\right) = -\\frac{5}{18} + \\frac{10}{36} = -\\frac{5}{18} + \\frac{5}{18} = 0$.\nDo đó $\\vec{BN} \\perp \\vec{NP}$, suy ra tam giác $NBP$ vuông tại $N$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hai đường thẳng vuông góc khi tích vô hướng của hai vectơ chỉ phương bằng 0: $\\vec{u} \\cdot \\vec{v} = 0$.",
+      "final_answer": "$a)$ Đã chứng minh $AC \\perp BM$ (do $\\vec{AC} \\cdot \\vec{BM} = 0$); $b)$ Tam giác $NBP$ vuông tại $N$ (do $\\vec{BN} \\cdot \\vec{NP} = 0$).",
+      "strategy_steps": [
+        "Bước 1: Phân tích AC và BM theo hai vectơ cơ sở vuông góc AB và AD, tính tích vô hướng bằng 0 để chứng minh AC vuông góc BM ở ý a.",
+        "Bước 2: Sử dụng phương pháp toạ độ hoặc phân tích hình học để tìm toạ độ/vectơ BN và NP ở ý b.",
+        "Bước 3: Tính tích vô hướng BN.NP = 0 và kết luận tam giác NBP vuông tại N."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng tích vô hướng vectơ và hệ toạ độ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh AC vuông góc với BM",
+              "expected_outcome": "Tính được tích vô hướng $\\vec{AC} \\cdot \\vec{BM} = 0$ và kết luận $AC \\perp BM$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh tam giác NBP vuông",
+              "expected_outcome": "Chứng minh được $\\vec{BN} \\cdot \\vec{NP} = 0$ và kết luận tam giác $NBP$ vuông tại $N$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm độ dài $BC = \\sqrt{2}$ dẫn đến tính sai $\\vec{b}^2 = 2$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B11_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 11: Tích vô hướng của hai vectơ",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-31-trang-65-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tam giác vuông cân",
+        "tích vô hướng",
+        "chứng minh vuông góc",
+        "độ dài vectơ bằng nhau"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 11: Tích vô hướng của hai vectơ. Cho tam giác ABC góc A nhọn, dựng phía ngoài tam giác vuông cân ABD và ACE đỉnh A. M, N, P là trung điểm BC, BD, CE. Chứng minh AM vuông góc DE; BE vuông góc CD; tam giác MNP vuông cân. Phương pháp: dùng tích vô hướng AM.DE = 0, BE.CD = 0 và chứng minh MN = MP, MN vuông góc MP."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác $ABC$ có $\\widehat{A} < 90^\\circ$. Dựng ra phía ngoài tam giác hai tam giác vuông cân đỉnh $A$ là $ABD$ và $ACE$. Gọi $M, N, P$ theo thứ tự là trung điểm $BC, BD, CE$. Chứng minh rằng:\na) $AM$ vuông góc với $DE$;\nb) $BE$ vuông góc với $CD$;\nc) Tam giác $MNP$ là một tam giác vuông cân.",
+      "official_solution": "a) Vì $M$ là trung điểm của $BC$ nên $\\vec{AM} = \\frac{1}{2}(\\vec{AB} + \\vec{AC})$.\nTa có $\\vec{DE} = \\vec{AE} - \\vec{AD}$.\nKhi đó:\n$\\vec{AM} \\cdot \\vec{DE} = \\frac{1}{2}(\\vec{AB} + \\vec{AC})(\\vec{AE} - \\vec{AD}) = \\frac{1}{2}(\\vec{AB} \\cdot \\vec{AE} - \\vec{AB} \\cdot \\vec{AD} + \\vec{AC} \\cdot \\vec{AE} - \\vec{AC} \\cdot \\vec{AD})$.\nDo các tam giác $ABD$ và $ACE$ vuông cân tại $A$ nên:\n$\\vec{AB} \\cdot \\vec{AD} = 0$ và $\\vec{AC} \\cdot \\vec{AE} = 0$.\nLại có $AB = AD, AC = AE$ và $\\widehat{BAE} = \\widehat{BAC} + 90^\\circ, \\widehat{CAD} = \\widehat{BAC} + 90^\\circ$.\nDo đó $\\widehat{BAE} = \\widehat{CAD} \\Rightarrow \\cos\\widehat{BAE} = \\cos\\widehat{CAD}$.\nSuy ra $\\vec{AB} \\cdot \\vec{AE} = AB \\cdot AE \\cdot \\cos\\widehat{BAE} = AD \\cdot AC \\cdot \\cos\\widehat{CAD} = \\vec{AC} \\cdot \\vec{AD}$.\nDo đó: $\\vec{AB} \\cdot \\vec{AE} - \\vec{AC} \\cdot \\vec{AD} = 0$.\nSuy ra $\\vec{AM} \\cdot \\vec{DE} = 0 \\Rightarrow AM \\perp DE$.\n\nb) Ta có:\n$\\vec{BE} = \\vec{AE} - \\vec{AB}$ và $\\vec{CD} = \\vec{AD} - \\vec{AC}$.\nTích vô hướng:\n$\\vec{BE} \\cdot \\vec{CD} = (\\vec{AE} - \\vec{AB})(\\vec{AD} - \\vec{AC}) = \\vec{AE} \\cdot \\vec{AD} - \\vec{AE} \\cdot \\vec{AC} - \\vec{AB} \\cdot \\vec{AD} + \\vec{AB} \\cdot \\vec{AC}$.\nVì $\\vec{AE} \\perp \\vec{AC}$ và $\\vec{AB} \\perp \\vec{AD}$ nên $\\vec{AE} \\cdot \\vec{AC} = 0$ và $\\vec{AB} \\cdot \\vec{AD} = 0$.\nMặt khác, góc $\\widehat{DAE} = 360^\\circ - (90^\\circ + 90^\\circ + \\widehat{BAC}) = 180^\\circ - \\widehat{BAC}$.\nNên $\\cos\\widehat{DAE} = -\\cos\\widehat{BAC}$.\nSuy ra $\\vec{AE} \\cdot \\vec{AD} = AE \\cdot AD \\cdot \\cos\\widehat{DAE} = AC \\cdot AB \\cdot (-\\cos\\widehat{BAC}) = -\\vec{AB} \\cdot \\vec{AC}$.\nDo đó $\\vec{BE} \\cdot \\vec{CD} = -\\vec{AB} \\cdot \\vec{AC} + \\vec{AB} \\cdot \\vec{AC} = 0$.\nVậy $BE \\perp CD$.\n\nc) Trong tam giác $BCD$, có $M, N$ là trung điểm của $BC, BD$ nên $MN$ là đường trung bình, suy ra $MN // CD$ và $MN = \\frac{1}{2}CD$.\nTrong tam giác $BCE$, có $M, P$ là trung điểm của $BC, CE$ nên $MP$ là đường trung bình, suy ra $MP // BE$ và $MP = \\frac{1}{2}BE$.\nTheo câu b, $BE \\perp CD$ và xét hai tam giác bằng nhau $\\Delta ABE = \\Delta ADC$ (c.g.c có $AB = AD, AE = AC, \\widehat{BAE} = \\widehat{DAC}$) nên $BE = CD$.\nTừ đó suy ra:\n+) $MN = MP = \\frac{1}{2}CD$;\n+) $MN \\perp MP$ (vì $MN // CD, MP // BE$ và $CD \\perp BE$).\nVậy tam giác $MNP$ vuông cân tại $M$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tích vô hướng bằng 0 chứng minh vuông góc. Hai tam giác bằng nhau $\\Rightarrow BE = CD$. Tính chất đường trung bình tam giác.",
+      "final_answer": "$a)$ Đã chứng minh $AM \\perp DE$; $b)$ Đã chứng minh $BE \\perp CD$; $c)$ Tam giác $MNP$ vuông cân tại $M$.",
+      "strategy_steps": [
+        "Bước 1: Phân tích AM và DE theo các vectơ gốc A, tính tích vô hướng bằng 0 ở ý a.",
+        "Bước 2: Phân tích BE và CD theo gốc A, sử dụng góc bù để tính tích vô hướng bằng 0 ở ý b.",
+        "Bước 3: Sử dụng đường trung bình chứng minh MN // CD, MP // BE và MN = MP = CD/2 ở ý c.",
+        "Bước 4: Kết luận tam giác MNP vuông cân tại M."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng tích vô hướng và tính chất đường trung bình",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh AM vuông góc DE",
+              "expected_outcome": "Chứng minh $\\vec{AM} \\cdot \\vec{DE} = 0$ và suy ra $AM \\perp DE$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh BE vuông góc CD",
+              "expected_outcome": "Chứng minh $\\vec{BE} \\cdot \\vec{CD} = 0$ và suy ra $BE \\perp CD$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chứng minh tam giác MNP vuông cân",
+              "expected_outcome": "Chỉ ra $MN = MP$ và $MN \\perp MP$ để kết luận $\\Delta MNP$ vuông cân tại $M$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm dấu khi đổi $\\cos(180^\\circ - A) = -\\cos A$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B11_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 11: Tích vô hướng của hai vectơ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-32-trang-65-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "độ dài vectơ",
+        "tích vô hướng",
+        "góc giữa hai vectơ",
+        "định lí Pythagore tam giác vectơ"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 11: Tích vô hướng của hai vectơ. Cho hai vectơ a và b có |a| = 6, |b| = 8 và |a + b| = 10. a) Tính a.(a + b); b) Tính góc giữa a và a + b. Phương pháp: nhận xét 6^2 + 8^2 = 10^2 nên a vuông góc b, từ đó tính a.(a+b) = a^2 + a.b = 36 và cos góc = 36 / (6*10) = 3/5."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hai vectơ $\\vec{a}$ và $\\vec{b}$ thoả mãn $|\\vec{a}| = 6, |\\vec{b}| = 8$ và $|\\vec{a} + \\vec{b}| = 10$.\na) Tính tích vô hướng $\\vec{a} \\cdot (\\vec{a} + \\vec{b})$.\nb) Tính số đo của góc giữa hai vectơ $\\vec{a}$ và $\\vec{a} + \\vec{b}$.",
+      "official_solution": "Dựng tam giác $ABC$ sao cho $\\vec{AB} = \\vec{a}$ và $\\vec{BC} = \\vec{b}$.\nKhi đó theo quy tắc ba điểm: $\\vec{a} + \\vec{b} = \\vec{AB} + \\vec{BC} = \\vec{AC}$.\nTheo giả thiết ta có độ dài các cạnh của tam giác $ABC$ là:\n$AB = 6, BC = 8, AC = 10$.\nNhận xét: $AB^2 + BC^2 = 6^2 + 8^2 = 36 + 64 = 100 = 10^2 = AC^2$.\nTheo định lí Pythagore đảo, tam giác $ABC$ vuông tại $B$, tức là $AB \\perp BC$ hay $\\vec{a} \\perp \\vec{b}$.\nDo đó $\\vec{a} \\cdot \\vec{b} = 0$.\n\na) Tích vô hướng:\n$\\vec{a} \\cdot (\\vec{a} + \\vec{b}) = \\vec{a}^2 + \\vec{a} \\cdot \\vec{b} = |\\vec{a}|^2 + 0 = 6^2 = 36$.\n\nb) Gọi $\\alpha$ là góc giữa hai vectơ $\\vec{a}$ và $\\vec{a} + \\vec{b}$.\nTheo công thức cosin của góc giữa hai vectơ:\n$\\cos\\alpha = \\frac{\\vec{a} \\cdot (\\vec{a} + \\vec{b})}{|\\vec{a}| \\cdot |\\vec{a} + \\vec{b}|} = \\frac{36}{6 \\cdot 10} = \\frac{36}{60} = \\frac{3}{5} = 0{,}6$.\nSuy ra $\\alpha \\approx 53^\\circ 8'$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hệ thức $|\\vec{a} + \\vec{b}|^2 = |\\vec{a}|^2 + |\\vec{b}|^2 + 2\\vec{a} \\cdot \\vec{b}$. Công thức tính góc: $\\cos(\\vec{u}, \\vec{v}) = \\frac{\\vec{u} \\cdot \\vec{v}}{|\\vec{u}||\\vec{v}|}$.",
+      "final_answer": "$a)$ $\\vec{a} \\cdot (\\vec{a} + \\vec{b}) = 36$; $b)$ Góc giữa hai vectơ xấp xỉ $53^\\circ 8'$ (hoặc $\\arccos 0{,}6$).",
+      "strategy_steps": [
+        "Bước 1: Sử dụng đẳng thức độ dài 6^2 + 8^2 = 10^2 để suy ra hai vectơ a và b vuông góc, tức a.b = 0.",
+        "Bước 2: Khai triển a.(a + b) = a^2 + a.b = 36 ở ý a.",
+        "Bước 3: Dùng công thức cos góc giữa hai vectơ tính cos = 36/(6*10) = 0,6 và bấm góc ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng tính chất tam giác vuông Pythagore và công thức góc giữa hai vectơ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tích vô hướng ở câu a",
+              "expected_outcome": "Chỉ ra $\\vec{a} \\cdot \\vec{b} = 0$ và tính đúng $\\vec{a} \\cdot (\\vec{a} + \\vec{b}) = 36$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính góc giữa hai vectơ ở câu b",
+              "expected_outcome": "Tính được $\\cos\\alpha = 0{,}6$ và kết luận $\\alpha \\approx 53^\\circ 8'$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên chứng minh $\\vec{a} \\perp \\vec{b}$ trước khi triệt tiêu $\\vec{a} \\cdot \\vec{b}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B11_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 11: Tích vô hướng của hai vectơ",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-33-trang-65-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tam giác",
+        "chân đường cao",
+        "trung điểm cạnh",
+        "đẳng thức tích vô hướng bằng 0"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 11: Tích vô hướng của hai vectơ. Cho tam giác ABC không cân, D, E, F là chân đường cao, M, N, P là trung điểm BC, CA, AB. Chứng minh MD.BC + NE.CA + PF.AB = 0. Phương pháp: dùng công thức hình chiếu MD.BC = (OB^2 - OC^2)/2 hoặc biến đổi chèn tâm ngoại tiếp O."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác $ABC$ không cân. Gọi $D, E, F$ theo thứ tự là chân các đường cao kẻ từ $A, B, C$; gọi $M, N, P$ tương ứng là trung điểm các cạnh $BC, CA, AB$. Chứng minh rằng:\n$\\vec{MD} \\cdot \\vec{BC} + \\vec{NE} \\cdot \\vec{CA} + \\vec{PF} \\cdot \\vec{AB} = 0$.",
+      "official_solution": "Gọi $O$ là tâm đường tròn ngoại tiếp của tam giác $ABC$.\nTa có: $M$ là trung điểm của $BC$ nên $OM \\perp BC$.\nDo $AD$ là đường cao nên $AD \\perp BC$.\nSuy ra hai điểm $D, M$ cùng có hình chiếu vuông góc lên $BC$.\nÁp dụng công thức hình chiếu hoặc biến đổi vectơ:\n$\\vec{MD} = \\vec{OD} - \\vec{OM}$.\nKhi đó $\\vec{MD} \\cdot \\vec{BC} = (\\vec{OD} - \\vec{OM}) \\cdot \\vec{BC} = \\vec{OD} \\cdot \\vec{BC} - 0 = \\vec{OD} \\cdot (\\vec{OC} - \\vec{OB})$.\nCách khác, sử dụng tính chất đoạn thẳng:\nTa có $D, M$ thuộc đường thẳng $BC$, nên $\\vec{MD} \\cdot \\vec{BC} = \\overline{MD} \\cdot \\overline{BC}$.\nTa có: $\\overline{MD} = \\overline{MB} + \\overline{BD} = -\\frac{a}{2} + c\\cos B$.\nHoặc dùng công thức trung tuyến và đường cao:\n$\\vec{MD} \\cdot \\vec{BC} = (\\vec{CD} - \\vec{CM}) \\cdot \\vec{BC} = \\vec{CD} \\cdot \\vec{BC} - \\frac{1}{2}BC^2 = CA \\cdot \\cos C \\cdot a - \\frac{1}{2}a^2 = b a \\cos C - \\frac{1}{2}a^2$.\nTheo định lí côsin: $ba\\cos C = \\frac{a^2 + b^2 - c^2}{2}$.\nDo đó: $\\vec{MD} \\cdot \\vec{BC} = \\frac{a^2 + b^2 - c^2}{2} - \\frac{a^2}{2} = \\frac{b^2 - c^2}{2}$.\n\nChứng minh hoàn toàn tương tự cho hai cạnh còn lại:\n+) $\\vec{NE} \\cdot \\vec{CA} = \\frac{c^2 - a^2}{2}$;\n+) $\\vec{PF} \\cdot \\vec{AB} = \\frac{a^2 - b^2}{2}$.\n\nCộng ba đẳng thức lại vế theo vế:\n$\\vec{MD} \\cdot \\vec{BC} + \\vec{NE} \\cdot \\vec{CA} + \\vec{PF} \\cdot \\vec{AB} = \\frac{b^2 - c^2}{2} + \\frac{c^2 - a^2}{2} + \\frac{a^2 - b^2}{2} = 0$.\nĐẳng thức được chứng minh."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hệ thức tích vô hướng giữa đoạn nối chân đường cao và trung điểm với cạnh đáy: $\\vec{MD} \\cdot \\vec{BC} = \\frac{b^2 - c^2}{2}$. Tổng vòng quanh bằng 0.",
+      "final_answer": "Đã chứng minh $\\vec{MD} \\cdot \\vec{BC} + \\vec{NE} \\cdot \\vec{CA} + \\vec{PF} \\cdot \\vec{AB} = 0$.",
+      "strategy_steps": [
+        "Bước 1: Biểu diễn tích vô hướng MD.BC qua độ dài các cạnh và định lí côsin, rút ra (b^2 - c^2)/2.",
+        "Bước 2: Tương tự viết biểu thức cho NE.CA và PF.AB.",
+        "Bước 3: Cộng ba biểu thức lại để triệt tiêu và kết luận tổng bằng 0."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng định lí côsin tính tích vô hướng theo độ dài cạnh",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính giá trị MD.BC theo bình phương độ dài cạnh",
+              "expected_outcome": "Chứng minh được $\\vec{MD} \\cdot \\vec{BC} = \\frac{b^2 - c^2}{2}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Hoán vị vòng quanh và tính tổng",
+              "expected_outcome": "Viết đúng hai hệ thức còn lại và cộng lại bằng 0.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm thứ tự cạnh dẫn đến sai dấu: viết $(c^2 - b^2)/2$ thay vì $(b^2 - c^2)/2$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B11_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 11: Tích vô hướng của hai vectơ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-34-trang-65-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tam giác vuông toạ độ",
+        "tam giác vuông cân",
+        "tích vô hướng bằng 0",
+        "chu vi diện tích tam giác"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 11: Tích vô hướng của hai vectơ. Trong Oxy cho A(2; 1), B(4; 3). a) Tìm C thuộc Ox để tam giác ABC vuông tại A, tính chu vi diện tích; b) Tìm D để tam giác ABD vuông cân tại A. Phương pháp: dùng tích vô hướng AB.AC = 0; tính chu vi và S = (1/2)AB*AC; dùng AB.AD = 0 và AD = AB để tìm D."
+    },
+    "raw_data": {
+      "raw_problem": "Trong mặt phẳng toạ độ $Oxy$ cho hai điểm $A(2; 1)$ và $B(4; 3)$.\na) Tìm toạ độ của điểm $C$ thuộc trục hoành sao cho tam giác $ABC$ vuông tại $A$. Tính chu vi và diện tích của tam giác $ABC$.\nb) Tìm toạ độ của điểm $D$ sao cho tam giác $ABD$ vuông cân tại $A$.",
+      "official_solution": "a) Với $A(2; 1), B(4; 3)$ ta có $\\vec{AB} = (4 - 2; 3 - 1) = (2; 2) \\Rightarrow AB = \\sqrt{2^2 + 2^2} = 2\\sqrt{2}$.\nĐiểm $C$ thuộc trục hoành nên gọi toạ độ $C$ là $C(x; 0)$.\nKhi đó $\\vec{AC} = (x - 2; 0 - 1) = (x - 2; -1)$.\nTam giác $ABC$ vuông tại $A$ khi và chỉ khi:\n$\\vec{AB} \\perp \\vec{AC} \\Leftrightarrow \\vec{AB} \\cdot \\vec{AC} = 0$\n$\\Leftrightarrow 2(x - 2) + 2(-1) = 0 \\Leftrightarrow 2x - 4 - 2 = 0 \\Leftrightarrow 2x = 6 \\Leftrightarrow x = 3$.\nVậy $C(3; 0)$.\n\nKhi đó $\\vec{AC} = (3 - 2; -1) = (1; -1) \\Rightarrow AC = \\sqrt{1^2 + (-1)^2} = \\sqrt{2}$.\nCạnh huyền: $BC = \\sqrt{AB^2 + AC^2} = \\sqrt{(2\\sqrt{2})^2 + (\\sqrt{2})^2} = \\sqrt{8 + 2} = \\sqrt{10}$.\nChu vi tam giác $ABC$ là:\n$P = AB + AC + BC = 2\\sqrt{2} + \\sqrt{2} + \\sqrt{10} = 3\\sqrt{2} + \\sqrt{10}$.\nDiện tích tam giác $ABC$ là:\n$S = \\frac{1}{2}AB \\cdot AC = \\frac{1}{2} \\cdot 2\\sqrt{2} \\cdot \\sqrt{2} = 2$.\n\nb) Gọi toạ độ điểm $D$ là $D(a; b)$.\nTa có $\\vec{AD} = (a - 2; b - 1) \\Rightarrow AD = \\sqrt{(a - 2)^2 + (b - 1)^2}$.\nTam giác $ABD$ vuông cân tại $A$ khi và chỉ khi:\n$\\begin{cases} \\vec{AB} \\cdot \\vec{AD} = 0 \\\\ AD = AB = 2\\sqrt{2} \\end{cases} \\Leftrightarrow \\begin{cases} 2(a - 2) + 2(b - 1) = 0 \\\\ (a - 2)^2 + (b - 1)^2 = (2\\sqrt{2})^2 = 8 \\end{cases}$\n$\\Leftrightarrow \\begin{cases} (a - 2) + (b - 1) = 0 \\\\ (a - 2)^2 + (b - 1)^2 = 8 \\end{cases} \\Leftrightarrow \\begin{cases} b - 1 = -(a - 2) \\\\ 2(a - 2)^2 = 8 \\end{cases} \\Leftrightarrow \\begin{cases} (a - 2)^2 = 4 \\\\ b - 1 = -(a - 2) \\end{cases}$.\nTrường hợp 1: $a - 2 = 2 \\Rightarrow a = 4$ thì $b - 1 = -2 \\Rightarrow b = -1 \\Rightarrow D_1(4; -1)$.\nTrường hợp 2: $a - 2 = -2 \\Rightarrow a = 0$ thì $b - 1 = 2 \\Rightarrow b = 3 \\Rightarrow D_2(0; 3)$.\nVậy có hai điểm $D$ thỏa mãn là $D(4; -1)$ hoặc $D(0; 3)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tam giác vuông tại $A \\Leftrightarrow \\vec{AB} \\cdot \\vec{AC} = 0$. Chu vi $P = a+b+c$, diện tích $S = \\frac{1}{2}ab$. Tam giác vuông cân tại $A \\Leftrightarrow \\vec{AB} \\cdot \\vec{AD} = 0$ và $AD = AB$.",
+      "final_answer": "$a)$ $C(3; 0)$, chu vi $P = 3\\sqrt{2} + \\sqrt{10}$, diện tích $S = 2$; $b)$ $D(4; -1)$ hoặc $D(0; 3)$.",
+      "strategy_steps": [
+        "Bước 1: Lập phương trình tích vô hướng AB.AC = 0 để tìm hoành độ điểm C ở ý a.",
+        "Bước 2: Tính độ dài các cạnh AB, AC, BC rồi tính chu vi và diện tích tam giác ABC ở ý a.",
+        "Bước 3: Thiết lập hệ phương trình gồm AB.AD = 0 và AD^2 = AB^2 để giải tìm hai điểm D ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng toạ độ tích vô hướng và độ dài vectơ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm toạ độ điểm C",
+              "expected_outcome": "Tìm đúng toạ độ $C(3; 0)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính chu vi và diện tích tam giác ABC",
+              "expected_outcome": "Tính đúng chu vi $P = 3\\sqrt{2} + \\sqrt{10}$ và diện tích $S = 2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm toạ độ điểm D",
+              "expected_outcome": "Tìm được hai điểm thỏa mãn $D(4; -1)$ và $D(0; 3)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Bỏ sót nghiệm âm khi giải phương trình $(a - 2)^2 = 4$, dẫn đến chỉ tìm được 1 điểm D thay vì 2 điểm."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B11_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 11: Tích vô hướng của hai vectơ",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-35-trang-65-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hình vuông toạ độ",
+        "tìm đỉnh hình vuông",
+        "trung điểm đường chéo",
+        "vuông góc đường chéo"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 11: Tích vô hướng của hai vectơ. Trong Oxy cho A(1; 4) và C(9; 2) là hai đỉnh đối diện của hình vuông ABCD. Tìm toạ độ B, D biết tung độ của B là số âm. Phương pháp: tìm tâm I(5; 3) là trung điểm AC, dùng IA = IB và AC vuông góc BD, chọn nghiệm y_B < 0."
+    },
+    "raw_data": {
+      "raw_problem": "Trong mặt phẳng toạ độ $Oxy$ cho hai điểm $A(1; 4)$ và $C(9; 2)$ là hai đỉnh của hình vuông $ABCD$. Tìm toạ độ các đỉnh $B, D$, biết rằng tung độ của $B$ là một số âm.",
+      "official_solution": "Gọi $I$ là tâm hình vuông $ABCD$, khi đó $I$ là giao điểm của hai đường chéo $AC$ và $BD$.\nVì $I$ là trung điểm của $AC$ nên toạ độ của $I$ là:\n$x_I = \\frac{1 + 9}{2} = 5$; $y_I = \\frac{4 + 2}{2} = 3 \\Rightarrow I(5; 3)$.\nTa có $\\vec{AC} = (9 - 1; 2 - 4) = (8; -2)$.\nĐộ dài: $AC = \\sqrt{8^2 + (-2)^2} = \\sqrt{64 + 4} = \\sqrt{68} = 2\\sqrt{17}$.\nBán kính đường tròn ngoại tiếp hình vuông là $IB = IA = \\frac{AC}{2} = \\sqrt{17}$.\n\nDo $ABCD$ là hình vuông nên $BD \\perp AC$ tại $I$ và $IB = ID = \\sqrt{17}$.\nGọi $B(x; y)$ với $y < 0$, ta có $\\vec{IB} = (x - 5; y - 3)$.\nVì $BD \\perp AC \\Leftrightarrow \\vec{IB} \\cdot \\vec{AC} = 0$:\n$8(x - 5) + (-2)(y - 3) = 0 \\Leftrightarrow 4(x - 5) - (y - 3) = 0 \\Leftrightarrow y - 3 = 4(x - 5)$.\nLại có $IB^2 = 17$:\n$(x - 5)^2 + (y - 3)^2 = 17 \\Leftrightarrow (x - 5)^2 + [4(x - 5)]^2 = 17$\n$\\Leftrightarrow 17(x - 5)^2 = 17 \\Leftrightarrow (x - 5)^2 = 1 \\Leftrightarrow \\left[\\begin{array}{l} x - 5 = 1 \\\\ x - 5 = -1 \\end{array}\\right. \\Leftrightarrow \\left[\\begin{array}{l} x = 6 \\\\ x = 4 \\end{array}\\right.$.\n+) Với $x = 6 \\Rightarrow y - 3 = 4(1) = 4 \\Rightarrow y = 7$ (loại vì đề bài cho tung độ của $B$ âm).\n+) Với $x = 4 \\Rightarrow y - 3 = 4(-1) = -4 \\Rightarrow y = -1 < 0$ (thỏa mãn).\nVậy đỉnh $B(4; -1)$.\n\nVì $I(5; 3)$ là trung điểm của $BD$ nên toạ độ đỉnh $D$ thỏa mãn:\n$x_D = 2x_I - x_B = 2(5) - 4 = 6$;\n$y_D = 2y_I - y_B = 2(3) - (-1) = 7$.\nVậy $B(4; -1)$ và $D(6; 7)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất hình vuông: hai đường chéo vuông góc tại trung điểm mỗi đường và bằng nhau: $IB \\perp AC$ và $IB^2 = IA^2$.",
+      "final_answer": "$B(4; -1)$ và $D(6; 7)$.",
+      "strategy_steps": [
+        "Bước 1: Tìm toạ độ tâm I(5; 3) là trung điểm của AC.",
+        "Bước 2: Thiết lập phương trình vuông góc IB.AC = 0 để rút y theo x.",
+        "Bước 3: Lập phương trình độ dài IB^2 = 17, giải tìm hai nghiệm và chọn nghiệm tung độ âm cho đỉnh B.",
+        "Bước 4: Sử dụng công thức trung điểm I của BD để tìm toạ độ đỉnh D."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng toạ độ tâm hình vuông và điều kiện vuông góc đường chéo",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm toạ độ tâm I và độ dài bán kính IB",
+              "expected_outcome": "Xác định đúng $I(5; 3)$ và $IB^2 = 17$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm toạ độ đỉnh B",
+              "expected_outcome": "Giải hệ phương trình và chọn đúng nghiệm $B(4; -1)$ có tung độ âm.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm toạ độ đỉnh D",
+              "expected_outcome": "Sử dụng trung điểm suy ra $D(6; 7)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chọn nhầm nghiệm $B(6; 7)$ có tung độ dương.",
+        "Quên tìm toạ độ đỉnh $D$ sau khi đã có toạ độ $B$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B11_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 11: Tích vô hướng của hai vectơ",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-36-trang-66-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "cách đều hai điểm",
+        "điểm thuộc trục hoành",
+        "điểm thuộc trục tung",
+        "vectơ có độ dài ngắn nhất"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 11: Tích vô hướng của hai vectơ. Trong Oxy cho A(1; 1) và B(7; 5). a) Tìm C thuộc Ox sao cho C cách đều A và B; b) Tìm D thuộc Oy sao cho |DA + DB| ngắn nhất. Phương pháp: giải AC^2 = BC^2 với C(x, 0) tìm x = 6; dùng trung điểm M(4, 3) của AB để rút |DA + DB| = 2DM ngắn nhất khi D là hình chiếu của M lên Oy, tức D(0, 3)."
+    },
+    "raw_data": {
+      "raw_problem": "Trong mặt phẳng toạ độ $Oxy$ cho hai điểm $A(1; 1)$ và $B(7; 5)$.\na) Tìm toạ độ của điểm $C$ thuộc trục hoành sao cho $C$ cách đều $A$ và $B$.\nb) Tìm toạ độ của điểm $D$ thuộc trục tung sao cho vectơ $\\vec{DA} + \\vec{DB}$ có độ dài ngắn nhất.",
+      "official_solution": "a) Giả sử $C(x; 0)$ là điểm thuộc trục hoành $Ox$.\nKhoảng cách từ $C$ đến $A$ và $B$ thỏa mãn:\n$CA^2 = (1 - x)^2 + (1 - 0)^2 = x^2 - 2x + 2$;\n$CB^2 = (7 - x)^2 + (5 - 0)^2 = x^2 - 14x + 49 + 25 = x^2 - 14x + 74$.\nĐể $C$ cách đều $A$ và $B$ thì $CA = CB \\Leftrightarrow CA^2 = CB^2$:\n$x^2 - 2x + 2 = x^2 - 14x + 74 \\Leftrightarrow 12x = 72 \\Leftrightarrow x = 6$.\nVậy $C(6; 0)$.\n\nb) Gọi $M$ là trung điểm của đoạn thẳng $AB$.\nToạ độ của $M$ là: $x_M = \\frac{1 + 7}{2} = 4$; $y_M = \\frac{1 + 5}{2} = 3 \\Rightarrow M(4; 3)$.\nVới điểm $D$ bất kì, ta có:\n$\\vec{DA} + \\vec{DB} = 2\\vec{DM} \\Rightarrow |\\vec{DA} + \\vec{DB}| = |2\\vec{DM}| = 2DM$.\nDo đó, vectơ $\\vec{DA} + \\vec{DB}$ có độ dài ngắn nhất khi và chỉ khi đoạn thẳng $DM$ có độ dài ngắn nhất.\nGiả sử $D(0; y)$ là điểm thuộc trục tung $Oy$.\nTa có: $DM^2 = (4 - 0)^2 + (3 - y)^2 = 16 + (y - 3)^2$.\nVì $(y - 3)^2 \\ge 0$ với mọi $y$, nên $DM^2 \\ge 16$, suy ra $DM \\ge 4$.\nDấu \"=\" xảy ra khi và chỉ khi $y - 3 = 0 \\Leftrightarrow y = 3$.\nVậy với $D(0; 3)$ thì vectơ $\\vec{DA} + \\vec{DB}$ có độ dài ngắn nhất (bằng 8)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điểm cách đều hai điểm: $CA^2 = CB^2$. Quy tắc trung điểm: $\\vec{DA} + \\vec{DB} = 2\\vec{DM}$, độ dài ngắn nhất khi $D$ là hình chiếu vuông góc của $M$ lên trục $Oy$.",
+      "final_answer": "$a)$ $C(6; 0)$; $b)$ $D(0; 3)$.",
+      "strategy_steps": [
+        "Bước 1: Gọi toạ độ C(x; 0), giải phương trình khoảng cách CA^2 = CB^2 để tìm x ở ý a.",
+        "Bước 2: Tìm toạ độ trung điểm M(4; 3) của đoạn AB.",
+        "Bước 3: Thu gọn |DA + DB| = 2DM, lập luận độ dài ngắn nhất khi D là hình chiếu vuông góc của M lên trục tung để tìm D(0; 3) ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng toạ độ điểm và tính chất trung điểm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm toạ độ điểm C",
+              "expected_outcome": "Tìm đúng toạ độ $C(6; 0)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm toạ độ điểm D",
+              "expected_outcome": "Tìm đúng toạ độ $D(0; 3)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy nhầm toạ độ A(-3; 2) do lỗi in tiêu đề của VietJack (thực tế đề bài và lời giải SBT dùng A(1; 1) và B(7; 5))."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B11_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 11: Tích vô hướng của hai vectơ",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-37-trang-66-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tam giác toạ độ",
+        "trọng tâm tam giác",
+        "trực tâm tam giác",
+        "tâm ngoại tiếp tam giác",
+        "tích vô hướng vuông góc"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 11: Tích vô hướng của hai vectơ. Trong Oxy cho A(-3; 2), B(1; 5) và C(3; -1). a) Chứng minh A, B, C tạo thành tam giác, tìm trọng tâm G; b) Tìm trực tâm H; c) Tìm tâm ngoại tiếp I. Phương pháp: dùng tỉ số toạ độ kiểm tra không cùng phương, công thức trọng tâm; giải hệ phương trình tích vô hướng AH.BC = 0 và BH.AC = 0 tìm H; giải hệ IA^2 = IB^2 = IC^2 tìm I."
+    },
+    "raw_data": {
+      "raw_problem": "Trong mặt phẳng toạ độ $Oxy$ cho ba điểm $A(-3; 2), B(1; 5)$ và $C(3; -1)$.\na) Chứng minh rằng $A, B, C$ là ba đỉnh của một tam giác. Tìm toạ độ trọng tâm $G$ của tam giác ấy.\nb) Tìm toạ độ trực tâm $H$ của tam giác $ABC$.\nc) Gọi $I$ là tâm đường tròn ngoại tiếp tam giác $ABC$. Tìm toạ độ của $I$.",
+      "official_solution": "a) Với $A(-3; 2), B(1; 5)$ và $C(3; -1)$, ta có:\n$\\vec{AB} = (1 - (-3); 5 - 2) = (4; 3)$;\n$\\vec{AC} = (3 - (-3); -1 - 2) = (6; -3)$.\nVì $\\frac{4}{6} \\ne \\frac{3}{-3}$ nên hai vectơ $\\vec{AB}$ và $\\vec{AC}$ không cùng phương.\nDo đó ba điểm $A, B, C$ không thẳng hàng và là ba đỉnh của một tam giác.\nToạ độ trọng tâm $G$ của tam giác $ABC$ là:\n$x_G = \\frac{-3 + 1 + 3}{3} = \\frac{1}{3}$;\n$y_G = \\frac{2 + 5 + (-1)}{3} = 2$.\nVậy $G\\left(\\frac{1}{3}; 2\\right)$.\n\nb) Gọi $H(x; y)$ là toạ độ trực tâm của tam giác $ABC$.\nTa có:\n$\\vec{AH} = (x + 3; y - 2)$;\n$\\vec{BC} = (3 - 1; -1 - 5) = (2; -6)$;\n$\\vec{BH} = (x - 1; y - 5)$;\n$\\vec{AC} = (6; -3)$.\nVì $H$ là trực tâm tam giác $ABC$ nên:\n$\\begin{cases} \\vec{AH} \\perp \\vec{BC} \\\\ \\vec{BH} \\perp \\vec{AC} \\end{cases} \\Leftrightarrow \\begin{cases} \\vec{AH} \\cdot \\vec{BC} = 0 \\\\ \\vec{BH} \\cdot \\vec{AC} = 0 \\end{cases}$\n$\\Leftrightarrow \\begin{cases} 2(x + 3) - 6(y - 2) = 0 \\\\ 6(x - 1) - 3(y - 5) = 0 \\end{cases} \\Leftrightarrow \\begin{cases} 2x - 6y + 18 = 0 \\\\ 6x - 3y + 9 = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x - 3y = -9 \\\\ 2x - y = -3 \\end{cases} \\Leftrightarrow \\begin{cases} x = 0 \\\\ y = 3 \\end{cases}$.\nVậy trực tâm $H(0; 3)$.\n\nc) Gọi $I(a; b)$ là toạ độ tâm đường tròn ngoại tiếp tam giác $ABC$.\nTheo hệ thức Euler giữa trực tâm $H$, trọng tâm $G$ và tâm ngoại tiếp $I$:\n$\\vec{IH} = 3\\vec{IG} \\Leftrightarrow \\vec{OH} - \\vec{OI} = 3(\\vec{OG} - \\vec{OI}) \\Leftrightarrow 2\\vec{OI} = 3\\vec{OG} - \\vec{OH}$.\nSuy ra toạ độ của $I$ là:\n$a = \\frac{3x_G - x_H}{2} = \\frac{3 \\cdot \\frac{1}{3} - 0}{2} = \\frac{1}{2}$;\n$b = \\frac{3y_G - y_H}{2} = \\frac{3 \\cdot 2 - 3}{2} = \\frac{3}{2}$.\nVậy $I\\left(\\frac{1}{2}; \\frac{3}{2}\\right)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện ba điểm không thẳng hàng: hai vectơ không cùng phương. Trọng tâm: trung bình cộng toạ độ. Trực tâm: hệ hai phương trình tích vô hướng vuông góc. Tâm ngoại tiếp: liên hệ qua hệ thức Euler $3\\vec{IG} = \\vec{IH}$ hoặc giải hệ khoảng cách.",
+      "final_answer": "$a)$ $A, B, C$ tạo thành tam giác; trọng tâm $G\\left(\\frac{1}{3}; 2\\right)$; $b)$ Trực tâm $H(0; 3)$; $c)$ Tâm ngoại tiếp $I\\left(\\frac{1}{2}; \\frac{3}{2}\\right)$.",
+      "strategy_steps": [
+        "Bước 1: Tính vectơ AB và AC, chỉ ra tỉ số hoành độ và tung độ khác nhau để chứng minh tam giác và tính trọng tâm G ở ý a.",
+        "Bước 2: Thiết lập hệ hai phương trình tích vô hướng AH.BC = 0 và BH.AC = 0 để tìm toạ độ trực tâm H ở ý b.",
+        "Bước 3: Sử dụng hệ thức Euler 2OI = 3OG - OH (hoặc IA = IB = IC) để tìm toạ độ tâm ngoại tiếp I ở ý c."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng tích vô hướng vuông góc và hệ thức Euler",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh tam giác và tìm toạ độ trọng tâm G",
+              "expected_outcome": "Chứng minh ba điểm không thẳng hàng và tính đúng $G\\left(\\frac{1}{3}; 2\\right)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm toạ độ trực tâm H",
+              "expected_outcome": "Giải hệ phương trình tích vô hướng tìm đúng $H(0; 3)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm toạ độ tâm ngoại tiếp I",
+              "expected_outcome": "Tính đúng toạ độ tâm ngoại tiếp $I\\left(\\frac{1}{2}; \\frac{3}{2}\\right)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai dấu khi rút gọn phương trình tích vô hướng tìm toạ độ $H$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B11_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 11: Tích vô hướng của hai vectơ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-38-trang-66-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "ứng dụng vật lí",
+        "công cơ học",
+        "tích vô hướng của lực và độ dời",
+        "công của lực không đổi"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 11: Tích vô hướng của hai vectơ. Cho ba điểm M, N, P. Lực F không đổi tác động lên chất điểm, so sánh công sinh bởi F khi: a) Chuyển động đường gấp khúc từ M đến N rồi N đến P; b) Chuyển động thẳng từ M đến P. Phương pháp: dùng công thức A1 = F.MN + F.NP = F.(MN + NP) = F.MP = A2, kết luận hai công bằng nhau."
+    },
+    "raw_data": {
+      "raw_problem": "Cho ba điểm $M, N, P$. Nếu một lực $\\vec{F}$ không đổi tác động lên một chất điểm trong suốt quá trình chuyển động của chất điểm, thì các công sinh bởi lực $\\vec{F}$ trong hai trường hợp sau có mối quan hệ gì với nhau?\na) Chất điểm chuyển động theo đường gấp khúc từ $M$ đến $N$ rồi tiếp tục từ $N$ đến $P$.\nb) Chất điểm chuyển động thẳng từ $M$ đến $P$.",
+      "official_solution": "a) Do lực $\\vec{F}$ không đổi tác động lên chất điểm trong suốt quá trình chuyển động, nên công sinh bởi lực $\\vec{F}$ khi chất điểm chuyển động theo đường gấp khúc từ $M$ đến $N$ rồi tiếp tục từ $N$ đến $P$ là tổng công trên từng đoạn đường:\n$A_1 = \\vec{F} \\cdot \\vec{MN} + \\vec{F} \\cdot \\vec{NP}$.\nÁp dụng tính chất phân phối của tích vô hướng đối với phép cộng vectơ:\n$A_1 = \\vec{F} \\cdot (\\vec{MN} + \\vec{NP})$.\nTheo quy tắc ba điểm: $\\vec{MN} + \\vec{NP} = \\vec{MP}$, suy ra:\n$A_1 = \\vec{F} \\cdot \\vec{MP}$.\n\nb) Công sinh bởi lực $\\vec{F}$ khi chất điểm chuyển động thẳng từ $M$ đến $P$ là:\n$A_2 = \\vec{F} \\cdot \\vec{MP}$.\n\nTừ kết quả ở câu a và câu b, ta có: $A_1 = A_2$.\nVậy công sinh bởi lực $\\vec{F}$ không đổi trong hai trường hợp là bằng nhau (công của lực không phụ thuộc vào hình dạng đường đi mà chỉ phụ thuộc vào vị trí điểm đầu và điểm cuối)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công cơ học của lực không đổi: $A = \\vec{F} \\cdot \\vec{d}$. Tính chất phân phối của tích vô hướng: $\\vec{F} \\cdot \\vec{u} + \\vec{F} \\cdot \\vec{v} = \\vec{F} \\cdot (\\vec{u} + \\vec{v})$.",
+      "final_answer": "Công sinh bởi lực $\\vec{F}$ trong hai trường hợp là bằng nhau ($A_1 = A_2 = \\vec{F} \\cdot \\vec{MP}$).",
+      "strategy_steps": [
+        "Bước 1: Viết biểu thức công A1 khi đi theo đường gấp khúc: A1 = F.MN + F.NP.",
+        "Bước 2: Đặt F làm thừa số chung và dùng quy tắc cộng ba điểm để rút gọn thành A1 = F.MP.",
+        "Bước 3: Viết biểu thức công A2 khi đi thẳng từ M đến P và so sánh kết luận hai công bằng nhau."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng định nghĩa công và tính chất phân phối của tích vô hướng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Biểu diễn công khi đi đường gấp khúc",
+              "expected_outcome": "Biến đổi được $A_1 = \\vec{F} \\cdot (\\vec{MN} + \\vec{NP}) = \\vec{F} \\cdot \\vec{MP}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "So sánh với công khi đi đường thẳng",
+              "expected_outcome": "Chỉ ra $A_2 = \\vec{F} \\cdot \\vec{MP}$ và kết luận $A_1 = A_2$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cộng độ dài hình học đại số $MN + NP$ thay vì dùng tích vô hướng vectơ."
+      ]
+    }
+  }
+]

@@ -1,0 +1,444 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C09_B31_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 9: Đạo hàm",
+      "sub_topic": "Bài 31: Định nghĩa và ý nghĩa của đạo hàm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-9-1-trang-57-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "định nghĩa đạo hàm",
+        "tính đạo hàm bằng định nghĩa",
+        "giới hạn tỉ số số gia"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 31: Định nghĩa và ý nghĩa của đạo hàm. Bài 9.1: Tính (bằng định nghĩa) đạo hàm của hàm số y = 2x^2 + 3x - 1 tại điểm x0 = 1."
+    },
+    "raw_data": {
+      "raw_problem": "Tính (bằng định nghĩa) đạo hàm của hàm số $y = 2x^2 + 3x - 1$ tại điểm $x_0 = 1$.",
+      "official_solution": "Tại điểm $x_0 = 1$, ta có $y_0 = f(1) = 2(1)^2 + 3(1) - 1 = 4$.\nVới $x \\ne 1$, ta lập tỉ số số gia:\n$\\frac{y - y_0}{x - x_0} = \\frac{2x^2 + 3x - 1 - 4}{x - 1} = \\frac{2x^2 + 3x - 5}{x - 1} = \\frac{(x - 1)(2x + 5)}{x - 1} = 2x + 5$.\nTheo định nghĩa đạo hàm, ta có:\n$y'(1) = \\lim_{x \\to 1} \\frac{y - 4}{x - 1} = \\lim_{x \\to 1} (2x + 5) = 2(1) + 5 = 7$.\nVậy $y'(1) = 7$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa đạo hàm tại một điểm: $f'(x_0) = \\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0}$.",
+      "final_answer": "$y'(1) = 7$",
+      "strategy_steps": [
+        "Tính giá trị $f(1) = 4$.",
+        "Lập tỉ số $\\frac{f(x) - f(1)}{x - 1}$ và rút gọn nhân tử $(x - 1)$.",
+        "Tính giới hạn của tỉ số khi $x \\to 1$ để tìm đạo hàm."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng định nghĩa đạo hàm qua giới hạn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Lập và rút gọn tỉ số số gia",
+              "sub_question": null,
+              "step_description": "Tính $f(1) = 4$. Lập tỉ số $\\frac{2x^2 + 3x - 5}{x - 1} = \\frac{(x - 1)(2x + 5)}{x - 1} = 2x + 5$ với $x \\ne 1$.",
+              "expected_outcome": "Tỉ số rút gọn bằng $2x + 5$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giới hạn và kết luận đạo hàm",
+              "sub_question": null,
+              "step_description": "Tính $\\lim_{x \\to 1} (2x + 5) = 7$. Kết luận $y'(1) = 7$.",
+              "expected_outcome": "$y'(1) = 7$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng quy tắc tính đạo hàm thay vì dùng định nghĩa theo yêu cầu của đề bài.",
+        "Phân tích sai tam thức bậc hai $2x^2 + 3x - 5$ thành nhân tử."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C09_B31_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 9: Đạo hàm",
+      "sub_topic": "Bài 31: Định nghĩa và ý nghĩa của đạo hàm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-9-2-trang-57-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "định nghĩa đạo hàm",
+        "tính đạo hàm tại 0 và 1",
+        "giới hạn hàm số"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 31: Định nghĩa và ý nghĩa của đạo hàm. Bài 9.2: Cho hàm số f(x) = x(2x - 1)^2. Tính f'(0) và f'(1)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm số $f(x) = x(2x - 1)^2$. Tính $f'(0)$ và $f'(1)$.",
+      "official_solution": "1) Tính $f'(0)$:\nTa có $f(0) = 0$.\nVới $x \\ne 0$, ta có $\\frac{f(x) - f(0)}{x - 0} = \\frac{x(2x - 1)^2}{x} = (2x - 1)^2$.\nDo đó: $f'(0) = \\lim_{x \\to 0} \\frac{f(x) - f(0)}{x - 0} = \\lim_{x \\to 0} (2x - 1)^2 = (0 - 1)^2 = 1$.\n\n2) Tính $f'(1)$:\nTa có $f(1) = 1(2 - 1)^2 = 1$.\nVới $x \\ne 1$, ta có:\n$\\frac{f(x) - f(1)}{x - 1} = \\frac{x(2x - 1)^2 - 1}{x - 1} = \\frac{x(4x^2 - 4x + 1) - 1}{x - 1} = \\frac{4x^3 - 4x^2 + x - 1}{x - 1} = \\frac{4x^2(x - 1) + (x - 1)}{x - 1} = 4x^2 + 1$.\nDo đó: $f'(1) = \\lim_{x \\to 1} \\frac{f(x) - f(1)}{x - 1} = \\lim_{x \\to 1} (4x^2 + 1) = 4(1)^2 + 1 = 5$.\nVậy $f'(0) = 1$ và $f'(1) = 5$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính đạo hàm bằng định nghĩa thông qua việc rút gọn tỉ số số gia và tính giới hạn.",
+      "final_answer": "$f'(0) = 1$ và $f'(1) = 5$",
+      "strategy_steps": [
+        "Tính $f'(0)$ bằng cách xét giới hạn tỉ số khi $x \\to 0$.",
+        "Tính $f'(1)$ bằng cách phân tích đa thức bậc ba $4x^3 - 4x^2 + x - 1$ để chia hết cho $(x - 1)$, sau đó tính giới hạn khi $x \\to 1$."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng định nghĩa đạo hàm tại từng điểm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính f'(0)",
+              "sub_question": null,
+              "step_description": "Lập tỉ số $\\frac{x(2x-1)^2}{x} = (2x-1)^2$. Tính $f'(0) = \\lim_{x \\to 0} (2x-1)^2 = 1$.",
+              "expected_outcome": "$f'(0) = 1$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính f'(1)",
+              "sub_question": null,
+              "step_description": "Khai triển $x(2x-1)^2 - 1 = 4x^3 - 4x^2 + x - 1 = (x-1)(4x^2+1)$. Tính $f'(1) = \\lim_{x \\to 1} (4x^2+1) = 5$.",
+              "expected_outcome": "$f'(1) = 5$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Khai triển nhầm đa thức bậc ba khi tính $f'(1)$.",
+        "Quên trừ giá trị $f(1) = 1$ trên tử số."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C09_B31_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 9: Đạo hàm",
+      "sub_topic": "Bài 31: Định nghĩa và ý nghĩa của đạo hàm",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-9-3-trang-57-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "đạo hàm của hàm số cho bởi nhiều công thức",
+        "đạo hàm một phía",
+        "đạo hàm bên trái và bên phải"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 31: Định nghĩa và ý nghĩa của đạo hàm. Bài 9.3: Cho hàm số f(x) = (x-1)^2 khi x >= 0 và 1-2x khi x < 0. Tính f'(0)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm số $f(x) = \\begin{cases} (x - 1)^2 & \\text{khi } x \\ge 0 \\\\ 1 - 2x & \\text{khi } x < 0 \\end{cases}$. Tính $f'(0)$.",
+      "official_solution": "Ta có $f(0) = (0 - 1)^2 = 1$.\nXét đạo hàm bên phải tại điểm $x = 0$:\n$\\lim_{x \\to 0^+} \\frac{f(x) - f(0)}{x - 0} = \\lim_{x \\to 0^+} \\frac{(x - 1)^2 - 1}{x} = \\lim_{x \\to 0^+} \\frac{x^2 - 2x}{x} = \\lim_{x \\to 0^+} (x - 2) = -2$.\nXét đạo hàm bên trái tại điểm $x = 0$:\n$\\lim_{x \\to 0^-} \\frac{f(x) - f(0)}{x - 0} = \\lim_{x \\to 0^-} \\frac{(1 - 2x) - 1}{x} = \\lim_{x \\to 0^-} \\frac{-2x}{x} = -2$.\nVì $\\lim_{x \\to 0^+} \\frac{f(x) - f(0)}{x - 0} = \\lim_{x \\to 0^-} \\frac{f(x) - f(0)}{x - 0} = -2$, nên tồn tại giới hạn:\n$\\lim_{x \\to 0} \\frac{f(x) - f(0)}{x - 0} = -2$.\nVậy $f'(0) = -2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hàm số có đạo hàm tại $x_0$ khi và chỉ khi đạo hàm bên trái và đạo hàm bên phải tại $x_0$ cùng tồn tại và bằng nhau.",
+      "final_answer": "$f'(0) = -2$",
+      "strategy_steps": [
+        "Tính giá trị $f(0) = 1$.",
+        "Tính đạo hàm bên phải bằng giới hạn khi $x \\to 0^+$.",
+        "Tính đạo hàm bên trái bằng giới hạn khi $x \\to 0^-$.",
+        "So sánh hai giới hạn một phía và kết luận giá trị của $f'(0)$."
+      ],
+      "methods": [
+        {
+          "method_name": "Tính đạo hàm một phía qua định nghĩa giới hạn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính đạo hàm bên phải tại 0",
+              "sub_question": null,
+              "step_description": "Tính $\\lim_{x \\to 0^+} \\frac{(x-1)^2 - 1}{x} = \\lim_{x \\to 0^+} (x - 2) = -2$.",
+              "expected_outcome": "Đạo hàm bên phải bằng $-2$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính đạo hàm bên trái tại 0 và kết luận",
+              "sub_question": null,
+              "step_description": "Tính $\\lim_{x \\to 0^-} \\frac{1 - 2x - 1}{x} = -2$. Vì hai đạo hàm một phía bằng nhau nên $f'(0) = -2$.",
+              "expected_outcome": "$f'(0) = -2$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ tính đạo hàm theo một nhánh mà không xét cả hai phía $x \\to 0^+$ và $x \\to 0^-$.",
+        "Dùng nhầm công thức nhánh $x < 0$ khi tính $f(0)$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C09_B31_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 9: Đạo hàm",
+      "sub_topic": "Bài 31: Định nghĩa và ý nghĩa của đạo hàm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-9-4-trang-57-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "định nghĩa đạo hàm",
+        "đạo hàm tại điểm bất kì",
+        "hàm số phân thức",
+        "hằng số a"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 31: Định nghĩa và ý nghĩa của đạo hàm. Bài 9.4: Tính đạo hàm của hàm số: a) y = ax^2 tại điểm x0 bất kì; b) y = 1/(x-1) tại điểm x0 bất kì (x0 khác 1)."
+    },
+    "raw_data": {
+      "raw_problem": "Tính đạo hàm của hàm số:\na) $y = ax^2$ ($a$ là hằng số) tại điểm $x_0$ bất kì.\nb) $y = \\frac{1}{x - 1}$ tại điểm $x_0$ bất kì, $x_0 \\ne 1$.",
+      "official_solution": "a) Đặt $y = f(x) = ax^2$.\nVới $x_0$ bất kì, ta có:\n$y'(x_0) = \\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0} = \\lim_{x \\to x_0} \\frac{ax^2 - ax_0^2}{x - x_0} = \\lim_{x \\to x_0} \\frac{a(x - x_0)(x + x_0)}{x - x_0} = \\lim_{x \\to x_0} a(x + x_0) = 2ax_0$.\nVậy $y'(x_0) = 2ax_0$.\nb) Đặt $y = f(x) = \\frac{1}{x - 1}$.\nVới $x_0 \\ne 1$, ta có:\n$y'(x_0) = \\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0} = \\lim_{x \\to x_0} \\frac{\\frac{1}{x - 1} - \\frac{1}{x_0 - 1}}{x - x_0} = \\lim_{x \\to x_0} \\frac{\\frac{(x_0 - 1) - (x - 1)}{(x - 1)(x_0 - 1)}}{x - x_0} = \\lim_{x \\to x_0} \\frac{-(x - x_0)}{(x - x_0)(x - 1)(x_0 - 1)} = \\lim_{x \\to x_0} \\frac{-1}{(x - 1)(x_0 - 1)} = -\\frac{1}{(x_0 - 1)^2}$.\nVậy $y'(x_0) = -\\frac{1}{(x_0 - 1)^2}$ với $x_0 \\ne 1$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính đạo hàm của hàm số tại điểm tổng quát $x_0$ bằng định nghĩa giới hạn.",
+      "final_answer": "a) $y'(x_0) = 2ax_0$; b) $y'(x_0) = -\\frac{1}{(x_0 - 1)^2}$ với $x_0 \\ne 1$",
+      "strategy_steps": [
+        "Ý a: Lập tỉ số $\\frac{ax^2 - ax_0^2}{x - x_0}$, giản ước $x - x_0$ và lấy giới hạn khi $x \\to x_0$.",
+        "Ý b: Quy đồng mẫu thức trên tử, rút gọn $x - x_0$ và lấy giới hạn khi $x \\to x_0$."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng định nghĩa đạo hàm tại điểm tổng quát",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính đạo hàm của hàm số y = ax^2",
+              "sub_question": "a",
+              "step_description": "Lập tỉ số $\\lim_{x \\to x_0} \\frac{a(x-x_0)(x+x_0)}{x-x_0} = \\lim_{x \\to x_0} a(x+x_0) = 2ax_0$.",
+              "expected_outcome": "$y'(x_0) = 2ax_0$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính đạo hàm của hàm số y = 1/(x-1)",
+              "sub_question": "b",
+              "step_description": "Quy đồng và rút gọn tỉ số thành $\\frac{-1}{(x-1)(x_0-1)}$. Lấy giới hạn ra $-\\frac{1}{(x_0-1)^2}$.",
+              "expected_outcome": "$y'(x_0) = -\\frac{1}{(x_0-1)^2}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên dấu trừ khi rút gọn $(x_0 - x) / (x - x_0) = -1$ ở ý b.",
+        "Quên điều kiện $x_0 \\ne 1$ ở ý b."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C09_B31_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 9: Đạo hàm",
+      "sub_topic": "Bài 31: Định nghĩa và ý nghĩa của đạo hàm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-9-5-trang-57-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "ý nghĩa hình học của đạo hàm",
+        "hệ số góc của tiếp tuyến",
+        "tọa độ tiếp điểm",
+        "phương trình tiếp tuyến"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 31: Định nghĩa và ý nghĩa của đạo hàm. Bài 9.5: Tìm tọa độ điểm M trên đồ thị y = x^3 + 1, biết hệ số góc tiếp tuyến tại M bằng 3."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm tọa độ điểm $M$ trên đồ thị hàm số $y = x^3 + 1$, biết hệ số góc của tiếp tuyến của đồ thị hàm số tại $M$ bằng 3.",
+      "official_solution": "Giả sử điểm $M$ có tọa độ $(a; a^3 + 1)$ thuộc đồ thị hàm số $y = f(x) = x^3 + 1$.\nHệ số góc của tiếp tuyến tại điểm $M$ chính là đạo hàm của hàm số tại hoành độ $a$:\n$y'(a) = \\lim_{x \\to a} \\frac{f(x) - f(a)}{x - a} = \\lim_{x \\to a} \\frac{(x^3 + 1) - (a^3 + 1)}{x - a} = \\lim_{x \\to a} \\frac{x^3 - a^3}{x - a} = \\lim_{x \\to a} (x^2 + ax + a^2) = 3a^2$.\nTheo đề bài, hệ số góc của tiếp tuyến bằng 3 nên ta có:\n$3a^2 = 3 \\iff a^2 = 1 \\iff a = 1$ hoặc $a = -1$.\n- Với $a = 1$, ta có tung độ $y = 1^3 + 1 = 2 \\implies M_1(1; 2)$.\n- Với $a = -1$, ta có tung độ $y = (-1)^3 + 1 = 0 \\implies M_2(-1; 0)$.\nVậy tọa độ các điểm $M$ cần tìm là $M(1; 2)$ và $M(-1; 0)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ý nghĩa hình học của đạo hàm: Hệ số góc của tiếp tuyến của đồ thị hàm số $y = f(x)$ tại điểm $M(x_0; y_0)$ là $k = f'(x_0)$.",
+      "final_answer": "Tọa độ điểm $M$ cần tìm là $(1; 2)$ và $(-1; 0)$",
+      "strategy_steps": [
+        "Xác định hệ số góc tiếp tuyến là $k = y'(a) = 3a^2$.",
+        "Thiết lập phương trình $3a^2 = 3$ và giải tìm hoành độ $a$.",
+        "Tính tung độ tương ứng để tìm tọa độ các điểm M."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng ý nghĩa hình học của đạo hàm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính đạo hàm y'(a) và lập phương trình",
+              "sub_question": null,
+              "step_description": "Tính $y'(a) = 3a^2$. Cho $y'(a) = 3 \\iff a^2 = 1 \\iff a = \\pm 1$.",
+              "expected_outcome": "$a = 1$ hoặc $a = -1$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm tọa độ điểm M",
+              "sub_question": null,
+              "step_description": "Thay $a = 1 \\implies M(1; 2)$; thay $a = -1 \\implies M(-1; 0)$. Kết luận hai điểm M.",
+              "expected_outcome": "$M(1; 2)$ và $M(-1; 0)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Bỏ quên nghiệm âm $a = -1$ khi giải $a^2 = 1$.",
+        "Chỉ tìm hoành độ mà quên tính tung độ của điểm M."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C09_B31_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 9: Đạo hàm",
+      "sub_topic": "Bài 31: Định nghĩa và ý nghĩa của đạo hàm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-9-6-trang-57-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "viết phương trình tiếp tuyến",
+        "tiếp tuyến song song đường thẳng",
+        "hệ số góc bằng nhau"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 31: Định nghĩa và ý nghĩa của đạo hàm. Bài 9.6: Viết phương trình tiếp tuyến của đồ thị y = -3x^2, biết tiếp tuyến song song với đường thẳng y = 6x + 5."
+    },
+    "raw_data": {
+      "raw_problem": "Viết phương trình tiếp tuyến của đồ thị hàm số $y = -3x^2$, biết tiếp tuyến đó song song với đường thẳng có phương trình $y = 6x + 5$.",
+      "official_solution": "Đặt $y = f(x) = -3x^2$. Đạo hàm tại điểm $x_0$ bất kì là:\n$y'(x_0) = \\lim_{x \\to x_0} \\frac{-3x^2 - (-3x_0^2)}{x - x_0} = \\lim_{x \\to x_0} \\frac{-3(x - x_0)(x + x_0)}{x - x_0} = \\lim_{x \\to x_0} [-3(x + x_0)] = -6x_0$.\nTiếp tuyến song song với đường thẳng $y = 6x + 5$ nên có hệ số góc $k = 6$.\nDo đó: $-6x_0 = 6 \\iff x_0 = -1$.\nVới $x_0 = -1$, tung độ tiếp điểm là $y_0 = f(-1) = -3(-1)^2 = -3$.\nPhương trình tiếp tuyến tại điểm $(-1; -3)$ là:\n$y - y_0 = k(x - x_0) \\iff y - (-3) = 6(x - (-1)) \\iff y + 3 = 6(x + 1) \\iff y = 6x + 3$.\nVì tiếp tuyến $y = 6x + 3$ có cùng hệ số góc và khác hệ số tự do ($3 \\ne 5$) với đường thẳng $y = 6x + 5$ nên hai đường thẳng này song song với nhau.\nVậy phương trình tiếp tuyến cần tìm là $y = 6x + 3$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình tiếp tuyến của đồ thị hàm số tại điểm $(x_0; y_0)$ là $y - y_0 = f'(x_0)(x - x_0)$; hai đường thẳng song song có cùng hệ số góc.",
+      "final_answer": "Phương trình tiếp tuyến là $y = 6x + 3$",
+      "strategy_steps": [
+        "Tính đạo hàm $y'(x_0) = -6x_0$.",
+        "Cho hệ số góc tiếp tuyến bằng hệ số góc của đường thẳng song song: $-6x_0 = 6 \\implies x_0 = -1$.",
+        "Tính tung độ tiếp điểm $y_0 = -3$ và viết phương trình tiếp tuyến, kiểm tra tính không trùng lặp."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tính chất tiếp tuyến song song đường thẳng cho trước",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm tọa độ tiếp điểm",
+              "sub_question": null,
+              "step_description": "Tính $y'(x_0) = -6x_0$. Giải $-6x_0 = 6 \\iff x_0 = -1$. Tìm $y_0 = f(-1) = -3$.",
+              "expected_outcome": "Tiếp điểm có tọa độ $(-1; -3)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết phương trình tiếp tuyến và kết luận",
+              "sub_question": null,
+              "step_description": "Viết phương trình $y - (-3) = 6(x + 1) \\iff y = 6x + 3$. Kiểm tra song song ($3 \\ne 5$).",
+              "expected_outcome": "$y = 6x + 3$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên kiểm tra điều kiện không trùng với đường thẳng đã cho.",
+        "Nhầm dấu phương trình tiếp tuyến $y - y_0 = k(x - x_0)$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C09_B31_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 9: Đạo hàm",
+      "sub_topic": "Bài 31: Định nghĩa và ý nghĩa của đạo hàm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-9-7-trang-57-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "ý nghĩa vật lí của đạo hàm",
+        "vận tốc tức thời",
+        "phương trình chuyển động thẳng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 31: Định nghĩa và ý nghĩa của đạo hàm. Bài 9.7: Vật chuyển động thẳng s = t^3 - 4t^2 + 4t (t giây, s mét). Tính vận tốc tại thời điểm t = 3 giây và t = 5 giây."
+    },
+    "raw_data": {
+      "raw_problem": "Vị trí của một vật chuyển động thẳng được cho bởi phương trình $s = t^3 - 4t^2 + 4t$, trong đó $t$ tính bằng giây và $s$ tính bằng mét. Tính vận tốc của vật tại các thời điểm $t = 3\\text{ giây}$ và $t = 5\\text{ giây}$.",
+      "official_solution": "Vận tốc tức thời của vật tại thời điểm $t_0$ là đạo hàm của phương trình chuyển động $s(t)$ tại $t_0$:\n$v(t_0) = s'(t_0) = \\lim_{t \\to t_0} \\frac{s(t) - s(t_0)}{t - t_0} = \\lim_{t \\to t_0} \\frac{(t^3 - t_0^3) - 4(t^2 - t_0^2) + 4(t - t_0)}{t - t_0} = \\lim_{t \\to t_0} [(t^2 + t t_0 + t_0^2) - 4(t + t_0) + 4] = 3t_0^2 - 8t_0 + 4$.\nDo đó công thức vận tốc là: $v(t) = 3t^2 - 8t + 4\\text{ (m/s)}$.\n- Tại thời điểm $t = 3\\text{ giây}$, vận tốc của vật là:\n$v(3) = 3(3)^2 - 8(3) + 4 = 27 - 24 + 4 = 7\\text{ m/s}$.\n- Tại thời điểm $t = 5\\text{ giây}$, vận tốc của vật là:\n$v(5) = 3(5)^2 - 8(5) + 4 = 75 - 40 + 4 = 39\\text{ m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ý nghĩa vật lí của đạo hàm: Vận tốc tức thời của chuyển động thẳng là đạo hàm của quãng đường theo thời gian, $v(t) = s'(t)$.",
+      "final_answer": "Vận tốc tại thời điểm $t = 3\\text{ s}$ là $7\\text{ m/s}$; tại thời điểm $t = 5\\text{ s}$ là $39\\text{ m/s}$",
+      "strategy_steps": [
+        "Xác định công thức vận tốc tức thời $v(t) = s'(t) = 3t^2 - 8t + 4$.",
+        "Thay $t = 3$ để tính $v(3)$.",
+        "Thay $t = 5$ để tính $v(5)$."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng ý nghĩa vật lí của đạo hàm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm công thức vận tốc tức thời",
+              "sub_question": null,
+              "step_description": "Tính đạo hàm $v(t) = s'(t) = 3t^2 - 8t + 4$.",
+              "expected_outcome": "$v(t) = 3t^2 - 8t + 4\\text{ (m/s)}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính vận tốc tại t = 3s và t = 5s",
+              "sub_question": null,
+              "step_description": "Tính $v(3) = 3(3^2) - 8(3) + 4 = 7\\text{ m/s}$ và $v(5) = 3(5^2) - 8(5) + 4 = 39\\text{ m/s}$.",
+              "expected_outcome": "$v(3) = 7\\text{ m/s}$ và $v(5) = 39\\text{ m/s}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai đạo hàm của $s(t)$ (quên nhân các hệ số bậc cao).",
+        "Quên ghi đơn vị m/s của vận tốc."
+      ]
+    }
+  }
+]

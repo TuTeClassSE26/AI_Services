@@ -1,0 +1,609 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B32_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 32: Lực hướng tâm và gia tốc hướng tâm",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-32-1-trang-60-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "gia tốc chuyển động tròn đều",
+        "đặc trưng sự thay đổi hướng",
+        "phát biểu sai về gia tốc"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 32: Lực hướng tâm và gia tốc hướng tâm. Câu hỏi trắc nghiệm nhận biết phát biểu sai về gia tốc trong chuyển động tròn đều: gia tốc đặc trưng cho sự biến thiên về hướng chứ không phải độ lớn của vận tốc."
+    },
+    "raw_data": {
+      "raw_problem": "Câu nào sau đây nói về gia tốc trong chuyển động tròn đều là sai?",
+      "options": {
+        "A": "Vectơ gia tốc luôn hướng vào tâm quỹ đạo.",
+        "B": "Độ lớn của gia tốc $a = \\frac{v^2}{R}$, với $v$ là tốc độ, $R$ là bán kính quỹ đạo.",
+        "C": "Gia tốc đặc trưng cho sự biến thiên về độ lớn của vận tốc.",
+        "D": "Vectơ gia tốc luôn vuông góc với vectơ vận tốc ở mọi thời điểm."
+      },
+      "official_solution": "Đáp án đúng là: C\nTrong chuyển động tròn đều, độ lớn của vận tốc (tốc độ) luôn không đổi. Do đó, gia tốc trong chuyển động tròn đều chỉ đặc trưng cho sự biến thiên về hướng của vận tốc chứ không đặc trưng cho sự biến thiên về độ lớn. Vì vậy, phát biểu C là sai."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bản chất của gia tốc hướng tâm trong chuyển động tròn đều: đặc trưng cho sự thay đổi về hướng của vectơ vận tốc, độ lớn vận tốc là không đổi.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Gia tốc đặc trưng cho sự biến thiên về độ lớn của vận tốc.",
+      "explanation": "Trong chuyển động tròn đều, tốc độ không đổi nên không có gia tốc tiếp tuyến (không có sự thay đổi về độ lớn của vận tốc). Gia tốc hướng tâm chỉ đặc trưng cho sự thay đổi về hướng của vectơ vận tốc.",
+      "common_pitfalls": [
+        "Nghĩ rằng gia tốc luôn đặc trưng cho sự thay đổi về độ lớn của vận tốc mà quên rằng vectơ vận tốc còn có hướng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B32_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 32: Lực hướng tâm và gia tốc hướng tâm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-32-2-trang-61-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phát biểu đúng chuyển động tròn đều",
+        "gia tốc hướng tâm",
+        "tỉ lệ với bình phương tốc độ góc"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 32: Lực hướng tâm và gia tốc hướng tâm. Câu hỏi trắc nghiệm thông hiểu về đặc điểm gia tốc hướng tâm: a_ht = omega^2 * r nên độ lớn tỉ lệ với bình phương tốc độ góc."
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu nào sau đây là đúng?\nTrong chuyển động tròn đều",
+      "options": {
+        "A": "vectơ vận tốc luôn không đổi, do đó gia tốc bằng 0.",
+        "B": "gia tốc hướng vào tâm quỹ đạo, độ lớn tỉ lệ nghịch với bình phương tốc độ.",
+        "C": "phương, chiều và độ lớn của vận tốc luôn thay đổi.",
+        "D": "gia tốc hướng vào tâm quỹ đạo, độ lớn tỉ lệ với bình phương tốc độ góc."
+      },
+      "official_solution": "Đáp án đúng là: D\nA – sai vì vectơ vận tốc đổi hướng liên tục nên gia tốc khác 0.\nB – sai vì gia tốc hướng tâm $a_{ht} = \\frac{v^2}{r}$ tỉ lệ thuận với bình phương tốc độ.\nC – sai vì độ lớn của vận tốc không đổi.\nD – đúng vì $a_{ht} = \\omega^2 r$, với một bán kính xác định, gia tốc hướng tâm tỉ lệ thuận với bình phương tốc độ góc."
+    },
+    "distilled_rubric": {
+      "core_concept": "Gia tốc hướng tâm: hướng vào tâm quỹ đạo, độ lớn $a_{ht} = \\frac{v^2}{r} = \\omega^2 r$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Gia tốc hướng vào tâm quỹ đạo, độ lớn tỉ lệ với bình phương tốc độ góc.",
+      "explanation": "Từ biểu thức $a_{ht} = \\omega^2 r$, gia tốc hướng tâm có phương dọc theo bán kính hướng vào tâm quỹ đạo và có độ lớn tỉ lệ thuận với bình phương tốc độ góc $\\omega^2$.",
+      "common_pitfalls": [
+        "Nhầm tỉ lệ thuận thành tỉ lệ nghịch trong công thức $a_{ht} = v^2/r$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B32_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 32: Lực hướng tâm và gia tốc hướng tâm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-32-3-trang-61-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tính chu kì T",
+        "bán kính 100cm",
+        "gia tốc hướng tâm 4 cm/s^2",
+        "T = 10pi"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 32: Lực hướng tâm và gia tốc hướng tâm. Câu hỏi trắc nghiệm tính chu kì T của vật chuyển động tròn bán kính r = 100 cm với gia tốc hướng tâm an = 4 cm/s^2. T = 2*pi*sqrt(r / an) = 10*pi s."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật chuyển động theo đường tròn bán kính $r = 100\\ \\text{cm}$ với gia tốc hướng tâm $a_n = 4\\ \\text{cm/s}^2$. Chu kì $T$ của chuyển động vật đó là:",
+      "options": {
+        "A": "$8\\pi\\ \\text{(s)}$.",
+        "B": "$6\\pi\\ \\text{(s)}$.",
+        "C": "$12\\pi\\ \\text{(s)}$.",
+        "D": "$10\\pi\\ \\text{(s)}$."
+      },
+      "official_solution": "Đáp án đúng là: D\nTa có: $a_{ht} = \\omega^2 r = \\left(\\frac{2\\pi}{T}\\right)^2 r$\n$\\Rightarrow T = 2\\pi \\sqrt{\\frac{r}{a_{ht}}} = 2\\pi \\sqrt{\\frac{100}{4}} = 2\\pi \\cdot 5 = 10\\pi\\ \\text{s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Liên hệ giữa gia tốc hướng tâm và chu kì: $a_{ht} = \\left(\\frac{2\\pi}{T}\\right)^2 r \\Rightarrow T = 2\\pi \\sqrt{\\frac{r}{a_{ht}}}$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: $10\\pi\\ \\text{(s)}$.",
+      "explanation": "Từ $a_{ht} = \\omega^2 r = \\left(\\frac{2\\pi}{T}\\right)^2 r$, suy ra $T = 2\\pi \\sqrt{\\frac{r}{a_{ht}}} = 2\\pi \\sqrt{\\frac{100}{4}} = 10\\pi\\ \\text{s}$.",
+      "common_pitfalls": [
+        "Quên lấy căn bậc hai khi rút T từ $T^2$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B32_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 32: Lực hướng tâm và gia tốc hướng tâm",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-32-4-trang-61-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "vệ tinh bay 90 phút",
+        "độ cao 320 km",
+        "bán kính Trái Đất 6380 km",
+        "tính tốc độ và gia tốc hướng tâm"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 32: Lực hướng tâm và gia tốc hướng tâm. Câu hỏi trắc nghiệm tính tốc độ dài và gia tốc hướng tâm của vệ tinh bay quanh Trái Đất ở độ cao 320 km, chu kì 90 phút. v = 7792 m/s, a_ht = 9,062 m/s^2."
+    },
+    "raw_data": {
+      "raw_problem": "Một vệ tinh nhân tạo chuyển động tròn đều quanh Trái Đất, mỗi vòng hết $90\\ \\text{phút}$. Vệ tinh bay ở độ cao $320\\ \\text{km}$ so với mặt đất. Biết bán kính của Trái Đất là $6380\\ \\text{km}$. Tốc độ và gia tốc hướng tâm của vệ tinh là:",
+      "options": {
+        "A": "$7792\\ \\text{m/s}$; $9,062\\ \\text{m/s}^2$.",
+        "B": "$7651\\ \\text{m/s}$; $8,120\\ \\text{m/s}^2$.",
+        "C": "$6800\\ \\text{m/s}$; $7,892\\ \\text{m/s}^2$.",
+        "D": "$7902\\ \\text{m/s}$; $8,960\\ \\text{m/s}^2$."
+      },
+      "official_solution": "Đáp án đúng là: A\nĐổi đơn vị: $T = 90\\ \\text{phút} = 5400\\ \\text{s}$.\nBán kính quỹ đạo của vệ tinh: $r = R + h = 6380 + 320 = 6700\\ \\text{km} = 6,7 \\cdot 10^6\\ \\text{m}$.\nTốc độ góc: $\\omega = \\frac{2\\pi}{T} = \\frac{2\\pi}{5400}\\ \\text{rad/s}$.\nTốc độ dài của vệ tinh: $v = \\omega r = \\frac{2\\pi}{5400} \\cdot 6,7 \\cdot 10^6 \\approx 7792\\ \\text{m/s}$.\nGia tốc hướng tâm: $a_{ht} = \\omega^2 r = \\left(\\frac{2\\pi}{5400}\\right)^2 \\cdot 6,7 \\cdot 10^6 \\approx 9,062\\ \\text{m/s}^2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bán kính quỹ đạo $r = R + h$; tốc độ góc $\\omega = \\frac{2\\pi}{T}$; tốc độ dài $v = \\omega r$ và gia tốc hướng tâm $a_{ht} = \\frac{v^2}{r} = \\omega^2 r$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $7792\\ \\text{m/s}$; $9,062\\ \\text{m/s}^2$.",
+      "explanation": "Đổi $T = 5400\\ \\text{s}$; bán kính $r = 6700\\ \\text{km} = 6,7 \\cdot 10^6\\ \\text{m}$. Tốc độ dài $v = \\frac{2\\pi r}{T} = \\frac{2\\pi \\cdot 6,7 \\cdot 10^6}{5400} \\approx 7792\\ \\text{m/s}$. Gia tốc hướng tâm $a_{ht} = \\frac{v^2}{r} = \\frac{7792^2}{6,7 \\cdot 10^6} \\approx 9,062\\ \\text{m/s}^2$.",
+      "common_pitfalls": [
+        "Lấy bán kính quỹ đạo r = h = 320 km mà quên cộng bán kính Trái Đất R.",
+        "Quên đổi phút sang giây."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B32_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 32: Lực hướng tâm và gia tốc hướng tâm",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-32-5-trang-61-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "công thức lực hướng tâm",
+        "F_ht = m*omega^2*r",
+        "khối lượng m tốc độ góc omega"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 32: Lực hướng tâm và gia tốc hướng tâm. Câu hỏi trắc nghiệm nhận biết công thức lực hướng tâm: F_ht = m*a_ht = m*omega^2*r."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật khối lượng $m$ đang chuyển động tròn đều trên một quỹ đạo bán kính $r$ với tốc độ góc $\\omega$. Lực hướng tâm tác dụng vào vật là:",
+      "options": {
+        "A": "$F_{ht} = m\\omega^2 r$.",
+        "B": "$F_{ht} = \\frac{m r}{\\omega}$.",
+        "C": "$F_{ht} = r\\omega^2$.",
+        "D": "$F_{ht} = m\\omega^2$."
+      },
+      "official_solution": "Đáp án đúng là: A\nTheo định luật II Newton, lực hướng tâm tác dụng vào vật chuyển động tròn đều là:\n$F_{ht} = m a_{ht} = m \\omega^2 r = \\frac{m v^2}{r}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa và công thức tính độ lớn lực hướng tâm: $F_{ht} = m a_{ht} = m \\omega^2 r$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $F_{ht} = m\\omega^2 r$.",
+      "explanation": "Lực hướng tâm có độ lớn bằng tích của khối lượng và gia tốc hướng tâm: $F_{ht} = m a_{ht} = m \\omega^2 r$.",
+      "common_pitfalls": [
+        "Quên nhân với bán kính r hoặc quên nhân với khối lượng m."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B32_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 32: Lực hướng tâm và gia tốc hướng tâm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-32-6-trang-61-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tăng bán kính gấp đôi",
+        "giảm tốc độ một nửa",
+        "lực hướng tâm thay đổi thế nào",
+        "giảm 8 lần"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 32: Lực hướng tâm và gia tốc hướng tâm. Câu hỏi trắc nghiệm thông hiểu về sự thay đổi của lực hướng tâm khi tăng bán kính lên 2 lần và giảm tốc độ còn một nửa. F' = m*(v/2)^2 / (2r) = F/8 (giảm 8 lần)."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật đang chuyển động tròn đều dưới tác dụng của lực hướng tâm $F$. Nếu tăng bán kính quỹ đạo gấp hai lần so với trước và đồng thời giảm tốc độ còn một nửa thì so với ban đầu, lực hướng tâm",
+      "options": {
+        "A": "giảm 8 lần.",
+        "B": "giảm 4 lần.",
+        "C": "giảm 2 lần.",
+        "D": "không thay đổi."
+      },
+      "official_solution": "Đáp án đúng là: A\nLực hướng tâm ban đầu: $F = \\frac{m v^2}{r}$.\nKhi bán kính tăng 2 lần ($r' = 2r$) và tốc độ giảm một nửa ($v' = \\frac{v}{2}$):\n$F' = \\frac{m (v')^2}{r'} = \\frac{m \\left(\\frac{v}{2}\\right)^2}{2r} = \\frac{m v^2}{8r} = \\frac{F}{8}$.\nVậy lực hướng tâm giảm 8 lần so với ban đầu."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sự phụ thuộc của lực hướng tâm vào tốc độ và bán kính: $F = \\frac{mv^2}{r}$; khi $v' = v/2$ và $r' = 2r$ thì $F' = \\frac{F}{8}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Giảm 8 lần.",
+      "explanation": "Từ $F = \\frac{mv^2}{r}$, khi giảm tốc độ còn một nửa thì $v^2$ giảm 4 lần; đồng thời tăng bán kính lên 2 lần thì mẫu số tăng 2 lần. Do đó lực hướng tâm giảm $4 \\cdot 2 = 8$ lần.",
+      "common_pitfalls": [
+        "Quên bình phương vận tốc nên chỉ tính giảm $2 \\cdot 2 = 4$ lần."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B32_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 32: Lực hướng tâm và gia tốc hướng tâm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-32-7-trang-61-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tính độ lớn lực hướng tâm",
+        "khối lượng 150g",
+        "bán kính 1.5m",
+        "tốc độ 2m/s"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 32: Lực hướng tâm và gia tốc hướng tâm. Câu hỏi trắc nghiệm tính lực hướng tâm tác dụng lên vật m = 150 g chuyển động tròn bán kính 1,5 m với tốc độ 2 m/s. F_ht = m*v^2 / r = 0,4 N."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật nhỏ khối lượng $150\\ \\text{g}$ chuyển động tròn đều trên quỹ đạo bán kính $1,5\\ \\text{m}$ với tốc độ $2\\ \\text{m/s}$. Độ lớn lực hướng tâm gây ra chuyển động tròn của vật là:",
+      "options": {
+        "A": "$0,13\\ \\text{N}$.",
+        "B": "$0,2\\ \\text{N}$.",
+        "C": "$1,0\\ \\text{N}$.",
+        "D": "$0,4\\ \\text{N}$."
+      },
+      "official_solution": "Đáp án đúng là: D\nĐổi $150\\ \\text{g} = 0,15\\ \\text{kg}$.\nĐộ lớn lực hướng tâm:\n$F_{ht} = \\frac{m v^2}{r} = \\frac{0,15 \\cdot 2^2}{1,5} = \\frac{0,6}{1,5} = 0,4\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính độ lớn lực hướng tâm: $F_{ht} = \\frac{m v^2}{r}$ (chú ý đổi khối lượng sang kg).",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: $0,4\\ \\text{N}$.",
+      "explanation": "Đổi $m = 150\\ \\text{g} = 0,15\\ \\text{kg}$. Áp dụng công thức lực hướng tâm: $F_{ht} = \\frac{m v^2}{r} = \\frac{0,15 \\cdot 2^2}{1,5} = 0,4\\ \\text{N}$.",
+      "common_pitfalls": [
+        "Không đổi 150 g sang kg dẫn đến tính ra 400 N."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B32_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 32: Lực hướng tâm và gia tốc hướng tâm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-32-8-trang-61-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tính gia tốc hướng tâm",
+        "tốc độ 3 m/s",
+        "tốc độ góc 10 rad/s",
+        "a_ht = v * omega"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 32: Lực hướng tâm và gia tốc hướng tâm. Bài tập tự luận tính gia tốc hướng tâm của vật chuyển động tròn đều có tốc độ v = 3 m/s và tốc độ góc omega = 10 rad/s. a_ht = v*omega = 30 m/s^2."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật chuyển động tròn đều với tốc độ là $3\\ \\text{m/s}$ và có tốc độ góc là $10\\ \\text{rad/s}$. Tính gia tốc hướng tâm của vật đó.",
+      "official_solution": "Cách 1:\nBán kính quỹ đạo tròn: $R = \\frac{v}{\\omega} = \\frac{3}{10} = 0,3\\ \\text{m}$.\nGia tốc hướng tâm của vật: $a_{ht} = \\frac{v^2}{R} = \\frac{3^2}{0,3} = 30\\ \\text{m/s}^2$.\n\nCách 2:\nÁp dụng trực tiếp hệ thức liên hệ: $a_{ht} = v \\cdot \\omega = 3 \\cdot 10 = 30\\ \\text{m/s}^2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức gia tốc hướng tâm liên hệ qua tốc độ và tốc độ góc: $a_{ht} = v \\cdot \\omega$ (hoặc tìm $R = \\frac{v}{\\omega}$ rồi tính $a_{ht} = \\frac{v^2}{R}$).",
+      "final_answer": "$a_{ht} = 30\\ \\text{m/s}^2$.",
+      "strategy_steps": [
+        "Bước 1: Nêu công thức liên hệ gia tốc hướng tâm với tốc độ và tốc độ góc: $a_{ht} = v \\cdot \\omega$ (hoặc tính bán kính $R = \\frac{v}{\\omega}$).",
+        "Bước 2: Thay số và tính ra kết quả gia tốc hướng tâm."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng hệ thức a_ht = v * omega",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Nêu công thức và tính toán",
+              "expected_outcome": "$a_{ht} = v \\cdot \\omega = 3 \\cdot 10 = 30\\ \\text{m/s}^2$ (hoặc tính $R = 0,3\\ \\text{m}$ rồi $a_{ht} = \\omega^2 R = 30\\ \\text{m/s}^2$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn đơn vị giữa gia tốc (m/s^2) và vận tốc (m/s)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B32_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 32: Lực hướng tâm và gia tốc hướng tâm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-32-9-trang-61-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "xe đạp trên vòng đua",
+        "tốc độ 36 km/h",
+        "bán kính 100m",
+        "gia tốc hướng tâm xe"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 32: Lực hướng tâm và gia tốc hướng tâm. Bài tập tự luận tính gia tốc hướng tâm của xe đạp chạy 36 km/h trên vòng đua bán kính 100 m. Đổi v = 10 m/s => a_ht = v^2 / R = 1 m/s^2."
+    },
+    "raw_data": {
+      "raw_problem": "Một chiếc xe đạp chạy với tốc độ $36\\ \\text{km/h}$ trên một vòng đua có bán kính $100\\ \\text{m}$. Tính gia tốc hướng tâm của xe.",
+      "official_solution": "Đổi đơn vị: $v = 36\\ \\text{km/h} = \\frac{36}{3,6} = 10\\ \\text{m/s}$.\nGia tốc hướng tâm của xe là:\n$a_{ht} = \\frac{v^2}{R} = \\frac{10^2}{100} = 1\\ \\text{m/s}^2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính gia tốc hướng tâm: $a_{ht} = \\frac{v^2}{R}$ (yêu cầu đổi vận tốc sang đơn vị $\\text{m/s}$).",
+      "final_answer": "$a_{ht} = 1\\ \\text{m/s}^2$.",
+      "strategy_steps": [
+        "Bước 1: Đổi tốc độ của xe từ km/h sang m/s.",
+        "Bước 2: Áp dụng công thức $a_{ht} = \\frac{v^2}{R}$ để tính gia tốc hướng tâm."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đổi đơn vị rồi tính gia tốc hướng tâm trực tiếp",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đổi đơn vị vận tốc",
+              "expected_outcome": "$v = 36\\ \\text{km/h} = 10\\ \\text{m/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính gia tốc hướng tâm",
+              "expected_outcome": "$a_{ht} = \\frac{v^2}{R} = \\frac{10^2}{100} = 1\\ \\text{m/s}^2$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi 36 km/h sang m/s mà lấy trực tiếp $36^2 / 100 = 12,96\\ \\text{m/s}^2$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B32_010",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 32: Lực hướng tâm và gia tốc hướng tâm",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-32-10-trang-62-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "ô tô qua cầu vồng",
+        "khối lượng 4 tấn",
+        "tốc độ 72 km/h",
+        "bán kính cong 50m",
+        "áp lực lên cầu"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 32: Lực hướng tâm và gia tốc hướng tâm. Bài tập tự luận tính áp lực của ô tô 4 tấn lên đỉnh cầu vồng bán kính cong 50 m khi chạy 72 km/h. N = m*(g - v^2/r) = 8000 N."
+    },
+    "raw_data": {
+      "raw_problem": "Một ô tô có khối lượng $4\\ \\text{tấn}$ chuyển động qua một chiếc cầu vồng lên có bán kính cong $50\\ \\text{m}$ với tốc độ $72\\ \\text{km/h}$. Lấy $g = 10\\ \\text{m/s}^2$. Tính áp lực của ô tô nén lên cầu khi nó đi qua điểm cao nhất (giữa cầu).",
+      "official_solution": "Đổi đơn vị: $m = 4\\ \\text{tấn} = 4000\\ \\text{kg}$; $v = 72\\ \\text{km/h} = 20\\ \\text{m/s}$.\nKhi ô tô ở đỉnh cầu, các lực tác dụng lên ô tô gồm trọng lực $\\vec{P}$ và phản lực $\\vec{N}$ của mặt cầu.\nHợp lực đóng vai trò là lực hướng tâm hướng vào tâm quỹ đạo (thẳng đứng hướng xuống):\n$\\vec{F}_{ht} = \\vec{P} + \\vec{N}$\nChiếu lên phương hướng tâm (chiều hướng xuống tâm quỹ đạo cong):\n$P - N = F_{ht} = \\frac{m v^2}{r}$\n$\\Rightarrow N = P - \\frac{m v^2}{r} = m \\left(g - \\frac{v^2}{r}\\right)$\nThay số:\n$N = 4000 \\cdot \\left(10 - \\frac{20^2}{50}\\right) = 4000 \\cdot (10 - 8) = 8000\\ \\text{N}$.\nTheo định luật III Newton, áp lực của ô tô nén lên mặt cầu có độ lớn bằng phản lực: $N' = N = 8000\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật II Newton cho vật chuyển động trên quỹ đạo cong: $\\vec{P} + \\vec{N} = m\\vec{a}_{ht}$; tại đỉnh cầu vồng $P - N = \\frac{mv^2}{r} \\Rightarrow N = m(g - \\frac{v^2}{r})$. Áp lực $N' = N$.",
+      "final_answer": "Áp lực của ô tô nén lên cầu là $N' = 8000\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Đổi các đại lượng về đơn vị chuẩn hệ SI ($m = 4000\\ \\text{kg}, v = 20\\ \\text{m/s}$).",
+        "Bước 2: Phân tích các lực tác dụng lên ô tô tại đỉnh cầu và viết phương trình định luật II Newton.",
+        "Bước 3: Chiếu phương trình lên phương bán kính hướng tâm để tìm phản lực $N$.",
+        "Bước 4: Áp dụng định luật III Newton kết luận độ lớn của áp lực."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp động lực học cho chuyển động tròn đều tại đỉnh cầu cong",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đổi đơn vị dữ kiện",
+              "expected_outcome": "Đổi $m = 4000\\ \\text{kg}$; $v = 20\\ \\text{m/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết phương trình lực hướng tâm và rút ra biểu thức N",
+              "expected_outcome": "Thiết lập $\\vec{P} + \\vec{N} = m\\vec{a}_{ht} \\Rightarrow P - N = \\frac{mv^2}{r} \\Rightarrow N = m\\left(g - \\frac{v^2}{r}\\right)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính toán và kết luận áp lực",
+              "expected_outcome": "Tính $N = 4000 \\cdot (10 - 8) = 8000\\ \\text{N}$; suy ra áp lực $N' = N = 8000\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm dấu thành $N = P + \\frac{mv^2}{r}$ (dấu cộng chỉ áp dụng khi đi qua cầu lõm).",
+        "Không đổi km/h sang m/s hoặc tấn sang kg."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B32_011",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 32: Lực hướng tâm và gia tốc hướng tâm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-32-11-trang-62-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực hướng tâm",
+        "khối lượng 200g",
+        "bán kính 1m",
+        "120 vòng/phút"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 32: Lực hướng tâm và gia tốc hướng tâm. Bài tập tự luận tính lực hướng tâm tác dụng lên vật m = 200 g chuyển động tròn bán kính 1 m, quay 120 vòng/phút. omega = 4*pi rad/s => F_ht = m*omega^2*R = 31,6 N."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật nhỏ khối lượng $200\\ \\text{g}$ chuyển động tròn đều trên quỹ đạo bán kính $1\\ \\text{m}$. Biết trong $1\\ \\text{phút}$ vật quay được $120\\ \\text{vòng}$. Tính độ lớn lực hướng tâm gây ra chuyển động tròn của vật.",
+      "official_solution": "Đổi đơn vị: $m = 200\\ \\text{g} = 0,2\\ \\text{kg}$.\nTần số quay: $f = \\frac{120\\ \\text{vòng}}{60\\ \\text{s}} = 2\\ \\text{vòng/s} = 2\\ \\text{Hz}$.\nTốc độ góc: $\\omega = 2\\pi f = 2\\pi \\cdot 2 = 4\\pi\\ \\text{rad/s}$.\nĐộ lớn lực hướng tâm gây ra chuyển động tròn của vật:\n$F_{ht} = m\\omega^2 R = 0,2 \\cdot (4\\pi)^2 \\cdot 1 = 0,2 \\cdot 16\\pi^2 \\approx 0,2 \\cdot 16 \\cdot 9,8696 \\approx 31,6\\ \\text{N}$ (hoặc lấy $\\pi^2 \\approx 10$ thì $F_{ht} \\approx 32\\ \\text{N}$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính tốc độ góc từ số vòng quay: $\\omega = \\frac{2\\pi n}{t}$; lực hướng tâm $F_{ht} = m \\omega^2 R$.",
+      "final_answer": "$F_{ht} \\approx 31,6\\ \\text{N}$ (hoặc $3,2\\pi^2\\ \\text{N} \\approx 32\\ \\text{N}$).",
+      "strategy_steps": [
+        "Bước 1: Đổi khối lượng ra kg và tính tốc độ góc $\\omega$ từ số vòng quay trong 1 phút.",
+        "Bước 2: Áp dụng công thức $F_{ht} = m\\omega^2 R$ để tính độ lớn lực hướng tâm."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính tốc độ góc rồi tính lực hướng tâm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đổi đơn vị và tính tốc độ góc",
+              "expected_outcome": "Đổi $m = 0,2\\ \\text{kg}$; tính $\\omega = \\frac{120 \\cdot 2\\pi}{60} = 4\\pi\\ \\text{rad/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính độ lớn lực hướng tâm",
+              "expected_outcome": "$F_{ht} = m\\omega^2 R = 0,2 \\cdot (4\\pi)^2 \\cdot 1 \\approx 31,6\\ \\text{N}$ (chấp nhận $31,5\\ \\text{N} - 32\\ \\text{N}$ tùy cách làm tròn $\\pi$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên bình phương $4\\pi$ thành $4\\pi^2$ thay vì $16\\pi^2$.",
+        "Quên đổi đơn vị khối lượng từ gam sang kilôgam."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C06_B32_012",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 6: Chuyển động tròn đều",
+      "sub_topic": "Bài 32: Lực hướng tâm và gia tốc hướng tâm",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-32-12-trang-62-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "vệ tinh ở độ cao h = R/2",
+        "gia tốc rơi tự do ở độ cao h",
+        "tính tốc độ vệ tinh",
+        "lực hấp dẫn đóng vai trò lực hướng tâm"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 32: Lực hướng tâm và gia tốc hướng tâm. Bài tập tự luận tính tốc độ của vệ tinh ở độ cao h = R/2 so với mặt đất. Cho g = 10 m/s^2, gh = g*(R/(R+h))^2, R = 6400 km. v = sqrt(gh * (R+h)) = sqrt(g*R / 1,5) = 6532 m/s."
+    },
+    "raw_data": {
+      "raw_problem": "Ở độ cao bằng một nửa bán kính của Trái Đất có một vệ tinh nhân tạo chuyển động tròn đều xung quanh Trái Đất. Biết gia tốc rơi tự do ở mặt đất là $g = 10\\ \\text{m/s}^2$ và gia tốc rơi tự do ở độ cao $h$ so với mặt đất là $g_h = \\frac{R^2}{(R+h)^2} g$; bán kính của Trái Đất là $6400\\ \\text{km}$. Tính tốc độ của vệ tinh.",
+      "official_solution": "Độ cao của vệ tinh: $h = \\frac{R}{2} = 0,5R$.\nKhoảng cách từ vệ tinh đến tâm Trái Đất (bán kính quỹ đạo): $r = R + h = R + 0,5R = 1,5R$.\nGia tốc rơi tự do ở độ cao $h$ là:\n$g_h = \\frac{R^2}{(R + h)^2} g = \\frac{R^2}{(1,5R)^2} g = \\frac{g}{2,25} = \\frac{4}{9}g$.\nTrọng lực (lực hấp dẫn) đóng vai trò là lực hướng tâm, nên gia tốc hướng tâm của vệ tinh bằng gia tốc trọng trường ở độ cao $h$:\n$a_{ht} = g_h \\Leftrightarrow \\frac{v^2}{r} = g_h$\n$\\Rightarrow v = \\sqrt{g_h \\cdot r} = \\sqrt{\\frac{4}{9}g \\cdot 1,5R} = \\sqrt{\\frac{g R}{1,5}} = \\sqrt{\\frac{10 \\cdot 6400 \\cdot 10^3}{1,5}} = \\sqrt{\\frac{6,4 \\cdot 10^7}{1,5}} \\approx 6532\\ \\text{m/s} \\approx 6,53\\ \\text{km/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lực hấp dẫn đóng vai trò lực hướng tâm: $a_{ht} = g_h = \\frac{v^2}{r} \\Rightarrow v = \\sqrt{g_h \\cdot r}$, với $r = R + h = 1,5R$ và $g_h = \\frac{R^2}{(R+h)^2}g$.",
+      "final_answer": "$v \\approx 6532\\ \\text{m/s}$ (hoặc $6,53\\ \\text{km/s}$).",
+      "strategy_steps": [
+        "Bước 1: Tính bán kính quỹ đạo $r = R + h = 1,5R$ và biểu diễn gia tốc trọng trường $g_h$ theo $g$.",
+        "Bước 2: Sử dụng điều kiện lực hấp dẫn đóng vai trò lực hướng tâm: $a_{ht} = g_h \\Leftrightarrow \\frac{v^2}{r} = g_h$.",
+        "Bước 3: Rút ra biểu thức tính tốc độ $v = \\sqrt{g_h \\cdot r}$, thay số và tính ra kết quả."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng điều kiện gia tốc hướng tâm bằng gia tốc trọng trường ở độ cao h",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định bán kính quỹ đạo và gia tốc gh",
+              "expected_outcome": "$r = R + h = 1,5R$; $g_h = \\frac{R^2}{(1,5R)^2} g = \\frac{4}{9}g = \\frac{40}{9}\\ \\text{m/s}^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thiết lập công thức tính vận tốc",
+              "expected_outcome": "$\\frac{v^2}{r} = g_h \\Rightarrow v = \\sqrt{g_h \\cdot r} = \\sqrt{\\frac{g R}{1,5}}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Thay số và tính toán kết quả",
+              "expected_outcome": "Thay $R = 6,4 \\cdot 10^6\\ \\text{m}, g = 10\\ \\text{m/s}^2 \\Rightarrow v \\approx 6532\\ \\text{m/s}$ (hoặc $\\approx 6,53\\ \\text{km/s}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên cộng bán kính Trái Đất $R$, lấy $r = h = 0,5R$.",
+        "Không đổi bán kính $R = 6400\\ \\text{km}$ sang mét ($6,4 \\cdot 10^6\\ \\text{m}$)."
+      ]
+    }
+  }
+]

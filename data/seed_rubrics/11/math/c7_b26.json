@@ -1,0 +1,415 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B26_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 26: Khoảng cách",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-27-trang-37-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình lập phương",
+        "khoảng cách giữa hai đường thẳng chéo nhau",
+        "khoảng cách từ điểm đến mặt phẳng",
+        "khoảng cách từ điểm đến đường thẳng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 26: Khoảng cách. Bài 7.27: Cho hình lập phương ABCD.A'B'C'D' cạnh a. Tính khoảng cách: giữa AB và C'D'; giữa AC và (A'B'C'D'); từ A đến B'D'; giữa AC và B'D'."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$. Tính theo $a$ khoảng cách:\na) Giữa hai đường thẳng $AB$ và $C'D'$.\nb) Giữa đường thẳng $AC$ và mặt phẳng $(A'B'C'D')$.\nc) Từ điểm $A$ đến đường thẳng $B'D'$.\nd) Giữa hai đường thẳng $AC$ và $B'D'$.",
+      "official_solution": "a) Do $ABCD.A'B'C'D'$ là hình lập phương nên $AB \\perp (BCC'B') \\implies AB \\perp BC'$.\nTương tự $C'D' \\perp (BCC'B') \\implies C'D' \\perp BC'$.\nDo đó đoạn vuông góc chung của $AB$ và $C'D'$ là $BC'$.\nTrong tam giác vuông $BB'C'$, có $BC' = \\sqrt{BB'^2 + B'C'^2} = \\sqrt{a^2 + a^2} = a\\sqrt{2}$.\nVậy $d(AB, C'D') = a\\sqrt{2}$.\nb) Ta có $AA' // CC'$ và $AA' = CC'$ nên $ACC'A'$ là hình bình hành $\\implies AC // A'C'$.\nSuy ra $AC // (A'B'C'D')$.\nDo đó $d(AC, (A'B'C'D')) = d(A, (A'B'C'D')) = AA' = a$.\nc) Gọi $O'$ là tâm hình vuông $A'B'C'D'$, tức $O' = A'C' \\cap B'D'$.\nVì $AA' \\perp (A'B'C'D') \\implies AA' \\perp B'D'$.\nLại có $A'C' \\perp B'D'$ nên $B'D' \\perp (AA'C'C) \\implies B'D' \\perp AO'$.\nDo đó $d(A, B'D') = AO'$.\nTrong tam giác vuông $AA'O'$ vuông tại $A'$:\n$A'O' = \\frac{A'C'}{2} = \\frac{a\\sqrt{2}}{2} \\implies AO' = \\sqrt{AA'^2 + A'O'^2} = \\sqrt{a^2 + \\frac{a^2}{2}} = \\frac{a\\sqrt{6}}{2}$.\nVậy $d(A, B'D') = \\frac{a\\sqrt{6}}{2}$.\nd) Vì $AC // (A'B'C'D')$ và $B'D' \\subset (A'B'C'D')$ nên:\n$d(AC, B'D') = d(AC, (A'B'C'D')) = AA' = a$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các phương pháp tính khoảng cách trong hình học không gian: khoảng cách giữa hai đường thẳng chéo nhau, khoảng cách từ đường song song đến mặt phẳng, khoảng cách từ điểm đến đường thẳng.",
+      "final_answer": "a) $d(AB, C'D') = a\\sqrt{2}$; b) $d(AC, (A'B'C'D')) = a$; c) $d(A, B'D') = \\frac{a\\sqrt{6}}{2}$; d) $d(AC, B'D') = a$",
+      "strategy_steps": [
+        "Ý a: Chứng minh BC' là đoạn vuông góc chung của AB và C'D'.",
+        "Ý b: Chứng minh $AC // (A'B'C'D')$, quy về $d(A, (A'B'C'D')) = AA'$.",
+        "Ý c: Gọi O' là tâm A'B'C'D', chứng minh $AO' \\perp B'D'$ và tính AO'.",
+        "Ý d: Dùng tính chất $AC // (A'B'C'D')$ chứa B'D' để kết luận khoảng cách bằng AA' = a."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tính chất hình lập phương và các định nghĩa khoảng cách",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khoảng cách giữa AB và C'D'",
+              "sub_question": "a",
+              "step_description": "Chứng minh $BC' \\perp AB$ và $BC' \\perp C'D'$. Tính $BC' = a\\sqrt{2}$ và kết luận $d(AB, C'D') = a\\sqrt{2}$.",
+              "expected_outcome": "$d(AB, C'D') = a\\sqrt{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính khoảng cách giữa AC và (A'B'C'D')",
+              "sub_question": "b",
+              "step_description": "Chỉ ra $AC // A'C' \\implies AC // (A'B'C'D')$, suy ra $d(AC, (A'B'C'D')) = d(A, (A'B'C'D')) = AA' = a$.",
+              "expected_outcome": "$d(AC, (A'B'C'D')) = a$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính khoảng cách từ A đến B'D'",
+              "sub_question": "c",
+              "step_description": "Gọi O' là giao của A'C' và B'D', chứng minh $AO' \\perp B'D'$. Tính $AO' = \\sqrt{AA'^2 + A'O'^2} = \\frac{a\\sqrt{6}}{2}$.",
+              "expected_outcome": "$d(A, B'D') = \\frac{a\\sqrt{6}}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính khoảng cách giữa AC và B'D'",
+              "sub_question": "d",
+              "step_description": "Vì $AC // (A'B'C'D')$ chứa B'D' nên $d(AC, B'D') = d(AC, (A'B'C'D')) = a$.",
+              "expected_outcome": "$d(AC, B'D') = a$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không chứng minh BC' vuông góc với cả AB và C'D'.",
+        "Nhầm hình chiếu của A lên B'D' là A' thay vì tâm O'."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B26_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 26: Khoảng cách",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-28-trang-38-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình chóp tam giác đều đáy",
+        "đường cao vuông góc đáy",
+        "khoảng cách từ điểm đến mặt phẳng",
+        "khoảng cách hai đường thẳng chéo nhau"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 26: Khoảng cách. Bài 7.28: S.ABC có đáy ABC đều cạnh a, SA vuông góc đáy, SA = 2a. Tính khoảng cách: từ B đến (SAC); từ A đến (SBC); giữa AB và SC."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABC$ có đáy là tam giác $ABC$ đều cạnh bằng $a$, $SA \\perp (ABC)$ và $SA = 2a$. Tính theo $a$ khoảng cách:\na) Từ điểm $B$ đến mặt phẳng $(SAC)$.\nb) Từ điểm $A$ đến mặt phẳng $(SBC)$.\nc) Giữa hai đường thẳng $AB$ và $SC$.",
+      "official_solution": "a) Kẻ $BH \\perp AC$ tại $H$.\nVì $SA \\perp (ABC) \\implies SA \\perp BH$, kết hợp $BH \\perp AC$ suy ra $BH \\perp (SAC)$.\nDo đó $d(B, (SAC)) = BH$.\nVì tam giác $ABC$ đều cạnh $a$ có $BH$ là đường cao nên $BH = \\frac{a\\sqrt{3}}{2}$.\nVậy $d(B, (SAC)) = \\frac{a\\sqrt{3}}{2}$.\nb) Kẻ $AM \\perp BC$ tại $M$, kẻ $AK \\perp SM$ tại $K$.\nVì $SA \\perp (ABC) \\implies SA \\perp BC$, kết hợp $AM \\perp BC$ suy ra $BC \\perp (SAM) \\implies BC \\perp AK$.\nVì $AK \\perp SM$ và $AK \\perp BC$ nên $AK \\perp (SBC)$.\nDo đó $d(A, (SBC)) = AK$.\nTam giác đều $ABC$ cạnh $a$ có đường cao $AM = \\frac{a\\sqrt{3}}{2}$.\nXét tam giác $SAM$ vuông tại $A$ có đường cao $AK$:\n$\\frac{1}{AK^2} = \\frac{1}{SA^2} + \\frac{1}{AM^2} = \\frac{1}{4a^2} + \\frac{4}{3a^2} = \\frac{19}{12a^2} \\implies AK = 2a\\sqrt{\\frac{3}{19}} = \\frac{2a\\sqrt{57}}{19}$.\nVậy $d(A, (SBC)) = 2a\\sqrt{\\frac{3}{19}}$.\nc) Dựng hình bình hành $ABCD$ thì $AB // CD \\implies AB // (SCD)$ chứa $SC$.\nDo đó $d(AB, SC) = d(AB, (SCD)) = d(A, (SCD))$.\nKẻ $AN \\perp CD$ tại $N$, kẻ $AQ \\perp SN$ tại $Q$.\nVì $ABCD$ là hình bình hành có $AB = BC = a$ và $\\widehat{ABC} = 60^\\circ$ nên tam giác $ADC$ đều cạnh $a$, $AN$ là đường cao nên $AN = \\frac{a\\sqrt{3}}{2}$.\nVì $SA \\perp (ABCD)$ nên $CD \\perp (SAN) \\implies CD \\perp AQ$, kết hợp $AQ \\perp SN$ suy ra $AQ \\perp (SCD)$.\nDo đó $d(A, (SCD)) = AQ$.\nTrong tam giác vuông $SAN$ vuông tại $A$:\n$\\frac{1}{AQ^2} = \\frac{1}{SA^2} + \\frac{1}{AN^2} = \\frac{1}{4a^2} + \\frac{4}{3a^2} = \\frac{19}{12a^2} \\implies AQ = 2a\\sqrt{\\frac{3}{19}}$.\nVậy $d(AB, SC) = 2a\\sqrt{\\frac{3}{19}}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách từ một điểm đến mặt phẳng qua chân đường vuông góc; khoảng cách giữa hai đường thẳng chéo nhau thông qua mặt phẳng song song.",
+      "final_answer": "a) $d(B, (SAC)) = \\frac{a\\sqrt{3}}{2}$; b) $d(A, (SBC)) = 2a\\sqrt{\\frac{3}{19}}$; c) $d(AB, SC) = 2a\\sqrt{\\frac{3}{19}}$",
+      "strategy_steps": [
+        "Ý a: Dựng $BH \\perp AC$, chứng minh $BH \\perp (SAC)$ và tính BH.",
+        "Ý b: Dựng $AM \\perp BC$ và $AK \\perp SM$, chứng minh $AK \\perp (SBC)$ và áp dụng hệ thức lượng.",
+        "Ý c: Dựng hình bình hành ABCD để có $AB // (SCD)$, quy về khoảng cách từ A đến (SCD)."
+      ],
+      "methods": [
+        {
+          "method_name": "Dựng đường vuông góc và sử dụng mặt phẳng phụ song song",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khoảng cách từ B đến (SAC)",
+              "sub_question": "a",
+              "step_description": "Kẻ $BH \\perp AC \\implies BH \\perp (SAC)$. Tính $BH = \\frac{a\\sqrt{3}}{2}$.",
+              "expected_outcome": "$d(B, (SAC)) = \\frac{a\\sqrt{3}}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính khoảng cách từ A đến (SBC)",
+              "sub_question": "b",
+              "step_description": "Kẻ $AM \\perp BC, AK \\perp SM \\implies AK \\perp (SBC)$. Tính $\\frac{1}{AK^2} = \\frac{1}{SA^2} + \\frac{1}{AM^2} \\implies AK = 2a\\sqrt{\\frac{3}{19}}$.",
+              "expected_outcome": "$d(A, (SBC)) = 2a\\sqrt{\\frac{3}{19}}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính khoảng cách giữa AB và SC",
+              "sub_question": "c",
+              "step_description": "Dựng $AB // CD \\implies d(AB, SC) = d(A, (SCD))$. Kẻ $AN \\perp CD, AQ \\perp SN \\implies AQ \\perp (SCD)$, tính $AQ = 2a\\sqrt{\\frac{3}{19}}$.",
+              "expected_outcome": "$d(AB, SC) = 2a\\sqrt{\\frac{3}{19}}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không chứng minh AK vuông góc với (SBC) mà áp dụng luôn hệ thức lượng.",
+        "Dựng sai mặt phẳng song song chứa SC trong ý c."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B26_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 26: Khoảng cách",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-29-trang-38-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "mặt bên vuông góc đáy",
+        "tam giác đều vuông góc đáy",
+        "khoảng cách từ điểm đến mặt phẳng",
+        "khoảng cách giữa hai đường thẳng chéo nhau"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 26: Khoảng cách. Bài 7.29: S.ABC có đáy ABC vuông tại A, góc ABC = 60, tam giác SBC đều cạnh a nằm trong mp vuông góc đáy. Tính khoảng cách: từ S đến (ABC); từ B đến (SAC); giữa AB và SC."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác vuông tại $A$, góc $ABC$ bằng $60^\\circ$, biết tam giác $SBC$ đều cạnh $a$ và nằm trong mặt phẳng vuông góc với mặt phẳng $(ABC)$. Tính theo $a$ khoảng cách:\na) Từ điểm $S$ đến mặt phẳng $(ABC)$.\nb) Từ điểm $B$ đến mặt phẳng $(SAC)$.\nc) Giữa hai đường thẳng $AB$ và $SC$.",
+      "official_solution": "a) Kẻ $SH \\perp BC$ tại $H$. Vì $(SBC) \\perp (ABC)$ theo giao tuyến $BC$ nên $SH \\perp (ABC)$.\nDo đó $d(S, (ABC)) = SH$.\nVì tam giác $SBC$ đều cạnh $a$ có $SH$ là đường cao nên $SH = \\frac{a\\sqrt{3}}{2}$.\nVậy $d(S, (ABC)) = \\frac{a\\sqrt{3}}{2}$.\nb) Vì tam giác $SBC$ đều nên $H$ là trung điểm của $BC$.\nKẻ $HK \\perp AC$ tại $K$, vì $SH \\perp AC$ nên $AC \\perp (SHK)$.\nKẻ $HQ \\perp SK$ tại $Q \\implies HQ \\perp (SAC)$.\nDo đó $d(H, (SAC)) = HQ$.\nTrong tam giác vuông $ABC$ vuông tại $A$: $AB = BC \\cdot \\cos 60^\\circ = \\frac{a}{2}$.\nVì $HK // AB$ và $H$ là trung điểm $BC$ nên $HK = \\frac{AB}{2} = \\frac{a}{4}$.\nXét tam giác $SHK$ vuông tại $H$, có đường cao $HQ$:\n$\\frac{1}{HQ^2} = \\frac{1}{SH^2} + \\frac{1}{HK^2} = \\frac{4}{3a^2} + \\frac{16}{a^2} = \\frac{52}{3a^2} \\implies HQ = \\frac{a\\sqrt{39}}{26}$.\nVì $H$ là trung điểm $BC$ nên $d(B, (SAC)) = 2 \\cdot d(H, (SAC)) = 2HQ = \\frac{a\\sqrt{39}}{13}$.\nc) Dựng hình chữ nhật $ABMC$ có $MC // AB$, suy ra $AB // (SCM)$ chứa $SC$.\nDo đó $d(AB, SC) = d(AB, (SCM)) = d(B, (SCM)) = 2 \\cdot d(H, (SCM))$.\nKẻ $HN \\perp CM$ tại $N$, vì $SH \\perp CM$ nên $CM \\perp (SHN)$.\nKẻ $HE \\perp SN$ tại $E \\implies HE \\perp (SCM)$, do đó $d(H, (SCM)) = HE$.\nTrong tam giác vuông $ABC$: $AC = BC \\cdot \\sin 60^\\circ = \\frac{a\\sqrt{3}}{2} \\implies BM = AC = \\frac{a\\sqrt{3}}{2}$.\nVì $HN$ là đường trung bình của tam giác $BCM$ nên $HN = \\frac{BM}{2} = \\frac{a\\sqrt{3}}{4}$.\nXét tam giác $SHN$ vuông tại $H$, có đường cao $HE$:\n$\\frac{1}{HE^2} = \\frac{1}{SH^2} + \\frac{1}{HN^2} = \\frac{4}{3a^2} + \\frac{16}{3a^2} = \\frac{20}{3a^2} \\implies HE = \\frac{a\\sqrt{15}}{10}$.\nVậy $d(AB, SC) = 2HE = \\frac{a\\sqrt{15}}{5}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách từ chân đường cao đến mặt phẳng, tỉ số khoảng cách giữa các điểm trên đoạn thẳng, khoảng cách hai đường thẳng chéo nhau qua mặt phẳng song song.",
+      "final_answer": "a) $d(S, (ABC)) = \\frac{a\\sqrt{3}}{2}$; b) $d(B, (SAC)) = \\frac{a\\sqrt{39}}{13}$; c) $d(AB, SC) = \\frac{a\\sqrt{15}}{5}$",
+      "strategy_steps": [
+        "Ý a: Chứng minh đường cao SH của tam giác đều SBC vuông góc (ABC).",
+        "Ý b: Dựng hình chiếu từ trung điểm H lên (SAC) qua HK và HQ, rồi nhân đôi để được khoảng cách từ B.",
+        "Ý c: Dựng hình chữ nhật ABMC để có $AB // (SCM)$, quy về $2 \\cdot d(H, (SCM))$ và tính đường cao HE."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp khoảng cách từ chân đường cao và đổi điểm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khoảng cách từ S đến (ABC)",
+              "sub_question": "a",
+              "step_description": "Chứng minh $SH \\perp (ABC)$ với H là trung điểm BC. Tính $SH = \\frac{a\\sqrt{3}}{2}$.",
+              "expected_outcome": "$d(S, (ABC)) = \\frac{a\\sqrt{3}}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính khoảng cách từ B đến (SAC)",
+              "sub_question": "b",
+              "step_description": "Dựng $HK \\perp AC, HQ \\perp SK \\implies HQ \\perp (SAC)$. Tính $HQ = \\frac{a\\sqrt{39}}{26}$, suy ra $d(B, (SAC)) = 2HQ = \\frac{a\\sqrt{39}}{13}$.",
+              "expected_outcome": "$d(B, (SAC)) = \\frac{a\\sqrt{39}}{13}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính khoảng cách giữa AB và SC",
+              "sub_question": "c",
+              "step_description": "Dựng hình chữ nhật ABMC, kẻ $HN \\perp CM, HE \\perp SN \\implies HE \\perp (SCM)$. Tính $HE = \\frac{a\\sqrt{15}}{10}$ và kết luận $d(AB, SC) = 2HE = \\frac{a\\sqrt{15}}{5}$.",
+              "expected_outcome": "$d(AB, SC) = \\frac{a\\sqrt{15}}{5}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên nhân đôi khoảng cách khi đổi từ điểm H sang điểm B.",
+        "Tính sai độ dài các cạnh AB hoặc AC của tam giác vuông ABC."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B26_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 26: Khoảng cách",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-30-trang-38-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình hộp chữ nhật",
+        "khoảng cách từ điểm đến mặt phẳng",
+        "khoảng cách giữa hai đường thẳng chéo nhau",
+        "hệ thức lượng tam giác vuông"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 26: Khoảng cách. Bài 7.30: Hình hộp chữ nhật ABCD.A'B'C'D' có AB = a, AD = a căn 2, AA' = a căn 3. Tính khoảng cách: từ A đến (BDD'B'); giữa BD và CD'."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB = a$, $AD = a\\sqrt{2}$, $AA' = a\\sqrt{3}$. Tính theo $a$ khoảng cách:\na) Từ điểm $A$ đến mặt phẳng $(BDD'B')$.\nb) Giữa hai đường thẳng $BD$ và $CD'$.",
+      "official_solution": "a) Kẻ $AH \\perp BD$ tại $H$.\nDo $DD' \\perp (ABCD) \\implies DD' \\perp AH$, kết hợp $AH \\perp BD$ suy ra $AH \\perp (BDD'B')$.\nDo đó $d(A, (BDD'B')) = AH$.\nXét tam giác $ABD$ vuông tại $A$, có đường cao $AH$:\n$\\frac{1}{AH^2} = \\frac{1}{AB^2} + \\frac{1}{AD^2} = \\frac{1}{a^2} + \\frac{1}{2a^2} = \\frac{3}{2a^2} \\implies AH = \\frac{a\\sqrt{6}}{3}$.\nVậy $d(A, (BDD'B')) = \\frac{a\\sqrt{6}}{3}$.\nb) Ta có $A'D' // BC$ và $A'D' = BC$ nên $BCD'A'$ là hình bình hành $\\implies CD' // A'B$.\nSuy ra $CD' // (A'BD)$ chứa $BD$.\nDo đó $d(BD, CD') = d(CD', (A'BD)) = d(C, (A'BD))$.\nVì $ABCD$ là hình chữ nhật nên $AC$ cắt $BD$ tại trung điểm mỗi đường, do đó $d(C, (A'BD)) = d(A, (A'BD))$.\nKẻ $AK \\perp A'H$ tại $K$.\nVì $AA' \\perp (ABCD) \\implies AA' \\perp BD$, kết hợp $AH \\perp BD$ suy ra $BD \\perp (A'AH) \\implies BD \\perp AK$.\nVì $AK \\perp A'H$ và $AK \\perp BD$ nên $AK \\perp (A'BD)$.\nDo đó $d(A, (A'BD)) = AK$.\nXét tam giác $A'AH$ vuông tại $A$, có đường cao $AK$:\n$\\frac{1}{AK^2} = \\frac{1}{AA'^2} + \\frac{1}{AH^2} = \\frac{1}{3a^2} + \\frac{3}{2a^2} = \\frac{11}{6a^2} \\implies AK = \\frac{a\\sqrt{66}}{11}$.\nVậy $d(BD, CD') = \\frac{a\\sqrt{66}}{11}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách trong hình hộp chữ nhật, phương pháp quy đổi khoảng cách qua tâm đáy, dựng đường vuông góc chung qua mặt phẳng song song.",
+      "final_answer": "a) $d(A, (BDD'B')) = \\frac{a\\sqrt{6}}{3}$; b) $d(BD, CD') = \\frac{a\\sqrt{66}}{11}$",
+      "strategy_steps": [
+        "Ý a: Kẻ $AH \\perp BD$, chứng minh $AH \\perp (BDD'B')$ và tính AH theo hệ thức lượng tam giác vuông.",
+        "Ý b: Chứng minh $CD' // (A'BD)$, quy về $d(C, (A'BD)) = d(A, (A'BD))$, kẻ $AK \\perp A'H$ và tính AK."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng đường cao tam giác vuông và mặt phẳng song song",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khoảng cách từ A đến (BDD'B')",
+              "sub_question": "a",
+              "step_description": "Kẻ $AH \\perp BD \\implies AH \\perp (BDD'B')$. Tính $\\frac{1}{AH^2} = \\frac{1}{a^2} + \\frac{1}{2a^2} \\implies AH = \\frac{a\\sqrt{6}}{3}$.",
+              "expected_outcome": "$d(A, (BDD'B')) = \\frac{a\\sqrt{6}}{3}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính khoảng cách giữa BD và CD'",
+              "sub_question": "b",
+              "step_description": "Chỉ ra $CD' // (A'BD) \\implies d(BD, CD') = d(A, (A'BD))$. Kẻ $AK \\perp A'H \\implies AK \\perp (A'BD)$, tính $\\frac{1}{AK^2} = \\frac{1}{AA'^2} + \\frac{1}{AH^2} \\implies AK = \\frac{a\\sqrt{66}}{11}$.",
+              "expected_outcome": "$d(BD, CD') = \\frac{a\\sqrt{66}}{11}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn điểm C với điểm A khi đổi khoảng cách qua giao điểm AC và BD.",
+        "Cộng nhầm phân số khi tính $\\frac{1}{AK^2}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B26_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 26: Khoảng cách",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-31-trang-38-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình lăng trụ đứng",
+        "đáy tam giác vuông",
+        "khoảng cách từ điểm đến đường thẳng",
+        "khoảng cách giữa hai đường thẳng chéo nhau"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 26: Khoảng cách. Bài 7.31: Lăng trụ đứng ABC.A'B'C' có đáy ABC vuông tại A, AB = AC = AA' = a. Tính khoảng cách: từ A đến B'C'; giữa BC và AB'."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình lăng trụ đứng $ABC.A'B'C'$ có đáy $ABC$ là tam giác vuông tại $A$ và $AB = AC = AA' = a$. Tính theo $a$ khoảng cách:\na) Từ điểm $A$ đến đường thẳng $B'C'$.\nb) Giữa hai đường thẳng $BC$ và $AB'$.",
+      "official_solution": "a) Hạ $AH \\perp B'C'$ tại $H$, khi đó $d(A, B'C') = AH$.\nTrong tam giác vuông $ABB'$ vuông tại $B$: $AB' = \\sqrt{a^2 + a^2} = a\\sqrt{2}$.\nTrong tam giác vuông $ACC'$ vuông tại $C$: $AC' = \\sqrt{a^2 + a^2} = a\\sqrt{2}$.\nTrong tam giác vuông $ABC$ vuông tại $A$: $B'C' = BC = \\sqrt{a^2 + a^2} = a\\sqrt{2}$.\nDo đó tam giác $AB'C'$ là tam giác đều cạnh $a\\sqrt{2}$.\nVì $AH$ là đường cao của tam giác đều $AB'C'$ nên:\n$AH = \\frac{AB'\\sqrt{3}}{2} = \\frac{a\\sqrt{2} \\cdot \\sqrt{3}}{2} = \\frac{a\\sqrt{6}}{2}$.\nVậy $d(A, B'C') = \\frac{a\\sqrt{6}}{2}$.\nb) Vì $BCC'B'$ là hình chữ nhật nên $BC // B'C' \\implies BC // (AB'C')$ chứa $AB'$.\nDo đó $d(BC, AB') = d(BC, (AB'C')) = d(C, (AB'C'))$.\nDo $ACC'A'$ là hình chữ nhật nên đường chéo $CA'$ cắt $AC'$ tại trung điểm, suy ra $d(C, (AB'C')) = d(A', (AB'C'))$.\nXét tứ diện vuông $A'.AB'C'$ có ba cạnh $A'A, A'B', A'C'$ đôi một vuông góc và đều bằng $a$.\nGọi $h = d(A', (AB'C'))$, áp dụng hệ thức lượng cho tứ diện vuông:\n$\\frac{1}{h^2} = \\frac{1}{A'A^2} + \\frac{1}{A'B'^2} + \\frac{1}{A'C'^2} = \\frac{1}{a^2} + \\frac{1}{a^2} + \\frac{1}{a^2} = \\frac{3}{a^2} \\implies h = \\frac{a\\sqrt{3}}{3}$.\nVậy $d(BC, AB') = \\frac{a\\sqrt{3}}{3}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách từ một điểm đến đường thẳng trong tam giác đều; khoảng cách giữa hai đường thẳng chéo nhau qua tứ diện vuông.",
+      "final_answer": "a) $d(A, B'C') = \\frac{a\\sqrt{6}}{2}$; b) $d(BC, AB') = \\frac{a\\sqrt{3}}{3}$",
+      "strategy_steps": [
+        "Ý a: Chứng minh tam giác AB'C' đều với ba cạnh bằng $a\\sqrt{2}$, tính đường cao AH.",
+        "Ý b: Nhận xét $BC // (AB'C')$, đổi khoảng cách từ C về A' qua tâm hình chữ nhật, áp dụng công thức đường cao tứ diện vuông đỉnh A'."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tính chất tam giác đều và hệ thức lượng tứ diện vuông",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khoảng cách từ A đến B'C'",
+              "sub_question": "a",
+              "step_description": "Chứng minh $\\triangle AB'C'$ đều cạnh $a\\sqrt{2}$. Đường cao $AH = \\frac{a\\sqrt{2} \\cdot \\sqrt{3}}{2} = \\frac{a\\sqrt{6}}{2}$.",
+              "expected_outcome": "$d(A, B'C') = \\frac{a\\sqrt{6}}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính khoảng cách giữa BC và AB'",
+              "sub_question": "b",
+              "step_description": "Chỉ ra $BC // (AB'C') \\implies d(BC, AB') = d(A', (AB'C'))$. Áp dụng hệ thức lượng tứ diện vuông $A'.AB'C'$ tính được $h = \\frac{a\\sqrt{3}}{3}$.",
+              "expected_outcome": "$d(BC, AB') = \\frac{a\\sqrt{3}}{3}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nhận ra tam giác AB'C' là tam giác đều.",
+        "Quên chứng minh ba cạnh A'A, A'B', A'C' đôi một vuông góc trước khi dùng công thức tứ diện vuông."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B26_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 26: Khoảng cách",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-32-trang-38-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "bài toán thực tế",
+        "mái nhà nghiêng",
+        "cột vuông góc mái nhà",
+        "góc giữa đường thẳng và mặt phẳng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 26: Khoảng cách. Bài 7.32: Trên mái nhà nghiêng 30 độ so với mặt đất, dựng chiếc cột vuông góc với mái nhà. Hỏi chiếc cột tạo với mặt phẳng nằm ngang một góc bao nhiêu độ? Vì sao?"
+    },
+    "raw_data": {
+      "raw_problem": "Trên một mái nhà nghiêng $30^\\circ$ so với mặt phẳng nằm ngang, người ta dựng một chiếc cột vuông góc với mái nhà. Hỏi chiếc cột tạo với mặt phẳng nằm ngang một góc bao nhiêu độ? Vì sao?",
+      "official_solution": "Gọi $(P)$ là mặt phẳng mái nhà, $(Q)$ là mặt phẳng nằm ngang, và $c$ là giao tuyến của $(P)$ và $(Q)$.\nLấy điểm $D$ trên mái nhà, kẻ đường thẳng $AD$ nằm trong $(P)$ và vuông góc với giao tuyến $c$ tại $A$.\nChiếc cột là đường thẳng $d$ vuông góc với mái nhà $(P)$ tại $D$, nên $d$ nằm trong mặt phẳng vuông góc với giao tuyến $c$.\nGọi $AE$ là đường thẳng nằm trong mặt phẳng ngang $(Q)$ và vuông góc với $c$ tại $A$.\nKhi đó góc giữa mái nhà $(P)$ và mặt đất $(Q)$ là góc $\\widehat{DAE} = 30^\\circ$.\nChiếc cột $d$ cắt đường thẳng $AE$ tại $E$, tạo thành tam giác $ADE$ vuông tại $D$.\nHình chiếu vuông góc của chiếc cột $DE$ trên mặt phẳng nằm ngang $(Q)$ nằm trên đường thẳng $AE$.\nDo đó góc giữa chiếc cột và mặt phẳng nằm ngang là góc $\\widehat{DEA}$.\nTrong tam giác vuông $ADE$ vuông tại $D$, ta có:\n$\\widehat{DEA} = 90^\\circ - \\widehat{DAE} = 90^\\circ - 30^\\circ = 60^\\circ$.\nVậy chiếc cột tạo với mặt phẳng nằm ngang một góc $60^\\circ$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa góc của hai mặt phẳng và góc tạo bởi đường vuông góc với một trong hai mặt phẳng.",
+      "final_answer": "Chiếc cột tạo với mặt phẳng nằm ngang một góc $60^\\circ$",
+      "strategy_steps": [
+        "Thiết lập mặt phẳng tiết diện vuông góc với giao tuyến của mái nhà và mặt phẳng nằm ngang.",
+        "Xác định tam giác vuông ADE vuông tại D (chân cột trên mái nhà), có góc DAE = 30 độ là góc nghiêng của mái nhà.",
+        "Góc tạo bởi chiếc cột và mặt phẳng nằm ngang là góc phụ với góc 30 độ trong tam giác vuông ADE, bằng 60 độ."
+      ],
+      "methods": [
+        {
+          "method_name": "Mô hình hóa hình học không gian qua mặt phẳng vuông góc giao tuyến",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Mô hình hóa hình học và xác định tam giác vuông ADE",
+              "step_description": "Xét mặt phẳng vuông góc với giao tuyến của mái nhà và mặt ngang, cắt mái nhà theo AD và mặt ngang theo AE. Chiếc cột DE vuông góc với AD tại D. Góc nghiêng mái nhà là $\\widehat{DAE} = 30^\\circ$.",
+              "expected_outcome": "Xác lập tam giác ADE vuông tại D có $\\widehat{DAE} = 30^\\circ$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính góc giữa chiếc cột và mặt phẳng nằm ngang",
+              "step_description": "Chỉ ra góc giữa cột DE và mặt phẳng ngang là góc $\\widehat{DEA}$. Tính $\\widehat{DEA} = 90^\\circ - 30^\\circ = 60^\\circ$.",
+              "expected_outcome": "Góc cần tìm bằng $60^\\circ$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn góc cần tìm là 30 độ thay vì góc phụ 60 độ.",
+        "Lập luận thiếu căn cứ hình chiếu vuông góc lên mặt phẳng nằm ngang."
+      ]
+    }
+  }
+]

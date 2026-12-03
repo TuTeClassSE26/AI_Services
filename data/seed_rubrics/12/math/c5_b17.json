@@ -1,0 +1,549 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B17_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-21-trang-34-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 17: Phương trình mặt cầu",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho hai điểm A(2; 1; 1), B(2; 1; 3). a) Viết phương trình mặt cầu đường kính AB. b) Viết phương trình mặt cầu (S) có tâm là gốc tọa độ O(0; 0; 0) và mặt cầu (S) đi qua A.",
+      "official_solution": "a) Gọi I(x; y; z) là trung điểm của AB, ta có: $x=\\frac{2+2}{2}=2$, $y=\\frac{1+1}{2}=1$, $z=\\frac{1+3}{2}=2$ ⇒ I(2; 1; 2). Mặt cầu đường kính AB có tâm là I(2; 1; 2) và bán kính R = IA. IA = $\\sqrt{(2−2)^{2}+(1−1)^{2}+(2−1)^{2}}$ = 1. Vậy phương trình mặt cầu đường kính AB là: $(x – 2)^{2} + (y – 1)^{2} + (z – 2)^{2} = 1^{2}$. ⇔ $(x – 2)^{2} + (y – 1)^{2} + (z – 2)^{2} = 1$. b) Mặt cầu (S) tâm O và đi qua A có bán kính R = OA. OA = $\\sqrt{(2−0)^{2}+(1−0)^{2}+(1−0)^{2}}$ = $\\sqrt{6}$. Vậy phương trình mặt cầu (S) là: $(x – 0)^{2} + (y – 0)^{2} + (z – 0)^{2} = (\\sqrt{6})^{2}$. ⇔ $x^{2} + y^{2} + z^{2} = 6$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình mặt cầu trong không gian",
+      "final_answer": "$a)$ (x – 2)^{2} + (y – 1)^{2} + (z – 2)^{2} = 1; $b)$ x^{2} + y^{2} + z^{2} = 6.",
+      "strategy_steps": [
+        "Bước 1: Tính tọa độ trung điểm I của đoạn thẳng AB.",
+        "Bước 2: Tính bán kính R của mặt cầu đường kính AB.",
+        "Bước 3: Viết phương trình mặt cầu đường kính AB.",
+        "Bước 4: Tính bán kính R của mặt cầu (S) đi qua A.",
+        "Bước 5: Viết phương trình mặt cầu (S) có tâm O."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính toán phương trình mặt cầu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tọa độ trung điểm I",
+              "expected_outcome": "I(2; 1; 2)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính bán kính R của mặt cầu đường kính AB",
+              "expected_outcome": "R = 1",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Viết phương trình mặt cầu đường kính AB",
+              "expected_outcome": "(x – 2)^{2} + (y – 1)^{2} + (z – 2)^{2} = 1",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính bán kính R của mặt cầu (S) đi qua A",
+              "expected_outcome": "R = \\sqrt{6}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Viết phương trình mặt cầu (S) có tâm O",
+              "expected_outcome": "x^{2} + y^{2} + z^{2} = 6",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính tọa độ trung điểm.",
+        "Tính sai bán kính mặt cầu.",
+        "Viết sai phương trình mặt cầu."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình mặt cầu",
+        "đường kính",
+        "tâm mặt cầu",
+        "toán 12"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Phương trình mặt cầu. Yêu cầu chính của bài toán là viết phương trình mặt cầu đường kính AB và mặt cầu có tâm O đi qua A. Phương pháp giải then chốt là tính toán tọa độ trung điểm và bán kính."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B17_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-22-trang-34-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 17: Phương trình mặt cầu",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho điểm I(2; −1; 2) và mặt phẳng (P): x + 2y + 2z – 10 = 0. Viết phương trình mặt cầu (S) có tâm I và tiếp xúc với mặt phẳng (P).",
+      "official_solution": "Do mặt cầu (S) tiếp xúc với mặt phẳng (P) nên R = d(I, (P)). Ta có: R = d(I, (P)) = \\frac{2+2.(−1)+2.2−10}{\\sqrt{1^{2}+2^{2}+2^{2}}} = 2. Vậy phương trình mặt cầu (S) là: (x – 2) ^{2} + (y + 1) ^{2} + (z – 2) ^{2} = 2 ^{2}. ⇔ (x – 2) ^{2} + (y + 1) ^{2} + (z – 2) ^{2} = 4."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình mặt cầu trong không gian.",
+      "final_answer": "$S: (x - 2)^{2} + (y + 1)^{2} + (z - 2)^{2} = 4$.",
+      "strategy_steps": [
+        "Bước 1: Tính khoảng cách từ điểm I đến mặt phẳng (P) để xác định bán kính R.",
+        "Bước 2: Viết phương trình mặt cầu với tâm I và bán kính R."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính khoảng cách từ điểm đến mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khoảng cách d(I, (P))",
+              "expected_outcome": "R = 2",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết phương trình mặt cầu",
+              "expected_outcome": "(x - 2)^{2} + (y + 1)^{2} + (z - 2)^{2} = 4",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính khoảng cách từ điểm đến mặt phẳng.",
+        "Sai sót trong việc viết phương trình mặt cầu."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình mặt cầu",
+        "khoảng cách từ điểm đến mặt phẳng",
+        "toán 12"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Phương trình mặt cầu. Yêu cầu chính của bài toán: Viết phương trình mặt cầu có tâm I và tiếp xúc với mặt phẳng (P). Phương pháp giải then chốt: Tính khoảng cách từ điểm đến mặt phẳng."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B17_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-23-trang-34-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 17: Phương trình mặt cầu",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "mặt cầu",
+        "tâm mặt cầu",
+        "bán kính mặt cầu",
+        "điểm trong mặt cầu"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 17: Phương trình mặt cầu. Yêu cầu xác định tâm và bán kính mặt cầu, chứng minh điểm nằm trong mặt cầu. Phương pháp giải then chốt là sử dụng công thức mặt cầu và khoảng cách giữa hai điểm."
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho mặt cầu (S): (x – 1) ^{2} + y ^{2} + (z + 2) ^{2} = 9 và điểm A(2; 2; −1). a) Xác định tâm I và bán kính R của mặt cầu (S). b) Chứng minh rằng điểm A nằm trong mặt cầu (S).",
+      "official_solution": "a) Ta có (S): (x – 1) ^{2} + y ^{2} + (z + 2) ^{2} = 9 \\Rightarrow (x – 1) ^{2} + (y – 0) ^{2} + (z – (−2)) ^{2} = 3 ^{2}. Vậy mặt cầu (S) có tâm I(1; 0; −2) và bán kính R = 3. b) Ta có: IA = \\sqrt{(2−1)^{2}+(2−0)^{2}+(-1+2)^{2}} = \\sqrt{6} < 3. Do đó, điểm A nằm trong mặt cầu (S)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình mặt cầu và khoảng cách giữa hai điểm.",
+      "final_answer": "$a)$ Tâm I(1; 0; −2) và bán kính R = 3; $b)$ Điểm A nằm trong mặt cầu (S).",
+      "strategy_steps": [
+        "Bước 1: Xác định tâm và bán kính của mặt cầu từ phương trình.",
+        "Bước 2: Tính khoảng cách từ điểm A đến tâm I.",
+        "Bước 3: So sánh khoảng cách với bán kính để xác định vị trí của điểm A."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xác định tâm và bán kính mặt cầu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định tâm I",
+              "expected_outcome": "I(1; 0; −2)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định bán kính R",
+              "expected_outcome": "R = 3",
+              "is_mandatory": true
+            }
+          ]
+        },
+        {
+          "method_id": "M02",
+          "method_name": "Chứng minh điểm nằm trong mặt cầu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khoảng cách IA",
+              "expected_outcome": "IA = \\sqrt{6}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "So sánh với bán kính",
+              "expected_outcome": "IA < R",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các tọa độ khi tính khoảng cách.",
+        "Không xác định đúng tâm và bán kính từ phương trình mặt cầu."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B17_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-24-trang-34-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 17: Phương trình mặt cầu",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, phương trình nào trong các phương trình sau là phương trình của một mặt cầu? Xác định tâm và bán kính của mặt cầu đó.\n\na) x ^{2} + y ^{2} + z ^{2} + 2x – 4z + 2 = 0.\n\nb) x ^{2} + y ^{2} + z ^{2} – 2x + 2y + 2z + 7 = 0.\n\nc) 3x ^{2} + 3y ^{2} + 3z ^{2} + 12x – 6y + 6z + 2 = 0.",
+      "official_solution": "a) Phương trình có các hệ số a = −1, b = 0, c = 2 và d = 2.\n⇒ a ^{2} + b ^{2} + c ^{2} – d = (−1) ^{2} + 0 ^{2} + 2 ^{2} – 2 = 3 > 0.\nDo đó, phương trình đã cho là phương trình mặt cầu, hơn nữa mặt cầu có tâm là I(−1; 0; 2) và bán kính R = \\sqrt{3}.\n\nb) Phương trình có các hệ số a = 1, b = −1, c = −1 và d = 7.\n⇒ a ^{2} + b ^{2} + c ^{2} – d = 1 ^{2} + (−1) ^{2} + (−1) ^{2} – 7 = −4 < 0.\nDo đó, phương trình đã cho không phải là phương trình mặt cầu.\n\nc) Ta có: 3x ^{2} + 3y ^{2} + 3z ^{2} + 12x – 6y + 6z + 2 = 0.\n⇔ x ^{2} + y ^{2} + z ^{2} + 4x – 2y + 2z + \\frac{2}{3} = 0.\nPhương trình có các hệ số: a = −2, b = 1, c = −1 và d = \\frac{2}{3}.\n⇒ a ^{2} + b ^{2} + c ^{2} – d = (−2) ^{2} + 1 ^{2} + (−1) ^{2} − \\frac{2}{3} = \\frac{16}{3} > 0.\nDo đó, phương trình đã cho là phương trình mặt cầu có tâm I(−2; 1; −1) và R = \\frac{4\\sqrt{3}}{3}.",
+      "distilled_rubric": {
+        "core_concept": "Phương trình mặt cầu trong không gian Oxyz.",
+        "final_answer": "$a)$ Mặt cầu có tâm I(−1; 0; 2) và bán kính R = \\sqrt{3}; $b)$ Không phải là mặt cầu; $c)$ Mặt cầu có tâm I(−2; 1; −1) và R = \\frac{4\\sqrt{3}}{3}$.",
+        "strategy_steps": [
+          "Bước 1: Xác định các hệ số a, b, c, d từ phương trình.",
+          "Bước 2: Tính giá trị a^2 + b^2 + c^2 - d.",
+          "Bước 3: Dựa vào kết quả để xác định xem phương trình có phải là mặt cầu hay không.",
+          "Bước 4: Nếu là mặt cầu, xác định tâm và bán kính."
+        ],
+        "methods": [
+          {
+            "method_id": "M01",
+            "method_name": "Kiểm tra phương trình mặt cầu",
+            "checkpoints": [
+              {
+                "step_order": 1,
+                "name": "Kiểm tra ý a",
+                "expected_outcome": "Mặt cầu có tâm I(−1; 0; 2) và bán kính R = \\sqrt{3}",
+                "is_mandatory": true
+              },
+              {
+                "step_order": 2,
+                "name": "Kiểm tra ý b",
+                "expected_outcome": "Không phải là mặt cầu",
+                "is_mandatory": true
+              },
+              {
+                "step_order": 3,
+                "name": "Kiểm tra ý c",
+                "expected_outcome": "Mặt cầu có tâm I(−2; 1; −1) và bán kính R = \\frac{4\\sqrt{3}}{3}",
+                "is_mandatory": true
+              }
+            ]
+          }
+        ],
+        "common_pitfalls": [
+          "Nhầm lẫn giữa các hệ số a, b, c, d.",
+          "Tính sai giá trị a^2 + b^2 + c^2 - d.",
+          "Không xác định đúng tâm và bán kính của mặt cầu."
+        ]
+      },
+      "search_context": {
+        "keywords": [
+          "phương trình mặt cầu",
+          "tâm mặt cầu",
+          "bán kính mặt cầu",
+          "phương trình không gian"
+        ],
+        "embedding_text": "Môn: Toán 12. Bài 17: Phương trình mặt cầu. Yêu cầu xác định phương trình nào là mặt cầu và tìm tâm, bán kính. Phương pháp giải then chốt là kiểm tra các hệ số và tính toán giá trị liên quan."
+      }
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình mặt cầu",
+        "tâm và bán kính mặt cầu",
+        "điều kiện là phương trình mặt cầu",
+        "Oxyz"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 17: Phương trình mặt cầu. Xác định phương trình nào là phương trình mặt cầu trong không gian Oxyz và tìm tọa độ tâm, bán kính. Phương pháp: Đưa về dạng x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0 và kiểm tra điều kiện a^2 + b^2 + c^2 - d > 0."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình $x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0$ là phương trình mặt cầu khi và chỉ khi $a^2 + b^2 + c^2 - d > 0$, với tâm $I(a; b; c)$ và bán kính $R = \\sqrt{a^2 + b^2 + c^2 - d}$.",
+      "final_answer": "$a)$ Là phương trình mặt cầu tâm $I(-1; 0; 2)$, bán kính $R = \\sqrt{3}$; $b)$ Không là phương trình mặt cầu; $c)$ Là phương trình mặt cầu tâm $I(-2; 1; -1)$, bán kính $R = \\frac{4}{\\sqrt{3}} = \\frac{4\\sqrt{3}}{3}$.",
+      "strategy_steps": [
+        "Bước 1: Xác định các hệ số a, b, c, d của phương trình ở ý a và kiểm tra điều kiện $a^2 + b^2 + c^2 - d > 0$. Kết luận tâm và bán kính.",
+        "Bước 2: Xác định các hệ số a, b, c, d của phương trình ở ý b và tính $a^2 + b^2 + c^2 - d$. Kết luận phương trình không phải mặt cầu do giá trị âm.",
+        "Bước 3: Chia hai vế phương trình ở ý c cho 3 để đưa về dạng chuẩn, xác định hệ số a, b, c, d, kiểm tra điều kiện và kết luận tâm, bán kính."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Kiểm tra điều kiện phương trình mặt cầu dạng khai triển",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Có $a = -1, b = 0, c = 2, d = 2$. Ta có $a^2 + b^2 + c^2 - d = (-1)^2 + 0^2 + 2^2 - 2 = 3 > 0$. Vậy đây là phương trình mặt cầu tâm $I(-1; 0; 2)$, bán kính $R = \\sqrt{3}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Có $a = 1, b = -1, c = -1, d = 7$. Ta có $a^2 + b^2 + c^2 - d = 1^2 + (-1)^2 + (-1)^2 - 7 = -4 < 0$. Do đó phương trình đã cho không phải là phương trình mặt cầu.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "Chia hai vế cho 3: $x^2 + y^2 + z^2 + 4x - 2y + 2z + \\frac{2}{3} = 0$. Có $a = -2, b = 1, c = -1, d = \\frac{2}{3}$. Ta có $a^2 + b^2 + c^2 - d = (-2)^2 + 1^2 + (-1)^2 - \\frac{2}{3} = \\frac{16}{3} > 0$. Vậy đây là phương trình mặt cầu tâm $I(-2; 1; -1)$, bán kính $R = \\sqrt{\\frac{16}{3}} = \\frac{4\\sqrt{3}}{3}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên chia hệ số cho 3 ở ý c trước khi tìm a, b, c, d.",
+        "Xác định sai dấu của tọa độ tâm (nhầm $a, b, c$ với $-a, -b, -c$).",
+        "Tính sai biểu thức $a^2 + b^2 + c^2 - d$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B17_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-25-trang-34-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 17: Phương trình mặt cầu",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho hai điểm A(1; 2; 1) và B(−1; −2; 3). Viết phương trình mặt cầu (S) có tâm I thuộc trục Ox và (S) đi qua hai điểm A và B.",
+      "official_solution": "Theo đề bài, tâm I thuộc trục Ox nên I(x; 0; 0). (S) đi qua hai điểm A và B nên IA = IB. \\Rightarrow (x - 1) ^{2} + (0 - 2) ^{2} + (0 - 1) ^{2} = (x + 1) ^{2} + (0 + 2) ^{2} + (0 - 3) ^{2} \\Rightarrow x ^{2} - 2x + 6 = x ^{2} + 2x + 14 \\Leftrightarrow x = -2. Do đó, tâm I(-2; 0; 0) và bán kính IA = \\sqrt{14}. Phương trình mặt cầu cần tìm là: (x + 2) ^{2} + y ^{2} + z ^{2} = 14."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình mặt cầu trong không gian.",
+      "final_answer": "$a)$ (x + 2) ^{2} + y ^{2} + z ^{2} = 14.",
+      "strategy_steps": [
+        "Bước 1: Xác định tọa độ tâm I của mặt cầu.",
+        "Bước 2: Thiết lập phương trình mặt cầu dựa trên điều kiện IA = IB.",
+        "Bước 3: Giải phương trình để tìm tọa độ tâm và bán kính.",
+        "Bước 4: Viết phương trình mặt cầu theo dạng chuẩn."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải phương trình mặt cầu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định tọa độ tâm I",
+              "expected_outcome": "I(x; 0; 0)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thiết lập phương trình IA = IB",
+              "expected_outcome": "(x - 1) ^{2} + (0 - 2) ^{2} + (0 - 1) ^{2} = (x + 1) ^{2} + (0 + 2) ^{2} + (0 - 3) ^{2}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải phương trình để tìm x",
+              "expected_outcome": "x = -2",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tìm bán kính và viết phương trình mặt cầu",
+              "expected_outcome": "(x + 2) ^{2} + y ^{2} + z ^{2} = 14",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc xác định tọa độ tâm I.",
+        "Sai sót trong việc thiết lập phương trình IA = IB.",
+        "Quên tính toán bán kính của mặt cầu."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình mặt cầu",
+        "tọa độ trong không gian",
+        "điểm A và B",
+        "tâm mặt cầu"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Phương trình mặt cầu. Yêu cầu chính của bài toán là viết phương trình mặt cầu có tâm thuộc trục Ox và đi qua hai điểm A và B. Phương pháp giải then chốt là thiết lập và giải phương trình dựa trên điều kiện IA = IB."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B17_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-26-trang-34-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 17: Phương trình mặt cầu",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, giả sử bề mặt Trái Đất (S) có phương trình x^{2} + y^{2} + z^{2} = 1. Từ vị trí A \\left(\\frac{1}{2};\\frac{1}{2};\\frac{1}{\\sqrt{2}}\\right) , người ta dự định đào một hầm xuyên qua lòng đất theo hướng \\overrightarrow{v}  = (2; 2; −3). Tính độ dài đường hầm cần đào.",
+      "official_solution": "Đường hầm thuộc đường thẳng d đi qua A \\left(\\frac{1}{2};\\frac{1}{2};\\frac{1}{\\sqrt{2}}\\right)  và nhận \\overrightarrow{v}  = (2; 2; −3) làm vectơ chỉ phương. Phương trình đường thẳng d là: x=\\frac{1}{2}+2ty=\\frac{1}{2}+2tz=\\frac{1}{\\sqrt{2}}−3t. Gọi B là điểm cuối cùng của đường hầm cần đào. Khi đó, B là giao điểm của đường thẳng ∆ và mặt cầu (S). Tọa độ B có dạng B \\left(\\frac{1}{2}+2t;\\frac{1}{2}+2t;\\frac{1}{\\sqrt{2}}−3t\\right)  (với t ≠ 0 để B khác A) và thỏa mãn phương trình mặt cầu (S), tức là: \\frac{1}{2}+2t^{2}+\\frac{1}{2}+2t^{2}+\\frac{1}{\\sqrt{2}}−3t^{2}=1 ⇔ 17t^{2} + (2 −3 \\sqrt{2})t = 0 ⇒ t = \\frac{3\\sqrt{2}−2}{17}. Suy ra AB = \\sqrt{2t^{2}+2t^{2}+−3t^{2}}=t\\sqrt{17}=\\frac{3\\sqrt{2}−2}{\\sqrt{17}}."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình mặt cầu và giao điểm của đường thẳng với mặt cầu.",
+      "final_answer": "$AB = \\frac{3\\sqrt{2}−2}{\\sqrt{17}}$.",
+      "strategy_steps": [
+        "Bước 1: Viết phương trình đường thẳng đi qua điểm A và có vectơ chỉ phương \\overrightarrow{v}.",
+        "Bước 2: Tìm tọa độ điểm B bằng cách giải phương trình mặt cầu với tọa độ B.",
+        "Bước 3: Tính độ dài đoạn AB từ A đến B."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải phương trình mặt cầu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Viết phương trình đường thẳng d",
+              "expected_outcome": "x=\\frac{1}{2}+2ty=\\frac{1}{2}+2tz=\\frac{1}{\\sqrt{2}}−3t",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm tọa độ B",
+              "expected_outcome": "B \\left(\\frac{1}{2}+2t;\\frac{1}{2}+2t;\\frac{1}{\\sqrt{2}}−3t\\right)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải phương trình mặt cầu",
+              "expected_outcome": "t = \\frac{3\\sqrt{2}−2}{17}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính độ dài AB",
+              "expected_outcome": "AB = \\frac{3\\sqrt{2}−2}{\\sqrt{17}}",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không viết đúng phương trình đường thẳng.",
+        "Quên điều kiện t ≠ 0.",
+        "Tính sai giao điểm với mặt cầu."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình mặt cầu",
+        "đường thẳng trong không gian",
+        "giao điểm",
+        "độ dài đoạn thẳng"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 17: Phương trình mặt cầu. Yêu cầu tính độ dài đường hầm cần đào từ điểm A đến mặt cầu. Phương pháp giải then chốt là giải phương trình mặt cầu và tìm giao điểm."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B17_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-27-trang-35-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 17: Phương trình mặt cầu",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một quả bóng hình cầu có bán kính 2 m được treo lơ lửng trên một mặt phẳng. Tâm quả bóng đặt cách mặt đất 10 m. Chọn hệ trục tọa độ Oxyz có gốc tọa độ O là hình chiếu vuông góc của tâm quả cầu trên mặt đất, tia Oz chứa tâm của quả cầu, các trục Ox, Oy thuộc mặt đất như hình vẽ. Viết phương trình của mặt cầu bề mặt quả bóng.\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-5-27-trang-35-sbt-toan-12-tap-2.PNG]",
+      "official_solution": "Tâm của mặt cầu là I(0; 0; 10). Phương trình của mặt cầu bề mặt quả bóng là: (S): x^{2} + y^{2} + (z - 10)^{2} = 4."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình mặt cầu trong không gian.",
+      "final_answer": "$a)$ (S): x^{2} + y^{2} + (z - 10)^{2} = 4.",
+      "strategy_steps": [
+        "Bước 1: Xác định tọa độ tâm của mặt cầu.",
+        "Bước 2: Sử dụng công thức phương trình mặt cầu để viết phương trình."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Viết phương trình mặt cầu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định tọa độ tâm của mặt cầu",
+              "expected_outcome": "Tâm I(0; 0; 10)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết phương trình mặt cầu",
+              "expected_outcome": "(S): x^{2} + y^{2} + (z - 10)^{2} = 4",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn tọa độ tâm của mặt cầu.",
+        "Quên sử dụng bán kính đúng trong phương trình."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình mặt cầu",
+        "hình cầu",
+        "toán 12",
+        "phương pháp tọa độ"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Phương trình mặt cầu. Yêu cầu chính của bài toán: Viết phương trình của mặt cầu bề mặt quả bóng. Phương pháp giải then chốt: Sử dụng tọa độ tâm và bán kính để viết phương trình mặt cầu."
+    }
+  }
+]

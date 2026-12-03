@@ -1,0 +1,457 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B12_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 12: Đường thẳng và mặt phẳng song song",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-22-trang-63-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "đường thẳng và mặt phẳng song song",
+        "hình bình hành không đồng phẳng",
+        "chứng minh đường thẳng song song mặt phẳng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 12: Đường thẳng và mặt phẳng song song. Bài 4.22: Cho hai hình bình hành ABCD và ABEF không đồng phẳng. Chứng minh: a) CD // (ABEF); b) EF // (ABCD); c) CE // (ADF)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hai hình bình hành $ABCD$ và $ABEF$ không cùng nằm trong một mặt phẳng. Chứng minh rằng:\n$a)$ $CD // (ABEF)$;\n$b)$ $EF // (ABCD)$;\n$c)$ $CE // (ADF)$.\n(Gợi ý: Theo SGK Bài 11, Luyện tập 3, ta đã biết $CEFD$ là hình bình hành).",
+      "official_solution": "a) Vì $ABCD$ là hình bình hành nên $CD // AB$.\nTa có $CD \\not\\subset (ABEF)$ và $AB \\subset (ABEF)$.\nSuy ra $CD // (ABEF)$.\n\nb) Vì $ABEF$ là hình bình hành nên $EF // AB$.\nTa có $EF \\not\\subset (ABCD)$ và $AB \\subset (ABCD)$.\nSuy ra $EF // (ABCD)$.\n\nc) Vì $ABCD$ và $ABEF$ là hai hình bình hành nên $CD // AB, CD = AB$ và $EF // AB, EF = AB$.\nSuy ra $CD // EF$ và $CD = EF$, do đó tứ giác $CEFD$ là hình bình hành.\nSuy ra $CE // DF$.\nTa có $CE \\not\\subset (ADF)$ và $DF \\subset (ADF)$.\nSuy ra $CE // (ADF)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện để một đường thẳng song song với một mặt phẳng: đường thẳng không nằm trong mặt phẳng và song song với một đường thẳng nằm trong mặt phẳng đó.",
+      "final_answer": "$a)$ $CD // (ABEF)$; $b)$ $EF // (ABCD)$; $c)$ $CE // (ADF)$",
+      "strategy_steps": [
+        "Ý a: Chỉ ra CD // AB với AB ⊂ (ABEF), suy ra CD // (ABEF).",
+        "Ý b: Chỉ ra EF // AB với AB ⊂ (ABCD), suy ra EF // (ABCD).",
+        "Ý c: Chứng minh CEFD là hình bình hành để suy ra CE // DF ⊂ (ADF), suy ra CE // (ADF)."
+      ],
+      "methods": [
+        {
+          "method_name": "Chứng minh đường thẳng song song với một đường thẳng thuộc mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh CD // (ABEF)",
+              "sub_question": "a",
+              "step_description": "Chỉ ra CD // AB ⊂ (ABEF) và kết luận CD // (ABEF)",
+              "expected_outcome": "$CD // (ABEF)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh EF // (ABCD)",
+              "sub_question": "b",
+              "step_description": "Chỉ ra EF // AB ⊂ (ABCD) và kết luận EF // (ABCD)",
+              "expected_outcome": "$EF // (ABCD)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chứng minh CE // (ADF)",
+              "sub_question": "c",
+              "step_description": "Chứng minh CE // DF ⊂ (ADF) và kết luận CE // (ADF)",
+              "expected_outcome": "$CE // (ADF)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên ghi điều kiện đường thẳng không nằm trong mặt phẳng (ví dụ CD ⊄ (ABEF)).",
+        "Chưa chứng minh CEFD là hình bình hành ở câu c."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B12_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 12: Đường thẳng và mặt phẳng song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-23-trang-63-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "đường thẳng và mặt phẳng song song",
+        "hình bình hành không đồng phẳng",
+        "giao điểm đường chéo",
+        "đường trung bình"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 12: Đường thẳng và mặt phẳng song song. Bài 4.23: Cho hai hình bình hành ABCD và ABEF không đồng phẳng, K, L là giao hai đường chéo. Chứng minh: a) KL // (ADF); b) KL // (BCE)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hai hình bình hành $ABCD$ và $ABEF$ không cùng nằm trong một mặt phẳng. Gọi $K$ và $L$ lần lượt là giao điểm của hai đường chéo của hai hình bình thành đó. Chứng minh rằng:\n$a)$ $KL // (ADF)$;\n$b)$ $KL // (BCE)$.",
+      "official_solution": "a) Vì $K, L$ lần lượt là giao điểm hai đường chéo của hai hình bình hành $ABCD$ và $ABEF$ nên $K$ là trung điểm của $BD$ và $L$ là trung điểm của $BF$.\nXét tam giác $BDF$, ta có $K$ là trung điểm của $BD$ và $L$ là trung điểm của $BF$, suy ra $KL$ là đường trung bình của tam giác $BDF$.\nDo đó $KL // DF$.\nVì $KL \\not\\subset (ADF)$ và $DF \\subset (ADF)$ nên $KL // (ADF)$.\n\nb) Tương tự, $K$ cũng là trung điểm của $AC$ và $L$ là trung điểm của $AE$.\nXét tam giác $ACE$, ta có $KL$ là đường trung bình của tam giác $ACE$, suy ra $KL // CE$.\nVì $KL \\not\\subset (BCE)$ và $CE \\subset (BCE)$ nên $KL // (BCE)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chứng minh đường thẳng song song với mặt phẳng nhờ đường trung bình của tam giác.",
+      "final_answer": "$a)$ $KL // DF \\subset (ADF) \\Rightarrow KL // (ADF)$; $b)$ $KL // CE \\subset (BCE) \\Rightarrow KL // (BCE)$",
+      "strategy_steps": [
+        "Ý a: Chỉ ra K, L là trung điểm của BD, BF, suy ra KL là đường trung bình tam giác BDF (KL // DF) và suy ra KL // (ADF).",
+        "Ý b: Chỉ ra K, L là trung điểm của AC, AE, suy ra KL là đường trung bình tam giác ACE (KL // CE) và suy ra KL // (BCE)."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng đường trung bình tam giác",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh KL // (ADF)",
+              "sub_question": "a",
+              "step_description": "Chứng minh KL // DF theo đường trung bình và kết luận KL // (ADF)",
+              "expected_outcome": "$KL // (ADF)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh KL // (BCE)",
+              "sub_question": "b",
+              "step_description": "Chứng minh KL // CE theo đường trung bình và kết luận KL // (BCE)",
+              "expected_outcome": "$KL // (BCE)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đường chéo khi xét tam giác.",
+        "Quên ghi điều kiện đường thẳng KL không nằm trong mặt phẳng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B12_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 12: Đường thẳng và mặt phẳng song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-24-trang-63-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "đường thẳng và mặt phẳng song song",
+        "tứ diện ABCD",
+        "trọng tâm tam giác",
+        "định lí Thalès đảo"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 12: Đường thẳng và mặt phẳng song song. Bài 4.24: Cho tứ diện ABCD. G và H lần lượt là trọng tâm hai tam giác ABC và ACD. Chứng minh rằng GH // (BCD)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ diện $ABCD$. Gọi $G$ và $H$ lần lượt là trọng tâm của hai tam giác $ABC$ và $ACD$. Chứng minh rằng $GH // (BCD)$.",
+      "official_solution": "Gọi $E, F$ lần lượt là trung điểm của các cạnh $BC, CD$.\nVì $G$ là trọng tâm của tam giác $ABC$ nên $A, G, E$ thẳng hàng và $\\frac{AG}{AE} = \\frac{2}{3}$.\nVì $H$ là trọng tâm của tam giác $ACD$ nên $A, H, F$ thẳng hàng và $\\frac{AH}{AF} = \\frac{2}{3}$.\nXét tam giác $AEF$, ta có $\\frac{AG}{AE} = \\frac{AH}{AF} = \\frac{2}{3}$.\nTheo định lí Thalès đảo, suy ra $GH // EF$.\nTa có $E \\in BC \\subset (BCD)$ và $F \\in CD \\subset (BCD)$, suy ra đường thẳng $EF \\subset (BCD)$.\nMặt khác $GH \\not\\subset (BCD)$.\nVậy $GH // (BCD)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất trọng tâm tam giác, định lí Thalès đảo và điều kiện đường thẳng song song với mặt phẳng.",
+      "final_answer": "$GH // EF \\subset (BCD) \\Rightarrow GH // (BCD)$",
+      "strategy_steps": [
+        "Gọi E, F là trung điểm BC, CD; lập tỉ số trọng tâm AG/AE = AH/AF = 2/3.",
+        "Áp dụng định lí Thalès đảo trong tam giác AEF suy ra GH // EF.",
+        "Chứng minh EF ⊂ (BCD) và GH ⊄ (BCD) để kết luận GH // (BCD)."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng trọng tâm tam giác và định lí Thalès",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Lập tỉ số trọng tâm và chứng minh GH // EF",
+              "step_description": "Chứng minh AG/AE = AH/AF = 2/3 suy ra GH // EF",
+              "expected_outcome": "$GH // EF$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kết luận GH // (BCD)",
+              "step_description": "Chỉ ra EF ⊂ (BCD) và suy ra GH // (BCD)",
+              "expected_outcome": "$GH // (BCD)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không gọi trung điểm E, F của BC và CD.",
+        "Quên kiểm tra điều kiện GH không thuộc mặt phẳng (BCD)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B12_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 12: Đường thẳng và mặt phẳng song song",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-25-trang-63-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "đường thẳng và mặt phẳng song song",
+        "hình chóp tứ giác",
+        "mặt phẳng song song đường thẳng",
+        "giao tuyến"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 12: Đường thẳng và mặt phẳng song song. Bài 4.25: Hình chóp S.ABCD, E thuộc SA. (P) qua E và song song SB, SD. M, N là giao của (P) với AB, AD. a) Chứng minh EM // SB, EN // SD; b) Xác định giao tuyến của (P) với (SBC), (SCD)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp tứ giác $S.ABCD$ và $E$ là một điểm bất kì thuộc cạnh $SA$. Gọi $(P)$ là mặt phẳng qua $E$ và song song với hai đường thẳng $SB, SD$. Gọi $M, N$ lần lượt là giao điểm của $(P)$ và các cạnh $AB, AD$.\n$a)$ Chứng minh rằng $EM // SB$ và $EN // SD$.\n$b)$ Giả sử đường thẳng $MN$ cắt các đường thẳng $BC, CD$. Xác định giao tuyến của mặt phẳng $(P)$ và các mặt phẳng $(SBC), (SCD)$.",
+      "official_solution": "a) Vì $M, N$ lần lượt là giao điểm của mặt phẳng $(P)$ với $AB, AD$, và $E \\in SA \\cap (P)$, nên:\n- Giao tuyến của $(P)$ và $(SAB)$ là đường thẳng $EM$.\n- Giao tuyến của $(P)$ và $(SAD)$ là đường thẳng $EN$.\nMặt khác, theo giả thiết $SB // (P)$ và $SB \\subset (SAB)$, nên giao tuyến $EM$ phải song song với $SB$. Suy ra $EM // SB$.\nTương tự, $SD // (P)$ và $SD \\subset (SAD)$, nên giao tuyến $EN$ phải song song với $SD$. Suy ra $EN // SD$.\n\nb) Trong mặt phẳng đáy $(ABCD)$, gọi $F = MN \\cap BC$ và $G = MN \\cap CD$.\n- Xét giao tuyến của $(P)$ và $(SBC)$:\nĐiểm $F \\in MN \\subset (P)$ và $F \\in BC \\subset (SBC)$, nên $F$ là điểm chung của $(P)$ và $(SBC)$.\nVì $(P) // SB$ và $SB \\subset (SBC)$, nên giao tuyến của $(P)$ và $(SBC)$ là đường thẳng đi qua $F$ và song song với $SB$.\n- Xét giao tuyến của $(P)$ và $(SCD)$:\nĐiểm $G \\in MN \\subset (P)$ và $G \\in CD \\subset (SCD)$, nên $G$ là điểm chung của $(P)$ và $(SCD)$.\nVì $(P) // SD$ và $SD \\subset (SCD)$, nên giao tuyến của $(P)$ và $(SCD)$ là đường thẳng đi qua $G$ và song song với $SD$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lí về giao tuyến của một mặt phẳng chứa đường thẳng song song với một mặt phẳng khác.",
+      "final_answer": "$a)$ $EM // SB$ và $EN // SD$; $b)$ Giao tuyến với $(SBC)$ là đường thẳng qua $F$ song song với $SB$; giao tuyến với $(SCD)$ là đường thẳng qua $G$ song song với $SD$",
+      "strategy_steps": [
+        "Ý a: Nhận ra EM, EN là giao tuyến của (P) với (SAB) và (SAD), áp dụng định lí giao tuyến suy ra EM // SB và EN // SD.",
+        "Ý b: Lấy F = MN ∩ BC, G = MN ∩ CD, kẻ các đường thẳng qua F song song SB và qua G song song SD."
+      ],
+      "methods": [
+        {
+          "method_name": "Định lí giao tuyến của mặt phẳng song song với đường thẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh EM // SB và EN // SD",
+              "sub_question": "a",
+              "step_description": "Chứng minh EM là giao tuyến của (P) và (SAB) song song SB; EN là giao tuyến của (P) và (SAD) song song SD",
+              "expected_outcome": "$EM // SB$ và $EN // SD$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định giao tuyến với (SBC) và (SCD)",
+              "sub_question": "b",
+              "step_description": "Xác định F = MN ∩ BC, G = MN ∩ CD và nêu rõ giao tuyến đi qua F song song SB, qua G song song SD",
+              "expected_outcome": "Qua $F$ song song $SB$; qua $G$ song song $SD$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không chỉ ra điểm F và G nằm trên giao tuyến của (P) và các mặt bên.",
+        "Quên trích dẫn tính chất đường thẳng song song với mặt phẳng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B12_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 12: Đường thẳng và mặt phẳng song song",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-26-trang-63-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "đường thẳng và mặt phẳng song song",
+        "hình chóp đáy hình thang",
+        "mặt phẳng (P) song song AB và SC",
+        "thiết diện"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 12: Đường thẳng và mặt phẳng song song. Bài 4.26: Hình chóp S.ABCD đáy hình thang (AB // CD). E thuộc SA. (P) qua E và song song AB, SC. a) (P) ∩ (SAC) và điểm chung với (ABCD); b) (P) ∩ (ABCD); c) Giao tuyến với các mặt còn lại."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang ($AB // CD$). Gọi $E$ là một điểm bất kì thuộc cạnh $SA$. Gọi $(P)$ là mặt phẳng qua $E$ và song song với hai đường thẳng $AB$ và $SC$.\n$a)$ Xác định giao tuyến của mặt phẳng $(P)$ và mặt phẳng $(SAC)$, từ đó tìm một điểm chung của mặt phẳng $(P)$ và mặt phẳng $(ABCD)$.\n$b)$ Xác định giao tuyến của mặt phẳng $(P)$ và mặt phẳng $(ABCD)$.\n$c)$ Xác định giao tuyến của mặt phẳng $(P)$ và các mặt còn lại của hình chóp.",
+      "official_solution": "a) Mặt phẳng $(SAC)$ chứa đường thẳng $SC$, mà theo giả thiết $SC // (P)$.\nĐiểm $E$ là điểm chung của $(P)$ và $(SAC)$ (do $E \\in SA \\subset (SAC)$ và $E \\in (P)$).\nDo đó, giao tuyến của $(P)$ và $(SAC)$ là đường thẳng đi qua $E$ và song song với $SC$.\nTrong tam giác $SAC$, qua $E$ vẽ đường thẳng song song với $SC$, cắt $AC$ tại điểm $F$.\nKhi đó đoạn thẳng $EF$ là giao tuyến của $(P)$ và $(SAC)$.\nVì $F \\in AC \\subset (ABCD)$ và $F \\in EF \\subset (P)$, nên $F$ là điểm chung của mặt phẳng $(P)$ và mặt phẳng đáy $(ABCD)$.\n\nb) Mặt phẳng đáy $(ABCD)$ chứa đường thẳng $AB$, mà theo giả thiết $AB // (P)$.\nĐiểm $F$ là điểm chung của $(P)$ và $(ABCD)$.\nDo đó, giao tuyến của $(P)$ và $(ABCD)$ là đường thẳng đi qua $F$ và song song với $AB$.\nTrong hình thang $ABCD$, qua $F$ vẽ đường thẳng song song với $AB$ (và $CD$), cắt $AD$ tại $M$ và cắt $BC$ tại $N$.\nKhi đó đoạn thẳng $MN$ là giao tuyến của $(P)$ và $(ABCD)$.\n\nc) Giao tuyến của $(P)$ với các mặt còn lại của hình chóp:\n- Với mặt $(SAB)$: Điểm $E$ là điểm chung và $(P) // AB$, nên trong $(SAB)$, qua $E$ kẻ đường thẳng song song với $AB$, cắt $SB$ tại $G$. Giao tuyến là đoạn $EG$.\n- Với mặt $(SAD)$: Vì $E \\in SA$ và $M \\in AD$ nên giao tuyến là đoạn $EM$.\n- Với mặt $(SBC)$: Vì $G \\in SB$ và $N \\in BC$ nên giao tuyến là đoạn $GN$.\n(Giao tuyến với mặt $(SCD)$: Kéo dài $MN$ cắt $CD$ hoặc xét thiết diện là ngũ giác/hình thang $EMNG$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lí về giao tuyến của mặt phẳng chứa đường thẳng song song và phương pháp dựng thiết diện.",
+      "final_answer": "$a)$ Giao tuyến $EF // SC$, điểm chung $F = EF \\cap AC$; $b)$ Đoạn thẳng $MN$ qua $F$ song song $AB$; $c)$ Các giao tuyến: $EG, EM, GN$",
+      "strategy_steps": [
+        "Ý a: Vẽ EF // SC qua E cắt AC tại F, chỉ ra F là điểm chung với (ABCD).",
+        "Ý b: Qua F kẻ MN // AB (M ∈ AD, N ∈ BC) là giao tuyến với đáy (ABCD).",
+        "Ý c: Kẻ EG // AB trong (SAB) (G ∈ SB) và nối các giao tuyến EM, GN."
+      ],
+      "methods": [
+        {
+          "method_name": "Dựng các đoạn giao tuyến song song",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định EF và điểm chung F",
+              "sub_question": "a",
+              "step_description": "Kẻ EF // SC (F ∈ AC), khẳng định F là điểm chung với (ABCD)",
+              "expected_outcome": "Giao tuyến $EF$, điểm chung $F$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định giao tuyến MN",
+              "sub_question": "b",
+              "step_description": "Vẽ đường thẳng qua F song song AB cắt AD, BC tại M, N",
+              "expected_outcome": "Đoạn thẳng $MN$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định giao tuyến các mặt còn lại",
+              "sub_question": "c",
+              "step_description": "Xác định đúng các giao tuyến EG, EM, GN",
+              "expected_outcome": "Các đoạn giao tuyến $EG, EM, GN$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không chỉ ra điểm F thuộc AC để làm điểm chung với đáy.",
+        "Nhầm phương của các giao tuyến song song với AB và SC."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B12_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 12: Đường thẳng và mặt phẳng song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-27-trang-63-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "đường thẳng và mặt phẳng song song",
+        "tấm bảng dựa tường",
+        "mép bảng",
+        "mặt đất mặt tường"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 12: Đường thẳng và mặt phẳng song song. Bài 4.27: Tấm bảng hình chữ nhật dựa tường. Giải thích vì sao mép trên song song mặt đất, mép dưới song song mặt tường."
+    },
+    "raw_data": {
+      "raw_problem": "Một tấm bảng hình chữ nhật được đặt dựa vào tường như trong Hình 4.18. Hãy giải thích vì sao mép trên của tấm bảng song song với mặt đất, mép dưới của tấm bảng song song với mặt tường.",
+      "official_solution": "Gọi mặt phẳng tường là $(P)$, mặt phẳng mặt đất là $(Q)$, và mặt phẳng tấm bảng là $(R)$.\nVì tấm bảng có dạng hình chữ nhật nên mép dưới $a$ và mép trên $b$ của bảng song song với nhau: $a // b$.\n- Mép trên $b$ của bảng tiếp xúc với tường nên đường thẳng $b$ nằm trong mặt phẳng tường $(P)$.\nVì $a // b$ và mép dưới $a$ không nằm trong mặt tường $(P)$ nên mép dưới $a$ song song với mặt tường $(P)$.\n- Tương tự, mép dưới $a$ tiếp xúc với mặt đất nên đường thẳng $a$ nằm trong mặt phẳng đất $(Q)$.\nVì $b // a$ và mép trên $b$ không nằm trong mặt đất $(Q)$ nên mép trên $b$ song song với mặt đất $(Q)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Dấu hiệu nhận biết đường thẳng song song với mặt phẳng: nếu đường thẳng d song song với một đường thẳng a nằm trong mặt phẳng (P) thì d // (P).",
+      "final_answer": "Vì mép dưới song song mép trên thuộc mặt tường nên mép dưới // mặt tường; tương tự mép trên // mặt đất",
+      "strategy_steps": [
+        "Chỉ ra mép trên b và mép dưới a song song với nhau do bảng là hình chữ nhật.",
+        "Vì b nằm trên tường và a // b nên mép dưới a song song mặt tường.",
+        "Vì a nằm trên mặt đất và b // a nên mép trên b song song mặt đất."
+      ],
+      "methods": [
+        {
+          "method_name": "Dấu hiệu đường thẳng song song mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải thích mép dưới song song mặt tường",
+              "step_description": "Chỉ ra a // b với b ⊂ mặt tường suy ra mép dưới a song song mặt tường",
+              "expected_outcome": "Mép dưới song song mặt tường",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích mép trên song song mặt đất",
+              "step_description": "Chỉ ra b // a với a ⊂ mặt đất suy ra mép trên b song song mặt đất",
+              "expected_outcome": "Mép trên song song mặt đất",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không khẳng định hai mép bảng song song nhờ hình dạng hình chữ nhật.",
+        "Giải thích thiếu chặt chẽ không áp dụng dấu hiệu song song."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B12_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 12: Đường thẳng và mặt phẳng song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-28-trang-63-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "đường thẳng và mặt phẳng song song",
+        "căng dây phơi quần áo",
+        "hai thanh sắt thẳng đứng",
+        "hình bình hành"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 12: Đường thẳng và mặt phẳng song song. Bài 4.28: Hai thanh sắt thẳng đứng dài bằng nhau cắm trên mặt đất, căng dây nối hai đầu trên. Dây phơi có song song mặt đất không? Giải thích."
+    },
+    "raw_data": {
+      "raw_problem": "Để dựng dây phơi quần áo, bác Việt lắp hai thanh sắt thẳng đứng có chiều dài bằng nhau trên mặt đất và căng dây nối hai đầu còn lại của hai thanh sắt (H.4.19). Khi đó, dây phơi có song song với mặt đất không? Giải thích vì sao.",
+      "official_solution": "Gọi chân hai thanh sắt cắm trên mặt đất là $A$ và $B$. Đường thẳng $AB$ nằm trong mặt phẳng mặt đất $(P)$.\nGọi hai đầu trên của hai thanh sắt lần lượt là $M$ và $N$. Dây phơi chính là đoạn thẳng $MN$.\nVì hai thanh sắt đều thẳng đứng (cùng vuông góc với mặt đất) nên chúng song song với nhau: $AM // BN$.\nMặt khác, hai thanh sắt có chiều dài bằng nhau: $AM = BN$.\nTứ giác $ABNM$ có một cặp cạnh đối song song và bằng nhau ($AM // BN, AM = BN$) nên $ABNM$ là hình bình hành.\nSuy ra $MN // AB$.\nVì $MN \\not\\subset (P)$ và $AB \\subset (P)$ nên $MN // (P)$, tức là dây phơi song song với mặt đất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hình bình hành phẳng và dấu hiệu đường thẳng song song với mặt phẳng.",
+      "final_answer": "Dây phơi có song song với mặt đất vì tứ giác ABNM là hình bình hành, suy ra dây phơi MN // AB ⊂ mặt đất",
+      "strategy_steps": [
+        "Chứng minh tứ giác ABNM tạo bởi hai thanh sắt là hình bình hành (AM // BN và AM = BN).",
+        "Suy ra dây phơi MN song song với đoạn thẳng AB trên mặt đất.",
+        "Kết luận dây phơi song song với mặt đất theo dấu hiệu nhận biết."
+      ],
+      "methods": [
+        {
+          "method_name": "Chứng minh qua hình bình hành và dấu hiệu song song",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh ABNM là hình bình hành",
+              "step_description": "Chỉ ra AM // BN và AM = BN suy ra ABNM là hình bình hành, suy ra MN // AB",
+              "expected_outcome": "Tứ giác $ABNM$ là hình bình hành, suy ra $MN // AB$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kết luận dây phơi song song mặt đất",
+              "step_description": "Chỉ ra AB thuộc mặt đất nên dây phơi MN song song mặt đất",
+              "expected_outcome": "Dây phơi song song với mặt đất",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên chứng minh hai thanh sắt thẳng đứng thì song song với nhau.",
+        "Chỉ kết luận bằng quan sát mà không lập luận hình học."
+      ]
+    }
+  }
+]

@@ -1,0 +1,268 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B01_001",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 1: Ester - Lipid",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-1-1-trang-5-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "ester",
+        "ester đơn chức",
+        "công thức chung",
+        "RCOOR'"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 1: Ester - Lipid. Câu hỏi trắc nghiệm nhận biết công thức chung của ester đơn chức. Phương pháp là nắm vững khái niệm và công thức cấu tạo chung của ester đơn chức là RCOOR'."
+    },
+    "raw_data": {
+      "raw_problem": "Ester đơn chức có công thức chung là",
+      "options": {
+        "A": "RCOOR'.",
+        "B": "RCOOH.",
+        "C": "(RCOO)$_2$R'.",
+        "D": "RCOR'."
+      },
+      "official_solution": "Đáp án đúng là: A\nEster đơn chức có công thức chung là RCOOR'.\nLoại B vì là công thức chung của acid đơn chức.\nLoại C vì là công thức chung của ester hai chức.\nLoại D vì là công thức chung của ether."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ester đơn chức có công thức cấu tạo chung là RCOOR' (với R là gốc hydrocarbon hoặc H, R' là gốc hydrocarbon).",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: RCOOR'.",
+      "explanation": "Ester đơn chức có công thức chung là RCOOR' (với R là gốc hydrocarbon hoặc H, R' là gốc hydrocarbon). Phương án B (RCOOH) là carboxylic acid đơn chức; phương án C ((RCOO)$_2$R') là ester hai chức; phương án D (RCOR') là ketone (lời giải VietJack ghi nhầm là ether).",
+      "common_pitfalls": [
+        "Nhầm lẫn công thức của ester đơn chức RCOOR' với carboxylic acid RCOOH.",
+        "Nhầm lẫn ester đơn chức với ester hai chức (RCOO)$_2$R'."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B01_002",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 1: Ester - Lipid",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-1-2-trang-5-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồng phân ester",
+        "C3H6O2",
+        "số ester",
+        "ethyl formate",
+        "methyl acetate"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 1: Ester - Lipid. Câu hỏi trắc nghiệm xác định số đồng phân ester có cùng công thức phân tử C3H6O2. Phương pháp là viết các công thức cấu tạo ester dạng RCOOR' thỏa mãn tổng số carbon bằng 3."
+    },
+    "raw_data": {
+      "raw_problem": "Số ester có cùng công thức phân tử $\\text{C}_3\\text{H}_6\\text{O}_2$ là",
+      "options": {
+        "A": "2.",
+        "B": "5.",
+        "C": "4.",
+        "D": "3."
+      },
+      "official_solution": "Đáp án đúng là: A\nSố ester có cùng công thức phân tử $\\text{C}_3\\text{H}_6\\text{O}_2$ là 2.\nGồm: $\\text{HCOOC}_2\\text{H}_5$ và $\\text{CH}_3\\text{COOCH}_3$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ester no, đơn chức, mạch hở $\\text{C}_n\\text{H}_{2n}\\text{O}_2$ ($n \\ge 2$) có các đồng phân ester dạng $\\text{RCOOR}'$ với $\\text{R}'$ chứa ít nhất 1 nguyên tử C.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 2.",
+      "explanation": "Ứng với công thức phân tử $\\text{C}_3\\text{H}_6\\text{O}_2$, có 2 đồng phân cấu tạo là ester gồm: $\\text{HCOOCH}_2\\text{CH}_3$ (ethyl formate) và $\\text{CH}_3\\text{COOCH}_3$ (methyl acetate).",
+      "common_pitfalls": [
+        "Đếm cả đồng phân carboxylic acid ($\\text{CH}_3\\text{CH}_2\\text{COOH}$) dẫn đến chọn 3.",
+        "Bỏ sót đồng phân có gốc formate ($\\text{HCOOC}_2\\text{H}_5$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B01_003",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 1: Ester - Lipid",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-1-3-trang-5-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phản ứng ester hóa",
+        "methanol",
+        "acetic acid",
+        "methyl acetate",
+        "CH3COOCH3"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 1: Ester - Lipid. Câu hỏi trắc nghiệm xác định công thức cấu tạo của ester tạo bởi methanol và acetic acid. Phương pháp là viết phương trình phản ứng ester hóa giữa CH3COOH và CH3OH thu được CH3COOCH3."
+    },
+    "raw_data": {
+      "raw_problem": "Ester được tạo bởi methanol và acetic acid có công thức cấu tạo là",
+      "options": {
+        "A": "$\\text{HCOOCH}_3$.",
+        "B": "$\\text{HCOOC}_2\\text{H}_5$.",
+        "C": "$\\text{CH}_3\\text{COOC}_2\\text{H}_5$.",
+        "D": "$\\text{CH}_3\\text{COOCH}_3$."
+      },
+      "official_solution": "Đáp án đúng là: D\nPhương trình hoá học:\n$\\text{CH}_3\\text{COOH} + \\text{CH}_3\\text{OH} \\xrightleftharpoons{t^\\circ,\\ \\text{xt}} \\text{CH}_3\\text{COOCH}_3 + \\text{H}_2\\text{O}$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng ester hóa giữa acetic acid ($\\text{CH}_3\\text{COOH}$) và methanol ($\\text{CH}_3\\text{OH}$) tạo ester methyl acetate ($\\text{CH}_3\\text{COOCH}_3$).",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: $\\text{CH}_3\\text{COOCH}_3$.",
+      "explanation": "Acetic acid có công thức $\\text{CH}_3\\text{COOH}$ (gốc acid là $\\text{CH}_3\\text{COO}-$) và methanol có công thức $\\text{CH}_3\\text{OH}$ (gốc alcohol là $-\\text{CH}_3$). Ester tạo thành là methyl acetate có công thức cấu tạo $\\text{CH}_3\\text{COOCH}_3$.",
+      "common_pitfalls": [
+        "Nhầm acetic acid với formic acid (chọn A: $\\text{HCOOCH}_3$).",
+        "Nhầm methanol với ethanol (chọn C: $\\text{CH}_3\\text{COOC}_2\\text{H}_5$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B01_004",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 1: Ester - Lipid",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-1-4-trang-5-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tính chất vật lí ester",
+        "mùi đặc trưng của ester",
+        "chất tạo hương",
+        "mùi hoa quả chín"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 1: Ester - Lipid. Câu hỏi trắc nghiệm nhận biết mùi đặc trưng của ester dùng làm chất tạo hương trong công nghiệp mĩ phẩm, thực phẩm. Phương pháp là nhớ tính chất vật lí của ester thường có mùi thơm đặc trưng của hoa, quả chín."
+    },
+    "raw_data": {
+      "raw_problem": "Ester được dùng làm chất tạo hương trong công nghiệp mĩ phẩm, thực phẩm. Ester thường có mùi đặc trưng là",
+      "options": {
+        "A": "mùi hoa, quả chín.",
+        "B": "mùi tanh của cá.",
+        "C": "mùi tinh dầu sả, chanh.",
+        "D": "mùi cồn."
+      },
+      "official_solution": "Đáp án đúng là: A\nEster thường có mùi đặc trưng là mùi hoa, quả chín."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiều ester có mùi thơm đặc trưng dễ chịu của các loài hoa và quả chín, không độc nên được dùng làm chất tạo hương.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: mùi hoa, quả chín.",
+      "explanation": "Các ester thường có mùi thơm đặc trưng của hoa và quả chín (ví dụ isoamyl acetate có mùi chuối chín, ethyl butanoate có mùi dứa chín,...). Mùi tanh của cá là mùi của amine (như trimethylamine), mùi cồn là của ethanol.",
+      "common_pitfalls": [
+        "Nhầm mùi đặc trưng của ester với amine (mùi tanh của cá) hoặc alcohol (mùi cồn)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B01_005",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 1: Ester - Lipid",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-1-5-trang-5-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "thủy phân ester",
+        "dung dịch NaOH",
+        "sodium formate",
+        "HCOONa",
+        "HCOOC2H5"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 1: Ester - Lipid. Câu hỏi trắc nghiệm về phản ứng thủy phân ester trong dung dịch NaOH dư thu được sodium formate. Phương pháp là nhận diện ester có gốc formate dạng HCOOR'."
+    },
+    "raw_data": {
+      "raw_problem": "Thuỷ phân ester nào sau đây trong dung dịch NaOH dư thu được sodium formate?",
+      "options": {
+        "A": "$\\text{CH}_3\\text{COOCH}_3$.",
+        "B": "$\\text{CH}_3\\text{COOC}_2\\text{H}_5$.",
+        "C": "$\\text{HCOOC}_2\\text{H}_5$.",
+        "D": "$\\text{CH}_3\\text{COOC}_3\\text{H}_7$."
+      },
+      "official_solution": "Đáp án đúng là: C\nSodium formate: $\\text{HCOONa}$.\nPhương trình hoá học:\n$\\text{HCOOC}_2\\text{H}_5 + \\text{NaOH} \\xrightarrow{t^\\circ} \\text{HCOONa} + \\text{C}_2\\text{H}_5\\text{OH}$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng thủy phân ester trong dung dịch base: ester dạng $\\text{HCOOR}'$ khi thủy phân trong dung dịch $\\text{NaOH}$ tạo muối sodium formate ($\\text{HCOONa}$).",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $\\text{HCOOC}_2\\text{H}_5$.",
+      "explanation": "Sodium formate có công thức là $\\text{HCOONa}$. Để thu được $\\text{HCOONa}$ khi thủy phân trong $\\text{NaOH}$, ester ban đầu phải có dạng $\\text{HCOOR}'$. Trong 4 phương án, chỉ có $\\text{HCOOC}_2\\text{H}_5$ (ethyl formate) thỏa mãn: $\\text{HCOOC}_2\\text{H}_5 + \\text{NaOH} \\xrightarrow{t^\\circ} \\text{HCOONa} + \\text{C}_2\\text{H}_5\\text{OH}$.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa sodium formate ($\\text{HCOONa}$) và sodium acetate ($\\text{CH}_3\\text{COONa}$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B01_006",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 1: Ester - Lipid",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-1-6-trang-5-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "xà phòng hóa",
+        "CH3COOC2H5",
+        "dung dịch KOH",
+        "CH3COOK",
+        "C2H5OH"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 1: Ester - Lipid. Câu hỏi trắc nghiệm về phản ứng xà phòng hóa ethyl acetate bằng KOH thu được potassium acetate và ethanol. Phương pháp là viết phương trình phản ứng xà phòng hóa ester đơn chức."
+    },
+    "raw_data": {
+      "raw_problem": "Xà phòng hoá hoàn toàn ester có công thức hoá học $\\text{CH}_3\\text{COOC}_2\\text{H}_5$ trong dung dịch KOH dư đun nóng, thu được sản phẩm gồm",
+      "options": {
+        "A": "$\\text{CH}_3\\text{COOH}$ và $\\text{C}_2\\text{H}_5\\text{OH}$.",
+        "B": "$\\text{CH}_3\\text{COOK}$ và $\\text{C}_2\\text{H}_5\\text{OH}$.",
+        "C": "$\\text{C}_2\\text{H}_5\\text{COOK}$ và $\\text{CH}_3\\text{OH}$.",
+        "D": "$\\text{HCOOK}$ và $\\text{C}_3\\text{H}_7\\text{OH}$."
+      },
+      "official_solution": "Đáp án đúng là: B\nPhương trình hoá học:\n$\\text{CH}_3\\text{COOC}_2\\text{H}_5 + \\text{KOH} \\xrightarrow{t^\\circ} \\text{CH}_3\\text{COOK} + \\text{C}_2\\text{H}_5\\text{OH}$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng xà phòng hóa ester bằng dung dịch $\\text{KOH}$: $\\text{RCOOR}' + \\text{KOH} \\xrightarrow{t^\\circ} \\text{RCOOK} + \\text{R}'\\text{OH}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $\\text{CH}_3\\text{COOK}$ và $\\text{C}_2\\text{H}_5\\text{OH}$.",
+      "explanation": "Khi đun nóng ethyl acetate ($\\text{CH}_3\\text{COOC}_2\\text{H}_5$) trong dung dịch $\\text{KOH}$ dư, xảy ra phản ứng xà phòng hóa tạo thành muối potassium acetate ($\\text{CH}_3\\text{COOK}$) và alcohol ethylic ($\\text{C}_2\\text{H}_5\\text{OH}$): $\\text{CH}_3\\text{COOC}_2\\text{H}_5 + \\text{KOH} \\xrightarrow{t^\\circ} \\text{CH}_3\\text{COOK} + \\text{C}_2\\text{H}_5\\text{OH}$.",
+      "common_pitfalls": [
+        "Nhầm phản ứng xà phòng hóa trong môi trường base tạo muối potassium với phản ứng thủy phân trong môi trường acid tạo carboxylic acid tự do (chọn A).",
+        "Đổi nhầm vị trí gốc acid và gốc alcohol (chọn C)."
+      ]
+    }
+  }
+]

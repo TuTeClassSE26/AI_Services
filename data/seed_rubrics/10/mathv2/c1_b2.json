@@ -1,0 +1,486 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C01_B02_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 2: Tập hợp và các phép toán trên tập hợp",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-1-9-trang-11-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tập con",
+        "tập rỗng",
+        "quan hệ bao hàm",
+        "tập số tự nhiên hữu tỉ thực"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 2: Tập hợp và các phép toán trên tập hợp. Bài toán yêu cầu xác định tính đúng sai của bốn khẳng định về quan hệ bao hàm giữa tập rỗng và các tập số quen thuộc N, Q, R. Phương pháp then chốt là dựa vào định nghĩa tập rỗng là con của mọi tập hợp và quan hệ bao hàm N là con của Z là con của Q."
+    },
+    "raw_data": {
+      "raw_problem": "Điền Đ vào ô trống nếu mệnh đề đúng, điền S vào ô trống nếu mệnh đề sai:\na) $\\emptyset \\subset \\mathbb{N}$;\nb) $\\mathbb{N} \\subset \\mathbb{Q}$;\nc) $\\emptyset = \\{0\\}$;\nd) $\\{\\emptyset\\} \\subset \\mathbb{R}$.",
+      "official_solution": "a) Theo định nghĩa, tập rỗng là tập con của mọi tập hợp, do đó $\\emptyset \\subset \\mathbb{N}$ là mệnh đề đúng (Đ).\nb) Mọi số tự nhiên đều viết được dưới dạng phân số có mẫu bằng $1$ (ví dụ $n = \\frac{n}{1}$) nên số tự nhiên là số hữu tỉ. Do đó $\\mathbb{N} \\subset \\mathbb{Q}$ là mệnh đề đúng (Đ).\nc) Tập rỗng $\\emptyset$ là tập hợp không chứa bất kì phần tử nào, trong khi tập $\\{0\\}$ có một phần tử là số $0$. Vì vậy $\\emptyset = \\{0\\}$ là mệnh đề sai (S).\nd) Tập hợp $\\{\\emptyset\\}$ là tập hợp có một phần tử là phần tử $\\emptyset$. Phần tử $\\emptyset$ không thuộc tập hợp số thực $\\mathbb{R}$ ($\\emptyset \\notin \\mathbb{R}$) nên $\\{\\emptyset\\} \\not\\subset \\mathbb{R}$. Do đó $\\{\\emptyset\\} \\subset \\mathbb{R}$ là mệnh đề sai (S)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tập rỗng $\\emptyset$ là tập con của mọi tập hợp. Quan hệ tập con $A \\subset B$ đòi hỏi mọi phần tử của $A$ đều là phần tử của $B$. Các tập số có quan hệ bao hàm $\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}$.",
+      "final_answer": "$a)$ Đúng (Đ); $b)$ Đúng (Đ); $c)$ Sai (S); $d)$ Sai (S).",
+      "strategy_steps": [
+        "Bước 1: Sử dụng tính chất của tập rỗng để xét tính đúng sai của mệnh đề ở ý a.",
+        "Bước 2: Sử dụng định nghĩa tập số tự nhiên và số hữu tỉ để xét quan hệ bao hàm ở ý b.",
+        "Bước 3: So sánh số phần tử của tập rỗng và tập {0} để xét ý c.",
+        "Bước 4: Kiểm tra phần tử của tập hợp {\\emptyset} có thuộc tập số thực R hay không để kết luận ý d."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Kiểm tra tính đúng sai của các khẳng định về tập hợp",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xét mệnh đề ý a",
+              "expected_outcome": "Khẳng định tập rỗng là tập con của mọi tập hợp nên $\\emptyset \\subset \\mathbb{N}$ là Đúng (Đ).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xét mệnh đề ý b",
+              "expected_outcome": "Khẳng định mọi số tự nhiên đều là số hữu tỉ nên $\\mathbb{N} \\subset \\mathbb{Q}$ là Đúng (Đ).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xét mệnh đề ý c",
+              "expected_outcome": "Chỉ ra $\\emptyset$ có 0 phần tử còn $\\{0\\}$ có 1 phần tử là số $0$, nên $\\emptyset = \\{0\\}$ là Sai (S).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Xét mệnh đề ý d",
+              "expected_outcome": "Chỉ ra tập $\\{\\emptyset\\}$ chứa phần tử $\\emptyset \\notin \\mathbb{R}$ nên $\\{\\emptyset\\} \\not\\subset \\mathbb{R}$, kết luận là Sai (S).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa tập rỗng $\\emptyset$ và tập chứa số 0: $\\{0\\}$.",
+        "Nhầm lẫn kí hiệu phần tử thuộc $\\in$ và tập con $\\subset$ đối với tập hợp chứa tập rỗng $\\{\\emptyset\\}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C01_B02_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 2: Tập hợp và các phép toán trên tập hợp",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-1-10-trang-11-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "biểu đồ Ven",
+        "hợp của hai tập hợp",
+        "hiệu của hai tập hợp",
+        "số phần tử của tập hợp"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 2: Tập hợp và các phép toán trên tập hợp. Bài toán cho hai tập hợp A và B được mô tả qua biểu đồ Ven, yêu cầu liệt kê các phần tử của A, B, tính số phần tử của hợp A hợp B và xác định các hiệu A trừ B, B trừ A. Phương pháp then chốt là đọc phần tử từ từng miền của biểu đồ Ven."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hai tập hợp $A, B$ được mô tả bởi biểu đồ Ven: tập $A$ gồm các phần tử trong đường tròn thứ nhất là $\\{1; 4; 5; 8\\}$, tập $B$ gồm các phần tử trong đường tròn thứ hai là $\\{2; 4; 7; 8; 9\\}$, trong đó phần giao giữa hai đường tròn chứa các phần tử $4$ và $8$.\na) Hãy chỉ ra các phần tử của tập hợp $A$, tập hợp $B$;\nb) Tính $n(A \\cup B)$;\nc) Hãy chỉ ra các phần tử thuộc tập hợp $A$ mà không thuộc tập hợp $B$;\nd) Hãy chỉ ra các phần tử thuộc tập hợp $B$ mà không thuộc tập hợp $A$.",
+      "official_solution": "a) Từ biểu đồ Ven, các phần tử của từng tập hợp là:\n$A = \\{1; 4; 5; 8\\}$;\n$B = \\{2; 4; 7; 8; 9\\}$.\nb) Hợp của hai tập hợp $A$ và $B$ là:\n$A \\cup B = \\{1; 2; 4; 5; 7; 8; 9\\}$.\nDo đó số phần tử của hợp là $n(A \\cup B) = 7$.\nc) Các phần tử thuộc tập hợp $A$ mà không thuộc tập hợp $B$ là các phần tử của tập hiệu $A \\setminus B$:\n$A \\setminus B = \\{1; 5\\}$, tức là gồm hai phần tử $1$ và $5$.\nd) Các phần tử thuộc tập hợp $B$ mà không thuộc tập hợp $A$ là các phần tử của tập hiệu $B \\setminus A$:\n$B \\setminus A = \\{2; 7; 9\\}$, tức là gồm ba phần tử $2, 7, 9$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Biểu đồ Ven minh họa các phần tử của từng tập hợp: miền chung là giao $A \\cap B$, miền chỉ thuộc $A$ là $A \\setminus B$, miền chỉ thuộc $B$ là $B \\setminus A$, toàn bộ các miền là hợp $A \\cup B$.",
+      "final_answer": "$a)$ $A = \\{1; 4; 5; 8\\},\\ B = \\{2; 4; 7; 8; 9\\}$; $b)$ $n(A \\cup B) = 7$; $c)$ $\\{1; 5\\}$; $d)$ $\\{2; 7; 9\\}$.",
+      "strategy_steps": [
+        "Bước 1: Quan sát biểu đồ Ven để liệt kê toàn bộ các phần tử thuộc miền kín của tập A và tập B.",
+        "Bước 2: Liệt kê các phần tử thuộc hợp A hợp B và đếm số phần tử n(A hợp B).",
+        "Bước 3: Xác định các phần tử nằm trong miền A nhưng ngoài miền B (tập hiệu A \\ B).",
+        "Bước 4: Xác định các phần tử nằm trong miền B nhưng ngoài miền A (tập hiệu B \\ A)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đọc phần tử từ biểu đồ Ven và thực hiện các phép toán tập hợp",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chỉ ra các phần tử của tập hợp A và B",
+              "expected_outcome": "Viết đúng tập hợp $A = \\{1; 4; 5; 8\\}$ và $B = \\{2; 4; 7; 8; 9\\}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính số phần tử của A hợp B",
+              "expected_outcome": "Xác định $A \\cup B = \\{1; 2; 4; 5; 7; 8; 9\\}$ và tính đúng $n(A \\cup B) = 7$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm các phần tử thuộc A mà không thuộc B",
+              "expected_outcome": "Xác định đúng tập hiệu $A \\setminus B = \\{1; 5\\}$ (gồm các phần tử $1; 5$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tìm các phần tử thuộc B mà không thuộc A",
+              "expected_outcome": "Xác định đúng tập hiệu $B \\setminus A = \\{2; 7; 9\\}$ (gồm các phần tử $2; 7; 9$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Bỏ sót các phần tử nằm trong phần giao khi liệt kê các phần tử của A hoặc B.",
+        "Đếm lặp các phần tử chung khi tính số phần tử của $A \\cup B$ (lấy $4 + 5 = 9$ thay vì $7$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C01_B02_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 2: Tập hợp và các phép toán trên tập hợp",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-1-11-trang-11-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tính chất đặc trưng",
+        "xác định tập hợp",
+        "bội số",
+        "đường trung trực"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 2: Tập hợp và các phép toán trên tập hợp. Bài toán yêu cầu xác định ba tập hợp A, B, C bằng cách nêu tính chất đặc trưng cho các phần tử. Phương pháp then chốt là tìm quy luật số học của các dãy số và tính chất hình học cách đều hai đầu mút của đường trung trực."
+    },
+    "raw_data": {
+      "raw_problem": "Xác định các tập hợp sau bằng cách nêu tính chất đặc trưng cho phần tử của tập hợp:\n$A = \\{0; 4; 8; 12; 16\\}$;\n$B = \\{-3; 9; -27; 81\\}$;\n$C$ là đường thẳng trung trực của đoạn thẳng $AB$.",
+      "official_solution": "• Xét tập $A = \\{0; 4; 8; 12; 16\\}$:\nTa thấy các phần tử của tập $A$ là các số tự nhiên chia hết cho $4$, nhỏ nhất là $0$ và lớn nhất là $16$. Do đó ta có thể viết:\n$A = \\{4x \\mid x \\in \\mathbb{N},\\ x \\le 4\\}$ (hoặc $A = \\{x \\in \\mathbb{N} \\mid x \\ \\vdots \\ 4,\\ x \\le 16\\}$).\n\n• Xét tập $B = \\{-3; 9; -27; 81\\}$:\nTa nhận thấy $-3 = (-3)^1$; $9 = (-3)^2$; $-27 = (-3)^3$; $81 = (-3)^4$.\nDo đó các phần tử của tập $B$ là lũy thừa của $-3$ với số mũ tự nhiên tăng dần từ $1$ đến $4$:\n$B = \\{(-3)^x \\mid x \\in \\mathbb{N},\\ 1 \\le x \\le 4\\}$.\n\n• Xét tập $C$ là đường thẳng trung trực của đoạn thẳng $AB$:\nĐường trung trực của đoạn thẳng $AB$ là tập hợp tất cả các điểm cách đều hai điểm $A$ và $B$.\nDo đó ta viết: $C = \\{M \\mid MA = MB\\}$ (với $M$ là điểm trong mặt phẳng)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Để xác định tập hợp bằng cách nêu tính chất đặc trưng, ta viết dưới dạng $\\{x \\mid P(x)\\}$ trong đó $P(x)$ là tính chất mà mọi phần tử của tập hợp đều thỏa mãn và chỉ có các phần tử của tập hợp thỏa mãn.",
+      "final_answer": "$A = \\{4x \\mid x \\in \\mathbb{N},\\ x \\le 4\\}$ (hoặc $A = \\{x \\in \\mathbb{N} \\mid x \\ \\vdots \\ 4,\\ x \\le 16\\}$); $B = \\{(-3)^x \\mid x \\in \\mathbb{N},\\ 1 \\le x \\le 4\\}$; $C = \\{M \\mid MA = MB\\}$.",
+      "strategy_steps": [
+        "Bước 1: Tìm quy luật số học của các phần tử trong tập A (các bội số tự nhiên của 4 nhỏ hơn hoặc bằng 16).",
+        "Bước 2: Tìm quy luật lũy thừa của các phần tử trong tập B (các lũy thừa cơ số -3 với số mũ từ 1 đến 4).",
+        "Bước 3: Vận dụng tính chất hình học của đường trung trực để viết tính chất đặc trưng của tập C."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tìm quy luật số học và hình học để viết tính chất đặc trưng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Nêu tính chất đặc trưng cho tập A",
+              "expected_outcome": "Viết đúng dạng tính chất đặc trưng của $A$: $A = \\{4x \\mid x \\in \\mathbb{N},\\ x \\le 4\\}$ hoặc $A = \\{x \\in \\mathbb{N} \\mid x \\ \\vdots \\ 4,\\ x \\le 16\\}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Nêu tính chất đặc trưng cho tập B",
+              "expected_outcome": "Chỉ ra dạng lũy thừa $(-3)^x$ và giới hạn số mũ: $B = \\{(-3)^x \\mid x \\in \\mathbb{N},\\ 1 \\le x \\le 4\\}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Nêu tính chất đặc trưng cho tập C",
+              "expected_outcome": "Sử dụng tính chất cách đều $MA = MB$ để viết $C = \\{M \\mid MA = MB\\}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên giới hạn phạm vi của biến $x$ (ví dụ chỉ ghi $x$ chia hết cho 4 mà không giới hạn $x \\le 16$).",
+        "Viết nhầm cơ số lũy thừa ở tập B thành $3^x$ thay vì $(-3)^x$ do dấu đan xen."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C01_B02_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 2: Tập hợp và các phép toán trên tập hợp",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-1-12-trang-11-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tập hợp rỗng",
+        "phương trình bậc hai",
+        "nghiệm tự nhiên",
+        "điều kiện số tự nhiên"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 2: Tập hợp và các phép toán trên tập hợp. Bài toán yêu cầu xác định xem trong hai tập hợp A và B tập nào là tập rỗng. Phương pháp then chốt là tìm các nghiệm thuộc tập số tự nhiên N thỏa mãn điều kiện đề bài."
+    },
+    "raw_data": {
+      "raw_problem": "Trong các tập hợp sau, tập nào là tập rỗng?\n$A = \\{x \\in \\mathbb{N} \\mid x \\le 0\\}$;\n$B = \\{x \\in \\mathbb{N} \\mid 2x^2 - 3x - 5 = 0\\}$.",
+      "official_solution": "• Xét tập $A = \\{x \\in \\mathbb{N} \\mid x \\le 0\\}$:\nTa thấy $x \\in \\mathbb{N}$ nên $x \\ge 0$. Mà theo đề bài $x \\le 0$, suy ra $x = 0$.\nVì $0 \\in \\mathbb{N}$ nên tập $A = \\{0\\}$. Tập $A$ có một phần tử nên $A$ không phải là tập rỗng.\n\n• Xét tập $B = \\{x \\in \\mathbb{N} \\mid 2x^2 - 3x - 5 = 0\\}$:\nGiải phương trình: $2x^2 - 3x - 5 = 0 \\Leftrightarrow (x + 1)(2x - 5) = 0 \\Leftrightarrow x = -1$ hoặc $x = \\frac{5}{2}$.\nVì $-1$ là số nguyên âm ($-1 \\notin \\mathbb{N}$) và $\\frac{5}{2}$ là phân số không nguyên ($\\frac{5}{2} \\notin \\mathbb{N}$), nên không tồn tại số tự nhiên $x$ nào thỏa mãn phương trình.\nDo đó tập $B = \\emptyset$ (tập $B$ là tập rỗng)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tập hợp rỗng là tập hợp không chứa bất kì phần tử nào, kí hiệu là $\\emptyset$. Một tập hợp được định nghĩa qua điều kiện tính chất đặc trưng chỉ là tập rỗng khi không có phần tử nào trong tập vũ trụ thỏa mãn điều kiện đó.",
+      "final_answer": "Tập $A$ không phải là tập rỗng ($A = \\{0\\}$); Tập $B$ là tập rỗng ($B = \\emptyset$).",
+      "strategy_steps": [
+        "Bước 1: Tìm các số tự nhiên x thỏa mãn điều kiện $x \\le 0$ để xác định tập A.",
+        "Bước 2: Giải phương trình bậc hai $2x^2 - 3x - 5 = 0$ tìm các nghiệm.",
+        "Bước 3: So sánh các nghiệm tìm được với tập số tự nhiên $\\mathbb{N}$ để xác định số phần tử của tập B và kết luận."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tìm phần tử thuộc tập số tự nhiên để kết luận về tập rỗng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xét tập hợp A",
+              "expected_outcome": "Chỉ ra $x = 0$ thỏa mãn $x \\in \\mathbb{N}$ và $x \\le 0$, suy ra $A = \\{0\\} \\ne \\emptyset$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xét tập hợp B",
+              "expected_outcome": "Giải phương trình ra nghiệm $x = -1$ và $x = \\frac{5}{2}$, lý giải cả hai nghiệm đều không thuộc $\\mathbb{N}$, kết luận $B = \\emptyset$ (tập rỗng).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nghĩ rằng $x \\le 0$ thì tập $A$ không có số tự nhiên nào (quên mất số 0 là số tự nhiên).",
+        "Quên đối chiếu điều kiện $x \\in \\mathbb{N}$ ở tập B mà kết luận tập B có hai phần tử."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C01_B02_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 2: Tập hợp và các phép toán trên tập hợp",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-1-13-trang-11-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phần tử thuộc tập hợp",
+        "tập con",
+        "tập rỗng",
+        "quan hệ bao hàm"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 2: Tập hợp và các phép toán trên tập hợp. Bài toán yêu cầu xét tính đúng sai của ba mệnh đề về tập rỗng và quan hệ giữa phần tử với tập con. Phương pháp then chốt là phân biệt rõ kí hiệu thuộc (giữa phần tử và tập hợp) với kí hiệu con (giữa hai tập hợp)."
+    },
+    "raw_data": {
+      "raw_problem": "Trong các mệnh đề sau, mệnh đề nào đúng? Mệnh đề nào sai? Giải thích kết luận đưa ra:\na) Tập rỗng là tập con của mọi tập hợp;\nb) Nếu $X = \\{a; b\\}$ thì $a \\subset X$;\nc) Nếu $X = \\{a; b\\}$ thì $\\{a; b\\} \\subset X$.",
+      "official_solution": "a) Theo quy ước trong lí thuyết tập hợp, tập rỗng là tập con của mọi tập hợp (với mọi tập hợp $A$, ta luôn có $\\emptyset \\subset A$). Do đó mệnh đề a) là mệnh đề đúng.\nb) $a$ là một phần tử của tập hợp $X$ nên quan hệ đúng phải sử dụng kí hiệu thuộc: $a \\in X$. Kí hiệu tập con $\\subset$ chỉ dùng cho quan hệ giữa hai tập hợp (đúng phải là $\\{a\\} \\subset X$). Do đó mệnh đề “Nếu $X = \\{a; b\\}$ thì $a \\subset X$” là mệnh đề sai.\nc) Mọi tập hợp đều là tập con của chính nó. Vì $X = \\{a; b\\}$ nên $\\{a; b\\} \\subset X$ chính là $X \\subset X$. Do đó mệnh đề c) là mệnh đề đúng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân biệt kí hiệu $\\in$ (phần tử thuộc tập hợp) và $\\subset$ (tập hợp này là con của tập hợp kia). Tập rỗng là tập con của mọi tập hợp, và mọi tập hợp là con của chính nó.",
+      "final_answer": "$a)$ Đúng; $b)$ Sai; $c)$ Đúng.",
+      "strategy_steps": [
+        "Bước 1: Sử dụng tính chất của tập rỗng để khẳng định tính đúng đắn của mệnh đề a.",
+        "Bước 2: Phân tích bản chất quan hệ giữa phần tử a và tập hợp X để chỉ ra mệnh đề b sai.",
+        "Bước 3: Sử dụng tính chất phản xạ của quan hệ tập con (X là tập con của X) để khẳng định mệnh đề c đúng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân biệt quan hệ thuộc và quan hệ bao hàm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xét và giải thích mệnh đề a",
+              "expected_outcome": "Nêu rõ theo quy ước $\\emptyset \\subset A$ với mọi tập hợp $A$, kết luận mệnh đề a) là Đúng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xét và giải thích mệnh đề b",
+              "expected_outcome": "Chỉ ra $a$ là phần tử nên phải viết $a \\in X$ hoặc $\\{a\\} \\subset X$, kết luận mệnh đề b) là Sai.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xét và giải thích mệnh đề c",
+              "expected_outcome": "Khẳng định $\\{a; b\\} = X$ và mọi tập hợp đều là tập con của chính nó ($X \\subset X$), kết luận mệnh đề c) là Đúng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa phần tử $a$ và tập hợp chứa phần tử đó $\\{a\\}$, dẫn đến dùng sai kí hiệu $\\subset$ và $\\in$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C01_B02_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 2: Tập hợp và các phép toán trên tập hợp",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-1-14-trang-11-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "các tập hợp con của số thực",
+        "khoảng đoạn nửa khoảng",
+        "phép giao phép hiệu",
+        "biểu diễn trên trục số"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 2: Tập hợp và các phép toán trên tập hợp. Bài toán yêu cầu xác định kết quả của các phép giao và hiệu trên các khoảng, đoạn, nửa khoảng của tập số thực và biểu diễn kết quả trên trục số. Phương pháp then chốt là áp dụng định nghĩa giao và hiệu trên tập con của R."
+    },
+    "raw_data": {
+      "raw_problem": "Xác định các tập hợp sau và biểu diễn chúng trên trục số:\na) $(4; 7) \\cap (-1; 3)$;\nb) $(-2; 1] \\cap (-\\infty; 1)$;\nc) $(-2; 6) \\setminus (3; 10)$;\nd) $(-3; 5] \\setminus [2; 8)$.",
+      "official_solution": "a) Ta thấy hai khoảng $(4; 7)$ và $(-1; 3)$ không có phần tử chung vì $3 < 4$. Do đó $(4; 7) \\cap (-1; 3) = \\emptyset$. Tập rỗng không có điểm nào biểu diễn trên trục số (hoặc trục số bị gạch bỏ toàn bộ).\nb) $(-2; 1] \\cap (-\\infty; 1) = (-2; 1)$. Biểu diễn trên trục số: khoảng $(-2; 1)$ được giới hạn bởi hai ngoặc tròn tại $-2$ và $1$, gạch bỏ phần bên ngoài.\nc) $(-2; 6) \\setminus (3; 10) = (-2; 3]$. Biểu diễn trên trục số: nửa khoảng $(-2; 3]$ lấy từ $-2$ đến $3$ (mở ngoặc tròn ở $-2$, đóng ngoặc vuông ở $3$), gạch bỏ phần bên ngoài.\nd) $(-3; 5] \\setminus [2; 8) = (-3; 2)$. Biểu diễn trên trục số: khoảng $(-3; 2)$ lấy từ $-3$ đến $2$ (mở ngoặc tròn ở $-3$ và $2$), gạch bỏ phần bên ngoài."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phép giao $A \\cap B$ là tập các phần tử thuộc cả $A$ và $B$. Phép hiệu $A \\setminus B$ là tập các phần tử thuộc $A$ nhưng không thuộc $B$. Khi biểu diễn trên trục số, giữ lại phần thuộc tập hợp và gạch bỏ phần không thuộc tập hợp.",
+      "final_answer": "$a)$ $(4; 7) \\cap (-1; 3) = \\emptyset$; $b)$ $(-2; 1] \\cap (-\\infty; 1) = (-2; 1)$; $c)$ $(-2; 6) \\setminus (3; 10) = (-2; 3]$; $d)$ $(-3; 5] \\setminus [2; 8) = (-3; 2)$.",
+      "strategy_steps": [
+        "Bước 1: Tìm phần tử chung của hai khoảng ở ý a và kết luận tập rỗng.",
+        "Bước 2: Tìm phần tử chung của nửa khoảng và khoảng ở ý b, biểu diễn khoảng (-2; 1) trên trục số.",
+        "Bước 3: Loại bỏ các phần tử thuộc (3; 10) ra khỏi (-2; 6) để tìm tập hiệu ở ý c và biểu diễn trên trục số.",
+        "Bước 4: Loại bỏ các phần tử thuộc [2; 8) ra khỏi (-3; 5] để tìm tập hiệu ở ý d và biểu diễn trên trục số."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Thực hiện phép toán tập hợp trên R và biểu diễn trên trục số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thực hiện phép toán và biểu diễn ý a",
+              "expected_outcome": "Xác định đúng $(4; 7) \\cap (-1; 3) = \\emptyset$, nêu rõ không có phần tử biểu diễn trên trục số.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thực hiện phép toán và biểu diễn ý b",
+              "expected_outcome": "Xác định đúng $(-2; 1] \\cap (-\\infty; 1) = (-2; 1)$ và mô tả biểu diễn trên trục số (giữ khoảng $(-2; 1)$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Thực hiện phép toán và biểu diễn ý c",
+              "expected_outcome": "Xác định đúng $(-2; 6) \\setminus (3; 10) = (-2; 3]$ (chú ý lấy ngoặc vuông tại đầu mút 3) và mô tả biểu diễn trên trục số.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Thực hiện phép toán và biểu diễn ý d",
+              "expected_outcome": "Xác định đúng $(-3; 5] \\setminus [2; 8) = (-3; 2)$ (chú ý lấy ngoặc tròn tại đầu mút 2) và mô tả biểu diễn trên trục số.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn đầu mút trong phép hiệu: ví dụ $(-2; 6) \\setminus (3; 10)$ lấy nhầm ngoặc tròn $(-2; 3)$ thay vì ngoặc vuông $(-2; 3]$.",
+        "Quên đảo trạng thái đầu mút (từ không thuộc thành thuộc hoặc ngược lại) khi thực hiện phép trừ khoảng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C01_B02_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 1: Mệnh đề và tập hợp",
+      "sub_topic": "Bài 2: Tập hợp và các phép toán trên tập hợp",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-1-15-trang-11-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bài toán thực tế tập hợp",
+        "công thức số phần tử",
+        "hợp và giao của hai tập hợp",
+        "biểu đồ Ven đếm"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 2: Tập hợp và các phép toán trên tập hợp. Bài toán ứng dụng thực tế khảo sát sở thích 56 người về thể thao và câu cá. Phương pháp then chốt là sử dụng công thức bao hàm và loại trừ n(A hợp B) = n(A) + n(B) - n(A giao B) và quy tắc phần bù."
+    },
+    "raw_data": {
+      "raw_problem": "Trong một cuộc phỏng vấn 56 người về những việc họ thường làm vào ngày nghỉ cuối tuần, có 24 người thích tập thể thao, 15 người thích đi câu cá và 20 người không thích cả hai hoạt động trên.\na) Có bao nhiêu người thích chơi thể thao hoặc thích câu cá?\nb) Có bao nhiêu người thích cả câu cá và chơi thể thao?\nc) Có bao nhiêu người chỉ thích câu cá, không thích chơi thể thao?",
+      "official_solution": "Gọi $E$ là tập hợp 56 người tham gia phỏng vấn ($n(E) = 56$).\nGọi $A$ là tập hợp người thích tập thể thao ($n(A) = 24$).\nGọi $B$ là tập hợp người thích đi câu cá ($n(B) = 15$).\n\na) Vì có 20 người không thích cả hai hoạt động nên số người thích chơi thể thao hoặc thích câu cá (tức là $n(A \\cup B)$) là:\n$n(A \\cup B) = n(E) - 20 = 56 - 20 = 36$ (người).\n\nb) Áp dụng công thức cộng số phần tử: $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$.\nSuy ra số người thích cả câu cá và chơi thể thao là:\n$n(A \\cap B) = n(A) + n(B) - n(A \\cup B) = 24 + 15 - 36 = 3$ (người).\n\nc) Số người chỉ thích câu cá, không thích chơi thể thao là số phần tử của tập hiệu $B \\setminus A$:\n$n(B \\setminus A) = n(B) - n(A \\cap B) = 15 - 3 = 12$ (người)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính số phần tử của hợp hai tập hợp hữu hạn: $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$ và số phần tử của tập hiệu: $n(B \\setminus A) = n(B) - n(A \\cap B)$.",
+      "final_answer": "$a)$ $36$ người; $b)$ $3$ người; $c)$ $12$ người.",
+      "strategy_steps": [
+        "Bước 1: Gọi tên các tập hợp và xác định số phần tử đã cho trong đề bài.",
+        "Bước 2: Lấy tổng số người trừ đi số người không thích cả hai hoạt động để tìm số người thích thể thao hoặc câu cá ở ý a.",
+        "Bước 3: Dùng công thức $n(A \\cap B) = n(A) + n(B) - n(A \\cup B)$ để tính số người thích cả hai hoạt động ở ý b.",
+        "Bước 4: Lấy số người thích câu cá trừ đi số người thích cả hai hoạt động để tính số người chỉ thích câu cá ở ý c."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng công thức số phần tử và biểu đồ Ven",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính số người thích chơi thể thao hoặc câu cá",
+              "expected_outcome": "Tính đúng $n(A \\cup B) = 56 - 20 = 36$ (người).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính số người thích cả hai hoạt động",
+              "expected_outcome": "Áp dụng công thức tính ra $n(A \\cap B) = 24 + 15 - 36 = 3$ (người).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính số người chỉ thích câu cá",
+              "expected_outcome": "Tính đúng $n(B \\setminus A) = 15 - 3 = 12$ (người).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cộng trực tiếp $24 + 15 = 39$ mà quên trừ phần giao khi tính số người thích ít nhất một hoạt động.",
+        "Quên trừ số người thích cả hai hoạt động khi tính số người 'chỉ thích' câu cá."
+      ]
+    }
+  }
+]

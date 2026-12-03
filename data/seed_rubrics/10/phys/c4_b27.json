@@ -1,0 +1,476 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B27_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 27: Hiệu suất",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-27-1-trang-50-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định nghĩa hiệu suất",
+        "năng lượng có ích",
+        "năng lượng toàn phần"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 27: Hiệu suất. Câu hỏi trắc nghiệm nhận biết định nghĩa hiệu suất. Phương pháp: hiệu suất là tỉ số giữa năng lượng có ích và năng lượng toàn phần."
+    },
+    "raw_data": {
+      "raw_problem": "Hiệu suất là tỉ số giữa",
+      "options": {
+        "A": "năng lượng hao phí và năng lượng có ích.",
+        "B": "năng lượng có ích và năng lượng hao phí.",
+        "C": "năng lượng hao phí và năng lượng toàn phần.",
+        "D": "năng lượng có ích và năng lượng toàn phần."
+      },
+      "official_solution": "Đáp án đúng là: D. Hiệu suất là tỉ số giữa năng lượng có ích và năng lượng toàn phần."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiệu suất $H$ của một quá trình là tỉ số giữa năng lượng có ích (hoặc công có ích) và năng lượng toàn phần (hoặc công toàn phần): $H = \\frac{A_{ci}}{A_{tp}} = \\frac{W_{ci}}{W_{tp}}$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: năng lượng có ích và năng lượng toàn phần.",
+      "explanation": "Theo định nghĩa, hiệu suất là tỉ số giữa năng lượng có ích thu được và năng lượng toàn phần tiêu hao trong một quá trình chuyển hóa năng lượng.",
+      "common_pitfalls": [
+        "Nhầm tỉ số giữa năng lượng có ích với năng lượng hao phí."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B27_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 27: Hiệu suất",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-27-2-trang-50-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "ý nghĩa hiệu suất",
+        "năng lượng hao phí",
+        "năng lượng toàn phần"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 27: Hiệu suất. Câu hỏi trắc nghiệm về ý nghĩa của hiệu suất cao: tỉ lệ năng lượng hao phí so với toàn phần càng ít. Phương pháp: H = 1 - W_hp / W_tp nên H càng lớn thì tỉ lệ hao phí càng nhỏ."
+    },
+    "raw_data": {
+      "raw_problem": "Hiệu suất càng cao thì",
+      "options": {
+        "A": "tỉ lệ năng lượng hao phí so với năng lượng toàn phần càng lớn.",
+        "B": "năng lượng tiêu thụ càng lớn.",
+        "C": "năng lượng hao phí càng ít.",
+        "D": "tỉ lệ năng lượng hao phí so với năng lượng toàn phần càng ít."
+      },
+      "official_solution": "Đáp án đúng là: D. Hiệu suất càng cao thì năng lượng có ích càng gần với năng lượng toàn phần, khi đó tỉ lệ năng lượng hao phí so với năng lượng toàn phần càng ít."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ hiệu suất và hao phí: $H = \\frac{W_{ci}}{W_{tp}} = 1 - \\frac{W_{hp}}{W_{tp}}$. Hiệu suất càng cao thì tỉ lệ năng lượng hao phí so với năng lượng toàn phần càng nhỏ.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: tỉ lệ năng lượng hao phí so với năng lượng toàn phần càng ít.",
+      "explanation": "Ta có $\\frac{W_{hp}}{W_{tp}} = 1 - H$. Do đó khi hiệu suất $H$ càng cao thì tỉ lệ $\\frac{W_{hp}}{W_{tp}}$ càng ít. (Lưu ý: phương án C chưa chính xác tuyệt đối vì nếu năng lượng toàn phần rất lớn thì lượng hao phí tuyệt đối vẫn có thể lớn dù tỉ lệ hao phí nhỏ).",
+      "common_pitfalls": [
+        "Chọn phương án C mà không để ý đến tỉ lệ so với tổng năng lượng tiêu thụ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B27_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 27: Hiệu suất",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-27-3-trang-50-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "ròng rọc kéo thùng sơn",
+        "công thực hiện",
+        "công có ích",
+        "hiệu suất ròng rọc",
+        "Hình 27.1"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 27: Hiệu suất. Bài tập ròng rọc kéo thùng sơn 27 kg lên cao 3,1 m với lực kéo 310 N (Hình 27.1). Yêu cầu tính công thực hiện, công có ích và hiệu suất với g = 9,8 m/s^2. Phương pháp: A_tp = Fs, A_ci = mgs, H = A_ci / A_tp."
+    },
+    "raw_data": {
+      "raw_problem": "Một công nhân xây dựng sử dụng ròng rọc để kéo một thùng sơn nặng $27\\ \\text{kg}$ lên dàn giáo cao $3,1\\ \\text{m}$ so với mặt đất (Hình 27.1). Lực mà người công nhân kéo theo phương thẳng đứng có độ lớn $310\\ \\text{N}$. Lấy $g = 9,8\\ \\text{m/s}^2$.\n$a)$ Tính công mà người thợ đã thực hiện.\n$b)$ Tính phần công có ích dùng để kéo thùng sơn.\n$c)$ Tính hiệu suất của quá trình này.",
+      "official_solution": "a. Công mà người thợ đã thực hiện (công toàn phần): $A_{\\text{tp}} = F \\cdot s = 310 \\cdot 3,1 = 961\\ \\text{J}$.\nb. Phần công có ích dùng để kéo thùng sơn lên cao: $A_{\\text{ci}} = P \\cdot h = mgh = 27 \\cdot 9,8 \\cdot 3,1 = 820,26\\ \\text{J}$.\nc. Hiệu suất của quá trình này: $H = \\frac{A_{\\text{ci}}}{A_{\\text{tp}}} \\cdot 100\\% = \\frac{820,26}{961} \\cdot 100\\% \\approx 85,35\\% \\approx 85,4\\%$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công toàn phần $A_{\\text{tp}} = F \\cdot s$; công có ích $A_{\\text{ci}} = mgh$; hiệu suất $H = \\frac{A_{\\text{ci}}}{A_{\\text{tp}}} \\cdot 100\\%$.",
+      "final_answer": "$a)\\ A_{\\text{tp}} = 961\\ \\text{J};\\ b)\\ A_{\\text{ci}} = 820,26\\ \\text{J};\\ c)\\ H \\approx 85,4\\%$.",
+      "strategy_steps": [
+        "Bước 1: Tính công thực hiện bởi lực kéo của người thợ: $A_{\\text{tp}} = F \\cdot s$.",
+        "Bước 2: Tính công có ích để nâng trọng lượng thùng sơn lên độ cao $h$: $A_{\\text{ci}} = mgh$.",
+        "Bước 3: Tính hiệu suất bằng tỉ số giữa công có ích và công thực hiện: $H = \\frac{A_{\\text{ci}}}{A_{\\text{tp}}} \\cdot 100\\%$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính công có ích, toàn phần và hiệu suất",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính công người thợ thực hiện (ý a)",
+              "expected_outcome": "$A_{\\text{tp}} = F \\cdot s = 310 \\cdot 3,1 = 961\\ \\text{J}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính phần công có ích (ý b)",
+              "expected_outcome": "$A_{\\text{ci}} = mgh = 27 \\cdot 9,8 \\cdot 3,1 = 820,26\\ \\text{J}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính hiệu suất quá trình (ý c)",
+              "expected_outcome": "$H = \\frac{820,26}{961} \\cdot 100\\% \\approx 85,4\\%$ (hoặc $85,35\\%$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm công có ích và công toàn phần khi tính hiệu suất.",
+        "Lấy nhầm $g = 10\\ \\text{m/s}^2$ thay vì $9,8\\ \\text{m/s}^2$ theo đề bài."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B27_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 27: Hiệu suất",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-27-4-trang-50-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "ném bóng thẳng đứng",
+        "tỉ lệ cơ năng bị biến đổi",
+        "lực cản không khí",
+        "độ hao hụt cơ năng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 27: Hiệu suất. Bài tập quả bóng 200 g ném lên với v0 = 15 m/s đạt độ cao 10 m với g = 9,8 m/s^2. Tính tỉ lệ cơ năng bị biến đổi do lực cản. Phương pháp: tính cơ năng ban đầu W1 = 1/2 m v0^2 = 22,5 J, cơ năng lúc sau W2 = mgh = 19,6 J, tỉ lệ hao hụt (W1 - W2) / W1."
+    },
+    "raw_data": {
+      "raw_problem": "Một quả bóng có khối lượng $200\\ \\text{g}$ được ném thẳng đứng lên cao với vận tốc ban đầu là $15\\ \\text{m/s}$. Nó đạt được độ cao $10\\ \\text{m}$ so với vị trí ném. Lấy $g = 9,8\\ \\text{m/s}^2$, tính tỉ lệ cơ năng của vật đã bị biến đổi do lực cản của không khí.",
+      "official_solution": "Đổi $m = 200\\ \\text{g} = 0,2\\ \\text{kg}$. Chọn mốc thế năng ở vị trí ném.\nCơ năng ban đầu: $W_1 = \\frac{1}{2}mv_0^2 = \\frac{1}{2} \\cdot 0,2 \\cdot 15^2 = 22,5\\ \\text{J}$.\nCơ năng lúc sau tại điểm cao nhất: $W_2 = mgh = 0,2 \\cdot 9,8 \\cdot 10 = 19,6\\ \\text{J}$.\nTỉ lệ cơ năng bị biến đổi do lực cản của không khí: $\\frac{W_1 - W_2}{W_1} \\cdot 100\\% = \\frac{22,5 - 19,6}{22,5} \\cdot 100\\% = \\frac{2,9}{22,5} \\cdot 100\\% \\approx 12,9\\%$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cơ năng bị giảm do công cản của không khí: tỉ lệ năng lượng hao hụt $\\frac{\\Delta W}{W_{\\text{đầu}}} \\cdot 100\\% = \\frac{W_1 - W_2}{W_1} \\cdot 100\\%$.",
+      "final_answer": "Tỉ lệ cơ năng bị biến đổi là khoảng $12,9\\%$.",
+      "strategy_steps": [
+        "Bước 1: Đổi đơn vị khối lượng sang kg ($200\\ \\text{g} = 0,2\\ \\text{kg}$) và tính cơ năng ban đầu $W_1 = \\frac{1}{2}mv_0^2$.",
+        "Bước 2: Tính cơ năng ở độ cao lớn nhất $W_2 = mgh$.",
+        "Bước 3: Tính tỉ lệ phần trăm cơ năng bị biến đổi $\\frac{W_1 - W_2}{W_1} \\cdot 100\\%$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính tỉ lệ biến thiên cơ năng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính cơ năng ban đầu",
+              "expected_outcome": "Đổi $m = 0,2\\ \\text{kg}$; $W_1 = \\frac{1}{2} \\cdot 0,2 \\cdot 15^2 = 22,5\\ \\text{J}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính cơ năng tại điểm cao nhất",
+              "expected_outcome": "$W_2 = mgh = 0,2 \\cdot 9,8 \\cdot 10 = 19,6\\ \\text{J}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính tỉ lệ cơ năng bị biến đổi",
+              "expected_outcome": "$\\frac{W_1 - W_2}{W_1} \\cdot 100\\% = \\frac{22,5 - 19,6}{22,5} \\cdot 100\\% \\approx 12,9\\%$ (hoặc $12,89\\%$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chia cho cơ năng lúc sau $W_2$ thay vì chia cho cơ năng ban đầu $W_1$.",
+        "Quên đổi $200\\ \\text{g} = 0,2\\ \\text{kg}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B27_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 27: Hiệu suất",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-27-5-trang-51-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đập thủy điện",
+        "chuyển hóa thế năng thành động năng",
+        "cửa xả nước",
+        "tỉ lệ phần trăm"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 27: Hiệu suất. Bài tập mực nước trong đập cao 20 m so với cửa xả có tốc độ dòng chảy 16 m/s. Tính tỉ lệ thế năng chuyển thành động năng. Phương pháp: H = Wd / Wt = v^2 / (2gh)."
+    },
+    "raw_data": {
+      "raw_problem": "Mực nước bên trong đập ngăn nước của một nhà máy thủy điện có độ cao $20\\ \\text{m}$ so với cửa xả với tốc độ $16\\ \\text{m/s}$. Tính tỉ lệ phần thế năng của nước đã được chuyển hóa thành động năng.",
+      "official_solution": "Xét một lượng nước có khối lượng $m$ bất kỳ. Chọn mốc thế năng tại cửa xả.\nỞ độ cao $h = 20\\ \\text{m}$, thế năng của lượng nước: $W_t = mgh$.\nỞ cửa xả, động năng của lượng nước: $W_đ = \\frac{1}{2}mv^2$.\nTỉ lệ phần thế năng chuyển hóa thành động năng:\n$H = \\frac{W_đ}{W_t} = \\frac{\\frac{1}{2}mv^2}{mgh} = \\frac{v^2}{2gh}$.\nLấy $g = 9,8\\ \\text{m/s}^2$: $H = \\frac{16^2}{2 \\cdot 9,8 \\cdot 20} = \\frac{256}{392} \\approx 0,653 = 65,3\\%$.\n(Nếu lấy $g = 10\\ \\text{m/s}^2$: $H = \\frac{16^2}{2 \\cdot 10 \\cdot 20} = \\frac{256}{400} = 64\\%$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tỉ lệ thế năng chuyển hóa thành động năng: $H = \\frac{W_đ}{W_t} = \\frac{v^2}{2gh}$.",
+      "final_answer": "$H \\approx 65,3\\%$ (hoặc $64\\%$ nếu lấy $g = 10\\ \\text{m/s}^2$).",
+      "strategy_steps": [
+        "Bước 1: Viết biểu thức thế năng của lượng nước ở đập và động năng ở cửa xả.",
+        "Bước 2: Lập tỉ số $H = \\frac{W_đ}{W_t} = \\frac{v^2}{2gh}$.",
+        "Bước 3: Thay số tính tỉ lệ phần trăm."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập tỉ số động năng và thế năng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập công thức tỉ lệ",
+              "expected_outcome": "$H = \\frac{W_đ}{W_t} = \\frac{\\frac{1}{2}mv^2}{mgh} = \\frac{v^2}{2gh}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tỉ lệ chuyển hóa",
+              "expected_outcome": "Thay số: $H = \\frac{16^2}{2 \\cdot 9,8 \\cdot 20} \\approx 65,3\\%$ (hoặc $64\\%$ với $g = 10\\ \\text{m/s}^2$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên bình phương vận tốc $v$ khi tính động năng.",
+        "Lấy nhầm tỉ số ngược lại $\\frac{W_t}{W_đ}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B27_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 27: Hiệu suất",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-27-6-trang-51-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhảy dù",
+        "công của lực cản",
+        "thế năng trước khi nhảy",
+        "động năng tiếp đất"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 27: Hiệu suất. Bài tập vận động viên nhảy dù nặng 70 kg từ độ cao 500 m tiếp đất với vận tốc 8 m/s với g = 9,8 m/s^2. Yêu cầu tính thế năng, động năng tiếp đất và công lực cản. Phương pháp: Wt = mgh, Wd = 1/2 mv^2, A_cản = W_sau - W_đầu."
+    },
+    "raw_data": {
+      "raw_problem": "Một vận động viên nhảy dù có khối lượng $70\\ \\text{kg}$ thực hiện động tác nhảy dù từ độ cao $500\\ \\text{m}$ so với mặt đất. Sau một đoạn đường rơi tự do thì vận động viên bật dù và tiếp đất với vận tốc $8\\ \\text{m/s}$. Lấy $g = 9,8\\ \\text{m/s}^2$.\n$a)$ Tính thế năng của vận động viên so với mặt đất trước khi nhảy dù.\n$b)$ Tính động năng của vận động viên khi tiếp đất.\n$c)$ Tính công của lực cản của không khí.",
+      "official_solution": "Chọn mốc thế năng ở mặt đất.\na. Thế năng của vận động viên trước khi nhảy dù: $W_t = mgh = 70 \\cdot 9,8 \\cdot 500 = 343000\\ \\text{J}$.\nb. Động năng của vận động viên khi tiếp đất: $W_đ = \\frac{1}{2}mv^2 = \\frac{1}{2} \\cdot 70 \\cdot 8^2 = 2240\\ \\text{J}$.\nc. Công của lực cản của không khí: $A_{\\text{cản}} = W_2 - W_1 = W_đ - W_t = 2240 - 343000 = -340760\\ \\text{J}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lí biến thiên cơ năng: Công của lực cản bằng độ biến thiên cơ năng giữa điểm tiếp đất và điểm nhảy: $A_{\\text{cản}} = W_{\\text{sau}} - W_{\\text{đầu}}$.",
+      "final_answer": "$a)\\ W_t = 343000\\ \\text{J};\\ b)\\ W_đ = 2240\\ \\text{J};\\ c)\\ A_{\\text{cản}} = -340760\\ \\text{J}$.",
+      "strategy_steps": [
+        "Bước 1: Chọn mốc thế năng tại mặt đất và tính thế năng ban đầu: $W_t = mgh$.",
+        "Bước 2: Tính động năng khi tiếp đất: $W_đ = \\frac{1}{2}mv^2$.",
+        "Bước 3: Tính công lực cản không khí theo độ biến thiên cơ năng: $A_{\\text{cản}} = W_đ - W_t$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính năng lượng và biến thiên cơ năng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính thế năng trước khi nhảy (ý a)",
+              "expected_outcome": "$W_t = mgh = 70 \\cdot 9,8 \\cdot 500 = 343000\\ \\text{J}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính động năng khi tiếp đất (ý b)",
+              "expected_outcome": "$W_đ = \\frac{1}{2}mv^2 = \\frac{1}{2} \\cdot 70 \\cdot 8^2 = 2240\\ \\text{J}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính công của lực cản (ý c)",
+              "expected_outcome": "$A_{\\text{cản}} = W_đ - W_t = 2240 - 343000 = -340760\\ \\text{J}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên dấu âm trong công của lực cản ($A_{\\text{cản}} < 0$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B27_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 27: Hiệu suất",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-27-7-trang-51-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tàu lượn siêu tốc",
+        "vận tốc cực đại lí thuyết",
+        "hiệu suất chuyển đổi thế năng",
+        "bảo toàn cơ năng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 27: Hiệu suất. Bài tập tàu lượn siêu tốc thả từ độ cao 94,5 m. Yêu cầu tìm vận tốc cực đại lí thuyết và tính hiệu suất khi vận tốc thực tế là 41,1 m/s với g = 9,8 m/s^2. Phương pháp: v_max = sqrt(2gh) ≈ 43,04 m/s; H = v'^2 / v_max^2."
+    },
+    "raw_data": {
+      "raw_problem": "Một tàu lượn siêu tốc có điểm cao nhất cách điểm thấp nhất $94,5\\ \\text{m}$ theo phương thẳng đứng. Tàu lượn được thả không vận tốc ban đầu từ điểm cao nhất.\n$a)$ Tìm vận tốc cực đại mà tàu lượn có thể đạt được.\n$b)$ Trên thực tế, vận tốc cực đại của tàu lượn đạt được là $41,1\\ \\text{m/s}$. Tính hiệu suất của quá trình chuyển đổi thế năng thành động năng của tàu lượn.",
+      "official_solution": "Chọn mốc thế năng ở điểm thấp nhất ($h = 94,5\\ \\text{m}$).\na. Khi không có hao phí, cơ năng bảo toàn: toàn bộ thế năng ở điểm cao nhất chuyển hóa thành động năng ở điểm thấp nhất:\n$mgh = \\frac{1}{2}mv_{\\text{max}}^2 \\Rightarrow v_{\\text{max}} = \\sqrt{2gh} = \\sqrt{2 \\cdot 9,8 \\cdot 94,5} = \\sqrt{1852,2} \\approx 43,04\\ \\text{m/s}$.\nb. Hiệu suất của quá trình chuyển đổi thế năng thành động năng:\n$H = \\frac{W_{đ\\text{thực}}}{W_{t}} \\cdot 100\\% = \\frac{\\frac{1}{2}m(v')^2}{mgh} \\cdot 100\\% = \\frac{(v')^2}{2gh} \\cdot 100\\% = \\frac{41,1^2}{1852,2} \\cdot 100\\% = \\frac{1689,21}{1852,2} \\cdot 100\\% \\approx 91,2\\%$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vận tốc cực đại lý thuyết theo bảo toàn cơ năng $v_{\\text{max}} = \\sqrt{2gh}$; hiệu suất chuyển hóa năng lượng $H = \\frac{W_{đ\\text{thực}}}{W_t} = \\frac{(v')^2}{v_{\\text{max}}^2}$.",
+      "final_answer": "$a)\\ v_{\\text{max}} \\approx 43,04\\ \\text{m/s};\\ b)\\ H \\approx 91,2\\%$.",
+      "strategy_steps": [
+        "Bước 1: Chọn mốc thế năng ở điểm thấp nhất và áp dụng bảo toàn cơ năng tìm vận tốc cực đại lí thuyết $v_{\\text{max}} = \\sqrt{2gh}$.",
+        "Bước 2: Tính động năng thực tế từ vận tốc $v' = 41,1\\ \\text{m/s}$.",
+        "Bước 3: Tính hiệu suất chuyển đổi năng lượng $H = \\frac{(v')^2}{2gh} \\cdot 100\\%$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Bảo toàn cơ năng và tính hiệu suất",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính vận tốc cực đại lý thuyết (ý a)",
+              "expected_outcome": "$v_{\\text{max}} = \\sqrt{2gh} = \\sqrt{2 \\cdot 9,8 \\cdot 94,5} \\approx 43,04\\ \\text{m/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính hiệu suất quá trình chuyển đổi (ý b)",
+              "expected_outcome": "$H = \\frac{(v')^2}{2gh} \\cdot 100\\% = \\frac{41,1^2}{1852,2} \\cdot 100\\% \\approx 91,2\\%$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy tỉ số vận tốc $\\frac{v'}{v_{\\text{max}}}$ thay vì tỉ số bình phương vận tốc $\\frac{(v')^2}{v_{\\text{max}}^2}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B27_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 27: Hiệu suất",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-27-8-trang-51-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đòn bẩy nâng đá",
+        "công toàn phần",
+        "công có ích",
+        "hiệu suất đòn bẩy",
+        "Hình 27.3"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 27: Hiệu suất. Bài toán dùng đòn bẩy nâng tảng đá 600 N bằng lực 200 N dịch chuyển 80 cm (Hình 27.3). Tính hiệu suất khi tảng đá dịch chuyển 25 cm và khi đòn bẩy bị cong dịch chuyển 20 cm. Phương pháp: A_tp = 200*0,8 = 160 J; H1 = 600*0,25/160 = 93,75%; H2 = 600*0,2/160 = 75%."
+    },
+    "raw_data": {
+      "raw_problem": "Một người sử dụng đòn bẩy để nâng một tảng đá trọng lượng $600\\ \\text{N}$ lên bằng cách tác dụng một lực $200\\ \\text{N}$ vào một đầu đòn bẩy làm cho đầu đòn bẩy này dịch chuyển $80\\ \\text{cm}$ (Hình 27.3a).\n$a)$ Tảng đá dịch chuyển một đoạn $25\\ \\text{cm}$. Tính hiệu suất của đòn bẩy.\n$b)$ Trên thực tế, đòn bẩy không tuyệt đối cứng nên nó bị cong và tảng đá chỉ dịch chuyển $20\\ \\text{cm}$ (Hình 27.3b). Tính hiệu suất của đòn bẩy.",
+      "official_solution": "Đổi quãng đường dịch chuyển của điểm đặt lực tác dụng: $s = 80\\ \\text{cm} = 0,8\\ \\text{m}$.\nCông toàn phần người đó thực hiện: $A_{\\text{tp}} = F \\cdot s = 200 \\cdot 0,8 = 160\\ \\text{J}$.\na. Khi tảng đá dịch chuyển đoạn $h_1 = 25\\ \\text{cm} = 0,25\\ \\text{m}$:\nCông có ích để nâng tảng đá: $A_{\\text{ci}1} = P \\cdot h_1 = 600 \\cdot 0,25 = 150\\ \\text{J}$.\nHiệu suất của đòn bẩy: $H_1 = \\frac{A_{\\text{ci}1}}{A_{\\text{tp}}} \\cdot 100\\% = \\frac{150}{160} \\cdot 100\\% = 93,75\\%$.\nb. Khi đòn bẩy bị cong và tảng đá dịch chuyển đoạn $h_2 = 20\\ \\text{cm} = 0,2\\ \\text{m}$:\nCông có ích thực tế: $A_{\\text{ci}2} = P \\cdot h_2 = 600 \\cdot 0,2 = 120\\ \\text{J}$.\nHiệu suất của đòn bẩy: $H_2 = \\frac{A_{\\text{ci}2}}{A_{\\text{tp}}} \\cdot 100\\% = \\frac{120}{160} \\cdot 100\\% = 75\\%$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công toàn phần $A_{\\text{tp}} = F \\cdot s$; công có ích $A_{\\text{ci}} = P \\cdot h$; hiệu suất của đòn bẩy $H = \\frac{A_{\\text{ci}}}{A_{\\text{tp}}} \\cdot 100\\%$.",
+      "final_answer": "$a)\\ H_1 = 93,75\\%;\\ b)\\ H_2 = 75\\%$.",
+      "strategy_steps": [
+        "Bước 1: Đổi các đơn vị độ dịch chuyển từ cm sang m và tính công toàn phần $A_{\\text{tp}} = F \\cdot s$.",
+        "Bước 2: Tính công có ích ở câu a với $h_1 = 0,25\\ \\text{m}$ và suy ra hiệu suất $H_1$.",
+        "Bước 3: Tính công có ích ở câu b với $h_2 = 0,2\\ \\text{m}$ và suy ra hiệu suất $H_2$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính hiệu suất máy cơ đơn giản",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính công toàn phần do người thực hiện",
+              "expected_outcome": "Đổi $s = 0,8\\ \\text{m}$; $A_{\\text{tp}} = F \\cdot s = 200 \\cdot 0,8 = 160\\ \\text{J}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính hiệu suất ở trường hợp a (ý a)",
+              "expected_outcome": "Đổi $h_1 = 0,25\\ \\text{m}$; $A_{\\text{ci}1} = 600 \\cdot 0,25 = 150\\ \\text{J}$; $H_1 = \\frac{150}{160} \\cdot 100\\% = 93,75\\%$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính hiệu suất ở trường hợp b (ý b)",
+              "expected_outcome": "Đổi $h_2 = 0,2\\ \\text{m}$; $A_{\\text{ci}2} = 600 \\cdot 0,2 = 120\\ \\text{J}$; $H_2 = \\frac{120}{160} \\cdot 100\\% = 75\\%$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đổi các khoảng dịch chuyển từ cm sang m.",
+        "Nhầm lẫn lực tác dụng của người ($200\\ \\text{N}$) với trọng lượng của đá ($600\\ \\text{N}$)."
+      ]
+    }
+  }
+]

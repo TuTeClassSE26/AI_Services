@@ -1,0 +1,804 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B01_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-1-trang-8-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 1: Tính đơn điệu và cực trị của hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "đạo hàm",
+        "cực trị",
+        "đồng biến",
+        "nghịch biến",
+        "hàm số"
+      ],
+      "embedding_text": "Môn: Toán 12. Tính đơn điệu và cực trị của hàm số. Yêu cầu xác định các khoảng đồng biến, nghịch biến và các điểm cực trị của hàm số dựa vào đồ thị đạo hàm."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm f(x) xác định trên ℝ và đạo hàm f'(x) có đồ thị như hình bên. Sử dụng đồ thị hàm số y = f'(x), hãy cho biết:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-1-trang-8-sbt-toan-12-tap-1.PNG]\na) Các khoảng đồng biến, khoảng nghịch biến của hàm số f(x);\nb) Hàm số f(x) có cực đại, cực tiểu không? Nếu có, hãy cho biết các điểm cực trị tương ứng.",
+      "official_solution": "a) Quan sát đồ thị, ta có:\nf' (x) < 0 trên các khoảng (−∞; 0) và (4; +∞) nên hàm số f(x) nghịch biến trên các khoảng (−∞; 0) và (4; +∞).\nf' (x) > 0 trên khoảng (0; 4) nên hàm số f(x) đồng biến trên khoảng (0; 4).\nb) Vì f' (x) đổi dấu từ dương sang âm khi x đi qua giá trị x = 4 nên hàm số f(x) đạt cực đại tại x = 4.\nVì f' (x) đổi dấu từ âm sang dương khi x đi qua giá trị x = 0 nên hàm số f(x) đạt cực tiểu tại x = 0."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đạo hàm và tính đơn điệu của hàm số.",
+      "final_answer": "$a)$ Các khoảng đồng biến: (0; 4); Các khoảng nghịch biến: (−∞; 0) và (4; +∞). $b)$ Cực đại tại x = 4; Cực tiểu tại x = 0.",
+      "strategy_steps": [
+        "Bước 1: Phân tích đồ thị của hàm số đạo hàm f'(x).",
+        "Bước 2: Xác định các khoảng đồng biến và nghịch biến dựa trên dấu của f'(x).",
+        "Bước 3: Xác định các điểm cực trị dựa trên sự đổi dấu của f'(x)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích đồ thị hàm số đạo hàm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra dấu của f'(x) trên các khoảng",
+              "expected_outcome": "f' (x) < 0 trên (−∞; 0) và (4; +∞); f' (x) > 0 trên (0; 4)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định các khoảng đồng biến",
+              "expected_outcome": "Hàm số f(x) đồng biến trên khoảng (0; 4)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định các khoảng nghịch biến",
+              "expected_outcome": "Hàm số f(x) nghịch biến trên các khoảng (−∞; 0) và (4; +∞)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Xác định điểm cực đại",
+              "expected_outcome": "Cực đại tại x = 4",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Xác định điểm cực tiểu",
+              "expected_outcome": "Cực tiểu tại x = 0",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các khoảng đồng biến và nghịch biến.",
+        "Không xác định đúng các điểm cực trị do không chú ý đến sự đổi dấu của f'(x)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B01_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-2-trang-9-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 1: Tính đơn điệu và cực trị của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "đồng biến",
+        "nghịch biến",
+        "cực trị",
+        "hàm số",
+        "đạo hàm"
+      ],
+      "embedding_text": "Môn: Toán 12. Tính đơn điệu và cực trị của hàm số. Yêu cầu tìm các khoảng đồng biến, nghịch biến và cực trị của hai hàm số. Phương pháp giải then chốt là sử dụng đạo hàm để khảo sát tính đơn điệu."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm các khoảng đồng biến, khoảng nghịch biến và cực trị (nếu có) của các hàm số sau:\na) y = x ^{3} – 9x ^{2} – 48x + 52;\nb) y = −x ^{3} + 6x ^{2} + 9.",
+      "official_solution": "a) y = x ^{3} – 9x ^{2} – 48x + 52\nTập xác định: D = \\mathbb{R}.\nTa có: y ' = 3x ^{2} – 18x – 48\ny ' = 0 ⇔ 3x ^{2} – 18x – 48 = 0 ⇔ x = 8 hoặc x = −2.\nTa có bảng biến thiên như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-2-trang-9-sbt-toan-12-tap-1.PNG]\nTừ bảng biến thiên, ta có:\nHàm số đồng biến trên các khoảng (−\\infty; −2) và (8; +\\infty).\nHàm số nghịch biến trên khoảng (−2; 8).\nHàm số đạt cực đại tại x = −2 và y _{CĐ} = y(−2) = 104.\nHàm số đạt cực tiểu tại x = 8 và y _{CT} = y(8) = −396.\nb) y = −x ^{3} + 6x ^{2} + 9\nTập xác định: D = \\mathbb{R}.\nTa có: y ' = −3x ^{2} + 12x\ny ' = 0 ⇔ −3x ^{2} + 12x = 0 ⇔ x = 0 hoặc x = 4.\nTa có bảng biến thiên như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-2-trang-9-sbt-toan-12-tap-1-1.PNG]\nTừ bảng biến thiên, ta có:\nHàm số đồng biến trên khoảng (0; 4).\nHàm số nghịch biến trên các khoảng (−\\infty; 0) và (4; +\\infty).\nHàm số đạt cực đại tại x = 4 và y _{CĐ} = y(4) = 41.\nHàm số đạt cực tiểu tại x = 0 và y _{CT} = y(0) = 9."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khảo sát hàm số bằng đạo hàm.",
+      "final_answer": "$a)$ Hàm số đồng biến trên các khoảng (−\\infty; −2) và (8; +\\infty); Hàm số nghịch biến trên khoảng (−2; 8); Hàm số đạt cực đại tại x = −2 và y _{CĐ} = 104; Hàm số đạt cực tiểu tại x = 8 và y _{CT} = −396. $b)$ Hàm số đồng biến trên khoảng (0; 4); Hàm số nghịch biến trên các khoảng (−\\infty; 0) và (4; +\\infty); Hàm số đạt cực đại tại x = 4 và y _{CĐ} = 41; Hàm số đạt cực tiểu tại x = 0 và y _{CT} = 9.",
+      "strategy_steps": [
+        "Bước 1: Tính đạo hàm của hàm số.",
+        "Bước 2: Giải phương trình y' = 0 để tìm các điểm tới hạn.",
+        "Bước 3: Lập bảng biến thiên để xác định các khoảng đồng biến và nghịch biến.",
+        "Bước 4: Xác định các cực trị dựa trên bảng biến thiên."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Khảo sát hàm số bằng đạo hàm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a: Tính đạo hàm và tìm điểm tới hạn",
+              "expected_outcome": "y' = 3x^2 - 18x - 48; x = 8 hoặc x = -2.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý a: Lập bảng biến thiên",
+              "expected_outcome": "Bảng biến thiên cho hàm số y.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý a: Xác định khoảng đồng biến và nghịch biến",
+              "expected_outcome": "Đồng biến trên (−∞; −2) và (8; +∞); nghịch biến trên (−2; 8).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý a: Xác định cực trị",
+              "expected_outcome": "Cực đại tại x = -2, y_CĐ = 104; cực tiểu tại x = 8, y_CT = -396.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Kiểm tra ý b: Tính đạo hàm và tìm điểm tới hạn",
+              "expected_outcome": "y' = -3x^2 + 12x; x = 0 hoặc x = 4.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Kiểm tra ý b: Lập bảng biến thiên",
+              "expected_outcome": "Bảng biến thiên cho hàm số y.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 7,
+              "name": "Kiểm tra ý b: Xác định khoảng đồng biến và nghịch biến",
+              "expected_outcome": "Đồng biến trên (0; 4); nghịch biến trên (−∞; 0) và (4; +∞).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 8,
+              "name": "Kiểm tra ý b: Xác định cực trị",
+              "expected_outcome": "Cực đại tại x = 4, y_CĐ = 41; cực tiểu tại x = 0, y_CT = 9.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không tính đúng đạo hàm.",
+        "Quên kiểm tra dấu của đạo hàm để xác định khoảng đồng biến và nghịch biến.",
+        "Nhầm lẫn giữa cực đại và cực tiểu."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B01_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-3-trang-9-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 1: Tính đơn điệu và cực trị của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "đơn điệu",
+        "cực trị",
+        "hàm số",
+        "đạo hàm"
+      ],
+      "embedding_text": "Môn: Toán 12. Tính đơn điệu và cực trị của hàm số. Yêu cầu chính của bài toán là xét tính đơn điệu và tìm các cực trị của các hàm số. Phương pháp giải then chốt là sử dụng đạo hàm để khảo sát tính đơn điệu."
+    },
+    "raw_data": {
+      "raw_problem": "Xét tính đơn điệu và tìm các cực trị (nếu có) của các hàm số sau:\na) $y=x+\\frac{1}{x}$ ;\nb) $y=\\frac{x}{x^{2}+1}.$",
+      "official_solution": "a) $y=x+\\frac{1}{x}$\nTập xác định: D = \\mathbb{R}\\{0}.\nTa có: y ' = 1 – \\frac{1}{x^{2}}  =  \\frac{x^{2}−1}{x^{2}}\ny ' = 0 ⇔ \\frac{x^{2}−1}{x^{2}} = 0 ⇔ x = ±1.\nTa có bảng biến thiên:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-3-trang-9-sbt-toan-12-tap-1.PNG]\nTừ bảng biến thiên, ta có:\nHàm số nghịch biến trên các khoảng (−1; 0) và (0; 1).\nHàm số đồng biến trên các khoảng (−∞; −1) và (1; +∞).\nHàm số đạt cực đại tại x = −1 và y _{CĐ} = y(−1) = −2.\nHàm số đạt cực tiểu tại x = 1 và y _{CT} = y(1) = 2.\nb) $y=\\frac{x}{x^{2}+1}.$\nTập xác định: D = \\mathbb{R}.\nTa có: y ' =  \\frac{1−x^{2}}{x^{2}+1^{2}}\ny ' = 0 ⇔ \\frac{1−x^{2}}{x^{2}+1^{2}} = 0 ⇔ 1 – x ^{2} = 0 ⇔ x = ±1.\nTa có bảng biến thiên như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-3-trang-9-sbt-toan-12-tap-1-1.PNG]\nTừ bảng biến thiên, ta có:\nHàm số nghịch biến trên các khoảng (−∞; −1) và (1; +∞).\nHàm số đồng biến trên khoảng (−1; 1).\nHàm số đạt cực đại tại x = 1 và y _{CĐ} = y(1) = \\frac{1}{2}.\nHàm số đạt cực tiểu tại x = −1 và y _{CT} = y(−1) = \\frac{1}{2}."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính đơn điệu và cực trị của hàm số thông qua đạo hàm.",
+      "final_answer": "$a)$ Hàm số nghịch biến trên các khoảng (−1; 0) và (0; 1); Hàm số đồng biến trên các khoảng (−∞; −1) và (1; +∞); Cực đại tại x = −1, y = −2; Cực tiểu tại x = 1, y = 2. $b)$ Hàm số nghịch biến trên các khoảng (−∞; −1) và (1; +∞); Hàm số đồng biến trên khoảng (−1; 1); Cực đại tại x = 1, y = \\frac{1}{2}; Cực tiểu tại x = −1, y = \\frac{1}{2}.",
+      "strategy_steps": [
+        "Bước 1: Tính đạo hàm của hàm số.",
+        "Bước 2: Tìm các điểm tới hạn bằng cách giải phương trình đạo hàm bằng 0.",
+        "Bước 3: Lập bảng biến thiên để xác định tính đơn điệu.",
+        "Bước 4: Xác định các cực trị dựa trên bảng biến thiên."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xét tính đơn điệu và cực trị của hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Hàm số nghịch biến trên các khoảng (−1; 0) và (0; 1); Hàm số đồng biến trên các khoảng (−∞; −1) và (1; +∞); Cực đại tại x = −1, y = −2; Cực tiểu tại x = 1, y = 2.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Hàm số nghịch biến trên các khoảng (−∞; −1) và (1; +∞); Hàm số đồng biến trên khoảng (−1; 1); Cực đại tại x = 1, y = \\frac{1}{2}; Cực tiểu tại x = −1, y = \\frac{1}{2}.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không xác định đúng tập xác định của hàm số.",
+        "Nhầm lẫn trong việc tính đạo hàm.",
+        "Không lập bảng biến thiên chính xác.",
+        "Bỏ sót các khoảng đồng biến và nghịch biến."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B01_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-4-trang-9-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 1: Tính đơn điệu và cực trị của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "đơn điệu",
+        "cực trị",
+        "hàm số",
+        "đạo hàm"
+      ],
+      "embedding_text": "Môn: Toán 12. Tính đơn điệu và cực trị của hàm số. Yêu cầu tìm các khoảng đơn điệu và các cực trị của các hàm số cho trước. Phương pháp giải then chốt là sử dụng đạo hàm để khảo sát tính đơn điệu."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm các khoảng đơn điệu và các cực trị (nếu có) của các hàm số sau:\na) y = x ^{4} – 2x ^{2} + 3;\nb) y = x ^{2} lnx.",
+      "official_solution": "a) y = x ^{4} – 2x ^{2} + 3\nTập xác định: D = \\mathbb{R}.\nTa có: y' = 4x ^{3} – 4x\ny' = 0 \\Leftrightarrow 4x ^{3} – 4x = 0 \\Leftrightarrow x = 0 \\text{ hoặc } x = \\pm 1.\nTa có bảng biến thiên như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-4-trang-9-sbt-toan-12-tap-1.PNG]\nTừ bảng biến thiên, ta có:\nHàm số nghịch biến trên các khoảng (−\\infty; −1) và (0; 1).\nHàm số đồng biến trên các khoảng (−1; 0) và (1; +\\infty).\nHàm số đạt cực đại tại x = 0 và y_{CĐ} = y(0) = 3.\nHàm số đạt cực tiểu tại x = 1 và tại x = −1 và y_{CT} = y(1) = y(−1) = 2.\nb) y = x ^{2} lnx\nTập xác định: D = (0; +\\infty).\nTa có: y' = 2x \\ln x + x = x(2 \\ln x + 1)\ny' = 0 \\Leftrightarrow x(2 \\ln x + 1) = 0 \\Leftrightarrow x = e^{−\\frac{1}{2}}.\nTừ đây ta có bảng biến thiên như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-4-trang-9-sbt-toan-12-tap-1-1.PNG]\nHàm số nghịch biến trên khoảng (0; e^{−\\frac{1}{2}}).\nHàm số đồng biến trên khoảng (e^{−\\frac{1}{2}}; +\\infty).\nHàm số đạt cực tiểu tại x = e^{−\\frac{1}{2}} và y_{CT} = y(e^{−\\frac{1}{2}}) = −\\frac{1}{2e}.",
+      "images": [
+        "../sbt-toan-12-kn/images/bai-1-4-trang-9-sbt-toan-12-tap-1.PNG",
+        "../sbt-toan-12-kn/images/bai-1-4-trang-9-sbt-toan-12-tap-1-1.PNG"
+      ]
+    },
+    "distilled_rubric": {
+      "core_concept": "Đạo hàm và bảng biến thiên",
+      "final_answer": "$a)$ Hàm số nghịch biến trên các khoảng (−\\infty; −1) và (0; 1); Hàm số đồng biến trên các khoảng (−1; 0) và (1; +\\infty); Cực đại tại x = 0, y = 3; Cực tiểu tại x = 1, -1, y = 2. $b)$ Hàm số nghịch biến trên khoảng (0; e^{−\\frac{1}{2}}); Hàm số đồng biến trên khoảng (e^{−\\frac{1}{2}}; +\\infty); Cực tiểu tại x = e^{−\\frac{1}{2}}, y = −\\frac{1}{2e}$",
+      "strategy_steps": [
+        "Bước 1: Tính đạo hàm của hàm số.",
+        "Bước 2: Giải phương trình đạo hàm bằng 0 để tìm các điểm tới hạn.",
+        "Bước 3: Lập bảng biến thiên dựa trên các điểm tới hạn.",
+        "Bước 4: Xác định các khoảng đơn điệu và các cực trị."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Khảo sát hàm số bằng đạo hàm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a: Tính đạo hàm và tìm điểm tới hạn",
+              "expected_outcome": "y' = 4x^{3} - 4x; x = 0, ±1",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý a: Lập bảng biến thiên",
+              "expected_outcome": "Bảng biến thiên đúng với các khoảng đơn điệu và cực trị",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý b: Tính đạo hàm và tìm điểm tới hạn",
+              "expected_outcome": "y' = x(2 \\ln x + 1); x = e^{−\\frac{1}{2}}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý b: Lập bảng biến thiên",
+              "expected_outcome": "Bảng biến thiên đúng với các khoảng đơn điệu và cực trị",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không xác định đúng tập xác định của hàm số.",
+        "Nhầm lẫn trong việc tính đạo hàm.",
+        "Sai sót trong việc lập bảng biến thiên.",
+        "Không nhận diện đúng các khoảng đơn điệu."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B01_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-5-trang-9-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 1: Tính đơn điệu và cực trị của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "đồng biến",
+        "hàm số",
+        "tham số",
+        "đạo hàm"
+      ],
+      "embedding_text": "Môn: Toán 12. Tính đơn điệu và cực trị của hàm số. Yêu cầu tìm các giá trị của tham số m sao cho hàm số đồng biến trên ℝ. Phương pháp giải then chốt là sử dụng đạo hàm để xác định điều kiện đồng biến."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm các giá trị của tham số m sao cho hàm số y = x ^{3} + mx ^{2} + 3x + 2 đồng biến trên ℝ.",
+      "official_solution": "Tập xác định : D = ℝ. Ta có: y ' = 3x ^{2} + 2mx + 3. Để hàm số đồng biến trên ℝ ⇔y ' ≥ 0 với mọi x ∈ ℝ và y ' = 0 chỉ tại hữu hạn điểm trong ℝ. ⇒ $a>0Δ≤0$ ⇔ $3>04m^{2}−36≤0$ ⇔ $3>0−3≤m≤3$ ⇒ −3 ≤ m ≤ 3. Vậy hàm số đã cho đồng biến trên ℝ khi m ∈ [−3; 3]."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện đồng biến của hàm số thông qua đạo hàm.",
+      "final_answer": "$a)$ m ∈ [−3; 3].",
+      "strategy_steps": [
+        "Bước 1: Tính đạo hàm của hàm số y.",
+        "Bước 2: Đặt điều kiện y' ≥ 0 để tìm giá trị của m.",
+        "Bước 3: Giải bất phương trình để xác định khoảng giá trị của m."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng đạo hàm để xác định điều kiện đồng biến",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính đạo hàm y'",
+              "expected_outcome": "y' = 3x^{2} + 2mx + 3",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Đặt điều kiện y' ≥ 0",
+              "expected_outcome": "3x^{2} + 2mx + 3 ≥ 0 với mọi x ∈ ℝ",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải bất phương trình để tìm m",
+              "expected_outcome": "−3 ≤ m ≤ 3",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không tính đúng đạo hàm của hàm số.",
+        "Bỏ qua điều kiện y' = 0 chỉ tại hữu hạn điểm.",
+        "Giải bất phương trình không chính xác."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B01_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-6-trang-9-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 1: Tính đơn điệu và cực trị của hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "đạo hàm",
+        "cực tiểu",
+        "hàm số",
+        "tính đơn điệu"
+      ],
+      "embedding_text": "Môn: Toán 12. Tính đơn điệu và cực trị của hàm số. Chứng minh rằng hàm số $f(x)=\\sqrt[3]{x^{2}}$ không có đạo hàm tại x = 0 nhưng có cực tiểu tại điểm x = 0. Phương pháp giải then chốt là xét giới hạn."
+    },
+    "raw_data": {
+      "raw_problem": "Chứng minh rằng hàm số $f(x)=\\sqrt[3]{x^{2}}$ không có đạo hàm tại x = 0 nhưng có cực tiểu tại điểm x = 0.",
+      "official_solution": "Xét $\\underset{x \\to 0^{-}}{\\lim}\\frac{f(x)−f(0)}{x−0}=\\underset{x \\to 0^{-}}{\\lim}\\frac{\\sqrt[3]{x^{2}}}{x}=\\underset{x \\to 0^{-}}{\\lim}\\frac{1}{\\sqrt[3]{x}}=−∞.$ $\\underset{x \\to 0^{+}}{\\lim}\\frac{f(x)−f(0)}{x−0}=\\underset{x \\to 0^{+}}{\\lim}\\frac{\\sqrt[3]{x^{2}}}{x}=\\underset{x \\to 0^{+}}{\\lim}\\frac{1}{\\sqrt[3]{x}}=+∞.$ Như vậy, hàm số $f(x)=\\sqrt[3]{x^{2}}$ không có đạo hàm tại x = 0. Với mọi $x \\neq 0$, $f(x) > 0 = f(0)$ nên hàm số $f(x)$ đạt cực tiểu tại x = 0."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đạo hàm và cực trị của hàm số.",
+      "final_answer": "$a)$ Hàm số không có đạo hàm tại x = 0; $b)$ Hàm số có cực tiểu tại x = 0.",
+      "strategy_steps": [
+        "Bước 1: Tính giới hạn bên trái và bên phải của đạo hàm tại x = 0.",
+        "Bước 2: So sánh giá trị của hàm số tại x = 0 với các giá trị khác để xác định cực tiểu."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xét giới hạn để kiểm tra đạo hàm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính giới hạn bên trái",
+              "expected_outcome": "Giới hạn bằng -∞.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giới hạn bên phải",
+              "expected_outcome": "Giới hạn bằng +∞.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "So sánh giá trị hàm số tại x = 0",
+              "expected_outcome": "Hàm số đạt cực tiểu tại x = 0.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa đạo hàm và giá trị hàm số.",
+        "Không xét đủ giới hạn bên trái và bên phải."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B01_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-7-trang-9-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 1: Tính đơn điệu và cực trị của hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "hàm chi phí",
+        "hàm doanh thu",
+        "hàm lợi nhuận",
+        "đồng biến",
+        "cực trị"
+      ],
+      "embedding_text": "Môn: Toán 12. Tính đơn điệu và cực trị của hàm số. Xác định khoảng của x để hàm lợi nhuận P(x) đồng biến. Phương pháp giải then chốt là sử dụng đạo hàm để khảo sát tính đồng biến."
+    },
+    "raw_data": {
+      "raw_problem": "Một nhà phân phối đồ chơi trẻ em xác định hàm chi phí C(x) và hàm doanh thu R(x) (đều tính bằng trăm nghìn đồng) cho một loại đồ chơi như sau:\nC(x) = 1,2x – 0,0001x ^{2} , 0 ≤ x ≤ 6 000,\nR(x) = 3,6x – 0,0005x ^{2} , 0 ≤ x ≤ 6 000,\ntrong đó x là số lượng đồ chơi loại đó được sản xuất và bán ra. Xác định khoảng của x để hàm lợi nhuận P(x) = R(x) – C(x) đồng biến trên khoảng đó. Giải thích ý nghĩa thực tiễn và kết quả nhận được.",
+      "official_solution": "Ta có:\nP(x) = R(x) – C(x) = 3,6x – 0,0005x ^{2} − 1,2x + 0,0001x ^{2} = 2,4x – 0,0004x ^{2} ,\n0 ≤ x ≤ 6 000.\nP ' (x) = 2,4 – 0,0008x\nP ' (x) > 0 ⇔ 2,4 – 0,0008x > 0 ⇔ 0 < x < 3 000.\nTừ đó, hàm lợi nhuận P(x) đồng biến trên khoảng (0; 3 000). Điều này nghĩa là khi số lượng đồ chơi loại đó được sản xuất và bán ra nằm trong khoảng (0; 3 000) thì càng sản xuất và bán nhiều, lợi nhuận thu được càng lớn."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính đồng biến của hàm số thông qua đạo hàm.",
+      "final_answer": "$a)$ (0; 3000)$.",
+      "strategy_steps": [
+        "Bước 1: Tính hàm lợi nhuận P(x) từ hàm doanh thu R(x) và hàm chi phí C(x).",
+        "Bước 2: Tính đạo hàm P'(x) và giải bất phương trình P'(x) > 0 để tìm khoảng đồng biến."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng đạo hàm để khảo sát tính đồng biến",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính hàm lợi nhuận P(x)",
+              "expected_outcome": "P(x) = 2,4x - 0,0004x^{2}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính đạo hàm P'(x)",
+              "expected_outcome": "P'(x) = 2,4 - 0,0008x",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải bất phương trình P'(x) > 0",
+              "expected_outcome": "0 < x < 3000",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không tính đúng hàm lợi nhuận P(x).",
+        "Nhầm lẫn trong việc giải bất phương trình P'(x) > 0.",
+        "Không giải thích ý nghĩa thực tiễn của kết quả."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B01_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-8-trang-9-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 1: Tính đơn điệu và cực trị của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hàm chi phí và hàm doanh thu (đều tính bằng triệu đồng) của một loại sản phẩm lần lượt là C(x) = 25,5x + 1 000 và R(x) = 75,5x, trong đó x là số đơn vị sản phẩm đó được sản xuất và bán ra.\na) Tính hàm lợi nhuận trung bình $\\overline{P}(x)=\\frac{R(x)−C(x)}{x}$ .\nb) Tìm lợi nhuận trung bình khi mức sản xuất x lần lượt là 100, 500 và 1 000 đơn vị sản phẩm.\nc) Xét tính đơn điệu của hàm lợi nhuận trung bình $\\overline{P}(x)$  trên khoảng (0; +∞) và tính giới hạn của hàm số này khi x → +∞. Giải thích ý nghĩa thực tiễn của kết quả nhận được.",
+      "official_solution": "a) Ta có:\n$\\overline{P}(x)=\\frac{R(x)−C(x)}{x}=\\frac{75,5x−25,5x−1000}{x}=50−\\frac{1000}{x}$  (triệu đồng).\nTập xác định của hàm lợi nhuận trung bình là: (0; +∞).\nb) Với x = 100 thì $\\overline{P}(100)=50−\\frac{1000}{100}=40$  (triệu đồng).\nVới x = 500 thì $\\overline{P}(500)=50−\\frac{1000}{500}=48$  (triệu đồng).\nVới x = 1 000 thì $\\overline{P}(1000)=50−\\frac{1000}{1000}=49$  (triệu đồng).\nc) Ta có:  $\\overline{P}(x)=50−\\frac{1000}{x}$\n$\\overline{P^{'}}(x)=\\frac{1000}{x^{2}}$ > 0 với mọi x ∈ (0; +∞).\nVậy hàm lợi nhuận trung bình đồng biến trên khoảng (0; +∞).\nMặt khác,  $\\underset{x \\to +\\infty}{\\lim}\\overline{P}(x)=\\underset{x \\to +\\infty}{\\lim}50−\\frac{1000}{x}=50.$\nNhư vậy, mặc dù lợi nhuận trung bình luôn tăng khi mức sản xuất tăng nhưng không vượt quá 50 triệu đồng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hàm lợi nhuận trung bình và tính đơn điệu của hàm số.",
+      "final_answer": "$a)$ \\overline{P}(x) = 50 - \\frac{1000}{x}; $b)$ \\overline{P}(100) = 40, \\overline{P}(500) = 48, \\overline{P}(1000) = 49; $c)$ \\overline{P}(x) \\text{ đồng biến trên } (0; +\\infty) \\text{ và } \\lim_{x \\to +\\infty} \\overline{P}(x) = 50.$",
+      "strategy_steps": [
+        "Bước 1: Tính hàm lợi nhuận trung bình $\\overline{P}(x)$.",
+        "Bước 2: Tính lợi nhuận trung bình cho các giá trị x = 100, 500, 1000.",
+        "Bước 3: Xét tính đơn điệu của hàm $\\overline{P}(x)$ và tính giới hạn khi x tiến tới vô cùng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính toán hàm lợi nhuận trung bình và phân tích",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính hàm lợi nhuận trung bình $\\overline{P}(x)$",
+              "expected_outcome": "$\\overline{P}(x) = 50 - \\frac{1000}{x}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính lợi nhuận trung bình cho x = 100",
+              "expected_outcome": "$\\overline{P}(100) = 40$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính lợi nhuận trung bình cho x = 500",
+              "expected_outcome": "$\\overline{P}(500) = 48$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính lợi nhuận trung bình cho x = 1000",
+              "expected_outcome": "$\\overline{P}(1000) = 49$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Xét tính đơn điệu của hàm $\\overline{P}(x)$",
+              "expected_outcome": "$\\overline{P}(x) \\text{ đồng biến trên } (0; +\\infty)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Tính giới hạn của hàm khi x tiến tới vô cùng",
+              "expected_outcome": "$\\lim_{x \\to +\\infty} \\overline{P}(x) = 50$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính hàm lợi nhuận trung bình.",
+        "Không xác định đúng tập xác định của hàm.",
+        "Sai sót trong việc tính giới hạn khi x tiến tới vô cùng."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "hàm lợi nhuận trung bình",
+        "tính đơn điệu",
+        "giới hạn hàm số",
+        "lợi nhuận trung bình"
+      ],
+      "embedding_text": "Môn: Toán 12. Tính đơn điệu và cực trị của hàm số. Yêu cầu tính hàm lợi nhuận trung bình và xét tính đơn điệu của nó. Phương pháp giải then chốt là tính toán và phân tích hàm số."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B01_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-9-trang-10-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 1: Tính đơn điệu và cực trị của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "con lắc lò xo",
+        "dao động điều hòa",
+        "vị trí",
+        "vận tốc",
+        "gia tốc",
+        "lực tác dụng",
+        "thời gian chuyển động"
+      ],
+      "embedding_text": "Môn: Toán 12. Tính đơn điệu và cực trị của hàm số. Yêu cầu tìm vị trí, vận tốc, gia tốc và lực tác dụng lên vật trong dao động điều hòa. Phương pháp giải then chốt là sử dụng các công thức vật lý cho dao động điều hòa."
+    },
+    "raw_data": {
+      "raw_problem": "Một con lắc lò xo, gồm một vật nặng có khối lượng 1 kg được gắn vào một lò xo được cố định một đầu, dao động điều hòa với biên độ A = 0,24 m và chu kì T = 4 giây. Vị trí x (mét) của vật tại thời điểm t được xác định bởi x(t) = A cos(ωt), trong đó $ω=\\frac{2π}{T}$  là tần số góc và thời gian t tính bằng giây.\na) Tìm vị trí của vật tại thời điểm t và tại thời điểm t = 0,5 giây.\nb) Tìm vận tốc v của vật tại thời điểm t giây và tìm vận tốc của vật khi t = 0,5 giây.\nc) Tìm gia tốc a của vật.\nd) Sử dụng Định luật thứ hai của Newton F = ma, tìm độ lớn và hướng của lực tác dụng lên vật khi t = 0,5 giây.\ne) Tìm thời gian tối thiểu để vật chuyển động từ vị trí ban đầu đến vị trí x = −0,12 m. Tìm vận tốc của vật khi x = −0,12 m.",
+      "official_solution": "a) Ta có:  $ω=\\frac{2π}{T}=\\frac{2π}{4}=\\frac{π}{2}.$ Khi đó, vị trí của vật tại thời điểm t là x(t) = 0,24cos \\frac{πt}{2}  (m). Suy ra vị trí của vật tại thời điểm t = 0,5 giây là x(0,5) = 0,24cos \\frac{0,5π}{2}  = $0,12\\sqrt{2}$  (m).\nb) Vận tốc của vật là v(t) = x ' (t) = −0,12sin \\frac{πt}{2}  (m/s). Tại thời điểm t = 0,5 giây thì v(0,5) = −0,12sin \\frac{0,5π}{2}  = −0,06π \\sqrt{2}  (m/s). Dấu âm của vận tốc chứng tỏ tại thời điểm này, vật đang chuyển động theo chiều ngược với chiều dương của trục đã chọn.\nc) Gia tốc của vật là: a(t) = v ' (t) = −0,06π ^{2} cos \\frac{πt}{2}  (m/s ^{2} ).\nd) Tại thời điểm t = 0,5 giây, ta có lực tác động lên vật là: F(0,5) = m.a(0,5) = −0,06π ^{2} cos \\frac{0,5π}{2}  = −0,03π \\sqrt{2}  (N). Vậy độ lớn của lực tác dụng lên vật là 0,03π \\sqrt{2}  N và lực có hướng ngược với chiều dương của trục đã chọn.\ne) Vị trí của vật tại thời điểm ban đầu t = 0 là x(0) = 0,24 (m). Ta có: x(t) = 0,24cos \\frac{πt}{2}  = −0,12 ⇔ cos \\frac{πt}{2}  =  $−\\frac{1}{2}$. Nghiệm t dương nhỏ nhất của phương trình trên là t = $\\frac{4}{3}$. Vậy thời gian tối thiểu để vật chuyển động từ vị trí ban đầu đến vị trí x = −0,12 m là t = $\\frac{4}{3}$  giây. Khi đó, vận tốc của vật là $v\\frac{4}{3}$  = −0,12πsin \\frac{π\\frac{4}{3}}{2}  = −0,06π \\sqrt{3}  (m/s)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Dao động điều hòa và các đại lượng liên quan như vị trí, vận tốc, gia tốc và lực.",
+      "final_answer": "$a)$ 0,12\\sqrt{2} \\text{ m}; $b)$ -0,06\\pi\\sqrt{2} \\text{ m/s}; $c)$ -0,06\\pi^{2} \\text{ m/s}^{2}; $d)$ 0,03\\pi\\sqrt{2} \\text{ N}; $e)$ \\frac{4}{3} \\text{ giây}, v(\\frac{4}{3}) = -0,06\\pi\\sqrt{3} \\text{ m/s}$",
+      "strategy_steps": [
+        "Bước 1: Tính tần số góc ω từ chu kỳ T.",
+        "Bước 2: Tính vị trí x(t) tại thời điểm t = 0,5 giây.",
+        "Bước 3: Tính vận tốc v(t) và vận tốc tại t = 0,5 giây.",
+        "Bước 4: Tính gia tốc a(t).",
+        "Bước 5: Tính lực F tại t = 0,5 giây.",
+        "Bước 6: Giải phương trình để tìm thời gian tối thiểu và vận tốc tại vị trí x = -0,12 m."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích dao động điều hòa",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tần số góc ω",
+              "expected_outcome": "ω = \\frac{π}{2}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính vị trí x(0,5)",
+              "expected_outcome": "x(0,5) = 0,12\\sqrt{2}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính vận tốc v(0,5)",
+              "expected_outcome": "v(0,5) = -0,06\\pi\\sqrt{2}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính gia tốc a(t)",
+              "expected_outcome": "a(t) = -0,06\\pi^{2} cos \\frac{πt}{2}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Tính lực F(0,5)",
+              "expected_outcome": "F(0,5) = -0,03\\pi\\sqrt{2}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Giải phương trình tìm thời gian tối thiểu",
+              "expected_outcome": "t = \\frac{4}{3}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 7,
+              "name": "Tính vận tốc tại x = -0,12 m",
+              "expected_outcome": "v(\\frac{4}{3}) = -0,06\\pi\\sqrt{3}",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa vị trí và vận tốc.",
+        "Không tính đúng tần số góc ω.",
+        "Bỏ qua dấu âm trong vận tốc.",
+        "Sai sót trong việc giải phương trình để tìm thời gian."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B01_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-10-trang-10-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 1: Tính đơn điệu và cực trị của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "vận tốc",
+        "tốc độ",
+        "gia tốc",
+        "cực trị",
+        "đạo hàm"
+      ],
+      "embedding_text": "Môn: Toán 12. Tính đơn điệu và cực trị của hàm số. Yêu cầu xác định vận tốc, tốc độ và gia tốc của vật trong khoảng thời gian cho trước. Phương pháp giải then chốt là sử dụng đạo hàm để khảo sát các đại lượng chuyển động."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật chuyển động dọc theo trục số nằm ngang, chiều dương từ trái sang phải. Giả sử vị trí của vật x (mét) từ thời điểm t = 0 giây đến thời điểm t = 5 giây được cho bởi công thức x(t) = t ^{3} – 7t ^{2} + 11t + 5.\na) Xác định vận tốc v của vật. Xác định khoảng thời gian vật chuyển động sang phải và khoảng thời gian vật chuyển sang trái.\nb) Tìm tốc độ của vật và thời điểm vật dừng lại. Tính tốc độ cực đại của vật và khoảng thời gian từ t = 1 giây đến t = 4 giây.\nc) Xác định gia tốc a của vật. Tìm khoảng thời gian vật tăng tốc và khoảng thời gian vật giảm tốc.",
+      "official_solution": "a) Ta có: x(t) = t ^{3} – 7t ^{2} + 11t + 5 với t ∈ [0; 5].\nVận tốc của vật là v(t) = x ' (t) = 3t ^{2} – 14t + 11, t ∈ [0; 5].\nv(t) = 0 ⇔ 3t ^{2} – 14t + 11 = 0 ⇔ t = 1 hoặc t = \\frac{11}{3} .\nTa có bảng biến thiên như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-10-trang-10-sbt-toan-12-tap-1.PNG]\nDựa vào bảng trên, v(t) > 0 khi t ∈ (0; 1) hoặc \\frac{11}{3};5; v(t) < 0 khi t ∈ [1;\\frac{11}{3}] .\nVật chuyển động theo chiều dương khi vận tốc v(t) > 0.\nDo đó, vật chuyển động sang phải trong các khoảng thời gian từ 0 đến 1 giây và từ \\frac{11}{3} giây đến 5 giây; vật chuyển động sang trái trong các khoảng thời gian từ 1 giây đến \\frac{11}{3} giây.\nb) Tốc độ của vật là độ lớn của vận tốc, tức là:\nvt=3t^{2}–14t+11, t ∈ [0; 5].\nTa có vt = 0 ⇔ t = 1 hoặc t = \\frac{11}{3} .\nVậy vật dừng lại tại các thời điểm t = 1 giây hoặc t = \\frac{11}{3} giây.\nTa có: v(t) = 3t ^{2} – 14t + 11, t ∈ [0; 5].\nv ' (t) = 6t – 14, t ∈ [0; 5].\nv ' (t) = 0 ⇔ 6t – 14 = 0 ⇔ t = \\frac{7}{3}.\nXét trên đoạn [1; 4], ta có: v(1) = 0, v(4) = −5, v \\frac{7}{3}=\\frac{−16}{3} .\nVì v1<v4<v\\frac{7}{3} do đó \\underset{t∈[1;4]}{max}v(t)=v\\frac{7}{3}=\\frac{16}{3} .\nVậy tốc độ cực đại của vật trong khoảng thời gian từ t = 1 giây đến t = 4 giây là \\frac{16}{3} (m/s).\nc) Gia tốc của vật là: a(t) = v ' (t) = 6t – 14.\nTa có bảng biến thiên sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-10-trang-10-sbt-toan-12-tap-1-1.PNG]\nTừ đây, a(t) > 0 khi t ∈ \\frac{7}{3};5 và a(t) < 0 khi t ∈ [0;\\frac{7}{3}] .\nVật tăng tốc khi a(t) > 0 và vật giảm tốc khi a(t) < 0. Vậy vật tăng tốc trong khoảng thời gian từ \\frac{7}{3} giây đến 5 giây và vật giảm tốc trong khoảng thời gian từ 0 giây đến \\frac{7}{3} giây."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đạo hàm và ứng dụng của nó trong chuyển động.",
+      "final_answer": "$a)$ Vật chuyển động sang phải trong các khoảng thời gian từ 0 đến 1 giây và từ \\frac{11}{3} giây đến 5 giây; vật chuyển động sang trái trong các khoảng thời gian từ 1 giây đến \\frac{11}{3} giây. $b)$ Vật dừng lại tại các thời điểm t = 1 giây hoặc t = \\frac{11}{3} giây; tốc độ cực đại trong khoảng thời gian từ t = 1 giây đến t = 4 giây là \\frac{16}{3} (m/s). $c)$ Vật tăng tốc trong khoảng thời gian từ \\frac{7}{3} giây đến 5 giây và vật giảm tốc trong khoảng thời gian từ 0 giây đến \\frac{7}{3} giây.",
+      "strategy_steps": [
+        "Bước 1: Tính vận tốc v(t) bằng cách lấy đạo hàm của x(t).",
+        "Bước 2: Giải phương trình v(t) = 0 để tìm thời điểm vật dừng lại.",
+        "Bước 3: Phân tích bảng biến thiên của v(t) để xác định khoảng thời gian chuyển động sang phải và sang trái.",
+        "Bước 4: Tính tốc độ cực đại trong khoảng thời gian từ t = 1 giây đến t = 4 giây.",
+        "Bước 5: Tính gia tốc a(t) bằng cách lấy đạo hàm của v(t).",
+        "Bước 6: Phân tích bảng biến thiên của a(t) để xác định khoảng thời gian tăng tốc và giảm tốc."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đạo hàm và phân tích bảng biến thiên",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính vận tốc v(t)",
+              "expected_outcome": "v(t) = 3t^{2} - 14t + 11",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải phương trình v(t) = 0",
+              "expected_outcome": "t = 1 hoặc t = \\frac{11}{3}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Phân tích bảng biến thiên của v(t)",
+              "expected_outcome": "Xác định khoảng thời gian chuyển động sang phải và sang trái.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính tốc độ cực đại",
+              "expected_outcome": "Tốc độ cực đại là \\frac{16}{3} (m/s)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Tính gia tốc a(t)",
+              "expected_outcome": "a(t) = 6t - 14",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Phân tích bảng biến thiên của a(t)",
+              "expected_outcome": "Xác định khoảng thời gian tăng tốc và giảm tốc.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa vận tốc và tốc độ.",
+        "Không phân tích đúng bảng biến thiên.",
+        "Bỏ sót các khoảng thời gian chuyển động.",
+        "Tính sai đạo hàm."
+      ]
+    }
+  }
+]

@@ -1,0 +1,566 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B21_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 21: Moment lực. Cân bằng của vật rắn",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-21-1-trang-37-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "moment lực",
+        "trục quay",
+        "giá của lực"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 21: Moment lực. Cân bằng của vật rắn. Bài trắc nghiệm chọn trường hợp lực làm vật rắn quay quanh trục. Phương pháp là moment M = F.d chỉ khác 0 khi giá của lực không cắt trục và nằm trong mặt phẳng vuông góc trục quay."
+    },
+    "raw_data": {
+      "raw_problem": "Trường hợp nào sau đây, lực có tác dụng làm cho vật rắn quay quanh trục?",
+      "options": {
+        "A": "Lực có giá song song với trục quay.",
+        "B": "Lực có giá cắt trục quay.",
+        "C": "Lực có giá nằm trong mặt phẳng vuông góc với trục quay và cắt trục quay.",
+        "D": "Lực có giá nằm trong mặt phẳng vuông góc với trục quay và không cắt trục quay."
+      },
+      "official_solution": "Đáp án đúng là: D. Moment lực: $M = F \\cdot d$ với $F$ là lực tác dụng, $d$ là khoảng cách từ trục quay tới giá của lực. Lực có giá nằm trong mặt phẳng vuông góc với trục quay và không cắt trục quay thì có tác dụng làm cho vật rắn quay quanh trục."
+    },
+    "distilled_rubric": {
+      "core_concept": "Moment lực $M = Fd$ với $d$ là cánh tay đòn (khoảng cách từ trục quay đến giá của lực); lực làm vật quay khi $d \\neq 0$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Lực có giá nằm trong mặt phẳng vuông góc với trục quay và không cắt trục quay.",
+      "explanation": "Lực có giá song song hoặc cắt trục quay có cánh tay đòn $d = 0$ nên moment bằng 0; chỉ lực nằm trong mặt phẳng vuông góc với trục và không cắt trục mới có $d \\neq 0$ nên làm vật quay.",
+      "common_pitfalls": [
+        "Cho rằng lực cắt trục quay vẫn làm vật quay.",
+        "Cho rằng lực song song với trục quay làm vật quay."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B21_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 21: Moment lực. Cân bằng của vật rắn",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-21-2-trang-37-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "moment lực",
+        "dấu của moment",
+        "cánh tay đòn"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 21: Moment lực. Cân bằng của vật rắn. Bài trắc nghiệm tính moment của ba lực F1 = 25 N, F2 = 10 N, F3 = 10 N đối với trục quay ở Hình 21.1 (chọn chiều dương ngược chiều kim đồng hồ). Phương pháp là M = F.d với d là khoảng cách từ trục đến giá của lực."
+    },
+    "raw_data": {
+      "raw_problem": "Biết $F_1 = 25\\ \\text{N}$, $F_2 = 10\\ \\text{N}$, $F_3 = 10\\ \\text{N}$. Moment của các lực trong Hình 21.1: $M_{F_1}$; $M_{F_2}$; $M_{F_3}$ đối với trục quay lần lượt là",
+      "options": {
+        "A": "$-8\\ \\text{N.m}$; $8,5\\ \\text{N.m}$; $0$.",
+        "B": "$-0,8\\ \\text{N.m}$; $8,5\\ \\text{N.m}$; $0$.",
+        "C": "$8\\ \\text{N.m}$; $8,5\\ \\text{N.m}$; $0$.",
+        "D": "$8,5\\ \\text{N.m}$; $-8\\ \\text{N.m}$; $0$."
+      },
+      "official_solution": "Đáp án đúng là: D. Chọn chiều dương là chiều ngược chiều quay của kim đồng hồ và áp dụng công thức $M = F \\cdot d$. Ta có: $M_{F_1} = F_1 d_1 = 25 \\cdot 0,80 \\cdot \\sin 25^\\circ = 8,5\\ \\text{N.m}$; $M_{F_2} = -F_2 d_2 = -10 \\cdot 0,80 = -8\\ \\text{N.m}$; $M_{F_3} = F_3 d_3 = 10 \\cdot 0 = 0\\ \\text{N.m}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Moment lực $M = Fd$ (cánh tay đòn $d$); moment mang dấu dương nếu làm quay ngược chiều kim đồng hồ (theo quy ước chọn), dấu âm nếu cùng chiều kim đồng hồ; lực có giá đi qua trục có moment bằng 0.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: $M_{F_1} = 8,5\\ \\text{N.m}$; $M_{F_2} = -8\\ \\text{N.m}$; $M_{F_3} = 0$.",
+      "explanation": "$M_{F_1} = 25 \\cdot 0,8\\sin 25^\\circ \\approx 8,5\\ \\text{N.m}$; $M_{F_2} = -10 \\cdot 0,8 = -8\\ \\text{N.m}$; $F_3$ có giá đi qua trục quay nên $d_3 = 0$ và $M_{F_3} = 0$.",
+      "common_pitfalls": [
+        "Quên dấu âm của moment làm quay cùng chiều kim đồng hồ.",
+        "Quên thành phần $\\sin 25^\\circ$ khi lực không vuông góc với thanh.",
+        "Lấy cánh tay đòn của $F_3$ khác $0$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B21_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 21: Moment lực. Cân bằng của vật rắn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-21-3-trang-38-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "quy tắc moment",
+        "thanh đồng chất",
+        "hai điểm tựa",
+        "phản lực"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 21: Moment lực. Cân bằng của vật rắn. Bài trắc nghiệm tính phản lực của hai điểm tựa lên thanh đồng chất trọng lượng 200 N có vật 450 N treo như Hình 21.2 (vật cách điểm tựa A một đoạn 3L/4, hai điểm tựa ở hai đầu). Phương pháp là cân bằng lực và quy tắc moment đối với trục quay tại điểm tựa."
+    },
+    "raw_data": {
+      "raw_problem": "Một thanh đồng chất có chiều dài $L$, trọng lượng $200\\ \\text{N}$, treo một vật có trọng lượng $450\\ \\text{N}$ vào thanh như Hình 21.2. Các lực $\\vec{F}_1$, $\\vec{F}_2$ của thanh tác dụng lên hai điểm tựa có độ lớn lần lượt là",
+      "options": {
+        "A": "$212\\ \\text{N}$; $438\\ \\text{N}$.",
+        "B": "$325\\ \\text{N}$; $325\\ \\text{N}$.",
+        "C": "$438\\ \\text{N}$; $212\\ \\text{N}$.",
+        "D": "$487,5\\ \\text{N}$; $162,5\\ \\text{N}$."
+      },
+      "official_solution": "Đáp án đúng là: A. Các lực thành phần theo phương Oy cân bằng nhau: $F_1 + F_2 - 200 - 450 = 0$ (1). Áp dụng quy tắc moment lực đối với trục quay tại A: $\\frac{L}{2} \\cdot 200\\sin 90^\\circ + \\frac{3L}{4} \\cdot 450\\sin 90^\\circ = L F_2\\sin 90^\\circ$ (2). Từ (1) và (2) suy ra $F_1 \\approx 212\\ \\text{N}$; $F_2 \\approx 438\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thanh cân bằng khi tổng các lực bằng 0 và tổng moment đối với một trục quay bất kì bằng 0.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $F_1 \\approx 212\\ \\text{N}$; $F_2 \\approx 438\\ \\text{N}$.",
+      "explanation": "Chọn trục quay tại điểm tựa A: $200 \\cdot \\frac{L}{2} + 450 \\cdot \\frac{3L}{4} = F_2 L \\Rightarrow F_2 = 437,5\\ \\text{N}$; $F_1 = 650 - 437,5 = 212,5\\ \\text{N}$.",
+      "common_pitfalls": [
+        "Cho hai lực bằng nhau ($325\\ \\text{N}$) vì quên vật treo lệch.",
+        "Hoán đổi $F_1$ và $F_2$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B21_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 21: Moment lực. Cân bằng của vật rắn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-21-4-trang-38-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "quy tắc moment",
+        "đường ống đồng chất",
+        "điểm tựa",
+        "phản lực"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 21: Moment lực. Cân bằng của vật rắn. Bài trắc nghiệm tìm khoảng cách x và phản lực FR của điểm tựa lên đường ống đồng chất trọng lượng 100 N chiều dài L (Hình 21.3, có các trọng vật 200 N và 500 N). Phương pháp là quy tắc moment đối với trục quay tại điểm cố định và cân bằng lực theo phương thẳng đứng."
+    },
+    "raw_data": {
+      "raw_problem": "Một đường ống đồng chất có trọng lượng $100\\ \\text{N}$, chiều dài $L$, tựa trên điểm tựa như Hình 21.3. Khoảng cách $x$ và phản lực $F_R$ của điểm tựa tác dụng lên đường ống là",
+      "options": {
+        "A": "$x = 0,69L$; $F_R = 800\\ \\text{N}$.",
+        "B": "$x = 0,69L$; $F_R = 400\\ \\text{N}$.",
+        "C": "$x = 0,6L$; $F_R = 552\\ \\text{N}$.",
+        "D": "$x = 0,6L$; $F_R = 248\\ \\text{N}$."
+      },
+      "official_solution": "Đáp án đúng là: A. Áp dụng quy tắc moment lực đối với trục quay tại A theo hình vẽ: $x \\cdot 200 \\sin 90^\\circ + \\left(x - \\frac{L}{2}\\right) \\cdot 100\\sin 90^\\circ - (L - x) \\cdot 500\\sin 90^\\circ = 0 \\Rightarrow 800x = 550L \\Rightarrow x \\approx 0,69L$. Các lực thành phần theo phương Oy cân bằng nhau: $F_R - 200 - 100 - 500 = 0 \\Rightarrow F_R = 800\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vật rắn cân bằng khi hợp lực bằng 0 và tổng moment các lực đối với một trục bất kì bằng 0.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $x = 0,69L$; $F_R = 800\\ \\text{N}$.",
+      "explanation": "Từ phương trình moment $800x = 550L$ được $x \\approx 0,69L$; cân bằng lực theo phương thẳng đứng cho $F_R = 200 + 100 + 500 = 800\\ \\text{N}$.",
+      "common_pitfalls": [
+        "Quên cộng trọng lượng các vật treo vào $F_R$.",
+        "Tính cánh tay đòn của trọng lượng ống sai (phải là $x - \\frac{L}{2}$ vì trọng tâm ở giữa ống)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B21_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 21: Moment lực. Cân bằng của vật rắn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-21-5-trang-38-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "quy tắc moment",
+        "thanh treo vào tường",
+        "lực căng dây",
+        "cân bằng vật rắn"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 21: Moment lực. Cân bằng của vật rắn. Bài tập thanh dài L trọng lượng 10 N treo nằm ngang vào tường (Hình 21.4), vật 20 N treo ở đầu thanh, dây treo hợp thanh góc 30 độ; tính lực căng dây. Phương pháp là quy tắc moment đối với trục quay tại O (điểm gắn vào tường)."
+    },
+    "raw_data": {
+      "raw_problem": "Một thanh có độ dài $L$, trọng lượng $10\\ \\text{N}$, được treo nằm ngang vào tường như Hình 21.4. Một trọng vật $20\\ \\text{N}$ treo ở đầu thanh. Dây treo làm với thanh một góc $\\alpha = 30^\\circ$. Xác định lực căng của dây treo.",
+      "official_solution": "Áp dụng điều kiện cân bằng đối với trục quay tại O (phản lực của tường có moment bằng 0): $0 \\cdot N + OH \\cdot T = \\frac{L}{2} \\cdot P + L \\cdot P_1$ với $OH = L\\sin\\alpha$. $\\Leftrightarrow L\\sin\\alpha \\cdot T = \\frac{L}{2}P + LP_1 \\Rightarrow T = \\frac{\\frac{P}{2} + P_1}{\\sin\\alpha} = \\frac{5 + 20}{\\sin 30^\\circ} = 50\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vật rắn có trục quay cố định cân bằng khi tổng moment làm quay theo chiều kim đồng hồ bằng tổng moment làm quay ngược chiều (quy tắc moment).",
+      "final_answer": "Lực căng của dây treo $T = 50\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Chọn trục quay tại O; liệt kê các lực có moment khác 0 ($T$, $P$ tại trung điểm, $P_1$ ở đầu thanh).",
+        "Bước 2: Xác định cánh tay đòn của $T$ là $L\\sin\\alpha$.",
+        "Bước 3: Viết quy tắc moment và tính $T$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Quy tắc moment lực",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chọn trục quay và các lực",
+              "expected_outcome": "Trục quay tại O (nơi thanh gắn vào tường) nên phản lực của tường không có moment; có moment: lực căng $T$, trọng lượng thanh $P$ tại trung điểm, trọng vật $P_1$ ở đầu thanh.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết quy tắc moment",
+              "expected_outcome": "$T \\cdot L\\sin 30^\\circ = P \\cdot \\frac{L}{2} + P_1 \\cdot L$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính lực căng",
+              "expected_outcome": "$T = \\frac{5 + 20}{\\sin 30^\\circ} = 50\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho cánh tay đòn của $T$ là $L$ (quên $\\sin 30^\\circ$).",
+        "Quên trọng lượng thanh ($P$ đặt tại trung điểm).",
+        "Chọn trục quay sai nên phải tính thêm phản lực của tường."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B21_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 21: Moment lực. Cân bằng của vật rắn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-21-6-trang-38-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "cân bằng vật rắn",
+        "tấm ván",
+        "phản lực",
+        "trọng tâm"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 21: Moment lực. Cân bằng của vật rắn. Bài tập tấm ván nặng 150 N bắc qua mương, trọng tâm G cách A 2 m và cách B 1 m (Hình 21.5); tính lực tấm ván tác dụng lên hai bờ mương. Phương pháp là hợp lực song song: FA/FB = GB/GA và FA + FB = P."
+    },
+    "raw_data": {
+      "raw_problem": "Một tấm ván nặng $150\\ \\text{N}$ được bắc qua một con mương. Biết trọng tâm $G$ của tấm ván cách điểm tựa $A$ một khoảng là $2\\ \\text{m}$ và cách điểm tựa $B$ một khoảng $1\\ \\text{m}$ (Hình 21.5). Hãy xác định lực mà tấm ván tác dụng lên hai bờ mương.",
+      "official_solution": "Hai đầu của tấm ván tác dụng lên hai bờ mương là $\\vec{F}_A$, $\\vec{F}_B$. Ta có: $\\frac{F_A}{F_B} = \\frac{GB}{GA} = \\frac{1}{2}$; $F_A + F_B = 150\\ \\text{N} \\Rightarrow F_A = 50\\ \\text{N}$; $F_B = 100\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Với thanh nằm ngang cân bằng, lực ở hai điểm tựa tỉ lệ nghịch với khoảng cách từ trọng tâm đến điểm tựa: $\\frac{F_A}{F_B} = \\frac{GB}{GA}$, và $F_A + F_B = P$.",
+      "final_answer": "Lực của tấm ván tác dụng lên bờ A là $F_A = 50\\ \\text{N}$; lên bờ B là $F_B = 100\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Viết quy tắc moment (hoặc hợp lực song song) với trọng tâm G: $F_A \\cdot GA = F_B \\cdot GB$.",
+        "Bước 2: Viết $F_A + F_B = P = 150\\ \\text{N}$.",
+        "Bước 3: Giải hệ để tìm $F_A$, $F_B$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Cân bằng của vật rắn dưới tác dụng của ba lực song song",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Lập tỉ số lực",
+              "expected_outcome": "$F_A \\cdot GA = F_B \\cdot GB \\Rightarrow \\frac{F_A}{F_B} = \\frac{GB}{GA} = \\frac{1}{2}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Cân bằng lực",
+              "expected_outcome": "$F_A + F_B = 150\\ \\text{N}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải hệ",
+              "expected_outcome": "$F_A = 50\\ \\text{N}$; $F_B = 100\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chia đều $75\\ \\text{N}$ mỗi bờ.",
+        "Đảo tỉ số nên ra $F_A = 100\\ \\text{N}$ và $F_B = 50\\ \\text{N}$.",
+        "Quên điều kiện $F_A + F_B = P$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B21_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 21: Moment lực. Cân bằng của vật rắn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-21-7-trang-39-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "quy tắc moment",
+        "thanh chắn đường",
+        "trục quay",
+        "lực giữ cân bằng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 21: Moment lực. Cân bằng của vật rắn. Bài tập thanh chắn đường dài 8 m, nặng 220 N, trọng tâm cách đầu trái 1,5 m, trục quay cách đầu trái 1,8 m (Hình 21.6); tính lực phải tác dụng vào đầu bên phải để giữ cân bằng. Phương pháp là quy tắc moment đối với trục quay O: F.OB = P.OG."
+    },
+    "raw_data": {
+      "raw_problem": "Một thanh chắn đường dài $8\\ \\text{m}$, có trọng lượng $220\\ \\text{N}$ và có trọng tâm cách đầu bên trái $1,5\\ \\text{m}$ (Hình 21.6). Thanh có thể quay quanh một trục nằm ngang ở cách đầu bên trái $1,8\\ \\text{m}$. Để giữ thanh cân bằng thì phải tác dụng vào đầu bên phải một lực bằng bao nhiêu?",
+      "official_solution": "Quy tắc cân bằng (moment đối với trục quay O): $\\frac{F}{P} = \\frac{GO}{OB} \\Rightarrow F = P \\cdot \\frac{GO}{OB} = 220 \\cdot \\frac{1,8 - 1,5}{8 - 1,8} \\approx 10,6\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thanh có trục quay cố định cân bằng khi moment của lực giữ bằng moment của trọng lực: $F \\cdot OB = P \\cdot OG$.",
+      "final_answer": "Lực cần tác dụng vào đầu bên phải $F \\approx 10,6\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Xác định các khoảng cách $OG = 1,8 - 1,5 = 0,3\\ \\text{m}$ và $OB = 8 - 1,8 = 6,2\\ \\text{m}$.",
+        "Bước 2: Viết quy tắc moment đối với trục quay O: $F \\cdot OB = P \\cdot OG$.",
+        "Bước 3: Tính $F$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Quy tắc moment lực",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định cánh tay đòn",
+              "expected_outcome": "$OG = 1,8 - 1,5 = 0,3\\ \\text{m}$ (trọng tâm nằm bên trái trục); $OB = 8 - 1,8 = 6,2\\ \\text{m}$ (đầu bên phải).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết quy tắc moment và tính F",
+              "expected_outcome": "$F \\cdot OB = P \\cdot OG \\Rightarrow F = 220 \\cdot \\frac{0,3}{6,2} \\approx 10,6\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính cánh tay đòn của trọng lực là $1,5\\ \\text{m}$ (tính từ đầu trái thay vì từ trục quay).",
+        "Dùng $OB = 8\\ \\text{m}$ (quên trừ $1,8\\ \\text{m}$).",
+        "Cho $F = P$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B21_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 21: Moment lực. Cân bằng của vật rắn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-21-8-trang-39-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "quy tắc moment",
+        "lò xo",
+        "độ cứng",
+        "thanh OA"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 21: Moment lực. Cân bằng của vật rắn. Bài tập thanh OA nhẹ dài 30 cm quay quanh O, lò xo gắn điểm giữa C vuông góc OA, lực F = 20 N hướng xuống tại A, OA hợp ngang 30 độ (Hình 21.7); tính phản lực của lò xo và độ cứng k khi lò xo bị nén 10 cm. Phương pháp là quy tắc moment đối với trục O rồi k = N/Δl."
+    },
+    "raw_data": {
+      "raw_problem": "Một thanh $OA$ có khối lượng không đáng kể, chiều dài $30\\ \\text{cm}$, có thể quay dễ dàng quanh trục nằm ngang $O$. Gắn vào điểm giữa $C$ một lò xo. Người ta tác dụng vào đầu $A$ một lực $F = 20\\ \\text{N}$ hướng thẳng đứng xuống dưới (Hình 21.7). Khi thanh ở trạng thái cân bằng, lò xo có phương vuông góc với $OA$ và $OA$ hợp với phương nằm ngang một góc $30^\\circ$. a) Xác định độ lớn phản lực $\\vec{N}$ của lò xo vào thanh. b) Tính độ cứng $k$ của lò xo, biết lò xo bị nén lại $10\\ \\text{cm}$ so với ban đầu.",
+      "official_solution": "a) Ta có: $N \\cdot OC = F \\cdot OA\\cos 30^\\circ \\Leftrightarrow N \\cdot \\frac{OA}{2} = F \\cdot OA\\cos 30^\\circ \\Rightarrow N = 2F\\cos 30^\\circ = 2 \\cdot 20 \\cdot \\frac{\\sqrt{3}}{2} \\approx 34,6\\ \\text{N}$. b) Lò xo bị nén $10\\ \\text{cm}$, lò xo ở trạng thái cân bằng nên phản lực và lực đàn hồi có độ lớn bằng nhau: $k = \\frac{F_{đh}}{\\Delta l} = \\frac{N}{\\Delta l} = \\frac{34,6}{0,1} = 346\\ \\text{N/m}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thanh quay quanh O cân bằng khi tổng moment bằng 0: moment của $N$ (cánh tay đòn $OC$) cân bằng moment của $F$ (cánh tay đòn $OA\\cos 30^\\circ$); lực đàn hồi $F_{đh} = k\\Delta l$.",
+      "final_answer": "$a)$ $N \\approx 34,6\\ \\text{N}$; $b)$ $k \\approx 346\\ \\text{N/m}$.",
+      "strategy_steps": [
+        "Bước 1: Xác định cánh tay đòn của $N$ là $OC = \\frac{OA}{2}$ và của $F$ là $OA\\cos 30^\\circ$.",
+        "Bước 2: Viết quy tắc moment đối với trục O và tính $N$.",
+        "Bước 3: Dùng $F_{đh} = N = k\\Delta l$ để tính $k$ (đổi $10\\ \\text{cm} = 0,1\\ \\text{m}$)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Quy tắc moment và lực đàn hồi",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "$N \\cdot \\frac{OA}{2} = F \\cdot OA\\cos 30^\\circ \\Rightarrow N = 2F\\cos 30^\\circ \\approx 34,6\\ \\text{N}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "$F_{đh} = N$ nên $k = \\frac{34,6}{0,1} = 346\\ \\text{N/m}$ (đổi $10\\ \\text{cm} = 0,1\\ \\text{m}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho cánh tay đòn của $F$ là $OA$ (quên $\\cos 30^\\circ$).",
+        "Không đổi $10\\ \\text{cm}$ ra mét nên $k = 3,46\\ \\text{N/m}$.",
+        "Cho cánh tay đòn của $N$ là $OA$ thay vì $OC$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B21_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 21: Moment lực. Cân bằng của vật rắn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-21-9-trang-39-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "quy tắc moment",
+        "thước quay quanh trục",
+        "hướng và độ lớn lực"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 21: Moment lực. Cân bằng của vật rắn. Bài tập thước AB = 1,2 m trên mặt bàn nhẵn nằm ngang, trục quay O cách A 80 cm, lực F1 = 5 N tại A vuông góc thước; tìm hướng và độ lớn lực tại đầu B để thước không chuyển động (Hình 21.8). Phương pháp là quy tắc moment: F2.OB = F1.OA và xét chiều quay."
+    },
+    "raw_data": {
+      "raw_problem": "Một cái thước $AB = 1,2\\ \\text{m}$ đặt trên mặt bàn nhẵn nằm ngang, có trục quay $O$ cách đầu $A$ một khoảng $80\\ \\text{cm}$ (Hình 21.8). Một lực $F_1 = 5\\ \\text{N}$ tác dụng lên đầu $A$ theo phương vuông góc với thước và lực thứ hai tác dụng lên đầu $B$ của thước theo phương vuông góc với thước (không vẽ trên hình). Các lực đều nằm trên mặt phẳng nằm ngang. Nếu thước không chuyển động thì lực tác dụng vào đầu $B$ của thước có hướng và độ lớn như thế nào?",
+      "official_solution": "Để thước không chuyển động tức là thước đang ở trạng thái cân bằng. Lực $\\vec{F}_1$ có tác dụng làm thanh quay theo chiều kim đồng hồ, để thanh cân bằng thì lực $\\vec{F}_2$ tác dụng lên đầu B phải có tác dụng làm thanh quay ngược chiều kim đồng hồ. Vậy lực tác dụng lên đầu B cùng phương, cùng chiều với $\\vec{F}_1$. Độ lớn: quy tắc moment đối với trục O: $F_2 \\cdot OB = F_1 \\cdot OA \\Rightarrow F_2 = 5 \\cdot \\frac{0,8}{0,4} = 10\\ \\text{N}$ (với $OB = 1,2 - 0,8 = 0,4\\ \\text{m}$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thước cân bằng quanh trục O khi moment của hai lực bằng nhau về độ lớn và ngược chiều quay nên hai lực (vuông góc thước, hai bên trục) cùng hướng.",
+      "final_answer": "Lực tác dụng vào đầu B cùng phương, cùng chiều với $\\vec{F}_1$ và có độ lớn $F_2 = 10\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Xác định chiều quay do $\\vec{F}_1$ gây ra quanh trục O.",
+        "Bước 2: Lực tại B phải gây chiều quay ngược lại nên cùng chiều với $\\vec{F}_1$.",
+        "Bước 3: Tính $OA = 0,8\\ \\text{m}$, $OB = 0,4\\ \\text{m}$ và dùng $F_2 \\cdot OB = F_1 \\cdot OA$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Quy tắc moment và chiều quay",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định hướng",
+              "expected_outcome": "$\\vec{F}_1$ làm thước quay theo một chiều quanh O; để cân bằng, lực tại B phải làm thước quay chiều ngược lại nên $\\vec{F}_2$ cùng phương, cùng chiều với $\\vec{F}_1$ (hai lực nằm hai bên trục quay).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính độ lớn",
+              "expected_outcome": "$OA = 0,8\\ \\text{m}$, $OB = 1,2 - 0,8 = 0,4\\ \\text{m}$: $F_2 \\cdot 0,4 = 5 \\cdot 0,8 \\Rightarrow F_2 = 10\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho lực tại B ngược chiều $\\vec{F}_1$.",
+        "Lấy $OB = 0,8\\ \\text{m}$ hoặc $1,2\\ \\text{m}$ nên ra $F_2 = 5\\ \\text{N}$ hoặc $3,3\\ \\text{N}$.",
+        "Chỉ trả lời hướng mà quên độ lớn."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B21_010",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 21: Moment lực. Cân bằng của vật rắn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-21-10-trang-39-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "quy tắc moment",
+        "thanh đồng chất",
+        "bản lề",
+        "lực căng dây"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 21: Moment lực. Cân bằng của vật rắn. Bài tập thanh AO đồng chất 1,2 kg gắn bản lề tại O, đầu A treo bằng dây AB hợp thanh góc 30 độ, thanh nằm ngang (Hình 21.9); tính lực căng dây, g = 10 m/s2. Phương pháp là quy tắc moment đối với trục O: T.OH = P.OG."
+    },
+    "raw_data": {
+      "raw_problem": "Một thanh dài $AO$, đồng chất, có khối lượng $1,2\\ \\text{kg}$. Một đầu $O$ của thanh liên kết với tường bằng một bản lề, còn đầu $A$ được treo vào tường bằng một sợi dây $AB$. Thanh được giữ nằm ngang và dây làm với thanh một góc $\\alpha = 30^\\circ$ (Hình 21.9). Lấy $g = 10\\ \\text{m/s}^2$. Tính lực căng của dây.",
+      "official_solution": "Thanh có trục quay cố định O, chịu tác dụng của 3 lực $\\vec{P}$, $\\vec{T}$ và $\\vec{Q}$ (phản lực của bản lề). Áp dụng quy tắc moment lực đối với trục O: $T \\cdot OH = P \\cdot OG$ với $OH = OA\\sin 30^\\circ = \\frac{1}{2}OA$ và $OG = \\frac{1}{2}OA$ $\\Rightarrow T \\cdot \\frac{1}{2}OA = P \\cdot \\frac{1}{2}OA \\Rightarrow T = P = mg = 1,2 \\cdot 10 = 12\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chọn trục quay tại bản lề O để loại moment của phản lực $\\vec{Q}$; moment của $\\vec{T}$ cân bằng moment của trọng lực đặt tại trung điểm thanh.",
+      "final_answer": "Lực căng của dây $T = 12\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Chọn trục quay tại O; xác định các lực $\\vec{P}$ (tại trung điểm G), $\\vec{T}$, $\\vec{Q}$.",
+        "Bước 2: Tính cánh tay đòn $OH = OA\\sin 30^\\circ$ của $T$ và $OG = \\frac{OA}{2}$ của $P$.",
+        "Bước 3: Viết $T \\cdot OH = P \\cdot OG$ và tính $T$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Quy tắc moment với trục quay tại bản lề",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chọn trục quay và liệt kê lực",
+              "expected_outcome": "Trục quay tại O nên phản lực $\\vec{Q}$ của bản lề có moment bằng 0; $P = mg = 12\\ \\text{N}$ đặt tại trung điểm G; lực căng $\\vec{T}$ ở đầu A.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính các cánh tay đòn",
+              "expected_outcome": "$OG = \\frac{OA}{2}$; $OH = OA\\sin 30^\\circ = \\frac{OA}{2}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính lực căng",
+              "expected_outcome": "$T \\cdot OH = P \\cdot OG \\Rightarrow T = P = 12\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho cánh tay đòn của $T$ là $OA$ (quên $\\sin 30^\\circ$) nên ra $T = 6\\ \\text{N}$.",
+        "Quên rằng trọng lực đặt ở trung điểm thanh.",
+        "Không chọn trục quay tại O nên phải tính thêm phản lực bản lề."
+      ]
+    }
+  }
+]

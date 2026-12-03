@@ -1,0 +1,254 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C03_B08_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 3: Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm",
+      "sub_topic": "Bài 8: Mẫu số liệu ghép nhóm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-3-1-trang-45-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "mẫu số liệu ghép nhóm",
+        "thu nhập bình quân đầu người",
+        "GNIPC",
+        "bảng tần số ghép nhóm"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 8: Mẫu số liệu ghép nhóm. Bài 3.1: Ghép nhóm số liệu GNIPC các nền kinh tế châu Á Thái Bình Dương năm 2021 theo tiêu chuẩn Ngân hàng Thế giới; xếp mức nền kinh tế Việt Nam (GNIPC = 11040)."
+    },
+    "raw_data": {
+      "raw_problem": "Từ 1/7/2019, dựa trên thu nhập bình quân đầu người (kí hiệu là GNIPC, tính theo đô la Mĩ), Ngân hàng Thế giới xác định một nền kinh tế ở mức thu nhập thấp nếu GNIPC nhỏ hơn 1 026, ở mức thu nhập dưới trung bình nếu GNIPC từ 1 026 đến dưới 3 996, ở mức thu nhập trên trung bình nếu GNIPC từ 3 996 đến dưới 12 376 và ở mức thu nhập cao nếu GNIPC từ 12 376 trở lên (Theo Ngân hàng Thế giới). Thu nhập bình quân đầu người của một số nền kinh tế thuộc khu vực châu Á Thái Bình Dương năm 2021 được cho như sau:\n102 450, 70 700, 67 580, 55 290, 47 490, 45 440, 44 570, 28 730, 19 170, 18 530, 16 520, 13 790, 12 904, 11 090, 11 040, 10 440, 9 450, 8 150, 7 220, 6 960, 5 800, 4 430, 4 340, 4 280, 4 230, 2 100.\n(Theo statistica.com)\n$a)$ Ghép nhóm mẫu số liệu trên theo mức thu nhập của nền kinh tế.\n$b)$ GNIPC của Việt Nam năm 2021 là 11 040. Nền kinh tế Việt Nam được xếp ở mức nào?",
+      "official_solution": "a) Từ mẫu số liệu đã cho gồm 26 nền kinh tế, ta phân loại theo các nhóm thu nhập của Ngân hàng Thế giới:\n- Mức thu nhập thấp (dưới $1\\,026$): Không có nền kinh tế nào (tần số 0).\n- Mức thu nhập dưới trung bình ([$1\\,026; 3\\,996$)): Có 1 nền kinh tế ($2\\,100$).\n- Mức thu nhập trên trung bình ([$3\\,996; 12\\,376$)): Có 12 nền kinh tế ($4\\,230; 4\\,280; 4\\,340; 4\\,430; 5\\,800; 6\\,960; 7\\,220; 8\\,150; 9\\,450; 10\\,440; 11\\,040; 11\\,090$).\n- Mức thu nhập cao (từ $12\\,376$ trở lên): Có 13 nền kinh tế còn lại.\nTa có bảng mẫu số liệu ghép nhóm:\n| GNIPC | [$1\\,026; 3\\,996$) | [$3\\,996; 12\\,376$) | Từ $12\\,376$ trở lên |\n| :--- | :---: | :---: | :---: |\n| Số nền kinh tế | 1 | 12 | 13 |\n\nb) GNIPC của Việt Nam năm 2021 là $11\\,040$. Vì $3\\,996 \\le 11\\,040 < 12\\,376$ nên nền kinh tế Việt Nam được xếp ở mức thu nhập trên trung bình."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tổ chức và thành lập bảng phân bố tần số ghép nhóm từ số liệu rời rạc.",
+      "final_answer": "$a)$ Bảng ghép nhóm: [$1\\,026; 3\\,996$): 1; [$3\\,996; 12\\,376$): 12; Từ $12\\,376$ trở lên: 13; $b)$ Mức thu nhập trên trung bình",
+      "strategy_steps": [
+        "Ý a: Đếm số lượng giá trị rơi vào từng khoảng thu nhập theo phân loại của Ngân hàng Thế giới và lập bảng ghép nhóm.",
+        "Ý b: So sánh giá trị GNIPC = 11040 của Việt Nam với các khoảng phân loại để xác định mức thu nhập."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân loại và đếm tần số theo khoảng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Bảng mẫu số liệu ghép nhóm",
+              "sub_question": "a",
+              "step_description": "Đếm đúng số nền kinh tế ở mỗi nhóm và lập bảng tần số ghép nhóm",
+              "expected_outcome": "[$1\\,026; 3\\,996$): 1; [$3\\,996; 12\\,376$): 12; từ $12\\,376$ trở lên: 13",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xếp loại nền kinh tế Việt Nam",
+              "sub_question": "b",
+              "step_description": "Xác định đúng Việt Nam thuộc nhóm thu nhập trên trung bình",
+              "expected_outcome": "Mức thu nhập trên trung bình",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đếm sót hoặc đếm trùng các giá trị biên của các khoảng.",
+        "Nhầm lẫn giữa mức thu nhập trung bình thấp và trên trung bình."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C03_B08_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 3: Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm",
+      "sub_topic": "Bài 8: Mẫu số liệu ghép nhóm",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-3-2-trang-46-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "mẫu số liệu ghép nhóm",
+        "chất lượng không khí AQI",
+        "đọc bảng ghép nhóm",
+        "tần số tích lũy"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 8: Mẫu số liệu ghép nhóm. Bài 3.2: Thống kê chỉ số AQI tháng 6/2022. a) Đọc và giải thích mẫu số liệu ghép nhóm; b) Tìm số ngày có chất lượng không khí dưới mức trung bình (AQI >= 100)."
+    },
+    "raw_data": {
+      "raw_problem": "Thống kê chỉ số chất lượng không khí (AQI) tại một địa điểm vào các ngày trong tháng 6/2022 được cho trong bảng sau:\n| Chỉ số AQI | [0; 50) | [50; 100) | [100; 150) | [150; 200) | Trên 200 |\n| :--- | :---: | :---: | :---: | :---: | :---: |\n| Số ngày | 5 | 11 | 7 | 4 | 3 |\n$a)$ Đọc và giải thích mẫu số liệu ghép nhóm.\n$b)$ Chất lượng không khí được xem là tốt nếu AQI nhỏ hơn 50, là trung bình nếu AQI từ 50 đến dưới 100. Trong tháng 6/2022 tại địa điểm này có bao nhiêu ngày chất lượng không khí dưới mức trung bình?",
+      "official_solution": "a) Đọc và giải thích bảng thống kê:\nTrong tháng 6/2022 tại địa điểm khảo sát:\n- Có 5 ngày chỉ số AQI từ 0 đến dưới 50 (chất lượng không khí tốt).\n- Có 11 ngày chỉ số AQI từ 50 đến dưới 100 (chất lượng không khí trung bình).\n- Có 7 ngày chỉ số AQI từ 100 đến dưới 150.\n- Có 4 ngày chỉ số AQI từ 150 đến dưới 200.\n- Có 3 ngày chỉ số AQI trên 200.\n\nb) Vì chất lượng không khí tốt ứng với $\\text{AQI} < 50$ và trung bình ứng với $50 \\le \\text{AQI} < 100$, nên các ngày có chất lượng không khí dưới mức trung bình tương ứng với $\\text{AQI} \\ge 100$.\nSố ngày chất lượng không khí dưới mức trung bình là:\n$7 + 4 + 3 = 14$ (ngày)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đọc, giải thích ý nghĩa các nhóm tần số trong bảng ghép nhóm và tính tổng tần số của các nhóm thỏa mãn điều kiện.",
+      "final_answer": "$a)$ Giải thích đúng 5 nhóm số liệu; $b)$ $14$ ngày",
+      "strategy_steps": [
+        "Ý a: Nêu rõ ý nghĩa số ngày ứng với từng khoảng giá trị AQI trong bảng.",
+        "Ý b: Xác định các khoảng AQI dưới mức trung bình (từ 100 trở lên) và cộng các tần số tương ứng: 7 + 4 + 3 = 14 ngày."
+      ],
+      "methods": [
+        {
+          "method_name": "Đọc dữ liệu và cộng tần số theo điều kiện",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đọc và giải thích bảng số liệu",
+              "sub_question": "a",
+              "step_description": "Nêu đúng ý nghĩa các khoảng chỉ số AQI và số ngày tương ứng",
+              "expected_outcome": "Nêu đủ và chính xác ý nghĩa 5 nhóm dữ liệu",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Số ngày dưới mức trung bình",
+              "sub_question": "b",
+              "step_description": "Tính đúng số ngày có AQI >= 100 là 7 + 4 + 3 = 14 ngày",
+              "expected_outcome": "$14$ ngày",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn khái niệm 'dưới mức trung bình' là chỉ số AQI nhỏ hơn, trong khi thực tế với AQI chỉ số càng cao thì chất lượng không khí càng xấu (AQI >= 100 là dưới mức trung bình).",
+        "Cộng thiếu nhóm 'Trên 200'."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C03_B08_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 3: Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm",
+      "sub_topic": "Bài 8: Mẫu số liệu ghép nhóm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-3-3-trang-46-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "mẫu số liệu ghép nhóm",
+        "cân nặng trẻ sơ sinh",
+        "nhẹ cân thừa cân",
+        "lập bảng tần số"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 8: Mẫu số liệu ghép nhóm. Bài 3.3: Cân nặng 15 trẻ sơ sinh. a) Tìm số trẻ nhẹ cân (<2 kg), cân nặng trung bình [2; 4], thừa cân (>4 kg); b) Xây dựng mẫu số liệu ghép nhóm."
+    },
+    "raw_data": {
+      "raw_problem": "Trẻ sơ sinh được xem là nhẹ cân nếu cân nặng khi sinh dưới 2 kg, là thừa cân nếu cân nặng khi sinh trên 4 kg, là có cân nặng trung bình nếu cân nặng khi sinh từ 2 kg đến 4 kg. Thống kê cân nặng (tính theo kg) của 15 trẻ sơ sinh tại một bệnh viện cho kết quả như sau:\n3,4     2,7    1,9    3,5     3,3     2,8     4,2\n2,6     2,8    3,0    3,7     3,9     4,1     2,7     2,5.\n$a)$ Tìm số trẻ nhẹ cân, thừa cân, có cân nặng trung bình trong 15 trẻ sơ sinh trên.\n$b)$ Xây dựng mẫu số liệu ghép nhóm cho mẫu số liệu trên.",
+      "official_solution": "a) Từ mẫu số liệu gồm 15 trẻ sơ sinh:\n- Trẻ nhẹ cân (cân nặng dưới 2 kg): Có 1 trẻ (với cân nặng $1{,}9\\text{ kg}$).\n- Trẻ thừa cân (cân nặng trên 4 kg): Có 2 trẻ (với cân nặng $4{,}1\\text{ kg}$ và $4{,}2\\text{ kg}$).\n- Trẻ có cân nặng trung bình (từ 2 kg đến 4 kg): Có $15 - 1 - 2 = 12$ trẻ.\n\nb) Mẫu số liệu ghép nhóm tương ứng:\n| Cân nặng (kg) | Dưới 2 (hay [0; 2)) | [2; 4] | Trên 4 |\n| :--- | :---: | :---: | :---: |\n| Số trẻ | 1 | 12 | 2 |"
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân loại dữ liệu định lượng thành các nhóm khoảng và lập bảng ghép nhóm.",
+      "final_answer": "$a)$ Nhẹ cân: 1 trẻ; Trung bình: 12 trẻ; Thừa cân: 2 trẻ; $b)$ Bảng ghép nhóm với tần số tương ứng: 1, 12, 2",
+      "strategy_steps": [
+        "Ý a: Đếm số giá trị nhỏ hơn 2, từ 2 đến 4, và lớn hơn 4 trong danh sách 15 số liệu.",
+        "Ý b: Trình bày kết quả dưới dạng bảng tần số ghép nhóm gồm 3 khoảng cân nặng."
+      ],
+      "methods": [
+        {
+          "method_name": "Đếm và lập bảng thống kê ghép nhóm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Số trẻ theo từng mức cân nặng",
+              "sub_question": "a",
+              "step_description": "Đếm đúng số trẻ nhẹ cân (1), trung bình (12), thừa cân (2)",
+              "expected_outcome": "Nhẹ cân: 1; Trung bình: 12; Thừa cân: 2",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Bảng mẫu số liệu ghép nhóm",
+              "sub_question": "b",
+              "step_description": "Lập đúng bảng mẫu số liệu ghép nhóm",
+              "expected_outcome": "Bảng có 3 khoảng với tần số 1, 12, 2",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đếm nhầm giá trị 4,1 và 4,2 vào khoảng trung bình thay vì thừa cân.",
+        "Tổng các tần số không bằng 15."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C03_B08_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 3: Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm",
+      "sub_topic": "Bài 8: Mẫu số liệu ghép nhóm",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-3-4-trang-46-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "mẫu số liệu ghép nhóm",
+        "thời gian làm bài kiểm tra",
+        "tần số",
+        "khoảng thời gian"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 8: Mẫu số liệu ghép nhóm. Bài 3.4: Thời gian hoàn thành bài kiểm tra 45 phút. a) Nêu các nhóm và tần số tương ứng; b) Số học sinh hoàn thành trước khi hết giờ trên 5 phút."
+    },
+    "raw_data": {
+      "raw_problem": "Thời gian hoàn thành bài kiểm tra Toán 45 phút của các bạn trong lớp được cho như sau:\n| Thời gian (phút) | [25; 30) | [30; 35) | [35; 40) | [40; 45] |\n| :--- | :---: | :---: | :---: | :---: |\n| Số học sinh | 2 | 7 | 10 | 25 |\n$a)$ Nêu các nhóm số liệu và tần số tương ứng.\n$b)$ Có bao nhiêu học sinh hoàn thành bài kiểm tra trước khi hết giờ trên 5 phút?",
+      "official_solution": "a) Các nhóm số liệu và tần số tương ứng là:\n- Nhóm $[25; 30)$ có tần số là 2.\n- Nhóm $[30; 35)$ có tần số là 7.\n- Nhóm $[35; 40)$ có tần số là 10.\n- Nhóm $[40; 45]$ có tần số là 25.\n\nb) Bài kiểm tra có thời gian 45 phút. Học sinh hoàn thành trước khi hết giờ trên 5 phút có nghĩa là thời gian hoàn thành dưới $45 - 5 = 40$ phút.\nDo đó các học sinh này thuộc ba nhóm đầu: $[25; 30)$, $[30; 35)$ và $[35; 40)$.\nSố học sinh hoàn thành trước khi hết giờ trên 5 phút là:\n$2 + 7 + 10 = 19$ (học sinh)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định các thành phần của bảng ghép nhóm và tính tần số theo điều kiện thực tế.",
+      "final_answer": "$a)$ Bốn nhóm với tần số tương ứng là $2, 7, 10, 25$; $b)$ $19$ học sinh",
+      "strategy_steps": [
+        "Ý a: Liệt kê các nhóm số liệu [25; 30), [30; 35), [35; 40), [40; 45] và chỉ ra tần số tương ứng.",
+        "Ý b: Xác định điều kiện thời gian < 40 phút và cộng các tần số của 3 nhóm đầu: 2 + 7 + 10 = 19."
+      ],
+      "methods": [
+        {
+          "method_name": "Đọc bảng phân bố tần số ghép nhóm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Nêu các nhóm và tần số",
+              "sub_question": "a",
+              "step_description": "Nêu đúng 4 nhóm số liệu và tần số tương ứng là 2, 7, 10, 25",
+              "expected_outcome": "Bốn nhóm với tần số 2, 7, 10, 25",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Số học sinh làm xong trước 5 phút",
+              "sub_question": "b",
+              "step_description": "Tính đúng số học sinh hoàn thành dưới 40 phút là 2 + 7 + 10 = 19 học sinh",
+              "expected_outcome": "$19$ học sinh",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính nhầm thời gian trước 5 phút: lấy thời gian từ 40 phút trở lên thay vì dưới 40 phút.",
+        "Cộng nhầm tần số của nhóm [40; 45]."
+      ]
+    }
+  }
+]

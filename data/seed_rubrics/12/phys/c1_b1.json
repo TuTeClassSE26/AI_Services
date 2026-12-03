@@ -1,0 +1,663 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 1: Cấu trúc của chất. Sự chuyển thể",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-1-1-trang-4-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "mô hình động học phân tử",
+        "cấu trúc chất",
+        "chuyển thể"
+      ],
+      "embedding_text": "Hãy tìm ý không đúng với mô hình động học phân tử trong các ý sau"
+    },
+    "raw_data": {
+      "raw_problem": "Hãy tìm ý không đúng với mô hình động học phân tử trong các ý sau:",
+      "options": {
+        "A": "Các chất được cấu tạo từ các hạt riêng biệt là phân tử.",
+        "B": "Các phân tử chuyển động không ngừng.",
+        "C": "Tốc độ chuyển động của các phân tử cấu tạo nên vật càng lớn thì thể tích của vật càng lớn.",
+        "D": "Giữa các phân tử có lực tương tác gọi là lực liên kết phân tử."
+      },
+      "official_solution": "Đáp án đúng là C. Tốc độ chuyển động của các phân tử cấu tạo nên vật càng lớn thì nhiệt độ của vật càng cao."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô hình động học phân tử",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Tốc độ chuyển động của các phân tử cấu tạo nên vật càng lớn thì thể tích của vật càng lớn.",
+      "explanation": "Ý C là không đúng vì tốc độ chuyển động của các phân tử liên quan đến nhiệt độ của vật, không phải thể tích.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa tốc độ chuyển động và thể tích của vật."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B01_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 1: Cấu trúc của chất. Sự chuyển thể",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-1-2-trang-4-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực liên kết",
+        "phân tử",
+        "thể rắn",
+        "thể khí"
+      ],
+      "embedding_text": "Hãy chỉ ra câu sai trong các câu sau về lực liên kết giữa các phân tử."
+    },
+    "raw_data": {
+      "raw_problem": "Hãy chỉ ra câu sai trong các câu sau:",
+      "options": {
+        "A": "Lực liên kết giữa các phân tử càng mạnh thì khoảng cách giữa chúng càng lớn.",
+        "B": "Khi các phân tử sắp xếp càng có trật tự thì lực liên kết giữa chúng càng mạnh.",
+        "C": "Lực liên kết giữa các phân tử một chất ở thể rắn sẽ lớn hơn lực liên kết giữa các phân tử chất đó khi ở thể khí.",
+        "D": "Lực liên kết giữa các phân tử gồm cả lực hút và lực đẩy."
+      },
+      "official_solution": "Đáp án đúng là A. Lực liên kết giữa các phân tử càng mạnh thì khoảng cách giữa chúng càng nhỏ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lực liên kết giữa các phân tử",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Lực liên kết giữa các phân tử càng mạnh thì khoảng cách giữa chúng càng lớn.",
+      "explanation": "Câu A sai vì lực liên kết giữa các phân tử càng mạnh thì khoảng cách giữa chúng càng nhỏ.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa lực liên kết và khoảng cách giữa các phân tử."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B01_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 1: Cấu trúc của chất. Sự chuyển thể",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-1-3-trang-4-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nấu ăn",
+        "nhiệt độ",
+        "sôi",
+        "lửa"
+      ],
+      "embedding_text": "Khi nấu ăn những món như: luộc, ninh, nấu cơm,... đến lúc sôi thì cần chỉnh nhỏ lửa lại bởi vì:"
+    },
+    "raw_data": {
+      "raw_problem": "Khi nấu ăn những món như: luộc, ninh, nấu cơm,... đến lúc sôi thì cần chỉnh nhỏ lửa lại bởi vì:",
+      "options": {
+        "A": "Để lửa to làm cho nhiệt độ trong nồi tăng nhanh sẽ làm hỏng đồ nấu trong nồi.",
+        "B": "Để lửa nhỏ sẽ vẫn giữ cho trong nồi có nhiệt độ ổn định bằng nhiệt độ sôi của nước.",
+        "C": "Lúc này để lửa nhỏ vì cần giảm nhiệt độ trong nồi xuống.",
+        "D": "Lúc này cần làm cho nước trong nồi không bị sôi và hoá hơi."
+      },
+      "official_solution": "Đáp án đúng là B"
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt độ sôi và sự ổn định nhiệt độ trong quá trình nấu ăn.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Để lửa nhỏ sẽ vẫn giữ cho trong nồi có nhiệt độ ổn định bằng nhiệt độ sôi của nước.",
+      "explanation": "Khi nước đã sôi, việc giảm lửa giúp duy trì nhiệt độ ổn định mà không làm nước sôi quá mức, tránh làm hỏng thực phẩm.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa việc giảm nhiệt độ và duy trì nhiệt độ sôi."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B01_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 1: Cấu trúc của chất. Sự chuyển thể",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-1-4-trang-5-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "khối lượng",
+        "thể tích",
+        "khối lượng riêng",
+        "nguyên tử",
+        "trật tự"
+      ],
+      "embedding_text": "Hãy chỉ ra phương án sai trong các câu sau: Cùng một khối lượng của một chất nhưng khi ở các thể khác nhau thì sẽ khác nhau về"
+    },
+    "raw_data": {
+      "raw_problem": "Hãy chỉ ra phương án sai trong các câu sau: Cùng một khối lượng của một chất nhưng khi ở các thể khác nhau thì sẽ khác nhau về",
+      "options": {
+        "A": "thể tích.",
+        "B": "khối lượng riêng.",
+        "C": "kích thước của các nguyên tử.",
+        "D": "trật tự của các nguyên tử."
+      },
+      "official_solution": "Đáp án đúng là C. Cùng một khối lượng của một chất nhưng khi ở các thể khác nhau thì sẽ khác nhau về thể tích (do khoảng cách giữa các phân tử cấu tạo nên chất thay đổi); khối lượng riêng (do thể tích thay đổi); trật tự của các nguyên tử (ở các thể khác nhau)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sự khác nhau giữa các thể của chất",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: kích thước của các nguyên tử.",
+      "explanation": "Kích thước của các nguyên tử không thay đổi khi chất chuyển từ thể này sang thể khác, trong khi thể tích, khối lượng riêng và trật tự của các nguyên tử đều thay đổi.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa kích thước nguyên tử và khoảng cách giữa các nguyên tử."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B01_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 1: Cấu trúc của chất. Sự chuyển thể",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-1-5-trang-5-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "câu đúng sai",
+        "cấu trúc chất",
+        "sự chuyển thể"
+      ],
+      "embedding_text": "Chỉ ra câu đúng, sai trong các câu về cấu trúc của chất và sự chuyển thể."
+    },
+    "raw_data": {
+      "raw_problem": "Chỉ ra câu đúng, sai trong các câu sau:\n a) Một chất ở thể rắn có các phân tử được sắp xếp trật tự hơn khi ở thể lỏng.\n b) Các phân tử chất rắn kết tinh không có chuyển động hỗn loạn.\n c) Khối lượng riêng của một chất khi ở thể khí sẽ lớn hơn khi ở thể lỏng.\n d) Khối lượng riêng của một chất khi ở thể khí sẽ lớn hơn khi ở thể rắn.\n e) Một vật rắn có thể tự nóng chảy mà không cần được cung cấp năng lượng.\n g) Một chất lỏng có thể tự bay hơi ở nhiệt độ trong phòng mà không cần cung cấp năng lượng.",
+      "official_solution": "Nội dung \n Đúng \n Sai \n a) Một chất ở thể rắn có các phân tử được sắp xếp trật tự hơn khi ở thể lỏng. \n x \n b) Các phân tử chất rắn kết tinh không có chuyển động hỗn loạn. \n x \n c) Khối lượng riêng của một chất khi ở thể khí sẽ lớn hơn khi ở thể lỏng. \n x \n d) Khối lượng riêng của một chất khi ở thể khí sẽ lớn hơn khi ở thể rắn. \n x \n e) Một vật rắn có thể tự nóng chảy mà không cần được cung cấp năng lượng. \n x \n g) Một chất lỏng có thể tự bay hơi ở nhiệt độ trong phòng mà không cần cung cấp năng lượng. \n x"
+    },
+    "distilled_rubric": {
+      "core_concept": "Cấu trúc của chất và sự chuyển thể",
+      "final_answer": "$a)$ Đúng; $b)$ Sai; $c)$ Sai; $d)$ Sai; $e)$ Sai; $g)$ Sai.",
+      "strategy_steps": [
+        "Bước 1: So sánh trật tự sắp xếp phân tử giữa thể rắn và thể lỏng (ý a).",
+        "Bước 2: Phân tích đặc điểm chuyển động nhiệt của phân tử chất rắn kết tinh quanh vị trí cân bằng (ý b).",
+        "Bước 3: So sánh khoảng cách phân tử và khối lượng riêng giữa thể khí, thể lỏng và thể rắn (ý c, d).",
+        "Bước 4: Xét điều kiện năng lượng cần thiết cho các quá trình chuyển thể nóng chảy và bay hơi (ý e, g)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Kiểm tra tính đúng sai theo mô hình động học phân tử",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Chất rắn có trật tự sắp xếp phân tử cao hơn chất lỏng nên ý a) Đúng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Phân tử chất rắn kết tinh vẫn dao động nhiệt quanh vị trí cân bằng nên ý b) Sai.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "Khoảng cách phân tử thể khí lớn hơn nhiều thể lỏng nên khối lượng riêng thể khí nhỏ hơn thể lỏng, ý c) Sai.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý d",
+              "expected_outcome": "Khối lượng riêng thể khí nhỏ hơn thể rắn nên ý d) Sai.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Kiểm tra ý e",
+              "expected_outcome": "Nóng chảy là quá trình cần nhận nhiệt lượng nên không thể tự nóng chảy mà không cần năng lượng, ý e) Sai.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Kiểm tra ý g",
+              "expected_outcome": "Sự bay hơi cần nhận nhiệt lượng từ môi trường xung quanh hoặc từ chính chất lỏng nên ý g) Sai.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa khối lượng riêng của các thể chất khác nhau.",
+        "Hiểu sai về hiện tượng bay hơi và nóng chảy."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B01_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 1: Cấu trúc của chất. Sự chuyển thể",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-1-6-trang-5-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực liên kết",
+        "phân tử",
+        "lực hút",
+        "lực đẩy"
+      ],
+      "embedding_text": "Lực liên kết giữa các phân tử"
+    },
+    "raw_data": {
+      "raw_problem": "Lực liên kết giữa các phân tử",
+      "options": {
+        "A": "là lực hút.",
+        "B": "là lực đẩy.",
+        "C": "tuỳ thuộc vào thể của nó, ở thể rắn là lực hút còn ở thể khí lại là lực đẩy.",
+        "D": "gồm cả lực hút và lực đẩy."
+      },
+      "official_solution": "Đáp án đúng là D"
+    },
+    "distilled_rubric": {
+      "core_concept": "Lực liên kết giữa các phân tử",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: gồm cả lực hút và lực đẩy.",
+      "explanation": "Lực liên kết giữa các phân tử bao gồm cả lực hút và lực đẩy, tùy thuộc vào trạng thái của chất.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa lực hút và lực đẩy trong các trạng thái khác nhau."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B01_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 1: Cấu trúc của chất. Sự chuyển thể",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-1-7-trang-5-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "khối lượng riêng",
+        "kích thước phân tử",
+        "tốc độ phân tử",
+        "khoảng cách phân tử"
+      ],
+      "embedding_text": "Một lượng xác định của một chất trong điều kiện áp suất bình thường khi ở thể lỏng và khi ở thể khí sẽ không khác nhau về"
+    },
+    "raw_data": {
+      "raw_problem": "Một lượng xác định của một chất trong điều kiện áp suất bình thường khi ở thể lỏng và khi ở thể khí sẽ không khác nhau về",
+      "options": {
+        "A": "khối lượng riêng.",
+        "B": "kích thước phân tử (nguyên tử).",
+        "C": "tốc độ của các phân tử (nguyên tử).",
+        "D": "khoảng cách giữa các phân tử (nguyên tử)."
+      },
+      "official_solution": "Đáp án đúng là B. Kích thước phân tử không thay đổi khi chuyển thể."
+    },
+    "distilled_rubric": {
+      "core_concept": "Kích thước phân tử không thay đổi khi chuyển thể.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: kích thước phân tử (nguyên tử).",
+      "explanation": "Khi một chất chuyển từ thể lỏng sang thể khí, kích thước của các phân tử (nguyên tử) không thay đổi.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa kích thước phân tử và khoảng cách giữa các phân tử."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B01_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 1: Cấu trúc của chất. Sự chuyển thể",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-1-8-trang-5-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hàn nhiệt",
+        "nhựa",
+        "kim loại",
+        "nứt vỡ"
+      ],
+      "embedding_text": "Một người thợ sửa xe máy phát hiện trên một số bộ phận bằng nhựa của chiếc xe bị nứt vỡ và sử dụng mỏ hàn nhiệt để gắn chúng lại."
+    },
+    "raw_data": {
+      "raw_problem": "Một người thợ sửa xe máy phát hiện trên một số bộ phận bằng nhựa của chiếc xe (như yếm xe, tấm ốp) bị nứt vỡ. Để hàn các bộ phận này, người đó đưa mỏ hàn nhiệt vào chỗ nứt vỡ để gắn chúng lại với nhau, sau đó thực hiện một số biện pháp gia công làm tăng tính thẩm mĩ của chỗ hàn. 1. Tại sao các chỗ đã nứt vỡ lại gắn được với nhau bằng cách như trên. 2. Phương pháp hàn nhiệt như trên có hàn thể dùng để hàn cho các vật liệu khác như kim loại hay không? Tại sao?",
+      "official_solution": "1. Việc đưa mỏ hàn nhiệt vào chỗ nứt gãy sẽ làm nhựa ở chỗ nứt gãy nóng chảy và hoà dính lại với nhau khi nguội đi. Các chỗ nứt gãy vì thế mà gắn lại được với nhau. 2. Phương pháp hàn nhiệt như vậy cũng có thể dùng được với các dụng cụ hàn có nhiệt độ cao hơn nhiệt độ nóng chảy của kim loại (hàn điện, hàn khí). Một số trường hợp người ta có thể đưa thêm một kim loại khác có độ nóng chảy thấp vào chỗ cần hàn và tạo ra một mối hàn là hợp kim."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quá trình hàn nhiệt và sự nóng chảy của vật liệu",
+      "final_answer": "$1)$ Việc đưa mỏ hàn nhiệt vào chỗ nứt gãy sẽ làm nhựa nóng chảy và gắn lại với nhau; $2)$ Phương pháp hàn nhiệt có thể dùng cho kim loại nếu nhiệt độ đủ cao.",
+      "strategy_steps": [
+        "Bước 1: Giải thích cơ chế hàn nhiệt cho nhựa.",
+        "Bước 2: Phân tích khả năng áp dụng cho kim loại."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải thích cơ chế hàn nhiệt",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải thích tại sao nhựa gắn lại được",
+              "expected_outcome": "Nêu rõ quá trình nóng chảy và nguội đi của nhựa.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Phân tích khả năng hàn cho kim loại",
+              "expected_outcome": "Nêu rõ điều kiện cần thiết để hàn kim loại.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nêu rõ cơ chế nóng chảy",
+        "Không phân tích điều kiện hàn cho kim loại"
+      ],
+      "correction_notes": "Lời giải gốc đã chính xác về cơ chế hàn nhiệt và khả năng áp dụng cho kim loại."
+    },
+    "id": "VATLI_12_SBT_C01_B01_008"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 1: Cấu trúc của chất. Sự chuyển thể",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-1-9-trang-6-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "oxygen",
+        "thể lỏng",
+        "hoá hơi",
+        "áp suất",
+        "nhiệt độ sôi"
+      ],
+      "embedding_text": "Giải thích sự chuyển thể của oxygen từ thể khí sang thể lỏng và quá trình hoá hơi khi mở van."
+    },
+    "raw_data": {
+      "raw_problem": "Người ta tích trữ oxygen (O _{2} ) trong các bình kín có vỏ bằng kim loại chắc chắn. Các bình oxygen này có thể được sử dụng trong y tế hoặc trong công nghiệp. 6 m ^{3} oxygen ở điều kiện bình thường được nén dưới áp suất lớn để đưa vào trong một bình kín có dung tích chỉ 40 lít. 1. Giải thích tại sao oxygen trong bình lại ở thể lỏng? 2. Khi mở van để oxygen thoát ra để sử dụng thì chúng ta không phát hiện oxygen ở thể lỏng nữa mà chỉ thấy khí oxygen thoát ra. Sự hoá hơi đã xảy ra ở đâu?",
+      "official_solution": "1. Khí oxygen được nén với áp suất cao sẽ có khoảng cách giữa các nguyên tử giảm xuống, do đó oxygen không còn ở thể khí mà chuyển về thể lỏng. 2. Khi các phân tử oxygen lỏng thoát ra ngoài qua van sẽ gặp môi trường có áp suất bình thường, nhiệt độ sôi của oxygen rất thấp (– 183 °C) nên nó lập tức hoá hơi tại chỗ van mở và trong ống dẫn khí từ van mở ra ngoài."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sự chuyển thể của chất và ảnh hưởng của áp suất, nhiệt độ đến trạng thái của chất.",
+      "final_answer": "$1)$ Khí oxygen được nén với áp suất cao sẽ có khoảng cách giữa các nguyên tử giảm xuống, do đó oxygen không còn ở thể khí mà chuyển về thể lỏng; $2)$ Khi các phân tử oxygen lỏng thoát ra ngoài qua van sẽ gặp môi trường có áp suất bình thường, nhiệt độ sôi của oxygen rất thấp (– 183 °C) nên nó lập tức hoá hơi tại chỗ van mở và trong ống dẫn khí từ van mở ra ngoài.",
+      "strategy_steps": [
+        "Bước 1: Phân tích điều kiện nén khí và áp suất.",
+        "Bước 2: Giải thích sự chuyển thể từ khí sang lỏng.",
+        "Bước 3: Phân tích hiện tượng hoá hơi khi mở van."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích sự chuyển thể của chất",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải thích tại sao oxygen trong bình lại ở thể lỏng",
+              "expected_outcome": "Nêu rõ lý do áp suất cao làm giảm khoảng cách giữa các nguyên tử, dẫn đến chuyển thể.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích sự hoá hơi khi mở van",
+              "expected_outcome": "Nêu rõ quá trình hoá hơi xảy ra do áp suất và nhiệt độ sôi thấp.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không hiểu rõ về áp suất và nhiệt độ sôi của chất khí.",
+        "Nhầm lẫn giữa thể lỏng và thể khí."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B01_009"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 1: Cấu trúc của chất. Sự chuyển thể",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-1-10-trang-6-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "biến đổi khí hậu",
+        "nhiệt độ trái đất",
+        "mực nước biển",
+        "băng tan",
+        "năng lượng sạch"
+      ],
+      "embedding_text": "Biến đổi khí hậu và tác động của nó đến mực nước biển."
+    },
+    "raw_data": {
+      "raw_problem": "Biến đổi khí hậu là sự thay đổi lâu dài về nhiệt độ và các hình thái thời tiết. Kể từ năm 1 800 tới nay. Nguyên nhân chính gây ra biến đổi khí hậu là do các hoạt động của con người, đặc biệt liên quan tới việc đốt các nguyên liệu hoá thạch như than đá, dầu mỏ, khí đốt,... làm tăng lượng khí nhà kính, làm tăng nhiệt độ trái đất. Với tốc độ như hiện nay, nhiều tỉnh ven biển của Việt Nam sẽ bị xâm nhập mặn, diện tích đất sẽ bị ngập mặn tăng lên. 1. Hãy giải thích tại sao khi nhiệt độ trái đất tăng lên, mực nước biển sẽ dâng cao. 2. Để chống biến đổi khí hậu, mỗi chúng ta cần phải là gì?",
+      "official_solution": "1. Nhiệt độ trái đất tăng lên làm cho, một lượng lớn băng ở các vùng cực cũng sẽ tan chảy, làm mực nước biển dâng cao. 2. Để chống biến đổi khí hậu, chúng ta cần sử dụng tiết kiệm năng lượng, tiết kiệm điện năng, tăng tỉ lệ sử dụng năng lượng sạch (năng lượng gió, năng lượng mặt trời), bảo vệ môi trường..."
+    },
+    "distilled_rubric": {
+      "core_concept": "Biến đổi khí hậu và tác động của nó đến môi trường.",
+      "final_answer": "$1)$ Nhiệt độ trái đất tăng lên làm tan chảy băng ở các vùng cực, dẫn đến mực nước biển dâng cao; $2)$ Chúng ta cần sử dụng tiết kiệm năng lượng và bảo vệ môi trường.",
+      "strategy_steps": [
+        "Bước 1: Giải thích mối liên hệ giữa nhiệt độ trái đất và băng tan.",
+        "Bước 2: Đề xuất các biện pháp cá nhân để chống biến đổi khí hậu."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải thích mối liên hệ giữa nhiệt độ và mực nước biển",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải thích sự tan chảy của băng",
+              "expected_outcome": "Nêu rõ nguyên nhân và kết quả của việc tăng nhiệt độ đối với băng ở các vùng cực.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Đề xuất biện pháp cá nhân",
+              "expected_outcome": "Liệt kê các hành động cụ thể mà mỗi người có thể thực hiện để giảm thiểu biến đổi khí hậu.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nêu rõ mối liên hệ giữa nhiệt độ và mực nước biển.",
+        "Thiếu các biện pháp cụ thể để chống biến đổi khí hậu."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B01_010"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 1: Cấu trúc của chất. Sự chuyển thể",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-1-11-trang-6-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hòa tan",
+        "hợp kim",
+        "nguyên tố kim loại",
+        "phi kim"
+      ],
+      "embedding_text": "Một số trường hợp có thể hoà tan hai chất lỏng vào nhau hay hoà tan một chất rắn vào một chất lỏng. Hợp kim loại là hỗn hợp rắn của nhiều nguyên tố kim loại hoặc giữa kim loại với nguyên tố phi kim."
+    },
+    "raw_data": {
+      "raw_problem": "Một số trường hợp có thể hoà tan hai chất lỏng vào nhau (như cồn hoà tan vào nước) hay hoà tan một chất rắn vào một chất lỏng (như muối ăn, đường ăn hoà tan vào nước). Tuy nhiên, hợp kim loại là hỗn hợp rắn của nhiều nguyên tố kim loại hoặc giữa kim loại với nguyên tố phi kim. Hãy chỉ ra một phương án giúp trộn đều các nguyên tố này với nhau.",
+      "official_solution": "Để trộn đều các nguyên tố kim loại và phi kim có tính rắn, ta có thể nấu chúng đến khi nóng chảy rồi hoà trộn vào nhau, sau đó làm nguội để được hợp kim."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hợp kim và phương pháp tạo hợp kim",
+      "final_answer": "Nấu chảy các nguyên tố kim loại và phi kim, sau đó trộn đều và làm nguội.",
+      "strategy_steps": [
+        "Bước 1: Nấu chảy các nguyên tố kim loại và phi kim.",
+        "Bước 2: Trộn đều các nguyên tố đã nóng chảy.",
+        "Bước 3: Làm nguội hỗn hợp để tạo thành hợp kim."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp nấu chảy và trộn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Nấu chảy nguyên tố",
+              "expected_outcome": "Nguyên tố kim loại và phi kim được nấu chảy hoàn toàn.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Trộn đều",
+              "expected_outcome": "Hỗn hợp đồng nhất.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Làm nguội",
+              "expected_outcome": "Hợp kim được hình thành.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nấu chảy đủ nhiệt độ để các nguyên tố hòa tan hoàn toàn.",
+        "Trộn không đều dẫn đến hợp kim không đồng nhất."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B01_011"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 1: Cấu trúc của chất. Sự chuyển thể",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-1-12-trang-6-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "thép",
+        "gang",
+        "nồi nấu",
+        "rơm",
+        "pha trộn"
+      ],
+      "embedding_text": "Thép là hợp kim gồm có kim loại chính là Fe, C chiếm từ 0,02% đến 2,14%, ngoài ra còn bổ sung một số kim loại khác nữa tuỳ thuộc từng loại thép."
+    },
+    "raw_data": {
+      "raw_problem": "Thép là hợp kim gồm có kim loại chính là Fe, C chiếm từ 0,02% đến 2,14%, ngoài ra còn bổ sung một số kim loại khác nữa tuỳ thuộc từng loại thép. Gang cũng là một hợp kim gồm chủ yếu Fe và C trong đó kim loại chính là Fe, C chiếm hơn 2,14%. Một người thợ nấu chảy thép phế liệu trong một chiếc nồi kim loại. Để chế tạo gang, người đó bỏ thêm vào nồi thép nóng chảy đỏ rực đó một ít rơm (là thân cây lúa đã phơi khô). 1. Kim loại làm nồi nấu có đặc điểm gì mà không bị hoà tan với thép nóng chảy? 2. Hãy giải thích cách pha trộn các nguyên tố để chế tạo gang của người thợ.",
+      "official_solution": "1. Kim loại làm nồi nấu gang, thép phải có nhiệt độ nóng chảy cao hơn đáng kể nhiệt độ nóng chảy của gang (1 150 °C – 1200 °C) và của thép (≈ 1 535 °C). 2. Khi bỏ thêm vào nồi thép nóng chảy đỏ rực đó một ít rơm, một số nguyên tố (H_{2}, O_{2}, N,...) sẽ hoá hơi ở nhiệt độ cao, còn lại chủ yếu là carbon và một số nguyên tố kim loại sẽ nóng chảy ở nhiệt độ của thép nóng chảy. Lúc này hàm lượng carbon trong nồi đã tăng lên và chúng trở thành gang."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt độ nóng chảy của kim loại và quá trình chế tạo gang từ thép.",
+      "final_answer": "$1)$ Kim loại làm nồi nấu phải có nhiệt độ nóng chảy cao hơn đáng kể nhiệt độ nóng chảy của gang và thép; $2)$ Khi thêm rơm vào thép nóng chảy, một số nguyên tố sẽ hoá hơi, còn lại carbon và kim loại nóng chảy, làm tăng hàm lượng carbon và tạo thành gang.",
+      "strategy_steps": [
+        "Bước 1: Xác định nhiệt độ nóng chảy của gang và thép.",
+        "Bước 2: Phân tích quá trình thêm rơm vào thép nóng chảy."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích nhiệt độ nóng chảy",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra nhiệt độ nóng chảy của kim loại làm nồi",
+              "expected_outcome": "Nêu rõ nhiệt độ nóng chảy của gang và thép, so sánh với kim loại làm nồi.",
+              "is_mandatory": true
+            }
+          ]
+        },
+        {
+          "method_id": "M02",
+          "method_name": "Giải thích quá trình chế tạo gang",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phân tích sự hoá hơi của các nguyên tố",
+              "expected_outcome": "Giải thích rõ ràng các nguyên tố nào hoá hơi và nguyên tố nào còn lại.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nêu rõ nhiệt độ nóng chảy của kim loại làm nồi.",
+        "Thiếu giải thích về các nguyên tố hoá hơi."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B01_012"
+  }
+]

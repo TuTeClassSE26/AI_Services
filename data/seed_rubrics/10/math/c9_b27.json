@@ -1,0 +1,290 @@
+[
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C09_B27_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 9: Tính xác suất theo định nghĩa cổ điển",
+      "sub_topic": "Bài 27: Thực hành tính xác suất theo định nghĩa cổ điển",
+      "difficulty_level": "Nhận biết",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "rút bi",
+        "xác suất",
+        "không hoàn lại"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 9, Bài 27. Tính xác suất rút bi một lần."
+    },
+    "raw_data": {
+      "raw_problem": "Một hộp có 3 bi đỏ và 2 bi xanh. Rút ngẫu nhiên một bi. Tính xác suất rút được bi đỏ.",
+      "official_solution": "Tổng số bi $n=5$, số bi đỏ $m=3$, nên $P=\\dfrac{3}{5}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác suất rút một vật từ tập hợp hữu hạn đồng khả năng bằng tỉ số số vật thuận lợi.",
+      "final_answer": "$\\dfrac{3}{5}$.",
+      "strategy_steps": [
+        "Bước 1: Đếm tổng số bi.",
+        "Bước 2: Đếm bi đỏ.",
+        "Bước 3: Lấy tỉ số."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tỉ số số phần tử",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tổng",
+              "expected_outcome": "$n=5$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác suất",
+              "expected_outcome": "$P=\\dfrac{3}{5}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy mẫu số là số bi đỏ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C09_B27_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 9: Tính xác suất theo định nghĩa cổ điển",
+      "sub_topic": "Bài 27: Thực hành tính xác suất theo định nghĩa cổ điển",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "tổ hợp",
+        "rút đồng thời",
+        "xác suất"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 9, Bài 27. Dùng tổ hợp để tính xác suất rút đồng thời nhiều phần tử."
+    },
+    "raw_data": {
+      "raw_problem": "Từ 5 học sinh gồm 3 nam và 2 nữ, chọn ngẫu nhiên 2 học sinh. Tính xác suất chọn được 2 nam.",
+      "official_solution": "Số cách chọn 2 học sinh: $C_5^2=10$. Số cách chọn 2 nam: $C_3^2=3$. Vậy $P=\\dfrac{3}{10}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khi chọn đồng thời không xét thứ tự, số phần tử không gian mẫu và biến cố được đếm bằng tổ hợp.",
+      "final_answer": "$\\dfrac{3}{10}$.",
+      "strategy_steps": [
+        "Bước 1: Tính C_5^2.",
+        "Bước 2: Tính C_3^2.",
+        "Bước 3: Lấy tỉ số."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tổ hợp trên không gian mẫu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Không gian mẫu",
+              "expected_outcome": "$C_5^2=10$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thuận lợi",
+              "expected_outcome": "$C_3^2=3$, $P=\\dfrac{3}{10}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng chỉnh hợp khi chọn không có thứ tự."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C09_B27_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 9: Tính xác suất theo định nghĩa cổ điển",
+      "sub_topic": "Bài 27: Thực hành tính xác suất theo định nghĩa cổ điển",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "bài toán ngày sinh",
+        "xác suất",
+        "biến cố đối"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 9, Bài 27. Tính xác suất bằng biến cố đối trong bài toán đơn giản về trùng."
+    },
+    "raw_data": {
+      "raw_problem": "Gieo một xúc xắc hai lần độc lập. Tính xác suất hai lần được cùng một mặt.",
+      "official_solution": "Không gian mẫu có $6\\cdot 6=36$ kết quả. Số kết quả cùng mặt: 6. Vậy $P=\\dfrac{6}{36}=\\dfrac{1}{6}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Với hai phép thử độc lập, không gian mẫu là tích Descartes; đếm các cặp thỏa điều kiện.",
+      "final_answer": "$\\dfrac{1}{6}$.",
+      "strategy_steps": [
+        "Bước 1: Tính số phần tử không gian mẫu.",
+        "Bước 2: Đếm cặp cùng mặt."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đếm trên tích không gian mẫu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Không gian mẫu",
+              "expected_outcome": "$n=36$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thuận lợi",
+              "expected_outcome": "$m=6$, $P=\\dfrac{1}{6}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy n=12 thay vì 36."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C09_B27_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 9: Tính xác suất theo định nghĩa cổ điển",
+      "sub_topic": "Bài 27: Thực hành tính xác suất theo định nghĩa cổ điển",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "rút bi",
+        "hai lần",
+        "không hoàn lại"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 9, Bài 27. Tính xác suất hai lần rút không hoàn lại bằng tổ hợp."
+    },
+    "raw_data": {
+      "raw_problem": "Hộp có 4 bi đỏ và 3 bi xanh. Rút đồng thời 2 bi. Tính xác suất được 1 bi đỏ và 1 bi xanh.",
+      "official_solution": "Số cách rút 2 bi: $C_7^2=21$. Số cách 1 đỏ 1 xanh: $C_4^1\\cdot C_3^1=12$. Vậy $P=\\dfrac{12}{21}=\\dfrac{4}{7}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Rút đồng thời nhiều bi được mô hình hóa bằng tổ hợp; biến cố hỗn hợp nhân các tổ hợp thành phần.",
+      "final_answer": "$\\dfrac{4}{7}$.",
+      "strategy_steps": [
+        "Bước 1: Tính số cách chọn 2 bi.",
+        "Bước 2: Tính số cách 1 đỏ và 1 xanh.",
+        "Bước 3: Rút gọn tỉ số."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tổ hợp hỗn hợp màu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Mẫu",
+              "expected_outcome": "$C_7^2=21$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thuận lợi",
+              "expected_outcome": "$C_4^1 C_3^1=12$, $P=\\dfrac{4}{7}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên nhân C_4^1 với C_3^1."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C09_B27_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 9: Tính xác suất theo định nghĩa cổ điển",
+      "sub_topic": "Bài 27: Thực hành tính xác suất theo định nghĩa cổ điển",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "bài toán xếp ngẫu nhiên",
+        "xác suất",
+        "hoán vị"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 9, Bài 27. Tính xác suất trong bài toán xếp chỗ ngẫu nhiên."
+    },
+    "raw_data": {
+      "raw_problem": "Ba học sinh A, B, C xếp ngẫu nhiên thành một hàng. Tính xác suất A đứng giữa.",
+      "official_solution": "Số cách xếp: $3!=6$. Các cách A đứng giữa: BAC và CAB, nên $m=2$. Vậy $P=\\dfrac{2}{6}=\\dfrac{1}{3}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Không gian mẫu của xếp hàng là các hoán vị; xác suất bằng tỉ số số hoán vị thuận lợi.",
+      "final_answer": "$\\dfrac{1}{3}$.",
+      "strategy_steps": [
+        "Bước 1: Tính số hoán vị.",
+        "Bước 2: Liệt kê hoặc đếm trường hợp A ở giữa."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Hoán vị thuận lợi trên tổng hoán vị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Không gian mẫu",
+              "expected_outcome": "$n=3!=6$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thuận lợi",
+              "expected_outcome": "$m=2$, $P=\\dfrac{1}{3}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đếm vị trí giữa là 1/3 ngay từ đầu mà không kiểm tra không gian mẫu."
+      ]
+    }
+  }
+]

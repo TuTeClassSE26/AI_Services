@@ -1,0 +1,627 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B19_001",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 19: Dẫn xuất halogen",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-19-1-trang-67-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Công thức tổng quát của dẫn xuất monochlorine no, mạch hở là",
+      "options": {
+        "A": "CnH2n-5Cl.",
+        "B": "CnH2n-3Cl.",
+        "C": "CnH2n-1Cl.",
+        "D": "CnH2n+1Cl."
+      },
+      "official_solution": "Đáp án đúng là: D\nCông thức tổng quát của dẫn xuất monochlorine no, mạch hở là CnH2n+1Cl (n ≥ 1)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tổng quát dẫn xuất monochloroalkane",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: CnH2n+1Cl.",
+      "explanation": "Alkane no, mạch hở có công thức $\\text{C}_n\\text{H}_{2n+2}$ ($n \\ge 1$). Khi thay thế một nguyên tử H bằng một nguyên tử chlorine (Cl), ta thu được dẫn xuất monochlorine no, mạch hở có công thức chung là $\\text{C}_n\\text{H}_{2n+1}\\text{Cl}$ ($n \\ge 1$).",
+      "common_pitfalls": [
+        "Nhầm lẫn với dẫn xuất của hydrocarbon không no như alkyne hoặc alkene."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B19_002",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 19: Dẫn xuất halogen",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-19-2-trang-67-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Tên gọi theo danh pháp thay thế của dẫn xuất halogen có công thức cấu tạo CH3CHClCH3 là",
+      "options": {
+        "A": "1-chloropropane.",
+        "B": "2-chloropropane.",
+        "C": "3-chloropropane.",
+        "D": "propyl chloride."
+      },
+      "official_solution": "Đáp án đúng là: B\nTên gọi theo danh pháp thay thế của dẫn xuất halogen có công thức cấu tạo CH3CHClCH3 là 2-chloropropane."
+    },
+    "distilled_rubric": {
+      "core_concept": "Danh pháp thay thế của dẫn xuất halogen",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 2-chloropropane.",
+      "explanation": "Mạch chính gồm 3 nguyên tử carbon (propane). Đánh số từ đầu gần nhóm thế nhất, nguyên tử Cl liên kết ở carbon số 2: 2-chloropropane. Propyl chloride là tên gốc - chức của 1-chloropropane.",
+      "common_pitfalls": [
+        "Nhầm lẫn danh pháp thay thế (2-chloropropane) với danh pháp gốc - chức (isopropyl chloride)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B19_003",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 19: Dẫn xuất halogen",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-19-3-trang-67-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Dẫn xuất halogen nào sau đây có đồng phân hình học?",
+      "options": {
+        "A": "CH2=CHCl.",
+        "B": "CH2=CH-CH2Br.",
+        "C": "CH3CH=CFCH3.",
+        "D": "(CH3)2C=CHI."
+      },
+      "official_solution": "Đáp án đúng là: C\nDẫn xuất halogen nào sau đây có đồng phân hình học là CH3CH=CFCH3 do 2 nguyên tử carbon mang nối đôi đính với 2 nguyên tử/ nhóm nguyên tử khác nhau."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện xuất hiện đồng phân hình học (cis - trans)",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: CH3CH=CFCH3.",
+      "explanation": "Điều kiện để hợp chất có đồng phân hình học quanh liên kết đôi $\\text{R}_1\\text{R}_2\\text{C}=\\text{CR}_3\\text{R}_4$ là $\\text{R}_1 \\ne \\text{R}_2$ và $\\text{R}_3 \\ne \\text{R}_4$. Trong $\\text{CH}_3-\\text{CH}=\\text{CF}-\\text{CH}_3$, carbon thứ hai liên kết với $-\\text{H}$ và $-\\text{CH}_3$ (khác nhau); carbon thứ ba liên kết với $-\\text{F}$ và $-\\text{CH}_3$ (khác nhau), do đó có đồng phân cis - trans. Các chất A, B có đầu $=\\text{CH}_2$, chất D có đầu $=\\text{C(CH}_3)_2$ nên không có đồng phân hình học.",
+      "common_pitfalls": [
+        "Quên điều kiện hai nhóm thế gắn vào cùng một nguyên tử carbon của liên kết đôi phải khác nhau."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B19_004",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 19: Dẫn xuất halogen",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-19-4-trang-67-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các dẫn xuất halogen sau: (1) C2H5F; (2) C2H5Cl; (3) C2H5Br; (4) C2H5I. Thứ tự giảm dần nhiệt độ sôi là",
+      "options": {
+        "A": "(1) > (2) > (3) > (4).",
+        "B": "(1) > (4) > (2) > (3).",
+        "C": "(4) > (3) > (2) > (1).",
+        "D": "(4) > (2) > (1) > (3)."
+      },
+      "official_solution": "Đáp án đúng là: C\nTất cả đều là dẫn xuất halogen, phân tử khối càng lớn thì nhiệt độ sôi càng cao."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt độ sôi của các dẫn xuất halogen cùng gốc alkyl",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: (4) > (3) > (2) > (1).",
+      "explanation": "Với các dẫn xuất halogen có cùng gốc hydrocarbon $\\text{C}_2\\text{H}_5-$, khi đi từ F đến I, kích thước và phân tử khối tăng dần, tương tác van der Waals giữa các phân tử tăng lên, dẫn đến nhiệt độ sôi tăng dần: $\\text{C}_2\\text{H}_5\\text{F} < \\text{C}_2\\text{H}_5\\text{Cl} < \\text{C}_2\\text{H}_5\\text{Br} < \\text{C}_2\\text{H}_5\\text{I}$. Thứ tự giảm dần là (4) > (3) > (2) > (1).",
+      "common_pitfalls": [
+        "Nhầm lẫn thứ tự nhiệt độ sôi theo chiều độ âm điện thay vì phân tử khối và tương tác van der Waals."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B19_005",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 19: Dẫn xuất halogen",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-19-5-trang-67-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho phản ứng hoá học sau: C2H5-Br + NaOH -> (t°) C2H5-OH + NaBr. Phản ứng trên thuộc loại phản ứng nào sau đây?",
+      "options": {
+        "A": "Phản ứng thế.",
+        "B": "Phản ứng cộng.",
+        "C": "Phản ứng tách.",
+        "D": "Phản ứng oxi hoá - khử."
+      },
+      "official_solution": "Đáp án đúng là: A\nNhóm -OH thế vào vị trí của nguyên tử halogen nên phản ứng trên là phản ứng thế."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng thế nhóm halogen bằng nhóm -OH (thuỷ phân dẫn xuất halogen)",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Phản ứng thế.",
+      "explanation": "Trong phản ứng $\\text{C}_2\\text{H}_5\\text{Br} + \\text{NaOH} \\xrightarrow{t^\\circ} \\text{C}_2\\text{H}_5\\text{OH} + \\text{NaBr}$, nhóm $-\\text{OH}$ thay thế cho nguyên tử $-\\text{Br}$ liên kết với carbon no, đây là phản ứng thế nucleophile.",
+      "common_pitfalls": [
+        "Nhầm lẫn phản ứng thuỷ phân trong dung dịch kiềm với phản ứng tách HX tạo alkene (diễn ra trong kiềm/alcohol)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B19_006",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 19: Dẫn xuất halogen",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-19-6-trang-68-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho sơ đồ phản ứng hoá học sau: CH3CHClCH2CH3 -> (NaOH, C2H5OH, t°) ? Sản phẩm chính theo quy tắc Zaitsev của phản ứng trên là",
+      "options": {
+        "A": "but-1-ene.",
+        "B": "but-2-ene.",
+        "C": "but-1-yne.",
+        "D": "but-2-yne."
+      },
+      "official_solution": "Đáp án đúng là: B\nCH3CHClCH2CH3 -> (NaOH, C2H5OH, t°) CH3CH=CHCH3 + HCl. Sản phẩm thu được là but-2-ene"
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc tách Zaitsev (Zaytsev)",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: but-2-ene.",
+      "explanation": "Theo quy tắc Zaitsev, khi đun nóng dẫn xuất halogen với base mạnh trong alcohol, nguyên tử halogen bị tách ưu tiên cùng với nguyên tử hydrogen ở carbon bên cạnh có bậc cao hơn (ít H hơn) để tạo alkene có nhiều nhóm thế hơn (bền hơn). Ở đây, $\\text{CH}_3-\\text{CH(Cl)}-\\text{CH}_2-\\text{CH}_3$ tách Cl cùng với H ở C3 ($-\\text{CH}_2-$, bậc 2) tạo sản phẩm chính là but-2-ene ($-\\text{CH}_3-\\text{CH}=\\text{CH}-\\text{CH}_3$).",
+      "common_pitfalls": [
+        "Tách H ở C1 (-\\text{CH}_3) tạo but-1-ene (đây chỉ là sản phẩm phụ)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B19_007",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 19: Dẫn xuất halogen",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-19-7-trang-68-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Chất nào sau đây không phải là dẫn xuất halogen của hydrocarbon?",
+      "options": {
+        "A": "CH3CH2Cl.",
+        "B": "CH2=CHBr.",
+        "C": "ClCH2COOH.",
+        "D": "CF3CH2Cl."
+      },
+      "official_solution": "Đáp án đúng là: C\nHợp chất ClCH2COOH ngoài C, H, halogen ra còn chứa nguyên tử O nên không phải là dẫn xuất halogen của hydrocarbon."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa dẫn xuất halogen của hydrocarbon",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: ClCH2COOH.",
+      "explanation": "Dẫn xuất halogen của hydrocarbon là hợp chất sinh ra khi thay thế một hay nhiều nguyên tử hydrogen trong phân tử hydrocarbon bằng các nguyên tử halogen (thành phần chỉ gồm C, H và halogen). Chất $\\text{ClCH}_2\\text{COOH}$ chứa nhóm chức carboxyl ($-\\text{COOH}$) có nguyên tố oxygen, là dẫn xuất carboxylic acid, không phải dẫn xuất halogen của hydrocarbon thuần tuý.",
+      "common_pitfalls": [
+        "Nghĩ rằng hễ phân tử có chứa halogen thì đều gọi là dẫn xuất halogen của hydrocarbon."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B19_008",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 19: Dẫn xuất halogen",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-19-8-trang-68-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho dẫn xuất halogen có công thức khung phân tử: CH3-CH(Cl)-CH(CH3)-CH(CH3)-CH2-CH3. Danh pháp thay thế của dẫn xuất halogen trên là",
+      "options": {
+        "A": "3,4-dimethyl-2-chlorohexane.",
+        "B": "2-chloro-3,4-dimethylhexane.",
+        "C": "3,4-dimethyl-5-chlorohexane.",
+        "D": "5-chloro-3,4-dimethylhexane."
+      },
+      "official_solution": "Đáp án đúng là: B\nDanh pháp thay thế của dẫn xuất halogen trên là 2-chloro-3,4-dimethylhexane."
+    },
+    "distilled_rubric": {
+      "core_concept": "Danh pháp thay thế dẫn xuất halogen có mạch nhánh",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 2-chloro-3,4-dimethylhexane.",
+      "explanation": "Mạch carbon dài nhất có 6 carbon (hexane). Đánh số mạch chính từ phía gần nhóm thế hơn: từ trái sang phải để vị trí các nhóm thế có chỉ số nhỏ nhất là 2, 3, 4 (thay vì 3, 4, 5). Tên các nhóm thế sắp xếp theo bảng chữ cái: chloro đứng trước methyl. Do đó tên gọi thay thế là 2-chloro-3,4-dimethylhexane.",
+      "common_pitfalls": [
+        "Đánh số từ phải sang trái dẫn đến tên sai 5-chloro-3,4-dimethylhexane.",
+        "Sắp xếp tên nhóm thế theo thứ tự methyl trước chloro."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B19_009",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 19: Dẫn xuất halogen",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-19-9-trang-68-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nhận xét nào sau đây không đúng?",
+      "options": {
+        "A": "Dẫn xuất halogen có nhiệt độ sôi và nhiệt độ nóng chảy cao hơn hydrocarbon có phân tử khối tương đương.",
+        "B": "Thuỷ phân ethyl bromide trong môi trường kiềm thu được ethyl alcohol.",
+        "C": "Phản ứng tách HCl của 2-chloropropane chỉ thu được một alkene duy nhất.",
+        "D": "CFC là hợp chất chứa các nguyên tố carbon, fluorine, chlorine và hydrogen."
+      },
+      "official_solution": "Đáp án đúng là: D\nCFC là hợp chất chứa các nguyên tố carbon, fluorine và chlorine."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc điểm cấu tạo hợp chất CFC (chlorofluorocarbon)",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: CFC là hợp chất chứa các nguyên tố carbon, fluorine, chlorine và hydrogen.",
+      "explanation": "CFC là viết tắt của chlorofluorocarbon, là dẫn xuất halogen chỉ chứa các nguyên tố carbon, fluorine và chlorine (không chứa hydrogen). Nếu có chứa hydrogen thì hợp chất đó thuộc loại HCFC (hydrochlorofluorocarbon) hoặc HFC (hydrofluorocarbon).",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa CFC và HCFC."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B19_010",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 19: Dẫn xuất halogen",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-19-10-trang-68-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Sản phẩm chính theo quy tắc Zaitsev của phản ứng tách HCl ra khỏi phân tử 2-chloro-3-methylbutane là",
+      "options": {
+        "A": "2-methylbut-2-ene.",
+        "B": "3-methylbut-2-ene.",
+        "C": "3-methylbut-3-ene.",
+        "D": "2-methylbut-3-ene."
+      },
+      "official_solution": "Đáp án đúng là: A\nCH3CHClCH(CH3)2 -> (-HCl) CH3CH=C(CH3)2. Sản phẩm thu được là 2-methylbut-2-ene."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng tách HX theo quy tắc Zaitsev",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 2-methylbut-2-ene.",
+      "explanation": "2-chloro-3-methylbutane có CTCT là $\\text{CH}_3-\\text{CH(Cl)}-\\text{CH(CH}_3)-\\text{CH}_3$. Khi tách $\\text{HCl}$, Cl ở C2 tách ưu tiên cùng H ở C3 (carbon bậc 3, ít H hơn) tạo thành alkene mang nhiều nhóm thế hơn là $\\text{CH}_3-\\text{CH}=\\text{C(CH}_3)_2$, có tên IUPAC là 2-methylbut-2-ene.",
+      "common_pitfalls": [
+        "Tách H ở C1 tạo 3-methylbut-1-ene (sản phẩm phụ).",
+        "Gọi tên sai vị trí đánh số thành 3-methylbut-2-ene."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B19_011",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 19: Dẫn xuất halogen",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-19-11-trang-68-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Đun nóng CH2=CH-CH2Br với dung dịch kiềm, trung hoà hỗn hợp thu được bằng dung dịch HNO3. Nhỏ vài giọt dung dịch AgNO3 vào ống nghiệm và lắc nhẹ thấy có kết tủa màu vàng nhạt xuất hiện. Hãy giải thích hiện tượng xảy ra.",
+      "official_solution": "Dẫn xuất halogen bị thế nguyên tử halogen:\nCH2=CH-CH2Br + NaOH -> (t°) CH2=CH-CH2OH + NaBr\nTrung hòa bằng dung dịch HNO3 để loại bỏ kiềm dư.\nNhỏ dung dịch AgNO3 vào ống nghiệm, xuất hiện kết tủa vàng nhạt:\nAgNO3 + NaBr -> AgBr↓ + NaNO3."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng thuỷ phân dẫn xuất halogen và nhận biết ion halide",
+      "final_answer": "Đun allyl bromide với dung dịch NaOH sinh ra NaBr: $\\text{CH}_2=\\text{CH}-\\text{CH}_2\\text{Br} + \\text{NaOH} \\xrightarrow{t^\\circ} \\text{CH}_2=\\text{CH}-\\text{CH}_2\\text{OH} + \\text{NaBr}$. Trung hoà kiềm dư bằng dung dịch $\\text{HNO}_3$ tránh tạo kết tủa $\\text{AgOH}/\\text{Ag}_2\\text{O}$. Khi nhỏ $\\text{AgNO}_3$, ion $\\text{Ag}^+$ phản ứng với $\\text{Br}^-$ sinh ra kết tủa màu vàng nhạt $\\text{AgBr}\\downarrow$: $\\text{Ag}^+ + \\text{Br}^- \\rightarrow \\text{AgBr}\\downarrow$.",
+      "strategy_steps": [
+        "Viết phương trình thuỷ phân allyl bromide trong dung dịch kiềm tạo ion halide (Br-).",
+        "Giải thích vai trò của việc dùng dung dịch HNO3 để trung hoà NaOH dư.",
+        "Viết phương trình tạo kết tủa màu vàng nhạt AgBr giữa AgNO3 và ion Br-."
+      ],
+      "methods": [
+        {
+          "method_name": "Giải thích theo cơ chế phản ứng hoá học",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phương trình thuỷ phân allyl bromide",
+              "expected_outcome": "Nêu được phản ứng thế nhóm halogen tạo alcohol và giải phóng muối halide: $\\text{CH}_2=\\text{CH}-\\text{CH}_2\\text{Br} + \\text{NaOH} \\xrightarrow{t^\\circ} \\text{CH}_2=\\text{CH}-\\text{CH}_2\\text{OH} + \\text{NaBr}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Quên điều kiện nhiệt độ hoặc viết sai gốc allyl."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Vai trò của dung dịch acid HNO3",
+              "expected_outcome": "Giải thích được dùng $\\text{HNO}_3$ nhằm trung hoà lượng $\\text{NaOH}$ dư, tránh sinh kết tủa đen $\\text{Ag}_2\\text{O}$ do $\\text{Ag}^+$ phản ứng với $\\text{OH}^-$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Bỏ qua giải thích bước trung hoà kiềm dư bằng acid."
+              ]
+            },
+            {
+              "step_order": 3,
+              "name": "Phương trình tạo kết tủa AgBr",
+              "expected_outcome": "Viết được phương trình: $\\text{AgNO}_3 + \\text{NaBr} \\rightarrow \\text{AgBr}\\downarrow + \\text{NaNO}_3$ và chỉ rõ kết tủa màu vàng nhạt là $\\text{AgBr}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Nhầm lẫn màu của AgBr (vàng nhạt) với AgCl (trắng) hoặc AgI (vàng đậm)."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không giải thích lý do phải trung hoà kiềm dư bằng acid nitric trước khi nhỏ AgNO3."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B19_012",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 19: Dẫn xuất halogen",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-19-12-trang-69-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "R-45B là một chất làm lạnh thế hệ mới sẽ thay thế các chất làm lạnh không thân thiện với môi trường, ảnh hưởng đến tầng ozone. R-45B chứa hỗn hợp gồm difluoromethane và 2,3,3,3-tetrafluoropropene. Hãy viết công thức cấu tạo các dẫn xuất halogen có trong R-45B.",
+      "official_solution": "Công thức cấu tạo các dẫn xuất halogen có trong R-45B:\nDifluoromethane: CH2F2; 2,3,3,3-tetrafluoropropene: CH2=CFCF3."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cấu tạo các dẫn xuất halogen trong chất làm lạnh R-45B",
+      "final_answer": "Difluoromethane: $\\text{CH}_2\\text{F}_2$; 2,3,3,3-tetrafluoropropene: $\\text{CH}_2=\\text{CF}-\\text{CF}_3$.",
+      "strategy_steps": [
+        "Xác định công thức cấu tạo của difluoromethane từ mạch methane thay thế 2 nguyên tử H bằng 2 nguyên tử F.",
+        "Xác định công thức cấu tạo của 2,3,3,3-tetrafluoropropene từ mạch propene 3 carbon mang liên kết đôi và 4 nguyên tử F ở vị trí C2 và C3."
+      ],
+      "methods": [
+        {
+          "method_name": "Xác định CTCT theo danh pháp hoá học",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Công thức cấu tạo của difluoromethane",
+              "expected_outcome": "Viết đúng công thức của difluoromethane: $\\text{CH}_2\\text{F}_2$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Ghi sai số lượng nguyên tử fluorine hoặc hydrogen."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Công thức cấu tạo của 2,3,3,3-tetrafluoropropene",
+              "expected_outcome": "Viết đúng công thức của 2,3,3,3-tetrafluoropropene: $\\text{CH}_2=\\text{CF}-\\text{CF}_3$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Thiếu liên kết đôi giữa C1 và C2 hoặc đánh sai vị trí các nguyên tử fluorine."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên liên kết đôi trong phân tử propene."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B19_013",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 19: Dẫn xuất halogen",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-19-13-trang-69-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "a) Viết các đồng phân cấu tạo có thể có của các dẫn xuất halogen có công thức phân tử C4H9Br.\nb) Thực hiện phản ứng tách HBr một trong các chất trên thu được hai alkene. Xác định công thức của dẫn xuất halogen đó.",
+      "official_solution": "a) C4H9Br có 4 đồng phân cấu tạo như sau:\nCH3CH2CH2CH2Br; CH3CH2CHBrCH3; (CH3)2CHCH2Br; (CH3)3CBr.\nb) Công thức cấu tạo của dẫn xuất halogen đó là: CH3CH2CHBrCH3.\nPhương trình hoá học:\nCH3CH2CHBrCH3 -> (NaOH, C2H5OH, t°) CH3CH=CHCH3 + CH3CH2CH=CH2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đồng phân cấu tạo của C4H9Br và phản ứng tách HBr tạo alkene",
+      "final_answer": "$a)$ 4 đồng phân cấu tạo: $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CH}_2\\text{Br}$, $\\text{CH}_3\\text{CH}_2\\text{CH(Br)}\\text{CH}_3$, $(\\text{CH}_3)_2\\text{CHCH}_2\\text{Br}$, $(\\text{CH}_3)_3\\text{CBr}$; $b)$ Dẫn xuất halogen thoả mãn là 2-bromobutane ($-\\text{CH}_3\\text{CH}_2\\text{CH(Br)}\\text{CH}_3-$); phương trình tách: $\\text{CH}_3\\text{CH}_2\\text{CH(Br)}\\text{CH}_3 \\xrightarrow{\\text{NaOH}, \\text{C}_2\\text{H}_5\\text{OH}, t^\\circ} \\text{CH}_3\\text{CH}=\\text{CH}\\text{CH}_3\\text{ (chính)} + \\text{CH}_3\\text{CH}_2\\text{CH}=\\text{CH}_2\\text{ (phụ)} + \\text{HBr}$.",
+      "strategy_steps": [
+        "Viết tất cả các đồng phân mạch carbon thẳng và phân nhánh của C4H9Br (4 đồng phân).",
+        "Xem xét phản ứng tách HBr của từng đồng phân để tìm chất có thể tách H ở 2 phía carbon lân cận khác nhau tạo 2 alkene.",
+        "Viết phương trình hoá học tách HBr tạo 2 alkene (but-2-ene và but-1-ene)."
+      ],
+      "methods": [
+        {
+          "method_name": "Biện luận đồng phân và phản ứng tách",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Viết 4 đồng phân cấu tạo của C4H9Br",
+              "expected_outcome": "Liệt kê đủ 4 đồng phân: 1-bromobutane, 2-bromobutane, 1-bromo-2-methylpropane và 2-bromo-2-methylpropane.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Viết thiếu đồng phân mạch phân nhánh hoặc viết trùng cấu tạo."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định dẫn xuất tách HBr tạo 2 alkene",
+              "expected_outcome": "Chỉ ra 2-bromobutane ($\\text{CH}_3\\text{CH}_2\\text{CH(Br)}\\text{CH}_3$) do nguyên tử Br gắn ở carbon bậc 2, hai carbon bên cạnh đều có H và không đối xứng nhau (C1 có 3 H, C3 có 2 H).",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Chọn nhầm 1-bromobutane hoặc 2-bromo-2-methylpropane (chỉ tách tạo 1 alkene duy nhất)."
+              ]
+            },
+            {
+              "step_order": 3,
+              "name": "Viết phương trình phản ứng tách",
+              "expected_outcome": "Viết đúng phương trình hoá học tạo hỗn hợp 2 alkene: but-2-ene (sản phẩm chính) và but-1-ene (sản phẩm phụ).",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Quên điều kiện kiềm/alcohol và nhiệt độ, hoặc chỉ ghi một sản phẩm."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Bỏ sót sản phẩm phụ but-1-ene khi viết phương trình tách HBr."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B19_014",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 19: Dẫn xuất halogen",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-19-14-trang-69-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho sơ đồ phản ứng sau:\nCH2=CH2 -> (+HCl) A -> (+NaOH, t°) B\nA -> (+NaOH, C2H5OH, t°) C\na) Viết các phương trình hoá học để hoàn thành sơ đồ phản ứng trên.\nb) Nếu thay ethylene bằng but-1-ene thì sản phẩm chính thu được ở các phản ứng trên sẽ như thế nào?",
+      "official_solution": "a) Phương trình hoá học:\nCH2=CH2 + HCl -> CH3CH2Cl\nCH3CH2Cl + NaOH -> (t°) CH3CH2OH + NaCl\nCH3CH2Cl + NaOH -> (NaOH, C2H5OH, t°) CH2=CH2 + NaCl + H2O\nb) CH2=CHCH2CH3 + HCl -> CH3CHClCH2CH3\nCH3CHClCH2CH3 + NaOH -> (t°) CH3CH(OH)CH2CH3 + NaCl\nCH3CHClCH2CH3 -> (NaOH, C2H5OH, t°) CH3CH=CHCH3 + NaCl + H2O."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuyển hoá qua lại giữa alkene, dẫn xuất halogen và alcohol",
+      "final_answer": "$a)$ $\\text{CH}_2=\\text{CH}_2 + \\text{HCl} \\rightarrow \\text{CH}_3\\text{CH}_2\\text{Cl}$ (A); $\\text{CH}_3\\text{CH}_2\\text{Cl} + \\text{NaOH} \\xrightarrow{t^\\circ} \\text{CH}_3\\text{CH}_2\\text{OH}$ (B) $+ \\text{NaCl}$; $\\text{CH}_3\\text{CH}_2\\text{Cl} \\xrightarrow{\\text{NaOH}, \\text{C}_2\\text{H}_5\\text{OH}, t^\\circ} \\text{CH}_2=\\text{CH}_2$ (C) $+ \\text{NaCl} + \\text{H}_2\\text{O}$; $b)$ Với but-1-ene, các sản phẩm chính là: A' là 2-chlorobutane ($\\text{CH}_3\\text{CH(Cl)}\\text{CH}_2\\text{CH}_3$), B' là butan-2-ol ($\\text{CH}_3\\text{CH(OH)}\\text{CH}_2\\text{CH}_3$), C' là but-2-ene ($\\text{CH}_3\\text{CH}=\\text{CH}\\text{CH}_3$).",
+      "strategy_steps": [
+        "Xác định chất A, B, C từ ethylene qua các phản ứng cộng HCl, thuỷ phân tạo alcohol và tách HX tạo lại alkene.",
+        "Viết đầy đủ các phương trình hoá học ở phần a với điều kiện phản ứng chính xác.",
+        "Áp dụng quy tắc cộng Markovnikov và quy tắc tách Zaitsev khi thay nguyên liệu bằng but-1-ene để xác định các sản phẩm chính tương ứng."
+      ],
+      "methods": [
+        {
+          "method_name": "Xác định sản phẩm và viết phương trình phản ứng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Hoàn thành phương trình phần a",
+              "expected_outcome": "Viết đúng 3 phương trình tạo ethyl chloride, ethanol và ethylene kèm chất xúc tác, nhiệt độ.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Nhầm điều kiện dung môi nước (thuỷ phân) với dung môi cồn (tách alkene)."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định sản phẩm chính phần b",
+              "expected_outcome": "Xác định đúng A' là 2-chlorobutane (theo Markovnikov), B' là butan-2-ol và C' là but-2-ene (theo Zaitsev), kèm các phương trình phản ứng minh hoạ.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Cộng trái quy tắc Markovnikov tạo 1-chlorobutane hoặc tách trái quy tắc Zaitsev tạo but-1-ene."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không phân biệt điều kiện kiềm trong nước tạo alcohol và kiềm trong alcohol tạo alkene."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B19_015",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 19: Dẫn xuất halogen",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-19-15-trang-69-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Đun nóng hợp chất A có công thức phân tử C5H11Br trong môi trường kiềm và ethanol, thu được sản phẩm chính là 2-methylbut-2-ene. Hãy xác định các công thức cấu tạo có thể có của A.",
+      "official_solution": "C5H11Br có 8 đồng phân cấu tạo.\nCông thức cấu tạo của A thỏa mãn các điều kiện đề bài là:\n(1) CH3-CH(CH3)-CH(Br)-CH3 (2-bromo-3-methylbutane)\n(2) CH3-C(CH3)(Br)-CH2-CH3 (2-bromo-2-methylbutane)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Biện luận cấu tạo dẫn xuất halogen từ sản phẩm tách Zaitsev",
+      "final_answer": "Có 2 công thức cấu tạo thoả mãn của A là: 2-bromo-3-methylbutane ($\\text{CH}_3-\\text{CH(CH}_3)-\\text{CH(Br)}-\\text{CH}_3$) và 2-bromo-2-methylbutane ($\\text{CH}_3-\\text{C(CH}_3)(\\text{Br})-\\text{CH}_2-\\text{CH}_3$).",
+      "strategy_steps": [
+        "Vẽ công thức cấu tạo của alkene sản phẩm: 2-methylbut-2-ene là CH3-C(CH3)=CH-CH3.",
+        "Tìm các vị trí có thể cộng HBr vào liên kết đôi này để sinh ra dẫn xuất halogen ban đầu mà khi tách lại theo quy tắc Zaitsev vẫn cho sản phẩm chính là 2-methylbut-2-ene.",
+        "Kết luận các công thức cấu tạo có thể có của A."
+      ],
+      "methods": [
+        {
+          "method_name": "Biện luận cấu tạo theo quy tắc Zaitsev",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phân tích cấu tạo sản phẩm alkene",
+              "expected_outcome": "Xác định sản phẩm 2-methylbut-2-ene có khung carbon 2-methylbutane: $\\text{CH}_3-\\text{C}(\\text{CH}_3)=\\text{CH}-\\text{CH}_3$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Viết sai công thức cấu tạo của 2-methylbut-2-ene."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định hai đồng phân thoả mãn",
+              "expected_outcome": "Chỉ ra 2 công thức cấu tạo: $\\text{CH}_3-\\text{CH(CH}_3)-\\text{CH(Br)}-\\text{CH}_3$ (tách Br cùng H ở C có bậc cao hơn là C2 tạo 2-methylbut-2-ene) và $\\text{CH}_3-\\text{C(CH}_3)(\\text{Br})-\\text{CH}_2-\\text{CH}_3$ (tách Br cùng H ở C có bậc cao hơn là C3 tạo 2-methylbut-2-ene).",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Bỏ sót 1 trong 2 công thức cấu tạo thoả mãn.",
+                "Chọn nhầm 1-bromo-2-methylbutane hoặc 1-bromo-3-methylbutane (không cho sản phẩm chính 2-methylbut-2-ene)."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Bỏ sót cấu tạo 2-bromo-3-methylbutane hoặc nhầm lẫn sản phẩm chính theo quy tắc Zaitsev."
+      ]
+    }
+  }
+]

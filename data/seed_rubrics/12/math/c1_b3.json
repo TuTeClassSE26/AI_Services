@@ -1,0 +1,703 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B03_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-21-trang-19-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 3: Đường tiệm cận của đồ thị hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "tiệm cận đứng",
+        "đồ thị hàm số",
+        "hàm số",
+        "giới hạn"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 3: Đường tiệm cận của đồ thị hàm số. Yêu cầu chính của bài toán là xác định xem đồ thị hàm số có tiệm cận đứng hay không. Phương pháp giải then chốt là sử dụng giới hạn."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm số $y=f(x)=\\frac{x^{2}+3x−10}{x−2}$ . Đồ thị hàm số f(x) có tiệm cận đứng không?",
+      "official_solution": "Ta có: $\\underset{x \\to 2}{\\lim} f(x) = \\underset{x \\to 2}{\\lim} \\frac{x−2}{x+5} = \\underset{x \\to 2}{\\lim} (x + 5) = 7$. Hơn nữa, $y = f(x)$ liên tục tại mọi điểm $x \\neq 2$. Do đó, đồ thị hàm $f(x)$ không có tiệm cận đứng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tiệm cận đứng của đồ thị hàm số.",
+      "final_answer": "$a)$ Đồ thị hàm số không có tiệm cận đứng.",
+      "strategy_steps": [
+        "Bước 1: Tính giới hạn của hàm số khi $x$ tiến đến 2.",
+        "Bước 2: Kiểm tra tính liên tục của hàm số tại $x = 2$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính giới hạn và kiểm tra tính liên tục",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính giới hạn khi $x$ tiến đến 2",
+              "expected_outcome": "$\\underset{x \\to 2}{\\lim} f(x) = 7$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra tính liên tục tại $x = 2$",
+              "expected_outcome": "Hàm số liên tục tại mọi điểm $x \\neq 2$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính giới hạn.",
+        "Không kiểm tra tính liên tục của hàm số."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B03_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-22-trang-19-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 3: Đường tiệm cận của đồ thị hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "đường tiệm cận",
+        "hàm số",
+        "tiệm cận ngang",
+        "tiệm cận đứng"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 3: Đường tiệm cận của đồ thị hàm số. Yêu cầu tìm các đường tiệm cận của đồ thị các hàm số. Phương pháp giải then chốt là sử dụng giới hạn."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm các đường tiệm cận của đồ thị các hàm số sau:\na) y = \\frac{x+1}{2x−3};\nb) y = \\frac{3x−1}{x+2}.",
+      "official_solution": "a) Ta có: \\underset{x\\to -\\infty}{\\lim}y=\\underset{x\\to -\\infty}{\\lim}\\frac{x+1}{2x−3}=\\frac{1}{2}; \\underset{x\\to +\\infty}{\\lim}y=\\underset{x\\to +\\infty}{\\lim}\\frac{x+1}{2x−3}=\\frac{1}{2}. Do đó, đường thẳng y = \\frac{1}{2} là tiệm cận ngang của đồ thị hàm số. \\underset{x\\to \\frac{3}{2}^{+}}{\\lim}y=\\underset{x\\to \\frac{3}{2}^{+}}{\\lim}\\frac{x+1}{2x−3}=+\\infty; \\underset{x\\to \\frac{3}{2}^{-}}{\\lim}y=\\underset{x\\to \\frac{3}{2}^{-}}{\\lim}\\frac{x+1}{2x−3}=−\\infty. Do đó, đường thẳng x = \\frac{3}{2} là đường tiệm cận đứng của đồ thị hàm số.\nb) Ta có: \\underset{x\\to -\\infty}{\\lim}y=\\underset{x\\to -\\infty}{\\lim}\\frac{3x−1}{x+2}=3; \\underset{x\\to +\\infty}{\\lim}y=\\underset{x\\to +\\infty}{\\lim}\\frac{3x−1}{x+2}=3. Do đó, đường thẳng y = 3 là tiệm cận ngang của đồ thị hàm số. \\underset{x\\to -2^{+}}{\\lim}y=\\underset{x\\to -2^{+}}{\\lim}\\frac{3x−1}{x+2}=−\\infty; \\underset{x\\to -2^{-}}{\\lim}y=\\underset{x\\to -2^{-}}{\\lim}\\frac{3x−1}{x+2}=+\\infty. Do đó, đường thẳng x = -2 là đường tiệm cận đứng của đồ thị hàm số."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đường tiệm cận của hàm số",
+      "final_answer": "$a)$ y = \\frac{1}{2}; x = \\frac{3}{2}$; $b)$ y = 3; x = -2$.",
+      "strategy_steps": [
+        "Bước 1: Tính giới hạn của hàm số khi x tiến tới âm vô cùng và dương vô cùng để tìm tiệm cận ngang.",
+        "Bước 2: Tính giới hạn của hàm số khi x tiến tới giá trị làm mẫu số bằng 0 để tìm tiệm cận đứng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính giới hạn để xác định đường tiệm cận",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra tiệm cận ngang cho hàm số a)",
+              "expected_outcome": "y = \\frac{1}{2}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra tiệm cận đứng cho hàm số a)",
+              "expected_outcome": "x = \\frac{3}{2}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra tiệm cận ngang cho hàm số b)",
+              "expected_outcome": "y = 3",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra tiệm cận đứng cho hàm số b)",
+              "expected_outcome": "x = -2",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa tiệm cận ngang và tiệm cận đứng.",
+        "Tính sai giới hạn khi x tiến tới vô cùng.",
+        "Không xác định đúng giá trị làm mẫu số bằng 0."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B03_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-23-trang-19-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 3: Đường tiệm cận của đồ thị hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "tiệm cận đứng",
+        "tiệm cận xiên",
+        "đồ thị hàm số",
+        "giới hạn"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 3: Đường tiệm cận của đồ thị hàm số. Yêu cầu tìm tiệm cận đứng và tiệm cận xiên của hai hàm số. Phương pháp giải then chốt là sử dụng giới hạn."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm tiệm cận đứng và tiệm cận xiên của đồ thị hàm số sau:\na)  $y=\\frac{x^{2}−x−5}{x−2};$\nb) y =  $\\frac{3x^{2}+8x−2}{x+3}.$",
+      "official_solution": "a)  $y=\\frac{x^{2}−x−5}{x−2};$ Ta có: $\\underset{x\\to 2^{+}}{\\lim}y=\\underset{x\\to 2^{+}}{\\lim}\\frac{x^{2}−x−5}{x−2}=−∞$ ; $\\underset{x\\to 2^{-}}{\\lim}y=\\underset{x\\to 2^{-}}{\\lim}\\frac{x^{2}−x−5}{x−2}=+∞$ . Do đó, đường thẳng $x = 2$ là đường tiệm cận đứng của đồ thị hàm số. $\\underset{x\\to +∞}{\\lim}\\frac{y}{x}=\\underset{x\\to +∞}{\\lim}\\frac{x^{2}−x−5}{x−2x}=1$ . $\\underset{x\\to +∞}{\\lim}y−x=\\underset{x\\to +∞}{\\lim}\\frac{x^{2}−x−5}{x−2}−x=\\underset{x\\to +∞}{\\lim}\\frac{x−5}{x−2}=1$ . Do đó đường thẳng $y = x + 1$ là đường tiệm cận xiên của đồ thị hàm số.\nb) y =  $\\frac{3x^{2}+8x−2}{x+3}$ Ta có: $\\underset{x\\to -3^{+}}{\\lim}y=\\underset{x\\to -3^{+}}{\\lim}\\frac{3x^{2}+8x−2}{x+3}=+∞$ ; $\\underset{x\\to -3^{-}}{\\lim}y=\\underset{x\\to -3^{-}}{\\lim}\\frac{3x^{2}+8x−2}{x+3}=−∞$ Do đó đường thẳng $x = -3$ là tiệm cận đứng của đồ thị hàm số. $\\underset{x\\to +∞}{\\lim}\\frac{y}{x}=\\underset{x\\to +∞}{\\lim}\\frac{3x^{2}+8x−2}{x+3x}=3$ . $\\underset{x\\to +∞}{\\lim}y−3x=\\underset{x\\to +∞}{\\lim}\\frac{3x^{2}+8x−2}{x+3}−3x=\\underset{x\\to +∞}{\\lim}\\frac{−x−2}{x−2}=−1$ . Do đó đường thẳng $y = 3x – 1$ là tiệm cận xiên của đồ thị hàm số."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tiệm cận đứng và tiệm cận xiên của hàm số",
+      "final_answer": "$a)$ Tiệm cận đứng: $x = 2$; Tiệm cận xiên: $y = x + 1$; $b)$ Tiệm cận đứng: $x = -3$; Tiệm cận xiên: $y = 3x - 1$.",
+      "strategy_steps": [
+        "Bước 1: Tính giới hạn khi x tiến đến các giá trị làm mẫu số bằng 0 để tìm tiệm cận đứng.",
+        "Bước 2: Tính giới hạn của hàm số chia cho x khi x tiến đến vô cùng để tìm tiệm cận xiên.",
+        "Bước 3: Tính giới hạn của hàm số trừ đi tiệm cận xiên để xác định hệ số."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tìm tiệm cận đứng và tiệm cận xiên",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm tiệm cận đứng cho hàm số a)",
+              "expected_outcome": "Đường thẳng $x = 2$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm tiệm cận xiên cho hàm số a)",
+              "expected_outcome": "Đường thẳng $y = x + 1$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm tiệm cận đứng cho hàm số b)",
+              "expected_outcome": "Đường thẳng $x = -3$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tìm tiệm cận xiên cho hàm số b)",
+              "expected_outcome": "Đường thẳng $y = 3x - 1$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa tiệm cận đứng và tiệm cận ngang.",
+        "Tính sai giới hạn khi x tiến đến vô cùng.",
+        "Không xác định đúng mẫu số bằng 0 dẫn đến tiệm cận đứng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B03_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-24-trang-19-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 3: Đường tiệm cận của đồ thị hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "tiệm cận đứng",
+        "tiệm cận ngang",
+        "đồ thị hàm số",
+        "bảng biến thiên"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 3: Đường tiệm cận của đồ thị hàm số. Yêu cầu chính của bài toán là tìm các tiệm cận đứng và tiệm cận ngang của hàm số dựa vào bảng biến thiên. Phương pháp giải then chốt là phân tích giới hạn của hàm số."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm số y = f(x) có bảng biến thiên như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-24-trang-19-sbt-toan-12-tap-1.PNG]\nHãy tìm các tiệm cận đứng và tiệm cận ngang và đồ thị hàm số đã cho.",
+      "official_solution": "Dựa vào bảng biến thiên, ta thấy:\n$\\underset{x \\to 2^{+}}{\\lim}y = -\\infty$; $\\underset{x \\to 2^{-}}{\\lim}y = +\\infty$.\nDo đó, đường thẳng x = 2 là tiệm cận đứng của đồ thị hàm số.\n$\\underset{x \\to +\\infty}{\\lim}y = 3$, do đó đường thẳng y = 3 là tiệm cận ngang của đồ thị hàm số."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tiệm cận của hàm số",
+      "final_answer": "$a)$ Tiệm cận đứng: x = 2; $b)$ Tiệm cận ngang: y = 3.",
+      "strategy_steps": [
+        "Bước 1: Phân tích bảng biến thiên để xác định giới hạn tại các điểm cần tìm.",
+        "Bước 2: Tính giới hạn khi x tiến tới 2 từ hai phía để tìm tiệm cận đứng.",
+        "Bước 3: Tính giới hạn khi x tiến tới vô cực để tìm tiệm cận ngang."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích giới hạn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm tiệm cận đứng",
+              "expected_outcome": "x = 2 là tiệm cận đứng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm tiệm cận ngang",
+              "expected_outcome": "y = 3 là tiệm cận ngang.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa tiệm cận đứng và tiệm cận ngang.",
+        "Không tính đúng giới hạn tại các điểm cần thiết.",
+        "Bỏ sót các tiệm cận khi x tiến tới vô cực."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B03_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-25-trang-19-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 3: Đường tiệm cận của đồ thị hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "đường tiệm cận",
+        "hàm số",
+        "biến thiên",
+        "giới hạn"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 3: Đường tiệm cận của đồ thị hàm số. Yêu cầu tìm các đường tiệm cận ngang của đồ thị hàm số $y=g(x)=\\frac{1}{2+f(x)}$. Phương pháp giải then chốt là sử dụng giới hạn."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm số y = f(x) có bảng biến thiên như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-25-trang-19-sbt-toan-12-tap-1.PNG]\nTìm các đường tiệm cận ngang của đồ thị hàm số $y=g(x)=\\frac{1}{2+f(x)}.$",
+      "official_solution": "Dựa vào bảng biến thiên, ta có: $\\underset{x+\\infty}{\\lim}f(x)$ = 1 và $\\underset{x-\\infty}{\\lim}f(x)$ = -1.\nSuy ra $\\underset{x+\\infty}{\\lim}g(x)$ = $\\underset{x+\\infty}{\\lim}\\frac{1}{2+f(x)}$ = $\\frac{1}{3}$.\n$\\underset{x-\\infty}{\\lim}g(x)$ = $\\underset{x-\\infty}{\\lim}\\frac{1}{2+f(x)}$ = -1.\nDo đó, đường thẳng y = -1 và y = $\\frac{1}{3}$ là hai đường tiệm cận ngang của đồ thị hàm số g(x)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giới hạn và đường tiệm cận của hàm số.",
+      "final_answer": "$a)$ y = -1; $b)$ y = \\frac{1}{3}$.",
+      "strategy_steps": [
+        "Bước 1: Xác định giới hạn của hàm số f(x) khi x tiến ra vô cùng dương và âm.",
+        "Bước 2: Tính giới hạn của g(x) dựa vào giới hạn của f(x).",
+        "Bước 3: Xác định các đường tiệm cận ngang từ kết quả giới hạn."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính giới hạn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra giới hạn khi x tiến ra vô cùng dương",
+              "expected_outcome": "$\\underset{x+\\infty}{\\lim}g(x) = \\frac{1}{3}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra giới hạn khi x tiến ra vô cùng âm",
+              "expected_outcome": "$\\underset{x-\\infty}{\\lim}g(x) = -1$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa giới hạn của f(x) và g(x).",
+        "Không xác định đúng giới hạn khi x tiến ra vô cùng.",
+        "Bỏ sót các đường tiệm cận ngang."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B03_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-26-trang-20-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 3: Đường tiệm cận của đồ thị hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "đường tiệm cận",
+        "hàm số",
+        "tích khoảng cách"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 3: Đường tiệm cận của đồ thị hàm số. Yêu cầu tính tích khoảng cách từ một điểm thuộc đồ thị đến hai đường tiệm cận. Phương pháp giải then chốt là sử dụng giới hạn để xác định tiệm cận."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm số $y=\\frac{x+1}{x−1}$  có đồ thị (C). Tính tích khoảng cách từ một điểm tùy ý thuộc (C) đến hai đường tiệm cận của nó.",
+      "official_solution": "Ta có: $\\underset{x−∞}{lim}y=\\underset{x−∞}{lim}\\frac{x+1}{x−1}=1$ ; $\\underset{x+∞}{lim}y=\\underset{x+∞}{lim}\\frac{x+1}{x−1}=1$ . Do đó, đường thẳng $y = 1$ là tiệm cận ngang của đồ thị hàm số. $\\underset{x1^{+}}{lim}y=\\underset{x1^{+}}{lim}\\frac{x+1}{x−1}=+∞$ ; $\\underset{x1^{−}}{lim}y=\\underset{x1^{−}}{lim}\\frac{x+1}{x−1}=−∞$ . Do đó đường thẳng $x = 1$ là tiệm cận đứng của đồ thị hàm số. Vậy đồ thị hàm số đã cho có đường tiệm cận đứng là đường thẳng $x = 1$ và tiệm cận ngang $y = 1$. Lấy $M(x _{0} ; y _{0} ) ∈ (C)$ với $y_{0}=\\frac{x_{0}+1}{x_{0}−1}$ . Ta có: khoảng cách từ $M$ đến đường tiệm cận đứng là $d _{1} = | x _{0} – 1|$, khoảng cách từ $M$ đến tiệm cận ngang là $d _{2} = \\frac{x_{0}+1}{x_{0}−1}−1=\\frac{2}{x_{0}−1}$ . Vậy tích khoảng cách là: $d _{1} d _{2} = (x_{0}–1) \\cdot \\frac{2}{x_{0}−1} = 2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tiệm cận của hàm số",
+      "final_answer": "$d) 2$.",
+      "strategy_steps": [
+        "Bước 1: Tính giới hạn để xác định tiệm cận ngang.",
+        "Bước 2: Tính giới hạn để xác định tiệm cận đứng.",
+        "Bước 3: Tính khoảng cách từ điểm thuộc đồ thị đến các đường tiệm cận.",
+        "Bước 4: Tính tích khoảng cách."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giới hạn và khoảng cách",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tiệm cận ngang",
+              "expected_outcome": "Tiệm cận ngang là $y = 1$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tiệm cận đứng",
+              "expected_outcome": "Tiệm cận đứng là $x = 1$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính khoảng cách đến tiệm cận đứng",
+              "expected_outcome": "Khoảng cách $d_1 = |x_0 - 1|$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính khoảng cách đến tiệm cận ngang",
+              "expected_outcome": "Khoảng cách $d_2 = \\frac{2}{x_0 - 1}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Tính tích khoảng cách",
+              "expected_outcome": "Tích khoảng cách là $d_1 d_2 = 2$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa tiệm cận ngang và tiệm cận đứng.",
+        "Tính sai khoảng cách từ điểm đến đường tiệm cận.",
+        "Không xác định đúng giới hạn khi x tiến tới vô cực."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B03_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-27-trang-20-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 3: Đường tiệm cận của đồ thị hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "tiệm cận",
+        "hệ số góc",
+        "đồ thị hàm số",
+        "giao điểm"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 3: Đường tiệm cận của đồ thị hàm số. Yêu cầu tính hệ số góc của đường thẳng qua hai điểm I và K. Phương pháp giải then chốt là xác định tiệm cận đứng và ngang của hàm số."
+    },
+    "raw_data": {
+      "raw_problem": "Gọi I là giao điểm giữa tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y=\\frac{2x+3}{x−2}$ . Cho điểm K(3; 5), tính hệ số góc của đường thẳng qua I và K.",
+      "official_solution": "Ta có: $\\underset{x\\to 2^{+}}{\\lim}y=\\underset{x\\to 2^{+}}{\\lim}\\frac{2x+3}{x−2}=+\\infty$ ; $\\underset{x\\to 2^{-}}{\\lim}y=\\underset{x\\to 2^{-}}{\\lim}\\frac{2x+3}{x−2}=−\\infty$ . Do đó, đường thẳng $x = 2$ là tiệm cận đứng của đồ thị hàm số. $\\underset{x\\to -\\infty}{\\lim}y=\\underset{x\\to -\\infty}{\\lim}\\frac{2x+3}{x−2}=2$ ; $\\underset{x\\to +\\infty}{\\lim}y=\\underset{x\\to +\\infty}{\\lim}\\frac{2x+3}{x−2}=2$ . Do đó, đường thẳng $y = 2$ là tiệm cận ngang của đồ thị hàm số. Suy ra điểm I(2; 2). Đường thẳng đi qua I(2; 2) và K(3; 5) có hệ số góc là: $a = \\frac{5−2}{3−2}=3$ . Vậy hệ số góc của đường thẳng đi qua hai điểm I và K là 3."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tiệm cận đứng và tiệm cận ngang của hàm số.",
+      "final_answer": "$a)$ Hệ số góc của đường thẳng qua I và K là 3.",
+      "strategy_steps": [
+        "Bước 1: Tính giới hạn để xác định tiệm cận đứng.",
+        "Bước 2: Tính giới hạn để xác định tiệm cận ngang.",
+        "Bước 3: Xác định tọa độ điểm I từ tiệm cận.",
+        "Bước 4: Tính hệ số góc của đường thẳng đi qua hai điểm I và K."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xác định tiệm cận và tính hệ số góc",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính giới hạn để xác định tiệm cận đứng",
+              "expected_outcome": "Đường thẳng $x = 2$ là tiệm cận đứng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giới hạn để xác định tiệm cận ngang",
+              "expected_outcome": "Đường thẳng $y = 2$ là tiệm cận ngang.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định tọa độ điểm I",
+              "expected_outcome": "Điểm I(2; 2).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính hệ số góc của đường thẳng qua I và K",
+              "expected_outcome": "Hệ số góc $a = 3$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa tiệm cận đứng và tiệm cận ngang.",
+        "Tính sai giới hạn khi xác định tiệm cận.",
+        "Sử dụng sai công thức tính hệ số góc."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B03_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-28-trang-20-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 3: Đường tiệm cận của đồ thị hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm số $y=f(x)=\\frac{\\sqrt{x^{2}+3}}{x−1}$  có đồ thị như hình sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-28-trang-20-sbt-toan-12-tap-1.PNG]\nHãy tìm các tiệm cận đứng và tiệm cận ngang của đồ thị hàm số đã cho.",
+      "official_solution": "Ta có: $\\underset{x \\to 1^{+}}{\\lim} f(x)=\\underset{x \\to 1^{+}}{\\lim}\\frac{\\sqrt{x^{2}+3}}{x−1}=+\\infty$ ;\n$\\underset{x \\to 1^{-}}{\\lim} f(x)=\\underset{x \\to 1^{-}}{\\lim}\\frac{\\sqrt{x^{2}+3}}{x−1}=−\\infty$ .\nDo đó, đường thẳng $x = 1$ là tiệm cận đứng của đồ thị hàm số.\n$\\underset{x \\to -\\infty}{\\lim} f(x)=\\underset{x \\to -\\infty}{\\lim}\\frac{\\sqrt{x^{2}+3}}{x−1}=−1$ ;\n$\\underset{x \\to +\\infty}{\\lim} f(x)=\\underset{x \\to +\\infty}{\\lim}\\frac{\\sqrt{x^{2}+3}}{x−1}=1$ .\nDo đó, đường thẳng $y = 1$ và $y = −1$ là đường tiệm cận ngang của đồ thị hàm số."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tiệm cận đứng và tiệm cận ngang của hàm số.",
+      "final_answer": "$a)$ Tiệm cận đứng: $x = 1$; $b)$ Tiệm cận ngang: $y = 1$ và $y = -1$.",
+      "strategy_steps": [
+        "Bước 1: Tính giới hạn của hàm số khi $x$ tiến đến 1 từ bên phải và bên trái để xác định tiệm cận đứng.",
+        "Bước 2: Tính giới hạn của hàm số khi $x$ tiến đến âm vô cực và dương vô cực để xác định tiệm cận ngang."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính giới hạn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính giới hạn khi $x \\to 1^{+}$",
+              "expected_outcome": "+∞",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giới hạn khi $x \\to 1^{-}$",
+              "expected_outcome": "-∞",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính giới hạn khi $x \\to -\\infty$",
+              "expected_outcome": "-1",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính giới hạn khi $x \\to +\\infty$",
+              "expected_outcome": "1",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính giới hạn khi $x$ tiến đến 1.",
+        "Không xác định được tiệm cận ngang khi tính giới hạn ở vô cực."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "tiệm cận đứng",
+        "tiệm cận ngang",
+        "giới hạn",
+        "hàm số"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 3: Đường tiệm cận của đồ thị hàm số. Yêu cầu chính của bài toán là tìm các tiệm cận đứng và tiệm cận ngang của hàm số. Phương pháp giải then chốt là tính giới hạn của hàm số."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B03_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-29-trang-20-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 3: Đường tiệm cận của đồ thị hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "đường tiệm cận",
+        "hàm số",
+        "khoảng cách",
+        "đồ thị"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 3: Đường tiệm cận của đồ thị hàm số. Yêu cầu tìm các đường tiệm cận của đồ thị hàm số y = g(x). Phương pháp giải then chốt là khảo sát giới hạn của hàm số."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm số $y=f(x)=\\frac{x+2}{x−3}$  có đồ thị (C). Gọi tổng khoảng cách từ một điểm (x; y) ∈ (C), với x > 3, tới hai đường tiệm cận của (C) là g(x). Tìm các đường tiệm cận của đồ thị hàm số y = g(x).",
+      "official_solution": "Đồ thị hàm số f(x) có đường tiệm cận đứng là đường thẳng x = 3 và đường tiệm cận ngang là đường thẳng y = 1. Khoảng cách từ điểm M(x; y) ∈ (C), x > 3 đến tiệm cận đứng là d_{1} = x - 3. Khoảng cách từ điểm M đến đường tiệm cận ngang là d_{2} = \\frac{x+2}{x−3}−1=\\frac{5}{x−3}. Vậy g(x) = d_{1} + d_{2} = x - 3 + \\frac{5}{x−3}. Ta có: \\underset{x−\\infty}{\\lim}g(x)=\\underset{x−\\infty}{\\lim}(x–3+\\frac{5}{x−3})=−\\infty.; \\underset{x+\\infty}{\\lim}g(x)=\\underset{x+\\infty}{\\lim}(x–3+\\frac{5}{x−3})=+\\infty. Do đó đồ thị hàm số g(x) không có tiệm cận ngang. \\underset{x3^{−}}{\\lim}g(x)=\\underset{x3^{−}}{\\lim}(x–3+\\frac{5}{x−3})=−\\infty.; \\underset{x3^{+}}{\\lim}g(x)=\\underset{x3^{+}}{\\lim}(x–3+\\frac{5}{x−3})=+\\infty. Do đó, đường thẳng x = 3 là đường tiệm cận đứng của đồ thị hàm số. \\underset{x+\\infty}{\\lim}(g(x)−(x−3))=\\underset{x+\\infty}{\\lim}(x–3+\\frac{5}{x−3}−(x−3))=\\underset{x+\\infty}{\\lim}\\frac{5}{x−3}=0. Do đó đường thẳng y = x – 3 là đường tiệm cận xiên của đồ thị hàm số."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khảo sát giới hạn và tìm đường tiệm cận của hàm số.",
+      "final_answer": "$a)$ Đường tiệm cận đứng: $x = 3$; $b)$ Đường tiệm cận ngang: không có; $c)$ Đường tiệm cận xiên: $y = x - 3$.",
+      "strategy_steps": [
+        "Bước 1: Xác định các đường tiệm cận đứng và ngang của hàm số f(x).",
+        "Bước 2: Tính khoảng cách từ điểm M đến các đường tiệm cận.",
+        "Bước 3: Tính g(x) và khảo sát giới hạn của g(x) khi x tiến tới vô cực.",
+        "Bước 4: Kết luận về các đường tiệm cận của g(x)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Khảo sát giới hạn và tìm đường tiệm cận",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định đường tiệm cận đứng",
+              "expected_outcome": "Đường tiệm cận đứng là x = 3.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định đường tiệm cận ngang",
+              "expected_outcome": "Không có đường tiệm cận ngang.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính g(x)",
+              "expected_outcome": "g(x) = x - 3 + \\frac{5}{x−3}.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Khảo sát giới hạn g(x) khi x tiến tới vô cực",
+              "expected_outcome": "Đường tiệm cận xiên là y = x - 3.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa đường tiệm cận đứng và ngang.",
+        "Tính sai khoảng cách từ điểm đến đường tiệm cận.",
+        "Không khảo sát đầy đủ giới hạn của hàm số."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B03_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-30-trang-20-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 3: Đường tiệm cận của đồ thị hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "nồng độ dung dịch",
+        "dung dịch muối",
+        "tính nồng độ",
+        "đường tiệm cận"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 3: Đường tiệm cận của đồ thị hàm số. Yêu cầu tính nồng độ dung dịch muối sau khi thêm dung dịch khác và xác định khả năng đạt nồng độ nhất định. Phương pháp giải then chốt là sử dụng công thức tính nồng độ và khảo sát hàm số."
+    },
+    "raw_data": {
+      "raw_problem": "Một bình chứa 200 ml dung dịch muối với nồng độ 5 mg/ml.\na) Tính nồng độ dung dịch muối trong bình sau khi thêm vào x ml dung dịch muối với nồng độ 10 mg/ml.\nb) Phải thêm bao nhiêu mililít vào bình để có dung dịch muối với nồng độ 9 mg/ml? Nồng độ muối trong bình có thể đạt đến 10 mg/ml được không?",
+      "official_solution": "a) Nồng độ dung dịch muối sau khi thêm vào x ml dung dịch muối với nồng độ 10 mg/ml là: C(x) = \\frac{200.5+10.x}{200+x}=\\frac{1000+10x}{200+x} .\nb) Để dung dịch muối với nồng độ 9mg/ml, ta phải thêm vào bình x ml với x thỏa mãn C(x) = 9 ⇔ \\frac{1000+10x}{200+x}  = 9 ⇔ x = 800 (ml). Ta có: C(x) =  \\frac{1000+10x}{200+x} C ' (x) = \\frac{1000}{x+200}  > 0, ∀x ∈ (0; +∞). Hàm C(x) luôn đồng biến trên khoảng (0; +∞). Nhận thấy \\underset{x+∞}{lim}C(x)=\\underset{x+∞}{lim}\\frac{1000+10x}{200+x}=10. Do đó, nồng độ muối trong bình không thể đạt đến 10 mg/ml."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính nồng độ dung dịch và khảo sát hàm số.",
+      "final_answer": "$a)$ C(x) = \\frac{1000+10x}{200+x}; $b)$ x = 800 (ml), không thể đạt 10 mg/ml.",
+      "strategy_steps": [
+        "Bước 1: Tính nồng độ dung dịch muối sau khi thêm x ml dung dịch muối.",
+        "Bước 2: Giải phương trình để tìm x khi nồng độ là 9 mg/ml.",
+        "Bước 3: Khảo sát hàm C(x) để xác định giới hạn nồng độ."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính nồng độ dung dịch",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính nồng độ sau khi thêm x ml dung dịch",
+              "expected_outcome": "C(x) = \\frac{1000+10x}{200+x}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải phương trình C(x) = 9",
+              "expected_outcome": "x = 800 (ml)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Khảo sát hàm C(x) để xác định giới hạn",
+              "expected_outcome": "C(x) không thể đạt 10 mg/ml",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính nồng độ sau khi thêm dung dịch.",
+        "Không khảo sát hàm số đúng cách để xác định giới hạn.",
+        "Sai sót trong việc giải phương trình để tìm x."
+      ]
+    }
+  }
+]
