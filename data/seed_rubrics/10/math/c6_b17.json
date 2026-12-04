@@ -1,0 +1,298 @@
+[
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C06_B17_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 17: Dấu của tam thức bậc hai",
+      "difficulty_level": "Nhận biết",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "tam thức bậc hai",
+        "biệt thức delta",
+        "dấu tam thức"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 6, Bài 17. Nhắc quy tắc xét dấu tam thức bậc hai theo delta và hệ số a."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam thức $f(x)=ax^2+bx+c$ với $a\\ne 0$. Nêu kết luận về dấu của $f(x)$ khi $\\Delta<0$.",
+      "official_solution": "Khi $\\Delta<0$, tam thức cùng dấu với $a$ với mọi $x\\in\\mathbb{R}$. Nếu $a>0$ thì $f(x)>0$ với mọi $x$; nếu $a<0$ thì $f(x)<0$ với mọi $x$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nếu $\\Delta<0$ thì tam thức bậc hai cùng dấu với hệ số $a$ trên toàn bộ $\\mathbb{R}$.",
+      "final_answer": "Khi $\\Delta<0$, $f(x)$ cùng dấu với $a$ với mọi $x\\in\\mathbb{R}$.",
+      "strategy_steps": [
+        "Bước 1: Nhắc định nghĩa biệt thức.",
+        "Bước 2: Phát biểu quy tắc khi $\\Delta<0$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Quy tắc dấu theo delta",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Trường hợp delta âm",
+              "expected_outcome": "Khi $\\Delta<0$, $f(x)$ cùng dấu với $a$ mọi $x$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Hệ quả a dương",
+              "expected_outcome": "Nếu thêm $a>0$ thì $f(x)>0$ mọi $x$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Khi $\\Delta<0$ lại kết luận vô nghiệm nên không xét dấu được."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C06_B17_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 17: Dấu của tam thức bậc hai",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "xét dấu",
+        "khoảng nghiệm",
+        "bảng xét dấu"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 6, Bài 17. Xét dấu tam thức có hai nghiệm phân biệt."
+    },
+    "raw_data": {
+      "raw_problem": "Xét dấu tam thức $f(x)=x^2-3x+2$.",
+      "official_solution": "$\\Delta=9-8=1>0$, nghiệm $x=1$, $x=2$. Vì $a=1>0$, $f(x)>0$ khi $x\\in(-\\infty;1)\\cup(2;+\\infty)$, $f(x)<0$ khi $x\\in(1;2)$, và $f(x)=0$ tại $x=1$ hoặc $x=2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khi $\\Delta>0$ với nghiệm $x_1<x_2$, tam thức trái dấu với $a$ trong $(x_1;x_2)$ và cùng dấu với $a$ ngoài đoạn đó.",
+      "final_answer": "$f(x)>0$ trên $(-\\infty;1)\\cup(2;+\\infty)$; $f(x)<0$ trên $(1;2)$; $f(1)=f(2)=0$.",
+      "strategy_steps": [
+        "Bước 1: Tính delta và tìm nghiệm.",
+        "Bước 2: Áp dụng quy tắc dấu theo vị trí nghiệm."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Bảng xét dấu theo nghiệm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm nghiệm",
+              "expected_outcome": "Nghiệm là $x=1$ và $x=2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xét dấu ngoài",
+              "expected_outcome": "Vì $a>0$, $f(x)>0$ trên $(-\\infty;1)\\cup(2;+\\infty)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xét dấu trong",
+              "expected_outcome": "$f(x)<0$ trên $(1;2)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đảo khoảng cùng dấu và trái dấu với a."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C06_B17_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 17: Dấu của tam thức bậc hai",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "bất phương trình bậc hai",
+        "xét dấu tam thức"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 6, Bài 17. Giải bất phương trình bậc hai bằng xét dấu tam thức."
+    },
+    "raw_data": {
+      "raw_problem": "Giải bất phương trình $x^2-5x+6\\le 0$.",
+      "official_solution": "$x^2-5x+6=(x-2)(x-3)$. Tam thức $\\le 0$ khi $x\\in[2;3]$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giải $ax^2+bx+c\\le 0$ bằng cách tìm nghiệm rồi chọn khoảng theo quy tắc dấu.",
+      "final_answer": "$x\\in[2;3]$.",
+      "strategy_steps": [
+        "Bước 1: Phân tích hoặc giải phương trình tương ứng.",
+        "Bước 2: Xét dấu và lấy nghiệm của bất phương trình."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đưa về xét dấu tam thức",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm nghiệm",
+              "expected_outcome": "Nghiệm của phương trình là $x=2$, $x=3$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chọn khoảng",
+              "expected_outcome": "Vì $a>0$, $f(x)\\le 0$ trên $[2;3]$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên lấy dấu bằng ở hai đầu mút."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C06_B17_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 17: Dấu của tam thức bậc hai",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "delta bằng 0",
+        "nghiệm kép",
+        "dấu tam thức"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 6, Bài 17. Xét dấu tam thức khi có nghiệm kép."
+    },
+    "raw_data": {
+      "raw_problem": "Xét dấu tam thức $f(x)=x^2-6x+9$.",
+      "official_solution": "$\\Delta=0$, nghiệm kép $x=3$. Vì $a=1>0$, $f(x)>0$ với mọi $x\\ne 3$ và $f(3)=0$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khi $\\Delta=0$, tam thức cùng dấu với $a$ mọi $x$ khác nghiệm kép và bằng 0 tại nghiệm kép.",
+      "final_answer": "$f(x)>0$ với $x\\ne 3$; $f(3)=0$.",
+      "strategy_steps": [
+        "Bước 1: Tính delta.",
+        "Bước 2: Áp dụng quy tắc nghiệm kép."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Quy tắc delta bằng 0",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính delta",
+              "expected_outcome": "$\\Delta=0$, nghiệm kép $x=3$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kết luận dấu",
+              "expected_outcome": "Vì $a>0$, $f(x)>0$ với mọi $x\\ne 3$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Khi delta=0 kết luận f luôn dương kể cả tại nghiệm."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C06_B17_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 17: Dấu của tam thức bậc hai",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "",
+      "source_provider": "TuteClass"
+    },
+    "search_context": {
+      "keywords": [
+        "bất phương trình tích",
+        "xét dấu liên hợp"
+      ],
+      "embedding_text": "Môn Toán 10, Chương 6, Bài 17. Giải bất phương trình đưa được về tích các nhân tử bậc nhất và bậc hai."
+    },
+    "raw_data": {
+      "raw_problem": "Giải bất phương trình $(x-1)(x^2-4)>0$.",
+      "official_solution": "Có $x^2-4=(x-2)(x+2)$. Các nghiệm $x=-2,1,2$. Xét dấu tích cho thấy bất phương trình đúng khi $x\\in(-2;1)\\cup(2;+\\infty)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đưa bất phương trình về tích các nhân tử rồi lập bảng xét dấu trên các khoảng nghiệm.",
+      "final_answer": "$x\\in(-2;1)\\cup(2;+\\infty)$.",
+      "strategy_steps": [
+        "Bước 1: Phân tích thành nhân tử.",
+        "Bước 2: Lập bảng xét dấu.",
+        "Bước 3: Chọn khoảng thỏa bất phương trình."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Bảng xét dấu tích nhân tử",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phân tích",
+              "expected_outcome": "$(x-1)(x-2)(x+2)>0$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Nghiệm",
+              "expected_outcome": "Các điểm chia khoảng là $-2$, $1$, $2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kết luận",
+              "expected_outcome": "Nghiệm là $x\\in(-2;1)\\cup(2;+\\infty)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên nhân tử $x+2$ khi phân tích $x^2-4$."
+      ]
+    }
+  }
+]

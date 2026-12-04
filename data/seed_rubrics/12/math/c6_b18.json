@@ -1,0 +1,443 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C06_B18_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-6-1-trang-42-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 6: Xác suất có điều kiện",
+      "sub_topic": "Bài 18: Xác suất có điều kiện",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "xác suất có điều kiện",
+        "P(A|B)",
+        "P(B|A)",
+        "P(A)",
+        "P(B)",
+        "P(A ∪ B)"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 18: Xác suất có điều kiện. Yêu cầu chính của bài toán là tính P(A | B) và P(B | A). Phương pháp giải then chốt là sử dụng công thức xác suất có điều kiện."
+    },
+    "raw_data": {
+      "raw_problem": "Cho P(A) = \\frac{2}{5} ; P(B) = \\frac{1}{3} ; P(A \\cup B) = \\frac{1}{2} . Tính P(A | B) và P(B | A)",
+      "official_solution": "Ta có: P(AB) = P(A) + P(B) - P(A \\cup B) = \\frac{2}{5} + \\frac{1}{3} - \\frac{1}{2} = \\frac{7}{30} . Từ đó, ta có: P(A | B) = \\frac{P(AB)}{P(B)} = \\frac{7}{30} : \\frac{1}{3} = \\frac{7}{10} . P(B | A) = \\frac{PAB}{PA} = \\frac{7}{30} : \\frac{2}{5} = \\frac{7}{12} ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác suất có điều kiện",
+      "final_answer": "$a)$ P(A | B) = \\frac{7}{10}; $b)$ P(B | A) = \\frac{7}{12}$",
+      "strategy_steps": [
+        "Bước 1: Tính P(AB) bằng công thức P(AB) = P(A) + P(B) - P(A \\cup B).",
+        "Bước 2: Tính P(A | B) bằng công thức P(A | B) = \\frac{P(AB)}{P(B)}.",
+        "Bước 3: Tính P(B | A) bằng công thức P(B | A) = \\frac{P(AB)}{P(A)}."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính xác suất có điều kiện",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính P(AB)",
+              "expected_outcome": "\\frac{7}{30}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính P(A | B)",
+              "expected_outcome": "\\frac{7}{10}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính P(B | A)",
+              "expected_outcome": "\\frac{7}{12}",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa P(A ∪ B) và P(AB).",
+        "Sử dụng sai công thức tính xác suất có điều kiện."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C06_B18_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-6-2-trang-42-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 6: Xác suất có điều kiện",
+      "sub_topic": "Bài 18: Xác suất có điều kiện",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một túi đựng 5 viên bi đỏ và 3 viên xanh. Sơn lấy ngẫu nhiên một viên bi đưa cho Tùng rồi Tùng lấy ngẫu nhiên tiếp một viên bi. Tính xác suất để hai viên bi lấy ra có ít nhất một viên bi đỏ.",
+      "official_solution": "Gọi E là biến cố: “Trong hai viên bi lấy ra có ít nhất một viên bi màu đỏ”. $\\overline{E}$ là biến cố: “Cả hai viên bi rút ra đều là viên bi xanh”. Gọi A là biến cố: “Sơn lấy được viên bi xanh”; B là biến cố: “Tùng lấy được viên bi xanh”. Ta có: P( $\\overline{E}$ ) = P(AB). P(A) = $\\frac{3}{3+5}=\\frac{3}{8}$ ; P(B | A) = $\\frac{C_{2}^{1}}{C_{7}^{1}}=\\frac{2}{7}$ . P( $\\overline{E}$ ) = P(AB) = P(BA) = P(A). P(B | A) = $\\frac{3}{8}.\\frac{2}{7}=\\frac{3}{28}$ . So đó P(E) = 1 – P( $\\overline{E}$ ) = 1 − $\\frac{3}{28}$  = $\\frac{25}{28}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác suất có điều kiện",
+      "final_answer": "$a)$ P(E) = \\frac{25}{28}$",
+      "strategy_steps": [
+        "Bước 1: Xác định biến cố E và biến cố $\\overline{E}$.",
+        "Bước 2: Tính xác suất P(A) và P(B | A).",
+        "Bước 3: Tính xác suất P($\\overline{E}$) và từ đó tìm P(E)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính xác suất",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính P(A)",
+              "expected_outcome": "P(A) = \\frac{3}{8}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính P(B | A)",
+              "expected_outcome": "P(B | A) = \\frac{2}{7}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính P($\\overline{E}$)",
+              "expected_outcome": "P($\\overline{E}$) = \\frac{3}{28}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính P(E)",
+              "expected_outcome": "P(E) = \\frac{25}{28}",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các biến cố A và B.",
+        "Tính sai xác suất có điều kiện.",
+        "Không phân biệt được biến cố E và $\\overline{E}$."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "xác suất",
+        "xác suất có điều kiện",
+        "bi đỏ",
+        "bi xanh"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Bài 18: Xác suất có điều kiện. Yêu cầu chính của bài toán: Tính xác suất để hai viên bi lấy ra có ít nhất một viên bi đỏ. Phương pháp giải then chốt: Tính xác suất có điều kiện."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C06_B18_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-6-3-trang-42-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 6: Xác suất có điều kiện",
+      "sub_topic": "Bài 18: Xác suất có điều kiện",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một hộp chứa 20 tấm thẻ đánh số {1; 2;…; 20}. Nam rút ngẫu nhiên một tấm thẻ đưa cho Hà rồi Hà rút ngẫu nhiên tiếp một tấm thẻ. Tính xác suất để cả hai thẻ Hà nhận được đều ghi số nguyên tố.",
+      "official_solution": "Gọi A là biến cố: “Nam rút được thẻ mang số nguyên tố”. B là biến cố: “Hà rút được thẻ mang số nguyên tố”. Trong hộp có 8 tấm thẻ ghi số nguyên tố là: {2; 3; 5; 7; 11; 13; 17; 19}, suy ra n(A) = 8. Nếu A xảy ra thì trong hộp chỉ còn 19 thẻ với 7 thẻ ghi số nguyên tố. Do đó: P(A) = \\frac{8}{20} ; P(B | A) = \\frac{7}{19} . Vậy P(AB) = \\frac{8}{20} . \\frac{7}{19}  = \\frac{14}{95}  \\approx 0,1473."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác suất có điều kiện",
+      "final_answer": "$P(AB) = \\frac{14}{95} \\approx 0,1473$",
+      "strategy_steps": [
+        "Bước 1: Xác định số lượng thẻ ghi số nguyên tố trong hộp.",
+        "Bước 2: Tính xác suất biến cố A.",
+        "Bước 3: Tính xác suất biến cố B khi A đã xảy ra.",
+        "Bước 4: Tính xác suất đồng thời của hai biến cố A và B."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính xác suất có điều kiện",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính số lượng thẻ ghi số nguyên tố",
+              "expected_outcome": "n(A) = 8",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính xác suất P(A)",
+              "expected_outcome": "P(A) = \\frac{8}{20}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính xác suất P(B | A)",
+              "expected_outcome": "P(B | A) = \\frac{7}{19}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính xác suất P(AB)",
+              "expected_outcome": "P(AB) = \\frac{14}{95}",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không xác định đúng số lượng thẻ ghi số nguyên tố.",
+        "Nhầm lẫn trong việc tính xác suất có điều kiện.",
+        "Quên tính số thẻ còn lại sau khi rút thẻ đầu tiên."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "xác suất",
+        "xác suất có điều kiện",
+        "số nguyên tố",
+        "biến cố",
+        "thẻ số"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 18: Xác suất có điều kiện. Yêu cầu chính của bài toán là tính xác suất để cả hai thẻ Hà nhận được đều ghi số nguyên tố. Phương pháp giải then chốt là tính xác suất có điều kiện."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C06_B18_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-6-4-trang-43-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 6: Xác suất có điều kiện",
+      "sub_topic": "Bài 18: Xác suất có điều kiện",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "xác suất có điều kiện",
+        "bi đỏ",
+        "bi xanh",
+        "xác suất"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Bài 18: Xác suất có điều kiện. Yêu cầu chính của bài toán: Tính xác suất để hai viên bi Bình nhận được đều là bi đỏ và là hai viên bi khác nhau. Phương pháp giải then chốt: Sử dụng xác suất có điều kiện."
+    },
+    "raw_data": {
+      "raw_problem": "Một hộp chứa 17 viên bi đỏ, 13 viên bi xanh. An lấy ngẫu nhiên một viên bi đưa cho Bình rồi Bình lấy ngẫu nhiên tiếp một viên bi. Tính xác suất để hai viên bi Bình nhận được: a) Đều là bi đỏ; b) Là hai viên bi khác nhau.",
+      "official_solution": "a) Gọi A là biến cố: “An lấy được viên bi màu đỏ”. B là biến cố: “Bình lấy được viên bi màu đỏ”. Do đó, ta có: P(AB) là xác suất hai viên bi Bình được đều là màu đỏ. Ta có: Không gian mẫu là: n(Ω) = 17 + 13 = 30. P(A) = \\frac{17}{30} ; P(B | A) = \\frac{16}{29} . Vậy P(AB) = \\frac{17}{30} . \\frac{16}{29}  = \\frac{136}{435}  \\approx 0,3126. b) Gọi \\overline{A} là biến cố: “An lấy được viên bi màu xanh”. \\overline{B} là biến cố: “Bình lấy được viên bi màu xanh”. Ta có: P( \\overline{A} ) = \\frac{13}{30} ; P( \\overline{B} ) = \\frac{12}{29} . Xác suất để cả hai lần lấy đều được viên bi màu xanh là: \\frac{13}{30} . \\frac{12}{29}  = \\frac{26}{145} . Xác suất để cả hai lần lấy được viên bi màu đỏ là: \\frac{136}{435} . Như vậy, xác suất để hai lần lấy được 2 viên bi khác màu là: 1 – \\frac{136}{435}  − \\frac{26}{145}  = \\frac{221}{435}  \\approx 0,508."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác suất có điều kiện",
+      "final_answer": "$a)$ \\frac{136}{435} \\approx 0,3126; $b)$ \\frac{221}{435} \\approx 0,508.",
+      "strategy_steps": [
+        "Bước 1: Tính xác suất để An lấy được viên bi màu đỏ và Bình cũng lấy được viên bi màu đỏ.",
+        "Bước 2: Tính xác suất để An lấy được viên bi màu xanh và Bình cũng lấy được viên bi màu xanh.",
+        "Bước 3: Tính xác suất để hai viên bi khác màu bằng cách sử dụng xác suất bổ sung."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xác suất có điều kiện",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính xác suất $P(A)$",
+              "expected_outcome": "\\frac{17}{30}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính xác suất $P(B | A)$",
+              "expected_outcome": "\\frac{16}{29}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính xác suất $P(AB)$",
+              "expected_outcome": "\\frac{136}{435}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính xác suất $P(\\overline{A})$",
+              "expected_outcome": "\\frac{13}{30}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Tính xác suất $P(\\overline{B} | \\overline{A})$",
+              "expected_outcome": "\\frac{12}{29}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Tính xác suất để hai viên bi khác màu",
+              "expected_outcome": "\\frac{221}{435}",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa xác suất có điều kiện và xác suất độc lập.",
+        "Tính sai số lượng viên bi còn lại sau mỗi lần lấy.",
+        "Không tính đúng xác suất bổ sung."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C06_B18_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-6-5-trang-43-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 6: Xác suất có điều kiện",
+      "sub_topic": "Bài 18: Xác suất có điều kiện",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho hai biến cố A và B với P(A) > 0, P(B) > 0. Chứng minh rằng nếu P(AB) = P(A).P(B) thì A và B độc lập.",
+      "official_solution": "Giả sử: P(AB) = P(A).P(B) với P(A) > 0, P(B) > 0. Ta có: P(A | B) = \\frac{PAB}{PB}=\\frac{PA.PB}{PB}  = P(A); P(B | A) = \\frac{PAB}{PA}=\\frac{PA.PB}{PA}  = P(B). Vậy P(A | B) = P(A), P(B | A) = P(B). Từ đó, việc xảy ra biến cố B không ảnh hưởng tới xác suất xảy ra của biến cố A và ngược lại. Do đó, A và B độc lập."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác suất có điều kiện và tính độc lập của hai biến cố.",
+      "final_answer": "$A)$ A và B độc lập.",
+      "strategy_steps": [
+        "Bước 1: Giả sử P(AB) = P(A).P(B).",
+        "Bước 2: Tính P(A | B) và P(B | A).",
+        "Bước 3: So sánh P(A | B) với P(A) và P(B | A) với P(B).",
+        "Bước 4: Kết luận A và B độc lập."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Chứng minh tính độc lập của hai biến cố",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính P(A | B)",
+              "expected_outcome": "P(A | B) = P(A)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính P(B | A)",
+              "expected_outcome": "P(B | A) = P(B)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kết luận về tính độc lập",
+              "expected_outcome": "A và B độc lập.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa xác suất có điều kiện và xác suất độc lập.",
+        "Không kiểm tra điều kiện P(A) > 0 và P(B) > 0."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "xác suất có điều kiện",
+        "tính độc lập",
+        "biến cố A và B"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Xác suất có điều kiện. Yêu cầu chính của bài toán: Chứng minh tính độc lập của hai biến cố A và B. Phương pháp giải then chốt: Sử dụng định nghĩa xác suất có điều kiện."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C06_B18_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-6-6-trang-43-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 6: Xác suất có điều kiện",
+      "sub_topic": "Bài 18: Xác suất có điều kiện",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Tung con xúc xắc cân đối liên tiếp hai lần. Xét các biến cố sau:\nA: “Xuất hiện mặt một chấm ở lần gieo thứ nhất”;\nB: “Xuất hiện mặt hai chấm ở lần gieo thứ hai”;\nC: “Tổng số chấm xuất hiện ở hai lần gieo bằng 7”.\nChứng minh rằng:\na) Hai biến cố A và B độc lập;\nb) Hai biến cố B và C độc lập.\nc) Hai biến cố A và C độc lập.",
+      "official_solution": "a) Ta có:\nCác phần tử của biến cố A: “Xuất hiện mặt một chấm ở lần gieo thứ nhất” là:\nA = {(1; 1); (1; 2); (1; 3); (1; 4); (1; 5); (1; 6)};\nCác phần tử của biến cố B: “Xuất hiện mặt hai chấm ở lần gieo thứ hai”;\nB = {(1; 2); (2; 2); (3; 2); (4; 2); (5; 2); (6; 2)}.\nCó A ∩ B = {(1; 2)}.\nDo đó, P(A) = \\frac{6}{36}=\\frac{1}{6} ; P(B) = \\frac{6}{36}=\\frac{1}{6} ; P(AB) = \\frac{1}{36} .\nNhận thấy \\frac{1}{36}  = \\frac{1}{6}.\\frac{1}{6}  hay P(AB) = P(A).P(B).\nTa có: P(A | B) = \\frac{PAB}{PB}=\\frac{1}{36}:\\frac{1}{6}=\\frac{1}{6}  = P(A);\nP(B | A) = \\frac{PAB}{PA}=\\frac{1}{36}:\\frac{1}{6}=\\frac{1}{6}  = P(B).\nVậy P(A | B) = P(A), P(B | A) = P(B).\nVậy hai biến cố A và B độc lập.\nb) Các phần tử của biến cố C: “Tổng số chấm xuất hiện ở hai lần gieo bằng 7” là:\nC = {(1; 6); (2; 5); (3; 4); (4; 3); (5; 2); (6; 1)};\nCó B ∩ C = {(5; 2)}.\nTa có: P(C) = \\frac{6}{36}=\\frac{1}{6} , P(BC) = \\frac{1}{36} .\nSuy ra P(BC) = P(C).P(B).\nNhận thấy: P(B | C) = \\frac{PBC}{PC}=\\frac{1}{36}:\\frac{1}{6}=\\frac{1}{6}  = P(B);\nP(C | A) = \\frac{PBC}{PC}=\\frac{1}{36}:\\frac{1}{6}=\\frac{1}{6}  = P(C).\nVậy P(B | C) = P(B), P(C | A) = P(C).\nVậy hai biến cố C và B độc lập.\nc) Ta có: A ∩ C = {(1; 6)} nên P(AC) = \\frac{1}{6} .\nTa có: P(AC) = P(C).P(A).\nTương tự ý a, b ta suy ra A và C là hai biến cố độc lập."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác suất có điều kiện và tính độc lập của các biến cố.",
+      "final_answer": "$a)$ Hai biến cố A và B độc lập; $b)$ Hai biến cố B và C độc lập; $c)$ Hai biến cố A và C độc lập.",
+      "strategy_steps": [
+        "Bước 1: Xác định các biến cố A, B, C và các phần tử của chúng.",
+        "Bước 2: Tính xác suất của từng biến cố và xác suất giao nhau.",
+        "Bước 3: Kiểm tra điều kiện độc lập giữa các biến cố bằng cách so sánh xác suất.",
+        "Bước 4: Kết luận về tính độc lập của các biến cố."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xác suất có điều kiện",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra độc lập giữa A và B",
+              "expected_outcome": "P(A | B) = P(A) và P(B | A) = P(B)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra độc lập giữa B và C",
+              "expected_outcome": "P(B | C) = P(B) và P(C | B) = P(C)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra độc lập giữa A và C",
+              "expected_outcome": "P(A | C) = P(A) và P(C | A) = P(C)",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính xác suất giao nhau giữa các biến cố.",
+        "Không kiểm tra đầy đủ điều kiện độc lập cho tất cả các cặp biến cố.",
+        "Sử dụng sai công thức xác suất có điều kiện."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "xác suất có điều kiện",
+        "biến cố độc lập",
+        "xúc xắc",
+        "xác suất"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 18: Xác suất có điều kiện. Yêu cầu chứng minh tính độc lập của các biến cố A, B, C. Phương pháp giải then chốt là xác suất có điều kiện."
+    }
+  }
+]

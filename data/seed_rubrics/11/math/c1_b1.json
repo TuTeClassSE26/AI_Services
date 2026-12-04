@@ -1,0 +1,611 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B01_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 1: Giá trị lượng giác của góc lượng giác",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-1-trang-7-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đổi độ sang radian",
+        "đổi radian sang độ",
+        "đo góc lượng giác"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 1: Giá trị lượng giác của góc lượng giác. Bài toán yêu cầu hoàn thành bảng chuyển đổi qua lại giữa số đo góc bằng độ và số đo góc bằng radian với các góc 20°, 150°, 500°, 11π/2, -5π/6, 7π/15. Phương pháp là sử dụng công thức chuyển đổi 1 rad = (180/π)° và 1° = π/180 rad."
+    },
+    "raw_data": {
+      "raw_problem": "Hoàn thành bảng sau:\n\n| Số đo độ | 20° | ? | 150° | 500° | ? | ? |\n| Số đo rađian | ? | $\\frac{11\\pi}{2}$ | ? | ? | $-\\frac{5\\pi}{6}$ | $\\frac{7\\pi}{15}$ |",
+      "official_solution": "Ta có:\n- $20^\\circ = 20 \\cdot \\frac{\\pi}{180} = \\frac{\\pi}{9}$;\n- $\\frac{11\\pi}{2} = \\frac{11\\pi}{2} \\cdot \\left(\\frac{180}{\\pi}\\right)^\\circ = 990^\\circ$;\n- $150^\\circ = 150 \\cdot \\frac{\\pi}{180} = \\frac{5\\pi}{6}$;\n- $500^\\circ = 500 \\cdot \\frac{\\pi}{180} = \\frac{25\\pi}{9}$;\n- $-\\frac{5\\pi}{6} = -\\frac{5\\pi}{6} \\cdot \\left(\\frac{180}{\\pi}\\right)^\\circ = -150^\\circ$;\n- $\\frac{7\\pi}{15} = \\frac{7\\pi}{15} \\cdot \\left(\\frac{180}{\\pi}\\right)^\\circ = 84^\\circ$.\n\nKhi đó bảng hoàn thành là:\n\n| Số đo độ | 20° | 990° | 150° | 500° | –150° | 84° |\n| Số đo rađian | $\\frac{\\pi}{9}$ | $\\frac{11\\pi}{2}$ | $\\frac{5\\pi}{6}$ | $\\frac{25\\pi}{9}$ | $-\\frac{5\\pi}{6}$ | $\\frac{7\\pi}{15}$ |"
+    },
+    "distilled_rubric": {
+      "core_concept": "Quan hệ giữa đơn vị độ và rađian: $\\alpha\\text{ rad} = \\alpha \\cdot \\left(\\frac{180}{\\pi}\\right)^\\circ$ và $a^\\circ = a \\cdot \\frac{\\pi}{180}\\text{ rad}$.",
+      "final_answer": "Bảng chuyển đổi hoàn thành với các giá trị cần điền: $20^\\circ \\rightarrow \\frac{\\pi}{9}$; $\\frac{11\\pi}{2} \\rightarrow 990^\\circ$; $150^\\circ \\rightarrow \\frac{5\\pi}{6}$; $500^\\circ \\rightarrow \\frac{25\\pi}{9}$; $-\\frac{5\\pi}{6} \\rightarrow -150^\\circ$; $\\frac{7\\pi}{15} \\rightarrow 84^\\circ$.",
+      "strategy_steps": [
+        "Bước 1: Đổi các số đo từ độ sang rađian bằng công thức $a^\\circ = a \\cdot \\frac{\\pi}{180}\\text{ rad}$ và rút gọn.",
+        "Bước 2: Đổi các số đo từ rađian sang độ bằng công thức $\\alpha\\text{ rad} = \\alpha \\cdot \\left(\\frac{180}{\\pi}\\right)^\\circ$ và tính kết quả.",
+        "Bước 3: Điền đầy đủ các kết quả tương ứng vào bảng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng công thức chuyển đổi độ và rađian",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đổi 20° sang rađian",
+              "expected_outcome": "$20^\\circ = 20 \\cdot \\frac{\\pi}{180} = \\frac{\\pi}{9}\\text{ rad}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Đổi 11π/2 sang độ",
+              "expected_outcome": "$\\frac{11\\pi}{2}\\text{ rad} = \\frac{11\\pi}{2} \\cdot \\left(\\frac{180}{\\pi}\\right)^\\circ = 990^\\circ$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Đổi 150° sang rađian",
+              "expected_outcome": "$150^\\circ = 150 \\cdot \\frac{\\pi}{180} = \\frac{5\\pi}{6}\\text{ rad}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Đổi 500° sang rađian",
+              "expected_outcome": "$500^\\circ = 500 \\cdot \\frac{\\pi}{180} = \\frac{25\\pi}{9}\\text{ rad}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Đổi -5π/6 sang độ",
+              "expected_outcome": "$-\\frac{5\\pi}{6}\\text{ rad} = -\\frac{5\\pi}{6} \\cdot \\left(\\frac{180}{\\pi}\\right)^\\circ = -150^\\circ$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Đổi 7π/15 sang độ",
+              "expected_outcome": "$\\frac{7\\pi}{15}\\text{ rad} = \\frac{7\\pi}{15} \\cdot \\left(\\frac{180}{\\pi}\\right)^\\circ = 84^\\circ$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa nhân $\\frac{\\pi}{180}$ và nhân $\\frac{180}{\\pi}$ khi chuyển đổi đơn vị.",
+        "Quên dấu âm khi đổi góc âm $-\\frac{5\\pi}{6}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B01_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 1: Giá trị lượng giác của góc lượng giác",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-2-trang-7-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đường tròn lượng giác",
+        "điểm biểu diễn",
+        "góc lượng giác",
+        "chiều quay"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 1: Giá trị lượng giác của góc lượng giác. Bài toán yêu cầu xác định điểm Q biểu diễn các góc lượng giác π/6, -5π/7, 270°, -415° trên đường tròn lượng giác. Phương pháp là bắt đầu từ điểm gốc A(1; 0), xác định chiều quay (chiều dương ngược chiều kim đồng hồ, chiều âm cùng chiều kim đồng hồ) và vị trí góc phần tư hoặc điểm đặc biệt tương ứng."
+    },
+    "raw_data": {
+      "raw_problem": "Trên đường tròn lượng giác, xác định điểm $Q$ biểu diễn các góc lượng giác có số đo sau:\na) $\\frac{\\pi}{6}$;\nb) $-\\frac{5\\pi}{7}$;\nc) $270^\\circ$;\nd) $-415^\\circ$.",
+      "official_solution": "Lấy điểm gốc $A(1; 0)$ trên đường tròn lượng giác tâm $O$.\na) Điểm $Q$ biểu diễn góc lượng giác có số đo $\\frac{\\pi}{6}$ ($30^\\circ$): Quay tia $OA$ theo chiều dương một góc $\\frac{\\pi}{6}$, điểm $Q$ thuộc cung phần tư thứ I sao cho $\\widehat{AOQ} = 30^\\circ$.\nb) Điểm $Q$ biểu diễn góc lượng giác có số đo $-\\frac{5\\pi}{7}$: Quay tia $OA$ theo chiều âm một góc $\\frac{5\\pi}{7} \\approx 128,57^\\circ$, điểm $Q$ thuộc cung phần tư thứ III sao cho $\\widehat{AOQ} = \\frac{5\\pi}{7}$ theo chiều âm.\nc) Điểm $Q$ biểu diễn góc lượng giác có số đo $270^\\circ$: Quay tia $OA$ theo chiều dương một góc $270^\\circ$, điểm $Q$ trùng với điểm $B'(0; -1)$ trên trục tung $Oy$.\nd) Điểm $Q$ biểu diễn góc lượng giác có số đo $-415^\\circ = -360^\\circ - 55^\\circ$: Quay tia $OA$ theo chiều âm một vòng ($360^\\circ$) rồi tiếp tục quay thêm một góc $55^\\circ$, điểm $Q$ thuộc cung phần tư thứ IV sao cho góc lượng giác $(OA, OQ)$ có số đo $-415^\\circ$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điểm biểu diễn góc lượng giác $\\alpha$ trên đường tròn lượng giác là điểm $M$ sao cho $(OA, OM) = \\alpha$, quy ước chiều dương ngược chiều kim đồng hồ và chiều âm cùng chiều kim đồng hồ.",
+      "final_answer": "$a)$ $Q$ thuộc góc phần tư thứ I, $\\widehat{AOQ} = 30^\\circ$; $b)$ $Q$ thuộc góc phần tư thứ III, góc quay theo chiều âm $\\frac{5\\pi}{7}$; $c)$ $Q \\equiv B'(0; -1)$; $d)$ $Q$ thuộc góc phần tư thứ IV, góc quay $-415^\\circ$.",
+      "strategy_steps": [
+        "Bước 1: Xác định điểm gốc $A(1; 0)$ và chiều quay tương ứng với dấu của số đo góc (dương: ngược chiều kim đồng hồ, âm: cùng chiều kim đồng hồ).",
+        "Bước 2: Với các góc vượt quá $360^\\circ$ hoặc $2\\pi$, tách số vòng nguyên quay $k \\cdot 360^\\circ$ hoặc $k \\cdot 2\\pi$ để tìm vị trí góc tia cuối.",
+        "Bước 3: Xác định vị trí điểm $Q$ trên đường tròn lượng giác ứng với từng ý."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xác định điểm biểu diễn trên đường tròn lượng giác",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định điểm Q cho ý a",
+              "expected_outcome": "Góc $\\frac{\\pi}{6} = 30^\\circ$: Quay $OA$ theo chiều dương góc $30^\\circ$, điểm $Q$ thuộc góc phần tư thứ I.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định điểm Q cho ý b",
+              "expected_outcome": "Góc $-\\frac{5\\pi}{7}$: Quay $OA$ theo chiều âm góc $\\frac{5\\pi}{7} \\approx 128,57^\\circ$, điểm $Q$ thuộc góc phần tư thứ III.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định điểm Q cho ý c",
+              "expected_outcome": "Góc $270^\\circ$: Quay $OA$ theo chiều dương một góc $270^\\circ$, điểm $Q$ trùng với $B'(0; -1)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Xác định điểm Q cho ý d",
+              "expected_outcome": "Góc $-415^\\circ = -360^\\circ - 55^\\circ$: Quay theo chiều âm một vòng rồi thêm $55^\\circ$, điểm $Q$ thuộc góc phần tư thứ IV.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quay sai chiều (nhầm chiều âm và chiều dương của đường tròn lượng giác).",
+        "Không trừ bớt vòng quay nguyên $-360^\\circ$ ở ý d dẫn đến xác định sai vị trí điểm $Q$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B01_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 1: Giá trị lượng giác của góc lượng giác",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-3-trang-7-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "độ dài cung tròn",
+        "bán kính đường tròn",
+        "số đo cung rađian"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 1: Giá trị lượng giác của góc lượng giác. Bài toán cho đường tròn bán kính R = 20 m, yêu cầu tính độ dài cung tròn có số đo 2π/7 và 36°. Phương pháp sử dụng công thức l = Rα với α tính bằng radian."
+    },
+    "raw_data": {
+      "raw_problem": "Một đường tròn có bán kính $20\\text{ m}$. Tìm độ dài của cung trên đường tròn đó có số đo là:\na) $\\frac{2\\pi}{7}$;\nb) $36^\\circ$.",
+      "official_solution": "a) Độ dài của cung tròn có số đo $\\alpha = \\frac{2\\pi}{7}$ là:\n$l = R\\alpha = 20 \\cdot \\frac{2\\pi}{7} = \\frac{40\\pi}{7}\\text{ (m)} \\approx 17,95\\text{ m}$.\n\nb) Đổi $36^\\circ$ sang rađian: $\\alpha = 36 \\cdot \\frac{\\pi}{180} = \\frac{\\pi}{5}\\text{ (rad)}$.\nĐộ dài của cung tròn là:\n$l = R\\alpha = 20 \\cdot \\frac{\\pi}{5} = 4\\pi\\text{ (m)} \\approx 12,57\\text{ m}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ dài cung tròn bán kính $R$ có số đo $\\alpha\\text{ rad}$ là $l = R\\alpha$. Nếu số đo cho bằng $a^\\circ$ thì $l = \\frac{\\pi R a}{180}$.",
+      "final_answer": "$a)$ $l = \\frac{40\\pi}{7}\\text{ m}$; $b)$ $l = 4\\pi\\text{ m}$.",
+      "strategy_steps": [
+        "Bước 1: Áp dụng công thức $l = R\\alpha$ cho số đo cung đã cho bằng rađian ở ý a.",
+        "Bước 2: Đổi số đo cung từ độ sang rađian ở ý b và áp dụng công thức $l = R\\alpha$ để tính độ dài."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng công thức độ dài cung tròn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính độ dài cung ý a",
+              "expected_outcome": "$l = R\\alpha = 20 \\cdot \\frac{2\\pi}{7} = \\frac{40\\pi}{7}\\text{ m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Đổi góc sang radian và tính độ dài cung ý b",
+              "expected_outcome": "Đổi $36^\\circ = \\frac{\\pi}{5}\\text{ rad}$ và tính $l = 20 \\cdot \\frac{\\pi}{5} = 4\\pi\\text{ m}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đổi số đo từ độ sang rađian ở ý b mà nhân trực tiếp $l = 20 \\cdot 36 = 720\\text{ m}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B01_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 1: Giá trị lượng giác của góc lượng giác",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-4-trang-7-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "giá trị lượng giác",
+        "hằng đẳng thức lượng giác",
+        "dấu của hàm lượng giác",
+        "góc phần tư thứ hai"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 1: Giá trị lượng giác của góc lượng giác. Cho cos x = -5/13 với 90° < x < 180°. Yêu cầu tính các giá trị lượng giác còn lại sin x, tan x, cot x. Phương pháp dùng đẳng thức sin^2 x + cos^2 x = 1, xét dấu sin x trong góc phần tư II và tính tan x, cot x."
+    },
+    "raw_data": {
+      "raw_problem": "Cho $\\cos x = -\\frac{5}{13}$ ($90^\\circ < x < 180^\\circ$). Tính các giá trị lượng giác còn lại của góc $x$.",
+      "official_solution": "Từ đẳng thức $\\sin^2 x + \\cos^2 x = 1$, suy ra:\n$\\sin^2 x = 1 - \\cos^2 x = 1 - \\left(-\\frac{5}{13}\\right)^2 = 1 - \\frac{25}{169} = \\frac{144}{169}$.\n\nDo $90^\\circ < x < 180^\\circ$ (góc phần tư thứ II) nên $\\sin x > 0$. Do đó:\n$\\sin x = \\sqrt{\\frac{144}{169}} = \\frac{12}{13}$.\n\nSuy ra:\n- $\\tan x = \\frac{\\sin x}{\\cos x} = \\frac{12}{13} : \\left(-\\frac{5}{13}\\right) = -\\frac{12}{5}$;\n- $\\cot x = \\frac{\\cos x}{\\sin x} = \\left(-\\frac{5}{13}\\right) : \\frac{12}{13} = -\\frac{5}{12}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hệ thức cơ bản: $\\sin^2 x + \\cos^2 x = 1$, $\\tan x = \\frac{\\sin x}{\\cos x}$, $\\cot x = \\frac{\\cos x}{\\sin x}$. Dấu của $\\sin x$ phụ thuộc vào góc phần tư.",
+      "final_answer": "$\\sin x = \\frac{12}{13}$; $\\tan x = -\\frac{12}{5}$; $\\cot x = -\\frac{5}{12}$.",
+      "strategy_steps": [
+        "Bước 1: Dùng hệ thức $\\sin^2 x = 1 - \\cos^2 x$ để tìm $\\sin^2 x$.",
+        "Bước 2: Xét khoảng của $x$ ($90^\\circ < x < 180^\\circ$) để xác định dấu $\\sin x > 0$ và suy ra giá trị $\\sin x$.",
+        "Bước 3: Tính $\\tan x = \\frac{\\sin x}{\\cos x}$ và $\\cot x = \\frac{\\cos x}{\\sin x}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng hệ thức lượng giác cơ bản và xét dấu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính sin^2 x",
+              "expected_outcome": "$\\sin^2 x = 1 - \\left(-\\frac{5}{13}\\right)^2 = \\frac{144}{169}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xét dấu và tìm sin x",
+              "expected_outcome": "Vì $90^\\circ < x < 180^\\circ$ nên $\\sin x > 0 \\Rightarrow \\sin x = \\frac{12}{13}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính tan x và cot x",
+              "expected_outcome": "$\\tan x = -\\frac{12}{5}$ và $\\cot x = -\\frac{5}{12}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên xét dấu của $\\sin x$ hoặc lấy cả hai dấu $\\pm \\frac{12}{13}$.",
+        "Nhầm dấu khi chia số âm: $\\tan x$ và $\\cot x$ phải mang giá trị âm trong góc phần tư thứ II."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B01_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 1: Giá trị lượng giác của góc lượng giác",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-5-trang-7-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "biểu thức đối xứng",
+        "tính theo tham số m",
+        "hằng đẳng thức lượng giác",
+        "sin và cos"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 1: Giá trị lượng giác của góc lượng giác. Cho sin a + cos a = m. Tính theo m các biểu thức sin a cos a, sin^3 a + cos^3 a, sin^4 a + cos^4 a. Phương pháp dùng bình phương hai vế và các hằng đẳng thức đáng nhớ a^3 + b^3 và a^4 + b^4."
+    },
+    "raw_data": {
+      "raw_problem": "Cho $\\sin a + \\cos a = m$. Hãy tính theo $m$:\na) $\\sin a \\cos a$;\nb) $\\sin^3 a + \\cos^3 a$;\nc) $\\sin^4 a + \\cos^4 a$.",
+      "official_solution": "a) Ta có $\\sin a + \\cos a = m$ nên:\n$(\\sin a + \\cos a)^2 = m^2 \\Leftrightarrow \\sin^2 a + \\cos^2 a + 2\\sin a \\cos a = m^2 \\Leftrightarrow 1 + 2\\sin a \\cos a = m^2$.\nTừ đó suy ra:\n$\\sin a \\cos a = \\frac{m^2 - 1}{2}$.\n\nb) Ta có hằng đẳng thức:\n$\\sin^3 a + \\cos^3 a = (\\sin a + \\cos a)^3 - 3\\sin a \\cos a(\\sin a + \\cos a)$\n$= m^3 - 3 \\cdot \\frac{m^2 - 1}{2} \\cdot m = \\frac{2m^3 - 3m(m^2 - 1)}{2} = \\frac{3m - m^3}{2}$.\n\nc) Ta có:\n$\\sin^4 a + \\cos^4 a = (\\sin^2 a + \\cos^2 a)^2 - 2\\sin^2 a \\cos^2 a$\n$= 1 - 2(\\sin a \\cos a)^2 = 1 - 2 \\cdot \\left(\\frac{m^2 - 1}{2}\\right)^2 = 1 - \\frac{(m^2 - 1)^2}{2} = \\frac{-m^4 + 2m^2 + 1}{2}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Biểu diễn các biểu thức đối xứng đối với $\\sin a$ và $\\cos a$ qua tổng $S = \\sin a + \\cos a$ và tích $P = \\sin a \\cos a$.",
+      "final_answer": "$a)$ $\\sin a \\cos a = \\frac{m^2 - 1}{2}$; $b)$ $\\sin^3 a + \\cos^3 a = \\frac{3m - m^3}{2}$; $c)$ $\\sin^4 a + \\cos^4 a = 1 - \\frac{(m^2 - 1)^2}{2}$ (hoặc $\\frac{-m^4 + 2m^2 + 1}{2}$).",
+      "strategy_steps": [
+        "Bước 1: Bình phương hai vế đẳng thức $\\sin a + \\cos a = m$ và dùng $\\sin^2 a + \\cos^2 a = 1$ để tính $\\sin a \\cos a$.",
+        "Bước 2: Phân tích $\\sin^3 a + \\cos^3 a = (\\sin a + \\cos a)^3 - 3\\sin a \\cos a(\\sin a + \\cos a)$ và thay $m$ vào rút gọn.",
+        "Bước 3: Phân tích $\\sin^4 a + \\cos^4 a = (\\sin^2 a + \\cos^2 a)^2 - 2\\sin^2 a \\cos^2 a$ và thay kết quả ý a vào rút gọn."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng hằng đẳng thức đại số và lượng giác",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tích sin a cos a",
+              "expected_outcome": "$(\\sin a + \\cos a)^2 = 1 + 2\\sin a \\cos a = m^2 \\Rightarrow \\sin a \\cos a = \\frac{m^2 - 1}{2}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính sin^3 a + cos^3 a",
+              "expected_outcome": "$\\sin^3 a + \\cos^3 a = m^3 - 3m \\cdot \\frac{m^2 - 1}{2} = \\frac{3m - m^3}{2}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính sin^4 a + cos^4 a",
+              "expected_outcome": "$\\sin^4 a + \\cos^4 a = 1 - 2 \\cdot \\left(\\frac{m^2 - 1}{2}\\right)^2 = 1 - \\frac{(m^2 - 1)^2}{2} = \\frac{-m^4 + 2m^2 + 1}{2}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Khai triển sai hằng đẳng thức lập phương $(\\sin a + \\cos a)^3$.",
+        "Quên bình phương mẫu số 2 thành 4 khi tính $(\\sin a \\cos a)^2$ ở ý c."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B01_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 1: Giá trị lượng giác của góc lượng giác",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-6-trang-7-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chứng minh đẳng thức lượng giác",
+        "hằng đẳng thức",
+        "tan x và sin x"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 1: Giá trị lượng giác của góc lượng giác. Chứng minh 3 đẳng thức lượng giác: a) cos^4 x - sin^4 x = 2cos^2 x - 1; b) tan^2 x - sin^2 x = tan^2 x sin^2 x; c) (sin x + cos x)^2 + (sin x - cos x)^2 = 2. Phương pháp biến đổi vế trái về vế phải bằng các hệ thức cơ bản."
+    },
+    "raw_data": {
+      "raw_problem": "Chứng minh các đẳng thức sau:\na) $\\cos^4 x - \\sin^4 x = 2\\cos^2 x - 1$;\nb) $\\tan^2 x - \\sin^2 x = \\tan^2 x \\cdot \\sin^2 x$;\nc) $(\\sin x + \\cos x)^2 + (\\sin x - \\cos x)^2 = 2$.",
+      "official_solution": "a) Ta biến đổi vế trái:\n$\\text{VT} = \\cos^4 x - \\sin^4 x = (\\cos^2 x - \\sin^2 x)(\\cos^2 x + \\sin^2 x)$\n$= \\cos^2 x - \\sin^2 x = \\cos^2 x - (1 - \\cos^2 x) = 2\\cos^2 x - 1 = \\text{VP}$ (đpcm).\n\nb) Với điều kiện $\\cos x \\ne 0$, ta có:\n$\\text{VT} = \\tan^2 x - \\sin^2 x = \\frac{\\sin^2 x}{\\cos^2 x} - \\sin^2 x = \\frac{\\sin^2 x - \\sin^2 x \\cos^2 x}{\\cos^2 x}$\n$= \\frac{\\sin^2 x(1 - \\cos^2 x)}{\\cos^2 x} = \\frac{\\sin^2 x}{\\cos^2 x} \\cdot \\sin^2 x = \\tan^2 x \\cdot \\sin^2 x = \\text{VP}$ (đpcm).\n\nc) Khai triển vế trái:\n$\\text{VT} = (\\sin x + \\cos x)^2 + (\\sin x - \\cos x)^2$\n$= (\\sin^2 x + 2\\sin x \\cos x + \\cos^2 x) + (\\sin^2 x - 2\\sin x \\cos x + \\cos^2 x)$\n$= 2\\sin^2 x + 2\\cos^2 x = 2(\\sin^2 x + \\cos^2 x) = 2 \\cdot 1 = 2 = \\text{VP}$ (đpcm)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sử dụng hằng đẳng thức hiệu hai bình phương, định nghĩa $\\tan x = \\frac{\\sin x}{\\cos x}$ và công thức cơ bản $\\sin^2 x + \\cos^2 x = 1$ để biến đổi vế trái thành vế phải.",
+      "final_answer": "$a)$ Đẳng thức được chứng minh qua $\\cos^4 x - \\sin^4 x = 2\\cos^2 x - 1$; $b)$ Đẳng thức được chứng minh qua $\\tan^2 x - \\sin^2 x = \\tan^2 x \\cdot \\sin^2 x$; $c)$ Đẳng thức được chứng minh qua tổng bình phương bằng $2$.",
+      "strategy_steps": [
+        "Bước 1: Ở ý a, phân tích $\\cos^4 x - \\sin^4 x$ thành nhân tử theo hằng đẳng thức $A^2 - B^2$ và thay $\\sin^2 x = 1 - \\cos^2 x$.",
+        "Bước 2: Ở ý b, quy đồng mẫu số với $\\tan^2 x = \\frac{\\sin^2 x}{\\cos^2 x}$, đặt nhân tử chung $\\sin^2 x$ và rút gọn.",
+        "Bước 3: Ở ý c, khai triển hai bình phương, triệt tiêu đại lượng đối nhau $2\\sin x \\cos x$ và đặt nhân tử chung $2$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Biến đổi vế trái thành vế phải",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh ý a",
+              "expected_outcome": "$\\text{VT} = (\\cos^2 x - \\sin^2 x) \\cdot 1 = \\cos^2 x - (1 - \\cos^2 x) = 2\\cos^2 x - 1 = \\text{VP}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh ý b",
+              "expected_outcome": "$\\text{VT} = \\frac{\\sin^2 x(1 - \\cos^2 x)}{\\cos^2 x} = \\tan^2 x \\cdot \\sin^2 x = \\text{VP}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chứng minh ý c",
+              "expected_outcome": "$\\text{VT} = 2(\\sin^2 x + \\cos^2 x) = 2 = \\text{VP}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Khai triển sai dấu trong $(\\sin x - \\cos x)^2$.",
+        "Quên nhân tử $\\cos^2 x + \\sin^2 x = 1$ khi phân tích thành nhân tử ở ý a."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B01_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 1: Giá trị lượng giác của góc lượng giác",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-7-trang-8-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "rút gọn biểu thức lượng giác",
+        "hằng đẳng thức lượng giác",
+        "sin và cos"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 1: Giá trị lượng giác của góc lượng giác. Rút gọn biểu thức A = 2cos^4 x - sin^4 x + sin^2 x cos^2 x + 3sin^2 x. Phương pháp nhóm các hạng tử hợp lí, áp dụng cos^4 x - sin^4 x và đặt nhân tử chung để triệt tiêu các bậc cao về hằng số 2."
+    },
+    "raw_data": {
+      "raw_problem": "Rút gọn biểu thức:\n$A = 2\\cos^4 x - \\sin^4 x + \\sin^2 x \\cos^2 x + 3\\sin^2 x$.",
+      "official_solution": "Ta có:\n$A = 2\\cos^4 x - \\sin^4 x + \\sin^2 x \\cos^2 x + 3\\sin^2 x$\n$= (\\cos^4 x - \\sin^4 x) + \\cos^4 x + \\sin^2 x \\cos^2 x + 3\\sin^2 x$\n$= (\\cos^2 x - \\sin^2 x)(\\cos^2 x + \\sin^2 x) + \\cos^2 x(\\cos^2 x + \\sin^2 x) + 3\\sin^2 x$\n$= (\\cos^2 x - \\sin^2 x) \\cdot 1 + \\cos^2 x \\cdot 1 + 3\\sin^2 x$\n$= 2\\cos^2 x + 2\\sin^2 x$\n$= 2(\\cos^2 x + \\sin^2 x) = 2 \\cdot 1 = 2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tách và nhóm các hạng tử cùng bậc để tận dụng $\\cos^2 x + \\sin^2 x = 1$ và đưa biểu thức về giá trị không đổi.",
+      "final_answer": "$A = 2$.",
+      "strategy_steps": [
+        "Bước 1: Tách $2\\cos^4 x = \\cos^4 x + \\cos^4 x$ để nhóm $\\cos^4 x - \\sin^4 x$ và $\\cos^4 x + \\sin^2 x \\cos^2 x$.",
+        "Bước 2: Phân tích nhân tử và dùng $\\sin^2 x + \\cos^2 x = 1$ để rút gọn từng nhóm.",
+        "Bước 3: Thu gọn về $2(\\cos^2 x + \\sin^2 x) = 2$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Nhóm hạng tử và rút gọn theo hằng đẳng thức",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Nhóm và phân tích các hạng tử bậc 4",
+              "expected_outcome": "$(\\cos^4 x - \\sin^4 x) = \\cos^2 x - \\sin^2 x$ và $\\cos^4 x + \\sin^2 x \\cos^2 x = \\cos^2 x$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thu gọn các hạng tử bậc 2",
+              "expected_outcome": "$A = (\\cos^2 x - \\sin^2 x) + \\cos^2 x + 3\\sin^2 x = 2\\cos^2 x + 2\\sin^2 x = 2$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính nhầm dấu khi nhóm $(-\\sin^2 x + 3\\sin^2 x = 2\\sin^2 x)$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B01_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 1: Giá trị lượng giác của góc lượng giác",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-8-trang-8-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "góc quay bánh xe",
+        "tốc độ quay",
+        "quãng đường đi được",
+        "bán kính bánh xe"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 1: Giá trị lượng giác của góc lượng giác. Bánh xe quay 12 vòng trong 6 giây. a) Tính góc quay trong 1 giây (độ và radian). b) Tính quãng đường đi trong 1 phút biết đường kính 860 mm. Phương pháp tính số vòng trên giây, nhân 2π và dùng s = Rα."
+    },
+    "raw_data": {
+      "raw_problem": "Bánh xe của người đi xe đạp quay được 12 vòng trong 6 giây.\na) Tính góc (theo độ và rađian) mà bánh xe quay được trong 1 giây.\nb) Tính quãng đường mà người đi xe đạp đã đi được trong 1 phút, biết rằng đường kính bánh xe đạp là $860\\text{ mm}$.",
+      "official_solution": "a) Trong 1 giây, số vòng bánh xe quay được là:\n$12 : 6 = 2\\text{ (vòng)}$.\nMỗi vòng ứng với một góc quay $2\\pi\\text{ (rad)}$ hay $360^\\circ$, do đó góc bánh xe quay được trong 1 giây là:\n$\\alpha = 2 \\cdot 2\\pi = 4\\pi\\text{ (rad)}$ hay $\\alpha = 2 \\cdot 360^\\circ = 720^\\circ$.\n\nb) Bán kính bánh xe đạp là:\n$R = 860 : 2 = 430\\text{ (mm)} = 0,43\\text{ (m)}$.\nTrong 1 phút ($60\\text{ giây}$), tổng góc quay của bánh xe là:\n$\\alpha_{60} = 4\\pi \\cdot 60 = 240\\pi\\text{ (rad)}$.\nQuãng đường mà người đi xe đạp đã đi được trong 1 phút là:\n$s = R \\alpha_{60} = 430 \\cdot 240\\pi = 103\\,200\\pi\\text{ (mm)} = 103,2\\pi\\text{ (m)} \\approx 324,21\\text{ m}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mỗi vòng quay tương ứng với góc $2\\pi\\text{ rad}$ ($360^\\circ$). Quãng đường chuyển động lăn không trượt bằng bán kính nhân với tổng góc quay: $s = R\\alpha$.",
+      "final_answer": "$a)$ $4\\pi\\text{ rad}$ hay $720^\\circ$; $b)$ $103\\,200\\pi\\text{ mm}$ (hay $103,2\\pi\\text{ m} \\approx 324,21\\text{ m}$).",
+      "strategy_steps": [
+        "Bước 1: Tính số vòng quay trong 1 giây và nhân với $2\\pi$ (hoặc $360^\\circ$) để tìm góc quay ở ý a.",
+        "Bước 2: Tính bán kính $R = \\frac{d}{2}$ từ đường kính $860\\text{ mm}$.",
+        "Bước 3: Tính tổng góc quay trong 1 phút ($60\\text{ giây}$) và áp dụng công thức $s = R\\alpha$ để tính quãng đường."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính góc quay và quãng đường theo góc lượng giác",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính góc quay trong 1 giây",
+              "expected_outcome": "Số vòng quay trong 1 giây là $2$ vòng; góc quay là $4\\pi\\text{ rad}$ hay $720^\\circ$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính bán kính bánh xe",
+              "expected_outcome": "$R = \\frac{860}{2} = 430\\text{ mm} = 0,43\\text{ m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính quãng đường trong 1 phút",
+              "expected_outcome": "$s = 430 \\cdot (4\\pi \\cdot 60) = 103\\,200\\pi\\text{ mm} = 103,2\\pi\\text{ m} \\approx 324,21\\text{ m}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy trực tiếp đường kính $860\\text{ mm}$ làm bán kính.",
+        "Quên nhân với $60$ giây khi chuyển từ 1 giây sang 1 phút."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B01_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 1: Giá trị lượng giác của góc lượng giác",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-9-trang-8-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động kim đồng hồ",
+        "hai kim vuông góc",
+        "vận tốc góc",
+        "tổng quãng đường đầu mút"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 1: Giá trị lượng giác của góc lượng giác. Kim giờ 6 cm, kim phút 11 cm chỉ 4 giờ. Tìm thời gian ngắn nhất để 2 kim vuông góc và tính tổng quãng đường hai đầu mút đi được. Phương pháp tính hiệu vận tốc góc giữa hai kim và dùng công thức l = Rα."
+    },
+    "raw_data": {
+      "raw_problem": "Kim giờ dài $6\\text{ cm}$ và kim phút dài $11\\text{ cm}$ của đồng hồ chỉ 4 giờ. Hỏi thời gian ít nhất để 2 kim vuông góc với nhau là bao nhiêu? Lúc đó tổng quãng đường hai đầu mút kim giờ và kim phút đi được là bao nhiêu?",
+      "official_solution": "Trong 1 giờ:\n- Kim phút quét được một góc lượng giác $2\\pi\\text{ (rad)}$;\n- Kim giờ quét được một góc lượng giác $\\frac{2\\pi}{12} = \\frac{\\pi}{6}\\text{ (rad)}$.\n\nHiệu vận tốc góc giữa kim phút và kim giờ là:\n$v_g = 2\\pi - \\frac{\\pi}{6} = \\frac{11\\pi}{6}\\text{ (rad/giờ)}$.\n\nLúc 4 giờ, góc giữa kim phút và kim giờ là:\n$\\alpha_0 = 4 \\cdot \\frac{2\\pi}{12} = \\frac{2\\pi}{3}\\text{ (rad)}$.\n\nĐể hai kim vuông góc với nhau lần đầu tiên, kim phút phải đuổi kịp kim giờ sao cho góc giữa hai kim giảm xuống còn $\\frac{\\pi}{2}\\text{ (rad)}$. Góc mà kim phút cần rút ngắn so với kim giờ là:\n$\\Delta \\alpha = \\frac{2\\pi}{3} - \\frac{\\pi}{2} = \\frac{\\pi}{6}\\text{ (rad)}$.\n\nKhoảng thời gian ít nhất để hai kim vuông góc là:\n$t = \\Delta \\alpha : v_g = \\frac{\\pi}{6} : \\frac{11\\pi}{6} = \\frac{1}{11}\\text{ (giờ)}$ (khoảng $5\\text{ phút } 27\\text{ giây}$).\n\nQuãng đường đầu mút kim phút đi được trong thời gian $t$ là:\n$s_p = R_p \\cdot \\alpha_p = 11 \\cdot \\left(2\\pi \\cdot \\frac{1}{11}\\right) = 2\\pi\\text{ (cm)}$.\n\nQuãng đường đầu mút kim giờ đi được trong thời gian $t$ là:\n$s_h = R_h \\cdot \\alpha_h = 6 \\cdot \\left(\\frac{\\pi}{6} \\cdot \\frac{1}{11}\\right) = \\frac{\\pi}{11}\\text{ (cm)}$.\n\nTổng quãng đường hai đầu mút kim đi được là:\n$s = s_p + s_h = 2\\pi + \\frac{\\pi}{11} = \\frac{23\\pi}{11}\\text{ (cm)} \\approx 6,57\\text{ cm}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuyển động quay đều của hai kim đồng hồ với vận tốc góc tương đối $\\Delta \\omega = \\omega_p - \\omega_h = \\frac{11\\pi}{6}\\text{ rad/h}$. Quãng đường đầu mút tính bởi $s = R\\alpha$.",
+      "final_answer": "Thời gian ít nhất là $\\frac{1}{11}\\text{ giờ}$; tổng quãng đường hai đầu mút đi được là $\\frac{23\\pi}{11}\\text{ cm}$.",
+      "strategy_steps": [
+        "Bước 1: Tính vận tốc góc của kim phút và kim giờ trong 1 giờ để tìm hiệu vận tốc góc giữa hai kim.",
+        "Bước 2: Xác định góc giữa hai kim lúc 4 giờ ($\\\\frac{2\\pi}{3}$) và độ biến thiên góc cần thiết để hai kim vuông góc ($\\\\frac{\\\\pi}{6}$).",
+        "Bước 3: Tính thời gian ngắn nhất $t = \\frac{\\Delta \\alpha}{\\Delta \\omega}$.",
+        "Bước 4: Tính quãng đường đầu mút từng kim $s = R\\alpha$ và cộng lại để được tổng quãng đường."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng vận tốc góc tương đối và công thức độ dài cung",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính hiệu vận tốc góc",
+              "expected_outcome": "Hiệu vận tốc góc $v_g = 2\\pi - \\frac{\\pi}{6} = \\frac{11\\pi}{6}\\text{ rad/giờ}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính thời gian ít nhất để hai kim vuông góc",
+              "expected_outcome": "Góc cần rút ngắn $\\Delta \\alpha = \\frac{2\\pi}{3} - \\frac{\\pi}{2} = \\frac{\\pi}{6}\\text{ rad} \\Rightarrow t = \\frac{\\pi/6}{11\\pi/6} = \\frac{1}{11}\\text{ giờ}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính tổng quãng đường hai đầu mút kim",
+              "expected_outcome": "$s = 11 \\cdot \\left(\\frac{2\\pi}{11}\\right) + 6 \\cdot \\left(\\frac{\\pi}{66}\\right) = 2\\pi + \\frac{\\pi}{11} = \\frac{23\\pi}{11}\\text{ cm}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Coi kim giờ đứng yên ở vị trí số 4 mà không tính đến việc kim giờ cũng quay.",
+        "Nhầm lẫn góc vuông cần đạt là khi kim phút vượt qua kim giờ thay vì trường hợp kim phút đuổi kịp đến góc $\\frac{\\pi}{2}$ (thời gian ít nhất)."
+      ]
+    }
+  }
+]

@@ -1,0 +1,507 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B10_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 10: Sự rơi tự do",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-1-trang-17-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "rơi tự do",
+        "lực cản không khí",
+        "trọng lực"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 10: Sự rơi tự do. Bài trắc nghiệm chọn vật được coi là rơi tự do nếu thả rơi. Phương pháp là nhớ rơi tự do là chuyển động chỉ chịu tác dụng của trọng lực, nên lực cản không khí phải rất nhỏ so với trọng lực."
+    },
+    "raw_data": {
+      "raw_problem": "Chuyển động của vật nào dưới đây sẽ được coi là rơi tự do nếu được thả rơi?",
+      "options": {
+        "A": "Một chiếc khăn voan nhẹ.",
+        "B": "Một sợi chỉ.",
+        "C": "Một chiếc lá cây rụng.",
+        "D": "Một viên sỏi."
+      },
+      "official_solution": "Đáp án đúng là: D. Vật rơi tự do là chuyển động rơi chỉ chịu tác dụng của trọng lực. A, B, C - các vật khi rơi chịu tác dụng của lực cản không khí tương đối lớn. D - trọng lực tác dụng lên viên sỏi lớn hơn rất nhiều so với lực cản của không khí nên có thể coi sự rơi của viên sỏi là rơi tự do."
+    },
+    "distilled_rubric": {
+      "core_concept": "Rơi tự do là chuyển động chỉ chịu tác dụng của trọng lực; vật nặng, gọn có lực cản không khí rất nhỏ so với trọng lực nên có thể coi là rơi tự do.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Một viên sỏi.",
+      "explanation": "Khăn voan, sợi chỉ và lá cây rụng chịu lực cản không khí tương đối lớn nên không thể coi là rơi tự do; viên sỏi có trọng lực lớn hơn rất nhiều lực cản nên coi là rơi tự do.",
+      "common_pitfalls": [
+        "Cho rằng mọi vật thả rơi trong không khí đều là rơi tự do.",
+        "Chọn vật nhẹ vì nghĩ vật nhẹ rơi chậm nên là rơi tự do."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B10_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 10: Sự rơi tự do",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-2-trang-18-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "rơi tự do",
+        "chuyển động ném",
+        "viên bi sắt"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 10: Sự rơi tự do. Bài trắc nghiệm chọn chuyển động có thể coi là rơi tự do trong bốn chuyển động của viên bi sắt. Phương pháp là nhận ra rơi tự do là thả vật rơi (vận tốc ban đầu bằng 0) chỉ chịu tác dụng của trọng lực."
+    },
+    "raw_data": {
+      "raw_problem": "Chuyển động nào dưới đây có thể coi như là chuyển động rơi tự do?",
+      "options": {
+        "A": "Chuyển động của một viên bi sắt được ném theo phương nằm ngang.",
+        "B": "Chuyển động của một viên bi sắt được ném theo phương xiên góc.",
+        "C": "Chuyển động của một viên bi sắt được thả rơi.",
+        "D": "Chuyển động của một viên bi sắt được ném lên cao."
+      },
+      "official_solution": "Đáp án đúng là: C. A - chuyển động ném ngang. B - chuyển động ném xiên. C - rơi tự do. D - chuyển động chậm dần đều."
+    },
+    "distilled_rubric": {
+      "core_concept": "Rơi tự do là chuyển động của vật được thả rơi (vận tốc ban đầu bằng 0), chỉ chịu tác dụng của trọng lực.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Chuyển động của một viên bi sắt được thả rơi.",
+      "explanation": "Viên bi được ném ngang hoặc ném xiên thì có vận tốc ban đầu theo phương ngang nên là chuyển động ném; viên bi ném lên cao là chuyển động chậm dần đều; chỉ viên bi được thả rơi mới là rơi tự do.",
+      "common_pitfalls": [
+        "Cho rằng mọi chuyển động chỉ chịu trọng lực (ném ngang, ném xiên) đều là rơi tự do.",
+        "Nhầm viên bi ném lên cao với rơi tự do."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B10_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 10: Sự rơi tự do",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-3-trang-18-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "rơi tự do",
+        "thời gian rơi",
+        "độ cao"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 10: Sự rơi tự do. Bài trắc nghiệm hỏi thời gian rơi khi thả hòn sỏi từ độ cao 2h, biết từ độ cao h rơi trong 2 s. Phương pháp là dùng t = căn(2h/g), thời gian rơi tỉ lệ với căn bậc hai của độ cao."
+    },
+    "raw_data": {
+      "raw_problem": "Thả một hòn sỏi từ độ cao $h$ xuống đất. Hòn sỏi rơi trong $2\\ \\text{s}$. Nếu thả hòn sỏi từ độ cao $2h$ xuống đất thì hòn sỏi sẽ rơi trong bao lâu?",
+      "options": {
+        "A": "$2\\ \\text{s}$.",
+        "B": "$2\\sqrt{2}\\ \\text{s}$.",
+        "C": "$4\\ \\text{s}$.",
+        "D": "$4\\sqrt{2}\\ \\text{s}$."
+      },
+      "official_solution": "Đáp án đúng là: B. Thời gian rơi của vật rơi tự do: $t = \\sqrt{\\frac{2s}{g}}$. Thả hòn sỏi ở độ cao $h$, thời gian rơi: $t = \\sqrt{\\frac{2h}{g}} = 2\\ \\text{s}$. Thả hòn sỏi ở độ cao $2h$, thời gian rơi: $t' = \\sqrt{\\frac{2 \\cdot 2h}{g}} = 2\\sqrt{2}\\ \\text{s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thời gian rơi tự do $t = \\sqrt{\\frac{2h}{g}}$ tỉ lệ với căn bậc hai của độ cao.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $2\\sqrt{2}\\ \\text{s}$.",
+      "explanation": "Vì $t = \\sqrt{\\frac{2h}{g}}$ nên khi độ cao tăng gấp 2 thì thời gian tăng $\\sqrt{2}$ lần: $t' = 2\\sqrt{2}\\ \\text{s}$.",
+      "common_pitfalls": [
+        "Cho rằng thời gian tỉ lệ thuận với độ cao nên chọn $4\\ \\text{s}$.",
+        "Quên căn bậc hai khi so sánh thời gian rơi."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B10_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 10: Sự rơi tự do",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-4-trang-18-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "rơi tự do",
+        "vận tốc chạm đất",
+        "công thức"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 10: Sự rơi tự do. Bài trắc nghiệm chọn công thức vận tốc của vật rơi tự do từ độ cao h khi chạm đất. Phương pháp là dùng v = gt với t = căn(2h/g), suy ra v = căn(2gh)."
+    },
+    "raw_data": {
+      "raw_problem": "Thả vật rơi tự do từ độ cao $h$ xuống đất. Công thức tính vận tốc của vật khi chạm đất là:",
+      "options": {
+        "A": "$v = 2\\sqrt{gh}$.",
+        "B": "$v = \\sqrt{2gh}$.",
+        "C": "$v = \\sqrt{gh}$.",
+        "D": "$v = \\sqrt{\\frac{gh}{2}}$."
+      },
+      "official_solution": "Đáp án đúng là: B. Thời gian rơi của vật rơi tự do: $t = \\sqrt{\\frac{2h}{g}}$. Vận tốc của vật khi chạm đất: $v = gt = g\\sqrt{\\frac{2h}{g}} = \\sqrt{2gh}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vận tốc của vật rơi tự do khi chạm đất từ độ cao $h$ là $v = \\sqrt{2gh}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $v = \\sqrt{2gh}$.",
+      "explanation": "Từ $t = \\sqrt{\\frac{2h}{g}}$ và $v = gt$ suy ra $v = g\\sqrt{\\frac{2h}{g}} = \\sqrt{2gh}$.",
+      "common_pitfalls": [
+        "Bỏ hệ số 2 trong căn ($\\sqrt{gh}$).",
+        "Nhầm công thức với $v = gt$ khi chưa thay thời gian."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B10_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 10: Sự rơi tự do",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-5-trang-18-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "rơi tự do",
+        "vận tốc chạm đất",
+        "độ cao 9,8 m"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 10: Sự rơi tự do. Bài trắc nghiệm tính vận tốc trước khi chạm đất của vật thả rơi tự do từ độ cao 9,8 m với g = 9,8 m/s2. Phương pháp là dùng v = căn(2gh)."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật được thả rơi tự do từ độ cao $9,8\\ \\text{m}$ xuống đất. Bỏ qua lực cản của không khí. Lấy gia tốc rơi tự do $g = 9,8\\ \\text{m/s}^2$. Vận tốc $v$ của vật trước khi chạm đất bằng",
+      "options": {
+        "A": "$9,8\\sqrt{2}\\ \\text{m/s}$.",
+        "B": "$9,8\\ \\text{m/s}$.",
+        "C": "$98\\ \\text{m/s}$.",
+        "D": "$6,9\\ \\text{m/s}$."
+      },
+      "official_solution": "Đáp án đúng là: A. Vận tốc của vật khi chạm đất: $v = \\sqrt{2gh} = \\sqrt{2 \\cdot 9,8 \\cdot 9,8} = 9,8\\sqrt{2}\\ \\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vận tốc của vật rơi tự do khi chạm đất $v = \\sqrt{2gh}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $9,8\\sqrt{2}\\ \\text{m/s}$.",
+      "explanation": "$v = \\sqrt{2gh} = \\sqrt{2 \\cdot 9,8 \\cdot 9,8} = 9,8\\sqrt{2} \\approx 13,86\\ \\text{m/s}$.",
+      "common_pitfalls": [
+        "Cho rằng $v = g = 9,8\\ \\text{m/s}$ vì quên nhân với thời gian rơi.",
+        "Tính $v = \\sqrt{gh}$ ra $9,8\\ \\text{m/s}$ hoặc $\\sqrt{\\frac{gh}{2}} \\approx 6,9\\ \\text{m/s}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B10_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 10: Sự rơi tự do",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-6-trang-18-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "rơi tự do",
+        "tỉ số độ cao",
+        "thời gian rơi"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 10: Sự rơi tự do. Bài trắc nghiệm tìm tỉ số các độ cao khi thời gian rơi của vật thứ nhất gấp đôi thời gian rơi của vật thứ hai. Phương pháp là dùng t = căn(2h/g), suy ra h tỉ lệ với t bình phương."
+    },
+    "raw_data": {
+      "raw_problem": "Hai vật được thả rơi tự do đồng thời từ hai độ cao khác nhau $h_1$ và $h_2$. Khoảng thời gian rơi của vật thứ nhất gấp đôi thời gian rơi của vật thứ hai. Bỏ qua lực cản của không khí. Tỉ số các độ cao $\\frac{h_1}{h_2}$ là:",
+      "options": {
+        "A": "$\\frac{h_1}{h_2} = 2$.",
+        "B": "$\\frac{h_1}{h_2} = 0,5$.",
+        "C": "$\\frac{h_1}{h_2} = 4$.",
+        "D": "$\\frac{h_1}{h_2} = 1$."
+      },
+      "official_solution": "Đáp án đúng là: C. Thời gian rơi của vật rơi tự do: $t = \\sqrt{\\frac{2h}{g}}$. Thời gian rơi của vật thứ nhất gấp đôi thời gian rơi của vật thứ hai: $t_1 = 2t_2 \\Leftrightarrow \\sqrt{\\frac{2h_1}{g}} = 2\\sqrt{\\frac{2h_2}{g}} \\Leftrightarrow \\frac{h_1}{h_2} = 4$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ $h = \\frac{1}{2}gt^2$, độ cao rơi tỉ lệ với bình phương thời gian rơi.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $\\frac{h_1}{h_2} = 4$.",
+      "explanation": "$t_1 = 2t_2$ nên $\\frac{h_1}{h_2} = \\left(\\frac{t_1}{t_2}\\right)^2 = 4$.",
+      "common_pitfalls": [
+        "Cho rằng độ cao tỉ lệ thuận với thời gian nên chọn tỉ số $2$.",
+        "Quên bình phương khi suy từ tỉ số thời gian sang tỉ số độ cao."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B10_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 10: Sự rơi tự do",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-7-trang-18-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "rơi tự do",
+        "quãng đường giây cuối",
+        "thời gian rơi",
+        "viên đá"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 10: Sự rơi tự do. Bài tập tính thời gian rơi tự do của viên đá biết trong giây cuối cùng vật rơi được 24,5 m, g = 9,8 m/s2. Phương pháp là lấy hiệu quãng đường rơi trong t giây và trong (t - 1) giây."
+    },
+    "raw_data": {
+      "raw_problem": "Tính khoảng thời gian rơi tự do $t$ của một viên đá. Cho biết trong giây cuối cùng trước khi chạm đất, vật đã rơi được đoạn đường dài $24,5\\ \\text{m}$. Lấy gia tốc rơi tự do $g = 9,8\\ \\text{m/s}^2$.",
+      "official_solution": "Gọi $s$ là quãng đường viên đá đi được sau khoảng thời gian $t$ kể từ khi bắt đầu rơi tới khi chạm đất và $s_1$ là quãng đường viên đá đi được trước khi chạm đất $1\\ \\text{s}$, tức là khoảng thời gian $t_1 = t - 1$ thì ta có: $s = \\frac{gt^2}{2}$; $s_1 = \\frac{g(t - 1)^2}{2}$. Suy ra quãng đường viên đá đi được trong 1 s cuối trước khi chạm đất là: $\\Delta s = s - s_1 = \\frac{gt^2}{2} - \\frac{g(t - 1)^2}{2} = gt - \\frac{g}{2}$. Thay số, ta tìm được khoảng thời gian rơi tự do của viên đá: $t = \\frac{\\Delta s}{g} + \\frac{1}{2} = \\frac{24,5}{9,8} + 0,5 = 3\\ \\text{s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quãng đường trong giây cuối bằng hiệu quãng đường rơi sau $t$ giây và sau $(t - 1)$ giây: $\\Delta s = gt - \\frac{g}{2}$.",
+      "final_answer": "Thời gian rơi của viên đá là $t = 3\\ \\text{s}$.",
+      "strategy_steps": [
+        "Bước 1: Viết quãng đường rơi sau $t$ giây và sau $(t - 1)$ giây.",
+        "Bước 2: Lấy hiệu để có $\\Delta s = gt - \\frac{g}{2}$.",
+        "Bước 3: Rút $t = \\frac{\\Delta s}{g} + \\frac{1}{2}$ và thay số."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Quãng đường trong giây cuối",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Lập biểu thức quãng đường giây cuối",
+              "expected_outcome": "$\\Delta s = \\frac{gt^2}{2} - \\frac{g(t - 1)^2}{2} = gt - \\frac{g}{2}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính thời gian rơi",
+              "expected_outcome": "$t = \\frac{24,5}{9,8} + 0,5 = 3\\ \\text{s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho $\\Delta s = \\frac{1}{2}g \\cdot 1^2$ (coi giây cuối như giây đầu).",
+        "Quên cộng $0,5\\ \\text{s}$ khi rút $t$.",
+        "Dùng $s = 24,5\\ \\text{m}$ làm độ cao rơi toàn bộ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B10_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 10: Sự rơi tự do",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-8-trang-18-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "rơi tự do",
+        "quãng đường giây thứ tư",
+        "độ tăng vận tốc"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 10: Sự rơi tự do. Bài tập tính quãng đường vật rơi tự do đi được trong giây thứ tư và độ tăng vận tốc trong khoảng thời gian đó, g = 9,8 m/s2. Phương pháp là lấy hiệu s(4) - s(3) và v(4) - v(3)."
+    },
+    "raw_data": {
+      "raw_problem": "Tính quãng đường mà vật rơi tự do đi được trong giây thứ tư kể từ lúc được thả rơi. Trong khoảng thời gian đó vận tốc của vật đã tăng lên bao nhiêu? Lấy gia tốc rơi tự do $g = 9,8\\ \\text{m/s}^2$.",
+      "official_solution": "Quãng đường mà vật rơi tự do đi được sau khoảng thời gian $t$ tính theo công thức: $s = \\frac{gt^2}{2}$ (m). Suy ra quãng đường vật rơi tự do đi được sau khoảng thời gian $t = 3\\ \\text{s}$ là: $s_3 = \\frac{g \\cdot 3^2}{2} = 4,5g$ (m). Quãng đường mà vật rơi tự do đi được sau khoảng thời gian $t = 4\\ \\text{s}$ là: $s_4 = \\frac{g \\cdot 4^2}{2} = 8g$ (m). Do đó, quãng đường vật rơi tự do đi được trong giây thứ tư là: $\\Delta s = s_4 - s_3 = 8g - 4,5g = 3,5g = 3,5 \\cdot 9,8 = 34,3\\ \\text{m}$. Vận tốc của vật rơi tự do tính theo công thức $v = gt$. Suy ra, trong giây thứ tư, vận tốc của vật đã tăng lên một lượng bằng: $\\Delta v = v_4 - v_3 = 4g - 3g = 9,8\\ \\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quãng đường trong giây thứ $n$ bằng hiệu $s(n) - s(n - 1)$; độ tăng vận tốc trong mỗi giây của vật rơi tự do luôn bằng $g$.",
+      "final_answer": "Quãng đường đi được trong giây thứ tư là $34,3\\ \\text{m}$; vận tốc tăng thêm $9,8\\ \\text{m/s}$.",
+      "strategy_steps": [
+        "Bước 1: Tính $s_3 = \\frac{g \\cdot 3^2}{2}$ và $s_4 = \\frac{g \\cdot 4^2}{2}$.",
+        "Bước 2: Lấy hiệu $\\Delta s = s_4 - s_3$.",
+        "Bước 3: Tính $\\Delta v = v_4 - v_3 = g(4 - 3)$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Hiệu quãng đường và hiệu vận tốc",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính quãng đường giây thứ tư",
+              "expected_outcome": "$\\Delta s = s_4 - s_3 = 8g - 4,5g = 3,5g = 34,3\\ \\text{m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính độ tăng vận tốc",
+              "expected_outcome": "$\\Delta v = 4g - 3g = g = 9,8\\ \\text{m/s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính $s_4 = \\frac{g \\cdot 4^2}{2}$ rồi coi là quãng đường giây thứ tư.",
+        "Dùng $s_4 - s_2$ thay vì $s_4 - s_3$.",
+        "Cho $\\Delta v = 4g = 39,2\\ \\text{m/s}$ (lấy vận tốc tại $t = 4\\ \\text{s}$ thay vì độ tăng)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B10_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 10: Sự rơi tự do",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-9-trang-18-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "rơi tự do",
+        "chiều sâu hang",
+        "tốc độ truyền âm",
+        "thời gian"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 10: Sự rơi tự do. Bài tập thả hòn đá xuống hang sâu, sau 4 s nghe tiếng đá chạm đáy, tốc độ âm 330 m/s, g = 9,8 m/s2. Yêu cầu tính chiều sâu hang. Phương pháp là tổng thời gian rơi và thời gian âm truyền lên bằng 4 s."
+    },
+    "raw_data": {
+      "raw_problem": "Thả một hòn đá rơi từ miệng một cái hang sâu xuống đến đáy. Sau $4\\ \\text{s}$ kể từ lúc bắt đầu thả thì nghe tiếng hòn đá chạm vào đáy. Tính chiều sâu của hang. Biết vận tốc truyền âm trong không khí là $330\\ \\text{m/s}$. Lấy $g = 9,8\\ \\text{m/s}^2$.",
+      "official_solution": "Gọi $h$ là chiều sâu của hang. Thời gian từ lúc thả đến lúc hòn đá chạm đáy hang là: $t_1 = \\sqrt{\\frac{2h}{g}}$. Thời gian âm truyền từ đáy hang đến miệng hang là: $t_2 = \\frac{h}{v}$. Theo đề bài ta có phương trình: $t_2 + t_1 = 4 \\Rightarrow \\sqrt{\\frac{2h}{g}} + \\frac{h}{v} = 4 \\Rightarrow \\sqrt{\\frac{2h}{9,8}} + \\frac{h}{330} = 4$. Giải phương trình ta tìm được: $h = 70,3\\ \\text{m}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tổng thời gian nghe tiếng chạm đáy bằng thời gian đá rơi tự do cộng thời gian âm truyền ngược lên miệng hang: $\\sqrt{\\frac{2h}{g}} + \\frac{h}{v} = 4$.",
+      "final_answer": "Chiều sâu của hang $h \\approx 70,3\\ \\text{m}$.",
+      "strategy_steps": [
+        "Bước 1: Viết thời gian rơi $t_1 = \\sqrt{\\frac{2h}{g}}$.",
+        "Bước 2: Viết thời gian âm truyền $t_2 = \\frac{h}{v}$.",
+        "Bước 3: Lập phương trình $t_1 + t_2 = 4$ và giải để tìm $h$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập phương trình tổng thời gian",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Biểu thức thời gian rơi và thời gian truyền âm",
+              "expected_outcome": "$t_1 = \\sqrt{\\frac{2h}{g}}$; $t_2 = \\frac{h}{v} = \\frac{h}{330}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Lập và giải phương trình",
+              "expected_outcome": "$\\sqrt{\\frac{2h}{9,8}} + \\frac{h}{330} = 4 \\Rightarrow h \\approx 70,3\\ \\text{m}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Bỏ qua thời gian âm truyền, coi $t_1 = 4\\ \\text{s}$ nên $h = 78,4\\ \\text{m}$.",
+        "Lấy $t_2 = 4\\ \\text{s}$ để tính $h = 330 \\cdot 4$.",
+        "Viết sai công thức thời gian rơi (thiếu căn bậc hai)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B10_010",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 10: Sự rơi tự do",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-10-trang-18-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "rơi tự do",
+        "giây cuối cùng",
+        "độ cao thả rơi",
+        "hòn sỏi"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 10: Sự rơi tự do. Bài tập thả hòn sỏi từ gác cao, giây cuối cùng rơi được 15 m, g = 9,8 m/s2. Yêu cầu tính độ cao điểm thả. Phương pháp là lấy hiệu quãng đường rơi t giây và (t - 1) giây để tìm t, rồi tính h = gt^2/2."
+    },
+    "raw_data": {
+      "raw_problem": "Thả một hòn sỏi từ trên gác cao xuống đất. Trong giây cuối cùng hòn sỏi rơi được quãng đường $15\\ \\text{m}$. Tính độ cao của điểm từ đó bắt đầu thả rơi hòn sỏi. Lấy $g = 9,8\\ \\text{m/s}^2$.",
+      "official_solution": "Gọi $h$ là độ cao của điểm từ đó bắt đầu thả hòn sỏi, $t$ là thời gian rơi, $h_1$ là quãng đường vật rơi trong thời gian $(t - 1)$ (s) ta có: $h - h_1 = 15\\ \\text{m} \\Rightarrow \\frac{gt^2}{2} - \\frac{g(t - 1)^2}{2} = 15 \\Rightarrow gt - \\frac{g}{2} = 15 \\Rightarrow t \\approx 2\\ \\text{s}$ (chính xác $t = \\frac{15}{9,8} + 0,5 \\approx 2,03\\ \\text{s}$). Suy ra: $h = \\frac{gt^2}{2} \\approx 20\\ \\text{m}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quãng đường giây cuối $\\Delta s = gt - \\frac{g}{2}$ cho phép tìm thời gian rơi $t$, từ đó tính độ cao $h = \\frac{gt^2}{2}$.",
+      "final_answer": "Độ cao thả rơi $h \\approx 20\\ \\text{m}$ (thời gian rơi $t \\approx 2\\ \\text{s}$).",
+      "strategy_steps": [
+        "Bước 1: Viết $h = \\frac{gt^2}{2}$ và $h_1 = \\frac{g(t - 1)^2}{2}$.",
+        "Bước 2: Lập $h - h_1 = 15\\ \\text{m}$ để tìm $t$.",
+        "Bước 3: Thay $t$ vào $h = \\frac{gt^2}{2}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Quãng đường trong giây cuối",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Lập phương trình tìm thời gian rơi",
+              "expected_outcome": "$\\frac{gt^2}{2} - \\frac{g(t - 1)^2}{2} = 15 \\Rightarrow gt - \\frac{g}{2} = 15 \\Rightarrow t \\approx 2\\ \\text{s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính độ cao",
+              "expected_outcome": "$h = \\frac{gt^2}{2} \\approx 20\\ \\text{m}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Coi $15\\ \\text{m}$ là toàn bộ độ cao thả rơi.",
+        "Dùng $h = 15 \\cdot t$ như chuyển động đều.",
+        "Làm tròn $t$ quá thô khiến $h$ sai lệch nhiều (nên giữ $t \\approx 2,03\\ \\text{s}$ để có $h \\approx 20\\ \\text{m}$)."
+      ]
+    }
+  }
+]

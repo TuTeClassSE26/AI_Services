@@ -1,0 +1,791 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B04_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-31-trang-25-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "biến thiên",
+        "đồ thị",
+        "hàm số",
+        "đạo hàm"
+      ],
+      "embedding_text": "Môn: Toán 12. Khảo sát sự biến thiên và vẽ đồ thị của các hàm số. Yêu cầu chính của bài toán là khảo sát sự biến thiên và vẽ đồ thị của hai hàm số. Phương pháp giải then chốt là sử dụng đạo hàm để xác định các khoảng đồng biến, nghịch biến và các cực trị."
+    },
+    "raw_data": {
+      "raw_problem": "Khảo sát sự biến thiên và vẽ đồ thị của các hàm số sau:\na) y = x ^{3} – 6x ^{2} + 9x;\nb) y = x ^{3} + 3x ^{2} + 6x + 4.",
+      "official_solution": "a) y = x ^{3} – 6x ^{2} + 9x\n1. Tập xác định: D = \\mathbb{R}.\n2. Sự biến thiên\nGiới hạn tại vô cực: \\underset{x \\to -\\infty}{\\lim}y=-\\infty; \\quad \\underset{x \\to +\\infty}{\\lim}y=+\\infty.\nTa có: y' = 3x ^{2} – 12x + 9\ny' = 0 \\Leftrightarrow 3x ^{2} – 12x + 9 = 0 \\Leftrightarrow x = 1 \\text{ hoặc } x = 3.\nTa có bảng biến thiên như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-31-trang-25-sbt-toan-12-tap-1.PNG]\nHàm số đồng biến trên các khoảng (−\\infty; 1) và (3; +\\infty).\nHàm số nghịch biến trên khoảng (1; 3).\nHàm số đạt cực đại tại x = 1 với y_{CĐ} = 4.\nHàm số đạt cực tiểu tại x = 3 với y_{CT} = 0.\n3. Đồ thị hàm số\nĐồ thị hàm số cắt trục tung tại điểm (0; 0).\nĐồ thị hàm số cắt trục hoành tại điểm (0; 0) và (3; 0).\nĐồ thị nhận điểm (2; 2) làm tâm đối xứng.\nTa có đồ thị hàm số như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-31-trang-25-sbt-toan-12-tap-1-1.PNG]\nb) y = x ^{3} + 3x ^{2} + 6x + 4\n1. Tập xác định: D = \\mathbb{R}.\n2. Sự biến thiên\nGiới hạn tại vô cực: \\underset{x \\to -\\infty}{\\lim}y=-\\infty; \\quad \\underset{x \\to +\\infty}{\\lim}y=+\\infty.\nTa có: y' = 3x ^{2} + 6x + 6 = 3(x ^{2} + 2x + 1) + 3 = 3(x + 1)^{2} + 3 > 0 \\text{ với mọi } x.\nTa có bảng biến thiên như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-31-trang-25-sbt-toan-12-tap-1-2.PNG]\nHàm số đồng biến trên \\mathbb{R}.\nHàm số không có cực trị.\n3. Đồ thị hàm số\nĐồ thị hàm số cắt trục tung tại điểm (0; 4).\nĐồ thị hàm số cắt trục hoành tại điểm (−1; 0).\nĐồ thị hàm số có tâm đối xứng là điểm (−1; 0).\nĐồ thị hàm số như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-31-trang-25-sbt-toan-12-tap-1-3.PNG]"
+    },
+    "distilled_rubric": {
+      "core_concept": "Khảo sát sự biến thiên của hàm số và vẽ đồ thị.",
+      "final_answer": "$a)$ Hàm số đồng biến trên các khoảng (−\\infty; 1) và (3; +\\infty), nghịch biến trên (1; 3), cực đại tại x = 1, cực tiểu tại x = 3; $b)$ Hàm số đồng biến trên \\mathbb{R}, không có cực trị.",
+      "strategy_steps": [
+        "Bước 1: Xác định tập xác định của hàm số.",
+        "Bước 2: Tính đạo hàm và tìm các điểm cực trị.",
+        "Bước 3: Lập bảng biến thiên.",
+        "Bước 4: Vẽ đồ thị hàm số."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Khảo sát sự biến thiên và vẽ đồ thị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a: Tập xác định",
+              "expected_outcome": "D = \\mathbb{R}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý a: Sự biến thiên",
+              "expected_outcome": "Hàm số đồng biến trên (−\\infty; 1) và (3; +\\infty), nghịch biến trên (1; 3)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý a: Cực trị",
+              "expected_outcome": "Cực đại tại x = 1, cực tiểu tại x = 3",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý b: Tập xác định",
+              "expected_outcome": "D = \\mathbb{R}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Kiểm tra ý b: Sự biến thiên",
+              "expected_outcome": "Hàm số đồng biến trên \\mathbb{R}, không có cực trị",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không xác định đúng tập xác định của hàm số.",
+        "Nhầm lẫn trong việc tính đạo hàm.",
+        "Sai sót trong việc lập bảng biến thiên."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B04_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-32-trang-25-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "biến thiên",
+        "đồ thị",
+        "hàm số",
+        "tiệm cận",
+        "đạo hàm"
+      ],
+      "embedding_text": "Môn: Toán 12. Khảo sát sự biến thiên và vẽ đồ thị của hàm số. Yêu cầu khảo sát sự biến thiên và vẽ đồ thị của hai hàm số. Phương pháp giải then chốt là sử dụng đạo hàm và giới hạn."
+    },
+    "raw_data": {
+      "raw_problem": "Khảo sát sự biến thiên và vẽ đồ thị của các hàm số sau:\na) $y=\\frac{3x+5}{x+2}$ ;\nb) $y=\\frac{2x−1}{x−1}.$",
+      "official_solution": "a) $y=\\frac{3x+5}{x+2}$\n1. Tập xác định: D = ℝ\\{−2}.\n2. Sự biến thiên\nGiới hạn tại vô cực:\n$\\underset{x−∞}{lim}y=3;$ $\\underset{x+∞}{lim}y=3$\nDo đó, đường thẳng y = 3 là đường tiệm cận ngang của đồ thị hàm số.\n$\\underset{x−2^{+}}{lim}y=\\underset{x−2^{+}}{lim}\\frac{3x+5}{x+2}=−∞$ ; $\\underset{x−2^{−}}{lim}y=\\underset{x−2^{−}}{lim}\\frac{3x+5}{x+2}=+∞$ .\nDo đó, đường thẳng x = −2 là đường tiệm cận đứng của đồ thị hàm số.\nTa có: y ' = $\\frac{1}{(x+2)^{2}}$  > 0, với mọi x ∈ D.\nTa có bảng biến thiên như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-32-trang-25-sbt-toan-12-tap-1.PNG]\nHàm số đồng biến trên khoảng (−∞; −2) và (−2; +∞).\n2. Đồ thị hàm số\nĐồ thị cắt trục tung tại điểm $(0;\\frac{5}{2})$ .\nĐồ thị cắt trục hoành tại điểm $(−\\frac{5}{3};0)$ .\nĐồ thị có tâm đối xứng là điểm (−2; 3).\nHai trục đối xứng của đồ thị hàm số là hai đường phân giác của các góc tạo bởi hai đường tiệm cận.\nĐồ thị hàm số như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-32-trang-25-sbt-toan-12-tap-1-2.PNG]\nb) $y=\\frac{2x−1}{x−1}$\n1. Tập xác định: D = ℝ\\{1}.\n2. Sự biến thiên\nGiới hạn tại vô cực:\n$\\underset{x−∞}{lim}y=2;$   $\\underset{x+∞}{lim}y=2$\nDo đó, đường thẳng y = 2 là đường tiệm cận ngang của đồ thị hàm số.\n$\\underset{x−1^{+}}{lim}y=\\underset{x−1^{+}}{lim}\\frac{2x−1}{x−1}=+∞$ ; $\\underset{x−1^{−}}{lim}y=\\underset{x−1^{−}}{lim}\\frac{2x−1}{x−1}=−∞$ .\nDo đó, đường thẳng x = 1 là đường tiệm cận đứng của đồ thị hàm số.\nTa có: y ' = $\\frac{−1}{(x−1)^{2}}$  > 0, với mọi x ∈ D.\nTa có bảng biến thiên như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-32-trang-25-sbt-toan-12-tap-1-3.PNG]\nHàm số nghịch biến trên các khoảng (−∞; 1) và (1; +∞).\n3. Đồ thị hàm số\nĐồ thị hàm số cắt trục tung tại điểm (0; 1).\nĐồ thị hàm số cắt trục hoành tại điểm $(\\frac{1}{2};0)$ .\nĐồ thị hàm số có tâm đối xứng là điểm (1; 2).\nHai trục đối xứng của đồ thị hàm số là hai đường phân giác của các góc tạo bởi hai đường tiệm cận.\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-32-trang-25-sbt-toan-12-tap-1-4.PNG]"
+    },
+    "distilled_rubric": {
+      "core_concept": "Khảo sát sự biến thiên và vẽ đồ thị hàm số.",
+      "final_answer": "$a)$ Đồ thị hàm số $y=\\frac{3x+5}{x+2}$ có tiệm cận ngang y=3, tiệm cận đứng x=-2; $b)$ Đồ thị hàm số $y=\\frac{2x−1}{x−1}$ có tiệm cận ngang y=2, tiệm cận đứng x=1.",
+      "strategy_steps": [
+        "Bước 1: Xác định tập xác định của hàm số.",
+        "Bước 2: Tính giới hạn tại vô cực để tìm tiệm cận ngang.",
+        "Bước 3: Tính giới hạn tại các điểm không xác định để tìm tiệm cận đứng.",
+        "Bước 4: Tính đạo hàm để xác định tính đơn điệu.",
+        "Bước 5: Vẽ bảng biến thiên.",
+        "Bước 6: Xác định các điểm cắt trục và tâm đối xứng.",
+        "Bước 7: Vẽ đồ thị hàm số."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Khảo sát sự biến thiên và vẽ đồ thị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định tập xác định cho hàm số $y=\\frac{3x+5}{x+2}$",
+              "expected_outcome": "D = ℝ\\{−2}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giới hạn tại vô cực cho hàm số $y=\\frac{3x+5}{x+2}$",
+              "expected_outcome": "$\\underset{x−∞}{lim}y=3$ và $\\underset{x+∞}{lim}y=3$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính giới hạn tại x=-2 cho hàm số $y=\\frac{3x+5}{x+2}$",
+              "expected_outcome": "$\\underset{x−2^{+}}{lim}y=−∞$ và $\\underset{x−2^{−}}{lim}y=+∞$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính đạo hàm cho hàm số $y=\\frac{3x+5}{x+2}$",
+              "expected_outcome": "y' = $\\frac{1}{(x+2)^{2}}$ > 0",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Xác định tập xác định cho hàm số $y=\\frac{2x−1}{x−1}$",
+              "expected_outcome": "D = ℝ\\{1}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Tính giới hạn tại vô cực cho hàm số $y=\\frac{2x−1}{x−1}$",
+              "expected_outcome": "$\\underset{x−∞}{lim}y=2$ và $\\underset{x+∞}{lim}y=2$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 7,
+              "name": "Tính giới hạn tại x=1 cho hàm số $y=\\frac{2x−1}{x−1}$",
+              "expected_outcome": "$\\underset{x−1^{+}}{lim}y=+∞$ và $\\underset{x−1^{−}}{lim}y=−∞$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 8,
+              "name": "Tính đạo hàm cho hàm số $y=\\frac{2x−1}{x−1}$",
+              "expected_outcome": "y' = $\\frac{−1}{(x−1)^{2}}$ < 0",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không xác định đúng tập xác định của hàm số.",
+        "Tính sai giới hạn tại vô cực.",
+        "Nhầm lẫn trong việc xác định tiệm cận đứng.",
+        "Không vẽ đúng bảng biến thiên.",
+        "Bỏ sót các điểm cắt trục."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B04_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-33-trang-25-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Khảo sát sự biến thiên và vẽ đồ thị của các hàm số sau:\n\na)  $y=\\frac{x^{2}−4x+8}{x−2};$\nb)  $y=\\frac{2x^{2}+3x−5}{x+1}.$",
+      "official_solution": "a) $y=\\frac{x^{2}−4x+8}{x−2}$\n1. Tập xác định: D = ℝ\\{2\\}.\n2. Sự biến thiên\nTa có: y = x – 2 + $\\frac{4}{x−2}$ .\nGiới hạn tại vô cực:\n$\\underset{x−∞}{lim}y=−∞;$ $\\underset{x+∞}{lim}y=+∞$ .\nDo đó, đồ thị hàm số không có tiệm cận ngang.\n$\\underset{x2^{+}}{lim}y=\\underset{x2^{+}}{lim}\\frac{x^{2}−4x+8}{x−2}=+∞$ ; $\\underset{x2^{−}}{lim}y=\\underset{x2^{−}}{lim}\\frac{x^{2}−4x+8}{x−2}=−∞$ .\nDo đó, đường thẳng x = 2 là tiệm cận đứng của đồ thị hàm số.\n$\\underset{x+∞}{lim}y−(x−2)=\\underset{x+∞}{lim}x–2+\\frac{4}{x−2}−(x−2)=\\underset{x+∞}{lim}\\frac{4}{x−2}=0.$\nDo đó, đường thẳng y = x – 2 là đường tiệm cận xiên của đồ thị hàm số.\nTa có: y ' =  $\\frac{x^{2}−4x}{x−2^{2}}$\ny ' = 0 ⇔ $\\frac{x^{2}−4x}{x−2^{2}}$ = 0 ⇔ x = 0 hoặc x = 4.\nHàm số đồng biến trên các khoảng (−∞; 0) và (4; +∞).\nHàm số nghịch biến trên các khoảng (0; 2) và (2; 4).\nHàm số đạt cực đại tại x = 0 và y _{CĐ} = −4.\nHàm số đạt cực tiểu tại x = 4 và y _{CT} = 4.\n3. Đồ thị hàm số\nĐồ thị hàm số cắt trục tung tại điểm (0; −4).\nĐồ thị hàm số không cắt trục hoành.\nTâm đối xứng của đồ thị hàm số là điểm (2; 0).\nHai trục đối xứng của đồ thị hàm số là hai đường phân giác của các góc tạo bởi hai đường tiệm cận.\n\nb)  $y=\\frac{2x^{2}+3x−5}{x+1}$\n1. Tập xác định: D = ℝ\\{−1\\}.\n2. Sự biến thiên\nTa có: y = 2x + 1 − $\\frac{6}{x+1}$ .\nGiới hạn tại vô cực:\n$\\underset{x−∞}{lim}y=−∞;$   $\\underset{x+∞}{lim}y=+∞$ .\nDo đó, đồ thị hàm số không có tiệm cận ngang.\n$\\underset{x−1^{+}}{lim}y=\\underset{x−1^{+}}{lim}\\frac{2x^{2}+3x−5}{x+1}=−∞$ ; $\\underset{x−1^{−}}{lim}y=\\underset{x−1^{−}}{lim}\\frac{2x^{2}+3x−5}{x+1}=+∞$ .\nDo đó, đường thẳng x = −1 là tiệm cận đứng của đồ thị hàm số.\n$\\underset{x+∞}{lim}y−(2x+1)=\\underset{x+∞}{lim}2x+1−\\frac{6}{x+1}−(2x+1)=\\underset{x+∞}{lim}\\frac{−6}{x+1}=0.$\nDo đó, đường thẳng y = 2x + 1 là đường tiệm cận xiên của đồ thị hàm số.\nTa có: y ' = $\\frac{2x^{2}+4x+8}{x+1^{2}}$  =   $\\frac{2x+1^{2}+6}{x+1^{2}}$ > 0, với mọi x ≠ −1.\nBảng biến thiên của hàm số như sau:\nĐồ thị hàm số cắt trục tung tại điểm (0; −5).\nĐồ thị hàm số cách trục hoành tại điểm $−\\frac{5}{2};0$  và (1; 0).\nĐồ thị hàm số có tâm đối xứng là điểm (−1; −1).\nHai trục đối xứng của đồ thị là hai đường phân giác của các góc tạo bởi hai đường tiệm cận."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khảo sát sự biến thiên và vẽ đồ thị hàm số.",
+      "final_answer": "$a)$ Đồ thị hàm số không có tiệm cận ngang, tiệm cận đứng tại x = 2, tiệm cận xiên y = x - 2; $b)$ Đồ thị hàm số không có tiệm cận ngang, tiệm cận đứng tại x = -1, tiệm cận xiên y = 2x + 1.",
+      "strategy_steps": [
+        "Bước 1: Xác định tập xác định của hàm số.",
+        "Bước 2: Khảo sát sự biến thiên của hàm số.",
+        "Bước 3: Vẽ đồ thị hàm số."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Khảo sát sự biến thiên và vẽ đồ thị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a: Tập xác định",
+              "expected_outcome": "D = ℝ\\{2\\}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý a: Tiệm cận",
+              "expected_outcome": "Tiệm cận đứng tại x = 2, tiệm cận xiên y = x - 2.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý a: Cực trị",
+              "expected_outcome": "Cực đại tại x = 0, y = -4; Cực tiểu tại x = 4, y = 4.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý b: Tập xác định",
+              "expected_outcome": "D = ℝ\\{-1\\}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Kiểm tra ý b: Tiệm cận",
+              "expected_outcome": "Tiệm cận đứng tại x = -1, tiệm cận xiên y = 2x + 1.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Kiểm tra ý b: Cực trị",
+              "expected_outcome": "Không có cực trị.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc xác định tập xác định của hàm số.",
+        "Quên kiểm tra các giới hạn tại vô cực.",
+        "Không xác định đúng tiệm cận đứng và tiệm cận xiên."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "khảo sát sự biến thiên",
+        "vẽ đồ thị",
+        "tiệm cận",
+        "cực trị",
+        "hàm số"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số. Yêu cầu chính của bài toán là khảo sát sự biến thiên và vẽ đồ thị của hai hàm số. Phương pháp giải then chốt là khảo sát sự biến thiên và xác định các tiệm cận."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B04_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-34-trang-25-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "đạo hàm",
+        "biến thiên",
+        "đồ thị",
+        "cực trị"
+      ],
+      "embedding_text": "Môn: Toán 12. Khảo sát sự biến thiên và vẽ đồ thị của hàm số. Yêu cầu tìm các khoảng đồng biến, nghịch biến và các điểm cực trị của hàm số. Phương pháp giải then chốt là phân tích bảng biến thiên từ đồ thị đạo hàm."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm số y = f(x) có đạo hàm f'(x) xác định trên \\mathbb{R} và f'(x) có đồ thị như hình vẽ sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-34-trang-25-sbt-toan-12-tap-1.PNG]\nTìm các khoảng đồng biến, khoảng nghịch biến và các điểm cực trị của hàm số y = f(x).",
+      "official_solution": "Từ đồ thị hàm số f'(x), ta có bảng biến thiên của hàm số f(x) như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-34-trang-25-sbt-toan-12-tap-1-1.PNG]\nDo đó, hàm số f(x) đồng biến trên các khoảng (−\\infty; −1) và (2; +\\infty) và hàm số nghịch biến trên khoảng (−1; 2).\nHàm số đạt cực đại tại x = −1 và đạt cực tiểu tại x = 2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khảo sát sự biến thiên của hàm số thông qua đạo hàm.",
+      "final_answer": "$a)$ Hàm số đồng biến trên các khoảng (−\\infty; −1) và (2; +\\infty); $b)$ Hàm số nghịch biến trên khoảng (−1; 2); $c)$ Hàm số đạt cực đại tại x = −1; $d)$ Hàm số đạt cực tiểu tại x = 2.",
+      "strategy_steps": [
+        "Bước 1: Phân tích đồ thị của hàm số f'(x) để xác định các khoảng đồng biến và nghịch biến.",
+        "Bước 2: Xác định các điểm cực trị dựa trên dấu của f'(x)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích đồ thị đạo hàm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định khoảng đồng biến",
+              "expected_outcome": "Hàm số f(x) đồng biến trên các khoảng (−\\infty; −1) và (2; +\\infty)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định khoảng nghịch biến",
+              "expected_outcome": "Hàm số f(x) nghịch biến trên khoảng (−1; 2)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định điểm cực đại",
+              "expected_outcome": "Hàm số đạt cực đại tại x = −1",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Xác định điểm cực tiểu",
+              "expected_outcome": "Hàm số đạt cực tiểu tại x = 2",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các khoảng đồng biến và nghịch biến.",
+        "Không xác định đúng các điểm cực trị.",
+        "Quên kiểm tra dấu của f'(x) trong các khoảng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B04_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-35-trang-25-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "gia tốc",
+        "vận tốc",
+        "biến thiên",
+        "đồ thị",
+        "hàm số"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số. Yêu cầu chính của bài toán là lập bảng biến thiên của hàm vận tốc và xác định thời điểm vật chuyển động với vận tốc lớn nhất. Phương pháp giải then chốt là sử dụng đồ thị hàm số gia tốc."
+    },
+    "raw_data": {
+      "raw_problem": "Gia tốc a(t) của một vật chuyển động, t tính theo giây, từ giây thứ nhất đến giây thứ 5 là một hàm liên tục có đồ thị như hình sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-35-trang-25-sbt-toan-12-tap-1.PNG]\na) Lập bảng biến thiên của hàm vận tốc y = v(t) của vật, với t ∈ [1; 5].\nb) Tại thời điểm nào vật chuyển động với vận tốc lớn nhất?",
+      "official_solution": "a) Ta có: a(t) = v' (t).\nDo đó, từ đồ thị hàm số a(t), t ∈ [1; 5], ta có bảng biến thiên hàm vận tốc v(t) như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-35-trang-25-sbt-toan-12-tap-1-1.PNG]\nb) Từ bảng biến thiên, ta thấy vật chuyển động với vận tốc lớn nhất tại giây thứ ba (t = 3)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa gia tốc và vận tốc trong chuyển động.",
+      "final_answer": "$a)$ Bảng biến thiên của hàm vận tốc; $b)$ t = 3.",
+      "strategy_steps": [
+        "Bước 1: Xác định mối quan hệ giữa gia tốc và vận tốc.",
+        "Bước 2: Lập bảng biến thiên của hàm vận tốc dựa trên đồ thị gia tốc.",
+        "Bước 3: Phân tích bảng biến thiên để tìm thời điểm vật chuyển động với vận tốc lớn nhất."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập bảng biến thiên",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định mối quan hệ giữa a(t) và v(t)",
+              "expected_outcome": "a(t) = v' (t)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Lập bảng biến thiên của v(t)",
+              "expected_outcome": "Bảng biến thiên hoàn chỉnh của hàm vận tốc v(t)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định thời điểm vận tốc lớn nhất",
+              "expected_outcome": "t = 3",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa gia tốc và vận tốc.",
+        "Không lập bảng biến thiên đầy đủ.",
+        "Không phân tích đúng bảng biến thiên để tìm thời điểm lớn nhất."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B04_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-36-trang-26-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "diện tích tờ giấy",
+        "khảo sát sự biến thiên",
+        "kích thước tờ giấy",
+        "hàm số S(x)"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số. Yêu cầu chính của bài toán là tính diện tích tờ giấy theo chiều rộng x, khảo sát sự biến thiên của hàm số S(x) và tìm kích thước tối ưu của tờ giấy. Phương pháp giải then chốt là sử dụng đạo hàm để khảo sát sự biến thiên."
+    },
+    "raw_data": {
+      "raw_problem": "Một mẫu giấy in hình chữ nhật được thiết kế với vùng in có diện tích 300 cm ^{2} , lề trái và lề phải là 2 cm, lề trên và lề dưới là 3 cm. Gọi x (cm) là chiều rộng của tờ giấy.\na) Tính diện tích của tờ giấy theo x.\nb) Kí hiệu diện tích tờ giấy là S(x). Khảo sát sự biến thiên của hàm số y = S(x).\nc) Tìm kích thước của tờ giấy sao cho nguyên liệu giấy được sử dụng là ít nhất.",
+      "official_solution": "Theo đề, ta có: x (cm) là chiều rộng tờ giấy.\nGọi y (cm) là chiều dài tờ giấy.\nTheo giả thiết, ta có: chiều rộng vùng in là: x - 4 (cm).\nChiều dài cùng in là: y - 6 (cm).\nDiện tích vùng in là: (x - 4)(y - 6) = 300.\nSuy ra y = 6 + \\frac{300}{x-4} = \\frac{6x + 276}{x-4}.\na) Diện tích của tờ giấy được thiết kế là:\nS(x) = xy = \\frac{x(6x + 276)}{x - 4}.\nb) Khảo sát sự biến thiên của hàm số S(x):\n1. Tập xác định: D = (4; +\\infty).\n2. Sự biến thiên\nGiới hạn vô cực và giới hạn tại vô cực: \\underset{x \\to 4^{+}}{\\lim} S(x) = +\\infty, \\underset{x \\to +\\infty}{\\lim} S(x) = +\\infty.\nTa có: S(x) = 6x + 300 + \\frac{1200}{x - 4}.\nS' (x) = \\frac{6x - 4^{2} - 1200}{(x - 4)^{2}}.\nS' (x) = 0 \\Leftrightarrow x_{0} = 4 + 10\\sqrt{2}.\nTa có bảng biến thiên như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-36-trang-26-sbt-toan-12-tap-1.PNG]\nc) Kích thước của tờ giấy để nguyên liệu sử dụng ít nhất là khi chiều rộng x = 4 + 10\\sqrt{2}.\nKhi đó chiều dài y = 6 + \\frac{300}{x - 4} = 6 + \\frac{300}{4 + 10\\sqrt{2} - 4} = 6 + 15\\sqrt{2}.\nVậy kích thước của tờ giấy để nguyên liệu sử dụng ít nhất là chiều rộng bằng 4 + 10\\sqrt{2} cm, chiều dài bằng 6 + 15\\sqrt{2} cm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khảo sát sự biến thiên của hàm số và tối ưu hóa diện tích.",
+      "final_answer": "$a)$ S(x) = \\frac{x(6x + 276)}{x - 4}; $b)$ D = (4; +\\infty), S' (x) = 0 \\Rightarrow x_{0} = 4 + 10\\sqrt{2}; $c)$ Chiều rộng = 4 + 10\\sqrt{2} cm, chiều dài = 6 + 15\\sqrt{2} cm.",
+      "strategy_steps": [
+        "Bước 1: Tính diện tích tờ giấy theo x.",
+        "Bước 2: Khảo sát sự biến thiên của hàm số S(x).",
+        "Bước 3: Tìm kích thước tối ưu của tờ giấy."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Khảo sát hàm số và tối ưu hóa",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính diện tích tờ giấy theo x (ý a)",
+              "expected_outcome": "S(x) = \\frac{x(6x + 276)}{x - 4}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Khảo sát sự biến thiên của hàm số S(x) (ý b)",
+              "expected_outcome": "D = (4; +\\infty), S' (x) = 0 \\Rightarrow x_{0} = 4 + 10\\sqrt{2}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm kích thước tối ưu của tờ giấy (ý c)",
+              "expected_outcome": "Chiều rộng = 4 + 10\\sqrt{2} cm, chiều dài = 6 + 15\\sqrt{2} cm",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính diện tích tờ giấy.",
+        "Sai sót trong việc khảo sát sự biến thiên của hàm số.",
+        "Không xác định đúng tập xác định của hàm số."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B04_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-37-trang-26-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "chi phí sản xuất",
+        "hàm số",
+        "biến thiên",
+        "chi phí trung bình"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số. Yêu cầu khảo sát sự biến thiên của hàm số chi phí trung bình và tìm số lượng sản phẩm để chi phí trung bình là thấp nhất. Phương pháp giải then chốt là khảo sát hàm số và tìm cực trị."
+    },
+    "raw_data": {
+      "raw_problem": "Giả sử chi phí để sản xuất x sản phẩm của một nhà máy được cho bởi C(x) = 0,2x ^{2} + 10x + 5(triệu đồng). Khi đó, chi phí trung bình để sản xuất một đơn vị sản phẩm là  $fx=\\frac{C(x)}{x}.$\na) Khảo sát sự biến thiên của hàm số y = f(x).\nb) Số lượng sản phẩm cần sản xuất là bao nhiêu để chi phí trung bình là thấp nhất?",
+      "official_solution": "a) Ta có: $fx=\\frac{C(x)}{x}$  = 0,2x + 10 + \\frac{5}{x}  với x \\geq 1.\nf ' (x) = 0,2 –  \\frac{5}{x^{2}}.\nf ' (x) = 0 \\Leftrightarrow 0,2 – \\frac{5}{x^{2}}  = 0 \\Leftrightarrow x = 5 (do x \\geq 1).\nGiới hạn tại vô cực: \\underset{x \\to +\\infty}{\\lim}f(x)=+\\infty .\nTa có bảng biến thiên như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-37-trang-26-sbt-toan-12-tap-1.PNG]\nHàm số đồng biến trên khoảng (5; +\\infty), nghịch biến trên khoảng (1; 5).\nHàm số đạt cực đại tại x = 5 với f_{CT} = 12."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khảo sát sự biến thiên của hàm số và tìm cực trị.",
+      "final_answer": "$a)$ Hàm số đồng biến trên khoảng (5; +\\infty), nghịch biến trên khoảng (1; 5); $b)$ Số lượng sản phẩm cần sản xuất là 5.",
+      "strategy_steps": [
+        "Bước 1: Tính hàm chi phí trung bình $f(x)$.",
+        "Bước 2: Tính đạo hàm $f'(x)$ và tìm các điểm cực trị.",
+        "Bước 3: Khảo sát sự biến thiên của hàm số.",
+        "Bước 4: Xác định số lượng sản phẩm để chi phí trung bình là thấp nhất."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Khảo sát hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính hàm chi phí trung bình $f(x)$",
+              "expected_outcome": "$f(x) = 0,2x + 10 + \\frac{5}{x}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính đạo hàm $f'(x)$",
+              "expected_outcome": "$f'(x) = 0,2 - \\frac{5}{x^{2}}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải phương trình $f'(x) = 0$",
+              "expected_outcome": "$x = 5$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Khảo sát sự biến thiên",
+              "expected_outcome": "Hàm số đồng biến trên khoảng (5; +\\infty), nghịch biến trên khoảng (1; 5)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Tìm số lượng sản phẩm tối ưu",
+              "expected_outcome": "$x = 5$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không tính đúng đạo hàm của hàm chi phí trung bình.",
+        "Bỏ qua các khoảng đồng biến và nghịch biến.",
+        "Không xác định đúng số lượng sản phẩm tối ưu."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B04_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-38-trang-26-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "diện tích tam giác",
+        "biến thiên hàm số",
+        "điểm cực tiểu"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số. Yêu cầu tính diện tích tam giác OBC theo t, khảo sát sự biến thiên của hàm số S(t) và tìm vị trí điểm B để diện tích tam giác OBC là nhỏ nhất. Phương pháp giải then chốt là khảo sát sự biến thiên của hàm số."
+    },
+    "raw_data": {
+      "raw_problem": "Cho điểm A(3;2 ) trên mặt phẳng tọa độ. Một đường thẳng đi qua A cắt trục hoành tại B, cắt trục tung tại C tạo thành một tam giác OBC nằm trong góc phần tư thứ nhấ, với O là gốc tọa độ.\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-38-trang-26-sbt-toan-12-tap-1.PNG]\na) Biết hoành độ điểm B là x = t với t > 3. Tính diện tích tam giác OBC theo t. Kí hiệu diện tích này là S(t).\nb) Khảo sát sự biến thiên của hàm số S(t).\nc) Tìm vị trí điểm B để diện tích tam giác OBC là nhỏ nhất.",
+      "official_solution": "a) Ta có: B(t; 0).\nSuy ra \\overrightarrow{AB} = (t - 3; -2).\nPhương trình đường thẳng AB là: \\frac{x-3}{t-3}=\\frac{y-2}{-2} hay y = 2 - \\frac{2}{t-3}(x-3).\nSuy ra điểm C có tung độ y_{C} = 2 + \\frac{6}{t-3}.\nVậy C(0; 2 + \\frac{6}{t-3}).\nTa có: OB = \\sqrt{(t-0)^{2}+(0-0)^{2}} = t.\nOC = \\sqrt{(0-0)^{2}+(2 + \\frac{6}{t-3}-0)^{2}} = \\frac{2t}{t-3}.\nDiện tích tam giác OBC là S(t) = \\frac{1}{2} \\cdot OB \\cdot OC = \\frac{1}{2} \\cdot t \\cdot \\frac{2t}{t-3} = \\frac{t^{2}}{t-3}.\nb) Khảo sát sự biến thiên của hàm số S(t) = \\frac{t^{2}}{t-3}.\n1. Tập xác định: D = (3; +\\infty).\n2. Sự biến thiên\nGiới hạn tại vô cực, giới hạn vô cực:\n\\underset{t \\to 3^{+}}{lim}S(t)=+\\infty; \\underset{t \\to +\\infty}{lim}S(t)=+\\infty.\nTa có: S(t) = t + 3 + \\frac{9}{t-3}.\nS'(t) = 1 - \\frac{9}{(t-3)^{2}}.\nS'(t) = 0 \\Leftrightarrow 1 - \\frac{9}{(t-3)^{2}} = 0 \\Leftrightarrow t = 6 (do t > 3).\nTa có bảng biến thiên như sau:\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-38-trang-26-sbt-toan-12-tap-1-1.PNG]\nHàm số đạt cực tiểu tại t = 6 và y_{CT} = 12.\nc) Dựa vào bảng biến thiên ở phần b, ta thấy để diện tích tam giác OBC có diện tích nhỏ nhất thì B(6; 0)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Diện tích tam giác và khảo sát sự biến thiên của hàm số.",
+      "final_answer": "$a)$ S(t) = \\frac{t^{2}}{t-3}; $b)$ Hàm số S(t) đạt cực tiểu tại t = 6 và y_{CT} = 12; $c)$ B(6; 0).",
+      "strategy_steps": [
+        "Bước 1: Tính diện tích tam giác OBC theo t.",
+        "Bước 2: Khảo sát sự biến thiên của hàm số S(t).",
+        "Bước 3: Tìm vị trí điểm B để diện tích tam giác OBC là nhỏ nhất."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính diện tích tam giác và khảo sát hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính diện tích tam giác OBC theo t (ý a)",
+              "expected_outcome": "S(t) = \\frac{t^{2}}{t-3}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Khảo sát sự biến thiên của hàm số S(t) (ý b)",
+              "expected_outcome": "Hàm số S(t) đạt cực tiểu tại t = 6 và y_{CT} = 12",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm vị trí điểm B để diện tích tam giác OBC là nhỏ nhất (ý c)",
+              "expected_outcome": "B(6; 0)",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính diện tích tam giác.",
+        "Sai sót trong việc khảo sát sự biến thiên của hàm số.",
+        "Không xác định đúng vị trí điểm B để diện tích tam giác là nhỏ nhất."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B04_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-39-trang-26-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một quần thể cá được nuôi trong một hồ nhân tạo lúc ban đầu có 80 000 con. Sau t năm, số lượng quần thể cá nói trên được xác định bởi N(t) = \\frac{204+3t}{1+0,05t}  (nghìn con). a) Khảo sát sự biến thiên của hàm số y = N(t). b) Số lượng tối đa có thể có của quần thể cá là bao nhiêu?",
+      "official_solution": "a) Khảo sát sự biến thiên của hàm số y = N(t). 1. Tập xác định: [0; +\\infty). 2. Sự biến thiên Ta có: N(t) = \\frac{204+3t}{1+0,05t} N ' (t) = \\frac{56}{1+0,05t^{2}}>0  với mọi t \\geq 0. Hàm số đồng biến trên khoảng (0; +\\infty). Hàm số không có cực trị. Giới hạn tại vô cực: \\underset{t \\to +\\infty}{lim}N(t) = 1200. Bảng biến thiên: [Hình vẽ: ../sbt-toan-12-kn/images/bai-1-39-trang-26-sbt-toan-12-tap-1.PNG] b) Số lượng tối đa có thể có của quần thể cá là 1 200 000 con."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khảo sát sự biến thiên của hàm số và giới hạn tại vô cực.",
+      "final_answer": "$a)$ Hàm số đồng biến trên khoảng (0; +\\infty) và giới hạn tại vô cực là 1200; $b)$ Số lượng tối đa có thể có của quần thể cá là 1 200 000 con.",
+      "strategy_steps": [
+        "Bước 1: Xác định tập xác định của hàm số N(t).",
+        "Bước 2: Tính đạo hàm N'(t) và khảo sát dấu của nó để xác định tính đơn điệu.",
+        "Bước 3: Tính giới hạn của N(t) khi t tiến tới vô cực.",
+        "Bước 4: Kết luận về số lượng tối đa của quần thể cá."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Khảo sát sự biến thiên của hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định tập xác định",
+              "expected_outcome": "[0; +\\infty)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính đạo hàm và khảo sát dấu",
+              "expected_outcome": "N'(t) = \\frac{56}{1+0,05t^{2}}>0",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính giới hạn tại vô cực",
+              "expected_outcome": "\\underset{t \\to +\\infty}{lim}N(t) = 1200",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kết luận về số lượng tối đa",
+              "expected_outcome": "1 200 000 con",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không xác định đúng tập xác định của hàm số.",
+        "Nhầm lẫn trong việc tính đạo hàm.",
+        "Không tính đúng giới hạn tại vô cực."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "khảo sát sự biến thiên",
+        "hàm số",
+        "đạo hàm",
+        "giới hạn",
+        "quần thể cá"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số. Yêu cầu chính của bài toán là khảo sát sự biến thiên của hàm số N(t) và tìm số lượng tối đa của quần thể cá. Phương pháp giải then chốt là khảo sát dấu của đạo hàm và tính giới hạn."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B04_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-40-trang-27-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "thể tích",
+        "khảo sát sự biến thiên",
+        "hàm số",
+        "đồ thị",
+        "hình hộp chữ nhật"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số. Yêu cầu chính của bài toán là tính thể tích khối bưu kiện và khảo sát sự biến thiên của hàm số thể tích. Phương pháp giải then chốt là sử dụng đạo hàm để khảo sát sự biến thiên."
+    },
+    "raw_data": {
+      "raw_problem": "Một khối bưu kiện hình hộp chữ nhật được quy định về kích cỡ như sau: tổng chiều dài và chu vi thiết diện ngang (hình vuông) là 240 cm. Gọi x là độ dài cạnh của thiết diện ngang. a) Tính thể tích của khối bưu kiện theo x. b) Kí hiệu V(x) là thể tích của khối bưu kiện. Khảo sát sự biến thiên của hàm số y = V(x).",
+      "official_solution": "a) Chu vi thiết diện ngang là: 4x (cm). Chiều dài của khối bưu kiện là: 240 – 4x (cm). Do đó, thể tích của khối bưu kiện là: V(x) = (240 – 4x)x^{2} (cm^{3}). b) Khảo sát sự biến thiên của hàm số y = V(x). 1. Tập xác định là: (0; 60). 2. Sự biến thiên: Ta có: V'(x) = 480x - 12x^{2}. V'(x) = 0 ⇔ x = 40 (do x > 0). Hàm số đồng biến trên khoảng (0; 40), nghịch biến trên khoảng (40; 60). Hàm số đạt cực đại tại x = 40 với V_{CĐ} = 128000 (cm^{3})."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khảo sát sự biến thiên của hàm số thông qua đạo hàm.",
+      "final_answer": "$a)$ V(x) = (240 - 4x)x^{2}; $b)$ Hàm số đồng biến trên (0; 40), nghịch biến trên (40; 60), đạt cực đại tại x = 40 với V_{CĐ} = 128000 (cm^{3}).",
+      "strategy_steps": [
+        "Bước 1: Tính thể tích V(x) theo x.",
+        "Bước 2: Tính đạo hàm V'(x) và tìm các điểm cực trị.",
+        "Bước 3: Xác định khoảng đồng biến và nghịch biến.",
+        "Bước 4: Vẽ bảng biến thiên và xác định giá trị cực đại."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Khảo sát sự biến thiên của hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính thể tích V(x)",
+              "expected_outcome": "V(x) = (240 - 4x)x^{2}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính đạo hàm V'(x)",
+              "expected_outcome": "V'(x) = 480x - 12x^{2}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm điểm cực trị",
+              "expected_outcome": "x = 40",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Xác định khoảng đồng biến và nghịch biến",
+              "expected_outcome": "Đồng biến trên (0; 40), nghịch biến trên (40; 60)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Tính giá trị cực đại",
+              "expected_outcome": "V_{CĐ} = 128000 (cm^{3})",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính thể tích V(x).",
+        "Không xác định đúng tập xác định của hàm số.",
+        "Sai sót trong việc tính đạo hàm và tìm điểm cực trị."
+      ]
+    }
+  }
+]

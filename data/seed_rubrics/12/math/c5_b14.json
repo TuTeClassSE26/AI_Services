@@ -1,0 +1,477 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B14_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-1-trang-24-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 14: Phương trình mặt phẳng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho ba điểm A(1; 0; −3), B(2; 1; 0), C(3; 2; 1). Viết phương trình mặt phẳng (ABC)",
+      "official_solution": "Ta có: $\\overrightarrow{AB}$  = (1; 1; 3), $\\overrightarrow{AC}$  = (2; 2; 4). $\\overrightarrow{n}=\\overrightarrow{AB},\\overrightarrow{AC}$  = $1324;3142;1122$ = (−2; 2; 0) = −2(1; −1; 0). $\\overrightarrow{n}$  = (1; −1; 0) chính là vectơ pháp tuyến của mặt phẳng (ABC). Phương trình mặt phẳng (ABC) là: 1(x – 1) – 1(y – 0) + 0(z + 3) = 0 hay x – y – 1 = 0."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình mặt phẳng trong không gian",
+      "final_answer": "$a)$ x - y - 1 = 0",
+      "strategy_steps": [
+        "Bước 1: Tính các vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$ từ các điểm A, B, C.",
+        "Bước 2: Tính vectơ pháp tuyến $\\overrightarrow{n}$ bằng tích có hướng của $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$.",
+        "Bước 3: Sử dụng vectơ pháp tuyến và một điểm trong mặt phẳng để viết phương trình mặt phẳng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính phương trình mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính vectơ $\\overrightarrow{AB}$",
+              "expected_outcome": "(1; 1; 3)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính vectơ $\\overrightarrow{AC}$",
+              "expected_outcome": "(2; 2; 4)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính vectơ pháp tuyến $\\overrightarrow{n}$",
+              "expected_outcome": "(1; -1; 0)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Viết phương trình mặt phẳng",
+              "expected_outcome": "x - y - 1 = 0",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính vectơ pháp tuyến.",
+        "Sai sót trong việc viết phương trình mặt phẳng.",
+        "Không sử dụng đúng các điểm A, B, C để tính toán."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình mặt phẳng",
+        "vectơ pháp tuyến",
+        "không gian Oxyz"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 14: Phương trình mặt phẳng. Yêu cầu chính của bài toán là viết phương trình mặt phẳng đi qua ba điểm A, B, C. Phương pháp giải then chốt là tính vectơ pháp tuyến và sử dụng nó để viết phương trình mặt phẳng."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B14_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-2-trang-24-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 14: Phương trình mặt phẳng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho ba điểm A(2; 0; 0), B(0; −3; 0), C(0; 0; 1). Viết phương trình mặt phẳng (ABC).",
+      "official_solution": "Ta có: A(2; 0; 0), B(0; −3; 0), C(0; 0; 1) nên phương trình mặt phẳng (ABC) viết theo phương trình mặt phẳng đoạn chắn là: \\frac{x}{2}+\\frac{y}{−3}+\\frac{z}{1}=1."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình mặt phẳng trong không gian.",
+      "final_answer": "$a)$ \\frac{x}{2}+\\frac{y}{−3}+\\frac{z}{1}=1$.",
+      "strategy_steps": [
+        "Bước 1: Xác định tọa độ của các điểm A, B, C.",
+        "Bước 2: Sử dụng công thức phương trình mặt phẳng để viết phương trình mặt phẳng (ABC)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương trình mặt phẳng qua ba điểm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định tọa độ các điểm A, B, C",
+              "expected_outcome": "A(2; 0; 0), B(0; −3; 0), C(0; 0; 1)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết phương trình mặt phẳng (ABC)",
+              "expected_outcome": "\\frac{x}{2}+\\frac{y}{−3}+\\frac{z}{1}=1",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn tọa độ của các điểm A, B, C.",
+        "Sử dụng sai công thức viết phương trình mặt phẳng."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình mặt phẳng",
+        "điểm trong không gian",
+        "toán 12"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Phương trình mặt phẳng. Yêu cầu chính của bài toán: Viết phương trình mặt phẳng (ABC) qua ba điểm A, B, C. Phương pháp giải then chốt: Sử dụng công thức phương trình mặt phẳng qua ba điểm."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B14_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-3-trang-24-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 14: Phương trình mặt phẳng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho mặt phẳng (\\alpha): x – 2y – 2z + 9 = 0 và điểm A(2; −1; 3). a) Tính khoảng cách từ A đến mặt phẳng (\\alpha). b) Viết phương trình mặt phẳng (\\beta) đi qua A và song song với (\\alpha).",
+      "official_solution": "a) Khoảng cách từ A đến mặt phẳng (\\alpha) là: $d(A,\\alpha)=\\frac{2−2.(−1)−2.3+9}{\\sqrt{1^{2}+−2^{2}+−2^{2}}}$ = $\\frac{7}{3}$. b) Phương trình mặt phẳng (\\beta) đi qua A và song song với (\\alpha) có vectơ pháp tuyến $\\overrightarrow{n_{\\beta}}=\\overrightarrow{n_{\\alpha}}$ = (1; −2; −2). Do đó, ta có phương trình mặt phẳng (\\beta) là: 1(x – 2) – 2(y + 1) – 2(z – 3) = 0 hay x – 2y – 2z + 2 = 0."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách từ một điểm đến mặt phẳng và phương trình mặt phẳng song song.",
+      "final_answer": "$a)$ \\frac{7}{3}; $b)$ x – 2y – 2z + 2 = 0.",
+      "strategy_steps": [
+        "Bước 1: Tính khoảng cách từ điểm A đến mặt phẳng (\\alpha) bằng công thức khoảng cách.",
+        "Bước 2: Xác định vectơ pháp tuyến của mặt phẳng (\\alpha) và viết phương trình mặt phẳng (\\beta) đi qua A và song song với (\\alpha)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính khoảng cách và viết phương trình mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khoảng cách từ A đến mặt phẳng (\\alpha)",
+              "expected_outcome": "$d(A,\\alpha)=\\frac{7}{3}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết phương trình mặt phẳng (\\beta) đi qua A và song song với (\\alpha)",
+              "expected_outcome": "Phương trình mặt phẳng (\\beta): x – 2y – 2z + 2 = 0",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính khoảng cách từ điểm đến mặt phẳng.",
+        "Không xác định đúng vectơ pháp tuyến của mặt phẳng song song."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "khoảng cách",
+        "mặt phẳng",
+        "phương trình mặt phẳng",
+        "song song"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 14: Phương trình mặt phẳng. Yêu cầu chính của bài toán là tính khoảng cách từ điểm A đến mặt phẳng (\\alpha) và viết phương trình mặt phẳng (\\beta) đi qua A và song song với (\\alpha). Phương pháp giải then chốt là sử dụng công thức khoảng cách và phương trình mặt phẳng."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B14_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-4-trang-24-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 14: Phương trình mặt phẳng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho hai điểm A(2; −1; 0), B(3; 1; 2) và mặt phẳng (α): x + 2y + 3z – 1 = 0.\na) Viết phương trình mặt phẳng (β) chứa A, B và song song với (α).\nb) Viết phương trình mặt phẳng (P) chứa A, B và song song với trục Ox.",
+      "official_solution": "a) Ta có: $\\overrightarrow{n_{α}}$ = (1; 2; 3), $\\overrightarrow{AB}$  = (1; 2; 2).\\nDo đó, $\\overrightarrow{n_{β}}=\\overrightarrow{n_{α}},\\overrightarrow{AB}=\\frac{2}{3};\\frac{2}{2};\\frac{1}{2}$  = (−2; 1; 0).\\nVậy phương trình mặt phẳng (β) là:\\n−2(x – 2) + 1(y + 1) + 0(z – 0) = 0\\n⇔ −2x + y + 5 = 0 hay 2x – y – 5 = 0.\\nb) Ta có: $\\overrightarrow{AB}$  = (1; 2; 2), $\\overrightarrow{i}$  = (1; 0; 0) ( $\\overrightarrow{i}$  là vectơ chỉ phương của Ox).\\nDo mặt phẳng (P) chứa A, B và (P) ∥ Ox nên mặt phẳng (P) có vectơ pháp tuyến là\\n$\\overrightarrow{n_{P}}=\\overrightarrow{AB},\\overrightarrow{i}=\\frac{2}{2};\\frac{1}{0};\\frac{1}{1}$  = (0; 2; −2) = 2(0; 1; −1).\\nPhương trình mặt phẳng (P) là:\\n0(x – 2) + 1(y + 1) – 1(z – 0) = 0 ⇔ y – z + 1 = 0."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình mặt phẳng trong không gian",
+      "final_answer": "$a)$ 2x - y - 5 = 0; $b)$ y - z + 1 = 0.",
+      "strategy_steps": [
+        "Bước 1: Tính vectơ pháp tuyến của mặt phẳng (α) và vectơ AB.",
+        "Bước 2: Sử dụng vectơ pháp tuyến để viết phương trình mặt phẳng (β) song song với (α).",
+        "Bước 3: Tính vectơ pháp tuyến cho mặt phẳng (P) song song với trục Ox và viết phương trình của nó."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Viết phương trình mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính vectơ pháp tuyến của mặt phẳng (α)",
+              "expected_outcome": "(1; 2; 3)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính vectơ AB",
+              "expected_outcome": "(1; 2; 2)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Viết phương trình mặt phẳng (β)",
+              "expected_outcome": "2x - y - 5 = 0",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Viết phương trình mặt phẳng (P)",
+              "expected_outcome": "y - z + 1 = 0",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa vectơ pháp tuyến và vectơ chỉ phương.",
+        "Không xác định đúng phương trình mặt phẳng song song với mặt phẳng đã cho.",
+        "Sai sót trong việc tính toán các hệ số trong phương trình mặt phẳng."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình mặt phẳng",
+        "vectơ pháp tuyến",
+        "song song",
+        "trục Ox"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 14: Phương trình mặt phẳng. Yêu cầu viết phương trình mặt phẳng chứa hai điểm và song song với mặt phẳng hoặc trục. Phương pháp giải then chốt là sử dụng vectơ pháp tuyến."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B14_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-5-trang-24-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 14: Phương trình mặt phẳng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho điểm H(3; 2; 4). a) Viết phương trình mặt phẳng (P) chứa điểm H và trục Oy. b) Viết phương trình mặt phẳng (Q) đi qua điểm H và cắt các trục tọa độ Ox, Oy, Oz lần lượt tại các điểm A, B, C (với A, B, C đều không trùng khớp với gốc tọa độ O) sao cho H là trực tâm tam giác ABC.",
+      "official_solution": "a) Ta có: $\\overrightarrow{OH}$  = (3; 2; 4), $\\overrightarrow{j}$  = (0; 1; 0) ( $\\overrightarrow{j}$  là vectơ chỉ phương của Oy). Vì mặt phẳng (P) chứa điểm H và trục Oy nên $\\overrightarrow{n_{P}}=\\overrightarrow{OH},\\overrightarrow{j}=2410;4300;3201$  = (−4; 0; 3). Vậy phương trình mặt phẳng (P) là: −4(x – 0) + 0(y – 0) +3(z – 0) = 0 ⇔ −4x + 3z = 0. b) Do H là trực tâm tam giác ABC nên OH ⊥ (ABC) ⇒ $\\overrightarrow{OH}$  = (3; 2; 4) là một vectơ pháp tuyến của mặt phẳng (ABC). Phương trình mặt phẳng (ABC) là: 3(x – 3) + 2(y – 2) + 4(z – 4) = 0 ⇔ 3x + 2y + 4z – 29 = 0."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình mặt phẳng trong không gian",
+      "final_answer": "$a)$ -4x + 3z = 0; $b)$ 3x + 2y + 4z - 29 = 0.",
+      "strategy_steps": [
+        "Bước 1: Xác định vectơ pháp tuyến cho mặt phẳng (P) chứa điểm H và trục Oy.",
+        "Bước 2: Viết phương trình mặt phẳng (P) dựa trên vectơ pháp tuyến đã tìm.",
+        "Bước 3: Xác định vectơ pháp tuyến cho mặt phẳng (Q) với H là trực tâm tam giác ABC.",
+        "Bước 4: Viết phương trình mặt phẳng (Q) dựa trên vectơ pháp tuyến đã tìm."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tìm phương trình mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm vectơ pháp tuyến cho mặt phẳng (P)",
+              "expected_outcome": "Vectơ pháp tuyến là (−4; 0; 3)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết phương trình mặt phẳng (P)",
+              "expected_outcome": "Phương trình là −4x + 3z = 0",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm vectơ pháp tuyến cho mặt phẳng (Q)",
+              "expected_outcome": "Vectơ pháp tuyến là (3; 2; 4)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Viết phương trình mặt phẳng (Q)",
+              "expected_outcome": "Phương trình là 3x + 2y + 4z - 29 = 0",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa vectơ pháp tuyến và vectơ chỉ phương.",
+        "Không xác định đúng các điểm cắt của mặt phẳng với các trục tọa độ."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình mặt phẳng",
+        "vectơ pháp tuyến",
+        "trực tâm tam giác",
+        "tọa độ không gian"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 14: Phương trình mặt phẳng. Yêu cầu chính của bài toán là viết phương trình mặt phẳng chứa điểm H và trục Oy, cũng như mặt phẳng đi qua H và cắt các trục tọa độ. Phương pháp giải then chốt là xác định vectơ pháp tuyến và viết phương trình mặt phẳng."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B14_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-6-trang-25-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 14: Phương trình mặt phẳng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, một máy phát sóng đặt tại vị trí A(1; 2; 1) và có bán kính phủ sóng là 2. Hỏi vùng phủ sóng trên mặt phẳng (Oxy) có bán kính bằng bao nhiêu?",
+      "official_solution": "Ta có khoảng cách từ điểm A đến mặt phẳng (Oxy) là h = d(A, (Oxy)) = 1. Bán kính đường tròn là giao tuyến của mặt cầu tâm A, bán kính bằng R = 2 với mặt phẳng (Oxy) là r = \\sqrt{R^{2}−1^{2}}=\\sqrt{3}. Vậy bán kính vùng phủ sóng trên mặt phẳng (Oxy) bằng \\sqrt{3}."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách từ điểm đến mặt phẳng và bán kính giao tuyến giữa mặt cầu và mặt phẳng.",
+      "final_answer": "$a)$ \\sqrt{3}$",
+      "strategy_steps": [
+        "Bước 1: Tính khoảng cách từ điểm A đến mặt phẳng (Oxy).",
+        "Bước 2: Sử dụng công thức bán kính giao tuyến giữa mặt cầu và mặt phẳng để tính bán kính vùng phủ sóng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính bán kính vùng phủ sóng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khoảng cách từ A đến (Oxy)",
+              "expected_outcome": "h = 1",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính bán kính giao tuyến",
+              "expected_outcome": "r = \\sqrt{3}",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính khoảng cách từ điểm đến mặt phẳng.",
+        "Sử dụng sai công thức tính bán kính giao tuyến."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "bán kính vùng phủ sóng",
+        "mặt phẳng Oxy",
+        "khoảng cách từ điểm đến mặt phẳng",
+        "giao tuyến mặt cầu và mặt phẳng"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 14: Phương trình mặt phẳng. Yêu cầu chính của bài toán là tính bán kính vùng phủ sóng trên mặt phẳng (Oxy). Phương pháp giải then chốt là tính khoảng cách từ điểm đến mặt phẳng và sử dụng công thức bán kính giao tuyến."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B14_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-7-trang-25-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 14: Phương trình mặt phẳng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, sàn của một căn phòng thuộc mặt phẳng (\\alpha): x + 2y + 2z – 1 = 0 và trần của căn phòng đó thuộc mặt phẳng (\\beta): x + 2y + 2z – 3 = 0. Hỏi chiều cao của căn phòng đó có đủ để kê một chiếc tủ có chiều cao bằng 1 hay không?",
+      "official_solution": "Ta có: phương trình mặt phẳng chứa mặt sàn căn phòng: x + 2y + 2z – 1 = 0. Phương trình mặt phẳng chứa trần căn phòng là: x + 2y + 2z – 3 = 0. Lấy điểm M(3; 0; 0) thuộc mặt phẳng trần căn phòng. Khoảng cách giữa mặt sàn và trần căn phòng là: d = \\frac{3−1}{\\sqrt{1^{2}+2^{2}+2^{2}}} = \\frac{2}{3} < 1 nên không thể kê được chiếc tủ có chiều cao bằng 1."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách giữa hai mặt phẳng trong không gian.",
+      "final_answer": "$a)$ Chiều cao của căn phòng không đủ để kê chiếc tủ; $b)$ Khoảng cách giữa mặt sàn và trần là \\frac{2}{3}.",
+      "strategy_steps": [
+        "Bước 1: Xác định phương trình của mặt phẳng sàn và mặt phẳng trần.",
+        "Bước 2: Tính khoảng cách giữa hai mặt phẳng.",
+        "Bước 3: So sánh khoảng cách với chiều cao của chiếc tủ."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính khoảng cách giữa hai mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định phương trình mặt phẳng sàn",
+              "expected_outcome": "Phương trình mặt phẳng sàn: x + 2y + 2z - 1 = 0",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định phương trình mặt phẳng trần",
+              "expected_outcome": "Phương trình mặt phẳng trần: x + 2y + 2z - 3 = 0",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính khoảng cách giữa hai mặt phẳng",
+              "expected_outcome": "Khoảng cách d = \\frac{2}{3}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "So sánh khoảng cách với chiều cao tủ",
+              "expected_outcome": "Chiều cao tủ không kê được vì \\frac{2}{3} < 1",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các phương trình mặt phẳng.",
+        "Tính sai khoảng cách giữa hai mặt phẳng.",
+        "Không so sánh đúng khoảng cách với chiều cao của chiếc tủ."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "mặt phẳng",
+        "khoảng cách",
+        "chiều cao",
+        "tủ",
+        "phương trình"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 14: Phương trình mặt phẳng. Yêu cầu chính của bài toán là tính khoảng cách giữa hai mặt phẳng và so sánh với chiều cao của chiếc tủ. Phương pháp giải then chốt là tính khoảng cách giữa hai mặt phẳng."
+    }
+  }
+]

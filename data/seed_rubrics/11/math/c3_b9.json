@@ -1,0 +1,379 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C03_B09_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 3: Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm",
+      "sub_topic": "Bài 9: Các số đặc trưng đo xu thế trung tâm",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-3-5-trang-50-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "số đặc trưng đo xu thế trung tâm",
+        "số trung bình ghép nhóm",
+        "giá trị đại diện",
+        "quãng đường cầu thủ"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 9: Các số đặc trưng đo xu thế trung tâm. Bài 3.5: Tính quãng đường trung bình một cầu thủ chạy trong trận bóng đá từ bảng ghép nhóm [2; 4), [4; 6), [6; 8), [8; 10), [10; 12)."
+    },
+    "raw_data": {
+      "raw_problem": "Quãng đường (km) các cầu thủ (không tính thủ môn) chạy trong một trận bóng đá tại giải ngoại hạng Anh được cho trong bảng thống kê sau:\n| Quãng đường | [2; 4) | [4; 6) | [6; 8) | [8; 10) | [10; 12) |\n| :--- | :---: | :---: | :---: | :---: | :---: |\n| Số cầu thủ | 2 | 5 | 6 | 9 | 3 |\nTính quãng đường trung bình một cầu thủ chạy trong trận đấu này.",
+      "official_solution": "Trong mỗi khoảng quãng đường, ta xác định giá trị đại diện là trung bình cộng của hai đầu mút:\n- Nhóm $[2; 4)$ có giá trị đại diện $c_1 = \\frac{2 + 4}{2} = 3$.\n- Nhóm $[4; 6)$ có giá trị đại diện $c_2 = \\frac{4 + 6}{2} = 5$.\n- Nhóm $[6; 8)$ có giá trị đại diện $c_3 = \\frac{6 + 8}{2} = 7$.\n- Nhóm $[8; 10)$ có giá trị đại diện $c_4 = \\frac{8 + 10}{2} = 9$.\n- Nhóm $[10; 12)$ có giá trị đại diện $c_5 = \\frac{10 + 12}{2} = 11$.\nTổng số cầu thủ là cỡ mẫu: $n = 2 + 5 + 6 + 9 + 3 = 25$.\nQuãng đường trung bình một cầu thủ chạy là:\n$\\bar{x} = \\frac{2 \\times 3 + 5 \\times 5 + 6 \\times 7 + 9 \\times 9 + 3 \\times 11}{25} = \\frac{6 + 25 + 42 + 81 + 33}{25} = \\frac{187}{25} = 7{,}48\\text{ (km)}.$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính số trung bình của mẫu số liệu ghép nhóm thông qua giá trị đại diện của từng nhóm.",
+      "final_answer": "$\\bar{x} = 7{,}48\\text{ km}$",
+      "strategy_steps": [
+        "Xác định giá trị đại diện của từng nhóm khoảng: 3, 5, 7, 9, 11.",
+        "Tính tổng tích tần số với giá trị đại diện và chia cho cỡ mẫu n = 25."
+      ],
+      "methods": [
+        {
+          "method_name": "Công thức số trung bình mẫu số liệu ghép nhóm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định giá trị đại diện",
+              "step_description": "Tìm đúng các giá trị đại diện 3, 5, 7, 9, 11 và cỡ mẫu n = 25",
+              "expected_outcome": "Các giá trị đại diện: 3, 5, 7, 9, 11; n = 25",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính số trung bình",
+              "step_description": "Áp dụng công thức và tính đúng trung bình quãng đường x̄ = 7,48 km",
+              "expected_outcome": "$\\bar{x} = 7{,}48\\text{ km}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai giá trị đại diện của các khoảng.",
+        "Quên chia cho tổng cỡ mẫu n = 25."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C03_B09_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 3: Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm",
+      "sub_topic": "Bài 9: Các số đặc trưng đo xu thế trung tâm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-3-6-trang-50-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "số đặc trưng đo xu thế trung tâm",
+        "trung vị ghép nhóm",
+        "ý nghĩa trung vị",
+        "cỡ mẫu n = 25"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 9: Các số đặc trưng đo xu thế trung tâm. Bài 3.6: Tìm trung vị của mẫu số liệu quãng đường cầu thủ và giải thích ý nghĩa."
+    },
+    "raw_data": {
+      "raw_problem": "Quãng đường (km) các cầu thủ (không tính thủ môn) chạy trong một trận bóng đá tại giải ngoại hạng Anh được cho trong bảng thống kê sau:\n| Quãng đường | [2; 4) | [4; 6) | [6; 8) | [8; 10) | [10; 12) |\n| :--- | :---: | :---: | :---: | :---: | :---: |\n| Số cầu thủ | 2 | 5 | 6 | 9 | 3 |\nTìm trung vị của mẫu số liệu và giải thích ý nghĩa của giá trị thu được.",
+      "official_solution": "Cỡ mẫu là $n = 2 + 5 + 6 + 9 + 3 = 25$.\nGọi $x_1, x_2, \\dots, x_{25}$ là quãng đường chạy của 25 cầu thủ được sắp xếp theo thứ tự không giảm.\nTrung vị là số hạng thứ 13, tức là $x_{13}$.\nTa có tần số tích lũy:\n- Nhóm 1 $[2; 4)$: 2 cầu thủ ($x_1, x_2$).\n- Nhóm 2 $[4; 6)$: $2 + 5 = 7$ cầu thủ ($x_3, \\dots, x_7$).\n- Nhóm 3 $[6; 8)$: $7 + 6 = 13$ cầu thủ ($x_8, \\dots, x_{13}$).\nDo đó, giá trị $x_{13}$ thuộc nhóm $[6; 8)$, nên nhóm chứa trung vị là $[6; 8)$.\nÁp dụng công thức tính trung vị của mẫu số liệu ghép nhóm:\n$M_e = u_m + \\frac{\\frac{n}{2} - C}{n_m} \\cdot (u_{m+1} - u_m)$\nTrong đó $u_m = 6$, $u_{m+1} = 8$, $n_m = 6$, $C = 2 + 5 = 7$, $\\frac{n}{2} = 12{,}5$.\n$M_e = 6 + \\frac{12{,}5 - 7}{6} \\cdot (8 - 6) = 6 + \\frac{5{,}5}{6} \\cdot 2 = 6 + \\frac{5{,}5}{3} \\approx 7{,}83\\text{ (km)}$.\nÝ nghĩa: Có khoảng 50% số cầu thủ chạy ít hơn 7,83 km và 50% số cầu thủ chạy nhiều hơn 7,83 km."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tìm trung vị của mẫu số liệu ghép nhóm và nêu ý nghĩa thống kê.",
+      "final_answer": "$M_e \\approx 7{,}83\\text{ km}$; ý nghĩa: 50% số cầu thủ chạy ít hơn 7,83 km và 50% chạy nhiều hơn 7,83 km",
+      "strategy_steps": [
+        "Xác định cỡ mẫu n = 25 và vị trí trung vị x_{13}.",
+        "Tìm nhóm chứa trung vị là nhóm [6; 8).",
+        "Áp dụng công thức tính trung vị Me ≈ 7,83 km và giải thích ý nghĩa."
+      ],
+      "methods": [
+        {
+          "method_name": "Công thức trung vị mẫu số liệu ghép nhóm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định nhóm chứa trung vị",
+              "step_description": "Chỉ ra vị trí x_13 và nhóm chứa trung vị là [6; 8)",
+              "expected_outcome": "Nhóm chứa trung vị là $[6; 8)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính trung vị và nêu ý nghĩa",
+              "step_description": "Tính đúng M_e ≈ 7,83 km và nêu đúng ý nghĩa phân vị 50%",
+              "expected_outcome": "$M_e \\approx 7{,}83\\text{ km}$, nêu đúng ý nghĩa 50%",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Xác định nhầm nhóm chứa trung vị do cộng sai tần số tích lũy.",
+        "Thay nhầm tần số tích lũy nhóm trước C."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C03_B09_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 3: Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm",
+      "sub_topic": "Bài 9: Các số đặc trưng đo xu thế trung tâm",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-3-7-trang-50-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "số đặc trưng đo xu thế trung tâm",
+        "tứ phân vị thứ ba Q_3",
+        "25% số cầu thủ chạy ít nhất a km",
+        "mẫu số liệu ghép nhóm"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 9: Các số đặc trưng đo xu thế trung tâm. Bài 3.7: Tìm a sao cho có 25% số cầu thủ tham gia trận đấu chạy ít nhất a (km) từ bảng ghép nhóm quãng đường cầu thủ."
+    },
+    "raw_data": {
+      "raw_problem": "Quãng đường (km) các cầu thủ (không tính thủ môn) chạy trong một trận bóng đá tại giải ngoại hạng Anh được cho trong bảng thống kê sau:\n| Quãng đường | [2; 4) | [4; 6) | [6; 8) | [8; 10) | [10; 12) |\n| :--- | :---: | :---: | :---: | :---: | :---: |\n| Số cầu thủ | 2 | 5 | 6 | 9 | 3 |\nTìm $a$ sao cho có 25% số cầu thủ tham gia trận đấu chạy ít nhất $a$ (km).",
+      "official_solution": "Số $a$ thỏa mãn có 25% số cầu thủ chạy ít nhất $a$ km chính là tứ phân vị thứ ba $Q_3$ của mẫu số liệu (vì có 25% số liệu lớn hơn hoặc bằng $Q_3$).\nCỡ mẫu $n = 25$.\nGọi $x_1, x_2, \\dots, x_{25}$ là quãng đường chạy của 25 cầu thủ xếp theo thứ tự không giảm.\nTứ phân vị thứ ba là số hạng thứ $\\frac{3n}{4} = \\frac{75}{4} = 18{,}75$, tức nằm giữa $x_{18}$ và $x_{19}$.\nTần số tích lũy của ba nhóm đầu là $2 + 5 + 6 = 13$, và của bốn nhóm đầu là $13 + 9 = 22$.\nDo $13 < 18{,}75 \\le 22$ nên $x_{19}$ thuộc nhóm $[8; 10)$, suy ra nhóm chứa tứ phân vị thứ ba là $[8; 10)$.\nÁp dụng công thức tính tứ phân vị thứ ba của mẫu số liệu ghép nhóm:\n$Q_3 = u_p + \\frac{\\frac{3n}{4} - C}{n_p} \\cdot (u_{p+1} - u_p)$\nTrong đó $u_p = 8$, $u_{p+1} = 10$, $n_p = 9$, $C = 2 + 5 + 6 = 13$.\n$a = Q_3 = 8 + \\frac{\\frac{3 \\times 25}{4} - 13}{9} \\cdot (10 - 8) = 8 + \\frac{18{,}75 - 13}{9} \\cdot 2 = 8 + \\frac{5{,}75 \\times 2}{9} = 8 + \\frac{11{,}5}{9} \\approx 9{,}28\\text{ (km)}.$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Ý nghĩa của tứ phân vị thứ ba Q_3 và công thức tính Q_3 cho mẫu số liệu ghép nhóm.",
+      "final_answer": "$a \\approx 9{,}28\\text{ km}$",
+      "strategy_steps": [
+        "Nhận diện 25% số cầu thủ chạy ít nhất a km tương ứng với ngưỡng tứ phân vị thứ ba Q_3.",
+        "Xác định nhóm chứa Q_3 là [8; 10).",
+        "Áp dụng công thức tính Q_3 và tính ra a ≈ 9,28 km."
+      ],
+      "methods": [
+        {
+          "method_name": "Công thức tứ phân vị thứ ba",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Nhận diện a = Q_3 và nhóm chứa Q_3",
+              "step_description": "Chỉ ra a là Q_3 và xác định nhóm chứa Q_3 là [8; 10)",
+              "expected_outcome": "$a = Q_3$, nhóm chứa $Q_3$ là $[8; 10)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giá trị a",
+              "step_description": "Tính đúng giá trị a = Q_3 ≈ 9,28 km",
+              "expected_outcome": "$a \\approx 9{,}28\\text{ km}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa tứ phân vị thứ nhất Q_1 (25% nhỏ hơn) và tứ phân vị thứ ba Q_3 (25% lớn hơn).",
+        "Thay nhầm hệ số 3n/4 thành n/4."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C03_B09_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 3: Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm",
+      "sub_topic": "Bài 9: Các số đặc trưng đo xu thế trung tâm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-3-8-trang-50-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "số đặc trưng đo xu thế trung tâm",
+        "mốt ghép nhóm M_o",
+        "nhóm chứa mốt",
+        "ý nghĩa mốt"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 9: Các số đặc trưng đo xu thế trung tâm. Bài 3.8: Tính mốt của mẫu số liệu quãng đường cầu thủ và giải thích ý nghĩa."
+    },
+    "raw_data": {
+      "raw_problem": "Quãng đường (km) các cầu thủ (không tính thủ môn) chạy trong một trận bóng đá tại giải ngoại hạng Anh được cho trong bảng thống kê sau:\n| Quãng đường | [2; 4) | [4; 6) | [6; 8) | [8; 10) | [10; 12) |\n| :--- | :---: | :---: | :---: | :---: | :---: |\n| Số cầu thủ | 2 | 5 | 6 | 9 | 3 |\nTính mốt của mẫu số liệu và giải thích ý nghĩa của giá trị thu được.",
+      "official_solution": "Tần số lớn nhất trong bảng là 9 (ứng với nhóm $[8; 10)$), do đó nhóm chứa mốt là $[8; 10)$.\nÁp dụng công thức tính mốt của mẫu số liệu ghép nhóm:\n$M_o = u_j + \\frac{n_j - n_{j-1}}{(n_j - n_{j-1}) + (n_j - n_{j+1})} \\cdot (u_{j+1} - u_j)$\nTrong đó $u_j = 8$, $u_{j+1} = 10$, $n_j = 9$, $n_{j-1} = 6$, $n_{j+1} = 3$.\n$M_o = 8 + \\frac{9 - 6}{(9 - 6) + (9 - 3)} \\cdot (10 - 8) = 8 + \\frac{3}{3 + 6} \\cdot 2 = 8 + \\frac{3}{9} \\cdot 2 = 8 + \\frac{2}{3} \\approx 8{,}67\\text{ (km)}$.\nÝ nghĩa: Số cầu thủ chạy quãng đường khoảng 8,67 km là nhiều nhất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tìm mốt của mẫu số liệu ghép nhóm và nêu ý nghĩa thực tế.",
+      "final_answer": "$M_o \\approx 8{,}67\\text{ km}$; ý nghĩa: số cầu thủ chạy quãng đường khoảng 8,67 km là nhiều nhất",
+      "strategy_steps": [
+        "Xác định nhóm có tần số lớn nhất (9) là nhóm chứa mốt [8; 10).",
+        "Áp dụng công thức tính mốt M_o ≈ 8,67 km và nêu ý nghĩa."
+      ],
+      "methods": [
+        {
+          "method_name": "Công thức mốt mẫu số liệu ghép nhóm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định nhóm chứa mốt",
+              "step_description": "Xác định tần số lớn nhất là 9 và nhóm chứa mốt là [8; 10)",
+              "expected_outcome": "Nhóm chứa mốt là $[8; 10)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính mốt và nêu ý nghĩa",
+              "step_description": "Tính đúng M_o ≈ 8,67 km và giải thích đúng ý nghĩa",
+              "expected_outcome": "$M_o \\approx 8{,}67\\text{ km}$, nêu đúng ý nghĩa",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn các tần số liền trước n_{j-1} và liền sau n_{j+1}.",
+        "Quên nhân độ dài khoảng h = u_{j+1} - u_j."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C03_B09_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 3: Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm",
+      "sub_topic": "Bài 9: Các số đặc trưng đo xu thế trung tâm",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-3-9-trang-50-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "số đặc trưng đo xu thế trung tâm",
+        "số trung bình",
+        "số lần đi học muộn",
+        "giá trị đại diện"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 9: Các số đặc trưng đo xu thế trung tâm. Bài 3.9: Thống kê số lần đi học muộn: 0-2 (23 hs), 3-5 (8 hs), 6-8 (5 hs), 9-11 (3 hs), 12-14 (1 hs). Tính số buổi đi muộn trung bình của mỗi học sinh."
+    },
+    "raw_data": {
+      "raw_problem": "Thống kê số lần đi học muộn trong học kì của các bạn trong lớp, Nam thu được kết quả sau:\n| Số lần đi muộn | 0 – 2 | 3 – 5 | 6 – 8 | 9 – 11 | 12 – 14 |\n| :--- | :---: | :---: | :---: | :---: | :---: |\n| Số học sinh | 23 | 8 | 5 | 3 | 1 |\nTrung bình mỗi học sinh trong lớp đi muộn bao nhiêu buổi trong học kì?",
+      "official_solution": "Trong mỗi khoảng số lần đi muộn, giá trị đại diện chính là trung bình cộng của giá trị hai đầu mút:\n- Nhóm $0 - 2$ có giá trị đại diện là $c_1 = \\frac{0 + 2}{2} = 1$.\n- Nhóm $3 - 5$ có giá trị đại diện là $c_2 = \\frac{3 + 5}{2} = 4$.\n- Nhóm $6 - 8$ có giá trị đại diện là $c_3 = \\frac{6 + 8}{2} = 7$.\n- Nhóm $9 - 11$ có giá trị đại diện là $c_4 = \\frac{9 + 11}{2} = 10$.\n- Nhóm $12 - 14$ có giá trị đại diện là $c_5 = \\frac{12 + 14}{2} = 13$.\nTổng số học sinh là cỡ mẫu: $n = 23 + 8 + 5 + 3 + 1 = 40$.\nTrung bình mỗi học sinh trong lớp đi muộn số buổi trong học kì là:\n$\\bar{x} = \\frac{23 \\times 1 + 8 \\times 4 + 5 \\times 7 + 3 \\times 10 + 1 \\times 13}{40} = \\frac{23 + 32 + 35 + 30 + 13}{40} = \\frac{133}{40} = 3{,}325\\text{ (buổi)}.$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính số trung bình của mẫu số liệu ghép nhóm dạng khoảng rời rạc thông qua giá trị đại diện.",
+      "final_answer": "$\\bar{x} = 3{,}325$ buổi",
+      "strategy_steps": [
+        "Xác định giá trị đại diện cho 5 nhóm số lần đi muộn: 1, 4, 7, 10, 13.",
+        "Tính tổng cỡ mẫu n = 40 và áp dụng công thức tính số trung bình x̄ = 133/40 = 3,325 buổi."
+      ],
+      "methods": [
+        {
+          "method_name": "Công thức số trung bình",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định giá trị đại diện",
+              "step_description": "Tìm đúng các giá trị đại diện 1, 4, 7, 10, 13 và tổng số học sinh n = 40",
+              "expected_outcome": "Các giá trị đại diện: 1, 4, 7, 10, 13; n = 40",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính số buổi đi muộn trung bình",
+              "step_description": "Tính đúng kết quả x̄ = 3,325 buổi",
+              "expected_outcome": "$\\bar{x} = 3{,}325$ buổi",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai giá trị đại diện của khoảng rời rạc (ví dụ lấy 0 + 2 = 2 thay vì chia đôi ra 1).",
+        "Cộng nhầm tử số của tổng các tích."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C03_B09_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 3: Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm",
+      "sub_topic": "Bài 9: Các số đặc trưng đo xu thế trung tâm",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-3-10-trang-50-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "số đặc trưng đo xu thế trung tâm",
+        "tứ phân vị ghép nhóm",
+        "hiệu chỉnh mẫu số liệu",
+        "Q_1, Q_2, Q_3",
+        "ý nghĩa tứ phân vị"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 9: Các số đặc trưng đo xu thế trung tâm. Bài 3.10: Hiệu chỉnh bảng số lần đi học muộn và tính các tứ phân vị Q_1, Q_2, Q_3 cùng ý nghĩa."
+    },
+    "raw_data": {
+      "raw_problem": "Thống kê số lần đi học muộn trong học kì của các bạn trong lớp, Nam thu được kết quả sau:\n| Số lần đi muộn | 0 – 2 | 3 – 5 | 6 – 8 | 9 – 11 | 12 – 14 |\n| :--- | :---: | :---: | :---: | :---: | :---: |\n| Số học sinh | 23 | 8 | 5 | 3 | 1 |\nTính các tứ phân vị của mẫu số liệu ghép nhóm và cho biết ý nghĩa của các kết quả thu được.",
+      "official_solution": "Hiệu chỉnh bảng thống kê trên thành các nửa khoảng liên tục:\n| Số lần đi muộn | [0,5; 2,5) | [2,5; 5,5) | [5,5; 8,5) | [8,5; 11,5) | [11,5; 14,5) |\n| :--- | :---: | :---: | :---: | :---: | :---: |\n| Số học sinh | 23 | 8 | 5 | 3 | 1 |\nCỡ mẫu là $n = 23 + 8 + 5 + 3 + 1 = 40$.\nGọi $x_1, x_2, \\dots, x_{40}$ là các giá trị sắp xếp theo thứ tự không giảm.\n- Tứ phân vị thứ hai $Q_2$ (trung vị $M_e$):\nLà trung bình cộng của $x_{20}$ và $x_{21}$. Cả $x_{20}$ và $x_{21}$ đều thuộc nhóm $[0{,}5; 2{,}5)$.\nDo đó: $Q_2 = 0{,}5 + \\frac{\\frac{40}{2} - 0}{23} \\cdot (2{,}5 - 0{,}5) = 0{,}5 + \\frac{20 \\times 2}{23} \\approx 2{,}24$.\n- Tứ phân vị thứ nhất $Q_1$:\nLà trung bình cộng của $x_{10}$ và $x_{11}$. Cả $x_{10}$ và $x_{11}$ đều thuộc nhóm $[0{,}5; 2{,}5)$.\nDo đó: $Q_1 = 0{,}5 + \\frac{\\frac{40}{4} - 0}{23} \\cdot (2{,}5 - 0{,}5) = 0{,}5 + \\frac{10 \\times 2}{23} \\approx 1{,}37$.\n- Tứ phân vị thứ ba $Q_3$:\nLà trung bình cộng của $x_{30}$ và $x_{31}$. Vì nhóm đầu có 23 học sinh, nhóm thứ hai có 8 học sinh ($23 + 8 = 31$), nên $x_{30}, x_{31}$ thuộc nhóm $[2{,}5; 5{,}5)$.\nDo đó: $Q_3 = 2{,}5 + \\frac{\\frac{3 \\times 40}{4} - 23}{8} \\cdot (5{,}5 - 2{,}5) = 2{,}5 + \\frac{30 - 23}{8} \\cdot 3 = 2{,}5 + \\frac{21}{8} = 5{,}125$.\nÝ nghĩa: Khoảng 25% số học sinh đi muộn ít hơn 1,37 lần; khoảng 50% số học sinh đi muộn ít hơn 2,24 lần; khoảng 75% số học sinh đi muộn ít hơn 5,125 lần."
+    },
+    "distilled_rubric": {
+      "core_concept": "Kĩ thuật hiệu chỉnh bảng số liệu rời rạc và công thức tính các tứ phân vị Q_1, Q_2, Q_3 của mẫu số liệu ghép nhóm.",
+      "final_answer": "$Q_1 \\approx 1{,}37; Q_2 \\approx 2{,}24; Q_3 = 5{,}125$",
+      "strategy_steps": [
+        "Hiệu chỉnh bảng số liệu rời rạc thành các khoảng liên tục [0,5; 2,5), [2,5; 5,5), v.v.",
+        "Xác định nhóm chứa Q_1, Q_2, Q_3.",
+        "Áp dụng công thức tính Q_1 ≈ 1,37; Q_2 ≈ 2,24; Q_3 = 5,125 và nêu ý nghĩa."
+      ],
+      "methods": [
+        {
+          "method_name": "Hiệu chỉnh khoảng và tính tứ phân vị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Hiệu chỉnh bảng số liệu",
+              "step_description": "Hiệu chỉnh đúng các khoảng liên tục và xác định cỡ mẫu n = 40",
+              "expected_outcome": "Bảng liên tục [0,5; 2,5), [2,5; 5,5), ...; n = 40",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính Q_1, Q_2, Q_3",
+              "step_description": "Tính đúng các giá trị Q_1 ≈ 1,37; Q_2 ≈ 2,24; Q_3 = 5,125",
+              "expected_outcome": "$Q_1 \\approx 1{,}37; Q_2 \\approx 2{,}24; Q_3 = 5{,}125$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Nêu ý nghĩa các tứ phân vị",
+              "step_description": "Nêu đúng ý nghĩa các mốc phân vị 25%, 50%, 75%",
+              "expected_outcome": "Nêu đúng ý nghĩa của Q_1, Q_2, Q_3",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên bước hiệu chỉnh biên của khoảng rời rạc (ví dụ giữ nguyên 0-2, 3-5).",
+        "Xác định nhầm nhóm chứa Q_3 do cộng sai tần số tích lũy (23 + 8 = 31)."
+      ]
+    }
+  }
+]

@@ -1,0 +1,398 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B19_001",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-19-1-trang-38-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 19: Thế năng điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Công của lực điện trong dịch chuyển của một điện tích trong điện trường đều được tính bằng công thức: A = qEd, trong đó:",
+      "options": {
+        "A": "d là quãng đường đi được của điện tích q.",
+        "B": "d là độ dịch chuyển của điện tích q.",
+        "C": "d là hình chiếu của độ dịch chuyển trên phương vuông góc với đường sức điện trường.",
+        "D": "d là hình chiếu của độ dịch chuyển trên phương song song với đường sức điện trường."
+      },
+      "official_solution": "Đáp án đúng là D\nCông của lực điện trong dịch chuyển của một điện tích trong điện trường đều được tính bằng công thức: A = qEd, trong đó: d là hình chiếu của độ dịch chuyển trên phương song song với đường sức điện trường."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ý nghĩa của đại lượng $d$ trong công thức tính công của lực điện $A = qEd$: $d$ là hình chiếu của độ dịch chuyển lên phương song song với đường sức điện trường.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: d là hình chiếu của độ dịch chuyển trên phương song song với đường sức điện trường.",
+      "explanation": "Trong công thức $A = qEd$, $d = s\\cos\\alpha$ là hình chiếu của quãng đường / độ dịch chuyển $\\vec{s}$ lên phương đường sức điện trường (phương song song với $\\vec{E}$).",
+      "common_pitfalls": "Nhầm $d$ là độ dài quãng đường đi được của điện tích."
+    },
+    "id": "VATLI_11_SBT_C03_B19_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B19_002",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-19-2-trang-39-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 19: Thế năng điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Công của lực điện trong dịch chuyển của một điện tích q trong điện trường từ điểm M đến điểm N không phụ thuộc vào",
+      "options": {
+        "A": "cung đường dịch chuyển.",
+        "B": "điện tích q.",
+        "C": "điện trường E→.",
+        "D": "vị trí điểm M."
+      },
+      "official_solution": "Đáp án đúng là A\nCông của lực điện trong dịch chuyển của một điện tích q trong điện trường từ điểm M đến điểm N không phụ thuộc vào cung đường dịch chuyển mà chỉ phụ thuộc vào vị trí điểm M và N."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất thế của trường tĩnh điện: công của lực điện trường không phụ thuộc vào hình dạng đường đi mà chỉ phụ thuộc vào vị trí điểm đầu và điểm cuối.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: cung đường dịch chuyển.",
+      "explanation": "Lực tĩnh điện là lực thế, do đó công của lực điện không phụ thuộc vào hình dạng cung đường dịch chuyển của điện tích mà chỉ phụ thuộc vào toạ độ vị trí điểm đầu M và điểm cuối N.",
+      "common_pitfalls": "Nghĩ rằng đường đi càng dài thì công lực điện càng lớn."
+    },
+    "id": "VATLI_11_SBT_C03_B19_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B19_003",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-19-3-trang-39-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 19: Thế năng điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong điện trường đều của Trái Đất, chọn mặt đất là mốc thế năng điện. Một hạt bụi mịn có khối lượng m, điện tích q đang lơ lửng ở độ cao h so với mặt đất. Thế năng điện của hạt bụi mịn là:",
+      "options": {
+        "A": "Wt = mgh.",
+        "B": "Wt = qEh.",
+        "C": "Wt = mEh.",
+        "D": "Wt = qgh."
+      },
+      "official_solution": "Đáp án đúng là B\nThế năng Wt = qEh"
+    },
+    "distilled_rubric": {
+      "core_concept": "Thế năng của điện tích $q$ trong điện trường đều chọn mốc thế năng tại mặt đất: $W_t = qEh$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Wt = qEh.",
+      "explanation": "Chọn mặt đất là mốc thế năng, thế năng điện của điện tích $q$ ở độ cao $h$ trong điện trường đều của Trái Đất (có phương thẳng đứng) bằng công dịch chuyển từ độ cao $h$ về mặt đất: $W_t = qEh$.",
+      "common_pitfalls": "Nhầm công thức thế năng điện với thế năng trọng trường $W_t = mgh$."
+    },
+    "id": "VATLI_11_SBT_C03_B19_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B19_004",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-19-4-trang-39-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 19: Thế năng điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Hạt bụi mịn ở Bài Câu 3 dịch chuyển thẳng đứng xuống dưới 10 cm so với vị trí ban đầu sau đó lại bị các luồng không khí nâng lên trở lại vị trí cũ. Lúc này công của điện trường đều của Trái Đất trong dịch chuyển trên của hạt bụi mịn sẽ bằng:",
+      "options": {
+        "A": "A = 0,1.qE.",
+        "B": "A = 0,2.qE.",
+        "C": "A = 0,1.mg.",
+        "D": "A = 0."
+      },
+      "official_solution": "Đáp án đúng là D\nVị trí đầu và cuối trùng nhau nên A = 0."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công của lực điện trường trên một đường cong khép kín (vị trí đầu và cuối trùng nhau) luôn bằng 0.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: A = 0.",
+      "explanation": "Vì lực điện trường là lực thế, công của lực điện khi điện tích dịch chuyển theo một đường khép kín (điểm đầu và điểm cuối trùng nhau, $d = 0$) luôn bằng 0.",
+      "common_pitfalls": "Cộng dồn công lúc đi xuống và công lúc đi lên mà không xét dấu đại số đối nhau."
+    },
+    "id": "VATLI_11_SBT_C03_B19_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B19_005",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-19-5-trang-39-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 19: Thế năng điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Thế năng điện của một điện tích q đặt tại điểm M trong một điện trường bất kì không phụ thuộc vào",
+      "options": {
+        "A": "điện tích q.",
+        "B": "vị trí điểm M.",
+        "C": "điện trường.",
+        "D": "khối lượng của điện tích q."
+      },
+      "official_solution": "Đáp án đúng là D\nThế năng điện của một điện tích q đặt tại điểm M trong một điện trường bất kì không phụ thuộc vào khối lượng của điện tích q."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thế năng điện trường: $W_M = q V_M$, chỉ phụ thuộc vào độ lớn điện tích $q$, điện trường và vị trí điểm M, không phụ thuộc vào khối lượng của hạt mang điện.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: khối lượng của điện tích q.",
+      "explanation": "Thế năng điện chỉ đặc trưng cho tương tác tĩnh điện giữa điện tích và điện trường, do đó không phụ thuộc vào khối lượng của vật tích điện.",
+      "common_pitfalls": "Nhầm sang thế năng trọng trường có phụ thuộc khối lượng $m$."
+    },
+    "id": "VATLI_11_SBT_C03_B19_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B19_006",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-19-6-trang-39-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 19: Thế năng điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Đặt vào hai bản kim loại phẳng song song một hiệu điện thế U = 100 V. Một hạt bụi mịn có điện tích q = +3,2.10-19C lọt vào chính giữa khoảng điện trường đều giữa hai bản phẳng. Coi tốc độ hạt bụi khi bắt đầu vào điện trường đều bằng 0, bỏ qua lực cản của môi trường. Động năng của hạt bụi khi va chạm với bản nhiễm điện âm bằng:",
+      "options": {
+        "A": "W0=6,4⋅10−17 J.",
+        "B": "Wd=3,2⋅10−17 J.",
+        "C": "Wd=1,6⋅10−17 J.",
+        "D": "Wd = 0J."
+      },
+      "official_solution": "Đáp án đúng là C\nĐộng năng hạt bụi khi va chạm với bản âm bằng công của lực điện tác dụng lên điện tích khi nó di chuyển từ vị trí ban đầu đến bản âm\nWd=A=qEd'=qEd2=qU2=3,2.10−19.1002=1,6⋅10−17 J"
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lí động năng áp dụng cho hạt mang điện chuyển động từ chính giữa hai bản tụ đến bản âm: $W_d = A = q E \\frac{d}{2} = q \\frac{U}{2}$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Wd=1,6⋅10−17 J.",
+      "explanation": "Hạt bụi xuất phát từ chính giữa hai bản nên độ dịch chuyển đến bản âm là $d' = \\frac{d}{2}$. Động năng khi chạm bản âm: $W_d = A = qEd' = q\\frac{U}{2} = 3,2 \\cdot 10^{-19} \\cdot \\frac{100}{2} = 1,6 \\cdot 10^{-17}\\text{ J}$.",
+      "common_pitfalls": "Quên rằng hạt bụi bắt đầu ở chính giữa hai bản nên lấy toàn bộ hiệu điện thế $U = 100\\text{ V}$ (chọn nhầm B)."
+    },
+    "id": "VATLI_11_SBT_C03_B19_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B19_007",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-19-7-trang-39-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 19: Thế năng điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Đối với điện trường của một điện tích điểm Q, người ta tính toán được công để dịch chuyển một điện tích q từ vô cùng về điểm M cách Q một khoảng r có giá trị bằng A∞M=qQ4πε0r. Hãy tính công của lực điện trong dịch chuyển của điện tích q từ vị trí M cách Q một khoảng 1 m tới vị trí N cách Q một khoảng 2 m.",
+      "official_solution": "AMN=qQ4πε0r2−qQ4πε0r1=qQ4πε0.2−qQ4πε0.1=−qQ8πε0J."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính công của lực điện trường từ thế năng: $A_{MN} = W_M - W_N = A_{\\infty N} - A_{\\infty M}$.",
+      "final_answer": "$A_{MN} = -\\frac{qQ}{8\\pi \\varepsilon_0}\\text{ (J)}$",
+      "strategy_steps": [
+        "Áp dụng hệ thức liên hệ công lực điện dịch chuyển giữa hai điểm: $A_{MN} = \\frac{qQ}{4\\pi\\varepsilon_0 r_2} - \\frac{qQ}{4\\pi\\varepsilon_0 r_1}$.",
+        "Thay số: $r_1 = 1\\text{ m}$, $r_2 = 2\\text{ m}$.",
+        "Tính toán và rút gọn biểu thức công $A_{MN}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Công dịch chuyển điện tích trong điện trường điện tích điểm",
+          "checkpoints": [
+            {
+              "step_description": "Biểu thức công dịch chuyển từ M đến N: $A_{MN} = \\frac{qQ}{4\\pi\\varepsilon_0 r_2} - \\frac{qQ}{4\\pi\\varepsilon_0 r_1} = \\frac{qQ}{4\\pi\\varepsilon_0} \\left(\\frac{1}{2} - \\frac{1}{1}\\right) = -\\frac{qQ}{8\\pi\\varepsilon_0}\\text{ (J)}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm thứ tự nghịch đảo giữa điểm đầu và điểm cuối dẫn đến sai dấu của công."
+    },
+    "id": "VATLI_11_SBT_C03_B19_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B19_008",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-19-8-trang-40-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 19: Thế năng điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong điện trường của điện tích Q cố định.\na) Xác định thế năng điện của một electron tại điểm M cách Q một khoảng 2 m.\nb) Dưới tác dụng của lực điện kéo electron từ điểm M và với vận tốc ban đầu bằng 0, dịch chuyển theo đường thẳng về phía điện tích Q>0. Tính tốc độ của electron khi còn cách điện tích Q một khoảng 1 m.",
+      "official_solution": "a) WM=qVM=qQ4πε0r=−1,6.10−19.Q4πε0.2=−0,2⋅10−19⋅Qπε0J.\nb) Dựa vào công thức ở bài 19.8 tính được: vM=0,49,1⋅Qπε0⋅106 m/s."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thế năng điện tích điểm $W_M = \\frac{qQ}{4\\pi \\varepsilon_0 r}$ và định lí động năng trong điện trường: $W_d = A = W_{t1} - W_{t2}$.",
+      "final_answer": "$a) W_M = -\\frac{0,2 \\cdot 10^{-19}Q}{\\pi \\varepsilon_0}\\text{ (J)}; b) v = \\sqrt{\\frac{0,4}{9,1} \\cdot \\frac{Q}{\\pi\\varepsilon_0}} \\cdot 10^6\\text{ m/s}$",
+      "strategy_steps": [
+        "Tính thế năng của electron ($q = -1,6 \\cdot 10^{-19}\\text{ C}$) tại M cách $Q$ một khoảng $r_1 = 2\\text{ m}$.",
+        "Tính công của lực điện khi electron dịch chuyển từ $r_1 = 2\\text{ m}$ đến $r_2 = 1\\text{ m}$: $A = W_{tM} - W_{tN}$.",
+        "Áp dụng định lí biến thiên động năng: $\\frac{1}{2}m v^2 = A$ và giải tìm tốc độ $v$."
+      ],
+      "methods": [
+        {
+          "method_name": "Thế năng tĩnh điện và định lí động năng",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Thế năng tại M: $W_M = \\frac{qQ}{4\\pi\\varepsilon_0 r_1} = \\frac{-1,6 \\cdot 10^{-19}Q}{4\\pi\\varepsilon_0 \\cdot 2} = -\\frac{0,2 \\cdot 10^{-19}Q}{\\pi\\varepsilon_0}\\text{ (J)}$.",
+              "sub_items": [
+                "a) Xác định thế năng điện tại M"
+              ]
+            },
+            {
+              "step_description": "Ý b: Công lực điện khi electron chuyển động từ $r_1 = 2\\text{ m}$ đến $r_2 = 1\\text{ m}$: $A = W_M - W_N = \\frac{qQ}{4\\pi\\varepsilon_0} \\left(\\frac{1}{2} - 1\\right) = -\\frac{qQ}{8\\pi\\varepsilon_0} = \\frac{1,6 \\cdot 10^{-19}Q}{8\\pi\\varepsilon_0} = \\frac{0,2 \\cdot 10^{-19}Q}{\\pi\\varepsilon_0}$.",
+              "sub_items": [
+                "b) Tính tốc độ của electron"
+              ]
+            },
+            {
+              "step_description": "Tính tốc độ: $\\frac{1}{2}mv^2 = A \\Rightarrow v = \\sqrt{\\frac{2A}{m}} = \\sqrt{\\frac{2 \\cdot 0,2 \\cdot 10^{-19}Q}{9,1 \\cdot 10^{-31}\\pi\\varepsilon_0}} = \\sqrt{\\frac{0,4}{9,1} \\cdot \\frac{Q}{\\pi\\varepsilon_0}} \\cdot 10^6\\text{ m/s}$.",
+              "sub_items": [
+                "b) Tính tốc độ của electron"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên dấu âm của điện tích electron dẫn đến năng lượng và căn thức bị âm."
+    },
+    "id": "VATLI_11_SBT_C03_B19_008"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B19_009",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-19-9-trang-40-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 19: Thế năng điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một ion âm OH- có khối lượng 2,833.10-26 kg được thổi ra từ máy lọc không khí với vận tốc 10 m/s, cách mặt đất 80 cm ở nơi có điện trường của Trái Đất bằng 120 V/m. Dưới tác dụng của lực điện, sau một thời gian, người ta quan sát thấy ion đang chuyển động với vận tốc 0,5 m/s ở vị trí cách mặt đất 1,5 m. Hãy xác định công cản mà môi trường đã thực hiện trong quá trình dịch chuyển của ion nói trên.",
+      "official_solution": "Cơ năng lúc ban đầu của ion âm OH- bằng:\nW1=qEh1+mv122=−1,6⋅10−19⋅120⋅0,8+2,833⋅10−26⋅1022=−1,536⋅10−17 J\nCơ năng lúc sau của ion âm OH- bằng:\nW2=qEh2+mv222=−1,6⋅10−19120⋅1,5+2,833⋅10−26⋅0,522=−2,880⋅10−17 J\nĐộ biến thiên cơ năng sẽ bằng với công cản của môi trường trong chuyển động của ion âm từ vị trí thứ nhất đến vị trí thứ hai: Acan=W2−W1=−1,344⋅10−17 J."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lí biến thiên cơ năng (gồm động năng và thế năng điện trường): $A_{\\text{cản}} = W_2 - W_1 = (W_{d2} + W_{t2}) - (W_{d1} + W_{t1})$.",
+      "final_answer": "$A_{\\text{cản}} = -1,344 \\cdot 10^{-17}\\text{ J}$",
+      "strategy_steps": [
+        "Tính cơ năng toàn phần tại vị trí ban đầu ($h_1 = 0,8\\text{ m}, v_1 = 10\\text{ m/s}$): $W_1 = qEh_1 + \\frac{1}{2}m v_1^2$.",
+        "Tính cơ năng toàn phần tại vị trí sau ($h_2 = 1,5\\text{ m}, v_2 = 0,5\\text{ m/s}$): $W_2 = qEh_2 + \\frac{1}{2}m v_2^2$.",
+        "Tính công cản của môi trường bằng độ biến thiên cơ năng: $A_{\\text{cản}} = W_2 - W_1$."
+      ],
+      "methods": [
+        {
+          "method_name": "Độ biến thiên cơ năng toàn phần",
+          "checkpoints": [
+            {
+              "step_description": "Tính cơ năng ban đầu $W_1$: $W_1 = qEh_1 + \\frac{1}{2}mv_1^2 = (-1,6 \\cdot 10^{-19}) \\cdot 120 \\cdot 0,8 + \\frac{1}{2} \\cdot 2,833 \\cdot 10^{-26} \\cdot 10^2 \\approx -1,536 \\cdot 10^{-17}\\text{ J}$ (vì phần động năng $1,4165 \\cdot 10^{-24}\\text{ J}$ rất nhỏ so với thế năng điện).",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tính cơ năng lúc sau $W_2$: $W_2 = qEh_2 + \\frac{1}{2}mv_2^2 = (-1,6 \\cdot 10^{-19}) \\cdot 120 \\cdot 1,5 + \\frac{1}{2} \\cdot 2,833 \\cdot 10^{-26} \\cdot (0,5)^2 \\approx -2,880 \\cdot 10^{-17}\\text{ J}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tính công cản môi trường: $A_{\\text{cản}} = W_2 - W_1 = -2,880 \\cdot 10^{-17} - (-1,536 \\cdot 10^{-17}) = -1,344 \\cdot 10^{-17}\\text{ J}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên dấu âm của ion âm $\\text{OH}^-$ trong biểu thức thế năng điện."
+    },
+    "id": "VATLI_11_SBT_C03_B19_009"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B19_010",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-19-10-trang-40-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 19: Thế năng điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hình 19.1 là đồ thị tốc độ thay đổi theo độ cao của một electron chuyển động từ điểm A đến điểm B theo phương thẳng đứng trong điện trường của Trái Đất bỏ qua lực cản của không khí.\na) Hãy cho biết khoảng thay đổi của tốc độ khi electron chuyển động từ A đến B.\nb) Tính cường độ điện trường của Trái Đất tại điểm A.\n\nHình 19.1. Đồ thị tốc độ thay đổi theo độ cao của một electron chuyển động trong điện trường của Trái Đất",
+      "official_solution": "a) Khi chuyển động từ A với độ cao 3 m đến B với độ cao 2,9 m, tốc độ của electron giảm từ 2.106 (m/s) về 0 (m/s).\nb) Áp dụng công thức bảo toàn cơ năng, ta tính được cường độ điện trường trái đất E tại điểm quan sát.\nW1=qEh1+mv122=qEh2+mv222=W2\nDo đó E=mv122⋅1qh2−h1=113,75 V/m."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đọc đồ thị vận tốc theo độ cao và áp dụng định luật bảo toàn cơ năng trong điện trường: $W_{t1} + W_{d1} = W_{t2} + W_{d2}$.",
+      "final_answer": "$a)$ Tốc độ giảm từ $2 \\cdot 10^6\\text{ m/s}$ tại độ cao $3\\text{ m}$ về $0$ tại độ cao $2,9\\text{ m}$; $b) E = 113,75\\text{ V/m}$",
+      "strategy_steps": [
+        "Đọc đồ thị Hình 19.1 để xác định tốc độ và độ cao tại hai điểm A và B.",
+        "Áp dụng định luật bảo toàn cơ năng: $qEh_1 + \\frac{1}{2}m v_1^2 = qEh_2 + \\frac{1}{2}m v_2^2$.",
+        "Rút ra biểu thức cường độ điện trường: $E = \\frac{m(v_1^2 - v_2^2)}{2|q|(h_1 - h_2)}$ và thay số tính $E$."
+      ],
+      "methods": [
+        {
+          "method_name": "Đọc đồ thị và bảo toàn cơ năng",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Từ đồ thị Hình 19.1, khi electron chuyển động từ điểm A (độ cao $h_A = 3\\text{ m}$) đến điểm B (độ cao $h_B = 2,9\\text{ m}$), tốc độ giảm từ $2 \\cdot 10^6\\text{ m/s}$ về $0\\text{ m/s}$.",
+              "sub_items": [
+                "a) Khoảng thay đổi của tốc độ"
+              ]
+            },
+            {
+              "step_description": "Ý b: Áp dụng bảo toàn cơ năng: $W_A = W_B \\Leftrightarrow qEh_A + \\frac{1}{2}mv_A^2 = qEh_B + \\frac{1}{2}mv_B^2 \\Rightarrow E = \\frac{m v_A^2}{2|q|(h_A - h_B)}$.",
+              "sub_items": [
+                "b) Tính cường độ điện trường"
+              ]
+            },
+            {
+              "step_description": "Thay số: $E = \\frac{9,1 \\cdot 10^{-31} \\cdot (2 \\cdot 10^6)^2}{2 \\cdot 1,6 \\cdot 10^{-19} \\cdot (3 - 2,9)} = \\frac{3,64 \\cdot 10^{-18}}{3,2 \\cdot 10^{-20}} = 113,75\\text{ V/m}$.",
+              "sub_items": [
+                "b) Tính cường độ điện trường"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Đọc nhầm toạ độ độ cao $2,9\\text{ m}$ và $3\\text{ m}$ trên đồ thị hoặc nhầm đơn vị."
+    },
+    "id": "VATLI_11_SBT_C03_B19_010"
+  }
+]

@@ -1,0 +1,787 @@
+[
+  {
+    "id": "HOAHOC_10_SBT_C02_B07_001",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-7-1-trang-18-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "X là nguyên tố nhóm IIIA. Công thức oxide ứng với hóa trị cao nhất của X là",
+      "options": {
+        "A": "XO",
+        "B": "XO_2",
+        "C": "X_2O",
+        "D": "X_2O_3"
+      },
+      "official_solution": "Đáp án đúng là: D\nChú ý: Các nguyên tố thuộc nhóm IA đến VIIA (trừ fluorine) có hóa trị cao nhất trong oxide bằng số thứ tự của nhóm. Nguyên tố X thuộc nhóm IIIA nên hóa trị cao nhất trong oxide là III. Công thức oxide ứng với hóa trị cao nhất của X là X_2O_3."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hóa trị cao nhất trong oxide của nguyên tố nhóm A",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: X_2O_3",
+      "explanation": "Với các nguyên tố nhóm A (từ IA đến VIIA, trừ F), hóa trị cao nhất trong oxide bằng số thứ tự của nhóm. Do X thuộc nhóm IIIA nên có hóa trị cao nhất là III, công thức oxide cao nhất là $X_2O_3$.",
+      "common_pitfalls": "Nhầm lẫn giữa hóa trị trong oxide với hóa trị trong hydride."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B07_002",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-7-2-trang-18-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các oxide sau: Na_2O, Al_2O_3, MgO, SiO_2. Thứ tự giảm dần tính base là",
+      "options": {
+        "A": "Na_2O > Al_2O_3 > MgO > SiO_2.",
+        "B": "Al_2O_3 > SiO_2 > MgO > Na_2O",
+        "C": "Na_2O > MgO > Al_2O_3 > SiO_2.",
+        "D": "MgO > Na_2O > Al_2O_3 > SiO_2."
+      },
+      "official_solution": "Đáp án đúng là: C\nNa, Mg, Al, Si là các nguyên tố thuộc cùng chu kì 3. Trong một chu kì, theo chiều tăng của điện tích hạt nhân, tính kim loại giảm dần nên tính base của oxide giảm dần:\nNa_2O (basic oxide mạnh) > MgO (basic oxide) > Al_2O_3 (amphoteric oxide) > SiO_2 (acidic oxide yếu).\n⇒ Thứ tự giảm dần tính base: Na_2O > MgO > Al_2O_3 > SiO_2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy luật biến đổi tính acid - base của oxide trong cùng một chu kì",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Na_2O > MgO > Al_2O_3 > SiO_2.",
+      "explanation": "Các nguyên tố Na ($Z=11$), Mg ($Z=12$), Al ($Z=13$), Si ($Z=14$) cùng thuộc chu kì 3. Đi từ trái sang phải trong chu kì, tính kim loại giảm và tính phi kim tăng nên tính base của oxide giảm dần: $Na_2O > MgO > Al_2O_3 > SiO_2$.",
+      "common_pitfalls": "Xếp nhầm Al_2O_3 có tính base mạnh hơn MgO."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B07_003",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-7-3-trang-18-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Dãy nào sau đây sắp xếp theo thứ tự tăng dần tính acid?",
+      "options": {
+        "A": "Cl_2O_7; Al_2O_3; SO_3; P_2O_5",
+        "B": "Al_2O_3; P_2O_5; SO_3; Cl_2O_7",
+        "C": "P_2O_5; SO_3; Al_2O_3; Cl_2O_7",
+        "D": "Al_2O_3; SO_3; P_2O_5; Cl_2O_7"
+      },
+      "official_solution": "Đáp án đúng là: B\nAl, P, S, Cl đều là các nguyên tố thuộc chu kì 3. Trong một chu kì theo chiều tăng của điện tích hạt nhân, tính phi kim tăng dần nên tính acid của oxide tăng dần:\nAl_2O_3 (lưỡng tính) < P_2O_5 (acidic oxide yếu) < SO_3 (acidic oxide mạnh) < Cl_2O_7 (acidic oxide rất mạnh).\n⇒ Thứ tự tăng dần tính acid: Al_2O_3; P_2O_5; SO_3; Cl_2O_7."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xu hướng tăng dần tính acid của oxide trong chu kì",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Al_2O_3; P_2O_5; SO_3; Cl_2O_7",
+      "explanation": "Trong chu kì 3 theo chiều tăng Z ($Al \\rightarrow P \\rightarrow S \\rightarrow Cl$), tính phi kim tăng dần dẫn đến tính acid của các oxide cao nhất tăng dần tương ứng: $Al_2O_3 < P_2O_5 < SO_3 < Cl_2O_7$.",
+      "common_pitfalls": "Đảo vị trí giữa P_2O_5 và SO_3."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B07_004",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-7-4-trang-18-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Ba nguyên tố với số hiệu nguyên tử Z = 11, Z = 12, Z = 13 có hydroxide tương ứng là X, Y, T. Chiều tăng dần tính base của các hydroxide này là",
+      "options": {
+        "A": "X, Y, T",
+        "B": "X, T, Y",
+        "C": "T, X, Y",
+        "D": "T, Y, X"
+      },
+      "official_solution": "Đáp án đúng là: D\nZ = 11 là Na ⇒ hydroxide là NaOH (X)\nZ = 12 là Mg ⇒ hydroxide là Mg(OH)_2 (Y)\nZ = 13 là Al ⇒ hydroxide là Al(OH)_3 (T)\nTrong chu kì 3, theo chiều tăng Z tính base giảm dần: NaOH > Mg(OH)_2 > Al(OH)_3 (tức X > Y > T).\n⇒ Chiều tăng dần tính base là: T, Y, X."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh tính base của các hydroxide trong chu kì",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: T, Y, X",
+      "explanation": "Z = 11 (Na, hydroxide X là NaOH), Z = 12 (Mg, hydroxide Y là Mg(OH)_2), Z = 13 (Al, hydroxide T là Al(OH)_3). Đi từ trái sang phải trong chu kì 3, tính base giảm dần ($NaOH > Mg(OH)_2 > Al(OH)_3$), nên chiều tăng dần tính base là $Al(OH)_3 < Mg(OH)_2 < NaOH$, tương ứng T, Y, X.",
+      "common_pitfalls": "Đọc nhầm yêu cầu 'tăng dần' thành 'giảm dần' nên chọn A."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B07_005",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-7-5-trang-18-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong các hydroxide của các nguyên tố chu kì 3, acid mạnh nhất là",
+      "options": {
+        "A": "H_2SO_4",
+        "B": "HClO_4",
+        "C": "H_2SiO_3",
+        "D": "H_3PO_4"
+      },
+      "official_solution": "Đáp án đúng là: B\nTrong một chu kì, theo chiều tăng dần của điện tích hạt nhân, tính acid của hydroxide tăng dần. Nguyên tố Cl ở cuối chu kì 3 (nhóm VIIA) có độ âm điện lớn nhất, nên hydroxide tương ứng của nó là HClO_4 (perchloric acid) là acid mạnh nhất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Acid mạnh nhất trong chu kì 3",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: HClO_4",
+      "explanation": "Trong chu kì 3, theo chiều tăng Z tính acid của các hydroxide tăng dần: $H_2SiO_3 < H_3PO_4 < H_2SO_4 < HClO_4$. Do đó $HClO_4$ là acid mạnh nhất.",
+      "common_pitfalls": "Quen thuộc với $H_2SO_4$ hơn nên chọn A mà quên rằng $HClO_4$ có tính acid mạnh hơn."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B07_006",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-7-6-trang-18-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Dãy nào sau đây sắp xếp theo thứ tự giảm dần tính base?",
+      "options": {
+        "A": "Al(OH)_3; NaOH; Mg(OH)_2; Si(OH)_4.",
+        "B": "NaOH; Mg(OH)_2; Si(OH)_4; Al(OH)_3.",
+        "C": "NaOH; Mg(OH)_2; Al(OH)_3; Si(OH)_4.",
+        "D": "Si(OH)_4; NaOH; Mg(OH)_2; Al(OH)_3."
+      },
+      "official_solution": "Đáp án đúng là: C\nNa, Mg, Al, Si cùng thuộc chu kì 3. Theo chiều tăng Z, tính kim loại giảm nên tính base giảm dần: NaOH (base mạnh) > Mg(OH)_2 (base trung bình) > Al(OH)_3 (amphoteric hydroxide) > Si(OH)_4 (tức H_2SiO_3.H_2O, có tính acid yếu)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thứ tự giảm dần tính base của các hydroxide chu kì 3",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: NaOH; Mg(OH)_2; Al(OH)_3; Si(OH)_4.",
+      "explanation": "Trong chu kì 3 từ trái sang phải: tính base của hydroxide giảm dần theo thứ tự: $NaOH > Mg(OH)_2 > Al(OH)_3 > Si(OH)_4$.",
+      "common_pitfalls": "Xếp nhầm vị trí của Si(OH)_4 và Al(OH)_3."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B07_007",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-7-7-trang-18-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Dãy nào sau đây sắp xếp theo thứ tự tăng dần tính acid?",
+      "options": {
+        "A": "H_3PO_4; H_2SO_4; H_3AsO_4.",
+        "B": "H_2SO_4; H_3AsO_4; H_3PO_4.",
+        "C": "H_3PO_4; H_3AsO_4; H_2SO_4.",
+        "D": "H_3AsO_4; H_3PO_4; H_2SO_4."
+      },
+      "official_solution": "Đáp án đúng là: D\n- P và As cùng thuộc nhóm VA: theo chiều từ trên xuống dưới, tính phi kim giảm dần ⇒ tính acid giảm dần: H_3PO_4 > H_3AsO_4.\n- P và S cùng thuộc chu kì 3: theo chiều từ trái qua phải, tính phi kim tăng dần ⇒ tính acid tăng dần: H_3PO_4 < H_2SO_4.\n⇒ Thứ tự tăng dần tính acid: H_3AsO_4 < H_3PO_4 < H_2SO_4."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh tính acid kết hợp quy luật chu kì và nhóm",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: H_3AsO_4; H_3PO_4; H_2SO_4.",
+      "explanation": "Trong nhóm VA, từ trên xuống dưới tính acid giảm: $H_3AsO_4 < H_3PO_4$. Trong chu kì 3, từ trái qua phải tính acid tăng: $H_3PO_4 < H_2SO_4$. Kết hợp lại ta có thứ tự tăng dần tính acid là: $H_3AsO_4 < H_3PO_4 < H_2SO_4$.",
+      "common_pitfalls": "Nhầm tính acid của $H_3AsO_4$ mạnh hơn $H_3PO_4$."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B07_008",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-7-8-trang-19-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nguyên tố R có cấu hình electron: 1s^2 2s^2 2p^3. Công thức hợp chất oxide ứng với hóa trị cao nhất của R và hydride (hợp chất của R với hydrogen) tương ứng là",
+      "options": {
+        "A": "RO_2 và RH_4",
+        "B": "R_2O_5 và RH_3",
+        "C": "RO_3 và RH_2",
+        "D": "R_2O_3 và RH_5"
+      },
+      "official_solution": "Đáp án đúng là: B\nCấu hình electron 1s^2 2s^2 2p^3 có 5 electron lớp ngoài cùng ⇒ R thuộc nhóm VA.\n- Hóa trị cao nhất trong oxide bằng số thứ tự nhóm: hóa trị V ⇒ Công thức oxide cao nhất là R_2O_5.\n- Hóa trị trong hydride với hydrogen bằng 8 - 5 = 3: hóa trị III ⇒ Công thức hydride là RH_3."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa hóa trị trong oxide cao nhất và trong hợp chất khí với hydrogen",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: R_2O_5 và RH_3",
+      "explanation": "R có 5 electron hóa trị nên thuộc nhóm VA. Hóa trị cao nhất trong oxide bằng số thứ tự nhóm ($V \\Rightarrow R_2O_5$). Hóa trị trong hydride bằng $8 - 5 = 3$ ($III \\Rightarrow RH_3$).",
+      "common_pitfalls": "Nhầm hóa trị trong hydride cũng bằng 5 (viết RH_5)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B07_009",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-7-9-trang-19-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nguyên tố X ở ô thứ 17 của bảng tuần hoàn.\nCó các phát biểu sau:\n(1) X có độ âm điện lớn và là một phi kim mạnh.\n(2) X có thể tạo thành ion bền có dạng X^+.\n(3) Oxide cao nhất của X có công thức X_2O_5 và là acidic oxide.\n(4) Hydroxide của X có công thức HXO_4 và là acid mạnh.\nSố phát biểu đúng là",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "4"
+      },
+      "official_solution": "Đáp án đúng là: B\nÔ 17 là Cl (nhóm VIIA, chu kì 3).\n- (1) Đúng: Cl có độ âm điện lớn (3,16), là phi kim mạnh.\n- (2) Sai: Cl có 7e lớp ngoài cùng nên dễ nhận 1e tạo ion âm X^- (Cl^-).\n- (3) Sai: Oxide cao nhất của Cl là Cl_2O_7 (hóa trị VII), không phải X_2O_5.\n- (4) Đúng: Hydroxide cao nhất là HClO_4 là acid rất mạnh.\nVậy có 2 phát biểu đúng là (1) và (4)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc điểm tính chất của nguyên tố halogen nhóm VIIA (Chlorine)",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 2",
+      "explanation": "X là Cl ($Z = 17$, nhóm VIIA): (1) đúng (phi kim mạnh); (2) sai (tạo ion $X^-$); (3) sai (oxide cao nhất là $X_2O_7$); (4) đúng (hydroxide là $HXO_4$ tức $HClO_4$ là acid rất mạnh). Có 2 phát biểu đúng là (1) và (4).",
+      "common_pitfalls": "Đếm nhầm phát biểu (3) là đúng do nhớ nhầm công thức $Cl_2O_5$ thay vì $Cl_2O_7$."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B07_010",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-7-10-trang-19-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "a) Nêu quan hệ giữa hóa trị của các nguyên tố hóa học với thành phần của các oxide và hydroxide của chúng.\nb) Nêu sự biến đổi hóa trị của các nguyên tố hóa học trong chu kì 3.",
+      "official_solution": "a) Hóa trị của các nguyên tố hóa học sẽ quyết định thành phần của các oxide và hydroxide của các nguyên tố:\n- Với oxide cao nhất: nguyên tố R có hóa trị n thì công thức oxide cao nhất là R2On (với n lẻ thì nhân đôi thành R2On, n chẵn thì rút gọn thành ROn/2).\n- Với hydroxide tương ứng: tạo bởi ion kim loại/nguyên tử phi kim kết hợp nhóm OH hoặc dạng oxyacid tương ứng.\nb) Trong một chu kì, đi từ trái sang phải, hóa trị cao nhất của các nguyên tố đối với oxygen tăng lần lượt từ I đến VII: Na (I), Mg (II), Al (III), Si (IV), P (V), S (VI), Cl (VII)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa hóa trị và công thức oxide/hydroxide và quy luật biến đổi trong chu kì",
+      "final_answer": "$a)$ Hóa trị quyết định tỉ lệ số nguyên tử trong công thức oxide ($R_2O_n$) và hydroxide; $b)$ Trong chu kì 3, hóa trị cao nhất trong oxide tăng lần lượt từ I đến VII: Na(I), Mg(II), Al(III), Si(IV), P(V), S(VI), Cl(VII).",
+      "strategy_steps": [
+        "Nêu vai trò của hóa trị đối với thành phần tỉ lệ nguyên tố trong hợp chất oxide và hydroxide.",
+        "Liệt kê sự tăng dần hóa trị cao nhất trong oxide của các nguyên tố chu kì 3 từ nhóm IA đến nhóm VIIA."
+      ],
+      "methods": [
+        {
+          "method_name": "Trình bày lí thuyết hóa trị định kì",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Quan hệ giữa hóa trị và thành phần",
+              "expected_output": "Hóa trị của nguyên tố quyết định số lượng nguyên tử của nguyên tố đó kết hợp với oxygen hoặc nhóm hydroxide (quy tắc hóa trị), xác định công thức phân tử của oxide và hydroxide."
+            },
+            {
+              "step_description": "Ý b: Sự biến đổi hóa trị trong chu kì 3",
+              "expected_output": "Từ trái qua phải trong chu kì 3, hóa trị cao nhất trong oxide tăng lần lượt từ 1 đến 7: $Na_2O$ (I), $MgO$ (II), $Al_2O_3$ (III), $SiO_2$ (IV), $P_2O_5$ (V), $SO_3$ (VI), $Cl_2O_7$ (VII)."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên nêu hóa trị trong chu kì 3 theo từng nguyên tố cụ thể."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B07_011",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-7-11-trang-19-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hãy nêu sự biến đổi tính chất acid – base của các oxide và hydroxide của các nguyên tố trong chu kì 3 khi đi từ trái sang phải.",
+      "official_solution": "Trong chu kì 3, từ trái sang phải theo chiều tăng của điện tích hạt nhân, tính base giảm dần và tính acid tăng dần:\n- Về oxide: Na2O (basic oxide mạnh) → MgO (basic oxide) → Al2O3 (amphoteric oxide) → SiO2 (acidic oxide rất yếu) → P2O5 (acidic oxide yếu) → SO3 (acidic oxide mạnh) → Cl2O7 (acidic oxide rất mạnh).\n- Về hydroxide: NaOH (base mạnh) → Mg(OH)2 (base trung bình) → Al(OH)3 (amphoteric hydroxide) → H2SiO3 (acid rất yếu) → H3PO4 (acid trung bình) → H2SO4 (acid mạnh) → HClO4 (acid rất mạnh)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy luật biến đổi tính acid - base của oxide và hydroxide trong chu kì 3",
+      "final_answer": "Đi từ trái sang phải trong chu kì 3: tính base giảm dần đồng thời tính acid tăng dần ở cả oxide và hydroxide tương ứng.",
+      "strategy_steps": [
+        "Nêu quy luật chung: tính base giảm dần, tính acid tăng dần.",
+        "Liệt kê minh họa cụ thể dãy oxide chu kì 3.",
+        "Liệt kê minh họa cụ thể dãy hydroxide chu kì 3."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích xu hướng biến đổi chu kì 3",
+          "checkpoints": [
+            {
+              "step_description": "Nêu quy luật chung",
+              "expected_output": "Trong chu kì 3, theo chiều tăng của $Z$, tính base của các oxide và hydroxide giảm dần, đồng thời tính acid của chúng tăng dần."
+            },
+            {
+              "step_description": "Minh họa dãy oxide",
+              "expected_output": "$Na_2O$ (base mạnh) $\\rightarrow MgO$ (base) $\\rightarrow Al_2O_3$ (lưỡng tính) $\\rightarrow SiO_2$ (acid rất yếu) $\\rightarrow P_2O_5$ (acid yếu) $\\rightarrow SO_3$ (acid mạnh) $\\rightarrow Cl_2O_7$ (acid rất mạnh)."
+            },
+            {
+              "step_description": "Minh họa dãy hydroxide",
+              "expected_output": "$NaOH$ (base mạnh) $\\rightarrow Mg(OH)_2$ (base trung bình) $\\rightarrow Al(OH)_3$ (lưỡng tính) $\\rightarrow H_2SiO_3$ (acid rất yếu) $\\rightarrow H_3PO_4$ (acid trung bình) $\\rightarrow H_2SO_4$ (acid mạnh) $\\rightarrow HClO_4$ (acid rất mạnh)."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ nêu quy luật chung bằng lời mà không liệt kê dẫn chứng các chất cụ thể của chu kì 3."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B07_012",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-7-12-trang-19-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các hợp chất sau: Al_2O_3, Na_2O, SiO_2, MgO, SO_3, P_2O_5, Cl_2O_7. Hãy sắp xếp theo xu hướng biến đổi tính acid – base. Giải thích.",
+      "official_solution": "Oxide của các nguyên tố trên đều thuộc chu kì 3.\nGiải thích: Trong chu kì 3, theo chiều tăng của điện tích hạt nhân (từ trái qua phải), tính kim loại giảm và tính phi kim tăng nên tính base của oxide giảm dần đồng thời tính acid của chúng tăng dần.\n- Thứ tự giảm dần tính base: Na_2O > MgO > Al_2O_3.\n- Thứ tự tăng dần tính acid: Al_2O_3 < SiO_2 < P_2O_5 < SO_3 < Cl_2O_7."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sắp xếp và giải thích tính acid - base của các oxide chu kì 3",
+      "final_answer": "Tính base giảm dần / tính acid tăng dần: Na_2O, MgO, Al_2O_3, SiO_2, P_2O_5, SO_3, Cl_2O_7.",
+      "strategy_steps": [
+        "Nhận xét các nguyên tố tạo oxide đều thuộc chu kì 3 theo thứ tự Z tăng dần: Na, Mg, Al, Si, P, S, Cl.",
+        "Giải thích xu hướng biến đổi tính chất acid - base trong chu kì.",
+        "Sắp xếp thứ tự các oxide theo dãy biến đổi."
+      ],
+      "methods": [
+        {
+          "method_name": "Sắp xếp theo quy luật chu kì",
+          "checkpoints": [
+            {
+              "step_description": "Giải thích quy luật",
+              "expected_output": "Các nguyên tố đều thuộc chu kì 3. Từ trái sang phải, điện tích hạt nhân tăng dần làm tính kim loại giảm và tính phi kim tăng, do đó tính base của oxide giảm dần và tính acid tăng dần."
+            },
+            {
+              "step_description": "Sắp xếp dãy oxide",
+              "expected_output": "Dãy sắp xếp theo chiều giảm dần tính base và tăng dần tính acid: $Na_2O > MgO > Al_2O_3 > SiO_2 > P_2O_5 > SO_3 > Cl_2O_7$."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Bỏ qua phần giải thích bản chất xu hướng biến đổi tính kim loại/phi kim trong chu kì."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B07_013",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-7-13-trang-19-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Sắp xếp các hợp chất sau theo xu hướng biến đổi tính acid – base: NaOH, H_2SiO_3, HClO_4, Mg(OH)_2, Al(OH)_3, H_2SO_4.",
+      "official_solution": "Hydroxide của các nguyên tố trên đều thuộc chu kì 3.\nTrong một chu kì, theo chiều từ trái qua phải tính base của hydroxide giảm dần, đồng thời tính acid của chúng tăng dần.\n⇒ Thứ tự giảm dần tính base và tăng dần tính acid:\nNaOH > Mg(OH)_2 > Al(OH)_3 > H_2SiO_3 > H_2SO_4 > HClO_4."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sắp xếp tính acid - base của các hydroxide chu kì 3",
+      "final_answer": "NaOH > Mg(OH)_2 > Al(OH)_3 > H_2SiO_3 > H_2SO_4 > HClO_4 (chiều giảm dần tính base và tăng dần tính acid).",
+      "strategy_steps": [
+        "Xác định nguyên tố trung tâm của mỗi hydroxide và vị trí của chúng trong chu kì 3.",
+        "Áp dụng quy luật biến đổi tính acid - base trong chu kì.",
+        "Viết dãy sắp xếp hoàn chỉnh."
+      ],
+      "methods": [
+        {
+          "method_name": "Sắp xếp theo thứ tự chu kì",
+          "checkpoints": [
+            {
+              "step_description": "Xác định vị trí và quy luật",
+              "expected_output": "Các nguyên tố tương ứng là Na, Mg, Al, Si, S, Cl đều thuộc chu kì 3. Theo chiều tăng Z từ trái sang phải, tính base giảm dần và tính acid tăng dần."
+            },
+            {
+              "step_description": "Kết luận dãy sắp xếp",
+              "expected_output": "Thứ tự giảm dần tính base và tăng dần tính acid: $NaOH > Mg(OH)_2 > Al(OH)_3 > H_2SiO_3 > H_2SO_4 > HClO_4$."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Xếp nhầm $HClO_4$ đứng trước $H_2SO_4$ trong chiều tăng dần tính acid."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B07_014",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-7-14-trang-19-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "So sánh tính base của các hydroxide trong mỗi dãy sau và giải thích ngắn gọn:\na) Calcium hydroxide, strontium hydroxide và barium hydroxide;\nb) Sodium hydroxide và aluminium hydroxide;\nc) Calcium hydroxide và caesium hydroxide.",
+      "official_solution": "a) Tính base: Ca(OH)_2 < Sr(OH)_2 < Ba(OH)_2. Giải thích: Ca, Sr, Ba đều thuộc nhóm IIA; trong một nhóm A, từ trên xuống dưới tính kim loại tăng dần nên tính base của hydroxide tăng dần.\nb) Tính base: NaOH > Al(OH)_3. Giải thích: Na và Al cùng thuộc chu kì 3; trong một chu kì từ trái sang phải, tính kim loại giảm dần nên tính base của hydroxide giảm dần.\nc) Tính base: Ca(OH)_2 < CsOH. Giải thích: Ca thuộc chu kì 4 nhóm IIA, Cs thuộc chu kì 6 nhóm IA. Cs là kim loại kiềm có bán kính lớn và tính kim loại rất mạnh, do đó CsOH là base rất mạnh, mạnh hơn Ca(OH)_2."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh tính base của hydroxide theo nhóm A và chu kì",
+      "final_answer": "$a)$ Ca(OH)_2 < Sr(OH)_2 < Ba(OH)_2; $b)$ NaOH > Al(OH)_3; $c)$ Ca(OH)_2 < CsOH.",
+      "strategy_steps": [
+        "Ý a: So sánh các hydroxide kim loại kiềm thổ trong nhóm IIA từ trên xuống.",
+        "Ý b: So sánh hai hydroxide trong cùng chu kì 3.",
+        "Ý c: So sánh kim loại nhóm IIA chu kì 4 với kim loại kiềm nhóm IA chu kì 6."
+      ],
+      "methods": [
+        {
+          "method_name": "So sánh theo vị trí bảng tuần hoàn",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: So sánh Ca(OH)_2, Sr(OH)_2, Ba(OH)_2",
+              "expected_output": "Ca, Sr, Ba thuộc nhóm IIA (chu kì 4, 5, 6). Đi từ trên xuống dưới tính base tăng dần: $Ca(OH)_2 < Sr(OH)_2 < Ba(OH)_2$."
+            },
+            {
+              "step_description": "Ý b: So sánh NaOH và Al(OH)_3",
+              "expected_output": "Na và Al thuộc chu kì 3. Đi từ trái sang phải tính base giảm dần: $NaOH > Al(OH)_3$ (NaOH là base mạnh, $Al(OH)_3$ là hydroxide lưỡng tính)."
+            },
+            {
+              "step_description": "Ý c: So sánh Ca(OH)_2 và CsOH",
+              "expected_output": "Cs thuộc nhóm IA chu kì 6 có tính kim loại mạnh hơn nhiều so với Ca (nhóm IIA chu kì 4), do đó $CsOH > Ca(OH)_2$."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đưa ra lời giải thích dựa trên quy luật chu kì và nhóm."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B07_015",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-7-15-trang-19-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hãy so sánh tính acid của các chất trong mỗi dãy sau và giải thích ngắn gọn:\na) Carbonic acid và silicic acid.\nb) Sulfuric acid, selenic acid và telluric acid.\nc) Silicic acid, phosphoric acid và sulfuric acid.",
+      "official_solution": "a) Tính acid: H2CO3 > H2SiO3. Giải thích: C và Si cùng thuộc nhóm IVA; trong một nhóm từ trên xuống dưới, tính phi kim giảm dần nên tính acid của hydroxide tương ứng giảm dần.\nb) Tính acid: H2SO4 > H2SeO4 > H6TeO6. Giải thích: S, Se, Te cùng thuộc nhóm VIA; từ trên xuống dưới tính phi kim giảm dần nên tính acid giảm dần.\nc) Tính acid: H2SiO3 < H3PO4 < H2SO4. Giải thích: Si, P, S cùng thuộc chu kì 3; trong một chu kì từ trái sang phải, tính phi kim tăng dần nên tính acid của hydroxide tương ứng tăng dần."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh tính acid của các oxyacid theo nhóm và chu kì",
+      "final_answer": "$a)$ H_2CO_3 > H_2SiO_3; $b)$ H_2SO_4 > H_2SeO_4 > H_6TeO_6; $c)$ H_2SiO_3 < H_3PO_4 < H_2SO_4.",
+      "strategy_steps": [
+        "Ý a: So sánh acid của các nguyên tố cùng nhóm IVA (C và Si).",
+        "Ý b: So sánh acid của các nguyên tố cùng nhóm VIA (S, Se, Te).",
+        "Ý c: So sánh acid của các nguyên tố cùng chu kì 3 (Si, P, S)."
+      ],
+      "methods": [
+        {
+          "method_name": "Áp dụng xu hướng biến đổi chu kì và nhóm A",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: So sánh carbonic acid và silicic acid",
+              "expected_output": "C và Si thuộc nhóm IVA. Từ trên xuống dưới tính phi kim giảm nên tính acid giảm: $H_2CO_3 > H_2SiO_3$."
+            },
+            {
+              "step_description": "Ý b: So sánh sulfuric, selenic và telluric acid",
+              "expected_output": "S, Se, Te thuộc nhóm VIA. Từ trên xuống dưới tính phi kim giảm nên tính acid giảm: $H_2SO_4 > H_2SeO_4 > H_6TeO_6$."
+            },
+            {
+              "step_description": "Ý c: So sánh silicic, phosphoric và sulfuric acid",
+              "expected_output": "Si, P, S thuộc chu kì 3. Từ trái sang phải tính phi kim tăng nên tính acid tăng: $H_2SiO_3 < H_3PO_4 < H_2SO_4$."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn xu hướng biến đổi trong nhóm A (tưởng đi từ trên xuống dưới tính acid tăng)."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B07_016",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-7-16-trang-19-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các oxide sau: Na_2O, SO_3, Cl_2O_7, CO_2, CaO, N_2O_5. Viết các phương trình hóa học biểu diễn phản ứng với nước (nếu có) của các oxide trên và nhận xét về tính acid – base của chúng.",
+      "official_solution": "- Phản ứng với nước tạo dung dịch base:\nNa_2O + H_2O → 2NaOH (Na_2O là basic oxide mạnh)\nCaO + H_2O → Ca(OH)_2 (CaO là basic oxide)\n- Phản ứng với nước tạo dung dịch acid:\nSO_3 + H_2O → H_2SO_4 (SO_3 là acidic oxide mạnh)\nCl_2O_7 + H_2O → 2HClO_4 (Cl_2O_7 là acidic oxide rất mạnh)\nCO_2 + H_2O ⇌ H_2CO_3 (CO_2 là acidic oxide yếu)\nN_2O_5 + H_2O → 2HNO_3 (N_2O_5 là acidic oxide mạnh)"
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình phản ứng của oxide với nước và phân loại tính acid - base",
+      "final_answer": "Basic oxide: Na_2O, CaO (tác dụng với nước tạo kiềm); Acidic oxide: SO_3, Cl_2O_7, CO_2, N_2O_5 (tác dụng với nước tạo acid tương ứng).",
+      "strategy_steps": [
+        "Phân loại các oxide thành basic oxide và acidic oxide.",
+        "Viết và cân bằng 6 phương trình hóa học khi cho oxide tác dụng với nước.",
+        "Nhận xét về tính acid - base của từng oxide."
+      ],
+      "methods": [
+        {
+          "method_name": "Phản ứng hóa học và phân loại oxide",
+          "checkpoints": [
+            {
+              "step_description": "Phản ứng của các basic oxide với nước",
+              "expected_output": "Viết đúng PTHH: $Na_2O + H_2O \\rightarrow 2NaOH$ (tạo base mạnh) và $CaO + H_2O \\rightarrow Ca(OH)_2$ (tạo base)."
+            },
+            {
+              "step_description": "Phản ứng của các acidic oxide với nước",
+              "expected_output": "Viết đúng PTHH: $SO_3 + H_2O \\rightarrow H_2SO_4$; $Cl_2O_7 + H_2O \\rightarrow 2HClO_4$; $CO_2 + H_2O \\rightleftharpoons H_2CO_3$; $N_2O_5 + H_2O \\rightarrow 2HNO_3$."
+            },
+            {
+              "step_description": "Nhận xét tính acid - base",
+              "expected_output": "$Na_2O, CaO$ là các basic oxide; $SO_3, Cl_2O_7, CO_2, N_2O_5$ là các acidic oxide."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Viết sai hệ số cân bằng trong phản ứng $Cl_2O_7 + H_2O \\rightarrow 2HClO_4$ hoặc $N_2O_5 + H_2O \\rightarrow 2HNO_3$."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B07_017",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-7-17-trang-20-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Nguyên tố X nằm ở chu kì 3 của bảng tuần hoàn và M là nguyên tố s có electron lớp ngoài cùng là ns^1. X có công thức oxide ứng với hóa trị cao nhất là XO_3. Một hợp chất của M và X, trong đó M chiếm 58,97% về khối lượng, là một hóa chất công nghiệp quan trọng, được sử dụng trong sản xuất giấy Kraft, thuốc nhuộm, thuộc da, dầu mỏ, xử lí ô nhiễm kim loại nặng, …\na) Xác định công thức hóa học của hợp chất giữa M và X.\nb) Viết công thức oxide ứng với hóa trị cao nhất và hydroxide tương ứng của M, của X và nêu tính acid – base của chúng.",
+      "official_solution": "a) - M là nguyên tố s có cấu hình electron lớp ngoài cùng ns^1 ⇒ M thuộc nhóm IA (kim loại kiềm).\n- X có oxide cao nhất là XO_3 ⇒ X thuộc nhóm VIA. X ở chu kì 3 ⇒ X là lưu huỳnh (S, Z = 16, M_X = 32).\n- Công thức hợp chất của M và X là M_2S (do M hóa trị I, S hóa trị II với kim loại).\nTa có: %m_M = (2M / (2M + 32)) * 100% = 58,97% ⇒ 2M / 32 = 58,97 / 41,03 ⇒ M ≈ 23 (Na).\n⇒ Công thức hợp chất giữa M và X là Na_2S.\nb) - Đối với X (S): oxide cao nhất là SO_3 (acidic oxide), hydroxide tương ứng là H_2SO_4 (acid mạnh).\n- Đối với M (Na): oxide cao nhất là Na_2O (basic oxide), hydroxide tương ứng là NaOH (base mạnh)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Biện luận xác định nguyên tố từ vị trí bảng tuần hoàn và tỉ lệ phần trăm khối lượng",
+      "final_answer": "$a)$ Na_2S; $b)$ X (S): oxide là SO_3 (acidic oxide), hydroxide là H_2SO_4 (acid mạnh); M (Na): oxide là Na_2O (basic oxide), hydroxide là NaOH (base mạnh).",
+      "strategy_steps": [
+        "Xác định nhóm và nguyên tố X (chu kì 3, nhóm VIA => S).",
+        "Xác định dạng công thức hợp chất $M_2S$ từ hóa trị của kim loại kiềm nhóm IA.",
+        "Lập phương trình phần trăm khối lượng tìm M (Na).",
+        "Viết công thức oxide cao nhất, hydroxide tương ứng và nêu tính chất acid - base."
+      ],
+      "methods": [
+        {
+          "method_name": "Biện luận hóa trị và phần trăm khối lượng",
+          "checkpoints": [
+            {
+              "step_description": "Xác định nguyên tố X",
+              "expected_output": "Oxide cao nhất $XO_3 \\Rightarrow X$ thuộc nhóm VIA. X ở chu kì 3 $\\Rightarrow X$ là sulfur (S, $M = 32$)."
+            },
+            {
+              "step_description": "Xác định công thức hợp chất M và X",
+              "expected_output": "M có cấu hình ngoài cùng $ns^1 \\Rightarrow$ nhóm IA (hóa trị I). Hợp chất với S là $M_2S$. Ta có $\\frac{2M}{2M + 32} = 0,5897 \\Rightarrow M = 23$ (Na). Hợp chất là $Na_2S$."
+            },
+            {
+              "step_description": "Viết oxide, hydroxide và tính acid - base",
+              "expected_output": "X (S): oxide $SO_3$ (acidic oxide), hydroxide $H_2SO_4$ (acid mạnh). M (Na): oxide $Na_2O$ (basic oxide), hydroxide $NaOH$ (base mạnh)."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lập sai công thức hợp chất $MS$ thay vì $M_2S$ do quên kim loại kiềm có hóa trị I."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B07_018",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-7-18-trang-20-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Nguyên tử của nguyên tố X có cấu hình electron lớp ngoài cùng là ns^2 np^4. Trong hợp chất hydride (hợp chất của X với hydrogen), nguyên tố X chiếm 94,12% khối lượng.\na) Xác định phần trăm khối lượng của X trong oxide cao nhất.\nb) Viết công thức oxide ứng với hóa trị cao nhất của X, hydroxide tương ứng và nêu tính chất acid – base của chúng.",
+      "official_solution": "a) Cấu hình electron lớp ngoài cùng ns^2 np^4 ⇒ X thuộc nhóm VIA.\nHợp chất hydride của X có dạng XH_2.\nTheo đề bài: %m_X = (X / (X + 2)) * 100% = 94,12% ⇒ X / 2 = 94,12 / 5,88 ⇒ X = 32 (S, lưu huỳnh).\nOxide cao nhất của S là SO_3.\nPhần trăm khối lượng của X trong oxide cao nhất là: %m_S = (32 / (32 + 16 * 3)) * 100% = 32 / 80 * 100% = 40%.\nb) - Oxide cao nhất là SO_3, là acidic oxide.\n- Hydroxide tương ứng là H_2SO_4, là acid mạnh."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tìm nguyên tố từ cấu hình electron ngoài cùng, phần trăm hydride và tính toán oxide cao nhất",
+      "final_answer": "$a)$ 40%; $b)$ Oxide: SO_3 (acidic oxide), hydroxide: H_2SO_4 (acid mạnh).",
+      "strategy_steps": [
+        "Từ cấu hình ngoài cùng $ns^2 np^4$ xác định nhóm VIA và công thức hydride $XH_2$.",
+        "Tính nguyên tử khối của X từ % khối lượng trong hydride, xác định X là S.",
+        "Xác định công thức oxide cao nhất $SO_3$ và tính % khối lượng của S trong $SO_3$.",
+        "Xác định hydroxide tương ứng $H_2SO_4$ và nêu tính chất acid - base."
+      ],
+      "methods": [
+        {
+          "method_name": "Tính theo phương trình tỉ lệ khối lượng",
+          "checkpoints": [
+            {
+              "step_description": "Ý a1: Tìm nguyên tố X từ hydride",
+              "expected_output": "X thuộc nhóm VIA nên hydride có dạng $XH_2$. Ta có $\\frac{X}{X + 2} = 0,9412 \\Rightarrow X = 32$ (Sulfur, S)."
+            },
+            {
+              "step_description": "Ý a2: Tính phần trăm khối lượng của X trong oxide cao nhất",
+              "expected_output": "Oxide cao nhất là $SO_3$. $\\%m_S = \\frac{32}{32 + 16 \\times 3} \\times 100\\% = 40\\%$."
+            },
+            {
+              "step_description": "Ý b: Nêu oxide, hydroxide và tính acid - base",
+              "expected_output": "Oxide cao nhất: $SO_3$ (acidic oxide); hydroxide tương ứng: $H_2SO_4$ (acid mạnh)."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lập sai công thức hydride thành $XH_4$ hoặc $XH_6$ thay vì $XH_2$."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B07_019",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-7-19-trang-20-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hai nguyên tố X và Y ở hai nhóm A liên tiếp trong bảng tuần hoàn. Ở trạng thái đơn chất, X và Y không phản ứng với nhau. Tổng số proton trong hạt nhân X và Y bằng 23.\na) Xác định X, Y.\nb) Viết công thức các hợp chất oxide ứng với hóa trị cao nhất, hydroxide tương ứng của X, Y và nêu tính acid – base của chúng.",
+      "official_solution": "a) X, Y thuộc hai nhóm A liên tiếp, tổng số proton bằng 23 nên phải ở hai chu kì liên tiếp (chu kì 2 và chu kì 3).\n- Trường hợp 1: Nhóm của Y nhỏ hơn nhóm của X: Z_Y - Z_X = 7 ⇒ p + (p + 7) = 23 ⇒ p = 8 (O) và p + 7 = 15 (P). Cặp O và P phản ứng mãnh liệt với nhau nên loại.\n- Trường hợp 2: Nhóm của Y lớn hơn nhóm của X: Z_Y - Z_X = 9 ⇒ p + (p + 9) = 23 ⇒ p = 7 (N) và p + 9 = 16 (S). Ở trạng thái đơn chất, N2 và S không phản ứng với nhau ở điều kiện thường hay đun nóng. Cặp N (Z = 7, nhóm VA) và S (Z = 16, nhóm VIA) thỏa mãn.\nVậy X là N (nitrogen) và Y là S (sulfur).\nb) - Đối với X (N): oxide cao nhất là N_2O_5 (acidic oxide), hydroxide tương ứng là HNO_3 (acid mạnh).\n- Đối với Y (S): oxide cao nhất là SO_3 (acidic oxide), hydroxide tương ứng là H_2SO_4 (acid mạnh)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Biện luận tìm hai nguyên tố ở hai nhóm A liên tiếp từ tổng số proton và tính chất hóa học",
+      "final_answer": "$a)$ X là N (nitrogen, Z = 7) và Y là S (sulfur, Z = 16); $b)$ N: oxide là N_2O_5 (acidic oxide), hydroxide là HNO_3 (acid mạnh); S: oxide là SO_3 (acidic oxide), hydroxide là H_2SO_4 (acid mạnh).",
+      "strategy_steps": [
+        "Xét các trường hợp hai nguyên tố ở hai nhóm A liên tiếp có tổng $Z = 23$.",
+        "Kiểm tra điều kiện đơn chất không phản ứng với nhau để chọn cặp N và S.",
+        "Viết oxide cao nhất, hydroxide tương ứng và nêu tính acid - base."
+      ],
+      "methods": [
+        {
+          "method_name": "Biện luận số hiệu nguyên tử và tính trơ hóa học",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Biện luận tìm X và Y",
+              "expected_output": "Hai nguyên tố ở hai nhóm A liên tiếp có $Z_X + Z_Y = 23$. Trường hợp $Z_2 - Z_1 = 7 \\Rightarrow Z_1 = 8$ (O), $Z_2 = 15$ (P) bị loại vì P phản ứng với O. Trường hợp $Z_2 - Z_1 = 9 \\Rightarrow Z_1 = 7$ (N), $Z_2 = 16$ (S) thỏa mãn vì đơn chất $N_2$ và $S$ không phản ứng với nhau. Vậy X là N, Y là S."
+            },
+            {
+              "step_description": "Ý b: Viết oxide, hydroxide và tính acid - base",
+              "expected_output": "N: oxide cao nhất $N_2O_5$ (acidic oxide), hydroxide $HNO_3$ (acid mạnh). S: oxide cao nhất $SO_3$ (acidic oxide), hydroxide $H_2SO_4$ (acid mạnh)."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chọn cặp O và P mà quên điều kiện đề bài cho: ở trạng thái đơn chất không phản ứng với nhau."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B07_020",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 7: Xu hướng biến đổi thành phần và một số tính chất của hợp chất trong một chu kì",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-7-20-trang-20-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Nguyên tố X có electron phân lớp ngoài cùng là np^2, nguyên tố Y có electron phân lớp ngoài cùng là np^3. Hợp chất khí với hydrogen của X chứa a% khối lượng X, oxide ứng với hóa trị cao nhất của Y chứa b% khối lượng Y. Tỉ số a : b = 3,365. Hợp chất A tạo bởi X và Y có nhiều ứng dụng chỉnh hình trong lĩnh vực y khoa, vật liệu này cũng là một sự thay thế cho PEEK (polyether ether ketone) và titan, được sử dụng cho các thiết bị tổng hợp tủy sống. Khối lượng mol của A là 140 g/mol.\na) Xác định X, Y.\nb) Viết công thức của hợp chất khí với hydrogen của X, oxide ứng với hóa trị cao nhất, hydroxide tương ứng của X, Y và nêu tính acid – base của chúng.",
+      "official_solution": "a) - X có electron phân lớp ngoài cùng là np^2 ⇒ X thuộc nhóm IVA, hợp chất khí với hydrogen là XH_4.\n%m_X = a = (X / (X + 4)) * 100%.\n- Y có electron phân lớp ngoài cùng là np^3 ⇒ Y thuộc nhóm VA, oxide cao nhất là Y_2O_5.\n%m_Y = b = (2Y / (2Y + 80)) * 100%.\nTa có: a / b = [X / (X + 4)] / [2Y / (2Y + 80)] = 3,365 (1).\n- Hợp chất A tạo bởi X (hóa trị IV) và Y (hóa trị III) có công thức là X_3Y_4.\nKhối lượng mol của A: 3X + 4Y = 140 (2).\nTừ (1) và (2) giải hệ phương trình ta được: X = 28 (Silicon, Si) và Y = 14 (Nitrogen, N).\nVậy X là Si và Y là N. Hợp chất A là Si_3N_4.\nb) - Đối với X (Si): hợp chất khí với hydrogen là SiH_4; oxide cao nhất là SiO_2 (acidic oxide rất yếu); hydroxide tương ứng là H_2SiO_3 (acid rất yếu).\n- Đối với Y (N): oxide cao nhất là N_2O_5 (acidic oxide); hydroxide tương ứng là HNO_3 (acid mạnh)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định hai phi kim từ tỉ lệ thành phần khối lượng trong hydride, oxide và khối lượng mol hợp chất",
+      "final_answer": "$a)$ X là Si (silicon), Y là N (nitrogen), A là Si_3N_4; $b)$ X: hydride là SiH_4, oxide là SiO_2 (acidic oxide rất yếu), hydroxide là H_2SiO_3 (acid rất yếu); Y: oxide là N_2O_5 (acidic oxide), hydroxide là HNO_3 (acid mạnh).",
+      "strategy_steps": [
+        "Từ cấu hình $np^2$ và $np^3$ xác định công thức hydride $XH_4$ và oxide $Y_2O_5$.",
+        "Thiết lập công thức phần trăm khối lượng $a$ và $b$, lập phương trình tỉ số $a / b = 3,365$.",
+        "Lập công thức hợp chất A ($X_3Y_4$) và phương trình khối lượng mol $3X + 4Y = 140$.",
+        "Giải hệ tìm $X = 28$ (Si) và $Y = 14$ (N).",
+        "Viết công thức các hợp chất và nhận xét tính acid - base."
+      ],
+      "methods": [
+        {
+          "method_name": "Thiết lập hệ phương trình khối lượng",
+          "checkpoints": [
+            {
+              "step_description": "Ý a1: Thiết lập các phương trình từ giả thiết",
+              "expected_output": "X nhóm IVA $\\Rightarrow XH_4, a = \\frac{X}{X+4} \\times 100\\%$. Y nhóm VA $\\Rightarrow Y_2O_5, b = \\frac{2Y}{2Y+80} \\times 100\\%$. Phương trình 1: $\\frac{X(2Y+80)}{2Y(X+4)} = 3,365$. Phương trình 2: Hợp chất $X_3Y_4$ có $3X + 4Y = 140$."
+            },
+            {
+              "step_description": "Ý a2: Giải hệ tìm X và Y",
+              "expected_output": "Thay $Y = \\frac{140 - 3X}{4}$ vào phương trình giải ra $X = 28$ (Si) và $Y = 14$ (N). Hợp chất A là $Si_3N_4$."
+            },
+            {
+              "step_description": "Ý b: Viết công thức hợp chất và tính acid - base",
+              "expected_output": "X (Si): hydride $SiH_4$; oxide $SiO_2$ (acidic oxide rất yếu); hydroxide $H_2SiO_3$ (acid rất yếu). Y (N): oxide $N_2O_5$ (acidic oxide); hydroxide $HNO_3$ (acid mạnh)."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lập sai hóa trị của hợp chất A giữa Si và N (công thức đúng là $Si_3N_4$)."
+      ]
+    }
+  }
+]

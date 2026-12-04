@@ -1,0 +1,236 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C08_B23_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 8: Đại số tổ hợp",
+      "sub_topic": "Bài 23: Quy tắc đếm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-8-1-trang-52-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "quy tắc nhân",
+        "quy tắc cộng",
+        "quy tắc đếm",
+        "số cách chọn combo",
+        "bài toán đếm cơ bản"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 23: Quy tắc đếm. Cửa hàng ăn nhanh bán combo gồm bánh mì và nước uống. Có 5 loại bánh mì và 4 loại nước uống. Hỏi có bao nhiêu loại combo khác nhau? Phương pháp: áp dụng quy tắc nhân."
+    },
+    "raw_data": {
+      "raw_problem": "Cửa hàng ăn nhanh có bán combo bánh mì và nước uống. Có các loại bánh mì thịt bò, bánh mì thịt gà, bánh mì cá chiên, bánh mì pa tê, bánh mì trứng và nước cam, nước táo, nước chanh và trà xanh. Hỏi có bao nhiêu loại combo bánh mì và nước uống khác nhau ?",
+      "official_solution": "Để có một combo, khách hàng cần thực hiện 2 công đoạn liên tiếp:\n- Công đoạn 1: Chọn 1 loại bánh mì trong 5 loại (bánh mì thịt bò, bánh mì thịt gà, bánh mì cá chiên, bánh mì pa tê, bánh mì trứng), có 5 cách chọn.\n- Công đoạn 2: Chọn 1 loại nước uống trong 4 loại (nước cam, nước táo, nước chanh, trà xanh), có 4 cách chọn.\nTheo quy tắc nhân, số các loại combo bánh mì và nước uống khác nhau là:\n5 . 4 = 20 (loại combo)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc nhân trong bài toán đếm nhiều công đoạn độc lập",
+      "final_answer": "$20$ loại combo",
+      "strategy_steps": [
+        "Phân tích hành động chọn combo thành hai công đoạn liên tiếp: chọn bánh mì và chọn nước uống",
+        "Xác định số cách thực hiện cho từng công đoạn",
+        "Áp dụng quy tắc nhân để tính tổng số cách chọn combo"
+      ],
+      "methods": [
+        {
+          "method_name": "Áp dụng quy tắc nhân",
+          "checkpoints": [
+            {
+              "step_description": "Xác định số cách chọn bánh mì là 5 cách",
+              "sub_points": 0.35
+            },
+            {
+              "step_description": "Xác định số cách chọn nước uống là 4 cách",
+              "sub_points": 0.35
+            },
+            {
+              "step_description": "Áp dụng quy tắc nhân tính 5 . 4 = 20 loại combo",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Áp dụng nhầm quy tắc cộng 5 + 4 = 9 thay vì quy tắc nhân 5 . 4 = 20",
+        "Đếm sót các loại bánh mì hoặc nước uống"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C08_B23_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 8: Đại số tổ hợp",
+      "sub_topic": "Bài 23: Quy tắc đếm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-8-2-trang-52-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "quy tắc nhân",
+        "quy tắc đếm",
+        "cửa vào và cửa ra",
+        "số cách vào và ra phòng chiếu phim"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 23: Quy tắc đếm. Một phòng chiếu phim có 4 cửa đi vào và 2 cửa đi ra. Có tất cả bao nhiêu cách để một khán giả vào phòng chiếu phim rồi sau đó ra về? Phương pháp: áp dụng quy tắc nhân."
+    },
+    "raw_data": {
+      "raw_problem": "Một phòng chiếu phim có 4 cửa đi vào và 2 cửa đi ra. Có tất cả bao nhiêu cách để một khán giả vào phòng chiếu phim rồi sau đó ra về ?",
+      "official_solution": "Hành động vào phòng chiếu phim rồi sau đó ra về gồm 2 công đoạn liên tiếp:\n- Công đoạn 1: Đi vào phòng chiếu phim, có 4 cách chọn cửa đi vào.\n- Công đoạn 2: Đi ra khỏi phòng chiếu phim, có 2 cách chọn cửa đi ra.\nTheo quy tắc nhân, số cách để một khán giả vào phòng chiếu phim rồi sau đó ra về là:\n4 . 2 = 8 (cách)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc nhân cho hai hành động liên tiếp",
+      "final_answer": "$8$ cách",
+      "strategy_steps": [
+        "Xác định công đoạn 1 là chọn cửa đi vào (4 cách)",
+        "Xác định công đoạn 2 là chọn cửa đi ra (2 cách)",
+        "Áp dụng quy tắc nhân để tính tổng số cách"
+      ],
+      "methods": [
+        {
+          "method_name": "Áp dụng quy tắc nhân",
+          "checkpoints": [
+            {
+              "step_description": "Nêu số cách vào phòng chiếu phim là 4 cách",
+              "sub_points": 0.35
+            },
+            {
+              "step_description": "Nêu số cách đi ra khỏi phòng là 2 cách",
+              "sub_points": 0.35
+            },
+            {
+              "step_description": "Áp dụng quy tắc nhân tính 4 . 2 = 8 cách",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Áp dụng nhầm quy tắc cộng 4 + 2 = 6",
+        "Nhầm lẫn giữa cửa vào và cửa ra"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C08_B23_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 8: Đại số tổ hợp",
+      "sub_topic": "Bài 23: Quy tắc đếm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-8-3-trang-52-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "quy tắc nhân mở rộng",
+        "quy tắc đếm",
+        "chọn mẫu áo thi đấu",
+        "chất liệu họa tiết màu áo"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 23: Quy tắc đếm. Chọn mẫu áo thi đấu bóng đá gồm: 2 kiểu áo, 4 chất liệu, 5 họa tiết và 7 màu áo. Hỏi câu lạc bộ có tất cả bao nhiêu sự lựa chọn? Phương pháp: áp dụng quy tắc nhân."
+    },
+    "raw_data": {
+      "raw_problem": "Để chuẩn bị cho mùa giải mới, câu lạc bộ bóng đá của trường cần một mẫu áo thi đấu mới. Nhà sản xuất gửi đến câu lạc bộ các tuỳ chọn mẫu áo theo bảng sau:\n- Kiểu áo: Có cổ, Không có cổ\n- Chất liệu: 100% polyester; 70% polyester và 30% cotton; 30% polyester và 70% cotton; 100% cotton\n- Hoạ tiết: Trơn, Sọc dọc, Sọc ngang, Ô vuông, Quả trám\n- Màu áo: Trắng, Xám, Đỏ, Cam, Lam, Lá cây, Tím\nHỏi câu lạc bộ có tất cả bao nhiêu sự lựa chọn cho mẫu áo thi đấu?",
+      "official_solution": "Để chọn một mẫu áo hoàn chỉnh, câu lạc bộ cần thực hiện 4 công đoạn lựa chọn liên tiếp:\n- Chọn kiểu áo: có 2 cách chọn (Có cổ, Không có cổ).\n- Chọn chất liệu áo: có 4 cách chọn.\n- Chọn hoạ tiết: có 5 cách chọn (Trơn, Sọc dọc, Sọc ngang, Ô vuông, Quả trám).\n- Chọn màu áo: có 7 cách chọn (Trắng, Xám, Đỏ, Cam, Lam, Lá cây, Tím).\nTheo quy tắc nhân, số cách lựa chọn mẫu áo thi đấu là:\n2 . 4 . 5 . 7 = 280 (cách)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc nhân tổng quát cho nhiều công đoạn liên tiếp",
+      "final_answer": "$280$ sự lựa chọn (cách)",
+      "strategy_steps": [
+        "Liệt kê và xác định số cách chọn cho từng tiêu chí: kiểu áo, chất liệu, họa tiết, màu áo",
+        "Áp dụng quy tắc nhân cho 4 công đoạn để tính kết quả"
+      ],
+      "methods": [
+        {
+          "method_name": "Áp dụng quy tắc nhân nhiều công đoạn",
+          "checkpoints": [
+            {
+              "step_description": "Xác định đúng số lựa chọn: kiểu áo (2), chất liệu (4), họa tiết (5), màu áo (7)",
+              "sub_points": 0.5
+            },
+            {
+              "step_description": "Áp dụng quy tắc nhân tính 2 . 4 . 5 . 7 = 280 cách",
+              "sub_points": 0.5
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đếm sót số lượng màu áo hoặc họa tiết trong bảng tùy chọn",
+        "Áp dụng quy tắc cộng thay vì quy tắc nhân"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C08_B23_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 8: Đại số tổ hợp",
+      "sub_topic": "Bài 23: Quy tắc đếm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-8-4-trang-53-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "quy tắc đếm",
+        "quy tắc cộng",
+        "quy tắc nhân",
+        "số thuê bao nhà mạng",
+        "kho số điện thoại"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 23: Quy tắc đếm. Số điện thoại 10 chữ số với 8 đầu số (081, 082, 083, 084, 085, 088, 091, 094). Nhà mạng đã cấp 35 triệu số. Hỏi còn có thể cung cấp bao nhiêu thuê bao nữa? Phương pháp: tính số thuê bao mỗi đầu số bằng quy tắc nhân, tổng kho số bằng quy tắc cộng, rồi trừ đi số đã cấp."
+    },
+    "raw_data": {
+      "raw_problem": "Số điện thoại cho mỗi thuê bao của một nhà mạng có 10 chữ số và có các đầu số là 081, 082, 083, 084, 085, 088, 091 hoặc 094. Giả sử hiện tại, nhà mạng đó đã cấp số cho tổng số 35 triệu thuê bao. Hỏi, nếu không có thêm các đầu số mới và không thu hồi các đầu số đã cấp thì nhà mạng đó còn có thể cung cấp bao nhiêu thuê bao nữa ?",
+      "official_solution": "Số điện thoại của mỗi thuê bao gồm 10 chữ số. Mỗi thuê bao có một trong 8 đầu số cố định (081, 082, 083, 084, 085, 088, 091, 094) gồm 3 chữ số đầu.\nSau 3 chữ số đầu là 7 chữ số còn lại dạng abcdefg, trong đó mỗi chữ số nhận 1 trong 10 giá trị từ 0 đến 9.\nSố cách chọn cho mỗi chữ số là 10 cách.\nTheo quy tắc nhân, số thuê bao tối đa cho mỗi đầu số là:\n10^7 = 10 000 000 (số) = 10 triệu số.\nVì nhà mạng có 8 đầu số khác nhau nên theo quy tắc cộng, tổng số thuê bao nhà mạng có thể cung cấp là:\n8 . 10 = 80 (triệu số).\nHiện tại nhà mạng đã cấp 35 triệu thuê bao nên số thuê bao còn có thể cung cấp thêm là:\n80 – 35 = 45 (triệu thuê bao)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Kết hợp quy tắc nhân và quy tắc cộng trong bài toán thực tế về kho số điện thoại",
+      "final_answer": "$45$ triệu thuê bao",
+      "strategy_steps": [
+        "Xác định cấu trúc số điện thoại: 3 chữ số đầu là đầu số cố định, 7 chữ số sau nhận giá trị từ 0 đến 9",
+        "Dùng quy tắc nhân tính dung lượng số của mỗi đầu số: $10^7 = 10$ triệu số",
+        "Dùng quy tắc cộng tính tổng dung lượng kho số cho cả 8 đầu số: $8 \\times 10 = 80$ triệu số",
+        "Trừ đi số lượng 35 triệu thuê bao đã cấp để tìm số thuê bao còn lại có thể cấp"
+      ],
+      "methods": [
+        {
+          "method_name": "Kết hợp quy tắc nhân và quy tắc cộng",
+          "checkpoints": [
+            {
+              "step_description": "Tính số lượng thuê bao của 1 đầu số là 10^7 = 10 000 000 số (10 triệu số)",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Tính tổng dung lượng kho số của 8 đầu số là 8 . 10 = 80 triệu số",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Tính số thuê bao còn có thể cấp là 80 - 35 = 45 triệu thuê bao",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đếm nhầm số lượng chữ số còn lại (nhầm thành 6 hoặc 8 chữ số thay vì 7 chữ số)",
+        "Đếm nhầm số lượng đầu số (có 8 đầu số)"
+      ]
+    }
+  }
+]

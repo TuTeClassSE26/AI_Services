@@ -1,0 +1,1226 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_001",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-1-trang-69-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Công thức tổng quát của alcohol no, đơn chức, mạch hở là",
+      "options": {
+        "A": "CnH2nO (n >= 1).",
+        "B": "CnH2n+2O (n >= 1).",
+        "C": "CnH2n-1OH (n >= 1).",
+        "D": "CnH2n+1OH (n >= 1)."
+      },
+      "official_solution": "Đáp án đúng là: D\nAlcohol no, đơn chức, mạch hở có công thức tổng quát là CnH2n+1OH (n >= 1) hay CnH2n+2O (n >= 1)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tổng quát của alcohol no, đơn chức, mạch hở",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: CnH2n+1OH (n >= 1).",
+      "explanation": "Alcohol no, đơn chức, mạch hở gồm một gốc alkyl no $\\text{C}_n\\text{H}_{2n+1}-$ ($n \\ge 1$) liên kết với một nhóm hydroxy ($-\\text{OH}$), có công thức phân tử tổng quát là $\\text{C}_n\\text{H}_{2n+1}\\text{OH}$ hoặc $\\text{C}_n\\text{H}_{2n+2}\\text{O}$ ($n \\ge 1$).",
+      "common_pitfalls": [
+        "Nhầm lẫn với aldehyde hoặc ketone no, đơn chức (CnH2nO)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_002",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-2-trang-69-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Số đồng phân cấu tạo alcohol có công thức C4H9OH là",
+      "options": {
+        "A": "2.",
+        "B": "3.",
+        "C": "4.",
+        "D": "5."
+      },
+      "official_solution": "Đáp án đúng là: C\nC4H9OH có 4 đồng phân alcohol: butan-1-ol, butan-2-ol, 2-methylpropan-1-ol, 2-methylpropan-2-ol."
+    },
+    "distilled_rubric": {
+      "core_concept": "Viết đồng phân cấu tạo của alcohol C4H10O",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 4.",
+      "explanation": "Ứng với công thức $\\text{C}_4\\text{H}_9\\text{OH}$ có 4 đồng phân cấu tạo alcohol: (1) $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CH}_2\\text{OH}$ (butan-1-ol); (2) $\\text{CH}_3\\text{CH}_2\\text{CH(OH)}\\text{CH}_3$ (butan-2-ol); (3) $(\\text{CH}_3)_2\\text{CHCH}_2\\text{OH}$ (2-methylpropan-1-ol); (4) $(\\text{CH}_3)_3\\text{COH}$ (2-methylpropan-2-ol).",
+      "common_pitfalls": [
+        "Bỏ sót các đồng phân mạch phân nhánh của gốc butyl (isobutyl và tert-butyl)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_003",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-3-trang-70-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Chất nào sau đây là alcohol bậc II?",
+      "options": {
+        "A": "propan-1-ol.",
+        "B": "propan-2-ol.",
+        "C": "2-methylpropan-2-ol.",
+        "D": "2-methylpropan-1-ol."
+      },
+      "official_solution": "Đáp án đúng là: B\npropan-2-ol có nhóm -OH gắn vào carbon bậc II nên là alcohol bậc II."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bậc của alcohol",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: propan-2-ol.",
+      "explanation": "Bậc của alcohol bằng bậc của nguyên tử carbon liên kết trực tiếp với nhóm $-\\text{OH}$. Trong propan-2-ol ($\\text{CH}_3-\\text{CH(OH)}-\\text{CH}_3$), nhóm $-\\text{OH}$ liên kết với carbon số 2 liên kết với 2 nguyên tử carbon khác (carbon bậc II), do đó propan-2-ol là alcohol bậc II. Propan-1-ol và 2-methylpropan-1-ol là bậc I; 2-methylpropan-2-ol là bậc III.",
+      "common_pitfalls": [
+        "Nhầm lẫn bậc alcohol với số lượng nhóm -OH trong phân tử."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_004",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-4-trang-70-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho alcohol có công thức cấu tạo sau: H3C-CH(CH3)-CH2-CH2-CH2-OH. Tên gọi theo danh pháp thay thế của alcohol trên là",
+      "options": {
+        "A": "4-methylpentan-1-ol.",
+        "B": "2-methylpentan-1-ol.",
+        "C": "4-methylpentan-5-ol.",
+        "D": "2-methylpentan-5-ol."
+      },
+      "official_solution": "Đáp án đúng là: A\nTên gọi theo danh pháp thay thế của alcohol trên là 4-methylpentan-1-ol."
+    },
+    "distilled_rubric": {
+      "core_concept": "Danh pháp thay thế của alcohol mạch phân nhánh",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 4-methylpentan-1-ol.",
+      "explanation": "Mạch carbon dài nhất chứa nhóm $-\\text{OH}$ có 5 carbon (pentan). Đánh số mạch chính bắt đầu từ đầu gần nhóm $-\\text{OH}$ hơn: C1 là $-\\text{CH}_2\\text{OH}$, khi đó nhóm methyl ($-\\text{CH}_3$) nằm ở carbon số 4. Tên gọi thay thế là 4-methylpentan-1-ol.",
+      "common_pitfalls": [
+        "Đánh số từ phía nhánh methyl dẫn đến tên gọi sai là 2-methylpentan-5-ol."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_005",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-5-trang-70-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nhiều vụ ngộ độc rượu do sử dụng rượu được pha chế từ cồn công nghiệp có lẫn methanol. Công thức phân tử của methanol là",
+      "options": {
+        "A": "CH4O.",
+        "B": "C2H6O.",
+        "C": "C3H8O.",
+        "D": "CH2O."
+      },
+      "official_solution": "Đáp án đúng là: A\nMethanol có công thức là CH3OH, hay công thức phân tử là CH4O."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức phân tử của methanol",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: CH4O.",
+      "explanation": "Methanol là alcohol đơn giản nhất có công thức cấu tạo là $\\text{CH}_3\\text{OH}$, tương ứng với công thức phân tử là $\\text{CH}_4\\text{O}$.",
+      "common_pitfalls": [
+        "Nhầm lẫn methanol (CH4O) với formaldehyde (CH2O) hoặc ethanol (C2H6O)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_006",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-6-trang-70-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các hợp chất hữu cơ sau: (1) C3H8; (2) CH3Cl; (3) C2H5OH; (4) CH3OH. Thứ tự giảm dần nhiệt độ sôi của các chất trên là",
+      "options": {
+        "A": "(1) > (2) > (3) > (4).",
+        "B": "(1) > (4) > (2) > (3).",
+        "C": "(3) > (4) > (2) > (1).",
+        "D": "(4) > (3) > (2) > (1)."
+      },
+      "official_solution": "Đáp án đúng là: C\nThứ tự giảm dần nhiệt độ sôi là: C2H5OH > CH3OH > CH3Cl > C3H8 hay (3) > (4) > (2) > (1)."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh nhiệt độ sôi của alcohol, dẫn xuất halogen và alkane",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: (3) > (4) > (2) > (1).",
+      "explanation": "Alcohol có liên kết hydrogen liên phân tử nên nhiệt độ sôi cao hơn dẫn xuất halogen và alkane có phân tử khối tương đương. Giữa hai alcohol, $\\text{C}_2\\text{H}_5\\text{OH}$ (M=46) có phân tử khối lớn hơn $\\text{CH}_3\\text{OH}$ (M=32) nên nhiệt độ sôi cao hơn. $\\text{CH}_3\\text{Cl}$ là phân tử phân cực có nhiệt độ sôi cao hơn alkane không phân cực $\\text{C}_3\\text{H}_8$. Do đó thứ tự giảm dần là: (3) > (4) > (2) > (1).",
+      "common_pitfalls": [
+        "Bỏ qua ảnh hưởng của liên kết hydrogen liên phân tử giữa các phân tử alcohol."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_007",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-7-trang-70-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Để pha chế một loại cồn sát trùng sử dụng trong y tế, người ta cho 700 mL ethanol nguyên chất vào bình định mức rồi thêm nước cất vào cho đủ 1000 mL dung dịch. Độ cồn của dung dịch này là",
+      "options": {
+        "A": "30°.",
+        "B": "75°.",
+        "C": "70°.",
+        "D": "80°."
+      },
+      "official_solution": "Đáp án đúng là: C\nĐộ cồn = (700 / 1000) * 100 = 70°."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khái niệm và công thức tính độ cồn",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 70°.",
+      "explanation": "Độ cồn là số mililít ethanol nguyên chất có trong 100 mililít dung dịch cồn: $\\text{Độ cồn} = \\frac{V_{\\text{ethanol nguyên chất}}}{V_{\\text{dung dịch}}} \\times 100 = \\frac{700}{1000} \\times 100 = 70^\\circ$.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa độ cồn với nồng độ phần trăm theo khối lượng (C%)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_008",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-8-trang-70-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Số hợp chất hữu cơ có công thức phân tử C3H8O phản ứng được với Na là",
+      "options": {
+        "A": "1.",
+        "B": "2.",
+        "C": "3.",
+        "D": "4."
+      },
+      "official_solution": "Đáp án đúng là: B\nSố hợp chất hữu cơ có công thức phân tử C3H8O phản ứng được với Na là 2: propan-1-ol và propan-2-ol."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đồng phân cấu tạo phản ứng với Na của C3H8O",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 2.",
+      "explanation": "Chất phản ứng được với Na giải phóng $\\text{H}_2$ phải có nguyên tử hydrogen linh động, tức là chứa nhóm $-\\text{OH}$ (alcohol). Công thức $\\text{C}_3\\text{H}_8\\text{O}$ có 3 đồng phân gồm 2 alcohol (propan-1-ol và propan-2-ol) và 1 ether (ethyl methyl ether $\\text{CH}_3-\\text{O}-\\text{C}_2\\text{H}_5$). Do ether không tác dụng với Na nên chỉ có 2 alcohol thoả mãn.",
+      "common_pitfalls": [
+        "Tính cả đồng phân ether (ethyl methyl ether không phản ứng với kim loại kiềm)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_009",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-9-trang-70-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho phản ứng hoá học sau: CH3CHOHCH2CH3 -> (H2SO4, t°) ? Sản phẩm chính của phản ứng trên là",
+      "options": {
+        "A": "but-1-ene.",
+        "B": "but-2-ene.",
+        "C": "but-1-yne.",
+        "D": "but-2-yne."
+      },
+      "official_solution": "Đáp án đúng là: B\nSản phẩm chính của phản ứng tách nước là but-2-ene theo quy tắc Zaitsev."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc tách Zaitsev trong phản ứng tách nước alcohol",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: but-2-ene.",
+      "explanation": "Khi đun nóng butan-2-ol với $\\text{H}_2\\text{SO}_4$ đặc ở $170^\\circ\\text{C}$, nhóm $-\\text{OH}$ tách cùng nguyên tử H ở carbon kề bên có bậc cao hơn (C3 ít H hơn C1) theo quy tắc Zaitsev, tạo sản phẩm chính là but-2-ene ($\\text{CH}_3-\\text{CH}=\\text{CH}-\\text{CH}_3$).",
+      "common_pitfalls": [
+        "Tách H ở C1 tạo but-1-ene (sản phẩm phụ)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_010",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-10-trang-70-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Oxi hoá propan-2-ol bằng CuO nung nóng, thu được sản phẩm nào sau đây?",
+      "options": {
+        "A": "propanal.",
+        "B": "propanoic acid.",
+        "C": "acetone.",
+        "D": "propene."
+      },
+      "official_solution": "Đáp án đúng là: C\nCH3CH(OH)CH3 + CuO -> (t°) CH3COCH3 + Cu + H2O. Sản phẩm thu được là acetone."
+    },
+    "distilled_rubric": {
+      "core_concept": "Oxi hoá không hoàn toàn alcohol bậc II bằng CuO",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: acetone.",
+      "explanation": "Oxi hoá không hoàn toàn alcohol bậc II bằng $\\text{CuO}$ nung nóng sẽ tạo ra ketone tương ứng: $\\text{CH}_3-\\text{CH(OH)}-\\text{CH}_3 + \\text{CuO} \\xrightarrow{t^\\circ} \\text{CH}_3-\\text{CO}-\\text{CH}_3\\text{ (acetone)} + \\text{Cu} + \\text{H}_2\\text{O}$. Alcohol bậc I oxi hoá ra aldehyde; alcohol bậc III không bị oxi hoá trong điều kiện này.",
+      "common_pitfalls": [
+        "Nhầm sản phẩm của alcohol bậc II là aldehyde (propanal)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_011",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-11-trang-71-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Thuốc thử Cu(OH)2 dùng để nhận biết alcohol nào sau đây?",
+      "options": {
+        "A": "ethanol.",
+        "B": "propan-1-ol.",
+        "C": "propan-2-ol.",
+        "D": "glycerol."
+      },
+      "official_solution": "Đáp án đúng là: D\nThuốc thử Cu(OH)2 dùng để nhận biết các polyalcohol có các nhóm -OH liền kề nhau như glycerol tạo phức màu xanh lam đặc trưng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhận biết polyalcohol có các nhóm -OH liền kề bằng Cu(OH)2",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: glycerol.",
+      "explanation": "Các polyalcohol có từ hai nhóm $-\\text{OH}$ kề nhau trở lên trong phân tử (như ethylene glycol, glycerol) có khả năng hoà tan kết tủa $\\text{Cu(OH)}_2$ ở nhiệt độ thường tạo thành dung dịch phức đồng màu xanh lam đậm đặc trưng.",
+      "common_pitfalls": [
+        "Cho rằng alcohol đơn chức như ethanol có thể hoà tan được Cu(OH)2 ở nhiệt độ thường."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_012",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-12-trang-71-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Khi đốt cháy hoàn toàn ethanol, thu được tỉ lệ mol nCO2 : nH2O là",
+      "options": {
+        "A": "1 : 1.",
+        "B": "1 : 2.",
+        "C": "2 : 3.",
+        "D": "3 : 2."
+      },
+      "official_solution": "Đáp án đúng là: C\nC2H5OH + 3O2 -> 2CO2 + 3H2O. Tỉ lệ mol nCO2 : nH2O là 2 : 3."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng đốt cháy ethanol",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 2 : 3.",
+      "explanation": "Phương trình đốt cháy hoàn toàn ethanol: $\\text{C}_2\\text{H}_5\\text{OH} + 3\\text{O}_2 \\xrightarrow{t^\\circ} 2\\text{CO}_2 + 3\\text{H}_2\\text{O}$. Tỉ lệ mol tương ứng là $n_{\\text{CO}_2} : n_{\\text{H}_2\\text{O}} = 2 : 3$.",
+      "common_pitfalls": [
+        "Đếm sai số nguyên tử H trong công thức C2H5OH (tổng số là 6H, tạo 3H2O)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_013",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-13-trang-71-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Chất nào sau đây dùng để điều chế ethanol theo phương pháp sinh hoá?",
+      "options": {
+        "A": "ethylene.",
+        "B": "methane.",
+        "C": "acetylene.",
+        "D": "tinh bột."
+      },
+      "official_solution": "Đáp án đúng là: D\nTinh bột được thuỷ phân thành glucose rồi lên men sinh hoá để sản xuất ethanol."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều chế ethanol bằng phương pháp sinh hoá",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: tinh bột.",
+      "explanation": "Phương pháp sinh hoá sản xuất ethanol sử dụng nguồn nguyên liệu chứa tinh bột (ngô, sắn, gạo,...) hoặc cellulose qua quá trình thuỷ phân thành glucose, sau đó lên men rượu nhờ enzyme: $(\\text{C}_6\\text{H}_{10}\\text{O}_5)_n \\xrightarrow{+\\text{H}_2\\text{O}} n\\text{C}_6\\text{H}_{12}\\text{O}_6 \\xrightarrow{\\text{men rượu}} 2n\\text{C}_2\\text{H}_5\\text{OH} + 2n\\text{CO}_2$.",
+      "common_pitfalls": [
+        "Nhầm với phương pháp hoá dầu (hydrate hoá ethylene: C2H4 + H2O)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_014",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-14-trang-71-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Để phân biệt cồn 90° và cồn tuyệt đối (ethanol nguyên chất), có thể dùng hoá chất nào sau đây?",
+      "options": {
+        "A": "Na.",
+        "B": "CuSO4 khan.",
+        "C": "CuO.",
+        "D": "Cu(OH)2."
+      },
+      "official_solution": "Đáp án đúng là: B\nCuSO4 khan màu trắng, khi gặp nước trong cồn 90° sẽ hút nước chuyển sang CuSO4.5H2O màu xanh lam."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhận biết vết nước trong alcohol bằng CuSO4 khan",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: CuSO4 khan.",
+      "explanation": "Cồn 90° có chứa 10% nước về thể tích, còn cồn tuyệt đối là ethanol khan ($> 99,5\\%$). Sử dụng $\\text{CuSO}_4$ khan màu trắng: mẫu làm đổi màu bột $\\text{CuSO}_4$ khan sang màu xanh lam đặc trưng (tạo $\\text{CuSO}_4 \\cdot 5\\text{H}_2\\text{O}$) là cồn 90°, mẫu không làm đổi màu là cồn tuyệt đối. Cả hai mẫu đều tác dụng với Na nên không thể dùng Na.",
+      "common_pitfalls": [
+        "Chọn Na (vì cả ethanol và nước đều phản ứng với Na sinh ra khí H2)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_015",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-15-trang-71-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Hai ancol nào sau đây cùng bậc?",
+      "options": {
+        "A": "propan-2-ol và butan-2-ol.",
+        "B": "ethanol và propan-2-ol.",
+        "C": "propan-1-ol và 2-methylpropan-2-ol.",
+        "D": "butan-2-ol và 2-methylpropan-2-ol."
+      },
+      "official_solution": "Đáp án đúng là: A\npropan-2-ol và butan-2-ol đều là alcohol bậc II."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định bậc của các alcohol",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: propan-2-ol và butan-2-ol.",
+      "explanation": "Propan-2-ol ($\\text{CH}_3\\text{CH(OH)}\\text{CH}_3$) và butan-2-ol ($\\text{CH}_3\\text{CH(OH)}\\text{CH}_2\\text{CH}_3$) đều có nhóm $-\\text{OH}$ gắn vào nguyên tử carbon bậc 2, do đó cả hai chất đều là alcohol bậc II.",
+      "common_pitfalls": [
+        "Nhầm lẫn bậc của alcohol bậc I (ethanol, propan-1-ol) với bậc II hoặc bậc III."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_016",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-16-trang-71-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Alcohol CH3CH=CHCH2OH có danh pháp thay thế là",
+      "options": {
+        "A": "but-1-en-4-ol.",
+        "B": "but-2-en-1-ol.",
+        "C": "but-3-en-1-ol.",
+        "D": "but-2-en-4-ol."
+      },
+      "official_solution": "Đáp án đúng là: B\nĐánh số từ phía nhóm -OH: C1 là CH2OH -> but-2-en-1-ol."
+    },
+    "distilled_rubric": {
+      "core_concept": "Danh pháp thay thế alcohol không no",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: but-2-en-1-ol.",
+      "explanation": "Mạch chính gồm 4 carbon chứa đồng thời liên kết đôi và nhóm $-\\text{OH}$. Nhóm $-\\text{OH}$ có độ ưu tiên cao hơn liên kết đôi nên đánh số từ phía gần nhóm $-\\text{OH}$ hơn: C1 là $-\\text{CH}_2\\text{OH}$, liên kết đôi nằm giữa C2 và C3. Tên gọi thay thế chuẩn là but-2-en-1-ol.",
+      "common_pitfalls": [
+        "Ưu tiên đánh số từ phía liên kết đôi dẫn đến tên sai but-2-en-4-ol."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_017",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-17-trang-71-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Một học sinh sau khi tiến hành thí nghiệm thì vẫn còn dư mẩu Na. Để tiêu huỷ mẩu Na dư này một cách an toàn, học sinh đó nên cho mẩu Na vào",
+      "options": {
+        "A": "chậu chứa nhiều nước.",
+        "B": "cốc chứa cồn 96°.",
+        "C": "thùng rác hữu cơ.",
+        "D": "cốc chứa dung dịch HCl loãng."
+      },
+      "official_solution": "Đáp án đúng là: B\nCho Na vào cồn 96° phản ứng xảy ra êm dịu, không gây nổ nguy hiểm như khi cho vào nước hay acid."
+    },
+    "distilled_rubric": {
+      "core_concept": "An toàn phòng thí nghiệm khi tiêu huỷ kim loại kiềm Na",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: cốc chứa cồn 96°.",
+      "explanation": "Na phản ứng rất mãnh liệt với nước và acid, toả nhiều nhiệt có thể làm bốc cháy khí $\\text{H}_2$ gây nổ nguy hiểm. Trong cồn (ethanol 96°), phản ứng giữa Na và ethanol xảy ra chậm và êm dịu hơn rất nhiều, giúp tiêu huỷ kim loại kiềm dư một cách an toàn.",
+      "common_pitfalls": [
+        "Cho Na vào nước hoặc dung dịch acid gây cháy nổ nguy hiểm."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_018",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-18-trang-71-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Một chai rượu gạo có thể tích 750 mL và có độ rượu là 40°. Số mL ethanol nguyên chất (khan) có trong chai rượu đó là",
+      "options": {
+        "A": "250 mL.",
+        "B": "300 mL.",
+        "C": "350 mL.",
+        "D": "400 mL."
+      },
+      "official_solution": "Đáp án đúng là: B\nThể tích ethanol nguyên chất = (750 * 40) / 100 = 300 mL."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính thể tích chất tan từ độ rượu",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 300 mL.",
+      "explanation": "Thể tích ethanol nguyên chất có trong chai rượu: $V_{\\text{ethanol}} = \\frac{V_{\\text{rượu}} \\times \\text{Độ rượu}}{100} = \\frac{750 \\times 40}{100} = 300\\text{ mL}$.",
+      "common_pitfalls": [
+        "Nhầm lẫn phép nhân chia khi áp dụng công thức độ rượu."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_019",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-19-trang-71-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Xăng E5 chứa 5% thể tích ethanol hiện đang được sử dụng phổ biến ở nước ta để thay thế một phần xăng thông thường. Thể tích ethanol có trong 10 L xăng E5 là",
+      "options": {
+        "A": "200 mL.",
+        "B": "300 mL.",
+        "C": "400 mL.",
+        "D": "500 mL."
+      },
+      "official_solution": "Đáp án đúng là: D\nThể tích ethanol = 10 * 5% = 0,5 L = 500 mL."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính thể tích ethanol trong xăng sinh học E5",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: 500 mL.",
+      "explanation": "Thể tích ethanol trong $10\\text{ L}$ xăng E5: $V_{\\text{ethanol}} = 10\\text{ L} \\times 5\\% = 0,5\\text{ L} = 500\\text{ mL}$.",
+      "common_pitfalls": [
+        "Quên đổi đơn vị từ lít (L) sang mililít (mL)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_020",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-20-trang-72-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các alcohol sau: CH3OH; C2H5OH; CH2(OH)-CH2(OH); CH2(OH)-CH(OH)-CH2(OH); CH2(OH)-CH2-CH2(OH). Số alcohol hoà tan được Cu(OH)2 ở nhiệt độ thường tạo dung dịch màu xanh lam là",
+      "options": {
+        "A": "4.",
+        "B": "3.",
+        "C": "2.",
+        "D": "1."
+      },
+      "official_solution": "Đáp án đúng là: C\nCó 2 alcohol có các nhóm -OH liền kề hoà tan được Cu(OH)2 ở nhiệt độ thường là: ethylene glycol CH2(OH)-CH2(OH) và glycerol CH2(OH)-CH(OH)-CH2(OH)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện để alcohol tạo phức hoà tan Cu(OH)2",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 2.",
+      "explanation": "Chỉ các polyalcohol có từ 2 nhóm $-\\text{OH}$ kề nhau (vicinal diol/polyol) mới phản ứng hoà tan $\\text{Cu(OH)}_2$ tạo dung dịch phức màu xanh lam đặc trưng. Trong dãy trên có 2 chất thoả mãn là ethylene glycol ($\\text{CH}_2\\text{OH}-\\text{CH}_2\\text{OH}$) và glycerol ($\\text{CH}_2\\text{OH}-\\text{CHOH}-\\text{CH}_2\\text{OH}$). Hợp chất $\\text{CH}_2\\text{OH}-\\text{CH}_2-\\text{CH}_2\\text{OH}$ có 2 nhóm $-\\text{OH}$ ở vị trí 1,3 (cách nhau một nhóm $-\\text{CH}_2-$) nên không phản ứng.",
+      "common_pitfalls": [
+        "Đếm cả propane-1,3-diol (hai nhóm -OH không liền kề)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_021",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-21-trang-72-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nhận xét nào sau đây không đúng?",
+      "options": {
+        "A": "Các alcohol tan vô hạn trong nước khi có số nguyên tử carbon nhỏ (C1 - C3).",
+        "B": "Alcohol có nhiệt độ sôi thấp hơn hydrocarbon có cùng số nguyên tử carbon.",
+        "C": "Alcohol có nhiệt độ sôi cao hơn alkane hoặc ether có phân tử khối tương đương.",
+        "D": "Liên kết hydrogen liên phân tử làm tăng nhiệt độ sôi và độ tan trong nước của alcohol."
+      },
+      "official_solution": "Đáp án đúng là: B\nAlcohol có nhiệt độ sôi cao hơn hydrocarbon có cùng số nguyên tử carbon do tạo được liên kết hydrogen liên phân tử."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất vật lí và ảnh hưởng của liên kết hydrogen của alcohol",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Alcohol có nhiệt độ sôi thấp hơn hydrocarbon có cùng số nguyên tử carbon.",
+      "explanation": "Do phân tử alcohol tạo được liên kết hydrogen liên phân tử bền vững, năng lượng cần thiết để chuyển từ trạng thái lỏng sang khí lớn hơn rất nhiều so với hydrocarbon (chỉ có tương tác van der Waals yếu). Vì vậy, alcohol luôn có nhiệt độ sôi cao hơn đáng kể so với hydrocarbon có cùng số carbon hoặc cùng phân tử khối.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa nhiệt độ sôi của alcohol và hydrocarbon."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_022",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-22-trang-72-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Sản phẩm chính thu được khi tách nước từ 3-methylbutan-2-ol là",
+      "options": {
+        "A": "3-methylbut-1-ene.",
+        "B": "2-methylbut-2-ene.",
+        "C": "3-methylbut-2-ene.",
+        "D": "2-methylbut-1-ene."
+      },
+      "official_solution": "Đáp án đúng là: B\nTheo quy tắc Zaitsev, nhóm -OH tách cùng H ở carbon bậc cao hơn (C3) tạo sản phẩm chính là 2-methylbut-2-ene."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc tách Zaitsev áp dụng cho 3-methylbutan-2-ol",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 2-methylbut-2-ene.",
+      "explanation": "3-methylbutan-2-ol có cấu tạo $\\text{CH}_3-\\text{CH(CH}_3)-\\text{CH(OH)}-\\text{CH}_3$. Nhóm $-\\text{OH}$ ở C2 tách ưu tiên cùng nguyên tử H ở C3 (carbon bậc 3, ít H hơn C1) tạo alkene có nhiều nhóm thế hơn là $\\text{CH}_3-\\text{C(CH}_3)=\\text{CH}-\\text{CH}_3$, tên gọi là 2-methylbut-2-ene.",
+      "common_pitfalls": [
+        "Tách H ở C1 tạo 3-methylbut-1-ene (chỉ là sản phẩm phụ).",
+        "Gọi tên sai vị trí đánh số thành 3-methylbut-2-ene."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_023",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-23-trang-72-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Oxi hoá alcohol nào sau đây thu được sản phẩm là ketone?",
+      "options": {
+        "A": "ethanol.",
+        "B": "butan-1-ol.",
+        "C": "butan-2-ol.",
+        "D": "2-methylpropan-2-ol."
+      },
+      "official_solution": "Đáp án đúng là: C\nOxi hoá alcohol bậc II (butan-2-ol) bằng CuO đun nóng thu được ketone (butanone)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng oxi hoá không hoàn toàn của alcohol bậc II",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: butan-2-ol.",
+      "explanation": "Alcohol bậc I bị oxi hoá tạo aldehyde; alcohol bậc II bị oxi hoá tạo ketone; alcohol bậc III không bị oxi hoá trong điều kiện êm dịu. Butan-2-ol là alcohol bậc II, khi bị oxi hoá bởi $\\text{CuO}$ tạo butanone (ethyl methyl ketone).",
+      "common_pitfalls": [
+        "Nhầm lẫn alcohol bậc I (butan-1-ol) oxi hoá ra ketone."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_024",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-24-trang-72-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phương pháp nào sau đây dùng để sản xuất ethanol sinh học?",
+      "options": {
+        "A": "Hydrate hoá ethylene có xúc tác acid.",
+        "B": "Thuỷ phân ethyl chloride trong dung dịch kiềm.",
+        "C": "Lên men tinh bột hoặc cellulose.",
+        "D": "Khử acetic acid bằng LiAlH4."
+      },
+      "official_solution": "Đáp án đúng là: C\nSản xuất ethanol sinh học bằng phương pháp lên men tinh bột hoặc cellulose."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp sản xuất bio-ethanol (ethanol sinh học)",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Lên men tinh bột hoặc cellulose.",
+      "explanation": "Ethanol sinh học được sản xuất bằng con đường công nghệ sinh học: lên men các nguồn sinh khối thực vật chứa nhiều tinh bột (ngô, sắn) hoặc cellulose (rơm rạ, mùn cưa). Các phương pháp còn lại thuộc hoá học tổng hợp hoá dầu.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa phương pháp sinh hoá và phương pháp hydrate sinh hoá ethylene từ dầu mỏ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_025",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-25-trang-72-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho dãy chuyển hoá sau: CH3-CH(OH)-CH2-CH3 -> (H2SO4 đặc, t°) X -> (+HBr) Y (trong đó X là sản phẩm chính của phản ứng tách nước). Chất Y là",
+      "options": {
+        "A": "2-bromobutane.",
+        "B": "1-bromobutane.",
+        "C": "1,2-dibromobutane.",
+        "D": "2,3-dibromobutane."
+      },
+      "official_solution": "Đáp án đúng là: A\nCH3CH(OH)CH2CH3 -> (H2SO4, t°) CH3CH=CHCH3 (X) -> (+HBr) CH3CHBrCH2CH3 (Y, 2-bromobutane)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuỗi phản ứng tách nước alcohol và cộng HBr vào alkene",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 2-bromobutane.",
+      "explanation": "Tách nước butan-2-ol theo quy tắc Zaitsev cho sản phẩm chính X là but-2-ene ($\\text{CH}_3-\\text{CH}=\\text{CH}-\\text{CH}_3$). Khi cho but-2-ene cộng $\\text{HBr}$, do phân tử đối xứng nên chỉ tạo ra một sản phẩm cộng duy nhất Y là 2-bromobutane ($\\text{CH}_3-\\text{CH(Br)}-\\text{CH}_2-\\text{CH}_3$).",
+      "common_pitfalls": [
+        "Tách nước ra but-1-ene dẫn đến chọn nhầm sản phẩm khác."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_026",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-26-trang-73-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "a) Viết các đồng phân cấu tạo alcohol bậc I có công thức C5H11OH.\nb) Đun nóng một trong các alcohol trên với H2SO4 đặc, thu được alkene có tên gọi là 3-methylbut-1-ene, xác định công thức của alcohol đó.",
+      "official_solution": "a) C5H11OH có 4 đồng phân alcohol bậc I là:\n(1) CH3-CH2-CH2-CH2-CH2-OH (pentan-1-ol)\n(2) CH3-CH2-CH(CH3)-CH2-OH (2-methylbutan-1-ol)\n(3) CH3-CH(CH3)-CH2-CH2-OH (3-methylbutan-1-ol)\n(4) (CH3)3C-CH2-OH (2,2-dimethylpropan-1-ol)\nb) Đun nóng với H2SO4 đặc thu được 3-methylbut-1-ene (CH2=CH-CH(CH3)2) nên công thức của alcohol đó là 3-methylbutan-1-ol: CH3-CH(CH3)-CH2-CH2-OH."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đồng phân cấu tạo alcohol bậc I của C5H12O và phản ứng tách nước",
+      "final_answer": "$a)$ 4 đồng phân alcohol bậc I: $\\text{CH}_3\\text{CH}_2\\text{CH}_2\\text{CH}_2\\text{CH}_2\\text{OH}$ (pentan-1-ol), $\\text{CH}_3\\text{CH}_2\\text{CH(CH}_3)\\text{CH}_2\\text{OH}$ (2-methylbutan-1-ol), $(\\text{CH}_3)_2\\text{CHCH}_2\\text{CH}_2\\text{OH}$ (3-methylbutan-1-ol), $(\\text{CH}_3)_3\\text{CCH}_2\\text{OH}$ (2,2-dimethylpropan-1-ol); $b)$ Alcohol thoả mãn là 3-methylbutan-1-ol: $(\\text{CH}_3)_2\\text{CH}-\\text{CH}_2-\\text{CH}_2\\text{OH}$.",
+      "strategy_steps": [
+        "Viết tất cả các cấu tạo alcohol bậc I của C5H11OH với nhóm -CH2OH gắn vào các vị trí khác nhau trên mạch 5C, 4C và 3C.",
+        "Phân tích cấu tạo alkene sản phẩm: 3-methylbut-1-ene là CH2=CH-CH(CH3)2.",
+        "Xác định alcohol bậc I tương ứng khi tách nước cho alkene này."
+      ],
+      "methods": [
+        {
+          "method_name": "Biện luận đồng phân và phản ứng tách nước",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Viết 4 đồng phân alcohol bậc I",
+              "expected_outcome": "Liệt kê đủ 4 đồng phân cấu tạo có nhóm $-\\text{CH}_2\\text{OH}$ kèm tên gọi: pentan-1-ol, 2-methylbutan-1-ol, 3-methylbutan-1-ol và 2,2-dimethylpropan-1-ol.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Viết nhầm alcohol bậc II hoặc bậc III (ví dụ pentan-2-ol, 2-methylbutan-2-ol)."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định alcohol tạo 3-methylbut-1-ene",
+              "expected_outcome": "Chỉ ra 3-methylbutan-1-ol ($(\\text{CH}_3)_2\\text{CH}-\\text{CH}_2-\\text{CH}_2\\text{OH}$) tách nước ở $170^\\circ\\text{C}$ cho alkene $\\text{CH}_2=\\text{CH}-\\text{CH(CH}_3)_2$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Chọn nhầm 2-methylbutan-1-ol."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Bỏ sót đồng phân neopentyl alcohol (2,2-dimethylpropan-1-ol)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_027",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-27-trang-73-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một học sinh tiến hành thí nghiệm như sau: Lấy một mẩu nhỏ Na vào cốc chứa ethanol dư, thấy mẩu tan dần và có sủi bọt khí. Sau khi kết thúc phản ứng thấy có kết tủa trắng xuất hiện, thêm một ít nước vào dung dịch sau phản ứng thấy kết tủa tan. Nhỏ vài giọt phenolphthalein vào dung dịch thu được, thấy dung dịch chuyển thành màu hồng. Giải thích các hiện tượng trên và viết phương trình hoá học của phản ứng xảy ra.",
+      "official_solution": "2C2H5OH + 2Na -> 2C2H5ONa + H2↑\nKết tủa trắng là C2H5ONa (ít tan trong ethanol dư).\nKhi thêm nước, C2H5ONa tan và bị thuỷ phân:\nC2H5ONa + H2O ⇌ C2H5OH + NaOH\nDung dịch sinh ra NaOH có tính base làm phenolphthalein chuyển màu hồng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng của alcohol với Na và phản ứng thuỷ phân alkoxide",
+      "final_answer": "Hiện tượng sủi bọt khí do Na phản ứng với ethanol sinh ra khí $\\text{H}_2$: $2\\text{C}_2\\text{H}_5\\text{OH} + 2\\text{Na} \\rightarrow 2\\text{C}_2\\text{H}_5\\text{ONa} + \\text{H}_2\\uparrow$. Chất rắn màu trắng là sodium ethoxide ($\\text{C}_2\\text{H}_5\\text{ONa}$) ít tan trong ethanol dư. Khi thêm nước, $\\text{C}_2\\text{H}_5\\text{ONa}$ tan và bị thuỷ phân tạo dung dịch kiềm mạnh $\\text{NaOH}$: $\\text{C}_2\\text{H}_5\\text{ONa} + \\text{H}_2\\text{O} \\rightleftharpoons \\text{C}_2\\text{H}_5\\text{OH} + \\text{NaOH}$. Môi trường base làm dung dịch phenolphthalein hoá hồng.",
+      "strategy_steps": [
+        "Giải thích phản ứng giữa Na và ethanol sinh khí H2 và muối sodium ethoxide ít tan trong alcohol.",
+        "Giải thích sự tan của kết tủa trong nước và phản ứng thuỷ phân của ion ethoxide tạo ion OH-.",
+        "Giải thích hiện tượng chuyển màu hồng của phenolphthalein do môi trường base."
+      ],
+      "methods": [
+        {
+          "method_name": "Giải thích theo bản chất các phản ứng hoá học",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phương trình phản ứng Na với ethanol",
+              "expected_outcome": "Viết đúng phương trình: $2\\text{C}_2\\text{H}_5\\text{OH} + 2\\text{Na} \\rightarrow 2\\text{C}_2\\text{H}_5\\text{ONa} + \\text{H}_2\\uparrow$ và chỉ rõ bọt khí là $\\text{H}_2$, kết tủa trắng là $\\text{C}_2\\text{H}_5\\text{ONa}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Nghĩ rằng kết tủa trắng là NaOH."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích phản ứng thuỷ phân và sự đổi màu chỉ thị",
+              "expected_outcome": "Nêu được phương trình thuỷ phân $\\text{C}_2\\text{H}_5\\text{ONa} + \\text{H}_2\\text{O} \\rightleftharpoons \\text{C}_2\\text{H}_5\\text{OH} + \\text{NaOH}$ tạo môi trường base làm phenolphthalein hoá hồng.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Quên phương trình thuỷ phân của muối ethoxide với nước."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không giải thích được tại sao ban đầu xuất hiện kết tủa trắng (do C2H5ONa khó tan trong cồn dư)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_028",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-28-trang-73-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Thí nghiệm theo sơ đồ sau đây được dùng để điều chế một lượng nhỏ ethylene trong phòng thí nghiệm (đun hỗn hợp C2H5OH và H2SO4 đặc có đá bọt, qua bông tẩm dung dịch NaOH rồi thu vào ống nghiệm úp ngược trong chậu nước):\na) Viết phương trình hoá học của phản ứng xảy ra.\nb) Tại sao lại dùng phương pháp đẩy nước để thu khí ethylene?\nc) Nêu tác dụng của bông tẩm dung dịch NaOH.\nd) Đề xuất thí nghiệm để nhận biết khí tạo thành.",
+      "official_solution": "a) C2H5OH -> (H2SO4 đặc, 170°C) C2H4 + H2O\nb) Ethylene ít tan trong nước nên có thể thu bằng phương pháp đẩy nước.\nc) Bông tẩm dung dịch NaOH dùng để giữ lại các tạp chất khí có tính acid (SO2, CO2) sinh ra do H2SO4 đặc oxi hoá một phần ethanol.\nd) Dẫn khí qua dung dịch bromine thấy dung dịch bromine bị nhạt màu (hoặc dung dịch KMnO4 bị mất màu và xuất hiện kết tủa đen MnO2)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều chế và thu khí ethylene từ ethanol trong phòng thí nghiệm",
+      "final_answer": "$a)$ $\\text{C}_2\\text{H}_5\\text{OH} \\xrightarrow{\\text{H}_2\\text{SO}_4\\text{ đặc}, 170^\\circ\\text{C}} \\text{C}_2\\text{H}_4\\uparrow + \\text{H}_2\\text{O}$; $b)$ Thu bằng phương pháp đẩy nước vì ethylene rất ít tan trong nước; $c)$ Bông tẩm dung dịch NaOH hấp thụ các khí tạp acid ($\\text{SO}_2, \\text{CO}_2$); $d)$ Dẫn khí qua dung dịch bromine thấy dung dịch bromine bị nhạt màu hoặc mất màu.",
+      "strategy_steps": [
+        "Viết phương trình phản ứng tách nước của ethanol ở 170°C có xúc tác H2SO4 đặc.",
+        "Giải thích cơ sở của phương pháp đẩy nước dựa vào độ tan của khí.",
+        "Giải thích vai trò của bông tẩm NaOH giữ các tạp chất khí SO2, CO2.",
+        "Nêu phương pháp nhận biết khí không no bằng dung dịch bromine hoặc dung dịch thuốc tím."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích kĩ thuật thực hành thí nghiệm hoá học",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phương trình phản ứng phần a",
+              "expected_outcome": "Viết đúng phương trình điều chế ethylene: $\\text{C}_2\\text{H}_5\\text{OH} \\xrightarrow{\\text{H}_2\\text{SO}_4\\text{ đặc}, 170^\\circ\\text{C}} \\text{C}_2\\text{H}_4 + \\text{H}_2\\text{O}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Quên ghi nhiệt độ 170°C (ở 140°C tạo diethylether)."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích câu b và câu c",
+              "expected_outcome": "Nêu được: ethylene ít tan trong nước nên thu bằng cách đẩy nước; bông tẩm NaOH hấp thụ khí $\\text{SO}_2, \\text{CO}_2$ do phản ứng phụ giữa $\\text{H}_2\\text{SO}_4$ đặc và ethanol.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Không nêu được tên các khí tạp chất SO2, CO2."
+              ]
+            },
+            {
+              "step_order": 3,
+              "name": "Thí nghiệm nhận biết khí ethylene phần d",
+              "expected_outcome": "Đề xuất dẫn khí qua dung dịch $\\text{Br}_2$ thấy làm mất màu hoặc dung dịch $\\text{KMnO}_4$ thấy mất màu tím và xuất hiện kết tủa nâu đen $\\text{MnO}_2$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Không nêu hiện tượng đi kèm chất thử."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không ghi rõ điều kiện nhiệt độ 170°C trên phương trình."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_029",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-29-trang-73-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Tính lượng glucose cần lên men để sản xuất 100 L cồn y tế 70%, biết hiệu suất của quá trình lên men là 80%, khối lượng riêng của ethanol là 0,789 g/mL.",
+      "official_solution": "100 L cồn y tế 70° chứa 70 L ethanol nguyên chất, tương đương với:\nm = 70000 * 0,789 = 55230 g = 55,23 kg.\nPhương trình lên men: C6H12O6 -> 2C2H5OH + 2CO2\nTheo lý thuyết, số mol glucose cần = n(ethanol) / 2 = (55230 / 46) / 2 = 600,33 mol.\nKhối lượng glucose lý thuyết = 600,33 * 180 = 108059 g = 108,06 kg.\nVới hiệu suất 80%, lượng glucose thực tế cần là: 108,06 / 0,80 = 135,07 kg."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính toán lượng chất trong phản ứng lên men glucose điều chế ethanol",
+      "final_answer": "Khối lượng glucose cần dùng là $135,07\\text{ kg}$.",
+      "strategy_steps": [
+        "Tính thể tích và khối lượng ethanol nguyên chất có trong 100 L cồn 70%.",
+        "Tính số mol ethanol thu được.",
+        "Từ phương trình lên men C6H12O6 -> 2C2H5OH + 2CO2, tính khối lượng glucose theo lý thuyết.",
+        "Áp dụng hiệu suất 80% để tính lượng glucose thực tế cần dùng."
+      ],
+      "methods": [
+        {
+          "method_name": "Tính theo số mol và phương trình hoá học",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính lượng ethanol nguyên chất",
+              "expected_outcome": "Tính được $V_{\\text{ethanol}} = 70\\text{ L} = 70\\,000\\text{ mL} \\Rightarrow m_{\\text{ethanol}} = 70\\,000 \\times 0,789 = 55\\,230\\text{ g} = 55,23\\text{ kg}$ ($n_{\\text{ethanol}} \\approx 1\\,200,65\\text{ mol}$).",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Quên nhân khối lượng riêng D để đổi từ thể tích sang khối lượng."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Tính lượng glucose cần dùng theo hiệu suất",
+              "expected_outcome": "Tính được $m_{\\text{glucose}} = \\frac{1\\,200,65}{2} \\times 180 \\times \\frac{100}{80} \\approx 135,07\\text{ kg}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Nhân nhầm hiệu suất 80% thay vì chia cho hiệu suất khi tính chất tham gia."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa nhân và chia hiệu suất khi tính chất phản ứng ban đầu."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_030",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-30-trang-73-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một đèn cồn thí nghiệm chứa 100 mL cồn 90°. Tính nhiệt lượng đèn cồn toả ra khi đốt cháy hết lượng cồn trên, biết khối lượng riêng của ethanol là 0,789 g/mL và nhiệt sinh ra khi đốt cháy 1 mol ethanol là 1371 kJ/mol.",
+      "official_solution": "100 mL cồn 90° chứa 90 mL cồn nguyên chất.\nKhối lượng ethanol = 90 * 0,789 = 71,01 g.\nSố mol ethanol = 71,01 / 46 = 1,5437 mol.\nNhiệt lượng toả ra = 1,5437 * 1371 = 2116,4 kJ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính nhiệt lượng toả ra khi đốt cháy cồn",
+      "final_answer": "Nhiệt lượng toả ra là $2\\,116,4\\text{ kJ}$.",
+      "strategy_steps": [
+        "Tính thể tích ethanol nguyên chất có trong 100 mL cồn 90°.",
+        "Tính khối lượng và số mol ethanol bị đốt cháy.",
+        "Nhân số mol ethanol với nhiệt lượng toả ra của 1 mol để tính tổng nhiệt lượng."
+      ],
+      "methods": [
+        {
+          "method_name": "Tính nhiệt lượng theo biến thiên enthalpy phản ứng cháy",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính số mol ethanol",
+              "expected_outcome": "Tính được $V = 90\\text{ mL} \\Rightarrow m = 90 \\times 0,789 = 71,01\\text{ g} \\Rightarrow n = \\frac{71,01}{46} \\approx 1,5437\\text{ mol}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Lấy cả 100 mL cồn tính khối lượng mà không nhân độ cồn 90%."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Tính nhiệt lượng toả ra",
+              "expected_outcome": "Tính được $Q = 1,5437 \\times 1\\,371 \\approx 2\\,116,4\\text{ kJ}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Sai đơn vị nhiệt lượng hoặc làm tròn số quá sớm."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không trừ lượng nước trong cồn 90° khi tính lượng ethanol tham gia cháy."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_031",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-31-trang-73-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hợp chất X có tác dụng kháng khuẩn, chống vi sinh vật kí sinh trên da (chấy, rận,..). X có công thức phân tử C7H8O và có chứa vòng benzene, phổ IR của X có peak hấp thụ rộng ở vùng 3300 cm-1. Oxi hoá X bằng CuO nung nóng, thu được hợp chất Y có peak hấp thụ đặc trưng ở khoảng 1700 cm-1. Xác định công thức cấu tạo của X, Y và viết phương trình hoá học của phản ứng xảy ra.",
+      "official_solution": "Phổ IR của X có peak hấp thụ rộng ở vùng 3 300 cm-1: có nhóm -OH.\nPhổ IR của Y có peak hấp thụ đặc trưng ở vùng 1 700 cm-1: có nhóm >C=O.\nOxi hoá X bằng CuO thu được hợp chất có nhóm carbonyl nên X là alcohol bậc I: benzyl alcohol (C6H5CH2OH), Y là benzaldehyde (C6H5CHO).\nPhương trình hoá học:\nC6H5CH2OH + CuO -> (t°) C6H5CHO + Cu + H2O."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định cấu tạo hợp chất thơm chứa nhóm hydroxy qua phổ IR và phản ứng oxi hoá",
+      "final_answer": "X là benzyl alcohol ($\\text{C}_6\\text{H}_5\\text{CH}_2\\text{OH}$), Y là benzaldehyde ($\\text{C}_6\\text{H}_5\\text{CHO}$); phương trình: $\\text{C}_6\\text{H}_5\\text{CH}_2\\text{OH} + \\text{CuO} \\xrightarrow{t^\\circ} \\text{C}_6\\text{H}_5\\text{CHO} + \\text{Cu} + \\text{H}_2\\text{O}$.",
+      "strategy_steps": [
+        "Biện luận nhóm chức của X từ peak rộng 3300 cm-1 (nhóm -OH alcohol).",
+        "Biện luận nhóm chức của Y từ peak 1700 cm-1 (nhóm C=O carbonyl).",
+        "Kết hợp phản ứng oxi hoá bằng CuO xác định X là alcohol bậc I thơm và Y là aldehyde.",
+        "Viết phương trình hoá học."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích phổ hồng ngoại và tính chất hoá học",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Biện luận cấu tạo của X và Y",
+              "expected_outcome": "Chỉ ra peak $\\approx 3\\,300\\text{ cm}^{-1}$ chứng tỏ X có nhóm $-\\text{OH}$; peak $\\approx 1\\,700\\text{ cm}^{-1}$ chứng tỏ Y có nhóm $>\text{C}=\text{O}$; X có vòng benzene và 7 carbon, oxi hoá bằng CuO sinh aldehyde nên X là $\\text{C}_6\\text{H}_5\\text{CH}_2\\text{OH}$ (benzyl alcohol) và Y là $\\text{C}_6\\text{H}_5\\text{CHO}$ (benzaldehyde).",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Nhầm X là phenol (nhóm -OH gắn trực tiếp vào vòng benzene không bị oxi hoá bởi CuO sinh aldehyde)."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Viết phương trình hoá học",
+              "expected_outcome": "Viết đúng phương trình: $\\text{C}_6\\text{H}_5\\text{CH}_2\\text{OH} + \\text{CuO} \\xrightarrow{t^\\circ} \\text{C}_6\\text{H}_5\\text{CHO} + \\text{Cu} + \\text{H}_2\\text{O}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Quên điều kiện nhiệt độ hoặc viết sai hoá trị Cu."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm benzyl alcohol với các đồng phân cresol (o-, m-, p-methylphenol)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C05_B20_032",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "sub_topic": "Bài 20: Alcohol",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-20-32-trang-74-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Từ 1 tấn tinh bột ngô có thể sản xuất được bao nhiêu lít xăng E5 (chứa 5% ethanol về thể tích), biết tinh bột ngô chứa 75% tinh bột, hiệu suất chung của cả quá trình điều chế ethanol là 70%, khối lượng riêng của ethanol là 0,789 g/mL.",
+      "official_solution": "(C6H10O5)n + nH2O -> nC6H12O6 -> 2nC2H5OH\nKhối lượng tinh bột nguyên chất = 1000 * 75% = 750 kg.\nTheo sơ đồ phản ứng: 162 kg tinh bột -> 92 kg ethanol\nKhối lượng ethanol theo lý thuyết = (750 * 92) / 162 = 425,926 kg.\nVới hiệu suất 70%, khối lượng ethanol thực tế thu được = 425,926 * 70% = 298,148 kg = 298148 g.\nThể tích ethanol thực tế = 298148 / 0,789 = 377881 mL ≈ 377,88 L.\nThể tích xăng E5 sản xuất được = 377,88 / 5% = 7557,6 L."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính thể tích nhiên liệu sinh học xăng E5 điều chế từ tinh bột",
+      "final_answer": "Thể tích xăng E5 sản xuất được là $7\\,557,6\\text{ L}$.",
+      "strategy_steps": [
+        "Tính khối lượng tinh bột nguyên chất có trong 1 tấn hạt ngô.",
+        "Từ chuỗi chuyển hoá (C6H10O5)n -> 2n C2H5OH, tính khối lượng ethanol lý thuyết.",
+        "Áp dụng hiệu suất 70% và khối lượng riêng 0,789 g/mL để tính thể tích ethanol thực tế thu được.",
+        "Tính thể tích xăng E5 (chứa 5% thể tích ethanol)."
+      ],
+      "methods": [
+        {
+          "method_name": "Tính theo sơ đồ chuỗi phản ứng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khối lượng tinh bột và ethanol thực tế",
+              "expected_outcome": "Tính được $m_{\\text{tinh bột}} = 750\\text{ kg} \\Rightarrow m_{\\text{ethanol thực tế}} = \\frac{750 \\times 92}{162} \\times 0,70 \\approx 298,15\\text{ kg}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Quên nhân hàm lượng 75% tinh bột của ngô hoặc nhân nhầm hiệu suất."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Tính thể tích ethanol và xăng E5",
+              "expected_outcome": "Tính được $V_{\\text{ethanol}} = \\frac{298\\,148}{0,789} \\approx 377,88\\text{ L} \\Rightarrow V_{\\text{xăng E5}} = \\frac{377,88}{0,05} \\approx 7\\,557,6\\text{ L}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Nhân 5% thay vì chia cho 5% khi tính thể tích toàn phần của xăng E5."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa thể tích ethanol và thể tích xăng E5."
+      ]
+    }
+  }
+]

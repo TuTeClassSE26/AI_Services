@@ -1,0 +1,633 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B16_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 16: Giới hạn của hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-11-trang-83-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "giới hạn một bên",
+        "tồn tại giới hạn của hàm số",
+        "hàm cho bởi nhiều công thức"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 16: Giới hạn của hàm số. Bài 5.11: Cho hàm số f(x) = x nếu x > 1, 2 nếu x = 1, 1 nếu x < 1. Hàm số f(x) có giới hạn khi x -> 1 không?"
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm số:\n$$f(x) = \\begin{cases} x & \\text{nếu } x > 1 \\\\ 2 & \\text{nếu } x = 1 \\\\ 1 & \\text{nếu } x < 1 \\end{cases}$$\nHàm số $f(x)$ có giới hạn khi $x \\to 1$ không?",
+      "official_solution": "Ta có:\n$\\lim_{x \\to 1^+} f(x) = \\lim_{x \\to 1^+} x = 1$;\n$\\lim_{x \\to 1^-} f(x) = \\lim_{x \\to 1^-} 1 = 1$.\nVì $\\lim_{x \\to 1^+} f(x) = \\lim_{x \\to 1^-} f(x) = 1$ nên hàm số $f(x)$ có giới hạn khi $x \\to 1$ và $\\lim_{x \\to 1} f(x) = 1$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện cần và đủ để hàm số có giới hạn tại một điểm là giới hạn bên trái và giới hạn bên phải tại điểm đó tồn tại và bằng nhau.",
+      "final_answer": "Hàm số $f(x)$ có giới hạn khi $x \\to 1$ và $\\lim_{x \\to 1} f(x) = 1$",
+      "strategy_steps": [
+        "Tính giới hạn phải của f(x) khi x dần tới 1.",
+        "Tính giới hạn trái của f(x) khi x dần tới 1.",
+        "So sánh hai giới hạn một bên để kết luận về sự tồn tại của giới hạn."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng giới hạn một bên",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính các giới hạn một bên",
+              "step_description": "Tính được lim x->1+ f(x) = 1 và lim x->1- f(x) = 1",
+              "expected_outcome": "$\\lim_{x \\to 1^+} f(x) = 1$ và $\\lim_{x \\to 1^-} f(x) = 1$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kết luận về giới hạn tại x = 1",
+              "step_description": "Do hai giới hạn một bên bằng nhau nên hàm số có giới hạn khi x -> 1",
+              "expected_outcome": "Hàm số có giới hạn khi $x \\to 1$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa giới hạn hàm số tại điểm với giá trị hàm số f(1) = 2.",
+        "Kết luận không có giới hạn vì khác giá trị f(1)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B16_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 16: Giới hạn của hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-12-trang-83-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "dạng vô định 0/0",
+        "nhân liên hợp căn thức",
+        "phân tích đa thức thành nhân tử",
+        "giới hạn một bên vô cực"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 16: Giới hạn của hàm số. Bài 5.12: Tính các giới hạn: a) lim x->2 (sqrt(4x+1) - 3)/(x - 2); b) lim x->1 (x^3 + x^2 + x - 3)/(x^3 - 1); c) lim x->2+ (x^2 - 5x + 6)/(x - 2)^2; d) lim x->0- (x^2 + x - 2)/x."
+    },
+    "raw_data": {
+      "raw_problem": "Tính các giới hạn sau:\n$a)$ $\\lim_{x \\to 2} \\frac{\\sqrt{4x + 1} - 3}{x - 2}$;\n$b)$ $\\lim_{x \\to 1} \\frac{x^3 + x^2 + x - 3}{x^3 - 1}$;\n$c)$ $\\lim_{x \\to 2^+} \\frac{x^2 - 5x + 6}{(x - 2)^2}$;\n$d)$ $\\lim_{x \\to 0^-} \\frac{x^2 + x - 2}{x}$.",
+      "official_solution": "a) Nhân cả tử và mẫu với lượng liên hợp $\\sqrt{4x + 1} + 3$:\n$\\lim_{x \\to 2} \\frac{\\sqrt{4x + 1} - 3}{x - 2} = \\lim_{x \\to 2} \\frac{(4x + 1) - 9}{(x - 2)(\\sqrt{4x + 1} + 3)} = \\lim_{x \\to 2} \\frac{4(x - 2)}{(x - 2)(\\sqrt{4x + 1} + 3)} = \\lim_{x \\to 2} \\frac{4}{\\sqrt{4x + 1} + 3} = \\frac{4}{3 + 3} = \\frac{2}{3}$.\n\nb) Phân tích tử và mẫu thành nhân tử có chứa $x - 1$:\n$x^3 + x^2 + x - 3 = (x - 1)(x^2 + 2x + 3)$,\n$x^3 - 1 = (x - 1)(x^2 + x + 1)$.\nDo đó: $\\lim_{x \\to 1} \\frac{x^3 + x^2 + x - 3}{x^3 - 1} = \\lim_{x \\to 1} \\frac{x^2 + 2x + 3}{x^2 + x + 1} = \\frac{1 + 2 + 3}{1 + 1 + 1} = \\frac{6}{3} = 2$.\n\nc) Ta có: $\\lim_{x \\to 2^+} \\frac{x^2 - 5x + 6}{(x - 2)^2} = \\lim_{x \\to 2^+} \\frac{(x - 2)(x - 3)}{(x - 2)^2} = \\lim_{x \\to 2^+} \\frac{x - 3}{x - 2}$.\nVì $\\lim_{x \\to 2^+} (x - 3) = -1 < 0$, $\\lim_{x \\to 2^+} (x - 2) = 0$ và khi $x \\to 2^+$ thì $x - 2 > 0$, nên:\n$\\lim_{x \\to 2^+} \\frac{x^2 - 5x + 6}{(x - 2)^2} = -\\infty$.\n\nd) Ta có: $\\lim_{x \\to 0^-} (x^2 + x - 2) = -2 < 0$, $\\lim_{x \\to 0^-} x = 0$ và khi $x \\to 0^-$ thì $x < 0$.\nDo đó: $\\lim_{x \\to 0^-} \\frac{x^2 + x - 2}{x} = +\\infty$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khử dạng vô định $\\frac{0}{0}$ bằng nhân liên hợp hoặc phân tích nhân tử, và tính giới hạn một bên dạng $\\frac{L}{0}$.",
+      "final_answer": "$a)$ $\\frac{2}{3}$; $b)$ $2$; $c)$ $-\\infty$; $d)$ $+\\infty$",
+      "strategy_steps": [
+        "Ý a: Dạng 0/0 chứa căn thức, nhân liên hợp với căn + 3 rồi triệt tiêu nhân tử (x - 2).",
+        "Ý b: Dạng 0/0 phân thức đa thức, tách nhân tử (x - 1) ở tử và mẫu.",
+        "Ý c: Rút gọn nhân tử (x - 2), xét dấu tử (-1 < 0) và mẫu (dần về 0 từ phía dương) để kết luận -\\infty.",
+        "Ý d: Dạng L/0 với L = -2 < 0 và mẫu tiến về 0 từ phía âm để kết luận +\\infty."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp tính giới hạn hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính giới hạn câu a",
+              "sub_question": "a",
+              "step_description": "Nhân liên hợp và rút gọn được kết quả 2/3",
+              "expected_outcome": "$\\lim_{x \\to 2} \\frac{\\sqrt{4x + 1} - 3}{x - 2} = \\frac{2}{3}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giới hạn câu b",
+              "sub_question": "b",
+              "step_description": "Phân tích nhân tử (x - 1) và rút gọn được kết quả 2",
+              "expected_outcome": "$\\lim_{x \\to 1} \\frac{x^3 + x^2 + x - 3}{x^3 - 1} = 2$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính giới hạn câu c",
+              "sub_question": "c",
+              "step_description": "Rút gọn nhân tử (x - 2) và xét dấu suy ra -\\infty",
+              "expected_outcome": "$\\lim_{x \\to 2^+} \\frac{x^2 - 5x + 6}{(x - 2)^2} = -\\infty$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính giới hạn câu d",
+              "sub_question": "d",
+              "step_description": "Xét dấu tử và mẫu khi x -> 0- suy ra +\\infty",
+              "expected_outcome": "$\\lim_{x \\to 0^-} \\frac{x^2 + x - 2}{x} = +\\infty$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Xét sai dấu của mẫu số khi xét giới hạn một bên dẫn đến nhầm dấu vô cực ở câu c và d.",
+        "Phân tích sai hằng đẳng thức $x^3 - 1$ ở câu b."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B16_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 16: Giới hạn của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-13-trang-83-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tìm tham số a",
+        "tồn tại giới hạn tại điểm",
+        "giới hạn một bên bằng nhau"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 16: Giới hạn của hàm số. Bài 5.13: Tìm a để hàm số f(x) = x^2 + ax nếu x > 3, 3x^2 + 1 nếu x <= 3 có giới hạn khi x -> 3."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm $a$ để hàm số:\n$$f(x) = \\begin{cases} x^2 + ax & \\text{nếu } x > 3 \\\\ 3x^2 + 1 & \\text{nếu } x \\le 3 \\end{cases}$$\ncó giới hạn khi $x \\to 3$.",
+      "official_solution": "Ta có:\n$\\lim_{x \\to 3^+} f(x) = \\lim_{x \\to 3^+} (x^2 + ax) = 3^2 + 3a = 9 + 3a$;\n$\\lim_{x \\to 3^-} f(x) = \\lim_{x \\to 3^-} (3x^2 + 1) = 3 \\cdot 3^2 + 1 = 28$.\nHàm số $f(x)$ có giới hạn khi $x \\to 3$ khi và chỉ khi:\n$\\lim_{x \\to 3^+} f(x) = \\lim_{x \\to 3^-} f(x) \\iff 9 + 3a = 28 \\iff 3a = 19 \\iff a = \\frac{19}{3}$.\nVậy $a = \\frac{19}{3}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hàm số có giới hạn tại $x_0$ khi và chỉ khi giới hạn trái và giới hạn phải tại điểm đó bằng nhau.",
+      "final_answer": "$a = \\frac{19}{3}$",
+      "strategy_steps": [
+        "Tính giới hạn phải khi x -> 3+ phụ thuộc vào tham số a.",
+        "Tính giới hạn trái khi x -> 3-.",
+        "Thiết lập phương trình cân bằng hai giới hạn một bên để giải ra a."
+      ],
+      "methods": [
+        {
+          "method_name": "Cân bằng giới hạn một bên",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính các giới hạn một bên",
+              "step_description": "Tính được lim x->3+ f(x) = 9 + 3a và lim x->3- f(x) = 28",
+              "expected_outcome": "$\\lim_{x \\to 3^+} f(x) = 9 + 3a$ và $\\lim_{x \\to 3^-} f(x) = 28$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải phương trình tìm a",
+              "step_description": "Cho 9 + 3a = 28 giải ra a = 19/3",
+              "expected_outcome": "$a = \\frac{19}{3}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính nhầm giá trị của $3 \\cdot 3^2 + 1$ (ví dụ lấy $(3 \\cdot 3)^2 + 1$).",
+        "Quên điều kiện cần và đủ để tồn tại giới hạn."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B16_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 16: Giới hạn của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-14-trang-83-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tìm hệ số a b",
+        "giới hạn hữu hạn dạng 0/0",
+        "đa thức có nghiệm"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 16: Giới hạn của hàm số. Bài 5.14: Tìm các số thực a và b sao cho lim x->1 (2x^2 - ax + 1)/(x^2 - 3x + 2) = b."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm các số thực $a$ và $b$ sao cho:\n$$\\lim_{x \\to 1} \\frac{2x^2 - ax + 1}{x^2 - 3x + 2} = b$$",
+      "official_solution": "Ta có mẫu số $x^2 - 3x + 2 = (x - 1)(x - 2)$ có nghiệm $x = 1$, tức là $\\lim_{x \\to 1} (x^2 - 3x + 2) = 0$.\nĐể giới hạn đã cho là số hữu hạn $b$, tử số $P(x) = 2x^2 - ax + 1$ cũng phải nhận $x = 1$ làm nghiệm (nghĩa là giới hạn có dạng $\\frac{0}{0}$).\nSuy ra: $P(1) = 2 \\cdot 1^2 - a \\cdot 1 + 1 = 0 \\iff 3 - a = 0 \\iff a = 3$.\nKhi $a = 3$, ta có:\n$\\lim_{x \\to 1} \\frac{2x^2 - 3x + 1}{x^2 - 3x + 2} = \\lim_{x \\to 1} \\frac{(x - 1)(2x - 1)}{(x - 1)(x - 2)} = \\lim_{x \\to 1} \\frac{2x - 1}{x - 2} = \\frac{2 \\cdot 1 - 1}{1 - 2} = \\frac{1}{-1} = -1$.\nDo đó: $b = -1$.\nVậy $a = 3$ và $b = -1$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện để một phân thức hữu tỉ có giới hạn hữu hạn tại nghiệm của mẫu là tử số cũng phải nhận giá trị đó làm nghiệm.",
+      "final_answer": "$a = 3, b = -1$",
+      "strategy_steps": [
+        "Lập luận mẫu số tiến về 0 tại x = 1 nên tử số phải bằng 0 tại x = 1 để giới hạn hữu hạn.",
+        "Giải phương trình tìm a = 3.",
+        "Thay a = 3 vào phân thức, rút gọn nhân tử x - 1 để tìm giá trị giới hạn b = -1."
+      ],
+      "methods": [
+        {
+          "method_name": "Điều kiện nghiệm của phân thức hữu hạn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm tham số a",
+              "step_description": "Do mẫu có nghiệm x = 1 nên P(1) = 0, giải ra a = 3",
+              "expected_outcome": "$a = 3$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giới hạn và tìm b",
+              "step_description": "Thay a = 3, phân tích nhân tử rút gọn tìm được b = -1",
+              "expected_outcome": "$b = -1$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không giải thích vì sao tử phải nhận x = 1 làm nghiệm.",
+        "Rút gọn phân tích nhân tử bị sai dấu."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B16_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 16: Giới hạn của hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-15-trang-83-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "giới hạn vô cực của hàm số",
+        "đưa x ra ngoài dấu căn",
+        "căn của x bình phương"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 16: Giới hạn của hàm số. Bài 5.15: Cho hàm số f(x) = sqrt(x^2 - x + 2)/x. Tính: a) lim x->+inf f(x); b) lim x->-inf f(x)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm số $f(x) = \\frac{\\sqrt{x^2 - x + 2}}{x}$. Tính:\n$a)$ $\\lim_{x \\to +\\infty} f(x)$;\n$b)$ $\\lim_{x \\to -\\infty} f(x)$.",
+      "official_solution": "a) Khi $x \\to +\\infty$ ($x > 0$), ta có $\\sqrt{x^2} = x$:\n$\\lim_{x \\to +\\infty} f(x) = \\lim_{x \\to +\\infty} \\frac{x \\sqrt{1 - \\frac{1}{x} + \\frac{2}{x^2}}}{x} = \\lim_{x \\to +\\infty} \\sqrt{1 - \\frac{1}{x} + \\frac{2}{x^2}} = 1$.\n\nb) Khi $x \\to -\\infty$ ($x < 0$), ta có $\\sqrt{x^2} = |x| = -x$:\n$\\lim_{x \\to -\\infty} f(x) = \\lim_{x \\to -\\infty} \\frac{-x \\sqrt{1 - \\frac{1}{x} + \\frac{2}{x^2}}}{x} = \\lim_{x \\to -\\infty} \\left( -\\sqrt{1 - \\frac{1}{x} + \\frac{2}{x^2}} \\right) = -1$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khai căn biến $x$ khi tiến tới $+\\infty$ ($\\sqrt{x^2} = x$) và khi tiến tới $-\\infty$ ($\\sqrt{x^2} = -x$).",
+      "final_answer": "$a)$ $1$; $b)$ $-1$",
+      "strategy_steps": [
+        "Ý a: Đưa x > 0 ra ngoài căn và rút gọn với mẫu số để tìm giới hạn bằng 1.",
+        "Ý b: Đưa x < 0 ra ngoài căn xuất hiện dấu trừ (sqrt(x^2) = -x) và rút gọn để tìm giới hạn bằng -1."
+      ],
+      "methods": [
+        {
+          "method_name": "Đưa thừa số ra ngoài căn thức",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính giới hạn câu a",
+              "sub_question": "a",
+              "step_description": "Với x > 0, đưa x ra ngoài căn và tính được giới hạn bằng 1",
+              "expected_outcome": "$\\lim_{x \\to +\\infty} f(x) = 1$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giới hạn câu b",
+              "sub_question": "b",
+              "step_description": "Với x < 0, đưa -x ra ngoài căn và tính được giới hạn bằng -1",
+              "expected_outcome": "$\\lim_{x \\to -\\infty} f(x) = -1$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đổi dấu khi đưa x < 0 ra ngoài căn thức ở câu b dẫn đến tính ra +1.",
+        "Nhầm lẫn giữa giới hạn tại $+\\infty$ và $-\\infty$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B16_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 16: Giới hạn của hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-16-trang-83-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "giới hạn đa thức",
+        "đặt lũy thừa bậc cao nhất",
+        "giới hạn tại vô cực"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 16: Giới hạn của hàm số. Bài 5.16: Tính giới hạn lim x->+inf (1 - x)(1 - x^2)(1 - x^3)."
+    },
+    "raw_data": {
+      "raw_problem": "Tính giới hạn:\n$$\\lim_{x \\to +\\infty} (1 - x)(1 - x^2)(1 - x^3)$$",
+      "official_solution": "Ta có:\n$\\lim_{x \\to +\\infty} (1 - x)(1 - x^2)(1 - x^3) = \\lim_{x \\to +\\infty} \\left[ x \\left(\\frac{1}{x} - 1\\right) \\cdot x^2 \\left(\\frac{1}{x^2} - 1\\right) \\cdot x^3 \\left(\\frac{1}{x^3} - 1\\right) \\right]$\n$= \\lim_{x \\to +\\infty} \\left[ x^6 \\left(\\frac{1}{x} - 1\\right)\\left(\\frac{1}{x^2} - 1\\right)\\left(\\frac{1}{x^3} - 1\\right) \\right]$.\nVì $\\lim_{x \\to +\\infty} x^6 = +\\infty$ và:\n$\\lim_{x \\to +\\infty} \\left[ \\left(\\frac{1}{x} - 1\\right)\\left(\\frac{1}{x^2} - 1\\right)\\left(\\frac{1}{x^3} - 1\\right) \\right] = (-1) \\cdot (-1) \\cdot (-1) = -1 < 0$.\nNên:\n$\\lim_{x \\to +\\infty} (1 - x)(1 - x^2)(1 - x^3) = -\\infty$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp đặt lũy thừa bậc cao nhất của đa thức ra làm nhân tử chung để tìm giới hạn vô cực.",
+      "final_answer": "$-\\infty$",
+      "strategy_steps": [
+        "Đặt bậc cao nhất của mỗi thừa số ra ngoài tạo thành x^6.",
+        "Tính giới hạn của phần trong ngoặc là -1.",
+        "Áp dụng quy tắc nhân giới hạn vô cực: (+inf) * (-1) = -inf."
+      ],
+      "methods": [
+        {
+          "method_name": "Đặt lũy thừa bậc cao nhất",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Biến đổi biểu thức",
+              "step_description": "Đặt x^6 ra ngoài và đưa biểu thức về dạng tích",
+              "expected_outcome": "Biểu thức dạng $x^6 \\left(\\frac{1}{x} - 1\\right)\\left(\\frac{1}{x^2} - 1\\right)\\left(\\frac{1}{x^3} - 1\\right)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xét giới hạn và kết luận",
+              "step_description": "Chỉ ra tích các hệ số tiến về -1 < 0 và x^6 tiến về +\\infty nên giới hạn là -\\infty",
+              "expected_outcome": "$\\lim_{x \\to +\\infty} (1 - x)(1 - x^2)(1 - x^3) = -\\infty$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đếm nhầm bậc cao nhất của đa thức (1 + 2 + 3 = 6).",
+        "Xác định sai dấu của tích $(-1) \\cdot (-1) \\cdot (-1) = -1$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B16_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 16: Giới hạn của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-17-trang-83-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tìm tham số m",
+        "nhân liên hợp căn thức",
+        "giới hạn hàm số vô cùng trừ vô cùng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 16: Giới hạn của hàm số. Bài 5.17: Cho hàm số g(x) = sqrt(x^2 + 2x) - sqrt(x^2 - 1) - 2m. Biết lim x->+inf g(x) = 0, tìm m."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm số $g(x) = \\sqrt{x^2 + 2x} - \\sqrt{x^2 - 1} - 2m$ với $m$ là tham số. Biết $\\lim_{x \\to +\\infty} g(x) = 0$, tìm giá trị của $m$.",
+      "official_solution": "Ta có:\n$\\sqrt{x^2 + 2x} - \\sqrt{x^2 - 1} = \\frac{(x^2 + 2x) - (x^2 - 1)}{\\sqrt{x^2 + 2x} + \\sqrt{x^2 - 1}} = \\frac{2x + 1}{\\sqrt{x^2 + 2x} + \\sqrt{x^2 - 1}}$\n$= \\frac{2 + \\frac{1}{x}}{\\sqrt{1 + \\frac{2}{x}} + \\sqrt{1 - \\frac{1}{x^2}}}$.\nDo đó:\n$\\lim_{x \\to +\\infty} (\\sqrt{x^2 + 2x} - \\sqrt{x^2 - 1}) = \\frac{2 + 0}{\\sqrt{1 + 0} + \\sqrt{1 - 0}} = \\frac{2}{2} = 1$.\nSuy ra:\n$\\lim_{x \\to +\\infty} g(x) = \\lim_{x \\to +\\infty} (\\sqrt{x^2 + 2x} - \\sqrt{x^2 - 1} - 2m) = 1 - 2m$.\nTheo giả thiết $\\lim_{x \\to +\\infty} g(x) = 0 \\iff 1 - 2m = 0 \\iff m = \\frac{1}{2}$.\nVậy $m = \\frac{1}{2}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khử dạng vô định $\\infty - \\infty$ bằng nhân lượng liên hợp và giải phương trình tìm tham số.",
+      "final_answer": "$m = \\frac{1}{2}$",
+      "strategy_steps": [
+        "Nhân liên hợp biểu thức chứa căn để tính lim (sqrt(x^2 + 2x) - sqrt(x^2 - 1)) = 1.",
+        "Tính giới hạn của g(x) theo m được 1 - 2m.",
+        "Giải phương trình 1 - 2m = 0 tìm được m = 1/2."
+      ],
+      "methods": [
+        {
+          "method_name": "Nhân lượng liên hợp",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính giới hạn phần căn",
+              "step_description": "Nhân liên hợp và tính được lim (sqrt(x^2 + 2x) - sqrt(x^2 - 1)) = 1",
+              "expected_outcome": "$\\lim_{x \\to +\\infty} (\\sqrt{x^2 + 2x} - \\sqrt{x^2 - 1}) = 1$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm giá trị m",
+              "step_description": "Cho 1 - 2m = 0 suy ra m = 1/2",
+              "expected_outcome": "$m = \\frac{1}{2}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm dấu trong tử số khi trừ: $(x^2 + 2x) - (x^2 - 1) = 2x + 1$ (dễ nhầm thành $2x - 1$).",
+        "Quên chia cả tử và mẫu cho $x$ khi tính giới hạn liên hợp."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B16_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 16: Giới hạn của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-18-trang-83-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "xác định dấu của tham số",
+        "giới hạn tại âm vô cực",
+        "quy tắc dấu vô cực"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 16: Giới hạn của hàm số. Bài 5.18: Cho m là số thực. Biết lim x->-inf ((m - x)(mx + 1)) = -inf. Xác định dấu của m."
+    },
+    "raw_data": {
+      "raw_problem": "Cho $m$ là một số thực. Biết:\n$$\\lim_{x \\to -\\infty} ((m - x)(mx + 1)) = -\\infty$$\nXác định dấu của $m$.",
+      "official_solution": "Ta có:\n$(m - x)(mx + 1) = x \\left(\\frac{m}{x} - 1\\right) \\cdot x \\left(m + \\frac{1}{x}\\right) = x^2 \\left(\\frac{m}{x} - 1\\right)\\left(m + \\frac{1}{x}\\right)$.\nDo đó:\n$\\lim_{x \\to -\\infty} ((m - x)(mx + 1)) = \\lim_{x \\to -\\infty} \\left[ x^2 \\left(\\frac{m}{x} - 1\\right)\\left(m + \\frac{1}{x}\\right) \\right]$.\nVì $\\lim_{x \\to -\\infty} x^2 = +\\infty$ và $\\lim_{x \\to -\\infty} \\left(\\frac{m}{x} - 1\\right)\\left(m + \\frac{1}{x}\\right) = (-1) \\cdot m = -m$.\nĐể tích có giới hạn là $-\\infty$, thừa số còn lại phải có giới hạn âm, tức là:\n$-m < 0 \\iff m > 0$.\nVậy $m > 0$ ($m$ mang dấu dương)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc tìm giới hạn của tích tại vô cực: $(+\\infty) \\cdot L = -\\infty$ khi $L < 0$.",
+      "final_answer": "$m > 0$",
+      "strategy_steps": [
+        "Đặt x^2 ra ngoài làm nhân tử chung đưa về dạng tích x^2 * g(x).",
+        "Tính giới hạn của g(x) khi x -> -inf bằng -m.",
+        "Áp dụng quy tắc dấu: để tích bằng -inf thì -m < 0 suy ra m > 0."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích giới hạn tích",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Biến đổi biểu thức",
+              "step_description": "Đặt x^2 ra ngoài và tính được lim (m/x - 1)(m + 1/x) = -m",
+              "expected_outcome": "Giới hạn đưa về dạng $(+\\infty) \\cdot (-m)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Biện luận dấu của m",
+              "step_description": "Lập luận để giới hạn bằng -\\infty thì -m < 0, kết luận m > 0",
+              "expected_outcome": "$m > 0$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn $\\lim_{x \\to -\\infty} x^2 = -\\infty$ (bình phương của số âm tiến tới vô cùng luôn là $+\\infty$).",
+        "Quên đổi chiều bất đẳng thức khi chia cho -1: $-m < 0 \\iff m > 0$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B16_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 16: Giới hạn của hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-19-trang-83-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "định lý kẹp hàm số",
+        "hàm lượng giác bị chặn",
+        "sin bình phương x"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 16: Giới hạn của hàm số. Bài 5.19: Cho hàm số f(x) = sin^2 x / x^2. Chứng minh rằng lim x->+inf f(x) = 0."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm số $f(x) = \\frac{\\sin^2 x}{x^2}$. Chứng minh rằng $\\lim_{x \\to +\\infty} f(x) = 0$.",
+      "official_solution": "Cách 1 (Sử dụng định lý kẹp):\nVới mọi $x \\ne 0$, ta có $0 \\le \\sin^2 x \\le 1$.\nSuy ra: $0 \\le \\frac{\\sin^2 x}{x^2} \\le \\frac{1}{x^2}$.\nVì $\\lim_{x \\to +\\infty} 0 = 0$ và $\\lim_{x \\to +\\infty} \\frac{1}{x^2} = 0$, nên theo định lý kẹp ta có:\n$\\lim_{x \\to +\\infty} \\frac{\\sin^2 x}{x^2} = 0$.\n\nCách 2 (Sử dụng định nghĩa qua dãy số):\nVới mọi dãy số $(x_n)$ sao cho $x_n \\to +\\infty$ khi $n \\to +\\infty$, ta có:\n$0 \\le f(x_n) = \\frac{\\sin^2 x_n}{x_n^2} \\le \\frac{1}{x_n^2}$.\nVì $\\lim_{n \\to +\\infty} \\frac{1}{x_n^2} = 0$, nên $\\lim_{n \\to +\\infty} f(x_n) = 0$.\nTheo định nghĩa giới hạn của hàm số, suy ra $\\lim_{x \\to +\\infty} f(x) = 0$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sử dụng tính bị chặn của hàm sin ($0 \\le \\sin^2 x \\le 1$) và định lý kẹp (hoặc định nghĩa giới hạn theo dãy số) để chứng minh giới hạn.",
+      "final_answer": "$\\lim_{x \\to +\\infty} f(x) = 0$",
+      "strategy_steps": [
+        "Đánh giá bất đẳng thức 0 <= sin^2 x / x^2 <= 1/x^2.",
+        "Áp dụng định lý kẹp hoặc định nghĩa dãy số để suy ra giới hạn bằng 0."
+      ],
+      "methods": [
+        {
+          "method_name": "Định lý kẹp",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập bất đẳng thức kẹp",
+              "step_description": "Chỉ ra 0 <= sin^2(x)/x^2 <= 1/x^2 với mọi x > 0",
+              "expected_outcome": "$0 \\le \\frac{\\sin^2 x}{x^2} \\le \\frac{1}{x^2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kết luận giới hạn",
+              "step_description": "Do lim 1/x^2 = 0 nên theo định lý kẹp suy ra lim f(x) = 0",
+              "expected_outcome": "$\\lim_{x \\to +\\infty} f(x) = 0$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho rằng sin x tiến về một số cụ thể khi x ra vô cùng.",
+        "Không ghi điều kiện chặn dưới (>= 0)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C05_B16_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 5: Giới hạn. Hàm số liên tục",
+      "sub_topic": "Bài 16: Giới hạn của hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-5-20-trang-83-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "chi phí trung bình",
+        "ý nghĩa của giới hạn",
+        "ứng dụng thực tế của giới hạn"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 16: Giới hạn của hàm số. Bài 5.20: Chi phí sản xuất x đơn vị sản phẩm là C(x) = 2x + 55 (triệu đồng). a) Tìm hàm chi phí trung bình f(x). b) Tính lim x->+inf f(x) và nêu ý nghĩa."
+    },
+    "raw_data": {
+      "raw_problem": "Một đơn vị sản xuất hàng thủ công ước tính chi phí để sản xuất $x$ đơn vị sản phẩm là $C(x) = 2x + 55$ (triệu đồng).\n$a)$ Tìm hàm số $f(x)$ biểu thị chi phí trung bình để sản xuất mỗi đơn vị sản phẩm.\n$b)$ Tính $\\lim_{x \\to +\\infty} f(x)$. Giới hạn này có ý nghĩa gì?",
+      "official_solution": "a) Chi phí trung bình để sản xuất mỗi đơn vị sản phẩm là:\n$f(x) = \\frac{C(x)}{x} = \\frac{2x + 55}{x}$ (triệu đồng).\n\nb) Ta có:\n$\\lim_{x \\to +\\infty} f(x) = \\lim_{x \\to +\\infty} \\frac{2x + 55}{x} = \\lim_{x \\to +\\infty} \\left( 2 + \\frac{55}{x} \\right) = 2 + 0 = 2$.\nÝ nghĩa: Khi số lượng sản phẩm sản xuất ra càng lớn ($x \\to +\\infty$) thì chi phí trung bình để sản xuất một đơn vị sản phẩm sẽ dần về mức tối thiểu là $2$ triệu đồng (do chi phí cố định $55$ triệu đồng được phân bổ cho số lượng sản phẩm rất lớn)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hàm chi phí trung bình và ý nghĩa tiệm cận / giới hạn vô cực của hàm số trong bài toán kinh tế.",
+      "final_answer": "$a)$ $f(x) = \\frac{2x + 55}{x}$; $b)$ $\\lim_{x \\to +\\infty} f(x) = 2$. Ý nghĩa: Khi quy mô sản xuất càng lớn thì chi phí trung bình trên mỗi sản phẩm dần tiến tới 2 triệu đồng",
+      "strategy_steps": [
+        "Ý a: Lấy tổng chi phí C(x) chia cho sản lượng x để tìm chi phí trung bình.",
+        "Ý b: Tính giới hạn của f(x) khi x -> +inf và giải thích ý nghĩa thực tiễn."
+      ],
+      "methods": [
+        {
+          "method_name": "Ứng dụng kinh tế của giới hạn hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định hàm chi phí trung bình",
+              "sub_question": "a",
+              "step_description": "Xác định f(x) = C(x)/x = (2x + 55)/x",
+              "expected_outcome": "$f(x) = \\frac{2x + 55}{x}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giới hạn và giải thích ý nghĩa",
+              "sub_question": "b",
+              "step_description": "Tính được giới hạn bằng 2 và giải thích được ý nghĩa thực tế khi x rất lớn",
+              "expected_outcome": "$\\lim_{x \\to +\\infty} f(x) = 2$, chi phí trung bình tiệm cận 2 triệu đồng",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đơn vị triệu đồng.",
+        "Không giải thích được ý nghĩa kinh tế của giới hạn khi quy mô sản xuất tăng."
+      ]
+    }
+  }
+]

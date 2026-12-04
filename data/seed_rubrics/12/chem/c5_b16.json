@@ -1,0 +1,1340 @@
+[
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_001",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-1-trang-54-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Ion kim loại nào sau đây bị điện phân trong dung dịch với điện cực graphite?",
+      "options": {
+        "A": "Na+",
+        "B": "Cu2+",
+        "C": "Al3+",
+        "D": "Mg2+"
+      },
+      "official_solution": "Đáp án đúng là: B\nTrong dung dịch, các ion kim loại đứng sau nhôm trong dãy điện hóa (như Cu2+) có thể bị khử tại cathode tạo thành kim loại: Cu2+ + 2e -> Cu."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khả năng điện phân cation kim loại trong dung dịch nước",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Cu2+",
+      "explanation": "Các cation kim loại mạnh từ Al3+ trở về trước (Al3+, Mg2+, Na+, K+, Ca2+, Ba2+) không bị khử trong dung dịch nước vì H2O bị khử trước. Cation Cu2+ đứng sau Al trong dãy hoạt động hóa học nên bị khử ở cathode tạo thành kim loại Cu.",
+      "common_pitfalls": "Nhầm lẫn giữa điện phân nóng chảy và điện phân dung dịch (trong điện phân nóng chảy Na+, Al3+, Mg2+ đều bị khử)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_002",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-2-trang-54-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Ion halide hầu như không bị điện phân trong dung dịch là",
+      "options": {
+        "A": "Br-",
+        "B": "Cl-",
+        "C": "F-",
+        "D": "I-"
+      },
+      "official_solution": "Đáp án đúng là: C\nIon F- có tính khử rất yếu, thế điện cực chuẩn E0(F2/2F-) = +2,87 V rất lớn, lớn hơn thế oxi hóa của H2O nên F- không bị oxi hóa trong dung dịch nước mà H2O bị oxi hóa trước."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khả năng điện phân của các ion halide ở anode",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: F-",
+      "explanation": "Thứ tự tính khử của các halide: I- > Br- > Cl- > F-. Trong dung dịch nước, ion F- có tính khử yếu hơn H2O nên không bị oxi hóa tại anode, thay vào đó H2O bị oxi hóa giải phóng khí O2.",
+      "common_pitfalls": "Nhớ sai thứ tự điện phân của các ion halide hoặc nhầm F- bị oxi hóa trước."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_003",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-3-trang-55-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phương trình hóa học nào sau đây biểu diễn quá trình điều chế kim loại bằng phương pháp điện phân nóng chảy?",
+      "options": {
+        "A": "2Al2O3 -dpnc, criolit-> 4Al + 3O2",
+        "B": "2CuSO4 + 2H2O -dpdd-> 2Cu + 2H2SO4 + O2",
+        "C": "2NaCl + 2H2O -dpdd, mnx-> 2NaOH + Cl2 + H2",
+        "D": "Fe2O3 + 3CO -t0-> 2Fe + 3CO2"
+      },
+      "official_solution": "Đáp án đúng là: A\nPhương trình điều chế nhôm trong công nghiệp là điện phân nóng chảy Al2O3 có mặt chất trợ chảy criolit (Na3AlF6): 2Al2O3 -dpnc, criolit-> 4Al + 3O2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp điện phân nóng chảy điều chế kim loại hoạt động mạnh",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 2Al2O3 -dpnc, criolit-> 4Al + 3O2",
+      "explanation": "Nhôm là kim loại hoạt động hóa học mạnh, được điều chế trong công nghiệp bằng cách điện phân nóng chảy quặng bauxite (thành phần chính Al2O3) với xúc tác criolit Na3AlF6.",
+      "common_pitfalls": "Nhầm phản ứng B (điện phân dung dịch), C (điện phân dung dịch không điều chế kim loại), D (nhiệt luyện)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_004",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-4-trang-55-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phương trình hóa học nào sau đây biểu diễn quá trình điều chế kim loại bằng phương pháp điện phân dung dịch?",
+      "options": {
+        "A": "2Al2O3 -dpnc, criolit-> 4Al + 3O2",
+        "B": "2NaCl -dpnc-> 2Na + Cl2",
+        "C": "2NaCl + 2H2O -dpdd, mnx-> 2NaOH + Cl2 + H2",
+        "D": "2CuSO4 + 2H2O -dpdd-> 2Cu + 2H2SO4 + O2"
+      },
+      "official_solution": "Đáp án đúng là: D\nĐiện phân dung dịch CuSO4 thu được kim loại đồng ở cathode: 2CuSO4 + 2H2O -dpdd-> 2Cu + 2H2SO4 + O2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp điện phân dung dịch điều chế kim loại",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: 2CuSO4 + 2H2O -dpdd-> 2Cu + 2H2SO4 + O2",
+      "explanation": "Điện phân dung dịch được dùng để điều chế các kim loại có tính khử trung bình và yếu (đứng sau Al trong dãy điện hóa). Điện phân dung dịch CuSO4 tạo ra Cu kim loại bám ở cathode.",
+      "common_pitfalls": "Nhầm phản ứng C là điều chế kim loại (thực chất sinh ra NaOH và H2, không tạo kim loại Na)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_005",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-5-trang-55-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong công nghiệp, quá trình điện phân dung dịch NaCl bão hòa (điện cực trơ, màng ngăn xốp) tạo ra sản phẩm nào sau đây?",
+      "options": {
+        "A": "NaOH, Cl2, H2",
+        "B": "Na, Cl2",
+        "C": "NaClO, NaCl, H2O",
+        "D": "NaOH, Cl2, O2"
+      },
+      "official_solution": "Đáp án đúng là: A\nPhương trình điện phân: 2NaCl + 2H2O -dpdd, mnx-> 2NaOH + Cl2 + H2. Các sản phẩm thu được là dung dịch NaOH, khí Cl2 ở anode và khí H2 ở cathode."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điện phân dung dịch NaCl có màng ngăn",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: NaOH, Cl2, H2",
+      "explanation": "Khi điện phân dung dịch NaCl có màng ngăn xốp: ở cathode, H2O bị khử sinh ra H2 và ion OH-; ở anode, Cl- bị oxi hóa thành Cl2. Màng ngăn ngăn không cho Cl2 tác dụng với NaOH. Do đó sản phẩm là NaOH, Cl2 và H2.",
+      "common_pitfalls": "Nhầm với điện phân dung dịch không màng ngăn tạo nước Javel (NaClO, NaCl)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_006",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-6-trang-55-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Khi điện phân dung dịch gồm NaCl 1 M và NaBr 1 M, quá trình xảy ra đầu tiên ở anode là",
+      "options": {
+        "A": "2H2O - 4e -> O2 + 4H+",
+        "B": "2Cl- - 2e -> Cl2",
+        "C": "2Br- - 2e -> Br2",
+        "D": "2H2O + 2e -> H2 + 2OH-"
+      },
+      "official_solution": "Đáp án đúng là: C\nỞ anode xảy ra quá trình oxi hóa anion. Thứ tự tính khử: Br- > Cl- > H2O. Do đó ion Br- có tính khử mạnh hơn Cl- nên bị oxi hóa trước: 2Br- - 2e -> Br2 (hoặc 2Br- -> Br2 + 2e)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thứ tự oxi hóa của anion tại anode",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 2Br- - 2e -> Br2",
+      "explanation": "Tại anode (cực dương), ion có tính khử mạnh hơn sẽ bị oxi hóa trước. Cặp Br2/2Br- có thế điện cực chuẩn nhỏ hơn cặp Cl2/2Cl-, do đó Br- có tính khử mạnh hơn Cl- và bị oxi hóa đầu tiên thành Br2.",
+      "common_pitfalls": "Nhầm Cl- bị oxi hóa trước hoặc nhầm quá trình ở cathode với anode."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_007",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-7-trang-55-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong quá trình điện phân dung dịch CuSO4 với anode bằng graphite, ở anode xảy ra quá trình",
+      "options": {
+        "A": "Cu2+ + 2e -> Cu",
+        "B": "2H2O -> O2 + 4H+ + 4e",
+        "C": "Cu -> Cu2+ + 2e",
+        "D": "2H2O + 2e -> H2 + 2OH-"
+      },
+      "official_solution": "Đáp án đúng là: B\nĐiện cực graphite là điện cực trơ. Ở anode chứa ion SO4^2- và H2O. Vì SO4^2- là gốc acid chứa oxygen cực đại nên không bị oxi hóa, H2O bị oxi hóa giải phóng khí O2: 2H2O -> O2 + 4H+ + 4e."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quá trình oxi hóa ở anode trơ khi điện phân dung dịch muối sulfate",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 2H2O -> O2 + 4H+ + 4e",
+      "explanation": "Anode bằng graphite là điện cực trơ. Các gốc acid chứa oxygen như SO4^2-, NO3- không bị oxi hóa trong dung dịch nước; phân tử H2O bị oxi hóa tạo khí O2 và ion H+ theo phương trình: 2H2O -> O2 + 4H+ + 4e.",
+      "common_pitfalls": "Nhầm tưởng anode tan (Cu -> Cu2+ + 2e) do không đọc kỹ đề bài là anode bằng graphite (trơ)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_008",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-8-trang-55-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Khi điện phân dung dịch gồm Cu(NO3)2 0,1 M và AgNO3 0,1 M, quá trình xảy ra đầu tiên ở cathode là",
+      "options": {
+        "A": "Ag+ + 1e -> Ag",
+        "B": "Cu2+ + 2e -> Cu",
+        "C": "2H2O + 2e -> H2 + 2OH-",
+        "D": "2H2O -> O2 + 4H+ + 4e"
+      },
+      "official_solution": "Đáp án đúng là: A\nỞ cathode xảy ra quá trình khử cation. Vì Ag+ có tính oxi hóa mạnh hơn Cu2+ (E0(Ag+/Ag) = +0,799 V > E0(Cu2+/Cu) = +0,34 V) nên Ag+ bị khử đầu tiên: Ag+ + 1e -> Ag."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thứ tự khử của các cation tại cathode",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Ag+ + 1e -> Ag",
+      "explanation": "Tại cathode (cực âm), cation có tính oxi hóa mạnh hơn (thế điện cực chuẩn lớn hơn) sẽ bị khử trước. Do Ag+ có tính oxi hóa mạnh hơn Cu2+, ion Ag+ nhận electron trước tạo thành Ag kim loại.",
+      "common_pitfalls": "Nhầm thứ tự khử giữa Ag+ và Cu2+."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_009",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-9-trang-55-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phản ứng hóa học chính xảy ra trong quá trình điện phân nóng chảy Al2O3 là",
+      "options": {
+        "A": "4Al + 3O2 -> 2Al2O3",
+        "B": "Al2O3 + 3C -> 2Al + 3CO",
+        "C": "2Al(OH)3 -t0-> Al2O3 + 3H2O",
+        "D": "2Al2O3 -dpnc, criolit-> 4Al + 3O2"
+      },
+      "official_solution": "Đáp án đúng là: D\nPhản ứng chính xảy ra trong thùng điện phân nóng chảy quặng bauxite là: 2Al2O3 -dpnc, criolit-> 4Al + 3O2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng điện phân nóng chảy quặng bauxite sản xuất nhôm",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: 2Al2O3 -dpnc, criolit-> 4Al + 3O2",
+      "explanation": "Dưới tác dụng của dòng điện một chiều trong Al2O3 nóng chảy (hạ nhiệt độ nóng chảy nhờ criolit), Al3+ bị khử thành Al ở cathode và O2- bị oxi hóa thành O2 ở anode.",
+      "common_pitfalls": "Nhầm phản ứng nhiệt luyện B (Al không thể điều chế bằng phương pháp nhiệt luyện khử bởi C)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_010",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-10-trang-56-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Việc duy trì điện áp thấp (⁓ 5 V) trong quá trình điện phân nóng chảy Al2O3 chủ yếu nhằm mục đích nào sau đây?",
+      "options": {
+        "A": "Hạn chế sự bay hơi của nhôm.",
+        "B": "Tiết kiệm năng lượng điện và đảm bảo an toàn.",
+        "C": "Tránh phản ứng oxi hóa của carbon ở anode.",
+        "D": "Tăng tốc độ chuyển động của các ion trong chất điện li nóng chảy."
+      },
+      "official_solution": "Đáp án đúng là: B\nTrong công nghiệp sản xuất nhôm, dòng điện một chiều có cường độ rất lớn (hàng trăm nghìn ampe), do đó duy trì điện áp thấp (khoảng 4 - 5 V) giữa các cực giúp tiết kiệm điện năng tiêu thụ và đảm bảo an toàn kỹ thuật."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc điểm kỹ thuật trong công nghiệp sản xuất nhôm bằng điện phân nóng chảy",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Tiết kiệm năng lượng điện và đảm bảo an toàn.",
+      "explanation": "Công suất tiêu thụ $P = U \\cdot I$. Vì cường độ dòng điện $I$ trong các thùng điện phân nhôm cực kỳ lớn (100 000 - 300 000 A), việc duy trì điện áp nhỏ khoảng 4-5 V vừa đủ mức thế phân hủy của Al2O3, hạn chế tỏa nhiệt thừa, tiết kiệm năng lượng điện và đảm bảo an toàn vận hành.",
+      "common_pitfalls": "Chọn nhầm các phương án lý giải không đúng bản chất vật lí/kinh tế."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_011",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-11-trang-56-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong công nghiệp, phương pháp điện phân dung dịch được sử dụng để sản xuất kim loại nào sau đây?",
+      "options": {
+        "A": "Cu",
+        "B": "Al",
+        "C": "Na",
+        "D": "Mg"
+      },
+      "official_solution": "Đáp án đúng là: A\nKim loại Cu có tính khử trung bình - yếu (đứng sau Al), có thể điều chế bằng phương pháp điện phân dung dịch. Các kim loại Na, Al, Mg là kim loại mạnh, chỉ điều chế được bằng điện phân nóng chảy."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phạm vi ứng dụng của phương pháp điện phân dung dịch điều chế kim loại",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Cu",
+      "explanation": "Phương pháp điện phân dung dịch chỉ áp dụng để điều chế các kim loại đứng sau nhôm trong dãy hoạt động hóa học như Cu, Ag, Au, Zn, Ni, Cr. Các kim loại Na, Mg, Al phải dùng phương pháp điện phân nóng chảy.",
+      "common_pitfalls": "Nhầm lẫn kim loại kiềm/kiềm thổ/nhôm có thể điện phân dung dịch."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_012",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-12-trang-56-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong công nghiệp, việc tinh chế đồng từ đồng thô được thực hiện bằng phương pháp điện phân dung dịch CuSO4 với",
+      "options": {
+        "A": "anode bằng đồng tinh khiết, cathode bằng đồng thô.",
+        "B": "anode bằng graphite, cathode bằng đồng tinh khiết.",
+        "C": "anode bằng graphite, cathode bằng đồng thô.",
+        "D": "anode bằng đồng thô, cathode bằng đồng tinh khiết."
+      },
+      "official_solution": "Đáp án đúng là: D\nĐể tinh chế kim loại bằng phương pháp điện phân anode tan, kim loại thô (đồng thô) được gắn làm anode (cực dương), còn kim loại tinh khiết (đồng tinh khiết) được gắn làm cathode (cực âm). Khi điện phân, Cu ở anode bị oxi hóa thành Cu2+ tan vào dung dịch, sau đó Cu2+ di chuyển về cathode nhận e tạo thành Cu bám vào cathode."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nguyên tắc tinh luyện kim loại bằng phương pháp điện phân anode tan",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: anode bằng đồng thô, cathode bằng đồng tinh khiết.",
+      "explanation": "Trong tinh chế đồng: anode tan là thanh đồng thô (chứa tạp chất), cathode là lá đồng tinh khiết mỏng. Khi có dòng điện chạy qua, đồng ở anode bị tan ra: Cu -> Cu2+ + 2e, tại cathode ion Cu2+ bị khử thành đồng nguyên chất bám vào: Cu2+ + 2e -> Cu.",
+      "common_pitfalls": "Đảo ngược vị trí giữa anode và cathode."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_013",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-13-trang-56-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Điện phân dung dịch chất nào sau đây (dùng điện cực trơ), thu được dung dịch có pH > 7?",
+      "options": {
+        "A": "CuSO4",
+        "B": "AgNO3",
+        "C": "NaCl",
+        "D": "CuCl2"
+      },
+      "official_solution": "Đáp án đúng là: C\nKhi điện phân dung dịch NaCl (có màng ngăn): 2NaCl + 2H2O -dpdd, mnx-> 2NaOH + Cl2 + H2. Dung dịch thu được chứa base mạnh NaOH nên có pH > 7."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sự biến đổi môi trường pH của dung dịch trong quá trình điện phân",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: NaCl",
+      "explanation": "Khi điện phân dung dịch NaCl, ở cathode xảy ra quá trình khử H2O: 2H2O + 2e -> H2 + 2OH-. Ion OH- làm dung dịch có tính base (pH > 7). Các dung dịch CuSO4, AgNO3 điện phân sinh ra acid H2SO4, HNO3 nên pH < 7. CuCl2 điện phân tạo Cu và Cl2 nên dung dịch trung tính.",
+      "common_pitfalls": "Quên rằng điện phân NaCl giải phóng OH- ở cathode, hoặc nhầm CuCl2 sinh môi trường kiềm."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_014",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-14-trang-56-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Điện phân dung dịch chất nào sau đây (với điện cực trơ), không thu được khí ở cathode?",
+      "options": {
+        "A": "NaCl",
+        "B": "CuSO4",
+        "C": "H2SO4",
+        "D": "HCl"
+      },
+      "official_solution": "Đáp án đúng là: B\nKhi điện phân dung dịch CuSO4 giai đoạn đầu, ở cathode xảy ra quá trình khử ion Cu2+: Cu2+ + 2e -> Cu, tạo kim loại đồng bám vào cathode chứ không giải phóng khí."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sản phẩm tạo thành tại cathode trong quá trình điện phân dung dịch",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: CuSO4",
+      "explanation": "Dung dịch CuSO4 có cation Cu2+ bị khử ở cathode tạo đồng kim loại: Cu2+ + 2e -> Cu, không sinh khí. Trong khi đó, ở các dung dịch NaCl, H2SO4, HCl, tại cathode đều xảy ra quá trình khử H2O hoặc H+ giải phóng khí H2.",
+      "common_pitfalls": "Nghĩ rằng cathode luôn sinh khí H2 trong mọi quá trình điện phân dung dịch."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_015",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-15-trang-56-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong quá trình mạ bạc cho một chiếc vòng bằng thép thì ở anode diễn ra quá trình",
+      "options": {
+        "A": "Ag -> Ag+ + 1e",
+        "B": "Fe -> Fe2+ + 2e",
+        "C": "Ag+ + 1e -> Ag",
+        "D": "2H2O -> O2 + 4H+ + 4e"
+      },
+      "official_solution": "Đáp án đúng là: A\nĐể mạ bạc, người ta dùng anode bằng kim loại bạc nguyên chất và cathode là vật cần mạ (vòng thép). Ở anode (cực dương) xảy ra sự oxi hóa kim loại bạc: Ag -> Ag+ + 1e."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quá trình oxi hóa xảy ra ở anode trong kỹ thuật mạ điện",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Ag -> Ag+ + 1e",
+      "explanation": "Nguyên tắc mạ điện: anode được làm bằng kim loại mạ (ở đây là Ag), cathode là vật cần mạ. Tại anode xảy ra quá trình oxi hóa Ag thành ion Ag+ hòa tan vào dung dịch: Ag -> Ag+ + 1e.",
+      "common_pitfalls": "Nhầm lẫn quá trình ở anode với quá trình ở cathode (Ag+ + 1e -> Ag diễn ra ở cathode)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_016",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-16-trang-56-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Xét quá trình điện phân dung dịch NaCl 20% bằng dòng điện một chiều (với điện cực trơ, có màng ngăn xốp). Ở cathode xảy ra quá trình",
+      "options": {
+        "A": "khử phân tử H2O.",
+        "B": "oxi hóa phân tử H2O.",
+        "C": "khử ion Na+.",
+        "D": "oxi hóa ion Cl-."
+      },
+      "official_solution": "Đáp án đúng là: A\nỞ cathode (cực âm) có ion Na+ và H2O. Do Na+ không bị khử trong dung dịch nước nên phân tử H2O bị khử: 2H2O + 2e -> H2 + 2OH-."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bản chất quá trình điện cực tại cathode khi điện phân dung dịch muối kim loại kiềm",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: khử phân tử H2O.",
+      "explanation": "Tại cathode (cực âm) của bình điện phân dung dịch NaCl, ion Na+ không nhận electron. Phân tử nước nhận electron tham gia quá trình khử: 2H2O + 2e -> H2 + 2OH-.",
+      "common_pitfalls": "Nhầm lẫn giữa quá trình khử và quá trình oxi hóa của nước, hoặc nhầm Na+ bị khử thành Na."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_017",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-17-trang-56-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong quá trình điện phân KCl nóng chảy với các điện cực trơ, ở cathode xảy ra quá trình",
+      "options": {
+        "A": "oxi hóa ion Cl-.",
+        "B": "khử ion K+.",
+        "C": "khử ion Cl-.",
+        "D": "oxi hóa ion K+."
+      },
+      "official_solution": "Đáp án đúng là: B\nTrong điện phân KCl nóng chảy, không có nước. Ở cathode (cực âm) cation K+ di chuyển về và nhận electron thực hiện quá trình khử: K+ + 1e -> K."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quá trình khử ion kim loại kiềm trong điện phân nóng chảy",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: khử ion K+.",
+      "explanation": "Ở trạng thái nóng chảy, chỉ có các ion K+ và Cl-. Tại cathode (cực âm) xảy ra sự khử cation K+: K+ + 1e -> K.",
+      "common_pitfalls": "Nhầm cực âm (cathode) xảy ra quá trình oxi hóa."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_018",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-18-trang-56-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Khi điện phân dung dịch gồm CuSO4 1,0 M và H2SO4 0,5 M, quá trình xảy ra đầu tiên ở cathode là",
+      "options": {
+        "A": "2H+ + 2e -> H2",
+        "B": "Cu2+ + 2e -> Cu",
+        "C": "2H2O + 2e -> H2 + 2OH-",
+        "D": "2H2O -> O2 + 4H+ + 4e"
+      },
+      "official_solution": "Đáp án đúng là: B\nỞ cathode có các ion Cu2+, H+ và phân tử H2O. Do thế điện cực chuẩn E0(Cu2+/Cu) = +0,34 V > E0(2H+/H2) = 0,00 V nên tính oxi hóa của Cu2+ mạnh hơn H+. Do đó Cu2+ bị khử đầu tiên: Cu2+ + 2e -> Cu."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thứ tự điện phân giữa ion Cu2+ và ion H+ tại cathode",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Cu2+ + 2e -> Cu",
+      "explanation": "Tại cathode xảy ra sự khử cation có thế điện cực chuẩn lớn hơn. Cặp Cu2+/Cu có $E^0 = +0,34$ V lớn hơn cặp $2H^+/H_2$ ($E^0 = 0,00$ V), vì vậy ion Cu2+ bị khử đầu tiên thành kim loại Cu.",
+      "common_pitfalls": "Nghĩ rằng ion H+ của acid mạnh H2SO4 luôn bị khử trước kim loại."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_019",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-19-trang-57-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các cặp oxi hóa – khử và thế điện cực chuẩn tương ứng:\n\n| Cặp oxi hóa – khử | $F_2/2F^-$ | $Cl_2/2Cl^-$ | $Br_2/2Br^-$ | $I_2/2I^-$ |\n| --- | --- | --- | --- | --- |\n| Thế điện cực chuẩn (V) | +2,87 | +1,358 | +1,087 | +0,621 |\n\nKhi điện phân dung dịch chứa đồng thời bốn loại ion halide ở trên với nồng độ mol bằng nhau, ion halide bị điện phân đầu tiên ở anode là",
+      "options": {
+        "A": "Cl-",
+        "B": "Br-",
+        "C": "F-",
+        "D": "I-"
+      },
+      "official_solution": "Đáp án đúng là: D\nDựa vào bảng thế điện cực chuẩn của các cặp oxi hóa – khử, xác định được ion I- có thế điện cực chuẩn nhỏ nhất (+0,621 V) nên có tính khử mạnh nhất, do đó I- bị điện phân (oxi hóa) đầu tiên ở anode."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thứ tự oxi hóa của các ion halide dựa trên thế điện cực chuẩn",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: I-",
+      "explanation": "Tại anode xảy ra quá trình oxi hóa dạng khử. Cặp oxi hóa - khử nào có thế điện cực chuẩn $E^0$ càng nhỏ thì dạng khử của nó có tính khử càng mạnh và bị oxi hóa trước. Cặp $I_2/2I^-$ có $E^0 = +0,621$ V nhỏ nhất nên ion $I^-$ bị điện phân đầu tiên.",
+      "common_pitfalls": "Nhầm ion có $E^0$ lớn nhất bị oxi hóa trước (ngược quy tắc)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_020",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-20-trang-57-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các cặp oxi hóa – khử và thế điện cực chuẩn tương ứng:\n\n| Cặp oxi hóa – khử | $2H^+/H_2$ | $Cu^{2+}/Cu$ | $Fe^{2+}/Fe$ | $Ag^+/Ag$ |\n| --- | --- | --- | --- | --- |\n| Thế điện cực chuẩn (V) | 0,00 | +0,34 | -0,44 | +0,799 |\n\nKhi điện phân dung dịch chứa đồng thời bốn loại cation ở trên với nồng độ mol bằng nhau, cation đầu tiên bị điện phân đầu tiên ở cathode là",
+      "options": {
+        "A": "Cu2+",
+        "B": "Ag+",
+        "C": "H+",
+        "D": "Fe2+"
+      },
+      "official_solution": "Đáp án đúng là: B\nDựa vào bảng thế điện cực chuẩn xác định được cation đầu tiên bị điện phân đầu tiên ở cathode là Ag+ vì có thế điện cực chuẩn lớn nhất (+0,799 V), tức tính oxi hóa mạnh nhất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thứ tự khử cation kim loại dựa trên giá trị thế điện cực chuẩn",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Ag+",
+      "explanation": "Tại cathode (cực âm) xảy ra quá trình khử dạng oxi hóa. Dạng oxi hóa có thế điện cực chuẩn $E^0$ càng lớn thì tính oxi hóa càng mạnh và bị khử trước. Trong các ion trên, cặp $Ag^+/Ag$ có thế điện cực lớn nhất (+0,799 V) nên $Ag^+$ bị điện phân đầu tiên.",
+      "common_pitfalls": "Nhầm lẫn giữa thứ tự ưu tiên ở cathode (cần $E^0$ lớn nhất) và anode (cần $E^0$ nhỏ nhất)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_021",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-21-trang-57-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Khi điện phân dung dịch gồm Cu(NO3)2 1 M và AgNO3 1 M, thứ tự điện phân ở cathode là",
+      "options": {
+        "A": "Cu2+, Ag+, H2O.",
+        "B": "Ag+, Cu2+, H2O.",
+        "C": "H2O, Cu2+, Ag+.",
+        "D": "Cu2+, H2O, Ag+."
+      },
+      "official_solution": "Đáp án đúng là: B\nỞ cathode xảy ra quá trình nhận electron (hay quá trình khử). Cation có tính oxi hóa mạnh hơn sẽ bị khử trước: Ag+ (E0 = +0,799 V) > Cu2+ (E0 = +0,34 V) > H2O. Do đó thứ tự điện phân ở cathode là Ag+, Cu2+, H2O."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thứ tự nhận electron (quá trình khử) tại cathode khi điện phân hỗn hợp muối",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Ag+, Cu2+, H2O.",
+      "explanation": "Tại cathode (cực âm) xảy ra quá trình khử cation. Ion có thế điện cực chuẩn càng lớn thì tính oxi hóa càng mạnh và bị khử trước. Ta có E0(Ag+/Ag) = +0,799 V > E0(Cu2+/Cu) = +0,34 V > thế khử của nước (-0,413 V ở pH 7). Vì vậy Ag+ bị khử trước, tiếp đến Cu2+, và cuối cùng khi Cu2+ hết thì H2O bị khử.",
+      "common_pitfalls": "Đảo lộn thứ tự giữa Cu2+ và Ag+, hoặc quên rằng H2O bị điện phân sau khi hết ion kim loại."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_022",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-22-trang-57-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Khi điện phân dung dịch gồm CuCl2 1,0 M và H2SO4 0,5 M, thứ tự điện phân ở anode là",
+      "options": {
+        "A": "H2O, Cl-.",
+        "B": "Cl-, H2O.",
+        "C": "SO4^2-, Cl-, H2O.",
+        "D": "Cl-, SO4^2-, H2O."
+      },
+      "official_solution": "Đáp án đúng là: B\nỞ anode xảy ra các quá trình nhường electron (quá trình oxi hóa). Ion Cl- có tính khử mạnh hơn H2O nên bị oxi hóa trước thành Cl2. Sau khi Cl- hết, H2O bị oxi hóa sinh ra O2. Gốc SO4^2- không bị điện phân trong dung dịch nước. Do đó thứ tự là Cl-, H2O."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thứ tự nhường electron (quá trình oxi hóa) tại anode trơ",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Cl-, H2O.",
+      "explanation": "Tại anode (cực dương) của bình điện phân, anion Cl- có tính khử mạnh hơn nước nên bị oxi hóa trước: 2Cl- -> Cl2 + 2e. Sau khi Cl- hết, nước bị oxi hóa: 2H2O -> O2 + 4H+ + 4e. Anion SO4^2- có mức oxi hóa cực đại (+6) nên không bị oxi hóa trong dung dịch nước.",
+      "pitfalls": "Nghĩ rằng SO4^2- tham gia phản ứng điện phân nhường electron tại anode."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_023",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-23-trang-57-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Khi điện phân dung dịch gồm CuSO4 và HCl (sử dụng điện cực trơ, có màng ngăn xốp), chất khí đầu tiên thoát ra ở anode là",
+      "options": {
+        "A": "O2.",
+        "B": "Cl2.",
+        "C": "H2.",
+        "D": "SO2."
+      },
+      "official_solution": "Đáp án đúng là: B\nKhi điện phân dung dịch gồm CuSO4 và HCl, ở anode có Cl-, SO4^2-, H2O. Thứ tự điện phân ở anode là Cl- bị oxi hóa trước H2O, còn SO4^2- không bị điện phân. Do đó chất khí đầu tiên thoát ra ở anode là Cl2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chất khí sinh ra đầu tiên tại anode khi điện phân dung dịch chứa Cl- và SO4^2-",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Cl2.",
+      "explanation": "Ở anode (cực dương), ion Cl- bị oxi hóa trước nước theo phản ứng: 2Cl- -> Cl2 + 2e. Khí thoát ra đầu tiên ở anode là Cl2. Khí O2 chỉ thoát ra sau khi Cl- đã bị điện phân hết.",
+      "pitfalls": "Nhầm khí H2 thoát ra ở anode (H2 thoát ra ở cathode)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_024",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-24-trang-57-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Điện phân dung dịch CuSO4 với điện cực trơ. Sau một thời gian, ở cathode thu được 1,28 g Cu và ở anode có V mL khí O2 (25 oC, 1 bar) bay ra. Giá trị của V là",
+      "options": {
+        "A": "495,8.",
+        "B": "124,0.",
+        "C": "247,9.",
+        "D": "743,7."
+      },
+      "official_solution": "Đáp án đúng là: C\nm_Cu = 1,28 g => n_Cu = 1,28 / 64 = 0,02 mol.\nCathode: Cu2+ + 2e -> Cu => n_e = 2 . 0,02 = 0,04 mol.\nAnode: 2H2O -> O2 + 4H+ + 4e => n_O2 = n_e / 4 = 0,04 / 4 = 0,01 mol.\nV_O2 (25 oC, 1 bar) = 0,01 . 24,79 . 1000 = 247,9 mL."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật bảo toàn electron trong điện phân dung dịch CuSO4",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 247,9.",
+      "explanation": "$n_{Cu} = 1,28 / 64 = 0,02$ mol. Số mol electron trao đổi: $n_e = 2 \\cdot n_{Cu} = 0,04$ mol. Quá trình ở anode: $2H_2O \\rightarrow O_2 + 4H^+ + 4e \\Rightarrow n_{O_2} = n_e / 4 = 0,01$ mol. Thể tích khí $O_2$ ở đkc ($25^\\circ C, 1\\text{ bar}$): $V = 0,01 \\cdot 24,79 \\cdot 1000 = 247,9$ mL.",
+      "pitfalls": "Dùng sai hệ số electron của O2 (chia 2 thay vì chia 4), hoặc dùng hệ số 22,4 thay cho điều kiện chuẩn 24,79."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_025",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-25-trang-57-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong quá trình điện phân dung dịch CuSO4 với anode bằng đồng.\na) Ở anode xảy ra quá trình oxi hóa nước.\nb) Khối lượng anode không thay đổi.\nc) Nồng độ CuSO4 trong dung dịch giảm dần.\nd) Khối lượng cathode tăng.",
+      "official_solution": "a) Sai. Ở anode xảy ra quá trình oxi hóa kim loại đồng: Cu → Cu2+ + 2e.\nb) Sai. Khối lượng anode giảm do đồng bị hòa tan.\nc) Sai. Nồng độ dung dịch CuSO4 không đổi vì tốc độ Cu tan ở anode bằng tốc độ Cu bám vào cathode.\nd) Đúng. Vì ở cathode xảy ra quá trình khử ion Cu2+: Cu2+ + 2e → Cu nên kim loại Cu sinh ra bám vào làm khối lượng cathode tăng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiện tượng anode tan khi điện phân dung dịch CuSO4 với anode bằng Cu",
+      "final_answer": "$a)$ Sai; $b)$ Sai; $c)$ Sai; $d)$ Đúng.",
+      "strategy_steps": [
+        "Bước 1: Xác định bản chất hiện tượng anode tan (anode làm bằng chính kim loại của muối).",
+        "Bước 2: Viết quá trình ở anode (Cu -> Cu2+ + 2e) và cathode (Cu2+ + 2e -> Cu).",
+        "Bước 3: Đánh giá sự biến thiên khối lượng anode (giảm), khối lượng cathode (tăng) và nồng độ ion Cu2+ trong dung dịch (không đổi).",
+        "Bước 4: Kết luận tính đúng/sai của từng phát biểu a, b, c, d."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích quá trình điện phân anode tan",
+          "checkpoints": [
+            {
+              "checkpoint_id": "CP1",
+              "description": "Ý a: Sai. Anode bằng Cu là anode hoạt động (anode tan), nên tại anode kim loại Cu bị oxi hóa thành Cu2+ (Cu -> Cu2+ + 2e), nước không bị oxi hóa.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP2",
+              "description": "Ý b: Sai. Do Cu ở anode tan ra tạo thành ion Cu2+ đi vào dung dịch nên khối lượng anode giảm.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP3",
+              "description": "Ý c: Sai. Lượng ion Cu2+ sinh ra ở anode bằng lượng Cu2+ bị khử bám vào cathode, do đó số mol và nồng độ CuSO4 trong dung dịch không thay đổi.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP4",
+              "description": "Ý d: Đúng. Tại cathode, ion Cu2+ nhận electron tạo thành Cu bám vào điện cực: Cu2+ + 2e -> Cu, làm khối lượng cathode tăng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm tưởng anode bằng đồng là điện cực trơ dẫn đến nhận định sai về quá trình ở anode và sự biến đổi nồng độ dung dịch."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_026",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-26-trang-58-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Điện phân dung dịch NaCl bão hòa (với điện cực trơ, màng ngăn xốp) đến khi nồng độ NaCl giảm đi một nửa thì dừng điện phân.\na) Dung dịch sau điện phân làm phenolphthalein chuyển màu hồng.\nb) Ở cathode chỉ xảy ra quá trình khử ion Na+.\nc) Số mol khí Cl2 thoát ra ở anode bằng số mol H2 thoát ra ở cathode.\nd) Thứ tự điện phân ở anode là H2O, Cl-.",
+      "official_solution": "a) Đúng. Ở cathode xảy ra quá trình điện phân nước: 2H2O + 2e → H2 + 2OH-, dung dịch có môi trường base (chứa NaOH), làm phenolphthalein chuyển màu hồng.\nb) Sai. Ở cathode xảy ra quá trình khử nước, ion Na+ không bị khử trong dung dịch nước.\nc) Đúng. Ở anode: 2Cl- → Cl2 + 2e; ở cathode: 2H2O + 2e → H2 + 2OH-. Vì số electron trao đổi ở cả hai điện cực bằng nhau (n_e = 2n_Cl2 = 2n_H2) nên n_Cl2 = n_H2.\nd) Sai. Ở anode, Cl- có tính khử mạnh hơn nước nên Cl- bị điện phân trước."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quá trình điện phân dung dịch NaCl có màng ngăn xốp",
+      "final_answer": "$a)$ Đúng; $b)$ Sai; $c)$ Đúng; $d)$ Sai.",
+      "strategy_steps": [
+        "Bước 1: Viết bán phản ứng tại cathode (2H2O + 2e -> H2 + 2OH-) và anode (2Cl- -> Cl2 + 2e).",
+        "Bước 2: Xác định môi trường dung dịch sau điện phân nhờ ion OH- tạo thành (làm hồng phenolphthalein).",
+        "Bước 3: Dùng định luật bảo toàn electron so sánh số mol Cl2 và H2.",
+        "Bước 4: Xác định thứ tự điện phân ở anode (Cl- điện phân trước H2O).",
+        "Bước 5: Kết luận từng ý a, b, c, d."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích bán phản ứng và bảo toàn electron",
+          "checkpoints": [
+            {
+              "checkpoint_id": "CP1",
+              "description": "Ý a: Đúng. Quá trình khử nước ở cathode sinh ra ion OH- (tạo thành NaOH trong dung dịch) làm môi trường có tính kiềm, biến phenolphthalein thành màu hồng.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP2",
+              "description": "Ý b: Sai. Trong dung dịch nước, ion Na+ không nhận electron; tại cathode xảy ra quá trình khử phân tử H2O.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP3",
+              "description": "Ý c: Đúng. Bảo toàn electron: n_e = 2 . n_Cl2 = 2 . n_H2, suy ra n_Cl2 = n_H2.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP4",
+              "description": "Ý d: Sai. Anion Cl- có tính khử mạnh hơn nước nên Cl- bị điện phân trước H2O.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nghĩ rằng Na+ bị khử thành Na kim loại ở cathode trong dung dịch nước."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_027",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-27-trang-58-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Xét quá trình điện phân nóng chảy hợp chất ion MX của kim loại kiềm:\na) Cực dương là anode, cực âm là cathode.\nb) Kim loại M được tạo thành ở cực âm.\nc) Điện cực âm có dòng electron chuyển đến.\nd) Cực dương và cực âm nối với các cực tương ứng của nguồn điện.",
+      "official_solution": "a) Đúng. Trong bình điện phân, cực dương nối với cực dương nguồn điện gọi là anode, cực âm nối với cực âm nguồn điện gọi là cathode.\nb) Đúng. Ở cực âm (cathode) xảy ra quá trình khử cation kim loại: M+ + 1e → M tạo kim loại M.\nc) Sai. Theo VietJack giải thích: electron chuyển đến cực dương (anode). (Theo bản chất vật lí, electron từ cực âm nguồn điện chuyển đến cathode/cực âm, còn tại anode electron rời điện cực vào cực dương của nguồn).\nd) Đúng. Cực dương và cực âm của bình điện phân được nối tương ứng với cực dương và cực âm của nguồn điện một chiều."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cấu tạo bình điện phân nóng chảy hợp chất ion MX của kim loại kiềm",
+      "final_answer": "$a)$ Đúng; $b)$ Đúng; $c)$ Sai; $d)$ Đúng.",
+      "strategy_steps": [
+        "Bước 1: Nhớ lại quy ước điện cực trong bình điện phân: cực dương là anode, cực âm là cathode.",
+        "Bước 2: Xác định quá trình tại cathode: M+ nhận electron bị khử thành kim loại M bám ở cực âm.",
+        "Bước 3: Xác định chiều dòng electron trong mạch ngoài và tại các điện cực.",
+        "Bước 4: Kiểm tra kết nối giữa các điện cực và nguồn điện một chiều."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích nguyên lí hoạt động của bình điện phân",
+          "checkpoints": [
+            {
+              "checkpoint_id": "CP1",
+              "description": "Ý a: Đúng. Trong bình điện phân, cực dương là anode và cực âm là cathode (ngược dấu với pin điện).",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP2",
+              "description": "Ý b: Đúng. Cation kim loại kiềm M+ di chuyển về cực âm (cathode) nhận e tạo thành kim loại M: M+ + 1e -> M.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP3",
+              "description": "Ý c: Sai (theo đáp án VietJack). Lưu ý: VietJack ghi nhận phát biểu này là Sai.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP4",
+              "description": "Ý d: Đúng. Anode nối với cực dương và cathode nối với cực âm của nguồn điện một chiều.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm lẫn dấu của cực anode và cathode giữa bình điện phân và pin Galvani."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_028",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-28-trang-58-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Để mạ 5,0 g bạc lên một đĩa sắt khi điện phân dung dịch chứa [Ag(NH3)2]+ với dòng điện có cường độ 1,5 A không đổi cần thời gian t phút.\nCho biết:\n- Quá trình khử tại cathode: [Ag(NH3)2]+ + 1e → Ag + 2NH3.\n- Điện lượng q = It = ne . F, F = 96 500 C/mol.\nGiá trị của t là bao nhiêu? (Làm tròn kết quả đến phần mười).",
+      "official_solution": "Đáp án đúng là: 49,6\nSố mol electron: n_e = 1 . n_Ag = 5,0 / 108 ≈ 0,0463 mol.\nĐiện lượng: q = n_e . F = 0,0463 . 96 500 ≈ 4468 C.\nThời gian: t = q / I = 4468 / 1,5 ≈ 2978,7 s.\nĐổi ra phút: t = 2978,7 / 60 ≈ 49,6 phút."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính thời gian điện phân mạ điện dựa trên định luật Faraday",
+      "final_answer": "$49,6$ phút.",
+      "strategy_steps": [
+        "Bước 1: Tính số mol Ag cần mạ từ khối lượng: $n_{Ag} = m / M$.",
+        "Bước 2: Xác định số mol electron trao đổi dựa trên bán phản ứng khử: $n_e = n_{Ag}$.",
+        "Bước 3: Tính điện lượng $q = n_e \\cdot F$ và thời gian $t = q / I$ (tính theo giây).",
+        "Bước 4: Đổi thời gian sang đơn vị phút và làm tròn đến phần mười."
+      ],
+      "methods": [
+        {
+          "method_name": "Áp dụng công thức Faraday",
+          "checkpoints": [
+            {
+              "checkpoint_id": "CP1",
+              "description": "Tính số mol Ag: $n_{Ag} = \\frac{5,0}{108} \\approx 0,0463$ mol.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP2",
+              "description": "Tính số mol electron trao đổi $n_e = n_{Ag} \\approx 0,0463$ mol và điện lượng $q = n_e \\cdot 96500 \\approx 4468$ C.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP3",
+              "description": "Tính thời gian theo giây $t = \\frac{q}{I} = \\frac{4468}{1,5} \\approx 2978,7$ s, đổi sang phút $t = \\frac{2978,7}{60} \\approx 49,6$ phút.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên đổi thời gian từ giây sang phút theo yêu cầu của bài toán, hoặc làm tròn sai phần mười."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_029",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-29-trang-58-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Tiến hành điện phân dung dịch CuSO4 với anode bằng đồng. Để hòa tan 100 g đồng ở anode trong 8 giờ thì cần cường độ dòng điện bằng bao nhiêu ampe? (Làm tròn kết quả đến phần mười).",
+      "official_solution": "Đáp án đúng là: 10,5 A\nQuá trình oxi hóa ở anode: Cu → Cu2+ + 2e.\nSố mol Cu tan: n_Cu = 100 / 64 = 1,5625 mol.\nSố mol electron trao đổi: n_e = 2 . n_Cu = 3,125 mol.\nĐiện lượng: q = n_e . F = 3,125 . 96 500 = 301 562,5 C.\nThời gian: t = 8 . 3600 = 28 800 s.\nCường độ dòng điện: I = q / t = 301 562,5 / 28 800 ≈ 10,5 A."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính cường độ dòng điện hòa tan kim loại trong quá trình điện phân anode tan",
+      "final_answer": "$10,5$ A.",
+      "strategy_steps": [
+        "Bước 1: Tính số mol Cu bị oxi hóa ở anode: $n_{Cu} = m / M$.",
+        "Bước 2: Xác định số mol electron trao đổi: $n_e = 2 \\cdot n_{Cu}$.",
+        "Bước 3: Đổi thời gian $t = 8$ giờ sang giây ($t = 8 \\cdot 3600 = 28800$ s).",
+        "Bước 4: Tính cường độ dòng điện $I = \\frac{n_e \\cdot F}{t}$ và làm tròn đến phần mười."
+      ],
+      "methods": [
+        {
+          "method_name": "Áp dụng định luật Faraday cho điện phân anode tan",
+          "checkpoints": [
+            {
+              "checkpoint_id": "CP1",
+              "description": "Tính số mol Cu: $n_{Cu} = \\frac{100}{64} = 1,5625$ mol và số mol electron trao đổi: $n_e = 2 \\cdot 1,5625 = 3,125$ mol.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP2",
+              "description": "Tính điện lượng $q = n_e \\cdot F = 3,125 \\cdot 96500 = 301562,5$ C và thời gian $t = 8 \\cdot 3600 = 28800$ s.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP3",
+              "description": "Tính cường độ dòng điện $I = \\frac{301562,5}{28800} \\approx 10,5$ A.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên nhân 2 electron trao đổi của Cu ($Cu \\rightarrow Cu^{2+} + 2e$), hoặc quên đổi thời gian từ giờ sang giây."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_030",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-30-trang-58-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Điện phân 500 mL dung dịch CuSO4 0,2 M (điện cực trơ) cho đến khi ở cathode thu được 3,2 g kim loại thì thể tích khí (đkc) thu được ở anode là",
+      "options": {
+        "A": "1,24 lít.",
+        "B": "2,48 lít.",
+        "C": "0,62 lít.",
+        "D": "3,72 lít."
+      },
+      "official_solution": "Đáp án đúng là: C\nSố mol Cu tạo thành: n_Cu = 3,2 / 64 = 0,05 mol.\nTổng số mol CuSO4 ban đầu = 0,5 . 0,2 = 0,1 mol > 0,05 mol, vậy Cu2+ chưa bị điện phân hết.\nCathode: Cu2+ + 2e -> Cu => n_e = 2 . 0,05 = 0,1 mol.\nAnode: 2H2O -> O2 + 4H+ + 4e => n_O2 = n_e / 4 = 0,1 / 4 = 0,025 mol.\nThể tích khí O2 thu được ở anode (đkc): V = 0,025 . 24,79 = 0,61975 lít ≈ 0,62 lít."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính thể tích khí thoát ra ở anode khi điện phân dung dịch CuSO4",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 0,62 lít.",
+      "explanation": "$n_{Cu} = 3,2 / 64 = 0,05$ mol $< n_{CuSO_4\\text{ bđ}} = 0,1$ mol. Số mol electron trao đổi: $n_e = 2 \\cdot 0,05 = 0,1$ mol. Khí thoát ra ở anode là $O_2$: $n_{O_2} = n_e / 4 = 0,025$ mol. Thể tích khí ở đkc: $V = 0,025 \\cdot 24,79 = 0,61975$ L $\\approx 0,62$ lít.",
+      "pitfalls": "Quên kiểm tra Cu2+ dư hay hết, hoặc lấy sai số electron trao đổi của O2."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_031",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-31-trang-58-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Điện phân dung dịch M(NO3)n (điện cực trơ, cường độ dòng điện không đổi), ở cathode chỉ thu được 5,4 g kim loại M và ở anode thu được 0,31 lít khí (đkc). Kim loại M là",
+      "options": {
+        "A": "Fe.",
+        "B": "Cu.",
+        "C": "Ag.",
+        "D": "Pb."
+      },
+      "official_solution": "Đáp án đúng là: C\nỞ anode thu được khí O2: n_O2 = 0,31 / 24,79 ≈ 0,0125 mol.\nBảo toàn electron: n_e = 4 . n_O2 = 4 . 0,0125 = 0,05 mol.\nỞ cathode chỉ thu được kim loại M: M^n+ + ne -> M => n_M = n_e / n = 0,05 / n.\nKhối lượng M: m_M = M . n_M = M . (0,05 / n) = 5,4 g => M = 108n.\nVới n = 1 => M = 108 (Ag)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định kim loại dựa trên định luật bảo toàn electron trong điện phân",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Ag.",
+      "explanation": "Số mol khí $O_2$ ở anode: $n_{O_2} = \\frac{0,31}{24,79} \\approx 0,0125$ mol. Bảo toàn electron: $n_e = 4 \\cdot n_{O_2} = 0,05$ mol. Tại cathode: $n_M = \\frac{n_e}{n} = \\frac{0,05}{n}$. Khối lượng mol kim loại: $M = \\frac{5,4}{0,05/n} = 108n$. Với $n = 1$ suy ra $M = 108$ (Bạc, Ag).",
+      "pitfalls": "Dùng 22,4 thay vì 24,79 dẫn đến số mol lệch và không tìm được nghiệm nguyên đẹp."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_032",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-32-trang-59-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Điện phân dung dịch MSO4 (M là kim loại) với điện cực trơ, cường độ dòng điện không đổi. Sau thời gian t giây, thu được a mol khí ở anode. Nếu thời gian điện phân là 2t giây thì tổng số mol khí thu được ở cả hai điện cực là 2,5a mol. Giả sử hiệu suất điện phân là 100%, khí sinh ra không tan trong nước.\na) Tại thời điểm 2t giây, có bọt khí ở cathode.\nb) Tại thời điểm t giây, ion M2+ chưa bị điện phân hết.\nc) Dung dịch sau điện phân có pH < 7.\nd) Khi thu được 1,8a mol khí ở anode thì vẫn chưa xuất hiện bọt khí ở cathode.",
+      "official_solution": "Thời điểm t giây:\n- Ở anode: 2H2O → 4H+ + O2 + 4e => n_O2 = a mol => n_e(t) = 4a mol.\n- Ở cathode: chỉ có M2+ + 2e → M (chưa có khí).\nThời điểm 2t giây:\n- Điện lượng gấp đôi nên n_e(2t) = 8a mol.\n- Ở anode: n_O2 = 8a / 4 = 2a mol.\n- Tổng khí ở cả hai điện cực là 2,5a mol => khí ở cathode = 2,5a - 2a = 0,5a mol (khí H2: 2H2O + 2e → H2 + 2OH-).\na) Đúng. Tại thời điểm 2t giây có 0,5a mol khí H2 ở cathode.\nb) Đúng. Tại thời điểm t giây, cathode chưa có khí, ion M2+ vẫn đang bị điện phân hoặc vừa hết.\nc) Đúng. Quá trình điện phân nước ở anode sinh ra H+, n_H+ sinh ra (4a ở t hoặc 8a ở 2t) lớn hơn n_OH- ở cathode (2 . 0,5a = a mol) nên môi trường có acid dư, pH < 7.\nd) Sai. Thời điểm bắt đầu có khí ở cathode tương ứng với số mol e khi M2+ vừa hết. Vì ở 2t anode có 2a mol khí, khi anode có 1,8a mol khí thì n_e = 7,2a mol > 8a - 1a = 7a mol, tức M2+ đã hết và cathode đã xuất hiện bọt khí H2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân tích đồ thị/giai đoạn điện phân dung dịch muối sulfate kim loại",
+      "final_answer": "$a)$ Đúng; $b)$ Đúng; $c)$ Đúng; $d)$ Sai.",
+      "strategy_steps": [
+        "Bước 1: Phân tích thời điểm $t$ giây: Ở anode thoát ra $a$ mol $O_2 \\Rightarrow n_e(t) = 4a$ mol. Ở cathode chỉ có $M^{2+}$ nhận electron.",
+        "Bước 2: Phân tích thời điểm $2t$ giây: $n_e(2t) = 8a$ mol. Khí ở anode là $O_2$ có $n_{O_2} = 8a / 4 = 2a$ mol. Do tổng khí là $2,5a$ mol nên khí ở cathode là $H_2$ với $n_{H_2} = 2,5a - 2a = 0,5a$ mol.",
+        "Bước 3: Suy ra số mol electron khử $H_2O$ ở cathode là $2 \\cdot 0,5a = a$ mol, suy ra số mol electron khử $M^{2+}$ là $8a - a = 7a$ mol.",
+        "Bước 4: Kiểm tra tính đúng/sai của từng phát biểu a, b, c, d."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích bảo toàn electron theo thời gian điện phân",
+          "checkpoints": [
+            {
+              "checkpoint_id": "CP1",
+              "description": "Ý a: Đúng. Tại thời điểm 2t giây, số mol khí ở cathode là 0,5a mol H2.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP2",
+              "description": "Ý b: Đúng. Tại thời điểm t giây, n_e = 4a mol < 7a mol (lượng e cần để khử hết M2+), do đó M2+ chưa bị điện phân hết.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP3",
+              "description": "Ý c: Đúng. Lượng H+ sinh ra ở anode nhiều hơn OH- sinh ra ở cathode, dung dịch chứa H2SO4 nên pH < 7.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP4",
+              "description": "Ý d: Sai. Khi anode có 1,8a mol O2 thì n_e = 4 . 1,8a = 7,2a mol > 7a mol, do đó ion M2+ đã điện phân hết và cathode đã có bọt khí H2.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Không tính được thời điểm bắt đầu có khí ở cathode dẫn đến xác định sai phát biểu d."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_033",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-33-trang-59-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Điện phân V lít dung dịch CuCl2 0,5 M với điện cực trơ. Khi dừng điện phân thu được dung dịch X và 1,86 lít khí Cl2 (đkc) duy nhất ở anode. Toàn bộ dung dịch X tác dụng vừa đủ với 12,6 g Fe. Giá trị của V là bao nhiêu?",
+      "official_solution": "Ở cathode: Cu2+ + 2e → Cu.\nỞ anode: 2Cl- → Cl2 + 2e.\nSố mol Cl2 thu được ở anode (đkc 25 oC, 1 bar): n_Cl2 = 1,86 / 24,79 ≈ 0,075 mol.\nSố mol CuCl2 đã bị điện phân = n_Cl2 = 0,075 mol.\nDung dịch X chứa CuCl2 dư tác dụng vừa đủ với Fe:\nFe + CuCl2 → FeCl2 + Cu\nn_Fe = 12,6 / 56 = 0,225 mol => n_CuCl2 dư = 0,225 mol.\nTổng số mol CuCl2 ban đầu: n_ban_đầu = 0,075 + 0,225 = 0,30 mol.\nThể tích dung dịch: V = n / C_M = 0,30 / 0,5 = 0,60 lít."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính thể tích dung dịch trong quá trình điện phân muối CuCl2 kết hợp phản ứng kim loại tác dụng với muối dư",
+      "final_answer": "$0,60$ lít.",
+      "strategy_steps": [
+        "Bước 1: Tính số mol $Cl_2$ thoát ra ở anode theo điều kiện chuẩn ($24,79$ L/mol): $n_{Cl_2} = 1,86 / 24,79 = 0,075$ mol.",
+        "Bước 2: Xác định số mol $CuCl_2$ đã bị điện phân bằng số mol $Cl_2$: $n_{CuCl_2\\text{ pư}} = 0,075$ mol.",
+        "Bước 3: Tính số mol $Fe$: $n_{Fe} = 12,6 / 56 = 0,225$ mol, suy ra số mol $CuCl_2$ dư: $n_{CuCl_2\\text{ dư}} = 0,225$ mol.",
+        "Bước 4: Tính tổng số mol $CuCl_2$ ban đầu: $n = 0,075 + 0,225 = 0,30$ mol và tính thể tích $V = n / C_M$."
+      ],
+      "methods": [
+        {
+          "method_name": "Bảo toàn nguyên tố và phương trình hóa học",
+          "checkpoints": [
+            {
+              "checkpoint_id": "CP1",
+              "description": "Tính số mol khí Cl2 ở đkc: $n_{Cl_2} = \\frac{1,86}{24,79} \\approx 0,075$ mol và suy ra $n_{CuCl_2\\text{ bị dp}} = 0,075$ mol.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP2",
+              "description": "Tính số mol Fe: $n_{Fe} = \\frac{12,6}{56} = 0,225$ mol, từ phản ứng $Fe + CuCl_2 \\rightarrow FeCl_2 + Cu$ suy ra $n_{CuCl_2\\text{ dư}} = 0,225$ mol.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP3",
+              "description": "Tính tổng số mol CuCl2 ban đầu: $n_{CuCl_2} = 0,075 + 0,225 = 0,30$ mol, thể tích $V = \\frac{0,30}{0,5} = 0,60$ lít.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Dùng sai hệ số thể tích khí 22,4 L/mol của chương trình cũ thay cho 24,79 L/mol của chương trình mới."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_034",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-34-trang-59-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Điện phân 200 mL dung dịch CuSO4 nồng độ x mol/L với điện cực trơ. Sau một thời gian thu được dung dịch Y vẫn còn màu xanh, có khối lượng giảm 8 g so với dung dịch ban đầu. Cho 16,8 g bột sắt vào Y, sau khi các phản ứng xảy ra hoàn toàn, thu được 12,4 g kim loại. Giá trị của x là bao nhiêu?",
+      "official_solution": "Vì dung dịch Y vẫn còn màu xanh nên Cu2+ chưa điện phân hết.\nKhối lượng dung dịch giảm = m_Cu + m_O2.\nGọi a là số mol Cu2+ bị điện phân => n_Cu = a, n_O2 = a / 2 = 0,5a mol.\nm_giảm = 64a + 32 . 0,5a = 80a = 8 g => a = 0,1 mol.\nDung dịch Y chứa: H2SO4 (0,1 mol) và CuSO4 dư (gọi b mol).\nCho 16,8 g Fe (0,3 mol) vào Y:\nFe + H2SO4 → FeSO4 + H2 (n_Fe phản ứng với acid = 0,1 mol)\nFe + CuSO4 → FeSO4 + Cu (n_Fe phản ứng với muối = b mol, n_Cu tạo thành = b mol)\nKhối lượng chất rắn thu được: m_kim_loại = m_Fe_ban_đầu - m_Fe_pư + m_Cu_tạo_thành = 12,4 g\n16,8 - 56(0,1 + b) + 64b = 12,4 => 8b = 1,2 => b = 0,15 mol.\nTổng số mol CuSO4 ban đầu = a + b = 0,1 + 0,15 = 0,25 mol.\nNồng độ mol: x = 0,25 / 0,2 = 1,25 mol/L."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính độ giảm khối lượng dung dịch điện phân kết hợp phản ứng kim loại tác dụng với acid và muối dư",
+      "final_answer": "$1,25$ mol/L.",
+      "strategy_steps": [
+        "Bước 1: Xác định thành phần khối lượng giảm của dung dịch điện phân: $\\Delta m = m_{Cu} + m_{O_2} = 64a + 16a = 80a = 8$ g $\\Rightarrow a = 0,1$ mol.",
+        "Bước 2: Xác định thành phần dung dịch Y gồm $H_2SO_4$ ($0,1$ mol) và $CuSO_4$ dư ($b$ mol).",
+        "Bước 3: Lập phương trình khối lượng kim loại sau phản ứng với Fe: $16,8 - 56(0,1 + b) + 64b = 12,4 \\Rightarrow b = 0,15$ mol.",
+        "Bước 4: Tính tổng số mol $CuSO_4 = 0,1 + 0,15 = 0,25$ mol và tính nồng độ $x = 0,25 / 0,2 = 1,25$ M."
+      ],
+      "methods": [
+        {
+          "method_name": "Bảo toàn khối lượng và giải hệ phương trình số mol",
+          "checkpoints": [
+            {
+              "checkpoint_id": "CP1",
+              "description": "Thiết lập phương trình độ giảm khối lượng dung dịch: $m_\\text{giảm} = 64a + 32 \\cdot 0,5a = 80a = 8$ g $\\Rightarrow a = 0,1$ mol (số mol Cu2+ bị điện phân).",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP2",
+              "description": "Viết phản ứng của Fe với H2SO4 và CuSO4 dư trong dung dịch Y, lập biểu thức khối lượng kim loại thu được: $16,8 - 56(0,1 + b) + 64b = 12,4$ g.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP3",
+              "description": "Giải ra $b = 0,15$ mol (số mol CuSO4 dư), suy ra tổng số mol $n_{CuSO_4} = 0,25$ mol và nồng độ $x = \\frac{0,25}{0,2} = 1,25$ mol/L.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên tính khối lượng khí O2 thoát ra ở anode khi tính độ giảm khối lượng dung dịch, hoặc tính sai lượng Fe phản ứng với H2SO4."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_035",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-35-trang-59-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Điện phân 500 mL dung dịch AgNO3 với điện cực trơ cho đến khi cathode bắt đầu có khí thoát ra thì dừng. Để trung hòa dung dịch sau điện phân cần 80 mL dung dịch NaOH 0,1 M. Biết cường độ dòng điện là 0,2 A, thời gian điện phân là bao nhiêu giây?",
+      "official_solution": "Ở cathode: Ag+ + 1e → Ag.\nỞ anode: 2H2O → 4H+ + O2 + 4e.\nCathode bắt đầu có khí thoát ra thì dừng nghĩa là ion Ag+ vừa bị điện phân hết.\nPhản ứng trung hòa dung dịch sau điện phân: H+ + OH- → H2O.\nn_H+ = n_NaOH = 0,08 . 0,1 = 0,008 mol.\nTheo phương trình ở anode: số mol electron trao đổi n_e = n_H+ = 0,008 mol.\nÁp dụng định luật Faraday: q = I . t = n_e . F\n=> t = (n_e . F) / I = (0,008 . 96 500) / 0,2 = 3860 s."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính thời gian điện phân dung dịch AgNO3 dựa trên phản ứng trung hòa acid sinh ra",
+      "final_answer": "$3860$ giây.",
+      "strategy_steps": [
+        "Bước 1: Xác định thời điểm dừng điện phân: Ag+ vừa hết, ở anode đã sinh ra acid $HNO_3$ (ion $H^+$).",
+        "Bước 2: Tính số mol $H^+$ từ phản ứng trung hòa với $NaOH$: $n_{H^+} = n_{NaOH}$.",
+        "Bước 3: Xác định số mol electron trao đổi dựa trên bán phản ứng ở anode: $n_e = n_{H^+}$.",
+        "Bước 4: Áp dụng công thức $t = \\frac{n_e \\cdot F}{I}$ để tính thời gian theo giây."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng định luật Faraday và bảo toàn electron",
+          "checkpoints": [
+            {
+              "checkpoint_id": "CP1",
+              "description": "Tính số mol NaOH cần dùng: $n_{NaOH} = 0,08 \\cdot 0,1 = 0,008$ mol và suy ra $n_{H^+} = 0,008$ mol.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP2",
+              "description": "Từ bán phản ứng ở anode $2H_2O \\rightarrow 4H^+ + O_2 + 4e$, suy ra số mol electron trao đổi $n_e = n_{H^+} = 0,008$ mol.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP3",
+              "description": "Tính thời gian điện phân: $t = \\frac{n_e \\cdot F}{I} = \\frac{0,008 \\cdot 96500}{0,2} = 3860$ giây.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm tỉ lệ giữa số mol H+ và số mol electron trao đổi ở anode."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C05_B16_036",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-16-36-trang-59-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 5: Pin điện và điện phân",
+      "sub_topic": "Bài 16: Điện phân",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Điện phân 500 mL dung dịch X gồm Cu(NO3)2 và AgNO3 với cường độ dòng điện 0,804 A cho đến khi bọt khí bắt đầu thoát ra ở cathode thì mất 2 giờ, khi đó khối lượng cathode tăng thêm 4,2 g. Nồng độ mol của Cu(NO3)2 trong dung dịch X là bao nhiêu?",
+      "official_solution": "Khi bọt khí bắt đầu thoát ra ở cathode thì cả Ag+ và Cu2+ đều vừa bị điện phân hết.\nGọi số mol AgNO3 là a mol và Cu(NO3)2 là b mol.\nỞ cathode:\nAg+ + 1e → Ag (a mol)\nCu2+ + 2e → Cu (b mol)\nKhối lượng cathode tăng: m_Ag + m_Cu = 108a + 64b = 4,2 g (1)\nSố mol electron trao đổi:\nn_e = (I . t) / F = (0,804 . 2 . 3600) / 96 500 = 0,06 mol\nBảo toàn electron: a + 2b = 0,06 (2)\nTừ (1) và (2) giải hệ phương trình được: a = 0,03 mol; b = 0,015 mol.\nNồng độ mol của Cu(NO3)2 trong dung dịch X là: C_M = b / V = 0,015 / 0,5 = 0,03 M."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính nồng độ dung dịch hỗn hợp muối kim loại bị điện phân hoàn toàn tại cathode",
+      "final_answer": "$0,03$ M.",
+      "strategy_steps": [
+        "Bước 1: Xác định thời điểm dừng điện phân: toàn bộ ion $Ag^+$ ($a$ mol) và $Cu^{2+}$ ($b$ mol) đều bị khử hết thành kim loại bám ở cathode.",
+        "Bước 2: Lập phương trình khối lượng kim loại bám vào cathode: $108a + 64b = 4,2$ g.",
+        "Bước 3: Tính số mol electron trao đổi: $n_e = \\frac{I \\cdot t}{F} = \\frac{0,804 \\cdot 7200}{96500} = 0,06$ mol và lập phương trình bảo toàn electron: $a + 2b = 0,06$.",
+        "Bước 4: Giải hệ phương trình tìm được $a = 0,03$ mol và $b = 0,015$ mol.",
+        "Bước 5: Tính nồng độ mol của $Cu(NO_3)_2$: $C_M = \\frac{0,015}{0,5} = 0,03$ M."
+      ],
+      "methods": [
+        {
+          "method_name": "Lập hệ phương trình khối lượng và bảo toàn electron",
+          "checkpoints": [
+            {
+              "checkpoint_id": "CP1",
+              "description": "Tính tổng điện lượng và số mol electron trao đổi: $n_e = \\frac{I \\cdot t}{F} = \\frac{0,804 \\cdot 2 \\cdot 3600}{96500} = 0,06$ mol.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP2",
+              "description": "Thiết lập hệ phương trình: $\\begin{cases} 108a + 64b = 4,2 \\\\ a + 2b = 0,06 \\end{cases}$, giải ra $a = 0,03$ mol (Ag) và $b = 0,015$ mol (Cu).",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP3",
+              "description": "Tính nồng độ mol của Cu(NO3)2: $C_M = \\frac{0,015}{0,5} = 0,03$ M.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên đổi thời gian 2 giờ sang giây ($2 \\cdot 3600 = 7200$ s) khi áp dụng công thức Faraday, hoặc nhầm lẫn hệ số e của Cu2+ là 1e."
+    }
+  }
+]

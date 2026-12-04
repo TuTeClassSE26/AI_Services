@@ -1,0 +1,758 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B17_001",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 17: Arene (Hydrocarbon thơm)",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-17-1-trang-60-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Arene hay còn gọi là hydrocarbon thơm là những hydrocarbon trong phân tử có chứa một hay nhiều",
+      "options": {
+        "A": "vòng benzene.",
+        "B": "liên kết đơn.",
+        "C": "liên kết đôi.",
+        "D": "liên kết ba."
+      },
+      "official_solution": "Đáp án đúng là: A\nArene (hydrocarbon thơm) là những hydrocarbon trong phân tử có chứa một hay nhiều vòng benzene."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa arene (hydrocarbon thơm)",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: vòng benzene.",
+      "explanation": "Hydrocarbon thơm (arene) là những hydrocarbon trong phân tử có chứa một hay nhiều vòng benzene.",
+      "common_pitfalls": [
+        "Nghĩ hydrocarbon thơm chỉ cần có liên kết đôi liên hợp là đủ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B17_002",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 17: Arene (Hydrocarbon thơm)",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-17-2-trang-60-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Công thức phân tử nào sau đây có thể là công thức của hợp chất thuộc dãy đồng đẳng của benzene?",
+      "options": {
+        "A": "C8H16.",
+        "B": "C8H14.",
+        "C": "C8H12.",
+        "D": "C8H10."
+      },
+      "official_solution": "Đáp án đúng là: D\nDãy đồng đẳng của benzene có công thức phân tử chung là CnH2n-6 (n ≥ 6). Với n = 8, công thức phân tử tương ứng là C8H10."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức chung dãy đồng đẳng của benzene (CnH2n-6)",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: C8H10.",
+      "explanation": "Dãy đồng đẳng của benzene gồm các alkylbenzene có công thức chung là $\\text{C}_n\\text{H}_{2n-6}$ ($n \\ge 6$). Với 8 nguyên tử carbon ($n = 8$), số hydrogen là $2 \\cdot 8 - 6 = 10$, công thức là $\\text{C}_8\\text{H}_{10}$.",
+      "common_pitfalls": [
+        "Nhầm với công thức chung của alkyne hoặc alkene."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B17_003",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 17: Arene (Hydrocarbon thơm)",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-17-3-trang-61-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nhận định nào sau đây về cấu tạo của phân tử benzene không đúng?",
+      "options": {
+        "A": "Phân tử benzene có 6 nguyên tử carbon tạo thành hình lục giác đều.",
+        "B": "Tất cả nguyên tử carbon và hydrogen đều nằm trên một mặt phẳng.",
+        "C": "Các góc liên kết trong phân tử benzene đều bằng 120°.",
+        "D": "Trong phân tử benzene có 3 liên kết đôi xen kẽ 3 liên kết đơn có độ dài khác nhau."
+      },
+      "official_solution": "Đáp án đúng là: D\nTrong phân tử benzene, 6 electron π giải toả đều trên toàn bộ vòng lục giác, do đó độ dài của tất cả các liên kết C-C trong vòng benzene là hoàn toàn bằng nhau (139 pm, trung gian giữa liên kết đơn C-C 154 pm và liên kết đôi C=C 134 pm). Nhận định D nói có độ dài khác nhau là không đúng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cấu trúc lục giác đều phẳng và hệ liên hợp π giải toả của phân tử benzene",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Trong phân tử benzene có 3 liên kết đôi xen kẽ 3 liên kết đơn có độ dài khác nhau.",
+      "explanation": "6 electron $\\pi$ trong phân tử benzene liên hợp tạo thành một đám mây electron chung phủ đều lên 6 nguyên tử carbon, làm cho độ dài của 6 liên kết carbon - carbon đều bằng nhau và các góc liên kết đều bằng $120^\\circ$.",
+      "common_pitfalls": [
+        "Dựa vào công thức Kekulé cổ điển rồi nghĩ độ dài liên kết đơn và đôi khác nhau."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B17_004",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 17: Arene (Hydrocarbon thơm)",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-17-4-trang-61-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Chất nào sau đây là chất rắn, màu trắng?",
+      "options": {
+        "A": "Benzene.",
+        "B": "Toluene.",
+        "C": "Styrene.",
+        "D": "Naphthalene."
+      },
+      "official_solution": "Đáp án đúng là: D\nNaphthalene (băng phiến) là chất rắn màu trắng, có mùi đặc trưng và có tính thăng hoa ở điều kiện thường. Benzene, toluene và styrene đều là chất lỏng ở điều kiện thường."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất vật lí và trạng thái của naphthalene",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Naphthalene.",
+      "explanation": "Naphthalene $\\text{C}_{10}\\text{H}_8$ là chất rắn dạng tinh thể màu trắng có mùi đặc trưng (thường dùng làm băng phiến chống gián). Các arene đơn vòng như benzene, toluene, styrene đều là chất lỏng.",
+      "common_pitfalls": [
+        "Nhầm styrene hoặc benzene ở thể rắn."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B17_005",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 17: Arene (Hydrocarbon thơm)",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-17-5-trang-61-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các chất sau: (X) o-bromotoluene; (Y) m-bromotoluene; (Z) p-bromotoluene. Sản phẩm chính của phản ứng giữa toluene với bromine ở nhiệt độ cao có mặt iron(III) bromide là",
+      "options": {
+        "A": "(X) và (Y).",
+        "B": "(Y) và (Z).",
+        "C": "(X) và (Z).",
+        "D": "(X), (Y) và (Z)."
+      },
+      "official_solution": "Đáp án đúng là: C\nNhóm methyl (-CH3) là nhóm đẩy electron, làm tăng mật độ electron trong nhân benzene và định hướng phản ứng thế ưu tiên vào các vị trí ortho và para. Do đó sản phẩm chính là hỗn hợp o-bromotoluene (X) và p-bromotoluene (Z)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc định hướng thế nguyên tử halogen vào nhân thơm của alkylbenzene",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: (X) và (Z).",
+      "explanation": "Nhóm thế alkyl ($-\\text{CH}_3$) đẩy electron kích động nhân thơm và định hướng thế electrophin ưu tiên vào vị trí ortho (X) và para (Z). Vị trí meta (Y) chỉ tạo thành với tỉ lệ rất nhỏ (sản phẩm phụ).",
+      "common_pitfalls": [
+        "Chọn sản phẩm meta (Y) (vốn là vị trí định hướng của các nhóm hút electron như -NO2, -COOH)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B17_006",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 17: Arene (Hydrocarbon thơm)",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-17-6-trang-61-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nitro hoá benzene bằng hỗn hợp HNO3 đặc và H2SO4 đặc ở nhiệt độ ≤ 50 °C, tạo thành chất hữu cơ X. Phát biểu nào sau đây về X không đúng?",
+      "options": {
+        "A": "Tên của X là nitrobenzene.",
+        "B": "X là chất lỏng, sánh, màu vàng.",
+        "C": "X có mùi hạnh nhân.",
+        "D": "X nhẹ hơn nước và nổi trên mặt nước."
+      },
+      "official_solution": "Đáp án đúng là: D\nNitrobenzene (C6H5NO2) là chất lỏng sánh, màu vàng nhạt, có mùi hạnh nhân và có khối lượng riêng lớn hơn nước (D ≈ 1,2 g/cm3) nên chìm xuống đáy, không nổi trên mặt nước."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất vật lí của nitrobenzene (khối lượng riêng nặng hơn nước)",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: X nhẹ hơn nước và nổi trên mặt nước.",
+      "explanation": "Nitrobenzene $\\text{C}_6\\text{H}_5\\text{NO}_2$ là chất lỏng màu vàng, có mùi hạnh nhân, nặng hơn nước ($D = 1,2\\text{ g/cm}^3$) và không tan trong nước nên lắng xuống đáy. Phát biểu D nói nhẹ hơn nước là sai.",
+      "common_pitfalls": [
+        "Nghĩ tất cả hợp chất hữu cơ đều nhẹ hơn nước."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B17_007",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 17: Arene (Hydrocarbon thơm)",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-17-7-trang-61-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phản ứng cộng chlorine vào benzene diễn ra theo phương trình:\n$$\\text{C}_6\\text{H}_6 + 3\\text{Cl}_2 \\xrightarrow{\\text{UV}, t^\\circ} \\text{C}_6\\text{H}_6\\text{Cl}_6$$\nNhận xét nào sau đây không đúng đối với phản ứng cộng chlorine vào benzene?",
+      "options": {
+        "A": "Khó hơn phản ứng cộng chlorine vào ethylene.",
+        "B": "Cần điều kiện ánh sáng tử ngoại và đun nóng.",
+        "C": "Sản phẩm là 1,2,3,4,5,6-hexachlorocyclohexane.",
+        "D": "Sản phẩm là 1,2,3,4,5,6-hexachlorobenzene."
+      },
+      "official_solution": "Đáp án đúng là: D\nSản phẩm của phản ứng là 1,2,3,4,5,6-hexachlorocyclohexane (thuốc trừ sâu 666), không còn vòng thơm nên không phải là hexachlorobenzene."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng cộng chlorine vào benzene tạo dẫn xuất cyclohexane",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Sản phẩm là 1,2,3,4,5,6-hexachlorobenzene.",
+      "explanation": "Khi cộng $3\\text{Cl}_2$, hệ liên hợp $\\pi$ thơm bị phá vỡ hoàn toàn tạo thành vòng no cyclohexane gắn 6 nguyên tử chlorine ($1,2,3,4,5,6-\\text{hexachlorocyclohexane}$). Phát biểu D gọi là hexachlorobenzene là sai.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa gốc cyclohexyl (vòng no) và vòng benzene (vòng thơm)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B17_008",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 17: Arene (Hydrocarbon thơm)",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-17-8-trang-61-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nhận xét nào sau đây về tính chất hoá học của benzene là không đúng?",
+      "options": {
+        "A": "Benzene khó tham gia phản ứng cộng hơn ethylene.",
+        "B": "Benzene dễ tham gia phản ứng thế hơn so với phản ứng cộng.",
+        "C": "Benzene không bị oxi hoá bởi dung dịch thuốc tím kể cả khi đun nóng.",
+        "D": "Benzene dễ bị oxi hoá bởi dung dịch thuốc tím khi đun nóng."
+      },
+      "official_solution": "Đáp án đúng là: D\nVòng benzene rất bền vững đối với các chất oxi hoá, benzene không làm mất màu dung dịch KMnO4 kể cả khi đun nóng kéo dài. Toluene mới bị oxi hoá mạch nhánh bởi KMnO4 khi đun nóng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ bền hoá học và tính thơm đặc trưng của vòng benzene",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Benzene dễ bị oxi hoá bởi dung dịch thuốc tím khi đun nóng.",
+      "explanation": "Benzene thể hiện tính thơm: 'dễ thế, khó cộng, bền với các tác nhân oxi hoá'. Benzene không phản ứng với dung dịch $\\text{KMnO}_4$ ở cả nhiệt độ phòng và khi đun nóng. Nhận định D là sai.",
+      "common_pitfalls": [
+        "Nhầm tính chất của benzene với các alkylbenzene như toluene (toluene bị oxi hoá nhóm alkyl khi đun nóng)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B17_009",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 17: Arene (Hydrocarbon thơm)",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-17-9-trang-62-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phân tử chất nào sau đây có thể cộng thêm 5 phân tử H2 (xúc tác Ni, đun nóng)?",
+      "options": {
+        "A": "Benzene.",
+        "B": "Toluene.",
+        "C": "Styrene.",
+        "D": "Naphthalene."
+      },
+      "official_solution": "Đáp án đúng là: D\nNaphthalene (C10H8) có 2 vòng benzene giáp nhau với độ bất bão hoà k = 7 (gồm 5 liên kết π và 2 vòng). Khi hydrogen hoá hoàn toàn (Ni, t°), phân tử naphthalene cộng tối đa 5 phân tử H2 tạo decahydronaphthalene (decalin C10H18):\nC10H8 + 5H2 → C10H18"
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng cộng hydrogen của naphthalene",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Naphthalene.",
+      "explanation": "Benzene và toluene chỉ cộng được $3\\text{H}_2$; styrene có 1 vòng thơm và 1 liên kết đôi ở nhánh nên cộng được $4\\text{H}_2$; naphthalene $\\text{C}_{10}\\text{H}_8$ chứa 5 liên kết $\\pi$ nên cộng được tối đa $5\\text{H}_2$.",
+      "common_pitfalls": [
+        "Nghĩ naphthalene gồm 2 vòng benzene độc lập nên cộng được 6 H2 (thực tế 2 vòng chung nhau 1 cạnh nên chỉ có 5 liên kết π)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B17_010",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 17: Arene (Hydrocarbon thơm)",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-17-10-trang-62-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Chất nào sau đây có thể làm nhạt màu dung dịch Br2 trong CCl4 ở điều kiện thường?",
+      "options": {
+        "A": "Benzene.",
+        "B": "Toluene.",
+        "C": "Styrene.",
+        "D": "Naphthalene."
+      },
+      "official_solution": "Đáp án đúng là: C\nStyrene (C6H5-CH=CH2) chứa liên kết đôi C=C không no ở mạch nhánh nên phản ứng cộng Br2 làm mất màu dung dịch nước bromine hoặc dung dịch Br2 trong CCl4 ngay ở điều kiện thường."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng cộng của styrene vào liên kết đôi ở mạch nhánh",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Styrene.",
+      "explanation": "Phân tử styrene $\\text{C}_6\\text{H}_5-\\text{CH}=\\text{CH}_2$ có nhánh vinyl không no tương tự alkene nên tham gia phản ứng cộng làm nhạt màu dung dịch $\\text{Br}_2$ ở điều kiện thường. Benzene, toluene và naphthalene không làm mất màu dung dịch bromine ở điều kiện thường.",
+      "common_pitfalls": [
+        "Nghĩ toluene làm mất màu dung dịch Br2 ở điều kiện thường (toluene chỉ thế với Br2 khan có FeBr3 hoặc chiếu sáng)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B17_011",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 17: Arene (Hydrocarbon thơm)",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-17-11-trang-62-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Chất nào sau đây khi tác dụng với hỗn hợp HNO3 và H2SO4 đặc nóng tạo một sản phẩm mononitro hoá duy nhất?",
+      "options": {
+        "A": "Benzene.",
+        "B": "Toluene.",
+        "C": "o-xylene.",
+        "D": "Naphthalene."
+      },
+      "official_solution": "Đáp án đúng là: A\nBenzene có 6 vị trí trên vòng hoàn toàn đối xứng và tương đương nhau, do đó khi mononitro hoá chỉ thu được 1 sản phẩm duy nhất là nitrobenzene (C6H5NO2).\nToluene tạo 2 sản phẩm (o- và p-); o-xylene tạo 2 sản phẩm; naphthalene tạo 2 sản phẩm (1-nitro và 2-nitro)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính đối xứng cấu trúc và số lượng sản phẩm mononitro hoá của arene",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Benzene.",
+      "explanation": "Do tính đối xứng cao, 6 đỉnh carbon của phân tử benzene là hoàn toàn tương đương nhau, nên phản ứng mononitro hoá chỉ tạo ra một sản phẩm duy nhất là nitrobenzene.",
+      "common_pitfalls": [
+        "Nghĩ toluene chỉ tạo 1 sản phẩm chính (thực tế tạo hỗn hợp ortho và para)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B17_012",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 17: Arene (Hydrocarbon thơm)",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-17-12-trang-62-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phản ứng giữa toluene và chlorine khi được chiếu sáng tạo sản phẩm là",
+      "options": {
+        "A": "p-chlorotoluene.",
+        "B": "m-chlorotoluene.",
+        "C": "benzyl chloride.",
+        "D": "2,4-dichlorotoluene."
+      },
+      "official_solution": "Đáp án đúng là: C\nKhi có ánh sáng (UV) và không có xúc tác acid Lewis (FeCl3), phản ứng thế chlorine xảy ra ở nhóm methyl (mạch nhánh) theo cơ chế gốc tự do tạo benzyl chloride:\nC6H5CH3 + Cl2 → C6H5CH2Cl + HCl (as)"
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân biệt hướng phản ứng thế halogen vào nhân thơm (xúc tác Fe) và vào mạch nhánh (chiếu sáng) của alkylbenzene",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: benzyl chloride.",
+      "explanation": "Khi có ánh sáng, phản ứng thế halogen ưu tiên xảy ra ở nhánh alkyl tạo benzyl chloride ($\\text{C}_6\\text{H}_5\\text{CH}_2\\text{Cl}$). Nếu dùng xúc tác acid Lewis $\\text{FeCl}_3$, phản ứng thế mới xảy ra vào nhân thơm tạo $o$- và $p$-chlorotoluene.",
+      "common_pitfalls": [
+        "Nhầm lẫn điều kiện chiếu sáng (thế nhánh) với xúc tác bột sắt (thế vòng)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B17_013",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 17: Arene (Hydrocarbon thơm)",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-17-13-trang-62-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Đun nóng toluene với dung dịch KMnO4 nóng theo phản ứng:\n$$\\text{C}_6\\text{H}_5\\text{CH}_3 + 2\\text{KMnO}_4 \\xrightarrow{t^\\circ} \\text{C}_6\\text{H}_5\\text{COOK} + 2\\text{MnO}_2 + \\text{KOH} + \\text{H}_2\\text{O}$$\nTỉ lệ mol C6H5COOK sinh ra so với KMnO4 phản ứng bằng",
+      "options": {
+        "A": "1:1.",
+        "B": "1:2.",
+        "C": "2:1.",
+        "D": "1:3."
+      },
+      "official_solution": "Đáp án đúng là: B\nTheo phương trình hoá học:\nC6H5CH3 + 2KMnO4 → C6H5COOK + 2MnO2↓ + KOH + H2O (t°)\nTỉ lệ mol giữa C6H5COOK sinh ra và KMnO4 phản ứng là 1 : 2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tỉ lệ mol trong phản ứng oxi hoá mạch nhánh alkylbenzene bằng KMnO4",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 1:2.",
+      "explanation": "Từ phương trình hoá học đã cân bằng, cứ $2\\text{ mol } \\text{KMnO}_4$ phản ứng sẽ sinh ra $1\\text{ mol } \\text{C}_6\\text{H}_5\\text{COOK}$ (potassium benzoate), do đó tỉ lệ là $1:2$.",
+      "common_pitfalls": [
+        "Đảo ngược tỉ lệ thành 2:1."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B17_014",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 17: Arene (Hydrocarbon thơm)",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-17-14-trang-62-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Đun nóng hydrocarbon thơm X có công thức phân tử C8H10 với dung dịch KMnO4 nóng thu được dung dịch có chứa C6H5COOK và K2CO3. Chất X là",
+      "options": {
+        "A": "o-xylene.",
+        "B": "p-xylene.",
+        "C": "ethylbenzene.",
+        "D": "m-xylene."
+      },
+      "official_solution": "Đáp án đúng là: C\nKhi bị oxi hoá bởi KMnO4 nóng, nhóm ethyl (-CH2-CH3) gắn trên vòng benzene bị oxi hoá cắt mạch tại nguyên tử carbon kế cận vòng: carbon α chuyển hoá thành nhóm -COOK, carbon còn lại chuyển thành CO2 (tác dụng với KOH tạo K2CO3). Do đó X là ethylbenzene (C6H5-CH2-CH3)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng oxi hoá cắt mạch nhánh alkyl của arene",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: ethylbenzene.",
+      "explanation": "Các đồng phân xylene ($\text{C}_6\text{H}_4(\\text{CH}_3)_2$) khi oxi hoá sẽ tạo muối dipotassium phthalate $\\text{C}_6\\text{H}_4(\\text{COOK})_2$, không tạo $\\text{C}_6\\text{H}_5\\text{COOK}$ và $\\text{K}_2\\text{CO}_3$. Chỉ có ethylbenzene $\\text{C}_6\\text{H}_5\\text{CH}_2\\text{CH}_3$ bị cắt mạch nhánh $\\text{C}-\\text{C}$ tạo $\\text{C}_6\\text{H}_5\\text{COOK}$ và $\\text{K}_2\\text{CO}_3$.",
+      "common_pitfalls": [
+        "Chọn các đồng phân xylene do không để ý sản phẩm có K2CO3."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B17_015",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 17: Arene (Hydrocarbon thơm)",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-17-15-trang-62-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Viết đồng phân và gọi tên các arene có cùng công thức phân tử C8H10.",
+      "official_solution": "Arene C8H10 có 4 đồng phân cấu tạo gồm:\n1) C6H5-CH2-CH3: ethylbenzene.\n2) 1,2-dimethylbenzene (o-xylene hay ortho-xylene).\n3) 1,3-dimethylbenzene (m-xylene hay meta-xylene).\n4) 1,4-dimethylbenzene (p-xylene hay para-xylene)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Viết công thức cấu tạo và gọi tên các đồng phân alkylbenzene của C8H10",
+      "final_answer": "$\\text{C}_8\\text{H}_{10}$ có 4 đồng phân arene: ethylbenzene, $o$-xylene (1,2-dimethylbenzene), $m$-xylene (1,3-dimethylbenzene) và $p$-xylene (1,4-dimethylbenzene).",
+      "strategy_steps": [
+        "Xác định arene có 1 vòng benzene (6 carbon), còn lại 2 carbon ở nhánh.",
+        "Trường hợp 1 nhánh: nhánh ethyl (-CH2-CH3) tạo ethylbenzene.",
+        "Trường hợp 2 nhánh: hai nhánh methyl (-CH3) ở các vị trí tương đối 1,2 (ortho), 1,3 (meta), 1,4 (para) tạo 3 đồng phân dimethylbenzene.",
+        "Gọi tên theo cả danh pháp thay thế và tên thường."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp phân nhánh mạch bên vòng thơm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Viết đồng phân 1 nhánh ethyl",
+              "expected_outcome": "Viết đúng CTCT $\\text{C}_6\\text{H}_5\\text{CH}_2\\text{CH}_3$ và gọi tên đúng: ethylbenzene.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Quên đồng phân chứa 1 nhánh ethyl."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Viết các đồng phân 2 nhánh methyl",
+              "expected_outcome": "Viết đúng 3 CTCT dimethylbenzene tương ứng các vị trí: 1,2-dimethylbenzene (o-xylene), 1,3-dimethylbenzene (m-xylene), 1,4-dimethylbenzene (p-xylene).",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Viết thiếu vị trí para hoặc trùng lặp vị trí ortho."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Viết thiếu 1 trong 4 đồng phân hoặc gọi sai tiếp đầu ngữ ortho/meta/para."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B17_016",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 17: Arene (Hydrocarbon thơm)",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-17-16-trang-62-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho 40 mL dung dịch H2SO4 đặc, lạnh vào bình cầu đang được giữ lạnh, thêm 35 mL dung dịch HNO3 đặc. Sau đó, thêm từ từ 30 mL benzene và khuấy đều (giữ nhiệt độ trong khoảng 55-60 °C). Sau khi phản ứng kết thúc, cho hỗn hợp vào một phễu chiết, chất hữu cơ X lắng xuống đáy phễu.\na) Gọi tên của X và viết phương trình hoá học của phản ứng tạo ra X.\nb) Nêu vai trò của H2SO4 đặc.\nc) Tại sao cần giữ nhiệt độ của hỗn hợp phản ứng trong khoảng 55-60 °C?",
+      "official_solution": "a) Tên của chất X là nitrobenzene (C6H5NO2).\nPhương trình hoá học:\nC6H6 + HNO3 → C6H5NO2 + H2O (H2SO4 đặc, 55 - 60 °C)\nb) Vai trò của H2SO4 đặc:\n- Đóng vai trò chất xúc tác tạo tác nhân electrophin NO2+ mạnh hơn.\n- Đóng vai trò chất hút nước, làm cân bằng chuyển dịch theo chiều thuận tạo nhiều nitrobenzene hơn.\nc) Cần giữ nhiệt độ ở 55 - 60 °C vì:\n- Nếu nhiệt độ quá thấp (< 50 °C), phản ứng xảy ra rất chậm.\n- Nếu nhiệt độ quá cao (> 60 °C), phản ứng nitro hoá sẽ tiếp tục xảy ra tạo thành các dẫn xuất đa nitro như 1,3-dinitrobenzene và các sản phẩm phụ khác."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng nitro hoá benzene trong phòng thí nghiệm",
+      "final_answer": "$a)$ Nitrobenzene ($\\text{C}_6\\text{H}_5\\text{NO}_2$), $\\text{C}_6\\text{H}_6 + \\text{HNO}_3 \\xrightarrow{\\text{H}_2\\text{SO}_4\\text{ đ}, 55-60^\\circ\\text{C}} \\text{C}_6\\text{H}_5\\text{NO}_2 + \\text{H}_2\\text{O}$; $b)$ $\\text{H}_2\\text{SO}_4$ đặc là chất xúc tác sinh ion $\\text{NO}_2^+$ và là chất hút nước chuyển dịch cân bằng; $c)$ Giữ ở $55-60^\\circ\\text{C}$ để phản ứng đạt tốc độ thích hợp và dừng lại ở mononitrobenzene, tránh tạo dinitrobenzene.",
+      "strategy_steps": [
+        "Ý a: Nhận diện phản ứng nitro hoá benzene tạo nitrobenzene và viết PTHH kèm điều kiện.",
+        "Ý b: Nêu 2 vai trò của H2SO4 đặc: xúc tác và chất hút nước.",
+        "Ý c: Giải thích nhiệt độ 55 - 60 °C nhằm đảm bảo tốc độ phản ứng và khống chế phản ứng chỉ ở nấc mononitro hoá."
+      ],
+      "methods": [
+        {
+          "method_name": "Thực hành thí nghiệm nitro hoá arene",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tên chất X và phương trình hoá học (ý a)",
+              "expected_outcome": "Nêu đúng tên: nitrobenzene; viết đúng PTHH: $\\text{C}_6\\text{H}_6 + \\text{HNO}_3 \\xrightarrow{\\text{H}_2\\text{SO}_4\\text{ đặc}, 55-60^\\circ\\text{C}} \\text{C}_6\\text{H}_5\\text{NO}_2 + \\text{H}_2\\text{O}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Quên ghi xúc tác H2SO4 đặc."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Vai trò của H2SO4 đặc (ý b)",
+              "expected_outcome": "Nêu được vai trò làm chất xúc tác (tạo tác nhân $\\text{NO}_2^+$) và chất hút nước chuyển dịch cân bằng.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Chỉ nêu chất xúc tác mà quên vai trò hút nước."
+              ]
+            },
+            {
+              "step_order": 3,
+              "name": "Giải thích khống chế nhiệt độ 55-60 °C (ý c)",
+              "expected_outcome": "Giải thích nhiệt độ $55-60^\\circ\\text{C}$ giúp phản ứng xảy ra nhanh vừa đủ và ngăn chặn phản ứng thế nấc hai tạo dinitrobenzene.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Không nêu nguy cơ phản ứng tạo sản phẩm đa nitro ở nhiệt độ cao."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên điều kiện nhiệt độ 55-60 °C trên mũi tên phương trình."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B17_017",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 17: Arene (Hydrocarbon thơm)",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-17-17-trang-62-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Biết nhóm thế -Br trên vòng benzene định hướng thế ưu tiên các vị trí ortho và para, còn nhóm thế -NO2 trên vòng benzene định hướng thế ưu tiên vị trí meta.\nDự đoán sản phẩm chính của các chuỗi phản ứng sau:\na) $\\text{Benzene} \\xrightarrow{+\\text{Br}_2/\\text{FeBr}_3} ? \\xrightarrow{+\\text{HNO}_3/\\text{H}_2\\text{SO}_4} ?$\nb) $\\text{Benzene} \\xrightarrow{+\\text{HNO}_3/\\text{H}_2\\text{SO}_4} ? \\xrightarrow{+\\text{Br}_2/\\text{FeBr}_3} ?$",
+      "official_solution": "a) Chuỗi phản ứng (1):\n- Giai đoạn 1: Benzene tác dụng với Br2 (xúc tác FeBr3) tạo bromobenzene (C6H5Br).\n- Giai đoạn 2: Do nhóm -Br định hướng thế vào vị trí ortho và para, phản ứng nitro hoá bromobenzene tạo sản phẩm chính là hỗn hợp 1-bromo-2-nitrobenzene (o-bromonitrobenzene) và 1-bromo-4-nitrobenzene (p-bromonitrobenzene).\n\nb) Chuỗi phản ứng (2):\n- Giai đoạn 1: Benzene tác dụng với HNO3 (xúc tác H2SO4 đặc) tạo nitrobenzene (C6H5NO2).\n- Giai đoạn 2: Do nhóm -NO2 định hướng thế vào vị trí meta, phản ứng brom hoá nitrobenzene tạo sản phẩm chính là 1-bromo-3-nitrobenzene (m-bromonitrobenzene)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc định hướng thế electrophin vào vòng benzene chứa nhóm thế loại I (-Br) và nhóm thế loại II (-NO2)",
+      "final_answer": "$a)$ Giai đoạn 1: bromobenzene; Giai đoạn 2: hỗn hợp 1-bromo-2-nitrobenzene và 1-bromo-4-nitrobenzene; $b)$ Giai đoạn 1: nitrobenzene; Giai đoạn 2: 1-bromo-3-nitrobenzene.",
+      "strategy_steps": [
+        "Ý a: Giai đoạn 1 tạo bromobenzene. Nhóm -Br định hướng ortho/para nên giai đoạn 2 thu được hỗn hợp đồng phân ortho và para.",
+        "Ý b: Giai đoạn 1 tạo nitrobenzene. Nhóm -NO2 hút electron định hướng meta nên giai đoạn 2 thu được đồng phân meta 1-bromo-3-nitrobenzene."
+      ],
+      "methods": [
+        {
+          "method_name": "Dự đoán sản phẩm dựa vào quy tắc định hướng nhóm thế trên nhân thơm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Dự đoán sản phẩm chuỗi a",
+              "expected_outcome": "Xác định đúng: chất trung gian là bromobenzene ($\\text{C}_6\\text{H}_5\\text{Br}$); sản phẩm cuối là hỗn hợp 1-bromo-2-nitrobenzene ($o$-) và 1-bromo-4-nitrobenzene ($p$-).",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Chỉ viết 1 trong 2 đồng phân ortho hoặc para."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Dự đoán sản phẩm chuỗi b",
+              "expected_outcome": "Xác định đúng: chất trung gian là nitrobenzene ($\\text{C}_6\\text{H}_5\\text{NO}_2$); sản phẩm cuối là 1-bromo-3-nitrobenzene ($m$-).",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Nhầm hướng định hướng meta thành ortho/para."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đảo lộn định hướng của nhóm -Br và nhóm -NO2."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B17_018",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 17: Arene (Hydrocarbon thơm)",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-17-18-trang-63-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Dự đoán sản phẩm chính của mỗi phản ứng sau đây của toluene và gọi tên các sản phẩm đó:\na) Tác dụng với H2 (xúc tác Ni, t°).\nb) Tác dụng với Cl2 (xúc tác FeCl3).\nc) Tác dụng với Cl2 (chiếu sáng UV).\nd) Tác dụng với 3 phân tử HNO3 (xúc tác H2SO4 đặc, t°).\ne) Tác dụng với dung dịch KMnO4 trong môi trường H2SO4 (đun nóng).",
+      "official_solution": "Dự đoán sản phẩm chính và gọi tên:\na) C6H5CH3 + 3H2 → C6H11CH3 (Ni, t°)\nSản phẩm: methylcyclohexane.\nb) C6H5CH3 + Cl2 → o-ClC6H4CH3 + p-ClC6H4CH3 + HCl (FeCl3)\nSản phẩm: hỗn hợp 1-chloro-2-methylbenzene (o-chlorotoluene) và 1-chloro-4-methylbenzene (p-chlorotoluene).\nc) C6H5CH3 + Cl2 → C6H5CH2Cl + HCl (UV)\nSản phẩm: (chloromethyl)benzene (benzyl chloride).\nd) C6H5CH3 + 3HNO3 → 2,4,6-(NO2)3C6H2CH3 + 3H2O (H2SO4 đặc, t°)\nSản phẩm: 2,4,6-trinitrotoluene (TNT).\ne) 5C6H5CH3 + 6KMnO4 + 9H2SO4 → 5C6H5COOH + 3K2SO4 + 6MnSO4 + 14H2O (t°)\nSản phẩm hữu cơ: benzoic acid (C6H5COOH)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất hoá học đặc trưng của toluene (thế nhân, thế nhánh, oxi hoá và cộng)",
+      "final_answer": "$a)$ methylcyclohexane; $b)$ hỗn hợp 1-chloro-2-methylbenzene và 1-chloro-4-methylbenzene; $c)$ (chloromethyl)benzene (benzyl chloride); $d)$ 2,4,6-trinitrotoluene (TNT); $e)$ benzoic acid.",
+      "strategy_steps": [
+        "Ý a: Cộng 3 phân tử H2 phá vỡ vòng thơm tạo vòng no methylcyclohexane.",
+        "Ý b: Thế Cl2 có xúc tác FeCl3 vào vòng benzen ưu tiên vị trí ortho và para.",
+        "Ý c: Thế Cl2 chiếu sáng UV vào nhánh methyl tạo benzyl chloride.",
+        "Ý d: Nitro hoá hoàn toàn bằng 3 HNO3 tạo thuốc nổ TNT.",
+        "Ý e: Oxi hoá nhánh methyl bằng KMnO4 trong môi trường acid tạo benzoic acid."
+      ],
+      "methods": [
+        {
+          "method_name": "Phản ứng hoá học của alkylbenzene (toluene)",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phản ứng cộng H2 và thế FeCl3 (ý a, b)",
+              "expected_outcome": "Xác định đúng: (a) methylcyclohexane; (b) hỗn hợp 1-chloro-2-methylbenzene ($o$-) và 1-chloro-4-methylbenzene ($p$-).",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Chỉ nêu 1 đồng phân ở ý b."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Phản ứng thế UV và trinitro hoá (ý c, d)",
+              "expected_outcome": "Xác định đúng: (c) (chloromethyl)benzene / benzyl chloride ($\\text{C}_6\\text{H}_5\\text{CH}_2\\text{Cl}$); (d) 2,4,6-trinitrotoluene (TNT).",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Nhầm sản phẩm thế UV cắm vào vòng benzene."
+              ]
+            },
+            {
+              "step_order": 3,
+              "name": "Phản ứng oxi hoá bằng KMnO4 (ý e)",
+              "expected_outcome": "Xác định đúng: (e) benzoic acid ($\\text{C}_6\\text{H}_5\\text{COOH}$).",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Viết muối potassium benzoate thay vì benzoic acid (do phản ứng trong môi trường H2SO4)."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn sản phẩm thế Cl2 vào vòng (FeCl3) và thế nhánh (UV)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B17_019",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 17: Arene (Hydrocarbon thơm)",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-17-19-trang-63-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Viết các phương trình phản ứng minh hoạ các quá trình điều chế:\na) Polystyrene từ hexane.\nb) 2,4,6-trinitrotoluene từ heptane.",
+      "official_solution": "a) Điều chế polystyrene từ hexane (C6H14):\n(1) C6H14 → C6H6 + 4H2 (reforming: Pt/Al2O3, 500 °C)\n(2) C6H6 + CH2=CH2 → C6H5-CH2-CH3 (xt acid AlCl3, t°)\n(3) C6H5-CH2-CH3 → C6H5-CH=CH2 + H2 (ZnO/Al2O3, 600 °C)\n(4) nC6H5-CH=CH2 → [-CH(C6H5)-CH2-]n (xt, t°, p)\n\nb) Điều chế 2,4,6-trinitrotoluene (TNT) từ heptane (C7H16):\n(1) C7H16 → C6H5-CH3 + 4H2 (reforming: Pt/Al2O3, 500 °C)\n(2) C6H5-CH3 + 3HNO3 → 2,4,6-(NO2)3C6H2CH3 + 3H2O (H2SO4 đặc, t°)"
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp reforming alkane mạch hở điều chế arene và các ứng dụng tổng hợp polymer, chất nổ",
+      "final_answer": "$a)$ Hexane $\\xrightarrow{\\text{reforming}} \\text{benzene} \\xrightarrow{+\\text{C}_2\\text{H}_4} \\text{ethylbenzene} \\xrightarrow{-\\text{H}_2} \\text{styrene} \\xrightarrow{\\text{trùng hợp}} \\text{polystyrene}$; $b)$ Heptane $\\xrightarrow{\\text{reforming}} \\text{toluene} \\xrightarrow{+3\\text{HNO}_3/\\text{H}_2\\text{SO}_4} \\text{TNT}$.",
+      "strategy_steps": [
+        "Ý a: Reforming đóng vòng dehydro hoá hexane thành benzene; alkyl hoá benzene bằng ethylene tạo ethylbenzene; dehydro hoá ethylbenzene tạo styrene; trùng hợp styrene tạo polystyrene.",
+        "Ý b: Reforming heptane thành toluene; trinitro hoá toluene bằng hỗn hợp HNO3/H2SO4 đặc đun nóng tạo TNT."
+      ],
+      "methods": [
+        {
+          "method_name": "Chuỗi phản ứng tổng hợp hữu cơ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chuỗi điều chế polystyrene từ hexane (ý a)",
+              "expected_outcome": "Viết đúng 4 PTHH: (1) $\\text{C}_6\\text{H}_{14} \\xrightarrow{\\text{reforming}} \\text{C}_6\\text{H}_6 + 4\\text{H}_2$; (2) $\\text{C}_6\\text{H}_6 + \\text{CH}_2=\\text{CH}_2 \\xrightarrow{\\text{xt}, t^\\circ} \\text{C}_6\\text{H}_5\\text{CH}_2\\text{CH}_3$; (3) $\\text{C}_6\\text{H}_5\\text{CH}_2\\text{CH}_3 \\xrightarrow{\\text{xt}, t^\\circ} \\text{C}_6\\text{H}_5\\text{CH}=\\text{CH}_2 + \\text{H}_2$; (4) $n\\text{C}_6\\text{H}_5\\text{CH}=\\text{CH}_2 \\xrightarrow{\\text{xt}, t^\\circ, p} [-\\text{CH}(\\text{C}_6\\text{H}_5)-\\text{CH}_2-]_n$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Thiếu bước trung gian tạo ethylbenzene hoặc viết sai công thức monomer styrene."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Chuỗi điều chế TNT từ heptane (ý b)",
+              "expected_outcome": "Viết đúng 2 PTHH: (1) $\\text{C}_7\\text{H}_{16} \\xrightarrow{\\text{reforming}} \\text{C}_6\\text{H}_5\\text{CH}_3 + 4\\text{H}_2$; (2) $\\text{C}_6\\text{H}_5\\text{CH}_3 + 3\\text{HNO}_3 \\xrightarrow{\\text{H}_2\\text{SO}_4\\text{ đ}, t^\\circ} 2,4,6-(\\text{NO}_2)_3\\text{C}_6\\text{H}_2\\text{CH}_3 + 3\\text{H}_2\\text{O}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Quên ghi 4H2 giải phóng trong phản ứng reforming đóng vòng tạo nhân thơm."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nhớ phản ứng reforming alkane (C6H14 -> C6H6 và C7H16 -> C6H5CH3)."
+      ]
+    }
+  }
+]

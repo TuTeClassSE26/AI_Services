@@ -1,0 +1,620 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 4: Nhiệt dung riêng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-4-1-trang-12-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt dung riêng",
+        "nhiệt độ sôi",
+        "áp suất"
+      ],
+      "embedding_text": "Một bạn học sinh ở Hà Nội đi tham quan trên núi cao quan sát thấy khi đun cùng một lượng nước đá đang tan trong cùng một ấm điện thì thời gian đun tới khi nước sôi ở trên núi là ngắn hơn ở Hà Nội, điều này được giải thích là do"
+    },
+    "raw_data": {
+      "raw_problem": "Một bạn học sinh ở Hà Nội đi tham quan trên núi cao quan sát thấy khi đun cùng một lượng nước đá đang tan trong cùng một ấm điện thì thời gian đun tới khi nước sôi ở trên núi là ngắn hơn ở Hà Nội, điều này được giải thích là do",
+      "options": {
+        "A": "nhiệt dung riêng của nước ở trên núi cao sẽ thấp hơn ở Hà Nội.",
+        "B": "nhiệt dung riêng của nước ở trên núi cao sẽ cao hơn ở Hà Nội.",
+        "C": "nhiệt độ sôi của nước ở trên núi cao sẽ thấp hơn ở Hà Nội.",
+        "D": "điện lưới được cấp ở Hà Nội mạnh hơn điện lưới cấp cho vùng núi cao."
+      },
+      "official_solution": "Đáp án đúng là C. Do lên trên cao áp suất giảm, nhiệt độ sôi giảm nên khi đun nước trên núi sẽ sôi nhanh hơn ở Hà Nội (nhiệt độ sôi của nước khi đó nhỏ hơn 100 \\^{\\circ}\\text{C})."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt độ sôi và ảnh hưởng của áp suất",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: nhiệt độ sôi của nước ở trên núi cao sẽ thấp hơn ở Hà Nội.",
+      "explanation": "Khi lên cao, áp suất giảm dẫn đến nhiệt độ sôi của nước cũng giảm, do đó nước sẽ sôi nhanh hơn.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa nhiệt dung riêng và nhiệt độ sôi."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B04_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 4: Nhiệt dung riêng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-4-2-trang-12-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt dung riêng",
+        "đơn vị",
+        "Vật lí nhiệt"
+      ],
+      "embedding_text": "Nhiệt dung riêng có đơn vị đo là"
+    },
+    "raw_data": {
+      "raw_problem": "Nhiệt dung riêng có đơn vị đo là",
+      "options": {
+        "A": "K.",
+        "B": "J.",
+        "C": "J/kg.K.",
+        "D": "J.kg/K."
+      },
+      "official_solution": "Đáp án đúng là C"
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt dung riêng",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: J/kg.K.",
+      "explanation": "Nhiệt dung riêng là đại lượng thể hiện khả năng chứa nhiệt của một đơn vị khối lượng chất, và đơn vị đo của nó là J/kg.K.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các đơn vị đo khác nhau"
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B04_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 4: Nhiệt dung riêng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-4-3-trang-12-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt dung riêng",
+        "chất",
+        "trạng thái chuyển thể"
+      ],
+      "embedding_text": "Nhiệt dung riêng của một chất đang không ở trạng thái chuyển thể phụ thuộc vào"
+    },
+    "raw_data": {
+      "raw_problem": "Nhiệt dung riêng của một chất đang không ở trạng thái chuyển thể phụ thuộc vào",
+      "options": {
+        "A": "khối lượng của chất đó.",
+        "B": "nhiệt độ hiện tại của chất đó.",
+        "C": "thể hiện tại của chất đó.",
+        "D": "nhiệt độ môi trường."
+      },
+      "official_solution": "Đáp án đúng là C"
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt dung riêng của chất",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: thể hiện tại của chất đó.",
+      "explanation": "Nhiệt dung riêng của một chất phụ thuộc vào thể hiện tại của chất đó, vì mỗi trạng thái (rắn, lỏng, khí) có nhiệt dung riêng khác nhau.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa nhiệt độ và thể hiện tại của chất."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B04_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 4: Nhiệt dung riêng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-4-4-trang-13-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt dung riêng",
+        "điều kiện đo",
+        "áp suất tiêu chuẩn"
+      ],
+      "embedding_text": "Giá trị nhiệt dung riêng của các chất được cung cấp trong Bảng 4.1 là các giá trị đo được."
+    },
+    "raw_data": {
+      "raw_problem": "Giá trị nhiệt dung riêng của các chất được cung cấp trong Bảng 4.1 là các giá trị đo được.",
+      "options": {
+        "A": "tại cùng một nhiệt độ và áp suất tiêu chuẩn.",
+        "B": "với cùng một khối lượng.",
+        "C": "khi các chất ở cùng một thể.",
+        "D": "trong điều kiện áp suất tiêu chuẩn và khi thể của các chất được chọn ở nhiệt độ trong ngưỡng tồn tại của thể đó."
+      },
+      "official_solution": "Đáp án đúng là D"
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt dung riêng và điều kiện đo",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: trong điều kiện áp suất tiêu chuẩn và khi thể của các chất được chọn ở nhiệt độ trong ngưỡng tồn tại của thể đó.",
+      "explanation": "Nhiệt dung riêng của các chất được đo trong điều kiện áp suất tiêu chuẩn và ở nhiệt độ mà các chất tồn tại ở thể đó.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các điều kiện đo khác nhau",
+        "Không hiểu rõ về nhiệt dung riêng"
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B04_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 4: Nhiệt dung riêng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-4-5-trang-13-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt dung riêng",
+        "nhiệt lượng",
+        "thể chất"
+      ],
+      "embedding_text": "Hãy chỉ ra câu sai trong các câu sau: Nhiệt dung riêng của một chất là"
+    },
+    "raw_data": {
+      "raw_problem": "Hãy chỉ ra câu sai trong các câu sau: Nhiệt dung riêng của một chất là",
+      "options": {
+        "A": "là nhiệt lượng cần thiết để nhiệt độ của 1 kg chất đó tăng thêm 1 °C kể cả trong trường hợp việc tăng nhiệt độ như vật có thể làm thay đổi thể của nó.",
+        "B": "là nhiệt lượng cần thiết để nhiệt độ của 1 kg chất đó tăng thêm 1 K mà không làm thay đổi thể của nó.",
+        "C": "bằng nhiệt lượng toả ra khi 1 kg chất đó giảm đi 1 °C mà không làm thay đổi thể của nó.",
+        "D": "là nhiệt lượng cần thiết để nhiệt độ của 1 kg chất đó tăng thêm 1 ^{o} C mà không làm thay đổi thể của nó."
+      },
+      "official_solution": "Đáp án đúng là A. Nhiệt dung riêng của một chất phải được xét trong cùng một thể."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt dung riêng của chất",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: là nhiệt lượng cần thiết để nhiệt độ của 1 kg chất đó tăng thêm 1 °C kể cả trong trường hợp việc tăng nhiệt độ như vật có thể làm thay đổi thể của nó.",
+      "explanation": "Câu A sai vì nhiệt dung riêng phải được xét trong cùng một thể chất.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa nhiệt dung riêng và nhiệt lượng cần thiết để thay đổi nhiệt độ."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B04_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 4: Nhiệt dung riêng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-4-6-trang-13-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt dung riêng",
+        "nhiệt độ nước ấm",
+        "nước sôi",
+        "nước lạnh"
+      ],
+      "embedding_text": "Đề bài liên quan đến nhiệt dung riêng và nhiệt độ nước ấm."
+    },
+    "raw_data": {
+      "raw_problem": "Để diệt trừ các bào tử nấm và kích thích quá trình nảy mầm của hạt giống lúa, người nông dân đã sử dụng một kinh nghiệm dân gian là ngâm chúng vào trong nước ấm theo công thức “hai sôi, ba lạnh”. Tức là nước ấm sẽ được tạo ra bằng cách pha hai phần nước sôi với ba phần nước lạnh. 1. Khi ta không có dụng cụ đo được nhiệt độ T _{L} của nước lạnh hãy sử dụng công thức 4.1 trong SGK để xác định mối liên hệ giữa nhiệt độ của nước ấm và T _{L} . 2. Hãy xác định nhiệt độ nước ấm pha được khi nước lạnh được múc từ giếng sâu có nhiệt độ luôn bằng 20 °C. 3. Nếu người ta sử dụng nước máy có nhiệt độ 25 °C thì nhiệt độ nước ấm sẽ là bao nhiêu?",
+      "official_solution": "1. Gọi nhiệt độ nước ấm là T _{A} , khối lượng của một phần nước là m. Áp dụng công thức (4.1 SGK) \\frac{Q}{m\\Delta T}= hằng số, ta thấy để 3 phần nước lạnh tăng nhiệt độ từ T _{L} lên T _{A} cần một nhiệt lượng bằng: Q _{1} = 3mc(T _{A} - T _{L} ). Theo định luật bảo toàn năng lượng, nhiệt lượng toả ra khi 2 phần nước sôi giảm nhiệt độ về T _{A} cũng chính bằng nhiệt lượng cần cung cấp cho chúng từ nhiệt độ T _{L} đến nhiệt độ sôi, và bằng Q _{2} = 2mc(100 - T _{A} ). Theo định luật bảo toàn năng lượng, Q _{1} sẽ bằng Q _{2} nên ta có: 3mc(T _{A} - T _{L} ) = 2mc(100 - T _{A} ). Do đó T_{A}=\\frac{200+3T_{L}}{5} 2. Áp dụng với T _{L} = 20 °C ta tính được T _{A} = 52 °C. 3. Áp dụng với T _{L} = 25° C ta tính được T _{A} = 55 °C."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật bảo toàn năng lượng và nhiệt dung riêng",
+      "final_answer": "$1)$ T_{A}=\\frac{200+3T_{L}}{5}; $2)$ T_{A} = 52 °C; $3)$ T_{A} = 55 °C.",
+      "strategy_steps": [
+        "Bước 1: Xác định công thức liên hệ giữa nhiệt độ nước ấm và nhiệt độ nước lạnh.",
+        "Bước 2: Tính toán nhiệt độ nước ấm khi biết nhiệt độ nước lạnh."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng định luật bảo toàn năng lượng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính nhiệt lượng cần thiết cho nước lạnh",
+              "expected_outcome": "Sử dụng công thức Q = mcΔT để tính Q _{1}.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính nhiệt lượng tỏa ra từ nước sôi",
+              "expected_outcome": "Sử dụng công thức Q = mcΔT để tính Q _{2}.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Thiết lập phương trình và giải",
+              "expected_outcome": "Thiết lập phương trình 3mc(T _{A} - T _{L}) = 2mc(100 - T _{A}) và giải để tìm T _{A}.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc áp dụng công thức tính nhiệt lượng.",
+        "Không chú ý đến đơn vị khi tính toán."
+      ],
+      "correction_notes": "Không có lỗi chính tả hay nhầm lẫn trong lời giải gốc."
+    },
+    "id": "VATLI_12_SBT_C01_B04_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 4: Nhiệt dung riêng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-4-7-trang-13-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt độ",
+        "nước tắm",
+        "trẻ sơ sinh",
+        "tỉ lệ nóng lạnh"
+      ],
+      "embedding_text": "Nhiệt độ nước tắm thích hợp cho trẻ sơ sinh là 38 °C. Bình nước nóng được điều chỉnh để tránh bị bỏng khi tắm cho bé có nhiệt độ cao nhất là 49 °C."
+    },
+    "raw_data": {
+      "raw_problem": "Nhiệt độ nước tắm thích hợp cho trẻ sơ sinh là 38 °C. Bình nước nóng được điều chỉnh để tránh bị bỏng khi tắm cho bé có nhiệt độ cao nhất là 49 °C. Nước lạnh được lấy từ trên bể trữ nước inox trên trần nhà có nhiệt độ tương ứng với nhiệt độ môi trường. Khi nhiệt độ không khí vào một buổi chiều mùa đông là 16 °C và ổn định khá lâu, để pha nước tắm cho bé thì ta cần pha theo tỉ lệ nóng lạnh như thế nào?",
+      "official_solution": "Gọi nhiệt độ nước nóng là T_{N} = 49 ^{\\circ} C; nhiệt độ nước ấm thích hợp là T_{A} = 38 ^{\\circ} C; nhiệt độ nước lạnh là T_{L} = 16 ^{\\circ} C. Gọi tỉ lệ nước nóng và nước lạnh là k, khối lượng nước lạnh cần sử dụng là m thì khối lượng nước nóng thêm vào là k.m. Áp dụng công thức (4.1) và tính tương tự bài 4.6, ta có: mcT_{A}−T_{L}=kmc49−T_{A}⇒38−16=k49−38⇒k=2. Do đó ta thu được kết quả tỉ lệ nước nóng – lạnh là hai phần nước nóng với một phần nước lạnh."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt dung riêng và tỉ lệ pha trộn nhiệt độ",
+      "final_answer": "Tỉ lệ nước nóng – lạnh là 2:1.",
+      "strategy_steps": [
+        "Bước 1: Xác định các nhiệt độ liên quan.",
+        "Bước 2: Thiết lập phương trình cân bằng nhiệt.",
+        "Bước 3: Giải phương trình để tìm tỉ lệ k."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp cân bằng nhiệt",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định nhiệt độ nước nóng, nước lạnh và nước ấm",
+              "expected_outcome": "T_{N}, T_{A}, T_{L} được xác định chính xác.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thiết lập phương trình cân bằng nhiệt",
+              "expected_outcome": "Phương trình mcT_{A}−T_{L}=kmc49−T_{A} được thiết lập.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải phương trình để tìm k",
+              "expected_outcome": "Giá trị k được tính toán chính xác.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các nhiệt độ",
+        "Không thiết lập đúng phương trình cân bằng nhiệt"
+      ],
+      "correction_notes": "Không có lỗi chính tả hay nhầm lẫn trong lời giải gốc."
+    },
+    "id": "VATLI_12_SBT_C01_B04_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 4: Nhiệt dung riêng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-4-8-trang-14-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt dung riêng",
+        "tiết kiệm điện",
+        "bếp điện",
+        "ấm điện"
+      ],
+      "embedding_text": "Giá điện trung bình của trường THPT năm 2023 là 1 980 đồng/kWh đã tính cả hao phí."
+    },
+    "raw_data": {
+      "raw_problem": "Giá điện trung bình của trường THPT năm 2023 là 1 980 đồng/kWh đã tính cả hao phí. Bếp của nhà trường sử dụng là bếp điện với hiệu suất 70% và mỗi ngày cần đun 40 phích nước (bình thuỷ) 1,8 lít để sử dụng trong trường. Nhà trường dự định mua ấm điện với hiệu suất 90% thì mỗi tháng trong năm 2023 nhà trường sẽ tiết kiệm được bao nhiêu tiền điện? Biết rằng trung bình mỗi tháng nhà trường hoạt động 26 ngày và coi như nhiệt độ nước máy luôn bằng 20 °C.",
+      "official_solution": "Chú ý rằng 1,8 lít nước có khối lượng 1,8 kg; 1 kWh = 3 600 000 J. Khối lượng nước cần đun trong một tháng bằng: 40.1,8.26 = 1 872 kg. Nhiệt lượng cần cung cấp để làm 1 872 kg nước sôi từ nhiệt độ ban đầu 20 °C là Q = mc(100 - 20) = 1 872.4.80 = 628 992 000 J. Nếu đun nước bằng bếp điện thì cần lượng điện tiêu thụ là: N_{B}=\\frac{628992000}{3600000}⋅\\frac{100}{70}=249,6kWh. Nếu đun nước bằng ấm điện thì cần lượng: N_{A}=\\frac{628992000}{3600000}⋅\\frac{100}{90}=194,1kWh. Số tiền điện dùng đun nước nhà trường tiết kiệm được mỗi tháng bằng: 1 980(249,6 – 194,1) = 109 890 (đồng)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt dung riêng và tính toán tiết kiệm điện năng",
+      "final_answer": "109 890 (đồng)",
+      "strategy_steps": [
+        "Bước 1: Tính khối lượng nước cần đun trong một tháng.",
+        "Bước 2: Tính nhiệt lượng cần cung cấp để đun nước.",
+        "Bước 3: Tính lượng điện tiêu thụ khi sử dụng bếp điện và ấm điện.",
+        "Bước 4: Tính số tiền tiết kiệm được mỗi tháng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính toán tiết kiệm điện năng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khối lượng nước cần đun",
+              "expected_outcome": "Khối lượng nước cần đun trong một tháng là 1 872 kg.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính nhiệt lượng cần cung cấp",
+              "expected_outcome": "Nhiệt lượng cần cung cấp là 628 992 000 J.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính lượng điện tiêu thụ bằng bếp điện",
+              "expected_outcome": "Lượng điện tiêu thụ bằng bếp điện là 249,6 kWh.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính lượng điện tiêu thụ bằng ấm điện",
+              "expected_outcome": "Lượng điện tiêu thụ bằng ấm điện là 194,1 kWh.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Tính số tiền tiết kiệm",
+              "expected_outcome": "Số tiền tiết kiệm được là 109 890 đồng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên chuyển đổi đơn vị giữa kWh và J",
+        "Tính sai hiệu suất của bếp điện và ấm điện"
+      ],
+      "correction_notes": "Sửa lỗi trong lời giải gốc: Nhiệt lượng cần cung cấp là Q = mc(100 - 20) = 1 872.4.80 = 628 992 000 J (đã sửa từ 1 872.4 200.80)."
+    },
+    "id": "VATLI_12_SBT_C01_B04_008"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 4: Nhiệt dung riêng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-4-9-trang-14-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt dung riêng",
+        "tôi thép",
+        "nước",
+        "thép"
+      ],
+      "embedding_text": "Khi thép đang nóng chảy được làm nguội nhanh về nhiệt độ phòng sẽ giúp tăng độ cứng cho thép và cách làm như vậy được gọi là tôi thép."
+    },
+    "raw_data": {
+      "raw_problem": "Khi thép đang nóng chảy được làm nguội nhanh về nhiệt độ phòng sẽ giúp tăng độ cứng cho thép và cách làm như vậy được gọi là tôi thép. Người ta có thể sử dụng nước để làm hạ nhiệt độ nhanh cho thép đang nóng đỏ vì",
+      "options": {
+        "A": "nhiệt dung riêng của nước cao hơn nhiều so với của thép trong khi đó nhiệt độ sôi của nước lại thấp hơn nhiều so với nhiệt độ nóng chảy của thép.",
+        "B": "nhiệt độ nóng chảy của nước thấp hơn nhiều so với của thép.",
+        "C": "nước có khả năng bốc hơi rất nhanh khi gặp kim loại nóng.",
+        "D": "sử dụng nước là do thói quen vì thật ra có thể để thép nóng đỏ trong không khí thì thép cũng hạ nhanh về nhiệt độ phòng."
+      },
+      "official_solution": "Đáp án đúng là A. Khi thép đang nóng chảy được làm nguội nhanh về nhiệt độ phòng sẽ giúp tăng độ cứng cho thép và cách làm như vậy được gọi là tôi thép. Người ta có thể sử dụng nước để làm hạ nhiệt độ nhanh cho thép đang nóng đỏ vì nhiệt dung riêng của nước cao hơn nhiều so với của thép trong khi đó nhiệt độ sôi của nước lại thấp hơn nhiều so với nhiệt độ nóng chảy của thép."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt dung riêng",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: nhiệt dung riêng của nước cao hơn nhiều so với của thép trong khi đó nhiệt độ sôi của nước lại thấp hơn nhiều so với nhiệt độ nóng chảy của thép.",
+      "explanation": "Nước có nhiệt dung riêng cao giúp hấp thụ nhiệt nhanh hơn, trong khi nhiệt độ sôi của nước thấp hơn nhiệt độ nóng chảy của thép, cho phép nước làm nguội thép hiệu quả.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa nhiệt độ nóng chảy của nước và thép",
+        "Không hiểu rõ về nhiệt dung riêng"
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B04_009"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 4: Nhiệt dung riêng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-4-10-trang-14-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt dung riêng",
+        "xăng dầu",
+        "thí nghiệm"
+      ],
+      "embedding_text": "Trong thí nghiệm đo nhiệt dung riêng của một chất, với cùng một bộ thí nghiệm như vậy, chúng ta có nên chọn phương án dùng xăng dầu thay cho nước như ở SGK không"
+    },
+    "raw_data": {
+      "raw_problem": "Trong thí nghiệm đo nhiệt dung riêng của một chất, với cùng một bộ thí nghiệm như vậy, chúng ta có nên chọn phương án dùng xăng dầu thay cho nước như ở SGK không",
+      "options": {
+        "A": "Dùng được vì chúng đều là chất lỏng nên cách đo đạc sẽ giống nhau.",
+        "B": "Không nên dùng vì các thí nghiệm về nhiệt hay về điện đối với xăng dầu đòi hỏi thiết bị và quy trình thí nghiệm phải tuyệt đối an toàn.",
+        "C": "Không dùng được vì tăng nhiệt độ của xăng dầu một chút sẽ gây nổ.",
+        "D": "Dùng được vì nhiệt độ sôi của xăng dầu cao hơn nước."
+      },
+      "official_solution": "Đáp án đúng là B. Không nên dùng vì các thí nghiệm về nhiệt hay về điện đối với xăng dầu đòi hỏi thiết bị và quy trình thí nghiệm phải tuyệt đối an toàn."
+    },
+    "distilled_rubric": {
+      "core_concept": "An toàn trong thí nghiệm vật lí",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Không nên dùng vì các thí nghiệm về nhiệt hay về điện đối với xăng dầu đòi hỏi thiết bị và quy trình thí nghiệm phải tuyệt đối an toàn.",
+      "explanation": "Việc sử dụng xăng dầu trong thí nghiệm có thể gây ra nguy hiểm do tính chất dễ cháy nổ của nó, do đó cần phải đảm bảo an toàn tuyệt đối.",
+      "common_pitfalls": [
+        "Nghĩ rằng xăng dầu và nước có thể thay thế cho nhau trong mọi thí nghiệm mà không xem xét đến tính an toàn."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B04_010"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 4: Nhiệt dung riêng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-4-11-trang-14-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt dung riêng",
+        "nước",
+        "hiệu suất",
+        "thí nghiệm"
+      ],
+      "embedding_text": "Trong thí nghiệm đo nhiệt dung riêng của nước, hiệu suất bộ thí nghiệm ảnh hưởng đến kết quả."
+    },
+    "raw_data": {
+      "raw_problem": "Trong thí nghiệm đo nhiệt dung riêng của nước ở SGK, khi tính nhiệt dung riêng theo công thức  $c_{H_{2}O}=\\frac{Pτ_{N}−τ_{M}}{mt_{N}−t_{M}}$ sẽ cho giá trị",
+      "options": {
+        "A": "cao hơn thực tế vì khối lượng của nước sẽ giảm nhiều trong quá trình đun nóng.",
+        "B": "cao hơn thực tế vì hiệu suất bộ thí nghiệm luôn nhỏ hơn 100%.",
+        "C": "thấp hơn thực tế vì hiệu suất bộ thí nghiệm luôn nhỏ hơn 100%.",
+        "D": "thấp hơn thực tế vì nước sẽ nở ra trong quá trình đun nóng."
+      },
+      "official_solution": "Đáp án đúng là B. Nhiệt dung riêng theo công thức $c_{H_{2}O}=\\frac{Pτ_{N}−τ_{M}}{mt_{N}−t_{M}}$ sẽ cho giá trị cao hơn thực tế vì hiệu suất bộ thí nghiệm luôn nhỏ hơn 100%."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiệu suất thí nghiệm và ảnh hưởng đến nhiệt dung riêng.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: cao hơn thực tế vì hiệu suất bộ thí nghiệm luôn nhỏ hơn 100%.",
+      "explanation": "Khi hiệu suất bộ thí nghiệm nhỏ hơn 100%, năng lượng mất mát trong quá trình thí nghiệm sẽ dẫn đến việc tính toán nhiệt dung riêng cao hơn giá trị thực tế.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa hiệu suất và khối lượng nước.",
+        "Không hiểu rõ ảnh hưởng của hiệu suất đến kết quả thí nghiệm."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B04_011"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 4: Nhiệt dung riêng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-4-12-trang-15-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt dung riêng",
+        "nước",
+        "thí nghiệm",
+        "công suất",
+        "nhiệt lượng"
+      ],
+      "embedding_text": "Trong thí nghiệm đo nhiệt dung riêng của nước, công suất điện là 950 W, khối lượng nước 1 kg."
+    },
+    "raw_data": {
+      "raw_problem": "Trong thí nghiệm đo nhiệt dung riêng của nước ở SGK, công suất điện trên oát kế là 950 W, khối lượng nước được sử dụng là 1 kg. Đồ thị thực nghiệm nhiệt độ phụ thuộc vào thời gian xác định được như Hình 4.1. 1. Hãy tính nhiệt dung riêng của nước. 2. Nếu hao phí nhiệt lượng là 1,4%, hãy tính lại nhiệt dung riêng của nước.",
+      "official_solution": "1. Áp dụng công thức tính nhiệt dung riêng của nước ta được: $c_{H_{2}O}=\\frac{P\\tau_{N}−\\tau_{M}}{m(t_{N}−t_{M})}=\\frac{950\\cdot(144−32)}{1\\cdot(60−35)}=4256(J/Kg\\cdot K)$ 2. Khi hao phí nhiệt lượng là 1,4% thì nhiệt lượng cung cấp làm cho nước trong bình tăng nhiệt độ chỉ bằng 98,6% điện năng tiêu thụ, do đó nhiệt dung riêng của nước khi tính lại bằng: $c_{H_{2}O}=\\frac{98,6\\%P\\tau_{N}−\\tau_{M}}{m(t_{N}−t_{M})}=\\frac{98,6\\%\\cdot950\\cdot(144−32)}{1\\cdot(60−35)}=4196,4(J/kg\\cdot K)$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt dung riêng của chất lỏng",
+      "final_answer": "$1)$ 4256 J/(kg.K); $2)$ 4196,4 J/(kg.K)$",
+      "strategy_steps": [
+        "Bước 1: Xác định công thức tính nhiệt dung riêng.",
+        "Bước 2: Thay số vào công thức để tính nhiệt dung riêng.",
+        "Bước 3: Tính lại nhiệt dung riêng khi có hao phí nhiệt lượng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính nhiệt dung riêng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính nhiệt dung riêng ban đầu",
+              "expected_outcome": "Sử dụng công thức $c_{H_{2}O}=\\frac{P\\tau_{N}−\\tau_{M}}{m(t_{N}−t_{M})}$ để tính.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính nhiệt dung riêng với hao phí",
+              "expected_outcome": "Sử dụng công thức $c_{H_{2}O}=\\frac{98,6\\%P\\tau_{N}−\\tau_{M}}{m(t_{N}−t_{M})}$ để tính.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính phần trăm hao phí nhiệt lượng."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B04_012"
+  }
+]

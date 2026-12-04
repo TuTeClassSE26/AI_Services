@@ -1,0 +1,555 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B02_001",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 2: Nguyên tố hóa học",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-2-1-trang-6-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phát biểu không đúng",
+        "số hiệu nguyên tử",
+        "số neutron",
+        "điện tích hạt nhân"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 2: Nguyên tố hóa học. Câu hỏi trắc nghiệm nhận biết phát biểu sai về nguyên tố và hạt nhân: Trong nguyên tử, số đơn vị điện tích hạt nhân bằng số proton và bằng số electron chứ không phải bằng số neutron."
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu nào sau đây không đúng?",
+      "options": {
+        "A": "Số hiệu nguyên tử bằng số đơn vị điện tích hạt nhân nguyên tử.",
+        "B": "Số khối của hạt nhân bằng tổng số proton và số neutron.",
+        "C": "Trong nguyên tử, số đơn vị điện tích hạt nhân bằng số proton và bằng số neutron.",
+        "D": "Nguyên tố hóa học là những nguyên tử có cùng số đơn vị điện tích hạt nhân."
+      },
+      "official_solution": "Đáp án đúng là: C\nPhát biểu C là sai. Trong nguyên tử trung hòa về điện, số đơn vị điện tích hạt nhân bằng số proton và bằng số electron ($Z = p = e$). Số neutron không nhất thiết phải bằng số proton."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khái niệm số hiệu nguyên tử và nguyên tố hóa học: $Z = p = e$; $A = p + n$; số neutron $n$ độc lập và không nhất thiết bằng $p$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Trong nguyên tử, số đơn vị điện tích hạt nhân bằng số proton và bằng số neutron.",
+      "explanation": "Số đơn vị điện tích hạt nhân bằng số proton và bằng số electron trong nguyên tử ($Z = p = e$). Số neutron không bắt buộc phải bằng số proton (ví dụ nguyên tử $^1_1\\text{H}$ không có neutron, $^{23}_{11}\\text{Na}$ có 12 neutron và 11 proton). Do đó C là phát biểu sai.",
+      "common_pitfalls": [
+        "Nghĩ rằng số proton luôn luôn bằng số neutron trong mọi nguyên tử."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B02_002",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 2: Nguyên tố hóa học",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-2-2-trang-6-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "số hiệu nguyên tử",
+        "thông tin",
+        "số proton",
+        "Z"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 2: Nguyên tố hóa học. Câu hỏi trắc nghiệm nhận biết ý nghĩa của số hiệu nguyên tử Z: cho biết số đơn vị điện tích hạt nhân, số proton và số electron trong nguyên tử."
+    },
+    "raw_data": {
+      "raw_problem": "Số hiệu nguyên tử cho biết thông tin nào sau đây?",
+      "options": {
+        "A": "Số proton.",
+        "B": "Số neutron.",
+        "C": "Số khối.",
+        "D": "Nguyên tử khối."
+      },
+      "official_solution": "Đáp án đúng là: A\nSố hiệu nguyên tử ($Z$) của một nguyên tố cho biết: số đơn vị điện tích hạt nhân, số proton trong hạt nhân và số electron trong nguyên tử."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ý nghĩa của số hiệu nguyên tử: $Z = \\text{số proton} = \\text{số electron} = \\text{số đơn vị điện tích hạt nhân}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Số proton.",
+      "explanation": "Theo định nghĩa, số hiệu nguyên tử $Z$ bằng số proton có trong hạt nhân nguyên tử.",
+      "common_pitfalls": [
+        "Nhầm số hiệu nguyên tử với số khối hoặc nguyên tử khối."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B02_003",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 2: Nguyên tố hóa học",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-2-3-trang-6-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồng vị",
+        "cùng một nguyên tố",
+        "cùng Z khác A",
+        "X14_28 Y14_29 Z14_30"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 2: Nguyên tố hóa học. Câu hỏi trắc nghiệm nhận biết các đồng vị của cùng một nguyên tố: các nguyên tử có cùng số proton (Z = 14) nhưng khác số neutron (khác số khối A)."
+    },
+    "raw_data": {
+      "raw_problem": "Dãy nào sau đây gồm các đồng vị của cùng một nguyên tố hóa học?",
+      "options": {
+        "A": "$^{14}_{6}\\text{X},\\ ^{14}_{7}\\text{Y},\\ ^{14}_{8}\\text{Z}$.",
+        "B": "$^{19}_{9}\\text{X},\\ ^{19}_{10}\\text{Y},\\ ^{20}_{10}\\text{Z}$.",
+        "C": "$^{28}_{14}\\text{X},\\ ^{29}_{14}\\text{Y},\\ ^{30}_{14}\\text{Z}$.",
+        "D": "$^{40}_{18}\\text{X},\\ ^{40}_{19}\\text{Y},\\ ^{40}_{20}\\text{Z}$."
+      },
+      "official_solution": "Đáp án đúng là: C\nĐồng vị của cùng một nguyên tố hóa học là những nguyên tử có cùng số proton (cùng số hiệu nguyên tử $Z$) nhưng khác nhau về số neutron (do đó khác nhau về số khối $A$).\nDãy $^{28}_{14}\\text{X},\\ ^{29}_{14}\\text{Y},\\ ^{30}_{14}\\text{Z}$ đều có $Z = 14$ và số khối khác nhau (28, 29, 30) nên là các đồng vị của cùng một nguyên tố."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa đồng vị: các nguyên tử có cùng số proton $Z$ nhưng khác số neutron $N$ (khác số khối $A$).",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $^{28}_{14}\\text{X},\\ ^{29}_{14}\\text{Y},\\ ^{30}_{14}\\text{Z}$.",
+      "explanation": "Các nguyên tử trong phương án C có cùng chỉ số dưới $Z = 14$ (cùng số proton), và chỉ số trên khác nhau ($A = 28, 29, 30$), đúng với định nghĩa đồng vị.",
+      "common_pitfalls": [
+        "Nhầm lẫn đồng vị (cùng Z khác A) với đồng khối (cùng A khác Z như ở phương án A và D)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B02_004",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 2: Nguyên tố hóa học",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-2-4-trang-6-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "kí hiệu nguyên tử",
+        "cách viết kí hiệu",
+        "A trên Z dưới",
+        "15_7 N"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 2: Nguyên tố hóa học. Câu hỏi trắc nghiệm nhận biết kí hiệu nguyên tử viết đúng: ^A_Z X, chỉ số trên là số khối A, chỉ số dưới là số hiệu nguyên tử Z (15_7 N)."
+    },
+    "raw_data": {
+      "raw_problem": "Kí hiệu nào sau đây viết đúng?",
+      "options": {
+        "A": "$^{15}_{7}\\text{N}$.",
+        "B": "$^{16}\\text{O}$.",
+        "C": "$_{16}\\text{S}$.",
+        "D": "$^{24}_{12}\\text{Mg}$ (viết sai quy cách)."
+      },
+      "official_solution": "Đáp án đúng là: A\nKí hiệu nguyên tử đầy đủ có dạng $^{A}_{Z}\\text{X}$, trong đó:\n- $A$ là số khối (đặt ở phía trên bên trái kí hiệu hóa học).\n- $Z$ là số hiệu nguyên tử (đặt ở phía dưới bên trái kí hiệu hóa học).\nDo đó, $^{15}_{7}\\text{N}$ ở phương án A là kí hiệu viết đúng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy ước viết kí hiệu nguyên tử: $^{A}_{Z}\\text{X}$, trong đó $A$ là số khối ở góc trên bên trái, $Z$ là số hiệu nguyên tử ở góc dưới bên trái.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $^{15}_{7}\\text{N}$.",
+      "explanation": "Kí hiệu nguyên tử đúng chuẩn IUPAC gồm số khối A ở phía trên và số hiệu nguyên tử Z ở phía dưới bên trái của kí hiệu nguyên tố: $^{15}_{7}\\text{N}$.",
+      "common_pitfalls": [
+        "Viết đảo ngược vị trí giữa A và Z (đặt Z ở trên, A ở dưới)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B02_005",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 2: Nguyên tố hóa học",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-2-5-trang-6-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "206_82 Pb",
+        "thông tin không đúng",
+        "chì",
+        "số proton và neutron"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 2: Nguyên tố hóa học. Câu hỏi trắc nghiệm thông tin không đúng về 206_82 Pb: phát biểu số proton và neutron là 82 là sai vì số proton là 82 còn neutron là 206 - 82 = 124."
+    },
+    "raw_data": {
+      "raw_problem": "Thông tin nào sau đây không đúng về $^{206}_{82}\\text{Pb}$?",
+      "options": {
+        "A": "Số đơn vị điện tích hạt nhân là 82.",
+        "B": "Số proton và neutron là 82.",
+        "C": "Số neutron là 124.",
+        "D": "Số khối là 206."
+      },
+      "official_solution": "Đáp án đúng là: B\nKí hiệu $^{206}_{82}\\text{Pb}$ cho biết:\n- Số hiệu nguyên tử $Z = 82 \\Rightarrow$ số đơn vị điện tích hạt nhân = số proton = 82.\n- Số khối $A = 206$.\n- Số neutron $N = A - Z = 206 - 82 = 124$.\nPhương án B nói \"Số proton và neutron là 82\" là sai vì tổng số proton và neutron là số khối $A = 206$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đọc kí hiệu nguyên tử $^{A}_{Z}\\text{X}$: số proton $p = Z$, số khối $A = p + n$, số neutron $n = A - Z$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Số proton và neutron là 82.",
+      "explanation": "Số proton là 82, còn số neutron là $206 - 82 = 124$. Tổng số proton và neutron là số khối $A = 206$. Phát biểu B ghi \"Số proton và neutron là 82\" là không chính xác.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa số neutron và số proton."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B02_006",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 2: Nguyên tố hóa học",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-2-6-trang-6-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "cùng một nguyên tố hóa học",
+        "cùng số proton Z = 8",
+        "16_8 Z 17_8 Q 18_8 L"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 2: Nguyên tố hóa học. Câu hỏi trắc nghiệm tìm các nguyên tử thuộc cùng một nguyên tố hóa học trong danh sách: các nguyên tử có cùng số hiệu Z = 8 (16_8 Z, 17_8 Q, 18_8 L)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho kí hiệu các nguyên tử sau: $^{14}_{6}\\text{X},\\ ^{14}_{7}\\text{Y},\\ ^{16}_{8}\\text{Z},\\ ^{19}_{9}\\text{T},\\ ^{17}_{8}\\text{Q},\\ ^{16}_{9}\\text{M},\\ ^{19}_{10}\\text{E},\\ ^{16}_{7}\\text{G},\\ ^{18}_{8}\\text{L}$. Dãy nào sau đây gồm các nguyên tử thuộc cùng một nguyên tố hóa học?",
+      "options": {
+        "A": "$^{14}_{6}\\text{X},\\ ^{14}_{7}\\text{Y},\\ ^{16}_{8}\\text{Z}$.",
+        "B": "$^{16}_{8}\\text{Z},\\ ^{16}_{9}\\text{M},\\ ^{16}_{7}\\text{G}$.",
+        "C": "$^{17}_{8}\\text{Q},\\ ^{16}_{9}\\text{M},\\ ^{19}_{10}\\text{E}$.",
+        "D": "$^{16}_{8}\\text{Z},\\ ^{17}_{8}\\text{Q},\\ ^{18}_{8}\\text{L}$."
+      },
+      "official_solution": "Đáp án đúng là: D\nCác nguyên tử thuộc cùng một nguyên tố hóa học phải có cùng số hiệu nguyên tử (cùng số proton $Z$).\nTrong dãy D, các nguyên tử $^{16}_{8}\\text{Z},\\ ^{17}_{8}\\text{Q},\\ ^{18}_{8}\\text{L}$ đều có $Z = 8$ nên thuộc cùng một nguyên tố hóa học (nguyên tố oxygen)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các nguyên tử thuộc cùng một nguyên tố hóa học khi và chỉ khi có cùng số hiệu nguyên tử $Z$ (cùng số đơn vị điện tích hạt nhân).",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: $^{16}_{8}\\text{Z},\\ ^{17}_{8}\\text{Q},\\ ^{18}_{8}\\text{L}$.",
+      "explanation": "Cả ba nguyên tử $^{16}_{8}\\text{Z},\\ ^{17}_{8}\\text{Q},\\ ^{18}_{8}\\text{L}$ đều có số proton $Z = 8$, do đó chúng là các đồng vị của cùng một nguyên tố hóa học.",
+      "common_pitfalls": [
+        "Chọn các nguyên tử có cùng số khối A (như dãy B có cùng A = 16 nhưng Z khác nhau: 8, 9, 7)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B02_007",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 2: Nguyên tố hóa học",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-2-7-trang-6-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "số phân tử NO2",
+        "tổ hợp đồng vị",
+        "2 đồng vị N",
+        "3 đồng vị O"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 2: Nguyên tố hóa học. Câu hỏi trắc nghiệm tính số hợp chất NO2 tạo bởi 2 đồng vị N (14, 15) và 3 đồng vị O (16, 17, 18). Có 6 cặp nguyên tử O2, nhân 2 đồng vị N = 12 phân tử NO2."
+    },
+    "raw_data": {
+      "raw_problem": "Nitrogen có hai đồng vị bền là $^{14}_{7}\\text{N}$ và $^{15}_{7}\\text{N}$. Oxygen có ba đồng vị bền là $^{16}_{8}\\text{O}$, $^{17}_{8}\\text{O}$ và $^{18}_{8}\\text{O}$. Số hợp chất $\\text{NO}_2$ tạo bởi các đồng vị trên là",
+      "options": {
+        "A": "3.",
+        "B": "6.",
+        "C": "9.",
+        "D": "12."
+      },
+      "official_solution": "Đáp án đúng là: D\nPhân tử $\\text{NO}_2$ gồm 1 nguyên tử N và 2 nguyên tử O.\nSố cách chọn 2 nguyên tử O từ 3 đồng vị (kể cả lặp lại): $\\frac{3 \\cdot (3 + 1)}{2} = 6$ cặp:\n$(^{16}\\text{O}, ^{16}\\text{O})$; $(^{17}\\text{O}, ^{17}\\text{O})$; $(^{18}\\text{O}, ^{18}\\text{O})$;\n$(^{16}\\text{O}, ^{17}\\text{O})$; $(^{16}\\text{O}, ^{18}\\text{O})$; $(^{17}\\text{O}, ^{18}\\text{O})$.\nVới mỗi cặp 2 nguyên tử O trên, có 2 cách chọn đồng vị N ($^{14}\\text{N}$ hoặc $^{15}\\text{N}$).\nSố hợp chất $\\text{NO}_2$ tạo thành là: $2 \\cdot 6 = 12$ hợp chất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc đếm tổ hợp tạo phân tử từ các đồng vị: số dạng phân tử $\\text{AB}_2 = (\\text{số đồng vị A}) \\cdot (\\text{số cặp đồng vị B}_2)$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: 12.",
+      "explanation": "Từ 3 đồng vị O, ta có thể tạo ra 6 cặp 2 nguyên tử O. Kết hợp với 2 đồng vị N, ta có $2 \\cdot 6 = 12$ loại phân tử $\\text{NO}_2$ khác nhau.",
+      "common_pitfalls": [
+        "Bỏ quên các cặp chứa 2 đồng vị giống nhau (ví dụ 16O-16O), chỉ tính tổ hợp chập 2 không lặp."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B02_008",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 2: Nguyên tố hóa học",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-2-8-trang-7-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nguyên tử khối trung bình bromine",
+        "79Br 50.69%",
+        "81Br 49.31%",
+        "tính A trung bình"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 2: Nguyên tố hóa học. Câu hỏi trắc nghiệm tính nguyên tử khối trung bình của bromine có 2 đồng vị 79Br (50,69%) và 81Br (49,31%). A_tb = (79*50,69 + 81*49,31) / 100 = 79,986."
+    },
+    "raw_data": {
+      "raw_problem": "Trong tự nhiên, bromine có hai đồng vị bền là $^{79}_{35}\\text{Br}$ chiếm $50,69\\%$ số nguyên tử và $^{81}_{35}\\text{Br}$ chiếm $49,31\\%$ số nguyên tử. Nguyên tử khối trung bình của bromine là",
+      "options": {
+        "A": "80,00.",
+        "B": "80,112.",
+        "C": "80,986.",
+        "D": "79,986."
+      },
+      "official_solution": "Đáp án đúng là: D\nNguyên tử khối trung bình của bromine là:\n$\\overline{A} = \\frac{79 \\cdot 50,69 + 81 \\cdot 49,31}{100} = \\frac{4004,51 + 3994,11}{100} = 79,986$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính nguyên tử khối trung bình: $\\overline{A} = \\frac{A_1 x_1 + A_2 x_2}{100}$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: 79,986.",
+      "explanation": "Áp dụng công thức tính nguyên tử khối trung bình: $\\overline{A} = \\frac{79 \\cdot 50,69 + 81 \\cdot 49,31}{100} = 79,986$.",
+      "common_pitfalls": [
+        "Lấy trung bình cộng đơn giản $(79 + 81)/2 = 80,00$ vì không tính đến tỉ lệ phần trăm."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B02_009",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 2: Nguyên tố hóa học",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-2-9-trang-7-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nguyên tử khối trung bình oxygen",
+        "16O 99.757%",
+        "17O 0.038%",
+        "18O 0.205%"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 2: Nguyên tố hóa học. Câu hỏi trắc nghiệm tính nguyên tử khối trung bình của oxygen với 3 đồng vị 16O (99,757%), 17O (0,038%), 18O (0,205%). A_tb = 16,0."
+    },
+    "raw_data": {
+      "raw_problem": "Oxygen có ba đồng vị với tỉ lệ % số nguyên tử tương ứng là $^{16}\\text{O}\\ (99,757\\%),\\ ^{17}\\text{O}\\ (0,038\\%),\\ ^{18}\\text{O}\\ (0,205\\%)$. Nguyên tử khối trung bình của oxygen là",
+      "options": {
+        "A": "16,0.",
+        "B": "16,2.",
+        "C": "17,0.",
+        "D": "18,0."
+      },
+      "official_solution": "Đáp án đúng là: A\nNguyên tử khối trung bình của oxygen là:\n$\\overline{A} = \\frac{16 \\cdot 99,757 + 17 \\cdot 0,038 + 18 \\cdot 0,205}{100} = \\frac{1596,112 + 0,646 + 3,69}{100} \\approx 16,004 \\approx 16,0$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức nguyên tử khối trung bình của 3 đồng vị: $\\overline{A} = \\frac{A_1 x_1 + A_2 x_2 + A_3 x_3}{100}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 16,0.",
+      "explanation": "Tính toán: $\\overline{A} = \\frac{16 \\cdot 99,757 + 17 \\cdot 0,038 + 18 \\cdot 0,205}{100} \\approx 16,0$. Vì đồng vị $^{16}\\text{O}$ chiếm tới $99,757\\%$ nên nguyên tử khối trung bình xấp xỉ bằng 16.",
+      "common_pitfalls": [
+        "Lấy trung bình cộng vô hướng $(16+17+18)/3 = 17$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B02_010",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 2: Nguyên tố hóa học",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-2-10-trang-7-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nguyên tố R",
+        "hai đồng vị",
+        "nguyên tử khối trung bình 79.91",
+        "79R chiếm 54.5%",
+        "tìm A2"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 2: Nguyên tố hóa học. Câu hỏi trắc nghiệm tìm nguyên tử khối của đồng vị thứ hai của R biết A_tb = 79,91, đồng vị 79R chiếm 54,5%. A2 = (79,91*100 - 79*54,5) / 45,5 = 81."
+    },
+    "raw_data": {
+      "raw_problem": "Nguyên tố R có hai đồng vị, nguyên tử khối trung bình là 79,91. Một trong hai đồng vị là $^{79}\\text{R}$ (chiếm $54,5\\%$). Nguyên tử khối của đồng vị thứ hai là",
+      "options": {
+        "A": "80.",
+        "B": "81.",
+        "C": "82.",
+        "D": "80,5."
+      },
+      "official_solution": "Đáp án đúng là: B\nPhần trăm số nguyên tử của đồng vị thứ hai là:\n$100\\% - 54,5\\% = 45,5\\%$.\nGọi nguyên tử khối của đồng vị thứ hai là $A_2$. Ta có:\n$\\overline{A} = \\frac{79 \\cdot 54,5 + A_2 \\cdot 45,5}{100} = 79,91$\n$\\Leftrightarrow 4305,5 + 45,5 A_2 = 7991 \\Leftrightarrow 45,5 A_2 = 3685,5 \\Rightarrow A_2 = 81$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tìm số khối của một đồng vị từ nguyên tử khối trung bình: $A_2 = \\frac{100\\overline{A} - A_1 x_1}{x_2}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 81.",
+      "explanation": "Đồng vị thứ hai chiếm $100\\% - 54,5\\% = 45,5\\%$. Giải phương trình $\\frac{79 \\cdot 54,5 + A_2 \\cdot 45,5}{100} = 79,91$ thu được $A_2 = 81$.",
+      "common_pitfalls": [
+        "Quên trừ phần trăm để tìm tỉ lệ của đồng vị thứ hai."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B02_011",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 2: Nguyên tố hóa học",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-2-11-trang-7-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "boron hai đồng vị",
+        "10B và 11B",
+        "nguyên tử khối trung bình 10.81",
+        "tính phần trăm mỗi đồng vị"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 2: Nguyên tố hóa học. Bài tập tự luận tính phần trăm số nguyên tử của hai đồng vị 10B và 11B biết nguyên tử khối trung bình là 10,81. Kết quả: %10B = 19% và %11B = 81%."
+    },
+    "raw_data": {
+      "raw_problem": "Boron là nguyên tố có nhiều tác dụng đối với cơ thể người như: làm lành vết thương, điều hòa nội tiết sinh dục, chống viêm khớp, ... Do ngọn lửa cháy có màu lục đặc biệt nên boron vô định hình được dùng làm pháo hoa. Boron có hai đồng vị là $^{10}\\text{B}$ và $^{11}\\text{B}$, nguyên tử khối trung bình là 10,81. Tính phần trăm số nguyên tử mỗi đồng vị của boron.",
+      "official_solution": "Gọi phần trăm số nguyên tử của đồng vị $^{10}\\text{B}$ là $x\\%$ ($0 < x < 100$).\nPhần trăm số nguyên tử của đồng vị $^{11}\\text{B}$ là $(100 - x)\\%$.\nÁp dụng công thức tính nguyên tử khối trung bình:\n$\\overline{A} = \\frac{10x + 11(100 - x)}{100} = 10,81$\n$\\Leftrightarrow 10x + 1100 - 11x = 1081 \\Leftrightarrow 1100 - x = 1081$\n$\\Rightarrow x = 1100 - 1081 = 19$.\nVậy phần trăm số nguyên tử của $^{10}\\text{B}$ là $19\\%$;\nPhần trăm số nguyên tử của $^{11}\\text{B}$ là $100\\% - 19\\% = 81\\%$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình tính thành phần phần trăm các đồng vị: $\\overline{A} = \\frac{A_1 x + A_2 (100 - x)}{100}$.",
+      "final_answer": "$\\%^{10}\\text{B} = 19\\%;\\ \\%^{11}\\text{B} = 81\\%$.",
+      "strategy_steps": [
+        "Bước 1: Đặt ẩn $x$ là phần trăm của một đồng vị, biểu diễn đồng vị còn lại là $(100 - x)$.",
+        "Bước 2: Thiết lập phương trình theo nguyên tử khối trung bình $\\overline{A} = 10,81$.",
+        "Bước 3: Giải phương trình tìm $x$ và kết luận phần trăm từng đồng vị."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập phương trình một ẩn theo nguyên tử khối trung bình",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập phương trình",
+              "expected_outcome": "Đặt ẩn $x$ và $(100-x)$, viết phương trình $\\frac{10x + 11(100-x)}{100} = 10,81$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải phương trình và kết luận",
+              "expected_outcome": "Giải ra $x = 19\\%$; kết luận $\\%^{10}\\text{B} = 19\\%$ và $\\%^{11}\\text{B} = 81\\%$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Giải sai phương trình bậc nhất dẫn đến $x$ âm hoặc lớn hơn 100."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B02_012",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 2: Nguyên tố hóa học",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-2-12-trang-7-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "cobalt Co-60",
+        "ba đồng vị",
+        "59Co 98%",
+        "nguyên tử khối trung bình 58.982",
+        "hàm lượng Co-60"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 2: Nguyên tố hóa học. Bài tập tự luận cobalt có 3 đồng vị: 59Co (98%), 58Co và 60Co. A_tb = 58,982. Tìm % của Co-60. Lập hệ: x + y = 2 và 58x + 60y = 116,2 => x = 1,9% (58Co) và y = 0,1% (60Co)."
+    },
+    "raw_data": {
+      "raw_problem": "Đồng vị phóng xạ cobalt (Co – 60) phát ra tia $\\gamma$ có khả năng đâm xuyên mạnh, dùng điều trị các khối u ở sâu trong cơ thể. Cobalt có ba đồng vị: $^{59}_{27}\\text{Co}$ (chiếm $98\\%$), $^{58}_{27}\\text{Co}$ và $^{60}_{27}\\text{Co}$; nguyên tử khối trung bình là 58,982. Xác định hàm lượng % của đồng vị phóng xạ Co – 60.",
+      "official_solution": "Gọi phần trăm số nguyên tử của $^{58}_{27}\\text{Co}$ và $^{60}_{27}\\text{Co}$ lần lượt là $x\\%$ và $y\\%$.\nTổng phần trăm của 3 đồng vị là $100\\%$:\n$98 + x + y = 100 \\Leftrightarrow x + y = 2$ (1)\nTheo công thức nguyên tử khối trung bình:\n$\\overline{A} = \\frac{59 \\cdot 98 + 58x + 60y}{100} = 58,982$\n$\\Leftrightarrow 5782 + 58x + 60y = 5898,2 \\Leftrightarrow 58x + 60y = 116,2$ (2)\nTừ (1) suy ra $x = 2 - y$, thay vào (2):\n$58(2 - y) + 60y = 116,2 \\Leftrightarrow 116 + 2y = 116,2 \\Rightarrow 2y = 0,2 \\Rightarrow y = 0,1$.\nThay $y = 0,1$ vào (1) được $x = 1,9$.\nVậy hàm lượng phần trăm của đồng vị phóng xạ $^{60}\\text{Co}$ là $0,1\\%$ (và của $^{58}\\text{Co}$ là $1,9\\%$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hệ phương trình xác định phần trăm các đồng vị: tổng phần trăm $\\sum x_i = 100\\%$ và nguyên tử khối trung bình $\\overline{A} = \\frac{\\sum A_i x_i}{100}$.",
+      "final_answer": "Hàm lượng phần trăm của đồng vị $^{60}\\text{Co}$ là $0,1\\%$.",
+      "strategy_steps": [
+        "Bước 1: Đặt ẩn $x, y$ là phần trăm của 2 đồng vị chưa biết.",
+        "Bước 2: Lập phương trình tổng phần trăm: $x + y = 100 - 98 = 2$.",
+        "Bước 3: Lập phương trình nguyên tử khối trung bình: $58x + 60y = 100 \\cdot 58,982 - 59 \\cdot 98$.",
+        "Bước 4: Giải hệ phương trình và kết luận hàm lượng phần trăm của Co-60."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập và giải hệ phương trình hai ẩn về thành phần đồng vị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập hệ phương trình",
+              "expected_outcome": "Lập đúng hệ $\\begin{cases} x + y = 2 \\\\ 58x + 60y = 116,2 \\end{cases}$ (với $y$ là % của Co-60).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải hệ và kết luận",
+              "expected_outcome": "Giải ra $y = 0,1\\%$ và $x = 1,9\\%$; kết luận hàm lượng Co-60 là $0,1\\%$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa phần trăm của Co-58 và Co-60.",
+        "Quên nhân 100 khi chuyển mẫu số của công thức nguyên tử khối trung bình."
+      ]
+    }
+  }
+]

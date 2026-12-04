@@ -1,0 +1,552 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B07_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 7: Đồ thị độ dịch chuyển – thời gian",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-1-trang-10-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị độ dịch chuyển - thời gian",
+        "chuyển động thẳng đều",
+        "vận tốc",
+        "độ dốc đồ thị"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 7: Đồ thị độ dịch chuyển – thời gian. Bài trắc nghiệm hỏi công thức xác định vận tốc của chuyển động thẳng đều từ đồ thị độ dịch chuyển - thời gian. Phương pháp là lấy độ biến thiên độ dịch chuyển chia cho khoảng thời gian (độ dốc của đồ thị)."
+    },
+    "raw_data": {
+      "raw_problem": "Dựa vào đồ thị độ dịch chuyển - thời gian của một chuyển động thẳng đều có thể xác định được vận tốc của chuyển động bằng công thức",
+      "options": {
+        "A": "$v = \\frac{d_1 + d_2}{t_1 + t_2}$.",
+        "B": "$v = \\frac{d_2 - d_1}{t_2 - t_1}$.",
+        "C": "$v = \\frac{d_1 + d_2}{t_2 - t_1}$.",
+        "D": "$v = \\frac{d_2 - d_1}{t_1 - t_2}$."
+      },
+      "official_solution": "Đáp án đúng là: B. Từ đồ thị độ dịch chuyển – thời gian của một chuyển động thẳng đều có vận tốc: $v = \\frac{d_2 - d_1}{t_2 - t_1} = \\frac{\\Delta d}{\\Delta t}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vận tốc của chuyển động thẳng đều bằng độ dốc của đồ thị độ dịch chuyển - thời gian, tức tỉ số giữa độ biến thiên độ dịch chuyển và khoảng thời gian tương ứng.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $v = \\frac{d_2 - d_1}{t_2 - t_1} = \\frac{\\Delta d}{\\Delta t}$.",
+      "explanation": "Độ dốc của đồ thị $d$-$t$ chính là vận tốc: $v = \\frac{\\Delta d}{\\Delta t} = \\frac{d_2 - d_1}{t_2 - t_1}$.",
+      "common_pitfalls": [
+        "Cộng các độ dịch chuyển hoặc các thời điểm thay vì lấy hiệu.",
+        "Lấy hiệu thời gian theo thứ tự ngược ($t_1 - t_2$) làm sai dấu của vận tốc."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B07_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 7: Đồ thị độ dịch chuyển – thời gian",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-2-trang-10-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị độ dịch chuyển - thời gian",
+        "chuyển động thẳng đều",
+        "đứng yên"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 7: Đồ thị độ dịch chuyển – thời gian. Bài trắc nghiệm đọc đồ thị độ dịch chuyển - thời gian ở Hình 7.1 để xác định các khoảng thời gian vật chuyển động thẳng đều. Phương pháp là nhận ra đoạn thẳng dốc là chuyển động thẳng đều và đoạn nằm ngang là đứng yên."
+    },
+    "raw_data": {
+      "raw_problem": "Theo đồ thị ở Hình 7.1, vật chuyển động thẳng đều trong khoảng thời gian",
+      "options": {
+        "A": "từ $0$ đến $t_2$.",
+        "B": "từ $t_1$ đến $t_2$.",
+        "C": "từ $0$ đến $t_1$ và từ $t_2$ đến $t_3$.",
+        "D": "từ $0$ đến $t_3$."
+      },
+      "official_solution": "Đáp án đúng là: C. - Từ thời điểm 0 đến $t_1$ vật chuyển động thẳng đều theo chiều dương. - Từ $t_1$ đến $t_2$ vật đứng yên vì độ dịch chuyển không đổi. - Từ $t_2$ đến $t_3$ vật chuyển động thẳng đều, theo chiều âm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trên đồ thị độ dịch chuyển - thời gian, đoạn thẳng dốc biểu diễn chuyển động thẳng đều; đoạn nằm ngang biểu diễn vật đứng yên.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: từ $0$ đến $t_1$ và từ $t_2$ đến $t_3$.",
+      "explanation": "Đồ thị là các đoạn thẳng dốc trong khoảng $0 \\to t_1$ (chiều dương) và $t_2 \\to t_3$ (chiều âm); đoạn $t_1 \\to t_2$ nằm ngang nên vật đứng yên.",
+      "common_pitfalls": [
+        "Tính cả đoạn đứng yên ($t_1$ đến $t_2$) vào chuyển động thẳng đều.",
+        "Cho rằng chuyển động thẳng đều chỉ xảy ra theo chiều dương."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B07_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 7: Đồ thị độ dịch chuyển – thời gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-3-trang-11-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị độ dịch chuyển - thời gian",
+        "chuyển động thẳng đều",
+        "nhận dạng đồ thị"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 7: Đồ thị độ dịch chuyển – thời gian. Bài trắc nghiệm chọn cặp đồ thị (trong bốn đồ thị I, II, III, IV) biểu diễn chuyển động thẳng đều. Phương pháp là nhận ra đồ thị d-t của chuyển động thẳng đều là đường thẳng dốc, loại đồ thị nằm ngang và đồ thị cong."
+    },
+    "raw_data": {
+      "raw_problem": "Cặp đồ thị nào ở hình dưới đây là của chuyển động thẳng đều? (Hình vẽ bốn đồ thị độ dịch chuyển - thời gian I, II, III, IV)",
+      "options": {
+        "A": "I và III.",
+        "B": "I và IV.",
+        "C": "II và III.",
+        "D": "II và IV."
+      },
+      "official_solution": "Đáp án đúng là: B. Đồ thị (I) và (IV) biểu diễn chuyển động thẳng đều. Đồ thị (II) có độ dịch chuyển không thay đổi. Đồ thị (III) có vận tốc thay đổi theo thời gian."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuyển động thẳng đều có đồ thị độ dịch chuyển - thời gian là đường thẳng dốc (vận tốc không đổi).",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: I và IV.",
+      "explanation": "Đồ thị (I) và (IV) là đường thẳng dốc nên biểu diễn chuyển động thẳng đều; đồ thị (II) có độ dịch chuyển không đổi (vật đứng yên); đồ thị (III) có vận tốc thay đổi theo thời gian (đường cong).",
+      "common_pitfalls": [
+        "Coi đồ thị nằm ngang (vật đứng yên) là chuyển động thẳng đều.",
+        "Coi đồ thị cong là chuyển động thẳng đều."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B07_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 7: Đồ thị độ dịch chuyển – thời gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-4-trang-11-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình chuyển động",
+        "đồ thị độ dịch chuyển - thời gian",
+        "vận tốc",
+        "độ dốc đồ thị"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 7: Đồ thị độ dịch chuyển – thời gian. Bài trắc nghiệm chọn phương trình chuyển động và độ lớn vận tốc của hai chuyển động có đồ thị ở Hình 7.2. Phương pháp là tính vận tốc bằng độ dốc đồ thị, xác định độ dịch chuyển ban đầu rồi viết d = d0 + vt."
+    },
+    "raw_data": {
+      "raw_problem": "Phương trình chuyển động và độ lớn vận tốc của hai chuyển động có đồ thị ở Hình 7.2 là:",
+      "options": {
+        "A": "$d_1 = 60 - 10t$; $v_1 = 10\\ \\text{km/h}$ và $d_2 = 12t$; $v_2 = 12\\ \\text{km/h}$",
+        "B": "$d_1 = 60 + 10t$; $v_1 = 10\\ \\text{km/h}$ và $d_2 = -10t$; $v_2 = 10\\ \\text{km/h}$",
+        "C": "$d_1 = 60 - 20t$; $v_1 = 20\\ \\text{km/h}$ và $d_2 = 12t$; $v_2 = 12\\ \\text{km/h}$",
+        "D": "$d_1 = -10t$; $v_1 = 10\\ \\text{km/h}$ và $d_2 = 12t$; $v_2 = 12\\ \\text{km/h}$"
+      },
+      "official_solution": "Đáp án đúng là: A. - Vật (1) chuyển động ngược chiều dương, tại $t = 0$ xuất phát từ vị trí có độ dịch chuyển 60 km. Vận tốc = độ dốc của đồ thị $= \\frac{0 - 60}{6 - 0} = -10\\ \\text{km/h}$, độ lớn vận tốc là $10\\ \\text{km/h}$. Phương trình: $d_1 = 60 - 10t$ (km). - Vật (2) xuất phát từ gốc tọa độ, chuyển động theo chiều dương. Vận tốc $= \\frac{60 - 0}{5 - 0} = 12\\ \\text{km/h}$. Phương trình: $d_2 = 12t$ (km)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vận tốc bằng độ dốc của đồ thị độ dịch chuyển - thời gian; phương trình chuyển động thẳng đều có dạng $d = d_0 + vt$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $d_1 = 60 - 10t$, $v_1 = 10\\ \\text{km/h}$; $d_2 = 12t$, $v_2 = 12\\ \\text{km/h}$.",
+      "explanation": "Vật (1): $d_0 = 60\\ \\text{km}$, $v = \\frac{0 - 60}{6 - 0} = -10\\ \\text{km/h}$ nên $d_1 = 60 - 10t$. Vật (2): $d_0 = 0$, $v = \\frac{60 - 0}{5 - 0} = 12\\ \\text{km/h}$ nên $d_2 = 12t$.",
+      "common_pitfalls": [
+        "Bỏ quên dấu âm của vận tốc khi vật chuyển động ngược chiều dương.",
+        "Nhầm độ dịch chuyển ban đầu của vật (1) hoặc tính sai độ dốc.",
+        "Viết độ lớn vận tốc có dấu âm."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B07_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 7: Đồ thị độ dịch chuyển – thời gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-5-trang-11-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị độ dịch chuyển - thời gian",
+        "phương trình chuyển động",
+        "vị trí và thời điểm gặp nhau",
+        "vận tốc"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 7: Đồ thị độ dịch chuyển – thời gian. Bài tập đọc đồ thị độ dịch chuyển - thời gian của ba chuyển động ở Hình 7.3. Yêu cầu tìm vận tốc, viết phương trình chuyển động và xác định vị trí, thời điểm các chuyển động gặp nhau. Phương pháp là dùng độ dốc đồ thị, d = d0 + v(t - t0) và cho các độ dịch chuyển bằng nhau."
+    },
+    "raw_data": {
+      "raw_problem": "Dựa vào đồ thị ở Hình 7.3, xác định: a) Vận tốc của mỗi chuyển động. b) Phương trình của mỗi chuyển động. c) Vị trí và thời điểm các chuyển động gặp nhau.",
+      "official_solution": "a) Vận tốc = độ dốc của đồ thị. $v_1 = \\frac{180 - 0}{3 - 0} = 60\\ \\text{km/h}$; $v_2 = \\frac{0 - 180}{3 - 0} = -60\\ \\text{km/h}$; $v_3 = \\frac{60 - 0}{3 - 0} = 20\\ \\text{km/h}$. b) Ta có biểu thức tính vận tốc $v = \\frac{d - d_0}{t - t_0}$. Phương trình chuyển động có dạng $d = d_0 + v(t - t_0)$. Từ đó: $d_1 = 0 + 60(t - 0) = 60t$ (km); $d_2 = 180 - 60(t - 0) = 180 - 60t$ (km); $d_3 = 0 + 20(t - 0) = 20t$ (km). c) Khi các vật gặp nhau thì các vật có độ dịch chuyển giống nhau. - Vật (I) và (II) gặp nhau: $d_1 = d_2 \\Leftrightarrow 60t = 180 - 60t \\Leftrightarrow t = 1,5\\ \\text{h}$ $\\Rightarrow d_1 = d_2 = 60 \\cdot 1,5 = 90\\ \\text{km}$. Suy ra vật (I) và (II) gặp nhau tại thời điểm 1,5 h, cách điểm khởi hành của (I) 90 km. - Vật (II) và (III) gặp nhau: $d_2 = d_3 \\Leftrightarrow 180 - 60t = 20t \\Leftrightarrow t = 2,25\\ \\text{h}$ $\\Rightarrow d_2 = d_3 = 20 \\cdot 2,25 = 45\\ \\text{km}$. Suy ra vật (II) và (III) gặp nhau tại thời điểm 2 h 15 min, cách điểm khởi hành của (II) 45 km."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vận tốc bằng độ dốc của đồ thị độ dịch chuyển - thời gian; phương trình chuyển động thẳng đều $d = d_0 + v(t - t_0)$; hai vật gặp nhau khi có cùng độ dịch chuyển.",
+      "final_answer": "$a)$ $v_1 = 60\\ \\text{km/h}$, $v_2 = -60\\ \\text{km/h}$, $v_3 = 20\\ \\text{km/h}$; $b)$ $d_1 = 60t$, $d_2 = 180 - 60t$, $d_3 = 20t$ (km, h); $c)$ (I) và (II) gặp nhau lúc $t = 1,5\\ \\text{h}$, cách điểm khởi hành của (I) $90\\ \\text{km}$; (II) và (III) gặp nhau lúc $t = 2,25\\ \\text{h}$ (2 h 15 min), cách điểm khởi hành của (II) $45\\ \\text{km}$.",
+      "strategy_steps": [
+        "Bước 1: Đọc tọa độ các điểm trên đồ thị và tính độ dốc để có vận tốc từng vật.",
+        "Bước 2: Viết phương trình chuyển động $d = d_0 + v(t - t_0)$ cho từng vật.",
+        "Bước 3: Cho $d_1 = d_2$ và $d_2 = d_3$ để tìm thời điểm gặp nhau.",
+        "Bước 4: Thay thời điểm vào phương trình để tìm vị trí gặp nhau."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Độ dốc đồ thị và phương trình chuyển động thẳng đều",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "$v_1 = \\frac{180 - 0}{3 - 0} = 60\\ \\text{km/h}$; $v_2 = \\frac{0 - 180}{3 - 0} = -60\\ \\text{km/h}$ (ngược chiều dương); $v_3 = \\frac{60 - 0}{3 - 0} = 20\\ \\text{km/h}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "$d_1 = 60t$ (km); $d_2 = 180 - 60t$ (km); $d_3 = 20t$ (km) theo dạng $d = d_0 + v(t - t_0)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c: vật (I) và (II)",
+              "expected_outcome": "$60t = 180 - 60t \\Rightarrow t = 1,5\\ \\text{h}$; $d = 60 \\cdot 1,5 = 90\\ \\text{km}$ tính từ điểm khởi hành của (I).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý c: vật (II) và (III)",
+              "expected_outcome": "$180 - 60t = 20t \\Rightarrow t = 2,25\\ \\text{h}$ (2 h 15 min); $d = 20 \\cdot 2,25 = 45\\ \\text{km}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên dấu âm của vận tốc vật (II) chuyển động ngược chiều dương.",
+        "Viết phương trình của vật (II) thành $d_2 = 60t$ vì bỏ độ dịch chuyển ban đầu $180\\ \\text{km}$.",
+        "Đổi 2,25 h thành 2 h 25 min."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B07_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 7: Đồ thị độ dịch chuyển – thời gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-6-trang-11-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "xe đuổi kịp nhau",
+        "phương trình chuyển động",
+        "đồ thị độ dịch chuyển - thời gian",
+        "chuyển động thẳng đều"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 7: Đồ thị độ dịch chuyển – thời gian. Bài tập xe máy xuất phát từ A lúc 6 giờ với 40 km/h, ô tô xuất phát từ B lúc 8 giờ với 80 km/h cùng chiều, AB = 20 km. Yêu cầu xác định vị trí và thời điểm ô tô đuổi kịp xe máy bằng công thức và bằng đồ thị. Phương pháp là chọn gốc tọa độ, mốc thời gian, viết hai phương trình chuyển động và cho độ dịch chuyển bằng nhau."
+    },
+    "raw_data": {
+      "raw_problem": "Một xe máy xuất phát từ A lúc 6 giờ chạy thẳng tới B với vận tốc không đổi $40\\ \\text{km/h}$. Một ô tô xuất phát từ B lúc 8 giờ chạy với vận tốc không đổi $80\\ \\text{km/h}$ theo cùng hướng với xe máy. Biết khoảng cách $AB = 20\\ \\text{km}$. Chọn thời điểm 6 giờ là mốc thời gian, chiều từ A đến B là chiều dương. Xác định vị trí và thời điểm ô tô đuổi kịp xe máy bằng công thức và bằng đồ thị.",
+      "official_solution": "Chọn gốc tọa độ trùng với vị trí xuất phát của xe máy (điểm A). Mốc thời gian ở thời điểm 6 giờ. Phương trình chuyển động: xe máy $d_1 = v_1 t = 40t$; ô tô $d_2 = 20 + 80(t - 2) = 80t - 140$. - Ở đồ thị, ô tô và xe máy gặp nhau tại điểm M có $d_M = 140\\ \\text{km}$ và $t_M = 3,5\\ \\text{h}$. - Kiểm tra bằng phương trình chuyển động: khi hai xe gặp nhau $d_1 = d_2 \\Rightarrow 40t = 80t - 140 \\Rightarrow t = 3,5\\ \\text{h}$. Từ đó tính được: thời điểm hai xe gặp nhau là $3,5\\ \\text{h} + 6\\ \\text{h} = 9,5\\ \\text{h}$. Địa điểm gặp nhau cách điểm khởi hành của xe máy $d_1 = 140\\ \\text{km}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hai xe gặp nhau khi có cùng độ dịch chuyển; giao điểm của hai đồ thị độ dịch chuyển - thời gian cho thời điểm và vị trí gặp nhau.",
+      "final_answer": "Hai xe gặp nhau lúc $9,5\\ \\text{h}$ (sau mốc 6 giờ là $3,5\\ \\text{h}$), tại vị trí cách A $140\\ \\text{km}$.",
+      "strategy_steps": [
+        "Bước 1: Chọn gốc tọa độ tại A, chiều dương từ A đến B, mốc thời gian lúc 6 giờ.",
+        "Bước 2: Viết phương trình chuyển động của xe máy và của ô tô (ô tô xuất phát muộn 2 h từ vị trí cách A 20 km).",
+        "Bước 3: Giải $d_1 = d_2$ để tìm thời điểm gặp nhau.",
+        "Bước 4: Vẽ hai đồ thị trên cùng hệ trục, xác định giao điểm để kiểm tra kết quả."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương trình chuyển động kết hợp đồ thị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chọn hệ quy chiếu và viết phương trình",
+              "expected_outcome": "Gốc tọa độ tại A, mốc thời gian 6 giờ: xe máy $d_1 = 40t$; ô tô $d_2 = 20 + 80(t - 2) = 80t - 140$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải bằng công thức",
+              "expected_outcome": "$d_1 = d_2 \\Rightarrow 40t = 80t - 140 \\Rightarrow t = 3,5\\ \\text{h}$, tức lúc $9,5\\ \\text{h}$; $d_1 = 40 \\cdot 3,5 = 140\\ \\text{km}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải bằng đồ thị",
+              "expected_outcome": "Vẽ đồ thị $d_1$ (qua gốc, dốc $40\\ \\text{km/h}$) và $d_2$ (xuất phát tại $t = 2\\ \\text{h}$, $d = 20\\ \\text{km}$, dốc $80\\ \\text{km/h}$); giao điểm M có $t_M = 3,5\\ \\text{h}$ và $d_M = 140\\ \\text{km}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên rằng ô tô xuất phát muộn hơn xe máy 2 h nên viết $d_2 = 20 + 80t$.",
+        "Không cộng mốc 6 giờ để ra thời điểm 9,5 h.",
+        "Nhầm vị trí gặp nhau tính từ B với tính từ A."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B07_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 7: Đồ thị độ dịch chuyển – thời gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-7-trang-12-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị độ dịch chuyển - thời gian",
+        "tốc độ trung bình",
+        "vận tốc trung bình",
+        "mô tả chuyển động"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 7: Đồ thị độ dịch chuyển – thời gian. Bài tập mô tả chuyển động thẳng theo đồ thị độ dịch chuyển - thời gian ở Hình 7.4 và tính tốc độ, vận tốc trong bốn khoảng thời gian. Phương pháp là chia đồ thị thành từng đoạn, tốc độ bằng quãng đường chia thời gian, vận tốc bằng độ dịch chuyển chia thời gian."
+    },
+    "raw_data": {
+      "raw_problem": "Đồ thị độ dịch chuyển - thời gian của một chuyển động thẳng được vẽ trong Hình 7.4. a) Hãy mô tả chuyển động. b) Xác định tốc độ và vận tốc của chuyển động trong các khoảng thời gian: - Từ 0 đến 0,5 giờ. - Từ 0,5 đến 2,5 giờ. - Từ 0 đến 3,25 giờ. - Từ 0 đến 5,5 giờ.",
+      "official_solution": "a) Dựa vào đồ thị. - Từ 0 đến 0,5 giờ: vật chuyển động thẳng đều theo chiều dương. - Từ 0,5 đến 3,25 giờ: vật chuyển động thẳng đều theo chiều âm. - Từ 3,25 đến 4,25 giờ: vật đứng yên. - Từ 4,25 đến 5,5 giờ: vật chuyển động thẳng đều theo chiều dương. b) Từ 0 h đến 0,5 h: $\\nu = v = 160\\ \\text{km/h}$. - Từ 0,5 h đến 2,5 h: tốc độ $\\nu = \\frac{80}{2,5 - 0,5} = 40\\ \\text{km/h}$; vận tốc $v = \\frac{0 - 80}{2,5 - 0,5} = -40\\ \\text{km/h}$. - Từ 0 h đến 3,25 h: tốc độ $\\nu = \\frac{80 + 80 + 30}{3,25} \\approx 58,5\\ \\text{km/h}$; vận tốc $v = \\frac{-30 - 0}{3,25} \\approx -9,2\\ \\text{km/h}$. - Từ 0 h đến 5,5 h: tốc độ $\\nu = \\frac{80 + 80 + 30 + 30 + 80}{5,5} \\approx 54,5\\ \\text{km/h}$; vận tốc $v = \\frac{80 - 0}{5,5} \\approx 14,5\\ \\text{km/h}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tốc độ trung bình bằng tổng quãng đường chia thời gian; vận tốc trung bình bằng độ dịch chuyển chia thời gian (có dấu). Đoạn nằm ngang trên đồ thị là vật đứng yên.",
+      "final_answer": "$a)$ Từ 0 đến 0,5 h: thẳng đều chiều dương; từ 0,5 đến 3,25 h: thẳng đều chiều âm; từ 3,25 đến 4,25 h: đứng yên; từ 4,25 đến 5,5 h: thẳng đều chiều dương. $b)$ 0-0,5 h: $\\nu = v = 160\\ \\text{km/h}$; 0,5-2,5 h: $\\nu = 40\\ \\text{km/h}$, $v = -40\\ \\text{km/h}$; 0-3,25 h: $\\nu \\approx 58,5\\ \\text{km/h}$, $v \\approx -9,2\\ \\text{km/h}$; 0-5,5 h: $\\nu \\approx 54,5\\ \\text{km/h}$, $v \\approx 14,5\\ \\text{km/h}$.",
+      "strategy_steps": [
+        "Bước 1: Chia đồ thị thành các đoạn thẳng và mô tả từng đoạn.",
+        "Bước 2: Tính tốc độ và vận tốc trong 0-0,5 h và 0,5-2,5 h.",
+        "Bước 3: Tính quãng đường và độ dịch chuyển cho 0-3,25 h rồi chia cho thời gian.",
+        "Bước 4: Tính quãng đường và độ dịch chuyển cho 0-5,5 h rồi chia cho thời gian."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích đồ thị theo từng đoạn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Mô tả đúng bốn giai đoạn: 0-0,5 h thẳng đều chiều dương; 0,5-3,25 h thẳng đều chiều âm; 3,25-4,25 h đứng yên; 4,25-5,5 h thẳng đều chiều dương.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b: từ 0 đến 0,5 giờ",
+              "expected_outcome": "Không đổi chiều nên $\\nu = v = 160\\ \\text{km/h}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý b: từ 0,5 đến 2,5 giờ",
+              "expected_outcome": "$\\nu = \\frac{80}{2} = 40\\ \\text{km/h}$; $v = \\frac{0 - 80}{2} = -40\\ \\text{km/h}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý b: từ 0 đến 3,25 giờ",
+              "expected_outcome": "Quãng đường $80 + 80 + 30 = 190\\ \\text{km}$ nên $\\nu \\approx 58,5\\ \\text{km/h}$; độ dịch chuyển $-30\\ \\text{km}$ nên $v \\approx -9,2\\ \\text{km/h}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Kiểm tra ý b: từ 0 đến 5,5 giờ",
+              "expected_outcome": "Quãng đường $80 + 80 + 30 + 30 + 80 = 300\\ \\text{km}$ nên $\\nu \\approx 54,5\\ \\text{km/h}$; độ dịch chuyển $80\\ \\text{km}$ nên $v \\approx 14,5\\ \\text{km/h}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng độ dịch chuyển thay cho quãng đường khi tính tốc độ trung bình.",
+        "Quên dấu âm của vận tốc khi vật chuyển động ngược chiều dương.",
+        "Coi đoạn đứng yên là không tính vào thời gian chuyển động."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B07_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 7: Đồ thị độ dịch chuyển – thời gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-8-trang-12-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị độ dịch chuyển - thời gian",
+        "chuyển động thẳng đều",
+        "phương trình chuyển động",
+        "vị trí và thời điểm gặp nhau"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 7: Đồ thị độ dịch chuyển – thời gian. Bài tập đọc đồ thị Hình 7.5 của ba vật: phân biệt chuyển động thẳng đều và không đều, tính vận tốc, lập phương trình và xác định vị trí, thời điểm gặp nhau của vật (I) và (II). Phương pháp là dùng độ dốc đồ thị và cho độ dịch chuyển bằng nhau."
+    },
+    "raw_data": {
+      "raw_problem": "Hình 7.5 vẽ đồ thị chuyển động của ba vật. a) Vật nào chuyển động thẳng đều, vật nào chuyển động không đều? b) Tính vận tốc của vật (I) và (II). c) Lập phương trình chuyển động của vật (I) và (II). d) Xác định vị trí và thời điểm vật (I) gặp vật (II).",
+      "official_solution": "a) (I) và (II) chuyển động thẳng đều vì có đồ thị độ dịch chuyển - thời gian là đường thẳng. (III) là chuyển động thẳng không đều vì đồ thị độ dịch chuyển - thời gian là đường cong. b) Vận tốc = độ dốc của đồ thị. Vật 1: $v_{(I)} = \\frac{40 - 0}{4 - 0} = 10\\ \\text{m/s}$. Vật 2: $v_{(II)} = \\frac{0 - 40}{8 - 0} = -5\\ \\text{m/s}$. c) Phương trình chuyển động có dạng $d = d_0 + v(t - t_0)$. Vật 1: $d_{(I)} = 0 + 10(t - 0) = 10t$ (m). Vật 2: $d_{(II)} = 40 - 5(t - 0) = 40 - 5t$ (m). d) Vật (I) và (II) gặp nhau: $d_{(I)} = d_{(II)} \\Leftrightarrow 10t = 40 - 5t \\Leftrightarrow t \\approx 2,67\\ \\text{s}$ $\\Rightarrow d = 10 \\cdot 2,67 \\approx 26,7\\ \\text{m}$. Vị trí gặp nhau cách điểm khởi hành của (I) là $26,7\\ \\text{m}$ tại thời điểm $2,67\\ \\text{s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuyển động thẳng đều có đồ thị $d$-$t$ là đường thẳng; vận tốc bằng độ dốc; hai vật gặp nhau khi có cùng độ dịch chuyển.",
+      "final_answer": "$a)$ (I) và (II) thẳng đều, (III) không đều; $b)$ $v_{(I)} = 10\\ \\text{m/s}$, $v_{(II)} = -5\\ \\text{m/s}$; $c)$ $d_{(I)} = 10t$, $d_{(II)} = 40 - 5t$ (m, s); $d)$ gặp nhau lúc $t \\approx 2,67\\ \\text{s}$, cách điểm khởi hành của (I) khoảng $26,7\\ \\text{m}$.",
+      "strategy_steps": [
+        "Bước 1: Nhận dạng đồ thị đường thẳng (thẳng đều) và đường cong (không đều).",
+        "Bước 2: Tính vận tốc (I), (II) bằng độ dốc.",
+        "Bước 3: Viết phương trình chuyển động từ $d_0$ và $v$.",
+        "Bước 4: Giải $d_{(I)} = d_{(II)}$ để tìm thời điểm và vị trí gặp nhau."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Độ dốc đồ thị và phương trình chuyển động thẳng đều",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "(I) và (II) có đồ thị là đường thẳng nên chuyển động thẳng đều; (III) có đồ thị là đường cong nên chuyển động không đều.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "$v_{(I)} = \\frac{40 - 0}{4 - 0} = 10\\ \\text{m/s}$; $v_{(II)} = \\frac{0 - 40}{8 - 0} = -5\\ \\text{m/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "$d_{(I)} = 10t$ (m); $d_{(II)} = 40 - 5t$ (m).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý d",
+              "expected_outcome": "$10t = 40 - 5t \\Rightarrow t \\approx 2,67\\ \\text{s}$; $d \\approx 26,7\\ \\text{m}$ cách điểm khởi hành của (I).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho rằng đồ thị cong cũng là chuyển động thẳng đều.",
+        "Bỏ dấu âm của vận tốc vật (II).",
+        "Viết phương trình vật (II) thiếu độ dịch chuyển ban đầu $40\\ \\text{m}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B07_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 7: Đồ thị độ dịch chuyển – thời gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-9-trang-12-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hai người đi bộ gặp nhau",
+        "phương trình chuyển động",
+        "đồ thị độ dịch chuyển - thời gian",
+        "chuyển động thẳng đều"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 7: Đồ thị độ dịch chuyển – thời gian. Bài tập hai người đi bộ từ hai đầu đoạn đường AB dài 10 km đi đến gặp nhau, người ở A đi trước 0,5 h, gặp nhau khi người ở B đi được 1 h, hai người đi nhanh như nhau. Yêu cầu tính vận tốc, viết phương trình, vẽ đồ thị và xác định vị trí, thời điểm gặp nhau. Phương pháp là chọn hệ quy chiếu và dùng s1 + s2 = AB."
+    },
+    "raw_data": {
+      "raw_problem": "Hai người ở hai đầu một đoạn đường thẳng AB dài $10\\ \\text{km}$ đi bộ đến gặp nhau. Người ở A đi trước người ở B $0,5\\ \\text{h}$. Sau khi người ở B đi được $1\\ \\text{h}$ thì hai người gặp nhau. Biết hai người đi nhanh như nhau. a) Tính vận tốc của hai người. b) Viết phương trình chuyển động của hai người. c) Vẽ đồ thị độ dịch chuyển - thời gian cho chuyển động của hai người trên cùng một hệ trục toạ độ. d) Xác định vị trí và thời điểm hai người gặp nhau.",
+      "official_solution": "Chọn gốc toạ độ tại A, chiều dương từ A đến B, gốc thời gian là lúc người ở A xuất phát. Vì hai người đi nhanh như nhau nên vận tốc chuyển động của hai người có độ lớn bằng nhau. Theo bài ra, khi hai người gặp nhau thì người xuất phát từ B đi được 1 h và người xuất phát từ A đi được 1,5 h. Ta có: $s_1 + s_2 = s \\Leftrightarrow 1,5v + v = 10 \\Rightarrow v = 4\\ \\text{km/h}$. a) Vì chọn chiều dương từ A đến B nên vận tốc của người xuất phát từ A là $v_1 = 4\\ \\text{km/h}$, vận tốc của người xuất phát từ B là $v_2 = -4\\ \\text{km/h}$. b) Phương trình chuyển động của người xuất phát từ A: $d_A = 4t$ (km). Phương trình chuyển động của người xuất phát từ B: $d_B = 10 - 4(t - 0,5)$ (km). c) Đồ thị độ dịch chuyển - thời gian của hai chuyển động (hai đoạn thẳng cắt nhau tại điểm có $t = 1,5\\ \\text{h}$, $d = 6\\ \\text{km}$). d) Hai người gặp nhau sau khi người xuất phát từ A đi được 1,5 h tại vị trí cách A một khoảng $d_A = 4 \\cdot 1,5 = 6\\ \\text{km}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hai người chuyển động ngược chiều gặp nhau khi tổng quãng đường hai người đi được bằng AB; chọn hệ quy chiếu để viết phương trình chuyển động có dấu của vận tốc.",
+      "final_answer": "$a)$ $v_1 = 4\\ \\text{km/h}$, $v_2 = -4\\ \\text{km/h}$; $b)$ $d_A = 4t$, $d_B = 10 - 4(t - 0,5)$ (km, h); $c)$ hai đoạn thẳng cắt nhau tại $t = 1,5\\ \\text{h}$, $d = 6\\ \\text{km}$; $d)$ gặp nhau lúc $t = 1,5\\ \\text{h}$ (tính từ lúc A xuất phát), cách A $6\\ \\text{km}$.",
+      "strategy_steps": [
+        "Bước 1: Chọn gốc tọa độ tại A, chiều dương từ A đến B, gốc thời gian lúc A xuất phát.",
+        "Bước 2: Lập $s_1 + s_2 = 10\\ \\text{km}$ với thời gian đi của A là 1,5 h và của B là 1 h để tìm $v$.",
+        "Bước 3: Viết phương trình chuyển động của A và B (B xuất phát muộn 0,5 h).",
+        "Bước 4: Vẽ đồ thị và xác định giao điểm để có vị trí, thời điểm gặp nhau."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Chọn hệ quy chiếu và lập phương trình chuyển động",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Khi gặp nhau, A đi 1,5 h, B đi 1 h: $1,5v + v = 10 \\Rightarrow v = 4\\ \\text{km/h}$; $v_A = 4\\ \\text{km/h}$, $v_B = -4\\ \\text{km/h}$ (ngược chiều dương).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "$d_A = 4t$ (km); $d_B = 10 - 4(t - 0,5)$ (km).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "Vẽ hai đoạn thẳng: $d_A$ đi lên từ gốc; $d_B$ bắt đầu từ $d = 10\\ \\text{km}$ tại $t = 0,5\\ \\text{h}$ đi xuống; hai đường cắt nhau tại $t = 1,5\\ \\text{h}$, $d = 6\\ \\text{km}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý d",
+              "expected_outcome": "Gặp nhau lúc $t = 1,5\\ \\text{h}$ sau khi A xuất phát, tại vị trí cách A $d_A = 4 \\cdot 1,5 = 6\\ \\text{km}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy thời gian đi của B là 1,5 h hoặc của A là 1 h.",
+        "Viết $d_B = 10 - 4t$ mà quên độ trễ 0,5 h.",
+        "Quên dấu âm vận tốc của người đi từ B."
+      ]
+    }
+  }
+]

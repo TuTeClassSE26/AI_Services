@@ -1,0 +1,660 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B18_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 18: Lũy thừa với số mũ thực",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-1-trang-6-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tính lũy thừa",
+        "số mũ hữu tỉ",
+        "căn bậc n",
+        "lũy thừa với số mũ âm"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 18: Lũy thừa với số mũ thực. Bài 6.1: Tính: a) căn bậc ba của (-27); b) 25^(3/2); c) 32^(-2/5); d) (27/8)^(2/3)."
+    },
+    "raw_data": {
+      "raw_problem": "Tính:\n$a)$ $\\sqrt[3]{-27}$;\n$b)$ $25^{\\frac{3}{2}}$;\n$c)$ $32^{-\\frac{2}{5}}$;\n$d)$ $\\left(\\frac{27}{8}\\right)^{\\frac{2}{3}}$.",
+      "official_solution": "a) $\\sqrt[3]{-27} = \\sqrt[3]{(-3)^3} = -3$.\n\nb) $25^{\\frac{3}{2}} = \\left(5^2\\right)^{\\frac{3}{2}} = 5^{2 \\cdot \\frac{3}{2}} = 5^3 = 125$.\n\nc) $32^{-\\frac{2}{5}} = \\left(2^5\\right)^{-\\frac{2}{5}} = 2^{5 \\cdot \\left(-\\frac{2}{5}\\right)} = 2^{-2} = \\frac{1}{2^2} = \\frac{1}{4}$.\n\nd) $\\left(\\frac{27}{8}\\right)^{\\frac{2}{3}} = \\left[\\left(\\frac{3}{2}\\right)^3\\right]^{\\frac{2}{3}} = \\left(\\frac{3}{2}\\right)^{3 \\cdot \\frac{2}{3}} = \\left(\\frac{3}{2}\\right)^2 = \\frac{9}{4}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa và tính chất của căn bậc số học, lũy thừa với số mũ hữu tỉ $a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$ và lũy thừa với số mũ âm $a^{-m} = \\frac{1}{a^m}$.",
+      "final_answer": "$a)$ $-3$; $b)$ $125$; $c)$ $\\frac{1}{4}$; $d)$ $\\frac{9}{4}$",
+      "strategy_steps": [
+        "Ý a: Đưa -27 về (-3)^3 và rút gọn căn bậc 3.",
+        "Ý b: Viết 25 = 5^2 rồi nhân số mũ.",
+        "Ý c: Viết 32 = 2^5, nhân số mũ thành 2^(-2) rồi chuyển về phân số.",
+        "Ý d: Viết 27/8 = (3/2)^3 rồi nhân số mũ."
+      ],
+      "methods": [
+        {
+          "method_name": "Biến đổi về cơ số nguyên tố và áp dụng tính chất lũy thừa",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính câu a",
+              "sub_question": "a",
+              "step_description": "Tính căn bậc 3 của -27 bằng -3",
+              "expected_outcome": "$\\sqrt[3]{-27} = -3$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính câu b",
+              "sub_question": "b",
+              "step_description": "Biến đổi 25^(3/2) = 5^3 = 125",
+              "expected_outcome": "$25^{\\frac{3}{2}} = 125$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính câu c",
+              "sub_question": "c",
+              "step_description": "Biến đổi 32^(-2/5) = 2^(-2) = 1/4",
+              "expected_outcome": "$32^{-\\frac{2}{5}} = \\frac{1}{4}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính câu d",
+              "sub_question": "d",
+              "step_description": "Biến đổi (27/8)^(2/3) = (3/2)^2 = 9/4",
+              "expected_outcome": "$\\left(\\frac{27}{8}\\right)^{\\frac{2}{3}} = \\frac{9}{4}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên dấu âm ở câu a hoặc nhầm sang căn bậc hai.",
+        "Nhầm số mũ âm $2^{-2} = -4$ thay vì $\\frac{1}{4}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B18_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 18: Lũy thừa với số mũ thực",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-2-trang-6-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "so sánh cơ số với 1",
+        "tính đơn điệu của lũy thừa",
+        "a^alpha so sánh với a^beta"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 18: Lũy thừa với số mũ thực. Bài 6.2: So sánh cơ số a (a > 0) với 1, biết: a) a^(3/4) > a^(5/6); b) a^(11/6) < a^(15/8)."
+    },
+    "raw_data": {
+      "raw_problem": "So sánh cơ số $a$ ($a > 0$) với $1$, biết rằng:\n$a)$ $a^{\\frac{3}{4}} > a^{\\frac{5}{6}}$;\n$b)$ $a^{\\frac{11}{6}} < a^{\\frac{15}{8}}$.",
+      "official_solution": "a) Quy đồng mẫu số: $\\frac{3}{4} = \\frac{9}{12}$ và $\\frac{5}{6} = \\frac{10}{12}$.\nVì $\\frac{9}{12} < \\frac{10}{12}$ nên $\\frac{3}{4} < \\frac{5}{6}$.\nTheo giả thiết $a^{\\frac{3}{4}} > a^{\\frac{5}{6}}$, bất đẳng thức đổi chiều so với số mũ, do đó $0 < a < 1$.\n\nb) Quy đồng mẫu số: $\\frac{11}{6} = \\frac{44}{24}$ và $\\frac{15}{8} = \\frac{45}{24}$.\nVì $\\frac{44}{24} < \\frac{45}{24}$ nên $\\frac{11}{6} < \\frac{15}{8}$.\nTheo giả thiết $a^{\\frac{11}{6}} < a^{\\frac{15}{8}}$, bất đẳng thức cùng chiều so với số mũ, do đó $a > 1$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất so sánh hai lũy thừa cùng cơ số: Với $\\alpha < \\beta$, nếu $a^\\alpha > a^\\beta$ thì $0 < a < 1$; nếu $a^\\alpha < a^\\beta$ thì $a > 1$.",
+      "final_answer": "$a)$ $0 < a < 1$; $b)$ $a > 1$",
+      "strategy_steps": [
+        "So sánh hai số mũ bằng cách quy đồng mẫu số.",
+        "Đối chiếu chiều bất đẳng thức của lũy thừa với chiều bất đẳng thức của số mũ để kết luận cơ số lớn hơn hay nhỏ hơn 1."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tính chất đơn điệu của hàm lũy thừa",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "So sánh cơ số ở câu a",
+              "sub_question": "a",
+              "step_description": "Chỉ ra 3/4 < 5/6 nhưng a^(3/4) > a^(5/6) nên 0 < a < 1",
+              "expected_outcome": "$0 < a < 1$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "So sánh cơ số ở câu b",
+              "sub_question": "b",
+              "step_description": "Chỉ ra 11/6 < 15/8 và a^(11/6) < a^(15/8) cùng chiều nên a > 1",
+              "expected_outcome": "$a > 1$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quy đồng sai mẫu số dẫn đến so sánh số mũ sai.",
+        "Nhầm lẫn quy tắc: đổi chiều thì cơ số nhỏ hơn 1, cùng chiều thì cơ số lớn hơn 1."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B18_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 18: Lũy thừa với số mũ thực",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-3-trang-6-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "rút gọn biểu thức chứa căn",
+        "căn bậc n của lũy thừa",
+        "nhân hai căn cùng bậc"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 18: Lũy thừa với số mũ thực. Bài 6.3: Rút gọn các biểu thức: a) căn bậc 5 của (32 x^15 y^20); b) 6 * căn bậc 3 của (9x^2) * 3 * căn bậc 3 của (24x)."
+    },
+    "raw_data": {
+      "raw_problem": "Rút gọn các biểu thức sau:\n$a)$ $\\sqrt[5]{32x^{15}y^{20}}$;\n$b)$ $6\\sqrt[3]{9x^2} \\cdot 3\\sqrt[3]{24x}$.",
+      "official_solution": "a) Ta có:\n$\\sqrt[5]{32x^{15}y^{20}} = \\sqrt[5]{2^5 \\cdot \\left(x^3\\right)^5 \\cdot \\left(y^4\\right)^5} = \\sqrt[5]{\\left(2x^3y^4\\right)^5} = 2x^3y^4$.\n\nb) Ta có:\n$6\\sqrt[3]{9x^2} \\cdot 3\\sqrt[3]{24x} = (6 \\cdot 3) \\sqrt[3]{9x^2 \\cdot 24x} = 18\\sqrt[3]{216x^3} = 18\\sqrt[3]{6^3x^3} = 18 \\cdot 6x = 108x$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất căn bậc $n$: $\\sqrt[n]{a \\cdot b} = \\sqrt[n]{a} \\cdot \\sqrt[n]{b}$ và $\\sqrt[n]{a^n} = a$ (khi $n$ lẻ).",
+      "final_answer": "$a)$ $2x^3y^4$; $b)$ $108x$",
+      "strategy_steps": [
+        "Ý a: Tách các thừa số dưới căn về lũy thừa bậc 5 rồi rút căn.",
+        "Ý b: Nhân hệ số ngoài căn với nhau, nhân hai biểu thức dưới căn bậc 3 với nhau rồi rút căn."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tính chất của căn bậc n",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Rút gọn câu a",
+              "sub_question": "a",
+              "step_description": "Biến đổi 32x^15 y^20 = (2x^3 y^4)^5 và rút gọn được 2x^3 y^4",
+              "expected_outcome": "$\\sqrt[5]{32x^{15}y^{20}} = 2x^3y^4$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Rút gọn câu b",
+              "sub_question": "b",
+              "step_description": "Nhân hệ số 6*3 = 18 và căn bậc 3 của 216x^3 = 6x, tính được 108x",
+              "expected_outcome": "$6\\sqrt[3]{9x^2} \\cdot 3\\sqrt[3]{24x} = 108x$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chia nhầm số mũ (ví dụ lấy 15 chia 5 thành 5).",
+        "Quên nhân các hệ số bên ngoài căn $6 \\cdot 3 = 18$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B18_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 18: Lũy thừa với số mũ thực",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-4-trang-6-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "rút gọn căn thức đồng dạng",
+        "đưa thừa số ra ngoài căn",
+        "căn bậc ba"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 18: Lũy thừa với số mũ thực. Bài 6.4: Rút gọn các biểu thức: a) 2*sqrt(12) - 3*sqrt(27) + 2*sqrt(48); b) 8xy - sqrt(25x^2 y^2) + căn bậc 3 của (8x^3 y^3) với x > 0, y > 0."
+    },
+    "raw_data": {
+      "raw_problem": "Rút gọn các biểu thức sau:\n$a)$ $2\\sqrt{12} - 3\\sqrt{27} + 2\\sqrt{48}$;\n$b)$ $8xy - \\sqrt{25x^2y^2} + \\sqrt[3]{8x^3y^3}$ ($x > 0, y > 0$).",
+      "official_solution": "a) Ta có:\n$2\\sqrt{12} - 3\\sqrt{27} + 2\\sqrt{48} = 2\\sqrt{2^2 \\cdot 3} - 3\\sqrt{3^2 \\cdot 3} + 2\\sqrt{4^2 \\cdot 3}$\n$= 2 \\cdot 2\\sqrt{3} - 3 \\cdot 3\\sqrt{3} + 2 \\cdot 4\\sqrt{3}$\n$= 4\\sqrt{3} - 9\\sqrt{3} + 8\\sqrt{3} = (4 - 9 + 8)\\sqrt{3} = 3\\sqrt{3}$.\n\nb) Với $x > 0, y > 0$, ta có:\n$8xy - \\sqrt{25x^2y^2} + \\sqrt[3]{8x^3y^3} = 8xy - \\sqrt{(5xy)^2} + \\sqrt[3]{(2xy)^3}$\n$= 8xy - 5xy + 2xy = (8 - 5 + 2)xy = 5xy$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đưa thừa số ra ngoài dấu căn bậc hai và căn bậc ba, cộng trừ các căn thức đồng dạng.",
+      "final_answer": "$a)$ $3\\sqrt{3}$; $b)$ $5xy$",
+      "strategy_steps": [
+        "Ý a: Đưa các thừa số chính phương 4, 9, 16 ra ngoài căn bậc hai và thu gọn.",
+        "Ý b: Rút căn bậc hai $\\sqrt{25x^2y^2} = 5xy$ (do x, y > 0) và căn bậc ba $\\sqrt[3]{8x^3y^3} = 2xy$, sau đó cộng trừ đơn thức đồng dạng."
+      ],
+      "methods": [
+        {
+          "method_name": "Đưa thừa số ra ngoài căn và thu gọn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Rút gọn câu a",
+              "sub_question": "a",
+              "step_description": "Đưa thừa số ra ngoài căn và thu gọn được 3*sqrt(3)",
+              "expected_outcome": "$2\\sqrt{12} - 3\\sqrt{27} + 2\\sqrt{48} = 3\\sqrt{3}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Rút gọn câu b",
+              "sub_question": "b",
+              "step_description": "Rút căn bậc hai và căn bậc ba rồi thu gọn được 5xy",
+              "expected_outcome": "$8xy - \\sqrt{25x^2y^2} + \\sqrt[3]{8x^3y^3} = 5xy$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên nhân với hệ số đã có sẵn ngoài căn (ví dụ đưa 2 ra ngoài thì phải nhân với 2 thành 4).",
+        "Quên điều kiện x > 0, y > 0 khi khai căn bậc hai."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B18_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 18: Lũy thừa với số mũ thực",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-5-trang-6-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "lũy thừa với số mũ vô tỉ",
+        "tính chất lũy thừa",
+        "nhân chia lũy thừa cùng cơ số"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 18: Lũy thừa với số mũ thực. Bài 6.5: Cho a > 0. Rút gọn: a) (a^sqrt(6))^sqrt(24); b) a^sqrt(2) * (1/a)^(sqrt(2)-1); c) a^(-sqrt(3)) : a^((sqrt(3)-1)^2); d) căn bậc 3 của a * căn bậc 4 của a * căn bậc 12 của a^5."
+    },
+    "raw_data": {
+      "raw_problem": "Cho $a$ là số thực dương. Rút gọn các biểu thức sau:\n$a)$ $\\left(a^{\\sqrt{6}}\\right)^{\\sqrt{24}}$;\n$b)$ $a^{\\sqrt{2}}\\left(\\frac{1}{a}\\right)^{\\sqrt{2} - 1}$;\n$c)$ $a^{-\\sqrt{3}} : a^{(\\sqrt{3} - 1)^2}$;\n$d)$ $\\sqrt[3]{a} \\cdot \\sqrt[4]{a} \\cdot \\sqrt[12]{a^5}$.",
+      "official_solution": "a) $\\left(a^{\\sqrt{6}}\\right)^{\\sqrt{24}} = a^{\\sqrt{6} \\cdot \\sqrt{24}} = a^{\\sqrt{144}} = a^{12}$.\n\nb) $a^{\\sqrt{2}}\\left(\\frac{1}{a}\\right)^{\\sqrt{2} - 1} = a^{\\sqrt{2}} \\cdot a^{-(\\sqrt{2} - 1)} = a^{\\sqrt{2} + 1 - \\sqrt{2}} = a^1 = a$.\n\nc) Ta có $(\\sqrt{3} - 1)^2 = 3 - 2\\sqrt{3} + 1 = 4 - 2\\sqrt{3}$.\nDo đó:\n$a^{-\\sqrt{3}} : a^{(\\sqrt{3} - 1)^2} = a^{-\\sqrt{3} - (4 - 2\\sqrt{3})} = a^{-\\sqrt{3} - 4 + 2\\sqrt{3}} = a^{\\sqrt{3} - 4}$.\n\nd) Chuyển các căn thức về lũy thừa số mũ hữu tỉ:\n$\\sqrt[3]{a} \\cdot \\sqrt[4]{a} \\cdot \\sqrt[12]{a^5} = a^{\\frac{1}{3}} \\cdot a^{\\frac{1}{4}} \\cdot a^{\\frac{5}{12}} = a^{\\frac{1}{3} + \\frac{1}{4} + \\frac{5}{12}} = a^{\\frac{4 + 3 + 5}{12}} = a^{\\frac{12}{12}} = a$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các quy tắc tính lũy thừa với số mũ thực: $\\left(a^\\alpha\\right)^\\beta = a^{\\alpha\\beta}$, $a^\\alpha \\cdot a^\\beta = a^{\\alpha+\\beta}$, $a^\\alpha : a^\\beta = a^{\\alpha-\\beta}$, $\\sqrt[n]{a^m} = a^{\\frac{m}{n}}$.",
+      "final_answer": "$a)$ $a^{12}$; $b)$ $a$; $c)$ $a^{\\sqrt{3} - 4}$; $d)$ $a$",
+      "strategy_steps": [
+        "Ý a: Nhân hai số mũ vô tỉ $\\sqrt{6} \\cdot \\sqrt{24} = 12$.",
+        "Ý b: Đổi (1/a) = a^(-1) rồi cộng các số mũ.",
+        "Ý c: Khai triển bình phương số mũ chia và thực hiện phép trừ số mũ.",
+        "Ý d: Chuyển các căn về số mũ hữu tỉ rồi cộng các phân số."
+      ],
+      "methods": [
+        {
+          "method_name": "Áp dụng các quy tắc lũy thừa",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Rút gọn câu a",
+              "sub_question": "a",
+              "step_description": "Nhân số mũ tính được a^12",
+              "expected_outcome": "$\\left(a^{\\sqrt{6}}\\right)^{\\sqrt{24}} = a^{12}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Rút gọn câu b",
+              "sub_question": "b",
+              "step_description": "Đổi về cùng cơ số a và cộng số mũ tính được a",
+              "expected_outcome": "$a^{\\sqrt{2}}\\left(\\frac{1}{a}\\right)^{\\sqrt{2} - 1} = a$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Rút gọn câu c",
+              "sub_question": "c",
+              "step_description": "Khai triển số mũ và trừ số mũ tính được a^(sqrt(3) - 4)",
+              "expected_outcome": "$a^{-\\sqrt{3}} : a^{(\\sqrt{3} - 1)^2} = a^{\\sqrt{3} - 4}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Rút gọn câu d",
+              "sub_question": "d",
+              "step_description": "Đưa về số mũ 1/3, 1/4, 5/12 và cộng lại tính được a",
+              "expected_outcome": "$\\sqrt[3]{a} \\cdot \\sqrt[4]{a} \\cdot \\sqrt[12]{a^5} = a$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Khai triển sai dấu hằng đẳng thức $(\\sqrt{3}-1)^2 = 4 - 2\\sqrt{3}$.",
+        "Quy đồng sai mẫu số phân số ở câu d."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B18_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 18: Lũy thừa với số mũ thực",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-6-trang-7-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "rút gọn biểu thức chứa căn",
+        "hằng đẳng thức phân thức",
+        "lũy thừa hữu tỉ"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 18: Lũy thừa với số mũ thực. Bài 6.6: Cho a, b > 0, a != b. Rút gọn A = [(a - b)/(a^(3/4) + a^(1/2) b^(1/4)) - (a^(1/2) - b^(1/2))/(a^(1/4) + b^(1/4))] : (a^(1/4) - b^(1/4))."
+    },
+    "raw_data": {
+      "raw_problem": "Cho $a$ và $b$ là các số dương, $a \\ne b$. Rút gọn biểu thức sau:\n$$A = \\left[\\frac{a - b}{a^{\\frac{3}{4}} + a^{\\frac{1}{2}}b^{\\frac{1}{4}}} - \\frac{a^{\\frac{1}{2}} - b^{\\frac{1}{2}}}{a^{\\frac{1}{4}} + b^{\\frac{1}{4}}}\\right] : \\left(a^{\\frac{1}{4}} - b^{\\frac{1}{4}}\\right)$$",
+      "official_solution": "Đặt biểu thức trong ngoặc vuông là $B$:\n$B = \\frac{a - b}{a^{\\frac{1}{2}}\\left(a^{\\frac{1}{4}} + b^{\\frac{1}{4}}\\right)} - \\frac{a^{\\frac{1}{2}} - b^{\\frac{1}{2}}}{a^{\\frac{1}{4}} + b^{\\frac{1}{4}}}$\n$= \\frac{a - b - a^{\\frac{1}{2}}\\left(a^{\\frac{1}{2}} - b^{\\frac{1}{2}}\\right)}{a^{\\frac{1}{2}}\\left(a^{\\frac{1}{4}} + b^{\\frac{1}{4}}\\right)} = \\frac{a - b - a + a^{\\frac{1}{2}}b^{\\frac{1}{2}}}{a^{\\frac{1}{2}}\\left(a^{\\frac{1}{4}} + b^{\\frac{1}{4}}\\right)}$\n$= \\frac{a^{\\frac{1}{2}}b^{\\frac{1}{2}} - b}{a^{\\frac{1}{2}}\\left(a^{\\frac{1}{4}} + b^{\\frac{1}{4}}\\right)} = \\frac{b^{\\frac{1}{2}}\\left(a^{\\frac{1}{2}} - b^{\\frac{1}{2}}\\right)}{a^{\\frac{1}{2}}\\left(a^{\\frac{1}{4}} + b^{\\frac{1}{4}}\\right)}$.\nVì $a^{\\frac{1}{2}} - b^{\\frac{1}{2}} = \\left(a^{\\frac{1}{4}} - b^{\\frac{1}{4}}\\right)\\left(a^{\\frac{1}{4}} + b^{\\frac{1}{4}}\\right)$ nên:\n$B = \\frac{b^{\\frac{1}{2}}\\left(a^{\\frac{1}{4}} - b^{\\frac{1}{4}}\\right)\\left(a^{\\frac{1}{4}} + b^{\\frac{1}{4}}\\right)}{a^{\\frac{1}{2}}\\left(a^{\\frac{1}{4}} + b^{\\frac{1}{4}}\\right)} = \\left(\\frac{b}{a}\\right)^{\\frac{1}{2}}\\left(a^{\\frac{1}{4}} - b^{\\frac{1}{4}}\\right)$.\nDo đó:\n$A = B : \\left(a^{\\frac{1}{4}} - b^{\\frac{1}{4}}\\right) = \\left(\\frac{b}{a}\\right)^{\\frac{1}{2}} = \\sqrt{\\frac{b}{a}}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân tích đa thức thành nhân tử sử dụng các hằng đẳng thức lũy thừa số mũ hữu tỉ $x - y = (x^{1/2} - y^{1/2})(x^{1/2} + y^{1/2})$.",
+      "final_answer": "$\\left(\\frac{b}{a}\\right)^{\\frac{1}{2}}$ (hoặc $\\sqrt{\\frac{b}{a}}$)",
+      "strategy_steps": [
+        "Đặt nhân tử chung ở mẫu số phân thức thứ nhất $a^{1/2}(a^{1/4} + b^{1/4})$.",
+        "Quy đồng và rút gọn tử số trong ngoặc vuông.",
+        "Phân tích $a^{1/2} - b^{1/2}$ thành nhân tử để triệt tiêu mẫu số.",
+        "Chia cho $(a^{1/4} - b^{1/4})$ để được kết quả cuối cùng."
+      ],
+      "methods": [
+        {
+          "method_name": "Quy đồng và phân tích hằng đẳng thức",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Rút gọn biểu thức trong ngoặc vuông",
+              "step_description": "Quy đồng mẫu thức chung và thu gọn được (b/a)^(1/2) * (a^(1/4) - b^(1/4))",
+              "expected_outcome": "$B = \\left(\\frac{b}{a}\\right)^{\\frac{1}{2}}\\left(a^{\\frac{1}{4}} - b^{\\frac{1}{4}}\\right)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chia và kết luận kết quả A",
+              "step_description": "Chia cho (a^(1/4) - b^(1/4)) và suy ra kết quả (b/a)^(1/2)",
+              "expected_outcome": "$A = \\left(\\frac{b}{a}\\right)^{\\frac{1}{2}}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm số mũ khi nhân $a^{1/2} \\cdot a^{1/2} = a^1$.",
+        "Quên đổi dấu khi trừ phân thức."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B18_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 18: Lũy thừa với số mũ thực",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-7-trang-7-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tăng trưởng vi khuẩn",
+        "hàm số mũ",
+        "bài toán thực tế",
+        "lũy thừa hữu tỉ"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 18: Lũy thừa với số mũ thực. Bài 6.7: Lọ nuôi cấy có 100 con vi khuẩn, tăng gấp đôi sau 2 giờ: N = 100 * 2^(t/2). Hỏi sau 3 1/2 giờ có bao nhiêu con vi khuẩn?"
+    },
+    "raw_data": {
+      "raw_problem": "Giả sử một lọ nuôi cấy có $100$ con vi khuẩn lúc ban đầu và số lượng vi khuẩn tăng gấp đôi sau mỗi $2$ giờ. Khi đó số vi khuẩn $N$ sau $t$ (giờ) sẽ là $N = 100 \\cdot 2^{\\frac{t}{2}}$ (con). Hỏi sau $3\\frac{1}{2}$ giờ sẽ có bao nhiêu con vi khuẩn?",
+      "official_solution": "Đổi $3\\frac{1}{2}$ giờ $= \\frac{7}{2}$ giờ.\nThay $t = \\frac{7}{2}$ vào công thức, ta có số con vi khuẩn sau $3\\frac{1}{2}$ giờ là:\n$N = 100 \\cdot 2^{\\frac{\\frac{7}{2}}{2}} = 100 \\cdot 2^{\\frac{7}{4}} \\approx 336$ (con).\nVậy sau $3\\frac{1}{2}$ giờ sẽ có khoảng $336$ con vi khuẩn."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng thực tế của lũy thừa với số mũ hữu tỉ trong mô hình tăng trưởng hàm mũ.",
+      "final_answer": "Khoảng $336$ con vi khuẩn",
+      "strategy_steps": [
+        "Đổi hỗn số thời gian sang phân số t = 7/2 giờ.",
+        "Thay t vào công thức tính số vi khuẩn N = 100 * 2^(7/4).",
+        "Tính giá trị xấp xỉ và kết luận."
+      ],
+      "methods": [
+        {
+          "method_name": "Thay giá trị vào công thức hàm mũ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định thời gian t",
+              "step_description": "Đổi 3 1/2 giờ thành 7/2 giờ",
+              "expected_outcome": "$t = \\frac{7}{2}$ giờ",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính số lượng vi khuẩn",
+              "step_description": "Thay t vào công thức và tính ra xấp xỉ 336 con",
+              "expected_outcome": "$N \\approx 336$ con",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đổi sai hỗn số $3\\frac{1}{2} = \\frac{7}{2}$ (ví dụ nhầm thành 3/2).",
+        "Tính sai lũy thừa phân số của phân số: $\\frac{7/2}{2} = \\frac{7}{4}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B18_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 18: Lũy thừa với số mũ thực",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-8-trang-7-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "chu kì con lắc",
+        "công thức căn bậc hai",
+        "ứng dụng vật lí"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 18: Lũy thừa với số mũ thực. Bài 6.8: Chu kì con lắc T = 2*pi*sqrt(L/9.8). Nếu L = 19.6 m, tính chu kì T (làm tròn đến chữ số thập phân thứ nhất)."
+    },
+    "raw_data": {
+      "raw_problem": "Chu kì dao động (tính bằng giây) của một con lắc có chiều dài $L$ (tính bằng mét) được cho bởi $T = 2\\pi \\sqrt{\\frac{L}{9,8}}$. Nếu một con lắc có chiều dài $19,6$ m, hãy tính chu kì $T$ của con lắc này (làm tròn kết quả đến chữ số thập phân thứ nhất).",
+      "official_solution": "Thay $L = 19,6$ vào công thức tính chu kì, ta có:\n$T = 2\\pi \\sqrt{\\frac{19,6}{9,8}} = 2\\pi \\sqrt{2} \\approx 8,9$ (giây).\nVậy chu kì dao động của con lắc là khoảng $8,9$ giây."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính giá trị biểu thức chứa căn bậc hai trong bài toán vật lí con lắc đơn.",
+      "final_answer": "Khoảng $8,9$ giây",
+      "strategy_steps": [
+        "Thay giá trị L = 19.6 m vào biểu thức.",
+        "Thực hiện phép tính 19.6 / 9.8 = 2 và tính 2*pi*sqrt(2).",
+        "Làm tròn kết quả đến 1 chữ số thập phân."
+      ],
+      "methods": [
+        {
+          "method_name": "Thay số và tính giá trị biểu thức",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thay số và rút gọn",
+              "step_description": "Thay L = 19.6 vào tính được T = 2*pi*sqrt(2)",
+              "expected_outcome": "$T = 2\\pi\\sqrt{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giá trị xấp xỉ",
+              "step_description": "Tính ra T xấp xỉ 8.9 giây và làm tròn đúng yêu cầu",
+              "expected_outcome": "$T \\approx 8,9$ giây",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên số $\\pi$ hoặc lấy $\\pi = 3$ làm kết quả lệch nhiều.",
+        "Làm tròn sai quy tắc."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B18_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 18: Lũy thừa với số mũ thực",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-9-trang-7-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật Kepler",
+        "chu kì quỹ đạo p",
+        "bán trục lớn d",
+        "lũy thừa hữu tỉ"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 18: Lũy thừa với số mũ thực. Bài 6.9: Định luật Kepler p^2 = d^3. a) Tính p theo d. b) Sao Thổ có chu kì p = 29.46 năm Trái Đất, tính d (làm tròn hàng phần trăm)."
+    },
+    "raw_data": {
+      "raw_problem": "Định luật thứ ba của Kepler nói rằng bình phương của chu kì quỹ đạo $p$ (tính bằng năm Trái Đất) của một hành tinh chuyển động xung quanh Mặt Trời bằng lập phương của bán trục lớn $d$ (tính bằng đơn vị thiên văn AU).\n$a)$ Tính $p$ theo $d$.\n$b)$ Nếu Sao Thổ có chu kì quỹ đạo là $29,46$ năm Trái Đất, hãy tính bán trục lớn quỹ đạo của Sao Thổ đến Mặt Trời (kết quả tính theo đơn vị thiên văn và làm tròn đến hàng phần trăm).",
+      "official_solution": "a) Theo định luật Kepler ta có: $p^2 = d^3$.\nVì $p > 0$ và $d > 0$ nên $p = \\sqrt{d^3} = d^{\\frac{3}{2}}$.\n\nb) Với $p = 29,46$, ta có phương trình:\n$29,46^2 = d^3 \\iff d = \\sqrt[3]{29,46^2} = (29,46)^{\\frac{2}{3}} \\approx 9,54$ (AU).\nVậy bán trục lớn quỹ đạo của Sao Thổ đến Mặt Trời khoảng $9,54$ AU."
+    },
+    "distilled_rubric": {
+      "core_concept": "Biểu diễn mối liên hệ lũy thừa hữu tỉ giữa hai đại lượng và giải phương trình lũy thừa $p^2 = d^3$.",
+      "final_answer": "$a)$ $p = d^{\\frac{3}{2}}$ (hoặc $p = \\sqrt{d^3}$); $b)$ Khoảng $9,54$ AU",
+      "strategy_steps": [
+        "Ý a: Khai căn hai vế của đẳng thức p^2 = d^3 để rút ra p = d^(3/2).",
+        "Ý b: Thay p = 29.46 và tính d = (29.46)^(2/3), làm tròn 2 chữ số thập phân."
+      ],
+      "methods": [
+        {
+          "method_name": "Ứng dụng lũy thừa số mũ hữu tỉ trong định luật Kepler",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Biểu diễn p theo d",
+              "sub_question": "a",
+              "step_description": "Rút ra p = sqrt(d^3) = d^(3/2)",
+              "expected_outcome": "$p = \\sqrt{d^3}$ (hoặc $p = d^{\\frac{3}{2}}$)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính bán trục lớn quỹ đạo Sao Thổ",
+              "sub_question": "b",
+              "step_description": "Thay p = 29.46 và tính d = căn bậc 3 của (29.46)^2 xấp xỉ 9.54 AU",
+              "expected_outcome": "$d \\approx 9,54$ AU",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa lập phương và bình phương khi rút ra $d$: $d = \\sqrt[3]{p^2}$, không phải $\\sqrt{p^3}$.",
+        "Làm tròn sai hàng phần trăm."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C06_B18_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "sub_topic": "Bài 18: Lũy thừa với số mũ thực",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-6-10-trang-7-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "khoảng cách đến Mặt Trời",
+        "căn bậc ba",
+        "ứng dụng thiên văn",
+        "làm tròn thập phân"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 18: Lũy thừa với số mũ thực. Bài 6.10: d = căn bậc 3 của (6 * t^2). a) Năm Sao Hỏa là 687 ngày, tính d. b) Năm Trái Đất là 365 ngày, tính d."
+    },
+    "raw_data": {
+      "raw_problem": "Khoảng cách từ một hành tinh đến Mặt Trời có thể xấp xỉ bằng một hàm số của độ dài năm của hành tinh đó. Công thức của hàm số đó là $d = \\sqrt[3]{6t^2}$, trong đó $d$ là khoảng cách từ hành tinh đó đến Mặt Trời (tính bằng triệu dặm) và $t$ là độ dài năm của hành tinh đó (tính bằng số ngày Trái Đất).\n$a)$ Nếu độ dài của một năm trên Sao Hỏa là $687$ ngày Trái Đất thì khoảng cách từ Sao Hỏa đến Mặt Trời là bao nhiêu?\n$b)$ Tính khoảng cách từ Trái Đất đến Mặt Trời (coi một năm trên Trái Đất có $365$ ngày).\n(Kết quả tính theo đơn vị triệu dặm và làm tròn đến chữ số thập phân thứ hai).",
+      "official_solution": "a) Với $t = 687$ ngày Trái Đất, khoảng cách từ Sao Hỏa đến Mặt Trời là:\n$d = \\sqrt[3]{6 \\cdot 687^2} \\approx 141,48$ (triệu dặm).\n\nb) Với $t = 365$ ngày Trái Đất, khoảng cách từ Trái Đất đến Mặt Trời là:\n$d = \\sqrt[3]{6 \\cdot 365^2} \\approx 92,81$ (triệu dặm)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính giá trị căn bậc ba trong bài toán mô hình thiên văn học.",
+      "final_answer": "$a)$ Khoảng $141,48$ triệu dặm; $b)$ Khoảng $92,81$ triệu dặm",
+      "strategy_steps": [
+        "Ý a: Thay t = 687 vào công thức d = (6 * 687^2)^(1/3) và làm tròn 2 chữ số thập phân.",
+        "Ý b: Thay t = 365 vào công thức d = (6 * 365^2)^(1/3) và làm tròn 2 chữ số thập phân."
+      ],
+      "methods": [
+        {
+          "method_name": "Thay giá trị vào công thức căn bậc ba",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khoảng cách cho Sao Hỏa",
+              "sub_question": "a",
+              "step_description": "Thay t = 687 vào tính được d xấp xỉ 141.48 triệu dặm",
+              "expected_outcome": "$d \\approx 141,48$ triệu dặm",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính khoảng cách cho Trái Đất",
+              "sub_question": "b",
+              "step_description": "Thay t = 365 vào tính được d xấp xỉ 92.81 triệu dặm",
+              "expected_outcome": "$d \\approx 92,81$ triệu dặm",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên nhân với 6 trước khi khai căn bậc ba.",
+        "Nhầm đơn vị triệu dặm hoặc làm tròn sai chữ số thập phân thứ hai."
+      ]
+    }
+  }
+]

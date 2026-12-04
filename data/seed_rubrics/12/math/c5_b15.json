@@ -1,0 +1,496 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B15_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-8-trang-28-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 15: Phương trình đường thẳng trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho ba điểm A(0; 0; 2), B(1; 2; 1), C(2; 3; 4). a) Viết phương trình tham số, phương trình chính tắc của đường thẳng AB. b) Viết phương trình tham số của đường thẳng d đi qua điểm C và song song với AB.",
+      "official_solution": "a) Ta có: \\overrightarrow{AB} = (1; 2; -1) là một vectơ chỉ phương của đường thẳng AB và đường thẳng AB đi qua A(0; 0; 2) nên phương trình tham số của đường thẳng AB là $x=t; y=2t; z=2-t$. Phương trình chính tắc của đường thẳng AB là \\frac{x}{1}=\\frac{y}{2}=\\frac{z-2}{-1}. b) Theo đề bài, đường thẳng d song song với đường thẳng AB nên \\overrightarrow{AB} = (1; 2; -1) chính là vectơ chỉ phương của đường thẳng d và đường thẳng d đi qua C(2; 3; 4). Do đó, phương trình tham số của đường thẳng d là $x=2+t; y=3+2t; z=4-t$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình đường thẳng trong không gian",
+      "final_answer": "$a)$ x=t; y=2t; z=2-t; $b)$ x=2+t; y=3+2t; z=4-t$.",
+      "strategy_steps": [
+        "Bước 1: Tính vectơ chỉ phương của đường thẳng AB.",
+        "Bước 2: Viết phương trình tham số của đường thẳng AB.",
+        "Bước 3: Viết phương trình chính tắc của đường thẳng AB.",
+        "Bước 4: Sử dụng vectơ chỉ phương để viết phương trình tham số của đường thẳng d."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Viết phương trình đường thẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính vectơ chỉ phương của đường thẳng AB",
+              "expected_outcome": "(1; 2; -1)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết phương trình tham số của đường thẳng AB",
+              "expected_outcome": "x=t; y=2t; z=2-t",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Viết phương trình chính tắc của đường thẳng AB",
+              "expected_outcome": "\\frac{x}{1}=\\frac{y}{2}=\\frac{z-2}{-1}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Viết phương trình tham số của đường thẳng d",
+              "expected_outcome": "x=2+t; y=3+2t; z=4-t",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn vectơ chỉ phương giữa các đường thẳng.",
+        "Viết sai phương trình tham số hoặc chính tắc.",
+        "Không xác định đúng điểm đi qua của đường thẳng d."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình đường thẳng",
+        "đường thẳng trong không gian",
+        "phương trình tham số",
+        "phương trình chính tắc"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 15: Phương trình đường thẳng trong không gian. Yêu cầu chính của bài toán là viết phương trình tham số và chính tắc của đường thẳng AB, cũng như phương trình tham số của đường thẳng d. Phương pháp giải then chốt là sử dụng vectơ chỉ phương."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B15_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-9-trang-29-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 15: Phương trình đường thẳng trong không gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho mặt phẳng (P): 2x – 3y – z + 2 = 0 và điểm A(1; −1; −2). a) Viết phương trình tham số của đường thẳng d đi qua A và vuông góc với mặt phẳng (P). b) Tìm tọa độ giao điểm của đường thẳng d và mặt phẳng (P).",
+      "official_solution": "a) Vì đường thẳng d vuông góc với mặt phẳng (P) nên \\overrightarrow{n_{P}} = (2; −3; −1) là một vectơ chỉ phương của đường thẳng d, phương trình tham số của đường thẳng d là $x=1+2t; y=−1−3t; z=−2−t$. b) Gọi I là giao điểm của đường thẳng d và mặt phẳng (P). Do I thuộc đường thẳng d nên tọa độ điểm I có dạng I(1 + 2t; −1 – 3t; −2 – t), mà I cũng thuộc (P) nên ta có: 2(1 + 2t) – 3(−1 – 3t) – (−2 – t) + 2 = 0 ⇔ 14t + 9 = 0 ⇔ t = −\\frac{9}{14}. Do đó, I = (−\\frac{2}{7}; \\frac{13}{14}; −\\frac{19}{14})."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình đường thẳng trong không gian và giao điểm với mặt phẳng.",
+      "final_answer": "$a)$ x=1+2t; y=−1−3t; z=−2−t; $b)$ I = (−\\frac{2}{7}; \\frac{13}{14}; −\\frac{19}{14})",
+      "strategy_steps": [
+        "Bước 1: Xác định vectơ pháp tuyến của mặt phẳng (P) để tìm vectơ chỉ phương của đường thẳng d.",
+        "Bước 2: Viết phương trình tham số của đường thẳng d.",
+        "Bước 3: Thiết lập phương trình để tìm tọa độ giao điểm I của đường thẳng d và mặt phẳng (P).",
+        "Bước 4: Giải phương trình để tìm giá trị t và tọa độ giao điểm I."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tìm phương trình đường thẳng và giao điểm với mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định vectơ chỉ phương của đường thẳng d",
+              "expected_outcome": "Vectơ chỉ phương \\overrightarrow{n_{P}} = (2; −3; −1)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết phương trình tham số của đường thẳng d",
+              "expected_outcome": "Phương trình tham số: $x=1+2t; y=−1−3t; z=−2−t$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Thiết lập phương trình giao điểm I",
+              "expected_outcome": "Phương trình: 2(1 + 2t) – 3(−1 – 3t) – (−2 – t) + 2 = 0",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Giải phương trình để tìm t",
+              "expected_outcome": "Giá trị t = −\\frac{9}{14}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Tính tọa độ giao điểm I",
+              "expected_outcome": "Tọa độ I = (−\\frac{2}{7}; \\frac{13}{14}; −\\frac{19}{14})",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa vectơ pháp tuyến và vectơ chỉ phương.",
+        "Sai sót trong việc thiết lập phương trình giao điểm.",
+        "Tính toán sai khi giải phương trình để tìm t."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình đường thẳng",
+        "giao điểm",
+        "mặt phẳng",
+        "vectơ chỉ phương",
+        "toán 12"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Phương trình đường thẳng trong không gian. Yêu cầu chính của bài toán: Viết phương trình tham số của đường thẳng và tìm tọa độ giao điểm với mặt phẳng. Phương pháp giải then chốt: Sử dụng vectơ pháp tuyến và phương trình tham số."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B15_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-10-trang-29-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 15: Phương trình đường thẳng trong không gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho đường thẳng d: $x=2+3t, y=-1-t, z=-3+2t$ và mặt phẳng (P): $x - y - z = 0$. a) Tìm tọa độ giao điểm I của đường thẳng d và mặt phẳng (P). b) Viết phương trình đường thẳng d ' nằm trên mặt phẳng (P) sao cho d ' cắt và vuông góc với d.",
+      "official_solution": "a) Theo đề, I là giao của đường thẳng d và mặt phẳng (P). Gọi I(2 + 3t; −1 – t; – 3 + 2t), thay vào phương trình mặt phẳng (P) được 2 + 3t – (−1 – t) – (−3 + 2t) = 0 ⇔ 2t + 6 = 0 ⇔ t = −3. Vậy I(−7; 2; −9). b) Ta có vectơ pháp tuyến của mặt phẳng (P) là $\\overrightarrow{n_{P}}$ = (1; −1; −1), vectơ chỉ phương của đường thẳng d là $\\overrightarrow{u_{d}}$ = (3; −1; 2). Do d ' nằm trên (P), cắt đường thẳng d và vuông góc với d nên đường thẳng d ' đi qua điểm I(−7; 2; −9) và nhận $\\overrightarrow{n_{P}},\\overrightarrow{u_{d}}$ làm vectơ chỉ phương. Ta có: $\\overrightarrow{n_{P}},\\overrightarrow{u_{d}}=−1−1−12;−1123;1−13−1$ = (−1; −5; 2). Phương trình tham số của đường thẳng d ' là $x=−7−ty=2−5tz=−9+2t$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tọa độ giao điểm của đường thẳng và mặt phẳng; Phương trình đường thẳng trong không gian.",
+      "final_answer": "$a)$ I(−7; 2; −9); $b)$ x=−7−ty=2−5tz=−9+2t.",
+      "strategy_steps": [
+        "Bước 1: Tìm tọa độ giao điểm I của đường thẳng d và mặt phẳng (P).",
+        "Bước 2: Viết phương trình đường thẳng d ' nằm trên mặt phẳng (P) sao cho d ' cắt và vuông góc với d."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tìm giao điểm và viết phương trình đường thẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm tọa độ giao điểm I",
+              "expected_outcome": "I(−7; 2; −9)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết phương trình đường thẳng d '",
+              "expected_outcome": "x=−7−ty=2−5tz=−9+2t",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc thay thế tọa độ vào phương trình mặt phẳng.",
+        "Không xác định đúng vectơ chỉ phương của đường thẳng d '."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "đường thẳng",
+        "mặt phẳng",
+        "giao điểm",
+        "phương trình đường thẳng"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 15: Phương trình đường thẳng trong không gian. Yêu cầu chính của bài toán là tìm tọa độ giao điểm của đường thẳng và mặt phẳng, sau đó viết phương trình đường thẳng mới. Phương pháp giải then chốt là tìm giao điểm và sử dụng vectơ pháp tuyến."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B15_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-11-trang-29-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 15: Phương trình đường thẳng trong không gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho hai đường thẳng:\n d: $x=1+2ty=−2+tz=4−3t$  và d ' : $x=1−2sy=2−sz=5+3s.$\n a) Chứng minh rằng d // d ' .\n b) Viết phương trình mặt phẳng (P) chứa d và d ' .",
+      "official_solution": "a) Ta có: $\\overrightarrow{u_{d}}$  = (2; 1; −3) và $\\overrightarrow{u_{d^{'}}}$ = (−2; −1; 3) = −1(2; 1; −3) là hai vectơ cùng phương và điểm A(1; −2; 4) thuộc đường thẳng d nhưng không thuộc d ' (do thay A và d ' thì hệ $1−2s=12−s=−25+3s=4$  vô nghiệm). Do đó, d ∥ d ' .\n b) Ta có: $\\overrightarrow{u_{d}}$  = (2; 1; −3). Lấy A(1; −2; 4) ∈ d và B(1; 2; 5) ∈ d ' ⇒ $\\overrightarrow{AB}$  = (0; 4; 1). Do (P) chứa hai đường thẳng d và d ' nên vectơ pháp tuyến của mặt phẳng (P) là $\\overrightarrow{n_{P}}=\\overrightarrow{u_{d}},\\overrightarrow{AB}=1−341;−3210;2104$  = (13; −2; 8). Phương trình mặt phẳng (P) là:\n 13(x – 1) – 2(y + 2) + 8(z – 4) = 0\n ⇔ 13x – 2y + 8z – 49 = 0."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình đường thẳng và mặt phẳng trong không gian.",
+      "final_answer": "$a)$ d ∥ d ' ; $b)$ 13x – 2y + 8z – 49 = 0.",
+      "strategy_steps": [
+        "Bước 1: Tính vectơ chỉ phương của hai đường thẳng d và d ' để kiểm tra tính song song.",
+        "Bước 2: Tìm điểm thuộc mỗi đường thẳng và tính vectơ giữa hai điểm đó.",
+        "Bước 3: Tính vectơ pháp tuyến của mặt phẳng chứa hai đường thẳng.",
+        "Bước 4: Viết phương trình mặt phẳng dựa trên vectơ pháp tuyến và điểm thuộc mặt phẳng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Kiểm tra tính song song và viết phương trình mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra tính song song của d và d '",
+              "expected_outcome": "d ∥ d ' ",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết phương trình mặt phẳng (P) chứa d và d '",
+              "expected_outcome": "Phương trình mặt phẳng (P) là 13x – 2y + 8z – 49 = 0.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa vectơ chỉ phương và vectơ pháp tuyến.",
+        "Không kiểm tra tính thuộc của điểm với đường thẳng.",
+        "Sai sót trong việc viết phương trình mặt phẳng."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "đường thẳng",
+        "mặt phẳng",
+        "phương trình",
+        "song song",
+        "vectơ"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 15: Phương trình đường thẳng trong không gian. Yêu cầu chứng minh tính song song của hai đường thẳng và viết phương trình mặt phẳng chứa chúng. Phương pháp giải then chốt là kiểm tra vectơ chỉ phương và viết phương trình mặt phẳng."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B15_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-12-trang-29-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 15: Phương trình đường thẳng trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, cho hai đường thẳng: d: $x=1−t, y=2+t, z=−3+2t$  và d ' : $\\frac{x+2}{3}=\\frac{y+1}{2}=\\frac{z}{−1}$. Xét vị trí tương đối giữa hai đường thẳng d và d ' .",
+      "official_solution": "Ta có: $\\overrightarrow{u_{d}}$  = (−1; 1; 2), $\\overrightarrow{u_{d^{'}}}$  = (3; 2; −1) lần lượt là vectơ chỉ phương của đường thẳng d và d ' . Đường thẳng d đi qua A(1; 2; −3), đường thẳng d ' đi qua B(−2; −1; 0) ⇒ $\\overrightarrow{AB}$  = (−3; −3; 3). Có $\\overrightarrow{u_{d}},\\overrightarrow{u_{d^{'}}}=\\overrightarrow{u_{d}} \\times \\overrightarrow{u_{d^{'}}}=(-5; 5; −5)$. Ta được $\\overrightarrow{u_{d}},\\overrightarrow{u_{d^{'}}}.\\overrightarrow{AB}$  = −5.(−3) + 5.(−3) + 3.(−5) = −15 ≠ 0. Vậy hai đường thẳng d và d ' chéo nhau."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vị trí tương đối giữa hai đường thẳng trong không gian.",
+      "final_answer": "$a)$ Hai đường thẳng d và d ' chéo nhau.",
+      "strategy_steps": [
+        "Bước 1: Tìm vectơ chỉ phương của hai đường thẳng d và d ' .",
+        "Bước 2: Tìm điểm trên mỗi đường thẳng để xác định vectơ giữa chúng.",
+        "Bước 3: Tính tích vô hướng giữa vectơ chỉ phương và vectơ giữa hai điểm.",
+        "Bước 4: Kết luận vị trí tương đối của hai đường thẳng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xét vị trí tương đối giữa hai đường thẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm vectơ chỉ phương của đường thẳng d",
+              "expected_outcome": "$\\overrightarrow{u_{d}} = (−1; 1; 2)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm vectơ chỉ phương của đường thẳng d '",
+              "expected_outcome": "$\\overrightarrow{u_{d^{'}}} = (3; 2; −1)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm vectơ giữa hai điểm A và B",
+              "expected_outcome": "$\\overrightarrow{AB} = (−3; −3; 3)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính tích vô hướng giữa vectơ chỉ phương và vectơ AB",
+              "expected_outcome": "Kết quả khác 0",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa vectơ chỉ phương và vectơ giữa hai điểm.",
+        "Tính sai tích vô hướng.",
+        "Không xác định đúng vị trí tương đối giữa hai đường thẳng."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "đường thẳng",
+        "vị trí tương đối",
+        "vectơ chỉ phương",
+        "tích vô hướng"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 15: Phương trình đường thẳng trong không gian. Yêu cầu chính của bài toán là xét vị trí tương đối giữa hai đường thẳng. Phương pháp giải then chốt là sử dụng vectơ chỉ phương và tích vô hướng."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B15_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-13-trang-29-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 15: Phương trình đường thẳng trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, một xe tải có chiều cao bằng 1, di chuyển trên mặt phẳng (Oxyz) và cần chui qua gầm của một cây cầu. Cây cầu đó thuộc đường thẳng ∆: $x=1+t, y=-1+2t, z=2$. Hỏi chiều cao của gầm cầu có đủ để xe tải chui qua hay không?",
+      "official_solution": "Đường thẳng ∆ đi qua điểm A(1; −1; 2) và đường thẳng song song với mặt phẳng (Oxy). Khoảng cách giữa đường thẳng ∆ và mặt phẳng (Oxy) bằng khoảng cách từ điểm A đến mặt phẳng (Oxy). Ta có: $d_{A,Oxy} = 2 > 1$, do đó xe tải có chiều cao bằng 1 thì chui qua được gầm cầu."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách từ một điểm đến mặt phẳng.",
+      "final_answer": "$a)$ Có, chiều cao của gầm cầu đủ để xe tải chui qua.",
+      "strategy_steps": [
+        "Bước 1: Xác định tọa độ điểm A trên đường thẳng ∆.",
+        "Bước 2: Tính khoảng cách từ điểm A đến mặt phẳng (Oxy).",
+        "Bước 3: So sánh khoảng cách với chiều cao của xe tải."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính khoảng cách từ điểm đến mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định tọa độ điểm A",
+              "expected_outcome": "Điểm A(1, -1, 2)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính khoảng cách từ A đến mặt phẳng (Oxy)",
+              "expected_outcome": "$d_{A,Oxy} = 2$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "So sánh khoảng cách với chiều cao xe tải",
+              "expected_outcome": "2 > 1",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không xác định đúng tọa độ điểm A.",
+        "Tính sai khoảng cách từ điểm đến mặt phẳng.",
+        "So sánh sai giữa khoảng cách và chiều cao xe tải."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "đường thẳng",
+        "khoảng cách",
+        "mặt phẳng",
+        "xe tải",
+        "cầu"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 15: Phương trình đường thẳng trong không gian. Yêu cầu chính của bài toán là xác định chiều cao của gầm cầu có đủ để xe tải chui qua hay không. Phương pháp giải then chốt là tính khoảng cách từ điểm đến mặt phẳng."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C05_B15_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-5-14-trang-29-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 5: Phương pháp tọa độ trong không gian",
+      "sub_topic": "Bài 15: Phương trình đường thẳng trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian Oxyz, một người ở trong một căn phòng, mắt người đặt tại vị trí A(1; 2; 3), nhìn ra ngoài khu vườn qua một khung của sổ có dạng hình tròn tâm O(0; 0; 0), bán kính 2 và thuộc mặt phẳng (Oyz). Hỏi qua khung cửa sổ, người đó có nhìn thấy bông hoa ở vị trí M(−2; 1; 1) hay không?",
+      "official_solution": "Gọi N là giao điểm của đường thẳng AM với mặt phẳng (Oyz) ⇒ N(0; b; c). Ta có: \\overrightarrow{AN} = (−1; b − 2; c − 3) và \\overrightarrow{AM} = (−3; −1; −2) là hai vectơ cùng phương nên ta có \\frac{b−2}{−1}=\\frac{c−3}{−2}=\\frac{−3}{−1}=3 ⇔ b=−1, c=−3 ⇒ N(0; −1; −3). Như vậy ON = \\sqrt{0+−1^{2}+−3^{2}}=\\sqrt{10} > 2 nên mắt người đặt ở vị trí A không thể nhìn thấy bông hoa đặt ở vị trí M qua một đường tròn có tâm O bán kính bằng 2 nằm trên mặt phẳng (Oyz)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình đường thẳng trong không gian và giao điểm với mặt phẳng.",
+      "final_answer": "$a)$ Không; $b)$ ...; $c)$ ...; $d)$ ...",
+      "strategy_steps": [
+        "Bước 1: Xác định giao điểm N của đường thẳng AM với mặt phẳng (Oyz).",
+        "Bước 2: Tính tọa độ của N và kiểm tra khoảng cách ON.",
+        "Bước 3: So sánh khoảng cách ON với bán kính của khung cửa sổ."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tìm giao điểm và kiểm tra khoảng cách",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm tọa độ N",
+              "expected_outcome": "N(0; b; c) với b = -1, c = -3",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính khoảng cách ON",
+              "expected_outcome": "ON = \\sqrt{10}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "So sánh với bán kính",
+              "expected_outcome": "ON > 2",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không xác định đúng giao điểm N.",
+        "Tính sai khoảng cách ON.",
+        "Không so sánh đúng khoảng cách với bán kính."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình đường thẳng",
+        "giao điểm",
+        "mặt phẳng",
+        "khoảng cách",
+        "khung cửa sổ"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 15: Phương trình đường thẳng trong không gian. Yêu cầu chính của bài toán là xác định xem người ở vị trí A có nhìn thấy bông hoa ở vị trí M qua khung cửa sổ hay không. Phương pháp giải then chốt là tìm giao điểm và kiểm tra khoảng cách."
+    }
+  }
+]

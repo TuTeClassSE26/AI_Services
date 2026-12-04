@@ -1,0 +1,654 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B05_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 5: Dãy số",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-1-trang-33-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "dãy số",
+        "năm số hạng đầu",
+        "công thức số hạng tổng quát",
+        "hệ thức truy hồi"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 5: Dãy số. Bài 2.1: Viết năm số hạng đầu tiên của mỗi dãy số: a) u_n = (-1)^{n-1} * n / (2n - 1); b) u_1 = 1, u_n = n - u_{n-1} (n >= 2)."
+    },
+    "raw_data": {
+      "raw_problem": "Viết năm số hạng đầu tiên của mỗi dãy số $(u_n)$ sau:\n$a)$ $u_n = (-1)^{n-1}\\frac{n}{2n-1}$;\n$b)$ $u_1 = 1, u_n = n - u_{n-1}$ ($n \\ge 2$).",
+      "official_solution": "a) Ta thay lần lượt $n = 1, 2, 3, 4, 5$ vào công thức số hạng tổng quát:\n$u_1 = (-1)^{1-1} \\cdot \\frac{1}{2 \\cdot 1 - 1} = 1$;\n$u_2 = (-1)^{2-1} \\cdot \\frac{2}{2 \\cdot 2 - 1} = -\\frac{2}{3}$;\n$u_3 = (-1)^{3-1} \\cdot \\frac{3}{2 \\cdot 3 - 1} = \\frac{3}{5}$;\n$u_4 = (-1)^{4-1} \\cdot \\frac{4}{2 \\cdot 4 - 1} = -\\frac{4}{7}$;\n$u_5 = (-1)^{5-1} \\cdot \\frac{5}{2 \\cdot 5 - 1} = \\frac{5}{9}$.\n\nb) Với $u_1 = 1$, ta tính lần lượt theo hệ thức truy hồi:\n$u_1 = 1$;\n$u_2 = 2 - u_1 = 2 - 1 = 1$;\n$u_3 = 3 - u_2 = 3 - 1 = 2$;\n$u_4 = 4 - u_3 = 4 - 2 = 2$;\n$u_5 = 5 - u_4 = 5 - 2 = 3$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tìm các số hạng đầu của dãy số cho bởi công thức số hạng tổng quát hoặc hệ thức truy hồi.",
+      "final_answer": "$a)$ $u_1 = 1, u_2 = -\\frac{2}{3}, u_3 = \\frac{3}{5}, u_4 = -\\frac{4}{7}, u_5 = \\frac{5}{9}$; $b)$ $u_1 = 1, u_2 = 1, u_3 = 2, u_4 = 2, u_5 = 3$",
+      "strategy_steps": [
+        "Ý a: Thay lần lượt n = 1, 2, 3, 4, 5 vào công thức u_n để tính 5 số hạng đầu.",
+        "Ý b: Dùng giá trị u_1 đã cho và áp dụng liên tiếp hệ thức truy hồi u_n = n - u_{n-1} với n = 2, 3, 4, 5."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp đại số tính trực tiếp và truy hồi",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Năm số hạng đầu ý a",
+              "sub_question": "a",
+              "step_description": "Tính đúng năm số hạng đầu của dãy số u_n = (-1)^{n-1} * n / (2n - 1)",
+              "expected_outcome": "$u_1 = 1, u_2 = -\\frac{2}{3}, u_3 = \\frac{3}{5}, u_4 = -\\frac{4}{7}, u_5 = \\frac{5}{9}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Năm số hạng đầu ý b",
+              "sub_question": "b",
+              "step_description": "Tính đúng năm số hạng đầu của dãy số cho bởi hệ thức truy hồi",
+              "expected_outcome": "$u_1 = 1, u_2 = 1, u_3 = 2, u_4 = 2, u_5 = 3$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm dấu của lũy thừa (-1)^{n-1} khi n lẻ hoặc chẵn.",
+        "Quên trừ đúng số hạng đứng trước u_{n-1} trong công thức truy hồi ở ý b."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B05_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 5: Dãy số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-2-trang-33-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "dãy số",
+        "tính tăng giảm của dãy số",
+        "hiệu u_{n+1} - u_n",
+        "dãy số không tăng không giảm"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 5: Dãy số. Bài 2.2: Xét tính tăng, giảm của mỗi dãy số sau: a) u_n = n^2 + n + 1; b) u_n = (2n + 5)/(n + 2); c) u_n = (-1)^{n-1} / (n^2 + 1)."
+    },
+    "raw_data": {
+      "raw_problem": "Xét tính tăng, giảm của mỗi dãy số sau:\n$a)$ $u_n = n^2 + n + 1$;\n$b)$ $u_n = \\frac{2n + 5}{n + 2}$;\n$c)$ $u_n = \\frac{(-1)^{n-1}}{n^2 + 1}$.",
+      "official_solution": "a) Xét hiệu $u_{n+1} - u_n$ với mọi $n \\ge 1$:\n$u_{n+1} - u_n = [(n+1)^2 + (n+1) + 1] - (n^2 + n + 1) = (n^2 + 2n + 1 + n + 2) - (n^2 + n + 1) = 2n + 2$.\nVì $n \\ge 1$ nên $2n + 2 > 0$, suy ra $u_{n+1} > u_n$ với mọi $n \\ge 1$.\nVậy $(u_n)$ là dãy số tăng.\n\nb) Xét hiệu $u_{n+1} - u_n$ với mọi $n \\ge 1$:\n$u_{n+1} - u_n = \\frac{2(n+1) + 5}{(n+1) + 2} - \\frac{2n + 5}{n + 2} = \\frac{2n + 7}{n + 3} - \\frac{2n + 5}{n + 2}$\n$= \\frac{(2n+7)(n+2) - (2n+5)(n+3)}{(n+3)(n+2)} = \\frac{(2n^2 + 11n + 14) - (2n^2 + 11n + 15)}{(n+3)(n+2)} = \\frac{-1}{(n+3)(n+2)} < 0$ với mọi $n \\ge 1$.\nSuy ra $u_{n+1} < u_n$ với mọi $n \\ge 1$. Vậy $(u_n)$ là dãy số giảm.\n\nc) Xét hiệu $u_{n+1} - u_n$:\n$u_{n+1} - u_n = \\frac{(-1)^n}{(n+1)^2 + 1} - \\frac{(-1)^{n-1}}{n^2 + 1} = (-1)^n \\left[ \\frac{1}{(n+1)^2 + 1} + \\frac{1}{n^2 + 1} \\right]$.\nVì $\\frac{1}{(n+1)^2 + 1} + \\frac{1}{n^2 + 1} > 0$ với mọi $n \\ge 1$ nên dấu của $u_{n+1} - u_n$ đan dấu theo $(-1)^n$ (dương khi $n$ chẵn, âm khi $n$ lẻ).\nVậy dãy số $(u_n)$ không tăng cũng không giảm (dãy số đan dấu)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xét tính tăng, giảm của dãy số thông qua xét dấu của hiệu u_{n+1} - u_n.",
+      "final_answer": "$a)$ $(u_n)$ là dãy số tăng; $b)$ $(u_n)$ là dãy số giảm; $c)$ $(u_n)$ không tăng cũng không giảm",
+      "strategy_steps": [
+        "Ý a: Lập hiệu u_{n+1} - u_n, rút gọn và chứng minh luôn dương với mọi n >= 1 để kết luận dãy tăng.",
+        "Ý b: Lập hiệu u_{n+1} - u_n, quy đồng mẫu số, chứng minh tử số âm và mẫu số dương để kết luận dãy giảm.",
+        "Ý c: Lập hiệu u_{n+1} - u_n hoặc chỉ ra các số hạng đầu đan dấu để kết luận dãy không tăng không giảm."
+      ],
+      "methods": [
+        {
+          "method_name": "Xét hiệu u_{n+1} - u_n",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xét tính tăng giảm ý a",
+              "sub_question": "a",
+              "step_description": "Lập hiệu u_{n+1} - u_n = 2n + 2 > 0 và kết luận dãy tăng",
+              "expected_outcome": "$u_{n+1} - u_n = 2n + 2 > 0$, dãy số tăng",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xét tính tăng giảm ý b",
+              "sub_question": "b",
+              "step_description": "Lập hiệu u_{n+1} - u_n = -1/((n+3)(n+2)) < 0 và kết luận dãy giảm",
+              "expected_outcome": "$u_{n+1} - u_n < 0$, dãy số giảm",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xét tính tăng giảm ý c",
+              "sub_question": "c",
+              "step_description": "Chứng minh dấu của u_{n+1} - u_n đan dấu (hoặc chỉ ra sự đan dấu) và kết luận dãy không tăng không giảm",
+              "expected_outcome": "Dãy số không tăng cũng không giảm",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên thay n bởi (n+1) trong toàn bộ biểu thức u_{n+1}.",
+        "Sai dấu khi nhân phân phối và rút gọn tử số ở ý b.",
+        "Nhầm lẫn dãy số đan dấu là dãy số giảm."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B05_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 5: Dãy số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-3-trang-33-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "dãy số",
+        "dãy số bị chặn",
+        "bị chặn trên",
+        "bị chặn dưới"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 5: Dãy số. Bài 2.3: Xét tính bị chặn của các dãy số sau: a) u_n = n / (2n + 1); b) u_n = n^2 + n - 1; c) u_n = -n^2 + 1."
+    },
+    "raw_data": {
+      "raw_problem": "Xét tính bị chặn của các dãy số sau:\n$a)$ $u_n = \\frac{n}{2n + 1}$;\n$b)$ $u_n = n^2 + n - 1$;\n$c)$ $u_n = -n^2 + 1$.",
+      "official_solution": "a) Với mọi $n \\ge 1$, ta có:\n$u_n = \\frac{n}{2n + 1} > 0$ và hiển nhiên khi $n \\ge 1$ thì $u_n = \\frac{n}{2n+1} \\ge \\frac{1}{2 \\cdot 1 + 1} = \\frac{1}{3}$.\nLại có $u_n = \\frac{\\frac{1}{2}(2n+1) - \\frac{1}{2}}{2n+1} = \\frac{1}{2} - \\frac{1}{2(2n+1)} < \\frac{1}{2}$ với mọi $n \\ge 1$.\nDo đó $\\frac{1}{3} \\le u_n < \\frac{1}{2}$ với mọi $n \\ge 1$.\nVậy $(u_n)$ là dãy số bị chặn (vừa bị chặn trên vừa bị chặn dưới).\n\nb) Với mọi $n \\ge 1$, ta có $n \\ge 1 \\Rightarrow n^2 \\ge 1$ và $n - 1 \\ge 0$.\nDo đó $u_n = n^2 + n - 1 \\ge 1^2 + 1 - 1 = 1$ với mọi $n \\ge 1$.\nVậy dãy số $(u_n)$ bị chặn dưới bởi 1 (không bị chặn trên vì khi $n \\to +\\infty$ thì $u_n \\to +\\infty$).\n\nc) Với mọi $n \\ge 1$, ta có $n \\ge 1 \\Rightarrow n^2 \\ge 1 \\Rightarrow -n^2 \\le -1$.\nDo đó $u_n = -n^2 + 1 \\le -1 + 1 = 0 < 1$ (cụ thể $u_n \\le 0$).\nVậy dãy số $(u_n)$ bị chặn trên bởi 0 (hoặc bởi 1) với mọi $n \\ge 1$ (không bị chặn dưới)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xét tính bị chặn trên, bị chặn dưới và bị chặn của dãy số.",
+      "final_answer": "$a)$ $(u_n)$ là dãy số bị chặn; $b)$ $(u_n)$ bị chặn dưới; $c)$ $(u_n)$ bị chặn trên",
+      "strategy_steps": [
+        "Ý a: Biến đổi u_n để đánh giá 1/3 <= u_n < 1/2 với mọi n >= 1, kết luận dãy bị chặn.",
+        "Ý b: Đánh giá u_n >= 1 với mọi n >= 1, kết luận dãy bị chặn dưới (không bị chặn trên).",
+        "Ý c: Đánh giá u_n <= 0 với mọi n >= 1, kết luận dãy bị chặn trên (không bị chặn dưới)."
+      ],
+      "methods": [
+        {
+          "method_name": "Đánh giá bất đẳng thức với n >= 1",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính bị chặn ý a",
+              "sub_question": "a",
+              "step_description": "Chứng minh 1/3 <= u_n < 1/2 với mọi n >= 1 và kết luận dãy bị chặn",
+              "expected_outcome": "$\\frac{1}{3} \\le u_n < \\frac{1}{2}$, dãy số bị chặn",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính bị chặn ý b",
+              "sub_question": "b",
+              "step_description": "Chứng minh u_n >= 1 với mọi n >= 1 và kết luận dãy bị chặn dưới",
+              "expected_outcome": "$u_n \\ge 1$, dãy số bị chặn dưới",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính bị chặn ý c",
+              "sub_question": "c",
+              "step_description": "Chứng minh u_n <= 0 (hoặc u_n <= 1) với mọi n >= 1 và kết luận dãy bị chặn trên",
+              "expected_outcome": "$u_n \\le 0$ (hoặc $u_n \\le 1$), dãy số bị chặn trên",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa 'bị chặn' (phải thỏa cả chặn trên và chặn dưới) với 'bị chặn trên' hoặc 'bị chặn dưới'.",
+        "Quên điều kiện n là số nguyên dương (n >= 1)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B05_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 5: Dãy số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-4-trang-34-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "dãy số",
+        "thuật toán Heron",
+        "tính xấp xỉ căn bậc hai",
+        "sai số tuyệt đối"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 5: Dãy số. Bài 2.4: Dùng hệ thức truy hồi Heron u_1 = k, u_n = 1/2(u_{n-1} + p/u_{n-1}) tính xấp xỉ u_5 của sqrt(5) và sqrt(8), tính sai số tuyệt đối so với máy tính cầm tay."
+    },
+    "raw_data": {
+      "raw_problem": "Để tính xấp xỉ giá trị $\\sqrt{p}$, người ta có thể dùng dãy số cho bởi hệ thức truy hồi sau:\n$u_1 = k$, $u_n = \\frac{1}{2}\\left(u_{n-1} + \\frac{p}{u_{n-1}}\\right)$ với $n \\ge 2$,\nở đó $k$ là một giá trị dự đoán ban đầu của $\\sqrt{p}$.\nSử dụng hệ thức truy hồi này, hãy tính xấp xỉ các giá trị sau bằng cách tính $u_5$ và tính sai số tuyệt đối khi so với giá trị tính bằng máy tính cầm tay (làm tròn kết quả đến chữ số thập phân thứ năm).\n$a)$ $\\sqrt{5}$ (lấy $k = 3$);\n$b)$ $\\sqrt{8}$ (lấy $k = 3$).",
+      "official_solution": "a) Với $p = 5$, máy tính cầm tay cho $\\sqrt{5} \\approx 2{,}23607$. Chọn $u_1 = 3$, ta có:\n$u_1 = 3$;\n$u_2 = \\frac{1}{2}\\left(u_1 + \\frac{5}{u_1}\\right) = \\frac{1}{2}\\left(3 + \\frac{5}{3}\\right) = \\frac{7}{3} \\approx 2{,}33333$;\n$u_3 = \\frac{1}{2}\\left(u_2 + \\frac{5}{u_2}\\right) \\approx \\frac{1}{2}\\left(2{,}33333 + \\frac{5}{2{,}33333}\\right) \\approx 2{,}23810$;\n$u_4 = \\frac{1}{2}\\left(u_3 + \\frac{5}{u_3}\\right) \\approx \\frac{1}{2}\\left(2{,}23810 + \\frac{5}{2{,}23810}\\right) \\approx 2{,}23607$;\n$u_5 = \\frac{1}{2}\\left(u_4 + \\frac{5}{u_4}\\right) \\approx \\frac{1}{2}\\left(2{,}23607 + \\frac{5}{2{,}23607}\\right) \\approx 2{,}23607$.\nSai số tuyệt đối: $\\Delta = |u_5 - \\sqrt{5}| \\approx |2{,}23607 - 2{,}23607| = 0$ (hoặc nếu làm tròn 4 chữ số thập phân $u_5 \\approx 2{,}2361$ thì sai số xấp xỉ $0{,}00003$).\n\nb) Với $p = 8$, máy tính cầm tay cho $\\sqrt{8} \\approx 2{,}82843$. Chọn $u_1 = 3$, ta có:\n$u_1 = 3$;\n$u_2 = \\frac{1}{2}\\left(u_1 + \\frac{8}{u_1}\\right) = \\frac{1}{2}\\left(3 + \\frac{8}{3}\\right) = \\frac{17}{6} \\approx 2{,}83333$;\n$u_3 = \\frac{1}{2}\\left(u_2 + \\frac{8}{u_2}\\right) \\approx \\frac{1}{2}\\left(2{,}83333 + \\frac{8}{2{,}83333}\\right) \\approx 2{,}82843$;\n$u_4 = \\frac{1}{2}\\left(u_3 + \\frac{8}{u_3}\\right) \\approx \\frac{1}{2}\\left(2{,}82843 + \\frac{8}{2{,}82843}\\right) \\approx 2{,}82843$;\n$u_5 = \\frac{1}{2}\\left(u_4 + \\frac{8}{u_4}\\right) \\approx \\frac{1}{2}\\left(2{,}82843 + \\frac{8}{2{,}82843}\\right) \\approx 2{,}82843$.\nSai số tuyệt đối: $\\Delta = |u_5 - \\sqrt{8}| \\approx 0$ (hoặc nếu làm tròn 4 chữ số thập phân $u_5 \\approx 2{,}8284$ thì sai số xấp xỉ $0{,}00003$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thuật toán lặp Heron (Babylonian method) tính xấp xỉ căn bậc hai và tính sai số tuyệt đối.",
+      "final_answer": "$a)$ $u_5 \\approx 2{,}23607$ (hoặc $2{,}2361$), sai số tuyệt đối khoảng $0$ (hoặc $0{,}00003$); $b)$ $u_5 \\approx 2{,}82843$ (hoặc $2{,}8284$), sai số tuyệt đối khoảng $0$ (hoặc $0{,}00003$)",
+      "strategy_steps": [
+        "Ý a: Áp dụng hệ thức truy hồi với p = 5, k = 3 để tính u_2, u_3, u_4, u_5, sau đó trừ giá trị máy tính cầm tay để tìm sai số tuyệt đối.",
+        "Ý b: Áp dụng hệ thức truy hồi với p = 8, k = 3 để tính u_2, u_3, u_4, u_5 và tính sai số tuyệt đối."
+      ],
+      "methods": [
+        {
+          "method_name": "Tính lặp theo hệ thức truy hồi",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xấp xỉ căn bậc hai của 5",
+              "sub_question": "a",
+              "step_description": "Tính đúng các số hạng u_2, u_3, u_4, u_5 cho sqrt(5) và xác định sai số tuyệt đối",
+              "expected_outcome": "$u_5 \\approx 2{,}23607$ (hoặc $2{,}2361$); sai số tuyệt đối $\\le 0{,}00003$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xấp xỉ căn bậc hai của 8",
+              "sub_question": "b",
+              "step_description": "Tính đúng các số hạng u_2, u_3, u_4, u_5 cho sqrt(8) và xác định sai số tuyệt đối",
+              "expected_outcome": "$u_5 \\approx 2{,}82843$ (hoặc $2{,}8284$); sai số tuyệt đối $\\le 0{,}00003$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Làm tròn số quá sớm ở các bước trung gian dẫn đến tích lũy sai số.",
+        "Ghi nhầm giá trị p trong công thức (ví dụ thay nhầm p=5 vào câu b)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B05_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 5: Dãy số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-5-trang-34-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "dãy số",
+        "số tam giác",
+        "tổng số tự nhiên liên tiếp",
+        "số chính phương"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 5: Dãy số. Bài 2.5: Dãy số tam giác u_1 = 1, u_{n+1} = u_n + (n+1). a) Viết 7 số tam giác đầu; b) Chứng tỏ u_{n+1} = (n+1)(n+2)/2; c) Chứng minh u_{n+1} + u_n = (n+1)^2 là số chính phương."
+    },
+    "raw_data": {
+      "raw_problem": "Cho dãy số $(u_n)$ xác định bằng hệ thức truy hồi $u_1 = 1$, $u_{n+1} = u_n + (n + 1)$.\n$a)$ Mỗi số hạng của dãy số này gọi là một số tam giác. Viết bảy số tam giác đầu.\n$b)$ Biết rằng $1 + 2 + \\dots + n = \\frac{n(n+1)}{2}$. Hãy chứng tỏ công thức của số hạng tổng quát là $u_{n+1} = \\frac{(n+1)(n+2)}{2}$.\n$c)$ Chứng minh rằng $u_{n+1} + u_n = (n+1)^2$, tức là tổng của hai số tam giác liên tiếp là một số chính phương.",
+      "official_solution": "a) Bảy số tam giác đầu là:\n$u_1 = 1$;\n$u_2 = u_1 + (1 + 1) = 1 + 2 = 3$;\n$u_3 = u_2 + (2 + 1) = 3 + 3 = 6$;\n$u_4 = u_3 + (3 + 1) = 6 + 4 = 10$;\n$u_5 = u_4 + (4 + 1) = 10 + 5 = 15$;\n$u_6 = u_5 + (5 + 1) = 15 + 6 = 21$;\n$u_7 = u_6 + (6 + 1) = 21 + 7 = 28$.\n\nb) Từ hệ thức truy hồi, ta có:\n$u_1 = 1$,\n$u_2 = 1 + 2$,\n$u_3 = 1 + 2 + 3$,\n...\n$u_{n+1} = 1 + 2 + \\dots + n + (n+1)$.\nÁp dụng công thức tổng $1 + 2 + \\dots + n = \\frac{n(n+1)}{2}$, ta có:\n$u_{n+1} = \\frac{n(n+1)}{2} + (n+1) = \\frac{n(n+1) + 2(n+1)}{2} = \\frac{(n+1)(n+2)}{2}$.\n\nc) Theo công thức ở câu b, ta có $u_n = \\frac{n(n+1)}{2}$ và $u_{n+1} = \\frac{(n+1)(n+2)}{2}$.\nCộng hai số hạng liên tiếp:\n$u_{n+1} + u_n = \\frac{(n+1)(n+2)}{2} + \\frac{n(n+1)}{2} = \\frac{(n+1)[(n+2) + n]}{2} = \\frac{(n+1)(2n+2)}{2} = \\frac{2(n+1)^2}{2} = (n+1)^2$.\nVì $(n+1)^2$ là bình phương của một số nguyên với mọi $n \\in \\mathbb{N}^*$, nên tổng của hai số tam giác liên tiếp là một số chính phương."
+    },
+    "distilled_rubric": {
+      "core_concept": "Dãy số tam giác, công thức tính tổng các số tự nhiên liên tiếp và chứng minh đẳng thức.",
+      "final_answer": "$a)$ $1, 3, 6, 10, 15, 21, 28$; $b)$ $u_{n+1} = \\frac{(n+1)(n+2)}{2}$; $c)$ $u_{n+1} + u_n = (n+1)^2$",
+      "strategy_steps": [
+        "Ý a: Tính 7 số hạng đầu tiên bằng cách cộng liên tiếp n+1 vào số hạng đứng trước.",
+        "Ý b: Nhận xét u_{n+1} = 1 + 2 + ... + (n+1) và biến đổi đại số đưa về dạng (n+1)(n+2)/2.",
+        "Ý c: Lấy u_{n+1} + u_n, đặt thừa số chung (n+1) và rút gọn thành (n+1)^2."
+      ],
+      "methods": [
+        {
+          "method_name": "Biến đổi đại số và quy nạp",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Bảy số tam giác đầu",
+              "sub_question": "a",
+              "step_description": "Tính đúng 7 số tam giác đầu: 1, 3, 6, 10, 15, 21, 28",
+              "expected_outcome": "$1, 3, 6, 10, 15, 21, 28$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Số hạng tổng quát u_{n+1}",
+              "sub_question": "b",
+              "step_description": "Chứng minh công thức số hạng tổng quát u_{n+1} = (n+1)(n+2)/2",
+              "expected_outcome": "$u_{n+1} = \\frac{(n+1)(n+2)}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tổng hai số tam giác liên tiếp",
+              "sub_question": "c",
+              "step_description": "Chứng minh tổng u_{n+1} + u_n = (n+1)^2 là số chính phương",
+              "expected_outcome": "$u_{n+1} + u_n = (n+1)^2$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn chỉ số u_n và u_{n+1} khi áp dụng công thức n(n+1)/2.",
+        "Quên đặt thừa số chung dẫn đến khai triển dài dòng dễ sai dấu."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B05_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 5: Dãy số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-6-trang-34-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "dãy số",
+        "khấu hao tài sản",
+        "suy giảm giá trị",
+        "máy photocopy"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 5: Dãy số. Bài 2.6: Giá máy photocopy 50 triệu đồng, mỗi năm còn 75% giá trị năm trước. Tính giá trị còn lại sau mỗi năm trong 5 năm."
+    },
+    "raw_data": {
+      "raw_problem": "Giá của một chiếc máy photocopy lúc mới mua là 50 triệu đồng. Biết rằng giá trị của nó sau mỗi năm sử dụng chỉ còn 75% giá trị trong năm liền trước đó. Tính giá trị còn lại của chiếc máy photocopy đó sau mỗi năm, trong khoảng thời gian 5 năm kể từ khi mua.",
+      "official_solution": "Giá trị ban đầu của máy là $T_0 = 50$ (triệu đồng).\nSau 1 năm sử dụng, giá trị máy là:\n$T_1 = 50 \\times 75\\% = 37{,}5$ (triệu đồng).\nSau 2 năm sử dụng, giá trị máy là:\n$T_2 = T_1 \\times 75\\% = 37{,}5 \\times 0{,}75 = 28{,}125$ (triệu đồng).\nSau 3 năm sử dụng, giá trị máy là:\n$T_3 = T_2 \\times 75\\% = 28{,}125 \\times 0{,}75 = 21{,}09375$ (triệu đồng).\nSau 4 năm sử dụng, giá trị máy là:\n$T_4 = T_3 \\times 75\\% = 21{,}09375 \\times 0{,}75 \\approx 15{,}8203$ (triệu đồng).\nSau 5 năm sử dụng, giá trị máy là:\n$T_5 = T_4 \\times 75\\% \\approx 15{,}8203 \\times 0{,}75 \\approx 11{,}8652$ (triệu đồng).\n(Tổng quát, sau $n$ năm sử dụng giá trị là $T_n = 50 \\times (0{,}75)^n$ triệu đồng)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô hình suy giảm giá trị theo cấp số nhân (dãy số nhân liên tiếp với công bội 0,75).",
+      "final_answer": "Sau 1 năm: $37{,}5$ triệu đồng; sau 2 năm: $28{,}125$ triệu đồng; sau 3 năm: $21{,}09375$ triệu đồng; sau 4 năm: $\\approx 15{,}8203$ triệu đồng; sau 5 năm: $\\approx 11{,}8652$ triệu đồng",
+      "strategy_steps": [
+        "Xác định quy luật giá trị năm sau bằng 75% (0,75) giá trị năm trước.",
+        "Lần lượt nhân 0,75 từ giá trị ban đầu 50 triệu đồng để tính giá trị các năm từ năm 1 đến năm 5."
+      ],
+      "methods": [
+        {
+          "method_name": "Nhân liên tiếp tỉ lệ phần trăm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giá trị máy sau 1 năm và 2 năm",
+              "step_description": "Tính đúng giá trị máy sau 1 năm và 2 năm",
+              "expected_outcome": "$T_1 = 37{,}5$ triệu đồng; $T_2 = 28{,}125$ triệu đồng",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giá trị máy sau 3, 4 và 5 năm",
+              "step_description": "Tính đúng giá trị máy sau 3 năm, 4 năm và 5 năm",
+              "expected_outcome": "$T_3 = 21{,}09375$ triệu đồng; $T_4 \\approx 15{,}8203$ triệu đồng; $T_5 \\approx 11{,}8652$ triệu đồng",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giá trị giảm 75% với giá trị còn lại 75% (ở đây bài cho là 'còn 75%').",
+        "Làm tròn số quá sớm gây lệch kết quả các năm sau."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B05_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 5: Dãy số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-7-trang-34-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "dãy số",
+        "lạm phát",
+        "giá căn hộ chung cư",
+        "tăng trưởng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 5: Dãy số. Bài 2.7: Tỉ lệ lạm phát 3,5%/năm, giá căn hộ hiện tại 2,5 tỉ. A_n = 2,5 * (1,035)^n. Tính giá trung bình sau 5 năm."
+    },
+    "raw_data": {
+      "raw_problem": "Nếu tỉ lệ lạm phát là 3,5% mỗi năm và giá trung bình của một căn hộ chung cư mới tại thời điểm hiện tại là 2,5 tỉ đồng thì giá trung bình của một căn hộ chung cư mới sau $n$ năm nữa được cho bởi công thức $A_n = 2{,}5 \\cdot (1{,}035)^n$ (tỉ đồng).\nTìm giá trung bình của một căn hộ chung cư mới sau 5 năm nữa.",
+      "official_solution": "Giá trung bình của một căn hộ chung cư mới sau 5 năm nữa tương ứng với $n = 5$:\n$A_5 = 2{,}5 \\cdot (1{,}035)^5 \\approx 2{,}9692$ (tỉ đồng).\nVậy sau 5 năm nữa, giá trung bình của một căn hộ chung cư mới là khoảng $2{,}9692$ tỉ đồng (khoảng 2 tỉ 969 triệu đồng)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Áp dụng công thức số hạng tổng quát của bài toán tăng trưởng theo tỉ lệ lạm phát.",
+      "final_answer": "Khoảng $2{,}9692$ tỉ đồng",
+      "strategy_steps": [
+        "Xác định giá trị n = 5.",
+        "Thay n = 5 vào công thức A_n = 2,5 * (1,035)^n và tính kết quả làm tròn."
+      ],
+      "methods": [
+        {
+          "method_name": "Thay số trực tiếp vào công thức",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thay n = 5 vào công thức",
+              "step_description": "Xác định n = 5 và thay vào công thức A_5 = 2,5 * (1,035)^5",
+              "expected_outcome": "$A_5 = 2{,}5 \\cdot (1{,}035)^5$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giá trị A_5",
+              "step_description": "Tính đúng kết quả và làm tròn xấp xỉ 2,9692 tỉ đồng",
+              "expected_outcome": "$A_5 \\approx 2{,}9692$ tỉ đồng",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Bấm máy tính nhầm lũy thừa cơ số 1,035.",
+        "Quên ghi đơn vị tỉ đồng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B05_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 5: Dãy số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-8-trang-34-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "dãy số",
+        "lãi kép",
+        "tiết kiệm kì hạn quý",
+        "lãi suất ngân hàng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 5: Dãy số. Bài 2.8: Gửi tiết kiệm 200 triệu kì hạn 3 tháng, lãi 3%/năm. A_n = 200(1 + 0,03/4)^n. a) Viết ba số hạng đầu; b) Tìm số tiền sau 2 năm."
+    },
+    "raw_data": {
+      "raw_problem": "Bác An gửi tiết kiệm 200 triệu đồng kì hạn 3 tháng, với lãi suất 3% một năm. Số tiền (triệu đồng) cả vốn lẫn lãi mà bác An nhận được sau $n$ quý (mỗi quý là 3 tháng) sẽ là\n$A_n = 200\\left(1 + \\frac{0{,}03}{4}\\right)^n$, $n = 0, 1, 2, \\dots$\n$a)$ Viết ba số hạng đầu của dãy số.\n$b)$ Tìm số tiền bác An nhận được sau 2 năm.",
+      "official_solution": "a) Ba số hạng đầu của dãy số (với $n = 1, 2, 3$ sau các quý đầu, hoặc từ $n = 0$ khi bắt đầu gửi):\nVới $n = 1$: $A_1 = 200\\left(1 + \\frac{0{,}03}{4}\\right)^1 = 200 \\times 1{,}0075 = 201{,}5$ (triệu đồng);\nVới $n = 2$: $A_2 = 200\\left(1 + \\frac{0{,}03}{4}\\right)^2 = 203{,}01125$ (triệu đồng);\nVới $n = 3$: $A_3 = 200\\left(1 + \\frac{0{,}03}{4}\\right)^3 \\approx 204{,}5338$ (triệu đồng).\n(Nếu tính từ $n=0$: $A_0 = 200$, $A_1 = 201{,}5$, $A_2 = 203{,}01125$).\n\nb) Ta có 2 năm = 8 quý, tức là $n = 8$.\nSố tiền bác An nhận được sau 2 năm là:\n$A_8 = 200\\left(1 + \\frac{0{,}03}{4}\\right)^8 = 200 \\times (1{,}0075)^8 \\approx 212{,}3198$ (triệu đồng).\nVậy sau 2 năm bác An nhận được khoảng $212{,}3198$ triệu đồng (khoảng 212 triệu 320 nghìn đồng)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bài toán lãi kép theo kì hạn quý và ứng dụng công thức số hạng tổng quát của dãy số.",
+      "final_answer": "$a)$ $A_1 = 201{,}5$; $A_2 = 203{,}01125$; $A_3 \\approx 204{,}5338$ (triệu đồng); $b)$ $\\approx 212{,}3198$ triệu đồng",
+      "strategy_steps": [
+        "Ý a: Thay n = 1, 2, 3 (hoặc n = 0, 1, 2) vào công thức A_n để tính ba số hạng đầu.",
+        "Ý b: Quy đổi 2 năm = 8 quý (n = 8), thay vào công thức A_8 và tính giá trị xấp xỉ."
+      ],
+      "methods": [
+        {
+          "method_name": "Áp dụng công thức lãi kép",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Ba số hạng đầu",
+              "sub_question": "a",
+              "step_description": "Tính đúng ba số hạng đầu của dãy số A_n",
+              "expected_outcome": "$A_1 = 201{,}5$; $A_2 = 203{,}01125$; $A_3 \\approx 204{,}5338$ (triệu đồng)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Số tiền sau 2 năm",
+              "sub_question": "b",
+              "step_description": "Quy đổi đúng 2 năm = 8 quý và tính đúng số tiền sau 2 năm",
+              "expected_outcome": "$A_8 \\approx 212{,}3198$ triệu đồng",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đổi 2 năm thành 8 quý mà lấy trực tiếp n = 2 (lấy nhầm số năm thay vì số quý).",
+        "Tính nhầm lãi suất quý 0,03 / 4 = 0,0075."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B05_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 5: Dãy số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-9-trang-35-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "dãy số",
+        "phân đôi vi khuẩn",
+        "E. Coli",
+        "hàm số mũ"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 5: Dãy số. Bài 2.9: Vi khuẩn E. Coli phân đôi cứ 20 phút 1 lần. Tính số lượng sau 12 giờ và sau 48 giờ."
+    },
+    "raw_data": {
+      "raw_problem": "Vi khuẩn E. Coli sinh sản thông qua một quá trình gọi là quá trình phân đôi. Vi khuẩn E. Coli phân chia làm đôi cứ sau 20 phút. Giả sử tốc độ phân chia này được duy trì trong 12 giờ kể từ khi vi khuẩn ban đầu xâm nhập vào cơ thể. Hỏi sau 12 giờ sẽ có bao nhiêu vi khuẩn E. Coli trong cơ thể? Giả sử có một nguồn dinh dưỡng vô hạn để vi khuẩn E. Coli duy trì tốc độ phân chia như cũ trong 48 giờ kể từ khi vi khuẩn ban đầu xâm nhập vào cơ thể. Hỏi sau 48 giờ sẽ có bao nhiêu vi khuẩn E. Coli trong cơ thể?",
+      "official_solution": "Giả sử ban đầu có 1 vi khuẩn E. Coli xâm nhập vào cơ thể.\nCứ sau 20 phút vi khuẩn phân đôi 1 lần, tức là sau mỗi chu kì 20 phút số lượng vi khuẩn nhân lên 2 lần.\n- Sau 12 giờ, số chu kì phân chia là:\n$n_1 = \\frac{12 \\times 60}{20} = 36$ (lần).\nSố vi khuẩn sau 12 giờ là:\n$2^{36} \\approx 6{,}87 \\times 10^{10}$ (con vi khuẩn).\n\n- Sau 48 giờ, số chu kì phân chia là:\n$n_2 = \\frac{48 \\times 60}{20} = 144$ (lần).\nSố vi khuẩn sau 48 giờ là:\n$2^{144} \\approx 2{,}23 \\times 10^{43}$ (con vi khuẩn)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô hình tăng trưởng phân đôi theo hàm số mũ của vi khuẩn.",
+      "final_answer": "Sau 12 giờ: khoảng $6{,}87 \\times 10^{10}$ vi khuẩn; sau 48 giờ: khoảng $2{,}23 \\times 10^{43}$ vi khuẩn",
+      "strategy_steps": [
+        "Tính số lần phân đôi sau 12 giờ: 12 * 60 / 20 = 36 lần, số lượng là 2^36.",
+        "Tính số lần phân đôi sau 48 giờ: 48 * 60 / 20 = 144 lần, số lượng là 2^144."
+      ],
+      "methods": [
+        {
+          "method_name": "Tính số chu kì phân đôi và tính lũy thừa 2^n",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Số vi khuẩn sau 12 giờ",
+              "step_description": "Tính đúng số lần phân chia sau 12 giờ (36 lần) và số vi khuẩn 2^36 ≈ 6,87 * 10^10 con",
+              "expected_outcome": "$2^{36} \\approx 6{,}87 \\times 10^{10}$ vi khuẩn",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Số vi khuẩn sau 48 giờ",
+              "step_description": "Tính đúng số lần phân chia sau 48 giờ (144 lần) và số vi khuẩn 2^144 ≈ 2,23 * 10^43 con",
+              "expected_outcome": "$2^{144} \\approx 2{,}23 \\times 10^{43}$ vi khuẩn",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đổi đơn vị giờ ra phút (1 giờ = 60 phút) để tìm số chu kì phân đôi.",
+        "Lấy nhầm số mũ là số giờ (ví dụ lấy 2^12 hoặc 2^48)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C02_B05_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 2: Dãy số. Cấp số cộng và cấp số nhân",
+      "sub_topic": "Bài 5: Dãy số",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-2-10-trang-35-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "dãy số",
+        "hệ thức truy hồi",
+        "bài toán tăng trưởng và tiêu diệt",
+        "vi khuẩn"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 5: Dãy số. Bài 2.10: Ban đầu 1,0 * 10^9 vi khuẩn. Mỗi liều diệt 4,0 * 10^8 vi khuẩn sau mỗi 4 giờ, giữa các liều tăng 25%. a) Hệ thức truy hồi; b) Số vi khuẩn trước lần dùng thuốc thứ năm."
+    },
+    "raw_data": {
+      "raw_problem": "Một công ty dược phẩm đang thử nghiệm một loại thuốc mới. Một thí nghiệm bắt đầu với $1{,}0 \\times 10^9$ vi khuẩn. Một liều thuốc được sử dụng sau mỗi bốn giờ có thể tiêu diệt $4{,}0 \\times 10^8$ vi khuẩn. Giữa các liều thuốc, số lượng vi khuẩn tăng lên 25%.\n$a)$ Viết hệ thức truy hồi cho số lượng vi khuẩn sống trước mỗi lần sử dụng thuốc.\n$b)$ Tìm số vi khuẩn còn sống trước lần sử dụng thuốc thứ năm.",
+      "official_solution": "a) Gọi $u_1 = 1{,}0 \\times 10^9$ là số vi khuẩn tại thời điểm bắt đầu (trước lần dùng thuốc thứ nhất) và $u_n$ là số vi khuẩn trước lần dùng thuốc thứ $n$.\nSau khi dùng liều thuốc thứ $n$, số vi khuẩn còn lại là $u_n - 4{,}0 \\times 10^8$.\nTrong khoảng thời gian 4 giờ trước liều kế tiếp, số lượng vi khuẩn tăng thêm 25%, do đó số vi khuẩn trước lần dùng thuốc thứ $n+1$ là:\n$u_{n+1} = (u_n - 4{,}0 \\times 10^8) + 25\\% \\times u_n = 1{,}25u_n - 4{,}0 \\times 10^8$ (theo lời giải chuẩn VietJack).\nVậy hệ thức truy hồi là: $u_1 = 1{,}0 \\times 10^9$; $u_{n+1} = 1{,}25u_n - 4{,}0 \\times 10^8$ với $n \\ge 1$.\n\nb) Áp dụng hệ thức truy hồi để tính số vi khuẩn trước lần dùng thuốc thứ năm ($u_5$):\n$u_1 = 1{,}0 \\times 10^9$;\n$u_2 = 1{,}25 \\times 1{,}0 \\times 10^9 - 4{,}0 \\times 10^8 = 8{,}5 \\times 10^8$;\n$u_3 = 1{,}25 \\times 8{,}5 \\times 10^8 - 4{,}0 \\times 10^8 = 6{,}625 \\times 10^8$;\n$u_4 = 1{,}25 \\times 6{,}625 \\times 10^8 - 4{,}0 \\times 10^8 = 4{,}28125 \\times 10^8$;\n$u_5 = 1{,}25 \\times 4{,}28125 \\times 10^8 - 4{,}0 \\times 10^8 = 1{,}3515625 \\times 10^8 = 135\\,156\\,250$.\nVậy số vi khuẩn còn sống trước lần sử dụng thuốc thứ năm là $135\\,156\\,250$ con (hoặc xấp xỉ $1{,}35 \\times 10^8$ con)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thiết lập và giải hệ thức truy hồi tuyến tính bậc nhất mô tả quá trình suy giảm và tăng trưởng.",
+      "final_answer": "$a)$ $u_1 = 1{,}0 \\times 10^9, u_{n+1} = 1{,}25u_n - 4{,}0 \\times 10^8$; $b)$ $135\\,156\\,250$ vi khuẩn (hay $1{,}3515625 \\times 10^8$)",
+      "strategy_steps": [
+        "Ý a: Gọi u_n là số vi khuẩn trước lần dùng thuốc thứ n, lập biểu thức tính u_{n+1} dựa trên lượng bị tiêu diệt và lượng tăng trưởng.",
+        "Ý b: Tính liên tiếp u_2, u_3, u_4, u_5 bằng hệ thức truy hồi đã thiết lập."
+      ],
+      "methods": [
+        {
+          "method_name": "Lập và tính theo hệ thức truy hồi",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Hệ thức truy hồi ý a",
+              "sub_question": "a",
+              "step_description": "Thiết lập đúng hệ thức truy hồi u_1 = 1,0 * 10^9 và u_{n+1} = 1,25u_n - 4,0 * 10^8",
+              "expected_outcome": "$u_1 = 1{,}0 \\times 10^9, u_{n+1} = 1{,}25u_n - 4{,}0 \\times 10^8$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Số vi khuẩn ý b",
+              "sub_question": "b",
+              "step_description": "Tính đúng các giá trị trung gian và kết quả u_5 = 135 156 250 vi khuẩn",
+              "expected_outcome": "$u_5 = 135\\,156\\,250$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các luỹ thừa cơ số 10 (10^9 và 10^8).",
+        "Tính sai bước truy hồi từ u_4 sang u_5."
+      ]
+    }
+  }
+]

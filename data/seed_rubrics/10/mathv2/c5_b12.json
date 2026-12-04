@@ -1,0 +1,359 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C05_B12_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 12: Số gần đúng và sai số",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-5-1-trang-73-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "số đúng",
+        "số gần đúng",
+        "chiều cao đỉnh núi",
+        "chu vi hình tròn"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 12: Số gần đúng và sai số. Xác định số đúng, số gần đúng: a) Kết quả 2 lần đo đỉnh Phan-xi-păng là 3143 m và 3147,3 m; b) Chu vi hình tròn bán kính 9,15 m là 18,3 pi m và 57,462 m. Phương pháp: phân biệt số đúng lý thuyết và kết quả đo đạc thực tế hoặc làm tròn số pi."
+    },
+    "raw_data": {
+      "raw_problem": "Hãy xác định số đúng, số gần đúng trong các trường hợp sau:\na) Kết quả $2$ lần đo chiều cao đỉnh Phan – Xi – Păng như sau:\n– Kết quả đo của người Pháp năm 1909 là $3\\,143\\text{ m}$;\n– Kết quả đo của Cục Đo đạc, Bản đồ và Thông tin địa lí Việt Nam ngày 26 – 6 – 2019 là $3\\,147{,}3\\text{ m}$.\n(Theo Thông tấn xã Việt Nam)\nb) Hai giá trị thể hiện chu vi của hình tròn trung tâm sân bóng đá 11 người với bán kính $9{,}15\\text{ m}$ là: $18{,}3\\pi\\text{ m}$ và $57{,}462\\text{ m}$.",
+      "official_solution": "a) Cả hai kết quả đo $3\\,143\\text{ m}$ và $3\\,147{,}3\\text{ m}$ đều là các số gần đúng, vì đây là các số liệu thu được từ phép đo đạc thực tế và luôn chịu ảnh hưởng bởi dụng cụ đo cũng như sai số đo đạc.\n\nb) Chu vi đúng theo công thức của hình tròn có bán kính $R = 9{,}15\\text{ m}$ là: $C = 2\\pi R = 2\\pi \\cdot 9{,}15 = 18{,}3\\pi\\text{ (m)}$.\nDo đó, giá trị $18{,}3\\pi\\text{ m}$ là số đúng.\nGiá trị $57{,}462\\text{ m}$ thu được khi lấy giá trị xấp xỉ của $\\pi \\approx 3{,}14$ (hoặc tính xấp xỉ), nên $57{,}462\\text{ m}$ là số gần đúng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Số đúng là giá trị phản ánh chính xác đại lượng cần đo. Số gần đúng là giá trị xấp xỉ thu được qua đo đạc thực nghiệm hoặc qua làm tròn số vô tỉ.",
+      "final_answer": "$a)$ Cả hai kết quả $3\\,143\\text{ m}$ và $3\\,147{,}3\\text{ m}$ đều là số gần đúng; $b)$ $18{,}3\\pi\\text{ m}$ là số đúng, $57{,}462\\text{ m}$ là số gần đúng.",
+      "strategy_steps": [
+        "Bước 1: Phân tích bản chất của hai phép đo chiều cao địa lí để nhận biết số gần đúng ở ý a.",
+        "Bước 2: Sử dụng công thức chu vi đường tròn C = 2*pi*R để xác định số đúng biểu diễn theo pi và số gần đúng sau khi xấp xỉ ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích định nghĩa số đúng và số gần đúng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định số đúng, số gần đúng ở câu a",
+              "expected_outcome": "Khẳng định cả hai kết quả đo đều là số gần đúng và giải thích ngắn gọn.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định số đúng, số gần đúng ở câu b",
+              "expected_outcome": "Chỉ ra $18{,}3\\pi\\text{ m}$ là số đúng và $57{,}462\\text{ m}$ là số gần đúng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn kết quả đo mới hơn (năm 2019) là số đúng tuyệt đối."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C05_B12_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 12: Số gần đúng và sai số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-5-2-trang-73-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "độ chia nhỏ nhất",
+        "độ chính xác d",
+        "sai số tuyệt đối",
+        "sai số tương đối"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 12: Số gần đúng và sai số. Dùng thước có ĐCNN 1 cm đo chiều cao được 163 cm. Đánh giá sai số tuyệt đối và sai số tương đối. Phương pháp: độ chính xác d = ĐCNN / 2 = 0,5 cm. Sai số tuyệt đối Delta_a <= 0,5 cm; sai số tương đối delta_a <= 0,5 / 163."
+    },
+    "raw_data": {
+      "raw_problem": "Dùng thước đo có độ chia nhỏ nhất $1\\text{ cm}$ để đo chiều cao của một học sinh được giá trị là $163\\text{ cm}$. Đánh giá sai số tuyệt đối và sai số tương đối của phép đo này.",
+      "official_solution": "Trong các phép đo trực tiếp, độ chính xác $d$ của số gần đúng bằng một nửa độ chia nhỏ nhất của dụng cụ đo.\nVì độ chia nhỏ nhất của thước đo là $1\\text{ cm}$ nên độ chính xác là:\n$d = \\frac{1}{2} = 0{,}5\\text{ (cm)}$.\n\n+) Sai số tuyệt đối của phép đo là $\\Delta_a = |\\overline{a} - a| \\le d = 0{,}5\\text{ cm}$.\n\n+) Sai số tương đối của phép đo được đánh giá là:\n$\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|} = \\frac{0{,}5}{163} \\approx 0{,}003067 \\approx 0{,}31\\%$.\n\nVậy sai số tuyệt đối không vượt quá $0{,}5\\text{ cm}$ và sai số tương đối không vượt quá $0{,}31\\%$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ chính xác phép đo $d = \\frac{\\text{ĐCNN}}{2}$. Sai số tuyệt đối $\\Delta_a \\le d$. Sai số tương đối $\\delta_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$.",
+      "final_answer": "Sai số tuyệt đối $\\Delta_a \\le 0{,}5\\text{ cm}$; sai số tương đối $\\delta_a \\le \\frac{0{,}5}{163} \\approx 0{,}31\\%$.",
+      "strategy_steps": [
+        "Bước 1: Xác định độ chính xác d bằng một nửa độ chia nhỏ nhất: d = 0,5 cm.",
+        "Bước 2: Đánh giá sai số tuyệt đối Delta_a <= 0,5 cm.",
+        "Bước 3: Đánh giá sai số tương đối delta_a <= d / |a| và đổi sang phần trăm."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng công thức sai số tuyệt đối và sai số tương đối từ độ chính xác dụng cụ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định độ chính xác d và sai số tuyệt đối",
+              "expected_outcome": "Tính được $d = 0{,}5\\text{ cm}$ và khẳng định $\\Delta_a \\le 0{,}5\\text{ cm}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Đánh giá sai số tương đối",
+              "expected_outcome": "Tính được $\\delta_a \\le \\frac{0{,}5}{163} \\approx 0{,}31\\%$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy trực tiếp $d = 1\\text{ cm}$ thay vì một nửa độ chia nhỏ nhất $0{,}5\\text{ cm}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C05_B12_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 12: Số gần đúng và sai số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-5-3-trang-74-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "số vô tỉ e",
+        "số đúng số gần đúng",
+        "đánh giá sai số tuyệt đối",
+        "đánh giá sai số tương đối"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 12: Số gần đúng và sai số. Biết e vô tỉ và 2,7182 < e < 2,7183. Lấy e xấp xỉ 2,71828. a) Xác định số đúng, số gần đúng; b) Đánh giá sai số tuyệt đối và sai số tương đối. Phương pháp: e là số đúng, 2,71828 là số gần đúng; trừ 2,71828 vào bất đẳng thức để chặn sai số tuyệt đối."
+    },
+    "raw_data": {
+      "raw_problem": "Biết $e$ là một số vô tỉ và $2{,}7182 < e < 2{,}7183$. Lấy $e \\approx 2{,}71828$.\na) Xác định số đúng, số gần đúng.\nb) Đánh giá sai số tuyệt đối và sai số tương đối của phép xấp xỉ này.",
+      "official_solution": "a) Số đúng là $e$; số gần đúng là $2{,}71828$.\n\nb) Vì $2{,}7182 < e < 2{,}7183$, trừ các vế cho $2{,}71828$ ta được:\n$2{,}7182 - 2{,}71828 < e - 2{,}71828 < 2{,}7183 - 2{,}71828$\n$\\Leftrightarrow -0{,}00008 < e - 2{,}71828 < 0{,}00002$.\nDo đó:\n$\\Delta = |e - 2{,}71828| < 0{,}00008$.\nVậy sai số tuyệt đối của số gần đúng không vượt quá $0{,}00008$.\n\nSai số tương đối của phép xấp xỉ này là:\n$\\delta = \\frac{\\Delta}{|e|} < \\frac{0{,}00008}{2{,}71828} \\approx 0{,}0000294 \\approx 0{,}00294\\%$.\nVậy sai số tương đối không vượt quá $0{,}00294\\%$ (hay xấp xỉ $0{,}003\\%$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sai số tuyệt đối $\\Delta_a = |\\overline{a} - a|$. Đánh giá sai số thông qua khoảng chặn của số đúng. Sai số tương đối $\\delta_a = \\frac{\\Delta_a}{|a|}$.",
+      "final_answer": "$a)$ Số đúng là $e$, số gần đúng là $2{,}71828$; $b)$ Sai số tuyệt đối $\\Delta < 0{,}00008$, sai số tương đối $\\delta < 0{,}003\\%$.",
+      "strategy_steps": [
+        "Bước 1: Nhận diện e là số đúng và 2,71828 là số gần đúng ở ý a.",
+        "Bước 2: Trừ số gần đúng vào hai đầu mút của khoảng chặn e để tìm cận trên của sai số tuyệt đối ở ý b.",
+        "Bước 3: Lập tỉ số sai số tuyệt đối trên giá trị gần đúng để ước lượng sai số tương đối ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng khoảng chặn để ước lượng sai số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chỉ ra số đúng và số gần đúng",
+              "expected_outcome": "Xác định đúng $e$ là số đúng, $2{,}71828$ là số gần đúng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Đánh giá sai số tuyệt đối và tương đối",
+              "expected_outcome": "Đánh giá được $\\Delta < 0{,}00008$ và $\\delta < \\frac{0{,}00008}{2{,}71828} \\approx 0{,}003\\%$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy $0{,}00002$ làm sai số tuyệt đối thay vì giá trị độ lệch lớn hơn là $0{,}00008$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C05_B12_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 12: Số gần đúng và sai số",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-5-4-trang-74-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "máy tính cầm tay",
+        "làm tròn số",
+        "hàng phần nghìn",
+        "căn bậc hai",
+        "số pi"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 12: Số gần đúng và sai số. Sử dụng máy tính cầm tay tìm số gần đúng làm tròn đến hàng phần nghìn: a) 1 + 2 căn 3; b) 4 pi - 1. Phương pháp: bấm máy tính cầm tay và áp dụng quy tắc làm tròn đến 3 chữ số thập phân."
+    },
+    "raw_data": {
+      "raw_problem": "Sử dụng máy tính cầm tay tìm số gần đúng (làm tròn đến hàng phần nghìn) cho các số sau:\na) $1 + 2\\sqrt{3}$;\nb) $4\\pi - 1$.",
+      "official_solution": "a) Sử dụng máy tính cầm tay bấm: $1 + 2\\sqrt{3} \\approx 4{,}464101615$.\nChữ số ngay sau hàng phần nghìn là chữ số 1 (nhỏ hơn 5), nên giữ nguyên chữ số hàng phần nghìn.\nLàm tròn kết quả đến hàng phần nghìn ta được số $4{,}464$.\n\nb) Sử dụng máy tính cầm tay bấm: $4\\pi - 1 \\approx 11{,}56637061$.\nChữ số ngay sau hàng phần nghìn là chữ số 3 (nhỏ hơn 5), nên giữ nguyên chữ số hàng phần nghìn.\nLàm tròn kết quả đến hàng phần nghìn ta được số $11{,}566$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc làm tròn: làm tròn đến hàng phần nghìn là lấy 3 chữ số sau dấu phẩy thập phân; nếu chữ số tiếp theo $< 5$ thì giữ nguyên, $\\ge 5$ thì cộng thêm 1 vào hàng làm tròn.",
+      "final_answer": "$a)$ $4{,}464$; $b)$ $11{,}566$.",
+      "strategy_steps": [
+        "Bước 1: Bấm máy tính hiển thị giá trị xấp xỉ của biểu thức ở ý a và làm tròn đến chữ số thập phân thứ ba.",
+        "Bước 2: Bấm máy tính hiển thị giá trị của biểu thức 4pi - 1 ở ý b và làm tròn đến chữ số thập phân thứ ba."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng máy tính cầm tay và quy tắc làm tròn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Làm tròn số ở câu a",
+              "expected_outcome": "Tính và làm tròn đúng $1 + 2\\sqrt{3} \\approx 4{,}464$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Làm tròn số ở câu b",
+              "expected_outcome": "Tính và làm tròn đúng $4\\pi - 1 \\approx 11{,}566$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn hàng phần nghìn (3 chữ số sau dấu phẩy) với hàng phần trăm (2 chữ số) hoặc hàng phần mười."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C05_B12_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 12: Số gần đúng và sai số",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-5-5-trang-74-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "làm tròn số",
+        "hàng trăm",
+        "hàng phần trăm",
+        "quy tắc làm tròn số"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 12: Số gần đúng và sai số. Thực hiện làm tròn số: a) 23 167 đến hàng trăm; b) 18,062 đến hàng phần trăm. Phương pháp: xét chữ số ngay sau hàng làm tròn để quyết định làm tròn lên hay làm tròn xuống."
+    },
+    "raw_data": {
+      "raw_problem": "Thực hiện làm tròn số:\na) $23\\,167$ đến hàng trăm;\nb) $18{,}062$ đến hàng phần trăm.",
+      "official_solution": "a) Làm tròn số $23\\,167$ đến hàng trăm:\nChữ số ở hàng trăm là 1, chữ số ngay sau hàng trăm là chữ số 6 (hàng chục).\nVì $6 > 5$ nên ta cộng thêm 1 vào chữ số hàng trăm và thay các chữ số sau bằng 0.\nKết quả làm tròn là: $23\\,200$.\n\nb) Làm tròn số $18{,}062$ đến hàng phần trăm:\nChữ số ở hàng phần trăm là 6, chữ số ngay sau hàng phần trăm là chữ số 2 (hàng phần nghìn).\nVì $2 < 5$ nên ta giữ nguyên chữ số hàng phần trăm và bỏ chữ số phía sau đi.\nKết quả làm tròn là: $18{,}06$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc làm tròn số: xét chữ số đứng liền sau hàng làm tròn để tăng thêm 1 hoặc giữ nguyên.",
+      "final_answer": "$a)$ $23\\,200$; $b)$ $18{,}06$.",
+      "strategy_steps": [
+        "Bước 1: Xác định hàng trăm và chữ số hàng chục kế tiếp để làm tròn số nguyên ở ý a.",
+        "Bước 2: Xác định hàng phần trăm và chữ số hàng phần nghìn kế tiếp để làm tròn số thập phân ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng quy tắc làm tròn số thông thường",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Làm tròn đến hàng trăm ở câu a",
+              "expected_outcome": "Làm tròn đúng thành $23\\,200$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Làm tròn đến hàng phần trăm ở câu b",
+              "expected_outcome": "Làm tròn đúng thành $18{,}06$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Làm tròn nhầm hàng: ví dụ làm tròn đến hàng chục ($23\\,170$) thay vì hàng trăm ($23\\,200$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C05_B12_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 12: Số gần đúng và sai số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-5-6-trang-74-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "quy tròn số gần đúng",
+        "độ chính xác d",
+        "hàng quy tròn",
+        "phép đo thực tế"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 12: Số gần đúng và sai số. Thực hiện làm tròn các số gần đúng: a) Hiệu điện thế 120 +- 7,5 V; b) Gia tốc trọng trường 9,78 +- 0,20 m/s^2. Phương pháp: xác định hàng lớn nhất của độ chính xác d rồi quy tròn số gần đúng đến hàng cao hơn liền kề."
+    },
+    "raw_data": {
+      "raw_problem": "Thực hiện làm tròn các số gần đúng sau:\na) Phép đo hiệu điện thế với kết quả là $120 \\pm 7{,}5\\text{ V}$;\nb) Phép đo gia tốc trọng trường với kết quả là $9{,}78 \\pm 0{,}20\\text{ m/s}^2$.",
+      "official_solution": "a) Kết quả hiệu điện thế là $120\\text{ V}$ với độ chính xác $d = 7{,}5\\text{ V}$.\nVì hàng của chữ số khác 0 đầu tiên bên trái của $d = 7{,}5$ là hàng đơn vị (chữ số 7), nên ta quy tròn số gần đúng $120$ đến hàng chục (hàng cao hơn hàng đơn vị một bậc).\nSố $120$ làm tròn đến hàng chục vẫn là $120$.\nVậy số quy tròn của hiệu điện thế là $120\\text{ V}$.\n\nb) Kết quả gia tốc trọng trường là $9{,}78\\text{ m/s}^2$ với độ chính xác $d = 0{,}20\\text{ m/s}^2$.\nVì hàng của chữ số khác 0 đầu tiên bên trái của $d = 0{,}20$ là hàng phần mười (chữ số 2), nên ta quy tròn số gần đúng $9{,}78$ đến hàng đơn vị (hàng cao hơn hàng phần mười một bậc).\nChữ số ngay sau hàng đơn vị là 7 ($7 > 5$) nên làm tròn $9{,}78$ đến hàng đơn vị ta được $10$.\nVậy số quy tròn của gia tốc trọng trường là $10\\text{ m/s}^2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc quy tròn số gần đúng căn cứ vào độ chính xác $d$: nếu $d$ ở hàng nào thì quy tròn số gần đúng đến hàng liền kề cao hơn hàng đó.",
+      "final_answer": "$a)$ $120\\text{ V}$; $b)$ $10\\text{ m/s}^2$.",
+      "strategy_steps": [
+        "Bước 1: Xác định hàng của chữ số khác 0 đầu tiên của d = 7,5 là hàng đơn vị, suy ra quy tròn đến hàng chục ở ý a.",
+        "Bước 2: Xác định hàng của chữ số khác 0 đầu tiên của d = 0,20 là hàng phần mười, suy ra quy tròn đến hàng đơn vị ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xác định hàng quy tròn dựa trên độ chính xác d",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Quy tròn số đo ở câu a",
+              "expected_outcome": "Xác định hàng quy tròn là hàng chục và ghi đúng kết quả $120\\text{ V}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Quy tròn số đo ở câu b",
+              "expected_outcome": "Xác định hàng quy tròn là hàng đơn vị và ghi đúng kết quả $10\\text{ m/s}^2$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quy tròn thẳng vào hàng của độ chính xác d thay vì hàng cao hơn liền kề."
+      ]
+    }
+  }
+]

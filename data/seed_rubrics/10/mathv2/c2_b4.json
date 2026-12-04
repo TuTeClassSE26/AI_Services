@@ -1,0 +1,259 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C02_B04_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 2: Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
+      "sub_topic": "Bài 4: Hệ bất phương trình bậc nhất hai ẩn",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-2-6-trang-23-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hệ bất phương trình bậc nhất hai ẩn",
+        "biểu diễn miền nghiệm",
+        "giao các nửa mặt phẳng",
+        "mặt phẳng tọa độ"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 4: Hệ bất phương trình bậc nhất hai ẩn. Bài toán yêu cầu biểu diễn miền nghiệm của ba hệ bất phương trình bậc nhất hai ẩn trên mặt phẳng tọa độ Oxy. Phương pháp then chốt là tìm giao của các nửa mặt phẳng là miền nghiệm của từng bất phương trình trong hệ."
+    },
+    "raw_data": {
+      "raw_problem": "Biểu diễn miền nghiệm của các hệ bất phương trình sau trên mặt phẳng tọa độ:\na) $\\begin{cases} x \\ge -1 \\\\ y \\ge 0 \\\\ x + y \\le 4 \\end{cases}$;\nb) $\\begin{cases} x > 0 \\\\ y > 0 \\\\ x - y - 4 < 0 \\end{cases}$;\nc) $\\begin{cases} -1 \\le x \\le 3 \\\\ -2 \\le y \\le 3 \\end{cases}$.",
+      "official_solution": "a) Biểu diễn miền nghiệm của hệ $\\begin{cases} x \\ge -1 \\\\ y \\ge 0 \\\\ x + y \\le 4 \\end{cases}$:\n- Vẽ các đường thẳng bờ $d_1: x = -1$, $d_2: y = 0$ (trục $Ox$), và $d_3: x + y = 4$ (qua hai điểm $(0; 4)$ và $(4; 0)$).\n- Chọn điểm $I(1; 1)$, ta thấy $1 \\ge -1$, $1 \\ge 0$, $1 + 1 = 2 \\le 4$ đều thỏa mãn.\n- Miền nghiệm của hệ là miền tam giác giới hạn bởi ba đường thẳng trên kể cả ba cạnh (miền không bị gạch).\n\nb) Biểu diễn miền nghiệm của hệ $\\begin{cases} x > 0 \\\\ y > 0 \\\\ x - y - 4 < 0 \\end{cases}$:\n- Vẽ các đường thẳng bờ $d_1: x = 0$ (trục $Oy$), $d_2: y = 0$ (trục $Ox$), và $d_3: x - y - 4 = 0$ (qua $(4; 0)$ và $(0; -4)$).\n- Chọn điểm $I(1; 1)$, ta thấy $1 > 0$, $1 > 0$, $1 - 1 - 4 = -4 < 0$ đều thỏa mãn.\n- Miền nghiệm của hệ là miền mở giới hạn bởi ba đường thẳng trên và không lấy bờ (không kể ba đường thẳng biên).\n\nc) Biểu diễn miền nghiệm của hệ $\\begin{cases} -1 \\le x \\le 3 \\\\ -2 \\le y \\le 3 \\end{cases}$:\n- Vẽ bốn đường thẳng $x = -1, x = 3$ (song song với $Oy$) và $y = -2, y = 3$ (song song với $Ox$).\n- Điểm $O(0; 0)$ thỏa mãn cả bốn bất đẳng thức.\n- Miền nghiệm của hệ là miền hình chữ nhật giới hạn bởi bốn đường thẳng trên kể cả các cạnh."
+    },
+    "distilled_rubric": {
+      "core_concept": "Miền nghiệm của hệ bất phương trình bậc nhất hai ẩn là giao các miền nghiệm của các bất phương trình thành phần trong hệ. Cần chú ý tính chất lấy bờ (khi có dấu bằng) hoặc không lấy bờ (khi là bất đẳng thức ngặt).",
+      "final_answer": "$a)$ Miền tam giác giới hạn bởi $x = -1, y = 0, x + y = 4$ kể cả bờ; $b)$ Miền mở giới hạn bởi $x = 0, y = 0, x - y - 4 = 0$ không kể bờ; $c)$ Miền hình chữ nhật giới hạn bởi $x = -1, x = 3, y = -2, y = 3$ kể cả bờ.",
+      "strategy_steps": [
+        "Bước 1: Vẽ các đường thẳng bờ và xác định nửa mặt phẳng nghiệm cho từng bất phương trình ở ý a, lấy phần giao tạo thành tam giác.",
+        "Bước 2: Vẽ các đường thẳng bờ và xác định nửa mặt phẳng nghiệm cho từng bất phương trình ở ý b (chú ý không lấy bờ vì dấu ngặt).",
+        "Bước 3: Vẽ các đường thẳng bờ song song với hai trục tọa độ để xác định miền hình chữ nhật ở ý c."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xác định giao của các nửa mặt phẳng nghiệm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Biểu diễn miền nghiệm ở ý a",
+              "expected_outcome": "Vẽ đúng ba đường thẳng bờ, thử điểm $I(1; 1)$ và kết luận miền nghiệm là miền tam giác kể cả biên.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Biểu diễn miền nghiệm ở ý b",
+              "expected_outcome": "Vẽ đúng ba đường thẳng biên, thử điểm $I(1; 1)$ và kết luận miền nghiệm là miền mở không kể bờ.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Biểu diễn miền nghiệm ở ý c",
+              "expected_outcome": "Vẽ đúng bốn đường thẳng giới hạn và xác định miền nghiệm là miền hình chữ nhật kể cả biên.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ở ý b lấy nhầm cả các đường thẳng bờ vào miền nghiệm trong khi các bất phương trình đều là dấu ngặt ($>, <$).",
+        "Gạch nhầm miền nghiệm hoặc xác định nhầm phần giao của các nửa mặt phẳng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C02_B04_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 2: Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
+      "sub_topic": "Bài 4: Hệ bất phương trình bậc nhất hai ẩn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-2-7-trang-23-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "giá trị lớn nhất nhỏ nhất",
+        "biểu thức bậc nhất",
+        "miền đa giác",
+        "quy hoạch tuyến tính"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 4: Hệ bất phương trình bậc nhất hai ẩn. Bài toán yêu cầu tìm giá trị lớn nhất và nhỏ nhất của biểu thức F(x; y) = 2x + 3y trên miền nghiệm của hệ bất phương trình x + y <= 6, x >= 0, y >= 0. Phương pháp then chốt là tìm các đỉnh của miền tam giác nghiệm và tính giá trị của F tại các đỉnh."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm giá trị lớn nhất và giá trị nhỏ nhất của biểu thức $F(x; y) = 2x + 3y$ với $(x; y)$ thuộc miền nghiệm của hệ bất phương trình:\n$\\begin{cases} x + y \\le 6 \\\\ x \\ge 0 \\\\ y \\ge 0 \\end{cases}$.",
+      "official_solution": "• Bước 1: Biểu diễn miền nghiệm của hệ bất phương trình trên mặt phẳng tọa độ Oxy:\n- Đường thẳng $d_1: x + y = 6$ đi qua hai điểm $(6; 0)$ và $(0; 6)$.\n- Miền nghiệm của hệ là miền tam giác $OAB$ (kể cả bờ) với tọa độ ba đỉnh là:\n  + Gốc tọa độ $O(0; 0)$;\n  + Điểm $A(6; 0)$;\n  + Điểm $B(0; 6)$.\n\n• Bước 2: Tính giá trị của biểu thức $F(x; y) = 2x + 3y$ tại các đỉnh của miền tam giác nghiệm:\n- Tại $O(0; 0)$: $F(0; 0) = 2 \\cdot 0 + 3 \\cdot 0 = 0$.\n- Tại $A(6; 0)$: $F(6; 0) = 2 \\cdot 6 + 3 \\cdot 0 = 12$.\n- Tại $B(0; 6)$: $F(0; 6) = 2 \\cdot 0 + 3 \\cdot 6 = 18$.\n\n• Bước 3: So sánh các giá trị tính được:\n- Giá trị lớn nhất của $F(x; y)$ là $18$ khi $x = 0$ và $y = 6$.\n- Giá trị nhỏ nhất của $F(x; y)$ là $0$ khi $x = 0$ và $y = 0$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lí quy hoạch tuyến tính: Biểu thức bậc nhất hai ẩn $F(x; y) = ax + by$ đạt giá trị lớn nhất và giá trị nhỏ nhất trên miền đa giác tại một trong các đỉnh của đa giác đó.",
+      "final_answer": "Giá trị lớn nhất là $18$ tại $(0; 6)$; Giá trị nhỏ nhất là $0$ tại $(0; 0)$.",
+      "strategy_steps": [
+        "Bước 1: Biểu diễn miền nghiệm của hệ bất phương trình và xác định tọa độ các đỉnh của tam giác OAB.",
+        "Bước 2: Thay tọa độ từng đỉnh vào biểu thức F(x; y) = 2x + 3y.",
+        "Bước 3: So sánh các kết quả để đưa ra giá trị lớn nhất và nhỏ nhất."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tìm cực trị của biểu thức bậc nhất trên miền đa giác bằng cách đánh giá tại các đỉnh",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định miền nghiệm và tọa độ các đỉnh",
+              "expected_outcome": "Xác định đúng miền nghiệm là tam giác $OAB$ với $O(0; 0), A(6; 0), B(0; 6)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giá trị F tại các đỉnh và kết luận",
+              "expected_outcome": "Tính đúng $F(0; 0) = 0, F(6; 0) = 12, F(0; 6) = 18$; kết luận GTLN là $18$ tại $(0; 6)$ và GTNN là $0$ tại $(0; 0)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Xác định sai tọa độ các đỉnh của miền tam giác nghiệm.",
+        "Quên tính giá trị tại gốc tọa độ $O(0; 0)$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C02_B04_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 2: Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
+      "sub_topic": "Bài 4: Hệ bất phương trình bậc nhất hai ẩn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-2-8-trang-23-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "giá trị lớn nhất nhỏ nhất",
+        "miền hình vuông",
+        "tọa độ giao điểm",
+        "biểu thức hai ẩn"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 4: Hệ bất phương trình bậc nhất hai ẩn. Bài toán yêu cầu tìm giá trị lớn nhất và nhỏ nhất của biểu thức F(x; y) = 4x - 3y trên miền nghiệm của hệ -4 <= x + y <= 5 và -4 <= x - y <= 5. Phương pháp then chốt là tìm tọa độ 4 đỉnh hình vuông là giao điểm của các đường thẳng biên và tính giá trị của F tại các đỉnh."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm giá trị lớn nhất và giá trị nhỏ nhất của biểu thức $F(x; y) = 4x - 3y$ trên miền nghiệm của hệ bất phương trình:\n$\\begin{cases} -4 \\le x + y \\le 5 \\\\ -4 \\le x - y \\le 5 \\end{cases}$.",
+      "official_solution": "• Bước 1: Hệ bất phương trình tương đương với hệ gồm 4 bất phương trình:\n$\\begin{cases} x + y \\ge -4 \\\\ x + y \\le 5 \\\\ x - y \\le 5 \\\\ x - y \\ge -4 \\end{cases}$\nBiểu diễn miền nghiệm trên mặt phẳng tọa độ Oxy, ta được miền hình vuông $ABCD$ (kể cả bờ) với 4 đỉnh là giao điểm của các cặp đường thẳng:\n- Tọa độ điểm $A$ là nghiệm của hệ $\\begin{cases} x + y = 5 \\\\ x - y = 5 \\end{cases} \\Rightarrow A(5; 0)$.\n- Tọa độ điểm $B$ là nghiệm của hệ $\\begin{cases} x - y = 5 \\\\ x + y = -4 \\end{cases} \\Rightarrow B(0{,}5; -4{,}5)$.\n- Tọa độ điểm $C$ là nghiệm của hệ $\\begin{cases} x + y = -4 \\\\ x - y = -4 \\end{cases} \\Rightarrow C(-4; 0)$.\n- Tọa độ điểm $D$ là nghiệm của hệ $\\begin{cases} x - y = -4 \\\\ x + y = 5 \\end{cases} \\Rightarrow D(0{,}5; 4{,}5)$.\n\n• Bước 2: Tính giá trị của biểu thức $F(x; y) = 4x - 3y$ tại các đỉnh:\n- $F(A) = F(5; 0) = 4 \\cdot 5 - 3 \\cdot 0 = 20$.\n- $F(B) = F(0{,}5; -4{,}5) = 4 \\cdot 0{,}5 - 3 \\cdot (-4{,}5) = 2 + 13{,}5 = 15{,}5$.\n- $F(C) = F(-4; 0) = 4 \\cdot (-4) - 3 \\cdot 0 = -16$.\n- $F(D) = F(0{,}5; 4{,}5) = 4 \\cdot 0{,}5 - 3 \\cdot 4{,}5 = 2 - 13{,}5 = -11{,}5$.\n\n• Bước 3: So sánh các giá trị:\n- Giá trị lớn nhất của $F(x; y)$ là $20$ khi $x = 5$ và $y = 0$.\n- Giá trị nhỏ nhất của $F(x; y)$ là $-16$ khi $x = -4$ và $y = 0$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Để tìm GTLN và GTNN của biểu thức bậc nhất $F(x; y) = ax + by$ trên miền đa giác bị chặn, ta giải các hệ phương trình bậc nhất hai ẩn để tìm tọa độ các đỉnh, rồi tính và so sánh giá trị của $F$ tại các đỉnh đó.",
+      "final_answer": "Giá trị lớn nhất là $20$ tại $(5; 0)$; Giá trị nhỏ nhất là $-16$ tại $(-4; 0)$.",
+      "strategy_steps": [
+        "Bước 1: Tách hệ kép thành hệ 4 bất phương trình và xác định miền nghiệm là hình vuông ABCD.",
+        "Bước 2: Tìm tọa độ 4 đỉnh A, B, C, D bằng cách giải các hệ phương trình tọa độ giao điểm.",
+        "Bước 3: Thay tọa độ 4 đỉnh vào biểu thức F(x; y) = 4x - 3y và so sánh kết quả."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tìm tọa độ giao điểm các đường biên và tính giá trị tại các đỉnh",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm tọa độ 4 đỉnh của miền nghiệm",
+              "expected_outcome": "Tìm đúng tọa độ 4 đỉnh: $A(5; 0), B(0{,}5; -4{,}5), C(-4; 0), D(0{,}5; 4{,}5)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giá trị F tại các đỉnh và kết luận",
+              "expected_outcome": "Tính đúng $F(A) = 20, F(B) = 15{,}5, F(C) = -16, F(D) = -11{,}5$; kết luận GTLN là $20$ tại $(5; 0)$ và GTNN là $-16$ tại $(-4; 0)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Giải sai hệ phương trình tìm tọa độ các đỉnh có tọa độ bán nguyên $B$ và $D$.",
+        "Tính sai dấu khi thay số âm vào biểu thức $4x - 3y$ (ví dụ $-3(-4{,}5)$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C02_B04_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 2: Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
+      "sub_topic": "Bài 4: Hệ bất phương trình bậc nhất hai ẩn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-2-9-trang-23-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bài toán quy hoạch tuyến tính thực tế",
+        "tối ưu hóa điểm thưởng",
+        "pha chế nước A và B",
+        "miền ngũ giác"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 4: Hệ bất phương trình bậc nhất hai ẩn. Bài toán thực tế về cuộc thi pha chế hai loại nước A và B từ hương liệu, nước và đường sao cho số điểm thưởng F(x; y) = 60x + 80y đạt giá trị lớn nhất. Phương pháp then chốt là lập hệ bất phương trình ràng buộc tài nguyên, biểu diễn miền nghiệm ngũ giác và tìm cực trị tại các đỉnh."
+    },
+    "raw_data": {
+      "raw_problem": "Trong một cuộc thi pha chế, mỗi đội chơi được sử dụng tối đa 12 g hương liệu, 9 lít nước và 315 g đường để pha chế hai loại nước A và B. Để pha chế 1 lít nước A cần 45 g đường, 1 lít nước và 0,5 g hương liệu; để pha chế 1 lít nước B cần 15 g đường, 1 lít nước và 2 g hương liệu. Mỗi lít nước A được 60 điểm thưởng, mỗi lít nước B được 80 điểm thưởng. Hỏi cần pha chế bao nhiêu lít nước mỗi loại để tổng số điểm thưởng là lớn nhất?",
+      "official_solution": "Gọi số lít nước A và B cần pha chế lần lượt là $x$ và $y$ ($x \\ge 0, y \\ge 0$).\n- Lượng đường cần dùng là: $45x + 15y \\le 315$ (g).\n- Lượng nước cần dùng là: $x + y \\le 9$ (lít).\n- Lượng hương liệu cần dùng là: $0{,}5x + 2y \\le 12$ (g).\nKhi đó ta có hệ bất phương trình mô tả các điều kiện ràng buộc tài nguyên:\n$\\begin{cases} 45x + 15y \\le 315 \\\\ x + y \\le 9 \\\\ 0{,}5x + 2y \\le 12 \\\\ x \\ge 0 \\\\ y \\ge 0 \\end{cases}$\nTổng số điểm thưởng đội chơi nhận được là: $F(x; y) = 60x + 80y$ (điểm).\n\n• Biểu diễn miền nghiệm của hệ bất phương trình trên mặt phẳng tọa độ Oxy, ta thu được miền ngũ giác $OABCD$ (kể cả bờ) với tọa độ các đỉnh là:\n- $O(0; 0)$;\n- $A(0; 6)$ (giao điểm của $0{,}5x + 2y = 12$ với trục $Oy$);\n- $B(4; 5)$ (giao điểm của $0{,}5x + 2y = 12$ và $x + y = 9$);\n- $C(6; 3)$ (giao điểm của $x + y = 9$ và $45x + 15y = 315$);\n- $D(7; 0)$ (giao điểm của $45x + 15y = 315$ với trục $Ox$).\n\n• Tính giá trị của $F(x; y)$ tại các đỉnh:\n- $F(0; 0) = 60 \\cdot 0 + 80 \\cdot 0 = 0$;\n- $F(0; 6) = 60 \\cdot 0 + 80 \\cdot 6 = 480$;\n- $F(4; 5) = 60 \\cdot 4 + 80 \\cdot 5 = 240 + 400 = 640$;\n- $F(6; 3) = 60 \\cdot 6 + 80 \\cdot 3 = 360 + 240 = 600$;\n- $F(7; 0) = 60 \\cdot 7 + 80 \\cdot 0 = 420$.\n\nSo sánh các giá trị, ta thấy $F(x; y)$ đạt giá trị lớn nhất là 640 tại điểm $B(4; 5)$.\nVậy đội chơi cần pha chế $4$ lít nước loại A và $5$ lít nước loại B để số điểm thưởng nhận được là lớn nhất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bài toán tối ưu hóa tuyến tính thực tế: Thiết lập hệ bất phương trình ràng buộc tài nguyên và hàm mục tiêu $F(x; y) = 60x + 80y$. Tìm tập hợp đỉnh của miền đa giác nghiệm và kết luận phương án tối ưu tại đỉnh có giá trị $F$ lớn nhất.",
+      "final_answer": "Pha chế $4$ lít nước loại A và $5$ lít nước loại B để điểm thưởng lớn nhất đạt $640$ điểm.",
+      "strategy_steps": [
+        "Bước 1: Gọi ẩn x, y và lập hệ bất phương trình ràng buộc lượng đường, nước và hương liệu.",
+        "Bước 2: Viết hàm mục tiêu tính tổng số điểm thưởng F(x; y) = 60x + 80y.",
+        "Bước 3: Xác định tọa độ 5 đỉnh của miền ngũ giác nghiệm OABCD.",
+        "Bước 4: Tính và so sánh giá trị F tại 5 đỉnh để kết luận phương án pha chế tối ưu."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Mô hình hóa bài toán quy hoạch tuyến tính và tìm cực trị tại các đỉnh miền nghiệm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập hệ bất phương trình ràng buộc và hàm mục tiêu",
+              "expected_outcome": "Lập đúng hệ 5 bất phương trình ($45x + 15y \\le 315, x + y \\le 9, 0{,}5x + 2y \\le 12, x \\ge 0, y \\ge 0$) và hàm điểm thưởng $F(x; y) = 60x + 80y$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định tọa độ các đỉnh của miền đa giác nghiệm",
+              "expected_outcome": "Xác định đúng tọa độ các đỉnh: $O(0; 0), A(0; 6), B(4; 5), C(6; 3), D(7; 0)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính giá trị tại các đỉnh và kết luận phương án tối ưu",
+              "expected_outcome": "Tính đúng giá trị tại các đỉnh, chỉ ra GTLN là $640$ tại $B(4; 5)$, kết luận cần pha 4 lít nước A và 5 lít nước B.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lập sai hệ số trong các bất phương trình ràng buộc giữa nước A và nước B.",
+        "Bỏ quên đỉnh giao điểm $B(4; 5)$ hoặc $C(6; 3)$ khi xác định miền nghiệm ngũ giác."
+      ]
+    }
+  }
+]

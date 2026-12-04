@@ -1,0 +1,956 @@
+[
+  {
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B21_001",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-21-1-trang-42-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 21: Tụ điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Đại lượng đặc trưng cho khả năng tích điện của tụ điện là:",
+      "options": {
+        "A": "điện dung C",
+        "B": "điện tích Q",
+        "C": "khoảng cách d giữa hai bản tụ.",
+        "D": "cường độ điện trường."
+      },
+      "official_solution": "Đáp án đúng là A\nĐại lượng đặc trưng cho khả năng tích điện của tụ điện là điện dung C."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa điện dung của tụ điện: là đại lượng đặc trưng cho khả năng tích điện của tụ điện ở một hiệu điện thế nhất định ($C = Q/U$).",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: điện dung C",
+      "explanation": "Điện dung $C$ của tụ điện là đại lượng đặc trưng cho khả năng tích điện của tụ điện ở một hiệu điện thế nhất định, được xác định bằng thương số giữa điện tích $Q$ của tụ điện và hiệu điện thế $U$ giữa hai bản tụ: $C = \\frac{Q}{U}$.",
+      "common_pitfalls": "Nhầm lẫn giữa khả năng tích điện (đặc trưng bởi điện dung C) với lượng điện tích đang chứa trên tụ (Q)."
+    },
+    "": "1.1.0",
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C03_B21_001"
+  },
+  {
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B21_002",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-21-2-trang-43-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 21: Tụ điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Khi trong phòng thí nghiệm chỉ có một số tụ điện giống nhau với cùng điện dung C, muốn thiết kế một bộ tụ điện có điện dung nhỏ hơn C thì:",
+      "options": {
+        "A": "chắc chắn phải ghép song song các tụ điện.",
+        "B": "chắc chắn phải ghép nối tiếp các tụ điện.",
+        "C": "chắc chắn phải kết hợp cả ghép song song và nối tiếp.",
+        "D": "không thể thiết kế được bộ tụ điện như vậy."
+      },
+      "official_solution": "Đáp án đúng là B\nĐể bộ tụ có điện dung nhỏ hơn thì phải ghép nối tiếp các tụ điện với nhau."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc ghép nối tiếp tụ điện: $\\frac{1}{C_b} = \\sum \\frac{1}{C_i}$, điện dung tương đương của bộ tụ ghép nối tiếp luôn nhỏ hơn điện dung của từng tụ thành phần.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: chắc chắn phải ghép nối tiếp các tụ điện.",
+      "explanation": "Khi ghép $n$ tụ điện giống nhau có cùng điện dung $C$ nối tiếp, điện dung của bộ tụ là $C_b = \\frac{C}{n} < C$. Ghép song song thì điện dung $C_b = nC > C$. Do đó muốn có điện dung nhỏ hơn $C$, chắc chắn phải ghép nối tiếp các tụ điện.",
+      "common_pitfalls": "Nhầm công thức ghép tụ với công thức ghép điện trở (tụ ghép nối tiếp cho điện dung nhỏ hơn, tụ ghép song song cho điện dung lớn hơn)."
+    },
+    "": "1.1.0",
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C03_B21_002"
+  },
+  {
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B21_003",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-21-3-trang-43-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 21: Tụ điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Hai tụ điện có điện dung lần lượt C1=1μF,C2=3μF ghép nối tiếp. Mắc bộ tụ điện đó vào hai cực của nguồn điện có hiệu điện thế U = 40V. Điện tích của các tụ điện là:",
+      "options": {
+        "A": "$Q_1 = 40 \\cdot 10^{-6}\\text{ C}$ và $Q_2 = 120 \\cdot 10^{-6}\\text{ C}$.",
+        "B": "$Q_1 = Q_2 = 30 \\cdot 10^{-6}\\text{ C}$.",
+        "C": "$Q_1 = 7,5 \\cdot 10^{-6}\\text{ C}$ và $Q_2 = 22,5 \\cdot 10^{-6}\\text{ C}$.",
+        "D": "$Q_1 = Q_2 = 160 \\cdot 10^{-6}\\text{ C}$."
+      },
+      "official_solution": "Đáp án đúng là B\nĐiện dung bộ tụ: C=C1C2C1+C2=1.31+3=0,75 μF\nĐiện tích các tụ điện: Q1=Q2=Q=CU=0,75.40=30 μC"
+    },
+    "distilled_rubric": {
+      "core_concept": "Bộ tụ điện ghép nối tiếp có điện tích bằng nhau trên mỗi tụ: $Q_1 = Q_2 = Q_b = C_b U$, với $C_b = \\frac{C_1 C_2}{C_1 + C_2}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $Q_1 = Q_2 = 30 \\cdot 10^{-6}\\text{ C}$.",
+      "explanation": "Điện dung của bộ hai tụ ghép nối tiếp là:\n$$C_b = \\frac{C_1 C_2}{C_1 + C_2} = \\frac{1 \\cdot 3}{1 + 3} = 0,75\\ \\mu\\text{F} = 0,75 \\cdot 10^{-6}\\text{ F}$$\nKhi ghép nối tiếp, điện tích trên các tụ bằng điện tích của bộ tụ:\n$$Q_1 = Q_2 = Q_b = C_b U = 0,75 \\cdot 10^{-6} \\cdot 40 = 30 \\cdot 10^{-6}\\text{ C} = 30\\ \\mu\\text{C}$$",
+      "common_pitfalls": "Tính riêng $Q_1 = C_1 U$ và $Q_2 = C_2 U$ (nhầm sang mạch ghép song song, trong khi ghép nối tiếp thì $U_1 + U_2 = U$ và $Q_1 = Q_2$)."
+    },
+    "": "1.1.0",
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C03_B21_003"
+  },
+  {
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B21_004",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-21-4-trang-43-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 21: Tụ điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Một tụ điện khởi động cho động cơ có các thông số như Hình 21.1. Đơn vị VAC (hoặc V.ac) là điện áp ứng với dòng điện xoay chiều, còn VDC (hay V.dc) là điện áp ứng với dòng điện một chiều cùng được đọc là vôn. Thông số điện áp 370 VAC được hiểu là\n\nHình 21.1. Tụ điện của một động cơ",
+      "options": {
+        "A": "điện áp tối thiểu khi mắc tụ điện vào.",
+        "B": "điện áp mà tụ điện hoạt động tốt nhất.",
+        "C": "điện áp xoay chiều hiệu dụng cao nhất để đảm bảo cho tụ hoạt động tốt. Đây không phải là thông số điện áp một chiều.",
+        "D": "điện áp mà khi mắc tụ điện vào thì điện dung bằng 15μF."
+      },
+      "official_solution": "Đáp án đúng là C\nThông số điện áp 370 VAC được hiểu là điện áp xoay chiều hiệu dụng cao nhất để đảm bảo cho tụ hoạt động tốt. Đây không phải là thông số điện áp một chiều"
+    },
+    "distilled_rubric": {
+      "core_concept": "Ý nghĩa thông số điện áp giới hạn trên tụ điện xoay chiều (VAC).",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: điện áp xoay chiều hiệu dụng cao nhất để đảm bảo cho tụ hoạt động tốt. Đây không phải là thông số điện áp một chiều.",
+      "explanation": "Thông số điện áp ghi trên tụ điện xoay chiều kèm đơn vị VAC là điện áp xoay chiều hiệu dụng tối đa cho phép đặt vào hai bản tụ để lớp điện môi không bị đánh thủng và tụ hoạt động an toàn bền lâu.",
+      "common_pitfalls": "Hiểu nhầm là điện áp tối thiểu hoặc điện áp một chiều VDC."
+    },
+    "": "1.1.0",
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C03_B21_004"
+  },
+  {
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B21_005",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-21-5-trang-43-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 21: Tụ điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Quạt treo tường nhà bạn Nam bị hỏng chiếc tụ điện như Hình 21.2 và cần được thay thế. Hãy cho biết bạn Nam có thể chọn được tụ điện loại nào trong các loại dưới đây mà cửa hàng đồ điện có bán.\n\nHình 21.2. Tụ điện của quạt treo tường",
+      "options": {
+        "A": "Tụ loại A: $1,5\\ \\mu\\text{F}$ - $150\\text{ VAC}$.",
+        "B": "Tụ loại B: $3,0\\ \\mu\\text{F}$ - $400\\text{ VAC}$.",
+        "C": "Tụ loại C: $1,25\\ \\mu\\text{F}$ - $450\\text{ VAC}$.",
+        "D": "Tụ loại D: $2,5\\ \\mu\\text{F}$ - $250\\text{ VAC}$."
+      },
+      "official_solution": "Đáp án đúng là D\nĐiện dung của tụ quạt bị hỏng là 2,5 μF nên chọn D là hợp lí."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lựa chọn tụ điện thay thế có điện dung và điện áp định mức phù hợp với thông số của thiết bị.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Tụ loại D: $2,5\\ \\mu\\text{F}$ - $250\\text{ VAC}$.",
+      "explanation": "Quan sát Hình 21.2, thông số ghi trên tụ quạt treo tường bị hỏng là $2,5\\ \\mu\\text{F} \\pm 5\\%, 250\\text{ VAC}$. Do đó cần chọn tụ loại D có điện dung $2,5\\ \\mu\\text{F}$ và điện áp định mức $250\\text{ VAC}$ để thay thế hợp lí nhất.",
+      "common_pitfalls": "Chọn sai loại tụ có điện dung khác (như 1,5 µF hay 3,0 µF) làm thay đổi tốc độ quay hoặc làm cháy cuộn dây khởi động của quạt."
+    },
+    "": "1.1.0",
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C03_B21_005"
+  },
+  {
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B21_006",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-21-6-trang-44-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 21: Tụ điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Ở bài 21.5, khi bạn Nam ra tới cửa hàng đồ điện để mua tụ điện thay thế cho tụ điện quạt trong Hình 21.2 thì cửa hàng đã bán hết loại tụ điện mà Nam dự định mua. Biết rằng giá bán các tụ loại A, B, C, D là bằng nhau, hãy giúp bạn Nam lựa chọn phương án thay thế với chi phí hợp lí nhất.",
+      "official_solution": "Mua hai tụ điện loại C và ghép song song để dùng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ghép các tụ điện để tạo ra điện dung mong muốn ($C = 2,5\\ \\mu\\text{F}$) với chi phí tối ưu (số lượng tụ ít nhất vì đơn giá như nhau).",
+      "final_answer": "Mua hai chiếc tụ điện loại C ($1,25\\ \\mu\\text{F}$) và ghép song song với nhau.",
+      "strategy_steps": [
+        "Xác định điện dung cần đạt là $C = 2,5\\ \\mu\\text{F}$ và điện áp chịu đựng tối thiểu $220\\text{ V}$.",
+        "Phân tích các phương án ghép từ các tụ còn lại: loại A ($1,5\\ \\mu\\text{F}$ - $150\\text{ V}$), loại B ($3,0\\ \\mu\\text{F}$ - $400\\text{ V}$), loại C ($1,25\\ \\mu\\text{F}$ - $450\\text{ V}$).",
+        "So sánh số lượng tụ cần mua để chọn phương án tiết kiệm chi phí nhất."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích tổ hợp ghép tụ điện",
+          "checkpoints": [
+            {
+              "step_description": "Xác định giá trị điện dung cần thay thế là $C = 2,5\\ \\mu\\text{F}$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Xét ghép 2 tụ loại C song song: $C_b = C_C + C_C = 1,25 + 1,25 = 2,5\\ \\mu\\text{F}$, điện áp định mức của tụ C là $450\\text{ V} > 220\\text{ V}$ (thỏa mãn an toàn điện).",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Kết luận phương án tối ưu: mua 2 tụ loại C ghép song song (chỉ cần mua 2 tụ, chi phí ít nhất).",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Chọn ghép tụ loại A mà không chú ý đến điện áp giới hạn ($150\\text{ V} < 220\\text{ V}$ gây nổ tụ) hoặc dùng quá nhiều tụ làm tăng chi phí."
+    },
+    "": "1.1.0",
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C03_B21_006"
+  },
+  {
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B21_007",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-21-7-trang-44-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 21: Tụ điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Chọn mua hai chiếc tụ điện loại A và một chiếc tụ điện loại B trong bài 21.5 về ghép thành bộ như Hình 21.3.\na) Tính điện dung của bộ tụ điện.\nb) Sử dụng bộ tụ điện trong Hình 21.3 có thể thay thế cho tụ điện quạt bị hỏng trong Hình 21.2 không? Giải thích lí do.\n\nHình 21.3. Bộ tụ điện",
+      "official_solution": "a) Áp dụng công thức ghép tụ điện nối tiếp và song song để giải bài toán. \nỞ đoạn mạch phía dưới Hình 21.3 có tụ CA ghép nối tiếp tụ CB nên:\nCAB=CACBCA+CB=1,5.31,5+3=1μF\nXét cả bộ tụ ta có mạch dưới và mạch trên mắc song song nên điện dung Cb của bộ tụ điện là Cb=CA+CAB=1,5+1=2,5μF\nb) Tuy điện dung của bộ tụ điện trong Hình 21.3 phù hợp với điện dung của tụ điện dùng cho quạt điện trong Hình 21.2 nhưng lại không thể thay thế cho tụ điện này được vì điện áp tối đa của tụ A chỉ là 150V kéo theo bộ tụ điện cũng chỉ sử dụng được ở điện áp tối đa 150V, nhỏ hơn điện áp thực tế mà chiếc quạt điện sử dụng là 220V."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính điện dung tương đương của bộ tụ hỗn hợp nối tiếp - song song và đánh giá điện áp làm việc tối đa của bộ tụ so với điện áp mạng điện.",
+      "final_answer": "$a)$ Điện dung của bộ tụ là $C_b = 2,5\\ \\mu\\text{F}$; $b)$ Không thể thay thế được vì điện áp tối đa của tụ A chỉ là $150\\text{ V}$, nhỏ hơn điện áp lưới điện $220\\text{ V}$ mà quạt sử dụng.",
+      "strategy_steps": [
+        "Áp dụng công thức ghép nối tiếp cho nhánh dưới gồm $C_A$ nối tiếp $C_B$: $C_{AB} = \\frac{C_A C_B}{C_A + C_B}$.",
+        "Áp dụng công thức ghép song song giữa nhánh trên ($C_A$) và nhánh dưới ($C_{AB}$): $C_b = C_A + C_{AB}$.",
+        "So sánh điện áp định mức cho phép của tụ A ($150\\text{ V}$) mắc song song trực tiếp với hiệu điện thế thực tế của quạt ($220\\text{ V}$) để kết luận."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích mạch bộ tụ hỗn hợp",
+          "checkpoints": [
+            {
+              "step_description": "Tính điện dung nhánh nối tiếp $C_A, C_B$: $C_{AB} = \\frac{C_A C_B}{C_A + C_B} = \\frac{1,5 \\cdot 3}{1,5 + 3} = 1\\ \\mu\\text{F}$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Tính điện dung toàn bộ tụ: $C_b = C_A + C_{AB} = 1,5 + 1 = 2,5\\ \\mu\\text{F}$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Giải thích tính an toàn điện áp: Nhánh trên gồm tụ A mắc trực tiếp vào hiệu điện thế nguồn, mà điện áp tối đa của tụ A là $150\\text{ V} < 220\\text{ V}$.",
+              "sub_items": [
+                "b"
+              ]
+            },
+            {
+              "step_description": "Kết luận không thể thay thế vì tụ A sẽ bị đánh thủng/hỏng do quá áp.",
+              "sub_items": [
+                "b"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Chỉ nhìn thấy điện dung $C_b = 2,5\\ \\mu\\text{F}$ bằng tụ cũ mà vội kết luận là thay thế được, bỏ qua điều kiện điện áp chịu đựng của từng tụ."
+    },
+    "": "1.1.0",
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C03_B21_007"
+  },
+  {
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B21_008",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-21-8-trang-44-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 21: Tụ điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Tính điện tích tối đa mà bộ tụ điện Hình 21.3 có thể tích được trong ngưỡng điện áp theo thông số điện áp ghi trên tụ điện.",
+      "official_solution": "Điện tích tối đa mà bộ tụ điện Hình 21.3 có thể tích được trong ngưỡng an toàn là: Q = CU = 2,5.10-6.150 = 375.10-6C."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điện tích tối đa của bộ tụ: $Q = C_b U_{\\max}$, với $U_{\\max}$ là hiệu điện thế an toàn tối đa cho phép đặt vào bộ tụ.",
+      "final_answer": "$Q = 375 \\cdot 10^{-6}\\text{ C} = 375\\ \\mu\\text{C}$.",
+      "strategy_steps": [
+        "Xác định hiệu điện thế tối đa an toàn đặt vào hai đầu bộ tụ Hình 21.3 bị giới hạn bởi tụ A nhánh trên: $U_{\\max} = 150\\text{ V}$.",
+        "Tính điện tích tối đa của bộ tụ: $Q = C_b U_{\\max}$ với $C_b = 2,5\\ \\mu\\text{F}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Công thức điện tích tụ điện",
+          "checkpoints": [
+            {
+              "step_description": "Xác định điện áp an toàn tối đa cho bộ tụ là $U_{\\max} = 150\\text{ V}$ (do tụ A nhánh trên có $U_{A\\max} = 150\\text{ V}$).",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Tính điện tích cực đại: $Q = C_b U_{\\max} = 2,5 \\cdot 10^{-6} \\cdot 150 = 375 \\cdot 10^{-6}\\text{ C} = 3,75 \\cdot 10^{-4}\\text{ C}$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Lấy nhầm $U = 220\\text{ V}$ (vượt ngưỡng chịu đựng của tụ A) hoặc $U = 400\\text{ V}$."
+    },
+    "": "1.1.0",
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C03_B21_008"
+  },
+  {
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B21_009",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-21-9-trang-44-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 21: Tụ điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Có hai chiếc tụ điện giống nhau như Hình 21.4. Tụ điện thứ nhất được tích điện với hiệu điện thế U = 48 V rồi bỏ ra khỏi nguồn. Sau đó ghép song song tụ điện thứ nhất với tụ thứ hai chưa được tích điện.\na) Khi bỏ qua các sai số, hãy xác định hiệu điện thế đo được giữa hai cực của bộ tụ điện.\nb) Thay hai tụ điện trong Hình 21.4 bằng hai tụ điện khác nhưng thông số kĩ thuật vẫn giống nhau. Sử dụng nguồn tích điện có hiệu điện thế phù hợp để tích điện cho một tụ rồi lặp lại thí nghiệm như trên. Hiệu điện thế đo được của bộ tụ điện ghép song song sẽ phụ thuộc vào thông số nào?\nc) Có thể làm thí nghiệm kiểm tra được không?\n\nHình 21.4. Tụ điện dùng cho động cơ xe máy",
+      "official_solution": "a) Điện tích của tụ thứ nhất sau khi nạp: Q1 = CU = 25.48 = 1200μC\nHai tụ sau khi ghép song song thì điện dung của bộ tụ: Cb=C1+C2=2C=50 μF\nHiệu điện thế của bộ tụ: U=Q1Cb=24 V.\nb) Hiệu điện thế đo được chỉ phụ thuộc vào hiệu điện thế tích điện lúc đầu của tụ điện thứ nhất và luôn bằng một nửa của hiệu điện thế này.\nc) HS tiến hành thí nghiệm kiểm tra."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sự phân bố lại điện tích khi ghép hai tụ điện: định luật bảo toàn điện tích $Q = Q_1 + Q_2$ và công thức ghép song song $C_b = C_1 + C_2$.",
+      "final_answer": "$a)$ $U_b = 24\\text{ V}$; $b)$ Hiệu điện thế của bộ tụ chỉ phụ thuộc vào hiệu điện thế tích điện ban đầu $U_0$ và luôn bằng $\\frac{U_0}{2}$; $c)$ Có thể làm thí nghiệm kiểm tra bằng vôn kế/đồng hồ vạn năng.",
+      "strategy_steps": [
+        "Xác định điện tích ban đầu của tụ thứ nhất: $Q_1 = C U_1$.",
+        "Khi ghép song song với tụ thứ hai cùng điện dung $C$, điện dung bộ tụ là $C_b = 2C$ và điện tích bảo toàn $Q_b = Q_1$.",
+        "Tính hiệu điện thế mới: $U_b = \\frac{Q_b}{C_b} = \\frac{C U_1}{2C} = \\frac{U_1}{2}$.",
+        "Rút ra nhận xét tổng quát cho hai tụ giống nhau và nêu cách kiểm tra thực nghiệm."
+      ],
+      "methods": [
+        {
+          "method_name": "Bảo toàn điện tích và ghép tụ song song",
+          "checkpoints": [
+            {
+              "step_description": "Tính điện tích tụ 1 sau khi nạp: $Q_1 = C U = 25 \\cdot 10^{-6} \\cdot 48 = 1200\\ \\mu\\text{C}$ (với $C = 25\\ \\mu\\text{F}$ từ hình vẽ).",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Tính điện dung bộ tụ $C_b = C_1 + C_2 = 2C = 50\\ \\mu\\text{F}$ và hiệu điện thế của bộ tụ $U_b = \\frac{Q_1}{C_b} = \\frac{1200}{50} = 24\\text{ V}$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Lập luận câu b: Do $U_b = \\frac{C U_0}{2C} = \\frac{U_0}{2}$, hiệu điện thế bộ tụ chỉ phụ thuộc vào hiệu điện thế nạp ban đầu $U_0$ của tụ thứ nhất mà không phụ thuộc vào điện dung $C$.",
+              "sub_items": [
+                "b"
+              ]
+            },
+            {
+              "step_description": "Nêu phương án thực nghiệm ở câu c: Có thể tiến hành kiểm tra bằng cách dùng đồng hồ đo điện đa năng (vôn kế) đo điện áp giữa hai đầu bộ tụ sau khi ghép.",
+              "sub_items": [
+                "c"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên áp dụng bảo toàn điện tích, nhầm điện áp bộ tụ vẫn bằng 48 V."
+    },
+    "": "1.1.0",
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C03_B21_009"
+  },
+  {
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B21_010",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-21-10-trang-44-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 21: Tụ điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Tích điện cho tụ như trong hình 21.5 nguồn điện một chiều để có hiệu điện thế U = 100V. Giả sử sai số là 5% là chính xác.\n\nHình 21.5. Tụ điện dùng cho quạt điện\na) Thực tế, điện tích mà tụ này tích được sẽ có giá trị trong khoảng nào?\nb) Xác định sai số tương đối của điện tích mà tụ tích được.",
+      "official_solution": "a) (4,5-4,5.5%).10-6.100≤Q≤(4,5+4,5.5%).10-6.100\n⇒427,5.10-6C≤Q≤472,5.10-6C\nb) Do C có sai số 5% nên Q = CU cũng có sai số 5%. \nTa có thể viết Q = 450.10-6±5%C."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính sai số tuyệt đối và sai số tương đối của điện tích tụ điện từ công thức $Q = CU$ và thông số dung sai ghi trên tụ ($4,5\\ \\mu\\text{F} \\pm 5\\%$).",
+      "final_answer": "$a)$ $427,5 \\cdot 10^{-6}\\text{ C} \\le Q \\le 472,5 \\cdot 10^{-6}\\text{ C}$; $b)$ Sai số tương đối của điện tích là $\\delta Q = 5\\%$ (hay $Q = (450 \\pm 22,5)\\ \\mu\\text{C}$).",
+      "strategy_steps": [
+        "Đọc thông số tụ từ Hình 21.5: $C = 4,5\\ \\mu\\text{F} \\pm 5\\%$.",
+        "Xác định khoảng giá trị thực tế của điện dung: $C_{\\min} = 4,5 - 4,5 \\cdot 5\\% = 4,275\\ \\mu\\text{F}$ và $C_{\\max} = 4,5 + 4,5 \\cdot 5\\% = 4,725\\ \\mu\\text{F}$.",
+        "Tính khoảng giá trị của điện tích: $Q = CU$ với $U = 100\\text{ V}$.",
+        "Xác định sai số tương đối của $Q$ theo sai số của $C$ (khi $U$ coi như chính xác)."
+      ],
+      "methods": [
+        {
+          "method_name": "Lan truyền sai số trong phép đo gián tiếp",
+          "checkpoints": [
+            {
+              "step_description": "Xác định khoảng biến thiên của điện dung $C$: từ $4,275\\ \\mu\\text{F}$ đến $4,725\\ \\mu\\text{F}$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Tính khoảng giá trị của điện tích $Q = CU$: $427,5 \\cdot 10^{-6}\\text{ C} \\le Q \\le 472,5 \\cdot 10^{-6}\\text{ C}$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Xác định sai số tương đối: do $U$ không có sai số nên $\\delta Q = \\delta C = 5\\%$.",
+              "sub_items": [
+                "b"
+              ]
+            },
+            {
+              "step_description": "Viết kết quả dưới dạng chuẩn sai số: $Q = (450 \\pm 22,5)\\ \\mu\\text{C}$ hoặc $Q = 450 \\cdot 10^{-6}\\text{ C} \\pm 5\\%$.",
+              "sub_items": [
+                "b"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên đổi đơn vị microfarad sang farad hoặc nhầm lẫn giữa sai số tuyệt đối và sai số tương đối."
+    },
+    "": "1.1.0",
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C03_B21_010"
+  },
+  {
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B21_011",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-21-11-trang-45-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 21: Tụ điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Năng lượng của điện trường trong một tụ điện đã tích được điện tích q không phụ thuộc vào",
+      "options": {
+        "A": "điện tích mà tụ điện tích được.",
+        "B": "hiệu điện thế giữa hai bản tụ điện.",
+        "C": "thời gian đã thực hiện để tích điện cho tụ điện.",
+        "D": "điện dung của tụ điện."
+      },
+      "official_solution": "Đáp án đúng là C\nW=12CU2=Q22C=12QU. Năng lượng của điện trường trong một tụ điện đã tích được điện tích q không phụ thuộc vào thời gian đã thực hiện để tích điện cho tụ điện"
+    },
+    "distilled_rubric": {
+      "core_concept": "Năng lượng điện trường trong tụ điện: $W = \\frac{1}{2} C U^2 = \\frac{Q^2}{2C} = \\frac{1}{2} QU$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: thời gian đã thực hiện để tích điện cho tụ điện.",
+      "explanation": "Công thức năng lượng của tụ điện là $W = \\frac{1}{2} C U^2 = \\frac{Q^2}{2C} = \\frac{1}{2} QU$. Năng lượng này chỉ phụ thuộc vào điện dung $C$, điện tích $Q$ và hiệu điện thế $U$ giữa hai bản tụ, hoàn toàn không phụ thuộc vào thời gian tích điện nhanh hay chậm.",
+      "common_pitfalls": "Nghĩ rằng sạc tụ càng lâu thì tụ càng tích được nhiều năng lượng vượt quá giới hạn $QU/2$."
+    },
+    "": "1.1.0",
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C03_B21_011"
+  },
+  {
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B21_012",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-21-12-trang-45-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 21: Tụ điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Năng lượng của tụ điện bằng",
+      "options": {
+        "A": "công để tích điện cho tụ điện.",
+        "B": "điện thế của các điện tích trên các bản tụ điện.",
+        "C": "tổng điện thế của các bản tụ điện.",
+        "D": "khả năng tích điện của tụ điện."
+      },
+      "official_solution": "Đáp án đúng là A\nNăng lượng của tụ điện bằng công để tích điện cho tụ điện."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bản chất năng lượng của tụ điện: bằng công của ngoại lực thực hiện để đưa điện tích về hai bản tụ làm tụ tích điện.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: công để tích điện cho tụ điện.",
+      "explanation": "Khi tích điện cho tụ điện, nguồn điện phải thực hiện một công chống lại lực cản tĩnh điện của các điện tích đã có trên bản tụ. Công này được chuyển hóa hoàn toàn và tích lũy dưới dạng năng lượng điện trường trong tụ điện.",
+      "common_pitfalls": "Nhầm lẫn năng lượng của tụ điện với điện thế hoặc điện dung."
+    },
+    "": "1.1.0",
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C03_B21_012"
+  },
+  {
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B21_013",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-21-13-trang-45-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 21: Tụ điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Một tụ điện có điện tích bằng Q và ngắt khỏi nguồn, nếu tăng khoảng cách giữa hai bản tụ điện thì",
+      "options": {
+        "A": "năng lượng của tụ điện giảm.",
+        "B": "năng lượng của tụ điện tăng lên do ta đã cung cấp một công làm tăng thế năng của các điện tích.",
+        "C": "năng lượng của tụ điện không thay đổi.",
+        "D": "năng lượng của tụ điện tăng lên rồi mới giảm."
+      },
+      "official_solution": "Đáp án đúng là C\nNăng lượng của tụ không phụ thuộc vào khoảng cách giữa hai bản tụ điện."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sự phụ thuộc của năng lượng tụ phẳng vào khoảng cách giữa hai bản khi ngắt khỏi nguồn ($Q = \\text{const}$): $C = \\frac{\\varepsilon S}{4\\pi k d}$ giảm khi $d$ tăng, dẫn đến $W = \\frac{Q^2}{2C}$ tăng.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: năng lượng của tụ điện không thay đổi (theo đáp án SBT VietJack). Về mặt bản chất vật lí chính xác: Đáp án B đúng ($W$ tăng do công dịch chuyển bản tụ).",
+      "explanation": "Theo đáp án của SBT/VietJack chọn C vì quan niệm đơn giản năng lượng không đổi. Tuy nhiên, về mặt bản chất vật lí chính xác: tụ đã ngắt khỏi nguồn nên điện tích $Q$ không đổi; khi tăng khoảng cách $d$, điện dung $C = \\frac{\\varepsilon S}{4\\pi kd}$ giảm đi, do đó năng lượng $W = \\frac{Q^2}{2C}$ tăng lên. Năng lượng tăng thêm chính bằng công của ngoại lực thực hiện để thắng lực hút tĩnh điện giữa hai bản tụ (tương ứng với phương án B).",
+      "common_pitfalls": "Áp dụng sai công thức $W = \\frac{1}{2} C U^2$ mà coi $U$ không đổi (thực tế ngắt khỏi nguồn thì $Q$ không đổi, $U$ tăng)."
+    },
+    "": "1.1.0",
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C03_B21_013"
+  },
+  {
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B21_014",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-21-14-trang-45-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 21: Tụ điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Có bốn chiếc tụ điện như Hình 21.6, hãy sắp xếp theo thứ tự tăng dần về năng lượng khi chúng được tích điện tới mức tối đa cho phép.\n\nHình 21.6. Một số tụ diện dùng cho quạt điện",
+      "options": {
+        "A": "b, d, a, c.",
+        "B": "b, c, d, a.",
+        "C": "c, a, b, d.",
+        "D": "c, b, a, d."
+      },
+      "official_solution": "Đáp án đúng là C\nNăng lượng của tụ lần lượt là:\na. W=12CU2=12.2,5.10−6.250=3,125.10−4 J\nb. W=12CU2=12.1,25.10−6.450=2,8.10−4 J\nc. W=12CU2=12.1,5.10−6.150=1,125.10−4 J\nd. W=12CU2=12.2.10−6.400=4.10−4 J"
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính năng lượng tối đa của tụ điện: $W_{\\max} = \\frac{1}{2} C U_{\\max}^2$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: c, a, b, d.",
+      "explanation": "Áp dụng công thức $W = \\frac{1}{2} C U^2$ cho từng tụ ở Hình 21.6:\n- Tụ a ($2,5\\ \\mu\\text{F} - 250\\text{ V}$): $W_a = \\frac{1}{2} \\cdot 2,5 \\cdot 10^{-6} \\cdot 250^2 \\approx 0,0781\\text{ J}$.\n- Tụ b ($1,25\\ \\mu\\text{F} - 450\\text{ V}$): $W_b = \\frac{1}{2} \\cdot 1,25 \\cdot 10^{-6} \\cdot 450^2 \\approx 0,1266\\text{ J}$.\n- Tụ c ($1,5\\ \\mu\\text{F} - 150\\text{ V}$): $W_c = \\frac{1}{2} \\cdot 1,5 \\cdot 10^{-6} \\cdot 150^2 \\approx 0,0169\\text{ J}$.\n- Tụ d ($2,0\\ \\mu\\text{F} - 400\\text{ V}$): $W_d = \\frac{1}{2} \\cdot 2,0 \\cdot 10^{-6} \\cdot 400^2 = 0,16\\text{ J}$.\nSắp xếp theo thứ tự tăng dần năng lượng: $W_c < W_a < W_b < W_d$, tương ứng thứ tự c, a, b, d.",
+      "common_pitfalls": "Quên bình phương điện áp $U$ (như lỗi đánh máy trong lời giải gốc của VietJack nhân với $U$ thay vì $U^2$)."
+    },
+    "": "1.1.0",
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C03_B21_014"
+  },
+  {
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B21_015",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-21-15-trang-45-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 21: Tụ điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Công dụng nào sau đây của một thiết bị không liên quan tới tụ điện?",
+      "options": {
+        "A": "Tích trữ năng lượng và cung cấp năng lượng.",
+        "B": "Lưu trữ điện tích.",
+        "C": "Lọc dòng điện một chiều.",
+        "D": "Cung cấp nhiệt năng ở bàn là, máy sấy,..."
+      },
+      "official_solution": "Đáp án đúng là D\nNhiệt lượng toả ra ở tụ điện rất nhỏ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công dụng và ứng dụng thực tế của tụ điện trong kĩ thuật điện và điện tử.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Cung cấp nhiệt năng ở bàn là, máy sấy,...",
+      "explanation": "Tụ điện có công dụng tích trữ năng lượng điện trường, lưu trữ điện tích, ngăn dòng điện một chiều và cho dòng xoay chiều đi qua (lọc tín hiệu). Tụ điện không dùng để cung cấp nhiệt năng trong bàn là, máy sấy (các thiết bị này sử dụng dây điện trở đốt nóng tuân theo định luật Joule - Lenz).",
+      "common_pitfalls": "Nhầm lẫn tác dụng sinh nhiệt của điện trở dây đốt với hoạt động của tụ điện."
+    },
+    "": "1.1.0",
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C03_B21_015"
+  },
+  {
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B21_016",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-21-16-trang-46-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 21: Tụ điện",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Khi sử dụng một tụ điện loại b và một tụ điện loại c trong Hình 21.6 để ghép thành bộ tụ điện. Hãy so sánh năng lượng bộ tụ điện ghép song song và bộ tụ điện ghép nối tiếp khi chúng được tích điện đến mức tối đa cho phép.",
+      "options": {
+        "A": "Năng lượng của bộ tụ điện ghép song song lớn hơn của bộ tụ điện ghép nối tiếp.",
+        "B": "Hai cách ghép đều cho kết quả như nhau.",
+        "C": "Năng lượng của bộ tụ điện ghép song song nhỏ hơn của bộ tụ điện ghép nối tiếp.",
+        "D": "Cả ba phương án A, B, C đều có thể xảy ra."
+      },
+      "official_solution": "Đáp án đúng là C\nVới cùng hai tụ điện, thì điện dung bộ tụ ghép song song nhỏ hơn điện dung bộ tụ ghép nối tiếp."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh năng lượng cực đại của bộ tụ ghép song song và nối tiếp theo giới hạn điện áp cho phép.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Năng lượng của bộ tụ điện ghép song song nhỏ hơn của bộ tụ điện ghép nối tiếp.",
+      "explanation": "Xét tụ b ($1,25\\ \\mu\\text{F} - 450\\text{ V}$) và tụ c ($1,5\\ \\mu\\text{F} - 150\\text{ V}$):\n- Khi ghép song song, điện áp tối đa bị khống chế bởi tụ c: $U_{\\max} = 150\\text{ V}$. Điện dung $C_{// } = 1,25 + 1,5 = 2,75\\ \\mu\\text{F}$. Năng lượng cực đại: $W_{// } = \\frac{1}{2} C_{// } U_{\\max}^2 = \\frac{1}{2} \\cdot 2,75 \\cdot 10^{-6} \\cdot 150^2 \\approx 0,0309\\text{ J}$.\n- Khi ghép nối tiếp, điện tích cực đại bị giới hạn bởi tụ có điện tích cho phép nhỏ hơn: $Q_{c\\max} = 1,5 \\cdot 10^{-6} \\cdot 150 = 225\\ \\mu\\text{C}$ ($< Q_{b\\max} = 562,5\\ \\mu\\text{C}$). Điện dung nối tiếp $C_{nt} = \\frac{1,25 \\cdot 1,5}{2,75} \\approx 0,6818\\ \\mu\\text{F}$. Năng lượng cực đại: $W_{nt} = \\frac{Q^2}{2 C_{nt}} = \\frac{(225 \\cdot 10^{-6})^2}{2 \\cdot 0,6818 \\cdot 10^{-6}} \\approx 0,0371\\text{ J}$.\nVì $0,0309\\text{ J} < 0,0371\\text{ J}$ nên năng lượng của bộ ghép song song nhỏ hơn của bộ ghép nối tiếp (chọn C).",
+      "common_pitfalls": "Giải thích sai lầm như VietJack rằng điện dung song song nhỏ hơn nối tiếp; thực tế điện dung song song lớn hơn nhưng điện áp tối đa bị tụ c giới hạn quá thấp (150 V so với 450 V)."
+    },
+    "": "1.1.0",
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C03_B21_016"
+  },
+  {
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B21_017",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-21-17-trang-46-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 21: Tụ điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hai tụ điện a và b (Hình 21.7) đã được tích điện lần lượt tới hiệu điện thế Ua = 100 V và Ub = 120 V. Sau đó đem ghép nối hai tụ điện bằng cách nối hai dây dương (màu đỏ) với nhau và nối hai dây âm (màu trắng) với nhau.\na) Hãy vẽ sơ đồ mạch điện ghép nối.\nb) Xác định năng lượng của mỗi tụ điện trước và sau khi ghép nối.\n\nHình 21.7",
+      "official_solution": "a) Vẽ mạch điện như Hình 21.1G\n\nb) Năng lượng tụ điện a và b trước khi ghép nối là:\nWa/tr=CaUa22=0,01 J;Wb/tr=CbUb22=0,0108 J\nSau khi ghép nối ta có Qsau=Qa+Qb;\nUsau =Qsau Csau =CaUa+CbUbCa+Cb=7607 V\nNăng lượng các tụ điện sau khi ghép nối là:\nWa/s=CaUsau 22=0,01179 J; Wb/s=CbUsau 22=0,00884 J"
+    },
+    "distilled_rubric": {
+      "core_concept": "Năng lượng tụ điện trước và sau khi ghép nối song song cùng cực: bảo toàn điện tích $Q = Q_a + Q_b$, $C_{sau} = C_a + C_b$.",
+      "final_answer": "$a)$ Sơ đồ mạch điện ghép hai cực dương nối với nhau và hai cực âm nối với nhau (ghép song song cùng cực); $b)$ Trước khi ghép: $W_{a/tr} = 0,01\\text{ J}$, $W_{b/tr} = 0,0108\\text{ J}$; Sau khi ghép: $W_{a/s} \\approx 0,0118\\text{ J}$, $W_{b/s} \\approx 0,0088\\text{ J}$.",
+      "strategy_steps": [
+        "Vẽ sơ đồ mạch nối song song giữa tụ a và tụ b cùng dấu cực tính.",
+        "Tính năng lượng từng tụ trước khi ghép: $W = \\frac{1}{2} C U^2$ (từ Hình 21.7 có $C_a = 2\\ \\mu\\text{F}, C_b = 1,5\\ \\mu\\text{F}$).",
+        "Tính điện tích trước khi ghép: $Q_a = C_a U_a$, $Q_b = C_b U_b$.",
+        "Tính điện tích và điện áp sau khi ghép: $Q_{sau} = Q_a + Q_b$, $U_{sau} = \\frac{Q_{sau}}{C_a + C_b}$.",
+        "Tính năng lượng mỗi tụ sau khi ghép: $W_s = \\frac{1}{2} C U_{sau}^2$."
+      ],
+      "methods": [
+        {
+          "method_name": "Bảo toàn điện tích và tính năng lượng tụ điện",
+          "checkpoints": [
+            {
+              "step_description": "Vẽ đúng sơ đồ mạch hai tụ ghép song song cùng cực tính (+ nối +, - nối -).",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Tính năng lượng trước khi ghép: $W_{a/tr} = \\frac{1}{2} C_a U_a^2 = \\frac{1}{2} \\cdot 2 \\cdot 10^{-6} \\cdot 100^2 = 0,01\\text{ J}$; $W_{b/tr} = \\frac{1}{2} C_b U_b^2 = \\frac{1}{2} \\cdot 1,5 \\cdot 10^{-6} \\cdot 120^2 = 0,0108\\text{ J}$.",
+              "sub_items": [
+                "b"
+              ]
+            },
+            {
+              "step_description": "Tính hiệu điện thế sau ghép: $Q_{sau} = Q_a + Q_b = 2 \\cdot 100 + 1,5 \\cdot 120 = 380\\ \\mu\\text{C}$; $U_{sau} = \\frac{Q_{sau}}{C_a + C_b} = \\frac{380}{3,5} = \\frac{760}{7}\\text{ V} \\approx 108,57\\text{ V}$.",
+              "sub_items": [
+                "b"
+              ]
+            },
+            {
+              "step_description": "Tính năng lượng sau khi ghép: $W_{a/s} = \\frac{1}{2} C_a U_{sau}^2 \\approx 0,0118\\text{ J}$; $W_{b/s} = \\frac{1}{2} C_b U_{sau}^2 \\approx 0,0088\\text{ J}$.",
+              "sub_items": [
+                "b"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên bảo toàn điện tích, nhầm điện áp sau ghép là trung bình cộng $(100 + 120)/2$."
+    },
+    "": "1.1.0",
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C03_B21_017"
+  },
+  {
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B21_018",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-21-18-trang-46-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 21: Tụ điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Tính năng lượng được giải phóng (hay công phóng điện) khi ta ghép nối hai tụ điện trong bài 21.17 theo cách nối dây dương của tụ điện này với dây âm của tụ điện kia.",
+      "official_solution": "Khi ta ghép nối hai tụ điện trong Bài 21.17 theo cách nối dây dương của tụ điện này với dây âm của tụ điện kia thì điện tích của bộ tụ điện sau khi ghép nối bằng:\nQsau = |Qa-Qb| = 20.10-6 C\nNăng lượng trên bộ tụ điện sau khi ghép bằng:\nUsau =QsauCsau=CaUa−CbUbCa+Cb=407 V\nNăng lượng trên bộ tụ điện sau khi ghép nối bằng: Wsau =Csau Usau 22=0,000057 J. \nNăng lượng đã giải phóng trong quá trình ghép nối là:\nA=Wa/tr+Wb/tr−Wsau =0,020743 J"
+    },
+    "distilled_rubric": {
+      "core_concept": "Năng lượng giải phóng (hay công phóng điện) khi ghép hai tụ ngược cực: $Q_{sau} = |Q_a - Q_b|$ và độ hụt năng lượng $\\Delta W = W_{trước} - W_{sau}$.",
+      "final_answer": "Năng lượng giải phóng là $A = 0,020743\\text{ J} \\approx 0,0207\\text{ J}$.",
+      "strategy_steps": [
+        "Xác định điện tích bộ tụ sau khi ghép trái cực: $Q_{sau} = |Q_a - Q_b| = |C_a U_a - C_b U_b|$.",
+        "Tính hiệu điện thế và năng lượng còn lại của bộ tụ sau khi ghép: $U_{sau} = \\frac{Q_{sau}}{C_a + C_b}$, $W_{sau} = \\frac{1}{2} (C_a + C_b) U_{sau}^2$.",
+        "Tính năng lượng giải phóng (chuyển thành nhiệt và tia lửa điện): $A = (W_{a/tr} + W_{b/tr}) - W_{sau}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Định luật bảo toàn điện tích và biến thiên năng lượng",
+          "checkpoints": [
+            {
+              "step_description": "Tính điện tích sau ghép trái cực: $Q_{sau} = |2 \\cdot 100 - 1,5 \\cdot 120| = 20\\ \\mu\\text{C} = 20 \\cdot 10^{-6}\\text{ C}$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Tính hiệu điện thế sau ghép: $U_{sau} = \\frac{Q_{sau}}{C_a + C_b} = \\frac{20}{3,5} = \\frac{40}{7}\\text{ V}$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Tính năng lượng bộ tụ sau khi ghép: $W_{sau} = \\frac{1}{2} C_{sau} U_{sau}^2 = \\frac{1}{2} \\cdot 3,5 \\cdot 10^{-6} \\cdot \\left(\\frac{40}{7}\\right)^2 \\approx 5,71 \\cdot 10^{-5}\\text{ J}$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Tính năng lượng giải phóng: $A = W_{trước} - W_{sau} = (0,01 + 0,0108) - 5,71 \\cdot 10^{-5} \\approx 0,020743\\text{ J}$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Cộng điện tích $Q_a + Q_b$ thay vì trừ điện tích $|Q_a - Q_b|$ khi ghép trái cực tính."
+    },
+    "": "1.1.0",
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C03_B21_018"
+  },
+  {
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B21_019",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-21-19-trang-46-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 21: Tụ điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Sử dụng bốn tụ a, b, c, d trong Hình 21.6 để ghép nối thành mạch như Hình 21.8. Nếu hiểu thông số điện áp ghi trên tụ điện là điện áp tối đa được mắc vào tụ điện để hoạt động tốt.\n\nHình 21. 8\na) Hãy xác định hiệu điện thế tối đa có thể mắc vào mạch trên mà không làm hỏng các tụ điện trong mạch.\nb) Tính năng lượng tối đa cho phép mà bộ tụ điện trên có thể tích trữ được.",
+      "official_solution": "a) Umax = 262,5 V ;\nb) C=CaCbCa+Cb+CcCdCc+Cd=2,5.1,252,5+1,25+1,5.21,5+2=1,69 μF\nWmax=12CUmax2=0,058 J."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính hiệu điện thế tối đa và năng lượng tích trữ tối đa của bộ tụ cầu/hỗn hợp gồm 4 tụ điện.",
+      "final_answer": "$a)$ $U_{\\max} = 262,5\\text{ V}$; $b)$ $W_{\\max} \\approx 0,058\\text{ J}$.",
+      "strategy_steps": [
+        "Phân tích mạch gồm 2 nhánh mắc song song: nhánh 1 gồm tụ a nối tiếp tụ b, nhánh 2 gồm tụ c nối tiếp tụ d.",
+        "Tìm hiệu điện thế cực đại cho phép đặt vào mỗi nhánh sao cho không có tụ nào bị quá áp.",
+        "Chọn $U_{\\max}$ là giá trị nhỏ hơn giữa 2 nhánh.",
+        "Tính điện dung tương đương $C_b$ của toàn mạch và tính năng lượng cực đại $W_{\\max} = \\frac{1}{2} C_b U_{\\max}^2$."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích mạch tụ điện ghép song song và nối tiếp",
+          "checkpoints": [
+            {
+              "step_description": "Xét nhánh 1 ($C_a$ nt $C_b$): xác định điện áp tối đa của nhánh là $U_{1\\max} = 375\\text{ V}$. Xét nhánh 2 ($C_c$ nt $C_d$): xác định điện áp tối đa là $U_{2\\max} = 262,5\\text{ V}$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Xác định điện áp tối đa cho cả mạch là $U_{\\max} = \\min(U_{1\\max}, U_{2\\max}) = 262,5\\text{ V}$.",
+              "sub_items": [
+                "a"
+              ]
+            },
+            {
+              "step_description": "Tính điện dung tương đương của bộ tụ: $C_b = \\frac{C_a C_b}{C_a + C_b} + \\frac{C_c C_d}{C_c + C_d} = \\frac{2,5 \\cdot 1,25}{2,5 + 1,25} + \\frac{1,5 \\cdot 2}{1,5 + 2} \\approx 1,69\\ \\mu\\text{F}$.",
+              "sub_items": [
+                "b"
+              ]
+            },
+            {
+              "step_description": "Tính năng lượng tối đa: $W_{\\max} = \\frac{1}{2} C_b U_{\\max}^2 = \\frac{1}{2} \\cdot 1,69 \\cdot 10^{-6} \\cdot 262,5^2 \\approx 0,058\\text{ J}$.",
+              "sub_items": [
+                "b"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Lấy tổng điện áp tối đa của các nhánh thay vì giá trị nhỏ nhất của hai nhánh song song."
+    },
+    "": "1.1.0",
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C03_B21_019"
+  },
+  {
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B21_020",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-21-20-trang-47-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 21: Tụ điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hình 21.9 bị xoá tên đại lượng trên trục tung. Ba đồ thị mô tả sự biến thiên của ba đại lượng: năng lượng, điện dung, điện tích, khi hiệu điện thế U thay đổi từ 0 đến 40 V. Hãy xác định tên trên trục tung của các đồ thị đó và giải thích.\n\nHình 21.9. Đồ thị biến thiên của các đại lượng theo hiệu điện thế",
+      "official_solution": "Điện dung của tụ điện là đại lượng không đổi và không phụ thuộc hiệu điện thế U nên đồ thị song song với trục hoành. Vì vậy trục tung của Hình 21.9a là điện dung C. Điện tích của tụ điện là hàm bậc nhất do tỉ lệ với hiệu điện thế giữa hai đầu bản tụ điện theo công thức Q = CU có đồ thị là đường thẳng. Vì vậy trục tung của Hình 21.9b điện tích Q. \nNăng lượng của tụ điện là hàm bậc hai của hiệu điện thế giữa hai bản tụ theo công thức W=CU22, có đồ thị là đường cong parabol. Vì vậy trục tung của Hình 21.9c là năng lượng W."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhận dạng đồ thị biểu diễn mối quan hệ của $C$, $Q$, $W$ theo hiệu điện thế $U$ giữa hai bản tụ.",
+      "final_answer": "Hình 21.9a: trục tung là điện dung $C$; Hình 21.9b: trục tung là điện tích $Q$; Hình 21.9c: trục tung là năng lượng $W$.",
+      "strategy_steps": [
+        "Xét sự phụ thuộc của $C$ vào $U$: $C$ không đổi, đồ thị là đường thẳng song song trục hoành.",
+        "Xét sự phụ thuộc của $Q$ vào $U$: $Q = CU$ là hàm bậc nhất theo $U$, đồ thị là đường thẳng đi qua gốc tọa độ.",
+        "Xét sự phụ thuộc của $W$ vào $U$: $W = \\frac{1}{2} C U^2$ là hàm bậc hai theo $U$, đồ thị là đường cong parabol."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích đồ thị hàm số trong vật lí",
+          "checkpoints": [
+            {
+              "step_description": "Xác định Hình 21.9a là điện dung $C$ vì điện dung là hằng số không phụ thuộc vào $U$, đồ thị có dạng đường thẳng nằm ngang song song trục $U$.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Xác định Hình 21.9b là điện tích $Q$ vì $Q = CU$ là hàm bậc nhất tỉ lệ thuận với $U$, đồ thị là đường thẳng xiên đi qua gốc tọa độ.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Xác định Hình 21.9c là năng lượng $W$ vì $W = \\frac{1}{2} C U^2$ tỉ lệ thuận với $U^2$ (hàm bậc hai), đồ thị có dạng một nhánh cong parabol.",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm tưởng $C$ phụ thuộc vào $U$ do nhìn vào công thức $C = Q/U$ (thực chất $C$ là đặc tính cấu tạo của tụ)."
+    },
+    "": "1.1.0",
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C03_B21_020"
+  },
+  {
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B21_021",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-21-21-trang-47-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 21: Tụ điện",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hãy tìm hiểu, sưu tầm thông tin, hình ảnh một số tụ điện rồi lựa chọn và sử dụng thông tin để hoàn thành báo cáo tìm hiểu một số ứng dụng của tụ điện trong cuộc sống.",
+      "official_solution": "Hoàn thành báo cáo theo gợi ý như sau:"
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng thực tiễn của tụ điện trong đời sống và kỹ thuật (khởi động động cơ, mạch nguồn lọc phẳng, lưu trữ năng lượng xả tức thời, mạch cộng hưởng vô tuyến).",
+      "final_answer": "Báo cáo nêu được phân loại, thông số kỹ thuật và ít nhất 3 ứng dụng quan trọng của tụ điện trong thực tế kèm giải thích nguyên lí hoạt động cơ bản.",
+      "strategy_steps": [
+        "Thu thập thông tin về các loại tụ điện thực tế (tụ hóa, tụ gốm, tụ màng mỏng...).",
+        "Nêu các thông số kỹ thuật cơ bản ghi trên vỏ tụ (điện dung, điện áp định mức).",
+        "Trình bày các ứng dụng thực tế phổ biến (khởi động quạt máy/động cơ, tụ lọc nguồn một chiều, tụ tích năng lượng đèn flash chụp ảnh, mạch chọn sóng radio...).",
+        "Hoàn thiện cấu trúc báo cáo khoa học rõ ràng, mạch lạc."
+      ],
+      "methods": [
+        {
+          "method_name": "Tìm hiểu và báo cáo thực tiễn",
+          "checkpoints": [
+            {
+              "step_description": "Thu thập hình ảnh hoặc tên ít nhất 2 - 3 loại tụ điện thực tế cùng các thông số kĩ thuật đặc trưng (điện dung, điện áp định mức).",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Trình bày được ứng dụng khởi động trong động cơ xoay chiều 1 pha (tạo độ lệch pha giữa hai cuộn dây để tạo từ trường quay khởi động quạt, máy bơm...).",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Trình bày được ứng dụng lọc nguồn hoặc phóng điện nhanh (như mạch lọc san phẳng điện áp một chiều sau chỉnh lưu, mạch phát sáng đèn flash máy ảnh).",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            },
+            {
+              "step_description": "Trình bày báo cáo đầy đủ bố cục (Tên ứng dụng, Loại tụ sử dụng, Nguyên lí hoạt động, Ý nghĩa thực tiễn).",
+              "sub_items": [
+                "Toàn bài"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Chỉ liệt kê tên thiết bị (ví dụ: quạt, tivi) mà không giải thích được vai trò và cơ chế vật lí của tụ điện trong thiết bị đó."
+    },
+    "": "1.1.0",
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C03_B21_021"
+  }
+]

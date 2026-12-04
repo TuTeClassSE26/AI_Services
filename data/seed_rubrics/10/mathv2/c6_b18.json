@@ -1,0 +1,298 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B18_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 18: Phương trình quy về phương trình bậc hai",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-28-trang-21-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Phương trình quy về phương trình bậc hai",
+        "Phương pháp giải phương trình ",
+        "phương trình quy về bậc hai",
+        "phương trình vô tỉ",
+        "bình phương hai vế"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 18: Phương trình quy về phương trình bậc hai. Đề bài: Giải các phương trình sau: a) √(-x^2 + 77x – 212) = √(x^2 + x – 2); b) √(x^2 + 25x – 26) = √(x – x^2); c) √(4x^2 + 8x – 37) = √(-x^2 – 2x + 3).. Khái niệm/Phương pháp: Phương pháp giải phương trình dạng $\\sqrt{f(x)} = \\sqrt{g(x)}$ bằng cách bình phương hai vế và thử lại nghiệm."
+    },
+    "raw_data": {
+      "raw_problem": "Giải các phương trình sau:\na) √(-x^2 + 77x – 212) = √(x^2 + x – 2);\nb) √(x^2 + 25x – 26) = √(x – x^2);\nc) √(4x^2 + 8x – 37) = √(-x^2 – 2x + 3).",
+      "official_solution": "a) √(-x^2 + 77x – 212) = √(x^2 + x – 2) (1)\nBình phương hai vế: –x^2 + 77x – 212 = x^2 + x – 2 ⇔ 2x^2 – 76x + 210 = 0 ⇔ x = 35 hoặc x = 3.\nThay x = 35 vào (1): √1258 = √1258 (thỏa mãn).\nThay x = 3 vào (1): √10 = √10 (thỏa mãn).\nVậy tập nghiệm của (1) là S = {3; 35}.\nb) √(x^2 + 25x – 26) = √(x – x^2) (2)\nBình phương hai vế: x^2 + 25x – 26 = x – x^2 ⇔ 2x^2 + 24x – 26 = 0 ⇔ x = 1 hoặc x = –13.\nThay x = 1 vào (2): 0 = 0 (thỏa mãn).\nThay x = –13 vào (2): vế dưới căn là –182 < 0 (không tồn tại, loại).\nVậy tập nghiệm của (2) là S = {1}.\nc) √(4x^2 + 8x – 37) = √(-x^2 – 2x + 3) (3)\nBình phương hai vế: 4x^2 + 8x – 37 = –x^2 – 2x + 3 ⇔ 5x^2 + 10x – 40 = 0 ⇔ x = 2 hoặc x = –4.\nThay x = 2 vào (3): biểu thức trong căn là –5 < 0 (loại).\nThay x = –4 vào (3): biểu thức trong căn là –5 < 0 (loại).\nVậy phương trình (3) vô nghiệm, S = ∅."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp giải phương trình dạng $\\sqrt{f(x)} = \\sqrt{g(x)}$ bằng cách bình phương hai vế và thử lại nghiệm",
+      "final_answer": "$a)$ $S = \\{3; 35\\}$; $b)$ $S = \\{1\\}$; $c)$ $S = \\emptyset$",
+      "strategy_steps": [
+        "Bình phương hai vế của phương trình dạng $\\sqrt{f(x)} = \\sqrt{g(x)}$ để đưa về phương trình bậc hai $f(x) = g(x)$",
+        "Giải phương trình bậc hai tìm các nghiệm ứng viên",
+        "Thử lại các nghiệm ứng viên vào phương trình ban đầu (hoặc kiểm tra điều kiện dưới căn) để loại nghiệm ngoại lai và kết luận tập nghiệm"
+      ],
+      "methods": [
+        {
+          "method_name": "Bình phương hai vế và thử lại nghiệm",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Bình phương đưa về 2x^2 - 76x + 210 = 0; giải ra x = 3, x = 35; thử lại nhận cả hai nghiệm, S = {3; 35}",
+              "sub_points": 0.35
+            },
+            {
+              "step_description": "Ý b: Bình phương đưa về 2x^2 + 24x - 26 = 0; giải ra x = 1, x = -13; thử lại nhận x = 1, loại x = -13, S = {1}",
+              "sub_points": 0.35
+            },
+            {
+              "step_description": "Ý c: Bình phương đưa về 5x^2 + 10x - 40 = 0; giải ra x = 2, x = -4; thử lại loại cả hai nghiệm, S = ∅",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên thử lại nghiệm vào phương trình gốc dẫn đến nhận nghiệm ngoại lai ở câu b và câu c",
+        "Sai sót khi biến đổi dấu và rút gọn phương trình bậc hai"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B18_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 18: Phương trình quy về phương trình bậc hai",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-29-trang-21-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Phương trình quy về phương trình bậc hai",
+        "Phương pháp giải phương trình ",
+        "phương trình quy về bậc hai",
+        "phương trình vô tỉ",
+        "bình phương hai vế"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 18: Phương trình quy về phương trình bậc hai. Đề bài: Giải các phương trình sau: a) √(2x^2 – 13x + 16) = 6 – x; b) √(3x^2 – 33x + 55) = x – 5; c) √(-x^2 + 3x + 1) = x – 4.. Khái niệm/Phương pháp: Phương pháp giải phương trình dạng $\\sqrt{f(x)} = g(x)$ bằng bình phương hai vế và thử lại nghiệm."
+    },
+    "raw_data": {
+      "raw_problem": "Giải các phương trình sau:\na) √(2x^2 – 13x + 16) = 6 – x;\nb) √(3x^2 – 33x + 55) = x – 5;\nc) √(-x^2 + 3x + 1) = x – 4.",
+      "official_solution": "a) √(2x^2 – 13x + 16) = 6 – x (1)\nBình phương hai vế: 2x^2 – 13x + 16 = (6 – x)^2 ⇔ 2x^2 – 13x + 16 = 36 – 12x + x^2 ⇔ x^2 – x – 20 = 0 ⇔ x = 5 hoặc x = –4.\nThay x = 5 vào (1): 1 = 1 (thỏa mãn).\nThay x = –4 vào (1): 10 = 10 (thỏa mãn).\nVậy tập nghiệm của (1) là S = {–4; 5}.\nb) √(3x^2 – 33x + 55) = x – 5 (2)\nBình phương hai vế: 3x^2 – 33x + 55 = (x – 5)^2 ⇔ 3x^2 – 33x + 55 = x^2 – 10x + 25 ⇔ 2x^2 – 23x + 30 = 0 ⇔ x = 10 hoặc x = 1,5.\nThay x = 10 vào (2): 5 = 5 (thỏa mãn).\nThay x = 1,5 vào (2): vế phải bằng 1,5 - 5 = -3,5 < 0 (không thỏa mãn).\nVậy tập nghiệm của (2) là S = {10}.\nc) √(-x^2 + 3x + 1) = x – 4 (3)\nBình phương hai vế: –x^2 + 3x + 1 = (x – 4)^2 ⇔ –x^2 + 3x + 1 = x^2 – 8x + 16 ⇔ 2x^2 – 11x + 15 = 0 ⇔ x = 3 hoặc x = 2,5.\nThay x = 3 vào (3): vế phải bằng 3 - 4 = -1 < 0 (loại).\nThay x = 2,5 vào (3): vế phải bằng 2,5 - 4 = -1,5 < 0 (loại).\nVậy phương trình (3) vô nghiệm, S = ∅."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp giải phương trình dạng $\\sqrt{f(x)} = g(x)$ bằng bình phương hai vế và thử lại nghiệm",
+      "final_answer": "$a)$ $S = \\{-4; 5\\}$; $b)$ $S = \\{10\\}$; $c)$ $S = \\emptyset$",
+      "strategy_steps": [
+        "Bình phương hai vế phương trình $\\sqrt{f(x)} = g(x)$ đưa về phương trình bậc hai",
+        "Giải phương trình bậc hai tìm các nghiệm",
+        "Thử lại nghiệm vào phương trình gốc (đặc biệt lưu ý kiểm tra điều kiện $g(x) \\ge 0$) để loại nghiệm ngoại lai"
+      ],
+      "methods": [
+        {
+          "method_name": "Bình phương hai vế và thử lại nghiệm",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Bình phương đưa về x^2 - x - 20 = 0; tìm được x = 5 và x = -4; thử lại nhận cả hai, S = {-4; 5}",
+              "sub_points": 0.35
+            },
+            {
+              "step_description": "Ý b: Bình phương đưa về 2x^2 - 23x + 30 = 0; tìm được x = 10 và x = 1,5; thử lại loại x = 1,5 (vì x - 5 < 0), nhận x = 10, S = {10}",
+              "sub_points": 0.35
+            },
+            {
+              "step_description": "Ý c: Bình phương đưa về 2x^2 - 11x + 15 = 0; tìm được x = 3 và x = 2,5; thử lại thấy cả hai đều làm vế phải âm, loại cả hai, S = ∅",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên kiểm tra dấu của vế phải $g(x) \\ge 0$ dẫn đến nhận nhầm nghiệm ngoại lai",
+        "Khai triển sai hằng đẳng thức $(a - b)^2$"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B18_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 18: Phương trình quy về phương trình bậc hai",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-30-trang-21-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Phương trình quy về phương trình bậc hai",
+        "Giải phương trình vô tỉ bằng c",
+        "phương trình quy về bậc hai",
+        "phương trình vô tỉ",
+        "bình phương hai vế"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 18: Phương trình quy về phương trình bậc hai. Đề bài: Giải các phương trình sau: a) √(2x – 3) = x – 3; b) (x – 3)√(x^2 + 4) = x^2 – 9.. Khái niệm/Phương pháp: Giải phương trình vô tỉ bằng cách đưa về phương trình bậc hai hoặc đặt nhân tử chung."
+    },
+    "raw_data": {
+      "raw_problem": "Giải các phương trình sau:\na) √(2x – 3) = x – 3;\nb) (x – 3)√(x^2 + 4) = x^2 – 9.",
+      "official_solution": "a) √(2x – 3) = x – 3 (1)\nBình phương hai vế: 2x – 3 = (x – 3)^2 ⇔ 2x – 3 = x^2 – 6x + 9 ⇔ x^2 – 8x + 12 = 0 ⇔ x = 6 hoặc x = 2.\nThay x = 6 vào (1): 3 = 3 (thỏa mãn).\nThay x = 2 vào (1): 1 = -1 (loại).\nVậy tập nghiệm của phương trình là S = {6}.\nb) (x – 3)√(x^2 + 4) = x^2 – 9 ⇔ (x – 3)√(x^2 + 4) – (x – 3)(x + 3) = 0 ⇔ (x – 3)[√(x^2 + 4) – (x + 3)] = 0\nTrường hợp 1: x – 3 = 0 ⇔ x = 3.\nTrường hợp 2: √(x^2 + 4) = x + 3 (3)\nBình phương hai vế: x^2 + 4 = (x + 3)^2 ⇔ x^2 + 4 = x^2 + 6x + 9 ⇔ 6x = –5 ⇔ x = –5/6.\nThay x = –5/6 vào (3): √(169/36) = 13/6 (thỏa mãn).\nVậy tập nghiệm của phương trình đã cho là S = {–5/6; 3}."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giải phương trình vô tỉ bằng cách đưa về phương trình bậc hai hoặc đặt nhân tử chung",
+      "final_answer": "$a)$ $S = \\{6\\}$; $b)$ $S = \\left\\{-\\frac{5}{6}; 3\\right\\}$",
+      "strategy_steps": [
+        "Ý a: Bình phương hai vế, giải phương trình bậc hai và thử lại để loại nghiệm ngoại lai",
+        "Ý b: Nhận diện hằng đẳng thức $x^2 - 9 = (x - 3)(x + 3)$, chuyển vế đặt nhân tử chung $(x - 3)$, giải từng trường hợp"
+      ],
+      "methods": [
+        {
+          "method_name": "Bình phương hai vế và phân tích nhân tử",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Bình phương hai vế đưa về x^2 - 8x + 12 = 0; giải ra x = 6, x = 2; thử lại nhận x = 6, loại x = 2, S = {6}",
+              "sub_points": 0.5
+            },
+            {
+              "step_description": "Ý b: Đưa về (x - 3)[√(x^2 + 4) - (x + 3)] = 0; tìm được nghiệm x = 3; giải √(x^2 + 4) = x + 3 tìm được nghiệm x = -5/6; kết luận S = {-5/6; 3}",
+              "sub_points": 0.5
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ở câu a, quên thử lại dẫn đến nhận nghiệm ngoại lai x = 2",
+        "Ở câu b, chia hai vế cho (x - 3) mà không xét trường hợp x - 3 = 0 dẫn đến mất nghiệm x = 3"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B18_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 18: Phương trình quy về phương trình bậc hai",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-31-trang-21-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Phương trình quy về phương trình bậc hai",
+        "Tìm điều kiện tham số để phươn",
+        "phương trình quy về bậc hai",
+        "phương trình vô tỉ",
+        "bình phương hai vế"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 18: Phương trình quy về phương trình bậc hai. Đề bài: Tìm điều kiện của tham số m để phương trình sau có nghiệm: √(2x^2 + x + 1) = √(x^2 + mx + m – 1).. Khái niệm/Phương pháp: Tìm điều kiện tham số để phương trình chứa căn bậc hai có nghiệm bằng phép biến đổi tương đương."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm điều kiện của tham số m để phương trình sau có nghiệm: √(2x^2 + x + 1) = √(x^2 + mx + m – 1).",
+      "official_solution": "Phương trình: √(2x^2 + x + 1) = √(x^2 + mx + m – 1) (1)\nBình phương hai vế ta có: 2x^2 + x + 1 = x^2 + mx + m – 1 ⇔ x^2 + (1 – m)x + 2 – m = 0 (2)\nXét tam thức bậc hai f(x) = 2x^2 + x + 1 có a = 2 > 0 và Δ_f = 1^2 – 4.2.1 = -7 < 0, do đó f(x) > 0 với mọi số thực x.\nVì vậy, cả hai biểu thức dưới căn luôn có nghĩa với mọi x thỏa mãn (2).\nDo đó, (1) có nghiệm khi và chỉ khi (2) có nghiệm.\nPhương trình bậc hai (2) có nghiệm ⇔ Δ ≥ 0 ⇔ (1 – m)^2 – 4.1.(2 – m) ≥ 0 ⇔ m^2 – 2m + 1 – 8 + 4m ≥ 0 ⇔ m^2 + 2m – 7 ≥ 0.\nTam thức m^2 + 2m – 7 có hai nghiệm m_1 = -1 + 2√2 và m_2 = -1 - 2√2.\nVì hệ số của m^2 là 1 > 0 nên m^2 + 2m – 7 ≥ 0 ⇔ m ≥ -1 + 2√2 hoặc m ≤ -1 - 2√2.\nVậy điều kiện cần tìm là m ≥ -1 + 2√2 hoặc m ≤ -1 - 2√2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tìm điều kiện tham số để phương trình chứa căn bậc hai có nghiệm bằng phép biến đổi tương đương",
+      "final_answer": "$m \\ge -1 + 2\\sqrt{2}$ hoặc $m \\le -1 - 2\\sqrt{2}$",
+      "strategy_steps": [
+        "Bình phương hai vế đưa về phương trình bậc hai $x^2 + (1 - m)x + 2 - m = 0$",
+        "Chứng minh biểu thức $2x^2 + x + 1 > 0, \\forall x \\in \\mathbb{R}$ nên phương trình ban đầu tương đương phương trình bậc hai",
+        "Thiết lập điều kiện $\\Delta \\ge 0$ của phương trình bậc hai và giải bất phương trình bậc hai theo m"
+      ],
+      "methods": [
+        {
+          "method_name": "Biến đổi tương đương và biện luận nghiệm phương trình bậc hai",
+          "checkpoints": [
+            {
+              "step_description": "Bình phương hai vế đưa về phương trình bậc hai x^2 + (1 - m)x + 2 - m = 0",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Chứng minh 2x^2 + x + 1 > 0 với mọi x thuộc ℝ nên phương trình ban đầu có nghiệm khi và chỉ khi phương trình bậc hai có nghiệm",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Tính Δ = m^2 + 2m - 7; giải Δ ≥ 0 ra m ≥ -1 + 2√2 hoặc m ≤ -1 - 2√2",
+              "sub_points": 0.4
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên chứng minh điều kiện tồn tại căn thức luôn thỏa mãn",
+        "Tính sai biểu thức Δ hoặc nhầm dấu bất phương trình m^2 + 2m - 7 ≥ 0"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B18_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 18: Phương trình quy về phương trình bậc hai",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-32-trang-21-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Phương trình quy về phương trình bậc hai",
+        "Ứng dụng giải phương trình quy",
+        "phương trình quy về bậc hai",
+        "phương trình vô tỉ",
+        "bình phương hai vế"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 18: Phương trình quy về phương trình bậc hai. Đề bài: Mặt cắt đứng của cột cây số trên quốc lộ có dạng nửa hình tròn ở phía trên và phía dưới có dạng hình chữ nhật (xem hình dưới). Biết rằng đường kính củ. Khái niệm/Phương pháp: Ứng dụng giải phương trình quy về phương trình bậc hai vào bài toán hình học thực tế."
+    },
+    "raw_data": {
+      "raw_problem": "Mặt cắt đứng của cột cây số trên quốc lộ có dạng nửa hình tròn ở phía trên và phía dưới có dạng hình chữ nhật (xem hình dưới). Biết rằng đường kính của nửa hình tròn cũng là cạnh phía trên của hình chữ nhật và đường chéo của hình chữ nhật có độ dài 66 cm. Tìm kích thước của hình chữ nhật, biết rằng diện tích của phần nửa hình tròn bằng 0,3 lần diện tích của phần hình chữ nhật. Lấy π = 3,14 và làm tròn kết quả đến chữ số thập phân thứ hai.",
+      "official_solution": "Gọi đường kính của nửa hình tròn là x (cm) (0 < x < 66).\nĐộ dài cạnh phía trên của hình chữ nhật bằng x (cm).\nÁp dụng định lí Pythagore trong tam giác vuông, độ dài cạnh còn lại của hình chữ nhật là: √(66^2 – x^2) = √(4356 – x^2) (cm).\nDiện tích nửa hình tròn là: (1/2).π.(x/2)^2 = (3,14.x^2) / 8.\nDiện tích hình chữ nhật là: x√(4356 – x^2).\nTheo giả thiết diện tích nửa hình tròn bằng 0,3 lần diện tích hình chữ nhật, ta có:\n(3,14.x^2) / 8 = 0,3.x√(4356 – x^2)\n⇔ 157x = 120√(4356 – x^2) (do x > 0)\nBình phương hai vế:\n24 649 x^2 = 14 400(4 356 – x^2)\n⇔ 24 649 x^2 = 62 726 400 – 14 400 x^2\n⇔ 39 049 x^2 = 62 726 400\n⇔ x^2 ≈ 1 606,35 ⇒ x ≈ 40,08 (cm).\nĐộ dài cạnh còn lại của hình chữ nhật là: √(4356 – 40,08^2) ≈ 52,44 (cm).\nVậy kích thước của hình chữ nhật khoảng 40,08 cm × 52,44 cm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng giải phương trình quy về phương trình bậc hai vào bài toán hình học thực tế",
+      "final_answer": "Kích thước hình chữ nhật xấp xỉ $40{,}08\\text{ cm} \\times 52{,}44\\text{ cm}$",
+      "strategy_steps": [
+        "Gọi ẩn $x$ là cạnh ngang (đường kính nửa hình tròn) với điều kiện $0 < x < 66$",
+        "Biểu diễn cạnh đứng của hình chữ nhật theo định lí Pythagore: $\\sqrt{66^2 - x^2}$",
+        "Thiết lập phương trình liên hệ diện tích: $S_{\\text{nửa tròn}} = 0{,}3 \\cdot S_{\\text{hcn}}$",
+        "Bình phương giải phương trình tìm $x$ và tính cạnh còn lại"
+      ],
+      "methods": [
+        {
+          "method_name": "Mô hình hóa hình học bằng phương trình chứa căn",
+          "checkpoints": [
+            {
+              "step_description": "Gọi ẩn x, biểu diễn cạnh còn lại là √(4356 - x^2) và lập công thức diện tích hai phần",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Thiết lập phương trình (3,14 x^2)/8 = 0,3 x √(4356 - x^2), rút gọn được 157x = 120√(4356 - x^2)",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Bình phương hai vế giải được x ≈ 40,08 cm; tính cạnh còn lại ≈ 52,44 cm và kết luận kích thước",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai công thức diện tích nửa hình tròn (quên chia 2 hoặc quên bình phương bán kính r = x/2)",
+        "Làm tròn số sai quy cách hoặc sai sót khi nhân chia số lớn"
+      ]
+    }
+  }
+]

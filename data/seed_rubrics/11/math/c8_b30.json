@@ -1,0 +1,454 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C08_B30_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 8: Các quy tắc tính xác suất",
+      "sub_topic": "Bài 30: Công thức nhân xác suất cho hai biến cố độc lập",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-8-9-trang-51-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "công thức nhân xác suất",
+        "kiểm tra hai biến cố độc lập",
+        "công thức cộng xác suất"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 30: Công thức nhân xác suất cho hai biến cố độc lập. Bài 8.9: Cho P(A) = 0,4; P(B) = 0,5; P(A hợp B) = 0,6. Hỏi A và B có độc lập hay không?"
+    },
+    "raw_data": {
+      "raw_problem": "Cho $P(A) = 0,4$; $P(B) = 0,5$; $P(A \\cup B) = 0,6$. Hỏi $A$ và $B$ có độc lập hay không?",
+      "official_solution": "Từ công thức cộng xác suất, suy ra:\n$P(AB) = P(A) + P(B) - P(A \\cup B) = 0,4 + 0,5 - 0,6 = 0,3$.\nLại có: $P(A) \\cdot P(B) = 0,4 \\cdot 0,5 = 0,2$.\nVì $P(AB) \\ne P(A) \\cdot P(B)$ (do $0,3 \\ne 0,2$) nên hai biến cố $A$ và $B$ không độc lập.\nVậy $A$ và $B$ không độc lập."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện cần và đủ để hai biến cố A và B độc lập là $P(AB) = P(A) \\cdot P(B)$.",
+      "final_answer": "Hai biến cố $A$ và $B$ không độc lập vì $P(AB) = 0,3 \\ne P(A) \\cdot P(B) = 0,2$.",
+      "strategy_steps": [
+        "Tính xác suất của biến cố giao $P(AB)$ bằng công thức cộng xác suất.",
+        "Tính tích $P(A) \\cdot P(B)$.",
+        "So sánh $P(AB)$ với $P(A) \\cdot P(B)$ để rút ra kết luận."
+      ],
+      "methods": [
+        {
+          "method_name": "Kiểm tra điều kiện P(AB) = P(A).P(B)",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính P(AB) và P(A).P(B)",
+              "sub_question": null,
+              "step_description": "Tính $P(AB) = P(A) + P(B) - P(A \\cup B) = 0,3$ và $P(A) \\cdot P(B) = 0,4 \\cdot 0,5 = 0,2$.",
+              "expected_outcome": "$P(AB) = 0,3$ và $P(A) \\cdot P(B) = 0,2$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "So sánh và kết luận",
+              "sub_question": null,
+              "step_description": "Chỉ ra $P(AB) \\ne P(A) \\cdot P(B)$ ($0,3 \\ne 0,2$) và kết luận A và B không độc lập.",
+              "expected_outcome": "Kết luận A và B không độc lập",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm công thức cộng: quên đổi dấu thành trừ $P(A \\cup B)$.",
+        "Kết luận vội vàng khi chưa so sánh giá trị tích xác suất."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C08_B30_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 8: Các quy tắc tính xác suất",
+      "sub_topic": "Bài 30: Công thức nhân xác suất cho hai biến cố độc lập",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-8-10-trang-51-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "công thức nhân xác suất",
+        "kiểm tra độc lập bằng phân số",
+        "công thức cộng xác suất"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 30: Công thức nhân xác suất cho hai biến cố độc lập. Bài 8.10: Cho P(A) = 2/5; P(B) = 1/3; P(A hợp B) = 1/2. Hỏi A và B có độc lập hay không?"
+    },
+    "raw_data": {
+      "raw_problem": "Cho $P(A) = \\frac{2}{5}$; $P(B) = \\frac{1}{3}$; $P(A \\cup B) = \\frac{1}{2}$. Hỏi $A$ và $B$ có độc lập hay không?",
+      "official_solution": "Từ công thức cộng xác suất, suy ra:\n$P(AB) = P(A) + P(B) - P(A \\cup B) = \\frac{2}{5} + \\frac{1}{3} - \\frac{1}{2} = \\frac{12 + 10 - 15}{30} = \\frac{7}{30}$.\nLại có: $P(A) \\cdot P(B) = \\frac{2}{5} \\cdot \\frac{1}{3} = \\frac{2}{15} = \\frac{4}{30}$.\nVì $P(AB) \\ne P(A) \\cdot P(B)$ (do $\\frac{7}{30} \\ne \\frac{4}{30}$) nên hai biến cố $A$ và $B$ không độc lập.\nVậy $A$ và $B$ không độc lập."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hai biến cố A và B độc lập khi và chỉ khi $P(AB) = P(A) \\cdot P(B)$.",
+      "final_answer": "Hai biến cố $A$ và $B$ không độc lập vì $P(AB) = \\frac{7}{30} \\ne P(A) \\cdot P(B) = \\frac{2}{15}$.",
+      "strategy_steps": [
+        "Tính xác suất biến cố giao $P(AB) = P(A) + P(B) - P(A \\cup B)$.",
+        "Tính tích $P(A) \\cdot P(B)$.",
+        "So sánh và kết luận."
+      ],
+      "methods": [
+        {
+          "method_name": "Kiểm tra điều kiện độc lập bằng phân số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính P(AB) và P(A).P(B)",
+              "sub_question": null,
+              "step_description": "Tính $P(AB) = \\frac{2}{5} + \\frac{1}{3} - \\frac{1}{2} = \\frac{7}{30}$ và $P(A) \\cdot P(B) = \\frac{2}{15} = \\frac{4}{30}$.",
+              "expected_outcome": "$P(AB) = \\frac{7}{30}$ và $P(A) \\cdot P(B) = \\frac{4}{30}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kết luận tính độc lập",
+              "sub_question": null,
+              "step_description": "Vì $\\frac{7}{30} \\ne \\frac{4}{30}$ nên $P(AB) \\ne P(A) \\cdot P(B)$. Kết luận A và B không độc lập.",
+              "expected_outcome": "Kết luận A và B không độc lập",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quy đồng mẫu số sai khi tính $P(AB)$.",
+        "Quên so sánh phân số sau khi quy về cùng mẫu số."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C08_B30_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 8: Các quy tắc tính xác suất",
+      "sub_topic": "Bài 30: Công thức nhân xác suất cho hai biến cố độc lập",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-8-11-trang-51-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "gieo hai đồng xu",
+        "kiểm tra hai biến cố độc lập",
+        "không gian mẫu đồng xu"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 30: Công thức nhân xác suất cho hai biến cố độc lập. Bài 8.11: Gieo 2 đồng xu. A: cả hai đều sấp, B: có ít nhất một đồng xu sấp. Hỏi A và B có độc lập không?"
+    },
+    "raw_data": {
+      "raw_problem": "Gieo hai đồng xu cân đối. Xét các biến cố $A$: “Cả hai đồng xu đều ra mặt sấp”, $B$: “Có ít nhất một đồng xu ra mặt sấp”. Hỏi $A$ và $B$ có độc lập hay không?",
+      "official_solution": "Không gian mẫu: $\\Omega = \\{SS; SN; NS; NN\\} \\implies n(\\Omega) = 4$.\nBiến cố $A = \\{SS\\} \\implies n(A) = 1 \\implies P(A) = \\frac{1}{4}$.\nBiến cố $B = \\{SS; SN; NS\\} \\implies n(B) = 3 \\implies P(B) = \\frac{3}{4}$.\nBiến cố giao $AB = A \\cap B = \\{SS\\} \\implies n(AB) = 1 \\implies P(AB) = \\frac{1}{4}$.\nTa có: $P(A) \\cdot P(B) = \\frac{1}{4} \\cdot \\frac{3}{4} = \\frac{3}{16}$.\nVì $P(AB) = \\frac{1}{4} = \\frac{4}{16} \\ne P(A) \\cdot P(B) = \\frac{3}{16}$ nên hai biến cố $A$ và $B$ không độc lập.\nVậy $A$ và $B$ không độc lập."
+    },
+    "distilled_rubric": {
+      "core_concept": "Kiểm tra tính độc lập của hai biến cố trong cùng một phép thử bằng công thức nhân xác suất $P(AB) = P(A) \\cdot P(B)$.",
+      "final_answer": "Hai biến cố $A$ và $B$ không độc lập vì $P(AB) = \\frac{1}{4} \\ne P(A) \\cdot P(B) = \\frac{3}{16}$.",
+      "strategy_steps": [
+        "Xác định không gian mẫu và các kết quả thuận lợi cho A, B, AB.",
+        "Tính xác suất $P(A), P(B), P(AB)$.",
+        "So sánh $P(AB)$ với tích $P(A) \\cdot P(B)$ và kết luận."
+      ],
+      "methods": [
+        {
+          "method_name": "Liệt kê phần tử và so sánh xác suất",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính xác suất P(A), P(B), P(AB)",
+              "sub_question": null,
+              "step_description": "Chỉ ra $n(\\Omega) = 4, n(A) = 1 \\implies P(A) = \\frac{1}{4}$; $n(B) = 3 \\implies P(B) = \\frac{3}{4}$; $n(AB) = 1 \\implies P(AB) = \\frac{1}{4}$.",
+              "expected_outcome": "$P(A) = \\frac{1}{4}, P(B) = \\frac{3}{4}, P(AB) = \\frac{1}{4}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "So sánh và kết luận",
+              "sub_question": null,
+              "step_description": "Tính $P(A) \\cdot P(B) = \\frac{3}{16}$. Vì $P(AB) = \\frac{1}{4} \\ne \\frac{3}{16}$ nên A và B không độc lập.",
+              "expected_outcome": "Kết luận A và B không độc lập",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm biến cố B chỉ gồm 2 kết quả {SN, NS} (quên kết quả SS).",
+        "Nhầm lẫn rằng hai biến cố trong cùng một phép thử luôn độc lập."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C08_B30_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 8: Các quy tắc tính xác suất",
+      "sub_topic": "Bài 30: Công thức nhân xác suất cho hai biến cố độc lập",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-8-12-trang-51-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "gieo hai con xúc xắc",
+        "kiểm tra hai biến cố độc lập",
+        "tổng số chấm",
+        "biến cố đối"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 30: Công thức nhân xác suất cho hai biến cố độc lập. Bài 8.12: Gieo 2 xúc xắc. A: có ít nhất 1 con mặt 5 chấm; B: tổng số chấm bằng 7. Chứng tỏ A và B không độc lập."
+    },
+    "raw_data": {
+      "raw_problem": "Gieo hai con xúc xắc cân đối. Xét các biến cố $A$: “Có ít nhất một con xúc xắc xuất hiện mặt 5 chấm”, $B$: “Tổng số chấm xuất hiện trên hai con xúc xắc bằng 7”. Chứng tỏ rằng $A$ và $B$ không độc lập.",
+      "official_solution": "Số phần tử của không gian mẫu: $n(\\Omega) = 6 \\times 6 = 36$.\nXét biến cố đối $\\overline{A}$: “Cả hai con xúc xắc đều không xuất hiện mặt 5 chấm”.\nSố kết quả thuận lợi cho $\\overline{A}$ là: $n(\\overline{A}) = 5 \\times 5 = 25$.\nDo đó $P(\\overline{A}) = \\frac{25}{36} \\implies P(A) = 1 - P(\\overline{A}) = 1 - \\frac{25}{36} = \\frac{11}{36}$.\nBiến cố $B = \\{(1, 6); (2, 5); (3, 4); (4, 3); (5, 2); (6, 1)\\} \\implies n(B) = 6 \\implies P(B) = \\frac{6}{36} = \\frac{1}{6}$.\nBiến cố giao $AB = A \\cap B = \\{(2, 5); (5, 2)\\} \\implies n(AB) = 2 \\implies P(AB) = \\frac{2}{36} = \\frac{1}{18}$.\nTa có: $P(A) \\cdot P(B) = \\frac{11}{36} \\cdot \\frac{6}{36} = \\frac{66}{36^2}$.\nTrong khi đó: $P(AB) = \\frac{2}{36} = \\frac{72}{36^2}$.\nVì $P(AB) \\ne P(A) \\cdot P(B)$ (do $\\frac{72}{36^2} \\ne \\frac{66}{36^2}$) nên hai biến cố $A$ và $B$ không độc lập."
+    },
+    "distilled_rubric": {
+      "core_concept": "Kiểm tra tính không độc lập của hai biến cố thông qua bất đẳng thức $P(AB) \\ne P(A) \\cdot P(B)$.",
+      "final_answer": "Hai biến cố $A$ và $B$ không độc lập vì $P(AB) = \\frac{2}{36} \\ne P(A) \\cdot P(B) = \\frac{11}{216}$.",
+      "strategy_steps": [
+        "Tính xác suất P(A) qua biến cố đối.",
+        "Liệt kê các kết quả thuận lợi của B và AB, từ đó tính P(B) và P(AB).",
+        "So sánh $P(AB)$ và tích $P(A) \\cdot P(B)$ để đi đến kết luận."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng biến cố đối và kiểm tra điều kiện nhân xác suất",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính xác suất P(A), P(B), P(AB)",
+              "sub_question": null,
+              "step_description": "Tính $P(A) = 1 - \\frac{25}{36} = \\frac{11}{36}$. Liệt kê $n(B) = 6 \\implies P(B) = \\frac{6}{36}$ và $n(AB) = 2 \\implies P(AB) = \\frac{2}{36}$.",
+              "expected_outcome": "$P(A) = \\frac{11}{36}, P(B) = \\frac{1}{6}, P(AB) = \\frac{1}{18}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "So sánh và kết luận không độc lập",
+              "sub_question": null,
+              "step_description": "Chỉ ra $P(A) \\cdot P(B) = \\frac{11}{216} = \\frac{66}{36^2}$, còn $P(AB) = \\frac{72}{36^2}$. Vì $P(AB) \\ne P(A) \\cdot P(B)$ nên A và B không độc lập.",
+              "expected_outcome": "Kết luận A và B không độc lập",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đếm trùng hoặc thiếu các cặp có tổng bằng 7.",
+        "Đếm sai số phần tử của biến cố A (chỉ đếm 10 thay vì 11 do quên cặp (5, 5))."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C08_B30_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 8: Các quy tắc tính xác suất",
+      "sub_topic": "Bài 30: Công thức nhân xác suất cho hai biến cố độc lập",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-8-13-trang-51-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "rút thẻ từ 3 hộp",
+        "tổng các số ghi trên thẻ",
+        "các số bằng nhau",
+        "kiểm tra độc lập"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 30: Công thức nhân xác suất cho hai biến cố độc lập. Bài 8.13: 3 hộp chứa thẻ 1, 2, 3. Rút mỗi hộp 1 thẻ. A: tổng là 6; B: 3 thẻ bằng nhau. Tính P(A), P(B) và hỏi A, B có độc lập không."
+    },
+    "raw_data": {
+      "raw_problem": "Có 3 hộp I, II, III. Mỗi hộp chứa ba tấm thẻ đánh số 1, 2, 3. Từ mỗi hộp rút ngẫu nhiên một tấm thẻ. Xét các biến cố sau:\n$A$: “Tổng các số ghi trên ba tấm thẻ là 6”;\n$B$: “Ba tấm thẻ có ghi số bằng nhau”.\na) Tính $P(A)$, $P(B)$.\nb) Hỏi $A$, $B$ có độc lập không?",
+      "official_solution": "a) Số phần tử của không gian mẫu: $n(\\Omega) = 3 \\times 3 \\times 3 = 27$.\nCác bộ ba số $(a, b, c)$ có tổng bằng 6 gồm:\n- Ba số bằng nhau: $(2, 2, 2)$ (1 kết quả).\n- Ba số đôi một khác nhau: các hoán vị của $\\{1; 2; 3\\}$, gồm $3! = 6$ kết quả: $(1, 2, 3); (1, 3, 2); (2, 1, 3); (2, 3, 1); (3, 1, 2); (3, 2, 1)$.\nDo đó $n(A) = 1 + 6 = 7 \\implies P(A) = \\frac{7}{27}$.\nBiến cố $B = \\{(1, 1, 1); (2, 2, 2); (3, 3, 3)\\} \\implies n(B) = 3 \\implies P(B) = \\frac{3}{27} = \\frac{1}{9}$.\nb) Biến cố giao $AB = A \\cap B$: “Tổng ba số bằng 6 và ba số bằng nhau”, chỉ có duy nhất kết quả $(2, 2, 2)$.\nDo đó $n(AB) = 1 \\implies P(AB) = \\frac{1}{27}$.\nTa có: $P(A) \\cdot P(B) = \\frac{7}{27} \\cdot \\frac{3}{27} = \\frac{21}{27^2}$.\nTrong khi đó: $P(AB) = \\frac{1}{27} = \\frac{27}{27^2}$.\nVì $P(AB) \\ne P(A) \\cdot P(B)$ (do $\\frac{27}{27^2} \\ne \\frac{21}{27^2}$) nên hai biến cố $A$ và $B$ không độc lập.\nVậy $A$ và $B$ không độc lập."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính xác suất cổ điển của biến cố và kiểm tra tính độc lập qua công thức nhân xác suất.",
+      "final_answer": "a) $P(A) = \\frac{7}{27}$, $P(B) = \\frac{1}{9}$; b) $A$ và $B$ không độc lập vì $P(AB) = \\frac{1}{27} \\ne P(A) \\cdot P(B) = \\frac{7}{243}$",
+      "strategy_steps": [
+        "Ý a: Liệt kê các kết quả của A (tổng bằng 6) và B (ba số bằng nhau) để tính P(A) và P(B).",
+        "Ý b: Xác định biến cố giao AB, tính P(AB) và so sánh với $P(A) \\cdot P(B)$."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp đếm cổ điển và so sánh xác suất",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính P(A) và P(B)",
+              "sub_question": "a",
+              "step_description": "Không gian mẫu $n(\\Omega) = 27$. Xác định $n(A) = 7 \\implies P(A) = \\frac{7}{27}$ và $n(B) = 3 \\implies P(B) = \\frac{1}{9}$.",
+              "expected_outcome": "$P(A) = \\frac{7}{27}$ và $P(B) = \\frac{1}{9}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra tính độc lập của A và B",
+              "sub_question": "b",
+              "step_description": "Chỉ ra $AB = \\{(2, 2, 2)\\} \\implies P(AB) = \\frac{1}{27}$. So sánh $P(AB) \\ne P(A) \\cdot P(B) = \\frac{7}{243}$, kết luận không độc lập.",
+              "expected_outcome": "Kết luận A và B không độc lập",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Bỏ sót các hoán vị của bộ ba {1; 2; 3} khi tính n(A).",
+        "Nhầm kết quả (3, 3, 3) có tổng bằng 6."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C08_B30_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 8: Các quy tắc tính xác suất",
+      "sub_topic": "Bài 30: Công thức nhân xác suất cho hai biến cố độc lập",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-8-14-trang-51-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "sơ đồ hình cây",
+        "biến cố độc lập",
+        "xác suất về thăm nhà",
+        "ít nhất một bạn"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 30: Công thức nhân xác suất cho hai biến cố độc lập. Bài 8.14: An và Bình học xa nhà. P(An về) = 0,2; P(Bình về) = 0,25. Dùng sơ đồ hình cây tính xác suất: cả hai cùng về; ít nhất một bạn về; cả hai không về; chỉ An về; đúng một bạn về."
+    },
+    "raw_data": {
+      "raw_problem": "Hai bạn An và Bình không quen biết nhau và đều học xa nhà. Xác suất để bạn An về thăm nhà vào ngày Chủ nhật là 0,2 và của bạn Bình là 0,25. Dùng sơ đồ hình cây để tính xác suất vào ngày Chủ nhật:\na) Cả hai bạn đều về thăm nhà.\nb) Có ít nhất một bạn về thăm nhà.\nc) Cả hai bạn đều không về thăm nhà.\nd) Chỉ có bạn An về thăm nhà.\ne) Có đúng một bạn về thăm nhà.",
+      "official_solution": "Gọi $A$ là biến cố: “Bạn An về thăm nhà vào ngày Chủ nhật”, $B$ là biến cố: “Bạn Bình về thăm nhà vào ngày Chủ nhật”.\nVì hai bạn không quen biết nhau nên $A$ và $B$ là hai biến cố độc lập.\nTa có $P(A) = 0,2 \\implies P(\\overline{A}) = 0,8$; $P(B) = 0,25 \\implies P(\\overline{B}) = 0,75$.\nSơ đồ hình cây phân nhánh:\n- Nhánh An về ($A$, xác suất 0,2):\n  + Bình về ($B$, xác suất 0,25) $\\implies P(AB) = 0,2 \\times 0,25 = 0,05$.\n  + Bình không về ($\\overline{B}$, xác suất 0,75) $\\implies P(A\\overline{B}) = 0,2 \\times 0,75 = 0,15$.\n- Nhánh An không về ($\\overline{A}$, xác suất 0,8):\n  + Bình về ($B$, xác suất 0,25) $\\implies P(\\overline{A}B) = 0,8 \\times 0,25 = 0,20$.\n  + Bình không về ($\\overline{B}$, xác suất 0,75) $\\implies P(\\overline{A}\\overline{B}) = 0,8 \\times 0,75 = 0,60$.\nTừ sơ đồ hình cây, ta có các xác suất cần tính:\na) Cả hai bạn đều về thăm nhà: $P(AB) = 0,05$.\nb) Có ít nhất một bạn về thăm nhà: $P(A \\cup B) = P(AB) + P(A\\overline{B}) + P(\\overline{A}B) = 0,05 + 0,15 + 0,20 = 0,4$ (hoặc $1 - P(\\overline{A}\\overline{B}) = 1 - 0,6 = 0,4$).\nc) Cả hai bạn đều không về thăm nhà: $P(\\overline{A}\\overline{B}) = 0,6$.\nd) Chỉ có bạn An về thăm nhà: $P(A\\overline{B}) = 0,15$.\ne) Có đúng một bạn về thăm nhà: $P(A\\overline{B} \\cup \\overline{A}B) = P(A\\overline{B}) + P(\\overline{A}B) = 0,15 + 0,20 = 0,35$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sử dụng sơ đồ hình cây và công thức nhân xác suất cho hai biến cố độc lập để tính các loại xác suất kết hợp.",
+      "final_answer": "a) $P(AB) = 0,05$; b) $P(A \\cup B) = 0,4$; c) $P(\\overline{A}\\overline{B}) = 0,6$; d) $P(A\\overline{B}) = 0,15$; e) $P(đúng 1 bạn) = 0,35$",
+      "strategy_steps": [
+        "Thiết lập sơ đồ hình cây gồm 4 nhánh tương ứng với 4 kết quả cơ bản: AB, A B_ngang, A_ngang B, A_ngang B_ngang.",
+        "Tính xác suất của từng nhánh bằng công thức nhân.",
+        "Tổng hợp các nhánh tương ứng với mỗi yêu cầu a, b, c, d, e."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng sơ đồ hình cây xác suất",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập sơ đồ hình cây và tính xác suất các nhánh cơ bản",
+              "sub_question": null,
+              "step_description": "Tính xác suất 4 nhánh: $P(AB) = 0,05$; $P(A\\overline{B}) = 0,15$; $P(\\overline{A}B) = 0,2$; $P(\\overline{A}\\overline{B}) = 0,6$.",
+              "expected_outcome": "Xác định đúng xác suất của 4 nhánh cơ bản",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính xác suất cho các câu hỏi a, b, c",
+              "sub_question": "a,b,c",
+              "step_description": "Ý a: $P(AB) = 0,05$. Ý b: $P(ít nhất 1) = 1 - 0,6 = 0,4$. Ý c: $P(\\overline{A}\\overline{B}) = 0,6$.",
+              "expected_outcome": "a) 0,05; b) 0,4; c) 0,6",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính xác suất cho các câu hỏi d, e",
+              "sub_question": "d,e",
+              "step_description": "Ý d: $P(A\\overline{B}) = 0,15$. Ý e: $P(đúng 1) = P(A\\overline{B}) + P(\\overline{A}B) = 0,15 + 0,2 = 0,35$.",
+              "expected_outcome": "d) 0,15; e) 0,35",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa 'chỉ có An về' (nhánh $A\\overline{B}$) và 'An về' (bao gồm cả $AB$).",
+        "Quên nhánh Bình về khi tính 'có đúng một bạn về'."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C08_B30_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 8: Các quy tắc tính xác suất",
+      "sub_topic": "Bài 30: Công thức nhân xác suất cho hai biến cố độc lập",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-8-15-trang-51-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "biến cố độc lập",
+        "biến cố đối",
+        "công thức cộng xác suất",
+        "tính chất biến cố độc lập"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 30: Công thức nhân xác suất cho hai biến cố độc lập. Bài 8.15: Cho A, B độc lập và P(AB) = 0,1; P(A B_ngang) = 0,4. Tìm P(A hợp B_ngang)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho $A, B$ là hai biến cố độc lập và $P(AB) = 0,1$; $P(A\\overline{B}) = 0,4$. Tìm $P(A \\cup \\overline{B})$.",
+      "official_solution": "Ta có $A = AB \\cup A\\overline{B}$, do hai biến cố $AB$ và $A\\overline{B}$ xung khắc nên:\n$P(A) = P(AB) + P(A\\overline{B}) = 0,1 + 0,4 = 0,5$.\nVì $A$ và $B$ là hai biến cố độc lập nên:\n$P(AB) = P(A) \\cdot P(B) \\iff 0,1 = 0,5 \\cdot P(B) \\implies P(B) = \\frac{0,1}{0,5} = 0,2$.\nSuy ra $P(\\overline{B}) = 1 - P(B) = 1 - 0,2 = 0,8$.\nÁp dụng công thức cộng xác suất cho hai biến cố $A$ và $\\overline{B}$:\n$P(A \\cup \\overline{B}) = P(A) + P(\\overline{B}) - P(A\\overline{B}) = 0,5 + 0,8 - 0,4 = 0,9$.\nVậy $P(A \\cup \\overline{B}) = 0,9$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Kết hợp công thức xác suất toàn phần cho biến cố A, công thức nhân cho biến cố độc lập và công thức cộng xác suất.",
+      "final_answer": "$P(A \\cup \\overline{B}) = 0,9$",
+      "strategy_steps": [
+        "Tính P(A) bằng tổng $P(AB) + P(A\\overline{B})$.",
+        "Dùng tính độc lập của A và B để tìm P(B), sau đó suy ra $P(\\overline{B})$.",
+        "Áp dụng công thức cộng xác suất: $P(A \\cup \\overline{B}) = P(A) + P(\\overline{B}) - P(A\\overline{B})$."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tính chất phân hoạch và công thức cộng xác suất",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính P(A) và P(B)",
+              "sub_question": null,
+              "step_description": "Tính $P(A) = P(AB) + P(A\\overline{B}) = 0,1 + 0,4 = 0,5$. Từ $P(AB) = P(A)P(B) \\implies P(B) = \\frac{0,1}{0,5} = 0,2$.",
+              "expected_outcome": "$P(A) = 0,5$ và $P(B) = 0,2$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính P(B_ngang) và P(A hợp B_ngang)",
+              "sub_question": null,
+              "step_description": "Tính $P(\\overline{B}) = 1 - 0,2 = 0,8$. Áp dụng $P(A \\cup \\overline{B}) = P(A) + P(\\overline{B}) - P(A\\overline{B}) = 0,5 + 0,8 - 0,4 = 0,9$.",
+              "expected_outcome": "$P(A \\cup \\overline{B}) = 0,9$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Trừ nhầm P(AB) thay vì trừ $P(A\\overline{B})$ trong công thức cộng $P(A \\cup \\overline{B})$.",
+        "Quên kiểm tra điều kiện độc lập khi tìm P(B)."
+      ]
+    }
+  }
+]

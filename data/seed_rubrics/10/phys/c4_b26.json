@@ -1,0 +1,477 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B26_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 26: Cơ năng và định luật bảo toàn cơ năng",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-26-1-trang-48-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "vòng xiếc tròn",
+        "bảo toàn cơ năng",
+        "độ cao tối thiểu h_min",
+        "Hình 26.1",
+        "không bị rơi"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 26: Cơ năng và định luật bảo toàn cơ năng. Bài toán ô tô mô hình trượt không ma sát từ độ cao h qua vòng tròn đường kính D không bị rơi (Hình 26.1). Yêu cầu tìm h tối thiểu. Phương pháp: bảo toàn cơ năng và điều kiện lực nén N >= 0 ở đỉnh vòng xiếc: h_min = 5D/4."
+    },
+    "raw_data": {
+      "raw_problem": "Một ô tô mô hình được thả nhẹ từ trạng thái nghỉ từ độ cao $h$ của một cái rãnh không ma sát. Rãnh được uốn thành đường tròn có đường kính $D$ ở phía cuối như trên Hình 26.1. Ô tô này trượt trên rãnh được cả vòng tròn mà không bị rơi. Giá trị tối thiểu của $h$ là:",
+      "options": {
+        "A": "$\\frac{5D}{4}$.",
+        "B": "$\\frac{3D}{2}$.",
+        "C": "$\\frac{5D}{2}$.",
+        "D": "$\\frac{5D}{3}$."
+      },
+      "official_solution": "Đáp án đúng là: A. Chọn mốc thế năng tại mặt phẳng ngang đi qua đáy rãnh. Cơ năng tại vị trí thả: $W_1 = mgh$. Cơ năng tại đỉnh cao nhất của vòng tròn: $W_2 = \\frac{1}{2}mv^2 + mgD$. Bỏ qua ma sát nên cơ năng bảo toàn: $mgh = \\frac{1}{2}mv^2 + mgD \\Rightarrow v^2 = 2g(h - D)$. Tại đỉnh vòng tròn, hợp lực của trọng lực và phản lực đóng vai trò là lực hướng tâm: $P + N = m\\frac{v^2}{R} = m\\frac{v^2}{D/2}$. Để ô tô không bị rơi thì phản lực $N \\ge 0 \\Rightarrow m\\frac{v^2}{D/2} - mg \\ge 0 \\Rightarrow v^2 \\ge g\\frac{D}{2}$. Thay $v^2 = 2g(h - D)$ vào: $2g(h - D) \\ge g\\frac{D}{2} \\Rightarrow h - D \\ge \\frac{D}{4} \\Rightarrow h \\ge \\frac{5D}{4}$. Vậy $h_{\\text{min}} = \\frac{5D}{4}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bảo toàn cơ năng kết hợp với điều kiện động lực học để vật chuyển động tròn trong mặt phẳng thẳng đứng không bị rơi khỏi đỉnh: $N \\ge 0 \\Rightarrow v_{\\text{đỉnh}}^2 \\ge gR$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $\\frac{5D}{4}$.",
+      "explanation": "Chọn mốc thế năng ở đáy rãnh. Bảo toàn cơ năng từ vị trí thả đến đỉnh vòng tròn: $mgh = mgD + \\frac{1}{2}mv^2 \\Rightarrow v^2 = 2g(h - D)$. Để xe không bị rơi tại đỉnh vòng tròn, điều kiện phản lực $N \\ge 0 \\Leftrightarrow \\frac{mv^2}{R} \\ge mg \\Leftrightarrow v^2 \\ge gR = g\\frac{D}{2}$. Suy ra $2g(h - D) \\ge g\\frac{D}{2} \\Leftrightarrow h \\ge \\frac{5D}{4}$.",
+      "common_pitfalls": [
+        "Nhầm bán kính $R$ với đường kính $D$ khi tính gia tốc hướng tâm.",
+        "Chỉ xét $v > 0$ ở đỉnh mà quên điều kiện phản lực $N \\ge 0$ dẫn đến chọn sai đáp án $h = D$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B26_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 26: Cơ năng và định luật bảo toàn cơ năng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-26-2-trang-49-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "độ tăng nội năng",
+        "độ tăng động năng",
+        "công lực ma sát",
+        "kéo thùng gỗ"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 26: Cơ năng và định luật bảo toàn cơ năng. Bài toán kéo thùng gỗ 10 m bởi lực kéo 80 N, lực ma sát 60 N. Tính độ tăng nội năng và độ tăng động năng. Phương pháp: độ tăng nội năng bằng |A_ms| = 600 J, độ tăng động năng bằng công hợp lực (80-60)*10 = 200 J."
+    },
+    "raw_data": {
+      "raw_problem": "Một thùng gỗ được kéo trên đoạn đường nằm ngang dài $10\\ \\text{m}$ bởi một lực kéo có độ lớn $80\\ \\text{N}$. Lực ma sát luôn ngược chiều chuyển động và có độ lớn $60\\ \\text{N}$. Độ tăng nội năng của hệ và độ tăng động năng của thùng gỗ lần lượt là",
+      "options": {
+        "A": "$200\\ \\text{J}$ và $600\\ \\text{J}$.",
+        "B": "$200\\ \\text{J}$ và $800\\ \\text{J}$.",
+        "C": "$600\\ \\text{J}$ và $200\\ \\text{J}$.",
+        "D": "$600\\ \\text{J}$ và $800\\ \\text{J}$."
+      },
+      "official_solution": "Đáp án đúng là: C. Độ tăng nội năng của hệ bằng độ lớn công của lực ma sát đã chuyển hóa thành nhiệt: $\\Delta U = |A_{ms}| = F_{ms} \\cdot s = 60 \\cdot 10 = 600\\ \\text{J}$. Độ tăng động năng của thùng gỗ bằng công của hợp lực tác dụng: $\\Delta W_đ = (F_k - F_{ms}) \\cdot s = (80 - 60) \\cdot 10 = 200\\ \\text{J}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công của lực ma sát chuyển hóa thành nhiệt năng làm tăng nội năng của hệ: $\\Delta U = |A_{ms}| = F_{ms}s$; độ tăng động năng bằng công của hợp lực: $\\Delta W_đ = (F_k - F_{ms})s$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $600\\ \\text{J}$ và $200\\ \\text{J}$.",
+      "explanation": "Độ lớn công của lực ma sát làm tăng nội năng của hệ thùng và mặt sàn: $\\Delta U = F_{ms} \\cdot s = 60 \\cdot 10 = 600\\ \\text{J}$. Độ tăng động năng của thùng gỗ bằng công phát động trừ đi công cản ma sát: $\\Delta W_đ = A_{F} - |A_{ms}| = 80 \\cdot 10 - 60 \\cdot 10 = 200\\ \\text{J}$. Do đó hai giá trị lần lượt là $600\\ \\text{J}$ và $200\\ \\text{J}$.",
+      "common_pitfalls": [
+        "Đảo ngược thứ tự hai đại lượng dẫn đến chọn nhầm phương án A."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B26_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 26: Cơ năng và định luật bảo toàn cơ năng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-26-3-trang-49-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "khái niệm thế năng",
+        "năng lượng do vị trí",
+        "thế năng trọng trường"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 26: Cơ năng và định luật bảo toàn cơ năng. Câu hỏi nhận biết: Năng lượng mà vật có được do vị trí của nó so với các vật khác được gọi là gì. Phương pháp: định nghĩa thế năng."
+    },
+    "raw_data": {
+      "raw_problem": "Năng lượng mà vật có được do vị trí của nó so với các vật khác được gọi là",
+      "options": {
+        "A": "động năng.",
+        "B": "cơ năng.",
+        "C": "thế năng.",
+        "D": "hóa năng."
+      },
+      "official_solution": "Đáp án đúng là: C. Năng lượng mà vật có được do vị trí của nó so với các vật khác được gọi là: thế năng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thế năng là dạng năng lượng tương tác giữa các vật hoặc giữa các phần của một vật, phụ thuộc vào vị trí tương đối giữa chúng.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: thế năng.",
+      "explanation": "Theo định nghĩa trong Vật lí, năng lượng mà một vật có được do vị trí của nó so với các vật khác (hoặc do tương tác cấu hình) được gọi là thế năng.",
+      "common_pitfalls": [
+        "Nhầm thế năng với động năng (năng lượng do chuyển động)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B26_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 26: Cơ năng và định luật bảo toàn cơ năng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-26-4-trang-49-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "ném bóng lên",
+        "chuyển hóa cơ năng",
+        "động năng thành thế năng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 26: Cơ năng và định luật bảo toàn cơ năng. Câu hỏi trắc nghiệm về sự chuyển hóa năng lượng khi quả bóng được ném lên cao. Phương pháp: khi bay lên cao độ cao tăng (thế năng tăng) và vận tốc giảm (động năng giảm) nên động năng chuyển hóa thành thế năng."
+    },
+    "raw_data": {
+      "raw_problem": "Khi một quả bóng được ném lên thì",
+      "options": {
+        "A": "động năng chuyển thành thế năng.",
+        "B": "thế năng chuyển thành động năng.",
+        "C": "động năng chuyển thành cơ năng.",
+        "D": "cơ năng chuyển thành thế năng."
+      },
+      "official_solution": "Đáp án đúng là: A. Khi một quả bóng được ném lên, độ cao tăng dần (thế năng tăng) và vận tốc giảm dần (động năng giảm). Do đó động năng đã chuyển thành thế năng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trong quá trình chuyển động đi lên của vật dưới tác dụng của trọng lực, vận tốc giảm và độ cao tăng, do đó động năng chuyển hóa thành thế năng.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: động năng chuyển thành thế năng.",
+      "explanation": "Khi quả bóng bay lên cao, trọng lực sinh công cản làm tốc độ của bóng giảm (động năng giảm), đồng thời độ cao tăng lên (thế năng trọng trường tăng). Do đó động năng chuyển hóa thành thế năng.",
+      "common_pitfalls": [
+        "Nhầm với quá trình vật rơi tự do đi xuống (thế năng chuyển thành động năng)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B26_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 26: Cơ năng và định luật bảo toàn cơ năng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-26-5-trang-49-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "dòng nước rơi tự do",
+        "chân thác nước",
+        "bảo toàn cơ năng",
+        "tốc độ tại chân thác"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 26: Cơ năng và định luật bảo toàn cơ năng. Bài tập tính tốc độ dòng nước tại chân thác cao 5,6 m khi tốc độ ở đỉnh thác là 5,1 m/s. Phương pháp: áp dụng định luật bảo toàn cơ năng 1/2 v^2 = 1/2 v0^2 + gh."
+    },
+    "raw_data": {
+      "raw_problem": "Dòng nước từ đỉnh thác có tốc độ là $5,1\\ \\text{m/s}$ thì rơi tự do xuống chân thác. Biết đỉnh thác cao $5,6\\ \\text{m}$ so với chân thác. Lấy $g = 9,8\\ \\text{m/s}^2$. Tính tốc độ của dòng nước tại chân thác.",
+      "official_solution": "Chọn gốc thế năng tại chân thác.\nCơ năng của lượng nước khối lượng $m$ tại đỉnh thác: $W_1 = \\frac{1}{2}mv_0^2 + mgh$.\nCơ năng của lượng nước tại chân thác: $W_2 = \\frac{1}{2}mv^2$.\nBỏ qua ma sát và lực cản, cơ năng được bảo toàn: $W_2 = W_1 \\Leftrightarrow \\frac{1}{2}mv^2 = \\frac{1}{2}mv_0^2 + mgh \\Rightarrow v = \\sqrt{v_0^2 + 2gh} = \\sqrt{5,1^2 + 2 \\cdot 9,8 \\cdot 5,6} = \\sqrt{26,01 + 109,76} = \\sqrt{135,77} \\approx 11,65\\ \\text{m/s}$ (nếu lấy $g = 10\\ \\text{m/s}^2$ thì $v \\approx 11,75\\ \\text{m/s}$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật bảo toàn cơ năng cho vật rơi trong trọng trường khi bỏ qua lực cản: $v = \\sqrt{v_0^2 + 2gh}$.",
+      "final_answer": "$v \\approx 11,65\\ \\text{m/s}$ (hoặc $\\approx 11,7\\ \\text{m/s}$).",
+      "strategy_steps": [
+        "Bước 1: Chọn mốc thế năng tại chân thác.",
+        "Bước 2: Viết biểu thức cơ năng tại đỉnh thác và tại chân thác.",
+        "Bước 3: Áp dụng định luật bảo toàn cơ năng để rút ra công thức vận tốc tại chân thác: $v = \\sqrt{v_0^2 + 2gh}$ và tính kết quả."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng định luật bảo toàn cơ năng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập phương trình bảo toàn cơ năng",
+              "expected_outcome": "Chọn mốc thế năng tại chân thác: $\\frac{1}{2}mv^2 = \\frac{1}{2}mv_0^2 + mgh \\Rightarrow v^2 = v_0^2 + 2gh$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tốc độ của nước tại chân thác",
+              "expected_outcome": "Thay số: $v = \\sqrt{5,1^2 + 2 \\cdot 9,8 \\cdot 5,6} = \\sqrt{135,77} \\approx 11,65\\ \\text{m/s}$ (hoặc làm tròn $11,7\\ \\text{m/s}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên cộng động năng ban đầu của nước ở đỉnh thác (chỉ tính $\\sqrt{2gh}$).",
+        "Quên căn bậc hai khi tính $v$ từ $v^2$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B26_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 26: Cơ năng và định luật bảo toàn cơ năng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-26-6-trang-49-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "vận động viên nhào lộn",
+        "mặt lưới bật",
+        "bảo toàn cơ năng",
+        "vận tốc khi rời lưới"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 26: Cơ năng và định luật bảo toàn cơ năng. Bài tập vận động viên nhảy từ mặt lưới bật ở độ cao 1,2 m đạt độ cao tối đa 4,8 m rồi rơi xuống. Tìm vận tốc rời lưới bật với g = 9,8 m/s^2. Phương pháp: bảo toàn cơ năng 1/2 v1^2 + gh1 = gh2."
+    },
+    "raw_data": {
+      "raw_problem": "Một vận động viên nhào lộn thực hiện động tác nhảy từ mặt lưới bật ở độ cao $1,2\\ \\text{m}$ so với mặt đất. Vận động viên này đạt độ cao $4,8\\ \\text{m}$ rồi rơi trở xuống. Tìm vận tốc của vận động viên này khi rời bề mặt lưới bật. Lấy $g = 9,8\\ \\text{m/s}^2$ và bỏ qua sức cản của không khí.",
+      "official_solution": "Chọn gốc thế năng tại mặt đất.\nCơ năng tại mặt lưới bật: $W_1 = \\frac{1}{2}mv_1^2 + mgh_1$.\nCơ năng tại điểm cao nhất (vận tốc tức thời bằng 0): $W_2 = mgh_2$.\nVì bỏ qua sức cản của không khí nên cơ năng được bảo toàn:\n$W_1 = W_2 \\Rightarrow \\frac{1}{2}mv_1^2 + mgh_1 = mgh_2 \\Rightarrow \\frac{1}{2}v_1^2 = g(h_2 - h_1) = 9,8 \\cdot (4,8 - 1,2) = 35,28\\ \\text{m}^2/\\text{s}^2 \\Rightarrow v_1 = \\sqrt{2 \\cdot 35,28} = 8,4\\ \\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật bảo toàn cơ năng: $\\frac{1}{2}mv_1^2 + mgh_1 = mgh_2 \\Rightarrow v_1 = \\sqrt{2g(h_2 - h_1)}$.",
+      "final_answer": "$v_1 = 8,4\\ \\text{m/s}$.",
+      "strategy_steps": [
+        "Bước 1: Chọn gốc thế năng tại mặt đất.",
+        "Bước 2: Viết phương trình bảo toàn cơ năng giữa vị trí rời lưới bật và vị trí cao nhất.",
+        "Bước 3: Thay số và giải tìm vận tốc $v_1$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Bảo toàn cơ năng trọng trường",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập phương trình bảo toàn cơ năng",
+              "expected_outcome": "$\\frac{1}{2}v_1^2 + gh_1 = gh_2 \\Rightarrow v_1^2 = 2g(h_2 - h_1)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính vận tốc khi rời lưới bật",
+              "expected_outcome": "Thay số: $v_1 = \\sqrt{2 \\cdot 9,8 \\cdot (4,8 - 1,2)} = \\sqrt{70,56} = 8,4\\ \\text{m/s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên trừ độ cao ban đầu của lưới bật ($h_1 = 1,2\\ \\text{m}$).",
+        "Nhầm công thức tính $v^2$ thành $gh$ thay vì $2gh$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B26_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 26: Cơ năng và định luật bảo toàn cơ năng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-26-7-trang-49-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "con lắc đơn",
+        "vận tốc qua vị trí cân bằng",
+        "đổi cm sang m",
+        "bảo toàn cơ năng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 26: Cơ năng và định luật bảo toàn cơ năng. Bài tập con lắc đơn kéo lên độ cao 15 cm so với vị trí cân bằng rồi buông nhẹ. Tính vận tốc khi qua vị trí cân bằng với g = 9,8 m/s^2. Phương pháp: bảo toàn cơ năng v = sqrt(2gh)."
+    },
+    "raw_data": {
+      "raw_problem": "Vật nặng của một con lắc đơn được kéo lên đến độ cao $15\\ \\text{cm}$ so với vị trí cân bằng rồi buông nhẹ. Trong suốt quá trình vật chuyển động, dây treo không bị co giãn. Bỏ qua mọi ma sát và khối lượng của dây treo. Lấy $g = 9,8\\ \\text{m/s}^2$. Tính vận tốc của vật nặng khi nó đi qua vị trí cân bằng.",
+      "official_solution": "Đổi $h = 15\\ \\text{cm} = 0,15\\ \\text{m}$. Chọn mốc thế năng tại mặt phẳng ngang đi qua vị trí cân bằng của vật.\nCơ năng tại vị trí thả nhẹ (vận tốc bằng 0): $W_1 = mgh$.\nCơ năng tại vị trí cân bằng: $W_2 = \\frac{1}{2}mv^2$.\nBỏ qua ma sát và lực cản, cơ năng được bảo toàn: $W_2 = W_1 \\Leftrightarrow \\frac{1}{2}mv^2 = mgh \\Rightarrow v = \\sqrt{2gh} = \\sqrt{2 \\cdot 9,8 \\cdot 0,15} = \\sqrt{2,94} \\approx 1,71\\ \\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cơ năng của con lắc đơn được bảo toàn trong trọng trường khi không có ma sát: vận tốc cực đại ở vị trí cân bằng $v_{\\text{max}} = \\sqrt{2gh}$.",
+      "final_answer": "$v \\approx 1,71\\ \\text{m/s}$.",
+      "strategy_steps": [
+        "Bước 1: Đổi đơn vị độ cao $h = 15\\ \\text{cm} = 0,15\\ \\text{m}$ và chọn mốc thế năng ở vị trí cân bằng.",
+        "Bước 2: Viết phương trình bảo toàn cơ năng $mgh = \\frac{1}{2}mv^2$.",
+        "Bước 3: Rút ra và tính vận tốc $v = \\sqrt{2gh}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Bảo toàn cơ năng cho con lắc đơn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đổi đơn vị và lập phương trình bảo toàn",
+              "expected_outcome": "Đổi $h = 0,15\\ \\text{m}$; áp dụng bảo toàn cơ năng: $mgh = \\frac{1}{2}mv^2 \\Rightarrow v = \\sqrt{2gh}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính vận tốc qua vị trí cân bằng",
+              "expected_outcome": "$v = \\sqrt{2 \\cdot 9,8 \\cdot 0,15} = \\sqrt{2,94} \\approx 1,71\\ \\text{m/s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đổi đơn vị cm sang mét ($15\\ \\text{cm} = 0,15\\ \\text{m}$).",
+        "Quên nhân hệ số 2 trong biểu thức căn bậc hai."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B26_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 26: Cơ năng và định luật bảo toàn cơ năng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-26-8-trang-49-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "ném ngang",
+        "Hình 26.2",
+        "vận tốc khi chạm sàn",
+        "bảo toàn cơ năng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 26: Cơ năng và định luật bảo toàn cơ năng. Bài tập ném bóng nhỏ với vận tốc 4 m/s theo phương ngang từ mép bàn cao 1 m (Hình 26.2). Tính vận tốc khi chạm sàn với g = 9,8 m/s^2. Phương pháp: bảo toàn cơ năng 1/2 v'^2 = 1/2 v^2 + gh."
+    },
+    "raw_data": {
+      "raw_problem": "Một quả bóng nhỏ được ném với vận tốc ban đầu $4\\ \\text{m/s}$ theo phương nằm ngang ra khỏi mặt bàn ở độ cao $1\\ \\text{m}$ so với mặt sàn (Hình 26.2). Lấy $g = 9,8\\ \\text{m/s}^2$ và bỏ qua mọi ma sát. Tính vận tốc của quả bóng khi nó chạm mặt sàn.",
+      "official_solution": "Chọn mốc thế năng tại mặt sàn.\nCơ năng tại vị trí ném trên mặt bàn: $W_1 = \\frac{1}{2}mv_0^2 + mgh$.\nCơ năng tại mặt sàn khi chạm đất: $W_2 = \\frac{1}{2}mv^2$.\nBỏ qua mọi ma sát và lực cản, cơ năng được bảo toàn: $W_2 = W_1 \\Leftrightarrow \\frac{1}{2}mv^2 = \\frac{1}{2}mv_0^2 + mgh \\Rightarrow v = \\sqrt{v_0^2 + 2gh} = \\sqrt{4^2 + 2 \\cdot 9,8 \\cdot 1} = \\sqrt{16 + 19,6} = \\sqrt{35,6} \\approx 5,97\\ \\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trong chuyển động ném ngang không có lực cản, cơ năng bảo toàn: vận tốc khi chạm đất $v = \\sqrt{v_0^2 + 2gh}$.",
+      "final_answer": "$v \\approx 5,97\\ \\text{m/s}$.",
+      "strategy_steps": [
+        "Bước 1: Chọn mốc thế năng tại mặt sàn.",
+        "Bước 2: Viết biểu thức cơ năng tại điểm ném và tại mặt sàn.",
+        "Bước 3: Áp dụng định luật bảo toàn cơ năng tìm vận tốc chạm sàn."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Bảo toàn cơ năng cho chuyển động ném",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập phương trình bảo toàn",
+              "expected_outcome": "$\\frac{1}{2}mv^2 = \\frac{1}{2}mv_0^2 + mgh \\Rightarrow v = \\sqrt{v_0^2 + 2gh}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính vận tốc khi chạm sàn",
+              "expected_outcome": "$v = \\sqrt{4^2 + 2 \\cdot 9,8 \\cdot 1} = \\sqrt{35,6} \\approx 5,97\\ \\text{m/s}$ (hoặc $\\approx 6\\ \\text{m/s}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ tính thành phần vận tốc thẳng đứng $v_y = \\sqrt{2gh}$ mà quên vận tốc ban đầu nằm ngang $v_0$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C04_B26_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 4: Năng lượng, công, công suất",
+      "sub_topic": "Bài 26: Cơ năng và định luật bảo toàn cơ năng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-26-9-trang-50-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhảy cầu",
+        "bật nhảy đạt độ cao 10 m",
+        "chạm mặt nước",
+        "bảo toàn cơ năng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 26: Cơ năng và định luật bảo toàn cơ năng. Bài tập vận động viên nhảy cầu từ độ cao cực đại 10 m so với mặt nước. Tìm vận tốc khi chạm mặt nước với g = 9,8 m/s^2. Phương pháp: bảo toàn cơ năng v = sqrt(2gh)."
+    },
+    "raw_data": {
+      "raw_problem": "Một vận động viên nhảy cầu thực hiện động tác bật nhảy để đạt độ cao $10\\ \\text{m}$ so với mặt nước. Lấy $g = 9,8\\ \\text{m/s}^2$ và bỏ qua lực cản của không khí. Tìm vận tốc của vận động viên này khi chạm vào mặt nước.",
+      "official_solution": "Chọn mốc thế năng tại mặt nước.\nCơ năng tại độ cao cực đại ($h = 10\\ \\text{m}$, vận tốc tức thời bằng 0): $W_1 = mgh$.\nCơ năng khi chạm mặt nước: $W_2 = \\frac{1}{2}mv^2$.\nBỏ qua sức cản của không khí, cơ năng bảo toàn: $W_2 = W_1 \\Leftrightarrow \\frac{1}{2}mv^2 = mgh \\Rightarrow v = \\sqrt{2gh} = \\sqrt{2 \\cdot 9,8 \\cdot 10} = \\sqrt{196} = 14\\ \\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bảo toàn cơ năng khi rơi tự do từ độ cao cực đại: $mgh = \\frac{1}{2}mv^2 \\Rightarrow v = \\sqrt{2gh}$.",
+      "final_answer": "$v = 14\\ \\text{m/s}$.",
+      "strategy_steps": [
+        "Bước 1: Chọn mốc thế năng tại mặt nước.",
+        "Bước 2: Viết phương trình bảo toàn cơ năng giữa vị trí độ cao cực đại và mặt nước: $mgh = \\frac{1}{2}mv^2$.",
+        "Bước 3: Thay số và giải tìm vận tốc $v = \\sqrt{2gh}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Bảo toàn cơ năng trong trọng trường",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập phương trình bảo toàn cơ năng",
+              "expected_outcome": "Chọn mốc thế năng tại mặt nước: $mgh = \\frac{1}{2}mv^2 \\Rightarrow v = \\sqrt{2gh}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính vận tốc chạm mặt nước",
+              "expected_outcome": "$v = \\sqrt{2 \\cdot 9,8 \\cdot 10} = \\sqrt{196} = 14\\ \\text{m/s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm công thức $v = 2gh$ thay vì $\\sqrt{2gh}$."
+      ]
+    }
+  }
+]

@@ -1,0 +1,464 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B10_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 10: Vectơ trong mặt phẳng tọa độ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-22-trang-58-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tọa độ trung điểm",
+        "tìm đỉnh tam giác",
+        "hệ phương trình tọa độ"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 10: Vectơ trong mặt phẳng toạ độ. Trong mặt phẳng toạ độ Oxy cho M(4; 0), N(5; 2), P(2; 3) lần lượt là trung điểm của BC, CA, AB. Tìm toạ độ ba đỉnh A, B, C của tam giác ABC. Phương pháp: áp dụng công thức toạ độ trung điểm hoặc quy tắc hình bình hành với vectơ AP = NM."
+    },
+    "raw_data": {
+      "raw_problem": "Trong mặt phẳng toạ độ $Oxy$ cho ba điểm $M(4; 0), N(5; 2)$ và $P(2; 3)$. Tìm toạ độ các đỉnh của tam giác $ABC$, biết $M, N, P$ theo thứ tự là trung điểm cạnh $BC, CA, AB$.",
+      "official_solution": "Gọi $A(x_A; y_A), B(x_B; y_B), C(x_C; y_C)$ là toạ độ các đỉnh của tam giác $ABC$.\nDo $M(4; 0), N(5; 2), P(2; 3)$ lần lượt là trung điểm của $BC, CA, AB$, theo công thức toạ độ trung điểm ta có:\n+) $x_B + x_C = 2x_M = 8$ và $y_B + y_C = 2y_M = 0$;\n+) $x_C + x_A = 2x_N = 10$ và $y_C + y_A = 2y_N = 4$;\n+) $x_A + x_B = 2x_P = 4$ và $y_A + y_B = 2y_P = 6$.\n\nCộng vế theo vế ba phương trình hoành độ:\n$2(x_A + x_B + x_C) = 8 + 10 + 4 = 22 \\Rightarrow x_A + x_B + x_C = 11$.\nTừ đó suy ra:\n$x_A = 11 - (x_B + x_C) = 11 - 8 = 3$;\n$x_B = 11 - (x_C + x_A) = 11 - 10 = 1$;\n$x_C = 11 - (x_A + x_B) = 11 - 4 = 7$.\n\nCộng vế theo vế ba phương trình tung độ:\n$2(y_A + y_B + y_C) = 0 + 4 + 6 = 10 \\Rightarrow y_A + y_B + y_C = 5$.\nTừ đó suy ra:\n$y_A = 5 - (y_B + y_C) = 5 - 0 = 5$;\n$y_B = 5 - (y_C + y_A) = 5 - 4 = 1$;\n$y_C = 5 - (y_A + y_B) = 5 - 6 = -1$.\n\nVậy toạ độ ba đỉnh là $A(3; 5), B(1; 1), C(7; -1)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức toạ độ trung điểm: $x_M = \\frac{x_B + x_C}{2}$, $y_M = \\frac{y_B + y_C}{2}$. Hệ phương trình giải tìm toạ độ ba đỉnh từ ba trung điểm.",
+      "final_answer": "$A(3; 5), B(1; 1), C(7; -1)$.",
+      "strategy_steps": [
+        "Bước 1: Thiết lập hệ ba phương trình hoành độ và hệ ba phương trình tung độ theo công thức toạ độ trung điểm.",
+        "Bước 2: Cộng vế theo vế để tìm tổng toạ độ x_A + x_B + x_C và y_A + y_B + y_C.",
+        "Bước 3: Trừ đi từng cặp để xác định toạ độ từng đỉnh A, B, C."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng công thức toạ độ trung điểm và giải hệ phương trình đối xứng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập hệ phương trình toạ độ",
+              "expected_outcome": "Lập đúng hệ tổng hai toạ độ bằng hai lần toạ độ trung điểm.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm toạ độ ba đỉnh A, B, C",
+              "expected_outcome": "Tính chính xác $A(3; 5), B(1; 1), C(7; -1)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa toạ độ đỉnh và toạ độ trung điểm (quên nhân 2 toạ độ trung điểm).",
+        "Tính sai dấu khi giải hệ phương trình tìm toạ độ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B10_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 10: Vectơ trong mặt phẳng tọa độ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-23-trang-58-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "khoảng cách giữa hai điểm",
+        "tam giác vuông cân",
+        "tọa độ đỉnh hình vuông",
+        "định lí Pythagore đảo"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 10: Vectơ trong mặt phẳng toạ độ. Trong Oxy cho A(2; -1), B(1; 4), C(7; 0). Tính độ dài AB, BC, CA, chứng minh tam giác ABC vuông cân; tìm điểm D để ABDC là hình vuông. Phương pháp: tính độ dài theo toạ độ vectơ, dùng AB = AC và BC^2 = AB^2 + AC^2; dùng vectơ BD = AC để tìm D."
+    },
+    "raw_data": {
+      "raw_problem": "Trong mặt phẳng toạ độ $Oxy$ cho ba điểm $A(2; -1), B(1; 4)$ và $C(7; 0)$.\na) Tính độ dài các đoạn thẳng $AB, BC$ và $CA$. Từ đó suy ra tam giác $ABC$ là một tam giác vuông cân.\nb) Tìm toạ độ của điểm $D$ sao cho tứ giác $ABDC$ là một hình vuông.",
+      "official_solution": "a) Ta có:\n$\\vec{AB} = (1 - 2; 4 - (-1)) = (-1; 5) \\Rightarrow AB = \\sqrt{(-1)^2 + 5^2} = \\sqrt{26}$;\n$\\vec{AC} = (7 - 2; 0 - (-1)) = (5; 1) \\Rightarrow CA = \\sqrt{5^2 + 1^2} = \\sqrt{26}$;\n$\\vec{BC} = (7 - 1; 0 - 4) = (6; -4) \\Rightarrow BC = \\sqrt{6^2 + (-4)^2} = \\sqrt{36 + 16} = \\sqrt{52} = 2\\sqrt{13}$.\n\nXét tam giác $ABC$ có:\n+) $AB = CA = \\sqrt{26}$, nên tam giác $ABC$ cân tại $A$;\n+) $AB^2 + AC^2 = 26 + 26 = 52 = BC^2$, theo định lí Pythagore đảo thì tam giác $ABC$ vuông tại $A$.\nVậy tam giác $ABC$ vuông cân tại $A$.\n\nb) Để tứ giác $ABDC$ là hình vuông, vì tam giác $ABC$ đã vuông cân tại $A$ nên $ABDC$ chỉ cần là hình bình hành, tức là $\\vec{CD} = \\vec{AB}$ (hoặc $\\vec{BD} = \\vec{AC}$).\nGọi $D(x_D; y_D)$, ta có:\n$\\vec{BD} = (x_D - 1; y_D - 4)$.\nMà $\\vec{AC} = (5; 1)$.\nĐể $\\vec{BD} = \\vec{AC}$ thì:\n$\\begin{cases} x_D - 1 = 5 \\\\ y_D - 4 = 1 \\end{cases} \\Leftrightarrow \\begin{cases} x_D = 6 \\\\ y_D = 5 \\end{cases}$.\nVậy $D(6; 5)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách giữa hai điểm: $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$. Tam giác có hai cạnh bằng nhau và thỏa mãn định lí Pythagore là tam giác vuông cân. Tứ giác $ABDC$ là hình vuông $\\Leftrightarrow \\vec{BD} = \\vec{AC}$.",
+      "final_answer": "$a)$ $AB = \\sqrt{26}, AC = \\sqrt{26}, BC = 2\\sqrt{13}$, tam giác $ABC$ vuông cân tại $A$; $b)$ $D(6; 5)$.",
+      "strategy_steps": [
+        "Bước 1: Tính toạ độ các vectơ AB, AC, BC và tính độ dài tương ứng ở ý a.",
+        "Bước 2: So sánh AB = AC và kiểm tra định lí Pythagore BC^2 = AB^2 + AC^2 để kết luận tam giác vuông cân tại A.",
+        "Bước 3: Sử dụng điều kiện hình vuông ABDC tương đương hệ thức vectơ BD = AC để tìm toạ độ D ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng toạ độ vectơ và định lí Pythagore",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính độ dài ba cạnh của tam giác ABC",
+              "expected_outcome": "Tính đúng $AB = \\sqrt{26}, CA = \\sqrt{26}, BC = 2\\sqrt{13}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh tam giác ABC vuông cân",
+              "expected_outcome": "Chỉ ra $AB = AC$ và $AB^2 + AC^2 = BC^2$, kết luận tam giác $ABC$ vuông cân tại $A$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm toạ độ đỉnh D",
+              "expected_outcome": "Thiết lập hệ thức $\\vec{BD} = \\vec{AC}$ và tìm ra $D(6; 5)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm thứ tự đỉnh của hình vuông: đề bài yêu cầu tứ giác $ABDC$ (đỉnh theo thứ tự $A, B, D, C$), nếu viết $\\vec{AD} = \\vec{BC}$ sẽ nhầm sang hình bình hành $ABCD$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B10_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 10: Vectơ trong mặt phẳng tọa độ",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-24-trang-58-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "điểm thuộc trục hoành",
+        "cách đều hai điểm",
+        "tọa độ vectơ",
+        "ba điểm thẳng hàng"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 10: Vectơ trong mặt phẳng toạ độ. Trong Oxy cho M(-2; 1) và N(4; 5). Tìm P thuộc Ox sao cho PM = PN; tìm Q sao cho MQ = 2PN; tìm R thỏa RM + 2RN = 0; chứng minh P, Q, R thẳng hàng. Phương pháp: dùng công thức khoảng cách tìm P(a; 0), giải toạ độ vectơ tìm Q và R, kiểm tra tính cùng phương của PQ và PR."
+    },
+    "raw_data": {
+      "raw_problem": "Trong mặt phẳng toạ độ $Oxy$ cho hai điểm $M(-2; 1)$ và $N(4; 5)$.\na) Tìm toạ độ của điểm $P$ thuộc $Ox$ sao cho $PM = PN$.\nb) Tìm toạ độ của điểm $Q$ sao cho $\\vec{MQ} = 2\\vec{PN}$.\nc) Tìm toạ độ của điểm $R$ thoả mãn $\\vec{RM} + 2\\vec{RN} = \\vec{0}$. Từ đó suy ra $P, Q, R$ thẳng hàng.",
+      "official_solution": "a) Vì điểm $P$ thuộc trục hoành $Ox$ nên gọi toạ độ của $P$ là $P(a; 0)$.\nTa có:\n$PM^2 = (-2 - a)^2 + (1 - 0)^2 = (a + 2)^2 + 1 = a^2 + 4a + 5$;\n$PN^2 = (4 - a)^2 + (5 - 0)^2 = (a - 4)^2 + 25 = a^2 - 8a + 41$.\nĐể $PM = PN \\Leftrightarrow PM^2 = PN^2$:\n$a^2 + 4a + 5 = a^2 - 8a + 41 \\Leftrightarrow 12a = 36 \\Leftrightarrow a = 3$.\nVậy $P(3; 0)$.\n\nb) Với $P(3; 0)$ và $N(4; 5)$ ta có: $\\vec{PN} = (4 - 3; 5 - 0) = (1; 5) \\Rightarrow 2\\vec{PN} = (2; 10)$.\nGọi $Q(x_Q; y_Q)$, ta có $\\vec{MQ} = (x_Q - (-2); y_Q - 1) = (x_Q + 2; y_Q - 1)$.\nĐể $\\vec{MQ} = 2\\vec{PN}$ thì:\n$\\begin{cases} x_Q + 2 = 2 \\\\ y_Q - 1 = 10 \\end{cases} \\Leftrightarrow \\begin{cases} x_Q = 0 \\\\ y_Q = 11 \\end{cases}$.\nVậy $Q(0; 11)$.\n\nc) Gọi $R(x_R; y_R)$, ta có:\n$\\vec{RM} = (-2 - x_R; 1 - y_R)$ và $\\vec{RN} = (4 - x_R; 5 - y_R) \\Rightarrow 2\\vec{RN} = (8 - 2x_R; 10 - 2y_R)$.\nĐể $\\vec{RM} + 2\\vec{RN} = \\vec{0}$ thì:\n$\\begin{cases} (-2 - x_R) + (8 - 2x_R) = 0 \\\\ (1 - y_R) + (10 - 2y_R) = 0 \\end{cases} \\Leftrightarrow \\begin{cases} 6 - 3x_R = 0 \\\\ 11 - 3y_R = 0 \\end{cases} \\Leftrightarrow \\begin{cases} x_R = 2 \\\\ y_R = \\frac{11}{3} \\end{cases}$.\nVậy $R\\left(2; \\frac{11}{3}\\right)$.\n\nKiểm tra tính thẳng hàng của $P(3; 0), Q(0; 11), R\\left(2; \\frac{11}{3}\\right)$:\n$\\vec{PQ} = (0 - 3; 11 - 0) = (-3; 11)$;\n$\\vec{PR} = \\left(2 - 3; \\frac{11}{3} - 0\\right) = \\left(-1; \\frac{11}{3}\\right)$.\nNhận thấy: $\\vec{PQ} = 3\\vec{PR}$ (hoặc $\\frac{-3}{-1} = \\frac{11}{\\frac{11}{3}} = 3$).\nDo đó hai vectơ $\\vec{PQ}$ và $\\vec{PR}$ cùng phương, suy ra ba điểm $P, Q, R$ thẳng hàng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điểm trên $Ox$ có dạng $(a; 0)$. Đẳng thức vectơ bằng nhau theo từng toạ độ. Điều kiện thẳng hàng: hai vectơ $\\vec{PQ}$ và $\\vec{PR}$ cùng phương.",
+      "final_answer": "$a)$ $P(3; 0)$; $b)$ $Q(0; 11)$; $c)$ $R\\left(2; \\frac{11}{3}\\right)$, suy ra $P, Q, R$ thẳng hàng vì $\\vec{PQ} = 3\\vec{PR}$.",
+      "strategy_steps": [
+        "Bước 1: Đặt toạ độ P(a; 0), giải phương trình khoảng cách PM = PN tìm a ở ý a.",
+        "Bước 2: Tính toạ độ 2PN, giải hệ toạ độ MQ = 2PN tìm Q ở ý b.",
+        "Bước 3: Giải phương trình RM + 2RN = 0 tìm toạ độ R ở ý c.",
+        "Bước 4: Tính toạ độ vectơ PQ và PR, chỉ ra tỉ lệ cùng phương để kết luận thẳng hàng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng toạ độ vectơ và điều kiện cùng phương",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm toạ độ điểm P",
+              "expected_outcome": "Tìm đúng toạ độ $P(3; 0)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm toạ độ điểm Q",
+              "expected_outcome": "Tìm đúng toạ độ $Q(0; 11)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm toạ độ điểm R và chứng minh thẳng hàng",
+              "expected_outcome": "Tìm đúng $R\\left(2; \\frac{11}{3}\\right)$ và chỉ ra $\\vec{PQ} = 3\\vec{PR}$ để kết luận $P, Q, R$ thẳng hàng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đặt nhầm điểm trên trục hoành có tung độ khác 0, ví dụ $P(0; a)$ thay vì $P(a; 0)$.",
+        "Tính sai phân số khi giải toạ độ $R$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B10_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 10: Vectơ trong mặt phẳng tọa độ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-25-trang-59-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "điểm thuộc trục tung",
+        "ba điểm thẳng hàng",
+        "điểm đối xứng qua trục toạ độ"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 10: Vectơ trong mặt phẳng toạ độ. Trong Oxy cho M(-3; 2) và N(2; 7). Tìm P thuộc Oy để M, N, P thẳng hàng; tìm Q đối xứng với N qua Oy; tìm R đối xứng với M qua Ox. Phương pháp: dùng điều kiện cùng phương tìm P(0; y), dùng quy tắc đổi dấu toạ độ để tìm điểm đối xứng qua các trục."
+    },
+    "raw_data": {
+      "raw_problem": "Trong mặt phẳng toạ độ $Oxy$ cho hai điểm $M(-3; 2)$ và $N(2; 7)$.\na) Tìm toạ độ của điểm $P$ thuộc trục tung sao cho $M, N, P$ thẳng hàng.\nb) Tìm toạ độ của điểm $Q$ đối xứng với $N$ qua $Oy$.\nc) Tìm toạ độ của điểm $R$ đối xứng với $M$ qua trục hoành.",
+      "official_solution": "a) Giả sử $P(0; y_P)$ là điểm thuộc trục tung $Oy$.\nVới $M(-3; 2)$ và $N(2; 7)$ ta có:\n$\\vec{MN} = (2 - (-3); 7 - 2) = (5; 5)$;\n$\\vec{MP} = (0 - (-3); y_P - 2) = (3; y_P - 2)$.\nBa điểm $M, N, P$ thẳng hàng khi và chỉ khi hai vectơ $\\vec{MN}$ và $\\vec{MP}$ cùng phương:\n$\\frac{y_P - 2}{5} = \\frac{3}{5} \\Leftrightarrow y_P - 2 = 3 \\Leftrightarrow y_P = 5$.\nVậy $P(0; 5)$.\n\nb) Điểm $Q$ đối xứng với $N(2; 7)$ qua trục tung $Oy$ sẽ có hoành độ đối nhau và tung độ bằng nhau:\n$x_Q = -x_N = -2$; $y_Q = y_N = 7$.\nVậy $Q(-2; 7)$.\n\nc) Điểm $R$ đối xứng với $M(-3; 2)$ qua trục hoành $Ox$ sẽ có hoành độ bằng nhau và tung độ đối nhau:\n$x_R = x_M = -3$; $y_R = -y_M = -2$.\nVậy $R(-3; -2)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điểm trên $Oy$ có dạng $(0; y)$. Điều kiện ba điểm thẳng hàng: $\\frac{x_1}{x_2} = \\frac{y_1}{y_2}$. Điểm đối xứng qua $Oy$ đổi dấu hoành độ; điểm đối xứng qua $Ox$ đổi dấu tung độ.",
+      "final_answer": "$a)$ $P(0; 5)$; $b)$ $Q(-2; 7)$; $c)$ $R(-3; -2)$.",
+      "strategy_steps": [
+        "Bước 1: Gọi P(0; y), tính vectơ MN và MP, thiết lập tỉ số cùng phương để tìm y ở ý a.",
+        "Bước 2: Sử dụng quy tắc đổi dấu hoành độ khi đối xứng qua Oy để tìm Q ở ý b.",
+        "Bước 3: Sử dụng quy tắc đổi dấu tung độ khi đối xứng qua Ox để tìm R ở ý c."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng toạ độ vectơ cùng phương và quy tắc đối xứng toạ độ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm toạ độ điểm P",
+              "expected_outcome": "Lập tỉ lệ cùng phương và tìm được $P(0; 5)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm toạ độ điểm Q",
+              "expected_outcome": "Chỉ ra toạ độ điểm $Q(-2; 7)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm toạ độ điểm R",
+              "expected_outcome": "Chỉ ra toạ độ điểm $R(-3; -2)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn quy tắc đối xứng: đổi dấu tung độ khi đối xứng qua Oy hoặc ngược lại."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B10_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 10: Vectơ trong mặt phẳng tọa độ",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-26-trang-59-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "cực trị hình học toạ độ",
+        "độ dài vectơ ngắn nhất",
+        "tập hợp điểm",
+        "đường tròn"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 10: Vectơ trong mặt phẳng toạ độ. Trong Oxy cho C(1; 6) và D(11; 2). Tìm E thuộc Oy để |EC + ED| ngắn nhất; tìm F thuộc Ox để |2FC + 3FD| nhỏ nhất; tìm tập hợp điểm M sao cho |MC + MD| = |MC - MD|. Phương pháp: biểu diễn toạ độ theo ẩn, dùng bất đẳng thức bình phương hoặc đưa về trung điểm I của CD."
+    },
+    "raw_data": {
+      "raw_problem": "Trong mặt phẳng toạ độ $Oxy$ cho hai điểm $C(1; 6)$ và $D(11; 2)$.\na) Tìm toạ độ của điểm $E$ thuộc trục tung sao cho vectơ $\\vec{EC} + \\vec{ED}$ có độ dài ngắn nhất.\nb) Tìm toạ độ của điểm $F$ thuộc trục hoành sao cho $|2\\vec{FC} + 3\\vec{FD}|$ đạt giá trị nhỏ nhất.\nc) Tìm tập hợp các điểm $M$ sao cho $|\\vec{MC} + \\vec{MD}| = |\\vec{MC} - \\vec{MD}|$.",
+      "official_solution": "a) Giả sử $E(0; y_E)$ là điểm thuộc trục tung $Oy$.\nTa có: $\\vec{EC} = (1; 6 - y_E)$ và $\\vec{ED} = (11; 2 - y_E)$.\nSuy ra $\\vec{EC} + \\vec{ED} = (1 + 11; 6 - y_E + 2 - y_E) = (12; 8 - 2y_E)$.\nĐộ dài: $|\\vec{EC} + \\vec{ED}| = \\sqrt{12^2 + (8 - 2y_E)^2}$.\nVì $(8 - 2y_E)^2 \\ge 0$ với mọi $y_E$, nên $\\sqrt{12^2 + (8 - 2y_E)^2} \\ge \\sqrt{12^2} = 12$.\nDấu \"=\" xảy ra khi và chỉ khi $8 - 2y_E = 0 \\Leftrightarrow y_E = 4$.\nVậy với $E(0; 4)$ thì vectơ $\\vec{EC} + \\vec{ED}$ có độ dài ngắn nhất (bằng 12).\n\nb) Giả sử $F(a; 0)$ là điểm thuộc trục hoành $Ox$.\nTa có:\n$\\vec{FC} = (1 - a; 6) \\Rightarrow 2\\vec{FC} = (2 - 2a; 12)$;\n$\\vec{FD} = (11 - a; 2) \\Rightarrow 3\\vec{FD} = (33 - 3a; 6)$.\nSuy ra $2\\vec{FC} + 3\\vec{FD} = (2 - 2a + 33 - 3a; 12 + 6) = (35 - 5a; 18)$.\nĐộ dài: $|2\\vec{FC} + 3\\vec{FD}| = \\sqrt{(35 - 5a)^2 + 18^2} \\ge 18$.\nDấu \"=\" xảy ra khi và chỉ khi $35 - 5a = 0 \\Leftrightarrow a = 7$.\nVậy với $F(7; 0)$ thì $|2\\vec{FC} + 3\\vec{FD}|$ đạt giá trị nhỏ nhất (bằng 18).\n\nc) Gọi $I$ là trung điểm của đoạn thẳng $CD$.\nToạ độ của $I$ là: $x_I = \\frac{1 + 11}{2} = 6$; $y_I = \\frac{6 + 2}{2} = 4 \\Rightarrow I(6; 4)$.\nTa có:\n+) $\\vec{MC} + \\vec{MD} = 2\\vec{MI} \\Rightarrow |\\vec{MC} + \\vec{MD}| = |2\\vec{MI}| = 2MI$;\n+) $\\vec{MC} - \\vec{MD} = \\vec{DC} \\Rightarrow |\\vec{MC} - \\vec{MD}| = |\\vec{DC}| = CD$.\nĐộ dài $CD = \\sqrt{(11 - 1)^2 + (2 - 6)^2} = \\sqrt{10^2 + (-4)^2} = \\sqrt{116} = 2\\sqrt{29}$.\nPhương trình trở thành:\n$2MI = CD \\Leftrightarrow MI = \\frac{CD}{2} = \\sqrt{29}$.\nVì $I(6; 4)$ là điểm cố định và khoảng cách $MI = \\sqrt{29}$ không đổi,\nnên tập hợp các điểm $M$ là đường tròn tâm $I(6; 4)$ và bán kính $R = \\sqrt{29}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cực trị độ dài vectơ toạ độ: $\\sqrt{x^2 + y^2} \\ge |x|$ khi $y = 0$. Quỹ tích $2MI = CD$ là đường tròn tâm $I$ bán kính $CD/2$.",
+      "final_answer": "$a)$ $E(0; 4)$; $b)$ $F(7; 0)$; $c)$ Tập hợp điểm $M$ là đường tròn tâm $I(6; 4)$, bán kính $R = \\sqrt{29}$.",
+      "strategy_steps": [
+        "Bước 1: Tính toạ độ vectơ tổng theo ẩn y_E, tìm GTNN bằng cách cho phần biến bằng 0 ở ý a.",
+        "Bước 2: Tính toạ độ tổ hợp vectơ theo ẩn a, tìm GTNN bằng cách cho 35 - 5a = 0 ở ý b.",
+        "Bước 3: Dùng trung điểm I rút gọn |MC + MD| = 2MI và |MC - MD| = CD ở ý c.",
+        "Bước 4: Kết luận tập hợp điểm M là đường tròn tâm I(6; 4) bán kính căn 29."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng toạ độ và quy tắc trung điểm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm toạ độ điểm E",
+              "expected_outcome": "Tính toạ độ tổng và tìm được $E(0; 4)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm toạ độ điểm F",
+              "expected_outcome": "Tính toạ độ tổ hợp vectơ và tìm được $F(7; 0)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm tập hợp điểm M",
+              "expected_outcome": "Thu gọn $MI = \\sqrt{29}$ và kết luận tập hợp là đường tròn tâm $I(6; 4)$, bán kính $R = \\sqrt{29}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên lấy căn bậc hai khi tính độ dài $CD = \\sqrt{116} = 2\\sqrt{29}$.",
+        "Nhầm điểm $E$ thuộc $Ox$ thay vì $Oy$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B10_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 10: Vectơ trong mặt phẳng tọa độ",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-27-trang-59-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "trọng tâm tam giác",
+        "tâm đường tròn ngoại tiếp",
+        "trực tâm tam giác",
+        "hệ phương trình toạ độ"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 10: Vectơ trong mặt phẳng toạ độ. Trong Oxy cho A(1; 2), B(3; 4), C(2; -1). Chứng minh ABC là tam giác, tìm trọng tâm G; tìm tâm ngoại tiếp I và trực tâm H. Phương pháp: dùng AB không cùng phương AC; dùng công thức trọng tâm G; giải hệ IA^2 = IB^2 = IC^2 tìm I; dùng hệ thức Euler AH = 2IM tìm H."
+    },
+    "raw_data": {
+      "raw_problem": "Trong mặt phẳng toạ độ $Oxy$ cho ba điểm $A(1; 2), B(3; 4)$ và $C(2; -1)$.\na) Chứng minh rằng $A, B, C$ là ba đỉnh của một tam giác. Tìm toạ độ trọng tâm của tam giác đó.\nb) Tìm toạ độ tâm $I$ của đường tròn ngoại tiếp và trực tâm $H$ của tam giác $ABC$.",
+      "official_solution": "a) Ta có:\n$\\vec{AB} = (3 - 1; 4 - 2) = (2; 2)$;\n$\\vec{AC} = (2 - 1; -1 - 2) = (1; -3)$.\nDo $\\frac{2}{1} \\ne \\frac{2}{-3}$ nên hai vectơ $\\vec{AB}$ và $\\vec{AC}$ không cùng phương.\nDo đó ba điểm $A, B, C$ không thẳng hàng và tạo thành một tam giác.\nToạ độ trọng tâm $G$ của tam giác $ABC$ là:\n$x_G = \\frac{1 + 3 + 2}{3} = 2$;\n$y_G = \\frac{2 + 4 + (-1)}{3} = \\frac{5}{3}$.\nVậy $G\\left(2; \\frac{5}{3}\\right)$.\n\nb) * Tìm toạ độ tâm $I(a; b)$ của đường tròn ngoại tiếp tam giác $ABC$:\nTa có $IA^2 = IB^2 = IC^2$.\n$\\begin{cases} IA^2 = IB^2 \\\\ IA^2 = IC^2 \\end{cases} \\Leftrightarrow \\begin{cases} (1 - a)^2 + (2 - b)^2 = (3 - a)^2 + (4 - b)^2 \\\\ (1 - a)^2 + (2 - b)^2 = (2 - a)^2 + (-1 - b)^2 \\end{cases}$\n$\\Leftrightarrow \\begin{cases} -2a - 4b + 5 = -6a - 8b + 25 \\\\ -2a - 4b + 5 = -4a + 2b + 5 \\end{cases} \\Leftrightarrow \\begin{cases} 4a + 4b = 20 \\\\ 2a - 6b = 0 \\end{cases} \\Leftrightarrow \\begin{cases} a + b = 5 \\\\ a = 3b \\end{cases} \\Leftrightarrow \\begin{cases} a = \\frac{15}{4} \\\\ b = \\frac{5}{4} \\end{cases}$.\nVậy $I\\left(\\frac{15}{4}; \\frac{5}{4}\\right)$.\n\n* Tìm toạ độ trực tâm $H(x_0; y_0)$ của tam giác $ABC$:\nTheo hệ thức liên hệ giữa trực tâm và tâm ngoại tiếp: $\\vec{AH} = 2\\vec{IM}$ (với $M$ là trung điểm của $BC$).\nToạ độ trung điểm $M$ của $BC$ là: $M\\left(\\frac{3 + 2}{2}; \\frac{4 + (-1)}{2}\\right) = M\\left(\\frac{5}{2}; \\frac{3}{2}\\right)$.\nTa có: $\\vec{IM} = \\left(\\frac{5}{2} - \\frac{15}{4}; \\frac{3}{2} - \\frac{5}{4}\\right) = \\left(-\\frac{5}{4}; \\frac{1}{4}\\right) \\Rightarrow 2\\vec{IM} = \\left(-\\frac{5}{2}; \\frac{1}{2}\\right)$.\nMặt khác $\\vec{AH} = (x_0 - 1; y_0 - 2)$.\nVì $\\vec{AH} = 2\\vec{IM}$ nên:\n$\\begin{cases} x_0 - 1 = -\\frac{5}{2} \\\\ y_0 - 2 = \\frac{1}{2} \\end{cases} \\Leftrightarrow \\begin{cases} x_0 = -\\frac{3}{2} \\\\ y_0 = \\frac{5}{2} \\end{cases}$.\nVậy trực tâm là $H\\left(-\\frac{3}{2}; \\frac{5}{2}\\right)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện ba điểm tạo thành tam giác: hai vectơ không cùng phương. Trọng tâm: $x_G = \\frac{x_A+x_B+x_C}{3}$. Tâm ngoại tiếp: $IA = IB = IC$. Trực tâm: hệ thức Euler $\\vec{AH} = 2\\vec{IM}$.",
+      "final_answer": "$a)$ Ba điểm $A, B, C$ tạo thành tam giác; trọng tâm $G\\left(2; \\frac{5}{3}\\right)$; $b)$ Tâm ngoại tiếp $I\\left(\\frac{15}{4}; \\frac{5}{4}\\right)$; trực tâm $H\\left(-\\frac{3}{2}; \\frac{5}{2}\\right)$.",
+      "strategy_steps": [
+        "Bước 1: Tính toạ độ vectơ AB và AC, chỉ ra tỉ lệ khác nhau để chứng minh ba điểm không thẳng hàng ở ý a.",
+        "Bước 2: Áp dụng công thức toạ độ trọng tâm tính toạ độ điểm G ở ý a.",
+        "Bước 3: Lập hệ phương trình khoảng cách IA^2 = IB^2 = IC^2 để tìm toạ độ tâm ngoại tiếp I ở ý b.",
+        "Bước 4: Sử dụng hệ thức Euler AH = 2IM (hoặc tích vô hướng vuông góc) để tìm toạ độ trực tâm H ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng toạ độ vectơ, giải hệ phương trình khoảng cách và hệ thức Euler",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh ba điểm tạo thành tam giác và tìm toạ độ G",
+              "expected_outcome": "Chứng minh $\\vec{AB}$ và $\\vec{AC}$ không cùng phương, tính đúng $G\\left(2; \\frac{5}{3}\\right)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm toạ độ tâm ngoại tiếp I",
+              "expected_outcome": "Giải hệ phương trình tìm được $I\\left(\\frac{15}{4}; \\frac{5}{4}\\right)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm toạ độ trực tâm H",
+              "expected_outcome": "Tính đúng toạ độ trực tâm $H\\left(-\\frac{3}{2}; \\frac{5}{2}\\right)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai dấu khi khai triển hằng đẳng thức $(x - a)^2$ để giải hệ phương trình tìm tâm $I$.",
+        "Quên trừ toạ độ điểm $A$ khi tìm $H$ từ vectơ $\\vec{AH}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B10_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 10: Vectơ trong mặt phẳng tọa độ",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-28-trang-59-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "ứng dụng toạ độ thực tế",
+        "kéo đường dây điện",
+        "chia đoạn thẳng theo tỉ số",
+        "khoảng cách đến các bờ"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 10: Vectơ trong mặt phẳng toạ độ. Kéo đường dây điện qua hồ hình chữ nhật ABCD kích thước 200m x 180m, dựng 4 cột cách đều C1, C2, C3, C4. C1 cách A 20m trên AB, C4 cách C 30m trên CD. Tính khoảng cách từ C2, C3 đến các bờ AB, AD. Phương pháp: gắn hệ toạ độ Oxy tại A(0,0), tìm C1(20,0) và C4(170,180), dùng chia đoạn thẳng C1C2 = (1/3)C1C4 và C1C3 = (2/3)C1C4 để tìm toạ độ."
+    },
+    "raw_data": {
+      "raw_problem": "Để kéo đường dây điện băng qua một hồ hình chữ nhật $ABCD$ với độ dài $AB = 200\\text{ m}, AD = 180\\text{ m}$, người ta dự định làm $4$ cột điện liên tiếp cách đều, cột thứ nhất nằm trên bờ $AB$ và cách đỉnh $A$ khoảng cách $20\\text{ m}$, cột thứ tư nằm trên bờ $CD$ và cách đỉnh $C$ khoảng cách $30\\text{ m}$. Tính các khoảng cách từ vị trí các cột thứ hai, thứ ba đến các bờ $AB, AD$.",
+      "official_solution": "Chọn hệ trục toạ độ $Oxy$ sao cho gốc $O$ trùng với đỉnh $A$, trục $Ox$ chứa cạnh $AB$, trục $Oy$ chứa cạnh $AD$.\nKhi đó toạ độ các đỉnh là: $A(0; 0), B(200; 0), C(200; 180), D(0; 180)$.\nGọi vị trí của 4 cột điện lần lượt là $C_1, C_2, C_3, C_4$.\n+) Cột thứ nhất $C_1$ nằm trên bờ $AB$ cách $A$ một khoảng $20\\text{ m}$ nên toạ độ của $C_1$ là $C_1(20; 0)$.\n+) Cột thứ tư $C_4$ nằm trên bờ $CD$ cách $C$ một khoảng $30\\text{ m}$ nên khoảng cách từ $C_4$ đến $D$ là $CD - 30 = 200 - 30 = 170\\text{ m}$.\nDo đó toạ độ của $C_4$ là $C_4(170; 180)$.\n\nVì bốn cột điện được trồng thẳng hàng và liên tiếp cách đều nhau, nên:\n$C_1C_2 = C_2C_3 = C_3C_4 = \\frac{1}{3}C_1C_4$.\nDo đó ta có các hệ thức vectơ:\n$\\vec{C_1C_2} = \\frac{1}{3}\\vec{C_1C_4}$ và $\\vec{C_1C_3} = \\frac{2}{3}\\vec{C_1C_4}$.\n\nTa có: $\\vec{C_1C_4} = (170 - 20; 180 - 0) = (150; 180)$.\nSuy ra:\n+) $\\vec{C_1C_2} = \\frac{1}{3}(150; 180) = (50; 60)$.\nGọi $C_2(x_2; y_2)$, ta có: $\\begin{cases} x_2 - 20 = 50 \\\\ y_2 - 0 = 60 \\end{cases} \\Leftrightarrow \\begin{cases} x_2 = 70 \\\\ y_2 = 60 \\end{cases} \\Rightarrow C_2(70; 60)$.\n\n+) $\\vec{C_1C_3} = \\frac{2}{3}(150; 180) = (100; 120)$.\nGọi $C_3(x_3; y_3)$, ta có: $\\begin{cases} x_3 - 20 = 100 \\\\ y_3 - 0 = 120 \\end{cases} \\Leftrightarrow \\begin{cases} x_3 = 120 \\\\ y_3 = 120 \\end{cases} \\Rightarrow C_3(120; 120)$.\n\nTrong hệ toạ độ đã chọn:\n- Khoảng cách từ một điểm $(x; y)$ đến bờ $AB$ (trục $Ox$) là tung độ $y$.\n- Khoảng cách từ một điểm $(x; y)$ đến bờ $AD$ (trục $Oy$) là hoành độ $x$.\nDo đó:\n- Khoảng cách từ cột thứ hai đến bờ $AB$ là $60\\text{ m}$ và đến bờ $AD$ là $70\\text{ m}$.\n- Khoảng cách từ cột thứ ba đến bờ $AB$ là $120\\text{ m}$ và đến bờ $AD$ là $120\\text{ m}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Gắn hệ toạ độ $Oxy$ giải bài toán thực tế. Tỉ số vectơ chia đoạn thẳng cách đều: $\\vec{C_1C_2} = \\frac{1}{3}\\vec{C_1C_4}, \\vec{C_1C_3} = \\frac{2}{3}\\vec{C_1C_4}$. Khoảng cách đến trục toạ độ là giá trị toạ độ tương ứng.",
+      "final_answer": "Cột thứ hai cách bờ $AB$ là $60\\text{ m}$, cách bờ $AD$ là $70\\text{ m}$; cột thứ ba cách bờ $AB$ là $120\\text{ m}$, cách bờ $AD$ là $120\\text{ m}$.",
+      "strategy_steps": [
+        "Bước 1: Chọn hệ toạ độ Oxy với gốc tại A, xác định toạ độ các đỉnh hồ và toạ độ cột C1(20; 0), C4(170; 180).",
+        "Bước 2: Viết vectơ C1C4 và chia tỉ số để tìm toạ độ cột thứ hai C2 và cột thứ ba C3.",
+        "Bước 3: Suy ra khoảng cách từ C2, C3 đến hai bờ AB và AD tương ứng với tung độ và hoành độ."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Gắn hệ toạ độ Oxy và sử dụng phép toán vectơ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định hệ toạ độ và toạ độ C1, C4",
+              "expected_outcome": "Xác định đúng $C_1(20; 0)$ và $C_4(170; 180)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm toạ độ cột C2 và C3",
+              "expected_outcome": "Tính đúng $C_2(70; 60)$ và $C_3(120; 120)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kết luận khoảng cách đến hai bờ",
+              "expected_outcome": "Kết luận đúng khoảng cách từ $C_2$ và $C_3$ đến các bờ $AB$ và $AD$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Xác định nhầm toạ độ $C_4$: lấy $30\\text{ m}$ thay vì lấy $200 - 30 = 170\\text{ m}$ từ gốc $D(0; 180)$.",
+        "Nhầm lẫn khoảng cách đến $AB$ là hoành độ thay vì tung độ."
+      ]
+    }
+  }
+]

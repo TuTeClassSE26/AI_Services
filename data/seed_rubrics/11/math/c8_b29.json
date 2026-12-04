@@ -1,0 +1,228 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C08_B29_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 8: Các quy tắc tính xác suất",
+      "sub_topic": "Bài 29: Công thức cộng xác suất",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-8-6-trang-48-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "công thức cộng xác suất",
+        "hai biến cố xung khắc",
+        "chọn ngẫu nhiên",
+        "tổ hợp"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 29: Công thức cộng xác suất. Bài 8.6: Phòng có 36 người (25 họ Nguyễn, 11 họ Trần). Chọn ngẫu nhiên 2 người. Tính xác suất để hai người được chọn có cùng họ."
+    },
+    "raw_data": {
+      "raw_problem": "Trong một căn phòng có 36 người, trong đó có 25 người họ Nguyễn và 11 người họ Trần. Chọn ngẫu nhiên hai người trong phòng đó. Tính xác suất để hai người được chọn có cùng họ.",
+      "official_solution": "Số phần tử của không gian mẫu là: $n(\\Omega) = C_{36}^2 = 630$.\nXét các biến cố sau:\n$A$: “Cả hai người được chọn đều họ Nguyễn” $\\implies n(A) = C_{25}^2 = 300 \\implies P(A) = \\frac{300}{630}$.\n$B$: “Cả hai người được chọn đều họ Trần” $\\implies n(B) = C_{11}^2 = 55 \\implies P(B) = \\frac{55}{630}$.\nGọi $C$ là biến cố: “Cả hai người được chọn có cùng họ”. Khi đó $C = A \\cup B$.\nVì hai biến cố $A$ và $B$ xung khắc (hai người không thể vừa cùng họ Nguyễn vừa cùng họ Trần) nên theo công thức cộng xác suất:\n$P(C) = P(A) + P(B) = \\frac{300}{630} + \\frac{55}{630} = \\frac{355}{630} = \\frac{71}{126}$.\nVậy xác suất để hai người được chọn có cùng họ là $\\frac{71}{126}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức cộng xác suất cho hai biến cố xung khắc: Nếu A và B xung khắc thì $P(A \\cup B) = P(A) + P(B)$.",
+      "final_answer": "Xác suất để hai người được chọn có cùng họ là $\\frac{71}{126}$",
+      "strategy_steps": [
+        "Tính số phần tử của không gian mẫu chọn 2 người từ 36 người.",
+        "Chia biến cố thành hai trường hợp xung khắc: cùng họ Nguyễn (biến cố A) hoặc cùng họ Trần (biến cố B).",
+        "Áp dụng công thức cộng xác suất cho hai biến cố xung khắc để tính P(C)."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng công thức cộng xác suất cho biến cố xung khắc",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính không gian mẫu và xác suất P(A), P(B)",
+              "sub_question": null,
+              "step_description": "Tính $n(\\Omega) = C_{36}^2 = 630$. Tính $P(A) = \\frac{C_{25}^2}{630} = \\frac{300}{630}$ và $P(B) = \\frac{C_{11}^2}{630} = \\frac{55}{630}$.",
+              "expected_outcome": "$P(A) = \\frac{300}{630}$ và $P(B) = \\frac{55}{630}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Áp dụng công thức cộng xác suất",
+              "sub_question": null,
+              "step_description": "Chỉ ra A và B xung khắc, do đó $P(C) = P(A) + P(B) = \\frac{355}{630} = \\frac{71}{126}$.",
+              "expected_outcome": "$P(C) = \\frac{71}{126}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng chỉnh hợp thay vì tổ hợp khi chọn đồng thời hai người.",
+        "Quên rút gọn phân số kết quả $\\frac{355}{630} = \\frac{71}{126}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C08_B29_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 8: Các quy tắc tính xác suất",
+      "sub_topic": "Bài 29: Công thức cộng xác suất",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-8-7-trang-48-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "công thức cộng xác suất tổng quát",
+        "biến cố đối",
+        "biến cố giao",
+        "bài toán thể thao công ty"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 29: Công thức cộng xác suất. Bài 8.7: 40 nhân viên (19 thích bóng bàn, 20 thích cầu lông, 8 không thích cả hai). Chọn ngẫu nhiên 1 người. Tính xác suất: thích ít nhất một môn; thích cầu lông và không thích bóng bàn; thích bóng bàn và không thích cầu lông; thích đúng một môn."
+    },
+    "raw_data": {
+      "raw_problem": "Trong một công ty có 40 nhân viên, trong đó có 19 người thích chơi bóng bàn, 20 người thích chơi cầu lông, 8 người không thích chơi cả cầu lông và bóng bàn. Chọn ngẫu nhiên một nhân viên trong công ty đó. Tính xác suất để người đó:\na) Thích chơi ít nhất một trong hai môn bóng bàn và cầu lông.\nb) Thích chơi cầu lông và không thích chơi bóng bàn.\nc) Thích chơi bóng bàn và không thích chơi cầu lông.\nd) Thích chơi đúng một trong hai môn.",
+      "official_solution": "Gọi $A$ là biến cố: “Người đó thích chơi bóng bàn”, $B$ là biến cố: “Người đó thích chơi cầu lông”.\nKhi đó:\n$P(A) = \\frac{19}{40}$; $P(B) = \\frac{20}{40}$; biến cố $\\overline{A}\\overline{B}$ là “Người đó không thích chơi cả cầu lông và bóng bàn” với $P(\\overline{A}\\overline{B}) = \\frac{8}{40}$.\na) Biến cố “Người đó thích chơi ít nhất một trong hai môn” là $A \\cup B$, có biến cố đối là $\\overline{A}\\overline{B}$.\nDo đó $P(A \\cup B) = 1 - P(\\overline{A}\\overline{B}) = 1 - \\frac{8}{40} = \\frac{32}{40} = \\frac{4}{5}$.\nb) Ta cần tính $P(\\overline{A}B)$.\nTheo công thức cộng xác suất: $P(AB) = P(A) + P(B) - P(A \\cup B) = \\frac{19}{40} + \\frac{20}{40} - \\frac{32}{40} = \\frac{7}{40}$.\nVì $B = AB \\cup \\overline{A}B$ (hai biến cố xung khắc) nên $P(B) = P(AB) + P(\\overline{A}B)$.\nSuy ra $P(\\overline{A}B) = P(B) - P(AB) = \\frac{20}{40} - \\frac{7}{40} = \\frac{13}{40}$.\nc) Ta cần tính $P(A\\overline{B})$.\nVì $A = AB \\cup A\\overline{B}$ (hai biến cố xung khắc) nên $P(A) = P(AB) + P(A\\overline{B})$.\nSuy ra $P(A\\overline{B}) = P(A) - P(AB) = \\frac{19}{40} - \\frac{7}{40} = \\frac{12}{40} = \\frac{3}{10}$.\nd) Biến cố “Người đó thích chơi đúng một trong hai môn” là $E = A\\overline{B} \\cup \\overline{A}B$.\nVì hai biến cố này xung khắc nên:\n$P(E) = P(A\\overline{B}) + P(\\overline{A}B) = \\frac{12}{40} + \\frac{13}{40} = \\frac{25}{40} = \\frac{5}{8}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức cộng xác suất mở rộng $P(A \\cup B) = P(A) + P(B) - P(AB)$ và công thức xác suất phần bù / hiệu hai biến cố.",
+      "final_answer": "a) $P(A \\cup B) = \\frac{4}{5}$; b) $P(\\overline{A}B) = \\frac{13}{40}$; c) $P(A\\overline{B}) = \\frac{3}{10}$; d) $P(E) = \\frac{5}{8}$",
+      "strategy_steps": [
+        "Ý a: Dùng biến cố đối tính xác suất thích ít nhất một môn $P(A \\cup B) = 1 - P(\\overline{A}\\overline{B})$.",
+        "Ý b: Tính P(AB) qua công thức cộng, sau đó tính $P(\\overline{A}B) = P(B) - P(AB)$.",
+        "Ý c: Tính $P(A\\overline{B}) = P(A) - P(AB)$.",
+        "Ý d: Lấy tổng của hai kết quả ở ý b và ý c để ra xác suất thích đúng một môn."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng công thức cộng xác suất và biểu diễn biến cố qua các phần giao rời rạc",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính xác suất thích ít nhất một môn",
+              "sub_question": "a",
+              "step_description": "Tính $P(A \\cup B) = 1 - P(\\overline{A}\\overline{B}) = 1 - \\frac{8}{40} = \\frac{4}{5}$.",
+              "expected_outcome": "$P(A \\cup B) = \\frac{4}{5}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính xác suất thích cầu lông và không thích bóng bàn",
+              "sub_question": "b",
+              "step_description": "Tính $P(AB) = P(A) + P(B) - P(A \\cup B) = \\frac{7}{40}$, suy ra $P(\\overline{A}B) = P(B) - P(AB) = \\frac{13}{40}$.",
+              "expected_outcome": "$P(\\overline{A}B) = \\frac{13}{40}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính xác suất thích bóng bàn và không thích cầu lông",
+              "sub_question": "c",
+              "step_description": "Tính $P(A\\overline{B}) = P(A) - P(AB) = \\frac{19}{40} - \\frac{7}{40} = \\frac{12}{40} = \\frac{3}{10}$.",
+              "expected_outcome": "$P(A\\overline{B}) = \\frac{3}{10}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính xác suất thích đúng một môn",
+              "sub_question": "d",
+              "step_description": "Tính $P(E) = P(A\\overline{B}) + P(\\overline{A}B) = \\frac{12}{40} + \\frac{13}{40} = \\frac{25}{40} = \\frac{5}{8}$.",
+              "expected_outcome": "$P(E) = \\frac{5}{8}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cộng trực tiếp 19 + 20 mà không trừ phần giao thích cả hai môn.",
+        "Nhầm lẫn giữa $P(\\overline{A}B)$ và $P(A\\overline{B})$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C08_B29_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 8: Các quy tắc tính xác suất",
+      "sub_topic": "Bài 29: Công thức cộng xác suất",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-8-8-trang-49-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "công thức cộng xác suất",
+        "biến cố đối",
+        "bài toán mua đào quất",
+        "biến cố giao và hợp"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 29: Công thức cộng xác suất. Bài 8.8: Nhóm 50 người (31 mua đào, 12 mua quất, 5 mua cả hai). Chọn ngẫu nhiên 1 người. Tính xác suất: mua đào hoặc quất; mua đào và không mua quất; không mua đào và không mua quất; mua quất và không mua đào."
+    },
+    "raw_data": {
+      "raw_problem": "Một nhóm có 50 người được phỏng vấn họ đã mua cành đào hay cây quất vào dịp tết vừa qua, trong đó 31 người mua cành đào, 12 người mua cây quất và 5 người mua cả cành đào và cây quất. Chọn ngẫu nhiên một người. Tính xác suất để người đó:\na) Mua cành đào hoặc cây quất.\nb) Mua cành đào và không mua cây quất.\nc) Không mua cành đào và không mua cây quất.\nd) Mua cây quất và không mua cành đào.",
+      "official_solution": "Gọi $A$ là biến cố: “Người đó mua cành đào”, $B$ là biến cố: “Người đó mua cây quất”.\nTheo đề bài ta có: $P(A) = \\frac{31}{50}$; $P(B) = \\frac{12}{50}$; $P(AB) = \\frac{5}{50}$.\na) Xác suất để người đó mua cành đào hoặc cây quất là:\n$P(A \\cup B) = P(A) + P(B) - P(AB) = \\frac{31}{50} + \\frac{12}{50} - \\frac{5}{50} = \\frac{38}{50} = \\frac{19}{25}$.\nb) Ta có $A = AB \\cup A\\overline{B}$, do hai biến cố $AB$ và $A\\overline{B}$ xung khắc nên:\n$P(A) = P(AB) + P(A\\overline{B}) \\implies P(A\\overline{B}) = P(A) - P(AB) = \\frac{31}{50} - \\frac{5}{50} = \\frac{26}{50} = \\frac{13}{25}$.\nVậy xác suất để người đó mua cành đào và không mua cây quất là $\\frac{13}{25}$.\nc) Biến cố “Không mua cành đào và không mua cây quất” là $\\overline{A}\\overline{B}$, là biến cố đối của biến cố $A \\cup B$.\nDo đó $P(\\overline{A}\\overline{B}) = 1 - P(A \\cup B) = 1 - \\frac{19}{25} = \\frac{6}{25}$.\nVậy xác suất để người đó không mua cả hai loại là $\\frac{6}{25}$.\nd) Ta có $B = AB \\cup \\overline{A}B$, do hai biến cố này xung khắc nên:\n$P(B) = P(AB) + P(\\overline{A}B) \\implies P(\\overline{A}B) = P(B) - P(AB) = \\frac{12}{50} - \\frac{5}{50} = \\frac{7}{50}$.\nVậy xác suất để người đó mua cây quất và không mua cành đào là $\\frac{7}{50}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc cộng xác suất tổng quát và các biến cố liên quan đến giao, hợp, hiệu và biến cố đối.",
+      "final_answer": "a) $P(A \\cup B) = \\frac{19}{25}$; b) $P(A\\overline{B}) = \\frac{13}{25}$; c) $P(\\overline{A}\\overline{B}) = \\frac{6}{25}$; d) $P(\\overline{A}B) = \\frac{7}{50}$",
+      "strategy_steps": [
+        "Ý a: Tính $P(A \\cup B) = P(A) + P(B) - P(AB)$.",
+        "Ý b: Tính $P(A\\overline{B}) = P(A) - P(AB)$.",
+        "Ý c: Tính $P(\\overline{A}\\overline{B}) = 1 - P(A \\cup B)$.",
+        "Ý d: Tính $P(\\overline{A}B) = P(B) - P(AB)$."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng công thức cộng xác suất và biến cố đối",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính xác suất mua đào hoặc quất",
+              "sub_question": "a",
+              "step_description": "Tính $P(A \\cup B) = \\frac{31}{50} + \\frac{12}{50} - \\frac{5}{50} = \\frac{38}{50} = \\frac{19}{25}$.",
+              "expected_outcome": "$P(A \\cup B) = \\frac{19}{25}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính xác suất mua đào và không mua quất",
+              "sub_question": "b",
+              "step_description": "Tính $P(A\\overline{B}) = P(A) - P(AB) = \\frac{31}{50} - \\frac{5}{50} = \\frac{26}{50} = \\frac{13}{25}$.",
+              "expected_outcome": "$P(A\\overline{B}) = \\frac{13}{25}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính xác suất không mua cả hai",
+              "sub_question": "c",
+              "step_description": "Tính $P(\\overline{A}\\overline{B}) = 1 - P(A \\cup B) = 1 - \\frac{19}{25} = \\frac{6}{25}$.",
+              "expected_outcome": "$P(\\overline{A}\\overline{B}) = \\frac{6}{25}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính xác suất mua quất và không mua đào",
+              "sub_question": "d",
+              "step_description": "Tính $P(\\overline{A}B) = P(B) - P(AB) = \\frac{12}{50} - \\frac{5}{50} = \\frac{7}{50}$.",
+              "expected_outcome": "$P(\\overline{A}B) = \\frac{7}{50}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên trừ phần giao P(AB) khi tính xác suất biến cố hợp ở ý a.",
+        "Nhầm lẫn giữa không mua cả hai ($P(\\overline{A}\\overline{B})$) với không mua đào ($P(\\overline{A})$)."
+      ]
+    }
+  }
+]

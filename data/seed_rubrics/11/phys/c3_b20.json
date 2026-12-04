@@ -1,0 +1,360 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B20_001",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-20-1-trang-40-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 20: Điện thế",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Đơn vị của điện thế là:",
+      "options": {
+        "A": "vôn (V).",
+        "B": "jun (J).",
+        "C": "vôn trên mét (V/m).",
+        "D": "oát (W)."
+      },
+      "official_solution": "Đáp án đúng là A\nĐơn vị của điện thế là vôn (V)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đơn vị đo điện thế và hiệu điện thế trong hệ SI là vôn (V).",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: vôn (V).",
+      "explanation": "Trong hệ SI, đơn vị của điện thế là vôn, ký hiệu là V ($1\\text{ V} = 1\\text{ J/C}$).",
+      "common_pitfalls": "Nhầm đơn vị điện thế với đơn vị cường độ điện trường (V/m) hoặc công (J)."
+    },
+    "id": "VATLI_11_SBT_C03_B20_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B20_002",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-20-2-trang-40-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 20: Điện thế",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Điện thế tại một điểm M trong điện trường bất kì có cường độ điện trường E→ không phụ thuộc vào",
+      "options": {
+        "A": "vị trí điểm M.",
+        "B": "cường độ điện trường E→.",
+        "C": "điện tích q đặt tại điểm M.",
+        "D": "vị trí được chọn làm mốc của điện thế."
+      },
+      "official_solution": "Đáp án đúng là C\nĐiện thế tại một điểm M trong điện trường bất kì có cường độ điện trường E→ không phụ thuộc vào điện tích q đặt tại điểm M."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất của điện thế: $V_M = \\frac{W_M}{q} = \\frac{A_{M\\infty}}{q}$ là đại lượng đặc trưng cho điện trường về phương diện tạo ra thế năng, không phụ thuộc vào điện tích thử $q$ đặt tại điểm M.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: điện tích q đặt tại điểm M.",
+      "explanation": "Điện thế tại điểm M chỉ phụ thuộc vào cấu hình điện trường xung quanh, vị trí điểm M và vị trí mốc thế năng, không phụ thuộc vào độ lớn hay dấu của điện tích thử $q$ đặt tại điểm M.",
+      "common_pitfalls": "Từ công thức $V = W/q$ hiểu nhầm rằng điện thế tỉ lệ nghịch với $q$."
+    },
+    "id": "VATLI_11_SBT_C03_B20_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B20_003",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-20-3-trang-41-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 20: Điện thế",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Biết điện thế tại điểm M trong điện trường đều trái đất là 120 V. Mốc thế năng điện được chọn tại mặt đất. Electron đặt tại điểm M có thế năng là:",
+      "options": {
+        "A": "-192.10-19 V.",
+        "B": "-192.10-19 J.",
+        "C": "192.10-19 V.",
+        "D": "192.10-19 J."
+      },
+      "official_solution": "Đáp án đúng là B\nThế năng A = qU = -1,6.10-19.120 = -1,92.10-17J"
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa thế năng điện và điện thế: $W_t = qV$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: -192.10-19 J.",
+      "explanation": "Thế năng của electron ($q = -1,6 \\cdot 10^{-19}\\text{ C}$) tại điểm M có điện thế $V_M = 120\\text{ V}$ là: $W_t = qV_M = (-1,6 \\cdot 10^{-19}) \\cdot 120 = -1,92 \\cdot 10^{-17}\\text{ J} = -192 \\cdot 10^{-19}\\text{ J}$.",
+      "common_pitfalls": "Quên dấu âm của điện tích electron hoặc chọn nhầm đơn vị V thay vì J."
+    },
+    "id": "VATLI_11_SBT_C03_B20_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B20_004",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-20-4-trang-41-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 20: Điện thế",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Khi ta tích điện âm cho một viên bi sắt hình cầu, do các electron cùng mang điện âm nên chúng đẩy nhau và phân bố ở phía ngoài viên bi. Trong lõi viên bi hoàn toàn trung hoà về điện. Với viên bi sắt nhiễm điện âm như vậy thì:",
+      "options": {
+        "A": "Phần lõi có điện thế cao hơn lớp ngoài.",
+        "B": "Phần lớp ngoài có điện thế cao hơn phần lõi.",
+        "C": "Điện thế của mọi điểm trong viên bi là như nhau.",
+        "D": "A và C đều có thể đúng."
+      },
+      "official_solution": "Đáp án đúng là C"
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất tĩnh điện của vật dẫn kim loại cân bằng: điện trường bên trong vật dẫn bằng 0 ($E_{\\text{trong}} = 0$), do đó toàn bộ vật dẫn là một khối đẳng thế ($V = \\text{const}$).",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Điện thế của mọi điểm trong viên bi là như nhau.",
+      "explanation": "Khi vật dẫn kim loại tích điện cân bằng tĩnh điện, cường độ điện trường bên trong vật dẫn bằng 0. Vì $E = -\\frac{dV}{dr} = 0$ nên điện thế tại mọi điểm bên trong và trên bề mặt viên bi là bằng nhau (vật dẫn là một vật đẳng thế).",
+      "common_pitfalls": "Nghĩ rằng phần vỏ tích điện âm thì có điện thế khác với phần lõi trung hoà."
+    },
+    "id": "VATLI_11_SBT_C03_B20_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B20_005",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-20-5-trang-41-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 20: Điện thế",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Tại nơi có điện trường trái đất bằng 115 V/m, người ta đặt hai bản phẳng song song với nhau và song song với mặt đất. Bản thứ nhất cách mặt đất 1 m và được nối với mặt đất bằng một dây đồng. Bản thứ hai cách mặt đất 1,073 m và được tích điện dương. Hiệu điện thế đo được giữa hai bản là 1,5 V. Chọn mặt đất là mốc điện thế, điện thế bản nhiễm điện dương bằng",
+      "options": {
+        "A": "1,5 V.",
+        "B": "8,39 V.",
+        "C": "0 V.",
+        "D": "-8,39 V."
+      },
+      "official_solution": "Đáp án đúng là A"
+    },
+    "distilled_rubric": {
+      "core_concept": "Vật dẫn nối đất có điện thế bằng điện thế mốc của Trái Đất ($V_1 = 0\\text{ V}$). Hiệu điện thế $U = V_2 - V_1$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 1,5 V.",
+      "explanation": "Bản thứ nhất nối với mặt đất nên có điện thế bằng điện thế mặt đất: $V_1 = 0\\text{ V}$. Hiệu điện thế giữa bản thứ hai và bản thứ nhất là $U = V_2 - V_1 = 1,5\\text{ V} \\Rightarrow V_2 = V_1 + 1,5 = 1,5\\text{ V}$.",
+      "common_pitfalls": "Lấy điện trường Trái Đất nhân với khoảng cách bản mà không để ý bản 1 đã được nối đất ghim điện thế về 0."
+    },
+    "id": "VATLI_11_SBT_C03_B20_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B20_006",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-20-6-trang-41-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 20: Điện thế",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong điện trường của một điện tích Q cố định, công để dịch chuyển một điện tích q từ vô cùng về điểm M cách Q một khoảng r có giá trị bằng A∞M=qQ4πε0r. M là một điểm cách Q một khoảng 1 m và N là một điểm cách Q một khoảng 2 m.\na) Hãy tính hiệu điện thế UMN.\nb) Áp dụng với Q = 8.10-10C. Tính công cần thực hiện để dịch chuyển một electron từ M đến N.",
+      "official_solution": "a) UMN=AMNq=AM∞−AN∞q=−qQ4πε0rM+qQ4πε0rNq=−Q4πε0.1+Q4πε0.2=−Q8πε0V\nb) \nAMN=AM∞−AN∞=−A∞M−−A∞N=−qQ4πε0rM−−qQ4πε0rN=−qQ4πε0.1+qQ4πε0.2=−qQ8πε0=1,6⋅10−29πε0J"
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiệu điện thế $U_{MN} = \\frac{A_{MN}}{q} = V_M - V_N$ và công lực điện $A_{MN} = q U_{MN}$.",
+      "final_answer": "$a) U_{MN} = -\\frac{Q}{8\\pi \\varepsilon_0}\\text{ (V)}; b) A_{MN} = \\frac{1,6 \\cdot 10^{-29}}{\\pi \\varepsilon_0}\\text{ (J)}$",
+      "strategy_steps": [
+        "Tính hiệu điện thế $U_{MN} = \\frac{A_{MN}}{q} = \\frac{Q}{4\\pi\\varepsilon_0 r_N} - \\frac{Q}{4\\pi\\varepsilon_0 r_M}$ theo quy ước công ở bài 19.7.",
+        "Thay số $r_M = 1\\text{ m}$, $r_N = 2\\text{ m}$ để tính biểu thức $U_{MN}$.",
+        "Tính công dịch chuyển electron ($q = -e = -1,6 \\cdot 10^{-19}\\text{ C}$) với $Q = 8 \\cdot 10^{-10}\\text{ C}$: $A_{MN} = q U_{MN}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Công thức hiệu điện thế và công tĩnh điện",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Tính hiệu điện thế: $U_{MN} = \\frac{A_{MN}}{q} = \\frac{Q}{4\\pi\\varepsilon_0 r_N} - \\frac{Q}{4\\pi\\varepsilon_0 r_M} = \\frac{Q}{4\\pi\\varepsilon_0} \\left(\\frac{1}{2} - 1\\right) = -\\frac{Q}{8\\pi\\varepsilon_0}\\text{ (V)}$.",
+              "sub_items": [
+                "a) Tính hiệu điện thế U_MN"
+              ]
+            },
+            {
+              "step_description": "Ý b: Tính công dịch chuyển electron ($q = -1,6 \\cdot 10^{-19}\\text{ C}$): $A_{MN} = q U_{MN} = (-1,6 \\cdot 10^{-19}) \\cdot \\left(-\\frac{8 \\cdot 10^{-10}}{8\\pi\\varepsilon_0}\\right) = \\frac{1,6 \\cdot 10^{-29}}{\\pi\\varepsilon_0}\\text{ (J)}$.",
+              "sub_items": [
+                "b) Tính công cần thực hiện"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm lẫn dấu của electron hoặc sai công thức tính hiệu điện thế $U_{MN}$."
+    },
+    "id": "VATLI_11_SBT_C03_B20_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B20_007",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-20-7-trang-41-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 20: Điện thế",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một đám mây dông bị phân thành hai tầng, tầng trên mang điện dương cách xa tầng dưới mang điện âm. Đo bằng thực nghiệm, người ta thấy điện trường trong khoảng giữa hai tầng của đám mây dông đó gần đều, hướng từ trên xuống dưới với E = 830 V/m, khoảng cách giữa hai tầng là 0,7 km, điện tích của tầng phía trên ước tính được bằng Q1 = 1,24C. Coi điện thế của tầng mây phía dưới là V1.\na) Hãy tính điện thế của tầng mây phía trên.\nb) Ước tính thế năng điện của tầng mây phía trên.",
+      "official_solution": "a) Vận dụng mối liên hệ giữa cường độ điện trường và điện thế EM=VM−VNMN¯, với M là điểm ở tầng mây phía dưới, N là điểm ở tầng mây phía trên, MN¯ được tính ngược chiều đường sức điện nên có giá trị âm, ta tính được điện thế của tầng mây phía trên: VN=V2=V1−Eh=V1+581000V\nb) Vận dụng mối liên hệ giữa thế năng điện và điện thế WM = Vq. Ta tính được thế năng điện của tầng mây phía trên: W2=V1+581000⋅1,24 J"
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối liên hệ giữa cường độ điện trường và hiệu điện thế: $U = V_2 - V_1 = Eh$; thế năng điện của khối điện tích: $W = QV$.",
+      "final_answer": "$a) V_2 = V_1 + 581\\ 000\\text{ V}; b) W_2 = 1,24(V_1 + 581\\ 000)\\text{ J}$",
+      "strategy_steps": [
+        "Xác định chiều điện trường: hướng từ trên (tầng dương) xuống dưới (tầng âm), do đó tầng trên có điện thế cao hơn tầng dưới: $V_2 - V_1 = Eh$.",
+        "Đổi khoảng cách $h = 0,7\\text{ km} = 700\\text{ m}$ và tính điện thế tầng trên: $V_2 = V_1 + Eh$.",
+        "Tính thế năng điện của tầng mây phía trên: $W_2 = Q_1 V_2$."
+      ],
+      "methods": [
+        {
+          "method_name": "Hiệu điện thế trong điện trường đều và thế năng",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Vì điện trường hướng từ trên xuống dưới nên điện thế giảm theo chiều đường sức, suy ra tầng trên có điện thế cao hơn tầng dưới: $V_2 - V_1 = Eh \\Rightarrow V_2 = V_1 + Eh = V_1 + 830 \\cdot 700 = V_1 + 581\\ 000\\text{ V}$.",
+              "sub_items": [
+                "a) Tính điện thế của tầng mây phía trên"
+              ]
+            },
+            {
+              "step_description": "Ý b: Thế năng điện của tầng mây phía trên: $W_2 = Q_1 V_2 = 1,24(V_1 + 581\\ 000)\\text{ J}$.",
+              "sub_items": [
+                "b) Ước tính thế năng điện của tầng mây phía trên"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên đổi $0,7\\text{ km} = 700\\text{ m}$ hoặc xác định sai dấu của hiệu điện thế (tầng dương phải có điện thế cao hơn tầng âm)."
+    },
+    "id": "VATLI_11_SBT_C03_B20_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B20_008",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-20-8-trang-42-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 20: Điện thế",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Tiếp tục đo bằng thực nghiệm tầng mây phía dưới của đám mây dông ở bài 20.7, người ta thấy nó nằm cách mặt đất khoảng 6450 m. Trong khoảng không gian nằm giữa mặt đất và tầng dưới đám mây có điện trường đều hướng thẳng đứng từ dưới lên trên với E = 250 V/m. Điện tích của tầng dưới đám mây ước tính được là Q2 = -2,03C.\na) Chọn mốc điện thế là mặt đất, hãy ước tính điện thế của tầng phía dưới đám mây dông trên.\nb) Tính thế năng điện của tầng dưới đám mây dông đó.",
+      "official_solution": "a) Với chú ý điện trường hướng từ dưới lên trên Hình 20.1G, MN¯ được tính ngược chiều đường sức điện nên có giá trị âm, điểm M là điểm ở tầng thấp đám mây, điểm N là điểm trên mặt đất trong công thức EM=VM−VNMN¯. Ta có điện thế của tầng thấp đám mây là: VM=VN+EMMN¯=0+250.−6450=−1612500 V\n\nb) Thế năng điện của tầng dưới đám mây dông là:\nWM=Vq = -1612500.(-2,03) = 3273375 J"
+    },
+    "distilled_rubric": {
+      "core_concept": "Điện thế trong điện trường đều chọn mốc mặt đất ($V_0 = 0\\text{ V}$): $V_M = V_0 - Eh$ khi điện trường hướng từ đất lên mây; thế năng điện $W = qV$.",
+      "final_answer": "$a) V_M = -1\\ 612\\ 500\\text{ V}; b) W_M = 3\\ 273\\ 375\\text{ J} \\approx 3,27 \\cdot 10^6\\text{ J}$",
+      "strategy_steps": [
+        "Xác định hướng điện trường: thẳng đứng từ dưới mặt đất lên trên tầng mây, do đó điện thế giảm dần từ mặt đất lên mây: $V_{\\text{đất}} - V_M = Eh \\Rightarrow V_M = 0 - Eh$.",
+        "Thay số: $E = 250\\text{ V/m}$, $h = 6450\\text{ m}$ để tính $V_M$.",
+        "Tính thế năng điện của tầng dưới: $W_M = Q_2 V_M$."
+      ],
+      "methods": [
+        {
+          "method_name": "Tính điện thế và thế năng theo mốc mặt đất",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Điện trường hướng từ dưới lên trên nên điện thế giảm theo chiều thẳng đứng lên trên: $V_M = V_{\\text{đất}} - Eh = 0 - 250 \\cdot 6450 = -1\\ 612\\ 500\\text{ V}$.",
+              "sub_items": [
+                "a) Ước tính điện thế của tầng phía dưới"
+              ]
+            },
+            {
+              "step_description": "Ý b: Thế năng điện của tầng mây phía dưới mang điện tích $Q_2 = -2,03\\text{ C}$: $W_M = Q_2 V_M = (-2,03) \\cdot (-1\\ 612\\ 500) = 3\\ 273\\ 375\\text{ J} \\approx 3,27 \\cdot 10^6\\text{ J}$.",
+              "sub_items": [
+                "b) Tính thế năng điện của tầng dưới"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên dấu âm của điện thế và dấu âm của điện tích $Q_2$ dẫn đến tính sai dấu của thế năng."
+    },
+    "id": "VATLI_11_SBT_C03_B20_008"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B20_009",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-20-9-trang-42-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 20: Điện thế",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một viên bi hình cầu bán kính R = 3 cm được đặt cách mặt đất 1,2m. Tích điện dương cho viên bi tới khi mật độ điện tích ρ=1,44.10−8C/m3 được phân bố đều trong viên bi. Thực hiện đo theo phương thẳng đứng từ mặt đất lên viên bi cho thấy cường độ điện trường có phương thẳng đứng, hướng đi xuống mặt đất, độ lớn có giá trị được ghi vào bảng sau:\n\n\nĐộ cao (cm)\n10\n20\n30\n40\n50\n60\n70\n80\n90\n100\n110\n117\n\n\nE (V/m)\n230\n231\n234\n236\n242\n249\n260\n278\n300\n332\n370\n440\n\n\na) Tính điện tích mà viên bi đã tích được.\nb) Hãy ước tính điện thế của viên bi sau khi tích điện.\nc) Xác định năng lượng cần dùng để tích điện cho viên bi như trên khi bỏ qua các hao phí.",
+      "official_solution": "a) Q ≈ 163.10-14 C;\nb) Áp dụng công thức (20.5 SGK) để tính cho từng đoạn đã đo. Với chú ý mốc tính điện thế tại mặt đất và lấy E là trung bình trong đoạn đo, ta tính được V ≈ 317,55 V;\nc) W = Vq = 5,176.10-10 J."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính điện tích từ mật độ điện tích khối: $Q = \\rho \\cdot V = \\rho \\frac{4}{3}\\pi R^3$; ước tính điện thế bằng tích phân từng đoạn trung bình $\\Delta V = E_{\\text{tb}} \\Delta h$; năng lượng nạp điện.",
+      "final_answer": "$a) Q \\approx 1,63 \\cdot 10^{-12}\\text{ C} = 163 \\cdot 10^{-14}\\text{ C}; b) V \\approx 317,55\\text{ V}; c) W = VQ \\approx 5,18 \\cdot 10^{-10}\\text{ J}$ (hoặc năng lượng trường tĩnh điện $W_c = \\frac{1}{2}VQ \\approx 2,59 \\cdot 10^{-10}\\text{ J}$)",
+      "strategy_steps": [
+        "Tính thể tích viên bi hình cầu $V = \\frac{4}{3}\\pi R^3$ và điện tích $Q = \\rho V$.",
+        "Ước tính điện thế bằng cách lấy tổng $\\Delta V = \\sum E_{\\text{tb}} \\Delta h$ từ mặt đất lên độ cao của viên bi.",
+        "Tính năng lượng cần dùng để tích điện: $W = VQ$ theo lời giải VietJack (hoặc $W = \\frac{1}{2}VQ$ theo năng lượng điện trường quả cầu)."
+      ],
+      "methods": [
+        {
+          "method_name": "Tích phân số liệu thực nghiệm và năng lượng tĩnh điện",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Thể tích quả cầu: $V = \\frac{4}{3}\\pi R^3 = \\frac{4}{3}\\pi (0,03)^3 \\approx 1,131 \\cdot 10^{-4}\\text{ m}^3$. Điện tích viên bi: $Q = \\rho V = 1,44 \\cdot 10^{-8} \\cdot 1,131 \\cdot 10^{-4} \\approx 1,6286 \\cdot 10^{-12}\\text{ C} \\approx 163 \\cdot 10^{-14}\\text{ C}$.",
+              "sub_items": [
+                "a) Tính điện tích mà viên bi đã tích được"
+              ]
+            },
+            {
+              "step_description": "Ý b: Áp dụng công thức tính gần đúng theo từng đoạn độ cao từ $10\\text{ cm}$ đến $117\\text{ cm}$ với mốc điện thế tại mặt đất: $V = \\sum E_{\\text{tb}} \\Delta h \\approx 317,55\\text{ V}$.",
+              "sub_items": [
+                "b) Ước tính điện thế của viên bi sau khi tích điện"
+              ]
+            },
+            {
+              "step_description": "Ý c: Năng lượng cần dùng để tích điện (theo lời giải SGK/VietJack lấy $W = VQ$): $W = 317,55 \\cdot 1,63 \\cdot 10^{-12} \\approx 5,176 \\cdot 10^{-10}\\text{ J}$. (Ghi chú: Nếu tính theo công thức năng lượng tích luỹ tụ điện / quả cầu thì $W = \\frac{1}{2}VQ \\approx 2,59 \\cdot 10^{-10}\\text{ J}$).",
+              "sub_items": [
+                "c) Xác định năng lượng cần dùng để tích điện"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên công thức thể tích hình cầu $\\frac{4}{3}\\pi R^3$ hoặc đổi nhầm bán kính $3\\text{ cm}$ sang mét."
+    },
+    "id": "VATLI_11_SBT_C03_B20_009"
+  }
+]

@@ -1,0 +1,233 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B15_001",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 15: Alkane",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-15-1-trang-54-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Công thức phân tử nào sau đây không phải là công thức của một alkane?",
+      "options": {
+        "A": "C2H6.",
+        "B": "C3H6.",
+        "C": "C4H10.",
+        "D": "C5H12."
+      },
+      "official_solution": "Đáp án đúng là: B\nAlkane mạch hở có công thức chung là CnH2n+2 (n ≥ 1). C3H6 có dạng CnH2n nên là alkene hoặc cycloalkane, không phải alkane."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức chung của alkane (CnH2n+2)",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: C3H6.",
+      "explanation": "Alkane có công thức chung là $\\text{C}_n\\text{H}_{2n+2}$ ($n \\ge 1$). Với $n = 3$, alkane tương ứng phải là $\\text{C}_3\\text{H}_8$ (propane). Chất $\\text{C}_3\\text{H}_6$ có độ bất bão hoà $k = 1$ (propene hoặc cyclopropane), không phải alkane.",
+      "common_pitfalls": [
+        "Nhầm lẫn công thức chung của alkane (CnH2n+2) với alkene (CnH2n)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B15_002",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 15: Alkane",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-15-2-trang-54-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Pentane là tên theo danh pháp thay thế của",
+      "options": {
+        "A": "CH3[CH2]2CH3.",
+        "B": "CH3[CH2]3CH3.",
+        "C": "CH3[CH2]4CH3.",
+        "D": "CH3[CH2]5CH3."
+      },
+      "official_solution": "Đáp án đúng là: B\nPentane là alkane mạch không phân nhánh có 5 nguyên tử carbon: CH3[CH2]3CH3 (hay CH3-CH2-CH2-CH2-CH3)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Danh pháp thay thế của alkane mạch không phân nhánh",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: CH3[CH2]3CH3.",
+      "explanation": "Tiền tố 'pent-' chỉ mạch carbon gồm 5 nguyên tử C. Do đó pentane có công thức cấu tạo thu gọn là $\\text{CH}_3[\\text{CH}_2]_3\\text{CH}_3$.",
+      "common_pitfalls": [
+        "Đếm nhầm số nhóm CH2 dẫn đến chọn butane (A) hoặc hexane (C)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B15_003",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 15: Alkane",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-15-3-trang-54-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "(CH3)2CH-CH3 có tên theo danh pháp thay thế là",
+      "options": {
+        "A": "2-methylpropane.",
+        "B": "isobutane.",
+        "C": "butane.",
+        "D": "2-methylbutane."
+      },
+      "official_solution": "Đáp án đúng là: A\n(CH3)2CH-CH3 có mạch chính gồm 3 nguyên tử carbon (propane) và có một nhóm methyl ở vị trí C2, do đó tên theo danh pháp thay thế là 2-methylpropane (isobutane là tên thông thường)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc gọi tên theo danh pháp thay thế IUPAC của alkane mạch nhánh",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 2-methylpropane.",
+      "explanation": "Chọn mạch dài nhất có 3 carbon làm mạch chính (propane), đánh số từ đầu gần nhánh nhất, nhánh methyl ở vị trí C2. Tên thay thế là 2-methylpropane. 'Isobutane' là tên thông thường, không phải tên thay thế.",
+      "common_pitfalls": [
+        "Nhầm tên thay thế IUPAC với tên thông thường (isobutane)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B15_004",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 15: Alkane",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-15-4-trang-54-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu nào sau đây không đúng?",
+      "options": {
+        "A": "Trong phân tử alkane chỉ chứa các liên kết σ bền vững.",
+        "B": "Các phân tử alkane hầu như không phân cực.",
+        "C": "Ở điều kiện thường các alkane tương đối trơ về mặt hoá học.",
+        "D": "Trong phân tử methane, bốn liên kết C-H hướng về bốn đỉnh của một hình vuông."
+      },
+      "official_solution": "Đáp án đúng là: D\nTrong phân tử methane, nguyên tử carbon ở trạng thái lai hoá sp3, bốn liên kết C-H hướng về bốn đỉnh của một tứ diện đều với góc liên kết xấp xỉ 109,5°, không phải hình vuông."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cấu trúc hình học phân tử methane và đặc điểm liên kết của alkane",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Trong phân tử methane, bốn liên kết C-H hướng về bốn đỉnh của một hình vuông.",
+      "explanation": "Phân tử methane $\\text{CH}_4$ có cấu trúc hình tứ diện đều (nguyên tử C ở tâm, 4 nguyên tử H ở 4 đỉnh tứ diện đều), góc liên kết $\\widehat{\\text{HCH}} = 109,5^\\circ$. Phát biểu D nói hướng về bốn đỉnh của hình vuông là sai.",
+      "common_pitfalls": [
+        "Hình dung nhầm cấu trúc tứ diện đều trong không gian thành hình vuông phẳng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B15_005",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 15: Alkane",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-15-5-trang-54-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu nào sau đây không đúng (ở điều kiện thường)?",
+      "options": {
+        "A": "Các alkane từ C1 đến C4 và neopentane ở trạng thái khí.",
+        "B": "Các alkane từ C5 đến C17 (trừ neopentane) ở trạng thái lỏng.",
+        "C": "Các alkane không tan hoặc tan rất ít trong nước và nhẹ hơn nước.",
+        "D": "Các alkane không tan hoặc tan rất ít trong các dung môi hữu cơ."
+      },
+      "official_solution": "Đáp án đúng là: D\nCác alkane là các hợp chất không phân cực, do đó tan tốt trong các dung môi hữu cơ không phân cực (như benzene, ether, chloroform,...)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất vật lí của alkane (trạng thái, độ tan)",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Các alkane không tan hoặc tan rất ít trong các dung môi hữu cơ.",
+      "explanation": "Theo quy tắc 'chất tương đồng hoà tan nhau', alkane không phân cực nên không tan trong dung môi phân cực như nước nhưng tan tốt trong các dung môi hữu cơ không phân cực. Phát biểu D nói không tan trong dung môi hữu cơ là sai.",
+      "common_pitfalls": [
+        "Nghĩ rằng alkane không tan trong nước thì cũng không tan trong các dung môi hữu cơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B15_006",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 15: Alkane",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-15-6-trang-55-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nhận xét nào sau đây là đúng về tính chất hoá học của alkane?",
+      "options": {
+        "A": "Khá trơ về mặt hoá học, phản ứng đặc trưng là thế và tách.",
+        "B": "Hoạt động hoá học mạnh, phản ứng đặc trưng là thế và tách.",
+        "C": "Khá trơ về mặt hoá học, phản ứng đặc trưng là cộng và trùng hợp.",
+        "D": "Hoạt động hoá học mạnh, phản ứng đặc trưng là cộng và trùng hợp."
+      },
+      "official_solution": "Đáp án đúng là: A\nTrong phân tử alkane chỉ có các liên kết đơn C-C và C-H (liên kết σ) bền vững, không phân cực nên ở điều kiện thường alkane khá trơ về mặt hoá học. Phản ứng đặc trưng của alkane là phản ứng thế và phản ứng tách (cracking, dehydrogenation)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc điểm tính chất hoá học và phản ứng đặc trưng của alkane",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Khá trơ về mặt hoá học, phản ứng đặc trưng là thế và tách.",
+      "explanation": "Do chỉ chứa liên kết $\\sigma$ bền vững, alkane trơ ở nhiệt độ thường, không tác dụng với dung dịch acid, kiềm và thuốc tím. Khi chiếu sáng hoặc đun nóng, alkane tham gia phản ứng thế halogen và phản ứng bẻ gãy mạch (tách hydrogen, cracking).",
+      "common_pitfalls": [
+        "Chọn phản ứng cộng hoặc trùng hợp (đây là phản ứng đặc trưng của hydrocarbon không no chứa liên kết bội π)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C04_B15_007",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 4: Hydrocarbon",
+      "sub_topic": "Bài 15: Alkane",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-15-7-trang-55-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các chất sau: chloromethane, dichloromethane, trichloromethane và tetrachloromethane. Số chất là sản phẩm của phản ứng xảy ra khi trộn methane với chlorine và chiếu ánh sáng tử ngoại là",
+      "options": {
+        "A": "1.",
+        "B": "2.",
+        "C": "3.",
+        "D": "4."
+      },
+      "official_solution": "Đáp án đúng là: D\nKhi chiếu ánh sáng tử ngoại, phản ứng thế halogen xảy ra theo từng nấc tạo hỗn hợp các dẫn xuất clo hoá:\nCH4 + Cl2 → CH3Cl + HCl\nCH3Cl + Cl2 → CH2Cl2 + HCl\nCH2Cl2 + Cl2 → CHCl3 + HCl\nCHCl3 + Cl2 → CCl4 + HCl\nCả 4 chất trên đều là sản phẩm có thể thu được."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng thế halogen từng nấc của methane",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: 4.",
+      "explanation": "Phản ứng thế halogen của methane với chlorine khi có ánh sáng khuếch tán hoặc tử ngoại xảy ra lần lượt thay thế từng nguyên tử H bằng nguyên tử Cl, tạo thành hỗn hợp gồm cả 4 dẫn xuất: $\\text{CH}_3\\text{Cl}$ (chloromethane), $\\text{CH}_2\\text{Cl}_2$ (dichloromethane), $\\text{CHCl}_3$ (trichloromethane hay chloroform) và $\\text{CCl}_4$ (tetrachloromethane).",
+      "common_pitfalls": [
+        "Nghĩ phản ứng chỉ dừng lại ở nấc thế thứ nhất tạo CH3Cl."
+      ]
+    }
+  }
+]

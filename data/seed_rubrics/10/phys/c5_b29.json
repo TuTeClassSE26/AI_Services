@@ -1,0 +1,553 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C05_B29_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 5: Động lượng",
+      "sub_topic": "Bài 29: Định luật bảo toàn động lượng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-29-1-trang-55-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "rơi tự do",
+        "độ biến thiên động lượng",
+        "xung lượng của trọng lực",
+        "delta p"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 29: Định luật bảo toàn động lượng. Câu hỏi trắc nghiệm tính độ biến thiên động lượng của vật 2 kg rơi tự do trong 2 s (g = 9,8 m/s^2). Áp dụng delta p = m*g*t = 39,2 kg.m/s."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật $2\\ \\text{kg}$ rơi tự do xuống đất trong khoảng thời gian $2\\ \\text{s}$ (lấy $g = 9,8\\ \\text{m/s}^2$). Độ biến thiên động lượng của vật trong khoảng thời gian đó là:",
+      "options": {
+        "A": "$40\\ \\text{kg}\\cdot\\text{m/s}$.",
+        "B": "$41\\ \\text{kg}\\cdot\\text{m/s}$.",
+        "C": "$38,3\\ \\text{kg}\\cdot\\text{m/s}$.",
+        "D": "$39,2\\ \\text{kg}\\cdot\\text{m/s}$."
+      },
+      "official_solution": "Đáp án đúng là: D\nĐộ biến thiên động lượng:\n$\\Delta p = m\\Delta v = m \\cdot g \\cdot t = 2 \\cdot 9,8 \\cdot 2 = 39,2\\ \\text{kg}\\cdot\\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ biến thiên động lượng của vật rơi tự do: $\\Delta p = m\\Delta v = mgt$ (hoặc từ xung lượng của trọng lực $\\Delta p = P \\cdot t = mgt$).",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: $39,2\\ \\text{kg}\\cdot\\text{m/s}$.",
+      "explanation": "Trong chuyển động rơi tự do không vận tốc đầu, vận tốc sau thời gian $t$ là $v = gt$. Do đó độ biến thiên động lượng là $\\Delta p = mv = mgt = 2 \\cdot 9,8 \\cdot 2 = 39,2\\ \\text{kg}\\cdot\\text{m/s}$.",
+      "common_pitfalls": [
+        "Lấy nhầm g = 10 m/s^2 dẫn đến tính ra 40 và chọn đáp án A."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C05_B29_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 5: Động lượng",
+      "sub_topic": "Bài 29: Định luật bảo toàn động lượng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-29-2-trang-55-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "quả bóng đập vào tường",
+        "bật ngược trở lại",
+        "độ thay đổi động lượng",
+        "vectơ động lượng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 29: Định luật bảo toàn động lượng. Câu hỏi trắc nghiệm tính độ thay đổi động lượng khi quả bóng 250 g đập vuông góc vào tường với v1 = 4,5 m/s và bật ngược lại với v2 = 3,5 m/s."
+    },
+    "raw_data": {
+      "raw_problem": "Một quả bóng khối lượng $250\\ \\text{g}$ bay tới đập vuông góc vào tường với tốc độ $v_1 = 4,5\\ \\text{m/s}$ và bật ngược trở lại với tốc độ $v_2 = 3,5\\ \\text{m/s}$. Động lượng của vật đã thay đổi một lượng bằng",
+      "options": {
+        "A": "$2\\ \\text{kg}\\cdot\\text{m/s}$.",
+        "B": "$5\\ \\text{kg}\\cdot\\text{m/s}$.",
+        "C": "$1,25\\ \\text{kg}\\cdot\\text{m/s}$.",
+        "D": "$0,75\\ \\text{kg}\\cdot\\text{m/s}$."
+      },
+      "official_solution": "Đáp án đúng là: A\nChọn chiều dương là chiều chuyển động của quả bóng sau khi bật ngược trở lại.\nĐộ thay đổi động lượng: $\\Delta\\vec{p} = m\\vec{v}_2 - m\\vec{v}_1$.\nDo $\\vec{v}_2 \\uparrow\\downarrow \\vec{v}_1$, ta có:\n$\\Delta p = mv_2 - (-mv_1) = m(v_2 + v_1) = 0,25 \\cdot (3,5 + 4,5) = 0,25 \\cdot 8 = 2\\ \\text{kg}\\cdot\\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ biến thiên động lượng là hiệu vectơ: $\\Delta\\vec{p} = \\vec{p}_2 - \\vec{p}_1$. Vì hai vận tốc ngược chiều, độ lớn biến thiên động lượng là $\\Delta p = m(v_1 + v_2)$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $2\\ \\text{kg}\\cdot\\text{m/s}$.",
+      "explanation": "Chọn chiều dương là chiều bật ngược lại của bóng. Vận tốc lúc sau là $v_2 = +3,5\\ \\text{m/s}$, vận tốc lúc trước là $v_1 = -4,5\\ \\text{m/s}$. Độ biến thiên động lượng là $\\Delta p = m(v_2 - v_1) = 0,25 \\cdot (3,5 - (-4,5)) = 0,25 \\cdot 8 = 2\\ \\text{kg}\\cdot\\text{m/s}$.",
+      "common_pitfalls": [
+        "Lấy hiệu độ lớn vô hướng $|v_2 - v_1| = 3,5 - 4,5 = -1\\ \\text{m/s}$ dẫn đến tính ra $0,25\\ \\text{kg}\\cdot\\text{m/s}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C05_B29_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 5: Động lượng",
+      "sub_topic": "Bài 29: Định luật bảo toàn động lượng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-29-3-trang-55-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động tròn đều",
+        "1/4 chu kì",
+        "biến thiên động lượng",
+        "vectơ vuông góc"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 29: Định luật bảo toàn động lượng. Câu hỏi trắc nghiệm tính độ biến thiên động lượng của vật 1 kg chuyển động tròn đều tốc độ 10 m/s sau 1/4 chu kì. Sau 1/4 chu kì, hai vectơ vận tốc vuông góc nhau nên delta p = m*v*sqrt(2) = 10*sqrt(2) kg.m/s."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật khối lượng $1\\ \\text{kg}$ chuyển động tròn đều với tốc độ $10\\ \\text{m/s}$. Độ biến thiên động lượng của vật sau $\\frac{1}{4}$ chu kì kể từ lúc bắt đầu chuyển động bằng",
+      "options": {
+        "A": "$20\\ \\text{kg}\\cdot\\text{m/s}$.",
+        "B": "$0\\ \\text{kg}\\cdot\\text{m/s}$.",
+        "C": "$10\\sqrt{2}\\ \\text{kg}\\cdot\\text{m/s}$.",
+        "D": "$5\\sqrt{2}\\ \\text{kg}\\cdot\\text{m/s}$."
+      },
+      "official_solution": "Đáp án đúng là: C\nKhi chất điểm chuyển động tròn đều thì vectơ vận tốc luôn tiếp tuyến với quỹ đạo. Sau $\\frac{1}{4}$ chu kì, bán kính quét được góc $\\frac{\\pi}{2}$ rad nên $\\vec{v}_2 \\perp \\vec{v}_1$.\nĐộ biến thiên động lượng: $\\Delta\\vec{p} = \\vec{p}_2 - \\vec{p}_1$.\nDo $\\vec{p}_1 \\perp \\vec{p}_2$ và $p_1 = p_2 = mv = 1 \\cdot 10 = 10\\ \\text{kg}\\cdot\\text{m/s}$, ta có:\n$\\Delta p = \\sqrt{p_1^2 + p_2^2} = \\sqrt{10^2 + 10^2} = 10\\sqrt{2}\\ \\text{kg}\\cdot\\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trong chuyển động tròn đều sau $\\frac{T}{4}$, hai vectơ vận tốc vuông góc với nhau; độ biến thiên động lượng là $\\Delta p = \\sqrt{p_1^2 + p_2^2} = mv\\sqrt{2}$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $10\\sqrt{2}\\ \\text{kg}\\cdot\\text{m/s}$.",
+      "explanation": "Sau một phần tư chu kì chuyển động tròn đều, hướng của vectơ vận tốc quay một góc $90^\\circ$ (vuông góc với hướng ban đầu), trong khi độ lớn không đổi $v_1 = v_2 = 10\\ \\text{m/s}$. Độ biến thiên động lượng là $\\Delta p = |\\vec{p}_2 - \\vec{p}_1| = \\sqrt{p_1^2 + p_2^2} = m\\sqrt{v_1^2 + v_2^2} = 1 \\cdot 10\\sqrt{2} = 10\\sqrt{2}\\ \\text{kg}\\cdot\\text{m/s}$.",
+      "common_pitfalls": [
+        "Lấy hiệu đại số $p_2 - p_1 = 10 - 10 = 0$ và chọn đáp án B vì quên rằng động lượng là đại lượng vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C05_B29_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 5: Động lượng",
+      "sub_topic": "Bài 29: Định luật bảo toàn động lượng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-29-4-trang-55-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "xung lượng của lực",
+        "đá quả bóng",
+        "độ biến thiên động lượng",
+        "F.delta t"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 29: Định luật bảo toàn động lượng. Câu hỏi trắc nghiệm tính xung lượng của lực tác dụng lên quả bóng 0,5 kg đang đứng yên được đá đi với vận tốc 40 m/s. Áp dụng F*delta t = delta p = m*v = 20 N.s."
+    },
+    "raw_data": {
+      "raw_problem": "Một quả bóng khối lượng $0,5\\ \\text{kg}$ đang nằm yên thì được đá cho nó chuyển động với vận tốc $40\\ \\text{m/s}$. Xung lượng của lực tác dụng lên quả bóng bằng",
+      "options": {
+        "A": "$80\\ \\text{N}\\cdot\\text{s}$.",
+        "B": "$8\\ \\text{N}\\cdot\\text{s}$.",
+        "C": "$20\\ \\text{N}\\cdot\\text{s}$.",
+        "D": "$45\\ \\text{N}\\cdot\\text{s}$."
+      },
+      "official_solution": "Đáp án đúng là: C\nTa có dạng tổng quát định luật II Newton: $\\vec{F}\\Delta t = m\\Delta\\vec{v}$.\n$\\Rightarrow F\\Delta t = m(v - 0) = 0,5 \\cdot 40 = 20\\ \\text{N}\\cdot\\text{s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xung lượng của lực bằng độ biến thiên động lượng: $\\vec{F}\\Delta t = \\Delta\\vec{p} = m\\vec{v} - m\\vec{v}_0$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $20\\ \\text{N}\\cdot\\text{s}$.",
+      "explanation": "Xung lượng của lực tác dụng bằng độ biến thiên động lượng của quả bóng: $F\\Delta t = mv - mv_0 = 0,5 \\cdot 40 - 0 = 20\\ \\text{N}\\cdot\\text{s}$.",
+      "common_pitfalls": [
+        "Lấy v chia m hoặc tính nhầm đơn vị."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C05_B29_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 5: Động lượng",
+      "sub_topic": "Bài 29: Định luật bảo toàn động lượng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-29-5-trang-55-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "viên đạn xuyên cửa thép",
+        "lực cản trung bình",
+        "thời gian xuyên",
+        "xung lượng của lực cản"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 29: Định luật bảo toàn động lượng. Câu hỏi trắc nghiệm tính lực cản trung bình của cánh cửa thép tác dụng lên viên đạn 20 g giảm vận tốc từ 600 m/s xuống 300 m/s trong thời gian 0,002 s. Fc = m*(v1 - v2)/delta t = 3000 N."
+    },
+    "raw_data": {
+      "raw_problem": "Viên đạn khối lượng $20\\ \\text{g}$ đang bay với vận tốc $600\\ \\text{m/s}$ thì gặp một cánh cửa thép. Đạn xuyên qua cửa trong thời gian $0,002\\ \\text{s}$. Sau khi xuyên qua cánh cửa vận tốc của đạn còn $300\\ \\text{m/s}$. Lực cản trung bình của cửa tác dụng lên đạn có độ lớn bằng:",
+      "options": {
+        "A": "$3000\\ \\text{N}$.",
+        "B": "$900\\ \\text{N}$.",
+        "C": "$9000\\ \\text{N}$.",
+        "D": "$30000\\ \\text{N}$."
+      },
+      "official_solution": "Đáp án đúng là: A\nĐổi $20\\ \\text{g} = 0,02\\ \\text{kg}$.\nÁp dụng hệ thức liên hệ giữa xung lượng của lực cản và độ biến thiên động lượng:\n$\\vec{F}_c \\Delta t = m\\vec{v}_2 - m\\vec{v}_1$\nChọn chiều dương là chiều chuyển động của viên đạn:\n$-F_c \\Delta t = m(v_2 - v_1) \\Rightarrow F_c = \\frac{m(v_1 - v_2)}{\\Delta t} = \\frac{0,02 \\cdot (600 - 300)}{0,002} = 3000\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối liên hệ giữa độ lớn lực cản trung bình và độ giảm động lượng: $F_c \\Delta t = m(v_1 - v_2) \\Rightarrow F_c = \\frac{m(v_1 - v_2)}{\\Delta t}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $3000\\ \\text{N}$.",
+      "explanation": "Đổi khối lượng $m = 20\\ \\text{g} = 0,02\\ \\text{kg}$. Áp dụng định lí biến thiên động lượng: $F_c = \\frac{m(v_1 - v_2)}{\\Delta t} = \\frac{0,02 \\cdot (600 - 300)}{0,002} = 3000\\ \\text{N}$.",
+      "common_pitfalls": [
+        "Quên đổi khối lượng viên đạn từ gam sang kilôgam.",
+        "Chia nhầm thời gian 0,002 s."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C05_B29_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 5: Động lượng",
+      "sub_topic": "Bài 29: Định luật bảo toàn động lượng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-29-6-trang-55-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bắn súng",
+        "vận tốc giật lùi",
+        "bảo toàn động lượng",
+        "chuyển động bằng phản lực"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 29: Định luật bảo toàn động lượng. Câu hỏi trắc nghiệm tính vận tốc giật lùi của súng 5 kg khi bắn đầu đạn 10 g với tốc độ 600 m/s. Áp dụng bảo toàn động lượng: vs = m*v / M = 1,2 m/s."
+    },
+    "raw_data": {
+      "raw_problem": "Một đầu đạn khối lượng $10\\ \\text{g}$ được bắn ra khỏi nòng của một khẩu súng khối lượng $5\\ \\text{kg}$ với vận tốc $600\\ \\text{m/s}$. Nếu bỏ qua khối lượng của đầu đạn thì vận tốc giật của súng là",
+      "options": {
+        "A": "$1,2\\ \\text{cm/s}$.",
+        "B": "$1,2\\ \\text{m/s}$.",
+        "C": "$12\\ \\text{cm/s}$.",
+        "D": "$12\\ \\text{m/s}$."
+      },
+      "official_solution": "Đáp án đúng là: B\nĐổi $10\\ \\text{g} = 0,01\\ \\text{kg}$.\nChọn chiều dương là chiều chuyển động của viên đạn.\nÁp dụng định luật bảo toàn động lượng cho hệ kín (súng + đạn) trước và sau khi bắn:\n$\\vec{p}_s + \\vec{p}_d = \\vec{0} \\Rightarrow M\\vec{V} + m\\vec{v} = \\vec{0}$\nChiếu lên chiều dương: $m v - M V = 0 \\Rightarrow V = \\frac{m v}{M} = \\frac{0,01 \\cdot 600}{5} = 1,2\\ \\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật bảo toàn động lượng trong chuyển động bằng phản lực (hiện tượng súng giật khi bắn): $M\\vec{V} + m\\vec{v} = \\vec{0} \\Rightarrow V = \\frac{mv}{M}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $1,2\\ \\text{m/s}$.",
+      "explanation": "Đổi $m = 10\\ \\text{g} = 0,01\\ \\text{kg}$. Bảo toàn động lượng cho hệ súng và đạn: $0 = mv - MV \\Rightarrow V = \\frac{mv}{M} = \\frac{0,01 \\cdot 600}{5} = 1,2\\ \\text{m/s}$.",
+      "common_pitfalls": [
+        "Quên đổi đơn vị khối lượng từ gam sang kilôgam.",
+        "Nhầm lẫn đơn vị giữa m/s và cm/s."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C05_B29_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 5: Động lượng",
+      "sub_topic": "Bài 29: Định luật bảo toàn động lượng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-29-7-trang-56-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị độ dịch chuyển thời gian",
+        "Hình 29.1",
+        "tính động lượng từ đồ thị",
+        "vật đứng yên"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 29: Định luật bảo toàn động lượng. Câu hỏi trắc nghiệm dựa vào đồ thị độ dịch chuyển - thời gian (Hình 29.1) để tính động lượng của vật 3 kg tại t1 = 1 s và t2 = 5 s. Từ 0 đến 3 s chuyển động thẳng đều v = 4/3 m/s => p1 = 4 kg.m/s; từ 3 s trở đi d không đổi v = 0 => p2 = 0."
+    },
+    "raw_data": {
+      "raw_problem": "Trên Hình 29.1 là đồ thị độ dịch chuyển – thời gian của một vật có khối lượng $3\\ \\text{kg}$. Động lượng của vật tại thời điểm $t_1 = 1\\ \\text{s}$ và thời điểm $t_2 = 5\\ \\text{s}$ lần lượt bằng",
+      "options": {
+        "A": "$p_1 = 4\\ \\text{kg}\\cdot\\text{m/s}$ và $p_2 = 0$.",
+        "B": "$p_1 = 0$ và $p_2 = 0$.",
+        "C": "$p_1 = 0$ và $p_2 = -4\\ \\text{kg}\\cdot\\text{m/s}$.",
+        "D": "$p_1 = 4\\ \\text{kg}\\cdot\\text{m/s}$ và $p_2 = -4\\ \\text{kg}\\cdot\\text{m/s}$."
+      },
+      "official_solution": "Đáp án đúng là: A\nTừ thời điểm $t = 0$ đến $t = 3\\ \\text{s}$, vật chuyển động thẳng đều với vận tốc $v = \\frac{\\Delta d}{\\Delta t} = \\frac{4}{3}\\ \\text{m/s}$.\nTừ thời điểm $t = 3\\ \\text{s}$ trở đi, độ dịch chuyển không đổi nên vật đứng yên ($v = 0$).\n- Tại thời điểm $t_1 = 1\\ \\text{s}$: $p_1 = mv_1 = 3 \\cdot \\frac{4}{3} = 4\\ \\text{kg}\\cdot\\text{m/s}$.\n- Tại thời điểm $t_2 = 5\\ \\text{s}$: $p_2 = mv_2 = 3 \\cdot 0 = 0$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đọc đồ thị độ dịch chuyển – thời gian $(d - t)$: độ dốc đồ thị biểu thị vận tốc $v = \\frac{\\Delta d}{\\Delta t}$; từ đó tính động lượng $p = mv$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $p_1 = 4\\ \\text{kg}\\cdot\\text{m/s}$ và $p_2 = 0$.",
+      "explanation": "Từ $t = 0$ đến $t = 3\\ \\text{s}$, đồ thị là đoạn thẳng dốc lên qua gốc tọa độ đến điểm $(3\\ \\text{s}, 4\\ \\text{m})$, suy ra vận tốc $v_1 = \\frac{4 - 0}{3 - 0} = \\frac{4}{3}\\ \\text{m/s}$. Do đó tại $t_1 = 1\\ \\text{s}$, động lượng là $p_1 = m v_1 = 3 \\cdot \\frac{4}{3} = 4\\ \\text{kg}\\cdot\\text{m/s}$. Từ $t = 3\\ \\text{s}$ trở đi, đường nằm ngang thể hiện vật đứng yên ($v_2 = 0$), do đó tại $t_2 = 5\\ \\text{s}$ thì $p_2 = 0$.",
+      "common_pitfalls": [
+        "Nhầm đồ thị d-t với đồ thị v-t dẫn đến đọc sai vận tốc.",
+        "Nghĩ rằng tại t = 5 s vật chuyển động ngược chiều nên p âm."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C05_B29_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 5: Động lượng",
+      "sub_topic": "Bài 29: Định luật bảo toàn động lượng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-29-8-trang-56-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "quả bóng va chạm vào tường",
+        "nảy ngược trở lại",
+        "xác định độ biến thiên động lượng",
+        "khối lượng 300g"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 29: Định luật bảo toàn động lượng. Bài tập tự luận xác định độ biến thiên động lượng của quả bóng 300 g va chạm vuông góc vào tường với tốc độ 5 m/s và nảy ngược lại với cùng tốc độ."
+    },
+    "raw_data": {
+      "raw_problem": "Một quả bóng có khối lượng $300\\ \\text{g}$ va chạm vào tường theo phương vuông góc và nảy ngược trở lại với cùng tốc độ. Vận tốc của vật trước va chạm là $5\\ \\text{m/s}$. Xác định độ biến thiên động lượng của quả bóng.",
+      "official_solution": "Đổi $300\\ \\text{g} = 0,3\\ \\text{kg}$.\nChọn chiều dương là chiều chuyển động của quả bóng sau khi bật ngược trở lại.\nĐộ biến thiên động lượng: $\\Delta\\vec{p} = m\\vec{v}_2 - m\\vec{v}_1$.\nChiếu lên chiều dương đã chọn, vì $\\vec{v}_1 \\uparrow\\downarrow \\vec{v}_2$ nên:\n$\\Delta p = mv_2 - (-mv_1) = 0,3 \\cdot 5 - 0,3 \\cdot (-5) = 3\\ \\text{kg}\\cdot\\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ biến thiên động lượng $\\Delta\\vec{p} = \\vec{p}_2 - \\vec{p}_1$; khi vận tốc đổi hướng $180^\\circ$ cùng độ lớn thì $\\Delta p = 2mv$.",
+      "final_answer": "$\\Delta p = 3\\ \\text{kg}\\cdot\\text{m/s}$ (theo hướng bật ngược trở lại).",
+      "strategy_steps": [
+        "Bước 1: Chọn hệ quy chiếu/chiều dương và đổi đơn vị khối lượng sang kg.",
+        "Bước 2: Viết biểu thức vectơ độ biến thiên động lượng $\\Delta\\vec{p} = m\\vec{v}_2 - m\\vec{v}_1$.",
+        "Bước 3: Chiếu lên chiều dương để tính độ lớn độ biến thiên động lượng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Chọn chiều dương và chiếu biểu thức vectơ biến thiên động lượng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chọn chiều dương và đổi đơn vị",
+              "expected_outcome": "Đổi $m = 300\\ \\text{g} = 0,3\\ \\text{kg}$; chọn chiều dương là chiều bật ngược lại của quả bóng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính độ biến thiên động lượng",
+              "expected_outcome": "Biểu thức $\\Delta\\vec{p} = m\\vec{v}_2 - m\\vec{v}_1 \\Rightarrow \\Delta p = 0,3 \\cdot 5 - 0,3 \\cdot (-5) = 3\\ \\text{kg}\\cdot\\text{m/s}$ (nếu chọn chiều dương là chiều tới thì $\\Delta p = -3\\ \\text{kg}\\cdot\\text{m/s}$, độ lớn là $3\\ \\text{kg}\\cdot\\text{m/s}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy $v_2 - v_1 = 5 - 5 = 0$ và kết luận độ biến thiên bằng 0 do không chú ý dấu vận tốc.",
+        "Quên đổi đơn vị khối lượng từ gam sang kilôgam."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C05_B29_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 5: Động lượng",
+      "sub_topic": "Bài 29: Định luật bảo toàn động lượng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-29-9-trang-56-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tên lửa rời bệ phóng",
+        "khí phụt ra",
+        "biến thiên động lượng của khí",
+        "khối lượng 1300 kg"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 29: Định luật bảo toàn động lượng. Bài tập tự luận tìm biến thiên động lượng của 1300 kg khí phụt ra với vận tốc 2500 m/s trong 1 s đầu khi tên lửa rời bệ phóng. delta p = m*v2 = 3,25*10^6 kg.m/s."
+    },
+    "raw_data": {
+      "raw_problem": "Một tên lửa khi bắt đầu rời bệ phóng trong giây đầu tiên đã phụt ra một lượng khí đốt $1300\\ \\text{kg}$ với vận tốc $2500\\ \\text{m/s}$. Tìm biến thiên động lượng của khí phụt ra trong $1\\ \\text{s}$ đầu.",
+      "official_solution": "Trước khi phụt ra, lượng khí này đang ở trong tên lửa đứng yên nên vận tốc ban đầu $v_1 = 0$.\nSau $1\\ \\text{s}$ đầu, khí phụt ra có vận tốc $v_2 = 2500\\ \\text{m/s}$.\nĐộ biến thiên động lượng của khối khí phụt ra trong $1\\ \\text{s}$ đầu là:\n$\\Delta p = mv_2 - mv_1 = 1300 \\cdot 2500 - 0 = 3,25 \\cdot 10^6\\ \\text{kg}\\cdot\\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ biến thiên động lượng của lượng khí đốt: $\\Delta p = m(v_2 - v_1)$; ban đầu khí đứng yên cùng tên lửa ($v_1 = 0$).",
+      "final_answer": "$\\Delta p = 3,25 \\cdot 10^6\\ \\text{kg}\\cdot\\text{m/s}$.",
+      "strategy_steps": [
+        "Bước 1: Xác định trạng thái ban đầu của khí đốt trước khi phụt ($v_1 = 0$).",
+        "Bước 2: Áp dụng công thức $\\Delta p = m(v_2 - v_1)$ để tính độ biến thiên động lượng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính trực tiếp độ biến thiên động lượng của lượng khí phụt ra",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định vận tốc ban đầu và công thức",
+              "expected_outcome": "Ban đầu lượng khí đứng yên trong bệ phóng nên $v_1 = 0$; biểu thức $\\Delta p = m(v_2 - v_1) = mv_2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thay số và tính toán",
+              "expected_outcome": "$\\Delta p = 1300 \\cdot 2500 = 3,25 \\cdot 10^6\\ \\text{kg}\\cdot\\text{m/s}$ (hoặc $3250000\\ \\text{kg}\\cdot\\text{m/s}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn dấu hoặc sai sót trong phép nhân số lớn."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C05_B29_010",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 5: Động lượng",
+      "sub_topic": "Bài 29: Định luật bảo toàn động lượng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-29-10-trang-56-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "va chạm mềm",
+        "dính vào nhau",
+        "bảo toàn động lượng",
+        "khối lượng m và 2m"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 29: Định luật bảo toàn động lượng. Bài tập tự luận va chạm mềm: vật khối lượng m chuyển động 3 m/s va chạm với vật 2m đang đứng yên, sau va chạm dính vào nhau. Tính vận tốc sau va chạm: v = m*v1 / (m + 2m) = 1 m/s."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật có khối lượng $m$ chuyển động với vận tốc $3\\ \\text{m/s}$ đến va chạm với một vật có khối lượng $2m$ đang đứng yên. Sau va chạm, hai vật dính vào nhau và chuyển động với cùng vận tốc. Xác định vận tốc của hai vật sau va chạm.",
+      "official_solution": "Hệ hai vật ngay khi va chạm mềm là một hệ kín nên động lượng của hệ được bảo toàn:\n$m_1 \\vec{v}_1 + m_2 \\vec{v}_2 = (m_1 + m_2) \\vec{v}$\nDo vật thứ hai ban đầu đứng yên ($v_2 = 0$) và các vật chuyển động cùng một phương, ta có:\n$m \\cdot v_1 = (m + 2m) \\cdot v \\Rightarrow v = \\frac{m \\cdot v_1}{m + 2m} = \\frac{m \\cdot 3}{3m} = 1\\ \\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật bảo toàn động lượng cho va chạm mềm: $m_1 \\vec{v}_1 + m_2 \\vec{v}_2 = (m_1 + m_2)\\vec{v} \\Rightarrow v = \\frac{m_1 v_1 + m_2 v_2}{m_1 + m_2}$.",
+      "final_answer": "$v = 1\\ \\text{m/s}$.",
+      "strategy_steps": [
+        "Bước 1: Nhận biết hệ hai vật va chạm mềm là hệ kín, viết phương trình định luật bảo toàn động lượng.",
+        "Bước 2: Thay các dữ kiện $v_2 = 0, m_1 = m, m_2 = 2m$ vào phương trình.",
+        "Bước 3: Rút gọn khối lượng $m$ và tính ra vận tốc chung $v$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng định luật bảo toàn động lượng cho va chạm mềm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập phương trình bảo toàn động lượng",
+              "expected_outcome": "Viết biểu thức bảo toàn động lượng: $m_1 \\vec{v}_1 + m_2 \\vec{v}_2 = (m_1 + m_2)\\vec{v}$ hay $m v_1 = (m + 2m) v$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính vận tốc của hệ sau va chạm",
+              "expected_outcome": "Tính được $v = \\frac{m \\cdot 3}{3m} = 1\\ \\text{m/s}$ (cùng chiều chuyển động ban đầu của vật $m$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính mẫu số chỉ gồm $2m$ thay vì tổng khối lượng $(m + 2m) = 3m$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C05_B29_011",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 5: Động lượng",
+      "sub_topic": "Bài 29: Định luật bảo toàn động lượng",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-29-11-trang-56-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lựu đạn nổ thành 2 mảnh",
+        "bảo toàn động lượng đạn nổ",
+        "trọng lượng 10N và 15N",
+        "vận tốc mảnh nhỏ"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 29: Định luật bảo toàn động lượng. Bài tập tự luận lựu đạn bay ngang v0 = 10 m/s nổ thành 2 mảnh 10 N (1 kg) và 15 N (1,5 kg). Mảnh to v2 = 25 m/s cùng chiều. Tính vận tốc và hướng mảnh nhỏ: v1 = -12,5 m/s (ngược chiều ban đầu)."
+    },
+    "raw_data": {
+      "raw_problem": "Một quả lựu đạn đang bay theo phương ngang với vận tốc $10\\ \\text{m/s}$, bị nổ và tách thành hai mảnh có trọng lượng $10\\ \\text{N}$ và $15\\ \\text{N}$. Sau khi nổ, mảnh to vẫn chuyển động theo phương ngang với vận tốc $25\\ \\text{m/s}$ cùng chiều chuyển động ban đầu. Lấy $g \\approx 10\\ \\text{m/s}^2$. Xác định vận tốc và phương chuyển động của mảnh nhỏ.",
+      "official_solution": "Khối lượng của hai mảnh là: $m_1 = \\frac{P_1}{g} = \\frac{10}{10} = 1\\ \\text{kg}$; $m_2 = \\frac{P_2}{g} = \\frac{15}{10} = 1,5\\ \\text{kg}$.\nTổng khối lượng quả lựu đạn ban đầu: $M = m_1 + m_2 = 1 + 1,5 = 2,5\\ \\text{kg}$.\nHiện tượng nổ xảy ra trong thời gian rất ngắn, nội lực rất lớn so với ngoại lực nên hệ vật là một hệ kín, động lượng của hệ được bảo toàn:\n$\\vec{p}_0 = \\vec{p}_1 + \\vec{p}_2 \\Rightarrow (m_1 + m_2)\\vec{v}_0 = m_1\\vec{v}_1 + m_2\\vec{v}_2$\nChọn chiều dương là chiều chuyển động ban đầu của lựu đạn (theo phương ngang):\n$(m_1 + m_2)v_0 = m_1 v_1 + m_2 v_2$\n$\\Rightarrow v_1 = \\frac{(m_1 + m_2)v_0 - m_2 v_2}{m_1} = \\frac{2,5 \\cdot 10 - 1,5 \\cdot 25}{1} = \\frac{25 - 37,5}{1} = -12,5\\ \\text{m/s}$.\nDấu (-) chứng tỏ sau khi nổ, mảnh nhỏ chuyển động theo phương ngang, ngược chiều với chiều chuyển động ban đầu của quả lựu đạn với tốc độ $12,5\\ \\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật bảo toàn động lượng cho hệ nổ (hệ kín): $(m_1 + m_2)\\vec{v}_0 = m_1\\vec{v}_1 + m_2\\vec{v}_2$; quy ước dấu và chiều chuyển động.",
+      "final_answer": "Mảnh nhỏ chuyển động theo phương ngang, ngược chiều chuyển động ban đầu với vận tốc có độ lớn $12,5\\ \\text{m/s}$ ($v_1 = -12,5\\ \\text{m/s}$).",
+      "strategy_steps": [
+        "Bước 1: Tính khối lượng hai mảnh từ trọng lượng $m = \\frac{P}{g}$.",
+        "Bước 2: Thiết lập phương trình bảo toàn động lượng cho hệ kín trước và sau khi nổ.",
+        "Bước 3: Chọn chiều dương là chiều ban đầu, chiếu phương trình lên phương ngang để tính vận tốc $v_1$ và biện luận chiều chuyển động từ dấu của $v_1$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Bảo toàn động lượng theo phương chuyển động ngang",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khối lượng hai mảnh đạn",
+              "expected_outcome": "$m_1 = \\frac{10}{10} = 1\\ \\text{kg}$ (mảnh nhỏ), $m_2 = \\frac{15}{10} = 1,5\\ \\text{kg}$ (mảnh to); tổng khối lượng $M = 2,5\\ \\text{kg}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thiết lập phương trình bảo toàn động lượng",
+              "expected_outcome": "Viết biểu thức bảo toàn động lượng: $(m_1 + m_2)\\vec{v}_0 = m_1\\vec{v}_1 + m_2\\vec{v}_2$; chiếu lên chiều chuyển động ban đầu: $(m_1 + m_2)v_0 = m_1 v_1 + m_2 v_2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính vận tốc và xác định hướng của mảnh nhỏ",
+              "expected_outcome": "Tính $v_1 = \\frac{2,5 \\cdot 10 - 1,5 \\cdot 25}{1} = -12,5\\ \\text{m/s}$; kết luận mảnh nhỏ chuyển động theo phương ngang, ngược chiều ban đầu với độ lớn $12,5\\ \\text{m/s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng nhầm trọng lượng thay vì khối lượng trong công thức động lượng.",
+        "Không giải thích ý nghĩa dấu âm của vận tốc $v_1$."
+      ]
+    }
+  }
+]

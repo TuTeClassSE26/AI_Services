@@ -1,0 +1,574 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B05_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 5: Tốc độ và vận tốc",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-1-trang-9-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "vận tốc trung bình",
+        "độ dịch chuyển",
+        "chuyển động thẳng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 5: Tốc độ và vận tốc. Bài trắc nghiệm hỏi công thức vận tốc trung bình của vật chuyển động thẳng giữa hai thời điểm t1 và t2 khi biết độ dịch chuyển d1 và d2. Phương pháp là lấy độ biến thiên độ dịch chuyển chia cho khoảng thời gian."
+    },
+    "raw_data": {
+      "raw_problem": "Một người chuyển động thẳng có độ dịch chuyển $d_1$, tại thời điểm $t_1$, và độ dịch chuyển $d_2$, tại thời điểm $t_2$. Vận tốc trung bình của vật trong khoảng thời gian từ $t_1$ đến $t_2$ là:",
+      "options": {
+        "A": "$v_{tb} = \\frac{d_1 - d_2}{t_1 + t_2}$.",
+        "B": "$v_{tb} = \\frac{d_2 - d_1}{t_2 - t_1}$.",
+        "C": "$v_{tb} = \\frac{d_1 + d_2}{t_2 - t_1}$.",
+        "D": "$v_{tb} = \\frac{1}{2}\\left(\\frac{d_1}{t_1} + \\frac{d_2}{t_2}\\right)$."
+      },
+      "official_solution": "Đáp án đúng là: B. Do vật chuyển động thẳng: $s = d_2 - d_1$. Vận tốc trung bình: $v_{tb} = \\frac{s}{t} = \\frac{d_2 - d_1}{t_2 - t_1}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vận tốc trung bình bằng độ biến thiên độ dịch chuyển chia cho khoảng thời gian tương ứng.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $v_{tb} = \\frac{d_2 - d_1}{t_2 - t_1}$.",
+      "explanation": "Độ dịch chuyển trong khoảng thời gian từ $t_1$ đến $t_2$ là $d_2 - d_1$ và khoảng thời gian là $t_2 - t_1$, nên $v_{tb} = \\frac{d_2 - d_1}{t_2 - t_1}$.",
+      "common_pitfalls": [
+        "Cộng các thời điểm hoặc cộng các độ dịch chuyển thay vì lấy hiệu.",
+        "Lấy trung bình cộng của các vận tốc tức thời."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B05_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 5: Tốc độ và vận tốc",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-2-trang-9-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "vận tốc",
+        "tốc độ",
+        "đại lượng vectơ",
+        "đại lượng đại số"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 5: Tốc độ và vận tốc. Bài trắc nghiệm hỏi tính chất chỉ thuộc vận tốc mà không thuộc tốc độ. Phương pháp là nhớ vận tốc là đại lượng vectơ có phương và chiều xác định còn tốc độ là đại lượng đại số."
+    },
+    "raw_data": {
+      "raw_problem": "Tính chất nào sau đây là của vận tốc, không phải của tốc độ của một chuyển động?",
+      "options": {
+        "A": "Đặc trưng cho sự nhanh chậm của chuyển động.",
+        "B": "Có đơn vị là km/h.",
+        "C": "Không thể có độ lớn bằng 0.",
+        "D": "Có phương xác định."
+      },
+      "official_solution": "Đáp án đúng là: D. Vận tốc là đại lượng vectơ, có phương, chiều xác định. Tốc độ là đại lượng đại số."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vận tốc là đại lượng vectơ có phương, chiều xác định; tốc độ là đại lượng đại số.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Có phương xác định.",
+      "explanation": "Cả vận tốc và tốc độ đều đặc trưng cho sự nhanh chậm của chuyển động và đều có đơn vị km/h. Chỉ vận tốc là vectơ nên có phương xác định.",
+      "common_pitfalls": [
+        "Chọn đặc điểm chung của cả hai đại lượng như sự nhanh chậm hoặc đơn vị.",
+        "Nhầm tốc độ cũng có phương."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B05_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 5: Tốc độ và vận tốc",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-3-trang-9-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "quãng đường",
+        "độ dịch chuyển",
+        "tốc độ trung bình",
+        "vận tốc trung bình",
+        "chuyển động thẳng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 5: Tốc độ và vận tốc. Bài tập người chạy trên đường thẳng trong 10 phút, 4 phút đầu vận tốc 4 m/s, thời gian còn lại 3 m/s. Yêu cầu tính quãng đường, độ dịch chuyển, tốc độ trung bình và vận tốc trung bình. Phương pháp là chia hai giai đoạn, đổi phút sang giây và dùng s = vt."
+    },
+    "raw_data": {
+      "raw_problem": "Một người tập thể dục chạy trên đường thẳng trong 10 min. Trong 4 min đầu chạy với vận tốc 4 m/s, trong thời gian còn lại giảm vận tốc còn 3 m/s. Tính quãng đường chạy, độ dịch chuyển, tốc độ trung bình và vận tốc trung bình trên cả quãng đường chạy.",
+      "official_solution": "Quá trình chuyển động của người được chia làm hai giai đoạn: - Giai đoạn 1: trong 4 phút đầu chạy với vận tốc 4 m/s. - Giai đoạn 2: trong thời gian còn lại tương ứng với $t_2 = 10 - 4 = 6$ phút, chạy với vận tốc 3 m/s. Trong quá trình chuyển động thẳng, người này không đổi chiều chuyển động nên quãng đường và độ dịch chuyển bằng nhau. $d = s = v_1 t_1 + v_2 t_2 = 4 \\cdot 4 \\cdot 60 + 3 \\cdot 6 \\cdot 60 = 2040\\ \\text{m}$. Vận tốc trung bình và tốc độ trung bình giống nhau: $v = \\nu = \\frac{s}{t} = \\frac{2040}{10 \\cdot 60} = 3,4\\ \\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Với chuyển động thẳng không đổi chiều, quãng đường bằng độ dịch chuyển nên tốc độ trung bình bằng độ lớn vận tốc trung bình; tính bằng tổng quãng đường chia tổng thời gian.",
+      "final_answer": "$s = d = 2040\\ \\text{m}$; tốc độ trung bình và vận tốc trung bình đều bằng $3,4\\ \\text{m/s}$.",
+      "strategy_steps": [
+        "Bước 1: Chia chuyển động thành hai giai đoạn và tính thời gian giai đoạn 2.",
+        "Bước 2: Đổi phút sang giây và tính quãng đường từng giai đoạn.",
+        "Bước 3: Cộng để có tổng quãng đường và độ dịch chuyển.",
+        "Bước 4: Tính tốc độ và vận tốc trung bình bằng tổng quãng đường chia tổng thời gian."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Chia giai đoạn và tính trung bình",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định thời gian từng giai đoạn",
+              "expected_outcome": "Giai đoạn 1: $t_1 = 4\\ \\text{min}$; giai đoạn 2: $t_2 = 10 - 4 = 6\\ \\text{min}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính quãng đường và độ dịch chuyển",
+              "expected_outcome": "Chuyển động thẳng không đổi chiều nên $s = d = v_1 t_1 + v_2 t_2 = 4 \\cdot 240 + 3 \\cdot 360 = 2040\\ \\text{m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính tốc độ và vận tốc trung bình",
+              "expected_outcome": "$\\nu = v = \\frac{s}{t} = \\frac{2040}{600} = 3,4\\ \\text{m/s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi phút sang giây trước khi tính.",
+        "Lấy trung bình cộng hai vận tốc $\\frac{4 + 3}{2} = 3,5\\ \\text{m/s}$ thay vì chia tổng quãng đường cho tổng thời gian.",
+        "Không nhận ra quãng đường bằng độ dịch chuyển vì chuyển động thẳng không đổi chiều."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B05_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 5: Tốc độ và vận tốc",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-4-trang-9-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bể bơi",
+        "tốc độ trung bình",
+        "vận tốc trung bình",
+        "chuyển động đổi chiều"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 5: Tốc độ và vận tốc. Bài tập người bơi trong bể dài 50 m, đi hết 20 s và về hết 22 s. Yêu cầu tính tốc độ trung bình và vận tốc trung bình cho lượt đi, lượt về và cả đi lẫn về. Phương pháp là chọn chiều dương, phân biệt quãng đường và độ dịch chuyển."
+    },
+    "raw_data": {
+      "raw_problem": "Một người bơi dọc trong bể bơi dài 50 m. Bơi từ đầu bể đến cuối bể hết 20 s, bơi tiếp từ cuối bể quay về đầu bể hết 22 s. Xác định tốc độ trung bình và vận tốc trung bình trong 3 trường hợp sau: a) Bơi từ đầu bể đến cuối bể. b) Bơi từ cuối bể về đầu bể. c) Bơi cả đi lẫn về.",
+      "official_solution": "Chọn chiều dương của độ dịch chuyển là chiều từ đầu bể bơi đến cuối bể bơi. a) Bơi từ đầu bể đến cuối bể, trong quá trình này người chuyển động thẳng, không đổi chiều chuyển động nên quãng đường và độ dịch chuyển bằng nhau và bằng chiều dài của bể: $s = d = 50\\ \\text{m}$. Tốc độ trung bình bằng vận tốc trung bình: $\\nu = v = \\frac{d}{t} = \\frac{50}{20} = 2,5\\ \\text{m/s}$. b) Bơi từ cuối bể về đầu bể. Tốc độ trung bình: $\\nu = \\frac{s}{t} = \\frac{50}{22} = 2,27\\ \\text{m/s}$. Vận tốc trung bình: $v = \\frac{d}{t} = -\\frac{50}{22} = -2,27\\ \\text{m/s}$. c) Bơi cả đi lẫn về. Tốc độ trung bình: $\\nu = \\frac{s}{t} = \\frac{50 + 50}{20 + 22} = \\frac{100}{42} = 2,38\\ \\text{m/s}$. Vận tốc trung bình: $v = \\frac{d}{t} = \\frac{0}{20 + 22} = 0$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tốc độ trung bình bằng quãng đường chia thời gian (luôn dương); vận tốc trung bình bằng độ dịch chuyển chia thời gian (có dấu, bằng 0 khi về vị trí đầu).",
+      "final_answer": "$a)$ $\\nu = v = 2,5\\ \\text{m/s}$; $b)$ $\\nu = 2,27\\ \\text{m/s}$, $v = -2,27\\ \\text{m/s}$; $c)$ $\\nu = 2,38\\ \\text{m/s}$, $v = 0$.",
+      "strategy_steps": [
+        "Bước 1: Chọn chiều dương là chiều từ đầu bể đến cuối bể.",
+        "Bước 2: Tính tốc độ và vận tốc trung bình lượt đi.",
+        "Bước 3: Tính tốc độ và vận tốc trung bình lượt về, chú ý dấu của độ dịch chuyển.",
+        "Bước 4: Tính cho cả đi lẫn về với tổng quãng đường và tổng độ dịch chuyển bằng 0."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân biệt quãng đường và độ dịch chuyển",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Không đổi chiều nên $s = d = 50\\ \\text{m}$; $\\nu = v = \\frac{50}{20} = 2,5\\ \\text{m/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "$\\nu = \\frac{50}{22} \\approx 2,27\\ \\text{m/s}$; $v = \\frac{-50}{22} \\approx -2,27\\ \\text{m/s}$ (ngược chiều dương).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "$s = 50 + 50 = 100\\ \\text{m}$ nên $\\nu = \\frac{100}{42} \\approx 2,38\\ \\text{m/s}$; $d = 0$ nên $v = 0$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho rằng vận tốc trung bình cả đi lẫn về bằng tốc độ trung bình.",
+        "Quên dấu âm của vận tốc trung bình khi bơi ngược chiều dương.",
+        "Tính tốc độ trung bình cả đi lẫn về bằng trung bình cộng hai tốc độ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B05_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 5: Tốc độ và vận tốc",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-5-trang-9-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "công thức cộng vận tốc",
+        "chuyển động ngược chiều",
+        "chuyển động cùng chiều",
+        "hai ô tô gặp nhau"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 5: Tốc độ và vận tốc. Bài tập hai ô tô khởi hành cùng lúc từ hai địa điểm cách nhau 40 km, đi ngược chiều gặp nhau sau 24 phút, đi cùng chiều gặp nhau sau 2 giờ. Yêu cầu tính vận tốc mỗi xe. Phương pháp là dùng công thức cộng vận tốc lập hệ hai phương trình theo tổng và hiệu vận tốc."
+    },
+    "raw_data": {
+      "raw_problem": "Hai ô tô khởi hành cùng một lúc từ hai địa điểm cách nhau 40 km. Nếu chúng đi ngược chiều thì sau 24 min sẽ gặp nhau. Nếu chúng đi cùng chiều thì sau 2 h sẽ gặp nhau. Tính vận tốc mỗi xe.",
+      "official_solution": "Đổi 24 min = 0,4 giờ. Gọi $v_{1,3}$ là vận tốc của xe A so với đường, $v_{1,2}$ là vận tốc của xe A so với xe B, $v_{2,3}$ là vận tốc của xe B so với đường. - Khi đi ngược chiều: $v_{1,3} = v_{1,2} - v_{2,3} \\Rightarrow v_{1,2} = v_{1,3} + v_{2,3}$. Do đó $v_{1,2} = \\frac{40}{0,4} = 100\\ \\text{km/h} \\Rightarrow v_{1,3} + v_{2,3} = 100\\ \\text{km/h}$ (1). - Khi đi cùng chiều: $v_{1,3} = v'_{1,2} + v_{2,3} \\Rightarrow v'_{1,2} = v_{1,3} - v_{2,3}$. $\\Rightarrow v'_{1,2} = \\frac{40}{2} = 20\\ \\text{km/h} \\Rightarrow v_{1,3} - v_{2,3} = 20\\ \\text{km/h}$ (2). Từ (1) và (2) tính được: $v_{1,3} = 60\\ \\text{km/h}$; $v_{2,3} = 40\\ \\text{km/h}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vận tốc tương đối giữa hai xe bằng tổng hai vận tốc khi đi ngược chiều và bằng hiệu hai vận tốc khi đi cùng chiều; từ đó lập hệ hai phương trình.",
+      "final_answer": "Xe A (đi nhanh hơn): $60\\ \\text{km/h}$; xe B: $40\\ \\text{km/h}$.",
+      "strategy_steps": [
+        "Bước 1: Đổi 24 phút ra giờ.",
+        "Bước 2: Lập phương trình tổng vận tốc từ trường hợp đi ngược chiều.",
+        "Bước 3: Lập phương trình hiệu vận tốc từ trường hợp đi cùng chiều.",
+        "Bước 4: Giải hệ để tìm vận tốc mỗi xe."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Công thức cộng vận tốc và hệ phương trình",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Trường hợp đi ngược chiều",
+              "expected_outcome": "$24\\ \\text{min} = 0,4\\ \\text{h}$; vận tốc tương đối $v_{1,2} = \\frac{40}{0,4} = 100\\ \\text{km/h}$ nên $v_{1,3} + v_{2,3} = 100\\ \\text{km/h}$ (1).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Trường hợp đi cùng chiều",
+              "expected_outcome": "Vận tốc tương đối $v'_{1,2} = \\frac{40}{2} = 20\\ \\text{km/h}$ nên $v_{1,3} - v_{2,3} = 20\\ \\text{km/h}$ (2).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải hệ và kết luận",
+              "expected_outcome": "Từ (1) và (2): $v_{1,3} = 60\\ \\text{km/h}$; $v_{2,3} = 40\\ \\text{km/h}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi 24 phút sang giờ.",
+        "Dùng tổng thay cho hiệu vận tốc (hoặc ngược lại) khi đi cùng chiều.",
+        "Không dùng vận tốc tương đối nên không lập được hệ phương trình."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B05_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 5: Tốc độ và vận tốc",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-6-trang-9-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "công thức cộng vận tốc",
+        "thuyền qua sông",
+        "vận tốc dòng nước",
+        "tam giác vuông"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 5: Tốc độ và vận tốc. Bài tập thuyền qua sông rộng 400 m theo đường AB trong 8 phút 20 giây, vận tốc dòng nước 0,6 m/s. Yêu cầu tìm vận tốc của thuyền so với nước. Phương pháp là dùng công thức cộng vận tốc và định lí Pythagore cho tam giác vận tốc."
+    },
+    "raw_data": {
+      "raw_problem": "Một người chèo thuyền qua một con sông rộng 400 m. Muốn cho thuyền đi theo đường AB, người đó phải luôn hướng mũi thuyền theo hướng AC (Hình 5.1). Biết thuyền qua sông hết 8 min 20 s và vận tốc chảy của dòng nước là 0,6 m/s. Tìm vận tốc của thuyền so với dòng nước.",
+      "official_solution": "Đổi 8 min 20 s = 500 s. $\\vec{v}_{1,2}$ là vận tốc của thuyền so với dòng nước (theo hướng AC); $\\vec{v}_{2,3}$ là vận tốc của dòng nước so với bờ sông (theo hướng CB); $\\vec{v}_{1,3}$ là vận tốc của thuyền so với bờ sông (theo hướng AB). Công thức cộng vận tốc: $\\vec{v}_{1,3} = \\vec{v}_{1,2} + \\vec{v}_{2,3}$. Độ lớn $v_{1,2}^2 = v_{1,3}^2 + v_{2,3}^2$. Vì $v_{1,3} = \\frac{AB}{t} = 0,8\\ \\text{m/s}$ và $v_{2,3} = 0,6\\ \\text{m/s}$ nên $v_{1,2} = 1\\ \\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vận tốc thuyền so với bờ bằng tổng vectơ vận tốc thuyền so với nước và vận tốc nước so với bờ; hai vận tốc vuông góc nên dùng định lí Pythagore.",
+      "final_answer": "Vận tốc của thuyền so với dòng nước là $1\\ \\text{m/s}$.",
+      "strategy_steps": [
+        "Bước 1: Đổi thời gian sang giây.",
+        "Bước 2: Tính vận tốc thuyền so với bờ theo đường AB.",
+        "Bước 3: Viết công thức cộng vận tốc và nhận ra tam giác vuông.",
+        "Bước 4: Dùng Pythagore để tính vận tốc thuyền so với nước."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Công thức cộng vận tốc với tam giác vuông",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính vận tốc thuyền so với bờ",
+              "expected_outcome": "$t = 8\\ \\text{min}\\ 20\\ \\text{s} = 500\\ \\text{s}$; $v_{1,3} = \\frac{AB}{t} = \\frac{400}{500} = 0,8\\ \\text{m/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết công thức cộng vận tốc",
+              "expected_outcome": "$\\vec{v}_{1,3} = \\vec{v}_{1,2} + \\vec{v}_{2,3}$ với $\\vec{v}_{1,3} \\perp \\vec{v}_{2,3}$, suy ra $v_{1,2}^2 = v_{1,3}^2 + v_{2,3}^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính vận tốc thuyền so với nước",
+              "expected_outcome": "$v_{1,2} = \\sqrt{0,8^2 + 0,6^2} = 1\\ \\text{m/s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi 8 min 20 s sang giây.",
+        "Cộng số học $0,8 + 0,6$ thay vì dùng Pythagore.",
+        "Nhầm vận tốc thuyền so với bờ với vận tốc thuyền so với nước."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B05_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 5: Tốc độ và vận tốc",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-7-trang-10-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "công thức cộng vận tốc",
+        "giọt mưa",
+        "ô tô",
+        "góc 45 độ"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 5: Tốc độ và vận tốc. Bài tập ô tô chạy ngang, người trong xe thấy giọt mưa rơi làm với phương thẳng đứng góc 45 độ, vận tốc rơi của mưa so với mặt đất 5 m/s. Yêu cầu tính vận tốc ô tô. Phương pháp là dùng công thức cộng vận tốc với tam giác vuông cân."
+    },
+    "raw_data": {
+      "raw_problem": "Một ô tô đang chạy với vận tốc v theo phương nằm ngang thì người ngồi trong xe trông thấy giọt mưa rơi tạo thành những vạch làm với phương thẳng đứng một góc 45°. Biết vận tốc rơi của các giọt nước mưa so với mặt đất là 5 m/s. Tính vận tốc của ô tô.",
+      "official_solution": "Người ngồi trên ô tô thấy mặt đường chuyển động ngược chiều với mình, với vận tốc có độ lớn bằng vận tốc của ô tô và chiều ngược lại. Nếu gọi (1) là giọt nước mưa, (2) là mặt đường, (3) là người ngồi trên ô tô. Đối với người ngồi trên ô tô thì giọt nước mưa tham gia 2 chuyển động: chuyển động rơi thẳng đứng so với mặt đường và chuyển động kéo theo của mặt đường. Cộng vận tốc: $\\vec{v}_{1,3} = \\vec{v}_{1,2} + \\vec{v}_{2,3}$. Vì vận tốc chuyển động của ô tô có độ lớn bằng chuyển động của mặt đường và vì $\\alpha = 45^\\circ$ nên $v_{\\text{ô tô}} = v_{2,3} = v_{1,3} = 5\\ \\text{m/s}$. Vận tốc ô tô có độ lớn là 5 m/s và có phương làm với phương chuyển động của giọt nước mưa để lại trên mặt kính một góc $90^\\circ + 45^\\circ = 135^\\circ$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đối với người trong xe, giọt mưa có vận tốc bằng tổng vectơ vận tốc rơi của mưa so với đường và vận tốc của đường so với xe (cùng độ lớn, ngược chiều với xe).",
+      "final_answer": "Vận tốc của ô tô có độ lớn $5\\ \\text{m/s}$.",
+      "strategy_steps": [
+        "Bước 1: Xác định các vật (1) giọt mưa, (2) mặt đường, (3) người trên xe.",
+        "Bước 2: Viết công thức cộng vận tốc.",
+        "Bước 3: Dùng góc 45° để suy ra tam giác vận tốc vuông cân.",
+        "Bước 4: Kết luận độ lớn vận tốc ô tô."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Công thức cộng vận tốc với tam giác vuông cân",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định các chuyển động",
+              "expected_outcome": "Giọt mưa so với đường rơi thẳng đứng; mặt đường so với người trên xe có vận tốc độ lớn bằng vận tốc ô tô, ngược chiều.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết công thức cộng vận tốc",
+              "expected_outcome": "$\\vec{v}_{1,3} = \\vec{v}_{1,2} + \\vec{v}_{2,3}$ với $\\vec{v}_{1,2}$ thẳng đứng, $\\vec{v}_{2,3}$ nằm ngang.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kết luận vận tốc ô tô",
+              "expected_outcome": "Góc $\\alpha = 45^\\circ$ nên $v_{\\text{ô tô}} = v_{2,3} = v_{1,2} = 5\\ \\text{m/s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không phân biệt vận tốc mưa so với đường và so với người trên xe.",
+        "Nhầm vận tốc ô tô với vận tốc mưa so với xe (độ lớn $5\\sqrt{2}\\ \\text{m/s}$).",
+        "Không dùng góc 45° để suy ra hai thành phần bằng nhau."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B05_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 5: Tốc độ và vận tốc",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-8-trang-10-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "ca nô qua sông",
+        "công thức cộng vận tốc",
+        "vận tốc dòng nước",
+        "chiều rộng sông"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 5: Tốc độ và vận tốc. Bài tập ca nô qua sông: hướng mũi về B thì sau 100 s cập bờ ở C cách B 200 m; hướng mũi theo AD thì cập bờ đúng tại B. Yêu cầu tìm vận tốc dòng nước, vận tốc ca nô so với nước và chiều rộng sông. Phương pháp là dùng công thức cộng vận tốc và tam giác vuông có góc 30 độ."
+    },
+    "raw_data": {
+      "raw_problem": "Một ca nô chạy ngang qua một dòng sông, xuất phát từ A, hướng mũi về B. Sau 100 s, ca nô cập bờ bên kia ở điểm C cách B 200 m. Nếu người lái hướng mũi ca nô theo hướng AD và vẫn giữ tốc độ máy như cũ thì ca nô sẽ cập bờ bên kia tại đúng điểm B. Tìm: a) Vận tốc của dòng nước so với bờ sông. b) Vận tốc của ca nô so với dòng nước. c) Chiều rộng của sông.",
+      "official_solution": "a) Nếu gọi $\\vec{v}_{1,2}$ là vận tốc của ca nô so với dòng nước; $\\vec{v}_{2,3}$ là vận tốc của dòng nước so với bờ sông; $\\vec{v}_{1,3}$ là vận tốc của ca nô so với bờ sông. Khi mũi ca nô hướng về B thì công thức cộng vận tốc: $\\vec{v}_{1,3} = \\vec{v}_{1,2} + \\vec{v}_{2,3}$. Với $v_{1,2} = \\frac{AB}{t}$ (1) và $v_{2,3} = \\frac{BC}{t} = \\frac{200}{100} = 2\\ \\text{m/s}$. b) Khi mũi ca nô hướng về D thì: $\\vec{v}'_{1,3} = \\vec{v}'_{1,2} + \\vec{v}'_{2,3}$. Với $v'_{1,2} = v_{1,2}$ và $v'_{2,3} = v_{2,3} = 2\\ \\text{m/s}$. Vì $v'_{1,2}$ là cạnh huyền của tam giác vuông có một góc là $30^\\circ$ nên $v'_{1,2} = 2v'_{2,3} = 2v_{2,3} = 4\\ \\text{m/s}$. c) Từ (1) rút ra: $AB = v_{1,2} \\cdot t = 4 \\cdot 100 = 400\\ \\text{m}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khi mũi ca nô hướng thẳng sang bờ, độ lệch dọc bờ cho biết vận tốc nước; khi hướng chếch ngược dòng để đến đúng B thì vận tốc ca nô so với nước là cạnh huyền của tam giác vuông có góc 30°.",
+      "final_answer": "$a)$ $v_{2,3} = 2\\ \\text{m/s}$; $b)$ $v_{1,2} = 4\\ \\text{m/s}$; $c)$ Chiều rộng sông $AB = 400\\ \\text{m}$.",
+      "strategy_steps": [
+        "Bước 1: Dùng độ lệch BC và thời gian để tính vận tốc dòng nước.",
+        "Bước 2: Viết công thức cộng vận tốc cho trường hợp hướng mũi theo AD.",
+        "Bước 3: Dùng tam giác vuông có góc 30° để suy ra vận tốc ca nô so với nước.",
+        "Bước 4: Tính chiều rộng sông từ vận tốc ca nô và thời gian."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Công thức cộng vận tốc với tam giác 30°",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Khi hướng mũi về B, độ lệch dọc bờ do dòng nước: $v_{2,3} = \\frac{BC}{t} = \\frac{200}{100} = 2\\ \\text{m/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Khi hướng theo AD, $v'_{1,2} = v_{1,2}$ là cạnh huyền của tam giác vuông có góc $30^\\circ$ đối diện $v_{2,3}$, nên $v_{1,2} = 2 v_{2,3} = 4\\ \\text{m/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "$AB = v_{1,2} \\cdot t = 4 \\cdot 100 = 400\\ \\text{m}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm chiều rộng sông với độ lệch BC = 200 m.",
+        "Dùng $v_{1,2} = 2\\ \\text{m/s}$ vì lẫn với vận tốc nước.",
+        "Không dùng hệ thức cạnh huyền bằng hai lần cạnh đối góc 30°."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C02_B05_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 2: Động học",
+      "sub_topic": "Bài 5: Tốc độ và vận tốc",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-1-9-trang-10-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tàu ngầm",
+        "sonar",
+        "siêu âm",
+        "vận tốc lặn",
+        "độ dịch chuyển"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 5: Tốc độ và vận tốc. Bài tập tàu ngầm lặn thẳng đứng với vận tốc không đổi v, phát tín hiệu siêu âm xuống đáy biển, thời gian đi t1, thời gian phản hồi t2, vận tốc siêu âm u. Yêu cầu tính v theo u, t1, t2. Phương pháp là so sánh độ dịch chuyển của tàu và của tín hiệu trong khoảng thời gian t1 + t2."
+    },
+    "raw_data": {
+      "raw_problem": "Một tàu ngầm đang lặn xuống theo phương thẳng đứng với vận tốc không đổi v. Máy sonar định vị của tàu phát tín hiệu siêu âm theo phương thẳng đứng xuống đáy biển. Biết thời gian tín hiệu đi từ tàu xuống đáy biển là t1, thời gian tín hiệu phản hồi từ đáy biển tới tàu là t2, vận tốc của siêu âm trong nước biển là u và đáy biển nằm ngang. Tính vận tốc lặn v của tàu theo u, t1, t2.",
+      "official_solution": "Cách 1: Trong thời gian $(t_1 + t_2)$ con tàu đã lặn sâu được một đoạn $d = v(t_1 + t_2) \\Rightarrow v = \\frac{d}{t_1 + t_2}$ (1). Trong thời gian $t_1$ tín hiệu phát truyền được một đoạn $d_1 = u t_1$, trong thời gian $t_2$ tín hiệu phản hồi truyền được một đoạn $d_2 = u t_2$. Vì $d = d_1 - d_2 = u(t_1 - t_2)$ (2). Từ (1) và (2) $\\Rightarrow v = u\\frac{t_1 - t_2}{t_1 + t_2}$. Cách 2: Độ dịch chuyển của tàu ngầm từ khi phát tín hiệu âm tới khi nhận được tín hiệu là: $\\vec{d} = \\vec{v}(t_1 + t_2) \\Rightarrow v = \\frac{d}{t_1 + t_2}$. Độ dịch chuyển của tín hiệu âm từ khi được phát ra từ tàu tới khi phản hồi về tàu là $\\vec{d}' = \\vec{d}_1 + \\vec{d}_2$, trong đó $\\vec{d}_1$ là độ dịch chuyển của tín hiệu phát: $\\vec{d}_1 = \\vec{u} \\cdot t_1$; $\\vec{d}_2$ là độ dịch chuyển của tín hiệu phản hồi: $\\vec{d}_2 = \\vec{u} \\cdot t_2$ (dấu \"-\" vì tín hiệu phản hồi chuyển động ngược chiều với tín hiệu phát). $d' = u t_1 - u t_2 \\Rightarrow d' = u(t_1 - t_2)$. Hình trên cho thấy $\\vec{d}' = \\vec{d} \\Rightarrow d = u(t_1 - t_2)$ (2). Từ (1) và (2) $\\Rightarrow v = u\\frac{t_1 - t_2}{t_1 + t_2}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ lúc phát tín hiệu đến lúc nhận lại, độ dịch chuyển của tàu bằng độ dịch chuyển của tín hiệu (đi xuống rồi quay lên), nên $v(t_1 + t_2) = u(t_1 - t_2)$.",
+      "final_answer": "$v = u\\,\\frac{t_1 - t_2}{t_1 + t_2}$.",
+      "strategy_steps": [
+        "Bước 1: Viết độ dịch chuyển của tàu trong thời gian $t_1 + t_2$.",
+        "Bước 2: Viết độ dịch chuyển của tín hiệu đi xuống và phản hồi, lưu ý hai chiều ngược nhau.",
+        "Bước 3: Cho hai độ dịch chuyển bằng nhau.",
+        "Bước 4: Rút $v$ theo $u$, $t_1$, $t_2$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "So sánh độ dịch chuyển của tàu và của tín hiệu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Độ dịch chuyển của tàu",
+              "expected_outcome": "Trong thời gian $t_1 + t_2$ tàu lặn sâu $d = v(t_1 + t_2)$ nên $v = \\frac{d}{t_1 + t_2}$ (1).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Độ dịch chuyển của tín hiệu",
+              "expected_outcome": "Tín hiệu phát đi quãng $u t_1$, phản hồi $u t_2$ ngược chiều nên độ dịch chuyển $d' = u t_1 - u t_2 = u(t_1 - t_2)$, và $d' = d$ (2).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kết luận",
+              "expected_outcome": "Từ (1) và (2): $v = u\\frac{t_1 - t_2}{t_1 + t_2}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cộng hai quãng $u t_1 + u t_2$ mà không xét hai chiều ngược nhau.",
+        "Không nhận ra độ dịch chuyển của tàu bằng độ dịch chuyển của tín hiệu.",
+        "Viết $v = u\\frac{t_1 + t_2}{t_1 - t_2}$ (đảo tử và mẫu)."
+      ]
+    }
+  }
+]

@@ -1,0 +1,424 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B17_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 17: Dấu của tam thức bậc hai",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-21-trang-18-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Dấu của tam thức bậc hai",
+        "Định lí về dấu của tam thức bậ",
+        "xét dấu tam thức bậc hai",
+        "bất phương trình bậc hai",
+        "định lí dấu tam thức"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 17: Dấu của tam thức bậc hai. Đề bài: Xét dấu các tam thức bậc hai sau: a) f(x) = –x^2 + 6x + 7; b) g(x) = 3x^2 – 2x + 2; c) h(x) = –16x^2 + 24x – 9; d) k(x) = 2x^2 – 6x + 1.. Khái niệm/Phương pháp: Định lí về dấu của tam thức bậc hai phụ thuộc vào dấu của hệ số a và biệt thức Δ."
+    },
+    "raw_data": {
+      "raw_problem": "Xét dấu các tam thức bậc hai sau:\na) f(x) = –x^2 + 6x + 7;\nb) g(x) = 3x^2 – 2x + 2;\nc) h(x) = –16x^2 + 24x – 9;\nd) k(x) = 2x^2 – 6x + 1.",
+      "official_solution": "a) Tam thức f(x) = –x^2 + 6x + 7 có a = –1 < 0. Phương trình –x^2 + 6x + 7 = 0 có Δ = 6^2 – 4.(-1).7 = 64 > 0 nên có hai nghiệm phân biệt x_1 = -1; x_2 = 7. Do đó f(x) < 0 với x ∈ (-∞; -1) ∪ (7; +∞) và f(x) > 0 với x ∈ (-1; 7).\nb) Tam thức g(x) = 3x^2 – 2x + 2 có a = 3 > 0. Phương trình 3x^2 – 2x + 2 = 0 có Δ = (-2)^2 – 4.3.2 = -20 < 0. Do đó g(x) > 0 với mọi x ∈ ℝ.\nc) Tam thức h(x) = –16x^2 + 24x – 9 có a = –16 < 0. Phương trình –16x^2 + 24x – 9 = 0 có Δ = 24^2 – 4.(-16).(-9) = 0, có nghiệm kép x = 3/4. Do đó h(x) < 0 với mọi x ∈ ℝ \\ {3/4} và h(x) = 0 tại x = 3/4.\nd) Tam thức k(x) = 2x^2 – 6x + 1 có a = 2 > 0. Phương trình 2x^2 – 6x + 1 = 0 có Δ = (-6)^2 – 4.2.1 = 28 > 0 nên có hai nghiệm phân biệt x_1 = (3 - √7)/2; x_2 = (3 + √7)/2. Do đó k(x) < 0 với x ∈ ((3 - √7)/2; (3 + √7)/2) và k(x) > 0 với x ∈ (-∞; (3 - √7)/2) ∪ ((3 + √7)/2; +∞)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lí về dấu của tam thức bậc hai phụ thuộc vào dấu của hệ số a và biệt thức Δ",
+      "final_answer": "$a)$ $f(x) < 0$ khi $x \\in (-\\infty; -1) \\cup (7; +\\infty)$, $f(x) > 0$ khi $x \\in (-1; 7)$; $b)$ $g(x) > 0, \\forall x \\in \\mathbb{R}$; $c)$ $h(x) < 0, \\forall x \\ne \\frac{3}{4}$, $h\\left(\\frac{3}{4}\\right) = 0$; $d)$ $k(x) < 0$ khi $x \\in \\left(\\frac{3-\\sqrt{7}}{2}; \\frac{3+\\sqrt{7}}{2}\\right)$, $k(x) > 0$ khi $x \\in \\left(-\\infty; \\frac{3-\\sqrt{7}}{2}\\right) \\cup \\left(\\frac{3+\\sqrt{7}}{2}; +\\infty\\right)$",
+      "strategy_steps": [
+        "Xác định hệ số a và tính biệt thức Δ (hoặc nghiệm) của từng tam thức bậc hai",
+        "Áp dụng quy tắc xét dấu tam thức bậc hai (cùng dấu a ngoài khoảng hai nghiệm, trái dấu a trong khoảng hai nghiệm khi Δ > 0; luôn cùng dấu a khi Δ < 0 hoặc Δ = 0)"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng định lí về dấu của tam thức bậc hai",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Xét f(x) = -x^2 + 6x + 7 có a = -1 < 0, nghiệm x = -1 và x = 7; kết luận khoảng dấu của f(x)",
+              "sub_points": 0.25
+            },
+            {
+              "step_description": "Ý b: Xét g(x) = 3x^2 - 2x + 2 có a = 3 > 0, Δ = -20 < 0; kết luận g(x) > 0 với mọi x thuộc R",
+              "sub_points": 0.25
+            },
+            {
+              "step_description": "Ý c: Xét h(x) = -16x^2 + 24x - 9 có a = -16 < 0, Δ = 0, nghiệm kép x = 3/4; kết luận h(x) < 0 với x khác 3/4 và h(3/4) = 0",
+              "sub_points": 0.25
+            },
+            {
+              "step_description": "Ý d: Xét k(x) = 2x^2 - 6x + 1 có a = 2 > 0, nghiệm x = (3 ± √7)/2; kết luận khoảng dấu của k(x)",
+              "sub_points": 0.25
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm dấu 'trong trái ngoài cùng' khi xét tam thức có hai nghiệm phân biệt",
+        "Quên xét trường hợp tam thức bằng 0 tại nghiệm kép ở câu c"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B17_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 17: Dấu của tam thức bậc hai",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-22-trang-18-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Dấu của tam thức bậc hai",
+        "Giải bất phương trình bậc hai ",
+        "xét dấu tam thức bậc hai",
+        "bất phương trình bậc hai",
+        "định lí dấu tam thức"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 17: Dấu của tam thức bậc hai. Đề bài: Giải các bất phương trình sau: a) 3x^2 – 36x + 108 > 0; b) –x^2 + 2x – 2 ≥ 0; c) x^4 – 3x^2 + 2 ≤ 0; d) 1/(x^2 – x + 1) ≤ 1/(2x^2 + x + 2).. Khái niệm/Phương pháp: Giải bất phương trình bậc hai và bất phương trình quy về bậc hai bằng cách xét dấu tam thức."
+    },
+    "raw_data": {
+      "raw_problem": "Giải các bất phương trình sau:\na) 3x^2 – 36x + 108 > 0;\nb) –x^2 + 2x – 2 ≥ 0;\nc) x^4 – 3x^2 + 2 ≤ 0;\nd) 1/(x^2 – x + 1) ≤ 1/(2x^2 + x + 2).",
+      "official_solution": "a) Tam thức f(x) = 3x^2 – 36x + 108 có a = 3 > 0, Δ = (-36)^2 – 4.3.108 = 0, có nghiệm kép x = 6. Do đó f(x) > 0 với x ∈ ℝ \\ {6}. Tập nghiệm S = ℝ \\ {6}.\nb) Tam thức f(x) = –x^2 + 2x – 2 có a = -1 < 0, Δ = 2^2 – 4.(-1).(-2) = -4 < 0. Do đó f(x) < 0 với mọi x ∈ ℝ. Tập nghiệm S = ∅.\nc) Đặt t = x^2 (t ≥ 0), bất phương trình trở thành t^2 – 3t + 2 ≤ 0. Tam thức f(t) có nghiệm t = 1, t = 2 và a = 1 > 0 nên t^2 – 3t + 2 ≤ 0 ⇔ 1 ≤ t ≤ 2 (thỏa mãn t ≥ 0). Khi đó 1 ≤ x^2 ≤ 2 ⇔ x ∈ [-√2; -1] ∪ [1; √2]. Tập nghiệm S = [-√2; -1] ∪ [1; √2].\nd) x^2 – x + 1 > 0 với mọi x (do a = 1 > 0, Δ = -3 < 0) và 2x^2 + x + 2 > 0 với mọi x (do a = 2 > 0, Δ = -15 < 0). Do cả hai mẫu đều dương với mọi x ∈ ℝ, bất phương trình tương đương: 2x^2 + x + 2 ≤ x^2 – x + 1 ⇔ x^2 + 2x + 1 ≤ 0 ⇔ (x + 1)^2 ≤ 0 ⇔ x + 1 = 0 ⇔ x = -1. Tập nghiệm S = {-1}."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giải bất phương trình bậc hai và bất phương trình quy về bậc hai bằng cách xét dấu tam thức",
+      "final_answer": "$a)$ $S = \\mathbb{R} \\setminus \\{6\\}$; $b)$ $S = \\emptyset$; $c)$ $S = [-\\sqrt{2}; -1] \\cup [1; \\sqrt{2}]$; $d)$ $S = \\{-1\\}$",
+      "strategy_steps": [
+        "Xét dấu tam thức bậc hai tương ứng của từng bất phương trình",
+        "Với bất phương trình trùng phương, đặt ẩn phụ $t = x^2 \\ge 0$",
+        "Với bất phương trình chứa mẫu, nhận xét mẫu luôn dương trên $\\mathbb{R}$ để quy đồng khử mẫu"
+      ],
+      "methods": [
+        {
+          "method_name": "Xét dấu tam thức bậc hai và biến đổi tương đương",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Xét tam thức có a = 3 > 0, Δ = 0, nghiệm kép x = 6; kết luận tập nghiệm S = ℝ \\ {6}",
+              "sub_points": 0.25
+            },
+            {
+              "step_description": "Ý b: Xét tam thức có a = -1 < 0, Δ = -4 < 0 nên luôn âm; kết luận tập nghiệm S = ∅",
+              "sub_points": 0.25
+            },
+            {
+              "step_description": "Ý c: Đặt t = x^2 ≥ 0, giải được 1 ≤ t ≤ 2; giải 1 ≤ x^2 ≤ 2 ra S = [-√2; -1] ∪ [1; √2]",
+              "sub_points": 0.25
+            },
+            {
+              "step_description": "Ý d: Chứng minh hai mẫu số luôn dương với mọi x ∈ ℝ, quy đồng khử mẫu được (x + 1)^2 ≤ 0; kết luận S = {-1}",
+              "sub_points": 0.25
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ở câu a, kết luận nhầm là S = ℝ (bỏ quên điều kiện x khác 6 để f(x) > 0)",
+        "Ở câu c, chỉ giải ra 1 ≤ x ≤ √2 mà quên khoảng nghiệm âm [-√2; -1]",
+        "Ở câu d, vội vàng nhân chéo khi chưa chứng minh hai mẫu dương"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B17_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 17: Dấu của tam thức bậc hai",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-23-trang-18-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Dấu của tam thức bậc hai",
+        "Điều kiện về dấu của nghiệm ph",
+        "xét dấu tam thức bậc hai",
+        "bất phương trình bậc hai",
+        "định lí dấu tam thức"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 17: Dấu của tam thức bậc hai. Đề bài: Tìm các giá trị của tham số m để phương trình x^2 – 2(m – 1)x + 4m^2 – m = 0 a) có hai nghiệm phân biệt; b) có hai nghiệm trái dấu.. Khái niệm/Phương pháp: Điều kiện về dấu của nghiệm phương trình bậc hai (hai nghiệm phân biệt: Δ > 0; hai nghiệm trái dấu: a.c < 0)."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm các giá trị của tham số m để phương trình x^2 – 2(m – 1)x + 4m^2 – m = 0\na) có hai nghiệm phân biệt;\nb) có hai nghiệm trái dấu.",
+      "official_solution": "Phương trình có a = 1 > 0, Δ' = [-(m - 1)]^2 - 1.(4m^2 - m) = m^2 - 2m + 1 - 4m^2 + m = -3m^2 - m + 1.\na) Phương trình có hai nghiệm phân biệt ⇔ Δ' > 0 ⇔ -3m^2 - m + 1 > 0. Tam thức có a = -3 < 0 và hai nghiệm m = (-1 ± √13)/6. Do đó -3m^2 - m + 1 > 0 ⇔ (-1 - √13)/6 < m < (-1 + √13)/6.\nb) Phương trình có hai nghiệm trái dấu ⇔ a.c < 0 ⇔ 1.(4m^2 - m) < 0 ⇔ 4m^2 - m < 0. Tam thức 4m^2 - m có a = 4 > 0 và hai nghiệm m = 0; m = 1/4. Do đó 4m^2 - m < 0 ⇔ 0 < m < 1/4."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện về dấu của nghiệm phương trình bậc hai (hai nghiệm phân biệt: Δ > 0; hai nghiệm trái dấu: a.c < 0)",
+      "final_answer": "$a)$ $\\frac{-1-\\sqrt{13}}{6} < m < \\frac{-1+\\sqrt{13}}{6}$; $b)$ $0 < m < \\frac{1}{4}$",
+      "strategy_steps": [
+        "Tính biệt thức Δ' của phương trình bậc hai theo m",
+        "Ý a: Thiết lập điều kiện Δ' > 0 và giải bất phương trình bậc hai theo m",
+        "Ý b: Thiết lập điều kiện a.c < 0 và giải bất phương trình bậc hai theo m"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng biệt thức Δ' và định lí Viète/dấu của a.c",
+          "checkpoints": [
+            {
+              "step_description": "Tính đúng Δ' = -3m^2 - m + 1",
+              "sub_points": 0.25
+            },
+            {
+              "step_description": "Ý a: Đặt điều kiện Δ' > 0, tìm được nghiệm tam thức và kết luận (-1 - √13)/6 < m < (-1 + √13)/6",
+              "sub_points": 0.35
+            },
+            {
+              "step_description": "Ý b: Đặt điều kiện a.c < 0 ⇔ 4m^2 - m < 0, kết luận 0 < m < 1/4",
+              "sub_points": 0.4
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai dấu trong biểu thức Δ'",
+        "Ở câu b, đặt thừa hoặc thiếu điều kiện (chỉ cần a.c < 0 là đủ đảm bảo Δ > 0)"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B17_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 17: Dấu của tam thức bậc hai",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-24-trang-18-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Dấu của tam thức bậc hai",
+        "Điều kiện để tam thức bậc hai ",
+        "xét dấu tam thức bậc hai",
+        "bất phương trình bậc hai",
+        "định lí dấu tam thức"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 17: Dấu của tam thức bậc hai. Đề bài: Tìm các giá trị của tham số m để a) –x^2 + (m + 1)x – 2m + 1 ≤ 0, ∀x ∈ ℝ; b) x^2 – (2m + 1)x + m + 2 > 0, ∀x ∈ ℝ.. Khái niệm/Phương pháp: Điều kiện để tam thức bậc hai không đổi dấu trên ℝ (f(x) ≤ 0 khi a < 0, Δ ≤ 0; f(x) > 0 khi a > 0, Δ < 0)."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm các giá trị của tham số m để\na) –x^2 + (m + 1)x – 2m + 1 ≤ 0, ∀x ∈ ℝ;\nb) x^2 – (2m + 1)x + m + 2 > 0, ∀x ∈ ℝ.",
+      "official_solution": "a) Tam thức f(x) = –x^2 + (m + 1)x – 2m + 1 có a = -1 < 0. f(x) ≤ 0 với mọi x ∈ ℝ ⇔ Δ ≤ 0. Ta có Δ = (m + 1)^2 – 4.(-1).(-2m + 1) = m^2 + 2m + 1 – 8m + 4 = m^2 – 6m + 5. Δ ≤ 0 ⇔ m^2 – 6m + 5 ≤ 0 ⇔ 1 ≤ m ≤ 5.\nb) Tam thức f(x) = x^2 – (2m + 1)x + m + 2 có a = 1 > 0. f(x) > 0 với mọi x ∈ ℝ ⇔ Δ < 0. Ta có Δ = [-(2m + 1)]^2 – 4.1.(m + 2) = 4m^2 + 4m + 1 – 4m – 8 = 4m^2 – 7. Δ < 0 ⇔ 4m^2 – 7 < 0 ⇔ -√7/2 < m < √7/2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện để tam thức bậc hai không đổi dấu trên ℝ (f(x) ≤ 0 khi a < 0, Δ ≤ 0; f(x) > 0 khi a > 0, Δ < 0)",
+      "final_answer": "$a)$ $1 \\le m \\le 5$; $b)$ $-\\frac{\\sqrt{7}}{2} < m < \\frac{\\sqrt{7}}{2}$",
+      "strategy_steps": [
+        "Ý a: Nhận diện a = -1 < 0, điều kiện f(x) ≤ 0, ∀x ∈ ℝ là Δ ≤ 0; tính Δ và giải bất phương trình theo m",
+        "Ý b: Nhận diện a = 1 > 0, điều kiện f(x) > 0, ∀x ∈ ℝ là Δ < 0; tính Δ và giải bất phương trình theo m"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng định lí về dấu của tam thức bậc hai trên toàn trục số",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Xác định điều kiện Δ ≤ 0, tính Δ = m^2 - 6m + 5; giải m^2 - 6m + 5 ≤ 0 được 1 ≤ m ≤ 5",
+              "sub_points": 0.5
+            },
+            {
+              "step_description": "Ý b: Xác định điều kiện Δ < 0, tính Δ = 4m^2 - 7; giải 4m^2 - 7 < 0 được -√7/2 < m < √7/2",
+              "sub_points": 0.5
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lẫn lộn giữa dấu '=' trong Δ: f(x) ≤ 0 thì Δ ≤ 0, còn f(x) > 0 thì Δ < 0 (không có dấu bằng)",
+        "Khai triển sai biểu thức Δ"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B17_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 17: Dấu của tam thức bậc hai",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-25-trang-18-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Dấu của tam thức bậc hai",
+        "Ứng dụng giải bất phương trình",
+        "xét dấu tam thức bậc hai",
+        "bất phương trình bậc hai",
+        "định lí dấu tam thức"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 17: Dấu của tam thức bậc hai. Đề bài: Một công ty đồ gia dụng sản xuất bình đựng nước thấy rằng khi đơn giá của bình đựng nước là x nghìn đồng thì doanh thu R (tính theo đơn vị nghìn đồng). Khái niệm/Phương pháp: Ứng dụng giải bất phương trình bậc hai vào bài toán kinh tế (doanh thu)."
+    },
+    "raw_data": {
+      "raw_problem": "Một công ty đồ gia dụng sản xuất bình đựng nước thấy rằng khi đơn giá của bình đựng nước là x nghìn đồng thì doanh thu R (tính theo đơn vị nghìn đồng) sẽ là R(x) = –560x^2 + 50 000x.\na) Theo mô hình doanh thu này, thì đơn giá nào là quá cao dẫn đến doanh thu từ việc bán bình đựng nước bằng 0 (tức là sẽ không có người mua)?\nb) Với khoảng đơn giá nào của bình đựng nước thì doanh thu từ việc bán bình đựng nước vượt mức 1 tỉ đồng?",
+      "official_solution": "a) Đơn giá của bình đựng nước là x nghìn đồng (x > 0). Doanh thu bằng 0 tức là R(x) = 0 ⇔ –560x^2 + 50 000x = 0 ⇔ x = 0 (loại) hoặc x ≈ 89 (thỏa mãn). Vậy theo mô hình đã cho, với đơn giá 89 nghìn đồng thì công ty sẽ không có doanh thu.\nb) Doanh thu vượt mức 1 tỉ đồng (1 000 000 nghìn đồng) tức là R(x) > 1 000 000 ⇔ –560x^2 + 50 000x – 1 000 000 > 0. Phương trình –560x^2 + 50 000x – 1 000 000 = 0 có a = -560 < 0 và Δ' = 25 000^2 – (-560).(-1 000 000) = 65 000 000 > 0, hai nghiệm phân biệt x_1 ≈ 59,04 và x_2 ≈ 30,25. Do đó –560x^2 + 50 000x – 1 000 000 > 0 ⇔ 30,25 < x < 59,04 hay khoảng đơn giá từ 31 nghìn đồng đến 59 nghìn đồng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng giải bất phương trình bậc hai vào bài toán kinh tế (doanh thu)",
+      "final_answer": "$a)$ Đơn giá xấp xỉ $89$ nghìn đồng; $b)$ Đơn giá trong khoảng từ $31$ nghìn đồng đến $59$ nghìn đồng (hoặc $30{,}25 < x < 59{,}04$ nghìn đồng)",
+      "strategy_steps": [
+        "Ý a: Giải phương trình R(x) = 0 với điều kiện x > 0 để tìm đơn giá quá cao",
+        "Ý b: Đổi đơn vị 1 tỉ đồng = 1 000 000 nghìn đồng, thiết lập và giải bất phương trình R(x) > 1 000 000"
+      ],
+      "methods": [
+        {
+          "method_name": "Giải phương trình và bất phương trình bậc hai mô hình hóa doanh thu",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Thiết lập phương trình -560x^2 + 50000x = 0; giải được x ≈ 89 nghìn đồng (loại nghiệm x = 0)",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Ý b: Đổi 1 tỉ đồng = 1 000 000 nghìn đồng; thiết lập bất phương trình -560x^2 + 50000x - 1000000 > 0",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Ý b: Tìm hai nghiệm của tam thức x ≈ 30,25 và x ≈ 59,04; kết luận khoảng đơn giá từ 31 nghìn đồng đến 59 nghìn đồng",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đổi đơn vị 1 tỉ đồng sang 1 000 000 nghìn đồng (giữ nguyên số 1 hoặc 1 000 000 000)",
+        "Không loại nghiệm x = 0 ở câu a"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B17_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 17: Dấu của tam thức bậc hai",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-26-trang-18-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Dấu của tam thức bậc hai",
+        "Ứng dụng bất phương trình bậc ",
+        "xét dấu tam thức bậc hai",
+        "bất phương trình bậc hai",
+        "định lí dấu tam thức"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 17: Dấu của tam thức bậc hai. Đề bài: Một viên đạn pháo được bắn ra khỏi nòng pháo với vận tốc ban đầu 500 m/s, hợp với phương ngang một góc bằng 45°. Biết rằng khi bỏ qua sức cản của khôn. Khái niệm/Phương pháp: Ứng dụng bất phương trình bậc hai vào bài toán quỹ đạo chuyển động ném xiên trong Vật lí."
+    },
+    "raw_data": {
+      "raw_problem": "Một viên đạn pháo được bắn ra khỏi nòng pháo với vận tốc ban đầu 500 m/s, hợp với phương ngang một góc bằng 45°. Biết rằng khi bỏ qua sức cản của không khí, quỹ đạo chuyển động của một vật ném xiên sẽ tuân theo phương trình: y = (-g / (2.v_0^2.cos^2 α)) x^2 + x tan α, trong đó x là khoảng cách (tính bằng mét) vật bay được theo phương ngang, vận tốc ban đầu v_0 của vật hợp với phương ngang một góc α và g = 9,8 m/s^2 là gia tốc trọng trường.\na) Viết phương trình chuyển động của viên đạn.\nb) Để viên đạn bay qua một ngọn núi cao 4 000 mét thì khẩu pháo phải đặt cách chân núi một khoảng cách bao xa?",
+      "official_solution": "a) Với g = 9,8 m/s^2, v_0 = 500 m/s, α = 45°: cos 45° = √2/2 ⇒ cos^2 45° = 1/2; tan 45° = 1. Ta có 2.v_0^2.cos^2 α = 2 . 500^2 . (1/2) = 250 000. Phương trình chuyển động của viên đạn là: y = (-9,8 / 250 000) x^2 + x (hay y = -3,92.10^-5 x^2 + x).\nb) Để viên đạn bay qua ngọn núi cao 4 000 m thì y > 4 000 ⇔ (-9,8 / 250 000) x^2 + x > 4 000 ⇔ (-9,8 / 250 000) x^2 + x – 4 000 > 0. Phương trình bậc hai (-9,8 / 250 000) x^2 + x – 4 000 = 0 có hai nghiệm phân biệt x_1 ≈ 20 543; x_2 ≈ 4 967. Vì a < 0 nên bất phương trình có nghiệm 4 967 < x < 20 543. Vậy khẩu pháo phải đặt cách chân núi trong khoảng từ 4 967 m đến 20 543 m."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng bất phương trình bậc hai vào bài toán quỹ đạo chuyển động ném xiên trong Vật lí",
+      "final_answer": "$a)$ $y = -\\frac{9{,}8}{250\\,000}x^2 + x$; $b)$ Khoảng cách từ khẩu pháo đến chân núi từ $4\\,967\\text{ m}$ đến $20\\,543\\text{ m}$",
+      "strategy_steps": [
+        "Ý a: Thay các giá trị $v_0 = 500$, $\\alpha = 45^\\circ$, $g = 9{,}8$ vào công thức để lập phương trình quỹ đạo $y(x)$",
+        "Ý b: Đặt điều kiện đạn bay qua đỉnh núi $y > 4\\,000$, giải bất phương trình bậc hai tìm khoảng giá trị của khoảng cách $x$"
+      ],
+      "methods": [
+        {
+          "method_name": "Lập hàm số quỹ đạo và giải bất phương trình bậc hai",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Thay số đúng: 2.v_0^2.cos^2 45° = 250 000 và tan 45° = 1; viết đúng y = (-9,8/250000)x^2 + x",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Ý b: Thiết lập bất phương trình (-9,8/250000)x^2 + x - 4000 > 0",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Ý b: Giải phương trình bậc hai tìm hai nghiệm x ≈ 4967 và x ≈ 20543; kết luận khoảng cách từ 4 967 m đến 20 543 m",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai mẫu số khi tính cos^2(45°)",
+        "Nhầm bất phương trình y > 4000 thành phương trình y = 4000 và chỉ đưa ra hai giá trị biên mà không lấy khoảng nghiệm"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B17_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 17: Dấu của tam thức bậc hai",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-27-trang-19-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Dấu của tam thức bậc hai",
+        "Sử dụng định lí dấu tam thức b",
+        "xét dấu tam thức bậc hai",
+        "bất phương trình bậc hai",
+        "định lí dấu tam thức"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 17: Dấu của tam thức bậc hai. Đề bài: Cho a, b, c là độ dài ba cạnh của một tam giác. Chứng minh rằng: b^2x^2 – (b^2 + c^2 – a^2)x + c^2 > 0, ∀x ∈ ℝ.. Khái niệm/Phương pháp: Sử dụng định lí dấu tam thức bậc hai kết hợp bất đẳng thức tam giác để chứng minh bất đẳng thức."
+    },
+    "raw_data": {
+      "raw_problem": "Cho a, b, c là độ dài ba cạnh của một tam giác. Chứng minh rằng:\nb^2x^2 – (b^2 + c^2 – a^2)x + c^2 > 0, ∀x ∈ ℝ.",
+      "official_solution": "Vì a, b, c là độ dài ba cạnh của một tam giác nên a, b, c > 0.\nCoi f(x) = b^2x^2 – (b^2 + c^2 – a^2)x + c^2 là tam thức bậc hai ẩn x có hệ số A = b^2 > 0 (do b > 0).\nXét biệt thức Δ:\nΔ = [– (b^2 + c^2 – a^2)]^2 – 4.b^2.c^2\n= (b^2 + c^2 – a^2)^2 – (2bc)^2\n= (b^2 + c^2 – a^2 – 2bc)(b^2 + c^2 – a^2 + 2bc)\n= [(b – c)^2 – a^2][(b + c)^2 – a^2]\n= (b – c – a)(b – c + a)(b + c – a)(b + c + a).\nVì a, b, c là độ dài ba cạnh của tam giác, áp dụng bất đẳng thức tam giác ta có:\na + b – c > 0,\nb + c – a > 0,\nb + c + a > 0,\nvà b – c – a = b – (c + a) < 0.\nDo đó tích gồm một thừa số âm và ba thừa số dương nên Δ < 0.\nVì A = b^2 > 0 và Δ < 0 nên f(x) > 0 với mọi x ∈ ℝ (điều phải chứng minh)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sử dụng định lí dấu tam thức bậc hai kết hợp bất đẳng thức tam giác để chứng minh bất đẳng thức",
+      "final_answer": "Đã chứng minh $b^2x^2 - (b^2 + c^2 - a^2)x + c^2 > 0, \\forall x \\in \\mathbb{R}$ nhờ hệ số $A = b^2 > 0$ và $\\Delta < 0$",
+      "strategy_steps": [
+        "Xem vế trái là tam thức bậc hai f(x) có hệ số của x^2 là A = b^2 > 0",
+        "Phân tích biệt thức Δ thành nhân tử bằng hằng đẳng thức hiệu hai bình phương",
+        "Áp dụng bất đẳng thức tam giác để xét dấu từng thừa số và suy ra Δ < 0",
+        "Kết luận f(x) > 0 với mọi x thuộc ℝ theo định lí về dấu của tam thức bậc hai"
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích biệt thức Δ thành nhân tử và dùng bất đẳng thức tam giác",
+          "checkpoints": [
+            {
+              "step_description": "Xác định hệ số A = b^2 > 0 và biểu thức biệt thức Δ = (b^2 + c^2 - a^2)^2 - 4b^2 c^2",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Phân tích Δ = (b - c - a)(b - c + a)(b + c - a)(b + c + a)",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Sử dụng bất đẳng thức tam giác chứng minh Δ < 0; kết luận tam thức luôn dương trên ℝ",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Khai triển bình phương thông thường thay vì dùng hằng đẳng thức hiệu hai bình phương gây phức tạp hóa biểu thức",
+        "Quên khẳng định hệ số A = b^2 > 0 trước khi kết luận dấu của f(x)"
+      ]
+    }
+  }
+]

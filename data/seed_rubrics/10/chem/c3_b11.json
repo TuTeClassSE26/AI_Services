@@ -1,0 +1,621 @@
+[
+  {
+    "id": "HOAHOC_10_SBT_C03_B11_001",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 11: Liên kết ion",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-11-1-trang-30-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Liên kết ion được tạo thành giữa hai nguyên tử bằng",
+      "options": {
+        "A": "một hay nhiều cặp electron dùng chung.",
+        "B": "một hay nhiều cặp electron dùng chung chỉ do một nguyên tử đóng góp.",
+        "C": "lực hút tĩnh điện giữa các ion mang điện tích trái dấu.",
+        "D": "một hay nhiều cặp electron dùng chung và các cặp electron này lệch về nguyên tử có độ âm điện lớn hơn."
+      },
+      "official_solution": "Đáp án đúng là: C\nLiên kết ion là liên kết hóa học được hình thành bởi lực hút tĩnh điện giữa các ion mang điện tích trái dấu (cation và anion)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bản chất của liên kết ion",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: lực hút tĩnh điện giữa các ion mang điện tích trái dấu.",
+      "explanation": "Liên kết ion là liên kết hóa học được hình thành do lực hút tĩnh điện giữa các ion mang điện tích trái dấu (cation kim loại và anion phi kim). Các phương án A, B, D là các dạng liên kết cộng hóa trị.",
+      "common_pitfalls": "Nhầm lẫn cơ chế lực hút tĩnh điện của liên kết ion với cơ chế dùng chung electron của liên kết cộng hóa trị."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B11_002",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 11: Liên kết ion",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-11-2-trang-30-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Liên kết ion là loại liên kết hóa học được hình thành nhờ lực hút tĩnh điện giữa các phần tử nào sau đây?",
+      "options": {
+        "A": "cation và anion",
+        "B": "các anion",
+        "C": "cation và electron tự do",
+        "D": "electron và hạt nhân nguyên tử."
+      },
+      "official_solution": "Đáp án đúng là: A\nLiên kết ion là loại liên kết hóa học được hình thành nhờ lực hút tĩnh điện giữa cation (ion dương) và anion (ion âm)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các phần tử tham gia liên kết ion",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: cation và anion",
+      "explanation": "Lực hút tĩnh điện trong liên kết ion xảy ra giữa các ion mang điện tích trái dấu, tức là giữa cation (ion dương) và anion (ion âm). Cation và electron tự do là liên kết kim loại.",
+      "common_pitfalls": "Nhầm sang liên kết kim loại (phương án C)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B11_003",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 11: Liên kết ion",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-11-3-trang-30-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Biểu diễn sự tạo thành ion nào sau đây đúng?",
+      "options": {
+        "A": "Na + 1e → Na^+",
+        "B": "Cl_2 → 2Cl^- + 2e",
+        "C": "O_2 + 2e → 2O^{2-}",
+        "D": "Al → Al^{3+} + 3e"
+      },
+      "official_solution": "Đáp án đúng là: D\n- Kim loại nhường electron: Al → Al^{3+} + 3e (đúng).\n- Na nhường 1e: Na → Na^+ + 1e (A viết Na + 1e → Na^+ là sai).\n- Phi kim nhận electron: Cl_2 + 2e → 2Cl^- (B viết Cl_2 → 2Cl^- + 2e là sai); O_2 + 4e → 2O^{2-} (C viết O_2 + 2e → 2O^{2-} là sai về bảo toàn điện tích)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình biểu diễn sự hình thành ion dương (nhường electron) và ion âm (nhận electron)",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Al → Al^{3+} + 3e",
+      "explanation": "Nguyên tử kim loại nhường electron để tạo thành cation: $M \\rightarrow M^{n+} + ne$. Với Aluminium: $Al \\rightarrow Al^{3+} + 3e$. Phương án A, B, C đều viết sai vị trí hoặc số lượng electron trao đổi.",
+      "common_pitfalls": "Viết nhầm quá trình nhường electron thành dấu cộng bên vế trái ($Na + 1e \\rightarrow Na^+$)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B11_004",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 11: Liên kết ion",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-11-4-trang-30-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Số electron và số proton trong ion NH_4^+ là",
+      "options": {
+        "A": "11 electron và 11 proton.",
+        "B": "10 electron và 11 proton.",
+        "C": "11 electron và 10 proton.",
+        "D": "11 electron và 12 proton."
+      },
+      "official_solution": "Đáp án đúng là: B\nTrong ion NH_4^+:\n- Số proton = Z_N + 4 * Z_H = 7 + 4 * 1 = 11 proton.\n- Vì ion mang điện tích +1 nên số electron = số proton - 1 = 11 - 1 = 10 electron."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính số proton và số electron trong ion đa nguyên tử (NH_4^+)",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 10 electron và 11 proton.",
+      "explanation": "Tổng số proton trong $NH_4^+$ là $7 (N) + 4 \\times 1 (H) = 11$ proton. Do cation có điện tích $+1$ (mất 1 electron so với trạng thái trung hòa), số electron là $11 - 1 = 10$ electron.",
+      "common_pitfalls": "Cộng thêm 1 electron cho cation $+1$ thay vì trừ đi 1 electron."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B11_005",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 11: Liên kết ion",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-11-5-trang-30-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cặp nguyên tử nào sau đây không tạo hợp chất dạng X_2^+Y^{2-} hoặc X^{2+}Y_2^-?",
+      "options": {
+        "A": "Na và O",
+        "B": "K và S",
+        "C": "Ca và O",
+        "D": "Ca và Cl"
+      },
+      "official_solution": "Đáp án đúng là: C\n- Na và O tạo Na_2O có dạng X_2^+ Y^{2-}.\n- K và S tạo K_2S có dạng X_2^+ Y^{2-}.\n- Ca và Cl tạo CaCl_2 có dạng X^{2+} Y_2^-.\n- Ca và O tạo hợp chất CaO có dạng X^{2+} Y^{2-} (tỉ lệ 1:1), không thuộc hai dạng trên."
+    },
+    "distilled_rubric": {
+      "core_concept": "Dạng công thức và điện tích ion của hợp chất ion",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Ca và O",
+      "explanation": "Cặp Ca và O tạo hợp chất ion $CaO$ gồm $Ca^{2+}$ và $O^{2-}$ (dạng $X^{2+}Y^{2-}$), không thuộc dạng $X_2^+Y^{2-}$ hay $X^{2+}Y_2^-$. Các cặp còn lại: Na và O tạo $Na_2O$, K và S tạo $K_2S$ (dạng $X_2^+Y^{2-}$); Ca và Cl tạo $CaCl_2$ (dạng $X^{2+}Y_2^-$).",
+      "common_pitfalls": "Đọc lướt qua đề bài không để ý dấu điện tích và chỉ số dưới của công thức dạng tổng quát."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B11_006",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 11: Liên kết ion",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-11-6-trang-30-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Tính chất nào sau đây là tính chất của hợp chất ion?",
+      "options": {
+        "A": "Hợp chất ion có nhiệt độ nóng chảy thấp.",
+        "B": "Hợp chất ion có nhiệt độ nóng chảy cao.",
+        "C": "Hợp chất ion dễ hóa lỏng",
+        "D": "Hợp chất ion có nhiệt độ sôi không xác định."
+      },
+      "official_solution": "Đáp án đúng là: B\nTính chất chung của hợp chất ion: ở điều kiện thường là chất rắn, có nhiệt độ nóng chảy và nhiệt độ sôi cao, cứng, giòn, khi tan trong nước hoặc nóng chảy thì dẫn điện tốt."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất vật lí đặc trưng của hợp chất ion",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Hợp chất ion có nhiệt độ nóng chảy cao.",
+      "explanation": "Do mạng tinh thể ion được liên kết bởi lực hút tĩnh điện rất mạnh giữa các ion trái dấu, cần cung cấp năng lượng rất lớn để phá vỡ cấu trúc tinh thể nên hợp chất ion có nhiệt độ nóng chảy và nhiệt độ sôi cao.",
+      "common_pitfalls": "Nhầm tính chất của hợp chất ion với hợp chất cộng hóa trị phân tử (vốn có nhiệt độ nóng chảy thấp và dễ bay hơi)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B11_007",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 11: Liên kết ion",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-11-7-trang-30-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các phân tử sau: HCl, NaCl, CaCl_2, AlCl_3. Phân tử có liên kết mang nhiều tính ion nhất là",
+      "options": {
+        "A": "HCl",
+        "B": "NaCl",
+        "C": "CaCl_2",
+        "D": "AlCl_3"
+      },
+      "official_solution": "Đáp án đúng là: B\nHiệu độ âm điện giữa các nguyên tử trong phân tử:\n- HCl: |2,20 - 3,16| = 0,96\n- NaCl: |0,93 - 3,16| = 2,23\n- CaCl_2: |1,00 - 3,16| = 2,16\n- AlCl_3: |1,61 - 3,16| = 1,55\nHiệu độ âm điện trong NaCl là lớn nhất (2,23) nên liên kết trong NaCl mang nhiều tính ion nhất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đánh giá mức độ phân cực và tính ion dựa vào hiệu độ âm điện",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: NaCl",
+      "explanation": "Tính ion của liên kết càng cao khi hiệu độ âm điện giữa hai nguyên tử liên kết càng lớn. Trong các chất trên, hiệu độ âm điện của $Na - Cl$ là $3,16 - 0,93 = 2,23$, lớn nhất trong dãy, nên liên kết trong NaCl mang nhiều tính ion nhất.",
+      "common_pitfalls": "Nhầm $CaCl_2$ mang nhiều tính ion hơn NaCl vì nghĩ Ca có hóa trị II."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B11_008",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 11: Liên kết ion",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-11-8-trang-31-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Dãy gồm các phân tử đều có liên kết ion là",
+      "options": {
+        "A": "Cl_2, Br_2, I_2, HCl",
+        "B": "HCl, H_2S, NaCl, N_2O",
+        "C": "Na_2O, KCl, BaCl_2, Al_2O_3",
+        "D": "MgO, H_2SO_4, H_3PO_4, HCl"
+      },
+      "official_solution": "Đáp án đúng là: C\n- A loại vì Cl_2, Br_2, I_2, HCl đều là liên kết cộng hóa trị.\n- B loại vì HCl, H_2S, N_2O có liên kết cộng hóa trị.\n- C đúng vì Na_2O, KCl, BaCl_2, Al_2O_3 đều tạo bởi kim loại điển hình và phi kim điển hình có liên kết ion.\n- D loại vì H_2SO_4, H_3PO_4, HCl có liên kết cộng hóa trị."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhận biết các hợp chất có liên kết ion tạo bởi kim loại và phi kim",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Na_2O, KCl, BaCl_2, Al_2O_3",
+      "explanation": "Tất cả các chất trong dãy C ($Na_2O, KCl, BaCl_2, Al_2O_3$) đều được tạo thành từ kim loại và phi kim điển hình, có bản chất liên kết là liên kết ion. Các dãy A, B, D đều chứa các chất chỉ có liên kết cộng hóa trị.",
+      "common_pitfalls": "Nhầm các acid như $HCl, H_2SO_4$ là hợp chất ion."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B11_009",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 11: Liên kết ion",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-11-9-trang-31-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các ion sau: K^+, Be^{2+}, Cr^{3+}, F^-, Se^{2-}, N^{3-}. Viết phương trình biểu diễn sự hình thành mỗi ion trên.",
+      "official_solution": "Phương trình biểu diễn sự hình thành các ion:\n- K → K^+ + 1e\n- Be → Be^{2+} + 2e\n- Cr → Cr^{3+} + 3e\n- F + 1e → F^-\n- Se + 2e → Se^{2-}\n- N + 3e → N^{3-}"
+    },
+    "distilled_rubric": {
+      "core_concept": "Viết phương trình nhường/nhận electron biểu diễn sự hình thành cation và anion",
+      "final_answer": "K → K^+ + 1e; Be → Be^{2+} + 2e; Cr → Cr^{3+} + 3e; F + 1e → F^-; Se + 2e → Se^{2-}; N + 3e → N^{3-}.",
+      "strategy_steps": [
+        "Xác định nguyên tử kim loại nhường số electron bằng điện tích dương để tạo cation.",
+        "Xác định nguyên tử phi kim nhận số electron bằng độ lớn điện tích âm để tạo anion."
+      ],
+      "methods": [
+        {
+          "method_name": "Viết quá trình nhường và nhận electron",
+          "checkpoints": [
+            {
+              "step_description": "Sự hình thành các cation",
+              "expected_output": "Viết đúng 3 phương trình nhường electron: $K \\rightarrow K^+ + 1e$; $Be \\rightarrow Be^{2+} + 2e$; $Cr \\rightarrow Cr^{3+} + 3e$."
+            },
+            {
+              "step_description": "Sự hình thành các anion",
+              "expected_output": "Viết đúng 3 phương trình nhận electron: $F + 1e \\rightarrow F^-$; $Se + 2e \\rightarrow Se^{2-}$; $N + 3e \\rightarrow N^{3-}$."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Viết sai dấu hoặc đặt electron sai vế (ví dụ viết $F \\rightarrow F^- + 1e$)."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B11_010",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 11: Liên kết ion",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-11-10-trang-31-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các ion sau: _{20}Ca^{2+}; _{13}Al^{3+}; _9F^-; _{16}S^{2-}; _7N^{3-}.\na) Viết cấu hình electron của mỗi ion.\nb) Mỗi cấu hình đã viết giống với cấu hình electron của nguyên tử nào?",
+      "official_solution": "a) Cấu hình electron của các ion:\n- _{20}Ca^{2+}: 1s^2 2s^2 2p^6 3s^2 3p^6\n- _{13}Al^{3+}: 1s^2 2s^2 2p^6\n- _9F^-: 1s^2 2s^2 2p^6\n- _{16}S^{2-}: 1s^2 2s^2 2p^6 3s^2 3p^6\n- _7N^{3-}: 1s^2 2s^2 2p^6\nb) - Các ion Al^{3+}, F^-, N^{3-} đều có 10 electron, có cấu hình electron giống với nguyên tử khí hiếm Neon (_{10}Ne).\n- Các ion Ca^{2+}, S^{2-} đều có 18 electron, có cấu hình electron giống với nguyên tử khí hiếm Argon (_{18}Ar)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Viết cấu hình electron của ion và so sánh với cấu hình nguyên tử khí hiếm đẳng electron",
+      "final_answer": "$a)$ Ca^{2+}, S^{2-}: 1s^2 2s^2 2p^6 3s^2 3p^6; Al^{3+}, F^-, N^{3-}: 1s^2 2s^2 2p^6; $b)$ Ca^{2+}, S^{2-} giống Ar; Al^{3+}, F^-, N^{3-} giống Ne.",
+      "strategy_steps": [
+        "Tính số electron của từng ion sau khi nhường/nhận electron.",
+        "Viết cấu hình electron hoàn chỉnh của từng ion.",
+        "Xác định nguyên tử khí hiếm có cùng số electron và cấu hình tương ứng."
+      ],
+      "methods": [
+        {
+          "method_name": "Viết cấu hình ion và đối chiếu khí hiếm",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Viết cấu hình electron của 5 ion",
+              "expected_output": "$Ca^{2+}$ và $S^{2-}$ có 18e: $1s^2 2s^2 2p^6 3s^2 3p^6$. $Al^{3+}$, $F^-$, $N^{3-}$ có 10e: $1s^2 2s^2 2p^6$."
+            },
+            {
+              "step_description": "Ý b: Đối chiếu với nguyên tử khí hiếm",
+              "expected_output": "Cấu hình của $Ca^{2+}$ và $S^{2-}$ giống nguyên tử khí hiếm Argon ($_{18}Ar$); cấu hình của $Al^{3+}$, $F^-$, $N^{3-}$ giống nguyên tử khí hiếm Neon ($_{10}Ne$)."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cộng/trừ sai electron dẫn đến viết cấu hình ion sai (như viết Al^{3+} có 16e)."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B11_011",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 11: Liên kết ion",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-11-11-trang-31-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Vì sao các hợp chất ion thường là chất rắn ở nhiệt độ phòng?",
+      "official_solution": "Các hợp chất ion thường là chất rắn ở nhiệt độ phòng vì hợp chất ion có cấu trúc mạng tinh thể ion. Trong tinh thể, các cation và anion được sắp xếp xen kẽ luân phiên tuần hoàn theo trật tự xác định và liên kết với nhau bằng lực hút tĩnh điện rất mạnh theo mọi hướng. Lực hút tĩnh điện mạnh này giữ các ion cố định tại các nút mạng, làm khoảng cách giữa các phần tử rất ngắn và khó bị phá vỡ ở nhiệt độ phòng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giải thích trạng thái rắn của hợp chất ion dựa trên cấu trúc mạng tinh thể và lực liên kết ion",
+      "final_answer": "Do có cấu trúc mạng tinh thể ion với lực hút tĩnh điện rất mạnh giữa các cation và anion đa chiều, giữ chặt các ion tại các nút mạng.",
+      "strategy_steps": [
+        "Nêu cấu trúc tinh thể ion của hợp chất ion.",
+        "Giải thích lực hút tĩnh điện mạnh giữa các ion trái dấu giữ các ion chặt chẽ tại các nút mạng ở nhiệt độ phòng."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích cấu trúc mạng tinh thể ion",
+          "checkpoints": [
+            {
+              "step_description": "Nêu cấu trúc mạng tinh thể ion",
+              "expected_output": "Hợp chất ion tồn tại dưới dạng mạng tinh thể ion gồm các cation và anion sắp xếp xen kẽ tuần hoàn trong không gian ba chiều."
+            },
+            {
+              "step_description": "Giải thích lực liên kết tĩnh điện mạnh",
+              "expected_output": "Lực hút tĩnh điện giữa các ion mang điện tích trái dấu rất lớn và không định hướng, giữ chặt các ion tại các nút mạng, do đó ở nhiệt độ phòng các hợp chất ion luôn ở thể rắn và khó nóng chảy."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ trả lời ngắn gọn 'vì có liên kết ion' mà không đề cập đến cấu trúc mạng tinh thể và lực hút tĩnh điện mạnh."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B11_012",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 11: Liên kết ion",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-11-12-trang-31-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các chất sau: K_2O, H_2O, H_2S, SO_2, NaCl, K_2S, CaF_2, HCl. Trong phân tử chất nào có liên kết ion?",
+      "official_solution": "Dựa vào hiệu độ âm điện Δχ hoặc bản chất kim loại điển hình - phi kim điển hình:\n- K_2O: |0,82 - 3,44| = 2,62 > 1,7 ⇒ liên kết ion.\n- H_2O: |2,20 - 3,44| = 1,24 < 1,7 ⇒ liên kết cộng hóa trị phân cực.\n- H_2S: |2,20 - 2,58| = 0,38 < 0,4 ⇒ liên kết cộng hóa trị không phân cực.\n- SO_2: |2,58 - 3,44| = 0,86 < 1,7 ⇒ liên kết cộng hóa trị phân cực.\n- NaCl: |0,93 - 3,16| = 2,23 > 1,7 ⇒ liên kết ion.\n- K_2S: |0,82 - 2,58| = 1,76 > 1,7 ⇒ liên kết ion.\n- CaF_2: |1,00 - 3,98| = 2,98 > 1,7 ⇒ liên kết ion.\n- HCl: |2,20 - 3,16| = 0,96 < 1,7 ⇒ liên kết cộng hóa trị phân cực.\nVậy các chất có liên kết ion trong phân tử là: K_2O, NaCl, K_2S, CaF_2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân loại liên kết ion dựa trên hiệu độ âm điện Δχ >= 1,7 hoặc cặp kim loại điển hình - phi kim",
+      "final_answer": "K_2O, NaCl, K_2S, CaF_2.",
+      "strategy_steps": [
+        "Tính hiệu độ âm điện giữa các nguyên tử trong từng hợp chất.",
+        "So sánh với mốc 1,7 (hoặc nhận diện hợp chất giữa kim loại kiềm/kiềm thổ với phi kim điển hình).",
+        "Kết luận danh sách các chất có liên kết ion."
+      ],
+      "methods": [
+        {
+          "method_name": "Đánh giá theo hiệu độ âm điện",
+          "checkpoints": [
+            {
+              "step_description": "Tính hiệu độ âm điện và phân loại",
+              "expected_output": "Các phân tử có $\\Delta \\chi \\ge 1,7$: $K_2O$ (2,62), $NaCl$ (2,23), $K_2S$ (1,76), $CaF_2$ (2,98) đều có liên kết ion. Các chất $H_2O, H_2S, SO_2, HCl$ có $\\Delta \\chi < 1,7$ là liên kết cộng hóa trị."
+            },
+            {
+              "step_description": "Kết luận danh sách hợp chất ion",
+              "expected_output": "Các chất có liên kết ion là: $K_2O, NaCl, K_2S, CaF_2$."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Xếp nhầm HCl vào nhóm liên kết ion vì HCl phân li ra ion trong nước."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B11_013",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 11: Liên kết ion",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-11-13-trang-31-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Kể ra những hợp chất ion tạo thành từ các ion sau: F^-, K^+, O^{2-}, Ca^{2+}.",
+      "official_solution": "Hợp chất ion tạo thành từ sự kết hợp giữa cation kim loại và anion phi kim sao cho tổng điện tích bằng 0:\n- K^+ kết hợp với F^-: KF (potassium fluoride)\n- K^+ kết hợp với O^{2-}: K_2O (potassium oxide)\n- Ca^{2+} kết hợp với F^-: CaF_2 (calcium fluoride)\n- Ca^{2+} kết hợp với O^{2-}: CaO (calcium oxide)\nVậy các hợp chất ion tạo thành là: KF, K_2O, CaF_2, CaO."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ghép các cation và anion tạo thành các hợp chất ion trung hòa về điện",
+      "final_answer": "KF, K_2O, CaF_2, CaO.",
+      "strategy_steps": [
+        "Ghép cation K^+ với từng anion F^- và O^{2-} đảm bảo trung hòa điện tích.",
+        "Ghép cation Ca^{2+} với từng anion F^- và O^{2-} đảm bảo trung hòa điện tích.",
+        "Liệt kê đầy đủ 4 công thức hóa học."
+      ],
+      "methods": [
+        {
+          "method_name": "Tổ hợp ion trung hòa điện tích",
+          "checkpoints": [
+            {
+              "step_description": "Các hợp chất của cation K^+",
+              "expected_output": "$K^+$ kết hợp với $F^-$ tạo $KF$; $K^+$ kết hợp với $O^{2-}$ tạo $K_2O$."
+            },
+            {
+              "step_description": "Các hợp chất của cation Ca^{2+}",
+              "expected_output": "$Ca^{2+}$ kết hợp với $F^-$ tạo $CaF_2$; $Ca^{2+}$ kết hợp với $O^{2-}$ tạo $CaO$."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Viết sai chỉ số điện tích như $KO, CaF$."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B11_014",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 11: Liên kết ion",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-11-14-trang-31-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Dùng sơ đồ để biểu diễn sự hình thành liên kết trong mỗi hợp chất ion sau đây:\na) magnesium fluoride (MgF_2);\nb) potassium fluoride (KF);\nc) sodium oxide (Na_2O);\nd) calcium oxide (CaO).",
+      "official_solution": "a) Magnesium fluoride (MgF_2):\nMg → Mg^{2+} + 2e\n2F + 2e → 2F^-\nMg^{2+} + 2F^- → MgF_2\nb) Potassium fluoride (KF):\nK → K^+ + 1e\nF + 1e → F^-\nK^+ + F^- → KF\nc) Sodium oxide (Na_2O):\n2Na → 2Na^+ + 2e\nO + 2e → O^{2-}\n2Na^+ + O^{2-} → Na_2O\nd) Calcium oxide (CaO):\nCa → Ca^{2+} + 2e\nO + 2e → O^{2-}\nCa^{2+} + O^{2-} → CaO"
+    },
+    "distilled_rubric": {
+      "core_concept": "Biểu diễn sơ đồ hình thành liên kết ion qua các giai đoạn nhường e, nhận e và hút tĩnh điện",
+      "final_answer": "$a)$ Mg + 2F → Mg^{2+} + 2F^- → MgF_2; $b)$ K + F → K^+ + F^- → KF; $c)$ 2Na + O → 2Na^+ + O^{2-} → Na_2O; $d)$ Ca + O → Ca^{2+} + O^{2-} → CaO.",
+      "strategy_steps": [
+        "Viết quá trình kim loại nhường electron tạo cation.",
+        "Viết quá trình phi kim nhận electron tạo anion.",
+        "Viết phương trình tương tác hút tĩnh điện giữa các ion mang điện tích trái dấu để tạo thành hợp chất ion."
+      ],
+      "methods": [
+        {
+          "method_name": "Sơ đồ 3 bước hình thành liên kết ion",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Sơ đồ hình thành MgF_2",
+              "expected_output": "$Mg \\rightarrow Mg^{2+} + 2e$; $2F + 2e \\rightarrow 2F^-$; $Mg^{2+} + 2F^- \\rightarrow MgF_2$."
+            },
+            {
+              "step_description": "Ý b: Sơ đồ hình thành KF",
+              "expected_output": "$K \\rightarrow K^+ + 1e$; $F + 1e \\rightarrow F^-$; $K^+ + F^- \\rightarrow KF$."
+            },
+            {
+              "step_description": "Ý c: Sơ đồ hình thành Na_2O",
+              "expected_output": "$2Na \\rightarrow 2Na^+ + 2e$; $O + 2e \\rightarrow O^{2-}$; $2Na^+ + O^{2-} \\rightarrow Na_2O$."
+            },
+            {
+              "step_description": "Ý d: Sơ đồ hình thành CaO",
+              "expected_output": "$Ca \\rightarrow Ca^{2+} + 2e$; $O + 2e \\rightarrow O^{2-}$; $Ca^{2+} + O^{2-} \\rightarrow CaO$."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Thiếu bước lực hút tĩnh điện giữa các ion để tạo thành hợp chất."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B11_015",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 11: Liên kết ion",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-11-15-trang-31-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Anion X^- có cấu hình electron nguyên tử ở phân lớp ngoài cùng là 3p^6.\na) Viết cấu hình electron của nguyên tử X. Cho biết X là nguyên tố kim loại hay phi kim.\nb) Giải thích bản chất liên kết giữa X với barium.",
+      "official_solution": "a) Anion X^- hình thành khi nguyên tử X nhận thêm 1 electron: X + 1e → X^-.\nCấu hình electron của X là: 1s^2 2s^2 2p^6 3s^2 3p^5 (Z = 17, Cl).\nNguyên tử X có 7 electron ở lớp ngoài cùng nên X là một phi kim điển hình.\nb) Giải thích bản chất liên kết giữa X (Cl) và barium (Ba):\n- Barium (Ba, Z = 56, nhóm IIA) là kim loại mạnh, có 2 electron lớp ngoài cùng, có xu hướng nhường 2 electron để tạo thành cation Ba^{2+}: Ba → Ba^{2+} + 2e.\n- Mỗi nguyên tử chlorine nhận 1 electron từ barium để tạo thành anion Cl^-: 2Cl + 2e → 2Cl^-.\n- Cation Ba^{2+} và 2 anion Cl^- hút nhau bằng lực hút tĩnh điện, tạo thành hợp chất ion barium chloride (BaCl_2):\nBa^{2+} + 2Cl^- → BaCl_2.\nBản chất liên kết giữa X và barium là liên kết ion."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định nguyên tố phi kim từ cấu hình anion X^- và giải thích bản chất liên kết ion với kim loại Ba",
+      "final_answer": "$a)$ Cấu hình: 1s^2 2s^2 2p^6 3s^2 3p^5, X là phi kim (Cl); $b)$ Liên kết ion: Ba nhường 2e tạo Ba^{2+}, 2Cl nhận 2e tạo 2Cl^-, lực hút tĩnh điện tạo BaCl_2.",
+      "strategy_steps": [
+        "Bớt 1 electron ở phân lớp 3p^6 để tìm cấu hình nguyên tử X (3p^5).",
+        "Xác định tính chất phi kim từ số electron ngoài cùng (7e).",
+        "Mô tả sự nhường e của Ba (tạo $Ba^{2+}$), sự nhận e của Cl (tạo $Cl^-$) và lực hút tĩnh điện tạo $BaCl_2$."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích cấu hình và bản chất liên kết ion",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Cấu hình và tính chất của X",
+              "expected_output": "Cấu hình electron của X: $1s^2 2s^2 2p^6 3s^2 3p^5$ ($Z = 17$, Chlorine). Lớp ngoài cùng có 7 electron nên X là phi kim."
+            },
+            {
+              "step_description": "Ý b: Bản chất liên kết với Barium",
+              "expected_output": "Nguyên tử Ba nhường 2e tạo $Ba^{2+}$; 2 nguyên tử Cl mỗi nguyên tử nhận 1e tạo 2 ion $Cl^-$. Cation $Ba^{2+}$ và hai anion $Cl^-$ hút nhau bằng lực hút tĩnh điện tạo thành liên kết ion trong hợp chất $BaCl_2$."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cộng thêm 1 electron cho nguyên tử X thành 4s^1 thay vì bớt 1e ở 3p."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B11_016",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 11: Liên kết ion",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-11-16-trang-31-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Nguyên tố X tích lũy trong các tế bào thực vật nên rau và trái cây tươi là nguồn cung cấp tốt nguyên tố X cho cơ thể. Các nghiên cứu chỉ ra khẩu phần ăn chứa nhiều X có thể giảm nguy cơ cao huyết áp và đột quỵ. Nguyên tố Z được dùng để chế tạo dược phẩm, phẩm nhuộm và chất nhạy với ánh sáng. Nguyên tử X chỉ có 7 electron trên phân lớp s; còn nguyên tử Z chỉ có 17 electron trên phân lớp p.\na) Viết công thức hóa học của hợp chất tạo bởi X và Z.\nb) Hợp chất tạo bởi X và Z có tính dẫn điện không? Vì sao?\nc) Trong thực tế cuộc sống, hợp chất tạo bởi X và Z được dùng để làm gì?",
+      "official_solution": "a) - Nguyên tử X chỉ có 7 electron trên phân lớp s ⇒ Cấu hình electron của X là: 1s^2 2s^2 2p^6 3s^2 3p^6 4s^1 (Z = 19, Potassium - K).\n- Nguyên tử Z chỉ có 17 electron trên phân lớp p ⇒ Cấu hình electron của Z là: 1s^2 2s^2 2p^6 3s^2 3p^6 3d^{10} 4s^2 4p^5 (Z = 35, Bromine - Br).\n⇒ Công thức hóa học của hợp chất tạo bởi X và Z là KBr (potassium bromide).\nb) Hợp chất KBr không dẫn điện ở trạng thái rắn, nhưng có tính dẫn điện khi nóng chảy hoặc khi hòa tan trong nước. Vì KBr là hợp chất ion, khi nóng chảy hoặc tan trong nước, mạng tinh thể ion bị phá vỡ tạo thành các ion K^+ và Br^- tự do chuyển động (hạt mang điện tự do).\nc) Trong thực tế, KBr được sử dụng rộng rãi làm thuốc an thần, chống co giật trong y tế, và dùng trong sản xuất phim ảnh (chất nhạy sáng)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định nguyên tố từ số electron trên phân lớp s và p, tính chất dẫn điện và ứng dụng thực tế của KBr",
+      "final_answer": "$a)$ KBr; $b)$ Có dẫn điện khi nóng chảy hoặc tan trong nước vì phân li thành các ion K^+ và Br^- tự do; không dẫn điện ở trạng thái rắn; $c)$ Làm thuốc an thần, chống co giật và tráng phim ảnh.",
+      "strategy_steps": [
+        "Từ 7 electron s xác định X là K ($Z=19$). Từ 17 electron p xác định Z là Br ($Z=35$).",
+        "Lập công thức hợp chất KBr.",
+        "Giải thích tính dẫn điện ở trạng thái nóng chảy và dung dịch do sự có mặt của các ion tự do chuyển động.",
+        "Nêu ứng dụng y tế (thuốc an thần) và kỹ thuật (chế tạo chất nhạy sáng/phim ảnh) của KBr."
+      ],
+      "methods": [
+        {
+          "method_name": "Suy luận cấu hình và tính chất hợp chất ion",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Xác định X, Z và công thức hợp chất",
+              "expected_output": "X có 7e phân lớp s: $1s^2 2s^2 2p^6 3s^2 3p^6 4s^1 \\Rightarrow X$ là Potassium (K, $Z = 19$). Z có 17e phân lớp p: $1s^2 2s^2 2p^6 3s^2 3p^6 3d^{10} 4s^2 4p^5 \\Rightarrow Z$ là Bromine (Br, $Z = 35$). Công thức hợp chất là $KBr$."
+            },
+            {
+              "step_description": "Ý b: Giải thích tính dẫn điện",
+              "expected_output": "$KBr$ không dẫn điện ở thể rắn, nhưng dẫn điện tốt khi nóng chảy hoặc hòa tan trong nước vì liên kết ion bị phá vỡ giải phóng các ion $K^+$ và $Br^-$ có thể chuyển động tự do dẫn điện."
+            },
+            {
+              "step_description": "Ý c: Nêu ứng dụng thực tế",
+              "expected_output": "$KBr$ được dùng làm thuốc an thần, chống co giật trong y học, và dùng làm chất nhạy sáng trong sản xuất phim ảnh, giấy ảnh."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Trả lời KBr luôn luôn dẫn điện (quên rằng tinh thể ion ở trạng thái rắn không dẫn điện)."
+      ]
+    }
+  }
+]

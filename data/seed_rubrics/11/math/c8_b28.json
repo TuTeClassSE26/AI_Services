@@ -1,0 +1,315 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C08_B28_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 8: Các quy tắc tính xác suất",
+      "sub_topic": "Bài 28: Biến cố hợp, biến cố giao, biến cố độc lập",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-8-1-trang-45-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "biến cố giao",
+        "ước số",
+        "tập hợp các kết quả thuận lợi",
+        "giao của hai tập hợp"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 28: Biến cố hợp, biến cố giao, biến cố độc lập. Bài 8.1: Hộp 70 thẻ từ 1 đến 70. A: a là ước 28, B: a là ước 70, C: a là ước 14. Chứng tỏ C là biến cố giao của A và B."
+    },
+    "raw_data": {
+      "raw_problem": "Một hộp đựng 70 tấm thẻ, đánh số từ 1 đến 70. Rút ngẫu nhiên một tấm thẻ. Kí hiệu $a$ là số ghi trên thẻ. Gọi $A$ là biến cố: “$a$ là ước của 28”, $B$ là biến cố: “$a$ là ước của 70”. Xét biến cố $C$: “$a$ là ước của 14”. Chứng tỏ $C$ là biến cố giao của $A$ và $B$.",
+      "official_solution": "Ta có:\n$A = \\{1; 2; 4; 7; 14; 28\\}$;\n$B = \\{1; 2; 5; 7; 10; 14; 35; 70\\}$;\n$C = \\{1; 2; 7; 14\\}$.\nTa có $A \\cap B = \\{1; 2; 7; 14\\}$.\nDo đó $C = A \\cap B = AB$.\nVậy $C$ là biến cố giao của $A$ và $B$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa biến cố giao: Biến cố 'Cả A và B cùng xảy ra' được gọi là biến cố giao của A và B, kí hiệu $AB$ hoặc $A \\cap B$.",
+      "final_answer": "Đã chứng minh $C = A \\cap B$, do đó $C$ là biến cố giao của $A$ và $B$",
+      "strategy_steps": [
+        "Liệt kê các phần tử của biến cố A (các ước của 28 từ 1 đến 70).",
+        "Liệt kê các phần tử của biến cố B (các ước của 70 từ 1 đến 70).",
+        "Tìm giao của hai tập hợp A và B và so sánh với tập các ước của 14 (biến cố C)."
+      ],
+      "methods": [
+        {
+          "method_name": "Liệt kê các kết quả thuận lợi của biến cố",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Liệt kê các tập hợp biến cố A, B, C",
+              "step_description": "Xác định $A = \\{1; 2; 4; 7; 14; 28\\}, B = \\{1; 2; 5; 7; 10; 14; 35; 70\\}$ và $C = \\{1; 2; 7; 14\\}$.",
+              "expected_outcome": "Liệt kê chính xác các tập hợp A, B, C",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh C là giao của A và B",
+              "step_description": "Chỉ ra $A \\cap B = \\{1; 2; 7; 14\\} = C$, từ đó kết luận C là biến cố giao của A và B.",
+              "expected_outcome": "$C = A \\cap B$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Liệt kê thiếu hoặc thừa ước số của 28 hoặc 70.",
+        "Nhầm biến cố giao với biến cố hợp."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C08_B28_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 8: Các quy tắc tính xác suất",
+      "sub_topic": "Bài 28: Biến cố hợp, biến cố giao, biến cố độc lập",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-8-2-trang-46-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "biến cố hợp",
+        "bài toán thực tế chiến hạm",
+        "hai chiều suy luận",
+        "hợp của hai biến cố"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 28: Biến cố hợp, biến cố giao, biến cố độc lập. Bài 8.2: Chiến hạm có ba bộ phận A, B, C. Chìm khi trúng 1 quả vào A, hoặc 2 quả vào B, hoặc 3 quả vào C. Bị bắn trúng 2 quả. K: 2 quả trúng C, H: 1 trúng B, 1 trúng C. M: Chiến hạm không chìm. Chứng tỏ M = H hợp K."
+    },
+    "raw_data": {
+      "raw_problem": "Một chiến hạm có ba bộ phận A, B, C có tầm quan trọng khác nhau. Chiến hạm sẽ bị chìm khi và chỉ khi:\n- Hoặc có một quả ngư lôi bắn trúng bộ phận A;\n- Hoặc có hai quả ngư lôi bắn trúng bộ phận B;\n- Hoặc có ba quả ngư lôi bắn trúng bộ phận C.\nGiả sử có hai quả ngư lôi bắn trúng chiến hạm. Xét hai biến cố $K$: “Hai quả trúng vào C”, $H$: “Một quả trúng vào B, một quả trúng vào C”.\nGọi $M$ là biến cố: “Chiến hạm không bị chìm”. Chứng tỏ rằng $M$ là biến cố hợp của $H$ và $K$.",
+      "official_solution": "Nếu biến cố $H$ xảy ra thì bộ phận B trúng một quả ngư lôi, bộ phận C trúng một quả ngư lôi (bộ phận A không trúng quả nào). Theo điều kiện đề bài, chiến hạm không bị chìm, tức là biến cố $M$ xảy ra.\nNếu biến cố $K$ xảy ra thì bộ phận C trúng hai quả ngư lôi (bộ phận A và B không trúng quả nào). Theo điều kiện đề bài, cần tới 3 quả trúng C mới chìm, nên chiến hạm không bị chìm, tức là biến cố $M$ xảy ra.\nNgược lại, giả sử chiến hạm không bị chìm khi có 2 quả trúng. Khi đó:\n- Không có quả nào trúng vào A (vì 1 quả trúng A là chìm);\n- Số quả trúng B phải nhỏ hơn 2 (tức là 0 hoặc 1 quả trúng B);\n- Do đó, cả hai quả hoặc cùng trúng vào C (biến cố $K$ xảy ra), hoặc một quả trúng vào B và một quả trúng vào C (biến cố $H$ xảy ra).\nDo đó biến cố $M$ xảy ra khi và chỉ khi biến cố $H$ hoặc biến cố $K$ xảy ra.\nVậy $M = H \\cup K$ là biến cố hợp của $H$ và $K$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa biến cố hợp: Biến cố 'A hoặc B xảy ra' được gọi là biến cố hợp của A và B, kí hiệu $A \\cup B$.",
+      "final_answer": "Đã chứng minh $M = H \\cup K$, do đó $M$ là biến cố hợp của $H$ và $K$",
+      "strategy_steps": [
+        "Chứng minh chiều thuận: Nếu H hoặc K xảy ra thì chiến hạm không bị chìm (M xảy ra).",
+        "Chứng minh chiều nghịch: Nếu chiến hạm không bị chìm (M xảy ra) thì bắt buộc H hoặc K phải xảy ra.",
+        "Kết luận biến cố M là biến cố hợp của H và K."
+      ],
+      "methods": [
+        {
+          "method_name": "Lập luận logic hai chiều theo điều kiện biến cố",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Lập luận nếu H hoặc K xảy ra thì M xảy ra",
+              "step_description": "Chỉ ra nếu trúng 1 quả B, 1 quả C (biến cố H) hoặc 2 quả C (biến cố K) thì chưa đủ điều kiện làm chìm tàu, suy ra M xảy ra.",
+              "expected_outcome": "$H \\implies M$ và $K \\implies M$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Lập luận chiều ngược lại và kết luận",
+              "step_description": "Giả sử tàu không chìm khi trúng 2 quả: không có quả nào vào A và không quá 1 quả vào B. Suy ra chỉ có thể rơi vào trường hợp H hoặc K. Kết luận $M = H \\cup K$.",
+              "expected_outcome": "$M \\implies H \\cup K$ và kết luận $M = H \\cup K$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ lập luận một chiều mà không chứng minh chiều ngược lại.",
+        "Bỏ qua trường hợp đạn bắn trúng bộ phận A."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C08_B28_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 8: Các quy tắc tính xác suất",
+      "sub_topic": "Bài 28: Biến cố hợp, biến cố giao, biến cố độc lập",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-8-3-trang-46-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "biến cố đối",
+        "biến cố giao",
+        "biến cố hợp",
+        "tính chẵn lẻ của tích và hiệu"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 28: Biến cố hợp, biến cố giao, biến cố độc lập. Bài 8.3: Rút thẻ a, b, c, d từ 4 hộp. A, B, C, D là số chẵn. E: ad lẻ; F: bc lẻ; G: ad - bc chẵn. Chứng tỏ E = A_ngang D_ngang; F = B_ngang C_ngang; G = EF hợp E_ngang F_ngang."
+    },
+    "raw_data": {
+      "raw_problem": "Có bốn chiếc hộp I, II, III, IV mỗi hộp đựng 10 tấm thẻ, đánh số từ 1 đến 10. Từ mỗi hộp rút ngẫu nhiên một tấm thẻ. Gọi $a, b, c, d$ là số ghi trên thẻ tương ứng rút từ I, II, III, IV.\nXét các biến cố sau:\n$A$: “$a$ là số chẵn”; $B$: “$b$ là số chẵn”; $C$: “$c$ là số chẵn”; $D$: “$d$ là số chẵn”;\n$E$: “$ad$ là số lẻ”; $F$: “$bc$ là số lẻ”; $G$: “$ad – bc$ là số chẵn”.\nChứng tỏ rằng:\na) $E = \\overline{A}\\overline{D}$; $F = \\overline{B}\\overline{C}$;\nb) $G = EF \\cup \\overline{E}\\overline{F}$.",
+      "official_solution": "a) Tích $ad$ là số lẻ khi và chỉ khi cả hai số $a$ và $d$ đều là số lẻ.\nĐiều đó có nghĩa là biến cố $A$ không xảy ra (tức $\\overline{A}$ xảy ra) và biến cố $D$ không xảy ra (tức $\\overline{D}$ xảy ra).\nDo đó $E = \\overline{A} \\cap \\overline{D} = \\overline{A}\\overline{D}$.\nTương tự, tích $bc$ là số lẻ khi và chỉ khi cả hai số $b$ và $c$ đều là số lẻ, tức $\\overline{B}$ và $\\overline{C}$ đồng thời xảy ra.\nDo đó $F = \\overline{B} \\cap \\overline{C} = \\overline{B}\\overline{C}$.\nb) Hiệu $ad - bc$ là số chẵn khi và chỉ khi $ad$ và $bc$ có cùng tính chẵn lẻ:\n- Trường hợp 1: Cả $ad$ và $bc$ đều là số lẻ. Khi đó cả hai biến cố $E$ và $F$ đều xảy ra, tức là biến cố $EF$ xảy ra.\n- Trường hợp 2: Cả $ad$ và $bc$ đều là số chẵn. Khi đó cả hai biến cố $E$ và $F$ đều không xảy ra, tức là biến cố đối $\\overline{E}$ và $\\overline{F}$ đồng thời xảy ra, tức biến cố $\\overline{E}\\overline{F}$ xảy ra.\nNgược lại, nếu $EF$ xảy ra hoặc $\\overline{E}\\overline{F}$ xảy ra thì $ad$ và $bc$ cùng lẻ hoặc cùng chẵn, dẫn đến hiệu $ad - bc$ là số chẵn (biến cố $G$ xảy ra).\nVậy $G = EF \\cup \\overline{E}\\overline{F}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối liên hệ giữa các phép toán biến cố (biến cố đối, biến cố giao, biến cố hợp) với tính chất chẵn lẻ của số học.",
+      "final_answer": "a) Đã chứng minh $E = \\overline{A}\\overline{D}$ và $F = \\overline{B}\\overline{C}$; b) Đã chứng minh $G = EF \\cup \\overline{E}\\overline{F}$",
+      "strategy_steps": [
+        "Ý a: Lập luận điều kiện để tích hai số nguyên là số lẻ (cả hai thừa số đều lẻ), biểu diễn qua biến cố đối và giao.",
+        "Ý b: Lập luận điều kiện để hiệu hai số nguyên là số chẵn (hai số cùng chẵn hoặc cùng lẻ), biểu diễn qua hợp của hai giao."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tính chất số học và đại số biến cố",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh E và F",
+              "sub_question": "a",
+              "step_description": "Chỉ ra ad lẻ $\\iff$ a lẻ và d lẻ $\\iff \\overline{A}$ và $\\overline{D}$ xảy ra $\\implies E = \\overline{A}\\overline{D}$. Tương tự $F = \\overline{B}\\overline{C}$.",
+              "expected_outcome": "$E = \\overline{A}\\overline{D}$ và $F = \\overline{B}\\overline{C}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh biểu thức của biến cố G",
+              "sub_question": "b",
+              "step_description": "Chỉ ra ad - bc chẵn $\\iff$ (ad lẻ và bc lẻ) hoặc (ad chẵn và bc chẵn) $\\iff EF$ xảy ra hoặc $\\overline{E}\\overline{F}$ xảy ra. Kết luận $G = EF \\cup \\overline{E}\\overline{F}$.",
+              "expected_outcome": "$G = EF \\cup \\overline{E}\\overline{F}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn điều kiện tích lẻ: chỉ cần một số lẻ là sai (phải cả hai cùng lẻ).",
+        "Quên lập luận trường hợp cả hai cùng chẵn dẫn tới $\\overline{E}\\overline{F}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C08_B28_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 8: Các quy tắc tính xác suất",
+      "sub_topic": "Bài 28: Biến cố hợp, biến cố giao, biến cố độc lập",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-8-4-trang-46-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai biến cố độc lập",
+        "gieo đồng xu",
+        "không gian mẫu",
+        "xác suất không bị ảnh hưởng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 28: Biến cố hợp, biến cố giao, biến cố độc lập. Bài 8.4: Sơn và Tùng gieo 2 đồng xu. E: 2 đồng xu của Sơn đều sấp; F: 2 đồng xu của Tùng có 1 sấp 1 ngửa. Chứng tỏ E và F độc lập."
+    },
+    "raw_data": {
+      "raw_problem": "Hai bạn Sơn và Tùng, mỗi bạn gieo đồng thời hai đồng xu cân đối. Xét hai biến cố sau:\n$E$: “Cả hai đồng xu bạn Sơn gieo đều ra mặt sấp”.\n$F$: “Hai đồng xu bạn Tùng gieo có một sấp, một ngửa”.\nChứng tỏ rằng $E$ và $F$ độc lập.",
+      "official_solution": "Không gian mẫu cho mỗi bạn gieo hai đồng xu là $\\Omega_0 = \\{SS; SN; NS; NN\\}$, có $n(\\Omega_0) = 4$.\nBiến cố $E = \\{SS\\} \\implies n(E) = 1 \\implies P(E) = \\frac{1}{4}$.\nBiến cố $F = \\{SN; NS\\} \\implies n(F) = 2 \\implies P(F) = \\frac{2}{4} = \\frac{1}{2}$.\nDo việc gieo đồng xu của bạn Sơn và bạn Tùng được thực hiện độc lập, không liên quan đến nhau, nên:\n- Dù biến cố $F$ có xảy ra hay không xảy ra thì xác suất để biến cố $E$ xảy ra vẫn luôn là $\\frac{1}{4}$.\n- Dù biến cố $E$ có xảy ra hay không xảy ra thì xác suất để biến cố $F$ xảy ra vẫn luôn là $\\frac{1}{2}$.\nNói cách khác, việc xảy ra hay không xảy ra của biến cố này không làm ảnh hưởng tới xác suất xảy ra của biến cố kia.\nVậy hai biến cố $E$ và $F$ là độc lập."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa hai biến cố độc lập: Hai biến cố A và B được gọi là độc lập nếu việc xảy ra hay không xảy ra của biến cố này không làm ảnh hưởng tới xác suất xảy ra của biến cố kia.",
+      "final_answer": "Hai biến cố $E$ và $F$ độc lập vì việc xảy ra hay không xảy ra của biến cố này không ảnh hưởng đến xác suất của biến cố kia.",
+      "strategy_steps": [
+        "Tính xác suất của từng biến cố P(E) và P(F).",
+        "Chỉ ra xác suất của biến cố này không đổi bất kể biến cố kia có xảy ra hay không.",
+        "Dẫn chiếu đến định nghĩa để kết luận hai biến cố độc lập."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng định nghĩa hai biến cố độc lập",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính xác suất P(E) và P(F)",
+              "step_description": "Không gian mẫu gieo 2 đồng xu có 4 kết quả. Tính $P(E) = \\frac{1}{4}$ và $P(F) = \\frac{2}{4} = \\frac{1}{2}$.",
+              "expected_outcome": "$P(E) = \\frac{1}{4}$ và $P(F) = \\frac{1}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Lập luận tính độc lập",
+              "step_description": "Giải thích: việc gieo xu của Sơn và Tùng là hai phép thử riêng biệt, việc biến cố E xảy ra hay không không ảnh hưởng tới P(F) và ngược lại. Kết luận E và F độc lập.",
+              "expected_outcome": "Kết luận E và F độc lập dựa trên định nghĩa",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa hai biến cố độc lập và hai biến cố xung khắc.",
+        "Chỉ nêu kết luận mà không tính xác suất và lập luận tính không ảnh hưởng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C08_B28_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 8: Các quy tắc tính xác suất",
+      "sub_topic": "Bài 28: Biến cố hợp, biến cố giao, biến cố độc lập",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-8-5-trang-46-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai biến cố không độc lập",
+        "rút thẻ không hoàn lại",
+        "xác suất thay đổi",
+        "phép thử liên tiếp"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 28: Biến cố hợp, biến cố giao, biến cố độc lập. Bài 8.5: Túi 12 thẻ (1 đến 12). Hòa rút 1 thẻ để sang bên. Bình rút tiếp 1 thẻ. M: Hòa rút thẻ lẻ, N: Bình rút thẻ chẵn. Chứng tỏ M và N không độc lập."
+    },
+    "raw_data": {
+      "raw_problem": "Một chiếc túi có 12 tấm thẻ được đánh số từ 1 đến 12. Bạn Hòa rút ngẫu nhiên một tấm thẻ trong túi để sang bên cạnh. Tiếp theo, bạn Bình rút ngẫu nhiên tiếp một tấm thẻ. Xét hai biến cố sau:\n$M$: “Bạn Hòa rút được tấm thẻ ghi số lẻ”;\n$N$: “Bạn Bình rút được tấm thẻ ghi số chẵn”.\nChứng tỏ rằng hai biến cố $M$ và $N$ không độc lập.",
+      "official_solution": "Trong các số từ 1 đến 12, có 6 số lẻ là $\\{1; 3; 5; 7; 9; 11\\}$ và 6 số chẵn là $\\{2; 4; 6; 8; 10; 12\\}$.\n- Nếu biến cố $M$ xảy ra (bạn Hòa rút được thẻ số lẻ) thì trong túi còn lại 11 tấm thẻ, gồm 5 thẻ số lẻ và 6 thẻ số chẵn. Khi đó, xác suất để bạn Bình rút được thẻ số chẵn là $P(N) = \\frac{6}{11}$.\n- Nếu biến cố $M$ không xảy ra (bạn Hòa rút được thẻ số chẵn) thì trong túi còn lại 11 tấm thẻ, gồm 6 thẻ số lẻ và 5 thẻ số chẵn. Khi đó, xác suất để bạn Bình rút được thẻ số chẵn là $P(N) = \\frac{5}{11}$.\nNhư vậy, xác suất xảy ra của biến cố $N$ bị thay đổi tùy thuộc vào việc biến cố $M$ có xảy ra hay không xảy ra.\nTheo định nghĩa, hai biến cố $M$ và $N$ không độc lập."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hai biến cố không độc lập khi việc xảy ra hay không xảy ra của biến cố này làm thay đổi xác suất của biến cố kia.",
+      "final_answer": "Hai biến cố $M$ và $N$ không độc lập vì xác suất của $N$ thay đổi tùy thuộc vào việc $M$ có xảy ra hay không ($P(N) = \\frac{6}{11}$ khi $M$ xảy ra và $P(N) = \\frac{5}{11}$ khi $M$ không xảy ra).",
+      "strategy_steps": [
+        "Xét trường hợp M xảy ra: tính xác suất của N trong số các thẻ còn lại.",
+        "Xét trường hợp M không xảy ra: tính xác suất của N trong số các thẻ còn lại.",
+        "So sánh hai giá trị xác suất để chỉ ra xác suất của N phụ thuộc vào M, kết luận không độc lập."
+      ],
+      "methods": [
+        {
+          "method_name": "Kiểm tra tính phụ thuộc xác suất theo định nghĩa",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính xác suất N khi M xảy ra",
+              "sub_question": null,
+              "step_description": "Chỉ ra ban đầu có 6 lẻ, 6 chẵn. Khi M xảy ra (rút 1 lẻ), trong túi còn 5 lẻ, 6 chẵn $\\implies P(N) = \\frac{6}{11}$.",
+              "expected_outcome": "$P(N|M) = \\frac{6}{11}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính xác suất N khi M không xảy ra và kết luận",
+              "sub_question": null,
+              "step_description": "Khi M không xảy ra (rút 1 chẵn), trong túi còn 6 lẻ, 5 chẵn $\\implies P(N) = \\frac{5}{11}$. Vì $\\frac{6}{11} \\ne \\frac{5}{11}$ nên xác suất N thay đổi theo M. Kết luận M và N không độc lập.",
+              "expected_outcome": "Kết luận M và N không độc lập",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm rằng hai người rút độc lập vì hai người khác nhau (quên rằng thẻ không được hoàn lại).",
+        "Tính sai số thẻ còn lại trong túi sau lần rút đầu (còn 11 thẻ chứ không phải 12)."
+      ]
+    }
+  }
+]

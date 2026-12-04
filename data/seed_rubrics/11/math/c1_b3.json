@@ -1,0 +1,618 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B03_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 3: Hàm số lượng giác",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-16-trang-17-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tập xác định",
+        "hàm số lượng giác",
+        "điều kiện xác định",
+        "tan và cot"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 3: Hàm số lượng giác. Tìm tập xác định của các hàm số: a) y = 1/sin 3x; b) y = tan(2x + π/4); c) y = cot(x - π/4). Phương pháp đặt điều kiện mẫu khác 0 hoặc biểu thức trong tan, cot thỏa mãn điều kiện tồn tại."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm tập xác định của các hàm số sau:\na) $y = \\frac{1}{\\sin 3x}$;\nb) $y = \\tan\\left(2x + \\frac{\\pi}{4}\\right)$;\nc) $y = \\cot\\left(x - \\frac{\\pi}{4}\\right)$.",
+      "official_solution": "a) Hàm số $y = \\frac{1}{\\sin 3x}$ xác định khi và chỉ khi:\n$\\sin 3x \\ne 0 \\Leftrightarrow 3x \\ne k\\pi \\Leftrightarrow x \\ne k\\frac{\\pi}{3}$ ($k \\in \\mathbb{Z}$).\nVậy tập xác định của hàm số là $D = \\mathbb{R} \\setminus \\left\\{k\\frac{\\pi}{3} \\;\\middle|\\; k \\in \\mathbb{Z}\\right\\}$.\n\nb) Hàm số $y = \\tan\\left(2x + \\frac{\\pi}{4}\\right)$ xác định khi và chỉ khi:\n$\\cos\\left(2x + \\frac{\\pi}{4}\\right) \\ne 0 \\Leftrightarrow 2x + \\frac{\\pi}{4} \\ne \\frac{\\pi}{2} + k\\pi \\Leftrightarrow 2x \\ne \\frac{\\pi}{4} + k\\pi \\Leftrightarrow x \\ne \\frac{\\pi}{8} + k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$).\nVậy tập xác định của hàm số là $D = \\mathbb{R} \\setminus \\left\\{\\frac{\\pi}{8} + k\\frac{\\pi}{2} \\;\\middle|\\; k \\in \\mathbb{Z}\\right\\}$.\n\nc) Hàm số $y = \\cot\\left(x - \\frac{\\pi}{4}\\right)$ xác định khi và chỉ khi:\n$\\sin\\left(x - \\frac{\\pi}{4}\\right) \\ne 0 \\Leftrightarrow x - \\frac{\\pi}{4} \\ne k\\pi \\Leftrightarrow x \\ne \\frac{\\pi}{4} + k\\pi$ ($k \\in \\mathbb{Z}$).\nVậy tập xác định của hàm số là $D = \\mathbb{R} \\setminus \\left\\{\\frac{\\pi}{4} + k\\pi \\;\\middle|\\; k \\in \\mathbb{Z}\\right\\}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện xác định: $\\frac{1}{f(x)}$ xác định khi $f(x) \\ne 0$; $\\tan u$ xác định khi $\\cos u \\ne 0 \\Leftrightarrow u \\ne \\frac{\\pi}{2} + k\\pi$; $\\cot u$ xác định khi $\\sin u \\ne 0 \\Leftrightarrow u \\ne k\\pi$ ($k \\in \\mathbb{Z}$).",
+      "final_answer": "$a)$ $D = \\mathbb{R} \\setminus \\left\\{k\\frac{\\pi}{3} \\mid k \\in \\mathbb{Z}\\right\\}$; $b)$ $D = \\mathbb{R} \\setminus \\left\\{\\frac{\\pi}{8} + k\\frac{\\pi}{2} \\mid k \\in \\mathbb{Z}\\right\\}$; $c)$ $D = \\mathbb{R} \\setminus \\left\\{\\frac{\\pi}{4} + k\\pi \\mid k \\in \\mathbb{Z}\\right\\}$.",
+      "strategy_steps": [
+        "Bước 1: Thiết lập điều kiện $\\sin 3x \\ne 0$ ở ý a và giải ra $x \\ne k\\frac{\\pi}{3}$.",
+        "Bước 2: Thiết lập điều kiện $\\cos\\left(2x + \\frac{\\pi}{4}\\right) \\ne 0$ ở ý b và giải ra $x \\ne \\frac{\\pi}{8} + k\\frac{\\pi}{2}$.",
+        "Bước 3: Thiết lập điều kiện $\\sin\\left(x - \\frac{\\pi}{4}\\right) \\ne 0$ ở ý c và giải ra $x \\ne \\frac{\\pi}{4} + k\\pi$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tìm điều kiện có nghĩa của hàm số lượng giác",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm TXĐ hàm số ý a",
+              "expected_outcome": "$\\sin 3x \\ne 0 \\Leftrightarrow x \\ne k\\frac{\\pi}{3} \\Rightarrow D = \\mathbb{R} \\setminus \\left\\{k\\frac{\\pi}{3} \\mid k \\in \\mathbb{Z}\\right\\}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm TXĐ hàm số ý b",
+              "expected_outcome": "$\\cos\\left(2x + \\frac{\\pi}{4}\\right) \\ne 0 \\Leftrightarrow 2x + \\frac{\\pi}{4} \\ne \\frac{\\pi}{2} + k\\pi \\Leftrightarrow x \\ne \\frac{\\pi}{8} + k\\frac{\\pi}{2} \\Rightarrow D = \\mathbb{R} \\setminus \\left\\{\\frac{\\pi}{8} + k\\frac{\\pi}{2} \\mid k \\in \\mathbb{Z}\\right\\}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm TXĐ hàm số ý c",
+              "expected_outcome": "$\\sin\\left(x - \\frac{\\pi}{4}\\right) \\ne 0 \\Leftrightarrow x - \\frac{\\pi}{4} \\ne k\\pi \\Leftrightarrow x \\ne \\frac{\\pi}{4} + k\\pi \\Rightarrow D = \\mathbb{R} \\setminus \\left\\{\\frac{\\pi}{4} + k\\pi \\mid k \\in \\mathbb{Z}\\right\\}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên chia hệ số $2$ cho chu kì đuôi $k\\pi$ ở ý b (viết thành $k\\pi$ thay vì $k\\frac{\\pi}{2}$).",
+        "Nhầm điều kiện xác định của $\\tan$ (là $\\cos \\ne 0$) với điều kiện xác định của $\\cot$ (là $\\sin \\ne 0$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B03_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 3: Hàm số lượng giác",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-17-trang-17-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "giá trị lớn nhất",
+        "giá trị nhỏ nhất",
+        "tập giá trị sin cos",
+        "bất đẳng thức lượng giác"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 3: Hàm số lượng giác. Tìm GTLN và GTNN của các hàm số: a) y = 2sin(x - π/3) + 1; b) y = sqrt(1 + cos 2x) - 2. Phương pháp đánh giá từ tập giá trị cơ bản -1 <= sin u, cos u <= 1."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm giá trị lớn nhất và giá trị nhỏ nhất của các hàm số sau:\na) $y = 2\\sin\\left(x - \\frac{\\pi}{3}\\right) + 1$;\nb) $y = \\sqrt{1 + \\cos 2x} - 2$.",
+      "official_solution": "a) Vì $-1 \\le \\sin\\left(x - \\frac{\\pi}{3}\\right) \\le 1$ với mọi $x \\in \\mathbb{R}$, nên:\n$-2 \\le 2\\sin\\left(x - \\frac{\\pi}{3}\\right) \\le 2$\n$\\Leftrightarrow -2 + 1 \\le 2\\sin\\left(x - \\frac{\\pi}{3}\\right) + 1 \\le 2 + 1$\n$\\Leftrightarrow -1 \\le y \\le 3$.\n- Giá trị lớn nhất của hàm số là $y_{\\max} = 3$, đạt được khi $\\sin\\left(x - \\frac{\\pi}{3}\\right) = 1 \\Leftrightarrow x - \\frac{\\pi}{3} = \\frac{\\pi}{2} + k2\\pi \\Leftrightarrow x = \\frac{5\\pi}{6} + k2\\pi$ ($k \\in \\mathbb{Z}$).\n- Giá trị nhỏ nhất của hàm số là $y_{\\min} = -1$, đạt được khi $\\sin\\left(x - \\frac{\\pi}{3}\\right) = -1 \\Leftrightarrow x - \\frac{\\pi}{3} = -\\frac{\\pi}{2} + k2\\pi \\Leftrightarrow x = -\\frac{\\pi}{6} + k2\\pi$ ($k \\in \\mathbb{Z}$).\n\nb) Vì $-1 \\le \\cos 2x \\le 1$ với mọi $x \\in \\mathbb{R}$, nên:\n$0 \\le 1 + \\cos 2x \\le 2 \\Rightarrow 0 \\le \\sqrt{1 + \\cos 2x} \\le \\sqrt{2}$\n$\\Leftrightarrow -2 \\le \\sqrt{1 + \\cos 2x} - 2 \\le \\sqrt{2} - 2$.\n- Giá trị lớn nhất của hàm số là $y_{\\max} = \\sqrt{2} - 2$, đạt được khi $\\cos 2x = 1 \\Leftrightarrow 2x = k2\\pi \\Leftrightarrow x = k\\pi$ ($k \\in \\mathbb{Z}$).\n- Giá trị nhỏ nhất của hàm số là $y_{\\min} = -2$, đạt được khi $\\cos 2x = -1 \\Leftrightarrow 2x = \\pi + k2\\pi \\Leftrightarrow x = \\frac{\\pi}{2} + k\\pi$ ($k \\in \\mathbb{Z}$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đánh giá miền giá trị của hàm số lượng giác cơ bản: $-1 \\le \\sin u \\le 1$ và $-1 \\le \\cos u \\le 1$ với mọi $u \\in \\mathbb{R}$.",
+      "final_answer": "$a)$ $y_{\\max} = 3$, $y_{\\min} = -1$; $b)$ $y_{\\max} = \\sqrt{2} - 2$, $y_{\\min} = -2$.",
+      "strategy_steps": [
+        "Bước 1: Xuất phát từ bất đẳng thức $-1 \\le \\sin\\left(x - \\frac{\\pi}{3}\\right) \\le 1$, nhân 2 và cộng 1 để tìm GTLN và GTNN của ý a kèm điểm đạt.",
+        "Bước 2: Xuất phát từ bất đẳng thức $-1 \\le \\cos 2x \\le 1$, cộng 1, lấy căn bậc hai và trừ 2 để tìm GTLN và GTNN của ý b kèm điểm đạt."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đánh giá bất đẳng thức kép",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm GTLN và GTNN ý a",
+              "expected_outcome": "Chỉ ra $-1 \\le y \\le 3$, kết luận $y_{\\max} = 3$ và $y_{\\min} = -1$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm GTLN và GTNN ý b",
+              "expected_outcome": "Chỉ ra $-2 \\le y \\le \\sqrt{2} - 2$, kết luận $y_{\\max} = \\sqrt{2} - 2$ và $y_{\\min} = -2$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên chỉ ra điều kiện dấu bằng xảy ra khi tìm GTLN và GTNN.",
+        "Lấy nhầm căn bậc hai của số âm (cần kiểm tra $1 + \\cos 2x \\ge 0$ luôn đúng)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B03_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 3: Hàm số lượng giác",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-18-trang-18-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tính chẵn lẻ",
+        "hàm số lượng giác",
+        "hàm số chẵn",
+        "hàm số lẻ"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 3: Hàm số lượng giác. Xét tính chẵn lẻ của các hàm số: a) y = sin 2x; b) y = cos x + sin^2 x; c) y = sin x cos 2x; d) y = sin x + cos x. Phương pháp kiểm tra tập xác định đối xứng và tính f(-x)."
+    },
+    "raw_data": {
+      "raw_problem": "Xét tính chẵn lẻ của các hàm số sau:\na) $y = \\sin 2x$;\nb) $y = \\cos x + \\sin^2 x$;\nc) $y = \\sin x \\cos 2x$;\nd) $y = \\sin x + \\cos x$.",
+      "official_solution": "Tất cả các hàm số đều có tập xác định $D = \\mathbb{R}$, là tập đối xứng (với mọi $x \\in D$ thì $-x \\in D$).\na) Đặt $f(x) = \\sin 2x$. Ta có:\n$f(-x) = \\sin(2(-x)) = \\sin(-2x) = -\\sin 2x = -f(x)$.\nDo đó hàm số $y = \\sin 2x$ là hàm số lẻ.\n\nb) Đặt $f(x) = \\cos x + \\sin^2 x$. Ta có:\n$f(-x) = \\cos(-x) + \\sin^2(-x) = \\cos x + (-\\sin x)^2 = \\cos x + \\sin^2 x = f(x)$.\nDo đó hàm số $y = \\cos x + \\sin^2 x$ là hàm số chẵn.\n\nc) Đặt $f(x) = \\sin x \\cos 2x$. Ta có:\n$f(-x) = \\sin(-x) \\cos(2(-x)) = -\\sin x \\cos(-2x) = -\\sin x \\cos 2x = -f(x)$.\nDo đó hàm số $y = \\sin x \\cos 2x$ là hàm số lẻ.\n\nd) Đặt $f(x) = \\sin x + \\cos x$. Ta có:\n$f(-x) = \\sin(-x) + \\cos(-x) = -\\sin x + \\cos x$.\nTa thấy $f(-x) \\ne f(x)$ và $f(-x) \\ne -f(x)$ (chẳng hạn với $x = \\frac{\\pi}{4}$, $f\\left(\\frac{\\pi}{4}\\right) = \\sqrt{2}$ trong khi $f\\left(-\\frac{\\pi}{4}\\right) = 0$).\nDo đó hàm số $y = \\sin x + \\cos x$ không là hàm số chẵn và không là hàm số lẻ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hàm số $f(x)$ trên tập đối xứng $D$ là hàm số chẵn nếu $f(-x) = f(x)$ và là hàm số lẻ nếu $f(-x) = -f(x)$. Nếu không thỏa mãn cả hai thì là hàm số không chẵn không lẻ.",
+      "final_answer": "$a)$ Hàm số lẻ; $b)$ Hàm số chẵn; $c)$ Hàm số lẻ; $d)$ Không chẵn, không lẻ.",
+      "strategy_steps": [
+        "Bước 1: Nêu tập xác định đối xứng $D = \\mathbb{R}$.",
+        "Bước 2: Tính $f(-x)$ cho từng câu bằng các tính chất $\\sin(-u) = -\\sin u$, $\\cos(-u) = \\cos u$.",
+        "Bước 3: So sánh $f(-x)$ với $f(x)$ và $-f(x)$ để kết luận tính chẵn lẻ."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Kiểm tra định nghĩa hàm số chẵn, hàm số lẻ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xét tính chẵn lẻ ý a",
+              "expected_outcome": "$f(-x) = \\sin(-2x) = -\\sin 2x = -f(x) \\Rightarrow$ Hàm số lẻ.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xét tính chẵn lẻ ý b",
+              "expected_outcome": "$f(-x) = \\cos(-x) + [-\\sin x]^2 = \\cos x + \\sin^2 x = f(x) \\Rightarrow$ Hàm số chẵn.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xét tính chẵn lẻ ý c",
+              "expected_outcome": "$f(-x) = -\\sin x \\cos 2x = -f(x) \\Rightarrow$ Hàm số lẻ.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Xét tính chẵn lẻ ý d",
+              "expected_outcome": "$f(-x) = -\\sin x + \\cos x \\ne \\pm f(x) \\Rightarrow$ Hàm số không chẵn không lẻ.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên bình phương dấu trừ khi tính $\\sin^2(-x) = [-\\sin x]^2 = \\sin^2 x$.",
+        "Kết luận vội vàng một hàm số là lẻ chỉ vì thấy có chứa $\\sin x$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B03_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 3: Hàm số lượng giác",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-19-trang-18-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tính tuần hoàn",
+        "chu kì hàm lượng giác",
+        "sin cos tan cot"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 3: Hàm số lượng giác. Xét tính tuần hoàn và tìm chu kì của các hàm số: a) y = sin(x/2); b) y = cos 3x; c) y = tan(-x); d) y = cot 2x. Phương pháp áp dụng công thức T = 2π/|ω| cho sin, cos và T = π/|ω| cho tan, cot."
+    },
+    "raw_data": {
+      "raw_problem": "Xét tính tuần hoàn của các hàm số sau:\na) $y = \\sin \\frac{x}{2}$;\nb) $y = \\cos 3x$;\nc) $y = \\tan(-x)$;\nd) $y = \\cot 2x$.",
+      "official_solution": "a) Hàm số $y = \\sin \\frac{x}{2}$ là hàm số tuần hoàn với chu kì:\n$T = \\frac{2\\pi}{\\frac{1}{2}} = 4\\pi$.\n\nb) Hàm số $y = \\cos 3x$ là hàm số tuần hoàn với chu kì:\n$T = \\frac{2\\pi}{3}$.\n\nc) Hàm số $y = \\tan(-x) = -\\tan x$ là hàm số tuần hoàn với chu kì:\n$T = \\frac{\\pi}{|-1|} = \\pi$.\n\nd) Hàm số $y = \\cot 2x$ là hàm số tuần hoàn với chu kì:\n$T = \\frac{\\pi}{2}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các hàm số $y = \\sin(\\omega x + \\varphi)$ và $y = \\cos(\\omega x + \\varphi)$ tuần hoàn với chu kì $T = \\frac{2\\pi}{|\\omega|}$. Các hàm số $y = \\tan(\\omega x + \\varphi)$ và $y = \\cot(\\omega x + \\varphi)$ tuần hoàn với chu kì $T = \\frac{\\pi}{|\\omega|}$.",
+      "final_answer": "$a)$ Tuần hoàn, chu kì $T = 4\\pi$; $b)$ Tuần hoàn, chu kì $T = \\frac{2\\pi}{3}$; $c)$ Tuần hoàn, chu kì $T = \\pi$; $d)$ Tuần hoàn, chu kì $T = \\frac{\\pi}{2}$.",
+      "strategy_steps": [
+        "Bước 1: Xác định hệ số góc $\\omega$ trước biến $x$ của từng hàm số.",
+        "Bước 2: Áp dụng công thức $T = \\frac{2\\pi}{|\\omega|}$ cho hàm sin, cos ở câu a, b.",
+        "Bước 3: Áp dụng công thức $T = \\frac{\\pi}{|\\omega|}$ cho hàm tan, cot ở câu c, d."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xác định chu kì theo công thức lý thuyết",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chu kì của hàm số ý a",
+              "expected_outcome": "Hàm số tuần hoàn với chu kì $T = \\frac{2\\pi}{1/2} = 4\\pi$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chu kì của hàm số ý b",
+              "expected_outcome": "Hàm số tuần hoàn với chu kì $T = \\frac{2\\pi}{3}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chu kì của hàm số ý c",
+              "expected_outcome": "Hàm số tuần hoàn với chu kì $T = \\frac{\\pi}{|-1|} = \\pi$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Chu kì của hàm số ý d",
+              "expected_outcome": "Hàm số tuần hoàn với chu kì $T = \\frac{\\pi}{2}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm công thức chu kì của $\\tan$ và $\\cot$ thành $2\\pi/|\\omega|$ thay vì $\\pi/|\\omega|$.",
+        "Chia nhầm $2\\pi : (1/2) = \\pi$ thay vì $4\\pi$ ở câu a."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B03_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 3: Hàm số lượng giác",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-20-trang-18-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "điều kiện đẳng thức lượng giác",
+        "tập xác định của đẳng thức",
+        "hằng đẳng thức lượng giác"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 3: Hàm số lượng giác. Tìm x để mỗi đẳng thức đúng: a) tan x cot x = 1; b) 1 + tan^2 x = 1/cos^2 x; c) 1 + cot^2 x = 1/sin^2 x; d) tan x + cot x = 2/sin 2x. Phương pháp tìm điều kiện để các biểu thức lượng giác ở hai vế có nghĩa."
+    },
+    "raw_data": {
+      "raw_problem": "Với giá trị nào của $x$, mỗi đẳng thức sau đúng?\na) $\\tan x \\cot x = 1$;\nb) $1 + \\tan^2 x = \\frac{1}{\\cos^2 x}$;\nc) $1 + \\cot^2 x = \\frac{1}{\\sin^2 x}$;\nd) $\\tan x + \\cot x = \\frac{2}{\\sin 2x}$.",
+      "official_solution": "Các đẳng thức trên là các hằng đẳng thức lượng giác, nên chúng đúng với mọi $x$ thuộc tập xác định của các biểu thức trong đẳng thức.\na) Đẳng thức $\\tan x \\cot x = 1$ đúng khi cả $\\tan x$ và $\\cot x$ có nghĩa:\n$\\begin{cases} \\cos x \\ne 0 \\\\ \\sin x \\ne 0 \\end{cases} \\Leftrightarrow \\sin 2x \\ne 0 \\Leftrightarrow 2x \\ne k\\pi \\Leftrightarrow x \\ne k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$).\n\nb) Đẳng thức $1 + \\tan^2 x = \\frac{1}{\\cos^2 x}$ đúng khi $\\cos x \\ne 0$:\n$\\cos x \\ne 0 \\Leftrightarrow x \\ne \\frac{\\pi}{2} + k\\pi$ ($k \\in \\mathbb{Z}$).\n\nc) Đẳng thức $1 + \\cot^2 x = \\frac{1}{\\sin^2 x}$ đúng khi $\\sin x \\ne 0$:\n$\\sin x \\ne 0 \\Leftrightarrow x \\ne k\\pi$ ($k \\in \\mathbb{Z}$).\n\nd) Đẳng thức $\\tan x + \\cot x = \\frac{2}{\\sin 2x}$ đúng khi $\\tan x$, $\\cot x$ và $\\frac{2}{\\sin 2x}$ cùng có nghĩa:\n$\\begin{cases} \\cos x \\ne 0 \\\\ \\sin x \\ne 0 \\\\ \\sin 2x \\ne 0 \\end{cases} \\Leftrightarrow \\sin 2x \\ne 0 \\Leftrightarrow x \\ne k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các đẳng thức lượng giác cơ bản luôn đúng trên miền xác định chung của các biểu thức tạo nên đẳng thức.",
+      "final_answer": "$a)$ $x \\ne k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$); $b)$ $x \\ne \\frac{\\pi}{2} + k\\pi$ ($k \\in \\mathbb{Z}$); $c)$ $x \\ne k\\pi$ ($k \\in \\mathbb{Z}$); $d)$ $x \\ne k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$).",
+      "strategy_steps": [
+        "Bước 1: Nhận định các đẳng thức là đồng nhất thức, chỉ cần tìm điều kiện để hai vế cùng có nghĩa.",
+        "Bước 2: Giải điều kiện có nghĩa của từng đẳng thức a, b, c, d."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tìm điều kiện xác định của đồng nhất thức",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Điều kiện của đẳng thức ý a",
+              "expected_outcome": "$\\sin 2x \\ne 0 \\Leftrightarrow x \\ne k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Điều kiện của đẳng thức ý b",
+              "expected_outcome": "$\\cos x \\ne 0 \\Leftrightarrow x \\ne \\frac{\\pi}{2} + k\\pi$ ($k \\in \\mathbb{Z}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Điều kiện của đẳng thức ý c",
+              "expected_outcome": "$\\sin x \\ne 0 \\Leftrightarrow x \\ne k\\pi$ ($k \\in \\mathbb{Z}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Điều kiện của đẳng thức ý d",
+              "expected_outcome": "$\\sin 2x \\ne 0 \\Leftrightarrow x \\ne k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tách riêng $x \\ne \\frac{\\pi}{2} + k\\pi$ và $x \\ne k\\pi$ nhưng không gộp lại thành $x \\ne k\\frac{\\pi}{2}$ ở ý a và d."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B03_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 3: Hàm số lượng giác",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-21-trang-18-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "biến đổi đồ thị",
+        "đồ thị hàm số cos",
+        "đối xứng trục hoành",
+        "tịnh tiến đồ thị"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 3: Hàm số lượng giác. Từ đồ thị hàm số y = cos x, hãy vẽ các đồ thị hàm số: a) y = -cos x; b) y = |cos x|; c) y = cos x + 1; d) y = cos(x + π/2). Phương pháp sử dụng các phép biến đổi đồ thị: lấy đối xứng qua Ox, giữ phần trên Ox và đối xứng phần dưới Ox, tịnh tiến lên trên 1 đơn vị, tịnh tiến sang trái π/2 đơn vị."
+    },
+    "raw_data": {
+      "raw_problem": "Từ đồ thị hàm số $y = \\cos x$, hãy vẽ các đồ thị hàm số sau:\na) $y = -\\cos x$;\nb) $y = |\\cos x|$;\nc) $y = \\cos x + 1$;\nd) $y = \\cos\\left(x + \\frac{\\pi}{2}\\right)$.",
+      "official_solution": "a) Lấy đối xứng đồ thị hàm số $y = \\cos x$ qua trục hoành $Ox$, ta được đồ thị hàm số $y = -\\cos x$.\n\nb) Ta có $y = |\\cos x| = \\begin{cases} \\cos x & \\text{nếu } \\cos x \\ge 0 \\\\ -\\cos x & \\text{nếu } \\cos x < 0 \\end{cases}$.\nCách vẽ: Giữ nguyên phần đồ thị hàm số $y = \\cos x$ nằm phía trên trục hoành $Ox$ (kể cả trên trục hoành), sau đó lấy đối xứng qua trục $Ox$ phần đồ thị hàm số $y = \\cos x$ nằm phía dưới trục hoành $Ox$.\n\nc) Tịnh tiến đồ thị hàm số $y = \\cos x$ lên trên dọc theo trục tung $Oy$ một đoạn bằng $1$ đơn vị, ta được đồ thị hàm số $y = \\cos x + 1$.\n\nd) Tịnh tiến đồ thị hàm số $y = \\cos x$ sang phía bên trái dọc theo trục hoành $Ox$ một đoạn bằng $\\frac{\\pi}{2}$ đơn vị, ta được đồ thị hàm số $y = \\cos\\left(x + \\frac{\\pi}{2}\\right)$ (chú ý rằng $\\cos\\left(x + \\frac{\\pi}{2}\\right) = -\\sin x$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các phép biến đổi đồ thị cơ bản: $y = -f(x)$ đối xứng qua $Ox$; $y = |f(x)|$ lật phần âm lên trên $Ox$; $y = f(x) + c$ tịnh tiến theo trục tung; $y = f(x + c)$ tịnh tiến theo trục hoành.",
+      "final_answer": "$a)$ Lấy đối xứng đồ thị $y = \\cos x$ qua trục hoành $Ox$; $b)$ Giữ nguyên phần trên $Ox$, lấy đối xứng phần dưới $Ox$ qua $Ox$; $c)$ Tịnh tiến đồ thị lên trên $1$ đơn vị; $d)$ Tịnh tiến đồ thị sang trái $\\frac{\\pi}{2}$ đơn vị.",
+      "strategy_steps": [
+        "Bước 1: Nêu quy tắc đối xứng qua trục hoành $Ox$ cho đồ thị $y = -\\cos x$.",
+        "Bước 2: Nêu quy tắc giữ nguyên phần trên $Ox$ và lật phần dưới $Ox$ cho đồ thị chứa dấu giá trị tuyệt đối $y = |\\cos x|$.",
+        "Bước 3: Nêu quy tắc tịnh tiến theo trục tung lên trên $1$ đơn vị cho $y = \\cos x + 1$.",
+        "Bước 4: Nêu quy tắc tịnh tiến theo trục hoành sang trái $\\frac{\\pi}{2}$ đơn vị cho $y = \\cos\\left(x + \\frac{\\pi}{2}\\right)$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phép biến đổi hình học đồ thị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Nêu phép vẽ đồ thị ý a",
+              "expected_outcome": "Lấy đối xứng toàn bộ đồ thị $y = \\cos x$ qua trục $Ox$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Nêu phép vẽ đồ thị ý b",
+              "expected_outcome": "Giữ phần đồ thị phía trên trục $Ox$, lấy đối xứng qua $Ox$ phần đồ thị phía dưới $Ox$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Nêu phép vẽ đồ thị ý c",
+              "expected_outcome": "Tịnh tiến đồ thị $y = \\cos x$ lên trên $1$ đơn vị song song với trục $Oy$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Nêu phép vẽ đồ thị ý d",
+              "expected_outcome": "Tịnh tiến đồ thị $y = \\cos x$ sang trái $\\frac{\\pi}{2}$ đơn vị song song với trục $Ox$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm chiều tịnh tiến ở ý d: $f(x + c)$ với $c > 0$ tịnh tiến sang TRÁI, không phải sang phải.",
+        "Xóa bỏ phần trên trục hoành khi vẽ đồ thị hàm giá trị tuyệt đối."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B03_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 3: Hàm số lượng giác",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-22-trang-18-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị hàm số sin",
+        "nghiệm phương trình từ đồ thị",
+        "bất phương trình lượng giác từ đồ thị"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 3: Hàm số lượng giác. Từ đồ thị hàm số y = sin x trên đoạn [-3π/2; 5π/2], xác định các giá trị x để sin x = 0 và sin x > 0. Phương pháp xác định giao điểm của đồ thị với trục Ox và các khoảng đồ thị nằm phía trên Ox."
+    },
+    "raw_data": {
+      "raw_problem": "Từ đồ thị hàm số $y = \\sin x$, hãy xác định các giá trị của $x$ trên đoạn $\\left[-\\frac{3\\pi}{2}; \\frac{5\\pi}{2}\\right]$ sao cho:\na) $\\sin x = 0$;\nb) $\\sin x > 0$.",
+      "official_solution": "a) Trên đoạn $\\left[-\\frac{3\\pi}{2}; \\frac{5\\pi}{2}\\right]$, đồ thị hàm số $y = \\sin x$ cắt trục hoành $Ox$ tại bốn điểm có hoành độ là:\n$x = -\\pi$, $x = 0$, $x = \\pi$ và $x = 2\\pi$.\nVậy các giá trị của $x$ trên đoạn $\\left[-\\frac{3\\pi}{2}; \\frac{5\\pi}{2}\\right]$ thỏa mãn $\\sin x = 0$ là $x \\in \\{-\\pi; 0; \\pi; 2\\pi\\}$.\n\nb) Nghiệm của bất phương trình $\\sin x > 0$ là các khoảng giá trị của $x$ mà tại đó đồ thị hàm số $y = \\sin x$ nằm phía trên trục hoành $Ox$.\nQuan sát đồ thị trên đoạn $\\left[-\\frac{3\\pi}{2}; \\frac{5\\pi}{2}\\right]$, các phần đồ thị nằm phía trên trục $Ox$ ứng với các khoảng:\n$x \\in \\left(-\\frac{3\\pi}{2}; -\\pi\\right) \\cup (0; \\pi) \\cup \\left(2\\pi; \\frac{5\\pi}{2}\\right)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình $f(x) = 0$ có nghiệm là hoành độ giao điểm của đồ thị với trục $Ox$; bất phương trình $f(x) > 0$ có tập nghiệm là tập hoành độ các điểm của đồ thị nằm phía trên trục $Ox$.",
+      "final_answer": "$a)$ $x \\in \\{-\\pi; 0; \\pi; 2\\pi\\}$; $b)$ $x \\in \\left(-\\frac{3\\pi}{2}; -\\pi\\right) \\cup (0; \\pi) \\cup \\left(2\\pi; \\frac{5\\pi}{2}\\right)$.",
+      "strategy_steps": [
+        "Bước 1: Quan sát đồ thị trên đoạn $\\left[-\\frac{3\\pi}{2}; \\frac{5\\pi}{2}\\right]$ để tìm các giao điểm với trục hoành ứng với $\\sin x = 0$.",
+        "Bước 2: Tìm các khoảng mà đồ thị nằm hoàn toàn phía trên trục hoành ứng với $\\sin x > 0$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đọc nghiệm từ đồ thị hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định nghiệm sin x = 0",
+              "expected_outcome": "Đồ thị cắt $Ox$ tại 4 điểm: $x = -\\pi$, $x = 0$, $x = \\pi$, $x = 2\\pi$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định khoảng sin x > 0",
+              "expected_outcome": "Các khoảng nằm trên $Ox$: $\\left(-\\frac{3\\pi}{2}; -\\pi\\right) \\cup (0; \\pi) \\cup \\left(2\\pi; \\frac{5\\pi}{2}\\right)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Bỏ sót các điểm biên hoặc viết nhầm khoảng tròn thành đoạn vuông ở ý b (vì bất phương trình là $\\sin x > 0$ nghiêm ngặt).",
+        "Bỏ sót khoảng $\\left(-\\frac{3\\pi}{2}; -\\pi\\right)$ ở phần bên trái trục tung."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B03_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 3: Hàm số lượng giác",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-23-trang-18-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "dao động điều hoà",
+        "con lắc lò xo",
+        "chu kì và tần số",
+        "biên độ dao động"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 3: Hàm số lượng giác. Phương trình dao động con lắc lò xo y = 25 sin 4πt (cm). Tìm chu kì T, tần số f, biên độ A và xác định vị trí con lắc tại t = 0 và t = 2 s. Phương pháp dùng công thức chu kì T = 2π/ω, tần số f = 1/T, biên độ A và thay t vào phương trình."
+    },
+    "raw_data": {
+      "raw_problem": "Một con lắc lò xo dao động điều hoà quanh vị trí cân bằng theo phương trình $y = 25\\sin 4\\pi t$ ở đó $y$ được tính bằng centimét còn thời gian $t$ được tính bằng giây.\na) Tìm chu kì dao động của con lắc lò xo.\nb) Tìm tần số dao động của con lắc, tức là số lần dao động trong $1\\text{ giây}$.\nc) Tìm biên độ dao động của con lắc.\nd) Xác định vị trí của con lắc tại thời điểm $t = 0$ và $t = 2\\text{ giây}$.",
+      "official_solution": "a) Hàm số $y = 25\\sin 4\\pi t$ tuần hoàn với chu kì:\n$T = \\frac{2\\pi}{4\\pi} = \\frac{1}{2}\\text{ (giây)} = 0,5\\text{ s}$.\nVậy chu kì dao động của con lắc là $T = 0,5\\text{ s}$.\n\nb) Tần số dao động của con lắc là số dao động thực hiện được trong $1\\text{ giây}$:\n$f = \\frac{1}{T} = \\frac{1}{0,5} = 2\\text{ (Hz)}$.\n\nc) Vì phương trình dao động là $y = 25\\sin 4\\pi t$ và $-1 \\le \\sin 4\\pi t \\le 1$ nên $-25 \\le y \\le 25$.\nDo đó biên độ dao động của con lắc là $A = 25\\text{ cm}$.\n\nd) - Tại thời điểm $t = 0$: $y(0) = 25\\sin(4\\pi \\cdot 0) = 0\\text{ cm}$. Con lắc đang ở vị trí cân bằng.\n- Tại thời điểm $t = 2\\text{ s}$: $y(2) = 25\\sin(4\\pi \\cdot 2) = 25\\sin(8\\pi) = 0\\text{ cm}$. Con lắc đang ở vị trí cân bằng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các đại lượng đặc trưng của dao động điều hòa $y = A\\sin(\\omega t + \\varphi)$: chu kì $T = \\frac{2\\pi}{\\omega}$, tần số $f = \\frac{1}{T} = \\frac{\\omega}{2\\pi}$, biên độ $A$ và li độ $y(t)$.",
+      "final_answer": "$a)$ $T = 0,5\\text{ s}$; $b)$ $f = 2\\text{ Hz}$; $c)$ $A = 25\\text{ cm}$; $d)$ Tại $t = 0$ và $t = 2\\text{ s}$, con lắc đều ở vị trí cân bằng ($y = 0\\text{ cm}$).",
+      "strategy_steps": [
+        "Bước 1: Tính chu kì dao động $T = \\frac{2\\pi}{\\omega}$ với $\\omega = 4\\pi$.",
+        "Bước 2: Tính tần số dao động $f = \\frac{1}{T}$.",
+        "Bước 3: Xác định biên độ $A = 25\\text{ cm}$ từ hệ số đứng trước hàm sin.",
+        "Bước 4: Thay các giá trị thời gian $t = 0$ và $t = 2$ vào phương trình để tìm li độ $y$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xác định các thông số dao động điều hòa",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính chu kì dao động",
+              "expected_outcome": "$T = \\frac{2\\pi}{4\\pi} = 0,5\\text{ s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tần số dao động",
+              "expected_outcome": "$f = \\frac{1}{T} = 2\\text{ Hz}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định biên độ",
+              "expected_outcome": "Biên độ dao động $A = 25\\text{ cm}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Xác định vị trí tại t = 0 và t = 2 s",
+              "expected_outcome": "$y(0) = 0\\text{ cm}$ và $y(2) = 0\\text{ cm}$ (vị trí cân bằng).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm đơn vị giữa chu kì ($s$) và tần số ($Hz$).",
+        "Nhầm biên độ mang dấu âm khi xét dao động."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C01_B03_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "sub_topic": "Bài 3: Hàm số lượng giác",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-1-24-trang-19-sbt-toan-lop-11-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bóng của toà nhà",
+        "mô hình hàm số lượng giác",
+        "cotang",
+        "thời điểm trong ngày"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 3: Hàm số lượng giác. Độ dài bóng toà nhà cao 40 m: S(t) = 40|cot(πt/12)| với t là số giờ tính từ 6 giờ sáng. a) Tính độ dài bóng lúc 8h, 12h, 14h, 17h45. b) Giải thích tại sao không tính được lúc 6h sáng hoặc 6h tối. Phương pháp đổi thời điểm ra biến t và thay vào hàm cotang."
+    },
+    "raw_data": {
+      "raw_problem": "Hằng ngày, Mặt Trời chiếu sáng, bóng của một toà chung cư cao $40\\text{ m}$ in trên mặt đất, độ dài bóng của toà nhà này được tính bằng công thức $S(t) = 40\\left|\\cot \\frac{\\pi}{12}t\\right|$, ở đó $S$ được tính bằng mét, còn $t$ là số giờ tính từ 6 giờ sáng.\na) Tìm độ dài bóng của toà nhà tại các thời điểm 8 giờ sáng, 12 giờ trưa, 2 giờ chiều và 5 giờ 45 phút chiều tối.\nb) Tại sao ta không thể tính độ dài bóng của toà nhà tại thời điểm 6 giờ sáng và 6 giờ tối?",
+      "official_solution": "a) Đổi thời điểm ra số giờ $t$ tính từ 6 giờ sáng:\n- Tại thời điểm 8 giờ sáng: $t = 8 - 6 = 2$. Khi đó:\n$S(2) = 40\\left|\\cot\\left(\\frac{\\pi}{12} \\cdot 2\\right)\\right| = 40\\left|\\cot \\frac{\\pi}{6}\\right| = 40\\sqrt{3}\\text{ (m)} \\approx 69,28\\text{ m}$.\n\n- Tại thời điểm 12 giờ trưa: $t = 12 - 6 = 6$. Khi đó:\n$S(6) = 40\\left|\\cot\\left(\\frac{\\pi}{12} \\cdot 6\\right)\\right| = 40\\left|\\cot \\frac{\\pi}{2}\\right| = 40 \\cdot 0 = 0\\text{ (m)}$.\n(Lúc này Mặt Trời chiếu thẳng đứng trên đỉnh đầu nên bóng toà nhà thu về chân móng).\n\n- Tại thời điểm 2 giờ chiều ($14\\text{ giờ}$): $t = 14 - 6 = 8$. Khi đó:\n$S(8) = 40\\left|\\cot\\left(\\frac{\\pi}{12} \\cdot 8\\right)\\right| = 40\\left|\\cot \\frac{2\\pi}{3}\\right| = 40 \\cdot \\frac{1}{\\sqrt{3}} = \\frac{40\\sqrt{3}}{3}\\text{ (m)} \\approx 23,09\\text{ m}$.\n\n- Tại thời điểm 5 giờ 45 phút chiều tối: $t = 17 + \\frac{45}{60} - 6 = 11,75 = \\frac{47}{4}$. Khi đó:\n$S\\left(\\frac{47}{4}\\right) = 40\\left|\\cot\\left(\\frac{\\pi}{12} \\cdot \\frac{47}{4}\\right)\\right| = 40\\left|\\cot \\frac{47\\pi}{48}\\right| \\approx 609,94\\text{ m}$.\n\nb) - Tại thời điểm 6 giờ sáng ứng với $t = 0$, khi đó $\\frac{\\pi}{12}t = 0$.\n- Tại thời điểm 6 giờ tối ứng với $t = 18 - 6 = 12$, khi đó $\\frac{\\pi}{12}t = \\pi$.\nVì hàm số $\\cot u$ không xác định tại các điểm $u = k\\pi$ ($k \\in \\mathbb{Z}$), nên $\\cot 0$ và $\\cot \\pi$ không xác định. Về mặt vật lí, vào thời điểm bình minh và hoàng hôn, các tia sáng Mặt Trời chiếu song song với mặt đất nên bóng của toà nhà dài vô tận."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô hình hàm số lượng giác thực tế $S(t) = 40\\left|\\cot \\frac{\\pi}{12}t\\right|$ và điều kiện xác định của hàm số cotang ($u \\ne k\\pi$).",
+      "final_answer": "$a)$ Lúc 8h: $40\\sqrt{3}\\text{ m} \\approx 69,28\\text{ m}$; Lúc 12h: $0\\text{ m}$; Lúc 14h: $\\frac{40\\sqrt{3}}{3}\\text{ m} \\approx 23,09\\text{ m}$; Lúc 17h45: $\\approx 609,94\\text{ m}$. $b)$ Không tính được vì $\\cot 0$ và $\\cot \\pi$ không xác định (tia sáng chiếu song song mặt đất, bóng dài vô tận).",
+      "strategy_steps": [
+        "Bước 1: Quy đổi các thời điểm trong ngày ra giá trị biến $t$ (số giờ tính từ 6h sáng).",
+        "Bước 2: Thay $t$ vào công thức hàm số để tính độ dài bóng $S(t)$ tại 8h, 12h, 14h, 17h45.",
+        "Bước 3: Xét các giá trị $t = 0$ (6h sáng) và $t = 12$ (6h tối), giải thích điều kiện không xác định của hàm cotang về mặt toán học và vật lí."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Thay giá trị biến số và giải thích điều kiện xác định",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính độ dài bóng lúc 8h sáng và 12h trưa",
+              "expected_outcome": "Tại $t = 2$: $S(2) = 40\\sqrt{3}\\text{ m}$; tại $t = 6$: $S(6) = 0\\text{ m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính độ dài bóng lúc 14h và 17h45",
+              "expected_outcome": "Tại $t = 8$: $S(8) = \\frac{40\\sqrt{3}}{3}\\text{ m}$; tại $t = 11,75$: $S(11,75) \\approx 609,94\\text{ m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải thích lý do không tính được lúc 6h sáng và 6h tối",
+              "expected_outcome": "Tại $t = 0$ và $t = 12$, góc là $0$ và $\\pi$, hàm số cotang không xác định (tia sáng chiếu song song mặt đất).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên trừ đi 6 giờ khi tính biến $t$ (ví dụ lấy nhầm $t = 8, 12, 14$).",
+        "Không đổi 45 phút thành $0,75$ giờ khi tính $t$ lúc 5h45 chiều."
+      ]
+    }
+  }
+]

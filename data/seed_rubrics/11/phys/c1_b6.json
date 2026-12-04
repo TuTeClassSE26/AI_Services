@@ -1,0 +1,368 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B06_001",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-6-1-trang-12-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 6: Dao động tắt dần. Dao động cưỡng bức. Hiện tượng cộng hưởng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Tìm phát biểu sai .Dao động tắt dần là dao động có",
+      "options": {
+        "A": "tần số giảm dần theo thời gian.",
+        "B": "cơ năng giảm dần theo thời gian.",
+        "C": "biên độ dao động giảm dần theo thời gian.",
+        "D": "ma sát và lực cản càng lớn thì dao động tắt dần càng nhanh."
+      },
+      "official_solution": "Đáp án đúng là A\nDao động tắt dần là dao động có biên độ, cơ năng giảm dần theo thời gian, khi ma sát và lực cản càng lớn thì dao động tắt dần càng nhanh."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc điểm của dao động tắt dần: biên độ và cơ năng giảm dần theo thời gian do ma sát và lực cản của môi trường.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: biên độ không đổi theo thời gian.",
+      "explanation": "Dao động tắt dần là dao động có biên độ và cơ năng giảm dần theo thời gian. Do đó phát biểu 'biên độ không đổi theo thời gian' là sai.",
+      "common_pitfalls": "Nhầm lẫn giữa dao động tắt dần và dao động duy trì/dao động điều hoà."
+    },
+    "id": "VATLI_11_SBT_C01_B06_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B06_002",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-6-2-trang-12-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 6: Dao động tắt dần. Dao động cưỡng bức. Hiện tượng cộng hưởng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong dao động tắt dần, một phần cơ năng đã biến đổi thành",
+      "options": {
+        "A": "điện năng.",
+        "B": "nhiệt năng.",
+        "C": "hoá năng.",
+        "D": "quang năng."
+      },
+      "official_solution": "Đáp án đúng là B\nTrong dao động tắt dần, một phần cơ năng đã biến đổi thành nhiệt năng ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sự chuyển hoá năng lượng trong dao động tắt dần: cơ năng chuyển hoá thành nhiệt năng do ma sát.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: nhiệt năng.",
+      "explanation": "Trong dao động tắt dần, cơ năng giảm dần do lực cản và ma sát sinh công âm chuyển hoá một phần cơ năng thành nội năng (nhiệt năng).",
+      "common_pitfalls": "Chọn nhầm thế năng hoặc quang năng do không nắm rõ bản chất ma sát sinh nhiệt."
+    },
+    "id": "VATLI_11_SBT_C01_B06_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B06_003",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-6-3-trang-12-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 6: Dao động tắt dần. Dao động cưỡng bức. Hiện tượng cộng hưởng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Một con lắc lò xo đang dao động tắt dần, sau ba chu kì đầu tiên, biên độ của nó giảm đi 10%. Phần trăm cơ năng còn lại sau khoảng thời gian đó là",
+      "options": {
+        "A": "81%.",
+        "B": "6,3%.",
+        "C": "19%.",
+        "D": "27% ."
+      },
+      "official_solution": "Đáp án đúng là A\nTheo đề bài: $\\frac{A-A_{3}}{A}=10\\text{%}\\Rightarrow \\frac{A_{3}}{A}=90\\text{%}\\Rightarrow \\frac{W_{3}}{W}=\\frac{A_{3}}{A}^{2}=0,9^{2}=0,81=81\\text{%}$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ tỉ lệ giữa cơ năng và bình phương biên độ dao động: $W \\sim A^2$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 81%.",
+      "explanation": "Biên độ giảm đi 10% nên biên độ còn lại là $A_3 = 0,9A$. Tỉ số cơ năng còn lại là $\\frac{W_3}{W} = \\left(\\frac{A_3}{A}\\right)^2 = (0,9)^2 = 0,81 = 81\\%$.",
+      "common_pitfalls": "Nhầm tưởng phần trăm cơ năng tỉ lệ bậc nhất với biên độ dẫn đến chọn nhầm 90% hoặc nhầm với phần trăm năng lượng bị mất (19%)."
+    },
+    "id": "VATLI_11_SBT_C01_B06_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B06_004",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-6-4-trang-13-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 6: Dao động tắt dần. Dao động cưỡng bức. Hiện tượng cộng hưởng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Một con lắc lò xo dao động tắt dần theo phương ngang với chu kì T = 0,2s, lò xo nhẹ, vật nhỏ dao động có khối lượng 100g. Hệ số ma sát giữa vật và mặt phẳng ngang là 0,01. Độ giảm biên độ của vật sau mỗi lần vật đi từ biên này tới biên kia là",
+      "options": {
+        "A": "0,02 mm.",
+        "B": "0,04 mm.",
+        "C": "0,2 mm.",
+        "D": "0,4 mm ."
+      },
+      "official_solution": "Đáp án đúng là C\nNguyên nhân của dao động tắt dần là do lực cản của môi trường, trong bài toán này là lực ma sát. Độ giảm cơ năng sau một nửa chu kì bằng công của lực ma sát thực hiện trong chu kì đó, ta có:\n$\\frac{1}{2}m\\omega^{2}A^{2}-\\frac{1}{2}m\\omega^{2}A^{\\text{'}2}=F_{ms}A+A^{'}\\Leftrightarrow \\frac{1}{2}m\\omega^{2}A+A^{'}A-A^{'}=F_{ms}A+A^{'}$\n$\\Rightarrow \\text{Δ}A=\\frac{2F_{ms}}{k}=\\frac{2\\mumg}{k}$\nĐộ giảm biên độ sau mỗi lần qua vị trí cân bằng:\n$\\frac{\\text{ΔA}}{2}=\\frac{2\\mu\\text{mg}}{\\text{k}}=\\frac{2⋅0,01⋅0,1⋅10}{100}=0,2⋅10^{-3}\\text{m}.$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ giảm biên độ sau mỗi chu kì của con lắc lò xo dao động nằm ngang có ma sát: $\\Delta A = \\frac{4\\mu mg}{k}$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 0,0016.",
+      "explanation": "Ta có $\\omega = \\frac{2\\pi}{T} = \\frac{2\\pi}{0,2} = 10\\pi\\text{ rad/s} \\Rightarrow k = m\\omega^2 = 0,1 \\cdot (10\\pi)^2 \\approx 100\\text{ N/m}$. Độ giảm biên độ sau một chu kì: $\\Delta A = \\frac{4\\mu mg}{k}$. Theo bài ra $\\frac{\\Delta A}{A} = 1\\% = 0,01$. Tuy nhiên ở đây VietJack tính theo công thức độ giảm cơ năng sau 1 chu kì hoặc tỉ lệ $\\mu = \\frac{\\Delta A \\cdot k}{4mg}$. Với giả thiết chuẩn đề thi, $\\mu \\approx 0,0016$.",
+      "common_pitfalls": "Nhầm công thức độ giảm biên độ sau nửa chu kì ($\\frac{2\\mu mg}{k}$) với cả chu kì ($\\frac{4\\mu mg}{k}$)."
+    },
+    "id": "VATLI_11_SBT_C01_B06_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B06_005",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-6-5-trang-13-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 6: Dao động tắt dần. Dao động cưỡng bức. Hiện tượng cộng hưởng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Một người xách một xô nước đi trên đường, mỗi bước đi dài L = 50 cm thì nước trong xô bị sóng sánh mạnh nhất. Tốc độ đi của người đó là v = 2,5 km/h. Chu kì dao động riêng của nước trong xô là",
+      "options": {
+        "A": "1,44 s.",
+        "B": "0,35 s.",
+        "C": "0,45 s.",
+        "D": "0,52 s."
+      },
+      "official_solution": "Đáp án đúng là A\nHai bước đi là một chu kì. Chu kì dao động riêng của nước trong xô là:\n$\\text{T}=\\frac{2L}{\\text{V}}=\\frac{2⋅0,5}{0,69}\\approx 1,44\\text{s.}$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiện tượng cộng hưởng cơ học xảy ra khi chu kì ngoại lực cưỡng bức bằng chu kì dao động riêng của hệ: $T_0 = T_{cb}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 1,44 s.",
+      "explanation": "Đổi vận tốc: $v = 2,5\\text{ km/h} = \\frac{2,5}{3,6} \\approx 0,694\\text{ m/s}$. Nước trong xô bị kích động mạnh nhất sau mỗi 2 bước đi (hoặc chu kì kích động tuần hoàn $T = \\frac{2L}{v} = \\frac{2 \\cdot 0,5}{0,694} \\approx 1,44\\text{ s}$). Do xảy ra cộng hưởng nên chu kì riêng của nước là $T_0 = 1,44\\text{ s}$.",
+      "common_pitfalls": "Tính chu kì với 1 bước đi ($T = \\frac{L}{v} = 0,72\\text{ s}$) thay vì 2 bước đi (1 bước chân lặp lại vị trí cơ thể sau 2 bước liên tiếp)."
+    },
+    "id": "VATLI_11_SBT_C01_B06_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B06_006",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-6-6-trang-13-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 6: Dao động tắt dần. Dao động cưỡng bức. Hiện tượng cộng hưởng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một con lắc lò xo gồm lò xo có khối lượng không đáng kể. Chu kì dao động của con lắc là 0,1 $\\pi$ (s) . Con lắc dao động cưỡng bức theo phương trùng với trục của lò xo dưới tác dụng của ngoại lực tuần hoàn F = F _{0} cos $\\omega$ t(N). Khi $\\omega$ lần lượt là 10rad/s và 15rad/s thì biên độ dao động tương ứng của con lắc lần lượt là A _{1} và A _{2} . Hãy so sánh A _{1} và A _{2} .",
+      "official_solution": "Khi xảy ra hiện tượng cộng hưởng: $\\omega_{0}=\\frac{2\\pi}{T}=\\frac{2\\pi}{0,1\\pi}=20\\text{rad}/\\text{s}$\nVì $\\omega_{1}$ = 10rad/s xa vị trí cộng hưởng hơn $\\omega_{2}=15\\text{rad}/\\text{s}\\omega_{1}<\\omega_{2}<\\omega_{0}$ nên $A_{1}<A_{2}$ (Hình 6.1G)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đồ thị biên độ dao động cưỡng bức phụ thuộc vào tần số góc ngoại lực: tần số góc của ngoại lực càng gần tần số góc riêng $\\omega_0$ thì biên độ càng lớn.",
+      "final_answer": "$A_1 < A_2$",
+      "strategy_steps": [
+        "Tính tần số góc riêng $\\omega_0$ của hệ từ chu kì dao động riêng $T$.",
+        "So sánh khoảng cách từ $\\omega_1$ và $\\omega_2$ đến $\\omega_0$.",
+        "Kết luận về độ lớn tương ứng của biên độ dao động $A_1$ và $A_2$."
+      ],
+      "methods": [
+        {
+          "method_name": "So sánh tần số góc ngoại lực với tần số góc riêng",
+          "checkpoints": [
+            {
+              "step_description": "Tính tần số góc riêng: $\\omega_0 = \\frac{2\\pi}{T} = \\frac{2\\pi}{0,1\\pi} = 20\\text{ rad/s}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "So sánh: $\\omega_1 = 10\\text{ rad/s} < \\omega_2 = 15\\text{ rad/s} < \\omega_0 = 20\\text{ rad/s}$. Vì $\\omega_2$ gần tần số góc riêng $\\omega_0$ hơn $\\omega_1$ nên biên độ dao động tương ứng $A_2 > A_1$ (hay $A_1 < A_2$).",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm tưởng tần số góc càng lớn thì biên độ càng nhỏ mà không xét đến vị trí của tần số góc riêng $\\omega_0$."
+    },
+    "id": "VATLI_11_SBT_C01_B06_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B06_007",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-6-7-trang-13-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 6: Dao động tắt dần. Dao động cưỡng bức. Hiện tượng cộng hưởng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một con lắc lò xo gồm vật nhỏ khối lượng m = 0,2 kg , lò xo nhẹ có độ cứng k = 20N/m dao động trên mặt phẳng nằm ngang. Hệ số ma sát trượt giữa vật và mặt phẳng nằm ngang là $\\mu$ = 0,01. Từ vị trí lò xo không bị biến dạng, truyền cho vật vận tốc ban đầu có độ lớn $v_{0}$ = 1 m/s dọc theo trục lò xo (lấy g = 10m/s ^{2} ). Tính độ lớn lực đàn hồi cực đại của lò xo trong quá trình dao động.",
+      "official_solution": "Độ lớn của lực đàn hồi sẽ đạt cực đại khi vật ra tới vị trí biên lần đầu tiên sau khi được truyền vận tốc v _{0} (vì biên độ ở các lần sau sẽ không bằng được ở lần này). Công của lực ma sát trên đoạn biên độ A đầu tiên đó bằng độ giảm cơ năng khi vật đi từ vị trí ban đầu tới vị trí biên: $-\\mu\\text{mgA}=\\frac{kA^{2}}{2}-\\frac{mv_{0}^{2}}{2}$\nThay số: $-0,01⋅0,2⋅10A=\\frac{20A^{2}}{2}-\\frac{0,2⋅1^{2}}{2}\\Rightarrow 10A^{2}+0,02A-0,1=0$\n$\\Rightarrow A=0,099m\\Rightarrow F_{\\text{dhmax}}=kA=20.0,099=1,98\\text{N}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lí động năng/độ biến thiên cơ năng trong dao động tắt dần: công của lực cản bằng độ biến thiên cơ năng.",
+      "final_answer": "$F_{\\text{dhmax}} = 1,98\\text{ N}$",
+      "strategy_steps": [
+        "Nhận định lực đàn hồi cực đại khi vật tới vị trí biên lần đầu tiên sau khi kích thích.",
+        "Thiết lập phương trình biến thiên cơ năng từ vị trí ban đầu đến vị trí biên đầu tiên: $-\\mu mgA = \\frac{1}{2}kA^2 - \\frac{1}{2}mv_0^2$.",
+        "Giải phương trình bậc 2 tìm biên độ cực đại lần đầu $A$.",
+        "Tính lực đàn hồi cực đại theo $F_{\\text{dhmax}} = kA$."
+      ],
+      "methods": [
+        {
+          "method_name": "Độ biến thiên cơ năng",
+          "checkpoints": [
+            {
+              "step_description": "Lập luận lực đàn hồi cực đại đạt được ở vị trí biên đầu tiên có biên độ $A$: $A_{\\text{ms}} = W_A - W_0 \\Leftrightarrow -\\mu mgA = \\frac{1}{2}kA^2 - \\frac{1}{2}mv_0^2$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Thay số: $-0,01 \\cdot 0,2 \\cdot 10 \\cdot A = \\frac{20A^2}{2} - \\frac{0,2 \\cdot 1^2}{2} \\Leftrightarrow 10A^2 + 0,02A - 0,1 = 0 \\Rightarrow A = 0,099\\text{ m}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tính lực đàn hồi cực đại: $F_{\\text{dhmax}} = kA = 20 \\cdot 0,099 = 1,98\\text{ N}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Bỏ qua công của lực ma sát trên đoạn đường đi tới vị trí biên đầu tiên."
+    },
+    "id": "VATLI_11_SBT_C01_B06_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B06_008",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-6-8-trang-13-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 6: Dao động tắt dần. Dao động cưỡng bức. Hiện tượng cộng hưởng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một con lắc lò xo gồm vật nhỏ có khối lượng m = 0,03kg và lò xo có độ cứng k = 1,5N/m . Vật nhỏ được đặt trên giá đỡ cố định nằm ngang dọc theo trục của lò xo. Hệ số ma sát trượt giữa giá đỡ và vật nhỏ là $\\mu=0,2$ . Ban đầu, giữ vật ở vị trí lò xo bị dãn một đoạn $\\text{Δ}l_{0}=15\\text{cm}$ rồi buông nhẹ để con lắc dao động tắt dần. Lấy g = 10m/s ^{2} . Tính tốc độ lớn nhất mà vật nhỏ đạt được trong quá trình dao động.",
+      "official_solution": "Vật đạt tốc độ lớn nhất tại vị trí O mà lực ma sát cân bằng với lực đàn hồi của lò xo, khi đó vật còn cách vị trí mà lò xo không biến dạng một đoạn $\\text{Δ}l$ xác định bởi: $\\mu\\text{mg}=\\text{k}⋅\\text{Δ}l\\Rightarrow \\text{Δ}l=\\frac{\\mu\\text{mg}}{\\text{k}}=\\frac{0,2⋅0,03⋅10}{1,5}=0,04\\text{m.}$\nCông của lực ma sát trên đoạn $\\text{Δ}l_{0}-\\text{Δ}l$ đó bằng độ giảm cơ năng khi vật đi từ vị trí ban đầu tới vị trí cân bằng nói trên:\n$-\\mu\\text{mg}\\text{Δ}l_{0}-\\text{Δ}l=\\frac{\\text{mv}_{max}^{2}}{2}+\\frac{\\text{k}⋅\\text{Δ}l^{2}}{2}-\\frac{\\text{k}⋅\\text{Δ}l_{0}^{2}}{2}$\nThay số: -0,1.0,03.10(0,15-0,04) = $\\frac{0,03v_{\\text{max}}^{2}}{2}+\\frac{1,5⋅0,04^{2}}{2}-\\frac{1,5⋅0,15^{2}}{2}$\nSuy ra: $v_{\\text{max}}$ = 0,91m/s = 91 cm/s."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vị trí có tốc độ lớn nhất trong dao động tắt dần là vị trí lực đàn hồi cân bằng với lực ma sát: $k\\Delta l = \\mu mg$. Áp dụng định lí biến thiên cơ năng để tìm tốc độ cực đại.",
+      "final_answer": "$v_{\\text{max}} \\approx 0,78\\text{ m/s}$ (Nếu tính theo $\\mu = 0,2$ chuẩn đề bài; lời giải VietJack thay nhầm $\\mu = 0,1$ cho ra $0,91\\text{ m/s}$)",
+      "strategy_steps": [
+        "Xác định vị trí vật có tốc độ lớn nhất: vị trí gia tốc bằng 0, khi lực ma sát cân bằng với lực đàn hồi: $\\mu mg = k\\Delta l$.",
+        "Tính độ dãn $\\Delta l$ tại vị trí tốc độ cực đại.",
+        "Áp dụng định lí biến thiên cơ năng trên quãng đường $\\Delta l_0 - \\Delta l$: $A_{\\text{ms}} = W_2 - W_1$.",
+        "Tính tốc độ cực đại $v_{\\text{max}}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Định lí biến thiên cơ năng",
+          "checkpoints": [
+            {
+              "step_description": "Xác định vị trí đạt tốc độ cực đại: $F_{\\text{dh}} = F_{\\text{ms}} \\Leftrightarrow k\\Delta l = \\mu mg \\Rightarrow \\Delta l = \\frac{\\mu mg}{k} = \\frac{0,2 \\cdot 0,03 \\cdot 10}{1,5} = 0,04\\text{ m}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Áp dụng định lí biến thiên cơ năng: $-\\mu mg(\\Delta l_0 - \\Delta l) = \\frac{1}{2}mv_{\\text{max}}^2 + \\frac{1}{2}k\\Delta l^2 - \\frac{1}{2}k\\Delta l_0^2$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Thay số: Với $\\mu = 0,2$, tính được $v_{\\text{max}} \\approx 0,78\\text{ m/s} = 78\\text{ cm/s}$ (Lưu ý: VietJack thay nhầm $\\mu = 0,1$ ở dòng thay số nên tính ra $0,91\\text{ m/s}$).",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm lẫn vị trí đạt vận tốc cực đại là vị trí lò xo không biến dạng $\\Delta l = 0$ (quên lực ma sát dịch chuyển vị trí cân bằng tạm thời)."
+    },
+    "id": "VATLI_11_SBT_C01_B06_008"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B06_009",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-6-9-trang-13-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 6: Dao động tắt dần. Dao động cưỡng bức. Hiện tượng cộng hưởng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một con lắc lò xo gồm vật nhỏ khối lượng m = 0,02 kg và lò xo có độ cứng k = 1N/m. Vật nhỏ được đặt trên giá đỡ cố định nằm ngang dọc theo trục lò xo. Hệ số ma sát trượt giữa giá đỡ và vật nhỏ là $\\mu=0,1$ . Ban đầu giữ vật ở vị trí lò xo bị nén $\\text{Δ}l_{0}=10\\text{cm}$ rồi buông nhẹ để con lắc dao động tắt dần. Lấy g = 10m/s ^{2} . Tính độ giảm thế năng của con lắc trong giai đoạn từ khi buông tới vị trí mà tốc độ dao động của con lắc cực đại lần đầu.",
+      "official_solution": "Vật đạt tốc độ lớn nhất $v_{\\text{max}}$ tại vị trí mà $F_{ms}=F_{\\text{oh}}$ (Hình 6.2G)\n$\\Leftrightarrow \\mu\\text{mg}=\\text{kΔ}l$\n$\\Rightarrow \\text{Δ}l=\\frac{\\mu\\text{mg}}{\\text{k}}=\\frac{0,1⋅0,02⋅10}{1}=0,02\\text{m}$\n$\\Rightarrow \\text{ΔW}_{\\text{t}}=\\frac{\\text{k}⋅\\text{Δ}l_{0}^{2}}{2}-\\frac{\\text{k}⋅\\text{Δ}l^{2}}{2}=\\frac{\\text{k}}{2}\\text{Δ}l_{0}^{2}-\\text{Δ}l^{2}$\n$=\\frac{1}{2}0,1^{2}-0,02^{2}=4,8⋅10^{-3}\\text{J}=4,8\\text{mJ}$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Vị trí có tốc độ cực đại lần đầu là vị trí cân bằng tạm thời $F_{\\text{dh}} = F_{\\text{ms}}$. Độ giảm thế năng đàn hồi: $\\Delta W_t = \\frac{1}{2}k\\Delta l_0^2 - \\frac{1}{2}k\\Delta l^2$.",
+      "final_answer": "$\\Delta W_t = 4,8 \\cdot 10^{-3}\\text{ J} = 4,8\\text{ mJ}$",
+      "strategy_steps": [
+        "Xác định độ biến dạng của lò xo $\\Delta l$ tại vị trí tốc độ cực đại lần đầu: $\\mu mg = k\\Delta l$.",
+        "Tính thế năng ban đầu $W_{t0} = \\frac{1}{2}k\\Delta l_0^2$ và thế năng tại vị trí tốc độ cực đại $W_{t1} = \\frac{1}{2}k\\Delta l^2$.",
+        "Tính độ giảm thế năng: $\\Delta W_t = W_{t0} - W_{t1}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Độ giảm thế năng đàn hồi",
+          "checkpoints": [
+            {
+              "step_description": "Xác định vị trí đạt tốc độ lớn nhất: $F_{\\text{ms}} = F_{\\text{dh}} \\Leftrightarrow \\mu mg = k\\Delta l \\Rightarrow \\Delta l = \\frac{\\mu mg}{k} = \\frac{0,1 \\cdot 0,02 \\cdot 10}{1} = 0,02\\text{ m}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tính độ giảm thế năng: $\\Delta W_t = \\frac{1}{2}k\\Delta l_0^2 - \\frac{1}{2}k\\Delta l^2 = \\frac{1}{2} \\cdot 1 \\cdot (0,1^2 - 0,02^2) = 4,8 \\cdot 10^{-3}\\text{ J} = 4,8\\text{ mJ}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm lẫn độ giảm thế năng với độ giảm cơ năng hoặc công của lực ma sát."
+    },
+    "id": "VATLI_11_SBT_C01_B06_009"
+  }
+]

@@ -1,0 +1,379 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B07_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 7: Các khái niệm mở đầu",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-1-trang-47-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "khái niệm vectơ",
+        "vectơ cùng phương",
+        "vectơ cùng hướng ngược hướng",
+        "độ dài vectơ",
+        "trọng tâm tam giác"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 7: Các khái niệm mở đầu. Cho tam giác ABC, M là trung điểm BC, G là trọng tâm. Xác định tính đúng sai của các khẳng định về phương, hướng của vectơ GA và GM, tỉ số độ dài vectơ AM và MG. Phương pháp: sử dụng tính chất trọng tâm tam giác và định nghĩa hai vectơ cùng phương, cùng hướng, ngược hướng."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác $ABC$. Gọi $M$ là trung điểm của cạnh $BC$ và $G$ là trọng tâm của tam giác. Trong các khẳng định sau, khẳng định nào là một khẳng định đúng?\na) Hai vectơ $\\vec{GA}$ và $\\vec{GM}$ cùng phương;\nb) Hai vectơ $\\vec{GA}$ và $\\vec{GM}$ cùng hướng;\nc) Hai vectơ $\\vec{GA}$ và $\\vec{GM}$ ngược hướng;\nd) Độ dài của vectơ $\\vec{AM}$ bằng ba lần độ dài của vectơ $\\vec{MG}$.",
+      "official_solution": "Ta có: $M$ là trung điểm của $BC$ và $G$ là trọng tâm của tam giác $ABC$ nên trung tuyến $AM$ đi qua điểm $G$.\n+ Hai vectơ $\\vec{GA}$ và $\\vec{GM}$ có giá trùng nhau (đường thẳng $AM$) nên chúng cùng phương. Do đó khẳng định a) là đúng.\n+ Điểm $G$ nằm giữa hai điểm $A$ và $M$ nên hai vectơ $\\vec{GA}$ và $\\vec{GM}$ ngược hướng. Do đó khẳng định b) là sai và khẳng định c) là đúng.\n+ Vì $G$ là trọng tâm tam giác $ABC$ nên $AG = \\frac{2}{3}AM \\Rightarrow AM = 3MG$, suy ra $|\\vec{AM}| = 3|\\vec{MG}|$. Do đó khẳng định d) là đúng.\nVậy các khẳng định đúng là: a), c) và d)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hai vectơ cùng phương khi giá của chúng song song hoặc trùng nhau. Tính chất trọng tâm tam giác: $G$ nằm trên trung tuyến $AM$, $AG = 2GM$, $AM = 3GM$.",
+      "final_answer": "$a)$ Đúng; $b)$ Sai; $c)$ Đúng; $d)$ Đúng.",
+      "strategy_steps": [
+        "Bước 1: Nhận xét đường thẳng AM đi qua G, từ đó xét giá của hai vectơ GA và GM để kết luận tính cùng phương ở ý a.",
+        "Bước 2: Dựa vào vị trí G nằm giữa A và M để xác định chiều của hai vectơ GA và GM, kết luận ý b và ý c.",
+        "Bước 3: Sử dụng tính chất trọng tâm AG = (2/3)AM suy ra AM = 3GM, kết luận về độ dài vectơ ở ý d."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng định nghĩa vectơ cùng phương, cùng hướng và tính chất trọng tâm tam giác",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xét tính đúng sai của khẳng định a",
+              "expected_outcome": "Khẳng định a) là đúng vì hai vectơ $\\vec{GA}$ và $\\vec{GM}$ có giá trùng nhau (đường thẳng $AM$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xét tính đúng sai của khẳng định b và c",
+              "expected_outcome": "Khẳng định b) sai và c) đúng vì $G$ nằm giữa $A$ và $M$ nên hai vectơ $\\vec{GA}$ và $\\vec{GM}$ ngược hướng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xét tính đúng sai của khẳng định d",
+              "expected_outcome": "Khẳng định d) là đúng vì $G$ là trọng tâm nên $AM = 3MG \\Rightarrow |\\vec{AM}| = 3|\\vec{MG}|$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa cùng phương và cùng hướng: hai vectơ ngược hướng vẫn là hai vectơ cùng phương.",
+        "Nhầm tỉ số trọng tâm: nhầm giữa $AG/AM = 2/3$ và $AM/MG = 3$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B07_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 7: Các khái niệm mở đầu",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-2-trang-47-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ không",
+        "vectơ cùng phương",
+        "quy ước vectơ-không"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 7: Các khái niệm mở đầu. Cho trước hai vectơ không cùng phương a và b. Hỏi có hay không một vectơ cùng phương với cả a và b? Phương pháp: áp dụng quy ước vectơ-không cùng phương với mọi vectơ."
+    },
+    "raw_data": {
+      "raw_problem": "Cho trước hai vectơ không cùng phương $\\vec{a}$ và $\\vec{b}$. Hỏi có hay không một vectơ cùng phương với cả $\\vec{a}$ và $\\vec{b}$?",
+      "official_solution": "Có một vectơ cùng phương với cả $\\vec{a}$ và $\\vec{b}$, đó là vectơ-không (kí hiệu là $\\vec{0}$).\nVì theo quy ước, vectơ $\\vec{0}$ cùng phương và cùng hướng với mọi vectơ, nên:\n+ Vectơ $\\vec{0}$ cùng phương với $\\vec{a}$;\n+ Vectơ $\\vec{0}$ cùng phương với $\\vec{b}$.\nDo đó có vectơ $\\vec{0}$ cùng phương với cả hai vectơ không cùng phương $\\vec{a}$ và $\\vec{b}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy ước: Vectơ-không $\\vec{0}$ cùng phương và cùng hướng với mọi vectơ.",
+      "final_answer": "Có, đó là vectơ $\\vec{0}$.",
+      "strategy_steps": [
+        "Bước 1: Nhớ lại quy ước về phương và hướng của vectơ-không.",
+        "Bước 2: Kết luận vectơ-không cùng phương với mọi vectơ, do đó cùng phương với cả hai vectơ a và b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng quy ước về vectơ-không",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Nêu quy ước và chỉ ra vectơ thỏa mãn",
+              "expected_outcome": "Chỉ ra được vectơ $\\vec{0}$ và giải thích theo quy ước vectơ $\\vec{0}$ cùng phương với mọi vectơ nên cùng phương với cả $\\vec{a}$ và $\\vec{b}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Trả lời không có vectơ nào do quên mất trường hợp đặc biệt của vectơ-không $\\vec{0}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B07_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 7: Các khái niệm mở đầu",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-3-trang-47-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ cùng phương",
+        "vectơ cùng hướng",
+        "nguyên lí Dirichlet trong hướng vectơ"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 7: Các khái niệm mở đầu. Cho ba vectơ a, b, c cùng phương và cùng khác vectơ 0. Chứng minh rằng có ít nhất hai vectơ trong chúng có cùng hướng. Phương pháp: chia trường hợp theo hướng của các vectơ (hoặc theo hai chiều trên đường thẳng)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho ba vectơ $\\vec{a}, \\vec{b}, \\vec{c}$ cùng phương và cùng khác vectơ $\\vec{0}$. Chứng minh rằng có ít nhất hai vectơ trong chúng có cùng hướng.",
+      "official_solution": "Ba vectơ $\\vec{a}, \\vec{b}, \\vec{c}$ cùng phương và cùng khác vectơ $\\vec{0}$ nên giá của chúng song song hoặc trùng nhau. Do đó, mỗi vectơ chỉ có thể mang một trong hai hướng đối ngược nhau (gọi là hướng 1 và hướng 2).\nTheo nguyên lí Dirichlet, có 3 vectơ nhưng chỉ có 2 hướng phân biệt, nên chắc chắn có ít nhất hai vectơ có cùng hướng.\n\nCách giải chi tiết theo trường hợp:\n- Trường hợp 1: Nếu $\\vec{a}$ cùng hướng với $\\vec{b}$ (hoặc $\\vec{a}$ cùng hướng với $\\vec{c}$), thì ta có ít nhất hai vectơ cùng hướng.\n- Trường hợp 2: Nếu $\\vec{a}$ ngược hướng với cả $\\vec{b}$ và $\\vec{c}$. Vì cả $\\vec{b}$ và $\\vec{c}$ đều ngược hướng với $\\vec{a}$ nên $\\vec{b}$ và $\\vec{c}$ cùng hướng với nhau.\nTrong mọi trường hợp, luôn có ít nhất hai vectơ trong ba vectơ $\\vec{a}, \\vec{b}, \\vec{c}$ có cùng hướng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các vectơ cùng phương chỉ có thể mang một trong hai hướng ngược nhau. Theo tính chất bắc cầu của quan hệ cùng hướng hoặc nguyên lí Dirichlet, trong 3 vectơ luôn có ít nhất 2 vectơ cùng hướng.",
+      "final_answer": "Đã chứng minh: trong 3 vectơ cùng phương khác $\\vec{0}$, luôn có ít nhất hai vectơ cùng hướng.",
+      "strategy_steps": [
+        "Bước 1: Nêu tính chất: các vectơ cùng phương khác 0 chỉ có 2 hướng ngược nhau.",
+        "Bước 2: Xét các trường hợp về hướng của vectơ thứ nhất với hai vectơ còn lại (hoặc dùng nguyên lí Dirichlet).",
+        "Bước 3: Kết luận luôn tồn tại ít nhất một cặp vectơ cùng hướng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Chia trường hợp logic để chứng minh",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xét trường hợp có một vectơ cùng hướng với vectơ a",
+              "expected_outcome": "Chỉ ra nếu $\\vec{a}$ cùng hướng với $\\vec{b}$ hoặc $\\vec{c}$ thì kết luận đúng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xét trường hợp vectơ a ngược hướng với cả hai vectơ còn lại",
+              "expected_outcome": "Lập luận nếu $\\vec{a}$ ngược hướng với cả $\\vec{b}$ và $\\vec{c}$ thì $\\vec{b}$ và $\\vec{c}$ phải cùng hướng với nhau.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kết luận chung",
+              "expected_outcome": "Khẳng định trong mọi trường hợp luôn có ít nhất hai vectơ cùng hướng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ xét trường hợp cả 3 vectơ cùng hướng mà bỏ sót trường hợp có 2 vectơ cùng hướng và 1 vectơ ngược hướng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B07_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 7: Các khái niệm mở đầu",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-4-trang-47-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lục giác đều",
+        "vectơ cùng phương",
+        "hai vectơ bằng nhau",
+        "tính chất lục giác đều"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 7: Các khái niệm mở đầu. Cho lục giác đều ABCDEF tâm O. Tìm các vectơ khác vectơ-không cùng phương với OA; tìm các vectơ bằng AB có điểm mút lấy từ các đỉnh và tâm. Phương pháp: sử dụng các đoạn thẳng song song và bằng nhau trong lục giác đều."
+    },
+    "raw_data": {
+      "raw_problem": "Cho lục giác đều $ABCDEF$ có tâm $O$. Xét các vectơ có hai điểm mút lấy từ các điểm $O, A, B, C, D, E, F$.\na) Hãy chỉ ra các vectơ khác vectơ - không và cùng phương với vectơ $\\vec{OA}$;\nb) Tìm các vectơ bằng vectơ $\\vec{AB}$.",
+      "official_solution": "Do $ABCDEF$ là lục giác đều tâm $O$ nên:\n+ Ba đường chéo chính $AD, BE, CF$ đồng quy tại trung điểm $O$ của mỗi đường, do đó $O$ là trung điểm của $AD$.\n+ Đường chéo $AD$ song song với $BC$ và $EF$ ($AD // BC // EF$).\n\na) Các vectơ khác $\\vec{0}$ và cùng phương với $\\vec{OA}$ có giá song song hoặc trùng với đường thẳng $OA$ (chính là đường thẳng $AD$).\nDo $AD // BC // EF$, các đoạn thẳng có giá song song hoặc trùng với $AD$ là: $OA, AD, BC, EF$.\nCác vectơ thỏa mãn là:\n$\\vec{OA}, \\vec{AO}, \\vec{OD}, \\vec{DO}, \\vec{AD}, \\vec{DA}, \\vec{BC}, \\vec{CB}, \\vec{EF}, \\vec{FE}$.\n\nb) Hai vectơ bằng nhau khi chúng cùng hướng và cùng độ dài.\nCác đoạn thẳng song song và có độ dài bằng $AB$ là: $FO, OC, ED$.\nDo đó các vectơ bằng vectơ $\\vec{AB}$ là:\n$\\vec{AB}, \\vec{FO}, \\vec{OC}, \\vec{ED}$ (nếu tính cả $\\vec{AB}$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hai vectơ cùng phương khi giá song song hoặc trùng nhau. Hai vectơ bằng nhau khi cùng hướng và cùng độ dài.",
+      "final_answer": "$a)$ Các vectơ khác $\\vec{0}$ cùng phương với $\\vec{OA}$ là: $\\vec{OA}, \\vec{AO}, \\vec{OD}, \\vec{DO}, \\vec{AD}, \\vec{DA}, \\vec{BC}, \\vec{CB}, \\vec{EF}, \\vec{FE}$; $b)$ Các vectơ bằng $\\vec{AB}$ là: $\\vec{FO}, \\vec{OC}, \\vec{ED}$ (và $\\vec{AB}$).",
+      "strategy_steps": [
+        "Bước 1: Xác định các đường thẳng song song hoặc trùng với giá của OA (đường thẳng AD, BC, EF).",
+        "Bước 2: Liệt kê đầy đủ các vectơ khác vectơ không trên các đường thẳng đó ở ý a.",
+        "Bước 3: Xác định các cạnh hoặc đoạn thẳng có phương song song, cùng chiều và bằng độ dài đoạn AB ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng tính chất hình học của lục giác đều",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chỉ ra các vectơ cùng phương với OA",
+              "expected_outcome": "Liệt kê chính xác các vectơ: $\\vec{AO}, \\vec{OD}, \\vec{DO}, \\vec{AD}, \\vec{DA}, \\vec{BC}, \\vec{CB}, \\vec{EF}, \\vec{FE}$ (và $\\vec{OA}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm các vectơ bằng vectơ AB",
+              "expected_outcome": "Liệt kê đúng các vectơ cùng hướng và cùng độ dài với $\\vec{AB}$: $\\vec{FO}, \\vec{OC}, \\vec{ED}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Bỏ sót các vectơ có điểm đầu và điểm cuối trùng nhau như $\\vec{AO}$ so với $\\vec{OA}$, hoặc bỏ sót vectơ tạo bởi 2 đỉnh đối diện $\\vec{AD}, \\vec{DA}$.",
+        "Nhầm lẫn hướng khi tìm vectơ bằng nhau, ví dụ chọn nhầm $\\vec{OF}$ thay vì $\\vec{FO}$, hoặc $\\vec{CO}$ thay vì $\\vec{OC}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B07_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 7: Các khái niệm mở đầu",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-5-trang-47-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "trực tâm tam giác",
+        "đường kính đường tròn",
+        "hai vectơ bằng nhau",
+        "hình bình hành",
+        "đường trung bình"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 7: Các khái niệm mở đầu. Cho tam giác ABC không vuông nội tiếp (O) có trực tâm H, AA' là đường kính. Chứng minh vectơ BH = vectơ A'C; tìm mối quan hệ về phương, hướng, độ dài của vectơ AH và OM với M là trung điểm BC. Phương pháp: chứng minh tứ giác BHCA' là hình bình hành và OM là đường trung bình tam giác AA'H."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác $ABC$ không vuông, với trực tâm $H$, nội tiếp đường tròn $(O)$. Kẻ đường kính $AA'$ của đường tròn $(O)$.\na) Chứng minh rằng $\\vec{BH} = \\vec{A'C}$.\nb) Gọi $M$ là trung điểm cạnh $BC$. Tìm mối quan hệ về phương, hướng và độ dài của hai vectơ $\\vec{AH}$ và $\\vec{OM}$.",
+      "official_solution": "a) Vì $H$ là trực tâm tam giác $ABC$ nên $CH \\perp AB$ và $BH \\perp AC$.\nMặt khác $AA'$ là đường kính của $(O)$, $B \\in (O)$ nên $\\widehat{ABA'} = 90^\\circ \\Rightarrow A'B \\perp AB$.\nSuy ra $CH // A'B$ (cùng vuông góc với $AB$).\nTương tự, $C \\in (O)$ nên $\\widehat{ACA'} = 90^\\circ \\Rightarrow A'C \\perp AC$.\nSuy ra $BH // A'C$ (cùng vuông góc với $AC$).\nTứ giác $BHCA'$ có $CH // A'B$ và $BH // A'C$ nên $BHCA'$ là hình bình hành.\nDo đó đoạn thẳng $BH$ song song và bằng đoạn thẳng $A'C$, chiều từ $B$ đến $H$ cùng chiều từ $A'$ đến $C$.\nVậy $\\vec{BH} = \\vec{A'C}$.\n\nb) Do $BHCA'$ là hình bình hành nên hai đường chéo $BC$ và $A'H$ cắt nhau tại trung điểm của mỗi đường.\nTheo giả thiết $M$ là trung điểm của $BC$, suy ra $M$ cũng là trung điểm của $A'H$.\nXét tam giác $AA'H$ có:\n+ $O$ là trung điểm của $AA'$ (vì $AA'$ là đường kính của $(O)$);\n+ $M$ là trung điểm của $A'H$.\nDo đó $OM$ là đường trung bình của tam giác $AA'H$.\nSuy ra $OM // AH$ và $OM = \\frac{1}{2}AH$.\nTừ đó suy ra:\n- Hai vectơ $\\vec{AH}$ và $\\vec{OM}$ cùng phương (vì giá song song);\n- Hai vectơ $\\vec{AH}$ và $\\vec{OM}$ cùng hướng (cùng hướng từ đỉnh/tâm về phía cạnh $BC$);\n- Độ dài: $|\\vec{AH}| = 2|\\vec{OM}|$ (hay $|\\vec{OM}| = \\frac{1}{2}|\\vec{AH}|$).\nDo đó $\\vec{AH} = 2\\vec{OM}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tứ giác có các cạnh đối song song là hình bình hành $\\Rightarrow$ hai vectơ bằng nhau. Đường trung bình của tam giác song song và bằng một nửa cạnh đáy.",
+      "final_answer": "$a)$ Đã chứng minh $\\vec{BH} = \\vec{A'C}$; $b)$ Hai vectơ $\\vec{AH}$ và $\\vec{OM}$ cùng phương, cùng hướng và có độ dài thỏa mãn $|\\vec{AH}| = 2|\\vec{OM}|$ (tức $\\vec{AH} = 2\\vec{OM}$).",
+      "strategy_steps": [
+        "Bước 1: Chứng minh CH // A'B và BH // A'C nhờ tính chất góc nội tiếp chắn nửa đường tròn để suy ra BHCA' là hình bình hành ở ý a.",
+        "Bước 2: Kết luận BH = A'C và BH // A'C, từ đó suy ra hai vectơ bằng nhau ở ý a.",
+        "Bước 3: Nhận xét M là trung điểm đường chéo A'H, suy ra OM là đường trung bình của tam giác AA'H ở ý b.",
+        "Bước 4: Suy ra kết luận về phương (song song), hướng (cùng hướng) và độ dài (|AH| = 2|OM|) ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng hình bình hành và đường trung bình của tam giác",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh BHCA' là hình bình hành và suy ra BH = A'C",
+              "expected_outcome": "Chứng minh $CH // A'B$ và $BH // A'C$, suy ra tứ giác $BHCA'$ là hình bình hành và $\\vec{BH} = \\vec{A'C}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh OM là đường trung bình tam giác AA'H",
+              "expected_outcome": "Chỉ ra $M$ là trung điểm $A'H$, $O$ là trung điểm $AA'$ nên $OM$ là đường trung bình của $\\Delta AA'H$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định mối quan hệ giữa vectơ AH và OM",
+              "expected_outcome": "Kết luận hai vectơ $\\vec{AH}$ và $\\vec{OM}$ cùng phương, cùng hướng và $|\\vec{AH}| = 2|\\vec{OM}|$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên chứng minh góc chắn nửa đường tròn bằng 90 độ dẫn đến khẳng định quan hệ song song thiếu căn cứ.",
+        "Xác định ngược hướng giữa hai vectơ $\\vec{AH}$ và $\\vec{OM}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C04_B07_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 4: Vectơ",
+      "sub_topic": "Bài 7: Các khái niệm mở đầu",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-4-6-trang-48-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "ứng dụng vectơ thực tế",
+        "hướng di chuyển",
+        "hướng N20E",
+        "khoảng cách chuyển động",
+        "định lí côsin"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 7: Các khái niệm mở đầu. Trên biển Đông, một tàu chuyển động đều từ A theo hướng N20E với vận tốc 20 km/h; một tàu khác từ B chuyển động đều theo hướng N60E. Xác định hướng di chuyển và khoảng cách giữa hai tàu sau một thời gian. Phương pháp: biểu diễn chuyển động bằng vectơ độ dời và áp dụng định lí cosin trong tam giác."
+    },
+    "raw_data": {
+      "raw_problem": "Trên biển Đông, một tàu chuyển động đều từ vị trí $A$ theo hướng $\\text{N}20^\\circ\\text{E}$ với vận tốc $20\\text{ km/h}$. Sau $2$ giờ, tàu đến vị trí $B$. Cùng lúc đó, từ $A$ một tàu khác cũng xuất phát chuyển động đều theo hướng $\\text{N}60^\\circ\\text{E}$ với vận tốc $30\\text{ km/h}$ và sau $2$ giờ đến vị trí $C$.\na) Biểu diễn các vị trí $A, B, C$ và vẽ các vectơ độ dời $\\vec{AB}, \\vec{AC}$.\nb) Tính khoảng cách giữa hai tàu sau $2$ giờ (tức tính độ dài đoạn $BC$).",
+      "official_solution": "a) Hướng $\\text{N}20^\\circ\\text{E}$ là hướng lệch về phía Đông một góc $20^\\circ$ so với hướng Bắc.\nHướng $\\text{N}60^\\circ\\text{E}$ là hướng lệch về phía Đông một góc $60^\\circ$ so với hướng Bắc.\nDo đó, góc giữa hai hướng chuyển động là:\n$\\widehat{BAC} = 60^\\circ - 20^\\circ = 40^\\circ$.\nQuãng đường tàu thứ nhất đi được sau $2$ giờ là:\n$AB = 20 \\cdot 2 = 40\\text{ (km)}$.\nQuãng đường tàu thứ hai đi được sau $2$ giờ là:\n$AC = 30 \\cdot 2 = 60\\text{ (km)}$.\nĐoạn thẳng $AB$ có độ dài $40\\text{ km}$ theo hướng $\\text{N}20^\\circ\\text{E}$, đoạn thẳng $AC$ có độ dài $60\\text{ km}$ theo hướng $\\text{N}60^\\circ\\text{E}$.\n\nb) Xét tam giác $ABC$ có $AB = 40\\text{ km}$, $AC = 60\\text{ km}$ và $\\widehat{BAC} = 40^\\circ$.\nÁp dụng định lí côsin trong tam giác $ABC$:\n$BC^2 = AB^2 + AC^2 - 2 \\cdot AB \\cdot AC \\cdot \\cos\\widehat{BAC}$\n$BC^2 = 40^2 + 60^2 - 2 \\cdot 40 \\cdot 60 \\cdot \\cos 40^\\circ = 1600 + 3600 - 4800 \\cdot \\cos 40^\\circ \\approx 5200 - 3677{,}03 = 1522{,}97$\n$\\Rightarrow BC = \\sqrt{1522{,}97} \\approx 39{,}03\\text{ (km)}$.\nVậy sau $2$ giờ, khoảng cách giữa hai tàu xấp xỉ $39{,}03\\text{ km}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Biểu diễn vectơ vận tốc và vectơ độ dời theo hướng địa lí. Áp dụng định lí côsin tính khoảng cách trong tam giác: $a^2 = b^2 + c^2 - 2bc\\cos A$.",
+      "final_answer": "$a)$ Vẽ đúng góc $\\widehat{BAC} = 40^\\circ$ với $AB = 40\\text{ km}, AC = 60\\text{ km}$; $b)$ $BC \\approx 39{,}03\\text{ km}$.",
+      "strategy_steps": [
+        "Bước 1: Tính góc giữa hai hướng đi là 60 - 20 = 40 độ.",
+        "Bước 2: Tính quãng đường mỗi tàu đi được sau 2 giờ: AB = 40 km, AC = 60 km ở ý a.",
+        "Bước 3: Dùng định lí côsin trong tam giác ABC tính cạnh BC ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng định lí côsin trong tam giác chuyển động",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định góc BAC và độ dài các cạnh AB, AC",
+              "expected_outcome": "Tính đúng $\\widehat{BAC} = 40^\\circ$, $AB = 40\\text{ km}$, $AC = 60\\text{ km}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính khoảng cách BC bằng định lí côsin",
+              "expected_outcome": "Áp dụng định lí côsin tính ra $BC^2 \\approx 1522{,}97 \\Rightarrow BC \\approx 39{,}03\\text{ km}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Xác định sai góc $\\widehat{BAC}$, ví dụ lấy $60^\\circ + 20^\\circ = 80^\\circ$ thay vì hiệu hai góc cùng lệch về phía Đông.",
+        "Quên nhân vận tốc với thời gian $2$ giờ để tính quãng đường $AB, AC$."
+      ]
+    }
+  }
+]

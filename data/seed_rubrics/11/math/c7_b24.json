@@ -1,0 +1,386 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B24_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 24: Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-13-trang-30-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tứ diện đều",
+        "góc giữa đường thẳng và mặt phẳng",
+        "côsin góc",
+        "hình chiếu vuông góc"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 24: Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng. Bài 7.13: Cho tứ diện ABCD có tất cả các cạnh bằng a. Tính côsin của góc giữa đường thẳng AB và mặt phẳng (BCD)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ diện $ABCD$ có tất cả các cạnh bằng nhau và bằng $a$. Tính côsin của góc giữa đường thẳng $AB$ và mặt phẳng $(BCD)$.",
+      "official_solution": "Kẻ $AH \\perp (BCD)$ tại $H$, ta có $BH$ là hình chiếu vuông góc của $AB$ trên mặt phẳng $(BCD)$ nên góc giữa đường thẳng $AB$ và mặt phẳng $(BCD)$ bằng góc giữa hai đường $AB$ và $BH$, mà $(AB, BH) = \\widehat{ABH}$.\nVì $AB = AC = AD = a$ nên $HD = HB = HC$ hay $H$ là tâm đường tròn ngoại tiếp (đồng thời là trọng tâm) của tam giác đều $BCD$.\nGọi $M$ là trung điểm của $CD$.\nVì tam giác $BCD$ đều cạnh $a$ nên $BM$ là đường cao và $BM = \\frac{a\\sqrt{3}}{2}$, suy ra $BH = \\frac{2}{3}BM = \\frac{a\\sqrt{3}}{3}$.\nXét tam giác $ABH$ vuông tại $H$ có: $\\cos \\widehat{ABH} = \\frac{BH}{AB} = \\frac{\\frac{a\\sqrt{3}}{3}}{a} = \\frac{\\sqrt{3}}{3}$.\nVậy côsin của góc giữa đường thẳng $AB$ và mặt phẳng $(BCD)$ bằng $\\frac{\\sqrt{3}}{3}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Góc giữa đường thẳng và mặt phẳng là góc giữa đường thẳng đó và hình chiếu vuông góc của nó trên mặt phẳng.",
+      "final_answer": "$\\cos(AB, (BCD)) = \\frac{\\sqrt{3}}{3}$",
+      "strategy_steps": [
+        "Xác định chân đường cao H hạ từ A xuống (BCD) là trọng tâm tam giác đều BCD.",
+        "Hình chiếu của AB trên (BCD) là BH, góc cần tìm là góc ABH.",
+        "Tính BH qua chiều cao tam giác đều, sau đó tính côsin góc ABH."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng định nghĩa góc giữa đường thẳng và mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định góc giữa AB và (BCD)",
+              "step_description": "Kẻ $AH \\perp (BCD)$, chứng minh H là trọng tâm tam giác đều BCD và góc giữa AB và (BCD) là $\\widehat{ABH}$.",
+              "expected_outcome": "Góc giữa AB và (BCD) là $\\widehat{ABH}$ với H là tâm tam giác đều BCD",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính côsin của góc",
+              "step_description": "Tính $BH = \\frac{2}{3} \\cdot \\frac{a\\sqrt{3}}{2} = \\frac{a\\sqrt{3}}{3}$ và $\\cos\\widehat{ABH} = \\frac{BH}{AB} = \\frac{\\sqrt{3}}{3}$.",
+              "expected_outcome": "$\\cos\\widehat{ABH} = \\frac{\\sqrt{3}}{3}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Xác định sai hình chiếu của đỉnh A trên mặt đáy.",
+        "Tính sai bán kính đường tròn ngoại tiếp của tam giác đều cạnh a."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B24_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 24: Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-14-trang-30-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình chóp đáy hình vuông",
+        "đường cao vuông góc đáy",
+        "góc giữa đường thẳng và mặt phẳng",
+        "tang của góc"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 24: Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng. Bài 7.14: S.ABCD đáy hình vuông cạnh a, SA vuông góc đáy, SA = a căn 2. Tính góc giữa SC và (ABCD), tính tang của góc giữa SC và (SAB)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh bằng $a$, $SA \\perp (ABCD)$, $SA = a\\sqrt{2}$.\na) Tính góc giữa đường thẳng $SC$ và mặt phẳng $(ABCD)$.\nb) Tính tang của góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$.",
+      "official_solution": "a) Vì $SA \\perp (ABCD)$ nên $AC$ là hình chiếu vuông góc của $SC$ trên mặt phẳng $(ABCD)$. Do đó góc giữa đường thẳng $SC$ và mặt phẳng $(ABCD)$ bằng góc giữa hai đường thẳng $SC$ và $AC$, mà $(SC, AC) = \\widehat{SCA}$.\nDo $ABCD$ là hình vuông cạnh $a$ nên $AC^2 = AB^2 + BC^2 = 2a^2 \\implies AC = a\\sqrt{2}$.\nVì $SA \\perp (ABCD)$ nên $SA \\perp AC$ mà $SA = AC = a\\sqrt{2}$ nên tam giác $SAC$ vuông cân tại $A$. Do đó $\\widehat{SCA} = 45^\\circ$.\nVậy góc giữa đường thẳng $SC$ và mặt phẳng $(ABCD)$ là $45^\\circ$.\nb) Vì $SA \\perp (ABCD)$ nên $BC \\perp SA$ mà $BC \\perp AB$ nên $BC \\perp (SAB)$, suy ra $SB$ là hình chiếu vuông góc của $SC$ trên mặt phẳng $(SAB)$.\nDo đó, góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$ bằng góc giữa đường thẳng $SC$ và đường thẳng $SB$, mà $(SB, SC) = \\widehat{BSC}$.\nXét tam giác $SAB$ vuông tại $A$, có $SB = \\sqrt{SA^2 + AB^2} = \\sqrt{2a^2 + a^2} = a\\sqrt{3}$.\nXét tam giác $SBC$ vuông tại $B$ (vì $BC \\perp (SAB) \\implies BC \\perp SB$), ta có: $\\tan \\widehat{BSC} = \\frac{BC}{SB} = \\frac{a}{a\\sqrt{3}} = \\frac{\\sqrt{3}}{3}$.\nVậy tang của góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$ bằng $\\frac{\\sqrt{3}}{3}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định góc giữa đường thẳng và mặt phẳng bằng cách tìm hình chiếu vuông góc của đường thẳng lên mặt phẳng đó.",
+      "final_answer": "a) Góc giữa $SC$ và $(ABCD)$ bằng $45^\\circ$; b) Tang của góc giữa $SC$ và $(SAB)$ bằng $\\frac{\\sqrt{3}}{3}$",
+      "strategy_steps": [
+        "Ý a: Tìm hình chiếu của SC trên (ABCD) là AC, tính góc SCA qua tam giác vuông SAC.",
+        "Ý b: Tìm hình chiếu của SC trên (SAB) là SB (do $BC \\perp (SAB)$), tính $\\tan\\widehat{BSC}$ trong tam giác vuông SBC."
+      ],
+      "methods": [
+        {
+          "method_name": "Tìm hình chiếu vuông góc và tính góc tam giác vuông",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính góc giữa SC và (ABCD)",
+              "sub_question": "a",
+              "step_description": "Chỉ ra AC là hình chiếu của SC lên (ABCD) nên $(SC, (ABCD)) = \\widehat{SCA}$. Tính $AC = a\\sqrt{2} = SA$, kết luận góc bằng $45^\\circ$.",
+              "expected_outcome": "Góc giữa SC và (ABCD) bằng $45^\\circ$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tang góc giữa SC và (SAB)",
+              "sub_question": "b",
+              "step_description": "Chứng minh $BC \\perp (SAB) \\implies SB$ là hình chiếu của SC trên (SAB). Tính $SB = a\\sqrt{3}$ và $\\tan\\widehat{BSC} = \\frac{BC}{SB} = \\frac{\\sqrt{3}}{3}$.",
+              "expected_outcome": "$\\tan(SC, (SAB)) = \\frac{\\sqrt{3}}{3}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm hình chiếu của C lên (SAB) là A thay vì B.",
+        "Tính sai độ dài SB hoặc đường chéo AC."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B24_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 24: Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-15-trang-30-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình chóp tam giác vuông cân",
+        "góc giữa đường thẳng và mặt phẳng",
+        "hạ đường vuông góc",
+        "sin và tang của góc"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 24: Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng. Bài 7.15: S.ABC có SA vuông góc (ABC), đáy ABC vuông cân tại B, AB = a, SA = a căn 6. Tính tang góc giữa SB và (SAC), tính sin góc giữa AC và (SBC)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABC$ có $SA \\perp (ABC)$, đáy là tam giác $ABC$ vuông cân tại $B$, biết $AB = a$, $SA = a\\sqrt{6}$.\na) Tính tang của góc giữa đường thẳng $SB$ và mặt phẳng $(SAC)$.\nb) Tính sin của góc giữa đường thẳng $AC$ và mặt phẳng $(SBC)$.",
+      "official_solution": "a) Kẻ $BH \\perp AC$ tại $H$, mà $SA \\perp (ABC)$ nên $SA \\perp BH$, suy ra $BH \\perp (SAC)$.\nDo đó $SH$ là hình chiếu vuông góc của $SB$ trên mặt phẳng $(SAC)$. Khi đó góc giữa đường thẳng $SB$ và mặt phẳng $(SAC)$ bằng góc giữa hai đường thẳng $SB$ và $SH$, mà $(SH, SB) = \\widehat{BSH}$.\nXét tam giác $ABC$ vuông cân tại $B$, $BH \\perp AC$, ta có:\n$BH = \\frac{AC}{2} = \\frac{a\\sqrt{2}}{2}$, $AH = \\frac{a\\sqrt{2}}{2}$.\nVì $SA \\perp (ABC)$ nên $SA \\perp AH$.\nXét tam giác $SAH$ vuông tại $A$, có:\n$SH^2 = SA^2 + AH^2 = (a\\sqrt{6})^2 + \\frac{a^2}{2} = \\frac{13a^2}{2} \\implies SH = \\frac{a\\sqrt{26}}{2}$.\nVì $BH \\perp (SAC)$ nên $BH \\perp SH$.\nXét tam giác $SHB$ vuông tại $H$, có:\n$\\tan \\widehat{BSH} = \\frac{HB}{SH} = \\frac{\\frac{a\\sqrt{2}}{2}}{\\frac{a\\sqrt{26}}{2}} = \\frac{1}{\\sqrt{13}} = \\frac{\\sqrt{13}}{13}$.\nVậy tang của góc giữa đường thẳng $SB$ và mặt phẳng $(SAC)$ là $\\frac{\\sqrt{13}}{13}$.\nb) Kẻ $AK \\perp SB$ tại $K$.\nCó $SA \\perp (ABC)$ nên $SA \\perp BC$, mà tam giác $ABC$ vuông tại $B$ nên $BC \\perp AB$.\nDo đó $BC \\perp (SAB) \\implies BC \\perp AK$, suy ra $AK \\perp (SBC)$.\nDo đó $CK$ là hình chiếu vuông góc của $AC$ trên $(SBC)$, suy ra góc giữa đường thẳng $AC$ và mặt phẳng $(SBC)$ bằng $(AC, CK) = \\widehat{ACK}$.\nXét tam giác $SAB$ vuông tại $A$, có $SB = \\sqrt{SA^2 + AB^2} = \\sqrt{6a^2 + a^2} = a\\sqrt{7}$.\nĐường cao $AK = \\frac{SA \\cdot AB}{SB} = \\frac{a\\sqrt{6} \\cdot a}{a\\sqrt{7}} = a\\sqrt{\\frac{6}{7}}$.\nDo tam giác $ABC$ vuông cân tại $B$ nên $AC = a\\sqrt{2}$.\nVì $AK \\perp (SBC)$ nên tam giác $ACK$ vuông tại $K$, có:\n$\\sin \\widehat{ACK} = \\frac{AK}{AC} = \\frac{a\\sqrt{\\frac{6}{7}}}{a\\sqrt{2}} = \\sqrt{\\frac{3}{7}} = \\frac{\\sqrt{21}}{7}$.\nVậy sin của góc giữa đường thẳng $AC$ và mặt phẳng $(SBC)$ là $\\frac{\\sqrt{21}}{7}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tìm hình chiếu vuông góc của đường thẳng lên mặt phẳng bằng cách dựng đoạn vuông góc từ một điểm trên đường thẳng tới mặt phẳng.",
+      "final_answer": "a) Tang của góc giữa $SB$ và $(SAC)$ bằng $\\frac{\\sqrt{13}}{13}$; b) Sin của góc giữa $AC$ và $(SBC)$ bằng $\\frac{\\sqrt{21}}{7}$",
+      "strategy_steps": [
+        "Ý a: Dựng $BH \\perp AC \\implies BH \\perp (SAC)$, xác định góc $\\widehat{BSH}$, tính BH và SH để suy ra tang.",
+        "Ý b: Dựng $AK \\perp SB \\implies AK \\perp (SBC)$, xác định góc $\\widehat{ACK}$, tính AK và AC để suy ra sin."
+      ],
+      "methods": [
+        {
+          "method_name": "Dựng đường vuông góc và áp dụng hệ thức lượng trong tam giác vuông",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tang góc giữa SB và (SAC)",
+              "sub_question": "a",
+              "step_description": "Kẻ $BH \\perp AC$, chứng minh $BH \\perp (SAC)$ và hình chiếu của SB là SH. Tính $BH = \\frac{a\\sqrt{2}}{2}$, $SH = \\frac{a\\sqrt{26}}{2}$ và $\\tan\\widehat{BSH} = \\frac{\\sqrt{13}}{13}$.",
+              "expected_outcome": "$\\tan(SB, (SAC)) = \\frac{\\sqrt{13}}{13}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính sin góc giữa AC và (SBC)",
+              "sub_question": "b",
+              "step_description": "Kẻ $AK \\perp SB$, chứng minh $AK \\perp (SBC)$ và hình chiếu của AC là CK. Tính $AK = a\\sqrt{\\frac{6}{7}}$, $AC = a\\sqrt{2}$ và $\\sin\\widehat{ACK} = \\frac{\\sqrt{21}}{7}$.",
+              "expected_outcome": "$\\sin(AC, (SBC)) = \\frac{\\sqrt{21}}{7}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Xác định sai hình chiếu vuông góc của điểm B lên (SAC) hoặc điểm A lên (SBC).",
+        "Nhầm lẫn giữa các tỉ số lượng giác sin, cos, tan trong tam giác vuông."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B24_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 24: Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-16-trang-31-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình hộp",
+        "hình chiếu trùng trung điểm đường chéo đáy",
+        "góc giữa cạnh bên và mặt đáy",
+        "tam giác vuông"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 24: Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng. Bài 7.16: Hình hộp ABCD.A'B'C'D' có đáy ABCD hình vuông cạnh a, AA' = a căn 2, hình chiếu vuông góc của A lên (A'B'C'D') trùng trung điểm B'D'. Tính góc giữa AA' và (A'B'C'D')."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình hộp $ABCD.A'B'C'D'$ có đáy $ABCD$ là hình vuông cạnh $a$ và $AA' = a\\sqrt{2}$, hình chiếu vuông góc của $A$ trên mặt phẳng $(A'B'C'D')$ trùng với trung điểm của $B'D'$. Tính góc giữa đường thẳng $AA'$ và mặt phẳng $(A'B'C'D')$.",
+      "official_solution": "Gọi $O$ là giao điểm của $A'C'$ và $B'D'$.\nKhi đó, $O$ là trung điểm của $A'C'$ và $B'D'$.\nTheo đề bài ta có $O$ là hình chiếu của $A$ trên mặt phẳng $(A'B'C'D')$.\nDo đó, $A'O$ là hình chiếu vuông góc của $AA'$ trên mặt phẳng $(A'B'C'D')$. Khi đó góc giữa đường thẳng $AA'$ và mặt phẳng $(A'B'C'D')$ bằng góc giữa $AA'$ và $A'O$, mà $(AA', A'O) = \\widehat{AA'O}$.\nVì hình hộp $ABCD.A'B'C'D'$ có đáy $ABCD$ là hình vuông cạnh $a$ nên $A'B'C'D'$ là hình vuông cạnh $a$. Do đó $A'C' = a\\sqrt{2} \\implies A'O = \\frac{a\\sqrt{2}}{2}$.\nXét tam giác $AOA'$ vuông tại $O$, có:\n$\\cos \\widehat{AA'O} = \\frac{OA'}{AA'} = \\frac{\\frac{a\\sqrt{2}}{2}}{a\\sqrt{2}} = \\frac{1}{2} \\implies \\widehat{AA'O} = 60^\\circ$.\nVậy góc giữa đường thẳng $AA'$ và mặt phẳng $(A'B'C'D')$ bằng $60^\\circ$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Góc giữa đường thẳng và mặt phẳng bằng góc giữa đường thẳng và hình chiếu vuông góc của nó lên mặt phẳng.",
+      "final_answer": "Góc giữa $AA'$ và $(A'B'C'D')$ bằng $60^\\circ$",
+      "strategy_steps": [
+        "Xác định tâm O của hình vuông đáy A'B'C'D' là hình chiếu của A.",
+        "Hình chiếu của AA' là A'O, góc cần tìm là góc AA'O.",
+        "Tính độ dài A'O và tỉ số côsin trong tam giác vuông AOA' để tìm số đo góc."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tỉ số lượng giác trong tam giác vuông",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định góc giữa AA' và đáy",
+              "step_description": "Chỉ ra hình chiếu vuông góc của A là tâm O của hình vuông A'B'C'D', góc giữa AA' và (A'B'C'D') là $\\widehat{AA'O}$.",
+              "expected_outcome": "Góc cần tìm là $\\widehat{AA'O}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính góc AA'O",
+              "step_description": "Tính $A'O = \\frac{a\\sqrt{2}}{2}$, $\\cos\\widehat{AA'O} = \\frac{A'O}{AA'} = \\frac{1}{2} \\implies \\widehat{AA'O} = 60^\\circ$.",
+              "expected_outcome": "$\\widehat{AA'O} = 60^\\circ$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa đường cao AO và cạnh bên AA'.",
+        "Tính sai nửa đường chéo hình vuông A'O."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B24_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 24: Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-17-trang-31-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình chóp đều",
+        "tất cả cạnh bằng a",
+        "góc giữa đường thẳng và mặt phẳng",
+        "hình chóp tứ giác"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 24: Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng. Bài 7.17: Cho hình chóp S.ABCD đáy ABCD hình vuông tâm O, tất cả các cạnh bằng a. Chứng minh SO vuông góc (ABCD); tính góc giữa SA và (SBD); tính sin góc giữa OM và (SBC) với M là trung điểm SC."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông tâm $O$ và các cạnh đều bằng $a$.\na) Chứng minh rằng $SO \\perp (ABCD)$.\nb) Tính góc giữa đường thẳng $SA$ và mặt phẳng $(SBD)$.\nc) Gọi $M$ là trung điểm của cạnh $SC$ và $\\alpha$ là góc giữa đường thẳng $OM$ và mặt phẳng $(SBC)$. Tính $\\sin \\alpha$.",
+      "official_solution": "a) Có $O$ là trung điểm của $AC$, $BD$.\nVì $SA = SC = a$ nên tam giác $SAC$ là tam giác cân, có $SO$ là trung tuyến nên $SO$ là đường cao hay $SO \\perp AC$.\nTương tự tam giác $SBD$ cân tại $S$ có $SO$ là trung tuyến nên $SO \\perp BD$. Do đó $SO \\perp (ABCD)$.\nb) Vì $SO \\perp (ABCD)$ nên $SO \\perp AO$.\nLại có $AO \\perp BD$ (do $ABCD$ là hình vuông). Do đó $AO \\perp (SBD)$.\nSuy ra $SO$ là hình chiếu vuông góc của $SA$ trên mặt phẳng $(SBD)$. Do đó góc giữa đường thẳng $SA$ và mặt phẳng $(SBD)$ bằng $(SA, SO) = \\widehat{ASO}$.\nXét tam giác $SAC$ có $SA = SC = a$, $AC = a\\sqrt{2}$, ta có $SA^2 + SC^2 = a^2 + a^2 = 2a^2 = AC^2$, do đó tam giác $SAC$ vuông cân tại $S$.\nVì $SO$ là đường cao trong tam giác vuông cân $SAC$ nên $SO$ đồng thời là phân giác, do đó $\\widehat{ASO} = 45^\\circ$.\nVậy góc giữa đường thẳng $SA$ và mặt phẳng $(SBD)$ bằng $45^\\circ$.\nc) Kẻ $OK \\perp BC$ tại $K$, kẻ $OH \\perp SK$ tại $H$.\nCó $BC \\perp OK$ và $BC \\perp SO$ (do $SO \\perp (ABCD)$), suy ra $BC \\perp (SOK) \\implies BC \\perp OH$.\nVì $OH \\perp SK$ và $OH \\perp BC$ nên $OH \\perp (SBC)$.\nSuy ra $HM$ là hình chiếu vuông góc của $OM$ trên mặt phẳng $(SBC)$, do đó góc giữa $OM$ và $(SBC)$ bằng $(OM, MH) = \\widehat{OMH} = \\alpha$.\nDo tam giác $SOC$ vuông tại $O$, $OM$ là trung tuyến ứng với cạnh huyền nên $OM = \\frac{SC}{2} = \\frac{a}{2}$.\nXét tam giác $ABC$ có $OK$ là đường trung bình nên $OK = \\frac{AB}{2} = \\frac{a}{2}$.\nTam giác $SAC$ vuông cân tại $S$ nên $SO = \\frac{AC}{2} = \\frac{a\\sqrt{2}}{2}$.\nXét tam giác $SOK$ vuông tại $O$, có đường cao $OH$:\n$\\frac{1}{OH^2} = \\frac{1}{SO^2} + \\frac{1}{OK^2} = \\frac{2}{a^2} + \\frac{4}{a^2} = \\frac{6}{a^2} \\implies OH = \\frac{a}{\\sqrt{6}} = \\frac{a\\sqrt{6}}{6}$.\nXét tam giác $OHM$ vuông tại $H$, có:\n$\\sin \\alpha = \\frac{OH}{OM} = \\frac{\\frac{a\\sqrt{6}}{6}}{\\frac{a}{2}} = \\frac{\\sqrt{6}}{3}$.\nVậy $\\sin \\alpha = \\frac{\\sqrt{6}}{3}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất hình chóp đều, góc giữa đường thẳng và mặt phẳng, khoảng cách từ chân đường cao đến mặt bên.",
+      "final_answer": "a) Đã chứng minh $SO \\perp (ABCD)$; b) Góc giữa $SA$ và $(SBD)$ bằng $45^\\circ$; c) $\\sin \\alpha = \\frac{\\sqrt{6}}{3}$",
+      "strategy_steps": [
+        "Ý a: Chứng minh SO vuông góc với AC và BD.",
+        "Ý b: Chứng minh $AO \\perp (SBD)$, hình chiếu của SA là SO, tam giác SAC vuông cân tại S suy ra góc ASO = 45 độ.",
+        "Ý c: Kẻ $OK \\perp BC$ và $OH \\perp SK \\implies OH \\perp (SBC)$, xác định góc OMH, tính OM và OH để tìm $\\sin\\alpha$."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng hình chiếu vuông góc và hệ thức lượng tam giác vuông",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh SO vuông góc (ABCD)",
+              "sub_question": "a",
+              "step_description": "Chỉ ra tam giác SAC và SBD cân tại S nên trung tuyến $SO \\perp AC$ và $SO \\perp BD$. Suy ra $SO \\perp (ABCD)$.",
+              "expected_outcome": "$SO \\perp (ABCD)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính góc giữa SA và (SBD)",
+              "sub_question": "b",
+              "step_description": "Chứng minh $AO \\perp (SBD)$ nên hình chiếu của SA là SO. Chỉ ra tam giác SAC vuông cân tại S nên $\\widehat{ASO} = 45^\\circ$.",
+              "expected_outcome": "Góc giữa SA và (SBD) bằng $45^\\circ$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính sin alpha giữa OM và (SBC)",
+              "sub_question": "c",
+              "step_description": "Kẻ $OK \\perp BC, OH \\perp SK \\implies OH \\perp (SBC)$. Tính $OM = \\frac{a}{2}$, $OH = \\frac{a\\sqrt{6}}{6}$ và $\\sin\\alpha = \\frac{OH}{OM} = \\frac{\\sqrt{6}}{3}$.",
+              "expected_outcome": "$\\sin\\alpha = \\frac{\\sqrt{6}}{3}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn điểm H chiếu vuông góc của O lên mặt bên (SBC) với trung điểm cạnh BC.",
+        "Quên chứng minh $BC \\perp (SOK)$ khi dựng đường vuông góc OH."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B24_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 24: Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-18-trang-31-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "bài toán thực tế",
+        "thả diều",
+        "hình chiếu vuông góc trên mặt đất",
+        "côsin góc"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 24: Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng. Bài 7.18: Con diều thả dây căng tạo với mặt đất góc 60 độ, dây diều dài 10 m. Hỏi hình chiếu vuông góc trên mặt đất của con diều cách đầu dây diều trên mặt đất bao nhiêu centimét?"
+    },
+    "raw_data": {
+      "raw_problem": "Một con diều được thả với dây căng, tạo với mặt đất một góc $60^\\circ$. Đoạn dây diều (từ đầu ở mặt đất đến đầu ở con diều) dài $10\\text{ m}$. Hỏi hình chiếu vuông góc trên mặt đất của con diều cách đầu dây diều trên mặt đất bao nhiêu centimét (lấy giá trị nguyên gần đúng)?",
+      "official_solution": "Gọi $A$ là vị trí con diều, $B$ là vị trí đầu dây diều trên mặt đất, $H$ là hình chiếu vuông góc của $A$ trên mặt đất.\nXét tam giác $ABH$ vuông tại $H$, góc giữa dây diều và mặt đất là $\\widehat{ABH} = 60^\\circ$, độ dài dây diều $AB = 10\\text{ m} = 1\\,000\\text{ cm}$.\nKhoảng cách từ hình chiếu vuông góc trên mặt đất của con diều ($H$) đến đầu dây diều trên mặt đất ($B$) là cạnh $BH$.\nTa có: $BH = AB \\cdot \\cos 60^\\circ = 1\\,000 \\cdot \\frac{1}{2} = 500\\text{ cm}$.\nVậy hình chiếu vuông góc trên mặt đất của con diều cách đầu dây diều trên mặt đất $500\\text{ cm}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Áp dụng định nghĩa góc giữa đường thẳng và mặt phẳng cùng hệ thức lượng trong tam giác vuông vào bài toán thực tế.",
+      "final_answer": "Hình chiếu vuông góc trên mặt đất của con diều cách đầu dây diều trên mặt đất $500\\text{ cm}$",
+      "strategy_steps": [
+        "Mô hình hóa hình học: Con diều A, đầu dây B trên mặt đất, hình chiếu H của A trên mặt đất tạo thành tam giác vuông ABH tại H.",
+        "Xác định góc giữa dây diều và mặt đất là góc ABH = 60 độ, dây diều là cạnh huyền AB = 1000 cm.",
+        "Khoảng cách cần tìm là cạnh kề BH = AB * cos(60 độ) = 500 cm."
+      ],
+      "methods": [
+        {
+          "method_name": "Mô hình hóa hình học tam giác vuông",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Mô hình hóa tam giác vuông ABH",
+              "step_description": "Gọi A là con diều, B là đầu dây, H là hình chiếu của A lên mặt đất. Chỉ ra tam giác ABH vuông tại H có $\\widehat{ABH} = 60^\\circ$, $AB = 1\\,000\\text{ cm}$.",
+              "expected_outcome": "Thiết lập tam giác ABH vuông tại H với $\\widehat{ABH} = 60^\\circ, AB = 1\\,000\\text{ cm}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính khoảng cách BH",
+              "step_description": "Xác định khoảng cách cần tìm là đoạn BH, áp dụng hệ thức lượng $BH = AB \\cdot \\cos 60^\\circ = 1\\,000 \\cdot \\frac{1}{2} = 500\\text{ cm}$.",
+              "expected_outcome": "$BH = 500\\text{ cm}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm khoảng cách từ hình chiếu đến đầu dây (BH) với độ cao của con diều (AH = AB * sin 60 độ).",
+        "Quên đổi đơn vị từ mét sang centimét theo yêu cầu của đề bài."
+      ]
+    }
+  }
+]

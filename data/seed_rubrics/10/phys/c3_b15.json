@@ -1,0 +1,548 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B15_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 15: Định luật 2 Newton",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-15-1-trang-28-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật 2 Newton",
+        "gia tốc",
+        "lực tác dụng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 15: Định luật 2 Newton. Bài trắc nghiệm hỏi gia tốc thay đổi thế nào khi lực tác dụng lên vật tăng. Phương pháp là dùng a = F/m: gia tốc tỉ lệ thuận với lực."
+    },
+    "raw_data": {
+      "raw_problem": "Nếu một vật đang chuyển động có gia tốc mà lực tác dụng lên vật tăng lên thì vật sẽ thu được gia tốc",
+      "options": {
+        "A": "nhỏ hơn.",
+        "B": "lớn hơn.",
+        "C": "bằng 0.",
+        "D": "không đổi."
+      },
+      "official_solution": "Đáp án đúng là: B. Theo định luật II Newton, $\\vec{a} = \\frac{\\vec{F}}{m}$, lực tác dụng lên vật và gia tốc tỉ lệ thuận với nhau. Khi lực tác dụng lên vật tăng lên thì vật sẽ thu được gia tốc lớn hơn."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật 2 Newton: $\\vec{a} = \\frac{\\vec{F}}{m}$; với khối lượng không đổi, gia tốc tỉ lệ thuận với hợp lực.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Lớn hơn.",
+      "explanation": "Vì $a = \\frac{F}{m}$ nên khi $F$ tăng (m không đổi) thì $a$ tăng.",
+      "common_pitfalls": [
+        "Cho rằng lực tăng thì gia tốc giảm.",
+        "Cho rằng gia tốc không phụ thuộc lực."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B15_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 15: Định luật 2 Newton",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-15-2-trang-28-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật 2 Newton",
+        "gia tốc cùng chiều lực",
+        "phát biểu đúng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 15: Định luật 2 Newton. Bài trắc nghiệm chọn phát biểu đúng về vật chịu tác dụng của lực. Phương pháp là nhớ gia tốc luôn cùng chiều với hợp lực."
+    },
+    "raw_data": {
+      "raw_problem": "Khi nói về một vật chịu tác dụng của lực, phát biểu nào sau đây đúng?",
+      "options": {
+        "A": "Khi không có lực tác dụng, vật không thể chuyển động.",
+        "B": "Khi ngừng tác dụng lực lên vật, vật này sẽ dừng lại.",
+        "C": "Gia tốc của vật luôn cùng chiều với lực tác dụng.",
+        "D": "Khi có lực tác dụng lên vật, vận tốc của vật tăng."
+      },
+      "official_solution": "Đáp án đúng là: C. Theo định luật II Newton, $\\vec{a} = \\frac{\\vec{F}}{m}$, gia tốc và lực tác dụng cùng chiều."
+    },
+    "distilled_rubric": {
+      "core_concept": "Theo định luật 2 Newton, gia tốc luôn cùng phương, cùng chiều với hợp lực ($\\vec{a} = \\frac{\\vec{F}}{m}$).",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Gia tốc của vật luôn cùng chiều với lực tác dụng.",
+      "explanation": "Không có lực vật vẫn chuyển động thẳng đều (A sai); ngừng tác dụng lực vật giữ nguyên vận tốc (B sai); lực có thể làm vận tốc giảm hoặc đổi hướng (D sai).",
+      "common_pitfalls": [
+        "Cho rằng lực luôn làm vận tốc tăng.",
+        "Cho rằng bỏ lực thì vật dừng lại."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B15_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 15: Định luật 2 Newton",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-15-3-trang-28-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật 2 Newton",
+        "nhanh dần đều",
+        "gia tốc",
+        "hợp lực"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 15: Định luật 2 Newton. Bài trắc nghiệm tính gia tốc và hợp lực của vật 2 kg đi 100 cm trong 0,25 s từ trạng thái nghỉ. Phương pháp là dùng s = at^2/2 rồi F = ma."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật có khối lượng $2\\ \\text{kg}$ chuyển động thẳng nhanh dần đều từ trạng thái nghỉ. Vật đi được $100\\ \\text{cm}$ trong $0,25\\ \\text{s}$. Gia tốc của vật và hợp lực tác dụng lên vật có giá trị lần lượt là",
+      "options": {
+        "A": "$32\\ \\text{m/s}^2$; $64\\ \\text{N}$.",
+        "B": "$0,64\\ \\text{m/s}^2$; $1,2\\ \\text{N}$.",
+        "C": "$6,4\\ \\text{m/s}^2$; $12,8\\ \\text{N}$.",
+        "D": "$64\\ \\text{m/s}^2$; $128\\ \\text{N}$."
+      },
+      "official_solution": "Đáp án đúng là: A. Gia tốc: $s = v_0 t + \\frac{1}{2}at^2 \\Leftrightarrow 100 \\cdot 10^{-2} = 0 \\cdot t + \\frac{1}{2}a \\cdot 0,25^2 \\Leftrightarrow a = 32\\ \\text{m/s}^2$. Hợp lực tác dụng: $F = ma = 2 \\cdot 32 = 64\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Với chuyển động nhanh dần đều từ nghỉ, $s = \\frac{1}{2}at^2$; hợp lực $F = ma$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $32\\ \\text{m/s}^2$; $64\\ \\text{N}$.",
+      "explanation": "$a = \\frac{2s}{t^2} = \\frac{2 \\cdot 1}{0,25^2} = 32\\ \\text{m/s}^2$ (đổi $100\\ \\text{cm} = 1\\ \\text{m}$); $F = ma = 64\\ \\text{N}$.",
+      "common_pitfalls": [
+        "Không đổi $100\\ \\text{cm}$ sang mét.",
+        "Quên hệ số $\\frac{1}{2}$ khi tính gia tốc."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B15_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 15: Định luật 2 Newton",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-15-4-trang-28-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật 2 Newton",
+        "vận tốc tăng",
+        "độ lớn lực"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 15: Định luật 2 Newton. Bài trắc nghiệm tính lực làm vận tốc vật 2,5 kg tăng từ 2 m/s đến 6 m/s trong 2 s. Phương pháp là a = (v - v0)/t rồi F = ma."
+    },
+    "raw_data": {
+      "raw_problem": "Một lực không đổi tác dụng vào một vật có khối lượng $2,5\\ \\text{kg}$ làm vận tốc của nó tăng dần từ $2\\ \\text{m/s}$ đến $6\\ \\text{m/s}$ trong $2\\ \\text{s}$. Lực tác dụng vào vật có độ lớn bằng",
+      "options": {
+        "A": "$7,5\\ \\text{N}$.",
+        "B": "$5\\ \\text{N}$.",
+        "C": "$0,5\\ \\text{N}$.",
+        "D": "$2,5\\ \\text{N}$."
+      },
+      "official_solution": "Đáp án đúng là: B. Gia tốc: $a = \\frac{v - v_0}{t} = \\frac{6 - 2}{2} = 2\\ \\text{m/s}^2$. Lực tác dụng: $F = ma = 2,5 \\cdot 2 = 5\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Gia tốc $a = \\frac{\\Delta v}{\\Delta t}$; lực $F = ma$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $5\\ \\text{N}$.",
+      "explanation": "$a = \\frac{6 - 2}{2} = 2\\ \\text{m/s}^2$ nên $F = 2,5 \\cdot 2 = 5\\ \\text{N}$.",
+      "common_pitfalls": [
+        "Dùng $\\Delta v = 6$ hoặc $2$ thay vì hiệu $4$.",
+        "Quên nhân với khối lượng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B15_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 15: Định luật 2 Newton",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-15-5-trang-29-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật 2 Newton",
+        "khối lượng",
+        "quả bóng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 15: Định luật 2 Newton. Bài trắc nghiệm tính khối lượng quả bóng khi lực 13,5 N cho gia tốc 6,5 m/s2. Phương pháp là m = F/a."
+    },
+    "raw_data": {
+      "raw_problem": "Một quả bóng đang nằm yên trên mặt đất thì bị một cầu thủ đá bằng một lực $13,5\\ \\text{N}$ và bóng thu được gia tốc $6,5\\ \\text{m/s}^2$. Bỏ qua mọi ma sát. Khối lượng của bóng là",
+      "options": {
+        "A": "$2,08\\ \\text{kg}$.",
+        "B": "$0,5\\ \\text{kg}$.",
+        "C": "$0,8\\ \\text{kg}$.",
+        "D": "$5\\ \\text{kg}$."
+      },
+      "official_solution": "Đáp án đúng là: A. Khối lượng của bóng: $m = \\frac{F}{a} = \\frac{13,5}{6,5} = 2,08\\ \\text{kg}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ $F = ma$ suy ra $m = \\frac{F}{a}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $2,08\\ \\text{kg}$.",
+      "explanation": "$m = \\frac{13,5}{6,5} \\approx 2,08\\ \\text{kg}$.",
+      "common_pitfalls": [
+        "Nhân $F$ với $a$ thay vì chia.",
+        "Chia ngược $\\frac{a}{F}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B15_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 15: Định luật 2 Newton",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-15-6-trang-29-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật 2 Newton",
+        "tỉ số gia tốc",
+        "tỉ lệ thuận"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 15: Định luật 2 Newton. Bài trắc nghiệm tìm tỉ số gia tốc a2/a1 khi 1,5F1 = F2 với cùng khối lượng. Phương pháp là gia tốc tỉ lệ thuận với lực khi khối lượng không đổi."
+    },
+    "raw_data": {
+      "raw_problem": "Lần lượt tác dụng lực có độ lớn $F_1$ và $F_2$ lên một vật khối lượng $m$, vật thu được gia tốc có độ lớn lần lượt là $a_1$ và $a_2$. Biết $1,5F_1 = F_2$. Bỏ qua mọi ma sát. Tỉ số $\\frac{a_2}{a_1}$ là",
+      "options": {
+        "A": "$\\frac{3}{2}$.",
+        "B": "$\\frac{2}{3}$.",
+        "C": "$3$.",
+        "D": "$\\frac{1}{3}$."
+      },
+      "official_solution": "Đáp án đúng là: A. Ta có: $\\frac{a_2}{a_1} = \\frac{F_2/m}{F_1/m} = \\frac{F_2}{F_1} = 1,5$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Với cùng khối lượng, $\\frac{a_2}{a_1} = \\frac{F_2}{F_1}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $\\frac{a_2}{a_1} = \\frac{3}{2}$.",
+      "explanation": "$F_2 = 1,5F_1$ nên $\\frac{a_2}{a_1} = \\frac{F_2}{F_1} = 1,5 = \\frac{3}{2}$.",
+      "common_pitfalls": [
+        "Đảo tỉ số thành $\\frac{2}{3}$.",
+        "Cho rằng gia tốc tỉ lệ nghịch với lực."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B15_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 15: Định luật 2 Newton",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-15-7-trang-29-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật 2 Newton",
+        "độ lớn lực",
+        "vật 3 kg"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 15: Định luật 2 Newton. Bài trắc nghiệm tính lực khiến vật 3 kg đứng yên chuyển động nhanh dần đều với gia tốc 1,5 m/s2. Phương pháp là F = ma."
+    },
+    "raw_data": {
+      "raw_problem": "Tác dụng vào vật có khối lượng $3\\ \\text{kg}$ đang đứng yên một lực theo phương ngang thì vật này chuyển động nhanh dần đều với gia tốc $1,5\\ \\text{m/s}^2$. Độ lớn của lực này là",
+      "options": {
+        "A": "$3\\ \\text{N}$.",
+        "B": "$4,5\\ \\text{N}$.",
+        "C": "$1,5\\ \\text{N}$.",
+        "D": "$2\\ \\text{N}$."
+      },
+      "official_solution": "Đáp án đúng là: B. Ta có: $F = m \\cdot a = 3 \\cdot 1,5 = 4,5\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật 2 Newton: $F = ma$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $4,5\\ \\text{N}$.",
+      "explanation": "$F = ma = 3 \\cdot 1,5 = 4,5\\ \\text{N}$.",
+      "common_pitfalls": [
+        "Chia $m$ cho $a$ thay vì nhân.",
+        "Lấy $F = m + a$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B15_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 15: Định luật 2 Newton",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-15-8-trang-29-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật 2 Newton",
+        "quãng đường",
+        "chuyển động nhanh dần đều"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 15: Định luật 2 Newton. Bài tập lực 3 N tác dụng vào vật 1,5 kg đứng yên, tính quãng đường trong 2 s. Phương pháp là a = F/m rồi s = at^2/2."
+    },
+    "raw_data": {
+      "raw_problem": "Một lực có độ lớn $3\\ \\text{N}$ tác dụng vào một vật có khối lượng $1,5\\ \\text{kg}$ lúc đầu đứng yên. Xác định quãng đường mà vật đi được trong khoảng thời gian $2\\ \\text{s}$.",
+      "official_solution": "Ta có: $a = \\frac{F}{m} = 2\\ \\text{m/s}^2 \\Rightarrow s = v_0 t + \\frac{at^2}{2} = 0 + \\frac{2 \\cdot 2^2}{2} = 4\\ \\text{m}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Gia tốc $a = \\frac{F}{m}$ không đổi nên chuyển động nhanh dần đều từ nghỉ: $s = \\frac{1}{2}at^2$.",
+      "final_answer": "Quãng đường vật đi được trong $2\\ \\text{s}$ là $s = 4\\ \\text{m}$ (với $a = 2\\ \\text{m/s}^2$).",
+      "strategy_steps": [
+        "Bước 1: Tính gia tốc $a = \\frac{F}{m}$.",
+        "Bước 2: Dùng $s = v_0 t + \\frac{1}{2}at^2$ với $v_0 = 0$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Định luật 2 Newton và công thức chuyển động",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính gia tốc",
+              "expected_outcome": "$a = \\frac{3}{1,5} = 2\\ \\text{m/s}^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính quãng đường",
+              "expected_outcome": "$s = \\frac{1}{2}at^2 = \\frac{1}{2} \\cdot 2 \\cdot 2^2 = 4\\ \\text{m}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên hệ số $\\frac{1}{2}$ nên ra $8\\ \\text{m}$.",
+        "Dùng $s = vt$ với $v = a$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B15_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 15: Định luật 2 Newton",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-15-9-trang-29-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật 2 Newton",
+        "mặt phẳng nghiêng",
+        "hợp lực"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 15: Định luật 2 Newton. Bài tập vật 7 kg trượt hết mặt phẳng nghiêng dài 0,85 m trong 0,5 s, tính hợp lực theo phương nghiêng. Phương pháp là a = 2s/t^2 rồi F = ma."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật có khối lượng $7\\ \\text{kg}$ bắt đầu trượt từ đỉnh tới chân mặt phẳng nghiêng có chiều dài $0,85\\ \\text{m}$ trong thời gian $0,5\\ \\text{s}$. Tính hợp lực tác dụng lên vật theo phương nghiêng.",
+      "official_solution": "Gia tốc của vật: $a = \\frac{2s}{t^2} = \\frac{2 \\cdot 0,85}{0,5^2} = 6,8\\ \\text{m/s}^2 \\Rightarrow F = ma = 7 \\cdot 6,8 = 47,6\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vật bắt đầu trượt từ nghỉ nên $s = \\frac{1}{2}at^2$ và hợp lực theo phương chuyển động $F = ma$.",
+      "final_answer": "Hợp lực tác dụng lên vật theo phương nghiêng $F = 47,6\\ \\text{N}$ (gia tốc $a = 6,8\\ \\text{m/s}^2$).",
+      "strategy_steps": [
+        "Bước 1: Từ $s = \\frac{1}{2}at^2$ suy ra $a = \\frac{2s}{t^2}$.",
+        "Bước 2: Tính $F = ma$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Chuyển động nhanh dần đều và định luật 2 Newton",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính gia tốc",
+              "expected_outcome": "$a = \\frac{2 \\cdot 0,85}{0,5^2} = 6,8\\ \\text{m/s}^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính hợp lực",
+              "expected_outcome": "$F = ma = 7 \\cdot 6,8 = 47,6\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng $a = \\frac{s}{t^2}$ (thiếu hệ số 2).",
+        "Tính $F = mg$ thay vì $F = ma$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B15_010",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 15: Định luật 2 Newton",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-15-10-trang-29-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật 2 Newton",
+        "tỉ lệ gia tốc và lực",
+        "so sánh"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 15: Định luật 2 Newton. Bài tập lực 20 N cho gia tốc 0,4 m/s2; hỏi gia tốc khi lực 50 N. Phương pháp là lập tỉ số a2/a1 = F2/F1 với cùng khối lượng."
+    },
+    "raw_data": {
+      "raw_problem": "Dưới tác dụng của một lực $20\\ \\text{N}$ thì một vật chuyển động với gia tốc $0,4\\ \\text{m/s}^2$. Nếu tác dụng vào vật này một lực $50\\ \\text{N}$ thì vật này chuyển động với gia tốc bằng bao nhiêu?",
+      "official_solution": "Ta có tỉ số: $\\frac{a_2}{a_1} = \\frac{F_2}{F_1} \\Rightarrow a_2 = a_1\\frac{F_2}{F_1} = 0,4 \\cdot \\frac{50}{20} = 1\\ \\text{m/s}^2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cùng một vật (khối lượng không đổi) thì gia tốc tỉ lệ thuận với lực: $\\frac{a_2}{a_1} = \\frac{F_2}{F_1}$.",
+      "final_answer": "Gia tốc khi tác dụng lực $50\\ \\text{N}$ là $a_2 = 1\\ \\text{m/s}^2$.",
+      "strategy_steps": [
+        "Bước 1: Nhận ra khối lượng không đổi nên $a \\sim F$.",
+        "Bước 2: Lập tỉ số $\\frac{a_2}{a_1} = \\frac{F_2}{F_1}$ và tính $a_2$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập tỉ số theo định luật 2 Newton",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Lập tỉ số",
+              "expected_outcome": "Khối lượng không đổi nên $\\frac{a_2}{a_1} = \\frac{F_2}{F_1} = \\frac{50}{20} = 2,5$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính gia tốc",
+              "expected_outcome": "$a_2 = 0,4 \\cdot 2,5 = 1\\ \\text{m/s}^2$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lập tỉ số đảo ($a_2 = 0,4 \\cdot \\frac{20}{50}$).",
+        "Cho rằng gia tốc tỉ lệ nghịch với lực."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C03_B15_011",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 3: Động lực học",
+      "sub_topic": "Bài 15: Định luật 2 Newton",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-15-11-trang-29-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật 2 Newton",
+        "lực cản không khí",
+        "ném thẳng đứng xuống"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 15: Định luật 2 Newton. Bài tập vật 5 kg ném thẳng đứng xuống với 2 m/s từ độ cao 24 m, chạm đất sau 3 s, tính lực cản không khí (không đổi). Phương pháp là tìm gia tốc từ h = v0t + at^2/2 rồi P - Fc = ma."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật khối lượng $5\\ \\text{kg}$ được ném thẳng đứng hướng xuống với vận tốc ban đầu $2\\ \\text{m/s}$ từ độ cao $24\\ \\text{m}$. Vật này rơi chạm đất sau $3\\ \\text{s}$ sau khi ném. Cho biết lực cản không khí tác dụng vào vật không đổi trong quá trình vật chuyển động. Lấy $g = 10\\ \\text{m/s}^2$. Tính lực cản của không khí tác dụng vào vật.",
+      "official_solution": "Áp dụng công thức: $h = v_0 t + \\frac{at^2}{2} \\Rightarrow 24 = 2 \\cdot 3 + 4,5a \\Rightarrow a = 4\\ \\text{m/s}^2$. Mặt khác: $P - F_C = ma \\Rightarrow F_C = m(g - a) = 5 \\cdot (10 - 4) = 30\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vật chuyển động nhanh dần đều xuống với gia tốc $a < g$ do lực cản; định luật 2 Newton theo chiều xuống: $P - F_C = ma$.",
+      "final_answer": "Gia tốc $a = 4\\ \\text{m/s}^2$; lực cản không khí $F_C = 30\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Tính gia tốc thực của vật từ $h = v_0 t + \\frac{1}{2}at^2$.",
+        "Bước 2: Viết định luật 2 Newton theo phương thẳng đứng: $P - F_C = ma$.",
+        "Bước 3: Tính $F_C = m(g - a)$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Kết hợp động học và định luật 2 Newton",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính gia tốc",
+              "expected_outcome": "$24 = 2 \\cdot 3 + \\frac{1}{2}a \\cdot 3^2 \\Rightarrow a = 4\\ \\text{m/s}^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết phương trình lực",
+              "expected_outcome": "Chọn chiều dương xuống: $P - F_C = ma$ với $P = mg = 50\\ \\text{N}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính lực cản",
+              "expected_outcome": "$F_C = m(g - a) = 5 \\cdot (10 - 4) = 30\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho $a = g$ nên $F_C = 0$.",
+        "Viết $P + F_C = ma$ (sai chiều lực cản).",
+        "Quên vận tốc ban đầu $2\\ \\text{m/s}$ khi tính $a$."
+      ]
+    }
+  }
+]

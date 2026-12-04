@@ -1,0 +1,561 @@
+[
+  {
+    "id": "HOAHOC_10_SBT_C03_B12_001",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 12: Liên kết cộng hóa trị",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-12-1-trang-32-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Liên kết cộng hóa trị là liên kết hóa học được hình thành giữa hai nguyên tử bằng",
+      "options": {
+        "A": "một electron chung",
+        "B": "sự cho – nhận electron",
+        "C": "một cặp electron góp chung.",
+        "D": "một hay nhiều cặp electron dùng chung"
+      },
+      "official_solution": "Đáp án đúng là: D (hoặc C theo phân loại tối giản)\nĐịnh nghĩa chuẩn SGK: Liên kết cộng hóa trị là liên kết được tạo nên giữa hai nguyên tử bằng một hay nhiều cặp electron dùng chung."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa liên kết cộng hóa trị",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: một hay nhiều cặp electron dùng chung",
+      "explanation": "Theo chương trình Hóa học 10, liên kết cộng hóa trị là liên kết hóa học được hình thành giữa hai nguyên tử bằng một hay nhiều cặp electron dùng chung (liên kết đơn gồm 1 cặp, liên kết đôi gồm 2 cặp, liên kết ba gồm 3 cặp electron dùng chung).",
+      "common_pitfalls": "Chỉ chọn 'một cặp electron góp chung' (phương án C) mà bỏ qua trường hợp liên kết bội (liên kết đôi, liên kết ba gồm nhiều cặp electron dùng chung)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B12_002",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 12: Liên kết cộng hóa trị",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-12-2-trang-32-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Hợp chất nào sau đây có liên kết cộng hóa trị không phân cực?",
+      "options": {
+        "A": "LiCl",
+        "B": "CF_2Cl_2",
+        "C": "CHCl_3",
+        "D": "N_2"
+      },
+      "official_solution": "Đáp án đúng là: D\nTrong phân tử N_2, hai nguyên tử N giống nhau nên có độ âm điện bằng nhau, hiệu độ âm điện Δχ = |3,04 - 3,04| = 0 ⇒ Liên kết ba N≡N là liên kết cộng hóa trị không phân cực."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhận biết liên kết cộng hóa trị không phân cực (hiệu độ âm điện = 0)",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: N_2",
+      "explanation": "Phân tử đơn chất $N_2$ gồm hai nguyên tử cùng một nguyên tố Nitrogen, cặp electron dùng chung không bị lệch về phía nguyên tử nào (hiệu độ âm điện $\\Delta \\chi = 0$), nên liên kết là liên kết cộng hóa trị không phân cực. $LiCl$ là hợp chất ion; $CF_2Cl_2$ và $CHCl_3$ có liên kết cộng hóa trị phân cực.",
+      "common_pitfalls": "Nhầm phân tử đơn chất $N_2$ là hợp chất hoặc nhầm lẫn giữa liên kết phân cực và phân tử phân cực."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B12_003",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 12: Liên kết cộng hóa trị",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-12-3-trang-32-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Hợp chất nào sau đây có liên kết cộng hóa trị phân cực?",
+      "options": {
+        "A": "H_2",
+        "B": "CHCl_3",
+        "C": "CH_4",
+        "D": "N_2"
+      },
+      "official_solution": "Đáp án đúng là: B\n- H_2 và N_2 có hiệu độ âm điện bằng 0 ⇒ liên kết không phân cực.\n- Liên kết C-H trong CH_4 và CHCl_3 có Δχ = |2,55 - 2,20| = 0,35 < 0,4 (liên kết không phân cực).\n- Trong phân tử CHCl_3 có liên kết C-Cl: Δχ = |2,55 - 3,16| = 0,61 (0,4 ≤ Δχ < 1,7) ⇒ liên kết cộng hóa trị phân cực."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định liên kết cộng hóa trị phân cực dựa vào hiệu độ âm điện (0,4 <= Δχ < 1,7)",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: CHCl_3",
+      "explanation": "Trong phân tử $CHCl_3$, liên kết $C-Cl$ có hiệu độ âm điện $\\Delta \\chi = |2,55 - 3,16| = 0,61$ nằm trong khoảng $0,4 \\le \\Delta \\chi < 1,7$ nên là liên kết cộng hóa trị phân cực. $H_2, N_2$ có $\\Delta \\chi = 0$; $CH_4$ chỉ có liên kết $C-H$ với $\\Delta \\chi = 0,35 < 0,4$ (không phân cực).",
+      "common_pitfalls": "Nghĩ rằng $CH_4$ có liên kết phân cực (thực tế hiệu độ âm điện C-H chỉ là 0,35 nên quy ước là không phân cực)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B12_004",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 12: Liên kết cộng hóa trị",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-12-4-trang-32-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Liên kết σ là liên kết hình thành do",
+      "options": {
+        "A": "sự xen phủ bên của hai orbital",
+        "B": "cặp electron dùng chung",
+        "C": "lực hút tĩnh điện giữa hai ion",
+        "D": "sự xen phủ trục của hai orbital."
+      },
+      "official_solution": "Đáp án đúng là: D\nLiên kết σ (sigma) là liên kết cộng hóa trị được hình thành do sự xen phủ trục (xen phủ dọc theo trục nối tâm hai hạt nhân) của hai orbital nguyên tử."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bản chất của liên kết sigma (σ)",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: sự xen phủ trục của hai orbital.",
+      "explanation": "Liên kết $\\sigma$ là liên kết được hình thành do sự xen phủ giữa hai orbital nguyên tử dọc theo trục nối hai nguyên tử (xen phủ trục: s-s, s-p, hoặc p-p trục).",
+      "common_pitfalls": "Nhầm xen phủ trục (liên kết $\\sigma$) với xen phủ bên (liên kết $\\pi$)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B12_005",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 12: Liên kết cộng hóa trị",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-12-5-trang-32-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Liên kết π là liên kết hình thành do",
+      "options": {
+        "A": "sự xen phủ bên của hai orbital",
+        "B": "cặp electron dùng chung",
+        "C": "lực hút tĩnh điện giữa hai ion",
+        "D": "sự xen phủ trục của hai orbital"
+      },
+      "official_solution": "Đáp án đúng là: A\nLiên kết π (pi) là liên kết cộng hóa trị được hình thành do sự xen phủ bên (xen phủ song song ở hai phía của trục nối tâm) của hai orbital nguyên tử."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bản chất của liên kết pi (π)",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: sự xen phủ bên của hai orbital",
+      "explanation": "Liên kết $\\pi$ là liên kết được tạo thành từ sự xen phủ bên giữa hai orbital p (hoặc d) song song với nhau và nằm về hai phía so với đường nối tâm hai hạt nhân.",
+      "common_pitfalls": "Nhầm với xen phủ trục (liên kết $\\sigma$)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B12_006",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 12: Liên kết cộng hóa trị",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-12-6-trang-32-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Liên kết trong phân tử nào sau đây được hình thành nhờ sự xen phủ orbital p – p?",
+      "options": {
+        "A": "H_2",
+        "B": "Cl_2",
+        "C": "NH_3",
+        "D": "HCl"
+      },
+      "official_solution": "Đáp án đúng là: B\n- H (Z = 1): có 1 electron ở orbital 1s.\n- Cl (Z = 17): có 1 electron độc thân ở orbital 3p.\n- N (Z = 7): có 3 electron độc thân ở orbital 2p.\nPhân tử Cl_2 tạo bởi sự xen phủ trục giữa 2 orbital 3p của 2 nguyên tử Cl ⇒ xen phủ p - p."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định kiểu xen phủ orbital p - p trong phân tử Cl_2",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Cl_2",
+      "explanation": "Mỗi nguyên tử Chlorine có 1 electron độc thân ở orbital $3p_z$. Khi hình thành phân tử $Cl_2$, hai orbital $3p$ xen phủ trục với nhau tạo liên kết $\\sigma$ ($p-p$). Phân tử $H_2$ là xen phủ $s-s$; $HCl$ và $NH_3$ có xen phủ $s-p$.",
+      "common_pitfalls": "Chọn HCl (xen phủ s - p giữa 1s của H và 3p của Cl)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B12_007",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 12: Liên kết cộng hóa trị",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-12-7-trang-32-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Liên kết trong phân tử nào sau đây được hình thành nhờ sự xen phủ orbital s – s?",
+      "options": {
+        "A": "H_2",
+        "B": "Cl_2",
+        "C": "NH_3",
+        "D": "HCl"
+      },
+      "official_solution": "Đáp án đúng là: A\nNguyên tử H có cấu hình 1s^1, electron độc thân nằm ở orbital 1s. Hai nguyên tử H liên kết với nhau bằng sự xen phủ trục giữa hai orbital 1s ⇒ xen phủ s - s."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định kiểu xen phủ orbital s - s trong phân tử H_2",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: H_2",
+      "explanation": "Trong phân tử $H_2$, liên kết đơn giữa 2 nguyên tử Hydrogen được hình thành do sự xen phủ giữa hai orbital hình cầu $1s$ của hai nguyên tử H ($s-s$).",
+      "common_pitfalls": "Nhầm sang các phân tử chứa nguyên tử p như $Cl_2$ hay $HCl$."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B12_008",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 12: Liên kết cộng hóa trị",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-12-8-trang-32-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Liên kết trong phân tử nào sau đây được hình thành nhờ sự xen phủ orbital s – p?",
+      "options": {
+        "A": "H_2",
+        "B": "Cl_2",
+        "C": "NH_3",
+        "D": "O_2"
+      },
+      "official_solution": "Đáp án đúng là: C\nTrong phân tử NH_3, mỗi liên kết N-H được tạo thành do sự xen phủ giữa orbital 1s của nguyên tử H và orbital 2p của nguyên tử N ⇒ xen phủ s - p."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định kiểu xen phủ orbital s - p trong phân tử NH_3",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: NH_3",
+      "explanation": "Trong phân tử $NH_3$, 3 liên kết cộng hóa trị $N-H$ được hình thành do sự xen phủ giữa orbital $1s$ của 3 nguyên tử H với 3 orbital $2p$ chứa electron độc thân của nguyên tử N (xen phủ $s-p$). $H_2$ là $s-s$; $Cl_2$ và $O_2$ là $p-p$.",
+      "common_pitfalls": "Nhầm $O_2$ có xen phủ s - p."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B12_009",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 12: Liên kết cộng hóa trị",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-12-9-trang-32-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Các liên kết trong phân tử oxygen gồm",
+      "options": {
+        "A": "2 liên kết π",
+        "B": "2 liên kết σ",
+        "C": "1 liên kết σ, 1 liên kết π",
+        "D": "1 liên kết σ"
+      },
+      "official_solution": "Đáp án đúng là: C\nTrong phân tử oxygen (O_2), hai nguyên tử O liên kết với nhau bằng 1 liên kết đôi (O=O). Một liên kết đôi luôn bao gồm 1 liên kết σ (xen phủ trục) và 1 liên kết π (xen phủ bên)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cấu tạo liên kết đôi trong phân tử O_2",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 1 liên kết σ, 1 liên kết π",
+      "explanation": "Phân tử $O_2$ có liên kết đôi $O=O$. Trong mọi liên kết đôi, luôn có 1 liên kết bền $\\sigma$ hình thành do xen phủ trục và 1 liên kết $\\pi$ kém bền hơn hình thành do xen phủ bên.",
+      "common_pitfalls": "Nghĩ liên kết đôi gồm 2 liên kết $\\sigma$ hoặc 2 liên kết $\\pi$."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B12_010",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 12: Liên kết cộng hóa trị",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-12-10-trang-32-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Số liên kết σ và π có trong phân tử C_2H_2 lần lượt là",
+      "options": {
+        "A": "2 và 3",
+        "B": "3 và 1",
+        "C": "2 và 2",
+        "D": "3 và 2"
+      },
+      "official_solution": "Đáp án đúng là: D\nCông thức cấu tạo của C_2H_2 (acetylene) là H-C≡C-H:\n- Có 2 liên kết đơn C-H (2 liên kết σ).\n- Có 1 liên kết ba C≡C gồm 1 liên kết σ và 2 liên kết π.\n⇒ Tổng số liên kết σ là 2 + 1 = 3 liên kết; tổng số liên kết π là 2 liên kết."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đếm số liên kết sigma và pi trong phân tử có liên kết ba (C_2H_2)",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: 3 và 2",
+      "explanation": "Trong phân tử $C_2H_2$ ($H-C \\equiv C-H$), mỗi liên kết đơn $C-H$ là 1 liên kết $\\sigma$ (2 liên kết); liên kết ba $C \\equiv C$ gồm 1 liên kết $\\sigma$ và 2 liên kết $\\pi$. Vậy có tất cả 3 liên kết $\\sigma$ và 2 liên kết $\\pi$.",
+      "common_pitfalls": "Quên tính 2 liên kết $\\sigma$ ở 2 liên kết đơn C-H."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B12_011",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 12: Liên kết cộng hóa trị",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-12-11-trang-33-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Dãy nào sau đây gồm các chất chỉ có liên kết cộng hóa trị?",
+      "options": {
+        "A": "BaCl_2, NaCl, NO_2",
+        "B": "SO_2, CO_2, Na_2O_2",
+        "C": "SO_3, H_2S, H_2O",
+        "D": "CaCl_2, F_2O, HCl"
+      },
+      "official_solution": "Đáp án đúng là: C\n- A loại vì BaCl_2 và NaCl là hợp chất ion.\n- B loại vì Na_2O_2 chứa liên kết ion giữa Na^+ và O_2^{2-}.\n- C đúng vì SO_3, H_2S, H_2O đều chỉ được tạo thành từ các phi kim với nhau, chỉ chứa liên kết cộng hóa trị.\n- D loại vì CaCl_2 là hợp chất ion."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân biệt hợp chất chỉ chứa liên kết cộng hóa trị và hợp chất có liên kết ion",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: SO_3, H_2S, H_2O",
+      "explanation": "Các chất $SO_3, H_2S, H_2O$ đều cấu tạo hoàn toàn từ các nguyên tố phi kim với hiệu độ âm điện nhỏ hơn 1,7 nên chỉ chứa liên kết cộng hóa trị. Các phương án A, B, D đều chứa kim loại kiềm/kiềm thổ ($BaCl_2, NaCl, Na_2O_2, CaCl_2$) có liên kết ion.",
+      "common_pitfalls": "Quên rằng $Na_2O_2$ chứa liên kết ion giữa ion $Na^+$ và peroxide $O_2^{2-}$."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B12_012",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 12: Liên kết cộng hóa trị",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-12-12-trang-33-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho hai nguyên tố X (Z = 20) và Y (Z = 17). Công thức hợp chất tạo thành từ nguyên tố X, Y và liên kết trong phân tử là",
+      "options": {
+        "A": "XY: liên kết cộng hóa trị",
+        "B": "X_2Y_3: liên kết cộng hóa trị",
+        "C": "X_2Y: liên kết ion",
+        "D": "XY_2: liên kết ion"
+      },
+      "official_solution": "Đáp án đúng là: D\n- X (Z = 20): [Ar]4s^2 ⇒ kim loại kiềm thổ Ca (hóa trị II, tạo cation X^{2+}).\n- Y (Z = 17): [Ne]3s^2 3p^5 ⇒ phi kim halogen Cl (hóa trị I, tạo anion Y^-).\n⇒ Công thức hợp chất tạo thành là XY_2 (CaCl_2). Hợp chất giữa kim loại điển hình và phi kim điển hình có liên kết ion."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định công thức và bản chất liên kết giữa kim loại Ca (Z=20) và phi kim Cl (Z=17)",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: XY_2: liên kết ion",
+      "explanation": "X là Ca ($Z = 20$) có 2e hóa trị (tạo $X^{2+}$); Y là Cl ($Z = 17$) có 7e hóa trị (tạo $Y^-$). Hợp chất tạo thành là $XY_2$ ($CaCl_2$). Do tạo bởi kim loại mạnh và phi kim mạnh nên bản chất liên kết là liên kết ion.",
+      "common_pitfalls": "Xác định sai tỉ lệ hóa trị thành XY hoặc nhầm sang liên kết cộng hóa trị."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B12_013",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 12: Liên kết cộng hóa trị",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-12-13-trang-33-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Độ âm điện của nitrogen gần bằng độ âm điện của chlorine nhưng ở điều kiện thường N_2 hoạt động kém hơn Cl_2. Giải thích.",
+      "official_solution": "Tuy độ âm điện của chlorine (3,16) và nitrogen (3,04) gần bằng nhau, nhưng ở điều kiện thường N_2 hoạt động hóa học kém hơn Cl_2 rất nhiều (N_2 khá trơ) vì:\n- Trong phân tử N_2, hai nguyên tử N liên kết với nhau bằng 1 liên kết ba N≡N rất bền (gồm 1 liên kết σ và 2 liên kết π) với năng lượng liên kết rất lớn (E_b = 945 kJ/mol), rất khó bị bẻ gãy ở nhiệt độ thường.\n- Trong phân tử Cl_2, hai nguyên tử Cl liên kết với nhau chỉ bằng 1 liên kết đơn Cl-Cl (liên kết σ) với năng lượng liên kết nhỏ hơn nhiều (E_b = 243 kJ/mol), dễ bị phân cắt trong các phản ứng hóa học."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giải thích tính trơ hóa học của N_2 so với Cl_2 dựa vào độ bền và năng lượng liên kết",
+      "final_answer": "Do N_2 có liên kết ba N≡N với năng lượng liên kết rất lớn (945 kJ/mol) khó bị bẻ gãy ở điều kiện thường; trong khi Cl_2 chỉ có liên kết đơn Cl-Cl có năng lượng liên kết nhỏ (243 kJ/mol) dễ bị phân cắt.",
+      "strategy_steps": [
+        "Chỉ ra cấu tạo liên kết trong phân tử N_2 (liên kết ba N≡N rất bền, năng lượng liên kết rất lớn).",
+        "Chỉ ra cấu tạo liên kết trong phân tử Cl_2 (liên kết đơn Cl-Cl, năng lượng liên kết nhỏ hơn nhiều).",
+        "Kết luận về khả năng phản ứng ở điều kiện thường."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích cấu tạo và năng lượng liên kết",
+          "checkpoints": [
+            {
+              "step_description": "Phân tích liên kết trong phân tử N_2",
+              "expected_output": "Phân tử $N_2$ có liên kết ba $N \\equiv N$ gồm 1 liên kết $\\sigma$ và 2 liên kết $\\pi$ với năng lượng liên kết rất lớn ($945\\text{ kJ/mol}$), đòi hỏi năng lượng rất cao để phá vỡ nên $N_2$ rất trơ ở điều kiện thường."
+            },
+            {
+              "step_description": "Phân tích liên kết trong phân tử Cl_2",
+              "expected_output": "Phân tử $Cl_2$ chỉ có 1 liên kết đơn $Cl-Cl$ với năng lượng liên kết nhỏ hơn nhiều ($243\\text{ kJ/mol}$), dễ bị đứt gãy nên $Cl_2$ hoạt động hóa học mạnh hơn ở điều kiện thường."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ giải thích dựa vào độ âm điện mà bỏ qua bản chất liên kết ba so với liên kết đơn."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B12_014",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 12: Liên kết cộng hóa trị",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-12-14-trang-33-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các phân tử sau: F_2, N_2, H_2O, CO_2.\na) Hãy viết công thức Lewis của các phân tử đó.\nb) Hãy cho biết phân tử nào chứa liên kết cộng hóa trị phân cực và phân tử nào chứa liên kết cộng hóa trị không phân cực; phân tử nào phân cực và phân tử nào không phân cực?",
+      "official_solution": "a) Công thức Lewis:\n- F_2: :F̈-F̈: (mỗi F còn 3 cặp electron tự do)\n- N_2: :N≡N: (mỗi N còn 1 cặp electron tự do)\n- H_2O: H-Ö̈-H (O liên kết đơn với 2 H và còn 2 cặp electron tự do)\n- CO_2: :Ö=C=Ö: (C liên kết đôi với 2 O, mỗi O còn 2 cặp electron tự do)\nb) - Liên kết cộng hóa trị phân cực: liên kết O-H trong H_2O và liên kết C=O trong CO_2 (do hiệu độ âm điện khác 0).\n- Liên kết cộng hóa trị không phân cực: liên kết F-F trong F_2 và liên kết N≡N trong N_2 (do hiệu độ âm điện bằng 0).\n- Phân tử phân cực: H_2O (dạng hình học gấp khúc, tổng vectơ momen lưỡng cực khác 0).\n- Phân tử không phân cực: F_2, N_2 (phân tử đối xứng, liên kết không phân cực) và CO_2 (phân tử có cấu trúc thẳng đối xứng, momen lưỡng cực của hai liên kết C=O ngược chiều triệt tiêu lẫn nhau)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Viết công thức Lewis, phân biệt liên kết phân cực và phân tử phân cực dựa vào dạng hình học",
+      "final_answer": "$a)$ Lewis: :F̈-F̈:, :N≡N:, H-Ö̈-H, :Ö=C=Ö:; $b)$ Liên kết phân cực: H_2O, CO_2; liên kết không phân cực: F_2, N_2; phân tử phân cực: H_2O; phân tử không phân cực: F_2, N_2, CO_2.",
+      "strategy_steps": [
+        "Viết công thức Lewis đầy đủ các cặp electron liên kết và electron tự do cho 4 phân tử.",
+        "Xét hiệu độ âm điện của từng liên kết để phân loại liên kết phân cực và không phân cực.",
+        "Xét dạng hình học phân tử và sự triệt tiêu momen lưỡng cực để phân loại phân tử phân cực và không phân cực."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích cấu trúc Lewis và hình học phân tử",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Viết công thức Lewis của 4 phân tử",
+              "expected_output": "Biểu diễn đúng công thức Lewis với đầy đủ các cặp electron hóa trị: $F_2$ ($:F̈-F̈:$), $N_2$ ($:N \\equiv N:$), $H_2O$ ($H-\\ddot{O}-H$), $CO_2$ ($:\\ddot{O}=C=\\ddot{O}:$). Tất cả các nguyên tử đều đạt octet (H đạt 2e)."
+            },
+            {
+              "step_description": "Ý b1: Phân loại liên kết",
+              "expected_output": "Liên kết CHT không phân cực: $F-F$ (trong $F_2$) và $N \\equiv N$ (trong $N_2$); Liên kết CHT phân cực: $O-H$ (trong $H_2O$) và $C=O$ (trong $CO_2$)."
+            },
+            {
+              "step_description": "Ý b2: Phân loại phân tử",
+              "expected_output": "Phân tử phân cực: $H_2O$ (cấu trúc góc, momen lưỡng cực $\\mu \\ne 0$). Phân tử không phân cực: $F_2, N_2$ và $CO_2$ (cấu trúc thẳng đối xứng, hai vectơ momen lưỡng cực triệt tiêu nhau, $\\mu = 0$)."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm phân tử CO_2 là phân tử phân cực vì chứa liên kết C=O phân cực (bỏ qua tính đối xứng thẳng làm triệt tiêu momen lưỡng cực)."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B12_015",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 12: Liên kết cộng hóa trị",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-12-15-trang-33-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các phân tử sau: Br_2, H_2S, CH_4, NH_3, C_2H_4, C_2H_2.\na) Phân tử nào có liên kết cộng hóa trị không phân cực? Phân tử nào có liên kết cộng hóa trị phân cực?\nb) Phân tử nào chỉ có liên kết đơn? Phân tử nào có liên kết đôi? Phân tử nào có liên kết ba?",
+      "official_solution": "a) - Phân tử có liên kết cộng hóa trị không phân cực: Br_2 (Δχ = 0); CH_4, C_2H_4, C_2H_2 (chứa liên kết C-C có Δχ = 0 và liên kết C-H có Δχ = |2,55 - 2,20| = 0,35 < 0,4).\n- Phân tử có liên kết cộng hóa trị phân cực: H_2S (liên kết S-H có Δχ = |2,58 - 2,20| = 0,38 ~ phân cực nhẹ hoặc xét tính phân cực phân tử) và NH_3 (liên kết N-H có Δχ = |3,04 - 2,20| = 0,84).\nb) - Phân tử chỉ có liên kết đơn: Br_2, H_2S, CH_4, NH_3.\n- Phân tử có liên kết đôi: C_2H_4 (chứa 1 liên kết đôi C=C).\n- Phân tử có liên kết ba: C_2H_2 (chứa 1 liên kết ba C≡C)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân loại liên kết cộng hóa trị theo độ phân cực và bậc liên kết (liên kết đơn, đôi, ba)",
+      "final_answer": "$a)$ Không phân cực: Br_2, CH_4, C_2H_4, C_2H_2; phân cực: H_2S, NH_3; $b)$ Chỉ có liên kết đơn: Br_2, H_2S, CH_4, NH_3; có liên kết đôi: C_2H_4; có liên kết ba: C_2H_2.",
+      "strategy_steps": [
+        "Xét hiệu độ âm điện của các liên kết trong từng phân tử để phân loại phân cực và không phân cực.",
+        "Viết công thức cấu tạo của từng phân tử để phân loại liên kết đơn, đôi, ba."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích cấu tạo và độ phân cực liên kết",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Phân loại theo độ phân cực liên kết",
+              "expected_output": "Liên kết CHT không phân cực: $Br_2$ ($Br-Br$), $CH_4, C_2H_4, C_2H_2$ ($C-C, C-H$). Liên kết CHT phân cực: $H_2S$ ($S-H$) và $NH_3$ ($N-H$)."
+            },
+            {
+              "step_description": "Ý b: Phân loại theo bậc liên kết",
+              "expected_output": "Chỉ có liên kết đơn: $Br_2, H_2S, CH_4, NH_3$. Có liên kết đôi: $C_2H_4$ ($CH_2=CH_2$). Có liên kết ba: $C_2H_2$ ($CH \\equiv CH$)."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Bỏ quên liên kết đôi trong C_2H_4 hoặc liên kết ba trong C_2H_2."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B12_016",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 12: Liên kết cộng hóa trị",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-12-16-trang-33-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Ghép nhiệt độ nóng chảy với chất tương ứng và giải thích:\nChất: a) Nước; b) Muối ăn; c) Băng phiến; d) Butane.\nNhiệt độ nóng chảy (°C): 1) -138; 2) 80; 3) 0; 4) 801.",
+      "official_solution": "Ghép cặp: a - 3; b - 4; c - 2; d - 1.\nGiải thích:\n- b) Muối ăn (NaCl) là hợp chất ion có mạng tinh thể ion rất bền vững nhờ lực hút tĩnh điện mạnh giữa các ion Na^+ và Cl^- ⇒ nhiệt độ nóng chảy cao nhất: 801 °C (4).\n- a) Nước (H_2O) là chất lỏng ở điều kiện thường, giữa các phân tử nước có liên kết hydrogen liên phân tử tương đối bền ⇒ nhiệt độ nóng chảy là 0 °C (3).\n- c) Băng phiến (naphthalene, C_{10}H_8) là chất rắn ở nhiệt độ thường, là hợp chất cộng hóa trị có phân tử khối lớn nên lực tương tác van der Waals đáng kể ⇒ nhiệt độ nóng chảy là 80 °C (2).\n- d) Butane (C_4H_{10}) là chất khí ở điều kiện thường, phân tử không phân cực và lực tương tác giữa các phân tử rất yếu ⇒ nhiệt độ nóng chảy thấp nhất: -138 °C (1)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối liên hệ giữa loại liên kết hóa học, tương tác liên phân tử và nhiệt độ nóng chảy",
+      "final_answer": "a - 3 (Nước: 0 °C); b - 4 (Muối ăn: 801 °C); c - 2 (Băng phiến: 80 °C); d - 1 (Butane: -138 °C).",
+      "strategy_steps": [
+        "Nhận diện loại tinh thể và liên kết của 4 chất: Muối ăn (tinh thể ion), Nước, Băng phiến, Butane (tinh thể phân tử).",
+        "So sánh độ bền lực liên kết: liên kết ion > liên kết hydrogen > lực van der Waals.",
+        "Ghép nhiệt độ nóng chảy tương ứng và giải thích chi tiết."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích bản chất liên kết và lực tương tác",
+          "checkpoints": [
+            {
+              "step_description": "Ghép cặp chính xác 4 chất với nhiệt độ",
+              "expected_output": "a - 3 (Nước: $0^\\circ\\text{C}$); b - 4 (Muối ăn: $801^\\circ\\text{C}$); c - 2 (Băng phiến: $80^\\circ\\text{C}$); d - 1 (Butane: $-138^\\circ\\text{C}$)."
+            },
+            {
+              "step_description": "Giải thích cho muối ăn (NaCl)",
+              "expected_output": "Muối ăn là tinh thể ion có lực hút tĩnh điện giữa $Na^+$ và $Cl^-$ rất mạnh nên cần nhiệt độ cao nhất ($801^\\circ\\text{C}$) để phá vỡ mạng tinh thể."
+            },
+            {
+              "step_description": "Giải thích cho nước, băng phiến và butane",
+              "expected_output": "Nước có liên kết hydrogen liên phân tử nóng chảy ở $0^\\circ\\text{C}$. Băng phiến là chất rắn phân tử khối lớn nóng chảy ở $80^\\circ\\text{C}$. Butane là chất khí không phân cực có lực hút van der Waals rất yếu nên nóng chảy ở nhiệt độ rất thấp ($-138^\\circ\\text{C}$)."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ghép nhầm nhiệt độ của băng phiến (chất rắn) với nước (chất lỏng)."
+      ]
+    }
+  }
+]

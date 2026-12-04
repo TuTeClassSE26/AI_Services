@@ -1,0 +1,1202 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_001",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-1-trang-7-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "orbital nguyên tử",
+        "AO",
+        "định nghĩa",
+        "xác suất có mặt electron"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Câu hỏi trắc nghiệm nhận biết định nghĩa orbital nguyên tử (AO): khu vực không gian xung quanh hạt nhân mà tại đó xác suất tìm thấy (có mặt) electron là lớn nhất (khoảng 90%)."
+    },
+    "raw_data": {
+      "raw_problem": "Orbital nguyên tử là",
+      "options": {
+        "A": "Đám mây chứa electron dạng hình cầu.",
+        "B": "Đám mây chứa electron có dạng hình số 8 nổi.",
+        "C": "Khu vực không gian xung quanh hạt nhân mà tại đó xác suất có mặt electron lớn nhất.",
+        "D": "Quỹ đạo chuyển động của electron quay quanh hạt nhân có kích thước và năng lượng xác định."
+      },
+      "official_solution": "Đáp án đúng là: C\nOrbital nguyên tử (Atomic Orbital - AO) là khu vực không gian xung quanh hạt nhân nguyên tử mà tại đó xác suất tìm thấy (có mặt) electron là lớn nhất (khoảng 90%)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa orbital nguyên tử (AO) theo mô hình hiện đại: vùng không gian có xác suất tìm thấy electron lớn nhất.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Khu vực không gian xung quanh hạt nhân mà tại đó xác suất có mặt electron lớn nhất.",
+      "explanation": "Theo mô hình hiện đại của nguyên tử, electron không chuyển động theo những quỹ đạo xác định mà chuyển động rất nhanh trong cả không gian xung quanh hạt nhân. Vùng không gian xung quanh hạt nhân mà tại đó xác suất tìm thấy electron lớn nhất gọi là orbital nguyên tử.",
+      "common_pitfalls": [
+        "Nhầm lẫn orbital với quỹ đạo chuyển động cố định theo mô hình hành tinh nguyên tử cũ (phương án D)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_002",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-2-trang-8-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phân bố electron trong 1 orbital",
+        "nguyên lí Pauli",
+        "tối đa 2 electron",
+        "spin ngược nhau"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Câu hỏi trắc nghiệm nhận biết quy tắc phân bố electron trong 1 AO dựa vào nguyên lí loại trừ Pauli (trong 1 AO chỉ chứa tối đa 2 electron có spin ngược nhau)."
+    },
+    "raw_data": {
+      "raw_problem": "Sự phân bố electron trong một orbital dựa vào nguyên lí hay quy tắc nào sau đây?",
+      "options": {
+        "A": "Nguyên lí vững bền.",
+        "B": "Quy tắc Hund.",
+        "C": "Nguyên lí Pauli.",
+        "D": "Quy tắc Pauli."
+      },
+      "official_solution": "Đáp án đúng là: C\nSự phân bố electron trong một orbital dựa vào nguyên lí Pauli: Trong một orbital chỉ chứa tối đa 2 electron và chúng có chiều tự quay (spin) ngược nhau."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nguyên lí Pauli: Trong một orbital nguyên tử chỉ chứa tối đa 2 electron có spin ngược nhau.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Nguyên lí Pauli.",
+      "explanation": "Nguyên lí loại trừ Pauli quy định số electron tối đa trong một ô orbital (AO) là 2 electron có chiều tự quay ngược nhau.",
+      "common_pitfalls": [
+        "Nhầm nguyên lí Pauli với quy tắc Hund (phân bố electron trên các AO cùng phân lớp)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_003",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-3-trang-8-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phân bố electron trên các phân lớp",
+        "nguyên lí vững bền",
+        "quy tắc Hund"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Câu hỏi trắc nghiệm thông hiểu về sự phân bố electron trên các phân lớp dựa vào nguyên lí vững bền và quy tắc Hund."
+    },
+    "raw_data": {
+      "raw_problem": "Sự phân bố electron trên các phân lớp thuộc các lớp electron dựa vào nguyên lí hay quy tắc nào sau đây?",
+      "options": {
+        "A": "Nguyên lí vững bền và nguyên lí Pauli.",
+        "B": "Nguyên lí vững bền và quy tắc Hund.",
+        "C": "Nguyên lí Pauli và quy tắc Hund.",
+        "D": "Nguyên lí vững bền và quy tắc Pauli."
+      },
+      "official_solution": "Đáp án đúng là: B\nSự phân bố electron trên các phân lớp thuộc các lớp electron dựa vào nguyên lí vững bền (điền từ mức năng lượng thấp đến cao) và quy tắc Hund (số electron độc thân là tối đa trong cùng một phân lớp)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sự phân bố electron trên các phân lớp tuân theo: Nguyên lí vững bền (thứ tự mức năng lượng) và Quy tắc Hund (tối đa hóa số electron độc thân cùng spin).",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Nguyên lí vững bền và quy tắc Hund.",
+      "explanation": "Nguyên lí vững bền xác định thứ tự điền electron vào các phân lớp có mức năng lượng từ thấp đến cao; quy tắc Hund xác định sự phân bố electron vào các orbital trong cùng một phân lớp sao cho số electron độc thân là tối đa.",
+      "common_pitfalls": [
+        "Bỏ sót quy tắc Hund hoặc nhầm lẫn với nguyên lí Pauli."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_004",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-4-trang-8-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "căn cứ phân bố electron",
+        "mức năng lượng electron",
+        "lớp và phân lớp"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Câu hỏi trắc nghiệm nhận biết căn cứ phân bố electron vào các lớp và phân lớp: căn cứ vào mức năng lượng của electron (từ thấp đến cao)."
+    },
+    "raw_data": {
+      "raw_problem": "Sự phân bố electron vào các lớp và phân lớp căn cứ vào",
+      "options": {
+        "A": "nguyên tử khối tăng dần.",
+        "B": "điện tích hạt nhân tăng dần.",
+        "C": "số khối tăng dần.",
+        "D": "mức năng lượng electron."
+      },
+      "official_solution": "Đáp án đúng là: D\nSự phân bố electron vào các lớp và phân lớp căn cứ vào mức năng lượng của electron. Theo nguyên lí vững bền, ở trạng thái cơ bản, electron lần lượt chiếm các orbital có mức năng lượng từ thấp đến cao: 1s 2s 2p 3s 3p 4s ..."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cơ sở phân bố electron vào vỏ nguyên tử: căn cứ vào mức năng lượng của electron.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Mức năng lượng electron.",
+      "explanation": "Electron được phân bố vào các lớp và phân lớp dựa trên mức năng lượng tăng dần của chúng trong nguyên tử theo nguyên lí vững bền.",
+      "common_pitfalls": [
+        "Nhầm với nguyên tắc sắp xếp các nguyên tố trong bảng tuần hoàn (điện tích hạt nhân tăng dần)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_005",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-5-trang-8-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "trạng thái cơ bản",
+        "mức năng lượng",
+        "từ thấp đến cao",
+        "nguyên lí vững bền"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Câu hỏi trắc nghiệm nhận biết trạng thái cơ bản của nguyên tử: electron chiếm các mức năng lượng lần lượt từ thấp đến cao."
+    },
+    "raw_data": {
+      "raw_problem": "Ở trạng thái cơ bản, trong nguyên tử, electron chiếm các mức năng lượng",
+      "options": {
+        "A": "lần lượt từ cao đến thấp.",
+        "B": "lần lượt từ thấp đến cao.",
+        "C": "bất kì.",
+        "D": "từ mức thứ hai trở đi."
+      },
+      "official_solution": "Đáp án đúng là: B\nỞ trạng thái cơ bản, trong nguyên tử, các electron chiếm các mức năng lượng lần lượt từ thấp đến cao (nguyên lí vững bền)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nguyên lí vững bền: Ở trạng thái cơ bản, các electron trong nguyên tử lần lượt chiếm các mức năng lượng từ thấp đến cao.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Lần lượt từ thấp đến cao.",
+      "explanation": "Trạng thái cơ bản là trạng thái có mức năng lượng thấp nhất và bền vững nhất của nguyên tử, do đó electron ưu tiên lấp đầy các mức năng lượng thấp trước.",
+      "common_pitfalls": [
+        "Nhầm từ thấp đến cao thành từ cao đến thấp."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_006",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-6-trang-8-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tên các lớp electron",
+        "K L M N",
+        "n = 1 2 3 4",
+        "chữ cái in hoa"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Câu hỏi trắc nghiệm nhận biết tên các lớp electron theo số nguyên dương n: n=1 là K, n=2 là L, n=3 là M, n=4 là N, ... (K, L, M, N, ...)."
+    },
+    "raw_data": {
+      "raw_problem": "Các lớp electron được đánh số từ trong ra ngoài bằng các số nguyên dương: n = 1, 2, 3, ... với tên gọi là các chữ cái in hoa là",
+      "options": {
+        "A": "K, L, M, O, ...",
+        "B": "L, M, N, O, ...",
+        "C": "K, L, M, N, ...",
+        "D": "K, M, N, O, ..."
+      },
+      "official_solution": "Đáp án đúng là: C\nTên gọi của các lớp electron tương ứng với các giá trị n từ 1 đến 4 lần lượt là K, L, M, N, ..."
+    },
+    "distilled_rubric": {
+      "core_concept": "Kí hiệu các lớp electron: $n = 1$ (K), $n = 2$ (L), $n = 3$ (M), $n = 4$ (N), $n = 5$ (O), $n = 6$ (P), $n = 7$ (Q).",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: K, L, M, N, ...",
+      "explanation": "Các lớp electron được kí hiệu bằng các chữ cái in hoa theo thứ tự bảng chữ cái bắt đầu từ K: n = 1 (K), 2 (L), 3 (M), 4 (N), ...",
+      "common_pitfalls": [
+        "Bỏ sót lớp N hoặc bắt đầu từ L."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_007",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-7-trang-8-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "kí hiệu phân lớp electron",
+        "s p d f",
+        "chữ cái viết thường"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Câu hỏi trắc nghiệm nhận biết kí hiệu các phân lớp electron bằng các chữ cái viết thường theo thứ tự: s, p, d, f, ..."
+    },
+    "raw_data": {
+      "raw_problem": "Các phân lớp trong mỗi lớp electron được kí hiệu bằng các chữ cái viết thường theo thứ tự là",
+      "options": {
+        "A": "s, d, p, f, ...",
+        "B": "s, p, d, f, ...",
+        "C": "s, p, f, d, ...",
+        "D": "f, d, p, s, ..."
+      },
+      "official_solution": "Đáp án đúng là: B\nCác phân lớp trong mỗi lớp electron được kí hiệu bằng các chữ cái thường theo thứ tự tăng dần về năng lượng là: s, p, d, f, ..."
+    },
+    "distilled_rubric": {
+      "core_concept": "Kí hiệu các phân lớp electron: $s, p, d, f, ...$",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: s, p, d, f, ...",
+      "explanation": "Thứ tự các phân lớp electron theo chiều tăng dần năng lượng trong cùng một lớp là s, p, d, f.",
+      "common_pitfalls": [
+        "Đảo vị trí giữa p và d."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_008",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-8-trang-8-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "mức năng lượng electron",
+        "lớp K thấp nhất",
+        "phát biểu đúng"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Câu hỏi trắc nghiệm thông hiểu về năng lượng electron: Những electron ở lớp K (gần hạt nhân nhất) có mức năng lượng thấp nhất."
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu nào sau đây đúng?",
+      "options": {
+        "A": "Những electron ở lớp K có mức năng lượng thấp nhất.",
+        "B": "Những electron ở gần hạt nhân có mức năng lượng cao nhất.",
+        "C": "Electron ở orbital 3p có mức năng lượng thấp hơn electron ở orbital 3s.",
+        "D": "Các electron trong cùng một lớp có năng lượng bằng nhau."
+      },
+      "official_solution": "Đáp án đúng là: A\n- Những electron ở lớp gần hạt nhân (lớp K) bị hạt nhân hút mạnh nhất, liên kết bền vững nhất nên có mức năng lượng thấp nhất $\\Rightarrow$ A đúng, B sai.\n- Trong cùng lớp thứ 3, mức năng lượng $3s < 3p < 3d \\Rightarrow$ C sai.\n- Các electron trong cùng một lớp có mức năng lượng gần bằng nhau (không phải bằng nhau hoàn toàn) $\\Rightarrow$ D sai."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ vị trí và năng lượng của electron: electron càng gần hạt nhân thì mức năng lượng càng thấp; trong cùng một lớp electron có mức năng lượng gần bằng nhau ($s < p < d < f$).",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Những electron ở lớp K có mức năng lượng thấp nhất.",
+      "explanation": "Lớp K ($n = 1$) ở gần hạt nhân nhất nên các electron tại đây có mức năng lượng thấp nhất và liên kết với hạt nhân chặt chẽ nhất.",
+      "common_pitfalls": [
+        "Nghĩ rằng electron gần hạt nhân có mức năng lượng cao nhất (nhầm lực hút mạnh với năng lượng cao)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_009",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-9-trang-8-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "mỗi AO chứa tối đa",
+        "2 electron",
+        "nguyên lí Pauli"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Câu hỏi trắc nghiệm nhận biết số electron tối đa trong 1 orbital nguyên tử: mỗi orbital nguyên tử chứa tối đa 2 electron."
+    },
+    "raw_data": {
+      "raw_problem": "Mỗi orbital nguyên tử chứa tối đa",
+      "options": {
+        "A": "1 electron.",
+        "B": "2 electron.",
+        "C": "3 electron.",
+        "D": "4 electron."
+      },
+      "official_solution": "Đáp án đúng là: B\nTheo nguyên lí loại trừ Pauli, mỗi orbital nguyên tử (AO) chỉ chứa tối đa 2 electron có chiều tự quay (spin) ngược nhau."
+    },
+    "distilled_rubric": {
+      "core_concept": "Dung lượng electron tối đa của một AO: 2 electron (với spin đối song).",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 2 electron.",
+      "explanation": "Một orbital nguyên tử chứa tối đa 2 electron có chiều tự quay ngược nhau tạo thành cặp electron ghép đôi.",
+      "common_pitfalls": [
+        "Nhầm số electron tối đa của phân lớp p (6e) hoặc d (10e) với số electron của 1 AO."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_010",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-10-trang-8-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "số AO trong s p d",
+        "1 3 5 AO",
+        "số orbital nguyên tử"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Câu hỏi trắc nghiệm nhận biết số orbital trong các phân lớp s, p, d lần lượt là 1, 3, 5."
+    },
+    "raw_data": {
+      "raw_problem": "Số orbital trong các phân lớp s, p, d lần lượt bằng",
+      "options": {
+        "A": "1, 3, 5.",
+        "B": "1, 2, 4.",
+        "C": "3, 5, 7.",
+        "D": "1, 2, 3."
+      },
+      "official_solution": "Đáp án đúng là: A\nSố orbital trong các phân lớp:\n- Phân lớp s có 1 AO.\n- Phân lớp p có 3 AO ($p_x, p_y, p_z$).\n- Phân lớp d có 5 AO."
+    },
+    "distilled_rubric": {
+      "core_concept": "Số lượng AO trong mỗi phân lớp: phân lớp $s$ có 1 AO, phân lớp $p$ có 3 AO, phân lớp $d$ có 5 AO, phân lớp $f$ có 7 AO.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 1, 3, 5.",
+      "explanation": "Theo cấu trúc lớp vỏ nguyên tử: phân lớp s có 1 AO, phân lớp p có 3 AO, phân lớp d có 5 AO (dãy số lẻ 1, 3, 5, 7).",
+      "common_pitfalls": [
+        "Nhầm số AO với số electron tối đa (2, 6, 10)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_011",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-11-trang-9-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phân lớp 3d",
+        "số electron tối đa",
+        "10 electron"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Câu hỏi trắc nghiệm số electron tối đa của phân lớp 3d là 10 (vì phân lớp d có 5 AO, mỗi AO chứa tối đa 2e)."
+    },
+    "raw_data": {
+      "raw_problem": "Phân lớp 3d có số electron tối đa là",
+      "options": {
+        "A": "6.",
+        "B": "18.",
+        "C": "14.",
+        "D": "10."
+      },
+      "official_solution": "Đáp án đúng là: D\nPhân lớp d có 5 AO. Mỗi AO chứa tối đa 2 electron nên số electron tối đa của phân lớp 3d là:\n$5 \\cdot 2 = 10\\ \\text{electron}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Số electron tối đa trong phân lớp $d$ là 10 electron ($d^{10}$).",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: 10.",
+      "explanation": "Bất kì phân lớp d nào (3d, 4d, 5d) đều có 5 AO, do đó dung lượng electron tối đa là $5 \\times 2 = 10$ electron.",
+      "common_pitfalls": [
+        "Nhầm số electron tối đa của phân lớp 3d với số electron tối đa của cả lớp M ($n = 3$, tối đa 18e)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_012",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-12-trang-9-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lớp L",
+        "số phân lớp electron",
+        "n = 2",
+        "2s và 2p"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Câu hỏi trắc nghiệm số phân lớp electron của lớp L (n = 2) là 2 (gồm phân lớp 2s và 2p)."
+    },
+    "raw_data": {
+      "raw_problem": "Lớp L có số phân lớp electron bằng",
+      "options": {
+        "A": "1.",
+        "B": "2.",
+        "C": "3.",
+        "D": "4."
+      },
+      "official_solution": "Đáp án đúng là: B\nLớp L ứng với $n = 2$. Số phân lớp trong lớp thứ $n$ ($n \\le 4$) bằng chính $n$.\nDo đó, lớp L có 2 phân lớp electron (là 2s và 2p)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Số phân lớp trong lớp thứ $n$ bằng $n$ (với $n \\le 4$). Lớp L có $n = 2$ nên có 2 phân lớp.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 2.",
+      "explanation": "Lớp L là lớp thứ 2 ($n = 2$), gồm 2 phân lớp là 2s và 2p.",
+      "common_pitfalls": [
+        "Nhầm lớp L là lớp thứ 1 hoặc thứ 3."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_013",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-13-trang-9-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lớp M",
+        "số orbital tối đa",
+        "n^2",
+        "9 AO"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Câu hỏi trắc nghiệm số orbital tối đa của lớp M (n = 3) là n^2 = 3^2 = 9 AO (1 AO 3s, 3 AO 3p, 5 AO 3d)."
+    },
+    "raw_data": {
+      "raw_problem": "Lớp M có số orbital tối đa bằng",
+      "options": {
+        "A": "3.",
+        "B": "4.",
+        "C": "9.",
+        "D": "18."
+      },
+      "official_solution": "Đáp án đúng là: C\nLớp M ứng với $n = 3$.\nSố orbital tối đa trong lớp thứ $n$ ($n \\le 4$) là $n^2$.\nDo đó, lớp M có số orbital tối đa bằng $3^2 = 9$ AO (gồm 1 AO của 3s, 3 AO của 3p và 5 AO của 3d)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Số orbital tối đa trong lớp thứ $n$ là $n^2$ ($n \\le 4$). Lớp M ($n = 3$) có $3^2 = 9$ AO.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 9.",
+      "explanation": "Lớp M là lớp thứ 3 ($n = 3$). Số AO tối đa là $n^2 = 3^2 = 9$ AO.",
+      "common_pitfalls": [
+        "Nhầm số AO với số electron tối đa ($2n^2 = 18$ electron)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_014",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-14-trang-9-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lớp M",
+        "số electron tối đa",
+        "2n^2",
+        "18 electron"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Câu hỏi trắc nghiệm số electron tối đa của lớp M (n = 3) là 2*n^2 = 2*3^2 = 18 electron."
+    },
+    "raw_data": {
+      "raw_problem": "Lớp M có số electron tối đa bằng",
+      "options": {
+        "A": "3.",
+        "B": "4.",
+        "C": "9.",
+        "D": "18."
+      },
+      "official_solution": "Đáp án đúng là: D\nSố electron tối đa trong lớp thứ $n$ ($n \\le 4$) là $2n^2$.\nLớp M có $n = 3$, do đó số electron tối đa bằng $2 \\cdot 3^2 = 18$ electron."
+    },
+    "distilled_rubric": {
+      "core_concept": "Số electron tối đa trong lớp thứ $n$ là $2n^2$ ($n \\le 4$). Lớp M ($n = 3$) chứa tối đa 18 electron.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: 18.",
+      "explanation": "Lớp M ($n = 3$) có 9 orbital nguyên tử, mỗi orbital chứa tối đa 2 electron nên số electron tối đa là $9 \\times 2 = 18$ electron.",
+      "common_pitfalls": [
+        "Nhầm số electron tối đa với số orbital (chọn 9)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_015",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-15-trang-9-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "ba lớp electron",
+        "lớp thứ ba có 6 electron",
+        "số đơn vị điện tích hạt nhân Z",
+        "Sulfur Z = 16"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Câu hỏi trắc nghiệm xác định Z của nguyên tố X có 3 lớp electron, lớp 3 có 6 electron. Cấu hình 1s2 2s2 2p6 3s2 3p4 => tổng e = Z = 16 (Sulfur)."
+    },
+    "raw_data": {
+      "raw_problem": "Các electron của nguyên tử nguyên tố X được phân bố trên ba lớp, lớp thứ ba có 6 electron. Số đơn vị điện tích hạt nhân của nguyên tử nguyên tố X là",
+      "options": {
+        "A": "6.",
+        "B": "8.",
+        "C": "14.",
+        "D": "16."
+      },
+      "official_solution": "Đáp án đúng là: D\nNguyên tử X có electron phân bố trên ba lớp:\n- Lớp 1 (K) bão hòa có 2 electron ($1s^2$).\n- Lớp 2 (L) bão hòa có 8 electron ($2s^2 2p^6$).\n- Lớp 3 (M) có 6 electron ($3s^2 3p^4$).\nCấu hình electron đầy đủ của X là: $1s^2 2s^2 2p^6 3s^2 3p^4$.\nTổng số electron $= 2 + 8 + 6 = 16 \\Rightarrow$ Số đơn vị điện tích hạt nhân $Z = 16$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định số hiệu nguyên tử $Z$ từ cấu hình electron theo lớp: $Z = e_{\\text{lớp 1}} + e_{\\text{lớp 2}} + e_{\\text{lớp 3}} = 2 + 8 + 6 = 16$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: 16.",
+      "explanation": "Lớp 1 chứa tối đa 2e, lớp 2 chứa tối đa 8e, lớp 3 có 6e. Tổng số electron là $2 + 8 + 6 = 16$, do đó số đơn vị điện tích hạt nhân $Z = 16$ (nguyên tố lưu huỳnh).",
+      "common_pitfalls": [
+        "Chỉ lấy số electron ở lớp ngoài cùng (chọn 6) hoặc nhầm lớp 2 có 4 electron."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_016",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-16-trang-9-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "Z = 17",
+        "electron lớp ngoài cùng",
+        "lớp M",
+        "Chlorine"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Câu hỏi trắc nghiệm xác định lớp chứa electron ngoài cùng của nguyên tố Z = 17: Cấu hình 1s2 2s2 2p6 3s2 3p5, electron ngoài cùng thuộc lớp thứ 3 (lớp M)."
+    },
+    "raw_data": {
+      "raw_problem": "Nguyên tố X có Z = 17. Electron lớp ngoài cùng của nguyên tử nguyên tố X thuộc lớp",
+      "options": {
+        "A": "K.",
+        "B": "L.",
+        "C": "M.",
+        "D": "N."
+      },
+      "official_solution": "Đáp án đúng là: C\nNguyên tử X ($Z = 17$) có cấu hình electron: $1s^2 2s^2 2p^6 3s^2 3p^5$.\nElectron lớp ngoài cùng của X thuộc lớp thứ 3 ($n = 3$), tức là lớp M."
+    },
+    "distilled_rubric": {
+      "core_concept": "Viết cấu hình electron và xác định tên lớp electron ngoài cùng ($n = 1$: K, $n = 2$: L, $n = 3$: M, $n = 4$: N).",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: M.",
+      "explanation": "Cấu hình electron của X ($Z = 17$) là $1s^2 2s^2 2p^6 3s^2 3p^5$. Lớp ngoài cùng là lớp thứ 3 ($n = 3$), kí hiệu là lớp M.",
+      "common_pitfalls": [
+        "Nhầm kí hiệu lớp n = 3 là L hoặc N."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_017",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-17-trang-9-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "biểu diễn electron trong AO",
+        "không tuân theo Pauli",
+        "hai electron cùng chiều spin"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Câu hỏi trắc nghiệm cách biểu diễn electron trong AO vi phạm nguyên lí Pauli: ô orbital chứa 2 electron có mũi tên cùng hướng (cùng spin) [↑↑] hoặc [↓↓]."
+    },
+    "raw_data": {
+      "raw_problem": "Cách biểu diễn electron trong AO nào sau đây không tuân theo nguyên lí Pauli?",
+      "options": {
+        "A": "Ô orbital có 2 electron ngược chiều nhau $[\\uparrow\\downarrow]$.",
+        "B": "Ô orbital có 2 electron cùng chiều quay lên $[\\uparrow\\uparrow]$.",
+        "C": "Ô orbital có 1 electron $[\\uparrow]$.",
+        "D": "Ô orbital có 2 electron cùng chiều quay xuống $[\\downarrow\\downarrow]$."
+      },
+      "official_solution": "Đáp án đúng là: B (và D)\nTheo nguyên lí Pauli, trong một orbital nguyên tử chỉ chứa tối đa 2 electron và hai electron này bắt buộc phải có chiều tự quay (spin) ngược nhau, biểu diễn bằng hai mũi tên ngược chiều $[\\uparrow\\downarrow]$.\nDo đó, cách biểu diễn 2 electron có cùng chiều tự quay $[\\uparrow\\uparrow]$ ở B (hoặc $[\\downarrow\\downarrow]$ ở D) là vi phạm nguyên lí Pauli."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nguyên lí Pauli quy định 2 electron trong cùng một orbital phải có spin ngược nhau (mũi tên ngược chiều).",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Ô orbital có 2 electron cùng chiều quay lên $[\\uparrow\\uparrow]$.",
+      "explanation": "Trong một ô orbital, hai electron không thể có cùng chiều tự quay (không thể cùng là hai mũi tên hướng lên $[\\uparrow\\uparrow]$ hoặc hai mũi tên hướng xuống $[\\downarrow\\downarrow]$) vì vi phạm nguyên lí loại trừ Pauli.",
+      "common_pitfalls": [
+        "Nghĩ rằng 1 electron độc thân $[\\uparrow]$ vi phạm Pauli."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_018",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-18-trang-9-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phân bố electron theo ô orbital",
+        "quy tắc Hund",
+        "số e độc thân tối đa",
+        "spin cùng chiều"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Câu hỏi trắc nghiệm nhận biết sự phân bố electron vào các ô orbital của phân lớp p tuân theo quy tắc Hund: phân bố vào các AO khác nhau với spin cùng hướng [↑][↑][ ]."
+    },
+    "raw_data": {
+      "raw_problem": "Sự phân bố electron theo ô orbital nào dưới đây là đúng?",
+      "options": {
+        "A": "Ghép đôi sớm vào 1 ô khi các ô khác còn trống: $[\\uparrow\\downarrow][\\quad][\\quad]$.",
+        "B": "Phân bố vào các ô với spin cùng hướng để số electron độc thân tối đa: $[\\uparrow\\ ][\\uparrow\\ ][\\quad]$.",
+        "C": "Hai electron độc thân ở hai ô nhưng ngược chiều spin: $[\\uparrow\\ ][\\downarrow\\ ][\\quad]$.",
+        "D": "Hai electron cùng chiều trong một ô orbital: $[\\uparrow\\uparrow][\\quad][\\quad]$."
+      },
+      "official_solution": "Đáp án đúng là: B\nSự phân bố electron vào các ô orbital phải tuân theo đồng thời:\n1. Nguyên lí Pauli: trong 1 ô tối đa 2 electron ngược chiều $\\Rightarrow$ D sai.\n2. Quy tắc Hund: trong cùng phân lớp, electron phân bố sao cho số electron độc thân là tối đa và có chiều spin giống nhau $\\Rightarrow$ B đúng, A sai (chưa đạt cực đại e độc thân), C sai (spin không cùng chiều)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc Hund: Trong cùng một phân lớp, các electron phân bố vào các AO sao cho số electron độc thân là tối đa và các electron này có chiều tự quay giống nhau.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Phân bố vào các ô với spin cùng hướng để số electron độc thân tối đa: $[\\uparrow\\ ][\\uparrow\\ ][\\quad]$.",
+      "explanation": "Phương án B thỏa mãn cả nguyên lí Pauli và quy tắc Hund: 2 electron chiếm 2 AO khác nhau với spin cùng hướng lên, giúp hệ có năng lượng thấp nhất và bền nhất.",
+      "common_pitfalls": [
+        "Ghép đôi sớm electron vào 1 ô AO (phương án A) vi phạm quy tắc Hund."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_019",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-19-trang-9-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "ô orbital s",
+        "mô tả cách sắp xếp",
+        "1 electron",
+        "2 electron"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Bài tập tự luận dùng ô orbital mô tả cách sắp xếp electron trong orbital s: khi chứa 1 electron biểu diễn bằng [↑]; khi chứa 2 electron biểu diễn bằng [↑↓]."
+    },
+    "raw_data": {
+      "raw_problem": "Dùng ô orbital để mô tả cách sắp xếp electron trong orbital s.",
+      "official_solution": "Phân lớp s chỉ gồm 1 orbital nguyên tử, được biểu diễn bằng 1 ô vuông:\n- Nếu orbital s chứa 1 electron ($s^1$): Biểu diễn bằng 1 mũi tên hướng lên trong ô vuông: $[\\uparrow]$.\n- Nếu orbital s chứa 2 electron ($s^2$): Biểu diễn bằng 2 mũi tên ngược chiều nhau trong ô vuông, mũi tên đi lên viết trước: $[\\uparrow\\downarrow]$.\nTheo nguyên lí loại trừ Pauli, trong một orbital nguyên tử chỉ chứa tối đa 2 electron có chiều tự quay ngược nhau."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy ước biểu diễn electron trong ô orbital: mỗi ô biểu thị 1 AO, electron độc thân biểu diễn bằng $[\\uparrow]$, cặp electron ghép đôi biểu diễn bằng $[\\uparrow\\downarrow]$.",
+      "final_answer": "Khi có 1 electron: $[\\uparrow]$; Khi có 2 electron: $[\\uparrow\\downarrow]$.",
+      "strategy_steps": [
+        "Bước 1: Nêu cấu trúc phân lớp s chỉ có 1 AO tương ứng 1 ô vuông.",
+        "Bước 2: Vẽ và mô tả cách sắp xếp khi orbital s chứa 1 electron.",
+        "Bước 3: Vẽ và mô tả cách sắp xếp khi orbital s chứa 2 electron theo nguyên lí Pauli."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Mô tả ô orbital cho phân lớp s",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Mô tả trường hợp 1 electron",
+              "expected_outcome": "Khi chứa 1 electron: Biểu diễn bằng ô vuông có 1 mũi tên hướng lên $[\\uparrow]$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Mô tả trường hợp 2 electron",
+              "expected_outcome": "Khi chứa 2 electron: Biểu diễn bằng 2 mũi tên ngược chiều $[\\uparrow\\downarrow]$ (mũi tên lên trước, mũi tên xuống sau) tuân theo nguyên lí Pauli.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Vẽ hai mũi tên cùng chiều trong một ô vuông."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_020",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-20-trang-9-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "orbital p chứa 2 electron",
+        "các cách biểu diễn",
+        "tuân theo quy tắc Hund"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Bài tập tự luận các cách biểu diễn 2 electron vào 3 AO p và chỉ ra cách tuân theo quy tắc Hund: phân bố vào 2 ô khác nhau với spin cùng chiều [↑][↑][ ]."
+    },
+    "raw_data": {
+      "raw_problem": "Trường hợp trong orbital p có chứa hai electron thì có những cách nào biểu diễn electron trong orbital đó? Cách nào tuân theo quy tắc Hund?",
+      "official_solution": "Phân lớp p gồm 3 orbital ($p_x, p_y, p_z$), biểu diễn bằng 3 ô vuông liền nhau. Khi chứa 2 electron ($p^2$), có các cách biểu diễn chính sau:\n- Cách 1: Ghép đôi 2 electron vào cùng 1 ô: $[\\uparrow\\downarrow][\\quad][\\quad]$.\n- Cách 2: Phân bố vào 2 ô với chiều spin cùng hướng lên: $[\\uparrow\\ ][\\uparrow\\ ][\\quad]$.\n- Cách 3: Phân bố vào 2 ô với chiều spin ngược nhau: $[\\uparrow\\ ][\\downarrow\\ ][\\quad]$.\n- Cách 4: Phân bố vào 2 ô với chiều spin cùng hướng xuống: $[\\downarrow\\ ][\\downarrow\\ ][\\quad]$.\n\nTrong các cách trên, chỉ có Cách 2 (và cách tương đương phân bố 2 electron độc thân có spin song song) là tuân theo quy tắc Hund, vì quy tắc Hund yêu cầu các electron phân bố sao cho số electron độc thân là tối đa và có chiều tự quay giống nhau."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc Hund áp dụng cho cấu hình $p^2$: electron phân bố trên các AO sao cho số electron độc thân tối đa và có chiều spin song song $[\\uparrow\\ ][\\uparrow\\ ][\\quad]$.",
+      "final_answer": "Các cách biểu diễn: $[\\uparrow\\downarrow][\\ ][\\ ]$, $[\\uparrow\\ ][\\uparrow\\ ][\\ ]$, $[\\uparrow\\ ][\\downarrow\\ ][\\ ]$. Cách tuân theo quy tắc Hund: $[\\uparrow\\ ][\\uparrow\\ ][\\ ]$ (2 electron độc thân có cùng chiều spin).",
+      "strategy_steps": [
+        "Bước 1: Nêu các khả năng phân bố 2 electron vào 3 ô orbital của phân lớp p (ghép đôi hoặc phân tán).",
+        "Bước 2: Đối chiếu với quy tắc Hund và nguyên lí Pauli để chọn ra cách biểu diễn đúng quy tắc."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Liệt kê các cách phân bố và biện luận theo quy tắc Hund",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Liệt kê các cách biểu diễn",
+              "expected_outcome": "Nêu được các cách biểu diễn chính: ghép đôi vào 1 ô $[\\uparrow\\downarrow][\\ ][\\ ]$, phân tán cùng chiều $[\\uparrow\\ ][\\uparrow\\ ][\\ ]$, phân tán ngược chiều $[\\uparrow\\ ][\\downarrow\\ ][\\ ]$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chỉ ra cách tuân theo quy tắc Hund và giải thích",
+              "expected_outcome": "Chỉ ra cách $[\\uparrow\\ ][\\uparrow\\ ][\\ ]$ tuân theo quy tắc Hund; giải thích: số electron độc thân đạt tối đa (2e) và các electron có chiều spin giống nhau.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ nêu một cách duy nhất mà không liệt kê các cách biểu diễn có thể có.",
+        "Giải thích thiếu điều kiện chiều tự quay giống nhau."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_021",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-21-trang-9-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "mối quan hệ năng lượng",
+        "orbital",
+        "phân lớp",
+        "lớp electron",
+        "K L M N"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Bài tập tự luận nêu mối quan hệ về năng lượng của electron: theo lớp (K < L < M < N...), trong cùng một lớp các electron có năng lượng gần bằng nhau (s < p < d < f), trong cùng phân lớp các electron có năng lượng bằng nhau."
+    },
+    "raw_data": {
+      "raw_problem": "Nêu mối quan hệ về năng lượng của electron trên các orbital, các phân lớp, các lớp electron.",
+      "official_solution": "Mối quan hệ về năng lượng của các electron trong nguyên tử:\n1. Theo các lớp electron: Những electron ở lớp gần hạt nhân hơn liên kết chặt chẽ hơn nên có mức năng lượng thấp hơn; lớp càng xa hạt nhân thì năng lượng càng cao: $E_K < E_L < E_M < E_N < E_O < \\dots$\n2. Trong cùng một lớp: Các electron có mức năng lượng gần bằng nhau; năng lượng tăng dần theo các phân lớp: $s < p < d < f$.\n3. Trong cùng một phân lớp: Các electron trên các orbital khác nhau của cùng một phân lớp có mức năng lượng bằng nhau (ví dụ: các orbital $2p_x, 2p_y, 2p_z$ có cùng mức năng lượng)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy luật năng lượng electron: theo lớp tăng dần từ trong ra ngoài ($K < L < M < \\dots$); trong cùng một lớp năng lượng gần bằng nhau ($s < p < d < f$); trong cùng một phân lớp năng lượng bằng nhau.",
+      "final_answer": "1. Theo lớp: $K < L < M < N < \\dots$; 2. Trong cùng một lớp: gần bằng nhau, $s < p < d < f$; 3. Trong cùng phân lớp: năng lượng hoàn toàn bằng nhau.",
+      "strategy_steps": [
+        "Bước 1: Trình bày mối quan hệ mức năng lượng giữa các lớp electron khác nhau.",
+        "Bước 2: Trình bày mối quan hệ mức năng lượng giữa các phân lớp trong cùng một lớp.",
+        "Bước 3: Trình bày mối quan hệ mức năng lượng giữa các orbital trong cùng một phân lớp."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích năng lượng theo 3 cấp độ: lớp, phân lớp và orbital",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Năng lượng theo các lớp electron",
+              "expected_outcome": "Lớp càng xa hạt nhân mức năng lượng càng cao: Lớp K thấp nhất, tăng dần theo thứ tự K < L < M < N < ...",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Năng lượng trong cùng một lớp và trong cùng phân lớp",
+              "expected_outcome": "Trong cùng một lớp: electron có mức năng lượng gần bằng nhau, tăng dần $s < p < d < f$; trong cùng một phân lớp: các electron có mức năng lượng bằng nhau.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nói các electron trong cùng một lớp có mức năng lượng bằng nhau (thay vì gần bằng nhau)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_022",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-22-trang-9-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tổng số electron tối đa",
+        "phân lớp p",
+        "phân lớp d",
+        "lớp K",
+        "lớp M"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Bài tập tự luận tính số electron tối đa trong: a) Phân lớp p (6e); b) Phân lớp d (10e); c) Lớp K (2e); d) Lớp M (18e)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho biết tổng số electron tối đa chứa trong:\n$a)$ Phân lớp p;\n$b)$ Phân lớp d;\n$c)$ Lớp K;\n$d)$ Lớp M.",
+      "official_solution": "a) Phân lớp p có 3 AO, mỗi AO chứa tối đa 2 electron nên số electron tối đa trong phân lớp p là: $3 \\cdot 2 = 6\\ \\text{electron}$.\nb) Phân lớp d có 5 AO, mỗi AO chứa tối đa 2 electron nên số electron tối đa trong phân lớp d là: $5 \\cdot 2 = 10\\ \\text{electron}$.\nc) Lớp K ($n = 1$) có $1^2 = 1$ AO, nên số electron tối đa chứa trong lớp K là: $2 \\cdot 1^2 = 2\\ \\text{electron}$.\nd) Lớp M ($n = 3$) có $3^2 = 9$ AO, nên số electron tối đa chứa trong lớp M là: $2 \\cdot 3^2 = 18\\ \\text{electron}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Số electron tối đa trong phân lớp: $s^2, p^6, d^{10}, f^{14}$; số electron tối đa trong lớp thứ $n$ là $2n^2$.",
+      "final_answer": "$a)\\ 6\\ \\text{electron};\\ b)\\ 10\\ \\text{electron};\\ c)\\ 2\\ \\text{electron};\\ d)\\ 18\\ \\text{electron}$.",
+      "strategy_steps": [
+        "Bước 1: Tính số electron tối đa cho phân lớp p và d dựa vào số lượng AO ($2 \\times \\text{số AO}$).",
+        "Bước 2: Tính số electron tối đa cho lớp K ($n = 1$) và lớp M ($n = 3$) theo công thức $2n^2$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng công thức tính số electron tối đa cho từng phân lớp và lớp",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Số electron tối đa phân lớp p và d (ý a, b)",
+              "expected_outcome": "Phân lớp p: tối đa $3 \\cdot 2 = 6\\ \\text{electron}$; Phân lớp d: tối đa $5 \\cdot 2 = 10\\ \\text{electron}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Số electron tối đa lớp K và M (ý c, d)",
+              "expected_outcome": "Lớp K ($n=1$): tối đa $2 \\cdot 1^2 = 2\\ \\text{electron}$; Lớp M ($n=3$): tối đa $2 \\cdot 3^2 = 18\\ \\text{electron}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm số electron tối đa của lớp M thành 8 (nhầm với quy tắc bát tử)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_023",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-23-trang-10-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "Z = 12 và Z = 17",
+        "viết cấu hình electron",
+        "X nhường 2e",
+        "Y nhận 1e",
+        "lớp ngoài cùng bão hòa 8e"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Bài tập tự luận viết cấu hình electron của X (Z = 12) và Y (Z = 17). Khi X nhường 2e tạo X2+ (1s2 2s2 2p6) và Y nhận 1e tạo Y- (1s2 2s2 2p6 3s2 3p6), lớp ngoài cùng đều đạt cấu hình bát tử bền vững 8 electron của khí hiếm."
+    },
+    "raw_data": {
+      "raw_problem": "Nguyên tố X có Z = 12 và nguyên tố Y có Z = 17. Viết cấu hình electron nguyên tử của nguyên tố X và Y. Khi nguyên tử của nguyên tố X nhường đi hai electron và nguyên tử của nguyên tố Y nhận thêm một electron thì lớp electron ngoài cùng của chúng có đặc điểm gì?",
+      "official_solution": "- Cấu hình electron nguyên tử:\n+ Nguyên tử X ($Z = 12$): $1s^2 2s^2 2p^6 3s^2$.\n+ Nguyên tử Y ($Z = 17$): $1s^2 2s^2 2p^6 3s^2 3p^5$.\n- Khi X nhường 2 electron: $\\text{X} \\rightarrow \\text{X}^{2+} + 2e$\nCấu hình electron của cation $\\text{X}^{2+}$ là: $1s^2 2s^2 2p^6$.\n- Khi Y nhận thêm 1 electron: $\\text{Y} + 1e \\rightarrow \\text{Y}^-$\nCấu hình electron của anion $\\text{Y}^-$ là: $1s^2 2s^2 2p^6 3s^2 3p^6$.\n- Đặc điểm lớp ngoài cùng: Lớp electron ngoài cùng của cả $\\text{X}^{2+}$ và $\\text{Y}^-$ đều có 8 electron ($ns^2 np^6$), đạt cấu hình electron bão hòa bền vững giống như khí hiếm gần kề (Ne và Ar)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Viết cấu hình electron nguyên tử và ion; quy tắc bát tử (octer): các ion xu hướng đạt 8 electron lớp ngoài cùng bền vững như khí hiếm.",
+      "final_answer": "$\\text{X}: 1s^2 2s^2 2p^6 3s^2;\\ \\text{Y}: 1s^2 2s^2 2p^6 3s^2 3p^5$; Lớp ngoài cùng của $\\text{X}^{2+}$ và $\\text{Y}^-$ đều có 8 electron bão hòa bền vững giống khí hiếm.",
+      "strategy_steps": [
+        "Bước 1: Viết cấu hình electron của nguyên tử X và Y theo nguyên lí vững bền.",
+        "Bước 2: Viết quá trình nhường 2e của X và nhận 1e của Y, suy ra cấu hình electron của ion tạo thành.",
+        "Bước 3: Nhận xét đặc điểm số electron ở lớp ngoài cùng của các ion (đều có 8 electron bão hòa bền vững)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Viết cấu hình nguyên tử và ion rồi nhận xét",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Viết cấu hình electron nguyên tử X và Y",
+              "expected_outcome": "$\\text{X}\\ (Z=12): 1s^2 2s^2 2p^6 3s^2$; $\\text{Y}\\ (Z=17): 1s^2 2s^2 2p^6 3s^2 3p^5$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết cấu hình ion và nêu đặc điểm",
+              "expected_outcome": "$\\text{X}^{2+}: 1s^2 2s^2 2p^6$ và $\\text{Y}^-: 1s^2 2s^2 2p^6 3s^2 3p^6$; lớp ngoài cùng của cả hai ion đều có 8 electron bão hòa bền vững giống khí hiếm.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Bớt hoặc thêm electron sai lớp khi viết cấu hình ion."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_024",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-24-trang-10-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "cấu hình theo ô orbital",
+        "Z = 9 Z = 14 Z = 21",
+        "kim loại phi kim khí hiếm"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Bài tập tự luận viết cấu hình electron theo ô orbital và phân loại kim loại/phi kim cho Z = 9 (F, phi kim), Z = 14 (Si, phi kim), Z = 21 (Sc, kim loại)."
+    },
+    "raw_data": {
+      "raw_problem": "Viết cấu hình electron theo ô orbital của nguyên tử các nguyên tố có Z = 9, Z = 14 và Z = 21. Chúng là nguyên tố kim loại, phi kim hay khí hiếm?",
+      "official_solution": "1. Với $Z = 9$ (Fluorine - F):\n- Cấu hình electron: $1s^2 2s^2 2p^5$.\n- Phân bố theo ô orbital: Ô $1s$ có 2e $[\\uparrow\\downarrow]$; ô $2s$ có 2e $[\\uparrow\\downarrow]$; 3 ô $2p$ có 5e gồm 2 ô ghép đôi và 1 ô chứa 1e độc thân: $[\\uparrow\\downarrow][\\uparrow\\downarrow][\\uparrow\\ ]$.\n- Lớp ngoài cùng có 7 electron ($2s^2 2p^5$), dễ nhận thêm 1e nên là nguyên tố phi kim.\n\n2. Với $Z = 14$ (Silicon - Si):\n- Cấu hình electron: $1s^2 2s^2 2p^6 3s^2 3p^2$.\n- Phân bố theo ô orbital: Lớp trong $1s^2 2s^2 2p^6$ đều bão hòa; ô $3s$ có 2e $[\\uparrow\\downarrow]$; 3 ô $3p$ có 2e độc thân phân bố ở 2 ô riêng biệt: $[\\uparrow\\ ][\\uparrow\\ ][\\quad]$.\n- Lớp ngoài cùng có 4 electron ($3s^2 3p^2$), là nguyên tố phi kim.\n\n3. Với $Z = 21$ (Scandium - Sc):\n- Cấu hình electron: $1s^2 2s^2 2p^6 3s^2 3p^6 3d^1 4s^2$.\n- Phân bố theo ô orbital: Các phân lớp $1s, 2s, 2p, 3s, 3p$ bão hòa; phân lớp $3d$ có 5 ô chứa 1e độc thân $[\\uparrow\\ ][\\quad][\\quad][\\quad][\\quad]$; phân lớp $4s$ có 1 ô chứa 2e $[\\uparrow\\downarrow]$.\n- Nguyên tố d, lớp ngoài cùng có 2 electron ($4s^2$) nên là nguyên tố kim loại chuyển tiếp."
+    },
+    "distilled_rubric": {
+      "core_concept": "Biểu diễn electron theo ô orbital tuân theo nguyên lí Pauli và quy tắc Hund; xác định tính kim loại/phi kim dựa vào số electron lớp ngoài cùng (1, 2, 3: kim loại; 5, 6, 7: phi kim; 4: phi kim với phi kim chu kì nhỏ; nguyên tố d là kim loại).",
+      "final_answer": "$Z = 9$: Phi kim (7e ngoài cùng); $Z = 14$: Phi kim (4e ngoài cùng); $Z = 21$: Kim loại (nguyên tố d, 2e ngoài cùng).",
+      "strategy_steps": [
+        "Bước 1: Viết cấu hình electron dạng đầy đủ cho từng nguyên tố $Z = 9, 14, 21$.",
+        "Bước 2: Vẽ/mô tả sự phân bố electron vào các ô orbital của từng nguyên tố.",
+        "Bước 3: Dựa vào số electron lớp ngoài cùng và bản chất nguyên tố để phân loại kim loại hay phi kim."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Viết cấu hình theo ô AO và phân loại nguyên tố",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xét nguyên tố Z = 9",
+              "expected_outcome": "Cấu hình: $1s^2 2s^2 2p^5$; mô tả đúng ô AO (3 ô 2p có 1 electron độc thân); kết luận là phi kim.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xét nguyên tố Z = 14",
+              "expected_outcome": "Cấu hình: $1s^2 2s^2 2p^6 3s^2 3p^2$; mô tả đúng ô AO (3 ô 3p có 2 electron độc thân); kết luận là phi kim.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xét nguyên tố Z = 21",
+              "expected_outcome": "Cấu hình: $1s^2 2s^2 2p^6 3s^2 3p^6 3d^1 4s^2$; mô tả đúng ô AO (5 ô 3d có 1 electron độc thân, ô 4s ghép đôi); kết luận là kim loại.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đảo mức năng lượng 4s trước 3d khi viết cấu hình của Z = 21.",
+        "Ghép đôi 2 electron trong phân lớp 3p của Z = 14 vào cùng 1 ô thay vì 2 ô riêng biệt."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B03_025",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 3: Cấu trúc lớp vỏ electron nguyên tử",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-3-25-trang-10-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hợp chất M4X3",
+        "tổng số hạt 214",
+        "hạt M4 nhiều hơn X3 là 106",
+        "nhôm cacbua Al4C3"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 3: Cấu trúc lớp vỏ electron nguyên tử. Bài tập tự luận xác định công thức hợp chất M4X3 có tổng hạt 214, hạt M4 nhiều hơn X3 là 106. Giải hệ: 1 nguyên tử M có 40 hạt (Al), 1 nguyên tử X có 18 hạt (C) => Al4C3. Cấu hình Al: [Ne]3s2 3p1; C: 1s2 2s2 2p2."
+    },
+    "raw_data": {
+      "raw_problem": "Hợp chất A có công thức $\\text{M}_4\\text{X}_3$. Tổng số hạt proton, electron và neutron trong phân tử A là 214. Tổng số hạt proton, neutron, electron của $[\text{M}]_4$ nhiều hơn so với $[\text{X}]_3$ trong A là 106.\n$a)$ Xác định công thức hóa học của A.\n$b)$ Viết cấu hình electron của các nguyên tử tạo nên A.",
+      "official_solution": "a) Gọi tổng số hạt trong 1 nguyên tử M là $H_M$ và trong 1 nguyên tử X là $H_X$.\nTheo đề bài ta có hệ phương trình:\n$\\begin{cases} 4 H_M + 3 H_X = 214 \\\\ 4 H_M - 3 H_X = 106 \\end{cases}$\nCộng hai phương trình: $8 H_M = 320 \\Rightarrow H_M = 40$.\nThay vào: $3 H_X = 214 - 160 = 54 \\Rightarrow H_X = 18$.\n\n- Với nguyên tử X: $2p_X + n_X = 18 \\Rightarrow n_X = 18 - 2p_X$.\nĐối với các nguyên tử bền: $1 \\le \\frac{n_X}{p_X} \\le 1,52 \\Leftrightarrow 1 \\le \\frac{18 - 2p_X}{p_X} \\le 1,52 \\Leftrightarrow 5,11 \\le p_X \\le 6$.\nDo $p_X$ nguyên nên $p_X = 6 \\Rightarrow$ X là carbon (C, $n_X = 6$).\n\n- Với nguyên tử M: $2p_M + n_M = 40 \\Rightarrow n_M = 40 - 2p_M$.\nÁp dụng điều kiện bền: $1 \\le \\frac{40 - 2p_M}{p_M} \\le 1,52 \\Leftrightarrow 11,36 \\le p_M \\le 13,33$.\nDo $p_M$ nguyên nên $p_M \\in \\{12, 13\\}$.\n+ Nếu $p_M = 12$ (Magnesium - Mg, hóa trị II) kết hợp với C (hóa trị IV) không tạo ra hợp chất dạng $\\text{M}_4\\text{X}_3$.\n+ Nếu $p_M = 13$ (Aluminium - Al, hóa trị III) kết hợp với C (hóa trị IV) tạo hợp chất $\\text{Al}_4\\text{C}_3$ phù hợp với hóa trị của các nguyên tố.\nVậy M là Al, X là C. Công thức hóa học của A là $\\text{Al}_4\\text{C}_3$.\n\nb) Cấu hình electron của các nguyên tử:\n- Nguyên tử Al ($Z = 13$): $1s^2 2s^2 2p^6 3s^2 3p^1$.\n- Nguyên tử C ($Z = 6$): $1s^2 2s^2 2p^2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hệ phương trình số hạt phân tử; chặn tỉ lệ bền hạt nhân $1 \\le \\frac{n}{p} \\le 1,52$; quy tắc hóa trị và cấu hình electron.",
+      "final_answer": "$a)\\ \\text{Al}_4\\text{C}_3;\\ b)\\ \\text{Al}: 1s^2 2s^2 2p^6 3s^2 3p^1,\\ \\text{C}: 1s^2 2s^2 2p^2$.",
+      "strategy_steps": [
+        "Bước 1: Lập hệ phương trình tính tổng số hạt trong một nguyên tử M và một nguyên tử X.",
+        "Bước 2: Sử dụng điều kiện bền hạt nhân để tìm $p_X, n_X$ và xác định X là Carbon (C).",
+        "Bước 3: Sử dụng điều kiện bền hạt nhân và hóa trị để tìm $p_M, n_M$ và xác định M là Aluminium (Al), suy ra công thức hợp chất $\\text{Al}_4\\text{C}_3$.",
+        "Bước 4: Viết cấu hình electron của nguyên tử Al và nguyên tử C."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải hệ phương trình hạt phân tử kết hợp bất đẳng thức bền hạt nhân",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính số hạt trong nguyên tử M và X",
+              "expected_outcome": "Hệ $\\begin{cases} 4H_M + 3H_X = 214 \\\\ 4H_M - 3H_X = 106 \\end{cases} \\Rightarrow H_M = 40,\\ H_X = 18$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định nguyên tố X và M (ý a)",
+              "expected_outcome": "Chặn tỉ lệ tìm được $p_X = 6$ (C); $p_M = 13$ (Al) phù hợp hóa trị tạo hợp chất $\\text{Al}_4\\text{C}_3$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Viết cấu hình electron của Al và C (ý b)",
+              "expected_outcome": "$\\text{Al}\\ (Z=13): 1s^2 2s^2 2p^6 3s^2 3p^1$; $\\text{C}\\ (Z=6): 1s^2 2s^2 2p^2$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không loại trường hợp $p_M = 12$ (Mg) bằng điều kiện hóa trị của hợp chất $\\text{M}_4\\text{X}_3$."
+      ]
+    }
+  }
+]

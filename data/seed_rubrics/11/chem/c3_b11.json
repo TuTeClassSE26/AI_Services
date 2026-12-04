@@ -1,0 +1,406 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C03_B11_001",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 3: Đại cương về hoá học hữu cơ",
+      "sub_topic": "Bài 11: Phương pháp tách biệt và tinh chế hợp chất hữu cơ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-11-1-trang-43-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Chưng cất là phương pháp tách chất dựa vào sự khác nhau về tính chất vật lí (ở một áp suất nhất định) nào sau đây của các chất trong hỗn hợp?",
+      "options": {
+        "A": "Nhiệt độ sôi.",
+        "B": "Nhiệt độ nóng chảy.",
+        "C": "Độ tan.",
+        "D": "Màu sắc."
+      },
+      "official_solution": "Đáp án đúng là: A\nChưng cất là phương pháp tách chất dựa vào sự khác nhau về nhiệt độ sôi của các chất trong hỗn hợp ở một áp suất nhất định."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nguyên tắc của phương pháp chưng cất",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Nhiệt độ sôi.",
+      "explanation": "Phương pháp chưng cất dựa vào sự khác nhau về nhiệt độ sôi giữa các chất trong hỗn hợp lỏng ở một áp suất nhất định để tách các chất ra khỏi nhau.",
+      "common_pitfalls": [
+        "Nhầm lẫn với phương pháp kết tinh (dựa vào độ tan phụ thuộc nhiệt độ)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C03_B11_002",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 3: Đại cương về hoá học hữu cơ",
+      "sub_topic": "Bài 11: Phương pháp tách biệt và tinh chế hợp chất hữu cơ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-11-2-trang-43-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Chiết là phương pháp dùng một dung môi thích hợp hoà tan chất cần tách chuyển sang pha lỏng (gọi là dịch chiết) và chất này được tách ra khỏi hỗn hợp các chất còn lại. Tách lấy dịch chiết, giải phóng dung môi sẽ thu được",
+      "options": {
+        "A": "chất cần tách.",
+        "B": "các chất còn lại.",
+        "C": "hỗn hợp ban đầu.",
+        "D": "hợp chất khí."
+      },
+      "official_solution": "Đáp án đúng là: A\nKhi tách lấy dịch chiết, giải phóng dung môi (bằng cách làm bay hơi dung môi) sẽ thu được chất cần tách tinh khiết."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nguyên tắc và quy trình của phương pháp chiết",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: chất cần tách.",
+      "explanation": "Chiết là phương pháp tách chất dựa vào độ tan khác nhau của chất cần tách trong hai pha không hoà tan vào nhau. Sau khi chiết thu được dịch chiết, làm bay hơi dung môi sẽ thu được chất cần tách.",
+      "common_pitfalls": [
+        "Nhầm giữa dịch chiết và phần chất cặn còn lại."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C03_B11_003",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 3: Đại cương về hoá học hữu cơ",
+      "sub_topic": "Bài 11: Phương pháp tách biệt và tinh chế hợp chất hữu cơ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-11-3-trang-43-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Dung môi thích hợp được lựa chọn trong phương pháp kết tinh thường là dung môi trong đó độ tan của chất cần tinh chế",
+      "options": {
+        "A": "không thay đổi khi thay đổi nhiệt độ của dung dịch.",
+        "B": "tăng nhanh khi tăng nhiệt độ, tan kém ở nhiệt độ thường.",
+        "C": "giảm nhanh khi tăng nhiệt độ, tan tốt ở nhiệt độ thường.",
+        "D": "lớn ở nhiệt độ thường và nhỏ ở nhiệt độ cao."
+      },
+      "official_solution": "Đáp án đúng là: B\nDung môi thích hợp cho phương pháp kết tinh là dung môi hoà tan tốt chất cần tinh chế ở nhiệt độ cao và tan kém ở nhiệt độ thấp (độ tan tăng nhanh theo nhiệt độ)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tiêu chuẩn chọn dung môi cho phương pháp kết tinh lại",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: tăng nhanh khi tăng nhiệt độ, tan kém ở nhiệt độ thường.",
+      "explanation": "Khi độ tan tăng mạnh theo nhiệt độ, ở nhiệt độ sôi chất tan hết tạo dung dịch bão hoà; khi làm nguội về nhiệt độ thường độ tan giảm mạnh làm chất rắn tách ra dưới dạng tinh thể kết tinh.",
+      "common_pitfalls": [
+        "Chọn dung môi mà chất tan tốt ở cả nhiệt độ thấp và cao (sẽ không thể kết tinh được khi làm nguội)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C03_B11_004",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 3: Đại cương về hoá học hữu cơ",
+      "sub_topic": "Bài 11: Phương pháp tách biệt và tinh chế hợp chất hữu cơ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-11-4-trang-43-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong phương pháp sắc kí, hỗn hợp lỏng hoặc khí của các chất cần tách là pha động. Pha động tiếp xúc liên tục với pha tĩnh là một chất rắn có diện tích bề mặt rất lớn, có khả năng hấp phụ ...(1)... với các chất trong hỗn hợp cần tách, khiến cho các chất trong hỗn hợp di chuyển với tốc độ... (2)... và tách ra khỏi nhau. Cụm từ thích hợp điền vào chỗ trống (1) và (2) lần lượt là",
+      "options": {
+        "A": "(1) giống nhau và (2) giống nhau.",
+        "B": "(1) khác nhau và (2) khác nhau.",
+        "C": "(1) khác nhau và (2) giống nhau.",
+        "D": "(1) giống nhau và (2) khác nhau."
+      },
+      "official_solution": "Đáp án đúng là: B\n(1) khác nhau và (2) khác nhau.\nSắc kí dựa trên khả năng hấp phụ và rửa giải khác nhau của pha tĩnh đối với từng chất, làm các chất di chuyển với tốc độ khác nhau nên tách được khỏi nhau."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nguyên lý tách chất của phương pháp sắc kí",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: (1) khác nhau và (2) khác nhau.",
+      "explanation": "Pha tĩnh có khả năng hấp phụ khác nhau với các chất trong hỗn hợp cần tách, dẫn đến tốc độ di chuyển dọc theo pha tĩnh của các chất là khác nhau, nhờ đó các chất tách rời nhau ra.",
+      "common_pitfalls": [
+        "Nghĩ rằng các chất cùng di chuyển với tốc độ giống nhau (nếu tốc độ giống nhau thì hỗn hợp sẽ không thể tách ra)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C03_B11_005",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 3: Đại cương về hoá học hữu cơ",
+      "sub_topic": "Bài 11: Phương pháp tách biệt và tinh chế hợp chất hữu cơ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-11-5-trang-44-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong quá trình chưng cất dầu thô, người ta thu được nhiều phân đoạn dầu mỏ trong đó có xăng (thành phần chính là hỗn hợp các hydrocarbon có số nguyên tử C từ 4 đến 12, nhiệt độ sôi khoảng từ 40 °C đến 200 °C) và dầu hoả (thành phần chính là hỗn hợp các hydrocarbon có số nguyên tử C từ 12 đến 16, nhiệt độ sôi khoảng từ 200 °C đến 250 °C). Sản phẩm thu được ở 150 °C đến 200 °C là",
+      "options": {
+        "A": "xăng.",
+        "B": "dầu hoả.",
+        "C": "xăng và dầu hoả.",
+        "D": "dầu hoả và xăng."
+      },
+      "official_solution": "Đáp án đúng là: C\nKhoảng nhiệt độ 150 °C đến 200 °C là vùng chuyển tiếp giữa phân đoạn xăng nặng và phân đoạn dầu hoả nhẹ, nên sản phẩm ngưng tụ thu được gồm cả xăng và dầu hoả."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp chưng cất phân đoạn dầu mỏ",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: xăng và dầu hoả.",
+      "explanation": "Trong chưng cất phân đoạn công nghiệp, khoảng nhiệt độ sôi $150^\\circ\\text{C} - 200^\\circ\\text{C}$ nằm ở đoạn giao nhau giữa các thành phần nặng của xăng và các thành phần nhẹ của dầu hoả, do đó sản phẩm thu được chứa cả xăng và dầu hoả.",
+      "common_pitfalls": [
+        "Chỉ chọn xăng mà quên mất tính chất chuyển tiếp phân đoạn liên tục trong tháp chưng cất dầu mỏ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C03_B11_006",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 3: Đại cương về hoá học hữu cơ",
+      "sub_topic": "Bài 11: Phương pháp tách biệt và tinh chế hợp chất hữu cơ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-11-6-trang-44-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Thêm benzene vào ống nghiệm đựng dung dịch nước bromine. Sau một thời gian quan sát thấy màu đỏ nâu của bromine",
+      "options": {
+        "A": "chủ yếu trong lớp nước.",
+        "B": "chủ yếu trong lớp benzene.",
+        "C": "phân bố đồng đều ở hai lớp.",
+        "D": "bị mất màu hoàn toàn."
+      },
+      "official_solution": "Đáp án đúng là: B\nBromine là chất không phân cực, tan tốt trong dung môi hữu cơ không phân cực như benzene hơn rất nhiều so với nước. Do đó bromine bị chiết sang lớp benzene làm lớp này có màu đỏ nâu đậm, lớp nước bên dưới nhạt màu."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nguyên lý chiết lỏng - lỏng dựa trên quy tắc tương đồng độ phân cực",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: chủ yếu trong lớp benzene.",
+      "explanation": "Bromine $\\text{Br}_2$ tan tốt trong dung môi hữu cơ không phân cực (benzene) hơn trong nước phân cực. Khi lắc và để yên, bromine bị chiết phần lớn sang lớp benzene nhẹ hơn nổi ở phía trên.",
+      "common_pitfalls": [
+        "Nghĩ benzene làm mất màu bromine (benzene chỉ phản ứng với bromine khi có xúc tác FeBr3 và đun nóng, không phản ứng ở điều kiện thường)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C03_B11_007",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 3: Đại cương về hoá học hữu cơ",
+      "sub_topic": "Bài 11: Phương pháp tách biệt và tinh chế hợp chất hữu cơ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-11-7-trang-44-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Xét ba yêu cầu: (a) không hoà tan tạp chất; (b) không có tương tác hoá học với chất kết tinh; (c) dễ bay hơi, dễ kiếm, rẻ tiền. Trong ba yêu cầu này, có bao nhiêu yêu cầu là cần thiết đối với dung môi được lựa chọn trong phương pháp kết tinh?",
+      "options": {
+        "A": "0.",
+        "B": "1.",
+        "C": "2.",
+        "D": "3."
+      },
+      "official_solution": "Đáp án đúng là: D\nCả 3 yêu cầu trên đều rất cần thiết khi chọn dung môi để kết tinh lại:\n(a) Không hoà tan tạp chất (để lọc bỏ tạp chất khi nóng) hoặc hoà tan rất tốt tạp chất (để tạp chất ở lại trong dung dịch mẹ);\n(b) Trơ về mặt hoá học với chất cần kết tinh;\n(c) Dễ bay hơi (để dễ làm khô tinh thể), rẻ tiền và an toàn."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các tiêu chí lựa chọn dung môi kết tinh",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: 3.",
+      "explanation": "Cả ba yêu cầu (a), (b), (c) đều là các tiêu chí quan trọng khi lựa chọn dung môi kết tinh trong phòng thí nghiệm và công nghiệp.",
+      "common_pitfalls": [
+        "Cho rằng yêu cầu kinh tế (rẻ tiền, dễ kiếm) không phải là yêu cầu kỹ thuật cần thiết."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C03_B11_008",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 3: Đại cương về hoá học hữu cơ",
+      "sub_topic": "Bài 11: Phương pháp tách biệt và tinh chế hợp chất hữu cơ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-11-8-trang-44-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một học sinh muốn tách một hỗn hợp gồm benzoic acid, naphthalene và n-butylamine hoà tan trong ether. Đầu tiên, bạn học sinh thêm vào hỗn hợp dung dịch HCl và chiết phần dung dịch nước thì thu được dung dịch A. Sau đó, bạn thêm dung dịch NaOH vào phần còn lại và chiết phần dung dịch nước thì thu được dung dịch B. Phần còn lại là dung dịch C. Xác định các chất được chuyển vào các dung dịch A, B và C.",
+      "official_solution": "- Dung dịch A chứa n-butylamine dưới dạng muối hydrochloride n-C4H9NH3+Cl- do n-butylamine có nhóm -NH2 mang tính base tác dụng với acid HCl tạo thành muối tan tốt trong nước:\n  n-C4H9NH2 + HCl → n-C4H9NH3+Cl-\n- Dung dịch B chứa benzoic acid dưới dạng muối sodium benzoate C6H5COONa do benzoic acid có nhóm -COOH mang tính acid tác dụng với kiềm NaOH tạo thành muối tan tốt trong nước:\n  C6H5COOH + NaOH → C6H5COONa + H2O\n- Dung dịch C (lớp ether còn lại) chứa naphthalene do naphthalene là hydrocarbon thơm không phân cực, không phản ứng với HCl hay NaOH và không tan trong nước, giữ lại trọn vẹn trong dung môi ether."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp chiết acid – base để tách các chất hữu cơ dựa trên tính acid, base và độ phân cực",
+      "final_answer": "Dung dịch A chứa $n$-butylamine (dưới dạng muối $n-\\text{C}_4\\text{H}_9\\text{NH}_3^+\\text{Cl}^-$); Dung dịch B chứa benzoic acid (dưới dạng muối $\\text{C}_6\\text{H}_5\\text{COO}^-\\text{Na}^+$); Dung dịch C chứa naphthalene tan trong ether.",
+      "strategy_steps": [
+        "Nhận định tính acid, base và đặc tính tan của 3 chất: n-butylamine (base), benzoic acid (acid), naphthalene (trung tính, không phân cực).",
+        "Khi cho HCl: chỉ có amine phản ứng tạo muối tan vào pha nước (dung dịch A).",
+        "Khi cho NaOH vào pha ether còn lại: acid phản ứng tạo muối tan vào pha nước (dung dịch B).",
+        "Pha ether còn lại (dung dịch C) chỉ còn chất trung tính naphthalene."
+      ],
+      "methods": [
+        {
+          "method_name": "Chiết hoá học phân đoạn dựa vào phản ứng acid – base",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định thành phần dung dịch A",
+              "expected_outcome": "Chỉ ra dung dịch A chứa muối của $n$-butylamine ($n-\\text{C}_4\\text{H}_9\\text{NH}_3^+\\text{Cl}^-$) do phản ứng: $n-\\text{C}_4\\text{H}_9\\text{NH}_2 + \\text{HCl} \\rightarrow n-\\text{C}_4\\text{H}_9\\text{NH}_3\\text{Cl}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Ghi n-butylamine không kèm dạng muối ion trong pha nước."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định thành phần dung dịch B",
+              "expected_outcome": "Chỉ ra dung dịch B chứa muối sodium benzoate ($\\text{C}_6\\text{H}_5\\text{COONa}$) do phản ứng: $\\text{C}_6\\text{H}_5\\text{COOH} + \\text{NaOH} \\rightarrow \\text{C}_6\\text{H}_5\\text{COONa} + \\text{H}_2\\text{O}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Nhầm dung dịch B với dung dịch A."
+              ]
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định thành phần dung dịch C",
+              "expected_outcome": "Chỉ ra dung dịch C là pha ether chứa naphthalene vì naphthalene không tác dụng với cả acid và base, không tan trong nước.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Quên giải thích vì sao naphthalene ở lại trong lớp ether."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đảo lộn thứ tự chất giữa dung dịch A và B."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C03_B11_009",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 3: Đại cương về hoá học hữu cơ",
+      "sub_topic": "Bài 11: Phương pháp tách biệt và tinh chế hợp chất hữu cơ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-11-9-trang-45-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Để tách đường saccharose (sucrose, C12H22O11) từ nước mía (đã làm sạch tạp chất rắn và tạp chất màu), người ta dùng phương pháp kết tinh lại. Nhược điểm của việc đun nóng nước đường để bay hơi nước và kết tinh đường là ở nhiệt độ cao, dung dịch nước đường đặc có thể bị caramel hoá (chuyển qua màu vàng nâu và có mùi đặc trưng) hoặc than hoá (chuyển thành carbon màu đen). Đề xuất biện pháp kết tinh đường tránh hiện tượng caramel hoá và than hoá này.",
+      "official_solution": "Để tránh hiện tượng caramel hoá hoặc than hoá đường khi kết tinh ở nhiệt độ cao, người ta có thể áp dụng các biện pháp sau:\n1. Kết tinh dưới áp suất giảm (cô đặc chân không): Ở áp suất thấp, nhiệt độ sôi của nước giảm xuống đáng kể (chỉ khoảng 50 - 60 °C), nước bay hơi nhanh mà không cần đun sôi ở nhiệt độ cao, ngăn ngừa hoàn toàn quá trình phân huỷ, biến màu của đường.\n2. Bổ sung mầm kết tinh (gieo mầm tinh thể): Khi dung dịch đạt tới trạng thái bão hoà ở nhiệt độ vừa phải, cho các tinh thể đường nhỏ mịn vào để kích thích đường nhanh chóng kết tinh bám vào mầm mà không cần cô đặc quá mức ở nhiệt độ cao."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp cô đặc và kết tinh chân không (dưới áp suất giảm) trong công nghệ sản xuất đường",
+      "final_answer": "Biện pháp: (1) Thực hiện quá trình cô đặc và kết tinh dưới áp suất thấp (cô đặc chân không) để hạ thấp nhiệt độ sôi của nước, giúp dung dịch sôi và bay hơi ở nhiệt độ thấp ($< 60^\\circ\\text{C}$); (2) Cho thêm các tinh thể đường nhỏ làm mầm kết tinh để quá trình kết tinh diễn ra nhanh và thuận lợi.",
+      "strategy_steps": [
+        "Chỉ ra nguyên nhân gây caramel hoá/than hoá là do nhiệt độ cao khi đun nóng nước đường ở áp suất khí quyển.",
+        "Đề xuất giải pháp hạ thấp nhiệt độ sôi bằng cách giảm áp suất bề mặt (cô chân không).",
+        "Đề xuất thêm giải pháp sử dụng mầm tinh thể kích thích kết tinh nhanh."
+      ],
+      "methods": [
+        {
+          "method_name": "Biện pháp kết tinh dưới áp suất giảm và gieo mầm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đề xuất kết tinh dưới áp suất thấp",
+              "expected_outcome": "Nêu được phương pháp cô đặc / kết tinh dưới áp suất giảm (chân không) và giải thích: áp suất giảm làm giảm nhiệt độ sôi của nước, nước bay hơi ở nhiệt độ thấp không làm đường bị cháy hay biến tính.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Chỉ nói làm lạnh mà không nói cách làm bay bớt nước khỏi mật mía."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Đề xuất giải pháp gieo mầm kết tinh",
+              "expected_outcome": "Nêu được việc đưa các hạt tinh thể đường nhỏ vào làm mầm kết tinh để kích thích quá trình kết tinh đường ở nhiệt độ thấp.",
+              "is_mandatory": false,
+              "common_pitfalls": []
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đề xuất đun nhỏ lửa (vẫn có thể gây cháy cục bộ ở đáy nồi nếu dung dịch đặc)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C03_B11_010",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 3: Đại cương về hoá học hữu cơ",
+      "sub_topic": "Bài 11: Phương pháp tách biệt và tinh chế hợp chất hữu cơ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-11-10-trang-45-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Phương pháp sắc kí giấy được áp dụng để xét nghiệm độ tinh khiết của các hoá chất trong dược khoa, phát hiện thuốc trừ sâu, thuốc diệt côn trùng trong thức ăn,... Sự tách các chất bằng phương pháp sắc kí giấy dựa chủ yếu trên sự khác nhau về sự phân bố của các chất trên giấy (cellulose) tẩm nước. Loại chất nào sẽ di chuyển nhanh và loại chất nào sẽ di chuyển chậm trên pha tĩnh là cellulose này?",
+      "official_solution": "Cellulose là một polysaccharide chứa rất nhiều nhóm hydroxy (-OH) phân cực mạnh, đóng vai trò là pha tĩnh có tính phân cực cao:\n- Các chất phân cực mạnh sẽ tạo liên kết hydrogen và bị pha tĩnh cellulose hấp phụ giữ lại rất chặt, do đó di chuyển chậm theo dòng dung môi.\n- Các chất kém phân cực (hoặc không phân cực) có lực tương tác yếu với cellulose, tan tốt hơn trong pha động (dung môi hữu cơ kém phân cực) nên sẽ di chuyển nhanh hơn dọc theo băng giấy sắc kí."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy luật di chuyển của các chất phân cực và kém phân cực trong sắc kí giấy",
+      "final_answer": "Chất kém phân cực sẽ di chuyển nhanh trên pha tĩnh cellulose; chất càng phân cực sẽ tương tác mạnh với pha tĩnh nên di chuyển chậm.",
+      "strategy_steps": [
+        "Xác định bản chất phân cực của pha tĩnh giấy sắc kí (cellulose chứa nhiều nhóm -OH phân cực).",
+        "Phân tích tương tác giữa các chất với pha tĩnh: chất phân cực bị giữ chặt $\\rightarrow$ di chuyển chậm.",
+        "Phân tích tương tác với pha động: chất kém phân cực ít bị giữ $\\rightarrow$ di chuyển nhanh theo pha động."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích ái lực pha trong sắc kí hấp phụ và phân bố",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đặc điểm của pha tĩnh cellulose",
+              "expected_outcome": "Nêu được pha tĩnh cellulose có tính phân cực cao do chứa nhiều nhóm $-\\text{OH}$ tạo liên kết hydrogen.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Không nêu bản chất phân cực của giấy cellulose."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định tốc độ di chuyển của chất phân cực và kém phân cực",
+              "expected_outcome": "Kết luận rõ ràng: chất có độ phân cực lớn di chuyển chậm (do bị pha tĩnh giữ lại chặt); chất kém phân cực di chuyển nhanh (do ít bị pha tĩnh hấp phụ, bị pha động cuốn đi nhanh).",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Kết luận ngược lại giữa chất phân cực và kém phân cực."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn tốc độ di chuyển của chất phân cực và chất không phân cực."
+      ]
+    }
+  }
+]

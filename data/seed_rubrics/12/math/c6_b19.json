@@ -1,0 +1,446 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C06_B19_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-6-7-trang-44-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 6: Xác suất có điều kiện",
+      "sub_topic": "Bài 19: Công thức xác suất toàn phần và công thức Bayes",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong kì thi học sinh giỏi quốc gia, tỉnh X có hai đội tuyển môn Toán và môn Ngữ văn tham dự. Đội tuyển Toán có 10 em, đội tuyển Ngữ văn có 8 em. Xác suất có giải của mỗi em trong đội tuyển Toán là 0,8; trong đội tuyển Ngữ văn là 0,7. Sau giải lấy ngẫu nhiên một em của tỉnh X trong số các em thi học sinh giỏi môn Toán và môn Ngữ văn. Tính xác suất để đó là một em được giải.",
+      "official_solution": "Gọi A là biến cố: “Em học sinh đó thuộc đội tuyển Toán”. ⇒ \\overline{A}  là biến cố: “Em học sinh đó thuộc đội tuyển Ngữ văn”. B là biến cố: “Em đó được giải”. Số phần tử không gian mẫu: n(Ω) = 10 + 8 = 18. P(A) = \\frac{10}{18} , P(B | A) = 0,8. P( \\overline{A} ) = \\frac{8}{18} , P(B | \\overline{A} ) = 0,7. Theo công thức xác suất toàn phần, ta có: P(B) = P(A).P(B | A) + P( \\overline{A} ).P(B | \\overline{A} ) = \\frac{10}{18} .0,8 + \\frac{8}{18} .0,7 = \\frac{34}{45}  \\approx 0,7556."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức xác suất toàn phần",
+      "final_answer": "$a)$ P(B) = \\frac{34}{45} \\approx 0,7556.",
+      "strategy_steps": [
+        "Bước 1: Xác định các biến cố A và B.",
+        "Bước 2: Tính xác suất P(A) và P(\\overline{A}).",
+        "Bước 3: Tính xác suất P(B | A) và P(B | \\overline{A}).",
+        "Bước 4: Áp dụng công thức xác suất toàn phần để tính P(B)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Công thức xác suất toàn phần",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính P(A)",
+              "expected_outcome": "P(A) = \\frac{10}{18}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính P(\\overline{A})",
+              "expected_outcome": "P(\\overline{A}) = \\frac{8}{18}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính P(B | A)",
+              "expected_outcome": "P(B | A) = 0,8",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính P(B | \\overline{A})",
+              "expected_outcome": "P(B | \\overline{A}) = 0,7",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Áp dụng công thức xác suất toàn phần",
+              "expected_outcome": "P(B) = \\frac{34}{45}",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các biến cố A và \\overline{A}.",
+        "Tính sai xác suất P(B | A) hoặc P(B | \\overline{A}).",
+        "Không áp dụng đúng công thức xác suất toàn phần."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "xác suất toàn phần",
+        "công thức Bayes",
+        "xác suất có giải",
+        "biến cố",
+        "học sinh giỏi"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 19: Công thức xác suất toàn phần và công thức Bayes. Yêu cầu tính xác suất để một em học sinh được giải. Phương pháp giải then chốt là áp dụng công thức xác suất toàn phần."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C06_B19_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-6-8-trang-45-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 6: Xác suất có điều kiện",
+      "sub_topic": "Bài 19: Công thức xác suất toàn phần và công thức Bayes",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Giải ngoại hạng Anh có 20 đội. Hiện tại đội Tottenham xếp vị trí thứ 8. Trong trận tới nếu gặp đội xếp trên thì Tottenham có xác suất thắng là 0,2; xác suất thua là 0,5. Nếu gặp đội xếp dưới thì Tottenham có xác suất thắng là 0,5 và xác suất thua là 0,3. Bốc thăm ngẫu nhiên một đội đấu với đội Tottenham trong trận tới. Tính xác suất để đội Tottenham hòa trong trận tới.",
+      "official_solution": "Gọi A là biến cố: “Tottenham gặp đội xếp trên”; B là biến cố: “Tottenham thắng”; C là biến cố: “Tottenham thua”; D là biến cố: “Tottenham hòa”. Ta có: P(A) = \\frac{7}{19} ; P( \\overline{A} ) = 1 – \\frac{7}{19}  = \\frac{12}{19} . P(D | A) = 1 – P(B | A) – P(C | A) = 1 – 0,2 – 0,5 = 0,3. P(D | \\overline{A} ) = 1 – P(B | \\overline{A} ) – P(C | \\overline{A} ) = 1 – 0,5 – 0,3 = 0,2. Theo công thức xác suất toàn phần, ta có: P(D) = P(A). P(D | A) + P( \\overline{A} ).P(D | \\overline{A} ) = \\frac{7}{19} .0,3 + \\frac{12}{19} .0,2 = \\frac{9}{38}  \\approx 0,2368."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức xác suất toàn phần",
+      "final_answer": "$D)$ \\frac{9}{38} \\approx 0,2368",
+      "strategy_steps": [
+        "Bước 1: Xác định xác suất gặp đội xếp trên và xếp dưới.",
+        "Bước 2: Tính xác suất hòa trong từng trường hợp gặp đội xếp trên và xếp dưới.",
+        "Bước 3: Áp dụng công thức xác suất toàn phần để tính xác suất hòa tổng thể."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Công thức xác suất toàn phần",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính P(A) và P(\\overline{A})",
+              "expected_outcome": "P(A) = \\frac{7}{19}, P(\\overline{A}) = \\frac{12}{19}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính P(D | A)",
+              "expected_outcome": "P(D | A) = 0,3",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính P(D | \\overline{A})",
+              "expected_outcome": "P(D | \\overline{A}) = 0,2",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Áp dụng công thức xác suất toàn phần",
+              "expected_outcome": "P(D) = \\frac{9}{38} \\approx 0,2368",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa xác suất thắng và hòa.",
+        "Không tính đúng xác suất của các biến cố.",
+        "Quên áp dụng công thức xác suất toàn phần."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "xác suất",
+        "công thức xác suất toàn phần",
+        "công thức Bayes",
+        "Tottenham",
+        "hòa"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Bài 19: Công thức xác suất toàn phần và công thức Bayes. Yêu cầu chính của bài toán: Tính xác suất để đội Tottenham hòa trong trận tới. Phương pháp giải then chốt: Áp dụng công thức xác suất toàn phần."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C06_B19_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-6-9-trang-45-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 6: Xác suất có điều kiện",
+      "sub_topic": "Bài 19: Công thức xác suất toàn phần và công thức Bayes",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "xác suất",
+        "công thức Bayes",
+        "xác suất toàn phần",
+        "túi kẹo",
+        "biến cố"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 19: Công thức xác suất toàn phần và công thức Bayes. Yêu cầu tính xác suất lấy được chiếc kẹo sô cô la trắng từ túi II. Phương pháp giải then chốt là sử dụng công thức xác suất toàn phần."
+    },
+    "raw_data": {
+      "raw_problem": "Có hai túi kẹo. Túi I có 3 chiếc kẹo sô cô la đen và 2 chiếc kẹo sô cô la trắng. Túi II có 4 chiếc kẹo sô cô la đen và 3 chiếc kẹo sô cô la trắng. Từ túi I lấy ngẫu nhiên một chiếc kẹo. Nếu là chiếc kẹo sô cô la đen thì thêm 2 chiếc kẹo sô cô la đen vào túi II. Nếu là chiếc kẹo sô cô la trắng thì thêm 2 chiếc kẹo sô cô la trắng vào túi thứ II. Sau đó từ túi II lấy ngẫu nhiên một chiếc kẹo. Tính xác suất lấy được chiếc kẹo sô cô la trắng.",
+      "official_solution": "Gọi A là biến cố: “Lấy được chiếc kẹo sô cô la đen từ túi I” B là biến cố: “Lấy được chiếc kẹo sô cô la trắng từ túi II”. Ta có: P(A) = \\frac{3}{5} , P( \\overline{A} ) = \\frac{2}{5} . Nếu A xảy ra tức là lấy được chiếc kẹo sô cô la đen từ túi I thì thêm 2 chiếc kẹo sô cô la đen vào túi II. Khi đó túi II có 9 chiếc kẹo với 6 chiếc sô cô la đen, 3 chiếc kẹo sô cô la trắng. Nếu A không xảy ra tức là chọn được chiếc kẹo sô cô la trắng từ túi I thì thêm 2 chiếc kẹo sô cô la trắng vào túi II. Khi đó túi II có 9 chiếc kẹo với 4 chiếc sô cô la đen, 5 chiếc sô cô la trắng. Vậy P(B | A) = \\frac{3}{9} , P(B | \\overline{A} ) = \\frac{5}{9} . Theo công thức tính xác suất toàn phần, ta được: P(B) = P(A).P(B | A) + P( \\overline{A} ).P(B | \\overline{A} ) = \\frac{3}{5}.\\frac{3}{9}+\\frac{2}{5}.\\frac{5}{9}=\\frac{19}{45} ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức xác suất toàn phần",
+      "final_answer": "$a)$ \\frac{19}{45}$",
+      "strategy_steps": [
+        "Bước 1: Xác định xác suất lấy được kẹo sô cô la đen và trắng từ túi I.",
+        "Bước 2: Tính xác suất lấy được kẹo sô cô la trắng từ túi II dựa vào các trường hợp đã xác định.",
+        "Bước 3: Áp dụng công thức xác suất toàn phần để tính xác suất cuối cùng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Công thức xác suất toàn phần",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính P(A) và P(\\overline{A})",
+              "expected_outcome": "P(A) = \\frac{3}{5}, P(\\overline{A}) = \\frac{2}{5}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính P(B | A)",
+              "expected_outcome": "P(B | A) = \\frac{3}{9}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính P(B | \\overline{A})",
+              "expected_outcome": "P(B | \\overline{A}) = \\frac{5}{9}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Áp dụng công thức xác suất toàn phần",
+              "expected_outcome": "P(B) = \\frac{19}{45}",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các biến cố A và \\overline{A}.",
+        "Tính sai xác suất từ túi II.",
+        "Không áp dụng đúng công thức xác suất toàn phần."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C06_B19_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-6-10-trang-45-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 6: Xác suất có điều kiện",
+      "sub_topic": "Bài 19: Công thức xác suất toàn phần và công thức Bayes",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong một nhà máy có hai phân xưởng. Phân xưởng I sản xuất 40% sản phẩm. Phân xưởng II sản xuất 60% sản phẩm. Xác suất làm ra phế phẩm của hai phân xưởng I và II tương ứng là 0,05 và 0,02. Chọn ngẫu nhiên một sản phẩm của nhà máy thì đó là phế phẩm. Tính xác suất để sản phẩm đó là do phân xưởng I sản xuất.",
+      "official_solution": "Gọi A là biến cố: “Sản phẩm của phân xưởng I”; B là biến cố: “Sản phẩm là phế phẩm”. Khi đó, \\overline{A} là biến cố: “Sản phẩm của phân xưởng II” \\overline{B} là biến cố: “Sản phẩm không là phế phẩm”. Ta có: P(A) = 0,4; P(B | A) = 0,05. P( \\overline{A} ) = 0,6; P(B | \\overline{A} ) = 0,02. Theo công thức Bayes, ta có: P(A | B) = \\frac{PA.PB|A}{PA.PB|A+P\\overline{A}.PB|\\overline{A}} = \\frac{0,4.0,05}{0,4.0,05+0,6.0,02}=\\frac{5}{8} . Vậy xác suất để chọn được phế phẩm từ phân xưởng I là \\frac{5}{8} ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức Bayes và xác suất toàn phần.",
+      "final_answer": "$a)$ \\frac{5}{8}$",
+      "strategy_steps": [
+        "Bước 1: Xác định các biến cố và xác suất liên quan.",
+        "Bước 2: Áp dụng công thức Bayes để tính xác suất cần tìm."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng công thức Bayes",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính xác suất P(A) và P(B | A)",
+              "expected_outcome": "P(A) = 0,4; P(B | A) = 0,05",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính xác suất P(\\overline{A}) và P(B | \\overline{A})",
+              "expected_outcome": "P(\\overline{A}) = 0,6; P(B | \\overline{A}) = 0,02",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Áp dụng công thức Bayes để tính P(A | B)",
+              "expected_outcome": "P(A | B) = \\frac{5}{8}",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các biến cố A và \\overline{A}.",
+        "Sử dụng sai công thức Bayes.",
+        "Tính toán sai các xác suất."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "xác suất",
+        "công thức Bayes",
+        "xác suất toàn phần",
+        "phế phẩm",
+        "phân xưởng"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 19: Công thức xác suất toàn phần và công thức Bayes. Yêu cầu tính xác suất để sản phẩm phế phẩm là do phân xưởng I sản xuất. Phương pháp giải then chốt là áp dụng công thức Bayes."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C06_B19_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-6-11-trang-45-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 6: Xác suất có điều kiện",
+      "sub_topic": "Bài 19: Công thức xác suất toàn phần và công thức Bayes",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "xác suất",
+        "công thức Bayes",
+        "biến cố",
+        "tiểu thuyết",
+        "ngăn sách"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 19: Công thức xác suất toàn phần và công thức Bayes. Yêu cầu tính xác suất cuốn sách thuộc ngăn trên khi biết cuốn sách là tiểu thuyết của nhà văn nước ngoài. Phương pháp giải then chốt là áp dụng công thức Bayes."
+    },
+    "raw_data": {
+      "raw_problem": "Giá sách của Dũng có hai ngăn. Ngăn trên có 3 cuốn tiểu thuyết của các nhà văn Việt Nam và 2 cuốn tiểu thuyết của các nhà văn nước ngoài. Ngăn dưới chứa 4 cuốn tiểu thuyết của các nhà văn Việt Nam và 1 cuốn tiểu thuyết của nhà văn nước ngoài. Dũng chọn một cuốn sách để mang theo khi đi du lịch theo cách sau: Tung một con xúc xắc cân đối. Nếu số chấm xuất hiện là 1 hoặc 2 thì chọn ngăn trên, nếu trái lại thì chọn ngăn dưới. Sau đó từ ngăn đã chọn lấy ngẫu nhiên một cuốn sách. Biết rằng cuốn sách Dũng chọn được là cuốn tiểu thuyết của nhà văn nước ngoài. Tính xác suất để cuốn sách thuộc ngăn trên.",
+      "official_solution": "Gọi A là biến cố: “Cuốn sách thuộc ngăn trên”. B là biến cố: “Cuốn sách là cuốn tiểu thuyết của nhà văn nước ngoài”. Do đó, P(A | B) là xác suất lấy được cuốn sách thuộc ngăn trên là cuốn tiểu thuyết của nhà văn nước ngoài. Ta có: P(A) = \\frac{1}{3} , P(B | A) = \\frac{2}{5} , P( \\overline{A} ) = \\frac{2}{3} , P(B | \\overline{A}) = \\frac{1}{5} . Từ đó theo công thức Bayes ta có: P(A | B) = \\frac{P(A) \\cdot P(B | A)}{P(A) \\cdot P(B | A) + P(\\overline{A}) \\cdot P(B | \\overline{A})} = \\frac{\\frac{1}{3} \\cdot \\frac{2}{5}}{\\frac{1}{3} \\cdot \\frac{2}{5} + \\frac{2}{3} \\cdot \\frac{1}{5}} = \\frac{1}{2}."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức Bayes",
+      "final_answer": "$a)$ \\frac{1}{2}$",
+      "strategy_steps": [
+        "Bước 1: Xác định các biến cố A và B.",
+        "Bước 2: Tính xác suất P(A), P(B | A), P(\\overline{A}), P(B | \\overline{A}).",
+        "Bước 3: Áp dụng công thức Bayes để tính P(A | B)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng công thức Bayes",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính P(A)",
+              "expected_outcome": "P(A) = \\frac{1}{3}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính P(B | A)",
+              "expected_outcome": "P(B | A) = \\frac{2}{5}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính P(\\overline{A})",
+              "expected_outcome": "P(\\overline{A}) = \\frac{2}{3}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính P(B | \\overline{A})",
+              "expected_outcome": "P(B | \\overline{A}) = \\frac{1}{5}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Áp dụng công thức Bayes",
+              "expected_outcome": "P(A | B) = \\frac{1}{2}",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các biến cố A và B.",
+        "Tính sai xác suất P(B | A) hoặc P(B | \\overline{A}).",
+        "Không áp dụng đúng công thức Bayes."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C06_B19_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-6-12-trang-45-sbt-toan-12-tap-2.jsp",
+      "topic": "Chương 6: Xác suất có điều kiện",
+      "sub_topic": "Bài 19: Công thức xác suất toàn phần và công thức Bayes",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Có hai chuồng thỏ. Chuồng I có 12 con thỏ trắng và 13 con thỏ nâu. Chuồng II có 14 con thỏ trắng và 11 con thỏ nâu. Tung một con xúc xắc cân đối. Nếu xuất hiện mặt 6 chấm thì ta chọn chuồng I, nếu trái lại ta chọn chuồng II. Từ chuồng chọn được bắt ngẫu nhiên một con thỏ.\n a) Giả sử bắt được con thỏ trắng. Tính xác suất để đó là con thỏ của chuồng II.\n b) Giả sử bắt được con thỏ nâu. Tính xác suất để đó là con thỏ của chuồng I.",
+      "official_solution": "a) Gọi A là biến cố: “Chọn được chuồng II”. B là biến cố: “Bắt được con thỏ trắng”. Do đó, P(A | B) là xác suất bắt được con thỏ trắng là con thỏ ở chuồng II. $\\overline{A}$ là biến cố: “Chọn được chuồng I”. $\\overline{B}$ là biến cố: “Bắt được con thỏ nâu”. Ta có: P(A) = $\\frac{5}{6}$ ; P( $\\overline{A}$ ) = $\\frac{1}{6}$ ; P(B | A) = $\\frac{14}{25}$ ; P(B | $\\overline{A}$ ) = $\\frac{12}{25}$ . Theo công thức Bayes, ta có: P(A | B) = $\\frac{P(A) \\cdot P(B|A)}{P(A) \\cdot P(B|A) + P(\\overline{A}) \\cdot P(B|\\overline{A})}$ = $\\frac{35}{41}$ .\n b) Ta cần tính P( $\\overline{A}$ | $\\overline{B}$ ) là xác suất chọn được thỏ nâu ở chuồng I. Ta có: P(A) = $\\frac{5}{6}$ ; P( $\\overline{A}$ ) = $\\frac{1}{6}$ ; P( $\\overline{B}$ | $\\overline{A}$ ) = $\\frac{13}{25}$ , P( $\\overline{B}$ | A) = $\\frac{11}{25}$ . Theo công thức Bayes, ta có: P( $\\overline{A}$ | $\\overline{B}$ ) = $\\frac{P(\\overline{A}) \\cdot P(\\overline{B}|\\overline{A})}{P(\\overline{A}) \\cdot P(\\overline{B}|\\overline{A}) + P(A) \\cdot P(\\overline{B}|A)}$ = $\\frac{13}{68}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức Bayes và xác suất có điều kiện.",
+      "final_answer": "$a)$ \\frac{35}{41}; $b)$ \\frac{13}{68}$",
+      "strategy_steps": [
+        "Bước 1: Xác định các biến cố liên quan đến bài toán.",
+        "Bước 2: Tính xác suất cho từng biến cố theo công thức Bayes.",
+        "Bước 3: Áp dụng công thức để tìm xác suất cần tính."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Công thức Bayes",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính P(A | B) cho ý a",
+              "expected_outcome": "$\\frac{35}{41}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính P(\\overline{A} | \\overline{B}) cho ý b",
+              "expected_outcome": "$\\frac{13}{68}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các biến cố A và \\overline{A}.",
+        "Sử dụng sai công thức Bayes.",
+        "Tính toán sai xác suất điều kiện."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "xác suất có điều kiện",
+        "công thức Bayes",
+        "xác suất toàn phần",
+        "thỏ trắng",
+        "thỏ nâu"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 19: Công thức xác suất toàn phần và công thức Bayes. Yêu cầu tính xác suất cho các biến cố liên quan đến việc chọn thỏ từ hai chuồng. Phương pháp giải then chốt là áp dụng công thức Bayes."
+    }
+  }
+]

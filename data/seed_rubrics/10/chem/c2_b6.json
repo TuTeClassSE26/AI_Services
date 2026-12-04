@@ -1,0 +1,870 @@
+[
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_001",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-1-trang-15-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Đại lượng nào sau đây trong nguyên tử của các nguyên tố biến đổi tuần hoàn theo chiều tăng của điện tích hạt nhân nguyên tử?",
+      "options": {
+        "A": "Số lớp electron",
+        "B": "Số electron ở lớp ngoài cùng",
+        "C": "Nguyên tử khối",
+        "D": "Số electron trong nguyên tử"
+      },
+      "official_solution": "Đáp án đúng là: B\nCác đại lượng biến đổi tuần hoàn theo chiều tăng của điện tích hạt nhân nguyên tử gồm: cấu hình electron lớp ngoài cùng (số electron lớp ngoài cùng), bán kính nguyên tử, độ âm điện, năng lượng ion hóa, tính kim loại - phi kim."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy luật biến đổi tuần hoàn tính chất của nguyên tử các nguyên tố",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Số electron ở lớp ngoài cùng",
+      "explanation": "Khi điện tích hạt nhân tăng dần, số electron lớp ngoài cùng lặp đi lặp lại một cách tuần hoàn từ 1 đến 8 (đầu chu kì là 1, cuối chu kì là 8), dẫn đến sự biến đổi tuần hoàn về tính chất hóa học. Số lớp electron và số electron trong nguyên tử luôn tăng dần chứ không biến đổi tuần hoàn.",
+      "common_pitfalls": "Nhầm số electron lớp ngoài cùng với số lớp electron (số lớp chỉ tăng khi sang chu kì mới, không lặp lại)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_002",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-2-trang-15-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cấu hình electron hóa trị của nguyên tử các nguyên tố nhóm IIA trong bảng tuần hoàn đều là",
+      "options": {
+        "A": "np^2",
+        "B": "ns^2",
+        "C": "ns^2 np^2",
+        "D": "ns^2 np^4"
+      },
+      "official_solution": "Đáp án đúng là: B\nCấu hình electron hóa trị của nguyên tử các nguyên tố nhóm IIA trong bảng tuần hoàn đều là ns^2.\nChú ý: Số electron hóa trị = số thứ tự nhóm (trừ He)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cấu hình electron hóa trị của các nguyên tố nhóm IIA",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: ns^2",
+      "explanation": "Các nguyên tố nhóm IIA là các kim loại kiềm thổ, có 2 electron hóa trị ở phân lớp s lớp ngoài cùng, có dạng chung là $ns^2$ ($n \\ge 2$).",
+      "common_pitfalls": "Nhầm cấu hình nhóm IIA ($ns^2$) với nhóm IVA ($ns^2 np^2$)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_003",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-3-trang-15-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong một chu kì, theo chiều tăng của điện tích hạt nhân nguyên tử",
+      "options": {
+        "A": "bán kính nguyên tử và độ âm điện đều giảm",
+        "B": "bán kính nguyên tử và độ âm điện đều tăng.",
+        "C": "bán kính nguyên tử tăng, độ âm điện giảm.",
+        "D": "bán kính nguyên tử giảm, độ âm điện tăng."
+      },
+      "official_solution": "Đáp án đúng là: D\nTrong một chu kì, theo chiều tăng của điện tích hạt nhân nguyên tử: bán kính nguyên tử giảm, độ âm điện tăng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy luật biến đổi bán kính nguyên tử và độ âm điện trong một chu kì",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: bán kính nguyên tử giảm, độ âm điện tăng.",
+      "explanation": "Trong cùng một chu kì, số lớp electron như nhau nhưng điện tích hạt nhân Z tăng làm lực hút giữa hạt nhân với electron lớp ngoài cùng tăng, khiến bán kính nguyên tử giảm và khả năng hút cặp electron liên kết (độ âm điện) tăng.",
+      "common_pitfalls": "Nghĩ rằng điện tích hạt nhân tăng thì nguyên tử phải to hơn (tăng bán kính)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_004",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-4-trang-15-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nguyên tố Y thuộc chu kì 4, nhóm IA của bảng tuần hoàn. Phát biểu nào sau đây về Y là đúng?",
+      "options": {
+        "A": "Y có độ âm điện lớn nhất và bán kính nguyên tử lớn nhất trong chu kì 4.",
+        "B": "Y có độ âm điện lớn nhất và bán kính nguyên tử nhỏ nhất trong chu kì 4.",
+        "C": "Y có độ âm điện nhỏ nhất và bán kính nguyên tử lớn nhất trong chu kì 4",
+        "D": "Y có độ âm điện nhỏ nhất và bán kính nguyên tử nhỏ nhất trong chu kì 4."
+      },
+      "official_solution": "Đáp án đúng là: C\nTrong một chu kì, theo chiều tăng dần điện tích hạt nhân:\n- Bán kính nguyên tử giảm dần ⇒ Kim loại kiềm (đầu chu kì) có bán kính lớn nhất.\n- Độ âm điện tăng dần ⇒ Kim loại kiềm (đầu chu kì) có độ âm điện nhỏ nhất.\nVậy Y có độ âm điện nhỏ nhất và bán kính nguyên tử lớn nhất trong chu kì 4."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất của nguyên tố nhóm IA trong chu kì",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Y có độ âm điện nhỏ nhất và bán kính nguyên tử lớn nhất trong chu kì 4",
+      "explanation": "Nguyên tố nhóm IA nằm ở đầu chu kì, có điện tích hạt nhân nhỏ nhất trong chu kì đó nên lực hút electron yếu nhất => bán kính nguyên tử lớn nhất và độ âm điện nhỏ nhất.",
+      "common_pitfalls": "Nhầm chiều biến đổi độ âm điện hoặc bán kính nguyên tử trong chu kì."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_005",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-5-trang-15-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong một nhóm A (trừ nhóm VIIIA), theo chiều tăng của điện tích hạt nhân nguyên tử,",
+      "options": {
+        "A": "tính kim loại tăng dần, độ âm điện tăng dần.",
+        "B": "tính phi kim giảm dần, bán kính nguyên tử tăng dần.",
+        "C": "độ âm điện giảm dần, tính phi kim tăng dần.",
+        "D": "tính kim loại tăng dần, bán kính nguyên tử giảm dần."
+      },
+      "official_solution": "Đáp án đúng là: B\nTrong một nhóm A (trừ nhóm VIIIA), theo chiều tăng của điện tích hạt nhân nguyên tử:\n- Tính kim loại tăng dần, tính phi kim giảm dần.\n- Bán kính nguyên tử tăng dần, độ âm điện giảm dần.\n⇒ Tính phi kim giảm dần, bán kính nguyên tử tăng dần."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy luật biến đổi tính chất nguyên tử trong một nhóm A",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: tính phi kim giảm dần, bán kính nguyên tử tăng dần.",
+      "explanation": "Trong một nhóm A từ trên xuống dưới (theo chiều tăng Z): số lớp electron tăng làm bán kính nguyên tử tăng; lực hút của hạt nhân với electron hóa trị giảm làm tính kim loại tăng, tính phi kim giảm và độ âm điện giảm.",
+      "common_pitfalls": "Nhầm tính kim loại tăng với tính phi kim tăng khi đi từ trên xuống dưới."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_006",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-6-trang-15-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu nào sau đây không đúng?",
+      "options": {
+        "A": "Nguyên tử có Z = 11 có bán kính nhỏ hơn nguyên tử có Z = 19.",
+        "B": "Nguyên tử có Z = 12 có bán kính lớn hơn nguyên tử có Z = 10.",
+        "C": "Nguyên tử có Z = 11 có bán kính nhỏ hơn nguyên tử có Z = 13.",
+        "D": "Các nguyên tố kim loại kiềm có bán kính nguyên tử lớn nhất trong chu kì."
+      },
+      "official_solution": "Đáp án đúng là: C\nNguyên tử có Z = 11 (Na) và Z = 13 (Al) cùng thuộc chu kì 3. Trong cùng chu kì, theo chiều Z tăng, bán kính nguyên tử giảm dần ⇒ bán kính của Na (Z = 11) lớn hơn bán kính của Al (Z = 13). Do đó phát biểu C là không đúng."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh bán kính nguyên tử trong cùng một chu kì",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Nguyên tử có Z = 11 có bán kính nhỏ hơn nguyên tử có Z = 13.",
+      "explanation": "Na ($Z = 11$) và Al ($Z = 13$) cùng thuộc chu kì 3. Theo chiều tăng điện tích hạt nhân trong chu kì, bán kính giảm dần nên $r(Na) > r(Al)$. Do đó phát biểu C nói rằng $r(Na) < r(Al)$ là sai.",
+      "common_pitfalls": "Nghĩ rằng $Z$ lớn hơn thì bán kính nguyên tử phải lớn hơn."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_007",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-7-trang-16-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các nguyên tố sau: Li, Na, K, Cs. Nguyên tử của nguyên tố có bán kính bé nhất là",
+      "options": {
+        "A": "Li",
+        "B": "Na",
+        "C": "K",
+        "D": "Cs"
+      },
+      "official_solution": "Đáp án đúng là: A\nLi (Z = 3), Na (Z = 11), K (Z = 19), Cs (Z = 55) cùng thuộc nhóm IA.\nTrong một nhóm A, theo chiều tăng điện tích hạt nhân, bán kính nguyên tử tăng dần ⇒ Bán kính Li < Na < K < Cs. Do đó Li có bán kính bé nhất."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh bán kính nguyên tử của các nguyên tố trong nhóm IA",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Li",
+      "explanation": "Các nguyên tố Li, Na, K, Cs đều thuộc nhóm IA. Đi từ trên xuống dưới trong nhóm, số lớp electron tăng dần nên bán kính nguyên tử tăng dần: $r(Li) < r(Na) < r(K) < r(Cs)$. Vậy Li có bán kính nhỏ nhất.",
+      "common_pitfalls": "Nhầm thứ tự bán kính trong nhóm A."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_008",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-8-trang-16-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu nào sau đây không đúng?",
+      "options": {
+        "A": "Nguyên tử có bán kính nhỏ nhất có Z = 1.",
+        "B": "Kim loại yếu nhất trong nhóm IA có Z = 3.",
+        "C": "Nguyên tố có độ âm điện lớn nhất có Z = 9.",
+        "D": "Phi kim mạnh nhất trong nhóm VA có Z = 7."
+      },
+      "official_solution": "Đáp án đúng là: A\nNguyên tử có bán kính nhỏ nhất trong bảng tuần hoàn là He (Z = 2) chứ không phải H (Z = 1), vì He và H cùng ở chu kì 1 nhưng He có Z lớn hơn nên lực hút hạt nhân mạnh hơn khiến bán kính He nhỏ hơn H."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc điểm cực trị về bán kính, độ âm điện, tính kim loại/phi kim trong bảng tuần hoàn",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Nguyên tử có bán kính nhỏ nhất có Z = 1.",
+      "explanation": "Trong chu kì 1 gồm H ($Z = 1$) và He ($Z = 2$), He có điện tích hạt nhân lớn hơn nên hút các electron lớp 1s mạnh hơn, làm bán kính nguyên tử Helium nhỏ hơn Hydrogen. Do đó nguyên tử có bán kính nhỏ nhất là He ($Z = 2$), phát biểu A là không đúng.",
+      "common_pitfalls": "Nghĩ rằng Hydrogen chỉ có 1 hạt electron và 1 proton thì luôn có kích thước nhỏ nhất bảng tuần hoàn."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_009",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-9-trang-16-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Thứ tự tăng dần bán kính nguyên tử là",
+      "options": {
+        "A": "Li, Be, F, Cl",
+        "B": "Be, Li, F, Cl",
+        "C": "F, Be, Li, Cl",
+        "D": "Cl, F, Li, Be"
+      },
+      "official_solution": "Theo lí thuyết, thứ tự bán kính tăng dần chuẩn là: F (71 pm) < Cl (99 pm) < Be (112 pm) < Li (152 pm). Trong các phương án đề bài đưa ra, phương án C là phương án gần với thứ tự theo tính phi kim/bán kính nhất, nhưng trong SBT in nhầm thứ tự các phương án nên câu hỏi này không có đáp án hoàn toàn chính xác."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh bán kính nguyên tử giữa các chu kì và nhóm",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: F, Be, Li, Cl (Lưu ý: theo số liệu thực nghiệm chuẩn, thứ tự đúng là F < Cl < Be < Li).",
+      "explanation": "Li ($Z=3$), Be ($Z=4$), F ($Z=9$) cùng chu kì 2 có $r(F) < r(Be) < r(Li)$. Cl ($Z=17$) ở chu kì 3 nhóm VIIA có bán kính $99\\text{ pm}$, lớn hơn F ($71\\text{ pm}$) nhưng nhỏ hơn Be ($112\\text{ pm}$) và Li ($152\\text{ pm}$). Phương án C được chọn theo định hướng làm tròn hoặc so sánh tương đối của sách bài tập.",
+      "common_pitfalls": "Đề bài có lỗi in ấn trong các phương án của sách bài tập; cần nắm vững số liệu thực tế $r(F) < r(Cl) < r(Be) < r(Li)$."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_010",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-10-trang-16-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các nguyên tố sau: _3Li, _8O, _9F, _{11}Na. Dãy gồm các nguyên tố được sắp xếp theo chiều tăng dần bán kính nguyên tử từ trái sang phải là",
+      "options": {
+        "A": "F, O, Li, Na",
+        "B": "F, Na, O, Li",
+        "C": "F, Li, O, Na",
+        "D": "Li, Na, O, F."
+      },
+      "official_solution": "Đáp án đúng là: A\n_3Li, _8O, _9F cùng thuộc chu kì 2. Trong một chu kì theo chiều tăng dần điện tích hạt nhân, bán kính nguyên tử giảm dần ⇒ bán kính: F < O < Li.\n_3Li và _{11}Na cùng thuộc nhóm IA. Trong một nhóm theo chiều tăng dần điện tích hạt nhân, bán kính tăng dần ⇒ bán kính: Li < Na.\n⇒ Thứ tự tăng dần bán kính: F, O, Li, Na."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sắp xếp bán kính nguyên tử kết hợp theo chu kì và nhóm A",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: F, O, Li, Na",
+      "explanation": "Trong chu kì 2: $r(F) < r(O) < r(Li)$. Khi chuyển sang chu kì 3 (Na có 3 lớp electron so với Li có 2 lớp): $r(Li) < r(Na)$. Do đó thứ tự tăng dần là: $F < O < Li < Na$.",
+      "common_pitfalls": "Xếp nhầm O có bán kính nhỏ hơn F hoặc Li có bán kính lớn hơn Na."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_011",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-11-trang-16-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các nguyên tố sau: K (Z = 19), N (Z = 7), Si (Z = 14), Mg (Z = 12). Dãy gồm các nguyên tố được sắp xếp theo chiều giảm dần bán kính nguyên tử từ trái sang phải là",
+      "options": {
+        "A": "N, Si, Mg, K",
+        "B": "Mg, K, Si, N",
+        "C": "K, Mg, N, Si",
+        "D": "K, Mg, Si, N"
+      },
+      "official_solution": "Đáp án đúng là: D\n- Trong một chu kì theo chiều tăng dần điện tích hạt nhân, bán kính nguyên tử giảm dần ⇒ Mg > Si (cùng chu kì 3).\n- Trong một nhóm theo chiều tăng dần điện tích hạt nhân, bán kính tăng dần ⇒ K (chu kì 4, 4 lớp e) > Mg (chu kì 3, 3 lớp e) > N (chu kì 2, 2 lớp e).\n⇒ Chiều giảm dần bán kính: K > Mg > Si > N."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh bán kính nguyên tử giữa các chu kì khác nhau",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: K, Mg, Si, N",
+      "explanation": "K có 4 lớp electron nên có bán kính lớn nhất. Mg và Si cùng chu kì 3 (3 lớp e) có $r(Mg) > r(Si)$ do $Z_{Mg} < Z_{Si}$. N ở chu kì 2 (chỉ có 2 lớp e) nên có bán kính nhỏ nhất. Thứ tự giảm dần: $K > Mg > Si > N$.",
+      "common_pitfalls": "Đọc không kĩ yêu cầu đề bài (chiều giảm dần lại chọn phương án tăng dần A)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_012",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-12-trang-16-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Độ âm điện của các nguyên tố Mg, Al, B và N xếp theo chiều tăng dần là",
+      "options": {
+        "A": "Mg < B < Al < N.",
+        "B": "Mg < Al < B < N",
+        "C": "B < Mg < Al < N",
+        "D": "Al < B < Mg < N"
+      },
+      "official_solution": "Đáp án đúng là: B\nTheo chiều tăng dần của điện tích hạt nhân: trong một chu kì độ âm điện tăng, trong một nhóm độ âm điện giảm.\n- Mg (Z = 12) và Al (Z = 13) cùng chu kì 3: Mg < Al.\n- B (Z = 5) và Al (Z = 13) cùng nhóm IIIA: Al < B.\n- B (Z = 5) và N (Z = 7) cùng chu kì 2: B < N.\n⇒ Chiều tăng dần: Mg < Al < B < N."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh độ âm điện sử dụng nguyên tố trung gian",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Mg < Al < B < N",
+      "explanation": "Cùng chu kì 3: $\\chi(Mg) < \\chi(Al)$. Cùng nhóm IIIA: $\\chi(Al) < \\chi(B)$. Cùng chu kì 2: $\\chi(B) < \\chi(N)$. Kết hợp lại ta được dãy tăng dần: $Mg < Al < B < N$.",
+      "common_pitfalls": "Nhầm lẫn độ âm điện của Al và B khi không nhớ quy tắc độ âm điện giảm từ trên xuống dưới trong nhóm A."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_013",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-13-trang-16-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Độ âm điện của các nguyên tố F, Cl, Br và I xếp theo chiều giảm dần là",
+      "options": {
+        "A": "Cl > F > I > Br",
+        "B": "I > Br > Cl > F",
+        "C": "F > Cl > Br > I",
+        "D": "I > Br > F > Cl"
+      },
+      "official_solution": "Đáp án đúng là: C\nF, Cl, Br, I cùng thuộc nhóm VIIA (các halogen). Trong một nhóm, theo chiều điện tích hạt nhân tăng dần (từ trên xuống dưới), độ âm điện giảm dần.\n⇒ Độ âm điện xếp theo chiều giảm dần: F > Cl > Br > I."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy luật biến đổi độ âm điện trong nhóm halogen (VIIA)",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: F > Cl > Br > I",
+      "explanation": "Trong nhóm VIIA từ trên xuống dưới theo chiều tăng Z ($F \\rightarrow Cl \\rightarrow Br \\rightarrow I$), bán kính nguyên tử tăng làm khả năng hút cặp electron liên kết giảm dần, do đó độ âm điện giảm dần: $F > Cl > Br > I$.",
+      "common_pitfalls": "Nhầm chiều giảm dần với tăng dần."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_014",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-14-trang-16-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nguyên tử của nguyên tố X có bán kính rất lớn. Phát biểu nào sau đây về X là đúng?",
+      "options": {
+        "A": "Độ âm điện của X rất lớn và X là phi kim.",
+        "B": "Độ âm điện của X rất nhỏ và X là phi kim.",
+        "C": "Độ âm điện của X rất lớn và X là kim loại.",
+        "D": "Độ âm điện của X rất nhỏ và X là kim loại."
+      },
+      "official_solution": "Đáp án đúng là: D\nGiá trị của bán kính và độ âm điện biến đổi ngược nhau. Bán kính nguyên tử của X rất lớn thì lực liên kết giữa hạt nhân với electron hóa trị rất yếu, dẫn đến X dễ nhường electron (X là kim loại) và độ âm điện rất nhỏ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa bán kính nguyên tử, độ âm điện và tính kim loại",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Độ âm điện của X rất nhỏ và X là kim loại.",
+      "explanation": "Nguyên tử có bán kính rất lớn (ở góc dưới bên trái của bảng tuần hoàn) thì hạt nhân giữ electron hóa trị rất lỏng lẻo => độ âm điện rất nhỏ và dễ nhường electron thể hiện tính kim loại mạnh.",
+      "common_pitfalls": "Nghĩ rằng bán kính lớn thì độ âm điện cũng lớn."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_015",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-15-trang-17-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các nguyên tố X, Y, Z có số hiệu nguyên tử lần lượt là 6, 9, 14. Thứ tự tính phi kim tăng dần của các nguyên tố đó là",
+      "options": {
+        "A": "X < Z < Y",
+        "B": "Z < X < Y",
+        "C": "Z < Y < X",
+        "D": "Y < X < Z"
+      },
+      "official_solution": "Đáp án đúng là: B\nTheo chiều tăng dần điện tích hạt nhân nguyên tử:\n- Trong một chu kì, tính phi kim tăng dần ⇒ X (C, Z = 6) < Y (F, Z = 9) (cùng chu kì 2).\n- Trong một nhóm, tính phi kim giảm dần ⇒ Z (Si, Z = 14) < X (C, Z = 6) (cùng nhóm IVA).\n⇒ Thứ tự tính phi kim tăng dần: Z < X < Y."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh tính phi kim giữa các chu kì và nhóm",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Z < X < Y",
+      "explanation": "X là C ($Z = 6$), Y là F ($Z = 9$), Z là Si ($Z = 14$). Cùng nhóm IVA: tính phi kim giảm từ trên xuống dưới $\\Rightarrow Si (Z) < C (X)$. Cùng chu kì 2: tính phi kim tăng từ trái sang phải $\\Rightarrow C (X) < F (Y)$. Vậy tính phi kim tăng dần là $Z < X < Y$.",
+      "common_pitfalls": "Nhầm tính phi kim của Si mạnh hơn C."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_016",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-16-trang-17-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Dãy nguyên tố nào sau đây được xếp theo chiều tăng dần tính phi kim?",
+      "options": {
+        "A": "N, P, As, Bi",
+        "B": "F, Cl, Br, I",
+        "C": "C, Si, Ge, Sn",
+        "D": "Te, Se, S, O"
+      },
+      "official_solution": "Đáp án đúng là: D\n- Trong một nhóm A, theo chiều tăng của điện tích hạt nhân (từ trên xuống dưới), tính phi kim giảm dần, tức là từ dưới lên trên tính phi kim tăng dần.\n- Nhóm VIA gồm O, S, Se, Te (xếp từ trên xuống dưới theo Z). Do đó từ dưới lên: Te < Se < S < O là chiều tăng dần tính phi kim.\n- Các đáp án A, B, C đều xếp từ trên xuống dưới nên là chiều giảm dần tính phi kim."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy luật biến đổi tính phi kim trong nhóm A",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Te, Se, S, O",
+      "explanation": "Trong nhóm VIA, các nguyên tố theo chiều tăng điện tích hạt nhân từ trên xuống dưới là O, S, Se, Te. Do tính phi kim giảm dần từ trên xuống dưới nên đi ngược lại từ dưới lên (Te -> Se -> S -> O) là chiều tăng dần tính phi kim.",
+      "common_pitfalls": "Nhầm chiều từ trên xuống là chiều tăng tính phi kim nên chọn các đáp án A, B, C."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_017",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-17-trang-17-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong bảng tuần hoàn, hai nguyên tố X và Y có cùng số thứ tự nhóm. X thuộc nhóm A và Y thuộc nhóm B. So sánh số electron hóa trị và tính chất của X, Y. Minh họa bằng nguyên tố Cl và Mn ở nhóm VII.",
+      "official_solution": "- Sự giống nhau: trong cùng một số thứ tự nhóm, các nguyên tử của nguyên tố nhóm A và nhóm B đều có số electron hóa trị bằng nhau nên có hóa trị cao nhất trong oxide bằng nhau. Ví dụ: Cl (nhóm VIIA) và Mn (nhóm VIIB) đều có 7 electron hóa trị, hóa trị cao nhất đều là VII (Cl2O7 và Mn2O7).\n- Sự khác nhau: cấu hình electron và tính chất hóa học rất khác nhau. Nguyên tố nhóm A (như Cl) là phi kim điển hình, có phân lớp d bão hòa hoặc không có electron d. Nguyên tố nhóm B (như Mn) là kim loại chuyển tiếp điển hình, có electron đang điền dở vào phân lớp d."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh đặc điểm electron hóa trị và tính chất giữa nguyên tố nhóm A và nhóm B cùng số thứ tự nhóm",
+      "final_answer": "Giống nhau: cùng có số electron hóa trị bằng số thứ tự nhóm nên có cùng hóa trị cao nhất. Khác nhau: nhóm A có electron hóa trị ở s/p (tính phi kim/kim loại phụ thuộc số e), nhóm B có electron hóa trị ở d/s và đều là kim loại.",
+      "strategy_steps": [
+        "Nêu sự giống nhau về số electron hóa trị và hóa trị cao nhất trong oxide.",
+        "Nêu sự khác nhau về cấu hình electron và tính chất hóa học cơ bản (kim loại/phi kim).",
+        "Lấy ví dụ minh họa bằng Cl (nhóm VIIA) và Mn (nhóm VIIB)."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích đối chiếu nhóm A và nhóm B",
+          "checkpoints": [
+            {
+              "step_description": "Nêu điểm giống nhau giữa nhóm A và B cùng số thứ tự",
+              "expected_output": "Có cùng số electron hóa trị bằng số thứ tự nhóm, dẫn đến có cùng hóa trị cao nhất (thường thể hiện trong oxide cao nhất)."
+            },
+            {
+              "step_description": "Nêu điểm khác nhau về cấu hình và tính chất",
+              "expected_output": "Nhóm A là nguyên tố s hoặc p, electron hóa trị nằm ở lớp ngoài cùng; nhóm B là nguyên tố d hoặc f, electron hóa trị nằm ở phân lớp d sát ngoài và s ngoài cùng. Tất cả nguyên tố nhóm B đều là kim loại chuyển tiếp, trong khi nhóm A gồm cả kim loại, phi kim và khí hiếm."
+            },
+            {
+              "step_description": "Minh họa bằng cặp nguyên tố Cl và Mn",
+              "expected_output": "Cl (VIIA: $[Ne]3s^2 3p^5$) và Mn (VIIB: $[Ar]3d^5 4s^2$) đều có 7 electron hóa trị, oxit cao nhất đều có hóa trị VII ($Cl_2O_7$ và $Mn_2O_7$). Tuy nhiên Cl là phi kim điển hình còn Mn là kim loại chuyển tiếp."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Khẳng định các nguyên tố cùng số thứ tự nhóm thì tính chất hóa học hoàn toàn giống nhau."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_018",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-18-trang-17-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho cấu hình electron của nguyên tử hai nguyên tố sau:\nX: 1s^2 2s^2 2p^6 3s^2 3p^3\nY: 1s^2 2s^2 2p^6 3s^2 3p^6 3d^3 4s^2\na) X, Y có ở trong cùng một nhóm nguyên tố không? Giải thích.\nb) X, Y cách nhau bao nhiêu nguyên tố hóa học? Có cùng chu kì không?",
+      "official_solution": "a) Nguyên tử X, Y đều có 5 electron hóa trị nên chúng ở cùng nhóm V. Nguyên tử X có 5 electron lớp ngoài cùng, là nguyên tố p nên thuộc nhóm VA. Nguyên tử Y có 5 electron hóa trị (3d^3 4s^2), là nguyên tố d nên thuộc nhóm VB.\nb) - Số hiệu nguyên tử của X là Z_X = 15; của Y là Z_Y = 23. Số nguyên tố hóa học giữa X và Y là: 23 - 15 - 1 = 7 nguyên tố (hoặc cách nhau 23 - 15 = 8 đơn vị điện tích hạt nhân).\n- X thuộc chu kì 3 (có 3 lớp e), Y thuộc chu kì 4 (có 4 lớp e) nên chúng không cùng chu kì."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định vị trí nhóm, chu kì và khoảng cách số hiệu nguyên tử từ cấu hình electron",
+      "final_answer": "$a)$ Cùng nhóm V (X nhóm VA, Y nhóm VB) vì đều có 5 electron hóa trị; $b)$ Cách nhau 8 ô (ở giữa có 7 nguyên tố), không cùng chu kì (X chu kì 3, Y chu kì 4).",
+      "strategy_steps": [
+        "Xác định số electron hóa trị của X và Y để kết luận về nhóm.",
+        "Phân biệt phân nhóm chính VA và phân nhóm phụ VB dựa vào vị trí phân lớp electron cuối cùng (p hay d).",
+        "Tính số hiệu nguyên tử $Z_X$ và $Z_Y$, tính khoảng cách ô/nguyên tố và so sánh chu kì."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích cấu hình electron nguyên tử",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Xác định và giải thích nhóm của X và Y",
+              "expected_output": "X có cấu hình $[Ne]3s^2 3p^3$ (5 electron hóa trị, nguyên tố p) => nhóm VA. Y có cấu hình $[Ar]3d^3 4s^2$ (5 electron hóa trị, nguyên tố d) => nhóm VB. Vậy X và Y cùng ở nhóm V (nhưng X thuộc nhóm A còn Y thuộc nhóm B)."
+            },
+            {
+              "step_description": "Ý b: Xác định khoảng cách và chu kì",
+              "expected_output": "$Z_X = 15$, $Z_Y = 23$. Số hiệu nguyên tử cách nhau $23 - 15 = 8$ đơn vị (ở giữa có $23 - 15 - 1 = 7$ nguyên tố). X có 3 lớp e => chu kì 3; Y có 4 lớp e => chu kì 4. Hai nguyên tố không cùng chu kì."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Kết luận X và Y hoàn toàn không cùng nhóm vì nhầm lẫn giữa khái niệm 'nhóm V' nói chung và phân nhóm VA/VB."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_019",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-19-trang-17-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các nguyên tố sau: K (Z = 19), N (Z = 7), Si (Z = 14), Mg (Z = 12). Hãy sắp xếp các nguyên tố trên theo chiều giảm dần bán kính nguyên tử.",
+      "official_solution": "Liên hệ giữa các nguyên tố đó trong bảng tuần hoàn:\n- N (chu kì 2, nhóm VA, 2 lớp e)\n- Mg (chu kì 3, nhóm IIA, 3 lớp e), Si (chu kì 3, nhóm IVA, 3 lớp e)\n- K (chu kì 4, nhóm IA, 4 lớp e)\nTheo chu kì 3: bán kính nguyên tử giảm từ trái qua phải ⇒ Mg > Si.\nTheo số lớp electron: K (4 lớp) > Mg, Si (3 lớp) > N (2 lớp).\nThứ tự giảm dần bán kính nguyên tử: K > Mg > Si > N."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sắp xếp bán kính nguyên tử dựa vào số lớp electron và xu hướng trong chu kì",
+      "final_answer": "K > Mg > Si > N",
+      "strategy_steps": [
+        "Xác định chu kì và nhóm của từng nguyên tố.",
+        "So sánh bán kính dựa trên số lớp electron giữa các chu kì khác nhau.",
+        "So sánh bán kính giữa các nguyên tố trong cùng chu kì 3 (Mg và Si).",
+        "Kết luận thứ tự giảm dần."
+      ],
+      "methods": [
+        {
+          "method_name": "So sánh theo số lớp electron và vị trí chu kì",
+          "checkpoints": [
+            {
+              "step_description": "Xác định số lớp electron và vị trí",
+              "expected_output": "N ($Z=7$, chu kì 2, 2 lớp e); Mg ($Z=12$, chu kì 3, 3 lớp e); Si ($Z=14$, chu kì 3, 3 lớp e); K ($Z=19$, chu kì 4, 4 lớp e)."
+            },
+            {
+              "step_description": "Lập luận và sắp xếp theo chiều giảm dần",
+              "expected_output": "Số lớp electron quyết định: K (4 lớp) có bán kính lớn nhất, N (2 lớp) có bán kính nhỏ nhất. Trong chu kì 3, $Z_{Mg} < Z_{Si} \\Rightarrow r(Mg) > r(Si)$. Kết luận: $K > Mg > Si > N$."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Sắp xếp ngược chiều từ nhỏ đến lớn (N < Si < Mg < K) do không đọc kĩ yêu cầu 'giảm dần'."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_020",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-20-trang-17-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các nguyên tố X, Y, Z và T với số hiệu nguyên tử lần lượt là 9, 17, 33 và 35. Hãy sắp xếp thứ tự tăng dần độ âm điện và giải thích.",
+      "official_solution": "Vị trí các nguyên tố trong bảng tuần hoàn:\n- X (Z = 9, chu kì 2, nhóm VIIA)\n- Y (Z = 17, chu kì 3, nhóm VIIA)\n- Z (Z = 33, chu kì 4, nhóm VA)\n- T (Z = 35, chu kì 4, nhóm VIIA)\nGiải thích:\n- Theo nhóm VIIA, độ âm điện giảm dần từ trên xuống dưới: X > Y > T.\n- Trong chu kì 4, theo chiều tăng điện tích hạt nhân, độ âm điện tăng dần từ trái sang phải: Z < T.\nVậy thứ tự tăng dần độ âm điện là: Z < T < Y < X."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh độ âm điện dựa vào quy luật biến đổi trong chu kì và trong nhóm A",
+      "final_answer": "Z < T < Y < X",
+      "strategy_steps": [
+        "Xác định vị trí (chu kì, nhóm) của các nguyên tố X, Y, Z, T.",
+        "So sánh độ âm điện của các nguyên tố trong cùng nhóm VIIA (X, Y, T).",
+        "So sánh độ âm điện trong chu kì 4 giữa Z (nhóm VA) và T (nhóm VIIA).",
+        "Kết luận thứ tự tăng dần độ âm điện."
+      ],
+      "methods": [
+        {
+          "method_name": "Lập luận theo chu kì và nhóm tuần hoàn",
+          "checkpoints": [
+            {
+              "step_description": "Xác định vị trí của từng nguyên tố",
+              "expected_output": "X ($Z=9$): chu kì 2, nhóm VIIA (F); Y ($Z=17$): chu kì 3, nhóm VIIA (Cl); Z ($Z=33$): chu kì 4, nhóm VA (As); T ($Z=35$): chu kì 4, nhóm VIIA (Br)."
+            },
+            {
+              "step_description": "So sánh theo nhóm VIIA và chu kì 4",
+              "expected_output": "Trong nhóm VIIA: từ trên xuống dưới độ âm điện giảm $\\Rightarrow X > Y > T$. Trong chu kì 4: từ trái sang phải độ âm điện tăng $\\Rightarrow Z < T$."
+            },
+            {
+              "step_description": "Kết luận thứ tự tăng dần",
+              "expected_output": "Thứ tự tăng dần độ âm điện là: $Z < T < Y < X$."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm chiều tăng dần độ âm điện trong nhóm VIIA."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_021",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-21-trang-17-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các nguyên tố cùng thuộc chu kì 3: _{11}Na, _{13}Al và _{17}Cl và các giá trị độ âm điện là 3,16; 1,61; 0,93. Hãy gán mỗi giá trị độ âm điện cho mỗi nguyên tố và giải thích.",
+      "official_solution": "Trong một chu kì, theo chiều tăng dần của điện tích hạt nhân nguyên tử, độ âm điện tăng dần.\nDo điện tích hạt nhân tăng theo thứ tự: Z_Na (11) < Z_Al (13) < Z_Cl (17) nên độ âm điện tăng theo thứ tự: Na < Al < Cl.\nCác giá trị độ âm điện tương ứng:\n- Na: 0,93\n- Al: 1,61\n- Cl: 3,16"
+    },
+    "distilled_rubric": {
+      "core_concept": "Gán giá trị độ âm điện theo quy luật biến đổi trong một chu kì",
+      "final_answer": "Na: 0,93; Al: 1,61; Cl: 3,16.",
+      "strategy_steps": [
+        "Nêu quy luật biến đổi độ âm điện trong cùng chu kì 3 theo chiều tăng điện tích hạt nhân.",
+        "Sắp xếp thứ tự độ âm điện của 3 nguyên tố: $\\chi(Na) < \\chi(Al) < \\chi(Cl)$.",
+        "Gán các giá trị số tương ứng."
+      ],
+      "methods": [
+        {
+          "method_name": "Áp dụng xu hướng biến đổi trong chu kì",
+          "checkpoints": [
+            {
+              "step_description": "Nêu quy luật và sắp xếp thứ tự độ âm điện",
+              "expected_output": "Trong chu kì 3, theo chiều tăng $Z$ ($11 < 13 < 17$), độ âm điện tăng dần nên: $\\chi(Na) < \\chi(Al) < \\chi(Cl)$."
+            },
+            {
+              "step_description": "Gán giá trị cụ thể cho từng nguyên tố",
+              "expected_output": "Na có giá trị nhỏ nhất: 0,93; Al có giá trị trung bình: 1,61; Cl có giá trị lớn nhất: 3,16."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Gán nhầm giá trị lớn nhất cho Na và nhỏ nhất cho Cl."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_022",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-22-trang-17-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các nguyên tố X, Y, Z có số hiệu nguyên tử lần lượt là 6, 9, 14.\na) Xác định vị trí của các nguyên tố đó trong bảng tuần hoàn.\nb) Xếp các nguyên tố đó theo thứ tự bán kính nguyên tử tăng dần.\nc) Xếp các nguyên tố đó theo thứ tự độ âm điện giảm dần.\nd) Xếp các nguyên tố đó theo thứ tự tính phi kim tăng dần.",
+      "official_solution": "a) Cấu hình electron:\n_6X: 1s^2 2s^2 2p^2 ⇒ ô số 6, chu kì 2, nhóm IVA.\n_9Y: 1s^2 2s^2 2p^5 ⇒ ô số 9, chu kì 2, nhóm VIIA.\n_{14}Z: 1s^2 2s^2 2p^6 3s^2 3p^2 ⇒ ô số 14, chu kì 3, nhóm IVA.\nb) Bán kính nguyên tử tăng dần: Y < X < Z (trong chu kì 2: Y < X; cùng nhóm IVA: X < Z).\nc) Độ âm điện giảm dần: Y > X > Z (trong chu kì 2: Y > X; cùng nhóm IVA: X > Z).\nd) Tính phi kim tăng dần: Z < X < Y (cùng nhóm IVA: Z < X; cùng chu kì 2: X < Y)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định vị trí và so sánh toàn diện bán kính, độ âm điện, tính phi kim",
+      "final_answer": "$a)$ X: ô 6, chu kì 2, nhóm IVA; Y: ô 9, chu kì 2, nhóm VIIA; Z: ô 14, chu kì 3, nhóm IVA; $b)$ Bán kính tăng dần: Y < X < Z; $c)$ Độ âm điện giảm dần: Y > X > Z; $d)$ Tính phi kim tăng dần: Z < X < Y.",
+      "strategy_steps": [
+        "Viết cấu hình electron và xác định vị trí của X, Y, Z.",
+        "So sánh bán kính nguyên tử dựa vào chu kì và nhóm.",
+        "So sánh độ âm điện dựa vào chu kì và nhóm.",
+        "So sánh tính phi kim dựa vào chu kì và nhóm."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích quy luật biến đổi định kì",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Xác định vị trí của X, Y, Z",
+              "expected_output": "X ($Z=6$): ô 6, chu kì 2, nhóm IVA; Y ($Z=9$): ô 9, chu kì 2, nhóm VIIA; Z ($Z=14$): ô 14, chu kì 3, nhóm IVA."
+            },
+            {
+              "step_description": "Ý b: Thứ tự bán kính nguyên tử tăng dần",
+              "expected_output": "Chu kì 2: $r(Y) < r(X)$. Nhóm IVA: $r(X) < r(Z)$ (do Z có 3 lớp e). Thứ tự tăng dần: $Y < X < Z$."
+            },
+            {
+              "step_description": "Ý c: Thứ tự độ âm điện giảm dần",
+              "expected_output": "Chu kì 2: $\\chi(Y) > \\chi(X)$. Nhóm IVA: $\\chi(X) > \\chi(Z)$. Thứ tự giảm dần: $Y > X > Z$."
+            },
+            {
+              "step_description": "Ý d: Thứ tự tính phi kim tăng dần",
+              "expected_output": "Nhóm IVA: tính phi kim $Z < X$. Chu kì 2: tính phi kim $X < Y$. Thứ tự tăng dần: $Z < X < Y$."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa chiều tăng dần và giảm dần ở các ý b, c, d."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_023",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-23-trang-17-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các nguyên tố X, Y, Z có số hiệu nguyên tử lần lượt là 11, 13, 19.\na) Xác định vị trí của các nguyên tố đó trong bảng tuần hoàn.\nb) Xếp các nguyên tố đó theo thứ tự bán kính nguyên tử tăng dần.\nc) Gán các giá trị độ âm điện (0,82; 1,31 và 0,93) cho X, Y, Z.\nd) Xếp các nguyên tố đó theo thứ tự tính kim loại giảm dần.",
+      "official_solution": "a) Cấu hình electron:\n_{11}X: 1s^2 2s^2 2p^6 3s^1 ⇒ ô số 11, chu kì 3, nhóm IA.\n_{13}Y: 1s^2 2s^2 2p^6 3s^2 3p^1 ⇒ ô số 13, chu kì 3, nhóm IIIA.\n_{19}Z: 1s^2 2s^2 2p^6 3s^2 3p^6 4s^1 ⇒ ô số 19, chu kì 4, nhóm IA.\nb) Bán kính nguyên tử tăng dần: Y < X < Z (trong chu kì 3: Y < X; trong nhóm IA: X < Z).\nc) Giá trị độ âm điện: trong một chu kì, độ âm điện tăng theo Z: X (0,93) < Y (1,31). Trong nhóm IA, độ âm điện giảm theo Z: Z (0,82) < X (0,93). Vậy: X: 0,93; Y: 1,31; Z: 0,82.\nd) Tính kim loại giảm dần: Z > X > Y."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh bán kính, độ âm điện và tính kim loại giữa các nguyên tố chu kì 3 và chu kì 4",
+      "final_answer": "$a)$ X: ô 11, chu kì 3, nhóm IA; Y: ô 13, chu kì 3, nhóm IIIA; Z: ô 19, chu kì 4, nhóm IA; $b)$ Bán kính tăng dần: Y < X < Z; $c)$ Độ âm điện: X là 0,93; Y là 1,31; Z là 0,82; $d)$ Tính kim loại giảm dần: Z > X > Y.",
+      "strategy_steps": [
+        "Xác định vị trí ô, chu kì, nhóm của X, Y, Z.",
+        "So sánh bán kính nguyên tử giữa chu kì 3 và nhóm IA.",
+        "Gán giá trị độ âm điện dựa trên xu hướng biến đổi trong chu kì 3 và nhóm IA.",
+        "Sắp xếp tính kim loại giảm dần."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích theo chu kì và nhóm IA",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Xác định cấu hình và vị trí",
+              "expected_output": "X ($Z=11$): ô 11, chu kì 3, nhóm IA; Y ($Z=13$): ô 13, chu kì 3, nhóm IIIA; Z ($Z=19$): ô 19, chu kì 4, nhóm IA."
+            },
+            {
+              "step_description": "Ý b: Thứ tự bán kính nguyên tử tăng dần",
+              "expected_output": "Chu kì 3: $r(Y) < r(X)$. Nhóm IA: $r(X) < r(Z)$. Thứ tự tăng dần: $Y < X < Z$."
+            },
+            {
+              "step_description": "Ý c: Gán giá trị độ âm điện",
+              "expected_output": "Độ âm điện tăng từ trái sang phải trong chu kì 3 và giảm từ trên xuống dưới trong nhóm IA $\\Rightarrow \\chi(Z) < \\chi(X) < \\chi(Y)$. Gán: Z = 0,82; X = 0,93; Y = 1,31."
+            },
+            {
+              "step_description": "Ý d: Thứ tự tính kim loại giảm dần",
+              "expected_output": "Tính kim loại tăng cùng chiều bán kính: $Z > X > Y$."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm độ âm điện tỉ lệ thuận với tính kim loại."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C02_B06_024",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học và định luật tuần hoàn",
+      "sub_topic": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một nhóm",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-6-24-trang-17-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "So sánh tính kim loại của các nguyên tố: Al, Ca, Rb.",
+      "official_solution": "Bước 1: Xác định vị trí (chu kì, nhóm) trong bảng tuần hoàn:\n- Al (chu kì 3, nhóm IIIA)\n- Ca (chu kì 4, nhóm IIA)\n- Rb (chu kì 5, nhóm IA)\nBước 2: Chọn nguyên tố trung gian so sánh (hoặc so sánh theo chu kì và nhóm):\n- K cùng nhóm IA với Rb và cùng chu kì 4 với Ca: trong nhóm IA, Rb ở chu kì 5 có tính kim loại mạnh hơn K (chu kì 4) ⇒ Rb > K. Trong chu kì 4, K (nhóm IA) có tính kim loại mạnh hơn Ca (nhóm IIA) ⇒ K > Ca. Do đó Rb > Ca.\n- Ga cùng nhóm IIIA với Al và cùng chu kì 4 với Ca: trong nhóm IIIA, Ga có tính kim loại mạnh hơn Al ⇒ Ga > Al. Trong chu kì 4, Ca (nhóm IIA) có tính kim loại mạnh hơn Ga (nhóm IIIA) ⇒ Ca > Ga. Do đó Ca > Al.\nKết luận: Tính kim loại giảm dần: Rb > Ca > Al (hoặc tăng dần: Al < Ca < Rb)."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh tính kim loại của các nguyên tố khác chu kì và khác nhóm bằng nguyên tố trung gian",
+      "final_answer": "Tính kim loại: Al < Ca < Rb (hoặc Rb > Ca > Al).",
+      "strategy_steps": [
+        "Xác định vị trí (chu kì, nhóm) của Al, Ca, Rb.",
+        "Chọn nguyên tố trung gian (như K hoặc Mg/Ga) để so sánh cặp Al và Ca, cặp Ca và Rb.",
+        "Tổng hợp kết luận so sánh."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng nguyên tố trung gian qua bảng tuần hoàn",
+          "checkpoints": [
+            {
+              "step_description": "Xác định vị trí các nguyên tố",
+              "expected_output": "Al ở ô 13 (chu kì 3, nhóm IIIA); Ca ở ô 20 (chu kì 4, nhóm IIA); Rb ở ô 37 (chu kì 5, nhóm IA)."
+            },
+            {
+              "step_description": "So sánh Al và Ca qua nguyên tố trung gian",
+              "expected_output": "Chọn Mg (chu kì 3, nhóm IIA): trong chu kì 3 tính kim loại $Mg > Al$; trong nhóm IIA tính kim loại $Ca > Mg$. Suy ra tính kim loại $Ca > Al$."
+            },
+            {
+              "step_description": "So sánh Ca và Rb qua nguyên tố trung gian",
+              "expected_output": "Chọn K (chu kì 4, nhóm IA): trong chu kì 4 tính kim loại $K > Ca$; trong nhóm IA tính kim loại $Rb > K$. Suy ra tính kim loại $Rb > Ca$."
+            },
+            {
+              "step_description": "Kết luận so sánh tính kim loại",
+              "expected_output": "Kết luận tính kim loại tăng dần: $Al < Ca < Rb$ (hoặc giảm dần: $Rb > Ca > Al$)."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "So sánh trực tiếp mà không đưa ra lập luận trung gian logic chặt chẽ."
+      ]
+    }
+  }
+]

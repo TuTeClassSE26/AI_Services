@@ -1,0 +1,771 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B13_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 13: Hai mặt phẳng song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-29-trang-67-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai mặt phẳng song song",
+        "hình bình hành ABCD",
+        "đường thẳng song song",
+        "giao tuyến của hai mặt phẳng song song"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 13: Hai mặt phẳng song song. Bài 4.29: ABCD hình bình hành, a, b, c, d đôi một song song qua A, B, C, D. Chứng minh: a) mp(a,b) // mp(c,d); b) mp(a,d) // mp(b,c); c) A'B'C'D' là hình bình hành."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình bình hành $ABCD$. Qua $A, B, C, D$ lần lượt vẽ bốn đường thẳng $a, b, c, d$ đôi một song song và không nằm trong mặt phẳng $(ABCD)$.\n$a)$ Chứng minh rằng hai mặt phẳng $\\text{mp}(a, b)$ và $\\text{mp}(c, d)$ song song với nhau.\n$b)$ Chứng minh rằng hai mặt phẳng $\\text{mp}(a, d)$ và $\\text{mp}(b, c)$ song song với nhau.\n$c)$ Một mặt phẳng cắt bốn đường thẳng $a, b, c, d$ lần lượt tại $A', B', C', D'$. Chứng minh rằng tứ giác $A'B'C'D'$ là hình bình hành.",
+      "official_solution": "a) Vì $a // d$ nên $a // \\text{mp}(c, d)$.\nVì $ABCD$ là hình bình hành nên $AB // CD$, mà $CD \\subset \\text{mp}(c, d)$ nên $AB // \\text{mp}(c, d)$.\nMặt phẳng $\\text{mp}(a, b)$ chứa hai đường thẳng cắt nhau $a$ và $AB$ cùng song song với $\\text{mp}(c, d)$.\nDo đó, $\\text{mp}(a, b) // \\text{mp}(c, d)$.\n\nb) Vì $a // b$ nên $a // \\text{mp}(b, c)$.\nVì $ABCD$ là hình bình hành nên $AD // BC$, mà $BC \\subset \\text{mp}(b, c)$ nên $AD // \\text{mp}(b, c)$.\nMặt phẳng $\\text{mp}(a, d)$ chứa hai đường thẳng cắt nhau $a$ và $AD$ cùng song song với $\\text{mp}(b, c)$.\nDo đó, $\\text{mp}(a, d) // \\text{mp}(b, c)$.\n\nc) Mặt phẳng $(A'B'C'D')$ cắt hai mặt phẳng song song $\\text{mp}(a, b)$ và $\\text{mp}(c, d)$ theo hai giao tuyến là $A'B'$ và $C'D'$.\nTheo tính chất hai mặt phẳng song song bị cắt bởi mặt phẳng thứ ba, suy ra $A'B' // C'D'$.\nTương tự, $(A'B'C'D')$ cắt hai mặt phẳng song song $\\text{mp}(a, d)$ và $\\text{mp}(b, c)$ theo hai giao tuyến $A'D'$ và $B'C'$, suy ra $A'D' // B'C'$.\nTứ giác $A'B'C'D'$ có các cặp cạnh đối song song nên là hình bình hành."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện để hai mặt phẳng song song và tính chất giao tuyến của mặt phẳng cắt hai mặt phẳng song song.",
+      "final_answer": "$a)$ $\\text{mp}(a, b) // \\text{mp}(c, d)$; $b)$ $\\text{mp}(a, d) // \\text{mp}(b, c)$; $c)$ $A'B'C'D'$ là hình bình hành",
+      "strategy_steps": [
+        "Ý a: Chỉ ra a // mp(c, d) và AB // mp(c, d) để kết luận mp(a, b) // mp(c, d).",
+        "Ý b: Chỉ ra a // mp(b, c) và AD // mp(b, c) để kết luận mp(a, d) // mp(b, c).",
+        "Ý c: Áp dụng tính chất giao tuyến song song chứng minh A'B' // C'D' và A'D' // B'C' để suy ra hình bình hành."
+      ],
+      "methods": [
+        {
+          "method_name": "Chứng minh hai mặt phẳng song song và tính chất giao tuyến",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh mp(a, b) // mp(c, d)",
+              "sub_question": "a",
+              "step_description": "Chứng minh a và AB cắt nhau thuộc mp(a, b) cùng song song mp(c, d)",
+              "expected_outcome": "$\\text{mp}(a, b) // \\text{mp}(c, d)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh mp(a, d) // mp(b, c)",
+              "sub_question": "b",
+              "step_description": "Chứng minh a và AD cắt nhau thuộc mp(a, d) cùng song song mp(b, c)",
+              "expected_outcome": "$\\text{mp}(a, d) // \\text{mp}(b, c)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chứng minh A'B'C'D' là hình bình hành",
+              "sub_question": "c",
+              "step_description": "Chứng minh A'B' // C'D' và A'D' // B'C' suy ra hình bình hành",
+              "expected_outcome": "Tứ giác $A'B'C'D'$ là hình bình hành",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên chứng minh hai đường thẳng cắt nhau trong mặt phẳng trước khi suy ra hai mặt phẳng song song.",
+        "Nhầm lẫn tên các mặt phẳng song song."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B13_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 13: Hai mặt phẳng song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-30-trang-67-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai mặt phẳng song song",
+        "tứ diện ABCD",
+        "mặt phẳng (P) song song (ABD)",
+        "giao tuyến"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 13: Hai mặt phẳng song song. Bài 4.30: Tứ diện ABCD, O nằm trong BCD. (P) qua O và song song (ABD). a) Xác định giao tuyến (P) và (BCD); b) Giao tuyến với các mặt còn lại."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ diện $ABCD$ và một điểm $O$ nằm trong tam giác $BCD$. Gọi $(P)$ là mặt phẳng qua $O$ và song song với mặt phẳng $(ABD)$.\n$a)$ Xác định giao tuyến của mặt phẳng $(P)$ và mặt phẳng $(BCD)$.\n$b)$ Xác định giao tuyến của mặt phẳng $(P)$ và các mặt còn lại của tứ diện.",
+      "official_solution": "a) Vì $(P) // (ABD)$ nên giao tuyến của $(P)$ với mặt phẳng đáy $(BCD)$ phải song song với giao tuyến của $(ABD)$ và $(BCD)$ (chính là cạnh $BD$).\nTrong mặt phẳng $(BCD)$, qua điểm $O$ vẽ đường thẳng song song với $BD$, cắt $BC$ tại $E$ và cắt $CD$ tại $F$.\nKhi đó đoạn thẳng $EF$ là giao tuyến của mặt phẳng $(P)$ và mặt phẳng $(BCD)$.\n\nb) - Xét mặt phẳng $(ABC)$: Mặt phẳng $(P)$ có điểm chung $E$ và song song với $(ABD)$ nên giao tuyến của $(P)$ và $(ABC)$ song song với $AB$.\nTrong mặt phẳng $(ABC)$, qua $E$ vẽ $EG // AB$ ($G \\in AC$). Khi đó đoạn thẳng $EG$ là giao tuyến của $(P)$ và $(ABC)$.\n- Xét mặt phẳng $(ACD)$: Điểm $F \\in CD$ và $G \\in AC$ đều thuộc $(P)$ nên đoạn thẳng $FG$ là giao tuyến của $(P)$ và $(ACD)$.\n(Đoạn $FG$ cũng song song với $AD$ do $\\frac{CE}{CB} = \\frac{CF}{CD} = \\frac{CG}{CA}$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất giao tuyến của hai mặt phẳng song song với một mặt phẳng thứ ba: các giao tuyến song song với nhau.",
+      "final_answer": "$a)$ Đoạn thẳng $EF // BD$; $b)$ Đoạn thẳng $EG // AB$ trên $(ABC)$ và đoạn thẳng $FG // AD$ trên $(ACD)$",
+      "strategy_steps": [
+        "Ý a: Kẻ đường thẳng qua O song song BD cắt BC, CD tại E, F để tìm giao tuyến EF.",
+        "Ý b: Kẻ EG // AB cắt AC tại G để tìm giao tuyến EG, sau đó nối FG."
+      ],
+      "methods": [
+        {
+          "method_name": "Dựng các giao tuyến song song theo tính chất hai mặt phẳng song song",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giao tuyến EF trên (BCD)",
+              "sub_question": "a",
+              "step_description": "Vẽ EF qua O song song BD và kết luận giao tuyến EF",
+              "expected_outcome": "Đoạn thẳng $EF // BD$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giao tuyến EG và FG",
+              "sub_question": "b",
+              "step_description": "Vẽ EG // AB và nối FG để xác định các giao tuyến còn lại",
+              "expected_outcome": "Giao tuyến $EG$ và $FG$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không giải thích lý do vì sao EF // BD và EG // AB.",
+        "Dựng sai phương của giao tuyến."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B13_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 13: Hai mặt phẳng song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-31-trang-67-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai mặt phẳng song song",
+        "hình chóp đáy hình bình hành",
+        "mặt phẳng (P) song song đáy",
+        "thiết diện hình bình hành"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 13: Hai mặt phẳng song song. Bài 4.31: Hình chóp S.ABCD đáy hình bình hành. E thuộc SA, (P) qua E song song (ABCD). a) Giao tuyến (P) với các mặt bên; b) Hình tạo bởi các giao tuyến."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $E$ là một điểm bất kì thuộc cạnh $SA$ và $(P)$ là mặt phẳng qua $E$ song song với mặt phẳng $(ABCD)$.\n$a)$ Xác định giao tuyến của mặt phẳng $(P)$ và các mặt bên của hình chóp.\n$b)$ Hình tạo bởi các giao tuyến là hình gì? Giải thích vì sao.",
+      "official_solution": "a) Vì $(P) // (ABCD)$ nên giao tuyến của $(P)$ với các mặt bên của hình chóp phải song song với giao tuyến của mặt bên đó với mặt đáy $(ABCD)$:\n- Trong mặt phẳng $(SAB)$: Qua $E$ vẽ $EF // AB$ ($F \\in SB$). Giao tuyến là $EF$.\n- Trong mặt phẳng $(SBC)$: Qua $F$ vẽ $FG // BC$ ($G \\in SC$). Giao tuyến là $FG$.\n- Trong mặt phẳng $(SCD)$: Qua $G$ vẽ $GH // CD$ ($H \\in SD$). Giao tuyến là $GH$.\n- Trong mặt phẳng $(SAD)$: Nối $H$ với $E$. Giao tuyến là $HE$.\nVậy các giao tuyến của $(P)$ với các mặt bên là $EF, FG, GH, HE$.\n\nb) Tứ giác tạo bởi các giao tuyến là $EFGH$.\nVì $EF // AB$, $GH // CD$ mà $AB // CD$ (do $ABCD$ là hình bình hành) nên $EF // GH$.\nÁp dụng định lí Thalès trong các tam giác $SAB, SBC, SCD$:\n$\\frac{SE}{SA} = \\frac{SF}{SB} = \\frac{SG}{SC} = \\frac{SH}{SD}$.\nTừ $\\frac{SE}{SA} = \\frac{SH}{SD}$, theo định lí Thalès đảo trong tam giác $SAD$, suy ra $EH // AD$.\nLại có $AD // BC$ và $FG // BC$ nên $EH // FG$.\nTứ giác $EFGH$ có các cặp cạnh đối song song ($EF // GH$ và $EH // FG$) nên là hình bình hành."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất giao tuyến của mặt phẳng song song với mặt đáy và định lí Thalès trong không gian.",
+      "final_answer": "$a)$ Các giao tuyến: $EF, FG, GH, HE$; $b)$ Tứ giác $EFGH$ là hình bình hành",
+      "strategy_steps": [
+        "Ý a: Dựng các đoạn song song với các cạnh đáy: EF // AB, FG // BC, GH // CD, nối HE.",
+        "Ý b: Dùng định lí Thalès chứng minh tỉ số SE/SA = SH/SD để suy ra EH // AD // FG, kết luận EFGH là hình bình hành."
+      ],
+      "methods": [
+        {
+          "method_name": "Dựng thiết diện song song với mặt đáy",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định các giao tuyến",
+              "sub_question": "a",
+              "step_description": "Dựng đúng các giao tuyến EF, FG, GH, HE song song với các cạnh đáy",
+              "expected_outcome": "Các đoạn giao tuyến $EF, FG, GH, HE$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh EFGH là hình bình hành",
+              "sub_question": "b",
+              "step_description": "Chứng minh EF // GH và EH // FG qua định lí Thalès và kết luận hình bình hành",
+              "expected_outcome": "Tứ giác $EFGH$ là hình bình hành",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên chứng minh EH // AD bằng định lí Thalès đảo.",
+        "Kết luận hình bình hành mà chưa chứng minh đủ hai cặp cạnh đối song song."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B13_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 13: Hai mặt phẳng song song",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-32-trang-67-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai mặt phẳng song song",
+        "hình lăng trụ tứ giác",
+        "đáy là hình thang",
+        "tính chất lăng trụ"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 13: Hai mặt phẳng song song. Bài 4.32: Cho hình lăng trụ tứ giác ABCD.A'B'C'D' có đáy ABCD là hình thang. Chứng minh rằng đáy A'B'C'D' là hình thang."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình lăng trụ tứ giác $ABCD.A'B'C'D'$ có đáy $ABCD$ là hình thang. Chứng minh rằng đáy $A'B'C'D'$ là hình thang.",
+      "official_solution": "Giả sử hình thang $ABCD$ có đáy là $AB$ và $CD$, tức là $AB // CD$.\nTheo định nghĩa và tính chất của hình lăng trụ tứ giác $ABCD.A'B'C'D'$:\n- Các mặt bên $ABB'A'$ và $CDD'C'$ là các hình bình hành, do đó $AB // A'B'$ và $CD // C'D'$.\nVì $AB // CD$, theo tính chất bắc cầu của quan hệ song song trong không gian:\n$A'B' // AB // CD // C'D' \\Rightarrow A'B' // C'D'$.\nTứ giác $A'B'C'D'$ có một cặp cạnh đối song song ($A'B' // C'D'$) nên tứ giác $A'B'C'D'$ là hình thang."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất các mặt bên của hình lăng trụ là hình bình hành và tính chất bắc cầu của đường thẳng song song.",
+      "final_answer": "Đáy $A'B'C'D'$ là hình thang vì có $A'B' // C'D'$",
+      "strategy_steps": [
+        "Giả sử AB // CD ở đáy ABCD.",
+        "Chỉ ra các mặt bên ABB'A' và CDD'C' là hình bình hành nên A'B' // AB và C'D' // CD.",
+        "Áp dụng tính chất bắc cầu suy ra A'B' // C'D', kết luận A'B'C'D' là hình thang."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tính chất mặt bên hình lăng trụ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chỉ ra quan hệ song song của các cạnh",
+              "step_description": "Chỉ ra AB // A'B' và CD // C'D' từ các mặt bên hình bình hành",
+              "expected_outcome": "$A'B' // AB$ và $C'D' // CD$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kết luận đáy A'B'C'D' là hình thang",
+              "step_description": "Suy ra A'B' // C'D' và kết luận A'B'C'D' là hình thang",
+              "expected_outcome": "Tứ giác $A'B'C'D'$ là hình thang",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nêu rõ mặt bên của hình lăng trụ là hình bình hành.",
+        "Chỉ kết luận bằng trực giác hình vẽ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B13_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 13: Hai mặt phẳng song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-33-trang-68-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai mặt phẳng song song",
+        "hình lăng trụ tam giác",
+        "hai hình bình hành không đồng phẳng",
+        "định nghĩa lăng trụ"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 13: Hai mặt phẳng song song. Bài 4.33: Hai hình bình hành ABCD và ABEF không cùng nằm trong một mặt phẳng. Chứng minh sáu điểm A, B, C, D, E, F là sáu đỉnh của một hình lăng trụ tam giác."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hai hình bình hành $ABCD$ và $ABEF$ không cùng nằm trong một mặt phẳng. Chứng minh rằng sáu điểm $A, B, C, D, E, F$ là sáu đỉnh của một hình lăng trụ tam giác.",
+      "official_solution": "Vì $ABCD$ là hình bình hành nên $AB // CD$ và $AB = CD$.\nVì $ABEF$ là hình bình hành nên $AB // EF$ và $AB = EF$.\nDo đó, các đường thẳng $AB, CD, EF$ đôi một song song và bằng nhau.\nXét hai tam giác $ADF$ và $BCE$:\n- $AD // BC$ và $AD = BC$ (do $ABCD$ là hình bình hành);\n- $AF // BE$ và $AF = BE$ (do $ABEF$ là hình bình hành);\n- $DF // CE$ và $DF = CE$ (do $CEFD$ là hình bình hành).\nDo đó mặt phẳng $(ADF)$ song song với mặt phẳng $(BCE)$.\nHai tam giác đáy $ADF$ và $BCE$ nằm trên hai mặt phẳng song song $(ADF) // (BCE)$ và các cạnh bên $AB, DC, FE$ song song và bằng nhau.\nTheo định nghĩa hình lăng trụ, sáu điểm $A, B, C, D, E, F$ là các đỉnh của hình lăng trụ tam giác $ADF.BCE$ (hoặc coi hai đáy là tam giác $ADE$ và $BCF$, cạnh bên song song)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa hình lăng trụ: hai đáy là hai đa giác bằng nhau nằm trên hai mặt phẳng song song và các cạnh bên song song bằng nhau.",
+      "final_answer": "Sáu điểm A, B, C, D, E, F lập thành hình lăng trụ tam giác $ADF.BCE$",
+      "strategy_steps": [
+        "Chứng minh AB // CD // EF và AB = CD = EF.",
+        "Chứng minh hai mặt phẳng đáy (ADF) và (BCE) song song với nhau.",
+        "Đối chiếu với định nghĩa hình lăng trụ tam giác để kết luận."
+      ],
+      "methods": [
+        {
+          "method_name": "Kiểm tra định nghĩa hình lăng trụ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh hai đáy song song",
+              "step_description": "Chứng minh (ADF) // (BCE) dựa trên các cặp cạnh đối song song",
+              "expected_outcome": "$(ADF) // (BCE)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh các cạnh bên song song và bằng nhau",
+              "step_description": "Chỉ ra AB // CD // EF và bằng nhau, kết luận là hình lăng trụ tam giác",
+              "expected_outcome": "Là sáu đỉnh của hình lăng trụ tam giác",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không chỉ ra hai tam giác đáy nằm trên hai mặt phẳng song song.",
+        "Nhầm các cặp đỉnh tạo thành đáy."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B13_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 13: Hai mặt phẳng song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-34-trang-68-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai mặt phẳng song song",
+        "hình hộp ABCD.A'B'C'D'",
+        "thiết diện hình bình hành",
+        "giao tuyến mặt phẳng song song"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 13: Hai mặt phẳng song song. Bài 4.34: Hình hộp ABCD.A'B'C'D'. (P) cắt AD, BC, B'C', A'D' tại E, F, G, H. Chứng minh tứ giác EFGH là hình bình hành."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình hộp $ABCD.A'B'C'D'$. Một mặt phẳng $(P)$ cắt các cạnh $AD, BC, B'C', A'D'$ lần lượt tại $E, F, G, H$. Chứng minh rằng tứ giác $EFGH$ là hình bình hành.",
+      "official_solution": "Xét hai mặt phẳng đáy của hình hộp là $(ABCD)$ và $(A'B'C'D')$:\nTheo tính chất hình hộp, ta có $(ABCD) // (A'B'C'D')$.\nMặt phẳng $(EFGH)$ cắt $(ABCD)$ theo giao tuyến $EF$ (do $E \\in AD, F \\in BC$).\nMặt phẳng $(EFGH)$ cắt $(A'B'C'D')$ theo giao tuyến $HG$ (do $H \\in A'D', G \\in B'C'$).\nTheo tính chất hai mặt phẳng song song bị cắt bởi mặt phẳng thứ ba, ta suy ra $EF // HG$.\n\nTương tự, xét hai mặt đối diện $(AA'D'D)$ và $(BB'C'C)$ của hình hộp:\nTheo tính chất hình hộp, ta có $(AA'D'D) // (BB'C'C)$.\nMặt phẳng $(EFGH)$ cắt $(AA'D'D)$ theo giao tuyến $EH$ (do $E \\in AD, H \\in A'D'$).\nMặt phẳng $(EFGH)$ cắt $(BB'C'C)$ theo giao tuyến $FG$ (do $F \\in BC, G \\in B'C'$).\nDo đó, suy ra $EH // FG$.\n\nTứ giác $EFGH$ có hai cặp cạnh đối song song ($EF // HG$ và $EH // FG$) nên là hình bình hành."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất hai mặt phẳng song song bị cắt bởi một mặt phẳng thứ ba thì hai giao tuyến song song.",
+      "final_answer": "Tứ giác $EFGH$ là hình bình hành vì $EF // HG$ và $EH // FG$",
+      "strategy_steps": [
+        "Áp dụng (ABCD) // (A'B'C'D') suy ra hai giao tuyến EF // HG.",
+        "Áp dụng (AA'D'D) // (BB'C'C) suy ra hai giao tuyến EH // FG.",
+        "Kết luận tứ giác EFGH là hình bình hành."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tính chất giao tuyến của các mặt đối hình hộp",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh EF // HG",
+              "sub_question": null,
+              "step_description": "Chỉ ra (ABCD) // (A'B'C'D') bị cắt bởi (EFGH) suy ra EF // HG",
+              "expected_outcome": "$EF // HG$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh EH // FG và kết luận",
+              "sub_question": null,
+              "step_description": "Chỉ ra (AA'D'D) // (BB'C'C) suy ra EH // FG và kết luận hình bình hành",
+              "expected_outcome": "Tứ giác $EFGH$ là hình bình hành",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ chứng minh một cặp cạnh đối song song mà vội kết luận hình bình hành.",
+        "Không giải thích các mặt đối của hình hộp song song với nhau."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B13_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 13: Hai mặt phẳng song song",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-35-trang-68-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai mặt phẳng song song",
+        "hình hộp ABCD.A'B'C'D'",
+        "giao tuyến d",
+        "trung điểm đường chéo hình hộp"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 13: Hai mặt phẳng song song. Bài 4.35: Cho hình hộp ABCD.A'B'C'D'. a) Giao tuyến d của (ADC'B') và (A'D'CB); b) Chứng minh d // AD; c) Chứng minh d qua trung điểm các đường chéo hình hộp."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình hộp $ABCD.A'B'C'D'$.\n$a)$ Xác định giao tuyến $d$ của hai mặt phẳng $(ADC'B')$ và $(A'D'CB)$.\n$b)$ Chứng minh rằng $d // AD$.\n$c)$ Chứng minh rằng $d$ đi qua trung điểm của các đường chéo của hình hộp.",
+      "official_solution": "a) Xét mặt bên $ABB'A'$ là hình bình hành: Gọi $E = AB' \\cap A'B$.\nVì $E \\in AB' \\subset (ADC'B')$ và $E \\in A'B \\subset (A'D'CB)$ nên $E$ là điểm chung thứ nhất của hai mặt phẳng.\nXét mặt bên $CDD'C'$ là hình bình hành: Gọi $F = C'D \\cap CD'$.\nVì $F \\in C'D \\subset (ADC'B')$ và $F \\in CD' \\subset (A'D'CB)$ nên $F$ là điểm chung thứ hai của hai mặt phẳng.\nVậy giao tuyến của $(ADC'B')$ và $(A'D'CB)$ là đường thẳng $EF$ (chính là đường thẳng $d$).\n\nb) Hai mặt phẳng $(ADC'B')$ và $(A'D'CB)$ lần lượt chứa hai đường thẳng song song là $AD$ và $BC$ (do $ABCD$ là hình bình hành nên $AD // BC$).\nTheo định lí về giao tuyến, giao tuyến $d$ (đường thẳng $EF$) phải song song với $AD$ (và $BC$). Do đó $d // AD$.\n\nc) Ta có $AD // BC$ và $AD = BC$, mà $BC // B'C'$ và $BC = B'C'$ nên $AD // B'C'$ và $AD = B'C'$. Do đó tứ giác $ADC'B'$ là hình bình hành.\nVì $E$ là trung điểm của $AB'$ và $F$ là trung điểm của $C'D$ nên đoạn $EF$ nối trung điểm hai cạnh đối của hình bình hành $ADC'B'$, suy ra $EF$ đi qua trung điểm của đường chéo $AC'$.\nTheo tính chất hình hộp, bốn đường chéo $AC', BD', CA', DB'$ cùng cắt nhau tại trung điểm của mỗi đường.\nVậy đường thẳng $d$ (đường thẳng $EF$) đi qua trung điểm của tất cả các đường chéo của hình hộp."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất hình hộp, giao tuyến của hai mặt phẳng chứa hai đường thẳng song song và tính đồng quy tại trung điểm của các đường chéo.",
+      "final_answer": "$a)$ Đường thẳng $d$ là đường thẳng $EF$ (với $E = AB' \\cap A'B, F = C'D \\cap CD'$); $b)$ $d // AD$; $c)$ $d$ đi qua tâm hình hộp (trung điểm các đường chéo)",
+      "strategy_steps": [
+        "Ý a: Tìm hai điểm chung E = AB' ∩ A'B và F = C'D ∩ CD' để xác định giao tuyến EF.",
+        "Ý b: Áp dụng định lí giao tuyến với AD // BC suy ra EF // AD.",
+        "Ý c: Chứng minh ADC'B' là hình bình hành có EF qua trung điểm AC', từ đó suy ra d qua trung điểm các đường chéo hình hộp."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tính chất tâm đối xứng của hình hộp và hình bình hành",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định giao tuyến d",
+              "sub_question": "a",
+              "step_description": "Xác định hai điểm chung E, F và kết luận giao tuyến d là đường thẳng EF",
+              "expected_outcome": "Đường thẳng $EF$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh d // AD",
+              "sub_question": "b",
+              "step_description": "Áp dụng định lí giao tuyến song song với AD // BC để kết luận d // AD",
+              "expected_outcome": "$d // AD$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chứng minh d qua trung điểm các đường chéo",
+              "sub_question": "c",
+              "step_description": "Chứng minh EF qua trung điểm AC' và suy ra qua trung điểm các đường chéo hình hộp",
+              "expected_outcome": "Đường thẳng $d$ đi qua trung điểm các đường chéo",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm điểm giao nhau của hai đường chéo trên mặt bên.",
+        "Quên chứng minh ADC'B' là hình bình hành ở ý c."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B13_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 13: Hai mặt phẳng song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-36-trang-68-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai mặt phẳng song song",
+        "hình hộp ABCD.A'B'C'D'",
+        "chứng minh hai mặt phẳng song song",
+        "(AB'D') // (C'BD)"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 13: Hai mặt phẳng song song. Bài 4.36: Hình hộp ABCD.A'B'C'D'. Chứng minh: a) AB' // C'D; b) (AB'D') // (C'BD)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình hộp $ABCD.A'B'C'D'$. Chứng minh rằng:\n$a)$ $AB' // C'D$;\n$b)$ Hai mặt phẳng $(AB'D')$ và $(C'BD)$ song song với nhau.",
+      "official_solution": "a) Theo tính chất hình hộp, ta có $AD // B'C'$ và $AD = B'C'$ (vì cùng song song và bằng $BC$).\nDo đó tứ giác $ADC'B'$ là hình bình hành.\nSuy ra $AB' // C'D$.\n\nb) Vì $AB' // C'D$ và $C'D \\subset (C'BD)$ nên $AB' // (C'BD)$.\nTương tự, xét tứ giác $AD'C'B$:\nTa có $AB // C'D'$ và $AB = C'D'$ (vì cùng song song và bằng $CD$).\nDo đó tứ giác $AB C'D'$ có $AD' // BC'$.\nVì $AD' // BC'$ và $BC' \\subset (C'BD)$ nên $AD' // (C'BD)$.\nTrong mặt phẳng $(AB'D')$, hai đường thẳng $AB'$ và $AD'$ cắt nhau tại $A$ và cùng song song với mặt phẳng $(C'BD)$.\nVậy hai mặt phẳng $(AB'D')$ và $(C'BD)$ song song với nhau."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện để hai mặt phẳng song song: mặt phẳng này chứa hai đường thẳng cắt nhau cùng song song với mặt phẳng kia.",
+      "final_answer": "$a)$ $AB' // C'D$; $b)$ $(AB'D') // (C'BD)$",
+      "strategy_steps": [
+        "Ý a: Chứng minh ADC'B' là hình bình hành để suy ra AB' // C'D.",
+        "Ý b: Chứng minh AB' // (C'BD) và AD' // (C'BD), kết luận (AB'D') // (C'BD)."
+      ],
+      "methods": [
+        {
+          "method_name": "Chứng minh hai đường thẳng cắt nhau cùng song song với mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh AB' // C'D",
+              "sub_question": "a",
+              "step_description": "Chứng minh tứ giác ADC'B' là hình bình hành và kết luận AB' // C'D",
+              "expected_outcome": "$AB' // C'D$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh (AB'D') // (C'BD)",
+              "sub_question": "b",
+              "step_description": "Chứng minh AB' // (C'BD) và AD' // (C'BD) suy ra (AB'D') // (C'BD)",
+              "expected_outcome": "$(AB'D') // (C'BD)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên nêu điều kiện AB' và AD' cắt nhau tại A.",
+        "Nhầm lẫn giữa các đỉnh của hai tam giác đối xứng qua tâm."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B13_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 13: Hai mặt phẳng song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-37-trang-68-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai mặt phẳng song song",
+        "định lí Thalès trong không gian",
+        "ba mặt phẳng đôi một song song",
+        "tỉ số đoạn thẳng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 13: Hai mặt phẳng song song. Bài 4.37: Ba mặt phẳng (P), (Q), (R) đôi một song song cắt d, d' tại A, B, C và A', B', C'. AB = 2, BC = 6, A'B' = 3. Tính B'C'."
+    },
+    "raw_data": {
+      "raw_problem": "Cho ba mặt phẳng $(P), (Q), (R)$ đôi một song song. Hai đường thẳng $d, d'$ cắt ba mặt phẳng lần lượt tại $A, B, C$ và $A', B', C'$. Biết rằng $AB = 2\\text{ cm}, BC = 6\\text{ cm}$ và $A'B' = 3\\text{ cm}$, tính $B'C'$.",
+      "official_solution": "Hai đường thẳng $d, d'$ cắt ba mặt phẳng đôi một song song $(P), (Q), (R)$ lần lượt tại $A, B, C$ và $A', B', C'$.\nÁp dụng định lí Thalès trong không gian, ta có tỉ lệ thức:\n$\\frac{AB}{A'B'} = \\frac{BC}{B'C'}$.\nThay số vào ta được:\n$\\frac{2}{3} = \\frac{6}{B'C'} \\Rightarrow B'C' = \\frac{3 \\times 6}{2} = 9\\text{ (cm)}$.\nVậy $B'C' = 9\\text{ cm}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lí Thalès trong không gian: Ba mặt phẳng đôi một song song chắn trên hai cát tuyến bất kì các đoạn thẳng tỉ lệ.",
+      "final_answer": "$B'C' = 9\\text{ cm}$",
+      "strategy_steps": [
+        "Lập tỉ số định lí Thalès trong không gian: AB / A'B' = BC / B'C'.",
+        "Thay các độ dài đã biết AB = 2, BC = 6, A'B' = 3 vào và giải tìm B'C' = 9 cm."
+      ],
+      "methods": [
+        {
+          "method_name": "Áp dụng định lí Thalès trong không gian",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập tỉ lệ thức",
+              "step_description": "Nêu đúng tỉ số AB / A'B' = BC / B'C' theo định lí Thalès",
+              "expected_outcome": "$\\frac{AB}{A'B'} = \\frac{BC}{B'C'}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính độ dài B'C'",
+              "step_description": "Tính đúng kết quả B'C' = 9 cm",
+              "expected_outcome": "$B'C' = 9\\text{ cm}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Viết ngược tỉ số các đoạn thẳng.",
+        "Quên ghi đơn vị cm."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B13_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 13: Hai mặt phẳng song song",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-38-trang-68-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai mặt phẳng song song",
+        "hình hộp",
+        "tâm hình hộp O",
+        "chứng minh hình hộp ABCD.MNPQ"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 13: Hai mặt phẳng song song. Bài 4.38: Hình hộp ABCD.A'B'C'D', O là giao các đường chéo. (P) qua O song song (ABCD) cắt AA', BB', CC', DD' tại M, N, P, Q. a) M, N, P, Q là trung điểm các cạnh; b) ABCD.MNPQ là hình hộp."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình hộp $ABCD.A'B'C'D'$. Gọi $O$ là giao điểm của các đường chéo của hình hộp. Mặt phẳng qua $O$ và song song với mặt phẳng $(ABCD)$ cắt các cạnh $AA', BB', CC', DD'$ lần lượt tại $M, N, P, Q$.\n$a)$ Chứng minh rằng $M, N, P, Q$ lần lượt là trung điểm của các cạnh $AA', BB', CC', DD'$.\n$b)$ Chứng minh rằng $ABCD.MNPQ$ là hình hộp.",
+      "official_solution": "a) Xét ba mặt phẳng đôi một song song: $(ABCD) // (MNPQ) // (A'B'C'D')$.\nHai đường thẳng $AA'$ và $DB'$ là hai cát tuyến cắt ba mặt phẳng trên lần lượt tại $A, M, A'$ và $D, O, B'$.\nÁp dụng định lí Thalès trong không gian, ta có:\n$\\frac{AM}{MA'} = \\frac{DO}{OB'}$.\nVì $O$ là giao điểm các đường chéo của hình hộp nên $O$ là trung điểm của $DB'$, suy ra $\\frac{DO}{OB'} = 1 \\Rightarrow AM = MA'$.\nVậy $M$ là trung điểm của cạnh $AA'$.\nChứng minh hoàn toàn tương tự đối với các cát tuyến $BB', CC', DD'$, ta được $N, P, Q$ lần lượt là trung điểm của các cạnh $BB', CC', DD'$.\n\nb) Vì $M, N$ lần lượt là trung điểm của $AA', BB'$ nên đoạn thẳng $MN$ là đường trung bình của hình bình hành $ABB'A'$, suy ra $MN // AB$ và $MN = AB$.\nTương tự, $PQ // CD$ và $PQ = CD$.\nMà $ABCD$ là hình bình hành nên $AB // CD$ và $AB = CD$.\nTừ đó suy ra $MN // PQ$ và $MN = PQ$, do đó $MNPQ$ là hình bình hành.\nLại có các cạnh bên $AM, BN, CP, DQ$ đôi một song song và bằng nhau (bằng một nửa các cạnh bên của hình hộp ban đầu).\nHai đáy $(ABCD)$ và $(MNPQ)$ là hai hình bình hành nằm trong hai mặt phẳng song song.\nVậy $ABCD.MNPQ$ là một hình hộp."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lí Thalès trong không gian và định nghĩa hình hộp.",
+      "final_answer": "$a)$ $M, N, P, Q$ là trung điểm các cạnh bên; $b)$ $ABCD.MNPQ$ là hình hộp",
+      "strategy_steps": [
+        "Ý a: Áp dụng định lí Thalès cho ba mặt phẳng song song (ABCD) // (MNPQ) // (A'B'C'D') và hai cát tuyến AA', DB' để chứng minh M là trung điểm AA', tương tự cho N, P, Q.",
+        "Ý b: Chứng minh MNPQ là hình bình hành bằng ABCD và các cạnh bên đôi một song song bằng nhau để kết luận ABCD.MNPQ là hình hộp."
+      ],
+      "methods": [
+        {
+          "method_name": "Định lí Thalès và định nghĩa hình hộp",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh trung điểm",
+              "sub_question": "a",
+              "step_description": "Áp dụng định lí Thalès với tâm O chứng minh M, N, P, Q là trung điểm các cạnh",
+              "expected_outcome": "$M, N, P, Q$ lần lượt là trung điểm $AA', BB', CC', DD'$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh ABCD.MNPQ là hình hộp",
+              "sub_question": "b",
+              "step_description": "Chứng minh hai đáy là hình bình hành song song và các cạnh bên song song bằng nhau",
+              "expected_outcome": "$ABCD.MNPQ$ là hình hộp",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không giải thích tỉ số DO/OB' = 1 từ tính chất tâm O của hình hộp.",
+        "Quên chứng minh MNPQ là hình bình hành."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B13_011",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 13: Hai mặt phẳng song song",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-39-trang-68-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai mặt phẳng song song",
+        "cắt bánh ga-tô hình hộp",
+        "vết cắt song song",
+        "giao tuyến"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 13: Hai mặt phẳng song song. Bài 4.39: Cắt bánh ga-tô hình hộp, vết cắt ở mặt trên và mặt dưới là hai đường thẳng song song. Nhận xét đúng hay sai? Vì sao?"
+    },
+    "raw_data": {
+      "raw_problem": "Khi cắt một chiếc bánh ga-tô hình hộp, Thuỷ nhận thấy vết cắt ở mặt trên và mặt dưới của bánh gợi nên hình ảnh về hai đường thẳng song song với nhau. Hỏi nhận xét của Thuỷ có đúng không? Vì sao?",
+      "official_solution": "Nhận xét của Thuỷ là đúng.\nGiải thích:\nChiếc bánh ga-tô có dạng hình hộp nên mặt trên và mặt dưới của chiếc bánh nằm trong hai mặt phẳng song song với nhau.\nKhi cắt bánh bằng một nhát dao phẳng, chuyển động của lưỡi dao tạo nên một mặt phẳng cắt $(P)$.\nVết cắt ở mặt trên và mặt dưới chính là hai giao tuyến của mặt phẳng cắt $(P)$ lần lượt với hai mặt phẳng song song (mặt trên và mặt dưới của bánh).\nTheo tính chất của hai mặt phẳng song song: \"Nếu một mặt phẳng cắt hai mặt phẳng song song thì hai giao tuyến tạo thành song song với nhau\".\nDo đó, hai vết cắt ở mặt trên và mặt dưới của chiếc bánh luôn song song với nhau."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất hai mặt phẳng song song bị cắt bởi một mặt phẳng thứ ba thì hai giao tuyến song song.",
+      "final_answer": "Nhận xét của Thuỷ là đúng vì vết cắt là giao tuyến của mặt phẳng nhát dao với hai mặt phẳng đáy song song của chiếc bánh hình hộp",
+      "strategy_steps": [
+        "Khẳng định nhận xét của Thuỷ là đúng.",
+        "Chỉ ra mặt trên và mặt dưới của chiếc bánh là hai mặt phẳng song song.",
+        "Giải thích hai vết cắt là giao tuyến của mặt phẳng cắt với hai mặt phẳng song song nên song song với nhau."
+      ],
+      "methods": [
+        {
+          "method_name": "Ứng dụng tính chất hai mặt phẳng song song",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Khẳng định nhận xét đúng",
+              "step_description": "Khẳng định nhận xét của Thuỷ là đúng",
+              "expected_outcome": "Nhận xét của Thuỷ đúng",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích theo tính chất giao tuyến",
+              "step_description": "Giải thích mặt trên và mặt dưới song song, mặt phẳng cắt tạo ra hai giao tuyến song song",
+              "expected_outcome": "Giải thích đúng theo tính chất giao tuyến của hai mặt phẳng song song",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ trả lời đúng/sai mà không giải thích bằng tính chất hình học.",
+        "Quên liên hệ hình hộp có hai đáy song song."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B13_012",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 13: Hai mặt phẳng song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-40-trang-68-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai mặt phẳng song song",
+        "bình nước hình trụ",
+        "định lí Thalès",
+        "ống hút"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 13: Hai mặt phẳng song song. Bài 4.40: Bình nước hình trụ đầy 1/2. Đặt ống hút từ đáy đến miệng. Hoàng nói phần ống hút bị ướt bằng 1/3 độ dài ống hút. Hoàng nói đúng hay sai? Vì sao?"
+    },
+    "raw_data": {
+      "raw_problem": "Một chiếc bình nước hình trụ được đặt trên bàn, lượng nước trong bình bằng đúng một nửa dung tích của bình. Hoàng đặt một chiếc ống hút vào trong bình sao cho một đầu của ống hút chạm vào đáy bình còn một đầu chạm vào miệng bình. Hoàng nói rằng độ dài của phần ống hút bị ướt bằng $\\frac{1}{3}$ độ dài của toàn bộ ống hút. Hỏi Hoàng nói đúng hay sai? Vì sao?",
+      "official_solution": "Hoàng nói sai.\nGiải thích:\nXét ba mặt phẳng nằm ngang song song với nhau:\n- Mặt phẳng $(P)$ chứa đáy bình;\n- Mặt phẳng $(Q)$ chứa bề mặt nước trong bình;\n- Mặt phẳng $(R)$ chứa miệng bình.\nVì bình có dạng hình trụ và lượng nước trong bình bằng đúng một nửa dung tích của bình, nên mặt phẳng mặt nước $(Q)$ nằm chính giữa khoảng cách giữa đáy bình $(P)$ và miệng bình $(R)$.\nChiếc ống hút là một cát tuyến thẳng cắt ba mặt phẳng song song $(P), (Q), (R)$ lần lượt tại điểm chạm đáy $A$, điểm chạm mặt nước $B$, và điểm chạm miệng bình $C$.\nTheo định lí Thalès trong không gian, tỉ số độ dài các đoạn thẳng chắn trên cát tuyến bằng tỉ số khoảng cách giữa các mặt phẳng song song tương ứng:\n$\\frac{AB}{AC} = \\frac{1}{2}$.\nDo đó, độ dài phần ống hút bị ướt ($AB$) phải bằng đúng $\\frac{1}{2}$ độ dài của toàn bộ ống hút ($AC$).\nVì vậy, Hoàng nói phần ống hút bị ướt bằng $\\frac{1}{3}$ là sai."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lí Thalès trong không gian ứng dụng vào bài toán tỉ số đoạn thẳng thực tế.",
+      "final_answer": "Hoàng nói sai; độ dài phần ống hút bị ướt bằng 1/2 độ dài toàn bộ ống hút theo định lí Thalès trong không gian",
+      "strategy_steps": [
+        "Khẳng định Hoàng nói sai.",
+        "Mô hình hóa ba mặt phẳng song song: đáy bình, mặt nước và miệng bình.",
+        "Áp dụng định lí Thalès suy ra tỉ số đoạn ướt / toàn bộ ống hút là 1/2."
+      ],
+      "methods": [
+        {
+          "method_name": "Ứng dụng định lí Thalès trong không gian",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Khẳng định kết luận sai",
+              "step_description": "Khẳng định Hoàng nói sai",
+              "expected_outcome": "Hoàng nói sai",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích theo định lí Thalès",
+              "step_description": "Giải thích mặt nước ở vị trí chính giữa chia ống hút thành hai phần bằng nhau tỉ số 1/2",
+              "expected_outcome": "Độ dài phần bị ướt bằng 1/2 độ dài ống hút",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không giải thích dựa trên ba mặt phẳng song song và định lí Thalès.",
+        "Nhầm lẫn thể tích tỉ lệ với lũy thừa bậc ba (chỉ đúng với hình đồng dạng, còn ở đây bình hình trụ diện tích đáy không đổi nên chiều cao tỉ lệ thuận bậc nhất với thể tích)."
+      ]
+    }
+  }
+]

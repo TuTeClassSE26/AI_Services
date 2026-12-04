@@ -1,0 +1,1394 @@
+[
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_001",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-1-trang-53-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho phản ứng xảy ra trong pha khí sau:\n$$\\text{H}_2 + \\text{Cl}_2 \\rightarrow 2\\text{HCl}$$\nBiểu thức tốc độ trung bình của phản ứng là",
+      "options": {
+        "A": "$\\bar{v} = \\frac{\\Delta C_{\\text{H}_2}}{\\Delta t} = \\frac{\\Delta C_{\\text{Cl}_2}}{\\Delta t} = \\frac{\\Delta C_{\\text{HCl}}}{\\Delta t}$",
+        "B": "$\\bar{v} = \\frac{\\Delta C_{\\text{H}_2}}{\\Delta t} = \\frac{\\Delta C_{\\text{Cl}_2}}{\\Delta t} = \\frac{-\\Delta C_{\\text{HCl}}}{\\Delta t}$",
+        "C": "$\\bar{v} = \\frac{-\\Delta C_{\\text{H}_2}}{\\Delta t} = \\frac{-\\Delta C_{\\text{Cl}_2}}{\\Delta t} = \\frac{\\Delta C_{\\text{HCl}}}{\\Delta t}$",
+        "D": "$\\bar{v} = \\frac{-\\Delta C_{\\text{H}_2}}{\\Delta t} = \\frac{-\\Delta C_{\\text{Cl}_2}}{\\Delta t} = \\frac{\\Delta C_{\\text{HCl}}}{2\\Delta t}$"
+      },
+      "official_solution": "Đáp án đúng là: D\nBiểu thức tốc độ trung bình của phản ứng theo chất tham gia (có dấu trừ phía trước) và chất sản phẩm (kèm theo chia cho hệ số tỉ lượng 2 của HCl):\n$$\\bar{v} = -\\frac{\\Delta C_{\\text{H}_2}}{\\Delta t} = -\\frac{\\Delta C_{\\text{Cl}_2}}{\\Delta t} = \\frac{1}{2} \\frac{\\Delta C_{\\text{HCl}}}{\\Delta t}$$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Biểu thức tốc độ trung bình của phản ứng hóa học",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: $\\bar{v} = \\frac{-\\Delta C_{\\text{H}_2}}{\\Delta t} = \\frac{-\\Delta C_{\\text{Cl}_2}}{\\Delta t} = \\frac{\\Delta C_{\\text{HCl}}}{2\\Delta t}$",
+      "explanation": "Tốc độ trung bình của phản ứng được xác định qua độ giảm nồng độ chất phản ứng (thêm dấu âm) hoặc độ tăng nồng độ chất sản phẩm, chia cho hệ số tỉ lượng tương ứng trong phương trình hóa học. Với phản ứng $\\text{H}_2 + \\text{Cl}_2 \\rightarrow 2\\text{HCl}$, hệ số của HCl là 2 nên mẫu số có $2\\Delta t$.",
+      "common_pitfalls": "Quên dấu trừ trước biểu thức tính theo chất đầu (vì $\\Delta C < 0$) hoặc quên chia cho hệ số tỉ lượng của sản phẩm."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_002",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-2-trang-53-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong dung dịch phản ứng thủy phân ethyl acetate ($\\text{CH}_3\\text{COOC}_2\\text{H}_5$) có xúc tác acid vô cơ ($\\text{HCl}$) xảy ra như sau:\n$$\\text{CH}_3\\text{COOC}_2\\text{H}_5 + \\text{H}_2\\text{O} \\xrightarrow{\\text{HCl},\\, t^\\circ} \\text{CH}_3\\text{COOH} + \\text{C}_2\\text{H}_5\\text{OH}$$\nPhát biểu nào sau đây đúng?",
+      "options": {
+        "A": "Nồng độ acid tăng dần theo thời gian.",
+        "B": "Thời điểm ban đầu, nồng độ acid trong bình phản ứng bằng 0.",
+        "C": "Tỉ lệ mol giữa chất đầu và sản phẩm luôn bằng 1.",
+        "D": "HCl chuyển hóa dần thành $\\text{CH}_3\\text{COOH}$ nên nồng độ HCl giảm dần theo thời gian."
+      },
+      "official_solution": "Đáp án đúng là: A\nA đúng vì trong quá trình phản ứng tạo thêm acid CH3COOH làm tổng nồng độ acid tăng dần theo thời gian.\nB sai vì ban đầu đã có dung dịch xúc tác HCl nên nồng độ acid khác 0.\nC sai vì tỉ lệ mol chỉ bằng 1 khi phản ứng xảy ra hoàn toàn 100%.\nD sai vì HCl đóng vai trò chất xúc tác, không bị tiêu hao sau phản ứng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bản chất của phản ứng có xúc tác và sự biến thiên nồng độ các chất theo thời gian",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Nồng độ acid tăng dần theo thời gian.",
+      "explanation": "Ban đầu trong bình đã có acid vô cơ HCl làm xúc tác. Khi phản ứng thủy phân este diễn ra, acid hữu cơ $\\text{CH}_3\\text{COOH}$ được tạo thành liên tục làm tăng tổng nồng độ acid trong hệ phản ứng. Chất xúc tác HCl không bị tiêu hao hay biến đổi thành chất khác.",
+      "common_pitfalls": "Nhầm tưởng HCl phản ứng bị tiêu hao hoặc không tính nồng độ của acid hữu cơ mới sinh ra."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_003",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-3-trang-53-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Sục khí $\\text{CO}_2$ vào bình chứa dung dịch $\\text{Na}_2\\text{CO}_3$.\na) Phản ứng xảy ra là phản ứng đồng thể hay dị thể? Giải thích.\nb) Để tăng tốc độ phản ứng ta nên khuấy đều hay để yên bình chứa? Giải thích.",
+      "official_solution": "a) Phản ứng xảy ra giữa pha khí (CO2) và pha lỏng (dung dịch Na2CO3) là phản ứng dị thể vì các chất phản ứng ở hai pha khác nhau.\nb) Để tăng tốc độ phản ứng ta nên khuấy đều. Khi khuấy đều, diện tích tiếp xúc giữa pha khí CO2 và dung dịch Na2CO3 tăng lên, đồng thời tăng sự phân tán của khí vào chất lỏng giúp các hạt va chạm hiệu quả hơn, làm tăng tốc độ phản ứng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khái niệm phản ứng đồng thể - dị thể và ảnh hưởng của diện tích tiếp xúc / khuấy trộn đến tốc độ phản ứng",
+      "final_answer": "$a)$ Phản ứng dị thể (khí - lỏng); $b)$ Nên khuấy đều vì làm tăng diện tích bề mặt tiếp xúc và tăng tần số va chạm hiệu quả giữa các chất phản ứng.",
+      "strategy_steps": [
+        "Xác định trạng thái của các chất tham gia phản ứng để phân loại phản ứng đồng thể hay dị thể.",
+        "Phân tích tác dụng của việc khuấy trộn đối với sự tiếp xúc giữa hai pha khí và lỏng."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Xác định đúng phản ứng là phản ứng dị thể do CO2 ở pha khí và Na2CO3 ở pha lỏng (dung dịch)"
+            },
+            {
+              "step_description": "Ý b: Đưa ra lựa chọn đúng (nên khuấy đều bình chứa)"
+            },
+            {
+              "step_description": "Ý b: Giải thích khoa học: khuấy đều giúp phân tán bọt khí, tăng diện tích tiếp xúc giữa hai pha và tăng va chạm hiệu quả"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm phản ứng hòa tan khí trong chất lỏng là phản ứng đồng thể."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_004",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-4-trang-54-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các phản ứng hóa học sau:\na) $\\text{Fe}_3\\text{O}_4(s) + 4\\text{CO}(g) \\rightarrow 3\\text{Fe}(s) + 4\\text{CO}_2(g)$\nb) $2\\text{NO}_2(g) \\rightarrow 2\\text{NO}(g) + \\text{O}_2(g)$\nc) $2\\text{Al}(s) + 3\\text{H}_2\\text{SO}_4(aq) \\rightarrow \\text{Al}_2(\\text{SO}_4)_3(aq) + 3\\text{H}_2(g)$\nd) $\\text{AgNO}_3(aq) + \\text{NaCl}(aq) \\rightarrow \\text{AgCl}(s) + \\text{NaNO}_3(aq)$\nPhản ứng nào là phản ứng đồng thể, phản ứng nào là phản ứng dị thể?",
+      "official_solution": "- Phản ứng đồng thể là phản ứng mà các chất phản ứng đều ở cùng một pha (pha khí hoặc pha lỏng đồng nhất):\n+ Phản ứng (b): Các chất phản ứng đều ở pha khí.\n+ Phản ứng (d): Các chất phản ứng ban đầu đều ở dạng dung dịch (pha lỏng).\n- Phản ứng dị thể là phản ứng mà các chất phản ứng ở các pha khác nhau:\n+ Phản ứng (a): Fe3O4 ở pha rắn, CO ở pha khí.\n+ Phản ứng (c): Al ở pha rắn, dung dịch H2SO4 ở pha lỏng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân loại phản ứng đồng thể và dị thể dựa vào pha của các chất phản ứng",
+      "final_answer": "Phản ứng đồng thể: $(b)$ và $(d)$; Phản ứng dị thể: $(a)$ và $(c)$.",
+      "strategy_steps": [
+        "Xét trạng thái tồn tại (pha rắn, lỏng, khí, dung dịch) của các chất tham gia phản ứng.",
+        "Phân loại: nếu các chất phản ứng cùng pha là đồng thể; nếu khác pha là dị thể."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Xác định đúng phản ứng đồng thể là (b) (cùng pha khí) và (d) (các chất phản ứng cùng ở pha dung dịch lỏng)"
+            },
+            {
+              "step_description": "Xác định đúng phản ứng dị thể là (a) (rắn - khí) và (c) (rắn - dung dịch lỏng)"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhìn vào sản phẩm kết tủa (AgCl ở phản ứng d) mà kết luận nhầm là phản ứng dị thể (chỉ xét pha của các chất phản ứng)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_005",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-5-trang-54-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho bột Fe vào dung dịch HCl loãng. Sau đó đun nóng hỗn hợp này. Phát biểu nào sau đây không đúng?",
+      "options": {
+        "A": "Bọt khí thoát ra nhanh hơn.",
+        "B": "Bột sắt tan nhanh hơn.",
+        "C": "Nồng độ ion $\\text{Cl}^-$ trong dung dịch tăng lên.",
+        "D": "Tốc độ phản ứng tăng lên."
+      },
+      "official_solution": "Đáp án đúng là: C\nPhản ứng: Fe + 2HCl -> FeCl2 + H2\nKhi đun nóng (tăng nhiệt độ), tốc độ phản ứng tăng lên làm bột sắt tan nhanh hơn và bọt khí H2 thoát ra nhanh hơn (A, B, D đúng).\nNồng độ ion Cl- không bị biến đổi vì ion Cl- không tham gia phản ứng tạo khí hay kết tủa (C không đúng)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ảnh hưởng của nhiệt độ đến tốc độ phản ứng và sự biến thiên các ion trong dung dịch",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Nồng độ ion $\\text{Cl}^-$ trong dung dịch tăng lên.",
+      "explanation": "Khi tăng nhiệt độ, tốc độ phản ứng giữa kim loại và acid tăng lên (Fe tan nhanh hơn, khí $\\text{H}_2$ thoát ra nhanh hơn). Ion $\\text{Cl}^-$ đóng vai trò ion đối không tham gia phản ứng chuyển hóa nên lượng ion $\\text{Cl}^-$ không đổi, thể tích dung dịch gần như không đổi nên nồng độ $\\text{Cl}^-$ không tăng.",
+      "common_pitfalls": "Nghĩ rằng tạo thành muối $\\text{FeCl}_2$ thì nồng độ ion $\\text{Cl}^-$ phải tăng lên."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_006",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-6-trang-54-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho phản ứng hóa học xảy ra trong pha khí sau:\n$$\\text{N}_2 + 3\\text{H}_2 \\rightarrow 2\\text{NH}_3$$\nTốc độ của phản ứng trên sẽ tăng khi",
+      "options": {
+        "A": "tăng thể tích của bình phản ứng.",
+        "B": "giảm áp suất của hệ phản ứng.",
+        "C": "giảm nhiệt độ của hệ phản ứng.",
+        "D": "tăng áp suất của hệ phản ứng."
+      },
+      "official_solution": "Đáp án đúng là: D\nĐối với phản ứng có sự tham gia của chất khí, khi tăng áp suất (hoặc giảm thể tích bình), nồng độ các chất khí tăng lên làm số va chạm hiệu quả tăng, dẫn đến tốc độ phản ứng tăng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ảnh hưởng của áp suất đến tốc độ phản ứng pha khí",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: tăng áp suất của hệ phản ứng.",
+      "explanation": "Khi tăng áp suất của hệ có chất khí, thể tích giảm làm nồng độ các chất phản ứng $\\text{N}_2$ và $\\text{H}_2$ tăng lên, mật độ các hạt va chạm tăng dẫn đến tốc độ phản ứng tăng.",
+      "common_pitfalls": "Nhầm lẫn việc tăng áp suất với giảm nồng độ khí hoặc tăng thể tích."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_007",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-7-trang-54-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho bột magnesium vào nước, phản ứng xảy ra rất chậm. Hãy nêu các cách làm tăng tốc độ phản ứng trên.",
+      "official_solution": "Các cách làm tăng tốc độ phản ứng giữa bột magnesium và nước:\n1. Đun nóng dung dịch (tăng nhiệt độ): Tăng năng lượng chuyển động của các phân tử, làm tăng số va chạm hiệu quả.\n2. Khuấy đều hỗn hợp: Tăng diện tích tiếp xúc và loại bỏ lớp màng Mg(OH)2 bám trên bề mặt hạt Mg.\n3. Thêm một lượng nhỏ chất acid (như giấm hoặc acid loãng) hoặc muối amoni: Làm tan màng thụ động Mg(OH)2 không tan bám trên bề mặt kim loại."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các yếu tố làm tăng tốc độ phản ứng (nhiệt độ, diện tích tiếp xúc, loại bỏ màng thụ động)",
+      "final_answer": "Đun nóng nước (tăng nhiệt độ); khuấy mạnh hỗn hợp; nghiền nhỏ bột magnesium hơn nữa; hoặc thêm chất hỗ trợ hòa tan màng $\\text{Mg(OH)}_2$.",
+      "strategy_steps": [
+        "Nêu yếu tố nhiệt độ: đun nóng nước.",
+        "Nêu yếu tố khuấy trộn và diện tích tiếp xúc.",
+        "Giải thích cơ chế màng hydroxide cản trở phản ứng."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Đề xuất được phương pháp đun nóng nước (tăng nhiệt độ) giúp các hạt chuyển động nhanh hơn"
+            },
+            {
+              "step_description": "Đề xuất khuấy trộn liên tục để tăng diện tích tiếp xúc và hạn chế lớp Mg(OH)2 bao bọc kim loại"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Chỉ nêu một cách duy nhất mà không giải thích cơ chế tăng tốc độ."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_008",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-8-trang-54-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho phản ứng hóa học sau: $\\text{Zn}(s) + \\text{H}_2\\text{SO}_4(aq) \\rightarrow \\text{ZnSO}_4(aq) + \\text{H}_2(g)$. Yếu tố nào sau đây không ảnh hưởng đến tốc độ của phản ứng trên?",
+      "options": {
+        "A": "Nhiệt độ của dung dịch.",
+        "B": "Nồng độ dung dịch acid.",
+        "C": "Thể tích dung dịch acid.",
+        "D": "Kích thước hạt kẽm."
+      },
+      "official_solution": "Đáp án đúng là: C\nTốc độ phản ứng phụ thuộc vào nồng độ chất phản ứng, nhiệt độ, diện tích bề mặt tiếp xúc (kích thước hạt kẽm) và chất xúc tác. Thể tích dung dịch acid không làm thay đổi nồng độ nên không ảnh hưởng đến tốc độ phản ứng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các yếu tố ảnh hưởng đến tốc độ phản ứng dị thể (rắn - lỏng)",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Thể tích dung dịch acid.",
+      "explanation": "Các yếu tố ảnh hưởng trực tiếp đến tốc độ phản ứng gồm nồng độ chất tan (B), nhiệt độ (A), diện tích tiếp xúc (D). Việc tăng hay giảm thể tích dung dịch khi giữ nguyên nồng độ không làm thay đổi tần số va chạm trên một đơn vị diện tích bề mặt kim loại, do đó không ảnh hưởng đến tốc độ phản ứng.",
+      "common_pitfalls": "Nhầm lẫn giữa thể tích dung dịch với nồng độ chất phản ứng."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_009",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-9-trang-54-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu nào sau đây là đúng về xúc tác?",
+      "options": {
+        "A": "Chất xúc tác làm tăng tốc độ phản ứng và bị tiêu hao sau phản ứng.",
+        "B": "Chất xúc tác làm tăng tốc độ phản ứng nhưng không bị biến đổi về lượng và chất sau phản ứng.",
+        "C": "Chất xúc tác làm thay đổi biến thiên enthalpy của phản ứng.",
+        "D": "Chất xúc tác làm chuyển dịch cân bằng hóa học theo chiều thuận."
+      },
+      "official_solution": "Đáp án đúng là: B\nTheo định nghĩa, chất xúc tác là chất làm tăng tốc độ của phản ứng hóa học nhưng không bị tiêu hao hay biến đổi về chất và lượng sau khi phản ứng kết thúc."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa và đặc điểm của chất xúc tác",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Chất xúc tác làm tăng tốc độ phản ứng nhưng không bị biến đổi về lượng và chất sau phản ứng.",
+      "explanation": "Chất xúc tác tham gia vào các giai đoạn trung gian làm giảm năng lượng hoạt hóa của phản ứng, qua đó làm tăng tốc độ phản ứng, nhưng sau chu trình phản ứng nó được tái tạo lại nguyên vẹn về chất và lượng. Chất xúc tác không làm thay đổi biến thiên enthalpy $\\Delta H$ của phản ứng.",
+      "common_pitfalls": "Nghĩ rằng chất xúc tác bị biến đổi thành chất khác sau phản ứng."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_010",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-10-trang-55-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho phản ứng thủy phân tinh bột có xúc tác là HCl. Phát biểu nào sau đây không đúng?",
+      "options": {
+        "A": "HCl không tác dụng với tinh bột trong quá trình phản ứng.",
+        "B": "Nếu nồng độ HCl tăng, tốc độ phản ứng tăng.",
+        "C": "Khi không có HCl, phản ứng thủy phân tinh bột vẫn xảy ra nhưng với tốc độ chậm.",
+        "D": "Nồng độ HCl không đổi sau phản ứng."
+      },
+      "official_solution": "Đáp án đúng là: A\nHCl đóng vai trò là chất xúc tác acid, ion H+ của acid tương tác trực tiếp với các liên kết glycoside trong phân tử tinh bột để tạo phức trung gian giúp bẻ gãy liên kết, sau đó giải phóng lại H+. Do đó nói HCl không tác dụng trong quá trình phản ứng là sai."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vai trò xúc tác acid đồng thể trong phản ứng thủy phân",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: HCl không tác dụng với tinh bột trong quá trình phản ứng.",
+      "explanation": "Chất xúc tác luôn tham gia trực tiếp vào cơ chế phản ứng (tạo hợp chất trung gian với chất phản ứng) để mở ra con đường phản ứng có năng lượng hoạt hóa thấp hơn, sau đó được tái tạo. Do đó phát biểu 'HCl không tác dụng với tinh bột trong quá trình phản ứng' là không chính xác.",
+      "common_pitfalls": "Hiểu nhầm 'chất xúc tác không đổi sau phản ứng' thành 'chất xúc tác hoàn toàn không tương tác hay tác dụng gì trong suốt phản ứng'."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_011",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-11-trang-55-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các phản ứng hóa học sau:\n(1) $\\text{FeCl}_3 + 3\\text{NaOH} \\rightarrow \\text{Fe(OH)}_3 \\downarrow + 3\\text{NaCl}$\n(2) $2\\text{H}_2 + \\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O}$\n(3) Gỉ sắt hình thành trên bề mặt thanh sắt để ngoài không khí ẩm.\n(4) Đốt cháy than trong không khí.\nSắp xếp các phản ứng trên theo chiều tăng dần của tốc độ phản ứng ở điều kiện thường và giải thích.",
+      "official_solution": "Sắp xếp theo thứ tự tốc độ phản ứng tăng dần:\nPhản ứng (3) < Phản ứng (2) < Phản ứng (4) < Phản ứng (1)\nGiải thích:\n- Phản ứng (3): Quá trình gỉ sắt xảy ra rất chậm, mất nhiều ngày đến nhiều tháng mới nhận thấy rõ.\n- Phản ứng (2): Ở điều kiện thường hỗn hợp H2 và O2 hầu như không phản ứng nếu không có tia lửa điện khơi mào (tốc độ vô cùng bé).\n- Phản ứng (4): Than cháy ở nhiệt độ cao diễn ra nhanh, tỏa nhiều nhiệt.\n- Phản ứng (1): Phản ứng trao đổi ion trong dung dịch xảy ra tức thời ngay khi tiếp xúc, kết tủa nâu đỏ xuất hiện ngay lập tức."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh tốc độ tương đối của các phản ứng hóa học khác nhau trong thực tế",
+      "final_answer": "Thứ tự tăng dần tốc độ: Gỉ sắt (3) < Hỗn hợp $\\text{H}_2 + \\text{O}_2$ ở điều kiện thường (2) < Đốt cháy than (4) < Phản ứng trao đổi ion tạo kết tủa (1).",
+      "strategy_steps": [
+        "Phân tích đặc điểm thời gian diễn ra của từng phản ứng (phản ứng tức thời, phản ứng cháy, phản ứng chậm hàng ngày/tháng).",
+        "Sắp xếp theo thứ tự tốc độ tăng dần và giải thích lý do."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Xác định đúng phản ứng trao đổi ion trong dung dịch (1) có tốc độ nhanh nhất (xảy ra tức thời)"
+            },
+            {
+              "step_description": "Xác định đúng quá trình gỉ sắt (3) diễn ra rất chậm"
+            },
+            {
+              "step_description": "Xếp đúng thứ tự tăng dần tốc độ: (3) < (2) < (4) < (1) kèm lời giải thích hợp lý"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm lẫn phản ứng nổ giữa H2 và O2 khi có tia lửa điện với tốc độ ở điều kiện thường không có mồi lửa."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_012",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-12-trang-55-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Thả 1 mảnh magnesium có khối lượng $0,1\\text{ g}$ vào dung dịch $\\text{HCl}$ loãng. Sau 5 giây thấy mảnh magnesium tan hết. Hãy tính tốc độ trung bình của phản ứng hòa tan magnesium theo đơn vị mol/s.",
+      "official_solution": "Số mol magnesium tham gia phản ứng:\n$$n_{\\text{Mg}} = \\frac{0,1}{24} \\approx 4,17 \\times 10^{-3}\\text{ mol}$$\nThời gian phản ứng: $\\Delta t = 5\\text{ s}$.\nTốc độ trung bình của phản ứng theo lượng chất tan:\n$$\\bar{v} = \\frac{\\Delta n}{\\Delta t} = \\frac{4,17 \\times 10^{-3}}{5} \\approx 8,33 \\times 10^{-4}\\text{ mol/s}$$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính tốc độ trung bình của phản ứng theo độ biến thiên lượng chất theo thời gian",
+      "final_answer": "$\\bar{v} \\approx 8,33 \\times 10^{-4}\\text{ mol/s}$",
+      "strategy_steps": [
+        "Tính số mol Mg từ khối lượng m = 0,1 g và M = 24 g/mol.",
+        "Áp dụng công thức v = Delta n / Delta t với Delta t = 5 s.",
+        "Tính toán và kết luận giá trị kèm đơn vị mol/s."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Tính đúng số mol Mg: n_Mg = 0,1 / 24 mol (hoặc ≈ 4,167 * 10^-3 mol)"
+            },
+            {
+              "step_description": "Áp dụng đúng công thức tốc độ trung bình: v = Delta n / Delta t"
+            },
+            {
+              "step_description": "Tính chính xác kết quả v ≈ 8,33 * 10^-4 mol/s"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Để nguyên khối lượng gam tính ra đơn vị g/s thay vì mol/s theo yêu cầu đề bài; chia nhầm khối lượng mol của Mg."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_013",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-13-trang-55-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong một thí nghiệm, người ta đo được tốc độ trung bình của phản ứng của zinc (dạng bột) với dung dịch $\\text{H}_2\\text{SO}_4$ loãng là $0,005\\text{ mol/s}$.\nNếu ban đầu cho $0,4\\text{ mol}$ zinc (dạng bột) vào dung dịch $\\text{H}_2\\text{SO}_4$ loãng dư, hỏi sau bao lâu thì lượng zinc chỉ còn lại một nửa?",
+      "official_solution": "Lượng zinc ban đầu: $n_0 = 0,4\\text{ mol}$.\nLượng zinc còn lại một nửa: $n_1 = 0,2\\text{ mol}$.\nSố mol zinc đã phản ứng:\n$$\\Delta n = n_0 - n_1 = 0,4 - 0,2 = 0,2\\text{ mol}$$\nThời gian cần thiết để phản ứng hết 0,2 mol zinc là:\n$$\\Delta t = \\frac{\\Delta n}{\\bar{v}} = \\frac{0,2}{0,005} = 40\\text{ s}$$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính thời gian phản ứng dựa vào lượng chất biến đổi và tốc độ phản ứng trung bình",
+      "final_answer": "Thời gian cần thiết là $40\\text{ s}$.",
+      "strategy_steps": [
+        "Xác định lượng mol zinc đã tham gia phản ứng (một nửa lượng ban đầu: 0,2 mol).",
+        "Áp dụng công thức liên hệ giữa tốc độ, độ biến thiên số mol và thời gian: Delta t = Delta n / v.",
+        "Tính ra thời gian Delta t và ghi rõ đơn vị giây."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Tính đúng lượng mol zinc đã phản ứng: Delta n = 0,2 mol"
+            },
+            {
+              "step_description": "Thiết lập đúng công thức: Delta t = Delta n / v"
+            },
+            {
+              "step_description": "Tính đúng thời gian: Delta t = 0,2 / 0,005 = 40 s"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Lấy toàn bộ lượng 0,4 mol tính thời gian dẫn đến kết quả 80 s thay vì thời gian tiêu hao một nửa."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_014",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-14-trang-55-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Xét phản ứng: $3\\text{O}_2(g) \\rightarrow 2\\text{O}_3(g)$.\nNồng độ ban đầu của oxygen là $0,024\\text{ M}$. Sau 5 giây nồng độ của oxygen còn lại là $0,020\\text{ M}$. Tính tốc độ trung bình của phản ứng trong khoảng thời gian trên.",
+      "official_solution": "Độ biến thiên nồng độ của oxygen trong 5 giây:\n$$\\Delta C_{\\text{O}_2} = C_t - C_0 = 0,020 - 0,024 = -0,004\\text{ M}$$\nThời gian: $\\Delta t = 5\\text{ s}$.\nTốc độ trung bình của phản ứng tính theo chất tham gia O2 (chia cho hệ số tỉ lượng 3):\n$$\\bar{v} = -\\frac{1}{3} \\frac{\\Delta C_{\\text{O}_2}}{\\Delta t} = -\\frac{1}{3} \\frac{-0,004}{5} = \\frac{0,004}{15} \\approx 2,67 \\times 10^{-4}\\text{ mol/(L.s)}$$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính tốc độ trung bình của phản ứng có kèm theo hệ số tỉ lượng của chất phản ứng",
+      "final_answer": "$\\bar{v} \\approx 2,67 \\times 10^{-4}\\text{ mol/(L.s)}$ (hoặc $\\text{M/s}$)",
+      "strategy_steps": [
+        "Tính độ giảm nồng độ của oxygen: Delta C = 0,004 M.",
+        "Áp dụng biểu thức tốc độ trung bình có chia hệ số tỉ lượng 3 của O2: v = -Delta C / (3 * Delta t).",
+        "Tính toán kết quả chính xác kèm đơn vị."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Tính đúng độ biến thiên nồng độ oxygen: |Delta C| = 0,004 M"
+            },
+            {
+              "step_description": "Áp dụng đúng công thức tốc độ phản ứng chia cho hệ số 3 của O2: v = 0,004 / (3 * 5)"
+            },
+            {
+              "step_description": "Tính chính xác kết quả v ≈ 2,67 * 10^-4 mol/(L.s)"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên chia cho hệ số tỉ lượng 3 của oxygen, ra kết quả sai $8 \\times 10^{-4}\\text{ mol/(L.s)}$."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_015",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-15-trang-55-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các phản ứng hóa học sau:\na) $\\text{CH}_3\\text{COOC}_2\\text{H}_5(l) + \\text{H}_2\\text{O}(l) \\xrightarrow{\\text{H}^+,\\, t^\\circ} \\text{CH}_3\\text{COOH}(l) + \\text{C}_2\\text{H}_5\\text{OH}(l)$\nb) $2\\text{SO}_2(g) + \\text{O}_2(g) \\xrightarrow{\\text{V}_2\\text{O}_5,\\, t^\\circ} 2\\text{SO}_3(g)$\nc) $2\\text{H}_2\\text{O}_2(aq) \\xrightarrow{\\text{MnO}_2} 2\\text{H}_2\\text{O}(l) + \\text{O}_2(g)$\nChỉ rõ chất xúc tác trong mỗi phản ứng và cho biết đó là xúc tác đồng thể hay dị thể.",
+      "official_solution": "Chất xúc tác và loại xúc tác trong từng phản ứng:\na) Chất xúc tác là ion $\\text{H}^+$ (acid vô cơ). Các chất phản ứng và chất xúc tác đều ở pha lỏng $\\Rightarrow$ Xúc tác đồng thể.\nb) Chất xúc tác là $\\text{V}_2\\text{O}_5$ (chất rắn), các chất phản ứng ở pha khí $\\Rightarrow$ Xúc tác dị thể.\nc) Chất xúc tác là $\\text{MnO}_2$ (chất rắn), chất phản ứng ở pha lỏng (dung dịch) $\\Rightarrow$ Xúc tác dị thể."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân biệt xúc tác đồng thể và xúc tác dị thể",
+      "final_answer": "$a)$ Xúc tác $\\text{H}^+$: xúc tác đồng thể; $b)$ Xúc tác $\\text{V}_2\\text{O}_5$: xúc tác dị thể; $c)$ Xúc tác $\\text{MnO}_2$: xúc tác dị thể.",
+      "strategy_steps": [
+        "Xác định chất xúc tác ghi trên mũi tên phản ứng.",
+        "So sánh pha của chất xúc tác với pha của các chất phản ứng để phân loại đồng thể hay dị thể."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Chỉ đúng xúc tác H^+ ở phản ứng (a) là xúc tác đồng thể vì cùng ở pha lỏng"
+            },
+            {
+              "step_description": "Chỉ đúng xúc tác V2O5 ở phản ứng (b) là xúc tác dị thể (xúc tác rắn, phản ứng khí)"
+            },
+            {
+              "step_description": "Chỉ đúng xúc tác MnO2 ở phản ứng (c) là xúc tác dị thể (xúc tác rắn, phản ứng lỏng)"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm xúc tác MnO2 trong dung dịch lỏng là xúc tác đồng thể do không chú ý MnO2 là chất rắn không tan."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_016",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-16-trang-56-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Thực hiện hai thí nghiệm của cùng một lượng $\\text{CaCO}_3$ với dung dịch $\\text{HCl}$ (dư) có nồng độ khác nhau. Thể tích khí $\\text{CO}_2$ thoát ra theo thời gian được ghi lại trên đồ thị gồm hai đường (1) và (2), trong đó đường (1) có độ dốc lớn hơn và đạt thể tích khí cực đại sớm hơn đường (2).\nPhản ứng nào đã dùng $\\text{HCl}$ với nồng độ cao hơn? Giải thích.",
+      "official_solution": "Thí nghiệm tương ứng với đường (1) đã dùng dung dịch HCl có nồng độ cao hơn.\nGiải thích:\n- Đường (1) có độ dốc lớn hơn và đạt đến trạng thái kết thúc phản ứng (thể tích CO2 không đổi) trong thời gian ngắn hơn đường (2), chứng tỏ tốc độ phản ứng ở thí nghiệm (1) lớn hơn thí nghiệm (2).\n- Vì lượng CaCO3 như nhau và HCl đều dư, yếu tố làm tăng tốc độ phản ứng ở thí nghiệm (1) chính là nồng độ dung dịch HCl cao hơn (nồng độ chất phản ứng lớn hơn làm tăng số va chạm hiệu quả giữa các ion H+ và bề mặt CaCO3)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân tích đồ thị biến thiên thể tích khí theo thời gian để so sánh nồng độ và tốc độ phản ứng",
+      "final_answer": "Thí nghiệm (1) dùng $\\text{HCl}$ có nồng độ cao hơn do tốc độ phản ứng lớn hơn (đồ thị có độ dốc cao hơn và đạt cực đại sớm hơn).",
+      "strategy_steps": [
+        "Đọc đồ thị: nhận diện đường (1) có tốc độ thoát khí lớn hơn và kết thúc sớm hơn.",
+        "Liên hệ tốc độ phản ứng với nồng độ chất phản ứng để đưa ra kết luận."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Chỉ ra đường (1) có độ dốc lớn hơn, đạt thể tích khí tối đa trong thời gian ngắn hơn thí nghiệm (2)"
+            },
+            {
+              "step_description": "Kết luận chính xác thí nghiệm (1) sử dụng dung dịch HCl có nồng độ cao hơn"
+            },
+            {
+              "step_description": "Giải thích cơ chế: nồng độ HCl cao hơn làm tăng số va chạm hiệu quả dẫn đến tốc độ phản ứng lớn hơn"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nghĩ rằng thể tích khí cuối cùng bằng nhau thì nồng độ acid ban đầu phải như nhau (bỏ qua yếu tố acid dùng dư)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_017",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-17-trang-56-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các phản ứng hóa học sau:\n(a) $\\text{H}_2\\text{O}_2 \\rightarrow \\text{H}_2\\text{O} + \\frac{1}{2}\\text{O}_2$\n(b) $2\\text{KClO}_3 \\rightarrow 2\\text{KCl} + 3\\text{O}_2$\nNgười ta thường dùng chất nào để làm tăng tốc độ của các phản ứng trên? Chất đó đóng vai trò gì?",
+      "official_solution": "Người ta thường dùng chất xúc tác manganese dioxide ($\\text{MnO}_2$) để làm tăng tốc độ của cả hai phản ứng trên.\n- Ở phản ứng (a): $\\text{MnO}_2$ xúc tác cho sự phân hủy dung dịch $\\text{H}_2\\text{O}_2$ ngay ở nhiệt độ thường.\n- Ở phản ứng (b): $\\text{MnO}_2$ làm giảm nhiệt độ nhiệt phân $\\text{KClO}_3$ và làm phản ứng giải phóng $\\text{O}_2$ diễn ra nhanh hơn nhiều.\nChất $\\text{MnO}_2$ đóng vai trò là chất xúc tác dị thể (không bị tiêu hao sau phản ứng)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng của chất xúc tác $\\text{MnO}_2$ trong điều chế oxygen phòng thí nghiệm",
+      "final_answer": "Dùng $\\text{MnO}_2$; đóng vai trò là chất xúc tác.",
+      "strategy_steps": [
+        "Xác định chất xúc tác thông dụng cho phản ứng phân hủy H2O2 và KClO3 là MnO2.",
+        "Nêu rõ vai trò của chất xúc tác trong việc làm tăng tốc độ phản ứng."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Nêu đúng tên hoặc công thức hóa học của chất xúc tác là manganese dioxide (MnO2)"
+            },
+            {
+              "step_description": "Nêu đúng vai trò: đóng vai trò là chất xúc tác (làm tăng tốc độ phản ứng mà không bị tiêu hao)"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm MnO2 là chất tham gia phản ứng bị tiêu hao."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_018",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-18-trang-56-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cách làm nào sau đây sẽ làm củ khoai tây nhanh chín nhất?",
+      "options": {
+        "A": "Luộc nguyên củ khoai trong nước sôi ở điều kiện thường.",
+        "B": "Nướng nguyên củ khoai trong lò nướng ở $150^\\circ\\text{C}$.",
+        "C": "Cắt nhỏ củ khoai thành từng lát mỏng và chiên trong dầu sôi.",
+        "D": "Hấp nguyên củ khoai trong nồi cơm điện."
+      },
+      "official_solution": "Đáp án đúng là: C\nCắt nhỏ củ khoai làm tăng diện tích bề mặt tiếp xúc với nhiệt độ và dầu sôi có nhiệt độ sôi cao hơn nhiều so với nước sôi (trên 180 - 200 °C), kết hợp cả hai yếu tố nhiệt độ cao và diện tích tiếp xúc lớn giúp khoai chín nhanh nhất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vận dụng yếu tố nhiệt độ và diện tích tiếp xúc trong đời sống hàng ngày",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Cắt nhỏ củ khoai thành từng lát mỏng và chiên trong dầu sôi.",
+      "explanation": "Tốc độ chín của thực phẩm tăng khi tăng diện tích tiếp xúc (cắt lát mỏng) và tăng nhiệt độ môi trường truyền nhiệt (dầu sôi có nhiệt độ $180 - 200^\\circ\\text{C}$, cao hơn nước sôi ở $100^\\circ\\text{C}$).",
+      "common_pitfalls": "Nghĩ rằng nướng nguyên củ ở 150 °C nhanh hơn chiên lát mỏng trong dầu sôi."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_019",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-19-trang-56-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Các nhà khảo cổ thường tìm được xác các loài động thực vật thời tiền sử nguyên vẹn trong băng. Hãy giải thích tại sao băng lại giúp bảo quản xác động thực vật.",
+      "official_solution": "Giải thích:\n- Băng có nhiệt độ rất thấp ($0^\\circ\\text{C}$ hoặc âm hàng chục độ C).\n- Theo quy luật ảnh hưởng của nhiệt độ đến tốc độ phản ứng, khi nhiệt độ giảm thì tốc độ của các phản ứng hóa sinh, phản ứng phân hủy hữu cơ và sự phát triển của vi sinh vật gây thối rữa bị ức chế mạnh hoặc diễn ra với tốc độ vô cùng chậm.\n- Do đó, xác động thực vật được giữ gần như nguyên vẹn sau hàng ngàn đến hàng triệu năm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng yếu tố nhiệt độ thấp làm giảm tốc độ phản ứng phân hủy sinh học",
+      "final_answer": "Ở nhiệt độ thấp của băng, tốc độ các phản ứng phân hủy hóa sinh và hoạt động của vi sinh vật xảy ra cực kì chậm, giúp bảo quản xác động thực vật nguyên vẹn.",
+      "strategy_steps": [
+        "Nêu đặc điểm nhiệt độ thấp của môi trường băng tuyết.",
+        "Vận dụng nguyên lý: nhiệt độ thấp làm giảm tốc độ phản ứng phân hủy và ức chế vi sinh vật."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Nêu được môi trường băng có nhiệt độ thấp (dưới hoặc bằng 0 °C)"
+            },
+            {
+              "step_description": "Giải thích rõ: nhiệt độ thấp làm tốc độ các phản ứng phân hủy hữu cơ và trao đổi chất của vi khuẩn giảm mạnh, gần như ngừng trệ"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Chỉ nêu do đóng băng cứng lại mà không giải thích dưới góc độ tốc độ phản ứng hóa sinh phụ thuộc vào nhiệt độ."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_020",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-20-trang-56-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "NOCl là chất khí độc, sinh ra do sự phân hủy nước cường toan (hỗn hợp $\\text{HNO}_3$ và $\\text{HCl}$ có tỉ lệ mol $1 : 3$). NOCl có tính oxi hóa mạnh, ở nhiệt độ cao bị phân hủy theo phản ứng hóa học sau:\n$$2\\text{NOCl} \\rightarrow 2\\text{NO} + \\text{Cl}_2$$\nTốc độ phản ứng ở $70^\\circ\\text{C}$ là $2 \\times 10^{-7}\\text{ mol/(L.s)}$ và ở $80^\\circ\\text{C}$ là $4,5 \\times 10^{-7}\\text{ mol/(L.s)}$.\na) Tính hệ số nhiệt độ $\\gamma$ của phản ứng.\nb) Dự đoán tốc độ phản ứng ở $60^\\circ\\text{C}$.",
+      "official_solution": "a) Hệ số nhiệt độ Van 't Hoff $\\gamma$ của phản ứng:\n$$\\gamma = \\frac{v_{T+10}}{v_T} = \\frac{v_{80^\\circ\\text{C}}}{v_{70^\\circ\\text{C}}} = \\frac{4,5 \\times 10^{-7}}{2 \\times 10^{-7}} = 2,25$$\nb) Tốc độ phản ứng ở $60^\\circ\\text{C}$:\nVì $70^\\circ\\text{C} - 60^\\circ\\text{C} = 10^\\circ\\text{C}$ nên:\n$$v_{60^\\circ\\text{C}} = \\frac{v_{70^\\circ\\text{C}}}{\\gamma} = \\frac{2 \\times 10^{-7}}{2,25} \\approx 8,89 \\times 10^{-8}\\text{ mol/(L.s)}$$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc Van 't Hoff về ảnh hưởng của nhiệt độ đến tốc độ phản ứng hóa học",
+      "final_answer": "$a)$ $\\gamma = 2,25$; $b)$ $v_{60^\\circ\\text{C}} \\approx 8,89 \\times 10^{-8}\\text{ mol/(L.s)}$",
+      "strategy_steps": [
+        "Áp dụng quy tắc Van 't Hoff: gamma = v_(T+10) / v_T để tính hệ số nhiệt độ.",
+        "Từ hệ số gamma, tính tốc độ phản ứng ở nhiệt độ thấp hơn 10 °C: v_(T-10) = v_T / gamma."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Thiết lập đúng tỉ số gamma = v(80 °C) / v(70 °C) và tính đúng gamma = 2,25"
+            },
+            {
+              "step_description": "Ý b: Thiết lập đúng biểu thức v(60 °C) = v(70 °C) / gamma"
+            },
+            {
+              "step_description": "Ý b: Tính chính xác v(60 °C) ≈ 8,89 * 10^-8 mol/(L.s)"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhân gamma thay vì chia khi nhiệt độ giảm từ 70 °C xuống 60 °C."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_021",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-21-trang-56-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Khi thắng đường để làm caramen hoặc nước hàng, ta thường dùng đường kính chứ không dùng đường phèn. Giải thích.",
+      "official_solution": "Giải thích:\n- Đường kính và đường phèn đều có thành phần chính là sucrose (C12H22O11).\n- Đường kính có kích thước hạt nhỏ hơn đường phèn rất nhiều nên diện tích bề mặt tiếp xúc với nhiệt lớn hơn nhiều.\n- Diện tích bề mặt tiếp xúc lớn hơn giúp quá trình truyền nhiệt diễn ra nhanh và đồng đều hơn, làm tăng tốc độ phản ứng nhiệt phân tạo caramen (nước hàng), giúp tiết kiệm thời gian và tránh bị cháy cục bộ như khi đun đường phèn cục to."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ảnh hưởng của kích thước hạt (diện tích bề mặt tiếp xúc) đến tốc độ phản ứng",
+      "final_answer": "Đường kính có kích thước hạt nhỏ hơn nên diện tích bề mặt tiếp xúc lớn hơn nhiều so với đường phèn, giúp phản ứng nhiệt phân tạo caramen diễn ra nhanh và đều hơn.",
+      "strategy_steps": [
+        "So sánh kích thước hạt và diện tích bề mặt tiếp xúc giữa đường kính và đường phèn.",
+        "Vận dụng yếu tố diện tích bề mặt tiếp xúc giải thích tốc độ phản ứng nhiệt phân tạo caramen."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Chỉ ra đường kính có kích thước hạt nhỏ hơn nhiều so với đường phèn"
+            },
+            {
+              "step_description": "Nêu rõ diện tích bề mặt tiếp xúc của đường kính lớn hơn"
+            },
+            {
+              "step_description": "Kết luận diện tích bề mặt lớn làm tăng tốc độ phản ứng nhiệt phân chuyển hóa thành caramen nhanh và đều"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nghĩ rằng đường kính và đường phèn có cấu tạo hóa học khác nhau."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_022",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-22-trang-57-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Khi dùng $\\text{MnO}_2$ làm xúc tác trong phản ứng phân hủy $\\text{H}_2\\text{O}_2$, tại sao ta cần dùng $\\text{MnO}_2$ ở dạng bột chứ không dùng ở dạng viên?",
+      "official_solution": "Giải thích:\n- Phản ứng phân hủy $\\text{H}_2\\text{O}_2$ xúc tác bởi $\\text{MnO}_2$ là phản ứng có xúc tác dị thể (xúc tác rắn trong pha lỏng dung dịch).\n- Phản ứng xúc tác dị thể diễn ra chủ yếu trên bề mặt của chất xúc tác.\n- Khi dùng $\\text{MnO}_2$ ở dạng bột, diện tích bề mặt tiếp xúc giữa chất xúc tác và các phân tử $\\text{H}_2\\text{O}_2$ lớn hơn rất nhiều so với dạng viên, làm tăng số lượng tâm hoạt tính tiếp xúc, giúp tăng hiệu quả xúc tác và làm phản ứng phân hủy xảy ra nhanh hơn nhiều."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ảnh hưởng của diện tích bề mặt tiếp xúc của chất xúc tác dị thể đến tốc độ phản ứng",
+      "final_answer": "Dùng $\\text{MnO}_2$ dạng bột vì có diện tích bề mặt tiếp xúc lớn hơn nhiều so với dạng viên, tạo ra nhiều tâm hoạt tính xúc tác giúp phản ứng phân hủy diễn ra nhanh hơn.",
+      "strategy_steps": [
+        "Xác định đây là quá trình xúc tác dị thể xảy ra trên bề mặt chất rắn.",
+        "So sánh diện tích bề mặt của dạng bột và dạng viên.",
+        "Kết luận dạng bột có diện tích bề mặt tiếp xúc lớn làm tăng tốc độ phản ứng."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Nêu được cơ chế phản ứng xúc tác dị thể xảy ra trên bề mặt chất xúc tác MnO2"
+            },
+            {
+              "step_description": "Chỉ ra dạng bột có diện tích bề mặt tiếp xúc lớn hơn dạng viên rất nhiều"
+            },
+            {
+              "step_description": "Kết luận diện tích tiếp xúc lớn làm tăng tần số va chạm với phân tử H2O2 giúp phản ứng nhanh hơn"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Không liên hệ giữa dạng bột với diện tích bề mặt tiếp xúc của xúc tác dị thể."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_023",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-23-trang-57-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong công nghiệp, vôi sống được sản xuất bằng cách nung đá vôi theo phản ứng hóa học sau:\n$$\\text{CaCO}_3(s) \\xrightarrow{t^\\circ} \\text{CaO}(s) + \\text{CO}_2(g)$$\nĐể tăng tốc độ phản ứng nung vôi, người ta thường đập nhỏ đá vôi trước khi nung và duy trì nhiệt độ lò nung ở khoảng $900 - 1\\ 000^\\circ\\text{C}$. Giải thích cơ sở khoa học của các biện pháp trên.",
+      "official_solution": "Cơ sở khoa học của các biện pháp:\n1. Đập nhỏ đá vôi trước khi đưa vào lò:\n- Làm tăng diện tích bề mặt tiếp xúc của đá vôi với nhiệt và khí nóng trong lò.\n- Diện tích tiếp xúc tăng làm tốc độ truyền nhiệt và tốc độ phản ứng phân hủy tăng lên, đá vôi phân hủy nhanh và đều từ ngoài vào trong.\n2. Duy trì nhiệt độ lò ở $900 - 1\\ 000^\\circ\\text{C}$:\n- Phản ứng nhiệt phân đá vôi là phản ứng thu nhiệt mạnh ($\\Delta H > 0$).\n- Nhiệt độ cao cung cấp năng lượng hoạt hóa, làm tăng số va chạm hiệu quả giữa các phân tử, làm tăng tốc độ phản ứng phân hủy.\n- Nhiệt độ $900 - 1\\ 000^\\circ\\text{C}$ là nhiệt độ tối ưu đảm bảo phản ứng xảy ra nhanh mà không làm hỏng vật liệu xây lò hoặc làm vôi sống bị 'cháy' (kết khối cứng khó tôi)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vận dụng các yếu tố diện tích tiếp xúc và nhiệt độ vào quy trình công nghiệp sản xuất vôi sống",
+      "final_answer": "Đập nhỏ đá vôi làm tăng diện tích bề mặt tiếp xúc; Duy trì nhiệt độ $900 - 1\\ 000^\\circ\\text{C}$ làm tăng tốc độ phản ứng thu nhiệt phân hủy $\\text{CaCO}_3$.",
+      "strategy_steps": [
+        "Giải thích tác dụng của việc đập nhỏ đá vôi (tăng diện tích bề mặt tiếp xúc).",
+        "Giải thích tác dụng của việc nâng và duy trì nhiệt độ cao (tăng tốc độ phản ứng thu nhiệt)."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Giải thích đúng tác dụng của đập nhỏ đá vôi: tăng diện tích bề mặt tiếp xúc, tăng tốc độ hấp thu nhiệt và phản ứng"
+            },
+            {
+              "step_description": "Giải thích đúng tác dụng của nhiệt độ 900 - 1000 °C: cung cấp năng lượng cho phản ứng thu nhiệt, tăng tần số va chạm hiệu quả"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên giải thích bản chất thu nhiệt của phản ứng nung vôi."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_024",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-24-trang-57-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong quá trình tổng hợp nitric acid, có giai đoạn đốt cháy $\\text{NH}_3$ bằng $\\text{O}_2$ có xúc tác. Phản ứng xảy ra trong pha khí như sau:\n$$4\\text{NH}_3(g) + 5\\text{O}_2(g) \\xrightarrow{\\text{Pt},\\, 850^\\circ\\text{C}} 4\\text{NO}(g) + 6\\text{H}_2\\text{O}(g)$$\na) Viết biểu thức định luật tác dụng khối lượng cho phản ứng trên (coi phản ứng là đơn giản).\nb) Nếu nồng độ của $\\text{NH}_3$ tăng 2 lần và nồng độ của $\\text{O}_2$ tăng 2 lần thì tốc độ phản ứng tăng lên bao nhiêu lần?",
+      "official_solution": "a) Biểu thức tốc độ phản ứng theo định luật tác dụng khối lượng:\n$$v = k \\cdot C_{\\text{NH}_3}^4 \\cdot C_{\\text{O}_2}^5$$\nb) Khi nồng độ NH3 tăng 2 lần ($C'_{\\text{NH}_3} = 2C_{\\text{NH}_3}$) và nồng độ O2 tăng 2 lần ($C'_{\\text{O}_2} = 2C_{\\text{O}_2}$):\n$$v' = k \\cdot (2C_{\\text{NH}_3})^4 \\cdot (2C_{\\text{O}_2})^5 = k \\cdot 2^4 \\cdot C_{\\text{NH}_3}^4 \\cdot 2^5 \\cdot C_{\\text{O}_2}^5 = 2^9 \\cdot v = 512v$$\nVậy tốc độ phản ứng tăng lên 512 lần."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật tác dụng khối lượng và bài toán thay đổi nồng độ chất phản ứng",
+      "final_answer": "$a)$ $v = k \\cdot C_{\\text{NH}_3}^4 \\cdot C_{\\text{O}_2}^5$; $b)$ Tốc độ phản ứng tăng lên $2^9 = 512$ lần.",
+      "strategy_steps": [
+        "Ý a: Viết biểu thức định luật tác dụng khối lượng với các số mũ bằng hệ số tỉ lượng.",
+        "Ý b: Thay tỉ lệ tăng nồng độ vào biểu thức và tính lũy thừa.",
+        "Ý b: Kết luận số lần tốc độ phản ứng tăng."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Viết đúng biểu thức định luật tác dụng khối lượng: v = k * [NH3]^4 * [O2]^5"
+            },
+            {
+              "step_description": "Ý b: Thay đúng nồng độ mới: v' = k * (2[NH3])^4 * (2[O2])^5"
+            },
+            {
+              "step_description": "Ý b: Tính chính xác tỉ số v' / v = 2^4 * 2^5 = 2^9 = 512 lần"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Cộng số mũ thay vì nhân lũy thừa, hoặc tính nhầm $2^4 \\times 2^5 = 16 \\times 32 = 512$."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_025",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-25-trang-57-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Thực hiện phản ứng sau: $\\text{CaCO}_3 + 2\\text{HCl} \\rightarrow \\text{CaCl}_2 + \\text{CO}_2 \\uparrow + \\text{H}_2\\text{O}$. Để thu được thể tích khí $\\text{CO}_2$ lớn hơn trong cùng một khoảng thời gian thì cách làm nào sau đây phù hợp nhất?",
+      "options": {
+        "A": "Thay đá vôi dạng viên bằng đá vôi dạng tảng lớn hơn.",
+        "B": "Làm lạnh dung dịch phản ứng xuống $10^\\circ\\text{C}$.",
+        "C": "Pha loãng dung dịch HCl bằng nước cất.",
+        "D": "Tăng nồng độ dung dịch HCl và đun nóng nhẹ hỗn hợp."
+      },
+      "official_solution": "Đáp án đúng là: D\nĐể thu được nhiều khí CO2 hơn trong cùng thời gian tức là làm tăng tốc độ phản ứng. Tăng nồng độ HCl và tăng nhiệt độ (đun nóng) đều là các yếu tố thúc đẩy tốc độ phản ứng tăng mạnh."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các biện pháp thúc đẩy tốc độ phản ứng tạo khí",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Tăng nồng độ dung dịch HCl và đun nóng nhẹ hỗn hợp.",
+      "explanation": "Muốn tăng tốc độ phản ứng (thu được nhiều khí hơn trong cùng thời gian), ta cần tăng nồng độ chất phản ứng và/hoặc tăng nhiệt độ. Các đáp án A, B, C đều làm giảm tốc độ phản ứng.",
+      "common_pitfalls": "Nhầm lẫn giữa các yếu tố làm tăng và làm giảm tốc độ phản ứng."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_026",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-26-trang-58-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Thực hiện phản ứng sau:\n$$\\text{H}_2\\text{SO}_4 + \\text{Na}_2\\text{S}_2\\text{O}_3 \\rightarrow \\text{Na}_2\\text{SO}_4 + \\text{SO}_2 \\uparrow + \\text{S} \\downarrow + \\text{H}_2\\text{O}$$\nLưu huỳnh kết tủa làm dung dịch chuyển từ trong suốt sang đục mờ.\nNgười ta theo dõi thời gian $t$ từ lúc trộn hai dung dịch đến khi xuất hiện kết tủa đục che khuất một dấu chữ thập đặt dưới đáy bình ở các nhiệt độ khác nhau. Kết quả ghi lại ở bảng sau:\n- Thí nghiệm 1 ($25^\\circ\\text{C}$): $t_1 = 40\\text{ s}$\n- Thí nghiệm 2 ($35^\\circ\\text{C}$): $t_2 = 20\\text{ s}$\nTính hệ số nhiệt độ Van 't Hoff $\\gamma$ của phản ứng trên.",
+      "official_solution": "Tốc độ phản ứng tỉ lệ nghịch với thời gian xuất hiện kết tủa làm đục dung dịch ($v \\propto \\frac{1}{t}$).\nỞ $25^\\circ\\text{C}$: $v_1 = \\frac{k}{t_1} = \\frac{k}{40}$.\nỞ $35^\\circ\\text{C}$: $v_2 = \\frac{k}{t_2} = \\frac{k}{20}$.\nHệ số nhiệt độ Van 't Hoff là:\n$$\\gamma = \\frac{v_2}{v_1} = \\frac{t_1}{t_2} = \\frac{40}{20} = 2$$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính hệ số nhiệt độ Van 't Hoff từ thời gian phản ứng tạo kết tủa",
+      "final_answer": "Hệ số nhiệt độ Van 't Hoff $\\gamma = 2$.",
+      "strategy_steps": [
+        "Nhận định mối quan hệ tỉ lệ nghịch giữa tốc độ phản ứng và thời gian phản ứng: v tỉ lệ nghịch với t.",
+        "Thiết lập công thức tính hệ số nhiệt độ gamma = v2 / v1 = t1 / t2.",
+        "Thay số t1 = 40 s và t2 = 20 s để tính ra gamma."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Nêu được tốc độ phản ứng tỉ lệ nghịch với thời gian phản ứng (v ~ 1/t)"
+            },
+            {
+              "step_description": "Thiết lập đúng công thức: gamma = v(35 °C) / v(25 °C) = t1 / t2"
+            },
+            {
+              "step_description": "Tính chính xác giá trị hệ số nhiệt độ gamma = 40 / 20 = 2"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Lấy t2 chia t1 ra kết quả 0,5 thay vì 2 (quên rằng thời gian ngắn hơn nghĩa là tốc độ nhanh hơn)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_027",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-27-trang-58-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Xét phản ứng sau:\n$$2\\text{ClO}_2 + 2\\text{NaOH} \\rightarrow \\text{NaClO}_3 + \\text{NaClO}_2 + \\text{H}_2\\text{O}$$\nThực nghiệm cho biết tốc độ phản ứng tuân theo biểu thức:\n$$v = k \\cdot C_{\\text{ClO}_2}^2 \\cdot C_{\\text{NaOH}}$$\nHỏi tốc độ phản ứng sẽ thay đổi như thế nào trong các trường hợp sau:\na) Nồng độ $\\text{NaOH}$ tăng 3 lần, nồng độ $\\text{ClO}_2$ không đổi.\nb) Nồng độ $\\text{ClO}_2$ tăng 3 lần, nồng độ $\\text{NaOH}$ không đổi.\nc) Nồng độ của cả hai chất đều tăng 2 lần.",
+      "official_solution": "Dựa vào biểu thức tốc độ: $v = k \\cdot C_{\\text{ClO}_2}^2 \\cdot C_{\\text{NaOH}}$\na) Khi nồng độ NaOH tăng 3 lần:\n$$v_a = k \\cdot C_{\\text{ClO}_2}^2 \\cdot (3C_{\\text{NaOH}}) = 3v \\Rightarrow \\text{tăng 3 lần}.$$\nb) Khi nồng độ ClO2 tăng 3 lần:\n$$v_b = k \\cdot (3C_{\\text{ClO}_2})^2 \\cdot C_{\\text{NaOH}} = 3^2 \\cdot v = 9v \\Rightarrow \\text{tăng 9 lần}.$$\nc) Khi nồng độ cả hai chất đều tăng 2 lần:\n$$v_c = k \\cdot (2C_{\\text{ClO}_2})^2 \\cdot (2C_{\\text{NaOH}}) = 2^2 \\cdot 2 \\cdot v = 8v \\Rightarrow \\text{tăng 8 lần}.$$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Ảnh hưởng của nồng độ từng chất phản ứng đến tốc độ phản ứng qua bậc phản ứng",
+      "final_answer": "$a)$ Tốc độ phản ứng tăng 3 lần; $b)$ Tốc độ phản ứng tăng 9 lần; $c)$ Tốc độ phản ứng tăng 8 lần.",
+      "strategy_steps": [
+        "Thay nồng độ mới của từng chất vào biểu thức định luật tốc độ.",
+        "Tính toán số lần thay đổi tốc độ phản ứng cho từng trường hợp a, b, c."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Tính đúng tốc độ tăng 3 lần khi nồng độ NaOH tăng 3 lần"
+            },
+            {
+              "step_description": "Ý b: Tính đúng tốc độ tăng 3^2 = 9 lần khi nồng độ ClO2 tăng 3 lần"
+            },
+            {
+              "step_description": "Ý c: Tính đúng tốc độ tăng 2^2 * 2 = 8 lần khi cả hai chất đều tăng 2 lần"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Không nâng lên lũy thừa bậc 2 đối với nồng độ ClO2 ở câu b và c."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_028",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-28-trang-59-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hãy đề xuất một phương pháp thực nghiệm để nghiên cứu tốc độ các phản ứng sau đây. Trong đó chỉ rõ: đại lượng nào em sẽ đo; đồ thị theo dõi sự thay đổi của đại lượng đó theo thời gian có dạng thế nào.\na) Phản ứng xảy ra trong dung dịch:\n$$\\text{CH}_3\\text{CH}_2\\text{Br} + \\text{NaOH} \\rightarrow \\text{CH}_3\\text{CH}_2\\text{OH} + \\text{NaBr}$$\nb) Phản ứng phân hủy:\n$$2\\text{H}_2\\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O} + \\text{O}_2$$",
+      "official_solution": "Đề xuất phương pháp thực nghiệm:\na) Phản ứng $\\text{CH}_3\\text{CH}_2\\text{Br} + \\text{NaOH} \\rightarrow \\text{CH}_3\\text{CH}_2\\text{OH} + \\text{NaBr}$:\n- Phương pháp: Đo sự thay đổi nồng độ ion $\\text{OH}^-$ theo thời gian bằng phương pháp chuẩn độ acid - base từng khoảng thời gian; hoặc đo độ dẫn điện của dung dịch.\n- Đồ thị: Nồng độ $\\text{OH}^-$ giảm dần theo thời gian, ban đầu giảm nhanh (độ dốc lớn), sau đó giảm chậm dần và tiệm cận giá trị ổn định.\nb) Phản ứng phân hủy $2\\text{H}_2\\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O} + \\text{O}_2$:\n- Phương pháp: Thu và đo thể tích khí $\\text{O}_2$ thoát ra theo thời gian bằng ống đong úp ngược chứa nước hoặc xilanh thu khí chia độ.\n- Đồ thị: Thể tích khí $\\text{O}_2$ tăng dần theo thời gian, ban đầu tăng nhanh (độ dốc lớn), sau đó tăng chậm dần và cuối cùng nằm ngang khi $\\text{H}_2\\text{O}_2$ phân hủy hoàn toàn."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp thực nghiệm theo dõi tốc độ phản ứng (đo nồng độ dung dịch hoặc thể tích khí sinh ra)",
+      "final_answer": "$a)$ Đo nồng độ ion $\\text{OH}^-$ giảm dần theo thời gian (đồ thị dốc xuống); $b)$ Đo thể tích khí $\\text{O}_2$ sinh ra tăng dần theo thời gian (đồ thị tăng dần và tiệm cận ngang).",
+      "strategy_steps": [
+        "Xác định đại lượng thực nghiệm thích hợp có thể đo đạc (nồng độ chất phản ứng trong dung dịch hoặc thể tích chất khí thoát ra).",
+        "Mô tả hình dạng đồ thị biến thiên của đại lượng đo được theo thời gian (độ dốc ban đầu lớn, sau đó giảm dần)."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Đề xuất đúng đại lượng đo: nồng độ OH^- hoặc độ dẫn điện của dung dịch; mô tả đồ thị giảm dần theo thời gian"
+            },
+            {
+              "step_description": "Ý b: Đề xuất đúng đại lượng đo: thể tích khí O2 thoát ra bằng xilanh/ống đong; mô tả đồ thị tăng dần theo thời gian đến giá trị bão hòa"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Không nêu rõ đồ thị biến thiên như thế nào (độ dốc lớn lúc đầu, giảm dần về sau)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_029",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-29-trang-59-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Thực hiện phản ứng: $2\\text{ICl} + \\text{H}_2 \\rightarrow \\text{I}_2 + 2\\text{HCl}$.\nNồng độ đầu của $\\text{ICl}$ và $\\text{H}_2$ được lấy đúng theo tỉ lệ hợp thức. Nghiên cứu sự thay đổi nồng độ các chất tham gia và chất tạo thành theo thời gian, thu được 4 đường (a), (b), (c), (d) trên đồ thị.\nCho biết các đường (a), (b), (c), (d) tương ứng với sự biến đổi nồng độ các chất nào trong phương trình phản ứng trên. Giải thích.",
+      "official_solution": "Xác định các đường trên đồ thị:\n- Các đường có nồng độ giảm theo thời gian là của các chất tham gia phản ứng (ICl và H2):\n+ Theo tỉ lệ phương trình, nồng độ ICl ban đầu gấp 2 lần nồng độ H2 $\\Rightarrow$ Đường bắt đầu từ giá trị cao hơn là của ICl (đường a), đường bắt đầu từ giá trị thấp hơn là của H2 (đường b).\n- Các đường có nồng độ tăng từ 0 theo thời gian là của các chất sản phẩm (HCl và I2):\n+ Theo tỉ lệ phương trình, số mol HCl tạo thành gấp 2 lần số mol I2 $\\Rightarrow$ Đường tăng lên giá trị cao hơn là của HCl (đường c), đường tăng lên giá trị thấp hơn là của I2 (đường d).\nKết luận:\n- Đường (a) là ICl.\n- Đường (b) là H2.\n- Đường (c) là HCl.\n- Đường (d) là I2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Biện luận đồ thị nồng độ theo thời gian dựa vào hệ số tỉ lượng của phương trình hóa học",
+      "final_answer": "Đường (a): $\\text{ICl}$; Đường (b): $\\text{H}_2$; Đường (c): $\\text{HCl}$; Đường (d): $\\text{I}_2$.",
+      "strategy_steps": [
+        "Phân biệt chất đầu (nồng độ giảm dần từ giá trị ban đầu) và chất sản phẩm (nồng độ tăng dần từ 0).",
+        "Dựa vào hệ số tỉ lượng trong phương trình phản ứng để ghép các cặp đường tương ứng."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Phân loại đúng: hai đường giảm là chất tham gia (ICl, H2) và hai đường tăng là sản phẩm (HCl, I2)"
+            },
+            {
+              "step_description": "Biện luận chính xác theo tỉ lệ 2 : 1 giữa ICl và H2 để kết luận đường (a) là ICl, đường (b) là H2"
+            },
+            {
+              "step_description": "Biện luận chính xác theo tỉ lệ 2 : 1 giữa HCl và I2 để kết luận đường (c) là HCl, đường (d) là I2"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm lẫn giữa ICl và HCl do cùng có hệ số 2 trong phương trình."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_030",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-30-trang-59-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Phosgen ($\\text{COCl}_2$) là một chất độc hóa học từng được sử dụng trong chiến tranh.\nPhản ứng tổng hợp phosgen như sau:\n$$\\text{CO} + \\text{Cl}_2 \\rightarrow \\text{COCl}_2$$\nBiểu thức tốc độ phản ứng là $v = k \\cdot C_{\\text{CO}} \\cdot C_{\\text{Cl}_2}^{3/2}$.\nHỏi tốc độ phản ứng thay đổi như thế nào nếu:\na) Tăng nồng độ CO lên 2 lần, giữ nguyên nồng độ $\\text{Cl}_2$.\nb) Tăng nồng độ $\\text{Cl}_2$ lên 4 lần, giữ nguyên nồng độ CO.\nc) Tăng áp suất chung của toàn hệ lên 2 lần.",
+      "official_solution": "Dựa vào biểu thức tốc độ phản ứng: $v = k \\cdot C_{\\text{CO}} \\cdot C_{\\text{Cl}_2}^{3/2}$\na) Nồng độ CO tăng 2 lần:\n$$v_a = k \\cdot (2C_{\\text{CO}}) \\cdot C_{\\text{Cl}_2}^{3/2} = 2v \\Rightarrow \\text{tăng 2 lần}.$$\nb) Nồng độ Cl2 tăng 4 lần:\n$$v_b = k \\cdot C_{\\text{CO}} \\cdot (4C_{\\text{Cl}_2})^{3/2} = 4^{3/2} \\cdot v = (\\sqrt{4})^3 \\cdot v = 8v \\Rightarrow \\text{tăng 8 lần}.$$\nc) Khi tăng áp suất chung lên 2 lần, thể tích của hệ giảm đi 2 lần, do đó nồng độ của tất cả các khí đều tăng 2 lần:\n$$v_c = k \\cdot (2C_{\\text{CO}}) \\cdot (2C_{\\text{Cl}_2})^{3/2} = 2 \\cdot 2^{3/2} \\cdot v = 2^{5/2} \\cdot v = \\sqrt{2^5} \\cdot v = \\sqrt{32} \\cdot v \\approx 5,66v$$\n(Tốc độ phản ứng tăng $2^{5/2} \\approx 5,66$ lần)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính toán sự biến đổi tốc độ phản ứng theo biểu thức tốc độ thực nghiệm có bậc phân số",
+      "final_answer": "$a)$ Tăng 2 lần; $b)$ Tăng 8 lần; $c)$ Tăng $2^{5/2} = \\sqrt{32} \\approx 5,66$ lần.",
+      "strategy_steps": [
+        "Thay tỉ lệ thay đổi nồng độ vào biểu thức tốc độ v = k * [CO] * [Cl2]^(3/2).",
+        "Lưu ý khi tăng áp suất toàn hệ p lên 2 lần thì nồng độ của mọi khí đều tăng 2 lần.",
+        "Tính toán chính xác giá trị lũy thừa cho từng trường hợp."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Tính đúng tốc độ phản ứng tăng 2 lần"
+            },
+            {
+              "step_description": "Ý b: Tính đúng tốc độ phản ứng tăng 4^(3/2) = 8 lần"
+            },
+            {
+              "step_description": "Ý c: Nhận ra nồng độ của cả CO và Cl2 đều tăng 2 lần khi tăng áp suất hệ lên 2 lần"
+            },
+            {
+              "step_description": "Ý c: Tính chính xác tốc độ tăng 2 * 2^(3/2) = 2^(5/2) ≈ 5,66 lần"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Tính sai lũy thừa phân số $4^{3/2} = 8$; quên rằng tăng áp suất làm tăng nồng độ của cả hai chất khí."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_031",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-31-trang-60-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho phản ứng hóa học sau:\n$$\\text{Zn}(s) + \\text{H}_2\\text{SO}_4(aq) \\rightarrow \\text{ZnSO}_4(aq) + \\text{H}_2(g)$$\nTrong các biện pháp sau, biện pháp nào làm tăng tốc độ phản ứng, biện pháp nào làm giảm tốc độ phản ứng, biện pháp nào không làm thay đổi tốc độ phản ứng?\n(1) Dùng kẽm dạng hạt thay cho kẽm lá có cùng khối lượng.\n(2) Đun nóng nhẹ dung dịch acid.\n(3) Dùng lượng dung dịch acid gấp đôi nhưng giữ nguyên nồng độ.\n(4) Dùng acid có nồng độ thấp hơn.",
+      "official_solution": "Phân loại tác dụng của các biện pháp:\n- Biện pháp làm tăng tốc độ phản ứng:\n+ Biện pháp (1): Kẽm dạng hạt có diện tích bề mặt tiếp xúc lớn hơn kẽm lá $\\Rightarrow$ Tăng tốc độ phản ứng.\n+ Biện pháp (2): Đun nóng dung dịch làm tăng nhiệt độ $\\Rightarrow$ Tăng tốc độ phản ứng.\n- Biện pháp làm giảm tốc độ phản ứng:\n+ Biện pháp (4): Dùng acid nồng độ thấp hơn làm giảm tần số va chạm hiệu quả $\\Rightarrow$ Giảm tốc độ phản ứng.\n- Biện pháp không làm thay đổi tốc độ phản ứng:\n+ Biện pháp (3): Lượng acid gấp đôi nhưng cùng nồng độ thì nồng độ không đổi, do đó không làm thay đổi tốc độ phản ứng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân tích tác động của các yếu tố (diện tích tiếp xúc, nhiệt độ, nồng độ, thể tích) đến tốc độ phản ứng",
+      "final_answer": "Tăng tốc độ: (1), (2); Giảm tốc độ: (4); Không thay đổi tốc độ: (3).",
+      "strategy_steps": [
+        "Phân tích từng biện pháp dựa trên các yếu tố ảnh hưởng đến tốc độ phản ứng.",
+        "Phân loại chính xác từng biện pháp vào 3 nhóm: tăng, giảm, không đổi."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Chỉ ra đúng biện pháp (1) và (2) làm tăng tốc độ phản ứng"
+            },
+            {
+              "step_description": "Chỉ ra đúng biện pháp (4) làm giảm tốc độ phản ứng"
+            },
+            {
+              "step_description": "Chỉ ra đúng biện pháp (3) không làm thay đổi tốc độ phản ứng"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nghĩ rằng dùng gấp đôi lượng dung dịch acid (biện pháp 3) sẽ làm phản ứng xảy ra nhanh hơn."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_032",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-32-trang-60-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Khi nhiệt độ phòng là $25^\\circ\\text{C}$, cho $10\\text{ g}$ đá vôi (dạng viên) vào cốc đựng $100\\text{ g}$ dung dịch $\\text{HCl}$ loãng và nhanh chóng cho lên một cân điện tử. Đọc giá trị khối lượng cốc tại thời điểm ban đầu và sau 1 phút.\nLặp lại thí nghiệm khi nhiệt độ phòng là $35^\\circ\\text{C}$. Kết quả thí nghiệm thu được như sau:\n- Ở $25^\\circ\\text{C}$: Khối lượng đầu $235,40\\text{ g}$, sau 1 phút $235,13\\text{ g}$.\n- Ở $35^\\circ\\text{C}$: Khối lượng đầu $235,78\\text{ g}$, sau 1 phút $235,21\\text{ g}$.\na) Tính hệ số nhiệt độ $\\gamma$ của phản ứng.\nb) Giả sử ban đầu cốc chứa dung dịch $\\text{HCl}$ và đá vôi có khối lượng $235,40\\text{ g}$. Thực hiện thí nghiệm ở $45^\\circ\\text{C}$. Hỏi sau 1 phút, khối lượng cốc là bao nhiêu? (Bỏ qua khối lượng nước bay hơi).",
+      "official_solution": "Khối lượng cốc giảm đi bằng khối lượng khí CO2 thoát ra sau phản ứng.\na) Tốc độ phản ứng (theo khối lượng CO2 thoát ra trong 1 phút):\n- Ở $25^\\circ\\text{C}$: $v_1 = \\frac{235,40 - 235,13}{1} = 0,27\\text{ g/min}$.\n- Ở $35^\\circ\\text{C}$: $v_2 = \\frac{235,78 - 235,21}{1} = 0,57\\text{ g/min}$.\nHệ số nhiệt độ Van 't Hoff:\n$$\\gamma = \\frac{v_2}{v_1} = \\frac{0,57}{0,27} \\approx 2,11$$\nb) Tốc độ phản ứng ở $45^\\circ\\text{C}$:\n$$v_3 = v_2 \\times \\gamma = 0,57 \\times 2,11 \\approx 1,20\\text{ g/min}$$\nKhối lượng CO2 thoát ra sau 1 phút ở $45^\\circ\\text{C}$ là $1,20\\text{ g}$.\nKhối lượng cốc sau 1 phút là:\n$$m = 235,40 - 1,20 = 234,20\\text{ g}$$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính hệ số nhiệt độ Van 't Hoff và khối lượng khí thoát ra theo định luật bảo toàn khối lượng",
+      "final_answer": "$a)$ $\\gamma \\approx 2,11$; $b)$ Khối lượng cốc sau 1 phút ở $45^\\circ\\text{C}$ là $234,20\\text{ g}$.",
+      "strategy_steps": [
+        "Ý a: Tính khối lượng CO2 thoát ra trong 1 phút ở 25 °C và 35 °C để suy ra tốc độ v1 và v2.",
+        "Ý a: Tính hệ số nhiệt độ gamma = v2 / v1.",
+        "Ý b: Tính tốc độ phản ứng ở 45 °C: v3 = v2 * gamma.",
+        "Ý b: Tính khối lượng cốc sau 1 phút bằng khối lượng ban đầu trừ lượng khí CO2 thoát ra."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Tính đúng khối lượng CO2 thoát ra: Delta m1 = 0,27 g và Delta m2 = 0,57 g"
+            },
+            {
+              "step_description": "Ý a: Tính đúng hệ số nhiệt độ gamma = 0,57 / 0,27 ≈ 2,11"
+            },
+            {
+              "step_description": "Ý b: Tính đúng tốc độ ở 45 °C: v3 ≈ 1,20 g/min"
+            },
+            {
+              "step_description": "Ý b: Tính chính xác khối lượng cốc sau 1 phút: m = 235,40 - 1,20 = 234,20 g"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Cộng khối lượng khí thoát ra thay vì trừ; làm tròn quá sớm hệ số gamma dẫn đến sai lệch lớn."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_033",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-33-trang-60-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Có hai miếng iron có kích thước giống hệt nhau, một miếng là khối iron đặc (A), một miếng có nhiều lỗ nhỏ li ti bên trong và trên bề mặt (B). Thả hai miếng iron vào hai cốc đựng dung dịch $\\text{HCl}$ cùng thể tích và nồng độ, theo dõi thể tích khí hydrogen thoát ra theo thời gian thu được hai đồ thị (1) và (2), trong đó đồ thị (2) có độ dốc ban đầu lớn hơn đồ thị (1).\nCho biết đồ thị nào mô tả tốc độ thoát khí từ miếng sắt A, miếng sắt B. Giải thích.",
+      "official_solution": "Kết luận:\n- Đồ thị (2) mô tả tốc độ thoát khí từ miếng iron B (có nhiều lỗ li ti).\n- Đồ thị (1) mô tả tốc độ thoát khí từ miếng iron A (khối sắt đặc).\nGiải thích:\n- Miếng iron B có nhiều lỗ nhỏ li ti bên trong và trên bề mặt nên có diện tích bề mặt tiếp xúc lớn hơn rất nhiều so với miếng iron A đặc có cùng kích thước.\n- Diện tích bề mặt tiếp xúc lớn hơn làm tăng tần số va chạm giữa kim loại Fe và ion H+ trong dung dịch, do đó tốc độ thoát khí H2 ban đầu ở miếng B lớn hơn (đồ thị 2 dốc hơn đồ thị 1).\n- Sau cùng, do khối lượng sắt ở miếng B có thể ít hơn hoặc bằng miếng A tùy thể tích thực của kim loại, nhưng về tốc độ ban đầu đồ thị (2) dốc hơn chắc chắn tương ứng với miếng B."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân tích đồ thị tốc độ phản ứng dựa trên diện tích bề mặt tiếp xúc của vật thể xốp/rỗng",
+      "final_answer": "Đồ thị (1) mô tả miếng iron đặc (A); Đồ thị (2) mô tả miếng iron có nhiều lỗ li ti (B).",
+      "strategy_steps": [
+        "So sánh diện tích bề mặt tiếp xúc giữa miếng iron đặc và miếng iron có nhiều lỗ xốp.",
+        "Liên hệ diện tích tiếp xúc với độ dốc của đồ thị thể tích khí theo thời gian."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Chỉ ra miếng iron B có nhiều lỗ li ti nên có diện tích bề mặt tiếp xúc lớn hơn miếng iron A"
+            },
+            {
+              "step_description": "Kết luận đúng: Đồ thị (2) ứng với miếng B (tốc độ ban đầu lớn hơn, đồ thị dốc hơn)"
+            },
+            {
+              "step_description": "Kết luận đúng: Đồ thị (1) ứng với miếng A (tốc độ ban đầu chậm hơn)"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Ghép ngược hai đồ thị do không chú ý độ dốc ban đầu phản ánh tốc độ phản ứng."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_034",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-34-trang-61-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Xúc tác có hiệu quả cao là xúc tác làm tăng nhanh tốc độ phản ứng. Hai chất $\\text{MnO}_2$ và $\\text{Fe}_2\\text{O}_3$ đều có thể dùng làm xúc tác cho phản ứng phân hủy $\\text{H}_2\\text{O}_2$. Người ta thực hiện hai thí nghiệm với cùng lượng $\\text{H}_2\\text{O}_2$ và cùng lượng chất xúc tác:\n- Thí nghiệm 1 dùng $\\text{MnO}_2$: khí thoát ra mãnh liệt và phản ứng kết thúc sau 30 giây.\n- Thí nghiệm 2 dùng $\\text{Fe}_2\\text{O}_3$: khí thoát ra chậm hơn và phản ứng kết thúc sau 3 phút.\nChất nào là xúc tác có hiệu quả cao hơn trong phản ứng phân hủy $\\text{H}_2\\text{O}_2$? Giải thích.",
+      "official_solution": "Chất xúc tác có hiệu quả cao hơn là $\\text{MnO}_2$.\nGiải thích:\n- Ở thí nghiệm 1 (dùng $\\text{MnO}_2$), thời gian để phân hủy hết cùng một lượng $\\text{H}_2\\text{O}_2$ là $30\\text{ s}$, ngắn hơn nhiều so với thí nghiệm 2 (dùng $\\text{Fe}_2\\text{O}_3$ mất $3\\text{ phút} = 180\\text{ s}$).\n- Thời gian phản ứng ngắn hơn nghĩa là tốc độ phản ứng phân hủy $\\text{H}_2\\text{O}_2$ khi dùng xúc tác $\\text{MnO}_2$ lớn hơn khoảng 6 lần so với dùng $\\text{Fe}_2\\text{O}_3$.\n- Do đó, $\\text{MnO}_2$ làm giảm năng lượng hoạt hóa của phản ứng nhiều hơn, mang lại hiệu quả xúc tác cao hơn."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh hoạt tính xúc tác của các chất xúc tác khác nhau",
+      "final_answer": "$\\text{MnO}_2$ là xúc tác có hiệu quả cao hơn vì làm phản ứng xảy ra nhanh hơn (kết thúc sau 30 giây so với 3 phút của $\\text{Fe}_2\\text{O}_3$).",
+      "strategy_steps": [
+        "So sánh thời gian hoàn thành phản ứng của hai chất xúc tác.",
+        "Kết luận chất nào có thời gian phản ứng ngắn hơn thì có hoạt tính xúc tác cao hơn."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Xác định đúng MnO2 là chất xúc tác có hiệu quả cao hơn"
+            },
+            {
+              "step_description": "Giải thích rõ: thời gian phản ứng khi dùng MnO2 (30 s) ngắn hơn nhiều so với khi dùng Fe2O3 (180 s)"
+            },
+            {
+              "step_description": "Kết luận tốc độ phản ứng khi dùng MnO2 lớn hơn, chứng tỏ hoạt tính xúc tác vượt trội"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Không giải thích dựa trên thời gian và tốc độ phản ứng."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C06_B19_035",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-19-35-trang-61-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 6: Tốc độ phản ứng",
+      "sub_topic": "Bài 19: Tốc độ phản ứng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Khí oxygen và hydrogen có thể cùng tồn tại trong một bình kín ở điều kiện bình thường mà không nguy hiểm. Nhưng khi có tia lửa điện hoặc một ít bột kim loại (như Pt) được thêm vào bình thì lập tức có phản ứng mãnh liệt xảy ra và có thể gây nổ.\na) Tia lửa điện có phải chất xúc tác không? Giải thích.\nb) Bột kim loại (Pt) có phải chất xúc tác không? Giải thích.",
+      "official_solution": "a) Tia lửa điện không phải là chất xúc tác.\nGiải thích: Tia lửa điện chỉ là một dạng năng lượng (nhiệt và điện) cung cấp năng lượng hoạt hóa ban đầu để kích hoạt phản ứng (bẻ gãy các liên kết H-H và O=O), không phải là một chất hóa học tham gia vào cơ chế phản ứng.\nb) Bột kim loại (Pt) là chất xúc tác.\nGiải thích: Bột Pt là một chất hóa học tham gia hấp phụ các phân tử H2 và O2 trên bề mặt, làm yếu và bẻ gãy các liên kết ban đầu, mở ra con đường phản ứng có năng lượng hoạt hóa thấp hơn nhiều, giúp phản ứng bùng nổ ngay ở điều kiện thường mà không bị tiêu hao hay biến đổi về lượng và chất sau phản ứng (xúc tác dị thể)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân biệt giữa năng lượng kích hoạt (tia lửa điện) và chất xúc tác hóa học",
+      "final_answer": "$a)$ Tia lửa điện không phải chất xúc tác (chỉ là nguồn cung cấp năng lượng hoạt hóa ban đầu); $b)$ Bột kim loại (Pt) là chất xúc tác (chất hóa học làm giảm năng lượng hoạt hóa và không bị tiêu hao).",
+      "strategy_steps": [
+        "Ý a: Định nghĩa chất xúc tác là một chất hóa học, đối chiếu với tia lửa điện là dạng năng lượng.",
+        "Ý b: Phân tích vai trò của bột Pt như một chất xúc tác dị thể làm giảm năng lượng hoạt hóa của phản ứng."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp giải bài tập tốc độ phản ứng",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Khẳng định tia lửa điện không phải chất xúc tác vì nó là dạng năng lượng kích hoạt, không phải chất hóa học"
+            },
+            {
+              "step_description": "Ý b: Khẳng định bột kim loại Pt là chất xúc tác vì nó là chất hóa học làm tăng tốc độ phản ứng mà không bị tiêu hao sau phản ứng"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm tia lửa điện là chất xúc tác vì nó cũng 'làm cho phản ứng xảy ra nhanh'."
+    }
+  }
+]

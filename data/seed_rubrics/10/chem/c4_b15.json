@@ -1,0 +1,852 @@
+[
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_001",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-1-trang-39-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Số oxi hóa là một số đại số đặc trưng cho đại lượng nào sau đây của nguyên tử trong phân tử?",
+      "options": {
+        "A": "Hóa trị",
+        "B": "Điện tích",
+        "C": "Khối lượng",
+        "D": "Số hiệu"
+      },
+      "official_solution": "Đáp án đúng là: B\nSố oxi hóa là điện tích quy ước của nguyên tử trong phân tử khi coi tất cả các electron liên kết đều chuyển hoàn toàn về nguyên tử có độ âm điện lớn hơn."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khái niệm số oxi hóa trong phân tử",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Điện tích",
+      "explanation": "Số oxi hóa là một số đại số đặc trưng cho điện tích quy ước của nguyên tử trong phân tử khi giả định rằng các liên kết trong phân tử đều là liên kết ion (các cặp electron liên kết chuyển hẳn về nguyên tử có độ âm điện lớn hơn).",
+      "common_pitfalls": "Nhầm số oxi hóa với hóa trị (hóa trị không mang dấu điện tích) hoặc số hiệu nguyên tử."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_002",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-2-trang-39-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong hợp chất $\\text{SO}_3$, số oxi hóa của sulfur (lưu huỳnh) là",
+      "options": {
+        "A": "+2",
+        "B": "+3",
+        "C": "+5",
+        "D": "+6"
+      },
+      "official_solution": "Đáp án đúng là: D\nSố oxi hóa của O thường là -2\nĐặt x là số oxi hóa của S\n⇒ x.1 + (-2).3 = 0 ⇒ x = +6\nVậy số oxi hóa của S là +6"
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc xác định số oxi hóa trong phân tử trung hòa",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: +6",
+      "explanation": "Trong hợp chất trung hòa điện, tổng số oxi hóa của các nguyên tử bằng 0. Số oxi hóa của O thường là -2. Gọi x là số oxi hóa của S, ta có: $x \\cdot 1 + (-2) \\cdot 3 = 0 \\Rightarrow x = +6$.",
+      "common_pitfalls": "Quên nhân hệ số 3 của oxygen hoặc tính nhầm dấu thành -6."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_003",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-3-trang-39-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "$\\text{Fe}_2\\text{O}_3$ là thành phần chính của quặng hematite đỏ, dùng để luyện gang. Số oxi hóa của iron (sắt) trong $\\text{Fe}_2\\text{O}_3$ là:",
+      "options": {
+        "A": "+3",
+        "B": "3+",
+        "C": "3",
+        "D": "-3"
+      },
+      "official_solution": "Đáp án đúng là: A\nSố oxi hóa được viết ở dạng đại số, dấu viết trước, số viết sau ⇒ B sai.\nĐặt x là số oxi hóa của Fe. O thường có số oxi hóa là -2\n⇒ Ta có: x.2 + (-2).3 = 0\n⇒ x = +3"
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc viết số oxi hóa (dấu trước, số sau)",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: +3",
+      "explanation": "Số oxi hóa được biểu diễn bằng số đại số với dấu viết trước, số viết sau (+3). Cách viết $3+$ là cách ghi điện tích ion chứ không phải số oxi hóa. Với $\\text{Fe}_2\\text{O}_3$: $2x + 3(-2) = 0 \\Rightarrow x = +3$.",
+      "common_pitfalls": "Nhầm lẫn giữa cách viết số oxi hóa (+3) và điện tích ion (3+)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_004",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-4-trang-39-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Ammonia ($\\text{NH}_3$) là nguyên liệu để sản xuất nitric acid và nhiều loại phân bón. Số oxi hóa của nitrogen trong ammonia là",
+      "options": {
+        "A": "3",
+        "B": "0",
+        "C": "+3",
+        "D": "-3"
+      },
+      "official_solution": "Đáp án đúng là: D\nĐặt x là số oxi hóa của N. H thường có số oxi hóa là +1\n⇒ Ta có: x.1 + (+1).3 = 0\n⇒ x = -3"
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định số oxi hóa trong hợp chất chứa hydrogen",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: -3",
+      "explanation": "Trong hợp chất với phi kim, hydrogen thường có số oxi hóa +1. Gọi x là số oxi hóa của N trong $\\text{NH}_3$: $x + 3(+1) = 0 \\Rightarrow x = -3$.",
+      "common_pitfalls": "Nhầm dấu thành +3 do liên hệ tới hóa trị III của nitrogen."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_005",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-5-trang-39-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Chromium có số oxi hóa +2 trong hợp chất nào sau đây?",
+      "options": {
+        "A": "$\\text{Cr(OH)}_3$",
+        "B": "$\\text{Na}_2\\text{CrO}_4$",
+        "C": "$\\text{CrCl}_2$",
+        "D": "$\\text{Cr}_2\\text{O}_3$"
+      },
+      "official_solution": "Đáp án đúng là: C\nTrong CrCl2, Cl có số oxi hóa là -1 nên Cr có số oxi hóa là +2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định số oxi hóa của kim loại chuyển tiếp trong hợp chất",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $\\text{CrCl}_2$",
+      "explanation": "Trong $\\text{CrCl}_2$, chlorine có số oxi hóa -1, do đó $x + 2(-1) = 0 \\Rightarrow x = +2$. Trong $\\text{Cr(OH)}_3$ và $\\text{Cr}_2\\text{O}_3$, Cr có số oxi hóa +3; trong $\\text{Na}_2\\text{CrO}_4$, Cr có số oxi hóa +6.",
+      "common_pitfalls": "Không chú ý hóa trị và số oxi hóa của các gốc anion liên kết như $\\text{Cl}^-$, $\\text{OH}^-$, $\\text{CrO}_4^{2-}$."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_006",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-6-trang-39-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phản ứng oxi hóa – khử là phản ứng có sự nhường và nhận",
+      "options": {
+        "A": "electron",
+        "B": "neutron",
+        "C": "proton",
+        "D": "cation"
+      },
+      "official_solution": "Đáp án đúng là: A\nPhản ứng oxi hóa – khử là phản ứng có sự nhường và nhận electron."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bản chất của phản ứng oxi hóa - khử",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: electron",
+      "explanation": "Phản ứng oxi hóa - khử là phản ứng hóa học xảy ra sự chuyển dịch electron giữa các chất phản ứng (có sự nhường và nhận electron, dẫn đến sự thay đổi số oxi hóa).",
+      "common_pitfalls": "Nhầm phản ứng oxi hóa - khử với phản ứng trao đổi proton (phản ứng acid - base theo Brønsted - Lowry)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_007",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-7-trang-39-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Dấu hiệu để nhận ra một phản ứng oxi hóa – khử là dựa trên sự thay đổi đại lượng nào sau đây của nguyên tử?",
+      "options": {
+        "A": "Số khối",
+        "B": "Số oxi hóa",
+        "C": "Số hiệu",
+        "D": "Số mol"
+      },
+      "official_solution": "Đáp án đúng là: B\nDấu hiệu để nhận ra một phản ứng oxi hóa – khử là dựa trên sự thay đổi số oxi hóa của các nguyên tử."
+    },
+    "distilled_rubric": {
+      "core_concept": "Dấu hiệu nhận biết phản ứng oxi hóa - khử",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Số oxi hóa",
+      "explanation": "Dấu hiệu đặc trưng nhất để nhận biết phản ứng oxi hóa - khử là có sự thay đổi số oxi hóa của ít nhất một nguyên tố hóa học trước và sau phản ứng.",
+      "common_pitfalls": "Nhầm số oxi hóa với số hiệu nguyên tử (số proton không đổi trong phản ứng hóa học thông thường)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_008",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-8-trang-39-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong phản ứng oxi hóa – khử, chất oxi hóa là chất",
+      "options": {
+        "A": "nhường electron",
+        "B": "nhận electron",
+        "C": "nhận proton",
+        "D": "nhường proton"
+      },
+      "official_solution": "Đáp án đúng là: B\nTrong phản ứng oxi hóa – khử, chất oxi hóa là chất nhận electron, chất khử là chất nhường electron."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa chất oxi hóa và chất khử",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: nhận electron",
+      "explanation": "Theo quy tắc: 'Khử cho - O nhận' (chất khử nhường electron, số oxi hóa tăng; chất oxi hóa nhận electron, số oxi hóa giảm).",
+      "common_pitfalls": "Nhầm lẫn ngược giữa chất oxi hóa và chất khử."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_009",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-9-trang-39-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Dẫn khí $\\text{H}_2$ đi qua ống sứ đựng bột $\\text{CuO}$ nung nóng để thực hiện phản ứng hóa học sau:\n$$\\text{CuO} + \\text{H}_2 \\xrightarrow{t^\\circ} \\text{Cu} + \\text{H}_2\\text{O}$$\nTrong phản ứng trên, chất đóng vai trò chất khử là",
+      "options": {
+        "A": "$\\text{CuO}$",
+        "B": "$\\text{Cu}$",
+        "C": "$\\text{H}_2$",
+        "D": "$\\text{H}_2\\text{O}$"
+      },
+      "official_solution": "Đáp án đúng là: C\nChất khử là chất nhường electron (số oxi hóa tăng).\nChất oxi hóa là chất nhận electron (số oxi hóa giảm).\n⇒ H2 là chất khử, CuO là chất oxi hóa."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định chất khử trong phản ứng cụ thể",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $\\text{H}_2$",
+      "explanation": "Trong phản ứng, số oxi hóa của H tăng từ 0 (trong $\\text{H}_2$) lên +1 (trong $\\text{H}_2\\text{O}$) $\\Rightarrow \\text{H}_2$ nhường electron và là chất khử. $\\text{CuO}$ có Cu giảm từ +2 về 0 là chất oxi hóa.",
+      "common_pitfalls": "Nhầm chất tạo thành (Cu hoặc $\\text{H}_2\\text{O}$) là chất tham gia khử/oxi hóa."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_010",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-10-trang-40-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phản ứng nào sau đây là phản ứng oxi hóa – khử?",
+      "options": {
+        "A": "$2\\text{Ca} + \\text{O}_2 \\xrightarrow{t^\\circ} 2\\text{CaO}$",
+        "B": "$\\text{CaCO}_3 \\xrightarrow{t^\\circ} \\text{CaO} + \\text{CO}_2$",
+        "C": "$\\text{CaO} + \\text{H}_2\\text{O} \\rightarrow \\text{Ca(OH)}_2$",
+        "D": "$\\text{Ca(OH)}_2 + \\text{CO}_2 \\rightarrow \\text{CaCO}_3 + \\text{H}_2\\text{O}$"
+      },
+      "official_solution": "Đáp án đúng là: A\nPhản ứng 2Ca + O2 -> 2CaO là phản ứng oxi hóa - khử vì có xảy ra sự thay đổi số oxi hóa của các nguyên tố: Ca (0 lên +2) và O (0 xuống -2)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân biệt phản ứng oxi hóa - khử với các loại phản ứng khác",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $2\\text{Ca} + \\text{O}_2 \\xrightarrow{t^\\circ} 2\\text{CaO}$",
+      "explanation": "Ở phản ứng A, có sự tham gia của đơn chất (Ca và $\\text{O}_2$ đều có số oxi hóa 0) tạo thành hợp chất $\\text{CaO}$ ($\\text{Ca}^{+2}$, $\\text{O}^{-2}$). Các phản ứng B, C, D không có sự thay đổi số oxi hóa của bất kì nguyên tố nào.",
+      "common_pitfalls": "Nghĩ rằng phản ứng phân hủy hay tạo kết tủa là phản ứng oxi hóa - khử."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_011",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-11-trang-40-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các chất sau: $\\text{Cl}_2$, $\\text{HCl}$, $\\text{NaCl}$, $\\text{KClO}_3$, $\\text{HClO}_4$. Số oxi hóa của nguyên tử Cl trong phân tử các chất trên lần lượt là",
+      "options": {
+        "A": "0; +1; +1; +5; +7",
+        "B": "0; -1; -1; +5; +7",
+        "C": "1; -1; -1; -5; -7",
+        "D": "0; 1; 1; 5; 7"
+      },
+      "official_solution": "Đáp án đúng là: B\nCl2: 0\nHCl: -1\nNaCl: -1\nKClO3: +1 + x + 3.(-2) = 0 => x = +5\nHClO4: +1 + x + 4.(-2) = 0 => x = +7"
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính số oxi hóa của chlorine trong các hợp chất khác nhau",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 0; -1; -1; +5; +7",
+      "explanation": "Đơn chất $\\text{Cl}_2$: 0. Trong $\\text{HCl}$ và $\\text{NaCl}$: Cl có số oxi hóa -1. Trong $\\text{KClO}_3$: $+1 + x + 3(-2) = 0 \\Rightarrow x = +5$. Trong $\\text{HClO}_4$: $+1 + x + 4(-2) = 0 \\Rightarrow x = +7$.",
+      "common_pitfalls": "Quên ghi dấu (+/-) cho số oxi hóa (chọn D) hoặc nhầm dấu của Cl trong $\\text{HCl}$ và $\\text{NaCl}$."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_012",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-12-trang-40-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Thuốc tím chứa ion permanganate ($\\text{MnO}_4^-$) có tính oxi hóa mạnh, được dùng để sát trùng, diệt khuẩn trong y học, đời sống và nuôi trồng thủy sản. Số oxi hóa của manganese trong ion permanganate là",
+      "options": {
+        "A": "+2",
+        "B": "+3",
+        "C": "+7",
+        "D": "+6"
+      },
+      "official_solution": "Đáp án đúng là: C\nĐặt số oxi hóa của manganese trong ion permanganate là x\nSố oxi hóa của O thường là -2. Ta có:\nx.1 + (-2).4 = -1 ⇒ x = +7"
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc xác định số oxi hóa trong ion đa nguyên tử",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: +7",
+      "explanation": "Trong ion đa nguyên tử, tổng số oxi hóa của các nguyên tử bằng điện tích của ion: $x + 4(-2) = -1 \\Rightarrow x = +7$.",
+      "common_pitfalls": "Đặt tổng số oxi hóa bằng 0 như trong phân tử trung hòa thay vì bằng điện tích -1."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_013",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-13-trang-40-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các phân tử có công thức cấu tạo sau: $\\text{N}\\equiv\\text{N}$ (phân tử $\\text{N}_2$); $\\text{NH}_3$ (với nguyên tử N liên kết đơn với 3 nguyên tử H); $\\text{HNO}_3$ (với cấu tạo $\\text{H}-\\text{O}-\\text{N}(=\\text{O})\\rightarrow \\text{O}$). Số oxi hóa của nguyên tử N trong các phân tử trên lần lượt là",
+      "options": {
+        "A": "0; -3; -4",
+        "B": "0; +3; +5",
+        "C": "-3; -3; +4",
+        "D": "0; -3; +5"
+      },
+      "official_solution": "Đáp án đúng là: D\n- Trong N2, số oxi hóa của N là 0.\n- Trong NH3, N có độ âm điện lớn hơn H, hút 3 cặp e liên kết nên có số oxi hóa là -3.\n- Trong HNO3, N có số oxi hóa là +5."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định số oxi hóa dựa vào công thức cấu tạo và độ âm điện",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: 0; -3; +5",
+      "explanation": "Trong đơn chất $\\text{N}_2$, liên kết cộng hóa trị không cực nên số oxi hóa của N là 0. Trong $\\text{NH}_3$, N có độ âm điện lớn hơn H nên nhận 3 electron quy ước từ 3 liên kết $\\text{N}-\\text{H} \\Rightarrow -3$. Trong $\\text{HNO}_3$, N liên kết với các nguyên tử O có độ âm điện lớn hơn, số oxi hóa là $+5$ ($+1 + x + 3(-2) = 0 \\Rightarrow x = +5$).",
+      "common_pitfalls": "Tính sai số oxi hóa của nitrogen trong $\\text{HNO}_3$ do không hiểu bản chất liên kết cho - nhận."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_014",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-14-trang-40-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Carbon đóng vai trò chất oxi hóa ở phản ứng nào sau đây?",
+      "options": {
+        "A": "$\\text{C} + \\text{O}_2 \\xrightarrow{t^\\circ} \\text{CO}_2$",
+        "B": "$\\text{C} + \\text{CO}_2 \\xrightarrow{t^\\circ} 2\\text{CO}$",
+        "C": "$\\text{C} + \\text{H}_2\\text{O} \\xrightarrow{t^\\circ} \\text{CO} + \\text{H}_2$",
+        "D": "$\\text{C} + 2\\text{H}_2 \\xrightarrow{t^\\circ} \\text{CH}_4$"
+      },
+      "official_solution": "Đáp án đúng là: D\nSố oxi hóa của C giảm từ 0 xuống -4 trong phản ứng: C + 2H2 -> CH4 ⇒ C là chất oxi hóa."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính oxi hóa của carbon (số oxi hóa giảm sau phản ứng)",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: $\\text{C} + 2\\text{H}_2 \\xrightarrow{t^\\circ} \\text{CH}_4$",
+      "explanation": "Chất oxi hóa là chất có số oxi hóa giảm sau phản ứng. Ở phản ứng D, số oxi hóa của C giảm từ 0 (đơn chất C) xuống -4 (trong $\\text{CH}_4$), do đó C đóng vai trò là chất oxi hóa. Ở các phản ứng A, B, C số oxi hóa của C đều tăng từ 0 lên +2 hoặc +4 (chất khử).",
+      "common_pitfalls": "Nhầm lẫn chất oxi hóa với chất khử khi C tác dụng với các chất chứa oxygen."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_015",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-15-trang-40-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Thực hiện các phản ứng hóa học sau:\n(a) $\\text{S} + \\text{O}_2 \\xrightarrow{t^\\circ} \\text{SO}_2$\n(b) $\\text{Hg} + \\text{S} \\rightarrow \\text{HgS}$\n(c) $\\text{H}_2 + \\text{S} \\xrightarrow{t^\\circ} \\text{H}_2\\text{S}$\n(d) $\\text{S} + 3\\text{F}_2 \\xrightarrow{t^\\circ} \\text{SF}_6$\nSố phản ứng sulfur đóng vai trò chất oxi hóa là",
+      "options": {
+        "A": "4",
+        "B": "2",
+        "C": "3",
+        "D": "1"
+      },
+      "official_solution": "Đáp án đúng là: B\nSulfur đóng vai trò chất oxi hóa trong phản ứng (b) và (c) vì có số oxi hóa giảm từ 0 xuống -2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính oxi hóa của sulfur khi tác dụng với kim loại và hydrogen",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 2",
+      "explanation": "Sulfur là chất oxi hóa khi số oxi hóa giảm sau phản ứng: Trong (b) và (c), S giảm từ 0 xuống -2 (trong $\\text{HgS}$ và $\\text{H}_2\\text{S}$). Trong (a) S tăng từ 0 lên +4 và trong (d) S tăng từ 0 lên +6 (chất khử). Do đó có 2 phản ứng sulfur là chất oxi hóa.",
+      "common_pitfalls": "Đếm nhầm các phản ứng S tác dụng với phi kim có độ âm điện lớn hơn ($\text{O}_2, \text{F}_2$) thành chất oxi hóa."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_016",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-16-trang-40-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Khi tham gia các phản ứng đốt cháy nhiên liệu, oxygen đóng vai trò là",
+      "options": {
+        "A": "chất khử",
+        "B": "acid",
+        "C": "chất oxi hóa.",
+        "D": "base"
+      },
+      "official_solution": "Đáp án đúng là: C\nKhi tham gia các phản ứng đốt cháy nhiên liệu, oxygen đóng vai trò là chất oxi hóa (nhận electron, số oxi hóa giảm từ 0 xuống -2)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vai trò của oxygen trong phản ứng đốt cháy",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: chất oxi hóa.",
+      "explanation": "Trong phản ứng đốt cháy nhiên liệu, oxygen nhận electron để chuyển từ số oxi hóa 0 về số oxi hóa -2 (trong $\\text{CO}_2, \\text{H}_2\\text{O}, \\dots$), do đó đóng vai trò là chất oxi hóa.",
+      "common_pitfalls": "Nhầm lẫn giữa chất oxi hóa và chất bị oxi hóa (nhiên liệu là chất bị oxi hóa, oxygen là chất oxi hóa)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_017",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-17-trang-41-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Chlorine vừa đóng vai trò là chất oxi hóa, vừa đóng vai trò chất khử trong phản ứng nào sau đây?",
+      "options": {
+        "A": "$2\\text{Na} + \\text{Cl}_2 \\rightarrow 2\\text{NaCl}$",
+        "B": "$\\text{H}_2 + \\text{Cl}_2 \\rightarrow 2\\text{HCl}$",
+        "C": "$2\\text{FeCl}_2 + \\text{Cl}_2 \\rightarrow 2\\text{FeCl}_3$",
+        "D": "$2\\text{NaOH} + \\text{Cl}_2 \\rightarrow \\text{NaCl} + \\text{NaClO} + \\text{H}_2\\text{O}$"
+      },
+      "official_solution": "Đáp án đúng là: D\nSố oxi hóa của chlorine vừa tăng, vừa giảm sau phản ứng:\nTrong NaClO, Cl có số oxi hóa +1 (tăng so với Cl2 là 0 ⇒ chất khử).\nTrong NaCl, Cl có số oxi hóa -1 (giảm so với Cl2 là 0 ⇒ chất oxi hóa)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng tự oxi hóa - tự khử của đơn chất halogen",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: $2\\text{NaOH} + \\text{Cl}_2 \\rightarrow \\text{NaCl} + \\text{NaClO} + \\text{H}_2\\text{O}$",
+      "explanation": "Trong phản ứng D, số oxi hóa của nguyên tố Cl trong $\\text{Cl}_2$ (0) vừa giảm xuống -1 trong $\\text{NaCl}$ (thể hiện tính oxi hóa), vừa tăng lên +1 trong $\\text{NaClO}$ (thể hiện tính khử). Đây là phản ứng tự oxi hóa - tự khử.",
+      "common_pitfalls": "Nghĩ rằng $\\text{Cl}_2$ chỉ có tính oxi hóa mạnh và không thể đóng vai trò chất khử."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_018",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-18-trang-41-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các phản ứng hóa học sau:\n(a) $\\text{CaCO}_3 \\xrightarrow{t^\\circ} \\text{CaO} + \\text{CO}_2$\n(b) $\\text{CH}_4 \\xrightarrow{t^\\circ} \\text{C} + 2\\text{H}_2$\n(c) $2\\text{Al(OH)}_3 \\xrightarrow{t^\\circ} \\text{Al}_2\\text{O}_3 + 3\\text{H}_2\\text{O}$\n(d) $2\\text{NaHCO}_3 \\xrightarrow{t^\\circ} \\text{Na}_2\\text{CO}_3 + \\text{CO}_2 + \\text{H}_2\\text{O}$\nSố phản ứng có kèm theo sự thay đổi số oxi hóa của các nguyên tử là",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "1",
+        "D": "4"
+      },
+      "official_solution": "Đáp án đúng là: C\nChỉ có phản ứng (b) có kèm theo sự thay đổi số oxi hóa của các nguyên tử:\nTrong CH4: C có số oxi hóa -4, H có số oxi hóa +1.\nSau phản ứng: C (0) và H2 (0)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhận diện phản ứng nhiệt phân có thay đổi số oxi hóa",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 1",
+      "explanation": "Trong số các phản ứng nhiệt phân trên, chỉ có phản ứng (b) sinh ra các đơn chất (C và $\\text{H}_2$), dẫn đến sự thay đổi số oxi hóa của C (từ -4 lên 0) và H (từ +1 xuống 0). Các phản ứng (a), (c), (d) đều là phản ứng nhiệt phân muối/base không làm thay đổi số oxi hóa của bất kì nguyên tố nào.",
+      "common_pitfalls": "Đếm nhầm các phản ứng nhiệt phân muối $\\text{NaHCO}_3$ hoặc $\\text{CaCO}_3$ là phản ứng oxi hóa - khử."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_019",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-19-trang-41-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Khí thiên nhiên nén (CNG – Compressed Natural Gas) có thành phần chính là methane ($\\text{CH}_4$), là nhiên liệu sạch, thân thiện với môi trường.\nXét phản ứng đốt cháy methane trong buồng động cơ xe buýt sử dụng nhiên liệu CNG:\n$$\\text{CH}_4 + \\text{O}_2 \\xrightarrow{t^\\circ} \\text{CO}_2 + \\text{H}_2\\text{O}$$\na) Xác định các nguyên tử có sự thay đổi số oxi hóa. Viết quá trình oxi hóa, quá trình khử.\nb) Lập phương trình hóa học của phản ứng theo phương pháp thăng bằng electron.",
+      "official_solution": "a) Xác định sự thay đổi số oxi hóa:\n- Trong CH4: C có số oxi hóa -4; trong CO2: C có số oxi hóa +4 (số oxi hóa tăng ⇒ CH4 là chất khử).\n- Trong O2: O có số oxi hóa 0; trong CO2 và H2O: O có số oxi hóa -2 (số oxi hóa giảm ⇒ O2 là chất oxi hóa).\nQuá trình oxi hóa: $\\overset{-4}{\\text{C}} \\rightarrow \\overset{+4}{\\text{C}} + 8\\text{e}$\nQuá trình khử: $\\overset{0}{\\text{O}_2} + 4\\text{e} \\rightarrow 2\\overset{-2}{\\text{O}}$\nb) Thăng bằng electron:\n$1 \\times [\\overset{-4}{\\text{C}} \\rightarrow \\overset{+4}{\\text{C}} + 8\\text{e}]$\n$2 \\times [\\overset{0}{\\text{O}_2} + 4\\text{e} \\rightarrow 2\\overset{-2}{\\text{O}}]$\nPhương trình hóa học cân bằng:\n$$\\text{CH}_4 + 2\\text{O}_2 \\xrightarrow{t^\\circ} \\text{CO}_2 + 2\\text{H}_2\\text{O}$$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Cân bằng phản ứng oxi hóa - khử của hợp chất hữu cơ bằng phương pháp thăng bằng electron",
+      "final_answer": "$a)$ Chất khử: $\\text{CH}_4$, chất oxi hóa: $\\text{O}_2$; Quá trình oxi hóa: $\\overset{-4}{\\text{C}} \\rightarrow \\overset{+4}{\\text{C}} + 8\\text{e}$, quá trình khử: $\\overset{0}{\\text{O}_2} + 4\\text{e} \\rightarrow 2\\overset{-2}{\\text{O}}$; $b)$ $\\text{CH}_4 + 2\\text{O}_2 \\xrightarrow{t^\\circ} \\text{CO}_2 + 2\\text{H}_2\\text{O}$",
+      "strategy_steps": [
+        "Xác định số oxi hóa của từng nguyên tố trước và sau phản ứng để chỉ rõ chất khử và chất oxi hóa.",
+        "Viết đúng bán phản ứng quá trình oxi hóa (nhường electron) và quá trình khử (nhận electron).",
+        "Tìm hệ số nhân thích hợp để tổng số electron nhường bằng tổng số electron nhận.",
+        "Điền hệ số vào phương trình và kiểm tra bảo toàn nguyên tố (C, H, O)."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp thăng bằng electron",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Xác định đúng số oxi hóa của C (-4 lên +4) và O (0 xuống -2); chỉ rõ CH4 là chất khử, O2 là chất oxi hóa"
+            },
+            {
+              "step_description": "Ý a: Viết chính xác quá trình oxi hóa (C nhường 8e) và quá trình khử (O2 nhận 4e)"
+            },
+            {
+              "step_description": "Ý b: Tìm đúng tỉ lệ thăng bằng electron (nhân 1 cho quá trình oxi hóa, nhân 2 cho quá trình khử)"
+            },
+            {
+              "step_description": "Ý b: Hoàn thành phương trình phản ứng hóa học đúng và đủ điều kiện nhiệt độ: CH4 + 2O2 -> CO2 + 2H2O"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Tính sai số electron trao đổi của C (lấy sai số oxi hóa trong CH4 hoặc CO2); quên nhân đôi số electron nhận cho phân tử O2."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_020",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-20-trang-41-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Xét phản ứng sản xuất $\\text{Cl}_2$ trong công nghiệp:\n$$\\text{NaCl} + \\text{H}_2\\text{O} \\xrightarrow[\\text{mnx}]{\\text{đpdd}} \\text{NaOH} + \\text{Cl}_2 + \\text{H}_2$$\na) Xác định các nguyên tử có sự thay đổi số oxi hóa. Chỉ rõ chất oxi hóa, chất khử.\nb) Lập phương trình hóa học của phản ứng theo phương pháp thăng bằng electron.",
+      "official_solution": "a) Xác định sự thay đổi số oxi hóa:\n- Nguyên tử Cl trong NaCl có số oxi hóa tăng từ -1 lên 0 (trong Cl2) ⇒ NaCl là chất khử.\n- Nguyên tử H trong H2O có số oxi hóa giảm từ +1 xuống 0 (trong H2) ⇒ H2O là chất oxi hóa.\nQuá trình oxi hóa: $2\\overset{-1}{\\text{Cl}} \\rightarrow \\overset{0}{\\text{Cl}_2} + 2\\text{e}$\nQuá trình khử: $2\\overset{+1}{\\text{H}} + 2\\text{e} \\rightarrow \\overset{0}{\\text{H}_2}$\nb) Lập phương trình hóa học theo phương pháp thăng bằng electron:\n$1 \\times [2\\overset{-1}{\\text{Cl}} \\rightarrow \\overset{0}{\\text{Cl}_2} + 2\\text{e}]$\n$1 \\times [2\\overset{+1}{\\text{H}} + 2\\text{e} \\rightarrow \\overset{0}{\\text{H}_2}]$\nPhương trình hóa học cân bằng:\n$$2\\text{NaCl} + 2\\text{H}_2\\text{O} \\xrightarrow[\\text{mnx}]{\\text{đpdd}} 2\\text{NaOH} + \\text{Cl}_2 \\uparrow + \\text{H}_2 \\uparrow$$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Cân bằng phản ứng điện phân dung dịch có màng ngăn theo phương pháp thăng bằng electron",
+      "final_answer": "$a)$ Chất khử: $\\text{NaCl}$, chất oxi hóa: $\\text{H}_2\\text{O}$; Quá trình oxi hóa: $2\\overset{-1}{\\text{Cl}} \\rightarrow \\overset{0}{\\text{Cl}_2} + 2\\text{e}$, quá trình khử: $2\\overset{+1}{\\text{H}} + 2\\text{e} \\rightarrow \\overset{0}{\\text{H}_2}$; $b)$ $2\\text{NaCl} + 2\\text{H}_2\\text{O} \\xrightarrow[\\text{mnx}]{\\text{đpdd}} 2\\text{NaOH} + \\text{Cl}_2 + \\text{H}_2$",
+      "strategy_steps": [
+        "Xác định các nguyên tố có số oxi hóa thay đổi: Cl tăng từ -1 lên 0, H giảm từ +1 xuống 0.",
+        "Xác định chất khử là NaCl, chất oxi hóa là H2O.",
+        "Viết các quá trình oxi hóa và quá trình khử có kèm số electron trao đổi.",
+        "Đặt hệ số thăng bằng electron và hoàn thành phương trình phản ứng."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp thăng bằng electron",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Xác định đúng sự thay đổi số oxi hóa của Cl (-1 lên 0) và H (+1 xuống 0); kết luận chất khử là NaCl, chất oxi hóa là H2O"
+            },
+            {
+              "step_description": "Ý a: Viết đúng quá trình oxi hóa (2Cl^- -> Cl2 + 2e) và quá trình khử (2H^+ + 2e -> H2)"
+            },
+            {
+              "step_description": "Ý b: Xác định đúng tỉ lệ thăng bằng electron 1 : 1 giữa chất khử và chất oxi hóa"
+            },
+            {
+              "step_description": "Ý b: Cân bằng đầy đủ hệ số các chất trong phương trình: 2NaCl + 2H2O -> 2NaOH + Cl2 + H2"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm Na hoặc O có sự thay đổi số oxi hóa; không nhân hệ số 2 cho các phân tử khí Cl2 và H2 khi viết quá trình cho nhận electron."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_021",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-21-trang-41-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trên thế giới, zinc (kẽm) được sản xuất chủ yếu từ quặng zinc blende có thành phần chính là ZnS. Ở giai đoạn đầu của quá trình sản xuất, quặng zinc blende được nung trong không khí để thực hiện phản ứng:\n$$\\text{ZnS} + \\text{O}_2 \\xrightarrow{t^\\circ} \\text{ZnO} + \\text{SO}_2$$\na) Xác định các nguyên tử có sự thay đổi số oxi hóa. Viết các quá trình oxi hóa, quá trình khử.\nb) Lập phương trình hóa học của phản ứng theo phương pháp thăng bằng electron.",
+      "official_solution": "a) Xác định sự thay đổi số oxi hóa:\n- S trong ZnS có số oxi hóa tăng từ -2 lên +4 (trong SO2) ⇒ ZnS là chất khử.\n- O trong O2 có số oxi hóa giảm từ 0 xuống -2 (trong ZnO và SO2) ⇒ O2 là chất oxi hóa.\nQuá trình oxi hóa: $\\overset{-2}{\\text{S}} \\rightarrow \\overset{+4}{\\text{S}} + 6\\text{e}$\nQuá trình khử: $\\overset{0}{\\text{O}_2} + 4\\text{e} \\rightarrow 2\\overset{-2}{\\text{O}}$\nb) Lập phương trình hóa học theo phương pháp thăng bằng electron:\n$2 \\times [\\overset{-2}{\\text{S}} \\rightarrow \\overset{+4}{\\text{S}} + 6\\text{e}]$\n$3 \\times [\\overset{0}{\\text{O}_2} + 4\\text{e} \\rightarrow 2\\overset{-2}{\\text{O}}]$\nPhương trình hóa học cân bằng:\n$$2\\text{ZnS} + 3\\text{O}_2 \\xrightarrow{t^\\circ} 2\\text{ZnO} + 2\\text{SO}_2$$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Cân bằng phản ứng nung quặng sulfide kim loại bằng phương pháp thăng bằng electron",
+      "final_answer": "$a)$ Chất khử: $\\text{ZnS}$, chất oxi hóa: $\\text{O}_2$; Quá trình oxi hóa: $\\overset{-2}{\\text{S}} \\rightarrow \\overset{+4}{\\text{S}} + 6\\text{e}$, quá trình khử: $\\overset{0}{\\text{O}_2} + 4\\text{e} \\rightarrow 2\\overset{-2}{\\text{O}}$; $b)$ $2\\text{ZnS} + 3\\text{O}_2 \\xrightarrow{t^\\circ} 2\\text{ZnO} + 2\\text{SO}_2$",
+      "strategy_steps": [
+        "Xác định sự thay đổi số oxi hóa: S tăng từ -2 lên +4, O giảm từ 0 xuống -2; Zn giữ nguyên +2.",
+        "Viết các quá trình oxi hóa (S nhường 6e) và quá trình khử (O2 nhận 4e).",
+        "Tìm bội chung nhỏ nhất của electron trao đổi (BCNN(6, 4) = 12), xác định hệ số nhân lần lượt là 2 và 3.",
+        "Điền hệ số vào các chất tương ứng và kiểm tra lại số nguyên tử mỗi nguyên tố."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp thăng bằng electron",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Xác định đúng số oxi hóa của S (-2 lên +4) và O (0 xuống -2); chỉ rõ ZnS là chất khử, O2 là chất oxi hóa"
+            },
+            {
+              "step_description": "Ý a: Viết chính xác quá trình oxi hóa (S^-2 -> S^+4 + 6e) và quá trình khử (O2 + 4e -> 2O^-2)"
+            },
+            {
+              "step_description": "Ý b: Xác định đúng hệ số nhân thăng bằng electron (nhân 2 cho quá trình nhường e, nhân 3 cho quá trình nhận e)"
+            },
+            {
+              "step_description": "Ý b: Hoàn thành phương trình hóa học cân bằng chính xác: 2ZnS + 3O2 -> 2ZnO + 2SO2"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Tính nhầm số electron S nhường là 4e hoặc 8e thay vì 6e; nhầm Zn có thay đổi số oxi hóa."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_022",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-22-trang-42-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Khí đốt hóa lỏng thường gọi là gas, có thành phần gồm propane ($\\text{C}_3\\text{H}_8$) và butane ($\\text{C}_4\\text{H}_{10}$). Xét phản ứng đốt cháy butane khi đun bếp gas:\n$$\\text{C}_4\\text{H}_{10} + \\text{O}_2 \\xrightarrow{t^\\circ} \\text{CO}_2 + \\text{H}_2\\text{O}$$\na) Xác định các nguyên tố có sự thay đổi số oxi hóa. Chỉ rõ chất oxi hóa, chất khử.\nb) Lập phương trình hóa học của phản ứng theo phương pháp thăng bằng electron.",
+      "official_solution": "a) Xác định sự thay đổi số oxi hóa:\n- Trong C4H10: C có số oxi hóa trung bình là -2,5; trong CO2: C có số oxi hóa +4 (số oxi hóa tăng ⇒ C4H10 là chất khử).\n- Trong O2: O có số oxi hóa 0; trong CO2 và H2O: O có số oxi hóa -2 (số oxi hóa giảm ⇒ O2 là chất oxi hóa).\nQuá trình oxi hóa: $4\\overset{-2,5}{\\text{C}} \\rightarrow 4\\overset{+4}{\\text{C}} + 26\\text{e}$ (hoặc viết $\\text{C}_4\\text{H}_{10} \\rightarrow 4\\overset{+4}{\\text{C}} + 10\\overset{+1}{\\text{H}} + 26\\text{e}$)\nQuá trình khử: $\\overset{0}{\\text{O}_2} + 4\\text{e} \\rightarrow 2\\overset{-2}{\\text{O}}$\nb) Thăng bằng electron:\n$2 \\times [4\\overset{-2,5}{\\text{C}} \\rightarrow 4\\overset{+4}{\\text{C}} + 26\\text{e}]$\n$13 \\times [\\overset{0}{\\text{O}_2} + 4\\text{e} \\rightarrow 2\\overset{-2}{\\text{O}}]$\nPhương trình hóa học cân bằng:\n$$2\\text{C}_4\\text{H}_{10} + 13\\text{O}_2 \\xrightarrow{t^\\circ} 8\\text{CO}_2 + 10\\text{H}_2\\text{O}$$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Cân bằng phản ứng đốt cháy alkane theo phương pháp thăng bằng electron",
+      "final_answer": "$a)$ Chất khử: $\\text{C}_4\\text{H}_{10}$, chất oxi hóa: $\\text{O}_2$; Quá trình oxi hóa: $4\\overset{-2,5}{\\text{C}} \\rightarrow 4\\overset{+4}{\\text{C}} + 26\\text{e}$, quá trình khử: $\\overset{0}{\\text{O}_2} + 4\\text{e} \\rightarrow 2\\overset{-2}{\\text{O}}$; $b)$ $2\\text{C}_4\\text{H}_{10} + 13\\text{O}_2 \\xrightarrow{t^\\circ} 8\\text{CO}_2 + 10\\text{H}_2\\text{O}$",
+      "strategy_steps": [
+        "Xác định số oxi hóa của C trong C4H10 (-2,5 hoặc xét cả phân tử C4H10 nhường 26e) và O2 (0 xuống -2).",
+        "Chỉ ra C4H10 là chất khử, O2 là chất oxi hóa.",
+        "Viết quá trình oxi hóa và quá trình khử tương ứng.",
+        "Xác định hệ số nhân thăng bằng electron (nhân 2 cho C4H10 và nhân 13 cho O2), hoàn thiện phương trình."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp thăng bằng electron",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Xác định đúng số oxi hóa của C (-2,5 lên +4) và O (0 xuống -2); chỉ rõ C4H10 là chất khử, O2 là chất oxi hóa"
+            },
+            {
+              "step_description": "Ý a: Viết đúng quá trình oxi hóa (nhường 26e cho 1 phân tử C4H10 hoặc 4 nguyên tử C) và quá trình khử (O2 nhận 4e)"
+            },
+            {
+              "step_description": "Ý b: Tìm đúng hệ số thăng bằng electron: nhân 2 cho quá trình oxi hóa và nhân 13 cho quá trình khử"
+            },
+            {
+              "step_description": "Ý b: Hoàn thành phương trình phản ứng cân bằng chính xác: 2C4H10 + 13O2 -> 8CO2 + 10H2O"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Tính sai số oxi hóa phân số của C trong butane dẫn đến xác định sai số electron trao đổi (26e); để hệ số lẻ phân số 13/2 chưa quy đồng số nguyên tối giản."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_023",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-23-trang-42-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hàm lượng iron(II) sulfate được xác định qua phản ứng oxi hóa – khử với potassium permanganate:\n$$\\text{FeSO}_4 + \\text{KMnO}_4 + \\text{H}_2\\text{SO}_4 \\rightarrow \\text{Fe}_2(\\text{SO}_4)_3 + \\text{K}_2\\text{SO}_4 + \\text{MnSO}_4 + \\text{H}_2\\text{O}$$\na) Lập phương trình hóa học của phản ứng theo phương pháp thăng bằng electron. Chỉ rõ chất oxi hóa, chất khử.\nb) Tính thể tích dung dịch $\\text{KMnO}_4\\ 0,02\\text{ M}$ để phản ứng vừa đủ với $20\\text{ mL}$ dung dịch $\\text{FeSO}_4\\ 0,10\\text{ M}$.",
+      "official_solution": "a) Xác định sự thay đổi số oxi hóa:\n- Fe trong FeSO4 có số oxi hóa tăng từ +2 lên +3 (trong Fe2(SO4)3) ⇒ FeSO4 là chất khử.\n- Mn trong KMnO4 có số oxi hóa giảm từ +7 xuống +2 (trong MnSO4) ⇒ KMnO4 là chất oxi hóa.\nQuá trình oxi hóa: $2\\overset{+2}{\\text{Fe}} \\rightarrow 2\\overset{+3}{\\text{Fe}} + 2\\text{e}$ (hoặc $\\overset{+2}{\\text{Fe}} \\rightarrow \\overset{+3}{\\text{Fe}} + 1\\text{e}$)\nQuá trình khử: $\\overset{+7}{\\text{Mn}} + 5\\text{e} \\rightarrow \\overset{+2}{\\text{Mn}}$\nThăng bằng electron:\n$5 \\times [2\\overset{+2}{\\text{Fe}} \\rightarrow 2\\overset{+3}{\\text{Fe}} + 2\\text{e}]$\n$2 \\times [\\overset{+7}{\\text{Mn}} + 5\\text{e} \\rightarrow \\overset{+2}{\\text{Mn}}]$\nPhương trình hóa học cân bằng:\n$$10\\text{FeSO}_4 + 2\\text{KMnO}_4 + 8\\text{H}_2\\text{SO}_4 \\rightarrow 5\\text{Fe}_2(\\text{SO}_4)_3 + \\text{K}_2\\text{SO}_4 + 2\\text{MnSO}_4 + 8\\text{H}_2\\text{O}$$\nb) Tính thể tích dung dịch KMnO4:\nSố mol FeSO4 tham gia phản ứng: $n_{\\text{FeSO}_4} = 0,020 \\times 0,10 = 0,002\\text{ mol}$.\nTheo phương trình phản ứng: $n_{\\text{KMnO}_4} = \\frac{2}{10} n_{\\text{FeSO}_4} = \\frac{1}{5} \\times 0,002 = 0,0004\\text{ mol}$.\nThể tích dung dịch KMnO4 cần dùng:\n$$V_{\\text{dd KMnO}_4} = \\frac{n}{C_M} = \\frac{0,0004}{0,02} = 0,02\\text{ L} = 20\\text{ mL}$$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Cân bằng phản ứng oxi hóa - khử phức tạp trong môi trường acid và tính toán nồng độ theo phương trình phản ứng chuẩn độ",
+      "final_answer": "$a)$ Chất khử: $\\text{FeSO}_4$, chất oxi hóa: $\\text{KMnO}_4$; Phương trình: $10\\text{FeSO}_4 + 2\\text{KMnO}_4 + 8\\text{H}_2\\text{SO}_4 \\rightarrow 5\\text{Fe}_2(\\text{SO}_4)_3 + \\text{K}_2\\text{SO}_4 + 2\\text{MnSO}_4 + 8\\text{H}_2\\text{O}$; $b)$ $V_{\\text{dd KMnO}_4} = 20\\text{ mL}$ (hoặc $0,02\\text{ L}$)",
+      "strategy_steps": [
+        "Xác định chất khử (FeSO4) và chất oxi hóa (KMnO4) dựa vào sự thay đổi số oxi hóa của Fe và Mn.",
+        "Viết các quá trình oxi hóa và quá trình khử, thăng bằng electron tìm hệ số cho các chất khử và oxi hóa.",
+        "Cân bằng môi trường acid (H2SO4) và phân tử H2O để hoàn thành phương trình phản ứng.",
+        "Tính số mol FeSO4 đã phản ứng và suy ra số mol KMnO4 theo tỉ lệ mol từ phương trình hóa học.",
+        "Áp dụng công thức V = n / C_M để tính thể tích dung dịch KMnO4 cần dùng."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp thăng bằng electron kết hợp tính toán theo phương trình hóa học",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Xác định đúng số oxi hóa của Fe (+2 lên +3) và Mn (+7 xuống +2); chỉ rõ FeSO4 là chất khử, KMnO4 là chất oxi hóa"
+            },
+            {
+              "step_description": "Ý a: Viết chính xác các quá trình nhường và nhận electron, xác định đúng tỉ lệ nhân (5 Fe và 1 Mn hoặc 5 Fe2 và 2 Mn)"
+            },
+            {
+              "step_description": "Ý a: Hoàn thành phương trình hóa học cân bằng đúng: 10FeSO4 + 2KMnO4 + 8H2SO4 -> 5Fe2(SO4)3 + K2SO4 + 2MnSO4 + 8H2O"
+            },
+            {
+              "step_description": "Ý b: Tính đúng số mol FeSO4 = 0,002 mol và suy ra số mol KMnO4 = 0,0004 mol theo tỉ lệ phản ứng"
+            },
+            {
+              "step_description": "Ý b: Tính chính xác thể tích dung dịch KMnO4 cần dùng: V = 0,02 L = 20 mL"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên cân bằng môi trường acid H2SO4; quên nhân 2 cho Fe khi lập tỉ lệ với Fe2(SO4)3; nhầm tỉ lệ mol giữa FeSO4 và KMnO4 (10 : 2 tức 5 : 1)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C04_B15_024",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-15-24-trang-42-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "topic": "Chương 4: Phản ứng oxi hóa - khử",
+      "sub_topic": "Bài 15: Phản ứng oxi hóa - khử",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho $2,34\\text{ g}$ kim loại M (hóa trị n) tác dụng với dung dịch $\\text{H}_2\\text{SO}_4$ (đặc, nóng, dư) thu được $3,2227\\text{ L}$ khí $\\text{SO}_2$ (điều kiện chuẩn). Xác định kim loại M.",
+      "official_solution": "Lưu ý: 1 mol khí ở điều kiện chuẩn ($25^\\circ\\text{C}, 1\\text{ bar}$) có thể tích là $24,79\\text{ L}$.\nSố mol khí SO2 thu được:\n$$n_{\\text{SO}_2} = \\frac{3,2227}{24,79} = 0,13\\text{ mol}$$\nPhương trình phản ứng:\n$$2\\text{M} + 2n\\text{H}_2\\text{SO}_4 \\xrightarrow{t^\\circ} \\text{M}_2(\\text{SO}_4)_n + n\\text{SO}_2 \\uparrow + 2n\\text{H}_2\\text{O}$$\nTheo phương trình phản ứng:\n$$n_{\\text{M}} = \\frac{2}{n} \\cdot n_{\\text{SO}_2} = \\frac{2 \\times 0,13}{n} = \\frac{0,26}{n}\\text{ mol}$$\nKhối lượng mol của kim loại M là:\n$$M_{\\text{M}} = \\frac{m}{n_{\\text{M}}} = \\frac{2,34}{\\frac{0,26}{n}} = 9n\\text{ (g/mol)}$$\nBiện luận theo hóa trị n ($1 \\le n \\le 3$):\n- Với $n = 1 \\Rightarrow M_{\\text{M}} = 9$ (loại).\n- Với $n = 2 \\Rightarrow M_{\\text{M}} = 18$ (loại).\n- Với $n = 3 \\Rightarrow M_{\\text{M}} = 27\\text{ (g/mol)}$ (nhận, là Aluminium - Al).\nVậy kim loại M là Al (Aluminium)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định kim loại dựa vào phản ứng oxi hóa - khử với acid đặc nóng (hoặc phương pháp bảo toàn electron)",
+      "final_answer": "Kim loại M là Aluminium (Al, $M = 27\\text{ g/mol}$, $n = 3$)",
+      "strategy_steps": [
+        "Tính số mol khí SO2 ở điều kiện chuẩn theo công thức n = V / 24,79.",
+        "Viết phương trình phản ứng oxi hóa - khử giữa M và H2SO4 đặc nóng (hoặc dùng định luật bảo toàn electron: n_M * n = 2 * n_SO2).",
+        "Thiết lập biểu thức liên hệ giữa khối lượng mol M_M và hóa trị n: M_M = 9n.",
+        "Biện luận n trong khoảng giá trị hóa trị kim loại (n = 1, 2, 3) để tìm ra kim loại phù hợp."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp phương trình hóa học hoặc bảo toàn electron",
+          "checkpoints": [
+            {
+              "step_description": "Tính đúng số mol khí SO2 ở điều kiện chuẩn: n_SO2 = 3,2227 / 24,79 = 0,13 mol"
+            },
+            {
+              "step_description": "Lập đúng phương trình phản ứng cân bằng hoặc thiết lập bảo toàn electron: n * n_M = 2 * n_SO2"
+            },
+            {
+              "step_description": "Tính được số mol M theo n: n_M = 0,26 / n mol và biểu thức khối lượng mol M_M = 2,34 / (0,26 / n) = 9n"
+            },
+            {
+              "step_description": "Biện luận n = 1, 2, 3 tìm được nghiệm thỏa mãn n = 3, M = 27 g/mol và kết luận kim loại M là Al (Aluminium)"
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Dùng thể tích mol khí ở đktc cũ (22,4 L) thay vì điều kiện chuẩn mới theo chương trình GDPT 2018 (24,79 L); quên biện luận hóa trị n từ 1 đến 3."
+    }
+  }
+]

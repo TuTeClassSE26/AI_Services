@@ -1,0 +1,581 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C09_B32_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 9: Đạo hàm",
+      "sub_topic": "Bài 32: Các quy tắc tính đạo hàm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-9-8-trang-60-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "quy tắc tính đạo hàm",
+        "đạo hàm của tích",
+        "đạo hàm hàm hợp",
+        "lũy thừa"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 32: Các quy tắc tính đạo hàm. Bài 9.8: Tính đạo hàm của các hàm số sau: a) y = (x + 1)^2 (x^2 - 1); b) y = (x^2 - 2/căn(x))^3."
+    },
+    "raw_data": {
+      "raw_problem": "Tính đạo hàm của các hàm số sau:\na) $y = (x + 1)^2(x^2 - 1)$;\nb) $y = \\left(x^2 - \\frac{2}{\\sqrt{x}}\\right)^3$.",
+      "official_solution": "a) Áp dụng quy tắc đạo hàm của tích:\n$y' = [(x + 1)^2]'(x^2 - 1) + (x + 1)^2(x^2 - 1)'$\n$= 2(x + 1)(x^2 - 1) + (x + 1)^2(2x)$\n$= 2(x + 1)(x^2 - 1 + x(x + 1)) = 2(x + 1)(2x^2 + x - 1)$\n$= 4x^3 + 6x^2 - 2$.\nVậy $y' = 4x^3 + 6x^2 - 2$.\nb) Áp dụng công thức đạo hàm hàm hợp $(u^3)' = 3u^2 u'$ với $u = x^2 - \\frac{2}{\\sqrt{x}}$:\nTa có $u' = (x^2)' - \\left(2x^{-1/2}\\right)' = 2x - 2\\left(-\\frac{1}{2}\\right)x^{-3/2} = 2x + \\frac{1}{x\\sqrt{x}}$.\nDo đó:\n$y' = 3\\left(x^2 - \\frac{2}{\\sqrt{x}}\\right)^2 \\left(2x + \\frac{1}{x\\sqrt{x}}\\right)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc tính đạo hàm của tích $(uv)' = u'v + uv'$ và đạo hàm của hàm hợp $(u^n)' = n u^{n-1} u'$.",
+      "final_answer": "a) $y' = 4x^3 + 6x^2 - 2$; b) $y' = 3\\left(x^2 - \\frac{2}{\\sqrt{x}}\\right)^2\\left(2x + \\frac{1}{x\\sqrt{x}}\\right)$",
+      "strategy_steps": [
+        "Ý a: Áp dụng quy tắc đạo hàm của tích $(uv)' = u'v + uv'$ và khai triển rút gọn.",
+        "Ý b: Áp dụng quy tắc đạo hàm hàm hợp $(u^3)' = 3u^2 u'$ với $u = x^2 - \\frac{2}{\\sqrt{x}}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng quy tắc đạo hàm tích và hàm hợp",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính đạo hàm câu a",
+              "sub_question": "a",
+              "step_description": "Áp dụng $(uv)' = u'v + uv'$ tính $y' = 2(x+1)(x^2-1) + 2x(x+1)^2 = 4x^3 + 6x^2 - 2$.",
+              "expected_outcome": "$y' = 4x^3 + 6x^2 - 2$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính đạo hàm câu b",
+              "sub_question": "b",
+              "step_description": "Áp dụng $(u^3)' = 3u^2 u'$, tính $u' = 2x + \\frac{1}{x\\sqrt{x}}$ và kết luận $y' = 3(x^2 - \\frac{2}{\\sqrt{x}})^2(2x + \\frac{1}{x\\sqrt{x}})$.",
+              "expected_outcome": "$y' = 3\\left(x^2 - \\frac{2}{\\sqrt{x}}\\right)^2 \\left(2x + \\frac{1}{x\\sqrt{x}}\\right)$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Sai dấu khi tính đạo hàm của $\\frac{2}{\\sqrt{x}}$.",
+        "Quên nhân thêm $u'$ khi tính đạo hàm hàm hợp ở ý b."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C09_B32_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 9: Đạo hàm",
+      "sub_topic": "Bài 32: Các quy tắc tính đạo hàm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-9-9-trang-60-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "đạo hàm của thương",
+        "quy tắc u trên v",
+        "phân thức hữu tỉ"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 32: Các quy tắc tính đạo hàm. Bài 9.9: Tính đạo hàm của các hàm số sau: a) y = (x^2 - x + 1)/(x + 2); b) y = (1 - x^2)/(x^2 + 1)."
+    },
+    "raw_data": {
+      "raw_problem": "Tính đạo hàm của các hàm số sau:\na) $y = \\frac{x^2 - x + 1}{x + 2}$;\nb) $y = \\frac{1 - x^2}{x^2 + 1}$.",
+      "official_solution": "a) Áp dụng quy tắc đạo hàm của thương $\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$:\n$y' = \\frac{(x^2 - x + 1)'(x + 2) - (x^2 - x + 1)(x + 2)'}{(x + 2)^2}$\n$= \\frac{(2x - 1)(x + 2) - (x^2 - x + 1)(1)}{(x + 2)^2}$\n$= \\frac{(2x^2 + 3x - 2) - (x^2 - x + 1)}{(x + 2)^2} = \\frac{x^2 + 4x - 3}{(x + 2)^2}$.\nVậy $y' = \\frac{x^2 + 4x - 3}{(x + 2)^2}$.\nb) Áp dụng quy tắc đạo hàm của thương:\n$y' = \\frac{(1 - x^2)'(x^2 + 1) - (1 - x^2)(x^2 + 1)'}{(x^2 + 1)^2}$\n$= \\frac{-2x(x^2 + 1) - (1 - x^2)(2x)}{(x^2 + 1)^2}$\n$= \\frac{-2x^3 - 2x - 2x + 2x^3}{(x^2 + 1)^2} = \\frac{-4x}{(x^2 + 1)^2}$.\nVậy $y' = \\frac{-4x}{(x^2 + 1)^2}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc tính đạo hàm của thương: $\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$.",
+      "final_answer": "a) $y' = \\frac{x^2 + 4x - 3}{(x + 2)^2}$; b) $y' = \\frac{-4x}{(x^2 + 1)^2}$",
+      "strategy_steps": [
+        "Ý a: Xác định $u = x^2 - x + 1, v = x + 2$, áp dụng quy tắc đạo hàm của thương và thu gọn tử số.",
+        "Ý b: Xác định $u = 1 - x^2, v = x^2 + 1$, áp dụng quy tắc đạo hàm của thương và thu gọn tử số."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng công thức đạo hàm của thương",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính đạo hàm câu a",
+              "sub_question": "a",
+              "step_description": "Áp dụng $\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$, thu gọn tử số thành $x^2 + 4x - 3$. Kết luận $y' = \\frac{x^2 + 4x - 3}{(x + 2)^2}$.",
+              "expected_outcome": "$y' = \\frac{x^2 + 4x - 3}{(x + 2)^2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính đạo hàm câu b",
+              "sub_question": "b",
+              "step_description": "Tính tử số $-2x(x^2 + 1) - (1 - x^2)(2x) = -4x$. Kết luận $y' = \\frac{-4x}{(x^2 + 1)^2}$.",
+              "expected_outcome": "$y' = \\frac{-4x}{(x^2 + 1)^2}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm dấu trừ thành dấu cộng ở tử số trong công thức đạo hàm thương.",
+        "Khai triển sai dấu các hạng tử khi nhân phân phối ở tử số."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C09_B32_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 9: Đạo hàm",
+      "sub_topic": "Bài 32: Các quy tắc tính đạo hàm",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-9-10-trang-60-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "đạo hàm căn thức",
+        "tính giá trị đạo hàm tại điểm",
+        "đạo hàm của thương và căn"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 32: Các quy tắc tính đạo hàm. Bài 9.10: Cho hàm số f(x) = x/căn(4-x^2) và g(x) = 1/x + 1/căn(x) + x^2. Tính f'(0) - g'(1)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm số $f(x) = \\frac{x}{\\sqrt{4 - x^2}}$ và $g(x) = \\frac{1}{x} + \\frac{1}{\\sqrt{x}} + x^2$. Tính $f'(0) - g'(1)$.",
+      "official_solution": "1) Tính $f'(0)$:\nÁp dụng quy tắc đạo hàm của thương:\n$f'(x) = \\frac{(x)'\\sqrt{4 - x^2} - x(\\sqrt{4 - x^2})'}{4 - x^2} = \\frac{\\sqrt{4 - x^2} - x \\cdot \\frac{-2x}{2\\sqrt{4 - x^2}}}{4 - x^2} = \\frac{\\sqrt{4 - x^2} + \\frac{x^2}{\\sqrt{4 - x^2}}}{4 - x^2} = \\frac{4 - x^2 + x^2}{(4 - x^2)\\sqrt{4 - x^2}} = \\frac{4}{(4 - x^2)\\sqrt{4 - x^2}}$.\nTại $x = 0$: $f'(0) = \\frac{4}{(4 - 0)\\sqrt{4 - 0}} = \\frac{4}{4 \\cdot 2} = \\frac{1}{2}$.\n\n2) Tính $g'(1)$:\nTa có: $g'(x) = \\left(\\frac{1}{x}\\right)' + \\left(x^{-1/2}\\right)' + (x^2)' = -\\frac{1}{x^2} - \\frac{1}{2x\\sqrt{x}} + 2x$.\nTại $x = 1$: $g'(1) = -\\frac{1}{1^2} - \\frac{1}{2(1)\\sqrt{1}} + 2(1) = -1 - \\frac{1}{2} + 2 = \\frac{1}{2}$.\n\n3) Hiệu cần tính:\n$f'(0) - g'(1) = \\frac{1}{2} - \\frac{1}{2} = 0$.\nVậy $f'(0) - g'(1) = 0$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc tính đạo hàm căn thức $(\\sqrt{u})' = \\frac{u'}{2\\sqrt{u}}$, đạo hàm thương và tính giá trị đạo hàm tại điểm.",
+      "final_answer": "$f'(0) - g'(1) = 0$",
+      "strategy_steps": [
+        "Tính đạo hàm $f'(x)$ và tính giá trị $f'(0) = 1/2$.",
+        "Tính đạo hàm $g'(x)$ và tính giá trị $g'(1) = 1/2$.",
+        "Lấy hiệu $f'(0) - g'(1) = 0$."
+      ],
+      "methods": [
+        {
+          "method_name": "Tính đạo hàm hàm số chứa căn và thay giá trị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính f'(x) và f'(0)",
+              "sub_question": null,
+              "step_description": "Tính $f'(x) = \\frac{4}{(4-x^2)\\sqrt{4-x^2}}$, suy ra $f'(0) = \\frac{1}{2}$.",
+              "expected_outcome": "$f'(0) = \\frac{1}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính g'(x) và g'(1)",
+              "sub_question": null,
+              "step_description": "Tính $g'(x) = -\\frac{1}{x^2} - \\frac{1}{2x\\sqrt{x}} + 2x$, suy ra $g'(1) = -1 - \\frac{1}{2} + 2 = \\frac{1}{2}$.",
+              "expected_outcome": "$g'(1) = \\frac{1}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính hiệu f'(0) - g'(1)",
+              "sub_question": null,
+              "step_description": "Tính $f'(0) - g'(1) = \\frac{1}{2} - \\frac{1}{2} = 0$.",
+              "expected_outcome": "$f'(0) - g'(1) = 0$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm đạo hàm của $\\sqrt{4 - x^2}$ (quên dấu âm của $(-x^2)' = -2x$).",
+        "Tính nhầm giá trị của $-1 - 1/2 + 2$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C09_B32_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 9: Đạo hàm",
+      "sub_topic": "Bài 32: Các quy tắc tính đạo hàm",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-9-11-trang-60-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "đạo hàm lượng giác",
+        "đạo hàm hàm tan và cot",
+        "công thức lượng giác phụ nhau"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 32: Các quy tắc tính đạo hàm. Bài 9.11: Tính đạo hàm của hàm số y = 3tan(x + pi/4) - 2cot(pi/4 - x)."
+    },
+    "raw_data": {
+      "raw_problem": "Tính đạo hàm của hàm số $y = 3\\tan\\left(x + \\frac{\\pi}{4}\\right) - 2\\cot\\left(\\frac{\\pi}{4} - x\\right)$.",
+      "official_solution": "Cách 1: Tính trực tiếp bằng quy tắc đạo hàm lượng giác:\n$y' = 3\\left[\\tan\\left(x + \\frac{\\pi}{4}\\right)\\right]' - 2\\left[\\cot\\left(\\frac{\\pi}{4} - x\\right)\\right]'$\n$= 3 \\cdot \\frac{\\left(x + \\frac{\\pi}{4}\\right)'}{\\cos^2\\left(x + \\frac{\\pi}{4}\\right)} - 2 \\cdot \\frac{-\\left(\\frac{\\pi}{4} - x\\right)'}{\\sin^2\\left(\\frac{\\pi}{4} - x\\right)}$\n$= \\frac{3}{\\cos^2\\left(x + \\frac{\\pi}{4}\\right)} - \\frac{2}{\\sin^2\\left(\\frac{\\pi}{4} - x\\right)}$.\nChú ý rằng $\\sin\\left(\\frac{\\pi}{4} - x\\right) = \\cos\\left(\\frac{\\pi}{2} - \\left(\\frac{\\pi}{4} - x\\right)\\right) = \\cos\\left(x + \\frac{\\pi}{4}\\right)$.\nDo đó:\n$y' = \\frac{3}{\\cos^2\\left(x + \\frac{\\pi}{4}\\right)} - \\frac{2}{\\cos^2\\left(x + \\frac{\\pi}{4}\\right)} = \\frac{1}{\\cos^2\\left(x + \\frac{\\pi}{4}\\right)} = 1 + \\tan^2\\left(x + \\frac{\\pi}{4}\\right)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc tính đạo hàm của hàm số lượng giác $(\\tan u)' = \\frac{u'}{\\cos^2 u}$ và $(\\cot u)' = -\\frac{u'}{\\sin^2 u}$ kết hợp cung phụ nhau.",
+      "final_answer": "$y' = \\frac{1}{\\cos^2\\left(x + \\frac{\\pi}{4}\\right)} = 1 + \\tan^2\\left(x + \\frac{\\pi}{4}\\right)$",
+      "strategy_steps": [
+        "Áp dụng công thức đạo hàm cho $\\tan u$ và $\\cot v$.",
+        "Sử dụng quan hệ góc phụ nhau $\\sin\\left(\\frac{\\pi}{4} - x\\right) = \\cos\\left(x + \\frac{\\pi}{4}\\right)$ để quy về cùng mẫu số.",
+        "Rút gọn biểu thức $y'$."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng công thức đạo hàm hàm lượng giác và biến đổi góc phụ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Áp dụng công thức đạo hàm tan và cot",
+              "sub_question": null,
+              "step_description": "Tính đạo hàm hai thành phần ra $\\frac{3}{\\cos^2\\left(x + \\frac{\\pi}{4}\\right)} - \\frac{2}{\\sin^2\\left(\\frac{\\pi}{4} - x\\right)}$.",
+              "expected_outcome": "Đạo hàm theo hai phân thức lượng giác",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Biến đổi góc phụ và rút gọn",
+              "sub_question": null,
+              "step_description": "Chỉ ra $\\sin\\left(\\frac{\\pi}{4} - x\\right) = \\cos\\left(x + \\frac{\\pi}{4}\\right)$, suy ra $y' = \\frac{1}{\\cos^2\\left(x + \\frac{\\pi}{4}\\right)} = 1 + \\tan^2\\left(x + \\frac{\\pi}{4}\\right)$.",
+              "expected_outcome": "$y' = \\frac{1}{\\cos^2\\left(x + \\frac{\\pi}{4}\\right)}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Sai dấu đạo hàm của hàm cot: $(\\cot u)' = -\\frac{u'}{\\sin^2 u}$ với $u' = -1$.",
+        "Không nhận ra công thức cung phụ để rút gọn phân thức."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C09_B32_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 9: Đạo hàm",
+      "sub_topic": "Bài 32: Các quy tắc tính đạo hàm",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-9-12-trang-60-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "đạo hàm lượng giác",
+        "hàm số hằng",
+        "công thức nhân đôi",
+        "chứng minh đạo hàm bằng 0"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 32: Các quy tắc tính đạo hàm. Bài 9.12: Cho f(x) = cos^2(x) + cos^2(2pi/3 + x) + cos^2(2pi/3 - x). Tính f'(x) và chứng tỏ f'(x) = 0 với mọi x thuộc R."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm số $f(x) = \\cos^2 x + \\cos^2\\left(\\frac{2\\pi}{3} + x\\right) + \\cos^2\\left(\\frac{2\\pi}{3} - x\\right)$. Tính đạo hàm $f'(x)$ và chứng tỏ $f'(x) = 0$ với mọi $x \\in \\mathbb{R}$.",
+      "official_solution": "Áp dụng công thức đạo hàm hàm hợp $(\\cos^2 u)' = 2\\cos u (\\cos u)' = -2\\sin u \\cos u = -\\sin 2u$:\n$f'(x) = (\\cos^2 x)' + \\left[\\cos^2\\left(\\frac{2\\pi}{3} + x\\right)\\right]' + \\left[\\cos^2\\left(\\frac{2\\pi}{3} - x\\right)\\right]'$\n$= -\\sin 2x - \\sin\\left(\\frac{4\\pi}{3} + 2x\\right) - \\sin\\left(\\frac{4\\pi}{3} - 2x\\right) \\cdot (-1)$\n$= -\\sin 2x - \\sin\\left(\\pi + \\frac{\\pi}{3} + 2x\\right) + \\sin\\left(\\pi + \\frac{\\pi}{3} - 2x\\right)$\n$= -\\sin 2x + \\sin\\left(\\frac{\\pi}{3} + 2x\\right) - \\sin\\left(\\frac{\\pi}{3} - 2x\\right)$.\nÁp dụng công thức biến đổi hiệu hai sin thành tích:\n$\\sin\\left(\\frac{\\pi}{3} + 2x\\right) - \\sin\\left(\\frac{\\pi}{3} - 2x\\right) = 2\\cos\\frac{\\pi}{3} \\sin 2x = 2 \\cdot \\frac{1}{2} \\sin 2x = \\sin 2x$.\nDo đó:\n$f'(x) = -\\sin 2x + \\sin 2x = 0$ với mọi $x \\in \\mathbb{R}$.\nVậy $f'(x) = 0$ với mọi $x \\in \\mathbb{R}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đạo hàm của hàm hợp lượng giác $(\\cos^2 u)' = -u' \\sin 2u$ kết hợp các công thức lượng giác cơ bản.",
+      "final_answer": "Đã tính được $f'(x) = 0$ với mọi $x \\in \\mathbb{R}$",
+      "strategy_steps": [
+        "Tính đạo hàm từng số hạng dạng $(\\cos^2 u)' = -u'\\sin 2u$.",
+        "Dùng công thức góc bù/hơn kém $\\pi$ hoặc biến đổi tổng thành tích để thu gọn tổng các hàm sin.",
+        "Chứng minh biểu thức triệt tiêu hoàn toàn thành 0 với mọi x."
+      ],
+      "methods": [
+        {
+          "method_name": "Đạo hàm hàm hợp và biến đổi lượng giác",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính đạo hàm các số hạng",
+              "sub_question": null,
+              "step_description": "Tính $f'(x) = -\\sin 2x - \\sin\\left(\\frac{4\\pi}{3} + 2x\\right) + \\sin\\left(\\frac{4\\pi}{3} - 2x\\right)$.",
+              "expected_outcome": "Thiết lập biểu thức đạo hàm theo các sin góc nhân đôi",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Biến đổi lượng giác và kết luận bằng 0",
+              "sub_question": null,
+              "step_description": "Chuyển đổi cung hơn $\\pi$ và áp dụng công thức biến đổi hiệu thành tích: $\\sin\\left(\\frac{\\pi}{3}+2x\\right) - \\sin\\left(\\frac{\\pi}{3}-2x\\right) = \\sin 2x$. Suy ra $f'(x) = 0, \\forall x \\in \\mathbb{R}$.",
+              "expected_outcome": "$f'(x) = 0$ với mọi $x \\in \\mathbb{R}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên dấu trừ do $(\\frac{2\\pi}{3} - x)' = -1$ ở số hạng thứ ba.",
+        "Nhầm lẫn công thức hiệu hai sin: $\\sin A - \\sin B = 2\\cos\\frac{A+B}{2}\\sin\\frac{A-B}{2}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C09_B32_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 9: Đạo hàm",
+      "sub_topic": "Bài 32: Các quy tắc tính đạo hàm",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-9-13-trang-60-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "đạo hàm lượng giác",
+        "bất đẳng thức đạo hàm",
+        "phương trình lượng giác cơ bản",
+        "hàm hợp sin bình"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 32: Các quy tắc tính đạo hàm. Bài 9.13: Cho f(x) = 4sin^2(2x - pi/3). Chứng minh |f'(x)| <= 8 với mọi x thuộc R. Tìm x để f'(x) = 8."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hàm số $f(x) = 4\\sin^2\\left(2x - \\frac{\\pi}{3}\\right)$. Chứng minh rằng $|f'(x)| \\le 8$ với mọi $x \\in \\mathbb{R}$. Tìm $x$ để $f'(x) = 8$.",
+      "official_solution": "1) Chứng minh $|f'(x)| \\le 8$:\nÁp dụng công thức đạo hàm hàm hợp $(\\sin^2 u)' = 2\\sin u \\cos u \\cdot u' = u' \\sin 2u$:\n$f'(x) = 4 \\cdot 2\\sin\\left(2x - \\frac{\\pi}{3}\\right) \\cos\\left(2x - \\frac{\\pi}{3}\\right) \\cdot \\left(2x - \\frac{\\pi}{3}\\right)' = 4 \\sin\\left(4x - \\frac{2\\pi}{3}\\right) \\cdot 2 = 8\\sin\\left(4x - \\frac{2\\pi}{3}\\right)$.\nVì $\\left|\\sin\\left(4x - \\frac{2\\pi}{3}\\right)\\right| \\le 1$ với mọi $x \\in \\mathbb{R}$ nên:\n$|f'(x)| = 8\\left|\\sin\\left(4x - \\frac{2\\pi}{3}\\right)\\right| \\le 8$ với mọi $x \\in \\mathbb{R}$.\n\n2) Tìm $x$ để $f'(x) = 8$:\n$f'(x) = 8 \\iff 8\\sin\\left(4x - \\frac{2\\pi}{3}\\right) = 8 \\iff \\sin\\left(4x - \\frac{2\\pi}{3}\\right) = 1$\n$\\iff 4x - \\frac{2\\pi}{3} = \\frac{\\pi}{2} + k2\\pi \\quad (k \\in \\mathbb{Z})$\n$\\iff 4x = \\frac{7\\pi}{6} + k2\\pi \\iff x = \\frac{7\\pi}{24} + k\\frac{\\pi}{2} \\quad (k \\in \\mathbb{Z})$.\nVậy $f'(x) = 8$ khi $x = \\frac{7\\pi}{24} + k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đạo hàm của hàm hợp lượng giác $(\\sin^2 u)' = u' \\sin 2u$ và giải phương trình lượng giác cơ bản.",
+      "final_answer": "Đã chứng minh $|f'(x)| \\le 8$; $f'(x) = 8 \\iff x = \\frac{7\\pi}{24} + k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$)",
+      "strategy_steps": [
+        "Tính đạo hàm $f'(x) = 8\\sin(4x - \\frac{2\\pi}{3})$.",
+        "Đánh giá trị tuyệt đối dựa vào tập giá trị của hàm sin.",
+        "Giải phương trình lượng giác cơ bản $\\sin(4x - \\frac{2\\pi}{3}) = 1$ để tìm họ nghiệm x."
+      ],
+      "methods": [
+        {
+          "method_name": "Đạo hàm hàm hợp và giải phương trình lượng giác",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính đạo hàm và chứng minh bất đẳng thức",
+              "sub_question": null,
+              "step_description": "Tính $f'(x) = 8\\sin\\left(4x - \\frac{2\\pi}{3}\\right)$. Vì $|\\sin| \\le 1$ nên $|f'(x)| \\le 8, \\forall x \\in \\mathbb{R}$.",
+              "expected_outcome": "Chứng minh $|f'(x)| \\le 8$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải phương trình f'(x) = 8",
+              "sub_question": null,
+              "step_description": "Giải $\\sin\\left(4x - \\frac{2\\pi}{3}\\right) = 1 \\iff 4x - \\frac{2\\pi}{3} = \\frac{\\pi}{2} + k2\\pi \\iff x = \\frac{7\\pi}{24} + k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$).",
+              "expected_outcome": "$x = \\frac{7\\pi}{24} + k\\frac{\\pi}{2}$ ($k \\in \\mathbb{Z}$)",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên nhân với hệ số $(2x)' = 2$ của hàm hợp.",
+        "Chia thiếu hệ số 4 cho chu kì $k2\\pi$ (thành $k2\\pi$ thay vì $k\\frac{\\pi}{2}$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C09_B32_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 9: Đạo hàm",
+      "sub_topic": "Bài 32: Các quy tắc tính đạo hàm",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-9-14-trang-60-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "đạo hàm của hàm ẩn",
+        "hàm số logarit",
+        "tính y'(0)",
+        "đạo hàm hai vế"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 32: Các quy tắc tính đạo hàm. Bài 9.14: Biết y là hàm số của x thỏa mãn xy = 1 + lny. Tính y'(0)."
+    },
+    "raw_data": {
+      "raw_problem": "Biết $y$ là hàm số của $x$ thỏa mãn phương trình $xy = 1 + \\ln y$. Tính $y'(0)$.",
+      "official_solution": "Lấy đạo hàm hai vế của phương trình $xy = 1 + \\ln y$ theo biến $x$:\n$(xy)' = (1 + \\ln y)' \\iff y + xy' = \\frac{y'}{y}$.\nBiến đổi biểu thức để rút $y'$:\n$y = y' \\left(\\frac{1}{y} - x\\right) = y' \\left(\\frac{1 - xy}{y}\\right) \\implies y' = \\frac{y^2}{1 - xy}$.\nTại $x = 0$, thay vào phương trình ban đầu:\n$0 \\cdot y = 1 + \\ln y \\iff \\ln y = -1 \\iff y = e^{-1} = \\frac{1}{e}$.\nThay $x = 0$ và $y = e^{-1}$ vào biểu thức của $y'$:\n$y'(0) = \\frac{(e^{-1})^2}{1 - 0 \\cdot e^{-1}} = e^{-2} = \\frac{1}{e^2}$.\nVậy $y'(0) = \\frac{1}{e^2}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp lấy đạo hàm hai vế của phương trình hàm ẩn theo biến x.",
+      "final_answer": "$y'(0) = \\frac{1}{e^2}$",
+      "strategy_steps": [
+        "Lấy đạo hàm hai vế của phương trình theo x để biểu diễn y' theo x và y.",
+        "Tìm giá trị y tương ứng khi x = 0 từ phương trình ban đầu.",
+        "Thay x = 0 và giá trị y vừa tìm được vào biểu thức y' để tính $y'(0)$."
+      ],
+      "methods": [
+        {
+          "method_name": "Lấy đạo hàm hàm ẩn theo biến x",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Lấy đạo hàm hai vế phương trình",
+              "sub_question": null,
+              "step_description": "Đạo hàm hai vế: $(xy)' = (1 + \\ln y)' \\implies y + xy' = \\frac{y'}{y} \\implies y' = \\frac{y^2}{1 - xy}$.",
+              "expected_outcome": "$y' = \\frac{y^2}{1 - xy}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm y(0) và tính y'(0)",
+              "sub_question": null,
+              "step_description": "Tại $x = 0 \\implies \\ln y = -1 \\implies y = e^{-1}$. Suy ra $y'(0) = \\frac{(e^{-1})^2}{1 - 0} = \\frac{1}{e^2}$.",
+              "expected_outcome": "$y'(0) = \\frac{1}{e^2}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Coi y là hằng số khi lấy đạo hàm vế trái (quên $(xy)' = y + xy'$).",
+        "Quên đạo hàm hàm hợp khi tính $(\\ln y)' = \\frac{y'}{y}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C09_B32_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 9: Đạo hàm",
+      "sub_topic": "Bài 32: Các quy tắc tính đạo hàm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-9-15-trang-60-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "ý nghĩa vật lí của đạo hàm",
+        "vật ném thẳng đứng lên trên",
+        "thời điểm chạm đất",
+        "vận tốc khi chạm đất"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 32: Các quy tắc tính đạo hàm. Bài 9.15: Vật ném thẳng đứng lên trên từ mặt đất với vận tốc v0. Độ cao h = v0 t - 1/2 g t^2. Tính vận tốc khi vật chạm đất."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật được phóng thẳng đứng lên trên từ mặt đất với vận tốc ban đầu là $v_0\\text{ (m/s)}$ (bỏ qua sức cản của không khí) thì độ cao $h$ của vật (tính bằng mét) sau $t$ giây được cho bởi công thức $h = v_0 t - \\frac{1}{2}gt^2$ ($g$ là gia tốc trọng trường). Tính vận tốc khi vật chạm đất.",
+      "official_solution": "Vận tốc tức thời của vật tại thời điểm $t$ là đạo hàm của độ cao theo thời gian:\n$v(t) = h'(t) = \\left(v_0 t - \\frac{1}{2}gt^2\\right)' = v_0 - gt$.\nVật chạm đất khi độ cao $h = 0$ tại thời điểm $t > 0$:\n$v_0 t - \\frac{1}{2}gt^2 = 0 \\iff t\\left(v_0 - \\frac{1}{2}gt\\right) = 0 \\iff t = \\frac{2v_0}{g}\\text{ (giây)}$.\nVận tốc của vật khi chạm đất là:\n$v\\left(\\frac{2v_0}{g}\\right) = v_0 - g \\cdot \\frac{2v_0}{g} = v_0 - 2v_0 = -v_0\\text{ (m/s)}$.\nVậy vận tốc khi vật chạm đất là $-v_0\\text{ m/s}$ (dấu âm thể hiện chiều chuyển động hướng xuống dưới, ngược chiều dương hướng lên)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vận tốc là đạo hàm của phương trình chuyển động $v(t) = h'(t)$; xác định thời điểm chạm đất qua phương trình $h(t) = 0$.",
+      "final_answer": "Vận tốc khi vật chạm đất là $-v_0\\text{ m/s}$",
+      "strategy_steps": [
+        "Tính đạo hàm phương trình độ cao để có công thức vận tốc $v(t) = v_0 - gt$.",
+        "Giải phương trình $h(t) = 0$ để tìm thời điểm chạm đất $t = \\frac{2v_0}{g}$.",
+        "Thay thời điểm chạm đất vào công thức vận tốc để tìm kết quả."
+      ],
+      "methods": [
+        {
+          "method_name": "Ứng dụng đạo hàm tính vận tốc trong chuyển động ném đứng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm biểu thức vận tốc và thời điểm chạm đất",
+              "sub_question": null,
+              "step_description": "Tính $v(t) = h'(t) = v_0 - gt$. Giải $h(t) = 0 \\iff t = \\frac{2v_0}{g}$ ($t > 0$).",
+              "expected_outcome": "$v(t) = v_0 - gt$ và $t = \\frac{2v_0}{g}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính vận tốc khi chạm đất",
+              "sub_question": null,
+              "step_description": "Thay $t = \\frac{2v_0}{g}$ vào $v(t)$ được $v = v_0 - 2v_0 = -v_0\\text{ (m/s)}$.",
+              "expected_outcome": "Vận tốc khi chạm đất là $-v_0\\text{ m/s}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy nghiệm $t = 0$ (thời điểm phóng vật) thay vì thời điểm chạm đất $t = 2v_0 / g$.",
+        "Bỏ quên dấu âm của vận tốc khi chạm đất."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C09_B32_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 9: Đạo hàm",
+      "sub_topic": "Bài 32: Các quy tắc tính đạo hàm",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-9-16-trang-60-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "dao động điều hòa",
+        "đạo hàm lượng giác",
+        "vận tốc cực đại",
+        "bài toán chuyển động hạt"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 32: Các quy tắc tính đạo hàm. Bài 9.16: Chuyển động hạt s(t) = 10 + căn(2) sin(4pi t + pi/6) (cm, s). Tính vận tốc sau t giây. Tìm vận tốc cực đại."
+    },
+    "raw_data": {
+      "raw_problem": "Chuyển động của một hạt trên một dây rung được cho bởi công thức $s(t) = 10 + \\sqrt{2}\\sin\\left(4\\pi t + \\frac{\\pi}{6}\\right)$, trong đó $s$ tính bằng centimét và $t$ tính bằng giây. Tính vận tốc của hạt sau $t$ giây. Vận tốc cực đại của hạt là bao nhiêu? (Làm tròn kết quả đến chữ số thập phân thứ nhất).",
+      "official_solution": "Vận tốc của hạt sau $t$ giây là đạo hàm của hàm vị trí $s(t)$:\n$v(t) = s'(t) = \\left[10 + \\sqrt{2}\\sin\\left(4\\pi t + \\frac{\\pi}{6}\\right)\\right]' = \\sqrt{2} \\cos\\left(4\\pi t + \\frac{\\pi}{6}\\right) \\cdot \\left(4\\pi t + \\frac{\\pi}{6}\\right)' = 4\\sqrt{2}\\pi \\cos\\left(4\\pi t + \\frac{\\pi}{6}\\right)\\text{ (cm/s)}$.\nVì $\\cos\\left(4\\pi t + \\frac{\\pi}{6}\\right) \\le 1$ nên vận tốc của hạt thỏa mãn:\n$v(t) \\le 4\\sqrt{2}\\pi$.\nDo đó vận tốc cực đại của hạt là:\n$v_{\\max} = 4\\sqrt{2}\\pi \\approx 17,8\\text{ cm/s}$.\nDấu “=” xảy ra khi:\n$\\cos\\left(4\\pi t + \\frac{\\pi}{6}\\right) = 1 \\iff 4\\pi t + \\frac{\\pi}{6} = k2\\pi \\iff 4\\pi t = -\\frac{\\pi}{6} + k2\\pi \\iff t = -\\frac{1}{24} + \\frac{k}{2} \\quad (k \\in \\mathbb{N}^*)$.\nVậy vận tốc của hạt sau $t$ giây là $4\\sqrt{2}\\pi \\cos\\left(4\\pi t + \\frac{\\pi}{6}\\right)\\text{ cm/s}$ và vận tốc cực đại là khoảng $17,8\\text{ cm/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vận tốc là đạo hàm của phương trình li độ $v(t) = s'(t)$; tìm giá trị lớn nhất của hàm số lượng giác.",
+      "final_answer": "Vận tốc sau $t$ giây là $v(t) = 4\\sqrt{2}\\pi \\cos\\left(4\\pi t + \\frac{\\pi}{6}\\right)\\text{ cm/s}$; vận tốc cực đại xấp xỉ $17,8\\text{ cm/s}$",
+      "strategy_steps": [
+        "Tính đạo hàm $s'(t)$ theo quy tắc đạo hàm hàm hợp $(\\sin u)' = u' \\cos u$.",
+        "Tìm giá trị lớn nhất của $v(t)$ dựa vào $\\cos \\le 1$.",
+        "Tính giá trị số xấp xỉ $4\\sqrt{2}\\pi \\approx 17,8\\text{ cm/s}$ và chỉ ra điều kiện thời điểm đạt vận tốc cực đại."
+      ],
+      "methods": [
+        {
+          "method_name": "Đạo hàm hàm hợp lượng giác và tìm giá trị lớn nhất",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính công thức vận tốc v(t)",
+              "sub_question": null,
+              "step_description": "Tính $v(t) = s'(t) = 4\\sqrt{2}\\pi \\cos\\left(4\\pi t + \\frac{\\pi}{6}\\right)\\text{ cm/s}$.",
+              "expected_outcome": "$v(t) = 4\\sqrt{2}\\pi \\cos\\left(4\\pi t + \\frac{\\pi}{6}\\right)\\text{ cm/s}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm vận tốc cực đại",
+              "sub_question": null,
+              "step_description": "Chỉ ra $\\cos \\le 1 \\implies v_{\\max} = 4\\sqrt{2}\\pi \\approx 17,8\\text{ cm/s}$ khi $4\\pi t + \\frac{\\pi}{6} = k2\\pi$.",
+              "expected_outcome": "$v_{\\max} \\approx 17,8\\text{ cm/s}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ghi sai đơn vị m/s thay vì cm/s do không để ý đơn vị gốc của $s(t)$.",
+        "Quên nhân với đạo hàm của góc $4\\pi$ khi tính $s'(t)$."
+      ]
+    }
+  }
+]

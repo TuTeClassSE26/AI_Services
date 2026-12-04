@@ -1,0 +1,630 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 3: Nhiệt độ. Thang nhiệt độ – nhiệt kế",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-3-1-trang-10-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt độ",
+        "nội năng",
+        "câu sai"
+      ],
+      "embedding_text": "Hãy tìm câu sai trong các câu sau về nhiệt độ và nội năng."
+    },
+    "raw_data": {
+      "raw_problem": "Hãy tìm câu sai trong các câu sau:",
+      "options": {
+        "A": "Nhiệt độ là đại lượng được dùng để mô tả mức độ nóng, lạnh của vật.",
+        "B": "Nhiệt độ của một vật phụ thuộc vào tốc độ chuyển động của các phân tử cấu tạo nên vật.",
+        "C": "Nhiệt độ cho biết trạng thái cân bằng nhiệt của các vật tiếp xúc nhau và chiều truyền nhiệt năng.",
+        "D": "Nhiệt độ của một vật là số đo nội năng của vật đó."
+      },
+      "official_solution": "Đáp án đúng là D. Nhiệt độ và nội năng khác nhau."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khái niệm về nhiệt độ và nội năng.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Nhiệt độ của một vật là số đo nội năng của vật đó.",
+      "explanation": "Câu D là sai vì nhiệt độ không phải là số đo nội năng mà là đại lượng mô tả mức độ nóng, lạnh của vật.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa nhiệt độ và nội năng."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B03_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 3: Nhiệt độ. Thang nhiệt độ – nhiệt kế",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-3-2-trang-10-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt độ",
+        "thang nhiệt độ Celsius",
+        "thang nhiệt độ Kelvin"
+      ],
+      "embedding_text": "Chỉ số nhiệt độ của một vật khi ở trạng thái cân bằng nhiệt tính theo thang nhiệt độ Celsius so với nhiệt độ của vật đó tính theo thang nhiệt độ Kelvin."
+    },
+    "raw_data": {
+      "raw_problem": "Chỉ số nhiệt độ của một vật khi ở trạng thái cân bằng nhiệt tính theo thang nhiệt độ Celsius so với nhiệt độ của vật đó tính theo thang nhiệt độ Kelvin sẽ",
+      "options": {
+        "A": "thấp hơn chính xác là 273,15 độ.",
+        "B": "cao hơn chính xác là 273,15 độ.",
+        "C": "thấp hơn chính xác là 273,16 độ.",
+        "D": "cao hơn chính xác là 273,16 độ."
+      },
+      "official_solution": "Đáp án đúng là A. Chỉ số nhiệt độ của một vật khi ở trạng thái cân bằng nhiệt tính theo thang nhiệt độ Celsius so với nhiệt độ của vật đó tính theo thang nhiệt độ Kelvin sẽ thấp hơn chính xác là 273,15 độ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa thang nhiệt độ Celsius và Kelvin.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: thấp hơn chính xác là 273,15 độ.",
+      "explanation": "Khi chuyển đổi giữa thang Celsius và Kelvin, ta có công thức \\( T(K) = T(^{\\circ}C) + 273,15 \\). Do đó, chỉ số nhiệt độ Celsius sẽ thấp hơn chỉ số Kelvin chính xác là 273,15 độ.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa thang Celsius và Kelvin."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B03_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 3: Nhiệt độ. Thang nhiệt độ – nhiệt kế",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-3-3-trang-10-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt độ",
+        "300 K",
+        "nhiệt kế"
+      ],
+      "embedding_text": "Trong nhiều nghiên cứu khoa học về nhiệt hay về sự phụ thuộc của các đại lượng đặc trưng của các vật liệu vào nhiệt độ... người ta thường tính toán ở các nhiệt độ khác nhau nhưng nhiệt độ 300 K được chọn tính rất nhiều vì"
+    },
+    "raw_data": {
+      "raw_problem": "Trong nhiều nghiên cứu khoa học về nhiệt hay về sự phụ thuộc của các đại lượng đặc trưng của các vật liệu vào nhiệt độ... người ta thường tính toán ở các nhiệt độ khác nhau nhưng nhiệt độ 300 K được chọn tính rất nhiều vì",
+      "options": {
+        "A": "300 K là nhiệt độ mà nhiều chất xảy ra sự chuyển thể.",
+        "B": "300 K là nhiệt độ mà thực nghiệm dễ đo đạc và quan sát.",
+        "C": "300 K là nhiệt độ được coi như nhiệt độ phòng trong điều kiện bình thường.",
+        "D": "300 K là nhiệt độ chẵn nên dễ tính toán."
+      },
+      "official_solution": "Đáp án đúng là C. 300 K tương ứng với 27 ^{\\circ}\\text{C}."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt độ và thang nhiệt độ",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 300 K là nhiệt độ được coi như nhiệt độ phòng trong điều kiện bình thường.",
+      "explanation": "300 K được coi là nhiệt độ phòng trong điều kiện bình thường, trong khi các phương án khác không chính xác.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các lý do khác nhau cho việc chọn nhiệt độ 300 K."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B03_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 3: Nhiệt độ. Thang nhiệt độ – nhiệt kế",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-3-4-trang-10-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt độ",
+        "truyền nhiệt",
+        "năng lượng nhiệt"
+      ],
+      "embedding_text": "Tìm câu sai trong các câu về sự truyền năng lượng nhiệt giữa hai vật."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm câu sai trong các câu sau: Cho hai vật A và B làm bằng cùng một loại vật liệu tiếp xúc nhau, sẽ có sự truyền năng lượng nhiệt giữa hai vật nếu",
+      "options": {
+        "A": "nội năng của vật A lớn hơn của vật B.",
+        "B": "nhiệt độ của vật A lớn hơn của vật B.",
+        "C": "tốc độ trung bình của các nguyên tử cấu tạo nên vật A lớn hơn của vật B.",
+        "D": "lực tương tác giữa các nguyên tử của vật A lớn hơn của vật B."
+      },
+      "official_solution": "Đáp án đúng là A. Sự truyền nhiệt xảy ra khi nhiệt độ của các vật khác nhau, năng lượng nhiệt được truyền từ vật có nhiệt độ cao sang vật có nhiệt độ thấp. Vật có nhiệt độ cao thì có động năng phân tử, tốc độ trung bình, lực tương tác giữa các nguyên tử lớn hơn so với vật có nhiệt độ thấp."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sự truyền nhiệt giữa các vật có nhiệt độ khác nhau.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: nội năng của vật A lớn hơn của vật B.",
+      "explanation": "Sự truyền nhiệt chỉ xảy ra khi có sự chênh lệch nhiệt độ giữa hai vật, không phụ thuộc vào nội năng hay lực tương tác.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa nội năng và nhiệt độ.",
+        "Cho rằng lực tương tác giữa các nguyên tử quyết định sự truyền nhiệt."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B03_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 3: Nhiệt độ. Thang nhiệt độ – nhiệt kế",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-3-5-trang-10-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt độ",
+        "áo ấm",
+        "mất nhiệt"
+      ],
+      "embedding_text": "Khi đi tham quan trên các vùng núi cao sẽ có nhiệt độ thấp hơn nhiều dưới đồng bằng, chúng ta cần mang theo áo ấm để sử dụng vì"
+    },
+    "raw_data": {
+      "raw_problem": "Khi đi tham quan trên các vùng núi cao sẽ có nhiệt độ thấp hơn nhiều dưới đồng bằng, chúng ta cần mang theo áo ấm để sử dụng vì",
+      "options": {
+        "A": "mặc áo ấm để ngăn nhiệt độ cơ thể truyền ra ngoài môi trường.",
+        "B": "mặc áo ấm để ngăn cơ thể mất nhiệt lượng quá nhanh.",
+        "C": "mặc áo ấm để ngăn hơi lạnh truyền vào trong cơ thể.",
+        "D": "mặc áo ấm để ngăn tia cực tím từ Mặt Trời."
+      },
+      "official_solution": "Đáp án đúng là B. Năng lượng nhiệt truyền từ vật có nhiệt độ cao sang vật có nhiệt độ thấp."
+    },
+    "distilled_rubric": {
+      "core_concept": "Năng lượng nhiệt và sự truyền nhiệt.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: mặc áo ấm để ngăn cơ thể mất nhiệt lượng quá nhanh.",
+      "explanation": "Mặc áo ấm giúp giữ nhiệt cho cơ thể, ngăn không cho nhiệt lượng thoát ra ngoài môi trường, từ đó giảm thiểu sự mất nhiệt.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa việc ngăn nhiệt độ cơ thể truyền ra ngoài và ngăn mất nhiệt lượng."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B03_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 3: Nhiệt độ. Thang nhiệt độ – nhiệt kế",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-3-6-trang-11-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt độ",
+        "nhiệt kế",
+        "thang Kelvin",
+        "chênh lệch nhiệt độ"
+      ],
+      "embedding_text": "Nhiệt độ cơ thể một người khoẻ mạnh bằng 37 °C. Nếu đo bằng nhiệt kế thuỷ ngân kẹp trong nách khoảng 5 phút, nhiệt độ đo được là 36,2 °C."
+    },
+    "raw_data": {
+      "raw_problem": "Nhiệt độ cơ thể một người khoẻ mạnh bằng 37 °C. Nếu đo bằng nhiệt kế thuỷ ngân kẹp trong nách khoảng 5 phút, nhiệt độ đo được là 36,2 °C. 1. Hãy giải thích sự chênh lệch này. 2. Xác định nhiệt độ của một người khoẻ mạnh theo thang Kelvin.",
+      "official_solution": "1. Nhiệt độ môi trường ngoài thường thấp hơn nhiệt độ cơ thể, vì vậy sẽ có sự truyền nhiệt lượng từ trong cơ thể ra ngoài và nhiệt độ ở da sẽ thấp hơn nhiệt độ cơ thể. 2. Nhiệt độ cơ thể tính theo thang Kelvin bằng: 37 + 273,15 = 310,15 K ≈ 310 K."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sự truyền nhiệt và thang đo nhiệt độ",
+      "final_answer": "$1)$ Nhiệt độ môi trường ngoài thường thấp hơn nhiệt độ cơ thể, vì vậy sẽ có sự truyền nhiệt lượng từ trong cơ thể ra ngoài và nhiệt độ ở da sẽ thấp hơn nhiệt độ cơ thể; $2)$ 310 K.",
+      "strategy_steps": [
+        "Bước 1: Giải thích sự chênh lệch nhiệt độ giữa cơ thể và nhiệt kế.",
+        "Bước 2: Tính toán nhiệt độ cơ thể theo thang Kelvin."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải thích và tính toán nhiệt độ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải thích sự chênh lệch nhiệt độ",
+              "expected_outcome": "Nêu rõ lý do tại sao nhiệt độ đo được thấp hơn nhiệt độ cơ thể.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính nhiệt độ theo thang Kelvin",
+              "expected_outcome": "Thực hiện phép cộng 37 + 273,15 và làm tròn kết quả.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nêu rõ lý do cho sự chênh lệch nhiệt độ.",
+        "Sai trong phép tính chuyển đổi sang thang Kelvin."
+      ],
+      "correction_notes": "Không có lỗi chính tả hay nhầm lẫn trong lời giải gốc."
+    },
+    "id": "VATLI_12_SBT_C01_B03_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 3: Nhiệt độ. Thang nhiệt độ – nhiệt kế",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-3-7-trang-11-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt kế",
+        "thủy ngân",
+        "thang Celsius",
+        "giãn nở nhiệt"
+      ],
+      "embedding_text": "Nhiệt kế thuỷ ngân và cách chia vạch theo thang Celsius."
+    },
+    "raw_data": {
+      "raw_problem": "Nhiệt kế thuỷ ngân (tương tự như Hình 3.1) được chế tạo bao gồm một bầu nhỏ có chứa thuỷ ngân gắn với một ống thuỷ tinh có đường kính hẹp. Thể tích thuỷ ngân trong ống là không đáng kể so với thể tích của bầu. Thể tích thuỷ ngân thay đổi theo nhiệt độ và được thấy rõ qua sự thay đổi độ cao của thuỷ ngân trong ống. Không gian phía trên thuỷ ngân có thể được lấp đầy bằng nitrogen ở áp suất thấp. Hãy giải thích cách mà chúng ta có thể chia các vạch hiển thị mức nhiệt độ theo thang Celsius như hình bên.",
+      "official_solution": "Chúng ta biết rằng các chất lỏng, rắn có tính giãn nở khi tăng nhiệt độ, và thuỷ ngân cũng vậy. Lượng thể tích tăng thêm của thuỷ ngân mỗi khi nhiệt độ tăng thêm một độ sẽ giống nhau. Vì vậy chỉ cần xác định độ cao của thuỷ ngân trong cột tại hai mốc nhiệt độ xác định thì người ta có thể chia được các vạch hiển thị như Hình 3.1. Ví dụ xác định vị trí độ cao của cột thuỷ ngân trong ống tại 0 °C và đánh dấu lại. Xác định độ cao của cột thuỷ ngân trong ống tại 50 °C và cũng đánh dấu lại. Giữa hai khoảng đã đánh dấu ta chia đều thành 50 khoảng thì mỗi khoảng sẽ tương ứng với 1 °C và ta có các vạch chia. Khi sản xuất hàng loạt nhiệt kế giống nhau thì người ta chỉ cần xác định cho một cái làm mẫu để có thang chia độ mẫu dùng để sản xuất hàng loạt."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính giãn nở của chất lỏng theo nhiệt độ.",
+      "final_answer": "Để chia vạch nhiệt độ, xác định độ cao của thuỷ ngân tại 0 °C và 50 °C, chia đều khoảng giữa thành 50 phần tương ứng với 1 °C.",
+      "strategy_steps": [
+        "Bước 1: Xác định độ cao của thuỷ ngân tại 0 °C.",
+        "Bước 2: Xác định độ cao của thuỷ ngân tại 50 °C.",
+        "Bước 3: Chia đều khoảng giữa thành 50 phần."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp xác định vạch nhiệt độ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định độ cao tại 0 °C",
+              "expected_outcome": "Đo độ cao của thuỷ ngân và đánh dấu.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định độ cao tại 50 °C",
+              "expected_outcome": "Đo độ cao của thuỷ ngân và đánh dấu.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chia khoảng giữa",
+              "expected_outcome": "Chia đều khoảng giữa thành 50 phần.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không xác định chính xác độ cao của thuỷ ngân.",
+        "Chia không đều các khoảng giữa."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B03_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 3: Nhiệt độ. Thang nhiệt độ – nhiệt kế",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-3-8-trang-11-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "độ không tuyệt đối",
+        "nhiệt kế thuỷ ngân",
+        "nhiệt độ"
+      ],
+      "embedding_text": "Thế nào là độ không tuyệt đối? Chúng ta có thể chế tạo được nhiệt kế thuỷ ngân tương tự như Hình 3.1 để đo được nhiệt độ tại độ không tuyệt đối không? Vì sao?"
+    },
+    "raw_data": {
+      "raw_problem": "Thế nào là độ không tuyệt đối? Chúng ta có thể chế tạo được nhiệt kế thuỷ ngân tương tự như Hình 3.1 để đo được nhiệt độ tại độ không tuyệt đối không? Vì sao?",
+      "official_solution": "Nhiệt độ không tuyệt đối là nhiệt độ mà tại đó tất cả các chất có động năng chuyển động nhiệt của các phân tử hoặc nguyên tử bằng 0 và thế năng của chúng là tối thiểu. Chế tạo nhiệt kế cho thuỷ ngân như Hình 3.1 không thể đo nhiệt độ quá thấp vì khi đó thuỷ ngân sẽ chuyển sang thể rắn và sự giãn nở nhiệt của thể rắn là rất nhỏ nên không quan sát đo đạc được. Do đó nhiệt kế như vậy không thể xác định được nhiệt độ tại độ không tuyệt đối."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ không tuyệt đối và giới hạn của nhiệt kế thuỷ ngân",
+      "final_answer": "Nhiệt độ không tuyệt đối là nhiệt độ mà tại đó tất cả các chất có động năng chuyển động nhiệt của các phân tử hoặc nguyên tử bằng 0 và thế năng của chúng là tối thiểu. Nhiệt kế thuỷ ngân không thể đo nhiệt độ tại độ không tuyệt đối vì thuỷ ngân sẽ chuyển sang thể rắn.",
+      "strategy_steps": [
+        "Bước 1: Nêu định nghĩa về nhiệt độ không tuyệt đối theo thuyết động học phân tử.",
+        "Bước 2: Phân tích trạng thái của thuỷ ngân ở nhiệt độ rất thấp (nhiệt độ đông đặc của thuỷ ngân là khoảng -39 °C).",
+        "Bước 3: Kết luận khả năng sử dụng nhiệt kế thuỷ ngân để đo độ không tuyệt đối (0 K hay -273,15 °C)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thực hiện giải bài toán",
+              "expected_outcome": "Nhiệt độ không tuyệt đối là nhiệt độ mà tại đó tất cả các chất có động năng chuyển động nhiệt của các phân tử hoặc nguyên tử bằng 0 và thế năng của chúng là tối thiểu. Nhiệt kế thuỷ ngân không thể đo nhiệt độ tại độ không tuyệt đối vì thuỷ ngân sẽ chuyển sang thể rắn.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": []
+    },
+    "id": "VATLI_12_SBT_C01_B03_008"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 3: Nhiệt độ. Thang nhiệt độ – nhiệt kế",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-3-9-trang-11-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt độ",
+        "Fahrenheit",
+        "Celsius",
+        "đổi nhiệt độ"
+      ],
+      "embedding_text": "Thang nhiệt độ Fahrenheit và Celsius, đổi nhiệt độ giữa hai thang."
+    },
+    "raw_data": {
+      "raw_problem": "1. Thân nhiệt bình thường của con người là 37 °C sẽ có nhiệt độ là bao nhiêu độ F. 2. Nhiệt độ tại New York vào một ngày đầu tháng 9 được dự báo là trong khoảng 75 °F – 94 °F. Hãy đổi khoảng nhiệt độ này sang độ C.",
+      "official_solution": "1. Thân nhiệt bình thường của người có giá trị bằng: $t=32+37\\cdot\\frac{212−32}{100}=32+37\\cdot1,8=98,6^{°}F$. 2. Tính tượng tự ta có $75=32+t_{C}\\cdot\\frac{212−32}{100}⇒t_{C}=23,9^{°}C$; $94=32+t_{C}\\cdot\\frac{212−32}{100}⇒t_{C}=34,4^{°}C$. Khoảng nhiệt độ này ở thang độ C là: 23,9 °C - 34,4 °C."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuyển đổi giữa các thang nhiệt độ",
+      "final_answer": "1) 98,6 °F; 2) 23,9 °C - 34,4 °C.",
+      "strategy_steps": [
+        "Bước 1: Sử dụng công thức chuyển đổi từ Celsius sang Fahrenheit.",
+        "Bước 2: Sử dụng công thức chuyển đổi từ Fahrenheit sang Celsius."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Chuyển đổi nhiệt độ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính nhiệt độ cơ thể từ Celsius sang Fahrenheit",
+              "expected_outcome": "Sử dụng công thức $t=32+t_{C}\\cdot\\frac{212−32}{100}$ để tính.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Đổi khoảng nhiệt độ từ Fahrenheit sang Celsius",
+              "expected_outcome": "Sử dụng công thức $t_{C}=\\frac{t_{F}-32}{1,8}$ để tính cho cả hai giá trị.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc sử dụng công thức chuyển đổi giữa các thang nhiệt độ.",
+        "Quên tính toán cho cả hai giá trị trong khoảng nhiệt độ."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B03_009"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 3: Nhiệt độ. Thang nhiệt độ – nhiệt kế",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-3-10-trang-12-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt kế",
+        "thang Kelvin",
+        "thang Celsius",
+        "vạch chia"
+      ],
+      "embedding_text": "Giải thích sự khác biệt giữa thang Kelvin và thang Celsius trên nhiệt kế."
+    },
+    "raw_data": {
+      "raw_problem": "Nếu nhiệt kế thuỷ ngân được chia độ theo cả thang Kelvin và thang Celsius ở hai bên (tương tự như kiểu Hình 3.2) sẽ có các vạch chia ngang không thẳng hàng qua hai bên nhưng khoảng cách giữa hai vạch liền nhau của hai bên là bằng nhau. Hãy giải thích tại sao.",
+      "official_solution": "Vì mỗi độ chia trong thang Celsius bằng một độ chia trong thang Kelvin nên khoảng cách giữa hai vạch liên tiếp ở cả hai bên sẽ bằng nhau. Vì nhiệt độ trong thang Kelvin và thang Celsius chênh lệch một lượng không nguyên: T (K) = t (°C) + 273,15 nên các vạch chia tương ứng hai bên sẽ lệch nhau 0,15 độ và không thẳng hàng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa thang nhiệt độ Kelvin và Celsius.",
+      "final_answer": "Khoảng cách giữa các vạch chia ở cả hai thang là bằng nhau, nhưng các vạch chia không thẳng hàng do chênh lệch 0,15 độ.",
+      "strategy_steps": [
+        "Bước 1: Nhận diện mối quan hệ giữa thang Celsius và Kelvin.",
+        "Bước 2: Giải thích sự khác biệt về vị trí của các vạch chia."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải thích mối quan hệ giữa các thang nhiệt độ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải thích khoảng cách giữa các vạch chia",
+              "expected_outcome": "Nêu rõ rằng khoảng cách giữa các vạch chia là bằng nhau.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích sự lệch nhau của các vạch chia",
+              "expected_outcome": "Nêu rõ lý do các vạch chia không thẳng hàng do chênh lệch 0,15 độ.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa độ chia của hai thang nhiệt độ.",
+        "Không nêu rõ sự chênh lệch giữa các vạch chia."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B03_010"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 3: Nhiệt độ. Thang nhiệt độ – nhiệt kế",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-3-11-trang-12-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt độ",
+        "nóng chảy",
+        "thang Kelvin"
+      ],
+      "embedding_text": "Một nhà khoa học khi nghiên cứu khả năng chịu nhiệt của một loại vật liệu mới thì phát hiện nhiệt độ nóng chảy của nó là 271,23 °C. Hãy xác định nhiệt độ nóng chảy trên theo thang Kelvin."
+    },
+    "raw_data": {
+      "raw_problem": "Một nhà khoa học khi nghiên cứu khả năng chịu nhiệt của một loại vật liệu mới thì phát hiện nhiệt độ nóng chảy của nó là 271,23 °C. Hãy xác định nhiệt độ nóng chảy trên theo thang Kelvin.",
+      "official_solution": "t^{\\circ} C = 271,23 + 273,15 = 544,38 K."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuyển đổi nhiệt độ từ độ C sang Kelvin.",
+      "final_answer": "544,38 K",
+      "strategy_steps": [
+        "Bước 1: Nhận biết công thức chuyển đổi từ độ C sang Kelvin.",
+        "Bước 2: Thay giá trị nhiệt độ vào công thức."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Chuyển đổi nhiệt độ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính toán nhiệt độ Kelvin",
+              "expected_outcome": "Sử dụng công thức t^{\\circ} C + 273,15 để tính.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc cộng 273,15 vào nhiệt độ Celsius."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B03_011"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 3: Nhiệt độ. Thang nhiệt độ – nhiệt kế",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-3-12-trang-12-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt độ chuyển pha siêu dẫn",
+        "thang Celsius",
+        "vật liệu siêu dẫn"
+      ],
+      "embedding_text": "Chuyển đổi nhiệt độ từ Kelvin sang Celsius và mục tiêu nghiên cứu vật liệu siêu dẫn."
+    },
+    "raw_data": {
+      "raw_problem": "Khi hạ thấp dần nhiệt độ của một số loại vật liệu qua một nhiệt độ TC gọi là nhiệt độ chuyển pha siêu dẫn thì vật liệu sẽ sang pha siêu dẫn, lúc này nó sẽ có khả năng dẫn điện tốt với điện trở giảm nhanh về R = 0. 1. Năm 1911, lần đầu tiên người ta phát hiện ra hiện tượng chuyển pha siêu dẫn đối với thuỷ ngân với  T _{C} = 4,1 K. Hãy đổi nhiệt độ trên sang thang Celsius. 2. Năm 1993, một công bố khoa học đột phá về vật liệu siêu dẫn nhiệt độ cao đã xác định được vật liệu HgBa _{2} Ca _{2} Cu _{3} O _{8} có T _{C} = 134 K. Hãy đổi nhiệt độ trên sang thang Celsius và chỉ ra mục tiêu của hướng nghiên cứu này suốt từ năm 1911 tới nay.",
+      "official_solution": "1. t _{C} = 4,1 - 273,15 = -269,05 °C. 2. t _{C} = 134 - 273,15 = -139,15 °C. Để có thể sử dụng vật liệu siêu dẫn thì nhiệt độ chuyển pha siêu dẫn của chúng phải tối thiểu là nhiệt độ phòng. Như vậy mục đích các nghiên cứu này chính là tìm ra loại vật liệu có đặc tính như thế (người ta còn gọi đó là siêu dẫn nhiệt độ cao)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuyển đổi nhiệt độ từ Kelvin sang Celsius và nghiên cứu vật liệu siêu dẫn.",
+      "final_answer": "$1)$ -269,05 °C; $2)$ -139,15 °C. Mục tiêu là tìm ra vật liệu siêu dẫn có nhiệt độ chuyển pha cao hơn nhiệt độ phòng.",
+      "strategy_steps": [
+        "Bước 1: Xác định công thức chuyển đổi từ Kelvin sang Celsius.",
+        "Bước 2: Thực hiện phép tính cho từng nhiệt độ.",
+        "Bước 3: Phân tích mục tiêu nghiên cứu vật liệu siêu dẫn."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Chuyển đổi nhiệt độ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính toán nhiệt độ chuyển pha siêu dẫn cho thuỷ ngân",
+              "expected_outcome": "t _{C} = 4,1 - 273,15 = -269,05 °C.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính toán nhiệt độ chuyển pha siêu dẫn cho vật liệu HgBa _{2} Ca _{2} Cu _{3} O _{8}",
+              "expected_outcome": "t _{C} = 134 - 273,15 = -139,15 °C.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Phân tích mục tiêu nghiên cứu",
+              "expected_outcome": "Mục tiêu là tìm ra vật liệu siêu dẫn có nhiệt độ chuyển pha cao hơn nhiệt độ phòng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong phép tính chuyển đổi nhiệt độ.",
+        "Không nêu rõ mục tiêu nghiên cứu."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B03_012"
+  }
+]

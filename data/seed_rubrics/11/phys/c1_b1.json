@@ -1,0 +1,572 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B01_001",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B01_001",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 1: Dao động điều hoà",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-1-1-trang-4-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "dao động điều hoà",
+        "biên độ dao động",
+        "chiều dài quỹ đạo"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 1: Dao động điều hoà. Câu hỏi trắc nghiệm tìm biên độ dao động khi biết chiều dài quỹ đạo là một đoạn thẳng dài 10 cm. Phương pháp: áp dụng công thức A = L / 2."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm dao động điều hoà có quỹ đạo là một đoạn thẳng dài 10 cm. Biên độ dao động của chất điểm là",
+      "options": {
+        "A": "5 cm.",
+        "B": "-5 cm.",
+        "C": "10 cm.",
+        "D": "-10 cm."
+      },
+      "official_solution": "Đáp án đúng là: A\nBiên độ dao động: $A = \\frac{L}{2} = \\frac{10}{2} = 5\\text{ cm}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quỹ đạo chuyển động của vật dao động điều hoà là một đoạn thẳng có chiều dài $L = 2A$, suy ra biên độ $A = \\frac{L}{2}$ (biên độ luôn dương: $A > 0$).",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 5 cm.",
+      "explanation": "Chiều dài quỹ đạo dao động điều hoà là $L = 2A = 10\\text{ cm}$. Do đó biên độ dao động là $A = \\frac{L}{2} = 5\\text{ cm}$.",
+      "common_pitfalls": [
+        "Nhầm biên độ dao động bằng chiều dài quỹ đạo ($A = L = 10\\text{ cm}$).",
+        "Cho rằng biên độ có thể nhận giá trị âm."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B01_002",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B01_002",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 1: Dao động điều hoà",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-1-2-trang-4-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "dao động điều hoà",
+        "quãng đường dao động",
+        "quỹ đạo dao động",
+        "dao động toàn phần"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 1: Dao động điều hoà. Câu hỏi trắc nghiệm tính chiều dài quỹ đạo khi biết quãng đường đi được trong 10 dao động toàn phần là 120 cm. Phương pháp: tính quãng đường trong 1 chu kì s = 4A, suy ra A và L = 2A."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm dao động điều hoà trong 10 dao động toàn phần chất điểm đi được quãng đường dài 120 cm. Quỹ đạo dao động của vật có chiều dài là",
+      "options": {
+        "A": "6 cm.",
+        "B": "12 cm.",
+        "C": "3 cm.",
+        "D": "9 cm."
+      },
+      "official_solution": "Đáp án đúng là: A\nQuãng đường chất điểm đi được trong 1 chu kì: $S = \\frac{120}{10} = 12\\text{ cm}$.\nQuỹ đạo dao động: $L = \\frac{S}{2} = \\frac{12}{2} = 6\\text{ cm}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trong 1 dao động toàn phần (1 chu kì), vật đi được quãng đường $S = 4A$. Chiều dài quỹ đạo là $L = 2A = \\frac{S}{2}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 6 cm.",
+      "explanation": "Trong 10 dao động toàn phần, quãng đường đi được là $S_{10} = 10 \\cdot 4A = 40A = 120\\text{ cm} \\Rightarrow A = 3\\text{ cm}$. Chiều dài quỹ đạo dao động là $L = 2A = 6\\text{ cm}$.",
+      "common_pitfalls": [
+        "Lấy luôn quãng đường trong 1 dao động ($12\\text{ cm}$) làm chiều dài quỹ đạo.",
+        "Nhầm quãng đường trong một dao động là $2A$ thay vì $4A$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B01_003",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B01_003",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 1: Dao động điều hoà",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-1-3-trang-4-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "dao động điều hoà",
+        "pha dao động",
+        "li độ"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 1: Dao động điều hoà. Câu hỏi trắc nghiệm tìm li độ khi biết phương trình li độ và pha dao động bằng pi. Phương pháp: thay pha dao động vào hàm cos để tìm li độ."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm dao động điều hoà với phương trình $x = 5\\cos\\left(10\\pi t + \\frac{\\pi}{3}\\right)\\text{ (cm)}$. Li độ của chất điểm khi pha dao động bằng $\\pi$ là",
+      "options": {
+        "A": "5 cm.",
+        "B": "– 5 cm.",
+        "C": "2,5 cm.",
+        "D": "-2,5 cm."
+      },
+      "official_solution": "Đáp án đúng là: B\nPha dao động bằng $\\pi$ thì li độ $x = 5\\cos(\\pi) = -5\\text{ (cm)}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Pha dao động là đại lượng $\\Phi = \\omega t + \\varphi$ trong hàm cosin; li độ tương ứng được xác định bởi $x = A\\cos\\Phi$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: – 5 cm.",
+      "explanation": "Khi pha dao động $\\Phi = 10\\pi t + \\frac{\\pi}{3} = \\pi$, li độ của vật là $x = 5\\cos(\\pi) = -5\\text{ cm}$.",
+      "common_pitfalls": [
+        "Nhầm pha dao động với pha ban đầu $\\frac{\\pi}{3}$.",
+        "Tính sai $\\cos\\pi = -1$ thành $+1$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B01_004",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B01_004",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 1: Dao động điều hoà",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-1-4-trang-4-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "dao động điều hoà",
+        "phương trình dao động",
+        "li độ tại thời điểm t"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 1: Dao động điều hoà. Câu hỏi trắc nghiệm tính li độ của chất điểm tại thời điểm t = 1 s từ phương trình x = 5√3cos(10πt + π/3) (cm). Phương pháp: thay trực tiếp t = 1 vào phương trình."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm dao động điều hoà có phương trình li độ theo thời gian là: $x = 5\\sqrt{3}\\cos\\left(10\\pi t + \\frac{\\pi}{3}\\right)\\text{ (cm)}$. Tại thời điểm $t = 1\\text{ s}$ thì li độ của chất điểm bằng",
+      "options": {
+        "A": "2,5 cm.",
+        "B": "-5 $\\sqrt{3}$ cm.",
+        "C": "5 cm.",
+        "D": "2,5 $\\sqrt{3}$ cm."
+      },
+      "official_solution": "Đáp án đúng là: D\nTại thời điểm $t = 1\\text{ s}$ thì li độ của chất điểm bằng $x = 5\\sqrt{3}\\cos\\left(10\\pi \\cdot 1 + \\frac{\\pi}{3}\\right) = 2,5\\sqrt{3}\\text{ (cm)}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Li độ tại thời điểm $t$ được tính bằng cách thay giá trị của $t$ vào phương trình dao động điều hoà $x(t) = A\\cos(\\omega t + \\varphi)$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: 2,5 $\\sqrt{3}$ cm.",
+      "explanation": "Thay $t = 1\\text{ s}$ vào phương trình: $x = 5\\sqrt{3}\\cos\\left(10\\pi + \\frac{\\pi}{3}\\right) = 5\\sqrt{3}\\cos\\left(\\frac{\\pi}{3}\\right) = 5\\sqrt{3} \\cdot \\frac{1}{2} = 2,5\\sqrt{3}\\text{ cm}$.",
+      "common_pitfalls": [
+        "Quên không rút gọn $10\\pi$ hoặc bấm máy tính nhầm chế độ Degree thay vì Radian.",
+        "Tính nhầm $\\cos(\\pi/3) = \\frac{\\sqrt{3}}{2}$ thay vì $\\frac{1}{2}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B01_005",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B01_005",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 1: Dao động điều hoà",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-1-5-trang-4-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "dao động điều hoà",
+        "pha dao động âm",
+        "li độ"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 1: Dao động điều hoà. Câu hỏi trắc nghiệm tìm li độ khi biết pha dao động bằng -π/3. Phương pháp: áp dụng x = A cos(pha dao động)."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm dao động điều hoà có phương trình li độ theo thời gian là: $x = 6\\cos\\left(10\\pi t + \\frac{\\pi}{3}\\right)\\text{ (cm)}$. Li độ của chất điểm khi pha dao động bằng $-\\frac{\\pi}{3}$ là",
+      "options": {
+        "A": "3 cm.",
+        "B": "-3 cm.",
+        "C": "3 $\\sqrt{3}$ cm.",
+        "D": "-3 $\\sqrt{3}$ cm."
+      },
+      "official_solution": "Đáp án đúng là: A\nLi độ của chất điểm khi pha dao động bằng $-\\frac{\\pi}{3}$ là $x = 6\\cos\\left(-\\frac{\\pi}{3}\\right) = 3\\text{ (cm)}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Li độ khi biết pha dao động $\\Phi$ là $x = A\\cos\\Phi$. Với $\\Phi = -\\frac{\\pi}{3}$, ta có $\\cos(-\\frac{\\pi}{3}) = \\cos(\\frac{\\pi}{3}) = \\frac{1}{2}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 3 cm.",
+      "explanation": "Khi pha dao động bằng $-\\frac{\\pi}{3}$, ta có li độ $x = 6\\cos\\left(-\\frac{\\pi}{3}\\right) = 6 \\cdot \\frac{1}{2} = 3\\text{ cm}$.",
+      "common_pitfalls": [
+        "Nghĩ rằng pha âm thì li độ phải âm nên chọn nhầm $-3\\text{ cm}$.",
+        "Nhầm $\\cos(-\\pi/3)$ với $\\sin(-\\pi/3)$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B01_006",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B01_006",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 1: Dao động điều hoà",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-1-6-trang-5-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động tròn đều",
+        "hình chiếu",
+        "dao động điều hoà",
+        "biên độ R"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 1: Dao động điều hoà. Câu hỏi trắc nghiệm về mối liên hệ giữa chuyển động tròn đều và dao động điều hoà: hình chiếu của chất điểm chuyển động tròn đều bán kính R lên đường kính có biên độ bằng R."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm M chuyển động đều trên một đường tròn, bán kính R, tốc độ góc $\\Omega$. Hình chiếu của M trên đường kính biến thiên điều hoà có",
+      "options": {
+        "A": "biên độ R.",
+        "B": "biên độ 2R.",
+        "C": "pha ban đầu $\\Omega t$.",
+        "D": "độ dài quỹ đạo 4R."
+      },
+      "official_solution": "Đáp án đúng là: A\nHình chiếu của M trên đường kính biến thiên điều hoà có biên độ R."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hình chiếu của một điểm chuyển động tròn đều bán kính $R$ với tốc độ góc $\\Omega$ lên một đường kính dao động điều hoà với biên độ $A = R$, tần số góc $\\omega = \\Omega$, và chiều dài quỹ đạo $L = 2R$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: biên độ R.",
+      "explanation": "Dao động điều hoà của hình chiếu có biên độ bằng bán kính đường tròn $A = R$, độ dài quỹ đạo là $2R$, và tần số góc bằng tốc độ góc $\\Omega$. Do đó phương án A đúng.",
+      "common_pitfalls": [
+        "Nhầm biên độ với đường kính ($A = 2R$).",
+        "Nhầm pha ban đầu với pha dao động ở thời điểm $t$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B01_007",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B01_007",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 1: Dao động điều hoà",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-1-7-trang-5-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "pha ban đầu",
+        "đổi dấu phương trình dao động",
+        "hàm cos chuẩn"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 1: Dao động điều hoà. Câu hỏi trắc nghiệm tìm pha ban đầu của dao động khi phương trình có dấu trừ phía trước: x = -A cos(ωt + π/3). Phương pháp: đổi dấu trừ vào trong góc bằng cách cộng/trừ π."
+    },
+    "raw_data": {
+      "raw_problem": "Phương trình dao động của một vật có dạng $x = -A\\cos\\left(\\omega t + \\frac{\\pi}{3}\\right)\\text{ (cm)}$. Pha ban đầu của dao động là",
+      "options": {
+        "A": "$\\frac{\\pi}{3}$.",
+        "B": "- $\\frac{\\pi}{3}$.",
+        "C": "$\\frac{2\\pi}{3}$.",
+        "D": "- $\\frac{2\\pi}{3}$."
+      },
+      "official_solution": "Đáp án đúng là: D\n$x = -A\\cos\\left(\\omega t + \\frac{\\pi}{3}\\right) = A\\cos\\left(\\omega t + \\frac{\\pi}{3} - \\pi\\right) = A\\cos\\left(\\omega t - \\frac{2\\pi}{3}\\right)\\text{ (cm)}$.\nPha ban đầu là $-\\frac{2\\pi}{3}\\text{ rad}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình dao động điều hoà chuẩn có dạng $x = A\\cos(\\omega t + \\varphi)$ với $A > 0$. Khi có dấu âm: $-\\cos(\\alpha) = \\cos(\\alpha \\pm \\pi)$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: - $\\frac{2\\pi}{3}$.",
+      "explanation": "Chuyển về dạng chuẩn với $A > 0$: $x = -A\\cos\\left(\\omega t + \\frac{\\pi}{3}\\right) = A\\cos\\left(\\omega t + \\frac{\\pi}{3} - \\pi\\right) = A\\cos\\left(\\omega t - \\frac{2\\pi}{3}\\right)$. Do đó pha ban đầu là $\\varphi = -\\frac{2\\pi}{3}\\text{ rad}$.",
+      "common_pitfalls": [
+        "Quên không đổi dấu âm của biên độ, chọn luôn $\\varphi = \\frac{\\pi}{3}$.",
+        "Cộng $\\pi$ ra $\\frac{4\\pi}{3}$ nhưng không biết cách đưa về khoảng chuẩn $(-\\pi; \\pi]$.",
+        "Nhầm dấu thành $-\\frac{\\pi}{3}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B01_008",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B01_008",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 1: Dao động điều hoà",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-1-8-trang-5-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình dao động",
+        "biên độ",
+        "pha ban đầu",
+        "pha ở thời điểm t"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 1: Dao động điều hoà. Xác định các đại lượng đặc trưng từ phương trình x = 5cos(2πt + π/3) (cm): biên độ, pha ban đầu và pha ở thời điểm t."
+    },
+    "raw_data": {
+      "raw_problem": "Phương trình dao động điều hoà là $x = 5\\cos\\left(2\\pi t + \\frac{\\pi}{3}\\right)\\text{ (cm)}$. Hãy cho biết biên độ, pha ban đầu và pha ở thời điểm t của dao động.",
+      "official_solution": "Biên độ: $A = 5\\text{ cm}$; pha ban đầu: $\\varphi = \\frac{\\pi}{3}\\text{ (rad)}$; pha ở thời điểm t: $\\Phi = 2\\pi t + \\frac{\\pi}{3}\\text{ (rad)}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh phương trình đã cho với dạng tổng quát $x = A\\cos(\\omega t + \\varphi)$ để xác định biên độ $A$, pha ban đầu $\\varphi$ và pha ở thời điểm $t$ là $\\Phi(t) = \\omega t + \\varphi$.",
+      "final_answer": "Biên độ $A = 5\\text{ cm}$; pha ban đầu $\\varphi = \\frac{\\pi}{3}\\text{ rad}$; pha ở thời điểm $t$ là $2\\pi t + \\frac{\\pi}{3}\\text{ rad}$.",
+      "strategy_steps": [
+        "Bước 1: Đối chiếu phương trình với dạng tổng quát $x = A\\cos(\\omega t + \\varphi)$ để đọc biên độ $A$.",
+        "Bước 2: Xác định pha ban đầu $\\varphi$ tại thời điểm $t = 0$.",
+        "Bước 3: Xác định biểu thức của toàn bộ pha dao động ở thời điểm $t$ là $(\\omega t + \\varphi)$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đồng nhất hệ số với phương trình tổng quát",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định biên độ",
+              "expected_outcome": "Biên độ dao động là $A = 5\\text{ cm}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định pha ban đầu",
+              "expected_outcome": "Pha ban đầu của dao động là $\\varphi = \\frac{\\pi}{3}\\text{ rad}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định pha ở thời điểm t",
+              "expected_outcome": "Pha dao động ở thời điểm $t$ là $2\\pi t + \\frac{\\pi}{3}\\text{ (rad)}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Thiếu đơn vị cm cho biên độ hoặc thiếu rad cho pha.",
+        "Nhầm lẫn giữa pha ban đầu $\\varphi$ và pha ở thời điểm $t$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B01_009",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B01_009",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 1: Dao động điều hoà",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-1-9-trang-5-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "quãng đường dao động",
+        "li độ tại thời điểm t",
+        "chu kì",
+        "dao động toàn phần"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 1: Dao động điều hoà. Tính quãng đường vật đi được sau 2 dao động toàn phần và tính li độ tại thời điểm t = 6 s từ phương trình x = 10cos(π/3 t + π/2) (cm)."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm dao động điều hoà có phương trình li độ theo thời gian là: $x = 10\\cos\\left(\\frac{\\pi}{3}t + \\frac{\\pi}{2}\\right)\\text{ (cm)}$.\na) Tính quãng đường chất điểm đi được sau 2 dao động.\nb) Tính li độ của chất điểm khi $t = 6\\text{ s}$.",
+      "official_solution": "a) Quãng đường vật đi được sau 2 dao động toàn phần: $s = 2 \\cdot 4A = 2 \\cdot 4 \\cdot 10 = 80\\text{ cm}$.\nb) Khi $t = 6\\text{ s} \\Rightarrow x = 10\\cos\\left(\\frac{\\pi}{3} \\cdot 6 + \\frac{\\pi}{2}\\right) = 10\\cos\\left(2\\pi + \\frac{\\pi}{2}\\right) = 0\\text{ cm}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trong 1 dao động toàn phần, chất điểm luôn đi được quãng đường $4A$. Li độ tại thời điểm $t$ thu được bằng cách thay giá trị $t$ vào phương trình dao động.",
+      "final_answer": "$a)$ $s = 80\\text{ cm}$; $b)$ $x = 0\\text{ cm}$.",
+      "strategy_steps": [
+        "Bước 1: Nhận diện biên độ $A = 10\\text{ cm}$ từ phương trình.",
+        "Bước 2: Tính quãng đường sau 2 dao động bằng công thức $s = 2 \\cdot 4A$.",
+        "Bước 3: Thay $t = 6\\text{ s}$ vào phương trình li độ và tính giá trị của $x$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính trực tiếp theo chu kì và thế số vào phương trình",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Biên độ $A = 10\\text{ cm}$. Quãng đường chất điểm đi được sau 2 dao động toàn phần là $s = 2 \\cdot 4A = 8 \\cdot 10 = 80\\text{ cm}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Thay $t = 6\\text{ s}$ vào phương trình: $x = 10\\cos\\left(\\frac{\\pi}{3} \\cdot 6 + \\frac{\\pi}{2}\\right) = 10\\cos\\left(2\\pi + \\frac{\\pi}{2}\\right) = 0\\text{ cm}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm quãng đường đi được trong 1 dao động là $2A$ thay vì $4A$, dẫn đến tính $s = 40\\text{ cm}$.",
+        "Nhầm pha $2\\pi + \\frac{\\pi}{2}$ dẫn tới tính sai giá trị của hàm cos."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B01_010",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B01_010",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 1: Dao động điều hoà",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-1-10-trang-5-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị li độ thời gian",
+        "biên độ",
+        "pha ban đầu",
+        "hai chất điểm"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 1: Dao động điều hoà. Dựa vào đồ thị li độ - thời gian Hình 1.1 để xác định biên độ và pha ban đầu của hai dao động điều hoà x1 và x2."
+    },
+    "raw_data": {
+      "raw_problem": "Đồ thị li độ theo thời gian $x_1, x_2$ của hai chất điểm dao động điều hoà được mô tả như Hình 1.1. Xác định biên độ và pha ban đầu của mỗi dao động.",
+      "official_solution": "Từ đồ thị Hình 1.1, ta xác định được:\n- Với dao động 1: $A_1 = 10\\text{ cm}$. Tại thời điểm $t = 0$, chất điểm ở vị trí cân bằng và đang chuyển động theo chiều dương nên $\\varphi_1 = -\\frac{\\pi}{2}\\text{ rad}$.\n- Với dao động 2: $A_2 = 5\\text{ cm}$. Tại thời điểm $t = 0$, chất điểm ở vị trí biên âm nên $\\varphi_2 = \\pi\\text{ rad}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Từ đỉnh cao nhất của đồ thị suy ra biên độ $A$. Từ vị trí và chiều chuyển động tại $t = 0$ suy ra pha ban đầu: qua VTCB theo chiều dương thì $\\varphi = -\\frac{\\pi}{2}$; ở biên âm thì $\\varphi = \\pi$.",
+      "final_answer": "Dao động 1: $A_1 = 10\\text{ cm}, \\varphi_1 = -\\frac{\\pi}{2}\\text{ rad}$; Dao động 2: $A_2 = 5\\text{ cm}, \\varphi_2 = \\pi\\text{ rad}$.",
+      "strategy_steps": [
+        "Bước 1: Quan sát đồ thị đường cong 1 để đọc giá trị cực đại $A_1$, xét trạng thái lúc $t = 0$ để xác định $\\varphi_1$.",
+        "Bước 2: Quan sát đồ thị đường cong 2 để đọc giá trị cực đại $A_2$, xét trạng thái lúc $t = 0$ để xác định $\\varphi_2$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đọc dữ liệu từ đồ thị dao động",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định các thông số của dao động 1",
+              "expected_outcome": "Đọc được $A_1 = 10\\text{ cm}$. Tại $t = 0$, $x_1 = 0$ và đồ thị đi lên (hướng về phía biên dương) nên $\\varphi_1 = -\\frac{\\pi}{2}\\text{ rad}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định các thông số của dao động 2",
+              "expected_outcome": "Đọc được $A_2 = 5\\text{ cm}$. Tại $t = 0$, $x_2 = -5\\text{ cm}$ (ở vị trí biên âm) nên $\\varphi_2 = \\pi\\text{ rad}$ (hoặc $-\\pi\\text{ rad}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm dấu pha ban đầu $\\varphi_1 = +\\frac{\\pi}{2}$ khi vật đi theo chiều dương.",
+        "Đọc nhầm biên độ của hai đường do không phân biệt được nét vẽ của $x_1$ và $x_2$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B01_011",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B01_011",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 1: Dao động điều hoà",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-1-11-trang-5-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "cơ cấu truyền chuyển động",
+        "pit-tông",
+        "chuyển động tròn đều",
+        "dao động điều hoà"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 1: Dao động điều hoà. Giải thích tại sao khi bánh xe quay đều trong cơ cấu Hình 1.2 thì pit-tông dao động điều hoà, dựa vào mối quan hệ giữa chuyển động tròn đều và hình chiếu điều hoà."
+    },
+    "raw_data": {
+      "raw_problem": "Xét cơ cấu truyền chuyển động Hình 1.2. Hãy giải thích tại sao khi bánh xe quay đều thì pit-tông dao động điều hoà.",
+      "official_solution": "Hình 1.1G cho thấy, thanh ngang trùng với trục x. Hình chiếu của quả cầu lên trục x trùng với đầu thanh ngang. Do đó, khi quả cầu gắn trên bánh xe chuyển động tròn đều thì thanh ngang và pit-tông dao động điều hoà."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hình chiếu của một chất điểm chuyển động tròn đều lên một đường thẳng nằm trong mặt phẳng quỹ đạo là một dao động điều hoà.",
+      "final_answer": "Khi bánh xe quay đều, điểm gắn quả cầu chuyển động tròn đều. Cơ cấu thanh dẫn làm cho chuyển động của pit-tông chính là hình chiếu của chuyển động tròn đều lên trục nằm ngang (trục x), do đó pit-tông dao động điều hoà.",
+      "strategy_steps": [
+        "Bước 1: Nêu tính chất chuyển động của điểm/quả cầu gắn trên bánh xe (chuyển động tròn đều).",
+        "Bước 2: Phân tích liên kết cơ học để chỉ ra chuyển động của pit-tông dọc theo rãnh ngang chính là hình chiếu của điểm đó lên trục ngang.",
+        "Bước 3: Kết luận chuyển động của pit-tông là dao động điều hoà theo định nghĩa hình chiếu của chuyển động tròn đều."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập luận dựa trên mối liên hệ giữa chuyển động tròn đều và dao động điều hoà",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Nhận diện chuyển động tròn đều",
+              "expected_outcome": "Chỉ ra khi bánh xe quay đều, quả cầu (chốt quay) gắn trên bánh xe chuyển động tròn đều với bán kính bằng khoảng cách từ trục quay đến chốt.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh chuyển động của pit-tông là hình chiếu",
+              "expected_outcome": "Thanh ngang có rãnh trượt vuông góc giữ cho chuyển động dọc của pit-tông luôn trùng với toạ độ hình chiếu của quả cầu lên trục hoành nằm ngang ($x = R\\cos(\\omega t + \\varphi)$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kết luận dao động điều hoà",
+              "expected_outcome": "Vì hình chiếu của chuyển động tròn đều lên một đường thẳng là dao động điều hoà nên pit-tông dao động điều hoà.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ nói quả cầu quay thì pit-tông đi qua đi lại mà không chỉ ra được bản chất toán học là toạ độ hình chiếu tuân theo hàm cosin.",
+        "Nhầm chuyển động của pit-tông là chuyển động thẳng biến đổi đều."
+      ]
+    }
+  }
+]

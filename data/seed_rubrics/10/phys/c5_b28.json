@@ -1,0 +1,386 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C05_B28_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 5: Động lượng",
+      "sub_topic": "Bài 28: Động lượng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-28-1-trang-54-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ động lượng",
+        "vận tốc",
+        "hướng của động lượng",
+        "cùng phương cùng chiều"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 28: Động lượng. Câu hỏi trắc nghiệm nhận biết về mối quan hệ giữa vectơ động lượng và vận tốc của một chất điểm. Phương pháp: động lượng p = m*v với m > 0 nên p cùng phương, cùng chiều với v."
+    },
+    "raw_data": {
+      "raw_problem": "Chọn phát biểu đúng về mối quan hệ giữa vectơ động lượng $\\vec{p}$ và vận tốc $\\vec{v}$ của một chất điểm.",
+      "options": {
+        "A": "Cùng phương, ngược chiều.",
+        "B": "Cùng phương, cùng chiều.",
+        "C": "Vuông góc với nhau.",
+        "D": "Hợp với nhau một góc $\\alpha \\neq 0$."
+      },
+      "official_solution": "Đáp án đúng là: B\nBiểu thức động lượng: $\\vec{p} = m\\vec{v}$.\nVì khối lượng $m > 0$ nên vectơ động lượng $\\vec{p}$ luôn cùng phương, cùng chiều với vectơ vận tốc $\\vec{v}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa vectơ động lượng: $\\vec{p} = m\\vec{v}$; vì $m > 0$ nên $\\vec{p}$ luôn cùng hướng (cùng phương, cùng chiều) với vectơ vận tốc $\\vec{v}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Cùng phương, cùng chiều.",
+      "explanation": "Biểu thức định nghĩa động lượng là $\\vec{p} = m\\vec{v}$. Do khối lượng $m > 0$, vectơ động lượng $\\vec{p}$ luôn cùng phương, cùng chiều với vectơ vận tốc $\\vec{v}$.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa quan hệ cùng hướng với ngược hướng hoặc góc bất kì."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C05_B28_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 5: Động lượng",
+      "sub_topic": "Bài 28: Động lượng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-28-2-trang-54-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đơn vị động lượng",
+        "kg.m/s",
+        "N.s",
+        "hệ SI"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 28: Động lượng. Câu hỏi trắc nghiệm nhận biết đơn vị của động lượng trong hệ SI. Phương pháp: p = m*v có đơn vị là kg*m/s."
+    },
+    "raw_data": {
+      "raw_problem": "Động lượng có đơn vị là:",
+      "options": {
+        "A": "$\\text{N}\\cdot\\text{m/s}$.",
+        "B": "$\\text{kg}\\cdot\\text{m/s}$.",
+        "C": "$\\text{N}\\cdot\\text{m}$.",
+        "D": "$\\text{N/s}$."
+      },
+      "official_solution": "Đáp án đúng là: B\nBiểu thức động lượng: $\\vec{p} = m\\vec{v}$.\nTrong đó:\n+ $m$: khối lượng, đơn vị trong hệ SI là $\\text{kg}$\n+ $v$: vận tốc, đơn vị trong hệ SI là $\\text{m/s}$\n$\\Rightarrow$ Đơn vị của động lượng là $\\text{kg}\\cdot\\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đơn vị đo động lượng trong hệ SI: $p = mv \\Rightarrow [p] = [m][v] = \\text{kg}\\cdot\\text{m/s}$ (tương đương $\\text{N}\\cdot\\text{s}$).",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $\\text{kg}\\cdot\\text{m/s}$.",
+      "explanation": "Từ biểu thức $p = mv$, với khối lượng đo bằng $\\text{kg}$ và vận tốc đo bằng $\\text{m/s}$, đơn vị của động lượng trong hệ SI là $\\text{kg}\\cdot\\text{m/s}$.",
+      "common_pitfalls": [
+        "Nhầm lẫn đơn vị động lượng với đơn vị công (N.m) hoặc công suất (N.m/s)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C05_B28_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 5: Động lượng",
+      "sub_topic": "Bài 28: Động lượng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-28-3-trang-54-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "trượt nhanh dần đều",
+        "gia tốc",
+        "động lượng",
+        "vận tốc thời điểm"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 28: Động lượng. Câu hỏi trắc nghiệm tính động lượng của vật 1,5 kg chuyển động nhanh dần đều trên mặt dốc. Vận tốc từ 3 m/s lên 7 m/s sau 4 s; tính động lượng sau 3 s tiếp theo."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật nhỏ có khối lượng $1,5\\ \\text{kg}$ trượt nhanh dần đều xuống một đường dốc thẳng, nhẵn. Tại một thời điểm xác định vật có vận tốc $3\\ \\text{m/s}$, sau đó $4\\ \\text{s}$ có vận tốc $7\\ \\text{m/s}$, tiếp ngay sau đó $3\\ \\text{s}$ vật có động lượng là",
+      "options": {
+        "A": "$15\\ \\text{kg}\\cdot\\text{m/s}$.",
+        "B": "$7\\ \\text{kg}\\cdot\\text{m/s}$.",
+        "C": "$12\\ \\text{kg}\\cdot\\text{m/s}$.",
+        "D": "$21\\ \\text{kg}\\cdot\\text{m/s}$."
+      },
+      "official_solution": "Đáp án đúng là: A\nGia tốc của vật: $a = \\frac{\\Delta v}{\\Delta t} = \\frac{7 - 3}{4} = 1\\ \\text{m/s}^2$.\nVận tốc của vật ngay sau $3\\ \\text{s}$ tiếp theo: $v = v_0 + at = 7 + 1 \\cdot 3 = 10\\ \\text{m/s}$.\nĐộng lượng của vật khi đó: $p = mv = 1,5 \\cdot 10 = 15\\ \\text{kg}\\cdot\\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Gia tốc chuyển động thẳng biến đổi đều $a = \\frac{\\Delta v}{\\Delta t}$; vận tốc $v = v_0 + at$; động lượng $p = mv$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $15\\ \\text{kg}\\cdot\\text{m/s}$.",
+      "explanation": "Gia tốc của vật là $a = \\frac{7 - 3}{4} = 1\\ \\text{m/s}^2$. Sau $3\\ \\text{s}$ tiếp theo tính từ lúc vận tốc là $7\\ \\text{m/s}$, vận tốc của vật là $v = 7 + 1 \\cdot 3 = 10\\ \\text{m/s}$. Động lượng khi đó là $p = mv = 1,5 \\cdot 10 = 15\\ \\text{kg}\\cdot\\text{m/s}$.",
+      "common_pitfalls": [
+        "Lấy gốc thời gian sai dẫn đến tính sai vận tốc sau 3 s tiếp theo.",
+        "Quên nhân với khối lượng m."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C05_B28_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 5: Động lượng",
+      "sub_topic": "Bài 28: Động lượng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-28-4-trang-54-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tính động lượng",
+        "đổi đơn vị km/h sang m/s",
+        "đổi gam sang kg",
+        "khối lượng 500g"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 28: Động lượng. Câu hỏi trắc nghiệm tính động lượng của vật có m = 500 g chuyển động với vận tốc 36 km/h. Đổi đơn vị m = 0,5 kg, v = 10 m/s => p = 5 kg.m/s."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật có khối lượng $500\\ \\text{g}$ chuyển động thẳng dọc theo trục tọa độ $Ox$ với vận tốc $36\\ \\text{km/h}$. Động lượng của vật bằng",
+      "options": {
+        "A": "$9\\ \\text{kg}\\cdot\\text{m/s}$.",
+        "B": "$5\\ \\text{kg}\\cdot\\text{m/s}$.",
+        "C": "$10\\ \\text{kg}\\cdot\\text{m/s}$.",
+        "D": "$4,5\\ \\text{kg}\\cdot\\text{m/s}$."
+      },
+      "official_solution": "Đáp án đúng là: B\nĐổi: $500\\ \\text{g} = 0,5\\ \\text{kg}$; $36\\ \\text{km/h} = 10\\ \\text{m/s}$.\nĐộng lượng của vật bằng: $p = mv = 0,5 \\cdot 10 = 5\\ \\text{kg}\\cdot\\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính độ lớn động lượng: $p = mv$, cần đổi khối lượng ra $\\text{kg}$ và vận tốc ra $\\text{m/s}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $5\\ \\text{kg}\\cdot\\text{m/s}$.",
+      "explanation": "Đổi đơn vị: $m = 500\\ \\text{g} = 0,5\\ \\text{kg}$; $v = 36\\ \\text{km/h} = 10\\ \\text{m/s}$. Động lượng của vật là $p = mv = 0,5 \\cdot 10 = 5\\ \\text{kg}\\cdot\\text{m/s}$.",
+      "common_pitfalls": [
+        "Quên đổi đơn vị từ km/h sang m/s hoặc từ g sang kg dẫn đến tính ra kết quả sai."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C05_B28_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 5: Động lượng",
+      "sub_topic": "Bài 28: Động lượng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-28-5-trang-54-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực không đổi",
+        "thời điểm t",
+        "xung lượng của lực",
+        "độ biến thiên động lượng"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 28: Động lượng. Câu hỏi trắc nghiệm về mối liên hệ giữa động lượng ở thời điểm t và lực không đổi F khi bắt đầu từ trạng thái nghỉ: p = F*t."
+    },
+    "raw_data": {
+      "raw_problem": "Chất điểm $M$ chuyển động không vận tốc đầu dưới tác dụng của lực không đổi $\\vec{F}$. Động lượng của chất điểm ở thời điểm $t$ là:",
+      "options": {
+        "A": "$\\vec{p} = \\vec{F} \\cdot m$.",
+        "B": "$\\vec{p} = \\vec{F} \\cdot t$.",
+        "C": "$\\vec{p} = \\frac{\\vec{F}}{m}$.",
+        "D": "$\\vec{p} = \\frac{\\vec{F}}{t}$."
+      },
+      "official_solution": "Đáp án đúng là: B\nTheo dạng tổng quát của định luật II Newton: $\\Delta\\vec{p} = \\vec{F}\\Delta t$.\nVì chất điểm chuyển động không vận tốc đầu nên tại thời điểm ban đầu $\\vec{p}_0 = \\vec{0}$.\nỞ thời điểm $t$, động lượng của chất điểm là: $\\vec{p} = \\vec{F} \\cdot t$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa xung lượng của lực và độ biến thiên động lượng: $\\Delta\\vec{p} = \\vec{F}\\Delta t$; khi $\\vec{v}_0 = \\vec{0}$ thì $\\vec{p} = \\vec{F}t$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $\\vec{p} = \\vec{F} \\cdot t$.",
+      "explanation": "Từ dạng tổng quát của định luật II Newton $\\Delta \\vec{p} = \\vec{F} \\Delta t \\Leftrightarrow \\vec{p} - \\vec{p}_0 = \\vec{F} t$. Vì vật chuyển động không vận tốc đầu nên $\\vec{p}_0 = \\vec{0}$, suy ra $\\vec{p} = \\vec{F} \\cdot t$.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa công thức tính động lượng với công thức tính gia tốc a = F/m."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C05_B28_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 5: Động lượng",
+      "sub_topic": "Bài 28: Động lượng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-28-6-trang-54-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực không đổi 0.1 N",
+        "thời điểm 3s",
+        "tính động lượng chất điểm"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 28: Động lượng. Câu hỏi trắc nghiệm tính động lượng của chất điểm không vận tốc đầu dưới tác dụng lực không đổi F = 0,1 N sau t = 3 s. Áp dụng p = F*t = 0,3 kg.m/s."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm chuyển động không vận tốc đầu dưới tác dụng của lực không đổi $F = 0,1\\ \\text{N}$. Động lượng của chất điểm ở thời điểm $t = 3\\ \\text{s}$ kể từ lúc bắt đầu chuyển động là",
+      "options": {
+        "A": "$3\\ \\text{kg}\\cdot\\text{m/s}$.",
+        "B": "$0,3\\ \\text{kg}\\cdot\\text{m/s}$.",
+        "C": "$30\\ \\text{kg}\\cdot\\text{m/s}$.",
+        "D": "$0,03\\ \\text{kg}\\cdot\\text{m/s}$."
+      },
+      "official_solution": "Đáp án đúng là: B\nÁp dụng mối liên hệ giữa động lượng và xung lượng của lực khi không có vận tốc đầu:\n$p = F \\cdot t = 0,1 \\cdot 3 = 0,3\\ \\text{kg}\\cdot\\text{m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính động lượng từ xung lượng của lực: $p = F \\cdot t$ (khi $v_0 = 0$).",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $0,3\\ \\text{kg}\\cdot\\text{m/s}$.",
+      "explanation": "Động lượng của chất điểm ở thời điểm $t$ là $p = F \\cdot t = 0,1 \\cdot 3 = 0,3\\ \\text{kg}\\cdot\\text{m/s}$.",
+      "common_pitfalls": [
+        "Nhân nhầm lũy thừa cơ số 10 dẫn đến chọn đáp án 3 hoặc 0,03."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C05_B28_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 5: Động lượng",
+      "sub_topic": "Bài 28: Động lượng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-28-7-trang-55-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "so sánh động lượng",
+        "xe A và xe B",
+        "khối lượng và vận tốc",
+        "đổi đơn vị km/h sang m/s"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 28: Động lượng. Bài tập tự luận so sánh động lượng của xe A (1000 kg, 54 km/h) và xe B (2000 kg, 36 km/h). Phương pháp: đổi vận tốc ra m/s, tính pA = mA*vA và pB = mB*vB rồi so sánh."
+    },
+    "raw_data": {
+      "raw_problem": "So sánh động lượng của xe A và xe B. Biết xe A có khối lượng $1000\\ \\text{kg}$ và vận tốc $54\\ \\text{km/h}$; xe B có khối lượng $2000\\ \\text{kg}$ và vận tốc $36\\ \\text{km/h}$.",
+      "official_solution": "Đổi đơn vị: $v_A = 54\\ \\text{km/h} = 15\\ \\text{m/s}$; $v_B = 36\\ \\text{km/h} = 10\\ \\text{m/s}$.\nĐộng lượng của xe A là: $p_A = m_A \\cdot v_A = 1000 \\cdot 15 = 15000\\ \\text{kg}\\cdot\\text{m/s}$.\nĐộng lượng của xe B là: $p_B = m_B \\cdot v_B = 2000 \\cdot 10 = 20000\\ \\text{kg}\\cdot\\text{m/s}$.\nVì $20000 > 15000$ nên động lượng của xe B lớn hơn động lượng của xe A ($p_B > p_A$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính độ lớn động lượng $p = mv$; so sánh hai động lượng sau khi đưa về cùng hệ đơn vị đo SI.",
+      "final_answer": "$p_B > p_A$ (Động lượng xe B lớn hơn động lượng xe A: $20000\\ \\text{kg}\\cdot\\text{m/s} > 15000\\ \\text{kg}\\cdot\\text{m/s}$).",
+      "strategy_steps": [
+        "Bước 1: Đổi vận tốc của hai xe sang đơn vị m/s.",
+        "Bước 2: Tính độ lớn động lượng của từng xe theo công thức $p = mv$.",
+        "Bước 3: So sánh giá trị động lượng của hai xe và kết luận."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính trực tiếp động lượng của từng xe rồi so sánh",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đổi đơn vị vận tốc",
+              "expected_outcome": "Đổi $v_A = 54\\ \\text{km/h} = 15\\ \\text{m/s}$; $v_B = 36\\ \\text{km/h} = 10\\ \\text{m/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính động lượng xe A và xe B",
+              "expected_outcome": "$p_A = m_A v_A = 1000 \\cdot 15 = 15000\\ \\text{kg}\\cdot\\text{m/s}$; $p_B = m_B v_B = 2000 \\cdot 10 = 20000\\ \\text{kg}\\cdot\\text{m/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "So sánh và kết luận",
+              "expected_outcome": "So sánh $p_B > p_A$ (động lượng xe B lớn hơn xe A khoảng $\\frac{4}{3}$ lần).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị km/h sang m/s mà nhân trực tiếp 1000*54 và 2000*36 (mặc dù tỉ số so sánh không đổi nhưng đơn vị và trị số động lượng không chuẩn hệ SI).",
+        "Ghi sai đơn vị của động lượng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C05_B28_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 5: Động lượng",
+      "sub_topic": "Bài 28: Động lượng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-28-8-trang-55-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tính động lượng máy bay",
+        "khối lượng 160000 kg",
+        "vận tốc 870 km/h"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 28: Động lượng. Bài tập tự luận tính động lượng của máy bay khối lượng 160000 kg bay với vận tốc 870 km/h. Đổi v = 870 km/h sang m/s và tính p = mv."
+    },
+    "raw_data": {
+      "raw_problem": "Một máy bay có khối lượng $160000\\ \\text{kg}$ bay với vận tốc $870\\ \\text{km/h}$. Tính động lượng của máy bay.",
+      "official_solution": "Đổi: $v = 870\\ \\text{km/h} = \\frac{870}{3,6} \\approx 241,7\\ \\text{m/s}$.\nĐộng lượng của máy bay: $p = mv = 160000 \\cdot 241,7 \\approx 38,7 \\cdot 10^6\\ \\text{kg}\\cdot\\text{m/s}$ (hoặc $3,87 \\cdot 10^7\\ \\text{kg}\\cdot\\text{m/s}$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính độ lớn động lượng: $p = mv$, chú ý đổi đơn vị vận tốc từ $\\text{km/h}$ sang $\\text{m/s}$.",
+      "final_answer": "$p \\approx 3,87 \\cdot 10^7\\ \\text{kg}\\cdot\\text{m/s}$ (hoặc $38,67 \\cdot 10^6\\ \\text{kg}\\cdot\\text{m/s}$).",
+      "strategy_steps": [
+        "Bước 1: Đổi vận tốc máy bay từ đơn vị $\\text{km/h}$ sang $\\text{m/s}$.",
+        "Bước 2: Áp dụng công thức $p = mv$ để tính độ lớn động lượng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đổi đơn vị rồi tính động lượng trực tiếp",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đổi đơn vị vận tốc sang m/s",
+              "expected_outcome": "$v = 870\\ \\text{km/h} = \\frac{870}{3,6} \\approx 241,67\\ \\text{m/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính động lượng máy bay",
+              "expected_outcome": "$p = mv = 160000 \\cdot 241,67 \\approx 3,87 \\cdot 10^7\\ \\text{kg}\\cdot\\text{m/s}$ (chấp nhận sai số làm tròn trong khoảng $3,86 \\cdot 10^7$ đến $3,87 \\cdot 10^7\\ \\text{kg}\\cdot\\text{m/s}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đổi đơn vị vận tốc từ km/h sang m/s.",
+        "Làm tròn số quá sớm dẫn đến sai lệch kết quả."
+      ]
+    }
+  }
+]

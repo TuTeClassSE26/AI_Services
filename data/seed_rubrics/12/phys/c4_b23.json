@@ -1,0 +1,724 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C04_B23_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 4: Vật lí hạt nhân",
+      "sub_topic": "Bài 23: Hiện tượng phóng xạ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-23-1-trang-78-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hiện tượng phóng xạ",
+        "bài tập hạt nhân 12",
+        "tự luận vật lí 12"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 23: Hiện tượng phóng xạ. Bài tập tự luận về hiện tượng phóng xạ. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Đánh dấu (x) vào các cột (đúng) hoặc (sai) tương ứng với các nội dung trong bảng dưới đây\nNội dung \n\n Đúng \n\n Sai \n\n Phân rã phóng xạ có tính tự phát và ngẫu nhiên. \n\n Phân rã phóng xạ cần có kích thích để xảy ra. \n\n Tia phóng xạ là tia không nhìn thấy được, nhưng có các tính chất như: ion hoá, gây ra các hiệu ứng quang điện, phát xạ thứ cấp, làm đen kính ảnh, xuyên thấu lớp vật chất mỏng, phá huỷ tế bào, kích thích một số phản ứng hoá học,... \n\n Tia phóng xạ có thể nhìn thấy được và có các tính chất như: ion hoá, gây ra các hiệu ứng quang điện, phát xạ thứ cấp, làm đen kính ảnh, xuyên thấu lớp vật chất mỏng, phá huỷ tế bào, kích thích một số phản ứng hoá học,... \n\n Các loại tia phóng xạ chính: \n - Tia phóng xạ $α$  là các hạt nhân $_{2}^{4}He$  được phóng ra từ hạt nhân bị phân rã, chuyển động với tốc độ khoảng  $2.10^{7}m/s.$ \n - Tia phóng xạ $β^{−}$ (hoặc $β^{+}$ ) là dòng các hạt $_{−1}^{0}e$  (hoặc $_{1}^{0}e$  ) phóng ra từ hạt nhân bị phân rã, chuyển động với tốc độ xấp xỉ tốc độ ánh sáng. \n - Tia phóng xạ $γ$  là sóng điện từ có bước sóng rất ngắn cỡ nhỏ hơn  $10^{−11}m.$ \n\n Tia phóng xạ $γ$ là chùm hạt mang điện dương và có khả năng đâm xuyên rất lớn. \n\n Số hạt chưa phân rã của chất phóng xạ N _{t} tại thời điểm t và số hạt ban đầu N _{0} của chất phóng xạ được liên hệ với nhau theo công thức: $N_{t}=N_{0}2^{−\\\\frac{t}{T}}=N_{0}e^{−λt}$  trong đó $λ=\\\\frac{ln2}{T}$  được gọi là hằng số phóng xạ, T là chu kì bán rã. \n\n Độ phóng xạ H đặc trưng cho tính phóng xạ mạnh hay yếu của một lượng chất phóng xạ, có giá trị bằng số hạt nhân phân rã trong một giây. Độ phóng xạ H _{t} của một mẫu chất phóng xạ tại thời điểm t được xác định theo công thức:  $H_{t}=λN_{t}=H_{0}e^{−λt}$ \n\n Nguyên tắc an toàn khi làm việc với nguồn phóng xạ: giữ khoảng cách đủ xa đối với nguồn phóng xạ, cần sử dụng các tấm chắn nguồn phóng xạ đủ tốt và cần giảm thiểu thời gian phơi nhiễm phóng xạ. \n\n Các nguồn phóng xạ luôn có hại, nên không để chúng xuất hiện.",
+      "official_solution": "Nội dung \n\n Đúng \n\n Sai \n\n Phân rã phóng xạ có tính tự phát và ngẫu nhiên. \n\n  x \n\n Phân rã phóng xạ cần có kích thích để xảy ra. \n\n  x \n\n Tia phóng xạ là tia không nhìn thấy được, nhưng có các tính chất như: ion hoá, gây ra các hiệu ứng quang điện, phát xạ thứ cấp, làm đen kính ảnh, xuyên thấu lớp vật chất mỏng, phá huỷ tế bào, kích thích một số phản ứng hoá học,... \n\n  x \n\n Tia phóng xạ có thể nhìn thấy được và có các tính chất như: ion hoá, gây ra các hiệu ứng quang điện, phát xạ thứ cấp, làm đen kính ảnh, xuyên thấu lớp vật chất mỏng, phá huỷ tế bào, kích thích một số phản ứng hoá học,... \n\n  x \n\n Các loại tia phóng xạ chính: \n - Tia phóng xạ $α$  là các hạt nhân $_{2}^{4}He$  được phóng ra từ hạt nhân bị phân rã, chuyển động với tốc độ khoảng  $2.10^{7}m/s.$ \n - Tia phóng xạ $β^{−}$ (hoặc $β^{+}$ ) là dòng các hạt $_{−1}^{0}e$  (hoặc $_{1}^{0}e$  ) phóng ra từ hạt nhân bị phân rã, chuyển động với tốc độ xấp xỉ tốc độ ánh sáng. \n - Tia phóng xạ $γ$  là sóng điện từ có bước sóng rất ngắn cỡ nhỏ hơn  $10^{−11}m.$ \n\n  x \n\n Tia phóng xạ $γ$ là chùm hạt mang điện dương và có khả năng đâm xuyên rất lớn. \n\n  x \n\n Số hạt chưa phân rã của chất phóng xạ N _{t} tại thời điểm t và số hạt ban đầu N _{0} của chất phóng xạ được liên hệ với nhau theo công thức: $N_{t}=N_{0}2^{−\\\\frac{t}{T}}=N_{0}e^{−λt}$  trong đó $λ=\\\\frac{ln2}{T}$  được gọi là hằng số phóng xạ, T là chu kì bán rã. \n\n  x \n\n Độ phóng xạ H đặc trưng cho tính phóng xạ mạnh hay yếu của một lượng chất phóng xạ, có giá trị bằng số hạt nhân phân rã trong một giây. Độ phóng xạ H _{t} của một mẫu chất phóng xạ tại thời điểm t được xác định theo công thức:  $H_{t}=λN_{t}=H_{0}e^{−λt}$ \n\n  x \n\n Nguyên tắc an toàn khi làm việc với nguồn phóng xạ: giữ khoảng cách đủ xa đối với nguồn phóng xạ, cần sử dụng các tấm chắn nguồn phóng xạ đủ tốt và cần giảm thiểu thời gian phơi nhiễm phóng xạ. \n\n  x \n\n Các nguồn phóng xạ luôn có hại, nên không để chúng xuất hiện. \n\n  x"
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiện tượng phóng xạ",
+      "final_answer": "Nội dung \n\n Đúng \n\n Sai \n\n Phân rã phóng xạ có tính tự phát và ngẫu nhiên. \n\n  x \n\n Phân rã phóng xạ cần có kích thích để xảy ra. \n\n  x \n\n Tia phóng xạ là tia không nhìn thấy được, nhưng có các tính chất như: ion hoá, gây ra các hiệu ứng quang điện, phát xạ thứ cấp, làm đen kính ảnh, xuyên thấu lớp vật chất mỏng, phá huỷ tế bào, kích thích một số phản ứng hoá học,... \n\n  x \n\n Tia phóng xạ có thể nhìn thấy được và có các tính chất như: ion hoá, gây ra các hiệu ứng quang điện, phát xạ thứ cấp, làm đen kính ảnh, xuyên thấu lớp vật chất mỏng, phá huỷ tế bào, kích thích một số phản ứng hoá học,... \n\n  x \n\n Các loại tia phóng xạ chính: \n - Tia phóng xạ $α$  là các hạt nhân $_{2}^{4}He$  được phóng ra từ hạt nhân bị phân rã, chuyển động với tốc độ khoảng  $2.10^{7}m/s.$ \n - Tia phóng xạ $β^{−}$ (hoặc $β^{+}$ ) là dòng các hạt $_{−1}^{0}e$  (hoặc $_{1}^{0}e$  ) phóng ra từ hạt nhân bị phân rã, chuyển động với tốc độ xấp xỉ tốc độ ánh sáng. \n - Tia phóng xạ $γ$  là sóng điện từ có bước sóng rất ngắn cỡ nhỏ hơn  $10^{−11}m.$ \n\n  x \n\n Tia phóng xạ $γ$ là chùm hạt mang điện dương và có khả năng đâm xuyên rất lớn. \n\n  x \n\n Số hạt chưa phân rã của chất phóng xạ N _{t} tại thời điểm t và số hạt ban đầu N _{0} của chất phóng xạ được liên hệ với nhau theo công thức: $N_{t}=N_{0}2^{−\\\\frac{t}{T}}=N_{0}e^{−λt}$  trong đó $λ=\\\\frac{ln2}{T}$  được gọi là hằng số phóng xạ, T là chu kì bán rã. \n\n  x \n\n Độ phóng xạ H đặc trưng cho tính phóng xạ mạnh hay yếu của một lượng chất phóng xạ, có giá trị bằng số hạt nhân phân rã trong một giây. Độ phóng xạ H _{t} của một mẫu chất phóng xạ tại thời điểm t được xác định theo công thức:  $H_{t}=λN_{t}=H_{0}e^{−λt}$ \n\n  x \n\n Nguyên tắc an toàn khi làm việc với nguồn phóng xạ: giữ khoảng cách đủ xa đối với nguồn phóng xạ, cần sử dụng các tấm chắn nguồn phóng xạ đủ tốt và cần giảm thiểu thời gian phơi nhiễm phóng xạ. \n\n  x \n\n Các nguồn phóng xạ luôn có hại, nên không để chúng xuất hiện. \n\n  x",
+      "strategy_steps": [
+        "Bước 1: Phân tích từng nhận định trong bảng đánh giá.",
+        "Bước 2: Đối chiếu với kiến thức lý thuyết về phản ứng hạt nhân, phóng xạ và cấu trúc hạt nhân.",
+        "Bước 3: Đánh dấu kết luận Đúng (Đ) hoặc Sai (S) cho từng mệnh đề."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đánh giá tính đúng sai",
+              "expected_outcome": "Nội dung \n\n Đúng \n\n Sai \n\n Phân rã phóng xạ có tính tự phát và ngẫu nhiên. \n\n  x \n\n Phân rã phóng xạ cần có kích thích để xảy ra. \n\n  x \n\n Tia phóng xạ là tia không nhìn thấy được, nhưng có các tính chất như: ion hoá, gây ra các hiệu ứng quang điện, phát xạ thứ cấp, làm đen kính ảnh, xuyên thấu lớp vật chất mỏng, phá huỷ tế bào, kích thích một số phản ứng hoá học,... \n\n  x \n\n Tia phóng xạ có thể nhìn thấy được và có các tính chất như: ion hoá, gây ra các hiệu ứng quang điện, phát xạ thứ cấp, làm đen kính ảnh, xuyên thấu lớp vật chất mỏng, phá huỷ tế bào, kích thích một số phản ứng hoá học,... \n\n  x \n\n Các loại tia phóng xạ chính: \n - Tia phóng xạ $α$  là các hạt nhân $_{2}^{4}He$  được phóng ra từ hạt nhân bị phân rã, chuyển động với tốc độ khoảng  $2.10^{7}m/s.$ \n - Tia phóng xạ $β^{−}$ (hoặc $β^{+}$ ) là dòng các hạt $_{−1}^{0}e$  (hoặc $_{1}^{0}e$  ) phóng ra từ hạt nhân bị phân rã, chuyển động với tốc độ xấp xỉ tốc độ ánh sáng. \n - Tia phóng xạ $γ$  là sóng điện từ có bước sóng rất ngắn cỡ nhỏ hơn  $10^{−11}m.$ \n\n  x \n\n Tia phóng xạ $γ$ là chùm hạt mang điện dương và có khả năng đâm xuyên rất lớn. \n\n  x \n\n Số hạt chưa phân rã của chất phóng xạ N _{t} tại thời điểm t và số hạt ban đầu N _{0} của chất phóng xạ được liên hệ với nhau theo công thức: $N_{t}=N_{0}2^{−\\\\frac{t}{T}}=N_{0}e^{−λt}$  trong đó $λ=\\\\frac{ln2}{T}$  được gọi là hằng số phóng xạ, T là chu kì bán rã. \n\n  x \n\n Độ phóng xạ H đặc trưng cho tính phóng xạ mạnh hay yếu của một lượng chất phóng xạ, có giá trị bằng số hạt nhân phân rã trong một giây. Độ phóng xạ H _{t} của một mẫu chất phóng xạ tại thời điểm t được xác định theo công thức:  $H_{t}=λN_{t}=H_{0}e^{−λt}$ \n\n  x \n\n Nguyên tắc an toàn khi làm việc với nguồn phóng xạ: giữ khoảng cách đủ xa đối với nguồn phóng xạ, cần sử dụng các tấm chắn nguồn phóng xạ đủ tốt và cần giảm thiểu thời gian phơi nhiễm phóng xạ. \n\n  x \n\n Các nguồn phóng xạ luôn có hại, nên không để chúng xuất hiện. \n\n  x",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị số hạt qua số mol và số Avogadro trước khi tính.",
+        "Nhầm lẫn giữa năng lượng liên kết và năng lượng liên kết riêng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C04_B23_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 4: Vật lí hạt nhân",
+      "sub_topic": "Bài 23: Hiện tượng phóng xạ",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-23-2-trang-79-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hiện tượng phóng xạ",
+        "vật lí hạt nhân 12",
+        "trắc nghiệm hạt nhân"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 23: Hiện tượng phóng xạ. Câu hỏi trắc nghiệm về hiện tượng phóng xạ. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm phát biểu sai.",
+      "options": {
+        "A": "Khi đi qua điện trường giữa hai bản tụ điện, tia $α$ bị lệch về phía bản mang điện âm của tụ điện.",
+        "B": "Hạt $α$  là hạt nhân nguyên tử helium.",
+        "C": "Tia $α$  làm ion hoá môi trường.",
+        "D": "Tia $α$  đi qua điện trường giữa hai bản tụ điện sẽ bị lệch về phía bản mang điện dương của tụ điện."
+      },
+      "official_solution": "Đáp án đúng là D"
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiện tượng phóng xạ",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Tia $α$  đi qua điện trường giữa hai bản tụ điện sẽ bị lệch về phía bản mang điện dương của tụ điện.",
+      "explanation": "Theo lí thuyết về hiện tượng phóng xạ, phương án D là phương án chính xác.",
+      "common_pitfalls": [
+        "Nhầm lẫn các công thức và quy tắc liên quan đến hiện tượng phóng xạ.",
+        "Quên đổi đơn vị năng lượng (eV, MeV, J) hoặc khối lượng (amu, kg)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C04_B23_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 4: Vật lí hạt nhân",
+      "sub_topic": "Bài 23: Hiện tượng phóng xạ",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-23-3-trang-80-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hiện tượng phóng xạ",
+        "vật lí hạt nhân 12",
+        "trắc nghiệm hạt nhân"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 23: Hiện tượng phóng xạ. Câu hỏi trắc nghiệm về hiện tượng phóng xạ. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm phát biểu sai.",
+      "options": {
+        "A": "Hạt $β$ ^{-} là hạt electron.",
+        "B": "Tia $β$ ^{-} có khả năng ion hoá môi trường.",
+        "C": "Trong điện trường giữa hai bản tụ điện, tia $β$ ^{-} bị lệch về phía bản mang điện dương của tụ điện.",
+        "D": "Tia $β$ ^{-} có tầm bay ngắn hơn tia $α$ ."
+      },
+      "official_solution": "Đáp án đúng là D\nTia $β$ ^{-} có tốc độ lớn hơn, khả năng đâm xuyên lớn hơn, do đó tầm bay xa hơn tia $α$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiện tượng phóng xạ",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Tia $β$ ^{-} có tầm bay ngắn hơn tia $α$ .",
+      "explanation": "Tia $β$ ^{-} có tốc độ lớn hơn, khả năng đâm xuyên lớn hơn, do đó tầm bay xa hơn tia $α$ .",
+      "common_pitfalls": [
+        "Nhầm lẫn các công thức và quy tắc liên quan đến hiện tượng phóng xạ.",
+        "Quên đổi đơn vị năng lượng (eV, MeV, J) hoặc khối lượng (amu, kg)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C04_B23_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 4: Vật lí hạt nhân",
+      "sub_topic": "Bài 23: Hiện tượng phóng xạ",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-23-4-trang-80-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hiện tượng phóng xạ",
+        "vật lí hạt nhân 12",
+        "trắc nghiệm hạt nhân"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 23: Hiện tượng phóng xạ. Câu hỏi trắc nghiệm về hiện tượng phóng xạ. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm phát biểu sai",
+      "options": {
+        "A": "Tia $β$ ^{+} có tầm bay xa hơn tia $α$ .",
+        "B": "Hạt $β$ ^{+} có cùng khối lượng với electron nhưng mang điện tích nguyên tố dương.",
+        "C": "Tia $β$ ^{+} cũng làm ion hoá môi trường nhưng yếu hơn tia $α$ .",
+        "D": "Tia $β$ ^{+} bị lệch về phía bản mang điện dương của tụ điện khi đi qua điện trường giữa hai bản tụ điện."
+      },
+      "official_solution": "Đáp án đúng là D\nTia $β$ ^{+} bị lệch về phía bản mang điện âm của tụ điện khi đi qua điện trường giữa hai bản tụ điện."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiện tượng phóng xạ",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Tia $β$ ^{+} bị lệch về phía bản mang điện dương của tụ điện khi đi qua điện trường giữa hai bản tụ điện.",
+      "explanation": "Tia $β$ ^{+} bị lệch về phía bản mang điện âm của tụ điện khi đi qua điện trường giữa hai bản tụ điện.",
+      "common_pitfalls": [
+        "Nhầm lẫn các công thức và quy tắc liên quan đến hiện tượng phóng xạ.",
+        "Quên đổi đơn vị năng lượng (eV, MeV, J) hoặc khối lượng (amu, kg)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C04_B23_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 4: Vật lí hạt nhân",
+      "sub_topic": "Bài 23: Hiện tượng phóng xạ",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-23-5-trang-80-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hiện tượng phóng xạ",
+        "vật lí hạt nhân 12",
+        "trắc nghiệm hạt nhân"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 23: Hiện tượng phóng xạ. Câu hỏi trắc nghiệm về hiện tượng phóng xạ. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Công thức nào dưới đây đúng với nội dung của định luật phóng xạ?",
+      "options": {
+        "A": "$m=m_{0}e^{λt}.$",
+        "B": "$m=m_{0}e^{−λt}.$",
+        "C": "$m=m_{0}e^{−\\\\frac{λ}{t}}.$",
+        "D": "$m=m_{0}e^{−\\\\frac{t}{T}}.$"
+      },
+      "official_solution": "Đáp án đúng là B"
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiện tượng phóng xạ",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $m=m_{0}e^{−λt}.$",
+      "explanation": "Theo lí thuyết về hiện tượng phóng xạ, phương án B là phương án chính xác.",
+      "common_pitfalls": [
+        "Nhầm lẫn các công thức và quy tắc liên quan đến hiện tượng phóng xạ.",
+        "Quên đổi đơn vị năng lượng (eV, MeV, J) hoặc khối lượng (amu, kg)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C04_B23_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 4: Vật lí hạt nhân",
+      "sub_topic": "Bài 23: Hiện tượng phóng xạ",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-23-6-trang-80-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hiện tượng phóng xạ",
+        "vật lí hạt nhân 12",
+        "trắc nghiệm hạt nhân"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 23: Hiện tượng phóng xạ. Câu hỏi trắc nghiệm về hiện tượng phóng xạ. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Một mẫu phóng xạ có chu kì bán rã là 3 ngày. Sau 9 ngày, khối lượng của mẫu phóng xạ này còn lại là 2 kg. Khối lượng ban đầu của mẫu là bao nhiêu?",
+      "options": {
+        "A": "15 kg.",
+        "B": "16 kg.",
+        "C": "17 kg.",
+        "D": "14 kg."
+      },
+      "official_solution": "Đáp án đúng là B\nTừ công thức  $m=m_{0}2^{−\\\\frac{t}{T}}⇒2=m_{0}.2^{−\\\\frac{9}{3}}⇒m_{0}=16$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiện tượng phóng xạ",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 16 kg.",
+      "explanation": "Từ công thức  $m=m_{0}2^{−\\\\frac{t}{T}}⇒2=m_{0}.2^{−\\\\frac{9}{3}}⇒m_{0}=16$",
+      "common_pitfalls": [
+        "Nhầm lẫn các công thức và quy tắc liên quan đến hiện tượng phóng xạ.",
+        "Quên đổi đơn vị năng lượng (eV, MeV, J) hoặc khối lượng (amu, kg)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C04_B23_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 4: Vật lí hạt nhân",
+      "sub_topic": "Bài 23: Hiện tượng phóng xạ",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-23-7-trang-80-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hiện tượng phóng xạ",
+        "vật lí hạt nhân 12",
+        "trắc nghiệm hạt nhân"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 23: Hiện tượng phóng xạ. Câu hỏi trắc nghiệm về hiện tượng phóng xạ. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Chu kì bán rã của một mẫu phóng xạ là 6 giờ. Lúc đầu mẫu có khối lượng 2,4.10 ^{-2} kg. Hỏi sau một ngày đêm, khối lượng của mẫu còn lại bằng bao nhiêu?",
+      "options": {
+        "A": "3.10 ^{-3} kg.",
+        "B": "1,5.10 ^{-3} kg.",
+        "C": "2,5.10 ^{-3} kg.",
+        "D": "2,10 ^{-3} kg."
+      },
+      "official_solution": "Đáp án đúng là B\nÁp dụng công thức  $m=m_{0}2^{−\\\\frac{t}{T}}=2,4.10^{−2}.2^{−\\\\frac{24}{6}}=1,5.10^{−4}kg.$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiện tượng phóng xạ",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 1,5.10 ^{-3} kg.",
+      "explanation": "Áp dụng công thức  $m=m_{0}2^{−\\\\frac{t}{T}}=2,4.10^{−2}.2^{−\\\\frac{24}{6}}=1,5.10^{−4}kg.$",
+      "common_pitfalls": [
+        "Nhầm lẫn các công thức và quy tắc liên quan đến hiện tượng phóng xạ.",
+        "Quên đổi đơn vị năng lượng (eV, MeV, J) hoặc khối lượng (amu, kg)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C04_B23_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 4: Vật lí hạt nhân",
+      "sub_topic": "Bài 23: Hiện tượng phóng xạ",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-23-8-trang-80-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hiện tượng phóng xạ",
+        "vật lí hạt nhân 12",
+        "trắc nghiệm hạt nhân"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 23: Hiện tượng phóng xạ. Câu hỏi trắc nghiệm về hiện tượng phóng xạ. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Sau 3 giờ phóng xạ, số hạt nhân của một mẫu đồng vị phóng xạ chỉ còn 25% số hạt nhân ban đầu. Chu kì bán rã của đồng vị này là",
+      "options": {
+        "A": "1 giờ.",
+        "B": "2 giờ.",
+        "C": "2,5 giờ.",
+        "D": "1,5 giờ."
+      },
+      "official_solution": "Đáp án đúng là D\nÁp dụng công thức  $m=m_{0}.2^{−\\\\frac{t}{T}}⇒0,25m_{0}=m_{0}.2^{−\\\\frac{3}{T}}⇒T=1,5$ giờ"
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiện tượng phóng xạ",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: 1,5 giờ.",
+      "explanation": "Áp dụng công thức  $m=m_{0}.2^{−\\\\frac{t}{T}}⇒0,25m_{0}=m_{0}.2^{−\\\\frac{3}{T}}⇒T=1,5$ giờ",
+      "common_pitfalls": [
+        "Nhầm lẫn các công thức và quy tắc liên quan đến hiện tượng phóng xạ.",
+        "Quên đổi đơn vị năng lượng (eV, MeV, J) hoặc khối lượng (amu, kg)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C04_B23_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 4: Vật lí hạt nhân",
+      "sub_topic": "Bài 23: Hiện tượng phóng xạ",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-23-9-trang-80-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hiện tượng phóng xạ",
+        "vật lí hạt nhân 12",
+        "trắc nghiệm hạt nhân"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 23: Hiện tượng phóng xạ. Câu hỏi trắc nghiệm về hiện tượng phóng xạ. Yêu cầu xác định phương án đúng trong các nhận định được đưa ra."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất phóng xạ lúc đầu có 40 mg; chu kì bán rã là 10 giờ. Hỏi sau bao lâu thì khối phóng xạ trên còn 10 mg",
+      "options": {
+        "A": "10 giờ.",
+        "B": "5 giờ.",
+        "C": "20 giờ.",
+        "D": "40 giờ."
+      },
+      "official_solution": "Đáp án đúng là C\nÁp dụng công thức  $m=m_{0}.2^{−\\\\frac{t}{T}}⇒10=40.2^{−\\\\frac{t}{10}}⇒t=20$ giờ"
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiện tượng phóng xạ",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 20 giờ.",
+      "explanation": "Áp dụng công thức  $m=m_{0}.2^{−\\\\frac{t}{T}}⇒10=40.2^{−\\\\frac{t}{10}}⇒t=20$ giờ",
+      "common_pitfalls": [
+        "Nhầm lẫn các công thức và quy tắc liên quan đến hiện tượng phóng xạ.",
+        "Quên đổi đơn vị năng lượng (eV, MeV, J) hoặc khối lượng (amu, kg)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C04_B23_010",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 4: Vật lí hạt nhân",
+      "sub_topic": "Bài 23: Hiện tượng phóng xạ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-23-10-trang-80-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hiện tượng phóng xạ",
+        "bài tập hạt nhân 12",
+        "tự luận vật lí 12"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 23: Hiện tượng phóng xạ. Bài tập tự luận về hiện tượng phóng xạ. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Dựa vào đồ thị đâm xuyên của tia beta (Hình 23.1) hãy so sánh khả năng đâm xuyên của tia beta trong không khí, cơ thể người, nhôm và chì?\n[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-23-10-trang-80-sbt-vat-li-12.PNG]",
+      "official_solution": "Khả năng đâm xuyên của tia beta từ mạnh đến yếu, tương ứng với khoảng cách đâm xuyên của tia beta từ lớn đến nhỏ là: Không khí, cơ thể người, nhôm và chì.\nVí dụ: Vẽ một đường thẳng, thẳng đứng ứng với tia beta có động năng 0,5 MeV, nó cắt các đường đồ thị của không khí, cơ thể người, nhôm và chì lần lượt ở các điểm có hoành độ là 120 cm, 22 cm, 6 cm và 2 cm. Có nghĩa là tia beta có động năng 0,5 MeV có thể xuyên qua 120 cm không khí hoặc 22 cm cơ thể người, hoặc 7 cm nhôm, hoặc 2 cm chì."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiện tượng phóng xạ",
+      "final_answer": "Khả năng đâm xuyên của tia beta từ mạnh đến yếu, tương ứng với khoảng cách đâm xuyên của tia beta từ lớn đến nhỏ là: Khô",
+      "strategy_steps": [
+        "Bước 1: Tóm tắt đề bài và đổi các đại lượng về đơn vị chuẩn.",
+        "Bước 2: Áp dụng công thức và định luật vật lí hạt nhân thích hợp.",
+        "Bước 3: Thực hiện tính toán và kết luận đáp số kèm đơn vị đo."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính toán và kết luận",
+              "expected_outcome": "Khả năng đâm xuyên của tia beta từ mạnh đến yếu, tương ứng với khoảng cách đâm xuyên của tia beta từ lớn đến nhỏ là: Không khí, cơ thể người, nhôm và chì.\nVí dụ: Vẽ một đường thẳng, thẳng đứng ứng với tia beta có động năng 0,5 MeV, nó cắt các đường đồ thị của không khí, cơ thể người, nhôm và chì lần lượt ở các điểm có hoành độ là 120 cm, 22 cm, 6 cm và 2 cm. Có nghĩa là tia beta có động năng 0,5 MeV có thể xuyên qua 120 cm không khí hoặc 22 cm cơ thể người, hoặc 7 cm nhôm, hoặc 2 cm chì.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị số hạt qua số mol và số Avogadro trước khi tính.",
+        "Nhầm lẫn giữa năng lượng liên kết và năng lượng liên kết riêng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C04_B23_011",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 4: Vật lí hạt nhân",
+      "sub_topic": "Bài 23: Hiện tượng phóng xạ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-23-11-trang-81-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hiện tượng phóng xạ",
+        "bài tập hạt nhân 12",
+        "tự luận vật lí 12"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 23: Hiện tượng phóng xạ. Bài tập tự luận về hiện tượng phóng xạ. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Hình 23.2 là ảnh chụp hai vết của tia alpha xuất phát từ một mẫu phóng xạ kích thước rất nhỏ được đặt trong buồng sương. Nhận xét đặc điểm hai vết này? Biết rằng buồng sương được đặt trong một từ trường có đường sức từ vuông góc với mặt phẳng ảnh h chụp, hãy xác định chiều của từ trường?\n[Hình vẽ: ../sbt-vat-li-12-kn/images/cau-23-11-trang-81-sbt-vat-li-12.PNG]",
+      "official_solution": "Hạt $α$ là các hạt mang điện dương, khi hạt mang điện dương chuyển động tạo thành một dòng điện. Vì hai vết chuyển động co ở phía dưới và mở rộng ở phía trên nên nguồn phóng xạ được đặt ở phía dưới góc phải của hình. Do vậy các hạt $α$  đi từ dưới lên và lệch trái. Nó tương ứng với dòng điện đi từ dưới lên trên và bị lực từ tác dụng sang phía trái. Theo quy tắc bàn tay trái có thể suy ra từ trường vuông góc với mặt phẳng hình chụp và hướng từ người quan sát đi vào mặt phẳng hình chụp."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiện tượng phóng xạ",
+      "final_answer": "Hạt $α$ là các hạt mang điện dương, khi hạt mang điện dương chuyển động tạo thành một dòng điện. Vì hai vết chuyển động",
+      "strategy_steps": [
+        "Bước 1: Tóm tắt đề bài và đổi các đại lượng về đơn vị chuẩn.",
+        "Bước 2: Áp dụng công thức và định luật vật lí hạt nhân thích hợp.",
+        "Bước 3: Thực hiện tính toán và kết luận đáp số kèm đơn vị đo."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính toán và kết luận",
+              "expected_outcome": "Hạt $α$ là các hạt mang điện dương, khi hạt mang điện dương chuyển động tạo thành một dòng điện. Vì hai vết chuyển động co ở phía dưới và mở rộng ở phía trên nên nguồn phóng xạ được đặt ở phía dưới góc phải của hình. Do vậy các hạt $α$  đi từ dưới lên và lệch trái. Nó tương ứng với dòng điện đi từ dưới lên trên và bị lực từ tác dụng sang phía trái. Theo quy tắc bàn tay trái có thể suy ra từ trường vuông góc với mặt phẳng hình chụp và hướng từ người quan sát đi vào mặt phẳng hình chụp.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị số hạt qua số mol và số Avogadro trước khi tính.",
+        "Nhầm lẫn giữa năng lượng liên kết và năng lượng liên kết riêng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C04_B23_012",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 4: Vật lí hạt nhân",
+      "sub_topic": "Bài 23: Hiện tượng phóng xạ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-23-12-trang-81-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hiện tượng phóng xạ",
+        "bài tập hạt nhân 12",
+        "tự luận vật lí 12"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 23: Hiện tượng phóng xạ. Bài tập tự luận về hiện tượng phóng xạ. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Chứng minh rằng, sau thời gian t = xT, T là chu kì bán rã, thì số hạt nhân phóng xạ còn lại là  $N=\\\\frac{N_{0}}{2^{x}}$",
+      "official_solution": "Từ định luật phân rã phóng xạ  $N=N_{0}2^{−\\\\frac{t}{T}}=N_{0}.2^{−\\\\frac{xT}{T}}=N_{0}.2^{−x}=\\\\frac{N_{0}}{2^{x}}$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiện tượng phóng xạ",
+      "final_answer": "\\\\frac{N_{0}}{2^{x",
+      "strategy_steps": [
+        "Bước 1: Tóm tắt đề bài và đổi các đại lượng về đơn vị chuẩn.",
+        "Bước 2: Áp dụng công thức và định luật vật lí hạt nhân thích hợp.",
+        "Bước 3: Thực hiện tính toán và kết luận đáp số kèm đơn vị đo."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính toán và kết luận",
+              "expected_outcome": "Từ định luật phân rã phóng xạ  $N=N_{0}2^{−\\\\frac{t}{T}}=N_{0}.2^{−\\\\frac{xT}{T}}=N_{0}.2^{−x}=\\\\frac{N_{0}}{2^{x}}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị số hạt qua số mol và số Avogadro trước khi tính.",
+        "Nhầm lẫn giữa năng lượng liên kết và năng lượng liên kết riêng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C04_B23_013",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 4: Vật lí hạt nhân",
+      "sub_topic": "Bài 23: Hiện tượng phóng xạ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-23-13-trang-81-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hiện tượng phóng xạ",
+        "bài tập hạt nhân 12",
+        "tự luận vật lí 12"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 23: Hiện tượng phóng xạ. Bài tập tự luận về hiện tượng phóng xạ. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Sau 1 năm trong 1 miligam ^{144} Ce có 2,5.10 ^{18} hạt bị phân rã. Hỏi chu kì bán rã của ^{144} Ce bằng bao nhiêu?",
+      "official_solution": "Số nguyên tử chứa trong $1mg^{144}Ce$  là:  $N_{0}=\\\\frac{m_{0}}{A}.N_{A}=\\\\frac{10^{−3}}{144}.6,023.10^{23}=4,182⋅10^{18}$\nSố nguyên tử bị phân rã trong thời gian t là:\n$ΔN=N_{0}1−2^{−\\\\frac{t}{T}}⇒2,5.10^{18}=4,182.10^{18}.1−2^{−\\\\frac{1}{T}}⇒T=0,76$ năm"
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiện tượng phóng xạ",
+      "final_answer": "0,76",
+      "strategy_steps": [
+        "Bước 1: Tóm tắt đề bài và đổi các đại lượng về đơn vị chuẩn.",
+        "Bước 2: Áp dụng công thức và định luật vật lí hạt nhân thích hợp.",
+        "Bước 3: Thực hiện tính toán và kết luận đáp số kèm đơn vị đo."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính toán và kết luận",
+              "expected_outcome": "Số nguyên tử chứa trong $1mg^{144}Ce$  là:  $N_{0}=\\\\frac{m_{0}}{A}.N_{A}=\\\\frac{10^{−3}}{144}.6,023.10^{23}=4,182⋅10^{18}$\nSố nguyên tử bị phân rã trong thời gian t là:\n$ΔN=N_{0}1−2^{−\\\\frac{t}{T}}⇒2,5.10^{18}=4,182.10^{18}.1−2^{−\\\\frac{1}{T}}⇒T=0,76$ năm",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị số hạt qua số mol và số Avogadro trước khi tính.",
+        "Nhầm lẫn giữa năng lượng liên kết và năng lượng liên kết riêng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C04_B23_014",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 4: Vật lí hạt nhân",
+      "sub_topic": "Bài 23: Hiện tượng phóng xạ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-23-14-trang-81-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hiện tượng phóng xạ",
+        "bài tập hạt nhân 12",
+        "tự luận vật lí 12"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 23: Hiện tượng phóng xạ. Bài tập tự luận về hiện tượng phóng xạ. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Một tượng cổ bằng gỗ có độ phóng xạ H. Một mảnh gỗ của cây vừa mới chặt, nếu có khối lượng tương đương sẽ có độ phóng xạ là 1,5H. Chu kì bán rã của ^{14} C là 5 600 năm. Tính tuổi của tượng gỗ cổ này.",
+      "official_solution": "Ta có $H=H_{0}.2^{−\\\\frac{t}{T}}⇒H=1,5H.2^{−\\\\frac{t}{5600}}⇒t=3276$  năm.\nVậy tuổi của tượng gỗ là 3276 năm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiện tượng phóng xạ",
+      "final_answer": "3276",
+      "strategy_steps": [
+        "Bước 1: Tóm tắt đề bài và đổi các đại lượng về đơn vị chuẩn.",
+        "Bước 2: Áp dụng công thức và định luật vật lí hạt nhân thích hợp.",
+        "Bước 3: Thực hiện tính toán và kết luận đáp số kèm đơn vị đo."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính toán và kết luận",
+              "expected_outcome": "Ta có $H=H_{0}.2^{−\\\\frac{t}{T}}⇒H=1,5H.2^{−\\\\frac{t}{5600}}⇒t=3276$  năm.\nVậy tuổi của tượng gỗ là 3276 năm.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị số hạt qua số mol và số Avogadro trước khi tính.",
+        "Nhầm lẫn giữa năng lượng liên kết và năng lượng liên kết riêng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C04_B23_015",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 4: Vật lí hạt nhân",
+      "sub_topic": "Bài 23: Hiện tượng phóng xạ",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-23-15-trang-81-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hiện tượng phóng xạ",
+        "bài tập hạt nhân 12",
+        "tự luận vật lí 12"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 23: Hiện tượng phóng xạ. Bài tập tự luận về hiện tượng phóng xạ. Yêu cầu phân tích, lập luận và tính toán theo các bước tiêu chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Để xác định lượng máu trong bệnh nhân, người ta tiêm vào máu một người một lượng nhỏ dung dịch chứa đồng vị phóng xạ ^{24} Na (chu kì bán rã 15 giờ) có độ phóng xạ 2 $μ$ Ci. Sau 7,5 giờ người ta lấy ra 1 cm ^{3} máu người đó thì thấy có độ phóng xạ 502 phân rã/phút. Tính thể tích máu của người đó.",
+      "official_solution": "Đổi $H_{0}=2μCi=2⋅10^{−6}⋅3,7⋅10^{10}=7,4⋅10^{4}Bq$ ;\n$H=502.V=\\\\frac{502}{60}V=8,37.V$  phân rã/phút (V là thể tích của máu: $cm^{3}$ )\n$H=H_{0}2^{−\\\\frac{t}{T}}=H_{0}2^{−\\\\frac{7,5}{15}}⇒\\\\frac{H}{H_{0}}=2^{−0,5}=\\\\frac{8,37V}{7,4⋅10^{4}}$ $⇒V=6251,6cm^{3}=6,25dm^{3}=6,25L.$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiện tượng phóng xạ",
+      "final_answer": "6,25L",
+      "strategy_steps": [
+        "Bước 1: Tóm tắt đề bài và đổi các đại lượng về đơn vị chuẩn.",
+        "Bước 2: Áp dụng công thức và định luật vật lí hạt nhân thích hợp.",
+        "Bước 3: Thực hiện tính toán và kết luận đáp số kèm đơn vị đo."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phương pháp giải tiêu chuẩn",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính toán và kết luận",
+              "expected_outcome": "Đổi $H_{0}=2μCi=2⋅10^{−6}⋅3,7⋅10^{10}=7,4⋅10^{4}Bq$ ;\n$H=502.V=\\\\frac{502}{60}V=8,37.V$  phân rã/phút (V là thể tích của máu: $cm^{3}$ )\n$H=H_{0}2^{−\\\\frac{t}{T}}=H_{0}2^{−\\\\frac{7,5}{15}}⇒\\\\frac{H}{H_{0}}=2^{−0,5}=\\\\frac{8,37V}{7,4⋅10^{4}}$ $⇒V=6251,6cm^{3}=6,25dm^{3}=6,25L.$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi đơn vị số hạt qua số mol và số Avogadro trước khi tính.",
+        "Nhầm lẫn giữa năng lượng liên kết và năng lượng liên kết riêng."
+      ]
+    }
+  }
+]

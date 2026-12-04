@@ -1,0 +1,548 @@
+[
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C03_B06_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 6: Hệ thức lượng trong tam giác",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-3-5-trang-42-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định lí côsin",
+        "diện tích tam giác",
+        "nửa chu vi",
+        "bán kính đường tròn nội tiếp",
+        "công thức Heron"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hệ thức lượng trong tam giác. Bài toán cho tam giác ABC có a = 6, b = 5, c = 8 và yêu cầu tính cos A, diện tích S và bán kính đường tròn nội tiếp r. Phương pháp then chốt là dùng định lí côsin để tìm cos A, suy ra sin A để tính diện tích, sau đó dùng công thức S = pr với p là nửa chu vi để tìm r."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác ABC có $a = 6$, $b = 5$, $c = 8$. Tính $\\cos A$, diện tích $S$ và bán kính đường tròn nội tiếp $r$.",
+      "official_solution": "Áp dụng định lí côsin trong tam giác ABC: $\\cos A = \\frac{b^2+c^2-a^2}{2bc} = \\frac{5^2+8^2-6^2}{2\\cdot5\\cdot8} = \\frac{53}{80} = 0,6625$. Vì $A$ là góc của tam giác nên $\\sin A = \\sqrt{1-\\cos^2 A} \\approx 0,749$. Diện tích tam giác: $S = \\frac{1}{2}bc\\sin A = \\frac{1}{2}\\cdot5\\cdot8\\cdot0,749 \\approx 14,98$. Nửa chu vi là $p = \\frac{a+b+c}{2} = \\frac{6+5+8}{2} = 9,5$. Dùng công thức $S = pr$, suy ra $r = \\frac{S}{p} \\approx \\frac{14,98}{9,5} \\approx 1,58$. Vậy $\\cos A = 0,6625$, $S \\approx 14,98$ đơn vị diện tích và $r \\approx 1,58$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Kết hợp định lí côsin, hệ thức $\\sin^2 A + \\cos^2 A = 1$, công thức diện tích $S = \\frac{1}{2}bc\\sin A$ và công thức $S = pr$.",
+      "final_answer": "$\\cos A = 0,6625$; $S \\approx 14,98$ đơn vị diện tích; $r \\approx 1,58$.",
+      "strategy_steps": [
+        "Bước 1: Áp dụng định lí côsin để tính $\\cos A$ từ ba cạnh $a,b,c$.",
+        "Bước 2: Từ $\\cos A$ suy ra $\\sin A$ bằng hệ thức lượng giác cơ bản.",
+        "Bước 3: Dùng $S = \\frac{1}{2}bc\\sin A$ để tính diện tích tam giác.",
+        "Bước 4: Tính nửa chu vi $p$ rồi dùng $S = pr$ để tìm bán kính đường tròn nội tiếp $r$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Dùng định lí côsin và công thức diện tích tam giác",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính cos A",
+              "expected_outcome": "$\\cos A = \\frac{5^2+8^2-6^2}{2\\cdot5\\cdot8} = \\frac{53}{80} = 0,6625$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính sin A",
+              "expected_outcome": "$\\sin A = \\sqrt{1-\\cos^2 A} \\approx 0,749$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính diện tích S",
+              "expected_outcome": "$S = \\frac{1}{2}bc\\sin A = \\frac{1}{2}\\cdot5\\cdot8\\cdot0,749 \\approx 14,98$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính bán kính nội tiếp r",
+              "expected_outcome": "$p = \\frac{6+5+8}{2} = 9,5$ và $r = \\frac{S}{p} \\approx 1,58$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Áp dụng sai vị trí của cạnh đối diện góc A trong định lí côsin.",
+        "Quên lấy căn dương khi tính $\\sin A$ vì $0^\\circ < A < 180^\\circ$.",
+        "Nhầm nửa chu vi $p$ với chu vi của tam giác.",
+        "Nhầm công thức $S = pr$ thành công thức có chu vi thay cho nửa chu vi."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C03_B06_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 6: Hệ thức lượng trong tam giác",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-3-6-trang-42-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định lí sin",
+        "bán kính đường tròn ngoại tiếp",
+        "giải tam giác",
+        "góc A 45 độ",
+        "góc B 70 độ"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hệ thức lượng trong tam giác. Cho tam giác ABC với a = 10, A = 45° và B = 70°, yêu cầu tính bán kính đường tròn ngoại tiếp R và hai cạnh b, c. Phương pháp là tính C từ tổng ba góc, dùng định lí sin để tìm R, b và c."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tam giác ABC có $a = 10$, $A = 45^\\circ$, $B = 70^\\circ$. Tính $R$, $b$, $c$.",
+      "official_solution": "Trong tam giác ABC, $C = 180^\\circ - A - B = 180^\\circ - 45^\\circ - 70^\\circ = 65^\\circ$. Theo định lí sin, $\\frac{a}{\\sin A} = 2R$, nên $R = \\frac{a}{2\\sin A} = \\frac{10}{2\\sin45^\\circ} = 5\\sqrt{2} \\approx 7,07$. Tiếp tục theo định lí sin: $b = \\frac{a\\sin B}{\\sin A} = \\frac{10\\sin70^\\circ}{\\sin45^\\circ} \\approx 13,29$. Tương tự, $c = \\frac{a\\sin C}{\\sin A} = \\frac{10\\sin65^\\circ}{\\sin45^\\circ} \\approx 12,82$. Vậy $R \\approx 7,07$, $b \\approx 13,29$, $c \\approx 12,82$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lí sin liên hệ cạnh đối diện với góc tương ứng và bán kính đường tròn ngoại tiếp.",
+      "final_answer": "$R = 5\\sqrt{2} \\approx 7,07$; $b \\approx 13,29$; $c \\approx 12,82$.",
+      "strategy_steps": [
+        "Bước 1: Tính góc C từ tổng ba góc của tam giác.",
+        "Bước 2: Dùng định lí sin để tính R.",
+        "Bước 3: Dùng định lí sin để tính cạnh b.",
+        "Bước 4: Dùng định lí sin để tính cạnh c."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải tam giác bằng định lí sin",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính góc C",
+              "expected_outcome": "$C = 180^\\circ - 45^\\circ - 70^\\circ = 65^\\circ$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính R",
+              "expected_outcome": "$R = \\frac{10}{2\\sin45^\\circ} = 5\\sqrt{2} \\approx 7,07$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính cạnh b",
+              "expected_outcome": "$b = \\frac{10\\sin70^\\circ}{\\sin45^\\circ} \\approx 13,29$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính cạnh c",
+              "expected_outcome": "$c = \\frac{10\\sin65^\\circ}{\\sin45^\\circ} \\approx 12,82$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không tính góc C trước khi áp dụng định lí sin cho cạnh c.",
+        "Nhầm công thức $a = 2R\\sin A$ với $R = a\\sin A$.",
+        "Ghép sai cạnh với góc đối diện trong định lí sin."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C03_B06_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 6: Hệ thức lượng trong tam giác",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-3-7-trang-42-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "giải tam giác",
+        "định lí sin",
+        "diện tích tam giác",
+        "góc A 15 độ",
+        "góc B 130 độ",
+        "cạnh c bằng 6"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hệ thức lượng trong tam giác. Bài toán yêu cầu giải tam giác ABC và tính diện tích khi A = 15°, B = 130° và c = 6. Phương pháp là tính góc C, áp dụng định lí sin để tìm a và b, rồi dùng công thức diện tích $S = \\frac{1}{2}ab\\sin C$."
+    },
+    "raw_data": {
+      "raw_problem": "Giải tam giác ABC và tính diện tích tam giác đó, biết $A = 15^\\circ$, $B = 130^\\circ$, $c = 6$.",
+      "official_solution": "Ta có $C = 180^\\circ - A - B = 180^\\circ - 15^\\circ - 130^\\circ = 35^\\circ$. Theo định lí sin: $\\frac{a}{\\sin15^\\circ} = \\frac{c}{\\sin35^\\circ}$, nên $a = \\frac{6\\sin15^\\circ}{\\sin35^\\circ} \\approx 2,71$. Tương tự, $\\frac{b}{\\sin130^\\circ} = \\frac{6}{\\sin35^\\circ}$, suy ra $b = \\frac{6\\sin130^\\circ}{\\sin35^\\circ} \\approx 8,01$. Diện tích tam giác là $S = \\frac{1}{2}ab\\sin C = \\frac{1}{2}ab\\sin35^\\circ \\approx 6,23$. Vậy $a \\approx 2,71$, $b \\approx 8,01$, $C = 35^\\circ$ và $S \\approx 6,23$ đơn vị diện tích."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giải tam giác khi biết hai góc và một cạnh bằng tổng ba góc của tam giác, định lí sin và công thức diện tích.",
+      "final_answer": "$C = 35^\\circ$; $a \\approx 2,71$; $b \\approx 8,01$; $S \\approx 6,23$ đơn vị diện tích.",
+      "strategy_steps": [
+        "Bước 1: Tính góc C.",
+        "Bước 2: Dùng định lí sin để tính cạnh a.",
+        "Bước 3: Dùng định lí sin để tính cạnh b.",
+        "Bước 4: Dùng công thức $S = \\frac{1}{2}ab\\sin C$ để tính diện tích."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải tam giác bằng định lí sin và công thức diện tích",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính góc C",
+              "expected_outcome": "$C = 180^\\circ - 15^\\circ - 130^\\circ = 35^\\circ$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính cạnh a",
+              "expected_outcome": "$a = \\frac{6\\sin15^\\circ}{\\sin35^\\circ} \\approx 2,71$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính cạnh b",
+              "expected_outcome": "$b = \\frac{6\\sin130^\\circ}{\\sin35^\\circ} \\approx 8,01$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính diện tích",
+              "expected_outcome": "$S = \\frac{1}{2}ab\\sin35^\\circ \\approx 6,23$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai góc C do quên tổng ba góc của tam giác bằng $180^\\circ$.",
+        "Ghép sai cạnh với góc đối diện khi dùng định lí sin.",
+        "Dùng nhầm góc A hoặc B trong công thức diện tích thay cho góc C."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C03_B06_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 6: Hệ thức lượng trong tam giác",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-3-8-trang-42-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bài toán chuyển động",
+        "hướng S70 độ E",
+        "định lí côsin",
+        "định lí sin",
+        "khoảng cách",
+        "phương hướng"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hệ thức lượng trong tam giác. Một tàu đánh cá đi từ A theo hướng S70°E với vận tốc 70 km/h trong 90 phút, sau đó trôi về phía nam với vận tốc 8 km/h trong 2 giờ; yêu cầu tính khoảng cách từ A đến đảo và hướng từ A đến đảo. Phương pháp là lập tam giác đường đi ABC, tính AB và BC từ vận tốc và thời gian, dùng định lí côsin để tìm AC và định lí sin để xác định góc phương hướng."
+    },
+    "raw_data": {
+      "raw_problem": "Một tàu đánh cá xuất phát từ cảng A, đi theo hướng S70^\\circ E với vận tốc 70 km/h. Sau 90 phút, động cơ bị hỏng nên tàu trôi tự do theo hướng nam với vận tốc 8 km/h. Sau 2 giờ kể từ khi động cơ bị hỏng, tàu neo đậu tại một hòn đảo. a) Tính khoảng cách từ cảng A tới đảo. b) Xác định hướng từ cảng A tới đảo.",
+      "official_solution": "Gọi B là vị trí tàu bị hỏng động cơ và C là vị trí tàu neo đậu. Trong 90 phút = 1,5 giờ, tàu đi được $AB = 70\\cdot1,5 = 105$ km. Trong 2 giờ tiếp theo, tàu trôi theo hướng nam nên $BC = 8\\cdot2 = 16$ km. Do AB tạo với hướng nam một góc $70^\\circ$, và BC cùng phương với hướng nam, góc trong tại B của tam giác ABC là $110^\\circ$. Áp dụng định lí côsin: $AC^2 = AB^2 + BC^2 - 2AB\\cdot BC\\cos110^\\circ = 105^2 + 16^2 - 2\\cdot105\\cdot16\\cos110^\\circ \\approx 12430,19$. Do đó $AC \\approx 111,49$ km. Để xác định hướng, áp dụng định lí sin trong tam giác ABC để tìm góc giữa AC và hướng nam, thu được khoảng $7,75^\\circ$. Vì vậy hướng từ A tới đảo xấp xỉ là S62,25^\\circ E."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô hình hóa quãng đường tàu thành tam giác và kết hợp định lí côsin với định lí sin để xác định khoảng cách và hướng.",
+      "final_answer": "$a)$ $AC \\approx 111,49$ km; $b)$ hướng từ A đến đảo là S62,25°E.",
+      "strategy_steps": [
+        "Bước 1: Đổi 90 phút thành 1,5 giờ và tính quãng đường AB.",
+        "Bước 2: Tính quãng đường BC trong 2 giờ tàu trôi theo hướng nam.",
+        "Bước 3: Xác định góc B của tam giác ABC từ hướng S70°E và hướng nam.",
+        "Bước 4: Dùng định lí côsin để tính AC.",
+        "Bước 5: Dùng định lí sin để xác định góc phương hướng từ A đến C."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Mô hình hóa chuyển động bằng tam giác",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính quãng đường AB",
+              "expected_outcome": "$AB = 70\\cdot1,5 = 105$ km.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính quãng đường BC",
+              "expected_outcome": "$BC = 8\\cdot2 = 16$ km.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định góc B",
+              "expected_outcome": "Vì AB theo hướng S70°E còn BC theo hướng nam nên góc trong tại B là $110^\\circ$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính khoảng cách AC",
+              "expected_outcome": "$AC^2 = 105^2 + 16^2 - 2\\cdot105\\cdot16\\cos110^\\circ$, suy ra $AC \\approx 111,49$ km.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Xác định hướng",
+              "expected_outcome": "Dùng định lí sin để tìm góc giữa AC và hướng nam, từ đó xác định hướng từ A đến C là S62,25°E.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi 90 phút thành 1,5 giờ.",
+        "Nhầm góc $110^\\circ$ tại B thành $70^\\circ$.",
+        "Dùng sai cạnh trong định lí côsin.",
+        "Nhầm cách biểu diễn góc phương hướng S62,25°E."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C03_B06_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 6: Hệ thức lượng trong tam giác",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-3-9-trang-43-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "góc nâng",
+        "cột ăng-ten",
+        "chiều cao tòa nhà",
+        "tam giác vuông",
+        "định lí sin"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hệ thức lượng trong tam giác. Bài toán quan sát một cột ăng-ten cao 5 m từ điểm A cao 7 m, với các góc nhìn đỉnh và chân cột lần lượt là 50° và 40°, yêu cầu tính các góc của tam giác ABC và chiều cao tòa nhà. Phương pháp là dùng tam giác vuông để xác định góc, sau đó dùng định lí sin và hệ thức lượng giác để tính các đoạn thẳng và chiều cao."
+    },
+    "raw_data": {
+      "raw_problem": "Trên nóc một tòa nhà có một cột ăng-ten cao 5 m. Từ vị trí quan sát A cao 7 m so với mặt đất có thể nhìn thấy đỉnh B và chân C của cột ăng-ten, với các góc tương ứng là 50° và 40° so với phương nằm ngang như hình minh họa. a) Tính các góc của tam giác ABC. b) Tính chiều cao của tòa nhà.",
+      "official_solution": "Gọi H là điểm trên tòa nhà cùng độ cao với A và nằm trên đường thẳng đứng qua C. Trong tam giác ABH vuông tại H, góc giữa AB và phương ngang là $50^\\circ$, nên góc $ABH = 90^\\circ - 50^\\circ = 40^\\circ$. Góc giữa AC và phương ngang là $40^\\circ$. Vì vậy góc A của tam giác ABC bằng $50^\\circ - 40^\\circ = 10^\\circ$. Suy ra $B = 40^\\circ$ và $C = 180^\\circ - 10^\\circ - 40^\\circ = 130^\\circ$. Để tính chiều cao tòa nhà, xét tam giác ABC với $BC = 5$ m. Theo định lí sin, $\\frac{AB}{\\sin130^\\circ} = \\frac{BC}{\\sin10^\\circ}$, nên $AB \\approx 28,93$ m. Trong tam giác ABH vuông tại H, $BH = AB\\sin50^\\circ \\approx 16,9$ m. Vì $BC = 5$ m nên $CH = BH - BC \\approx 11,9$ m. Điểm A cao 7 m so với mặt đất, do đó chiều cao tòa nhà là $CH + 7 \\approx 18,9$ m."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân tích góc nâng bằng tam giác vuông, sau đó dùng định lí sin để tính khoảng cách và chiều cao.",
+      "final_answer": "$a)$ $A = 10^\\circ$, $B = 40^\\circ$, $C = 130^\\circ$; $b)$ chiều cao tòa nhà khoảng $18,9$ m.",
+      "strategy_steps": [
+        "Bước 1: Dùng tam giác vuông ABH để xác định góc liên quan đến AB.",
+        "Bước 2: Xác định ba góc của tam giác ABC.",
+        "Bước 3: Dùng định lí sin với BC = 5 m để tính AB.",
+        "Bước 4: Tính BH bằng hệ thức lượng trong tam giác vuông.",
+        "Bước 5: Suy ra chiều cao tòa nhà từ độ cao của A."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Mô hình hóa góc nâng và chiều cao",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định các góc",
+              "expected_outcome": "Từ tam giác ABH vuông tại H, $ABH = 40^\\circ$; suy ra $A = 10^\\circ$, $B = 40^\\circ$, $C = 130^\\circ$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính AB",
+              "expected_outcome": "Với $BC = 5$ m, định lí sin cho $\\frac{AB}{\\sin130^\\circ} = \\frac{5}{\\sin10^\\circ}$, suy ra $AB \\approx 28,93$ m.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính BH",
+              "expected_outcome": "Trong tam giác ABH, $BH = AB\\sin50^\\circ \\approx 16,9$ m.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính chiều cao tòa nhà",
+              "expected_outcome": "$CH = BH - BC \\approx 16,9 - 5 = 11,9$ m; chiều cao tòa nhà $\\approx 11,9 + 7 = 18,9$ m.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm góc nâng 50° với góc trong tại B.",
+        "Không nhận ra góc A của tam giác ABC là hiệu giữa hai góc nâng.",
+        "Quên trừ chiều cao cột ăng-ten khi suy ra CH.",
+        "Quên cộng thêm 7 m là độ cao của điểm quan sát A so với mặt đất."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C03_B06_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 6: Hệ thức lượng trong tam giác",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-3-10-trang-43-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "xác định bề rộng đảo",
+        "định lí sin",
+        "định lí côsin",
+        "đo góc",
+        "tam giác ABE",
+        "tam giác ADC",
+        "tam giác ADE"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hệ thức lượng trong tam giác. Bài toán yêu cầu đề xuất phương pháp xác định bề rộng Đảo Yến theo chiều quan sát từ bãi biển Vũng Chùa. Phương pháp là lập hai tam giác trên bờ để dùng định lí sin xác định AE và AD, sau đó dùng định lí côsin trong tam giác ADE để tính DE, chính là bề rộng cần tìm."
+    },
+    "raw_data": {
+      "raw_problem": "Từ bãi biển Vũng Chùa, Quảng Bình có thể quan sát được Đảo Yến. Hãy đề xuất cách xác định bề rộng của hòn đảo theo chiều quan sát được.",
+      "official_solution": "Bước 1: Trên bờ chọn ba vị trí A, B, C sao cho có thể đo được các khoảng cách AB và AC. Bước 2: Từ A ngắm B và E để đo góc BAE; từ B ngắm E và A để đo góc ABE. Bước 3: Dựa vào cạnh AB và các góc của tam giác ABE, dùng định lí sin để tính AE. Bước 4: Từ A ngắm C và D để đo góc DAC; từ C ngắm D và A để đo góc ACD. Bước 5: Dựa vào cạnh AC và các góc của tam giác ADC, dùng định lí sin để tính AD. Bước 6: Xét tam giác ADE; biết AE, AD và góc EAD, áp dụng định lí côsin để tính DE. Đoạn DE chính là bề rộng của đảo theo chiều quan sát."
+    },
+    "distilled_rubric": {
+      "core_concept": "Dùng phương pháp đo gián tiếp bằng cách dựng các tam giác quan sát, áp dụng định lí sin để xác định khoảng cách từ bờ tới hai đầu đảo và định lí côsin để tính khoảng cách giữa hai đầu đảo.",
+      "final_answer": "Đặt các điểm đo trên bờ, dùng định lí sin để tính $AE$ và $AD$, sau đó dùng định lí côsin trong tam giác $ADE$ để tính $DE$; $DE$ chính là bề rộng của đảo.",
+      "strategy_steps": [
+        "Bước 1: Chọn ba điểm A, B, C trên bờ và đo AB, AC.",
+        "Bước 2: Đo các góc cần thiết để xác định AE bằng tam giác ABE.",
+        "Bước 3: Dùng định lí sin trong tam giác ABE để tính AE.",
+        "Bước 4: Đo các góc cần thiết để xác định AD bằng tam giác ADC.",
+        "Bước 5: Dùng định lí sin trong tam giác ADC để tính AD.",
+        "Bước 6: Dùng định lí côsin trong tam giác ADE để tính DE."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đo gián tiếp bề rộng đảo bằng hệ thức lượng trong tam giác",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập các điểm đo",
+              "expected_outcome": "Chọn A, B, C trên bờ và đo được $AB$, $AC$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Đo góc và tính AE",
+              "expected_outcome": "Đo các góc trong tam giác ABE và dùng định lí sin để xác định độ dài $AE$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Đo góc và tính AD",
+              "expected_outcome": "Đo các góc trong tam giác ADC và dùng định lí sin để xác định độ dài $AD$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính bề rộng đảo",
+              "expected_outcome": "Trong tam giác ADE, dùng $AE$, $AD$ và góc $EAD$ trong định lí côsin để tính $DE$; $DE$ là bề rộng đảo.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chọn các điểm đo không tạo thành các tam giác có thể xác định bằng số liệu đo được.",
+        "Đo thiếu một góc cần thiết để áp dụng định lí sin.",
+        "Nhầm khoảng cách từ bờ tới đầu đảo với bề rộng của đảo.",
+        "Dùng định lí sin ở tam giác ADE thay vì định lí côsin khi đã biết hai cạnh và góc xen giữa."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C03_B06_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 6: Hệ thức lượng trong tam giác",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-3-11-trang-43-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đường hầm xuyên núi",
+        "định lí côsin",
+        "đường cũ",
+        "đường mới",
+        "độ dài đoạn AD",
+        "độ dài AC"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 6: Hệ thức lượng trong tam giác. Bài toán so sánh đường giao thông cũ đi theo các đoạn AB, BC, CD với đường hầm mới nối thẳng A đến D, sử dụng các dữ kiện hình học trong hình 3.19. Phương pháp là dùng định lí côsin để tính AC, tiếp tục dùng định lí côsin để tính AD, sau đó lấy độ dài đường cũ trừ AD để xác định số kilômét được rút ngắn."
+    },
+    "raw_data": {
+      "raw_problem": "Để tránh núi, đường giao thông hiện tại phải đi vòng theo mô hình trong Hình 3.19. Để rút ngắn khoảng cách và tránh sạt lở núi, người ta dự định làm đường hầm xuyên núi nối thẳng từ A tới D. Hỏi độ dài đường mới sẽ giảm bao nhiêu kilômét so với đường cũ.",
+      "official_solution": "Xét tam giác ABC với $AB = 8$ km, $BC = 6$ km và $B = 105^\\circ$. Theo định lí côsin: $AC^2 = AB^2 + BC^2 - 2AB\\cdot BC\\cos B = 8^2 + 6^2 - 2\\cdot8\\cdot6\\cos105^\\circ \\approx 124,85$, nên $AC \\approx 11,17$ km. Xét tam giác ADC với $AC \\approx 11,17$ km, $CD = 12$ km và $\\angle ACD \\approx 91,23^\\circ$. Theo định lí côsin: $AD^2 = AC^2 + CD^2 - 2AC\\cdot CD\\cos\\angle ACD \\approx 274,52$, nên $AD \\approx 16,57$ km. Độ dài đường cũ là $AB + BC + CD = 8 + 6 + 12 = 26$ km. Vì đường mới dài $AD \\approx 16,57$ km nên phần đường được rút ngắn là $26 - 16,57 = 9,43$ km. Vậy đường mới giảm khoảng 9,43 km so với đường cũ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính độ dài các đoạn nối thẳng bằng định lí côsin rồi so sánh với tổng độ dài tuyến đường cũ.",
+      "final_answer": "Đường cũ dài $26$ km; đường hầm mới dài khoảng $16,57$ km; độ dài được rút ngắn khoảng $9,43$ km.",
+      "strategy_steps": [
+        "Bước 1: Xác định các cạnh và góc đã biết trong tam giác ABC.",
+        "Bước 2: Dùng định lí côsin để tính AC.",
+        "Bước 3: Xác định các dữ kiện của tam giác ADC và dùng định lí côsin để tính AD.",
+        "Bước 4: Tính độ dài đường cũ bằng $AB + BC + CD$.",
+        "Bước 5: Lấy độ dài đường cũ trừ độ dài đường hầm AD."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "So sánh tuyến đường cũ và đường hầm bằng định lí côsin",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính AC",
+              "expected_outcome": "$AC^2 = 8^2 + 6^2 - 2\\cdot8\\cdot6\\cos105^\\circ \\approx 124,85$, suy ra $AC \\approx 11,17$ km.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính AD",
+              "expected_outcome": "$AD^2 = 11,17^2 + 12^2 - 2\\cdot11,17\\cdot12\\cos91,23^\\circ \\approx 274,52$, suy ra $AD \\approx 16,57$ km.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính đường cũ",
+              "expected_outcome": "$AB + BC + CD = 8 + 6 + 12 = 26$ km.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính phần đường được rút ngắn",
+              "expected_outcome": "$26 - 16,57 = 9,43$ km.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm góc $105^\\circ$ trong tam giác ABC.",
+        "Dùng sai góc hoặc sai cạnh khi áp dụng định lí côsin lần thứ hai.",
+        "Quên tính toàn bộ đường cũ bằng tổng $AB + BC + CD$.",
+        "Lấy đường cũ trừ sai chiều dài đường hầm."
+      ]
+    }
+  }
+]

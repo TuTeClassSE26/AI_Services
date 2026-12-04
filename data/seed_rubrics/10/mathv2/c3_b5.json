@@ -1,0 +1,406 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C03_B05_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 5: Giá trị lượng giác của một góc từ 0° đến 180°",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-3-1-trang-32-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "giá trị lượng giác",
+        "góc bù nhau",
+        "góc phụ nhau",
+        "công thức lượng giác cơ bản"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 5: Giá trị lượng giác của một góc từ 0° đến 180°. Bài toán yêu cầu tính giá trị của 5 biểu thức lượng giác A, B, C, D, E. Phương pháp then chốt là sử dụng bảng giá trị lượng giác các góc đặc biệt, mối quan hệ giữa hai góc bù nhau, phụ nhau và các hằng đẳng thức lượng giác cơ bản."
+    },
+    "raw_data": {
+      "raw_problem": "Tính giá trị của biểu thức:\na) $A = \\sin 45^\\circ + 2\\sin 60^\\circ + \\tan 120^\\circ + \\cos 135^\\circ$;\nb) $B = \\tan 45^\\circ \\cdot \\cot 135^\\circ - \\sin 30^\\circ \\cdot \\cos 120^\\circ - \\sin 60^\\circ \\cdot \\cos 150^\\circ$;\nc) $C = \\cos^2 5^\\circ + \\cos^2 25^\\circ + \\cos^2 45^\\circ + \\cos^2 65^\\circ + \\cos^2 85^\\circ$;\nd) $D = \\frac{12}{1 + \\tan^2 73^\\circ} - 4\\tan 75^\\circ \\cdot \\cot 105^\\circ + 12\\sin^2 107^\\circ - 2\\tan 40^\\circ \\cdot \\cos 60^\\circ \\cdot \\tan 50^\\circ$;\ne) $E = 4\\tan 32^\\circ \\cdot \\cos 60^\\circ \\cdot \\cot 148^\\circ + \\frac{5\\cot^2 108^\\circ}{1 + \\tan^2 18^\\circ} + 5\\sin^2 72^\\circ$.",
+      "official_solution": "a) Ta có $\\sin 45^\\circ = \\frac{\\sqrt{2}}{2}$, $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$, $\\tan 120^\\circ = -\\sqrt{3}$, $\\cos 135^\\circ = -\\frac{\\sqrt{2}}{2}$.\nDo đó: $A = \\frac{\\sqrt{2}}{2} + 2 \\cdot \\frac{\\sqrt{3}}{2} + (-\\sqrt{3}) + \\left(-\\frac{\\sqrt{2}}{2}\\right) = \\frac{\\sqrt{2}}{2} + \\sqrt{3} - \\sqrt{3} - \\frac{\\sqrt{2}}{2} = 0$.\n\nb) Ta có $\\tan 45^\\circ = 1$, $\\cot 135^\\circ = -1$, $\\sin 30^\\circ = \\frac{1}{2}$, $\\cos 120^\\circ = -\\frac{1}{2}$, $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$, $\\cos 150^\\circ = -\\frac{\\sqrt{3}}{2}$.\nDo đó: $B = 1 \\cdot (-1) - \\frac{1}{2} \\cdot \\left(-\\frac{1}{2}\\right) - \\frac{\\sqrt{3}}{2} \\cdot \\left(-\\frac{\\sqrt{3}}{2}\\right) = -1 + \\frac{1}{4} + \\frac{3}{4} = 0$.\n\nc) Ta có $\\cos 85^\\circ = \\sin 5^\\circ$, $\\cos 65^\\circ = \\sin 25^\\circ$, $\\cos 45^\\circ = \\frac{\\sqrt{2}}{2} \\Rightarrow \\cos^2 45^\\circ = \\frac{1}{2}$.\nDo đó: $C = (\\cos^2 5^\\circ + \\sin^2 5^\\circ) + (\\cos^2 25^\\circ + \\sin^2 25^\\circ) + \\frac{1}{2} = 1 + 1 + \\frac{1}{2} = \\frac{5}{2}$.\n\nd) Ta có $\\frac{1}{1 + \\tan^2 73^\\circ} = \\cos^2 73^\\circ$; $\\cot 105^\\circ = -\\tan 75^\\circ \\Rightarrow \\tan 75^\\circ \\cdot \\cot 105^\\circ = -1$;\n$\\sin 107^\\circ = \\sin(180^\\circ - 107^\\circ) = \\sin 73^\\circ$; $\\tan 50^\\circ = \\cot 40^\\circ \\Rightarrow \\tan 40^\\circ \\cdot \\tan 50^\\circ = 1$; $\\cos 60^\\circ = \\frac{1}{2}$.\nDo đó: $D = 12\\cos^2 73^\\circ - 4(-1) + 12\\sin^2 73^\\circ - 2 \\cdot 1 \\cdot \\frac{1}{2} = 12(\\cos^2 73^\\circ + \\sin^2 73^\\circ) + 4 - 1 = 12 + 4 - 1 = 15$.\n\ne) Ta có $\\cot 148^\\circ = -\\cot 32^\\circ \\Rightarrow \\tan 32^\\circ \\cdot \\cot 148^\\circ = -1$; $\\cos 60^\\circ = \\frac{1}{2}$;\n$\\frac{1}{1 + \\tan^2 18^\\circ} = \\cos^2 18^\\circ = \\sin^2 72^\\circ$; $\\cot 108^\\circ = -\\cot 72^\\circ \\Rightarrow \\cot^2 108^\\circ = \\cot^2 72^\\circ$;\nBiểu thức vế sau: $5\\cot^2 72^\\circ \\cdot \\sin^2 72^\\circ + 5\\sin^2 72^\\circ = 5\\cos^2 72^\\circ + 5\\sin^2 72^\\circ = 5$.\nDo đó: $E = 4 \\cdot \\frac{1}{2} \\cdot (-1) + 5 = -2 + 5 = 3$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Áp dụng các hệ thức cơ bản: $\\sin^2 \\alpha + \\cos^2 \\alpha = 1$, $1 + \\tan^2 \\alpha = \\frac{1}{\\cos^2 \\alpha}$, $\\tan \\alpha \\cdot \\cot \\alpha = 1$, cùng các tính chất của hai góc phụ nhau ($\\sin(90^\\circ - \\alpha) = \\cos \\alpha$) và bù nhau ($\\sin(180^\\circ - \\alpha) = \\sin \\alpha, \\cos(180^\\circ - \\alpha) = -\\cos \\alpha$).",
+      "final_answer": "$a)$ $A = 0$; $b)$ $B = 0$; $c)$ $C = \\frac{5}{2}$; $d)$ $D = 15$; $e)$ $E = 3$.",
+      "strategy_steps": [
+        "Bước 1: Thay trực tiếp các giá trị lượng giác của các góc đặc biệt để tính A và B.",
+        "Bước 2: Sử dụng công thức góc phụ nhau ghép cặp các góc có tổng bằng 90 độ để tính C.",
+        "Bước 3: Dùng hằng đẳng thức $1 + \\tan^2 x = \\frac{1}{\\cos^2 x}$ và tính chất góc bù nhau, phụ nhau để rút gọn D và E."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Rút gọn biểu thức lượng giác bằng tính chất góc phụ, góc bù và hệ thức cơ bản",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính giá trị biểu thức A",
+              "expected_outcome": "Thay đúng giá trị lượng giác và tính ra $A = 0$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giá trị biểu thức B",
+              "expected_outcome": "Thay đúng giá trị lượng giác và tính ra $B = 0$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính giá trị biểu thức C",
+              "expected_outcome": "Đổi về $\\sin^2 5^\\circ, \\sin^2 25^\\circ$ và tính ra $C = \\frac{5}{2}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính giá trị biểu thức D",
+              "expected_outcome": "Rút gọn các nhóm và tính ra $D = 15$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Tính giá trị biểu thức E",
+              "expected_outcome": "Rút gọn các nhóm và tính ra $E = 3$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm dấu khi tính giá trị lượng giác của góc tù (ví dụ $\\cos 120^\\circ = -\\frac{1}{2}$ hay $\\cot 135^\\circ = -1$).",
+        "Quên liên hệ giữa góc phụ nhau $\\cos(90^\\circ - x) = \\sin x$ dẫn đến tính toán phức tạp."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C03_B05_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 5: Giá trị lượng giác của một góc từ 0° đến 180°",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-3-2-trang-32-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tính giá trị biểu thức lượng giác",
+        "góc tù",
+        "dấu của hàm lượng giác",
+        "hằng đẳng thức lượng giác"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 5: Giá trị lượng giác của một góc từ 0° đến 180°. Bài toán cho góc tù alpha thỏa mãn sin alpha = 3/4, yêu cầu tính giá trị biểu thức F = (tan alpha + 2cot alpha)/(tan alpha + cot alpha). Phương pháp then chốt là tìm cos alpha mang giá trị âm và tính tan, cot alpha."
+    },
+    "raw_data": {
+      "raw_problem": "Cho góc $\\alpha$, $90^\\circ < \\alpha < 180^\\circ$ thỏa mãn $\\sin \\alpha = \\frac{3}{4}$. Tính giá trị của biểu thức:\n$F = \\frac{\\tan \\alpha + 2\\cot \\alpha}{\\tan \\alpha + \\cot \\alpha}$.",
+      "official_solution": "Vì $90^\\circ < \\alpha < 180^\\circ$ (góc tù) nên $\\cos \\alpha < 0$.\nÁp dụng hằng đẳng thức $\\sin^2 \\alpha + \\cos^2 \\alpha = 1$, ta có:\n$\\cos^2 \\alpha = 1 - \\sin^2 \\alpha = 1 - \\left(\\frac{3}{4}\\right)^2 = 1 - \\frac{9}{16} = \\frac{7}{16}$.\nVì $\\cos \\alpha < 0$ nên $\\cos \\alpha = -\\frac{\\sqrt{7}}{4}$.\n\nTừ đó suy ra:\n- $\\tan \\alpha = \\frac{\\sin \\alpha}{\\cos \\alpha} = \\frac{3/4}{-\\sqrt{7}/4} = -\\frac{3}{\\sqrt{7}} = -\\frac{3\\sqrt{7}}{7}$.\n- $\\cot \\alpha = \\frac{1}{\\tan \\alpha} = -\\frac{\\sqrt{7}}{3}$.\n\nThay vào biểu thức $F$:\n$F = \\frac{-\\frac{3}{\\sqrt{7}} + 2\\left(-\\frac{\\sqrt{7}}{3}\\right)}{-\\frac{3}{\\sqrt{7}} + \\left(-\\frac{\\sqrt{7}}{3}\\right)} = \\frac{-\\frac{9 + 14}{3\\sqrt{7}}}{-\\frac{9 + 7}{3\\sqrt{7}}} = \\frac{-23}{-16} = \\frac{23}{16}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Với góc tù $90^\\circ < \\alpha < 180^\\circ$, ta có $\\sin \\alpha > 0$, $\\cos \\alpha < 0$, $\\tan \\alpha < 0$, $\\cot \\alpha < 0$. Dùng $\\cos^2 \\alpha = 1 - \\sin^2 \\alpha$ để xác định đúng giá trị âm của $\\cos \\alpha$.",
+      "final_answer": "$F = \\frac{23}{16}$.",
+      "strategy_steps": [
+        "Bước 1: Sử dụng điều kiện góc tù để xác định dấu âm của cos alpha.",
+        "Bước 2: Tính cos alpha từ sin alpha bằng hằng đẳng thức sin^2 + cos^2 = 1.",
+        "Bước 3: Tính tan alpha và cot alpha.",
+        "Bước 4: Thay tan và cot vào biểu thức F và quy đồng rút gọn."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính các giá trị lượng giác phụ thuộc dấu của góc tù và thay số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định dấu và tính cos alpha",
+              "expected_outcome": "Lập luận $\\cos \\alpha < 0$ do góc tù và tính đúng $\\cos \\alpha = -\\frac{\\sqrt{7}}{4}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tan alpha, cot alpha và giá trị biểu thức F",
+              "expected_outcome": "Tính đúng $\\tan \\alpha = -\\frac{3}{\\sqrt{7}}$, $\\cot \\alpha = -\\frac{\\sqrt{7}}{3}$ và tính ra $F = \\frac{23}{16}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy $\\cos \\alpha = \\frac{\\sqrt{7}}{4} > 0$ do quên xét điều kiện góc tù $90^\\circ < \\alpha < 180^\\circ$.",
+        "Sai sót khi quy đồng phân số tầng chứa căn bậc hai."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C03_B05_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 5: Giá trị lượng giác của một góc từ 0° đến 180°",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-3-3-trang-33-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "cho tan alpha tính sin cos",
+        "biểu thức đẳng cấp",
+        "chia cho cos",
+        "rút gọn lượng giác"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 5: Giá trị lượng giác của một góc từ 0° đến 180°. Bài toán cho tan alpha = căn 2 với 0 < alpha < 180, yêu cầu tính biểu thức G = 2sin alpha + cos alpha và phân thức H = (2sin alpha + cos alpha)/(sin alpha - cos alpha). Phương pháp then chốt là tìm sin, cos theo tan hoặc chia cả tử và mẫu cho cos alpha."
+    },
+    "raw_data": {
+      "raw_problem": "Cho góc $\\alpha$ thỏa mãn $0^\\circ < \\alpha < 180^\\circ$, $\\tan \\alpha = \\sqrt{2}$. Tính giá trị của các biểu thức sau:\na) $G = 2\\sin \\alpha + \\cos \\alpha$;\nb) $H = \\frac{2\\sin \\alpha + \\cos \\alpha}{\\sin \\alpha - \\cos \\alpha}$.",
+      "official_solution": "Vì $0^\\circ < \\alpha < 180^\\circ$ và $\\tan \\alpha = \\sqrt{2} > 0$ nên $\\alpha$ là góc nhọn ($0^\\circ < \\alpha < 90^\\circ$), do đó $\\cos \\alpha > 0$ và $\\sin \\alpha > 0$.\nÁp dụng hệ thức: $1 + \\tan^2 \\alpha = \\frac{1}{\\cos^2 \\alpha} \\Rightarrow 1 + (\\sqrt{2})^2 = \\frac{1}{\\cos^2 \\alpha} \\Rightarrow \\cos^2 \\alpha = \\frac{1}{3}$.\nVì $\\cos \\alpha > 0$ nên $\\cos \\alpha = \\frac{1}{\\sqrt{3}} = \\frac{\\sqrt{3}}{3}$.\nTừ đó: $\\sin \\alpha = \\tan \\alpha \\cdot \\cos \\alpha = \\sqrt{2} \\cdot \\frac{\\sqrt{3}}{3} = \\frac{\\sqrt{6}}{3}$.\n\na) Tính $G = 2\\sin \\alpha + \\cos \\alpha$:\n$G = 2 \\cdot \\frac{\\sqrt{6}}{3} + \\frac{\\sqrt{3}}{3} = \\frac{2\\sqrt{6} + \\sqrt{3}}{3}$.\n\nb) Tính $H = \\frac{2\\sin \\alpha + \\cos \\alpha}{\\sin \\alpha - \\cos \\alpha}$:\nCách 1: Thay trực tiếp $\\sin \\alpha$ và $\\cos \\alpha$:\n$H = \\frac{2\\frac{\\sqrt{6}}{3} + \\frac{\\sqrt{3}}{3}}{\\frac{\\sqrt{6}}{3} - \\frac{\\sqrt{3}}{3}} = \\frac{2\\sqrt{6} + \\sqrt{3}}{\\sqrt{6} - \\sqrt{3}} = \\frac{2\\sqrt{2} + 1}{\\sqrt{2} - 1} = \\frac{(2\\sqrt{2} + 1)(\\sqrt{2} + 1)}{(\\sqrt{2} - 1)(\\sqrt{2} + 1)} = 4 + 2\\sqrt{2} + \\sqrt{2} + 1 = 5 + 3\\sqrt{2}$.\nCách 2: Chia cả tử và mẫu cho $\\cos \\alpha \\ne 0$:\n$H = \\frac{2\\tan \\alpha + 1}{\\tan \\alpha - 1} = \\frac{2\\sqrt{2} + 1}{\\sqrt{2} - 1} = 5 + 3\\sqrt{2}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khi biết $\\tan \\alpha > 0$ với $\\alpha \\in (0^\\circ; 180^\\circ)$, ta suy ra $\\alpha$ là góc nhọn và $\\cos \\alpha > 0$. Với biểu thức đẳng cấp bậc nhất như $H$, có thể chia cả tử và mẫu cho $\\cos \\alpha$ để biểu diễn hoàn toàn qua $\\tan \\alpha$.",
+      "final_answer": "$a)$ $G = \\frac{2\\sqrt{6} + \\sqrt{3}}{3}$; $b)$ $H = 5 + 3\\sqrt{2}$.",
+      "strategy_steps": [
+        "Bước 1: Lập luận alpha là góc nhọn dựa vào tan alpha > 0, tính cos alpha và sin alpha.",
+        "Bước 2: Thay sin và cos vào tính giá trị biểu thức G ở ý a.",
+        "Bước 3: Chia tử và mẫu cho cos alpha (hoặc thay số trực tiếp) và trục căn thức ở mẫu để tính H ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tìm sin, cos qua hệ thức lượng giác cơ bản và chia biểu thức đẳng cấp",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm sin alpha và cos alpha",
+              "expected_outcome": "Tính đúng $\\cos \\alpha = \\frac{\\sqrt{3}}{3}$ và $\\sin \\alpha = \\frac{\\sqrt{6}}{3}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giá trị biểu thức G",
+              "expected_outcome": "Tính đúng $G = \\frac{2\\sqrt{6} + \\sqrt{3}}{3}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính giá trị biểu thức H",
+              "expected_outcome": "Tính và trục căn thức đúng ra $H = 5 + 3\\sqrt{2}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Xác định sai dấu của cos alpha khi không để ý dấu của tan alpha.",
+        "Quên trục căn thức ở mẫu của H hoặc biến đổi phân số nhầm lẫn."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C03_B05_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 5: Giá trị lượng giác của một góc từ 0° đến 180°",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-3-4-trang-33-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "biểu thức lượng giác đẳng cấp bậc ba",
+        "chia cho cos mũ 3",
+        "tính theo tan alpha",
+        "rút gọn biểu thức"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 5: Giá trị lượng giác của một góc từ 0° đến 180°. Bài toán cho tan alpha = căn 2, yêu cầu tính giá trị biểu thức đẳng cấp bậc 3 giữa sin và cos: K = (sin^3 + sin cos^2 + 2sin^2 cos - 4cos^3)/(sin^3 - cos^3). Phương pháp then chốt là chia cả tử và mẫu cho cos^3 alpha."
+    },
+    "raw_data": {
+      "raw_problem": "Cho góc $\\alpha$ thỏa mãn $0^\\circ < \\alpha < 180^\\circ$, $\\tan \\alpha = \\sqrt{2}$. Tính giá trị của biểu thức:\n$K = \\frac{\\sin^3 \\alpha + \\sin \\alpha \\cos^2 \\alpha + 2\\sin^2 \\alpha \\cos \\alpha - 4\\cos^3 \\alpha}{\\sin^3 \\alpha - \\cos^3 \\alpha}$.",
+      "official_solution": "Vì $\\tan \\alpha = \\sqrt{2}$ xác định nên $\\cos \\alpha \\ne 0$.\nChia cả tử và mẫu của biểu thức $K$ cho $\\cos^3 \\alpha$, ta được:\n$K = \\frac{\\frac{\\sin^3 \\alpha}{\\cos^3 \\alpha} + \\frac{\\sin \\alpha \\cos^2 \\alpha}{\\cos^3 \\alpha} + 2\\frac{\\sin^2 \\alpha \\cos \\alpha}{\\cos^3 \\alpha} - 4\\frac{\\cos^3 \\alpha}{\\cos^3 \\alpha}}{\\frac{\\sin^3 \\alpha}{\\cos^3 \\alpha} - \\frac{\\cos^3 \\alpha}{\\cos^3 \\alpha}}$\n$= \\frac{\\tan^3 \\alpha + \\tan \\alpha + 2\\tan^2 \\alpha - 4}{\\tan^3 \\alpha - 1}$.\n\nThay $\\tan \\alpha = \\sqrt{2}$ vào biểu thức ta có:\n- Tử số: $(\\sqrt{2})^3 + \\sqrt{2} + 2(\\sqrt{2})^2 - 4 = 2\\sqrt{2} + \\sqrt{2} + 4 - 4 = 3\\sqrt{2}$.\n- Mẫu số: $(\\sqrt{2})^3 - 1 = 2\\sqrt{2} - 1$.\n\nDo đó:\n$K = \\frac{3\\sqrt{2}}{2\\sqrt{2} - 1} = \\frac{3\\sqrt{2}(2\\sqrt{2} + 1)}{(2\\sqrt{2} - 1)(2\\sqrt{2} + 1)} = \\frac{3 \\cdot 4 + 3\\sqrt{2}}{8 - 1} = \\frac{12 + 3\\sqrt{2}}{7}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Với phân thức lượng giác đẳng cấp bậc $k$ đối với $\\sin \\alpha$ và $\\cos \\alpha$, ta chia cả tử và mẫu cho $\\cos^k \\alpha$ để biểu diễn toàn bộ biểu thức theo $\\tan \\alpha$.",
+      "final_answer": "$K = \\frac{12 + 3\\sqrt{2}}{7}$ (hoặc trục căn thức: $K = \\frac{3\\sqrt{2}}{2\\sqrt{2} - 1}$).",
+      "strategy_steps": [
+        "Bước 1: Nhận diện biểu thức đẳng cấp bậc 3 đối với sin và cos.",
+        "Bước 2: Chia cả tử và mẫu của K cho cos^3 alpha để đưa biểu thức về biến tan alpha.",
+        "Bước 3: Thay tan alpha = căn 2 và rút gọn, trục căn thức ở mẫu."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đưa biểu thức đẳng cấp bậc 3 về dạng hàm số theo tan alpha",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chia cho cos^3 alpha và rút gọn theo tan alpha",
+              "expected_outcome": "Biến đổi đúng về $K = \\frac{\\tan^3 \\alpha + 2\\tan^2 \\alpha + \\tan \\alpha - 4}{\\tan^3 \\alpha - 1}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thay số và rút gọn kết quả",
+              "expected_outcome": "Thay $\\tan \\alpha = \\sqrt{2}$, tính ra tử bằng $3\\sqrt{2}$, mẫu bằng $2\\sqrt{2} - 1$ và trục căn thức ra $K = \\frac{12 + 3\\sqrt{2}}{7}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chia nhầm bậc lũy thừa của cos, ví dụ chia cho $\\cos^2$ thay vì $\\cos^3$.",
+        "Tính sai $(\\sqrt{2})^3 = 2\\sqrt{2}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C03_B05_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 5: Giá trị lượng giác của một góc từ 0° đến 180°",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-3-5-trang-33-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chứng minh đẳng thức lượng giác",
+        "hằng đẳng thức lượng giác",
+        "khai căn biểu thức lượng giác",
+        "sin mũ 4 cos mũ 4"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 5: Giá trị lượng giác của một góc từ 0° đến 180°. Bài toán yêu cầu chứng minh ba đẳng thức lượng giác chứa sin^4 + cos^4, sin^6 + cos^6 và biểu thức chứa căn bậc hai. Phương pháp then chốt là biến đổi từ hằng đẳng thức sin^2 + cos^2 = 1 và bình phương hoàn chỉnh trong căn."
+    },
+    "raw_data": {
+      "raw_problem": "Chứng minh rằng:\na) $\\sin^4 \\alpha + \\cos^4 \\alpha = 1 - 2\\sin^2 \\alpha \\cos^2 \\alpha$;\nb) $\\sin^6 \\alpha + \\cos^6 \\alpha = 1 - 3\\sin^2 \\alpha \\cos^2 \\alpha$;\nc*) $\\sqrt{\\sin^4 \\alpha + 6\\cos^2 \\alpha + 3} + \\sqrt{\\cos^4 \\alpha + 4\\sin^2 \\alpha} = 4$.",
+      "official_solution": "a) Ta có:\n$1 = (\\sin^2 \\alpha + \\cos^2 \\alpha)^2 = \\sin^4 \\alpha + 2\\sin^2 \\alpha \\cos^2 \\alpha + \\cos^4 \\alpha$\n$\\Rightarrow \\sin^4 \\alpha + \\cos^4 \\alpha = 1 - 2\\sin^2 \\alpha \\cos^2 \\alpha$ (đpcm).\n\nb) Áp dụng hằng đẳng thức $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$ với $a = \\sin^2 \\alpha, b = \\cos^2 \\alpha$:\n$1 = (\\sin^2 \\alpha + \\cos^2 \\alpha)^3 = \\sin^6 \\alpha + \\cos^6 \\alpha + 3\\sin^2 \\alpha \\cos^2 \\alpha(\\sin^2 \\alpha + \\cos^2 \\alpha)$\nVì $\\sin^2 \\alpha + \\cos^2 \\alpha = 1$ nên:\n$1 = \\sin^6 \\alpha + \\cos^6 \\alpha + 3\\sin^2 \\alpha \\cos^2 \\alpha \\Rightarrow \\sin^6 \\alpha + \\cos^6 \\alpha = 1 - 3\\sin^2 \\alpha \\cos^2 \\alpha$ (đpcm).\n\nc) Ta biến đổi các biểu thức dưới dấu căn:\n- Xét $\\sin^4 \\alpha + 6\\cos^2 \\alpha + 3 = \\sin^4 \\alpha + 6(1 - \\sin^2 \\alpha) + 3 = \\sin^4 \\alpha - 6\\sin^2 \\alpha + 9 = (\\sin^2 \\alpha - 3)^2$.\nDo $0 \\le \\sin^2 \\alpha \\le 1 < 3$ nên $\\sin^2 \\alpha - 3 < 0$.\nSuy ra $\\sqrt{\\sin^4 \\alpha + 6\\cos^2 \\alpha + 3} = |\\sin^2 \\alpha - 3| = 3 - \\sin^2 \\alpha$.\n\n- Xét $\\cos^4 \\alpha + 4\\sin^2 \\alpha = \\cos^4 \\alpha + 4(1 - \\cos^2 \\alpha) = \\cos^4 \\alpha - 4\\cos^2 \\alpha + 4 = (\\cos^2 \\alpha - 2)^2$.\nDo $0 \\le \\cos^2 \\alpha \\le 1 < 2$ nên $\\cos^2 \\alpha - 2 < 0$.\nSuy ra $\\sqrt{\\cos^4 \\alpha + 4\\sin^2 \\alpha} = |\\cos^2 \\alpha - 2| = 2 - \\cos^2 \\alpha$.\n\nCộng hai kết quả lại ta được:\n$\\sqrt{\\sin^4 \\alpha + 6\\cos^2 \\alpha + 3} + \\sqrt{\\cos^4 \\alpha + 4\\sin^2 \\alpha} = (3 - \\sin^2 \\alpha) + (2 - \\cos^2 \\alpha) = 5 - (\\sin^2 \\alpha + \\cos^2 \\alpha) = 5 - 1 = 4$ (đpcm)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sử dụng hằng đẳng thức $\\sin^2 \\alpha + \\cos^2 \\alpha = 1$, phân tích hằng đẳng thức bậc hai và bậc ba. Khi khai căn biểu thức $\\sqrt{A^2} = |A|$, cần chú ý đánh giá $0 \\le \\sin^2 \\alpha, \\cos^2 \\alpha \\le 1$ để phá dấu giá trị tuyệt đối chính xác.",
+      "final_answer": "$a)$ Đã chứng minh; $b)$ Đã chứng minh; $c)$ Đã chứng minh.",
+      "strategy_steps": [
+        "Bước 1: Khai triển hằng đẳng thức bình phương của sin^2 + cos^2 để chứng minh ý a.",
+        "Bước 2: Khai triển hằng đẳng thức lập phương của sin^2 + cos^2 để chứng minh ý b.",
+        "Bước 3: Biến đổi biểu thức trong từng căn về bình phương của một hiệu, phá dấu trị tuyệt đối dựa vào miền giá trị của sin và cos để chứng minh ý c."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Biến đổi đại số kết hợp hệ thức cơ bản sin^2 + cos^2 = 1",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh ý a",
+              "expected_outcome": "Biến đổi $(\\sin^2 \\alpha + \\cos^2 \\alpha)^2 = 1$ suy ra $\\sin^4 \\alpha + \\cos^4 \\alpha = 1 - 2\\sin^2 \\alpha \\cos^2 \\alpha$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh ý b",
+              "expected_outcome": "Biến đổi $(\\sin^2 \\alpha + \\cos^2 \\alpha)^3 = 1$ suy ra $\\sin^6 \\alpha + \\cos^6 \\alpha = 1 - 3\\sin^2 \\alpha \\cos^2 \\alpha$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chứng minh ý c",
+              "expected_outcome": "Biến đổi thành $\\sqrt{(\\sin^2 \\alpha - 3)^2} + \\sqrt{(\\cos^2 \\alpha - 2)^2} = (3 - \\sin^2 \\alpha) + (2 - \\cos^2 \\alpha) = 4$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên dấu trị tuyệt đối khi khai căn ở ý c: viết $\\sqrt{(\\sin^2 \\alpha - 3)^2} = \\sin^2 \\alpha - 3$ dẫn đến kết quả sai.",
+        "Nhầm lẫn hệ số khai triển nhị thức bậc 3 ở ý b."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C03_B05_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 3: Hệ thức lượng trong tam giác",
+      "sub_topic": "Bài 5: Giá trị lượng giác của một góc từ 0° đến 180°",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-3-6-trang-33-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "góc nghiêng Mặt Trời",
+        "ứng dụng thực tế lượng giác",
+        "công thức tính góc nghiêng",
+        "ngày thứ N trong năm"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 5: Giá trị lượng giác của một góc từ 0° đến 180°. Bài toán thực tế tính góc nghiêng của Mặt Trời lúc giữa trưa theo vĩ độ phi và ngày thứ N trong năm theo công thức alpha = 90° - phi - |cos[((2(N+10)/365) - m) * 180°]| * 23,5°. Phương pháp then chốt là tính số ngày N từ đầu năm và thay số vào công thức."
+    },
+    "raw_data": {
+      "raw_problem": "Góc nghiêng của Mặt Trời tại một vị trí trên Trái Đất là góc nghiêng giữa tia nắng lúc giữa trưa với mặt đất. Trong thực tế, để đo trực tiếp góc này, vào giữa trưa (khoảng 12 giờ), em có thể dựng một thước thẳng vuông góc với mặt đất, đo độ dài của bóng thước trên mặt đất. Khi đó, tang của góc nghiêng Mặt Trời tại vị trí đặt thước bằng tỉ số giữa độ dài của thước và độ dài của bóng thước. Góc nghiêng của Mặt Trời phụ thuộc vào vĩ độ của vị trí đo và phụ thuộc vào thời gian đo trong năm (ngày thứ mấy trong năm). Tại vị trí có vĩ độ $\\phi$ và ngày thứ $N$ trong năm, góc nghiêng của Mặt Trời $\\alpha$ còn được tính theo công thức sau:\n$$\\alpha = 90^\\circ - \\phi - \\left|\\cos\\left[\\left(\\frac{2(N+10)}{365} - m\\right) \\cdot 180^\\circ\\right]\\right| \\cdot 23{,}5^\\circ$$\ntrong đó $m = 0$ nếu $1 \\le N \\le 172$; $m = 1$ nếu $173 \\le N \\le 355$; $m = 2$ nếu $356 \\le N \\le 365$.\na) Hãy áp dụng công thức trên để tính góc nghiêng của Mặt Trời vào ngày 10/10 trong năm không nhuận (năm mà tháng 2 có 28 ngày) tại vị trí có vĩ độ $\\phi = 20^\\circ$;\nb) Hãy xác định vĩ độ tại nơi em sinh sống và tính góc nghiêng của Mặt Trời tại đó theo hai cách đã được đề cập trong bài toán (đo trực tiếp và tính theo công thức) và so sánh hai kết quả thu được.",
+      "official_solution": "a) Tính góc nghiêng của Mặt Trời vào ngày 10/10 tại vị trí có vĩ độ $\\phi = 20^\\circ$:\n- Tính số ngày $N$ từ đầu năm đến ngày 10/10 (năm không nhuận có 365 ngày):\nCác tháng 10 và 12 có 31 ngày; tháng 11 có 30 ngày. Từ ngày 10/10 đến hết ngày 31/10 còn $31 - 10 = 21$ ngày.\nDo đó số ngày từ ngày 10/10 đến hết năm là: $21 + 30 + 31 = 82$ ngày.\nSuy ra ngày 10/10 là ngày thứ: $N = 365 - 82 = 283$ trong năm.\n- Vì $173 \\le N = 283 \\le 355$ nên $m = 1$.\n- Thay $N = 283$, $m = 1$ và $\\phi = 20^\\circ$ vào công thức, ta có:\n$\\alpha = 90^\\circ - 20^\\circ - \\left|\\cos\\left[\\left(\\frac{2(283+10)}{365} - 1\\right) \\cdot 180^\\circ\\right]\\right| \\cdot 23{,}5^\\circ$\n$= 70^\\circ - \\left|\\cos\\left[\\left(\\frac{586}{365} - 1\\right) \\cdot 180^\\circ\\right]\\right| \\cdot 23{,}5^\\circ$\n$= 70^\\circ - \\left|\\cos\\left(\\frac{221}{365} \\cdot 180^\\circ\\right)\\right| \\cdot 23{,}5^\\circ$\n$= 70^\\circ - |\\cos(108{,}99^\\circ)| \\cdot 23{,}5^\\circ \\approx 70^\\circ - 0{,}3254 \\cdot 23{,}5^\\circ \\approx 70^\\circ - 7{,}65^\\circ = 62{,}35^\\circ$.\nVậy góc nghiêng của Mặt Trời vào ngày 10/10 tại vị trí có vĩ độ $20^\\circ$ là khoảng $62{,}35^\\circ$.\n\nb) Học sinh tự tra cứu vĩ độ tại nơi mình sinh sống (ví dụ: Hà Nội có vĩ độ khoảng $21^\\circ\\text{B}$, TP. Hồ Chí Minh khoảng $10{,}8^\\circ\\text{B}$), dựng thước đo độ dài thước và bóng thước vào giữa trưa để tính $\\tan \\alpha$, rồi đối chiếu với kết quả tính theo công thức trên."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô hình toán học ứng dụng tính toán thực tế: xác định số thứ tự $N$ của ngày trong năm, tra cứu giá trị tham số $m$ tương ứng và áp dụng chính xác công thức lượng giác tính góc nghiêng Mặt Trời.",
+      "final_answer": "$a)$ Khoảng $62{,}35^\\circ$; $b)$ Học sinh thực hiện đo thực tế và so sánh với công thức tính theo vĩ độ nơi sinh sống.",
+      "strategy_steps": [
+        "Bước 1: Tính số thứ tự ngày N trong năm cho ngày 10/10 (năm không nhuận).",
+        "Bước 2: Xác định giá trị tham số m tương ứng với khoảng của N.",
+        "Bước 3: Thay các giá trị N = 283, m = 1, phi = 20 độ vào công thức và bấm máy tính để tính góc alpha ở ý a.",
+        "Bước 4: Nêu hướng dẫn thực hành đo đạc trực tiếp và áp dụng công thức cho vĩ độ địa phương ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính số ngày thứ N trong năm và áp dụng công thức lượng giác",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định ngày thứ N và tham số m",
+              "expected_outcome": "Tính đúng ngày 10/10 là ngày thứ $N = 283$ và chọn đúng tham số $m = 1$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính góc nghiêng Mặt Trời ở ý a",
+              "expected_outcome": "Thay số đúng vào công thức và tính ra $\\alpha \\approx 62{,}35^\\circ$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Thực hành và so sánh ở ý b",
+              "expected_outcome": "Nêu phương pháp đo bằng thước dựng thẳng đứng ($\\tan \\alpha = \\frac{h}{b}$) và cách đối chiếu với công thức theo vĩ độ thực tế.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đếm nhầm số ngày của các tháng dẫn đến tính sai $N$.",
+        "Quên chuyển máy tính cầm tay về chế độ đo độ ($^\\circ$) khi tính $\\cos$."
+      ]
+    }
+  }
+]

@@ -1,0 +1,450 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B09_001",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-9-1-trang-19-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 9: Sóng ngang. Sóng dọc. Sự truyền năng lượng của sóng cơ",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Chọn câu đúng .",
+      "options": {
+        "A": "Sóng dọc là sóng truyền dọc theo một sợi dây.",
+        "B": "Sóng dọc là sóng truyền theo phương thẳng đứng, còn sóng ngang là sóng truyền theo phương nằm ngang.",
+        "C": "Sóng dọc là sóng trong đó phương dao động (của các phần tử môi trường) trùng với phương truyền.",
+        "D": "Sóng ngang là sóng trong đó phương dao động (của các phần tử môi trường) trùng với phương truyền."
+      },
+      "official_solution": "Đáp án đúng là C\nSóng dọc là sóng trong đó phương dao động (của các phần tử môi trường) trùng với phương truyền."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa sóng dọc: Sóng dọc là sóng trong đó phương dao động của các phần tử môi trường trùng với phương truyền sóng.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Sóng dọc là sóng trong đó phương dao động (của các phần tử môi trường) trùng với phương truyền.",
+      "explanation": "Theo định nghĩa SGK Vật lí 11, sóng dọc là sóng có phương dao động của các phần tử môi trường trùng với phương truyền sóng.",
+      "common_pitfalls": "Hiểu nhầm sóng dọc là truyền theo phương thẳng đứng hay truyền dọc theo sợi dây."
+    },
+    "id": "VATLI_11_SBT_C02_B09_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B09_002",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-9-2-trang-19-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 9: Sóng ngang. Sóng dọc. Sự truyền năng lượng của sóng cơ",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Tìm phát biểu sai khi nói về sóng cơ.",
+      "options": {
+        "A": "Bước sóng là khoảng cách giữa hai điểm gần nhau nhất trên cùng một phương truyền sóng dao động ngược pha nhau.",
+        "B": "Sóng trong đó các phần tử môi trường dao động theo phương trùng với phương truyền sóng được gọi là sóng dọc.",
+        "C": "Tại mỗi điểm của môi trường có sóng truyền qua, biên độ của sóng là biên độ dao động của phần tử môi trường.",
+        "D": "Sóng trong đó các phần tử môi trường dao động theo phương vuông góc với phương truyền sóng được gọi là sóng ngang."
+      },
+      "official_solution": "Đáp án đúng là A\nBước sóng là khoảng cách giữa hai điểm gần nhau nhất trên cùng một phương truyền sóng dao động cùng pha nhau."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa bước sóng: Bước sóng là khoảng cách giữa hai điểm gần nhau nhất trên cùng một phương truyền sóng dao động CÙNG PHA nhau.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Bước sóng là khoảng cách giữa hai điểm gần nhau nhất trên cùng một phương truyền sóng dao động ngược pha nhau.",
+      "explanation": "Phát biểu A sai vì hai điểm gần nhau nhất trên cùng một phương truyền sóng dao động ngược pha nhau chỉ cách nhau một nửa bước sóng ($\\lambda/2$). Bước sóng phải là khoảng cách giữa hai điểm cùng pha gần nhất.",
+      "common_pitfalls": "Đọc lướt không chú ý từ 'ngược pha nhau' trong phát biểu A."
+    },
+    "id": "VATLI_11_SBT_C02_B09_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B09_003",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-9-3-trang-19-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 9: Sóng ngang. Sóng dọc. Sự truyền năng lượng của sóng cơ",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Sóng cơ không truyền được trong",
+      "options": {
+        "A": "chân không.",
+        "B": "không khí.",
+        "C": "nước.",
+        "D": "kim loại."
+      },
+      "official_solution": "Đáp án đúng là A\nSóng cơ không truyền được trong chân không."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bản chất sóng cơ: Sóng cơ là dao động cơ lan truyền trong môi trường vật chất (rắn, lỏng, khí), không truyền được trong chân không.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: chân không.",
+      "explanation": "Sóng cơ cần môi trường vật chất có tính đàn hồi để lan truyền tương tác dao động giữa các phần tử, do đó không truyền được trong chân không.",
+      "common_pitfalls": "Nhầm lẫn sóng cơ với sóng điện từ (sóng điện từ truyền được trong chân không)."
+    },
+    "id": "VATLI_11_SBT_C02_B09_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B09_004",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-9-4-trang-19-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 9: Sóng ngang. Sóng dọc. Sự truyền năng lượng của sóng cơ",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Một sóng ngang có tần số 100 Hz truyền trên một sợi dây nằm ngang với tốc độ 60 m/s, qua điểm A rồi đến điểm B cách nhau 7,95 m. Tại một thời điểm nào đó A có li độ âm và đang chuyển động đi lên thì điểm B đang có li độ",
+      "options": {
+        "A": "âm và đang đi xuống.",
+        "B": "âm và đang đi lên.",
+        "C": "dương và đang đi lên.",
+        "D": "dương và đang đi xuống"
+      },
+      "official_solution": "Đáp án đúng là A\nSử dụng đồ thị li độ quãng đường Hình 9.1G của sóng quy ước chiều truyền dương để xác định các vùng mà các phần tử vật chất đang đi lên và đi xuống.\nTa có: $\\lambda=\\frac{v}{f}=\\frac{60}{100}$ = 0,6 m; AB = 7,95 m = 7,8+0,15 = 13.0,6+0,15 = 13 $\\lambda$ + $\\frac{\\lambda}{4}$ .\nTừ Hình 9.1G. Ta thấy B có li độ âm và đang đi xuống."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ lệch pha giữa hai điểm trên phương truyền sóng: $\\Delta\\varphi = \\frac{2\\pi d}{\\lambda}$; xác định trạng thái li độ và vận tốc qua vòng tròn lượng giác.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: âm và đang đi xuống.",
+      "explanation": "Bước sóng: $\\lambda = \\frac{v}{f} = \\frac{60}{100} = 0,6\\text{ m}$. Độ lệch pha giữa A và B: $\\Delta\\varphi = \\frac{2\\pi \\cdot 7,95}{0,6} = 26,5\\pi = 13 \\cdot 2\\pi + \\frac{\\pi}{2}$. Vì sóng truyền từ A đến B nên A sớm pha hơn B góc $\\frac{\\pi}{2}$ (vuông pha). Khi A có li độ âm ($u_A < 0$) và đang đi lên ($v_A > 0$), pha của A ở góc phần tư thứ III. Khi đó pha dao động của B chậm hơn $\\frac{\\pi}{2}$ nên nằm ở góc phần tư thứ II, tức $u_B < 0$ (li độ âm) và $v_B < 0$ (đang đi xuống).",
+      "common_pitfalls": "Xác định nhầm B sớm pha hơn A hoặc nhầm lẫn giữa chiều chuyển động của phần tử sóng với chiều truyền sóng."
+    },
+    "id": "VATLI_11_SBT_C02_B09_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B09_005",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-9-5-trang-19-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 9: Sóng ngang. Sóng dọc. Sự truyền năng lượng của sóng cơ",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Mũi tên nào trong Hình 9.1. mô tả đúng hướng truyền dao động của các phần tử môi trường?\nHình 9.1",
+      "options": {
+        "A": "Mũi tên hướng thẳng đứng lên trên (↑).",
+        "B": "Mũi tên hướng thẳng đứng xuống dưới (↓).",
+        "C": "Mũi tên hướng sang phải (→).",
+        "D": "Mũi tên hai chiều nằm ngang (↔)."
+      },
+      "official_solution": "Đáp án đúng là C\nDựa vào hình vẽ thấy đấy là sóng dọc, chiều của trục toạ độ từ trái sáng phải."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sóng dọc là sóng có phương dao động của các phần tử môi trường trùng với phương truyền sóng.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Mũi tên hướng sang phải (→).",
+      "explanation": "Hình 9.1 mô tả sóng âm (sóng dọc) truyền từ trái sang phải dọc theo phương ngang. Hướng truyền dao động của các phần tử môi trường dọc theo phương truyền sóng, tương ứng với mũi tên C hướng sang phải.",
+      "common_pitfalls": "Nhầm với sóng ngang dao động vuông góc với phương truyền sóng (chọn A hoặc B)."
+    },
+    "id": "VATLI_11_SBT_C02_B09_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B09_006",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-9-6-trang-20-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 9: Sóng ngang. Sóng dọc. Sự truyền năng lượng của sóng cơ",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nếu tốc độ truyền sóng âm trong Hình 9.1 là 340 m/s thì tần số của sóng khoảng",
+      "options": {
+        "A": "566,7 Hz.",
+        "B": "204 Hz.",
+        "C": "0,00176 Hz.",
+        "D": "0,176 Hz."
+      },
+      "official_solution": "Đáp án đúng là A\nTừ hình vẽ thấy bước sóng là 0,6 m nên tần số là f = $\\frac{v}{\\lambda}=\\frac{340}{0,6}$ = 566,7 Hz"
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính tần số sóng từ bước sóng và tốc độ truyền sóng: $f = \\frac{v}{\\lambda}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 566,7 Hz.",
+      "explanation": "Từ hình vẽ 9.1, khoảng cách giữa hai vùng nén (hoặc dãn) liên tiếp là bước sóng $\\lambda = 0,6\\text{ m}$. Tần số của sóng: $f = \\frac{v}{\\lambda} = \\frac{340}{0,6} \\approx 566,7\\text{ Hz}$.",
+      "common_pitfalls": "Nhầm công thức $f = \\lambda \\cdot v$ dẫn đến kết quả 204 Hz (chọn B)."
+    },
+    "id": "VATLI_11_SBT_C02_B09_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B09_007",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-9-7-trang-20-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 9: Sóng ngang. Sóng dọc. Sự truyền năng lượng của sóng cơ",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Một sóng ngang truyền trên một sợi dây rất dài từ P đến Q. Hai điểm P, Q trên phương truyền sóng cách nhau PQ = $\\frac{5\\lambda}{4}$ . Kết luận nào sau đây là đúng?",
+      "options": {
+        "A": "Khi P có li độ cực đại thì Q có vận tốc cực đại.",
+        "B": "Li độ P, Q luôn trái dấu.",
+        "C": "Khi Q có li độ cực đại thì P có vận tốc cực đại.",
+        "D": "Khi P có li độ cực đại thì Q qua vị trí cân bằng theo chiều âm. Khi Q có li độ cực đại thì P qua vị trí cân bằng theo chiều dương."
+      },
+      "official_solution": "Đáp án đúng là A\nSử dụng đồ thị li độ - quãng đường Hình 9.2Ga, b.\nTa thấy theo Hình 9.2Ga, khi Q có li độ cực đại thì P qua vị trí cân bằng theo chiều âm; theo Hình 9.2Gb thì khi P có li độ cực đại thì Q qua vị trí cân bằng theo chiều dương."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quan hệ vuông pha giữa hai điểm cách nhau khoảng $(k + 0,25)\\lambda$: một bên ở biên thì bên kia qua VTCB với vận tốc cực đại.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Khi P có li độ cực đại thì Q có vận tốc cực đại.",
+      "explanation": "Độ lệch pha: $\\Delta\\varphi = \\frac{2\\pi PQ}{\\lambda} = \\frac{2\\pi \\cdot \\frac{5\\lambda}{4}}{\\lambda} = 2,5\\pi = 2\\pi + \\frac{\\pi}{2}$ (P sớm pha hơn Q góc $\\frac{\\pi}{2}$). Khi P có li độ cực đại ($u_P = \\pm A$), thì Q đang đi qua vị trí cân bằng ($u_Q = 0$), do đó vận tốc dao động của Q đạt cực đại ($|v_Q| = v_{\\max}$).",
+      "common_pitfalls": "Nhầm rằng khi P có li độ cực đại thì Q cũng phải có li độ cực đại."
+    },
+    "id": "VATLI_11_SBT_C02_B09_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B09_008",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-9-8-trang-20-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 9: Sóng ngang. Sóng dọc. Sự truyền năng lượng của sóng cơ",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một sóng cơ có tần số 20 Hz truyền trên mặt nước với tốc độ 1,5 m/s. Trên phương truyền sóng, sóng truyền tới điểm P rồi mới tới điểm Q cách nó 16,125 cm. Tại thời điểm t, điểm P hạ xuống thấp nhất thì sau thời gian ngắn nhất là bao nhiêu điểm Q sẽ hạ xuống thấp nhất?",
+      "official_solution": "Ta có: $\\lambda=\\frac{v}{f}=\\frac{1,5}{20}$ = 0,075 m = 7,5 cm\nPQ = 16,125 cm = 2 $\\lambda$ +0,15 $\\lambda$ = Q'Q+PQ\nKết hợp với sử dụng đồ thị Hình 9.3G ta thấy thời gian ngắn nhất để Q' đi từ vị trí hiện tại đến vị trí thấp nhất là 0,15T = $\\frac{0,15}{20}=\\frac{3}{400}\\text{s}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính bước sóng và khoảng cách theo bước sóng để xác định độ lệch thời gian truyền sóng giữa hai điểm: sóng truyền từ P tới Q mất thời gian $\\Delta t = \\frac{d}{v}$.",
+      "final_answer": "$\\Delta t = \\frac{3}{400}\\text{ s} = 0,0075\\text{ s}$",
+      "strategy_steps": [
+        "Tính bước sóng $\\lambda = \\frac{v}{f}$ và chu kì sóng $T = \\frac{1}{f}$.",
+        "Phân tích khoảng cách $PQ$ theo bước sóng: $PQ = k\\lambda + \\Delta x$.",
+        "Xác định thời gian ngắn nhất để trạng thái dao động (hạ xuống thấp nhất) truyền từ P tới Q là khoảng thời gian phần dư $\\Delta x$ truyền tới Q.",
+        "Tính $\\Delta t = \\frac{\\Delta x}{v}$ hoặc dùng vòng tròn lượng giác."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích độ lệch pha/thời gian truyền sóng",
+          "checkpoints": [
+            {
+              "step_description": "Tính bước sóng: $\\lambda = \\frac{v}{f} = \\frac{1,5}{20} = 0,075\\text{ m} = 7,5\\text{ cm}$. Chu kì $T = \\frac{1}{20} = 0,05\\text{ s}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Phân tích khoảng cách: $PQ = 16,125\\text{ cm} = 2 \\cdot 7,5 + 1,125\\text{ cm} = 2\\lambda + 0,15\\lambda$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Vì sóng truyền từ P đến Q nên trạng thái tại Q lặp lại trạng thái tại P sau khoảng thời gian ngắn nhất tương ứng với quãng đường phần lẻ $0,15\\lambda$: $\\Delta t = \\frac{0,15\\lambda}{v} = 0,15T = \\frac{0,15}{20} = \\frac{3}{400}\\text{ s} = 0,0075\\text{ s}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Tính cả thời gian truyền toàn bộ quãng đường $PQ$ mà không chú ý từ khoá 'ngắn nhất' (chu kì lặp lại trạng thái là tuần hoàn theo $T$)."
+    },
+    "id": "VATLI_11_SBT_C02_B09_008"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B09_009",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-9-9-trang-20-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 9: Sóng ngang. Sóng dọc. Sự truyền năng lượng của sóng cơ",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hình 9.2 mô tả một phần của sóng dọc truyền trên một sợi dây lò xo. Hãy nêu cách xác định bước sóng của sóng này và chỉ ra điểm tương đồng của nó với sóng âm truyền trong không khí.\nHình 9.2.",
+      "official_solution": "- Xác định bước sóng bằng khoảng cách giữa hai tâm nén gần nhau nhất.\n- Điểm tương đồng giữa sóng nén, dãn trên dây lò xo và sóng âm truyền trong không khí là: đều là sóng dọc (có phương dao động trùng với phương truyền sóng; đều truyền năng lượng, lan truyền sự nén, dãn theo phương truyền sóng,..."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc trưng hình học của sóng dọc trên lò xo: bước sóng là khoảng cách giữa hai tâm nén liên tiếp hoặc hai tâm dãn liên tiếp; tính tương đồng với sóng âm trong chất khí.",
+      "final_answer": "$a)$ Bước sóng được xác định bằng khoảng cách giữa hai tâm nén liên tiếp (hoặc hai tâm dãn liên tiếp); $b)$ Điểm tương đồng: Đều là sóng dọc lan truyền các vùng nén và dãn của môi trường, phương dao động trùng với phương truyền sóng và đều truyền năng lượng.",
+      "strategy_steps": [
+        "Nêu phương pháp đo/xác định bước sóng từ hình ảnh sóng dọc trên lò xo.",
+        "So sánh bản chất dao động, phương dao động và sự lan truyền trạng thái nén - dãn giữa sóng dọc trên lò xo và sóng âm trong không khí."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích đặc điểm sóng dọc",
+          "checkpoints": [
+            {
+              "step_description": "Cách xác định bước sóng: Đo khoảng cách giữa hai tâm nén gần nhau nhất (hoặc hai tâm dãn gần nhau nhất).",
+              "sub_items": [
+                "Ý 1: Cách xác định bước sóng"
+              ]
+            },
+            {
+              "step_description": "Điểm tương đồng với sóng âm trong không khí: Đều là sóng dọc; phương dao động của các phần tử môi trường trùng với phương truyền sóng; sự lan truyền sóng gắn liền với sự lan truyền tuần hoàn của các vùng nén và dãn; đều mang và truyền năng lượng sóng.",
+              "sub_items": [
+                "Ý 2: Điểm tương đồng với sóng âm"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Chỉ đo khoảng cách giữa 1 vùng nén và 1 vùng dãn liên tiếp (đó chỉ là nửa bước sóng $\\lambda/2$)."
+    },
+    "id": "VATLI_11_SBT_C02_B09_009"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B09_010",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-9-10-trang-20-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 9: Sóng ngang. Sóng dọc. Sự truyền năng lượng của sóng cơ",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "P và Q là hai điểm trên mặt nước cách nhau một khoảng 20 cm. Tại một điểm O trên đường thẳng PQ và nằm ngoài đoạn PQ, người ta đặt nguồn dao động điều hoà theo phương vuông góc với mặt nước với phương trình u = 5cos $\\omega$ t(cm), tạo ra sóng trên mặt nước với bước sóng $\\lambda$ = 15 cm. Khoảng cách xa nhất và gần nhất giữa hai phần tử môi trường tại P và Q khi có sóng truyền qua là bao nhiêu?",
+      "official_solution": "Đối với trường hợp sóng ngang, khoảng cách giữa hai điểm P, Q khi dao động được mô tả như Hình 9.4G.\nGọi O _{1} , O _{2} lần lượt là vị trí cân bằng của P và Q; u _{1} , u _{2} lần lượt là li độ dao động của các phần tử tại P và Q; $\\text{Δ}u=u_{1}-u_{2}$ .\nKhoảng cách giữa P và Q trong quá trình dao động là:\nVậy khoảng cách gần nhất giữa P và Q là: $l_{\\text{min}}=O_{1}O_{2}$ = 20 cm.\nKhoảng cách xa nhất giữa P và Q là: $l_{\\text{max}}=\\sqrt{\\text{O}_{1}\\text{O}_{2}^{2}+\\text{Δu}_{\\text{max}}^{2}}$ .\nGiả sử sóng truyền qua P rồi mới đến Q thì dao động tại P sớm pha hơn Q là: $\\text{Δ}\\varphi=\\frac{2\\piPQ}{\\lambda}=\\frac{8\\pi}{3}$\nChọn mốc thời gian để phương trình dao động của phần tử tại P là: u _{1} = 5cos $\\omega$ t(cm)\nthì phương trình dao động của phần tử tại Q là: $u_{2}=5\\text{cos}\\omegat-\\frac{8\\pi}{3}\\text{cm}$ .\n$\\text{Δu}=\\text{u}_{1}-\\text{u}_{2}=5\\text{cos}\\omega\\text{t}-\\frac{8\\pi}{3}-5\\text{cos}\\omega\\text{t}=5\\sqrt{3}\\text{cos}\\omega\\text{t}-\\frac{5\\pi}{6}\\text{cm}$\n$\\Rightarrow \\text{Δu}_{\\text{max}}=5\\sqrt{3}\\text{cm}$ .\n$l_{\\text{max}}=\\sqrt{(20)^{2}+(5\\sqrt{3})^{2}}=5\\sqrt{19}\\text{cm}.$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách trong không gian giữa hai phần tử sóng ngang: $d = \\sqrt{d_0^2 + (u_1 - u_2)^2}$, với $d_0$ là khoảng cách theo phương truyền sóng và $\\Delta u = u_1 - u_2$ là độ lệch li độ vuông góc.",
+      "final_answer": "Khoảng cách gần nhất là $l_{\\min} = 20\\text{ cm}$; khoảng cách xa nhất là $l_{\\max} = 5\\sqrt{19}\\text{ cm} \\approx 21,79\\text{ cm}$",
+      "strategy_steps": [
+        "Xác định độ lệch pha giữa hai phần tử P và Q: $\\Delta\\varphi = \\frac{2\\pi \\cdot PQ}{\\lambda}$.",
+        "Thiết lập biểu thức hiệu li độ $\\Delta u = u_P - u_Q$ và xác định biên độ hiệu li độ cực đại $\\Delta u_{\\max}$.",
+        "Xác định khoảng cách trong không gian: $l = \\sqrt{PQ^2 + \\Delta u^2}$.",
+        "Tìm giá trị nhỏ nhất $l_{\\min}$ (khi $\\Delta u = 0$) và giá trị lớn nhất $l_{\\max}$ (khi $|\\Delta u| = \\Delta u_{\\max}$)."
+      ],
+      "methods": [
+        {
+          "method_name": "Khoảng cách không gian của sóng ngang",
+          "checkpoints": [
+            {
+              "step_description": "Tính độ lệch pha giữa P và Q: $\\Delta\\varphi = \\frac{2\\pi PQ}{\\lambda} = \\frac{2\\pi \\cdot 20}{15} = \\frac{8\\pi}{3} = 2\\pi + \\frac{2\\pi}{3}\\text{ rad}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tính hiệu li độ cực đại: $\\Delta u_{\\max} = \\sqrt{A^2 + A^2 - 2A^2 \\cos(\\Delta\\varphi)} = \\sqrt{5^2 + 5^2 - 2 \\cdot 5^2 \\cos(2\\pi/3)} = 5\\sqrt{3}\\text{ cm}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Khoảng cách nhỏ nhất khi hai phần tử có cùng li độ ($\\Delta u = 0$): $l_{\\min} = PQ = 20\\text{ cm}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Khoảng cách lớn nhất khi độ lệch li độ cực đại: $l_{\\max} = \\sqrt{PQ^2 + \\Delta u_{\\max}^2} = \\sqrt{20^2 + (5\\sqrt{3})^2} = \\sqrt{400 + 75} = \\sqrt{475} = 5\\sqrt{19}\\text{ cm} \\approx 21,79\\text{ cm}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Áp dụng sai công thức khoảng cách sóng dọc thay cho sóng ngang (sóng ngang dao động vuông góc với phương truyền sóng nên áp dụng định lí Pythagore)."
+    },
+    "id": "VATLI_11_SBT_C02_B09_010"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B09_011",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-9-11-trang-20-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 9: Sóng ngang. Sóng dọc. Sự truyền năng lượng của sóng cơ",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một sóng dọc truyền trong môi trường với bước sóng 15 cm , biên độ không đổi A = 5 $\\sqrt{3}$ . Gọi P và Q là hai điểm cùng nằm trên một phương truyền sóng. Khi chưa có sóng truyền đến hai điểm P và Q nằm cách nguồn các khoảng lần lượt là 20 cm và 30 cm. Khoảng cách xa nhất và gần nhất giữa hai phần tử môi trường tại P và Q khi có sóng truyền qua là bao nhiêu?",
+      "official_solution": "Đối với trường hợp sóng dọc, khoảng cách giữa hai điểm P, Q khi dao động được mô tả như Hình 9.5G.\nGọi O _{1} , O _{2} lần lượt là vị trí cân bằng của P và Q; u _{1} , u _{2} lần lượt là li độ dao động của các phần tử tại P và Q; $\\text{Δ}u=u_{1}-u_{2}$ .\nKhoảng cách giữa P và Q trong quá trình dao động là:\nGiả sử sóng truyền qua P rồi mới đến Q thì dao động tại P sớm pha hơn Q là: $\\text{Δ}\\varphi=\\frac{2\\piPQ}{\\lambda}=\\frac{4\\pi}{3}$\nChọn mốc thời gian để phương trình dao của phần tử tại P là: u _{1} = 5 $\\sqrt{3}$ cos $\\omega$ t(cm)\nthì phương trình dao động của phần tử tại Q là: $u_{2}=5\\sqrt{3}\\text{cos}\\omegat-\\frac{4\\pi}{3}\\text{cm}$ .\n$\\text{Δ}u=u_{1}-u_{2}=5\\sqrt{3}\\text{cos}\\omegat-\\frac{4\\pi}{3}-5\\sqrt{3}\\text{cos}\\omegat=15\\text{cos}\\omegat-\\frac{5\\pi}{6}\\text{cm}$ .\n$\\Rightarrow \\text{Δu}_{\\text{max}}=15\\text{cm}$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách giữa hai phần tử trong sóng dọc: $d = |d_0 + u_Q - u_P| = |d_0 + \\Delta u|$, trong đó $d_0 = O_1 O_2$ là khoảng cách cân bằng và dao động diễn ra cùng phương truyền sóng.",
+      "final_answer": "Khoảng cách xa nhất là $d_{\\max} = 25\\text{ cm}$; khoảng cách gần nhất là $d_{\\min} = 0\\text{ cm}$",
+      "strategy_steps": [
+        "Xác định khoảng cách vị trí cân bằng giữa P và Q: $d_0 = 30 - 20 = 10\\text{ cm}$.",
+        "Xác định độ lệch pha dao động giữa P và Q: $\\Delta\\varphi = \\frac{2\\pi d_0}{\\lambda}$.",
+        "Tìm biên độ hiệu li độ $\\Delta u_{\\max}$ giữa P và Q.",
+        "Xác định biểu thức khoảng cách $d = |d_0 + \\Delta u|$ và tìm giá trị lớn nhất, nhỏ nhất (chú ý vì $\\Delta u_{\\max} > d_0$ nên $d_{\\min} = 0$ khi hai vật đi ngang qua nhau)."
+      ],
+      "methods": [
+        {
+          "method_name": "Khoảng cách giữa hai phần tử trong sóng dọc",
+          "checkpoints": [
+            {
+              "step_description": "Khoảng cách cân bằng: $d_0 = 30 - 20 = 10\\text{ cm}$. Độ lệch pha: $\\Delta\\varphi = \\frac{2\\pi \\cdot 10}{15} = \\frac{4\\pi}{3}\\text{ rad}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Biên độ dao động hiệu li độ: $\\Delta u_{\\max} = \\sqrt{A^2 + A^2 - 2A^2 \\cos(4\\pi/3)} = A\\sqrt{3} = 5\\sqrt{3} \\cdot \\sqrt{3} = 15\\text{ cm}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Khoảng cách giữa hai phần tử: $d = |d_0 + \\Delta u| = |10 + \\Delta u|$, với $-15\\text{ cm} \\le \\Delta u \\le 15\\text{ cm}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Khoảng cách lớn nhất: $d_{\\max} = 10 + 15 = 25\\text{ cm}$. Khoảng cách nhỏ nhất: Vì $\\Delta u$ có thể nhận giá trị $-10\\text{ cm}$ nên $d_{\\min} = 0\\text{ cm}$ (hai phần tử gặp nhau/ngang qua nhau). (Lưu ý: Lời giải VietJack mới tính ra $\\Delta u_{\\max} = 15\\text{ cm}$ và bỏ lửng kết luận $d_{\\max}, d_{\\min}$).",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Tính nhầm khoảng cách nhỏ nhất là $10 - 15 = -5$ dẫn đến lấy trị tuyệt đối thành $5\\text{ cm}$ thay vì nhận ra hai chất điểm gặp nhau nên khoảng cách nhỏ nhất bằng 0."
+    },
+    "id": "VATLI_11_SBT_C02_B09_011"
+  }
+]

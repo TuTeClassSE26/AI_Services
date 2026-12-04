@@ -1,0 +1,593 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B11_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 11: Hai đường thẳng song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-13-trang-59-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai đường thẳng song song",
+        "tứ diện ABCD",
+        "giao điểm đường thẳng và mặt phẳng",
+        "NP song song BD"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 11: Hai đường thẳng song song. Bài 4.13: Tứ diện ABCD, M thuộc AB, N thuộc BC, P thuộc CD. Xác định giao điểm của AD và (MNP) khi: a) NP // BD; b) NP cắt BD."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ diện $ABCD$. Gọi $M, N, P$ lần lượt là các điểm thuộc các cạnh $AB, BC, CD$. Xác định giao điểm của đường thẳng $AD$ và mặt phẳng $(MNP)$ trong các trường hợp sau:\n$a)$ Đường thẳng $NP$ song song với đường thẳng $BD$;\n$b)$ Đường thẳng $NP$ cắt đường thẳng $BD$.",
+      "official_solution": "a) Trường hợp $NP // BD$:\nVì $NP \\subset (MNP)$ và $NP // BD$ nên giao tuyến của mặt phẳng $(MNP)$ và mặt phẳng $(ABD)$ phải là đường thẳng đi qua điểm chung $M$ và song song với $BD$.\nTrong mặt phẳng $(ABD)$, qua $M$ vẽ đường thẳng song song với $BD$, cắt cạnh $AD$ tại điểm $Q$.\nKhi đó $MQ // BD // NP \\Rightarrow MQ \\subset (MNP)$.\nVì $Q \\in AD$ và $Q \\in MQ \\subset (MNP)$ nên $Q$ chính là giao điểm của đường thẳng $AD$ và mặt phẳng $(MNP)$.\n\nb) Trường hợp $NP$ cắt $BD$:\nTrong mặt phẳng $(BCD)$, gọi $R = NP \\cap BD$.\nKhi đó $R \\in NP \\subset (MNP)$ và $R \\in BD \\subset (ABD)$, nên $R$ là điểm chung của $(MNP)$ và $(ABD)$.\nTrong mặt phẳng $(ABD)$, nối $M$ và $R$, gọi $S = MR \\cap AD$.\nVì $S \\in AD$ và $S \\in MR \\subset (MNP)$ nên $S$ chính là giao điểm của đường thẳng $AD$ và mặt phẳng $(MNP)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lí về giao tuyến của hai mặt phẳng lần lượt chứa hai đường thẳng song song và phương pháp tìm giao điểm.",
+      "final_answer": "$a)$ Điểm $Q = MQ \\cap AD$ (với $MQ // BD$ qua $M$); $b)$ Điểm $S = MR \\cap AD$ (với $R = NP \\cap BD$)",
+      "strategy_steps": [
+        "Ý a: Áp dụng tính chất NP // BD, kẻ MQ // BD cắt AD tại Q.",
+        "Ý b: Tìm điểm chung R = NP ∩ BD trong (BCD), sau đó lấy S = MR ∩ AD trong (ABD)."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng quan hệ song song và cắt nhau của đường thẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định giao điểm ý a",
+              "sub_question": "a",
+              "step_description": "Kẻ MQ // BD qua M và xác định giao điểm Q trên AD",
+              "expected_outcome": "Điểm $Q \\in AD$ sao cho $MQ // BD$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định giao điểm ý b",
+              "sub_question": "b",
+              "step_description": "Xác định R = NP ∩ BD và S = MR ∩ AD",
+              "expected_outcome": "Điểm $S = MR \\cap AD$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nhận ra giao tuyến của (MNP) và (ABD) song song với BD ở trường hợp a.",
+        "Không xác định rõ mặt phẳng khi cho hai đường thẳng cắt nhau."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B11_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 11: Hai đường thẳng song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-14-trang-59-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai đường thẳng song song",
+        "hình chóp đáy hình bình hành",
+        "giao tuyến với các mặt",
+        "thiết diện"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 11: Hai đường thẳng song song. Bài 4.14: Hình chóp S.ABCD đáy hình bình hành, M thuộc SC. Xác định giao tuyến của: a) (MAB) với các mặt hình chóp; b) (MAD) với các mặt hình chóp."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M$ là một điểm bất kì thuộc cạnh $SC$.\n$a)$ Xác định các giao tuyến của mặt phẳng $(MAB)$ với các mặt của hình chóp.\n$b)$ Xác định các giao tuyến của mặt phẳng $(MAD)$ với các mặt của hình chóp.",
+      "official_solution": "a) Xét mặt phẳng $(MAB)$:\n- Với mặt đáy $(ABCD)$: Giao tuyến là $AB$.\n- Với mặt bên $(SAB)$: Giao tuyến là $AB$.\n- Với mặt bên $(SBC)$: Giao tuyến là $MB$.\n- Với mặt bên $(SCD)$: Hai mặt phẳng $(MAB)$ và $(SCD)$ có điểm chung $M$ và lần lượt chứa hai đường thẳng song song $AB // CD$ (do $ABCD$ là hình bình hành). Do đó giao tuyến của chúng là đường thẳng qua $M$ song song với $CD$, cắt $SD$ tại $N$ ($MN // CD$). Giao tuyến là đoạn $MN$.\n- Với mặt bên $(SAD)$: Vì $N \\in SD$ và $A \\in SA$ nên giao tuyến là $NA$.\n\nb) Xét mặt phẳng $(MAD)$:\n- Với mặt đáy $(ABCD)$: Giao tuyến là $AD$.\n- Với mặt bên $(SAD)$: Giao tuyến là $AD$.\n- Với mặt bên $(SCD)$: Giao tuyến là $MD$.\n- Với mặt bên $(SBC)$: Hai mặt phẳng $(MAD)$ và $(SBC)$ có điểm chung $M$ và chứa hai đường thẳng song song $AD // BC$. Do đó giao tuyến là đường thẳng qua $M$ song song với $BC$, cắt $SB$ tại $P$ ($MP // BC$). Giao tuyến là đoạn $MP$.\n- Với mặt bên $(SAB)$: Giao tuyến là $AP$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tìm giao tuyến của hai mặt phẳng chứa hai đường thẳng song song: giao tuyến đi qua điểm chung và song song với hai đường thẳng đó.",
+      "final_answer": "$a)$ Các giao tuyến: $AB, MB, MN, NA$ (với $MN // CD$); $b)$ Các giao tuyến: $AD, MD, MP, AP$ (với $MP // BC$)",
+      "strategy_steps": [
+        "Ý a: Xác định các giao tuyến hiển nhiên AB, MB; dùng định lí giao tuyến song song vẽ MN // CD để tìm giao tuyến với (SCD) và nối NA.",
+        "Ý b: Xác định các giao tuyến hiển nhiên AD, MD; vẽ MP // BC tìm giao tuyến với (SBC) và nối AP."
+      ],
+      "methods": [
+        {
+          "method_name": "Định lí về giao tuyến của hai mặt phẳng chứa hai đường thẳng song song",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Các giao tuyến của (MAB)",
+              "sub_question": "a",
+              "step_description": "Xác định đúng các giao tuyến AB, MB, MN, NA",
+              "expected_outcome": "Giao tuyến: $AB, MB, MN, NA$ ($MN // CD$)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Các giao tuyến của (MAD)",
+              "sub_question": "b",
+              "step_description": "Xác định đúng các giao tuyến AD, MD, MP, AP",
+              "expected_outcome": "Giao tuyến: $AD, MD, MP, AP$ ($MP // BC$)",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên lập luận hai đường thẳng AB và CD song song nên giao tuyến phải song song với chúng.",
+        "Liệt kê thiếu các mặt bên của hình chóp."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B11_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 11: Hai đường thẳng song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-15-trang-59-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai đường thẳng song song",
+        "hình chóp đáy hình thang",
+        "giao tuyến d song song AB",
+        "mặt phẳng (MCD) và (NAB)"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 11: Hai đường thẳng song song. Bài 4.15: Hình chóp S.ABCD đáy hình thang (AB // CD). M thuộc SA, N thuộc SD. a) Xác định giao tuyến d của (MCD) và (NAB); b) Chứng minh rằng d // AB."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang ($AB // CD$). Gọi $M, N$ lần lượt là các điểm thuộc các cạnh $SA, SD$.\n$a)$ Xác định giao tuyến $d$ của hai mặt phẳng $(MCD)$ và $(NAB)$.\n$b)$ Chứng minh rằng $d // AB$.",
+      "official_solution": "a) Trong mặt phẳng $(SAD)$, hai đường thẳng $AN$ và $DM$ cùng thuộc mặt phẳng và cắt nhau tại điểm $P$ (do $M \\in SA, N \\in SD$).\nKhi đó $P \\in AN \\subset (NAB)$ và $P \\in DM \\subset (MCD)$, suy ra $P$ là điểm chung của hai mặt phẳng $(NAB)$ và $(MCD)$.\nMặt khác, mặt phẳng $(NAB)$ chứa đường thẳng $AB$, mặt phẳng $(MCD)$ chứa đường thẳng $CD$ mà $AB // CD$.\nTheo định lí về giao tuyến của hai mặt phẳng chứa hai đường thẳng song song, giao tuyến $d$ của hai mặt phẳng $(NAB)$ và $(MCD)$ là đường thẳng đi qua điểm chung $P$ và song song với $AB$ (và $CD$).\n\nb) Theo kết quả dựng giao tuyến ở câu a, đường thẳng giao tuyến $d$ đi qua $P$ và song song với $AB$ (và $CD$). Do đó $d // AB$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giao tuyến của hai mặt phẳng lần lượt chứa hai đường thẳng song song thì song song với hai đường thẳng đó (hoặc trùng với một trong hai).",
+      "final_answer": "$a)$ Đường thẳng $d$ đi qua $P = AN \\cap DM$ và song song với $AB, CD$; $b)$ $d // AB$",
+      "strategy_steps": [
+        "Ý a: Tìm điểm chung P = AN ∩ DM trong mặt phẳng (SAD), chỉ ra hai mặt phẳng lần lượt chứa hai đường thẳng song song AB và CD, suy ra giao tuyến d qua P và d // AB // CD.",
+        "Ý b: Khẳng định d // AB theo kết quả của định lí giao tuyến."
+      ],
+      "methods": [
+        {
+          "method_name": "Định lí ba đường giao tuyến / giao tuyến song song",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định giao tuyến d",
+              "sub_question": "a",
+              "step_description": "Tìm điểm chung P = AN ∩ DM và kết luận giao tuyến d qua P song song AB, CD",
+              "expected_outcome": "Đường thẳng $d$ qua $P$ và $d // AB // CD$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh d // AB",
+              "sub_question": "b",
+              "step_description": "Khẳng định d // AB dựa trên cách dựng và định lí",
+              "expected_outcome": "$d // AB$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không giải thích tại sao AN cắt DM (chúng cùng nằm trong tam giác SAD).",
+        "Quên trích dẫn tính chất hai mặt phẳng chứa hai đường thẳng song song."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B11_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 11: Hai đường thẳng song song",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-16-trang-59-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai đường thẳng song song",
+        "tứ diện ABCD",
+        "trung điểm",
+        "giao tuyến đôi một song song"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 11: Hai đường thẳng song song. Bài 4.16: Tứ diện ABCD, M, N, P, Q là trung điểm AB, BC, CD, DA. a) (ANP) ∩ (CMQ); b) (ANP) ∩ (ABD); c) (CMQ) ∩ (BCD); d) Chứng minh các giao tuyến đôi một song song."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ diện $ABCD$. Gọi $M, N, P, Q$ lần lượt là trung điểm của các cạnh $AB, BC, CD, DA$.\n$a)$ Xác định giao tuyến của hai mặt phẳng $(ANP)$ và $(CMQ)$.\n$b)$ Xác định giao tuyến của hai mặt phẳng $(ANP)$ và $(ABD)$.\n$c)$ Xác định giao tuyến của hai mặt phẳng $(CMQ)$ và $(BCD)$.\n$d)$ Chứng minh rằng các giao tuyến tìm được ở trên đôi một song song với nhau.",
+      "official_solution": "a) Trong mặt phẳng $(ABC)$, gọi $E = AN \\cap CM$. Vì $AN, CM$ là các đường trung tuyến của tam giác $ABC$ nên $E$ là trọng tâm của tam giác $ABC$.\nTrong mặt phẳng $(ACD)$, gọi $F = AP \\cap CQ$. Tương tự, $F$ là trọng tâm của tam giác $ACD$.\nKhi đó, đường thẳng $EF$ là giao tuyến của hai mặt phẳng $(ANP)$ và $(CMQ)$.\n\nb) Vì $E, F$ là trọng tâm tam giác $ABC, ACD$ nên $\\frac{AE}{AN} = \\frac{AF}{AP} = \\frac{2}{3}$.\nTheo định lí Thalès đảo trong tam giác $ANP$, ta có $EF // NP$.\nMặt khác, $NP$ là đường trung bình của tam giác $BCD$ nên $NP // BD$.\nDo đó $NP // BD$.\nHai mặt phẳng $(ANP)$ và $(ABD)$ có điểm chung $A$ và lần lượt chứa hai đường thẳng song song $NP$ và $BD$.\nVậy giao tuyến của $(ANP)$ và $(ABD)$ là đường thẳng $d_1$ đi qua $A$ và song song với $BD$ (và $NP$).\n\nc) Tương tự, $MQ$ là đường trung bình của tam giác $ABD$ nên $MQ // BD$.\nHai mặt phẳng $(CMQ)$ và $(BCD)$ có điểm chung $C$ và lần lượt chứa hai đường thẳng song song $MQ$ và $BD$.\nVậy giao tuyến của $(CMQ)$ và $(BCD)$ là đường thẳng $d_2$ đi qua $C$ và song song với $BD$ (và $MQ$).\n\nd) Ba giao tuyến tìm được là $EF$, $d_1$, $d_2$.\nVì $EF // BD$, $d_1 // BD$, $d_2 // BD$ nên ba giao tuyến này đôi một song song với nhau."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất trọng tâm, đường trung bình tam giác và định lí giao tuyến của hai mặt phẳng chứa hai đường thẳng song song.",
+      "final_answer": "$a)$ Đường thẳng $EF$; $b)$ Đường thẳng $d_1$ qua $A$ song song $BD$; $c)$ Đường thẳng $d_2$ qua $C$ song song $BD$; $d)$ Ba giao tuyến cùng song song với $BD$ nên đôi một song song",
+      "strategy_steps": [
+        "Ý a: Tìm E là giao điểm trung tuyến tam giác ABC, F là giao điểm trung tuyến tam giác ACD, kết luận giao tuyến EF.",
+        "Ý b: Chứng minh NP // BD, suy ra giao tuyến qua A song song BD.",
+        "Ý c: Chứng minh MQ // BD, suy ra giao tuyến qua C song song BD.",
+        "Ý d: Chỉ ra EF // BD, d_1 // BD, d_2 // BD nên chúng đôi một song song."
+      ],
+      "methods": [
+        {
+          "method_name": "Ứng dụng trọng tâm tam giác và định lí giao tuyến song song",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giao tuyến EF",
+              "sub_question": "a",
+              "step_description": "Xác định E, F là trọng tâm và kết luận giao tuyến EF",
+              "expected_outcome": "Đường thẳng $EF$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giao tuyến qua A",
+              "sub_question": "b",
+              "step_description": "Xác định giao tuyến là đường thẳng qua A song song BD",
+              "expected_outcome": "Đường thẳng qua $A$ song song với $BD$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giao tuyến qua C",
+              "sub_question": "c",
+              "step_description": "Xác định giao tuyến là đường thẳng qua C song song BD",
+              "expected_outcome": "Đường thẳng qua $C$ song song với $BD$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Chứng minh đôi một song song",
+              "sub_question": "d",
+              "step_description": "Chứng minh ba giao tuyến cùng song song với BD nên đôi một song song",
+              "expected_outcome": "Ba giao tuyến đôi một song song",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nhận ra tỉ số trọng tâm 2/3 để suy ra EF // NP.",
+        "Quên chứng minh đường trung bình NP // BD và MQ // BD."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B11_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 11: Hai đường thẳng song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-17-trang-59-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai đường thẳng song song",
+        "hình bình hành không đồng phẳng",
+        "đường trung bình tam giác",
+        "ba đường thẳng song song"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 11: Hai đường thẳng song song. Bài 4.17: Cho hai hình bình hành ABCD và ABEF không cùng nằm trong một mặt phẳng. G, H là giao điểm hai đường chéo. Chứng minh GH, CE, DF đôi một song song."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hai hình bình hành $ABCD$ và $ABEF$ không cùng nằm trong một mặt phẳng. Gọi $G, H$ lần lượt là giao điểm của hai đường chéo của hai hình bình hành đó. Chứng minh rằng ba đường thẳng $GH, CE, DF$ đôi một song song.",
+      "official_solution": "Vì $G$ là giao điểm hai đường chéo của hình bình hành $ABCD$ nên $G$ là trung điểm của $AC$ và $BD$.\nVì $H$ là giao điểm hai đường chéo của hình bình hành $ABEF$ nên $H$ là trung điểm của $AE$ và $BF$.\n- Xét tam giác $ACE$: $G$ là trung điểm của $AC$, $H$ là trung điểm của $AE$, nên $GH$ là đường trung bình của tam giác $ACE$.\nSuy ra $GH // CE$.\n- Xét tam giác $BDF$: $G$ là trung điểm của $BD$, $H$ là trung điểm của $BF$, nên $GH$ là đường trung bình của tam giác $BDF$.\nSuy ra $GH // DF$.\nTừ hai điều trên suy ra $CE // GH // DF$.\nVậy ba đường thẳng $GH, CE, DF$ đôi một song song với nhau."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất bắc cầu của quan hệ song song trong không gian và tính chất đường trung bình tam giác.",
+      "final_answer": "$GH // CE$ và $GH // DF$, suy ra $GH, CE, DF$ đôi một song song",
+      "strategy_steps": [
+        "Chứng minh G là trung điểm AC, H là trung điểm AE để suy ra GH là đường trung bình của tam giác ACE (GH // CE).",
+        "Chứng minh G là trung điểm BD, H là trung điểm BF để suy ra GH là đường trung bình của tam giác BDF (GH // DF).",
+        "Áp dụng tính chất bắc cầu kết luận ba đường thẳng đôi một song song."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng đường trung bình tam giác",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh GH // CE",
+              "step_description": "Chứng minh GH là đường trung bình tam giác ACE suy ra GH // CE",
+              "expected_outcome": "$GH // CE$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh GH // DF và kết luận",
+              "step_description": "Chứng minh GH là đường trung bình tam giác BDF suy ra GH // DF, kết luận ba đường đôi một song song",
+              "expected_outcome": "$GH // CE // DF$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm trung điểm của đường chéo này sang đường chéo khác.",
+        "Quên khẳng định hai hình bình hành không đồng phẳng để đảm bảo các đường thẳng phân biệt."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B11_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 11: Hai đường thẳng song song",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-18-trang-59-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai đường thẳng song song",
+        "hình chóp đáy hình thang",
+        "trọng tâm tam giác",
+        "giao tuyến song song"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 11: Hai đường thẳng song song. Bài 4.18: Hình chóp S.ABCD đáy hình thang (AB // CD). E, F là trọng tâm tam giác SAD, SBC. a) EF // MN // AB; b) Giao tuyến của (AEF) với các mặt; c) Giao tuyến song song với EF."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang ($AB // CD$). Gọi $E, F$ lần lượt là trọng tâm của các tam giác $SAD, SBC$.\n$a)$ Gọi $M, N$ lần lượt là trung điểm của các cạnh $AD, BC$. Chứng minh rằng $EF // MN$, từ đó suy ra $EF // AB$.\n$b)$ Xác định các giao tuyến của mặt phẳng $(AEF)$ với các mặt của hình chóp.\n$c)$ Trong các giao tuyến tìm được ở câu $b)$, giao tuyến nào song song với đường thẳng $EF$?",
+      "official_solution": "a) Trong tam giác $SAD$, $E$ là trọng tâm và $M$ là trung điểm của $AD$ nên $\\frac{SE}{SM} = \\frac{2}{3}$.\nTrong tam giác $SBC$, $F$ là trọng tâm và $N$ là trung điểm của $BC$ nên $\\frac{SF}{SN} = \\frac{2}{3}$.\nTrong tam giác $SMN$, ta có $\\frac{SE}{SM} = \\frac{SF}{SN} = \\frac{2}{3}$, theo định lí Thalès đảo suy ra $EF // MN$.\nVì $M, N$ lần lượt là trung điểm của hai cạnh bên $AD, BC$ của hình thang $ABCD$ nên $MN$ là đường trung bình của hình thang, suy ra $MN // AB // CD$.\nTừ đó suy ra $EF // AB$.\n\nb) Trong mặt phẳng $(SAD)$, tia $AE$ cắt cạnh $SD$ tại điểm $P$ (với $P$ là trung điểm của $SD$).\nTrong mặt phẳng $(ABCD)$, vì $E \\in AP \\subset (AEF)$ và $EF // AB$ nên $(AEF)$ chứa đường thẳng $AB$.\nTrong mặt phẳng $(SBC)$, qua $B$ vẽ đường thẳng đi qua trọng tâm $F$, cắt cạnh $SC$ tại điểm $Q$ (với $Q$ là trung điểm của $SC$).\nKhi đó, các giao tuyến của mặt phẳng $(AEF)$ với các mặt của hình chóp là:\n- Với mặt $(SAB)$: Giao tuyến là $AB$.\n- Với mặt $(ABCD)$: Giao tuyến là $AB$.\n- Với mặt $(SAD)$: Giao tuyến là $AP$.\n- Với mặt $(SBC)$: Giao tuyến là $BQ$.\n- Với mặt $(SCD)$: Giao tuyến là $PQ$.\n\nc) Vì $P, Q$ lần lượt là trung điểm của $SD, SC$ nên $PQ$ là đường trung bình của tam giác $SCD$, suy ra $PQ // CD$.\nVì $AB // CD$ và $EF // AB$ nên $PQ // EF$ và $AB // EF$.\nVậy có hai giao tuyến song song với đường thẳng $EF$ là $AB$ và $PQ$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lí Thalès đảo, đường trung bình hình thang và định lí giao tuyến của hai mặt phẳng chứa hai đường thẳng song song.",
+      "final_answer": "$a)$ $EF // MN // AB$; $b)$ Các giao tuyến: $AB, AP, PQ, QB$; $c)$ Hai giao tuyến song song với $EF$ là $AB$ và $PQ$",
+      "strategy_steps": [
+        "Ý a: Dùng tỉ số trọng tâm 2/3 chứng minh EF // MN, dùng đường trung bình hình thang chứng minh MN // AB.",
+        "Ý b: Kéo dài AE cắt SD tại P, BF cắt SC tại Q, chỉ ra thiết diện/giao tuyến gồm AB, AP, PQ, QB.",
+        "Ý c: Chứng minh PQ là đường trung bình tam giác SCD để suy ra PQ // CD // EF và kết luận hai giao tuyến AB, PQ song song EF."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng định lí Thalès và tính chất hình học không gian",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh EF // AB",
+              "sub_question": "a",
+              "step_description": "Chứng minh EF // MN theo Thalès đảo và MN // AB để suy ra EF // AB",
+              "expected_outcome": "$EF // MN // AB$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định các giao tuyến",
+              "sub_question": "b",
+              "step_description": "Xác định đúng các giao tuyến AB, AP, PQ, QB",
+              "expected_outcome": "Các đoạn giao tuyến: $AB, AP, PQ, QB$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giao tuyến song song EF",
+              "sub_question": "c",
+              "step_description": "Chỉ ra AB và PQ song song với EF",
+              "expected_outcome": "$AB$ và $PQ$ song song với $EF$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không giải thích tỉ số trọng tâm 2/3.",
+        "Nhầm lẫn điểm P và Q với trọng tâm E và F."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B11_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 11: Hai đường thẳng song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-19-trang-60-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai đường thẳng song song",
+        "tứ diện ABCD",
+        "định lí ba đường giao tuyến",
+        "song song hoặc đồng quy"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 11: Hai đường thẳng song song. Bài 4.19: Tứ diện ABCD. Mặt phẳng cắt AB, BC, CD, DA tại M, N, P, Q. Chứng minh: a) MN, PQ, AC đôi một song song hoặc đồng quy; b) MQ, NP, BD đôi một song song hoặc đồng quy."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ diện $ABCD$. Một mặt phẳng cắt bốn cạnh $AB, BC, CD, DA$ lần lượt tại các điểm $M, N, P, Q$.\n$a)$ Chứng minh rằng các đường thẳng $MN, PQ, AC$ đôi một song song hoặc đồng quy.\n$b)$ Chứng minh rằng các đường thẳng $MQ, NP, BD$ đôi một song song hoặc đồng quy.",
+      "official_solution": "a) Xét ba mặt phẳng $(ABC), (ACD)$ và $(MNPQ)$:\n- Ta có $(ABC) \\cap (ACD) = AC$;\n- $(ABC) \\cap (MNPQ) = MN$ (do $M \\in AB, N \\in BC$);\n- $(ACD) \\cap (MNPQ) = PQ$ (do $P \\in CD, Q \\in DA$).\nBa mặt phẳng trên đôi một cắt nhau theo ba giao tuyến là $AC, MN, PQ$.\nÁp dụng định lí về ba đường giao tuyến của ba mặt phẳng phân biệt, ta suy ra ba đường thẳng $MN, PQ, AC$ đôi một song song hoặc đồng quy.\n\nb) Xét ba mặt phẳng $(ABD), (BCD)$ và $(MNPQ)$:\n- Ta có $(ABD) \\cap (BCD) = BD$;\n- $(ABD) \\cap (MNPQ) = MQ$ (do $M \\in AB, Q \\in DA$);\n- $(BCD) \\cap (MNPQ) = NP$ (do $N \\in BC, P \\in CD$).\nBa mặt phẳng trên đôi một cắt nhau theo ba giao tuyến là $BD, MQ, NP$.\nÁp dụng định lí về ba đường giao tuyến của ba mặt phẳng phân biệt, ta suy ra ba đường thẳng $MQ, NP, BD$ đôi một song song hoặc đồng quy."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lí về ba đường giao tuyến: Nếu ba mặt phẳng đôi một cắt nhau theo ba giao tuyến phân biệt thì ba giao tuyến đó hoặc đôi một song song, hoặc đồng quy.",
+      "final_answer": "$a)$ $MN, PQ, AC$ đôi một song song hoặc đồng quy; $b)$ $MQ, NP, BD$ đôi một song song hoặc đồng quy",
+      "strategy_steps": [
+        "Ý a: Xác định ba giao tuyến của ba mặt phẳng (ABC), (ACD) và (MNPQ) là AC, MN, PQ và áp dụng định lí ba đường giao tuyến.",
+        "Ý b: Xác định ba giao tuyến của ba mặt phẳng (ABD), (BCD) và (MNPQ) là BD, MQ, NP và áp dụng định lí ba đường giao tuyến."
+      ],
+      "methods": [
+        {
+          "method_name": "Định lí ba đường giao tuyến",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh ý a",
+              "sub_question": "a",
+              "step_description": "Chỉ ra 3 giao tuyến AC, MN, PQ và áp dụng định lí ba đường giao tuyến",
+              "expected_outcome": "$MN, PQ, AC$ đôi một song song hoặc đồng quy",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh ý b",
+              "sub_question": "b",
+              "step_description": "Chỉ ra 3 giao tuyến BD, MQ, NP và áp dụng định lí ba đường giao tuyến",
+              "expected_outcome": "$MQ, NP, BD$ đôi một song song hoặc đồng quy",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Xác định sai giao tuyến giữa các mặt phẳng.",
+        "Quên nêu điều kiện ba mặt phẳng đôi một cắt nhau."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B11_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 11: Hai đường thẳng song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-20-trang-60-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai đường thẳng song song",
+        "chiếc thang dựa tường",
+        "đường chân tường",
+        "định lí ba đường giao tuyến"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 11: Hai đường thẳng song song. Bài 4.20: Chiếc thang hình chữ nhật dựa tường, hai đầu trên dựa tường, hai đầu dưới trên sàn. Giải thích vì sao hai đầu dưới cách đều đường chân tường."
+    },
+    "raw_data": {
+      "raw_problem": "Một chiếc thang được đặt sao cho hai đầu của chân thang dựa vào tường, hai đầu còn lại nằm trên sàn nhà (H.4.12). Biết rằng chiếc thang có dạng hình chữ nhật, hãy giải thích vì sao hai đầu của chân thang nằm trên sàn nhà lại cách đều đường chân tường.",
+      "official_solution": "Gọi mặt phẳng tường là $(P)$, mặt phẳng sàn nhà là $(Q)$, và mặt phẳng chiếc thang là $(R)$.\n- Giao tuyến của mặt phẳng tường $(P)$ và mặt phẳng sàn $(Q)$ là đường chân tường $d$.\n- Hai đầu trên của thang nằm trên tường tạo thành đường thẳng $a$ trên mặt phẳng $(P)$.\n- Hai đầu dưới của thang nằm trên sàn tạo thành đường thẳng $b$ trên mặt phẳng $(Q)$.\nVì chiếc thang có dạng hình chữ nhật nên hai cạnh đầu trên và đầu dưới song song với nhau: $a // b$.\nÁp dụng định lí về ba đường giao tuyến cho ba mặt phẳng $(P), (Q), (R)$:\nVì giao tuyến $a$ và $b$ song song với nhau nên giao tuyến thứ ba $d$ (đường chân tường) cũng phải song song với $a$ và $b$.\nVì đường thẳng $b$ (nối hai đầu chân thang dưới sàn) song song với đường chân tường $d$ nên mọi điểm trên đường thẳng $b$, trong đó có hai đầu của chân thang, đều cách đều đường chân tường."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng định lí ba đường giao tuyến giải thích tính chất khoảng cách đều trong thực tế.",
+      "final_answer": "Đường nối hai đầu chân thang song song với đường chân tường nên hai đầu chân thang cách đều đường chân tường",
+      "strategy_steps": [
+        "Mô hình hóa ba mặt phẳng: mặt tường, mặt sàn và mặt phẳng chiếc thang.",
+        "Chỉ ra hai cạnh thang song song a // b, từ đó suy ra đường chân tường d // b theo định lí ba đường giao tuyến.",
+        "Kết luận hai đầu chân thang nằm trên đường thẳng song song với chân tường nên cách đều chân tường."
+      ],
+      "methods": [
+        {
+          "method_name": "Ứng dụng định lí ba đường giao tuyến",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Mô hình hóa ba mặt phẳng và giao tuyến",
+              "step_description": "Xác định 3 mặt phẳng và các giao tuyến a, b, d",
+              "expected_outcome": "Xác định đúng ba mặt phẳng và các giao tuyến",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh song song và kết luận",
+              "step_description": "Chứng minh đường nối chân thang song song đường chân tường và kết luận cách đều",
+              "expected_outcome": "Đường nối hai chân thang song song đường chân tường nên cách đều",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không áp dụng định lí ba đường giao tuyến mà chỉ suy đoán bằng trực giác.",
+        "Quên tính chất hai đường thẳng song song thì cách đều nhau."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B11_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 11: Hai đường thẳng song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-21-trang-60-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hai đường thẳng song song",
+        "gấp giấy",
+        "nếp gấp song song hai mép",
+        "giao tuyến hai mặt phẳng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 11: Hai đường thẳng song song. Bài 4.21: Gấp tờ giấy hình chữ nhật sao cho hai mép song song. Giải thích vì sao đường nếp gấp luôn song song với hai mép tờ giấy."
+    },
+    "raw_data": {
+      "raw_problem": "Bạn Hà lấy một tờ giấy hình chữ nhật và gấp tờ giấy sao cho hai mép của tờ giấy song song với nhau (H.4.13). Hà thấy rằng dù gấp thế nào thì đường nếp gấp vẫn luôn song song với hai mép của tờ giấy. Hãy giải thích vì sao.",
+      "official_solution": "Khi gấp tờ giấy, hai phần của tờ giấy tạo thành hai mặt phẳng phân biệt $(P)$ và $(Q)$.\nĐường nếp gấp chính là giao tuyến $d$ của hai mặt phẳng $(P)$ và $(Q)$.\nHai mép của tờ giấy lần lượt nằm trên hai mặt phẳng $(P)$ và $(Q)$. Theo giả thiết, hai mép giấy này luôn song song với nhau.\nTheo định lí về giao tuyến của hai mặt phẳng: \"Nếu hai mặt phẳng phân biệt lần lượt chứa hai đường thẳng song song thì giao tuyến của chúng (nếu có) cũng song song với hai đường thẳng đó (hoặc trùng với một trong hai đường thẳng đó)\".\nDo đường nếp gấp không trùng với hai mép giấy, nên đường nếp gấp luôn song song với cả hai mép của tờ giấy."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lí về giao tuyến của hai mặt phẳng lần lượt chứa hai đường thẳng song song.",
+      "final_answer": "Đường nếp gấp là giao tuyến của hai mặt phẳng chứa hai mép giấy song song nên nếp gấp luôn song song với hai mép",
+      "strategy_steps": [
+        "Coi hai phần gấp của tờ giấy là hai mặt phẳng phân biệt.",
+        "Chỉ ra đường nếp gấp là giao tuyến của hai mặt phẳng đó.",
+        "Áp dụng định lí giao tuyến của hai mặt phẳng chứa hai đường thẳng song song để suy ra nếp gấp song song với hai mép giấy."
+      ],
+      "methods": [
+        {
+          "method_name": "Định lí giao tuyến của hai mặt phẳng chứa hai đường thẳng song song",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Mô hình hóa hai mặt phẳng và nếp gấp",
+              "step_description": "Chỉ ra hai nửa tờ giấy là hai mặt phẳng và nếp gấp là giao tuyến",
+              "expected_outcome": "Xác định hai mặt phẳng và giao tuyến là nếp gấp",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Áp dụng định lí và kết luận",
+              "step_description": "Áp dụng định lí giao tuyến song song kết luận nếp gấp song song hai mép",
+              "expected_outcome": "Nếp gấp song song với hai mép giấy",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nêu định lí về giao tuyến của hai mặt phẳng chứa hai đường thẳng song song.",
+        "Giải thích chỉ bằng cảm giác gấp giấy phẳng."
+      ]
+    }
+  }
+]

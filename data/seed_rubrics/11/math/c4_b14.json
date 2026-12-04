@@ -1,0 +1,439 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B14_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 14: Phép chiếu song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-41-trang-71-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình lăng trụ tam giác",
+        "phép chiếu song song",
+        "phương chiếu",
+        "tính chất phép chiếu song song",
+        "tỉ số đoạn thẳng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 14: Phép chiếu song song. Bài 4.41: Hình lăng trụ tam giác ABC.A'B'C'. M thuộc BC sao cho MB = 2MC. a) Xác định hình chiếu M' của M lên mp(A'B'C') theo phương AA'. b) Chứng minh M'B' = 2M'C'."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $M$ là điểm thuộc cạnh $BC$ sao cho $MB = 2MC$.\n$a)$ Xác định hình chiếu $M'$ của $M$ qua phép chiếu song song lên mặt phẳng $(A'B'C')$ theo phương $AA'$.\n$b)$ Chứng minh rằng $M'B' = 2M'C'$.",
+      "official_solution": "a) Trong mặt phẳng $(BCC'B')$ vẽ $MM' // BB'$ ($M' \\in B'C'$).\nVì $AA' // BB'$ (do $ABC.A'B'C'$ là hình lăng trụ) nên $MM' // AA'$.\nDo vậy, $M'$ là hình chiếu của $M$ qua phép chiếu song song lên mặt phẳng $(A'B'C')$ theo phương $AA'$.\n\nb) Vì $AA' // BB' // CC'$ nên $B', C'$ lần lượt là hình chiếu của $B, C$ lên mặt phẳng $(A'B'C')$ theo phương chiếu $AA'$.\nTheo tính chất của phép chiếu song song suy ra $\\frac{M'B'}{M'C'} = \\frac{MB}{MC} = 2$, suy ra $M'B' = 2M'C'$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa hình chiếu song song và tính chất bảo toàn tỉ số đoạn thẳng của phép chiếu song song.",
+      "final_answer": "$a)$ Điểm $M' \\in B'C'$ sao cho $MM' // BB'$; $b)$ $M'B' = 2M'C'$",
+      "strategy_steps": [
+        "Ý a: Trong mp(BCC'B') kẻ MM' // BB' cắt B'C' tại M', suy ra MM' // AA' nên M' là hình chiếu của M.",
+        "Ý b: Nhận xét B', C' là hình chiếu của B, C theo phương AA', áp dụng tính chất bảo toàn tỉ số suy ra M'B' = 2M'C'."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng định nghĩa và tính chất phép chiếu song song",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định hình chiếu M'",
+              "sub_question": "a",
+              "step_description": "Vẽ MM' // BB' trong mp(BCC'B'), suy ra MM' // AA' và M' thuộc (A'B'C')",
+              "expected_outcome": "$M'$ là hình chiếu của $M$ lên mặt phẳng $(A'B'C')$ theo phương $AA'$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh M'B' = 2M'C'",
+              "sub_question": "b",
+              "step_description": "Sử dụng tính chất bảo toàn tỉ số đoạn thẳng của phép chiếu song song: M'B'/M'C' = MB/MC = 2",
+              "expected_outcome": "$M'B' = 2M'C'$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không chỉ ra đường thẳng MM' song song với phương chiếu AA'.",
+        "Quên nêu B' và C' là hình chiếu song song của B và C."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B14_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 14: Phép chiếu song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-42-trang-71-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình lăng trụ tứ giác",
+        "giao điểm hai đường chéo",
+        "phép chiếu song song",
+        "tính chất thẳng hàng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 14: Phép chiếu song song. Bài 4.42: Hình lăng trụ tứ giác ABCD.A'B'C'D'. O = AC giao BD. O' là hình chiếu của O lên mp(A'B'C'D') theo phương AA'. Chứng minh O' là giao điểm của A'C' và B'D'."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình lăng trụ tứ giác $ABCD.A'B'C'D'$. Gọi $O$ là giao điểm của $AC$ và $BD$. Gọi $O'$ là hình chiếu của $O$ qua phép chiếu song song lên mặt phẳng $(A'B'C'D')$ theo phương $AA'$. Chứng minh rằng $O'$ là giao điểm của $A'C'$ và $B'D'$.",
+      "official_solution": "Vì $ABCD.A'B'C'D'$ là hình lăng trụ tứ giác nên $AA' // BB' // CC' // DD'$.\nDo đó, qua phép chiếu song song lên mặt phẳng $(A'B'C'D')$ theo phương $AA'$, các điểm $A, B, C, D, O$ lần lượt có hình chiếu là $A', B', C', D', O'$.\nVì phép chiếu song song bảo toàn tính thẳng hàng của các điểm và $O$ nằm giữa $A$ và $C$ nên $O'$ nằm giữa $A'$ và $C'$ (do đó $O' \\in A'C'$).\nTương tự, vì $O$ nằm giữa $B$ và $D$ nên $O'$ nằm giữa $B'$ và $D'$ (do đó $O' \\in B'D'$).\nVậy $O'$ là giao điểm của $A'C'$ và $B'D'$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất của phép chiếu song song: bảo toàn tính thẳng hàng và thứ tự của các điểm.",
+      "final_answer": "$O'$ là giao điểm của $A'C'$ và $B'D'$",
+      "strategy_steps": [
+        "Xác định hình chiếu của các điểm A, B, C, D qua phép chiếu theo phương AA'.",
+        "Áp dụng tính chất bảo toàn tính thẳng hàng suy ra O' thuộc A'C' và O' thuộc B'D'."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tính chất bảo toàn tính thẳng hàng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định hình chiếu các đỉnh",
+              "step_description": "Chỉ ra hình chiếu của A, B, C, D theo phương AA' lên (A'B'C'D') lần lượt là A', B', C', D'",
+              "expected_outcome": "Hình chiếu của $A, B, C, D$ là $A', B', C', D'$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh O' là giao điểm của A'C' và B'D'",
+              "step_description": "Do O thuộc AC nên O' thuộc A'C'; do O thuộc BD nên O' thuộc B'D', kết luận O' là giao điểm",
+              "expected_outcome": "$O' = A'C' \\cap B'D'$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nêu lý do vì sao hình chiếu của C và D theo phương AA' lần lượt là C' và D'.",
+        "Không nhắc lại tính chất bảo toàn tính thẳng hàng của phép chiếu song song."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B14_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 14: Phép chiếu song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-43-trang-71-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình chóp S.ABCD",
+        "giao tuyến",
+        "phép chiếu song song",
+        "hình chiếu của điểm"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 14: Phép chiếu song song. Bài 4.43: Hình chóp S.ABCD đáy không là hình thang. a) Xác định giao tuyến của (SAB) và (SCD). b) Xác định hình chiếu của A qua phép chiếu song song lên mp(SCD) theo phương SB."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ không là hình thang.\n$a)$ Xác định giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$.\n$b)$ Xác định hình chiếu của điểm $A$ qua phép chiếu song song lên mặt phẳng $(SCD)$ theo phương $SB$.",
+      "official_solution": "a) Trong mặt phẳng $(ABCD)$, gọi $E$ là giao điểm của $AB$ và $CD$.\nKhi đó $E$ là một điểm chung của hai mặt phẳng $(SAB)$ và $(SCD)$.\nLại có $S$ là một điểm chung của hai mặt phẳng $(SAB)$ và $(SCD)$.\nVậy $SE$ là giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$.\n\nb) Trong mặt phẳng $(SAB)$, vẽ đường thẳng qua $A$ và song song với $SB$ cắt $SE$ tại $A'$.\nTa có $AA' // SB$ và $A' \\in SE \\subset (SCD)$.\nKhi đó $A'$ là hình chiếu của điểm $A$ qua phép chiếu song song lên mặt phẳng $(SCD)$ theo phương $SB$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tìm giao tuyến của hai mặt phẳng và xác định hình chiếu song song của điểm lên mặt phẳng.",
+      "final_answer": "$a)$ Giao tuyến là đường thẳng $SE$ (với $E = AB \\cap CD$); $b)$ Điểm $A'$ là giao điểm của đường thẳng qua $A$ song song với $SB$ và đường thẳng $SE$",
+      "strategy_steps": [
+        "Ý a: Tìm giao điểm E của AB và CD trong đáy, kết luận giao tuyến là SE.",
+        "Ý b: Trong mp(SAB), kẻ đường thẳng qua A song song với SB cắt SE tại A', chỉ ra A' thuộc (SCD) nên A' là hình chiếu cần tìm."
+      ],
+      "methods": [
+        {
+          "method_name": "Xác định giao tuyến và hình chiếu song song",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định giao tuyến SE",
+              "sub_question": "a",
+              "step_description": "Tìm E = AB giao CD trong mp(ABCD), kết luận (SAB) giao (SCD) = SE",
+              "expected_outcome": "Giao tuyến của $(SAB)$ và $(SCD)$ là $SE$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định hình chiếu A'",
+              "sub_question": "b",
+              "step_description": "Kẻ qua A đường thẳng song song SB trong mp(SAB) cắt SE tại A', kết luận A' là hình chiếu của A",
+              "expected_outcome": "$A'$ là hình chiếu của $A$ lên $(SCD)$ theo phương $SB$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nêu rõ điều kiện AB và CD cắt nhau do ABCD không phải là hình thang.",
+        "Kẻ đường song song với SB nhưng không chú ý mặt phẳng chứa nó."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B14_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 14: Phép chiếu song song",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-44-trang-71-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tứ diện ABCD",
+        "trung điểm",
+        "phép chiếu song song",
+        "hình bình hành",
+        "phương chiếu MN"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 14: Phép chiếu song song. Bài 4.44: Tứ diện ABCD, M, N trung điểm AB, CD. Phép chiếu lên (P) theo phương MN. a) Chứng minh M' và N' trùng nhau. b) Chứng minh A', B', C', D' là bốn đỉnh của hình bình hành."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ diện $ABCD$. Gọi $M, N$ lần lượt là trung điểm của các cạnh $AB, CD$ và $(P)$ là mặt phẳng cố định không song song với $MN$. Gọi $A', B', C', D', M', N'$ lần lượt là hình chiếu của $A, B, C, D, M, N$ qua phép chiếu lên mặt phẳng $(P)$ theo phương $MN$.\n$a)$ Chứng minh rằng hai điểm $M'$ và $N'$ trùng nhau.\n$b)$ Chứng minh rằng bốn điểm $A', B', C', D'$ là bốn đỉnh của một hình bình hành.",
+      "official_solution": "a) Vì đường thẳng $MN$ là phương chiếu nên đường thẳng chiếu đi qua $M$ và đường thẳng chiếu đi qua $N$ đều trùng với $MN$. Do đó hình chiếu $M'$ của $M$ trùng với hình chiếu $N'$ của $N$.\n\nb) Vì $M$ là trung điểm của $AB$ nên theo tính chất của phép chiếu song song suy ra hình chiếu $M'$ là trung điểm của $A'B'$.\nTương tự, vì $N$ là trung điểm của $CD$ nên hình chiếu $N'$ là trung điểm của $C'D'$.\nVì $M'$ trùng $N'$ nên hai đoạn thẳng $A'B'$ và $C'D'$ có chung trung điểm, hay tứ giác có bốn đỉnh $A', D', B', C'$ có hai đường chéo cắt nhau tại trung điểm mỗi đường.\nSuy ra bốn điểm $A', B', C', D'$ là bốn đỉnh của một hình bình hành."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất của phép chiếu song song: các điểm cùng thuộc đường thẳng phương chiếu có hình chiếu trùng nhau, phép chiếu bảo toàn trung điểm đoạn thẳng.",
+      "final_answer": "$a)$ $M' \\equiv N'$; $b)$ $A', B', C', D'$ là bốn đỉnh của một hình bình hành",
+      "strategy_steps": [
+        "Ý a: Vì MN là phương chiếu nên hình chiếu của M và N trên (P) là cùng một giao điểm của MN với (P).",
+        "Ý b: Do tính chất bảo toàn trung điểm, M' là trung điểm A'B' và N' là trung điểm C'D'. Do M' trùng N' nên A'B' và C'D' cắt nhau tại trung điểm, suy ra hình bình hành."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng tính chất bảo toàn của phép chiếu song song",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh M' trùng N'",
+              "sub_question": "a",
+              "step_description": "Chỉ ra đường thẳng chiếu qua M và qua N trùng với phương chiếu MN, cắt (P) tại một điểm duy nhất nên M' trùng N'",
+              "expected_outcome": "$M' \\equiv N'$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh bốn đỉnh tạo thành hình bình hành",
+              "sub_question": "b",
+              "step_description": "Chỉ ra M' là trung điểm A'B', N' là trung điểm C'D', kết hợp M' trùng N' suy ra hai đoạn cắt nhau tại trung điểm mỗi đường, kết luận hình bình hành",
+              "expected_outcome": "$A', B', C', D'$ là bốn đỉnh của một hình bình hành",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ghi nhầm M' là trung điểm của AB thay vì A'B'.",
+        "Không giải thích rõ vì sao hai điểm trên phương chiếu có hình chiếu trùng nhau."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B14_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 14: Phép chiếu song song",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-45-trang-71-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "vẽ hình biểu diễn",
+        "hình chóp S.ABCD",
+        "đáy hình vuông",
+        "hình bình hành",
+        "nét đứt nét liền"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 14: Phép chiếu song song. Bài 4.45: Vẽ hình biểu diễn của hình chóp S.ABCD có đáy ABCD là hình vuông."
+    },
+    "raw_data": {
+      "raw_problem": "Vẽ hình biểu diễn của hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông.",
+      "official_solution": "Hình chóp $S.ABCD$ có các mặt bên là các hình tam giác nên hình biểu diễn của nó cũng có các mặt bên là hình tam giác, đáy $ABCD$ là hình vuông nên hình biểu diễn của đáy $ABCD$ là một hình bình hành.\nTừ đó ta vẽ được hình biểu diễn của hình chóp $S.ABCD$ như sau:\n- Vẽ hình bình hành $ABCD$ làm đáy (cạnh khuất vẽ nét đứt).\n- Lấy điểm $S$ ngoài mặt phẳng đáy.\n- Nối $S$ với các đỉnh $A, B, C, D$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc vẽ hình biểu diễn của một hình không gian: hình vuông được biểu diễn bằng hình bình hành, đường nhìn thấy vẽ nét liền, đường bị che khuất vẽ nét đứt.",
+      "final_answer": "Hình biểu diễn của hình chóp $S.ABCD$ với đáy là hình bình hành $ABCD$, đỉnh $S$ nằm ngoài đáy và các cạnh khuất vẽ nét đứt",
+      "strategy_steps": [
+        "Biểu diễn đáy hình vuông ABCD bằng một hình bình hành.",
+        "Lấy đỉnh S phía trên đáy, nối S với A, B, C, D và quy ước nét liền nét đứt."
+      ],
+      "methods": [
+        {
+          "method_name": "Quy tắc biểu diễn hình không gian",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Biểu diễn đáy hình vuông",
+              "step_description": "Nêu rõ đáy hình vuông được biểu diễn bằng hình bình hành",
+              "expected_outcome": "Đáy biểu diễn bằng hình bình hành",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Biểu diễn các mặt bên và nét vẽ",
+              "step_description": "Biểu diễn các mặt bên bằng các tam giác nối từ S xuống đáy, thể hiện đúng nét đứt cho cạnh khuất và nét liền cho cạnh nhìn thấy",
+              "expected_outcome": "Hình biểu diễn hoàn chỉnh của hình chóp $S.ABCD$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Vẽ đáy bằng hình vuông thay vì hình bình hành.",
+        "Vẽ tất cả các cạnh bằng nét liền mà không phân biệt cạnh khuất nét đứt."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B14_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 14: Phép chiếu song song",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-46-trang-71-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình biểu diễn",
+        "hình lăng trụ tứ giác",
+        "đáy hình thang",
+        "hình bình hành mặt bên"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 14: Phép chiếu song song. Bài 4.46: Trong các hình sau, hình nào là hình biểu diễn của hình lăng trụ tứ giác có hai đáy là hình thang? (Hình 4.31a, 4.31b, 4.31c)."
+    },
+    "raw_data": {
+      "raw_problem": "Trong các hình sau, hình nào là hình biểu diễn của hình lăng trụ tứ giác có hai đáy là hình thang?\n(Đề bài cho ba hình vẽ: Hình 4.31a, Hình 4.31b, Hình 4.31c).",
+      "official_solution": "Hình lăng trụ là một đa diện gồm có hai đáy là hai đa giác bằng nhau và nằm trên hai mặt phẳng song song, các mặt bên là hình bình hành, các cạnh bên song song và bằng nhau.\nDo đó, ta loại Hình 4.31a), Hình 4.31b) do các mặt bên không phải hình bình hành (các cạnh bên không song song).\nVậy Hình 4.31c) là hình biểu diễn của hình lăng trụ tứ giác có hai đáy là hình thang."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất hình biểu diễn của hình lăng trụ: hai đáy là hai đa giác đồng dạng bằng nhau, các mặt bên là hình bình hành, các cạnh bên song song.",
+      "final_answer": "Hình 4.31c) là hình biểu diễn của hình lăng trụ tứ giác có hai đáy là hình thang",
+      "strategy_steps": [
+        "Nêu đặc điểm hình biểu diễn của hình lăng trụ (mặt bên phải là hình bình hành, các cạnh bên song song).",
+        "Loại bỏ các hình không thỏa mãn tính chất cạnh bên song song và chọn hình thỏa mãn."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích tính chất hình lăng trụ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Nêu tiêu chuẩn hình biểu diễn lăng trụ",
+              "step_description": "Nêu rõ hình lăng trụ có các mặt bên là hình bình hành, các cạnh bên song song và bằng nhau",
+              "expected_outcome": "Nắm vững tiêu chuẩn hình lăng trụ",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Loại trừ và kết luận",
+              "step_description": "Loại hình 4.31a và 4.31b vì mặt bên không là hình bình hành; kết luận hình 4.31c đúng",
+              "expected_outcome": "Hình 4.31c) là hình biểu diễn của hình lăng trụ",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa hình lăng trụ và hình chóp cụt.",
+        "Không giải thích lý do loại trừ hai hình còn lại."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B14_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 14: Phép chiếu song song",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-47-trang-71-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "ba chiếc gậy thẳng",
+        "phép chiếu song song",
+        "mặt sàn",
+        "bảo toàn tính thẳng hàng",
+        "ứng dụng thực tế"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 14: Phép chiếu song song. Bài 4.47: Ba chiếc gậy thẳng tựa vào tường song song với nhau. Giải thích vì sao nếu ba đầu gậy trên tường thẳng hàng thì ba đầu gậy trên mặt sàn cũng thẳng hàng."
+    },
+    "raw_data": {
+      "raw_problem": "Ba chiếc gậy thẳng được đặt dựa vào tường và đôi một song song với nhau (H.4.32). Giải thích vì sao nếu ba đầu gậy trên tường thẳng hàng thì ba đầu gậy trên mặt sàn cũng thẳng hàng.",
+      "official_solution": "Gọi $d$ là đường thẳng song song với ba chiếc gậy và $(P)$ là mặt sàn.\nKhi đó ba đầu gậy trên sàn chính là hình chiếu của ba đầu gậy trên tường qua phép chiếu lên mặt phẳng $(P)$ theo phương $d$.\nVì phép chiếu song song bảo toàn tính thẳng hàng của các điểm nên nếu ba đầu gậy trên tường thẳng hàng thì ba đầu gậy trên sàn cũng thẳng hàng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng thực tế của phép chiếu song song: phép chiếu song song bảo toàn tính thẳng hàng của các điểm.",
+      "final_answer": "Ba đầu gậy trên sàn là hình chiếu song song của ba đầu gậy trên tường; vì phép chiếu song song bảo toàn tính thẳng hàng nên ba đầu gậy trên sàn cũng thẳng hàng",
+      "strategy_steps": [
+        "Mô hình hóa bài toán: xác định mặt phẳng chiếu là sàn nhà và phương chiếu là phương song song với ba gậy.",
+        "Áp dụng tính chất bảo toàn tính thẳng hàng của phép chiếu song song để kết luận."
+      ],
+      "methods": [
+        {
+          "method_name": "Mô hình hóa bằng phép chiếu song song",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định phép chiếu song song tương ứng",
+              "step_description": "Xác định mặt sàn là mặt phẳng chiếu, phương các gậy là phương chiếu",
+              "expected_outcome": "Ba đầu gậy trên sàn là hình chiếu của ba đầu gậy trên tường",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Áp dụng tính chất thẳng hàng",
+              "step_description": "Sử dụng tính chất bảo toàn tính thẳng hàng của phép chiếu song song để suy ra kết luận",
+              "expected_outcome": "Nếu ba đầu gậy trên tường thẳng hàng thì ba đầu gậy trên sàn thẳng hàng",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nêu rõ mặt phẳng chiếu và phương chiếu.",
+        "Giải thích chung chung mà không dẫn ra tính chất của phép chiếu song song."
+      ]
+    }
+  }
+]

@@ -1,0 +1,779 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B10_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 10: Đường thẳng và mặt phẳng trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-1-trang-55-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình học không gian",
+        "giao tuyến hai mặt phẳng",
+        "hình chóp",
+        "đường thẳng và mặt phẳng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 10: Đường thẳng và mặt phẳng trong không gian. Bài 4.1: Cho hình chóp S.ABCD, O là giao AC và BD, M thuộc SC. a) Xác định giao tuyến của (AMO) và (SCD); b) Xác định giao tuyến của (BMO) và (SCD)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABCD$. Gọi $O$ là giao điểm của $AC$ và $BD$ và gọi $M$ là một điểm bất kì thuộc cạnh $SC$.\n$a)$ Xác định giao tuyến của hai mặt phẳng $(AMO)$ và $(SCD)$.\n$b)$ Xác định giao tuyến của hai mặt phẳng $(BMO)$ và $(SCD)$.",
+      "official_solution": "a) Ta có $O$ là giao điểm của $AC$ và $BD$ nên đường thẳng $AO$ trùng với đường thẳng $AC$.\nDo đó $C \\in AO \\subset (AMO)$ và $C \\in CD \\subset (SCD)$, suy ra $C \\in (AMO) \\cap (SCD)$.\nLại có $M \\in SC \\subset (SCD)$ và $M \\in (AMO)$, suy ra $M \\in (AMO) \\cap (SCD)$.\nVậy giao tuyến của hai mặt phẳng $(AMO)$ và $(SCD)$ là đường thẳng $MC$ (chính là đường thẳng $SC$).\n\nb) Đường thẳng $BO$ cắt $CD$ tại $D$ (vì $O \\in BD$), do đó $D \\in BO \\subset (BMO)$ và $D \\in CD \\subset (SCD)$, suy ra $D \\in (BMO) \\cap (SCD)$.\nLại có $M \\in SC \\subset (SCD)$ và $M \\in (BMO)$, suy ra $M \\in (BMO) \\cap (SCD)$.\nVậy giao tuyến của hai mặt phẳng $(BMO)$ và $(SCD)$ là đường thẳng $DM$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tìm giao tuyến của hai mặt phẳng bằng cách xác định hai điểm chung phân biệt.",
+      "final_answer": "$a)$ Đường thẳng $SC$ (hay $MC$); $b)$ Đường thẳng $DM$",
+      "strategy_steps": [
+        "Ý a: Chỉ ra C và M là hai điểm chung phân biệt của (AMO) và (SCD), kết luận giao tuyến là đường thẳng SC.",
+        "Ý b: Chỉ ra D và M là hai điểm chung phân biệt của (BMO) và (SCD), kết luận giao tuyến là đường thẳng DM."
+      ],
+      "methods": [
+        {
+          "method_name": "Tìm hai điểm chung của hai mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giao tuyến ý a",
+              "sub_question": "a",
+              "step_description": "Chỉ ra C và M là điểm chung và kết luận giao tuyến là đường thẳng SC",
+              "expected_outcome": "Đường thẳng $SC$ (hoặc $MC$)",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giao tuyến ý b",
+              "sub_question": "b",
+              "step_description": "Chỉ ra D và M là điểm chung và kết luận giao tuyến là đường thẳng DM",
+              "expected_outcome": "Đường thẳng $DM$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nhận ra ba điểm A, O, C thẳng hàng nên không thấy C thuộc (AMO).",
+        "Nhầm lẫn điểm chung dẫn đến kết luận sai tên giao tuyến."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B10_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 10: Đường thẳng và mặt phẳng trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-2-trang-55-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình học không gian",
+        "hình chóp đáy hình bình hành",
+        "giao tuyến hai mặt phẳng",
+        "điểm chung đáy"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 10: Đường thẳng và mặt phẳng trong không gian. Bài 4.2: Hình chóp S.ABCD đáy hình bình hành, M, N là trung điểm BC, CD. Tìm giao tuyến: a) (SAM) và (SCD); b) (SBN) và (SAD); c) (SAM) và (SBN)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M, N$ lần lượt là trung điểm của các cạnh $BC, CD$.\n$a)$ Xác định giao tuyến của hai mặt phẳng $(SAM)$ và $(SCD)$.\n$b)$ Xác định giao tuyến của hai mặt phẳng $(SBN)$ và $(SAD)$.\n$c)$ Xác định giao tuyến của hai mặt phẳng $(SAM)$ và $(SBN)$.",
+      "official_solution": "a) Ta thấy điểm $S$ là điểm chung thứ nhất của hai mặt phẳng $(SAM)$ và $(SCD)$.\nTrong mặt phẳng $(ABCD)$, $AM$ không song song với $CD$, gọi $P = AM \\cap CD$.\nVì $P \\in AM \\subset (SAM)$ và $P \\in CD \\subset (SCD)$ nên $P$ là điểm chung thứ hai.\nVậy giao tuyến của $(SAM)$ và $(SCD)$ là đường thẳng $SP$.\n\nb) Điểm $S$ là điểm chung thứ nhất của $(SBN)$ và $(SAD)$.\nTrong mặt phẳng $(ABCD)$, $BN$ không song song với $AD$, gọi $Q = BN \\cap AD$.\nVì $Q \\in BN \\subset (SBN)$ và $Q \\in AD \\subset (SAD)$ nên $Q$ là điểm chung thứ hai.\nVậy giao tuyến của $(SBN)$ và $(SAD)$ là đường thẳng $SQ$.\n\nc) Điểm $S$ là điểm chung thứ nhất của $(SAM)$ và $(SBN)$.\nTrong mặt phẳng $(ABCD)$, gọi $R = AM \\cap BN$.\nVì $R \\in AM \\subset (SAM)$ và $R \\in BN \\subset (SBN)$ nên $R$ là điểm chung thứ hai.\nVậy giao tuyến của $(SAM)$ và $(SBN)$ là đường thẳng $SR$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp tìm giao tuyến của hai mặt phẳng đi qua đỉnh hình chóp và hai đường thẳng cắt nhau ở đáy.",
+      "final_answer": "$a)$ Đường thẳng $SP$ (với $P = AM \\cap CD$); $b)$ Đường thẳng $SQ$ (với $Q = BN \\cap AD$); $c)$ Đường thẳng $SR$ (với $R = AM \\cap BN$)",
+      "strategy_steps": [
+        "Ý a: Tìm điểm chung S và kéo dài AM cắt CD tại P ở đáy để có giao tuyến SP.",
+        "Ý b: Tìm điểm chung S và kéo dài BN cắt AD tại Q ở đáy để có giao tuyến SQ.",
+        "Ý c: Tìm điểm chung S và tìm giao điểm R của AM và BN ở đáy để có giao tuyến SR."
+      ],
+      "methods": [
+        {
+          "method_name": "Xác định đỉnh chung và giao điểm hai đường thẳng cùng thuộc mặt đáy",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giao tuyến ý a",
+              "sub_question": "a",
+              "step_description": "Gọi P = AM ∩ CD và kết luận giao tuyến là SP",
+              "expected_outcome": "Đường thẳng $SP$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giao tuyến ý b",
+              "sub_question": "b",
+              "step_description": "Gọi Q = BN ∩ AD và kết luận giao tuyến là SQ",
+              "expected_outcome": "Đường thẳng $SQ$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giao tuyến ý c",
+              "sub_question": "c",
+              "step_description": "Gọi R = AM ∩ BN và kết luận giao tuyến là SR",
+              "expected_outcome": "Đường thẳng $SR$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ nêu một điểm chung S mà không tìm điểm chung thứ hai dưới mặt đáy ABCD.",
+        "Không nêu rõ hai đường thẳng cắt nhau nằm trong cùng mặt phẳng nào."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B10_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 10: Đường thẳng và mặt phẳng trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-3-trang-55-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình học không gian",
+        "tứ diện ABCD",
+        "giao tuyến hai mặt phẳng",
+        "(MNP) và (BCD)"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 10: Đường thẳng và mặt phẳng trong không gian. Bài 4.3: Cho tứ diện ABCD. M, N là trung điểm AB, AC. P thuộc AD sao cho AP = 2DP. Xác định giao tuyến của (MNP) và (BCD)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ diện $ABCD$. Gọi $M, N$ lần lượt là trung điểm của các cạnh $AB, AC$. Gọi $P$ là điểm thuộc cạnh $AD$ sao cho $AP = 2DP$. Xác định giao tuyến của hai mặt phẳng $(MNP)$ và $(BCD)$.",
+      "official_solution": "Trong mặt phẳng $(ABD)$, vì $\\frac{AM}{AB} = \\frac{1}{2}$ và $\\frac{AP}{AD} = \\frac{2}{3} \\ne \\frac{1}{2}$ nên $MP$ không song song với $BD$.\nGọi $E = MP \\cap BD$.\nKhi đó $E \\in MP \\subset (MNP)$ và $E \\in BD \\subset (BCD)$, suy ra $E \\in (MNP) \\cap (BCD)$.\nTrong mặt phẳng $(ACD)$, vì $\\frac{AN}{AC} = \\frac{1}{2} \\ne \\frac{AP}{AD} = \\frac{2}{3}$ nên $NP$ không song song với $CD$.\nGọi $F = NP \\cap CD$.\nKhi đó $F \\in NP \\subset (MNP)$ và $F \\in CD \\subset (BCD)$, suy ra $F \\in (MNP) \\cap (BCD)$.\nVậy giao tuyến của hai mặt phẳng $(MNP)$ và $(BCD)$ là đường thẳng $EF$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tìm giao tuyến của hai mặt phẳng trong tứ diện bằng cách kéo dài các đoạn thẳng đồng phẳng không song song.",
+      "final_answer": "Đường thẳng $EF$ (với $E = MP \\cap BD$ và $F = NP \\cap CD$)",
+      "strategy_steps": [
+        "Xét tam giác ABD, kéo dài MP cắt BD tại điểm E.",
+        "Xét tam giác ACD, kéo dài NP cắt CD tại điểm F.",
+        "Kết luận giao tuyến của (MNP) và (BCD) là đường thẳng EF."
+      ],
+      "methods": [
+        {
+          "method_name": "Tìm hai điểm chung trên các cạnh của mặt đáy",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm điểm chung thứ nhất E",
+              "step_description": "Xác định E = MP ∩ BD trong mặt phẳng (ABD)",
+              "expected_outcome": "$E \\in (MNP) \\cap (BCD)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm điểm chung thứ hai F và kết luận giao tuyến",
+              "step_description": "Xác định F = NP ∩ CD trong mặt phẳng (ACD) và kết luận giao tuyến EF",
+              "expected_outcome": "Giao tuyến là đường thẳng $EF$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không giải thích điều kiện MP không song song với BD (dựa vào tỉ số định lí Thalès đảo).",
+        "Nhầm lẫn mặt phẳng chứa điểm giao nhau."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B10_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 10: Đường thẳng và mặt phẳng trong không gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-4-trang-55-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình học không gian",
+        "tứ diện ABCD",
+        "giao điểm đường thẳng và mặt phẳng",
+        "mặt phẳng phụ"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 10: Đường thẳng và mặt phẳng trong không gian. Bài 4.4: Cho tứ diện ABCD. M, N là trung điểm AB, CD. P thuộc BC sao cho PC = 2PB. Tìm giao điểm: a) BD và (MNP); b) AC và (MNP); c) AD và (MNP)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ diện $ABCD$. Gọi $M, N$ lần lượt là trung điểm của các cạnh $AB, CD$. Gọi $P$ là một điểm thuộc cạnh $BC$ sao cho $PC = 2PB$.\n$a)$ Xác định giao điểm của đường thẳng $BD$ và mặt phẳng $(MNP)$.\n$b)$ Xác định giao điểm của đường thẳng $AC$ và mặt phẳng $(MNP)$.\n$c)$ Xác định giao điểm của đường thẳng $AD$ và mặt phẳng $(MNP)$.",
+      "official_solution": "a) Trong mặt phẳng $(BCD)$, đường thẳng $NP$ không song song với $BD$ (do $\\frac{CP}{CB} = \\frac{2}{3} \\ne \\frac{CN}{CD} = \\frac{1}{2}$).\nGọi $E = NP \\cap BD$.\nVì $E \\in BD$ và $E \\in NP \\subset (MNP)$ nên $E$ là giao điểm của đường thẳng $BD$ và mặt phẳng $(MNP)$.\n\nb) Trong mặt phẳng $(ABC)$, đường thẳng $MP$ không song song với $AC$ (do $\\frac{BM}{BA} = \\frac{1}{2} \\ne \\frac{BP}{BC} = \\frac{1}{3}$).\nGọi $F = MP \\cap AC$.\nVì $F \\in AC$ và $F \\in MP \\subset (MNP)$ nên $F$ là giao điểm của đường thẳng $AC$ và mặt phẳng $(MNP)$.\n\nc) Ta có $F \\in AC \\subset (ACD)$ và $N \\in CD \\subset (ACD)$, suy ra đường thẳng $NF$ nằm trong mặt phẳng $(ACD)$.\nTrong mặt phẳng $(ACD)$, gọi $G = NF \\cap AD$.\nVì $G \\in AD$ và $G \\in NF \\subset (MNP)$ (do $F, N \\in (MNP)$) nên $G$ là giao điểm của đường thẳng $AD$ và mặt phẳng $(MNP)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp tìm giao điểm của đường thẳng và mặt phẳng bằng cách tìm giao điểm của đường thẳng đó với một đường thẳng nằm trong mặt phẳng.",
+      "final_answer": "$a)$ Điểm $E = NP \\cap BD$; $b)$ Điểm $F = MP \\cap AC$; $c)$ Điểm $G = NF \\cap AD$",
+      "strategy_steps": [
+        "Ý a: Tìm giao điểm E của BD và NP trong mặt phẳng (BCD).",
+        "Ý b: Tìm giao điểm F của AC và MP trong mặt phẳng (ABC).",
+        "Ý c: Trong mặt phẳng (ACD), tìm giao điểm G của AD và NF (với NF ⊂ (MNP))."
+      ],
+      "methods": [
+        {
+          "method_name": "Tìm giao điểm với đường thẳng đồng phẳng thuộc mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giao điểm BD và (MNP)",
+              "sub_question": "a",
+              "step_description": "Xác định E = NP ∩ BD trong (BCD)",
+              "expected_outcome": "Điểm $E = NP \\cap BD$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giao điểm AC và (MNP)",
+              "sub_question": "b",
+              "step_description": "Xác định F = MP ∩ AC trong (ABC)",
+              "expected_outcome": "Điểm $F = MP \\cap AC$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giao điểm AD và (MNP)",
+              "sub_question": "c",
+              "step_description": "Xác định G = NF ∩ AD trong (ACD)",
+              "expected_outcome": "Điểm $G = NF \\cap AD$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không giải thích tính đồng phẳng của các cặp đường thẳng cắt nhau.",
+        "Ở câu c, không chứng minh được đường thẳng NF nằm trong mặt phẳng (MNP)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B10_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 10: Đường thẳng và mặt phẳng trong không gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-5-trang-55-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình học không gian",
+        "hình chóp S.ABCD",
+        "giao tuyến mặt phẳng",
+        "giao điểm đường thẳng và mặt phẳng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 10: Đường thẳng và mặt phẳng trong không gian. Bài 4.5: Cho hình chóp S.ABCD, O nằm trong tam giác SCD. a) Xác định giao tuyến của (SBO) và (SAC); b) Xác định giao điểm của BO và (SAC)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABCD$. Gọi $O$ là một điểm nằm trong tam giác $SCD$.\n$a)$ Xác định giao tuyến của hai mặt phẳng $(SBO)$ và $(SAC)$.\n$b)$ Xác định giao điểm của đường thẳng $BO$ và mặt phẳng $(SAC)$.",
+      "official_solution": "a) Trong mặt phẳng $(SCD)$, tia $SO$ cắt cạnh $CD$ tại điểm $M$. Khi đó $(SBO)$ chính là mặt phẳng $(SBM)$.\nTrong mặt phẳng đáy $(ABCD)$, gọi $N = BM \\cap AC$.\nVì $N \\in BM \\subset (SBM) = (SBO)$ và $N \\in AC \\subset (SAC)$ nên $N$ là điểm chung của $(SBO)$ và $(SAC)$.\nMặt khác, điểm $S$ là điểm chung thứ hai của hai mặt phẳng.\nVậy giao tuyến của $(SBO)$ và $(SAC)$ là đường thẳng $SN$.\n\nb) Trong mặt phẳng $(SBO)$ (hay $(SBM)$), đường thẳng $BO$ cắt giao tuyến $SN$ tại điểm $P$.\nVì $P \\in BO$ và $P \\in SN \\subset (SAC)$ nên $P$ chính là giao điểm của đường thẳng $BO$ và mặt phẳng $(SAC)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sử dụng giao tuyến phụ để tìm giao điểm của đường thẳng và mặt phẳng.",
+      "final_answer": "$a)$ Đường thẳng $SN$ (với $M = SO \\cap CD, N = BM \\cap AC$); $b)$ Điểm $P = BO \\cap SN$",
+      "strategy_steps": [
+        "Ý a: Mở rộng mặt phẳng (SBO) bằng cách kéo dài SO cắt CD tại M, sau đó lấy BM cắt AC tại N để tìm giao tuyến SN.",
+        "Ý b: Trong mặt phẳng (SBM), cho BO cắt giao tuyến SN tại P để có giao điểm P = BO ∩ (SAC)."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp mặt phẳng phụ và giao tuyến",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định giao tuyến SN",
+              "sub_question": "a",
+              "step_description": "Kéo dài SO cắt CD tại M, BM cắt AC tại N và kết luận giao tuyến SN",
+              "expected_outcome": "Đường thẳng $SN$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định giao điểm P",
+              "sub_question": "b",
+              "step_description": "Tìm P = BO ∩ SN trong mặt phẳng (SBM) và kết luận giao điểm P",
+              "expected_outcome": "Điểm $P = BO \\cap SN$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không mở rộng mặt phẳng (SBO) qua điểm M trên cạnh đáy CD.",
+        "Nhầm lẫn điểm P nằm ngoài mặt phẳng (SAC)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B10_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 10: Đường thẳng và mặt phẳng trong không gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-6-trang-55-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình học không gian",
+        "tứ diện ABCD",
+        "giao tuyến hai mặt phẳng",
+        "giao điểm đường thẳng và mặt phẳng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 10: Đường thẳng và mặt phẳng trong không gian. Bài 4.6: Cho tứ diện ABCD. E thuộc AB, F thuộc AC sao cho AE = 1/2 BE, AF = 2CF. O nằm trong tam giác BCD. a) Xác định giao tuyến của (OEF) và (ABD); b) Giao điểm của AD và (OEF)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ diện $ABCD$. Gọi $E, F$ là các điểm lần lượt thuộc các cạnh $AB, AC$ sao cho $AE = \\frac{1}{2}BE$ và $AF = 2CF$. Gọi $O$ là một điểm nằm trong tam giác $BCD$.\n$a)$ Xác định giao tuyến của hai mặt phẳng $(OEF)$ và $(ABD)$.\n$b)$ Xác định giao điểm (nếu có) của đường thẳng $AD$ và mặt phẳng $(OEF)$.",
+      "official_solution": "a) Trong mặt phẳng $(ABC)$, vì $\\frac{AE}{AB} = \\frac{1}{3} \\ne \\frac{AF}{AC} = \\frac{2}{3}$ nên đường thẳng $EF$ cắt đường thẳng $BC$ tại điểm $G$.\nKhi đó đường thẳng $OG$ nằm trong mặt phẳng đáy $(BCD)$.\nTrong mặt phẳng $(BCD)$, đường thẳng $OG$ cắt cạnh $BD$ tại điểm $H$.\nTa có:\n- $E \\in AB \\subset (ABD)$ và $E \\in (OEF)$, nên $E$ là điểm chung thứ nhất.\n- $H \\in BD \\subset (ABD)$ và $H \\in OG \\subset (OEF)$, nên $H$ là điểm chung thứ hai.\nVậy giao tuyến của hai mặt phẳng $(OEF)$ và $(ABD)$ là đường thẳng $EH$.\n\nb) Trong mặt phẳng $(ABD)$, nếu đường thẳng $EH$ không song song với $AD$, gọi $I = EH \\cap AD$.\nVì $I \\in AD$ và $I \\in EH \\subset (OEF)$ nên $I$ chính là giao điểm của đường thẳng $AD$ và mặt phẳng $(OEF)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tìm giao tuyến của hai mặt phẳng và giao điểm của đường thẳng với mặt phẳng thông qua điểm cắt trung gian ở mặt đáy.",
+      "final_answer": "$a)$ Đường thẳng $EH$ (với $G = EF \\cap BC, H = OG \\cap BD$); $b)$ Điểm $I = EH \\cap AD$",
+      "strategy_steps": [
+        "Ý a: Kéo dài EF cắt BC tại G trong (ABC), sau đó nối OG cắt BD tại H trong (BCD), giao tuyến là EH.",
+        "Ý b: Trong mặt phẳng (ABD), lấy giao điểm I của EH và AD."
+      ],
+      "methods": [
+        {
+          "method_name": "Xác định điểm chung qua các mặt của tứ diện",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định giao tuyến EH",
+              "sub_question": "a",
+              "step_description": "Tìm G = EF ∩ BC, H = OG ∩ BD và kết luận giao tuyến EH",
+              "expected_outcome": "Đường thẳng $EH$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định giao điểm I",
+              "sub_question": "b",
+              "step_description": "Xác định I = EH ∩ AD trong mặt phẳng (ABD)",
+              "expected_outcome": "Điểm $I = EH \\cap AD$ (nếu có)",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không xét tỉ số để khẳng định EF cắt BC tại G.",
+        "Quên ghi điều kiện nếu EH cắt AD ở câu b."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B10_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 10: Đường thẳng và mặt phẳng trong không gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-7-trang-56-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình học không gian",
+        "tứ diện ABCD",
+        "giao tuyến hai mặt phẳng",
+        "giao điểm AO và (MNP)"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 10: Đường thẳng và mặt phẳng trong không gian. Bài 4.7: Tứ diện ABCD, M, N, P thuộc AB, AC, AD, O trong BCD. a) (ABO) ∩ (ACD); b) (ABO) ∩ (MNP); c) AO ∩ (MNP)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ diện $ABCD$ và các điểm $M, N, P$ lần lượt thuộc các cạnh $AB, AC, AD$. Gọi $O$ là một điểm nằm trong tam giác $BCD$.\n$a)$ Xác định giao tuyến của hai mặt phẳng $(ABO)$ và $(ACD)$.\n$b)$ Xác định giao tuyến của hai mặt phẳng $(ABO)$ và $(MNP)$.\n$c)$ Xác định giao điểm của đường thẳng $AO$ và mặt phẳng $(MNP)$.",
+      "official_solution": "a) Điểm $A$ là điểm chung thứ nhất của hai mặt phẳng $(ABO)$ và $(ACD)$.\nTrong mặt phẳng đáy $(BCD)$, tia $BO$ cắt cạnh $CD$ tại điểm $E$.\nVì $E \\in BO \\subset (ABO)$ và $E \\in CD \\subset (ACD)$ nên $E$ là điểm chung thứ hai.\nVậy giao tuyến của $(ABO)$ và $(ACD)$ là đường thẳng $AE$.\n\nb) Ta có $M \\in AB \\subset (ABO)$ và $M \\in (MNP)$, nên $M$ là điểm chung thứ nhất của $(ABO)$ và $(MNP)$.\nTrong mặt phẳng $(ACD)$, đường thẳng $AE$ cắt đoạn thẳng $NP$ tại điểm $F$.\nVì $F \\in AE \\subset (ABO)$ và $F \\in NP \\subset (MNP)$ nên $F$ là điểm chung thứ hai.\nVậy giao tuyến của $(ABO)$ và $(MNP)$ là đường thẳng $MF$.\n\nc) Trong mặt phẳng $(ABE)$ (chính là mặt phẳng $(ABO)$), đường thẳng $AO$ cắt giao tuyến $MF$ tại điểm $G$.\nVì $G \\in AO$ và $G \\in MF \\subset (MNP)$ nên $G$ chính là giao điểm của đường thẳng $AO$ và mặt phẳng $(MNP)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp sử dụng mặt phẳng phụ để tìm giao tuyến và xác định giao điểm của đường thẳng với mặt phẳng.",
+      "final_answer": "$a)$ Đường thẳng $AE$ (với $E = BO \\cap CD$); $b)$ Đường thẳng $MF$ (với $F = AE \\cap NP$); $c)$ Điểm $G = AO \\cap MF$",
+      "strategy_steps": [
+        "Ý a: Tìm điểm chung A và điểm E = BO ∩ CD để kết luận giao tuyến AE.",
+        "Ý b: Tìm điểm chung M và điểm F = AE ∩ NP để kết luận giao tuyến MF.",
+        "Ý c: Trong mặt phẳng (ABE), lấy giao điểm G = AO ∩ MF để tìm giao điểm của AO với (MNP)."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng các mặt phẳng phụ liên tiếp",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giao tuyến (ABO) và (ACD)",
+              "sub_question": "a",
+              "step_description": "Xác định E = BO ∩ CD và kết luận giao tuyến AE",
+              "expected_outcome": "Đường thẳng $AE$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giao tuyến (ABO) và (MNP)",
+              "sub_question": "b",
+              "step_description": "Xác định F = AE ∩ NP và kết luận giao tuyến MF",
+              "expected_outcome": "Đường thẳng $MF$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giao điểm AO và (MNP)",
+              "sub_question": "c",
+              "step_description": "Xác định G = AO ∩ MF và kết luận giao điểm G",
+              "expected_outcome": "Điểm $G = AO \\cap MF$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nhận ra mặt phẳng (ABE) chính là mặt phẳng (ABO).",
+        "Ghi nhầm giao điểm G là của AD với (MNP) như lỗi văn bản trên VietJack."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B10_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 10: Đường thẳng và mặt phẳng trong không gian",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-8-trang-56-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình học không gian",
+        "chứng minh ba điểm thẳng hàng",
+        "định lí Desargues",
+        "giao tuyến của hai mặt phẳng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 10: Đường thẳng và mặt phẳng trong không gian. Bài 4.8: Tứ diện SABC, A' thuộc SA, B' thuộc SB, C' thuộc SC. B'C' cắt BC tại D, C'A' cắt CA tại E, A'B' cắt AB tại F. Chứng minh D, E, F thẳng hàng."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình tứ diện $SABC$ và các điểm $A', B', C'$ lần lượt thuộc các cạnh $SA, SB, SC$. Giả sử hai đường thẳng $B'C'$ và $BC$ cắt nhau tại $D$, hai đường thẳng $C'A'$ và $CA$ cắt nhau tại $E$ và hai đường thẳng $A'B'$ và $AB$ cắt nhau tại $F$. Chứng minh rằng ba điểm $D, E, F$ thẳng hàng.",
+      "official_solution": "Xét hai mặt phẳng phân biệt là $(ABC)$ và $(A'B'C')$:\n- Điểm $D$ là giao điểm của hai đường thẳng $B'C'$ và $BC$, mà $BC \\subset (ABC)$ và $B'C' \\subset (A'B'C')$, suy ra $D \\in (ABC) \\cap (A'B'C')$.\n- Điểm $E$ là giao điểm của hai đường thẳng $C'A'$ và $CA$, mà $CA \\subset (ABC)$ và $C'A' \\subset (A'B'C')$, suy ra $E \\in (ABC) \\cap (A'B'C')$.\n- Điểm $F$ là giao điểm của hai đường thẳng $A'B'$ và $AB$, mà $AB \\subset (ABC)$ và $A'B' \\subset (A'B'C')$, suy ra $F \\in (ABC) \\cap (A'B'C')$.\nNhư vậy, cả ba điểm $D, E, F$ đều là các điểm chung của hai mặt phẳng phân biệt $(ABC)$ và $(A'B'C')$.\nDo đó, ba điểm $D, E, F$ cùng thuộc giao tuyến của hai mặt phẳng $(ABC)$ và $(A'B'C')$, suy ra ba điểm $D, E, F$ thẳng hàng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp chứng minh ba điểm thẳng hàng trong không gian: chứng minh chúng cùng thuộc giao tuyến của hai mặt phẳng phân biệt.",
+      "final_answer": "Ba điểm $D, E, F$ cùng thuộc giao tuyến của $(ABC)$ và $(A'B'C')$ nên thẳng hàng",
+      "strategy_steps": [
+        "Chứng minh điểm D thuộc cả (ABC) và (A'B'C').",
+        "Chứng minh điểm E thuộc cả (ABC) và (A'B'C').",
+        "Chứng minh điểm F thuộc cả (ABC) và (A'B'C').",
+        "Kết luận ba điểm cùng nằm trên giao tuyến của hai mặt phẳng nên thẳng hàng."
+      ],
+      "methods": [
+        {
+          "method_name": "Chứng minh ba điểm cùng thuộc giao tuyến của hai mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh D, E, F là các điểm chung",
+              "step_description": "Chứng minh từng điểm D, E, F đều thuộc (ABC) ∩ (A'B'C')",
+              "expected_outcome": "$D, E, F \\in (ABC) \\cap (A'B'C')$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kết luận ba điểm thẳng hàng",
+              "step_description": "Lập luận ba điểm cùng thuộc giao tuyến nên thẳng hàng",
+              "expected_outcome": "D, E, F cùng thuộc đường thẳng giao tuyến, do đó thẳng hàng",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ chứng minh từng cặp điểm mà không nêu rõ hai mặt phẳng (ABC) và (A'B'C') là hai mặt phẳng phân biệt.",
+        "Nhầm lẫn mặt phẳng chứa đường thẳng B'C' và BC."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B10_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 10: Đường thẳng và mặt phẳng trong không gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-9-trang-56-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình học không gian",
+        "chứng minh ba điểm thẳng hàng",
+        "giao tuyến d",
+        "giao điểm đường thẳng và mặt phẳng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 10: Đường thẳng và mặt phẳng trong không gian. Bài 4.9: Hai mặt phẳng (P) và (Q) cắt nhau theo giao tuyến d, O ngoài. A, B thuộc (P), AB cắt d tại C. OA, OB cắt (Q) tại D, E. Chứng minh C, D, E thẳng hàng."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hai mặt phẳng $(P)$ và $(Q)$ cắt nhau theo giao tuyến $d$ và một điểm $O$ nằm ngoài cả hai mặt phẳng đó. Gọi $A, B$ là hai điểm phân biệt thuộc mặt phẳng $(P)$ sao cho $AB$ cắt $d$ tại $C$. Gọi $D, E$ lần lượt là giao điểm của hai đường thẳng $OA, OB$ và mặt phẳng $(Q)$. Chứng minh rằng ba điểm $C, D, E$ thẳng hàng.",
+      "official_solution": "Xét hai mặt phẳng phân biệt là $(OAB)$ và $(Q)$:\n- Điểm $C$ là giao điểm của hai đường thẳng $AB$ và $d$, mà $AB \\subset (OAB)$ và $d \\subset (Q)$, suy ra $C \\in (OAB) \\cap (Q)$.\n- Điểm $D$ là giao điểm của đường thẳng $OA$ và mặt phẳng $(Q)$, mà $OA \\subset (OAB)$, suy ra $D \\in (OAB) \\cap (Q)$.\n- Điểm $E$ là giao điểm của đường thẳng $OB$ và mặt phẳng $(Q)$, mà $OB \\subset (OAB)$, suy ra $E \\in (OAB) \\cap (Q)$.\nDo đó, cả ba điểm phân biệt $C, D, E$ đều là các điểm chung của hai mặt phẳng phân biệt $(OAB)$ và $(Q)$.\nVậy ba điểm $C, D, E$ cùng nằm trên giao tuyến của $(OAB)$ và $(Q)$, suy ra ba điểm $C, D, E$ thẳng hàng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chứng minh ba điểm thẳng hàng bằng cách chứng minh chúng cùng thuộc giao tuyến của hai mặt phẳng phân biệt.",
+      "final_answer": "Ba điểm $C, D, E$ cùng thuộc giao tuyến của $(OAB)$ và $(Q)$ nên thẳng hàng",
+      "strategy_steps": [
+        "Chứng minh C là điểm chung của (OAB) và (Q).",
+        "Chứng minh D và E là các điểm chung của (OAB) và (Q).",
+        "Kết luận C, D, E cùng thuộc giao tuyến của (OAB) và (Q) nên thẳng hàng."
+      ],
+      "methods": [
+        {
+          "method_name": "Chứng minh ba điểm cùng thuộc giao tuyến",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chỉ ra ba điểm chung C, D, E",
+              "step_description": "Chứng minh C, D, E đều thuộc (OAB) ∩ (Q)",
+              "expected_outcome": "$C, D, E \\in (OAB) \\cap (Q)$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kết luận ba điểm thẳng hàng",
+              "step_description": "Kết luận C, D, E thẳng hàng vì cùng thuộc giao tuyến của hai mặt phẳng",
+              "expected_outcome": "C, D, E thẳng hàng",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không giải thích tại sao C thuộc (OAB) (vì C thuộc đường thẳng AB nằm trong (OAB)).",
+        "Không chỉ ra mặt phẳng (OAB) và (Q) là phân biệt."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B10_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 10: Đường thẳng và mặt phẳng trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-10-trang-56-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình học không gian",
+        "ứng dụng thực tế",
+        "kéo cắt giấy",
+        "giao tuyến hai mặt phẳng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 10: Đường thẳng và mặt phẳng trong không gian. Bài 4.10: Dùng kéo cắt một đường đi qua điểm trên mép giấy A4 (không xoay kéo). Giải thích vì sao đường cắt luôn là đường thẳng."
+    },
+    "raw_data": {
+      "raw_problem": "Đánh dấu một điểm trên mép của tờ giấy A4 và dùng kéo cắt một đường bất kì đi qua điểm đó (trong khi cắt không xoay kéo). Hãy giải thích vì sao đường cắt nhận được trên tờ giấy luôn là đường thẳng.",
+      "official_solution": "Khi cắt mà không xoay kéo, hai lưỡi kéo di chuyển và quét nên tạo thành một mặt phẳng (hoặc luôn nằm trong một mặt phẳng cố định).\nTờ giấy A4 trải phẳng tạo thành một mặt phẳng thứ hai.\nĐường cắt trên tờ giấy chính là tập hợp các điểm chung, tức là giao tuyến của mặt phẳng chứa tờ giấy và mặt phẳng tạo bởi hai lưỡi kéo.\nVì giao tuyến của hai mặt phẳng phân biệt luôn là một đường thẳng nên đường cắt nhận được trên tờ giấy luôn là đường thẳng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất thừa nhận: Giao tuyến của hai mặt phẳng phân biệt là một đường thẳng.",
+      "final_answer": "Đường cắt là giao tuyến của mặt phẳng tờ giấy và mặt phẳng tạo bởi lưỡi kéo nên luôn là đường thẳng",
+      "strategy_steps": [
+        "Xác định mặt phẳng thứ nhất là mặt phẳng chứa tờ giấy A4.",
+        "Xác định mặt phẳng thứ hai là mặt phẳng tạo bởi chuyển động của lưỡi kéo.",
+        "Giải thích đường cắt là giao tuyến của hai mặt phẳng này nên phải là một đường thẳng."
+      ],
+      "methods": [
+        {
+          "method_name": "Giải thích theo tính chất giao tuyến hai mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Mô hình hóa hai mặt phẳng",
+              "step_description": "Chỉ ra mặt phẳng tờ giấy và mặt phẳng chuyển động của lưỡi kéo",
+              "expected_outcome": "Xác định được hai mặt phẳng phân biệt",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kết luận đường cắt là giao tuyến",
+              "step_description": "Khẳng định đường cắt là giao tuyến của hai mặt phẳng nên là đường thẳng",
+              "expected_outcome": "Giao tuyến của hai mặt phẳng là đường thẳng",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Giải thích theo cảm tính thực tế mà không gắn với khái niệm hình học không gian (giao tuyến của hai mặt phẳng).",
+        "Quên điều kiện không xoay kéo."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B10_011",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 10: Đường thẳng và mặt phẳng trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-11-trang-56-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình học không gian",
+        "vệt nước màu bể cá",
+        "mặt nước phẳng",
+        "giao tuyến hai mặt phẳng"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 10: Đường thẳng và mặt phẳng trong không gian. Bài 4.11: Nước màu trong bể cá kính phẳng bay hơi để lại vệt màu. Giải thích vì sao vệt màu trên mỗi thành bể đều là đường thẳng."
+    },
+    "raw_data": {
+      "raw_problem": "Bạn Huy đổ nước màu vào một chiếc bể cá có các mặt đều làm bằng kính phẳng. Sau một vài hôm nước bay hơi một phần và để lại trên thành bể các vệt màu như trong Hình 4.5. Huy quan sát thấy rằng, dù bể cá có hình dạng như thế nào, miễn là các mặt đều phẳng, thì vệt màu trên mỗi thành bể đều là các đường thẳng. Hãy giải thích vì sao.",
+      "official_solution": "Thành bể cá làm bằng kính phẳng nên nằm trong một mặt phẳng.\nMặt thoáng của nước khi ở trạng thái tĩnh luôn tạo thành một mặt phẳng nằm ngang.\nVệt màu để lại trên mỗi thành bể chính là vết ranh giới tiếp xúc giữa mặt nước và thành bể, tức là giao tuyến của mặt phẳng thành bể và mặt phẳng bề mặt nước.\nVì giao tuyến của hai mặt phẳng phân biệt luôn là một đường thẳng nên vệt màu trên mỗi thành bể luôn là một đoạn thẳng (hoặc đường thẳng)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất giao tuyến của hai mặt phẳng phân biệt là một đường thẳng.",
+      "final_answer": "Vệt màu là giao tuyến của mặt phẳng thành bể và mặt phẳng mặt nước nên luôn là đường thẳng",
+      "strategy_steps": [
+        "Chỉ ra mỗi thành bể kính phẳng nằm trên một mặt phẳng.",
+        "Chỉ ra mặt nước nằm trong một mặt phẳng.",
+        "Khẳng định vệt màu là giao tuyến của hai mặt phẳng này nên luôn là đường thẳng."
+      ],
+      "methods": [
+        {
+          "method_name": "Mô hình hóa hình học không gian",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Mô hình hóa thành bể và mặt nước",
+              "step_description": "Xác định mặt phẳng thành bể và mặt phẳng mặt nước",
+              "expected_outcome": "Xác định hai mặt phẳng phân biệt",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kết luận vệt màu là giao tuyến",
+              "step_description": "Khẳng định vệt màu là giao tuyến nên là đường thẳng",
+              "expected_outcome": "Giao tuyến của hai mặt phẳng là đường thẳng",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên nhấn mạnh điều kiện mặt nước tĩnh tạo thành mặt phẳng.",
+        "Không giải thích bằng khái niệm giao tuyến của hai mặt phẳng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C04_B10_012",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 4: Quan hệ song song trong không gian",
+      "sub_topic": "Bài 10: Đường thẳng và mặt phẳng trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-4-12-trang-56-sbt-toan-lop-11-tap-1.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình học không gian",
+        "khung sắt bàn xếp",
+        "xác định mặt phẳng",
+        "hai đường thẳng cắt nhau"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 10: Đường thẳng và mặt phẳng trong không gian. Bài 4.12: Khung bàn sắt xoay quanh trục đỡ mặt bàn phẳng. Tính chất hình học nào giải thích việc mặt bàn được giữ cố định?"
+    },
+    "raw_data": {
+      "raw_problem": "Một số chiếc bàn có thiết kế khung sắt là hai hình chữ nhật có thể xoay quanh một trục, mặt bàn là một tấm gỗ phẳng được đặt lên phần khung như trong Hình 4.6. Tính chất hình học nào giải thích việc mặt bàn có thể được giữ cố định bởi khung sắt? (Giả sử khung sắt chắc chắn và được đặt cân đối).",
+      "official_solution": "Khi mở khung bàn, hai thanh đỡ phía trên của hai khung sắt tạo thành hai đường thẳng cắt nhau (hoặc giao nhau tại trục xoay).\nTheo tính chất xác định mặt phẳng trong không gian: \"Có một và chỉ một mặt phẳng đi qua hai đường thẳng cắt nhau\" (hoặc xác định bởi ba điểm không thẳng hàng).\nDo đó, hai thanh đỡ trên của khung sắt xác định duy nhất một mặt phẳng cố định, giúp đỡ chắc chắn và cố định tấm gỗ phẳng của mặt bàn."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các cách xác định một mặt phẳng: một mặt phẳng hoàn toàn được xác định khi đi qua hai đường thẳng cắt nhau (hoặc ba điểm không thẳng hàng).",
+      "final_answer": "Tính chất: Có một và chỉ một mặt phẳng đi qua hai đường thẳng cắt nhau (hoặc ba điểm không thẳng hàng)",
+      "strategy_steps": [
+        "Xác định hai thanh đỡ phía trên của khung sắt tạo thành hai đường thẳng cắt nhau khi xoay mở.",
+        "Áp dụng tính chất xác định một mặt phẳng duy nhất đi qua hai đường thẳng cắt nhau để giải thích."
+      ],
+      "methods": [
+        {
+          "method_name": "Áp dụng định lí xác định mặt phẳng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Nêu tính chất hình học xác định mặt phẳng",
+              "step_description": "Nêu đúng tính chất: Một mặt phẳng hoàn toàn xác định khi biết nó chứa hai đường thẳng cắt nhau (hoặc qua 3 điểm không thẳng hàng)",
+              "expected_outcome": "Một mặt phẳng hoàn toàn xác định khi chứa hai đường thẳng cắt nhau",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích liên hệ thực tế",
+              "step_description": "Giải thích hai thanh đỡ của khung bàn tạo thành hai đường thẳng cắt nhau xác định duy nhất mặt phẳng đỡ mặt bàn",
+              "expected_outcome": "Giải thích mặt bàn phẳng được cố định duy nhất",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nêu tính chất đi qua 2 điểm (chỉ xác định đường thẳng chứ chưa xác định mặt phẳng).",
+        "Quên điều kiện hai đường thẳng phải cắt nhau."
+      ]
+    }
+  }
+]

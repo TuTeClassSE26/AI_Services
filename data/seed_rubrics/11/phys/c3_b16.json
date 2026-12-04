@@ -1,0 +1,429 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B16_001",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-16-1-trang-30-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 16: Lực tương tác giữa hai điện tích",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Dùng vải cọ xát một đầu thanh nhựa rồi đưa lại gần hai vật nhẹ thì thấy thanh nhựa hút cả hai vật này. Hai vật này không thể là",
+      "options": {
+        "A": "hai vật không nhiễm điện.",
+        "B": "hai vật nhiễm điện cùng loại.",
+        "C": "hai vật nhiễm điện khác loại.",
+        "D": "một vật nhiễm điện, một vật không nhiễm điện."
+      },
+      "official_solution": "Đáp án đúng là C\nThanh nhựa hút được cả 2 vật chứng tỏ cả hai vật không thể nhiễm điện khác loại."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sự tương tác giữa các vật nhiễm điện và vật không nhiễm điện: vật nhiễm điện có thể hút các vật nhẹ không nhiễm điện (do hiện tượng nhiễm điện do hưởng ứng) hoặc hút vật nhiễm điện trái dấu.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: hai vật nhiễm điện khác loại.",
+      "explanation": "Thanh nhựa mang một loại điện tích (dương hoặc âm). Nếu hai vật nhẹ nhiễm điện khác loại nhau thì thanh nhựa chỉ có thể hút một vật (trái dấu với nó) và đẩy vật còn lại (cùng dấu với nó), chứ không thể hút cả hai vật. Do đó hai vật này không thể nhiễm điện khác loại.",
+      "common_pitfalls": "Quên rằng một vật nhiễm điện luôn hút được các vật nhẹ trung hoà về điện do hưởng ứng."
+    },
+    "id": "VATLI_11_SBT_C03_B16_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B16_002",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-16-2-trang-30-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 16: Lực tương tác giữa hai điện tích",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Ba điện tích điểm chỉ có thể nằm cân bằng dưới tác dụng của các lực điện khi",
+      "options": {
+        "A": "ba điện tích cùng loại nằm ở ba đỉnh của một tam giác đều.",
+        "B": "ba điện tích không cùng loại nằm ở ba đỉnh của một tam giác đều.",
+        "C": "ba điện tích không cùng loại nằm trên cùng một đường thẳng.",
+        "D": "ba điện tích cùng loại nằm trên cùng một đường thẳng."
+      },
+      "official_solution": "Đáp án đúng là C\nBa điện tích điểm chỉ có thể nằm cân bằng dưới tác dụng của các lực điện khi ba điện tích không cùng loại nằm trên cùng một đường thẳng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện cân bằng của hệ ba điện tích điểm tự do cô lập: ba điện tích phải nằm trên cùng một đường thẳng và không cùng dấu (điện tích ở giữa phải trái dấu với hai điện tích ở hai đầu).",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: ba điện tích không cùng loại nằm trên cùng một đường thẳng.",
+      "explanation": "Để ba điện tích điểm cân bằng chỉ dưới tác dụng của lực điện giữa chúng, hợp lực tác dụng lên mỗi điện tích phải bằng 0. Muốn vậy các lực tác dụng lên từng điện tích phải cùng phương, ngược chiều và cùng độ lớn, điều này chỉ xảy ra khi cả ba điện tích cùng nằm trên một đường thẳng và không cùng loại.",
+      "common_pitfalls": "Nghĩ rằng ba điện tích có thể nằm ở ba đỉnh của một tam giác đều (lực tác dụng khi đó không cùng phương nên không thể triệt tiêu)."
+    },
+    "id": "VATLI_11_SBT_C03_B16_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B16_003",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-16-3-trang-30-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 16: Lực tương tác giữa hai điện tích",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Tăng khoảng cách giữa hai điện tích lên 2 lần thì lực tương tác giữa chúng",
+      "options": {
+        "A": "tăng lên 2 lần.",
+        "B": "giảm đi 2 lần.",
+        "C": "tăng lên 4 lần.",
+        "D": "giảm đi 4 lần."
+      },
+      "official_solution": "Đáp án đúng là D\nLực tương tác tỉ lệ nghịch với bình phương khoảng cách giữa hai điện tích."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật Coulomb: lực tương tác tĩnh điện giữa hai điện tích điểm tỉ lệ nghịch với bình phương khoảng cách giữa chúng ($F \\sim \\frac{1}{r^2}$).",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: giảm đi 4 lần.",
+      "explanation": "Theo định luật Coulomb: $F = k\\frac{|q_1 q_2|}{r^2}$. Khi khoảng cách tăng 2 lần ($r' = 2r$) thì lực tương tác giảm đi $2^2 = 4$ lần.",
+      "common_pitfalls": "Quên bình phương khoảng cách, dẫn đến chọn giảm 2 lần."
+    },
+    "id": "VATLI_11_SBT_C03_B16_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B16_004",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-16-4-trang-30-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 16: Lực tương tác giữa hai điện tích",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Tăng đồng thời độ lớn của hai điện tích điểm và khoảng cách giữa chúng lên gấp đôi thì lực điện tác dụng giữa chúng",
+      "options": {
+        "A": "tăng lên 2 lần.",
+        "B": "giảm đi 2 lần.",
+        "C": "giảm đi 4 lần.",
+        "D": "không đổi."
+      },
+      "official_solution": "Đáp án đúng là D\nLực điện tỉ lệ thuận với độ lớn tích hai điện tích và tỉ lệ nghịch với bình phương khoảng cách giữa hai điện tích, khi tăng đồng thời độ lớn của hai điện tích điểm và khoảng cách giữa chúng lên gấp đôi thì lực điện tác dụng giữa chúng giữ nguyên."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sự phụ thuộc của lực Coulomb vào tích độ lớn điện tích và khoảng cách: $F = k\\frac{|q_1 q_2|}{r^2}$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: không đổi.",
+      "explanation": "Khi tăng độ lớn cả hai điện tích lên gấp đôi ($|q_1' q_2'| = 4|q_1 q_2|$) và khoảng cách tăng lên gấp đôi ($r'^2 = 4r^2$) thì lực tương tác $F' = k\\frac{4|q_1 q_2|}{4r^2} = F$, lực không thay đổi.",
+      "common_pitfalls": "Chỉ tăng một điện tích lên gấp đôi thay vì cả hai điện tích."
+    },
+    "id": "VATLI_11_SBT_C03_B16_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B16_005",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-16-5-trang-30-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 16: Lực tương tác giữa hai điện tích",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Hai quả cầu A và B có khối lượng m1 và m2 được treo vào điểm O bằng hai đoạn dây cách điện OA và AB (Hình 16.1). Khi tích điện cho hai quả cầu thì lực căng T của đoạn dây OA so với trước khi tích điện sẽ\n\nHình 16.1",
+      "options": {
+        "A": "tăng nếu hai quả cầu tích điện cùng loại.",
+        "B": "giảm nêu hai quả cầu tích điện cùng loại.",
+        "C": "không đổi.",
+        "D": "không đổi chỉ khi hai quả cầu tích điện khác loại."
+      },
+      "official_solution": "Đáp án đúng là C\nKhi tích điện cho hai quả cầu thì lực căng T của đoạn dây OA so với trước khi tích điện sẽ không đổi."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xét hệ hai quả cầu: lực điện tương tác giữa quả cầu A và quả cầu B là nội lực của hệ $(A + B)$, do đó không ảnh hưởng đến ngoại lực tác dụng lên hệ gồm trọng lực và lực căng dây treo OA.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: không đổi.",
+      "explanation": "Xét toàn bộ hệ gồm hai quả cầu A và B: lực tương tác tĩnh điện giữa A và B là các nội lực trực đối triệt tiêu nhau. Khi hệ cân bằng, lực căng của đoạn dây OA chỉ chịu tác dụng của tổng trọng lượng hai quả cầu: $T_{OA} = (m_1 + m_2)g$. Do đó khi tích điện, lực căng dây OA không đổi.",
+      "common_pitfalls": "Nhầm lực tương tác điện giữa hai quả cầu làm tăng hoặc giảm lực căng dây treo chính OA."
+    },
+    "id": "VATLI_11_SBT_C03_B16_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B16_006",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-16-6-trang-31-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 16: Lực tương tác giữa hai điện tích",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Giải thích tại sao bụi bám chặt vào các cánh quạt máy bằng nhựa mặc dù các cánh quạt này thường xuyên quay rất nhanh.",
+      "official_solution": "Do khi quay các cánh quạt cọ xát vào không khí nên bị nhiễm điện và hút các hạt bụi nhẹ trong không khí, làm chúng dính chặt vào cánh quạt."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiện tượng nhiễm điện do cọ xát và khả năng hút các vật nhẹ của vật nhiễm điện.",
+      "final_answer": "Cánh quạt khi quay cọ xát mạnh với không khí nên bị nhiễm điện, từ đó hút và giữ chặt các hạt bụi nhẹ trong không khí.",
+      "strategy_steps": [
+        "Nêu nguyên nhân gây nhiễm điện: cánh quạt bằng nhựa khi quay cọ xát với các phân tử không khí.",
+        "Giải thích tác dụng hút bụi: vật nhiễm điện có khả năng hút các vật nhẹ (hạt bụi).",
+        "Kết luận: lực hút tĩnh điện giữ cho bụi bám chặt vào mép cánh quạt dù quạt quay nhanh."
+      ],
+      "methods": [
+        {
+          "method_name": "Giải thích hiện tượng nhiễm điện do cọ xát",
+          "checkpoints": [
+            {
+              "step_description": "Cánh quạt máy bằng nhựa khi quay nhanh liên tục cọ xát với không khí xung quanh nên bị nhiễm điện.",
+              "sub_items": [
+                "Ý 1: Nguyên nhân nhiễm điện"
+              ]
+            },
+            {
+              "step_description": "Vật nhiễm điện có khả năng hút các vật nhỏ nhẹ, do đó các hạt bụi lơ lửng trong không khí bị cánh quạt hút và dính chặt vào bề mặt cánh quạt.",
+              "sub_items": [
+                "Ý 2: Tác dụng hút các hạt bụi"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Chỉ giải thích do bụi dính vào gió mà không nêu được bản chất lực hút tĩnh điện do nhiễm điện cọ xát."
+    },
+    "id": "VATLI_11_SBT_C03_B16_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B16_007",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-16-7-trang-31-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 16: Lực tương tác giữa hai điện tích",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "a) Hãy giải thích tại sao đưa một quả cầu Q tích điện dương lại gần đầu A của thanh kim loại AB thì đầu A của thanh kim loại bị nhiễm điện âm, đầu B bị nhiễm điện dương (Hình 16.2).\nb) Nếu thay thanh kim loại bằng thanh nhựa thì hai đầu của thanh này có bị nhiễm điện không? Tại sao?\n\nHình 16.2",
+      "official_solution": "a) Trong thanh kim loại có các electron tự do. Các electron này bị điện tích dương Q hút nên chuyển động về đầu A làm cho đầu này thừa electron và mang điện tích âm; ngược lại đầu B mất bớt electron nên mang điện tích dương. Sự nhiễm điện này được gọi là sự nhiễm điện do hưởng ứng.\nb) Do nhựa là chất cách điện, không có electron tự do nên không bị nhiễm điện do hưởng ứng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hiện tượng nhiễm điện do hưởng ứng ở vật dẫn kim loại và sự khác biệt với chất cách điện (nhựa).",
+      "final_answer": "$a)$ Do hiện tượng nhiễm điện do hưởng ứng: các electron tự do trong kim loại bị quả cầu tích điện dương hút dồn về đầu A làm đầu A nhiễm điện âm, đầu B thiếu electron nên nhiễm điện dương; $b)$ Nếu thay bằng thanh nhựa thì không bị nhiễm điện như trên vì nhựa là chất cách điện, không có các hạt mang điện (electron) tự do dịch chuyển.",
+      "strategy_steps": [
+        "Giải thích sự dịch chuyển của electron tự do trong vật dẫn kim loại dưới tác dụng của điện trường ngoài (quả cầu Q).",
+        "Nêu bản chất hiện tượng nhiễm điện do hưởng ứng.",
+        "So sánh với thanh nhựa cách điện không có electron tự do để kết luận thanh nhựa không nhiễm điện hưởng ứng."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích hiện tượng nhiễm điện hưởng ứng",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Trong kim loại có nhiều electron tự do. Khi đưa quả cầu Q tích điện dương lại gần đầu A, lực hút tĩnh điện làm các electron tự do dịch chuyển về đầu A. Kết quả đầu A thừa electron nên nhiễm điện âm, đầu B mất bớt electron nên nhiễm điện dương (nhiễm điện do hưởng ứng).",
+              "sub_items": [
+                "a) Giải thích hiện tượng ở thanh kim loại"
+              ]
+            },
+            {
+              "step_description": "Ý b: Nhựa là chất cách điện, các electron liên kết chặt chẽ với nguyên tử nên không có electron tự do để dịch chuyển tự do trong thanh. Do đó hai đầu thanh nhựa không bị nhiễm điện do hưởng ứng.",
+              "sub_items": [
+                "b) Trường hợp thay bằng thanh nhựa"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm tưởng thanh nhựa cũng có electron tự do di chuyển được như kim loại."
+    },
+    "id": "VATLI_11_SBT_C03_B16_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B16_008",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-16-8-trang-31-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 16: Lực tương tác giữa hai điện tích",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "a) Tính lực tĩnh điện tương tác giữa hạt nhân nguyên tử helium với electron nằm trong lớp vỏ của nguyên tử này. Biết khoảng cách từ electron đến hạt nhân của nguyên tử helium là 2,94.10−11 m, điện tích của electron là −1,6⋅10−19C.\nb) Nếu coi electron chuyển động tròn đều dưới tác dụng của lực hút tĩnh điện với bán kính quỹ đạo đã cho ở trên thì tốc độ góc và tốc độ của nó bằng bao nhiêu? \nBiết khối lượng của electron là 9,1⋅10−31 kg.",
+      "official_solution": "a) Do nguyên tử helium có 2 electron nên \nb) Fht=maht=mω2r⇒ω=Fmr=5,33.10−79,1.10−31.2,94.10−11=1,41.1017rad/s và v=ωr=4,15.106 m/s."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lực hút tĩnh điện Coulomb giữa hạt nhân và electron đóng vai trò là lực hướng tâm trong chuyển động tròn đều của electron: $F_{\\text{ht}} = F_e = m\\omega^2 r$.",
+      "final_answer": "$a) F_e \\approx 5,33 \\cdot 10^{-7}\\text{ N}; b) \\omega \\approx 1,41 \\cdot 10^{17}\\text{ rad/s}, v \\approx 4,15 \\cdot 10^6\\text{ m/s}$",
+      "strategy_steps": [
+        "Xác định điện tích hạt nhân Helium ($Z = 2 \\Rightarrow q_1 = +2e$) và electron ($q_2 = -e$).",
+        "Tính lực tĩnh điện Coulomb theo công thức $F_e = k\\frac{|q_1 q_2|}{r^2}$.",
+        "Cho lực tĩnh điện bằng lực hướng tâm: $F_e = m_e \\omega^2 r$ để tính tốc độ góc $\\omega$.",
+        "Tính tốc độ dài của electron: $v = \\omega r$."
+      ],
+      "methods": [
+        {
+          "method_name": "Định luật Coulomb và động học chuyển động tròn đều",
+          "checkpoints": [
+            {
+              "step_description": "Tính lực tương tác tĩnh điện: Hạt nhân Helium có $Z = 2$ proton nên điện tích $q_1 = +2e = 3,2 \\cdot 10^{-19}\\text{ C}$. Lực hút tĩnh điện giữa hạt nhân và electron là: $F_e = k\\frac{|q_1 q_2|}{r^2} = 9 \\cdot 10^9 \\cdot \\frac{2 \\cdot (1,6 \\cdot 10^{-19})^2}{(2,94 \\cdot 10^{-11})^2} \\approx 5,33 \\cdot 10^{-7}\\text{ N}$. (Lưu ý: Lời giải VietJack bỏ sót phần tính toán này ở ý a).",
+              "sub_items": [
+                "a) Tính lực tĩnh điện tương tác"
+              ]
+            },
+            {
+              "step_description": "Tính tốc độ góc: Lực hút tĩnh điện đóng vai trò lực hướng tâm: $F_{\\text{ht}} = m_e \\omega^2 r \\Rightarrow \\omega = \\sqrt{\\frac{F_e}{m_e r}} = \\sqrt{\\frac{5,33 \\cdot 10^{-7}}{9,1 \\cdot 10^{-31} \\cdot 2,94 \\cdot 10^{-11}}} \\approx 1,41 \\cdot 10^{17}\\text{ rad/s}$.",
+              "sub_items": [
+                "b) Tính tốc độ góc và tốc độ dài của electron"
+              ]
+            },
+            {
+              "step_description": "Tính tốc độ dài: $v = \\omega r = 1,41 \\cdot 10^{17} \\cdot 2,94 \\cdot 10^{-11} \\approx 4,15 \\cdot 10^6\\text{ m/s}$.",
+              "sub_items": [
+                "b) Tính tốc độ góc và tốc độ dài của electron"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên rằng hạt nhân Helium có $Z = 2$ điện tích nguyên tố (lấy nhầm $q_1 = +e$ thay vì $+2e$)."
+    },
+    "id": "VATLI_11_SBT_C03_B16_008"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B16_009",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-16-9-trang-31-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 16: Lực tương tác giữa hai điện tích",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hai quả cầu kim loại nhỏ có cùng kích thước, cùng khối lượng 90 g, được treo vào cùng một điểm bằng hai sợi dây mảnh cách điện có cùng chiều dài 1,5 m. Truyền cho mỗi quả cầu một điện tích 2,4⋅10−7C thì chúng đẩy nhau ra xa tới lúc cân bằng thì hai điện tích cách nhau một đoạn a Coi góc lệch của hai sợi dây so với phương thẳng đứng là rất nhỏ. Tính độ lớn của a. Lấy g = 10 m/s2",
+      "official_solution": "Mỗi quả cầu chịu tác dụng của 3 lực: trọng lực P→; lực điện Fđ→ và lực căng T→.\nMuốn quả cầu cân bằng phải có: P→ + Fđ→ + T→ = 0→hoặc P→ + Fđ→ = -T→, nghĩa là hợp lực của P→ và Fđ→ phải trực đối với T→ (Xem Hình 16.1G).\n\nTừ Hình 16.1G ta có: tanα=Fd P=Fđ mg=9.1092,4.10−72a20,09.10 (1)\nVì góc α nhỏ nên ta có: tanα=sinα=a2l=a2.1,5 (2)\nTừ (1) và (2) suy ra: a = 0,12 m."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cân bằng của điện tích treo bằng dây: điều kiện $\\vec{P} + \\vec{F}_d + \\vec{T} = \\vec{0} \\Rightarrow \\tan\\alpha = \\frac{F_d}{P}$. Với góc nhỏ $\\tan\\alpha \\approx \\sin\\alpha = \\frac{a/2}{l}$.",
+      "final_answer": "$a = 0,12\\text{ m} = 12\\text{ cm}$",
+      "strategy_steps": [
+        "Phân tích lực tác dụng lên mỗi quả cầu: trọng lực $\\vec{P}$, lực đẩy tĩnh điện $\\vec{F}_d$, lực căng dây $\\vec{T}$.",
+        "Thiết lập điều kiện cân bằng: $\\tan\\alpha = \\frac{F_d}{P} = \\frac{k q^2 / a^2}{mg}$.",
+        "Sử dụng xấp xỉ góc nhỏ $\\tan\\alpha \\approx \\sin\\alpha = \\frac{a}{2l}$.",
+        "Lập phương trình ẩn $a$ và giải tìm $a$."
+      ],
+      "methods": [
+        {
+          "method_name": "Điều kiện cân bằng và xấp xỉ góc nhỏ",
+          "checkpoints": [
+            {
+              "step_description": "Điều kiện cân bằng lực: $\\tan\\alpha = \\frac{F_d}{P} = \\frac{k \\frac{q^2}{a^2}}{mg} = \\frac{9 \\cdot 10^9 \\cdot \\frac{(2,4 \\cdot 10^{-7})^2}{a^2}}{0,09 \\cdot 10} = \\frac{5,184 \\cdot 10^{-4}}{0,9 \\cdot a^2} = \\frac{5,76 \\cdot 10^{-4}}{a^2}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Hình học với góc lệch nhỏ: $\\tan\\alpha \\approx \\sin\\alpha = \\frac{a/2}{l} = \\frac{a}{2 \\cdot 1,5} = \\frac{a}{3}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Giải phương trình: $\\frac{a}{3} = \\frac{5,76 \\cdot 10^{-4}}{a^2} \\Rightarrow a^3 = 1,728 \\cdot 10^{-3} \\Rightarrow a = 0,12\\text{ m} = 12\\text{ cm}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên đổi khối lượng $90\\text{ g} = 0,09\\text{ kg}$ hoặc viết sai hình học $\\sin\\alpha = \\frac{a}{l}$ thay vì $\\frac{a}{2l}$."
+    },
+    "id": "VATLI_11_SBT_C03_B16_009"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C03_B16_010",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-16-10-trang-31-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 3: Điện trường",
+      "sub_topic": "Bài 16: Lực tương tác giữa hai điện tích",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một hệ gồm ba điện tích điểm dương q giống nhau và một điện tích điểm Q nằm cân bằng. Biết ba điện tích q nằm ở ba đỉnh của một tam giác đều. Xác định dấu, độ lớn của điện tích (theo q) và vị trí của điện tích điểm Q.",
+      "official_solution": "Thử xét trạng thái cân bằng của điện tích dương q đặt tại một trong ba đỉnh của tam giác đều ABC (cạnh a, đỉnh C chẳng hạn). Lực đẩy của các điện tích q đặt tại hai đỉnh còn lại của tam giác lên điện tích đặt tại C có độ lớn là: F=q24πε0a2\nHợp lực Fđ→ của hai lực này có phương nằm trên đường phân giác của góc C, chiều hướng ra ngoài tam giác (xem Hình 16.2G), độ lớn: Fd=F3=q24πε0a23(1)\n\nMuốn điện tích đặt tại C nằm cân bằng thì phải có một lực hút cân bằng với lực đẩy Fđ→. Điện tích Q do đó phải trái dấu với các điện tích q (Q phải mang điện tích âm) và phải nằm trên đường phân giác của góc C. Tương tự, muốn cho các điện tích q đặt tại các đỉnh A và B nằm cân bằng thì điện tích Q phải nằm trên các đường phân giác của góc A và B. Nghĩa là Q phải nằm tại trọng tâm của tam giác đều ABC và khoảng cách r từ Q đến C sẽ là: r=23a⋅32\nĐộ lớn của lực Fh→ do Q tác dụng lên các điện tích q là: (2)\nVì Fh = Fđ nên từ (1) và (2), dễ dàng tính được độ lớn của Q theo q: Q = -q3."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cân bằng của hệ điện tích tại các đỉnh tam giác đều: lực tác dụng lên mỗi điện tích $q$ gồm lực đẩy tổng hợp từ hai điện tích $q$ kia và lực hút từ điện tích $Q$ đặt tại trọng tâm.",
+      "final_answer": "Điện tích $Q$ mang dấu âm, đặt tại trọng tâm tam giác đều và có độ lớn $Q = -\\frac{q}{\\sqrt{3}} = -\\frac{q\\sqrt{3}}{3}$ (Lưu ý: Lời giải VietJack gõ thiếu dấu căn và phân số thành $Q = -q3$)",
+      "strategy_steps": [
+        "Xét sự cân bằng của một điện tích $q$ tại một đỉnh: tính hợp lực đẩy $\\vec{F}_d$ do 2 điện tích $q$ còn lại tác dụng.",
+        "Lập luận vị trí và dấu của điện tích $Q$: $Q$ phải mang điện tích âm và nằm tại trọng tâm tam giác đều để lực hút $\\vec{F}_h$ trực đối với $\\vec{F}_d$.",
+        "Tính khoảng cách từ trọng tâm đến mỗi đỉnh: $r = \\frac{a}{\\sqrt{3}}$.",
+        "Thiết lập điều kiện cân bằng độ lớn $F_h = F_d$ để suy ra $Q$ theo $q$."
+      ],
+      "methods": [
+        {
+          "method_name": "Tổng hợp lực điện và điều kiện cân bằng tĩnh điện",
+          "checkpoints": [
+            {
+              "step_description": "Tính lực đẩy tổng hợp giữa hai điện tích $q$ lên điện tích thứ ba: $F_0 = k\\frac{q^2}{a^2}$. Vì góc tam giác đều là $60^\\circ$ nên hợp lực hướng theo đường phân giác ra ngoài với độ lớn: $F_d = 2F_0 \\cos(30^\\circ) = F_0 \\sqrt{3} = k\\frac{q^2\\sqrt{3}}{a^2}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Xác định vị trí và dấu của $Q$: Để triệt tiêu hợp lực đẩy ở cả 3 đỉnh, lực do $Q$ tác dụng phải là lực hút (vậy $Q < 0$) và hướng dọc theo đường phân giác vào trong tâm tam giác đều, do đó $Q$ phải đặt tại trọng tâm tam giác đều.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Khoảng cách từ trọng tâm đến đỉnh: $r = \\frac{2}{3}\\frac{a\\sqrt{3}}{2} = \\frac{a}{\\sqrt{3}}$. Lực hút giữa $Q$ và $q$: $F_h = k\\frac{|Q|q}{r^2} = k\\frac{|Q|q}{\\frac{a^2}{3}} = 3k\\frac{|Q|q}{a^2}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Cân bằng độ lớn: $F_h = F_d \\Leftrightarrow 3k\\frac{|Q|q}{a^2} = k\\frac{q^2\\sqrt{3}}{a^2} \\Rightarrow 3|Q| = q\\sqrt{3} \\Rightarrow |Q| = \\frac{q}{\\sqrt{3}} = \\frac{q\\sqrt{3}}{3}$. Vì $Q < 0$ nên $Q = -\\frac{q}{\\sqrt{3}} = -\\frac{q\\sqrt{3}}{3}$. (Lưu ý: Lời giải VietJack gõ nhầm kết quả thành $Q = -q3$).",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên dấu âm của điện tích $Q$ hoặc tính sai khoảng cách từ trọng tâm tam giác đều đến đỉnh ($r = \\frac{a}{\\sqrt{3}}$)."
+    },
+    "id": "VATLI_11_SBT_C03_B16_010"
+  }
+]

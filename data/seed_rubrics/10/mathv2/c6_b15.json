@@ -1,0 +1,644 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B15_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 15: Hàm số",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-1-trang-6-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "khái niệm hàm số",
+        "y là hàm số của x",
+        "hệ thức đại lượng",
+        "quan hệ phụ thuộc"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 15: Hàm số. Xét hai đại lượng x, y phụ thuộc theo các hệ thức: a) x^2 + y = 4; b) 4x + 2y = 6; c) x + y^2 = 4; d) x - y^3 = 0. Trường hợp nào y là một hàm số của x? Phương pháp: kiểm tra với mỗi giá trị x có xác định duy nhất một giá trị y tương ứng hay không."
+    },
+    "raw_data": {
+      "raw_problem": "Xét hai đại lượng $x, y$ phụ thuộc vào nhau theo các hệ thức dưới đây. Những trường hợp nào thì $y$ là một hàm số của $x$?\na) $x^2 + y = 4$;\nb) $4x + 2y = 6$;\nc) $x + y^2 = 4$;\nd) $x - y^3 = 0$.",
+      "official_solution": "Theo định nghĩa, nếu với mỗi giá trị của $x$ thuộc tập xác định, ta chỉ xác định được một và chỉ một giá trị tương ứng của $y$ thì $y$ là hàm số của $x$.\n\na) $x^2 + y = 4 \\Leftrightarrow y = 4 - x^2$.\nVới mỗi giá trị của $x$, ta chỉ nhận được duy nhất một giá trị của $y = 4 - x^2$. Do đó $y$ là hàm số của $x$.\n\nb) $4x + 2y = 6 \\Leftrightarrow 2y = 6 - 4x \\Leftrightarrow y = 3 - 2x$.\nVới mỗi giá trị của $x$, ta chỉ nhận được duy nhất một giá trị của $y = 3 - 2x$. Do đó $y$ là hàm số của $x$.\n\nc) $x + y^2 = 4 \\Leftrightarrow y^2 = 4 - x \\Leftrightarrow y = \\pm\\sqrt{4 - x}$ (với $x \\le 4$).\nVới một giá trị $x < 4$, chẳng hạn $x = 0$, ta có $y = \\pm\\sqrt{4} = \\pm 2$. Như vậy với một giá trị của $x$ có hai giá trị tương ứng của $y$, nên $y$ không phải là hàm số của $x$.\n\nd) $x - y^3 = 0 \\Leftrightarrow y^3 = x \\Leftrightarrow y = \\sqrt[3]{x}$.\nVới mỗi giá trị $x \\in \\mathbb{R}$, luôn tồn tại duy nhất một căn bậc ba thực $y = \\sqrt[3]{x}$. Do đó $y$ là hàm số của $x$.\n\nVậy các trường hợp $y$ là hàm số của $x$ là: a), b) và d)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa hàm số: $y$ là hàm số của $x$ nếu với mỗi giá trị của $x$ thuộc tập xác định, có một và chỉ một giá trị tương ứng của $y$.",
+      "final_answer": "$a)$ $y$ là hàm số của $x$; $b)$ $y$ là hàm số của $x$; $c)$ $y$ không là hàm số của $x$; $d)$ $y$ là hàm số của $x$.",
+      "strategy_steps": [
+        "Bước 1: Rút y theo x trong từng hệ thức.",
+        "Bước 2: Kiểm tra tính duy nhất của y tương ứng với mỗi x, đưa ra phản ví dụ nếu y nhận nhiều hơn 1 giá trị ở ý c.",
+        "Bước 3: Kết luận các trường hợp là hàm số."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Rút ẩn y theo biến x và áp dụng định nghĩa hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xét hệ thức a và b",
+              "expected_outcome": "Rút ra $y = 4 - x^2$ và $y = 3 - 2x$, kết luận cả hai đều là hàm số.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xét hệ thức c",
+              "expected_outcome": "Chỉ ra $y = \\pm\\sqrt{4 - x}$ (với $x = 0$ có hai giá trị $y = \\pm 2$) nên không phải hàm số.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xét hệ thức d",
+              "expected_outcome": "Rút ra $y = \\sqrt[3]{x}$ duy nhất với mọi $x$, kết luận là hàm số.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn căn bậc hai có 2 giá trị ($\\pm$) dẫn đến nhận định sai ở ý c."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B15_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 15: Hàm số",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-2-trang-6-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tập xác định",
+        "điều kiện xác định",
+        "hàm phân thức",
+        "hàm chứa căn thức"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 15: Hàm số. Tìm tập xác định của các hàm số: a) f(x) = 1/(2x - 4); b) f(x) = x/(2x^2 - 3x + 1); c) f(x) = căn(2x - 3); d) f(x) = 3/căn(4 - x). Phương pháp: mẫu số khác 0, biểu thức dưới căn bậc hai không âm."
+    },
+    "raw_data": {
+      "raw_problem": "Tìm tập xác định của các hàm số sau:\na) $f(x) = \\frac{1}{2x - 4}$;\nb) $f(x) = \\frac{x}{2x^2 - 3x + 1}$;\nc) $f(x) = \\sqrt{2x - 3}$;\nd) $f(x) = \\frac{3}{\\sqrt{4 - x}}$.",
+      "official_solution": "a) Điều kiện xác định: $2x - 4 \\ne 0 \\Leftrightarrow 2x \\ne 4 \\Leftrightarrow x \\ne 2$.\nVậy tập xác định của hàm số là $D = \\mathbb{R} \\setminus \\{2\\}$.\n\nb) Điều kiện xác định: $2x^2 - 3x + 1 \\ne 0 \\Leftrightarrow (x - 1)(2x - 1) \\ne 0 \\Leftrightarrow \\begin{cases} x \\ne 1 \\\\ x \\ne \\frac{1}{2} \\end{cases}$.\nVậy tập xác định của hàm số là $D = \\mathbb{R} \\setminus \\left\\{\\frac{1}{2}; 1\\right\\}$.\n\nc) Điều kiện xác định: $2x - 3 \\ge 0 \\Leftrightarrow 2x \\ge 3 \\Leftrightarrow x \\ge \\frac{3}{2}$.\nVậy tập xác định của hàm số là $D = \\left[\\frac{3}{2}; +\\infty\\right)$.\n\nd) Điều kiện xác định: $4 - x > 0$ (vì căn thức nằm ở mẫu) $\\Leftrightarrow x < 4$.\nVậy tập xác định của hàm số là $D = (-\\infty; 4)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện xác định: phân thức $\\frac{A}{B}$ có nghĩa khi $B \\ne 0$; căn thức $\\sqrt{A}$ có nghĩa khi $A \\ge 0$; biểu thức $\\frac{1}{\\sqrt{A}}$ có nghĩa khi $A > 0$.",
+      "final_answer": "$a)$ $D = \\mathbb{R} \\setminus \\{2\\}$; $b)$ $D = \\mathbb{R} \\setminus \\left\\{\\frac{1}{2}; 1\\right\\}$; $c)$ $D = \\left[\\frac{3}{2}; +\\infty\\right)$; $d)$ $D = (-\\infty; 4)$.",
+      "strategy_steps": [
+        "Bước 1: Tìm điều kiện để mẫu khác 0 ở ý a và b.",
+        "Bước 2: Tìm điều kiện biểu thức trong căn không âm ở ý c.",
+        "Bước 3: Tìm điều kiện biểu thức trong căn dưới mẫu dương ở ý d.",
+        "Bước 4: Kết luận tập xác định D dưới dạng khoảng, đoạn hoặc tập con của R."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Thiết lập và giải điều kiện xác định",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm TXĐ của hàm số a",
+              "expected_outcome": "Giải $2x - 4 \\ne 0 \\Rightarrow D = \\mathbb{R} \\setminus \\{2\\}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm TXĐ của hàm số b",
+              "expected_outcome": "Giải $2x^2 - 3x + 1 \\ne 0 \\Rightarrow D = \\mathbb{R} \\setminus \\left\\{\\frac{1}{2}; 1\\right\\}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm TXĐ của hàm số c",
+              "expected_outcome": "Giải $2x - 3 \\ge 0 \\Rightarrow D = \\left[\\frac{3}{2}; +\\infty\\right)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tìm TXĐ của hàm số d",
+              "expected_outcome": "Giải $4 - x > 0 \\Rightarrow D = (-\\infty; 4)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ở ý d, nhầm lẫn lấy cả dấu bằng ($4 - x \\ge 0$) dù căn thức nằm dưới mẫu số."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B15_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 15: Hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-3-trang-7-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bảng giá trị",
+        "hàm số cho bởi bảng",
+        "tập xác định",
+        "tập giá trị"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 15: Hàm số. Cho 2 bảng tương ứng giữa x và y. Kiểm tra y có là hàm số của x không, tìm TXĐ và tập giá trị: bảng a có các x phân biệt; bảng b có giá trị x = 2 tương ứng với hai giá trị y khác nhau. Phương pháp: dùng định nghĩa hàm số, tập hợp các giá trị x là TXĐ, tập hợp các giá trị y là tập giá trị."
+    },
+    "raw_data": {
+      "raw_problem": "Cho bảng các giá trị tương ứng của hai đại lượng $x$ và $y$. Đại lượng $y$ có là hàm số của đại lượng $x$ không? Nếu có, hãy tìm tập xác định và tập giá trị của hàm số đó.\na)\n| x | –5 | –3 | –1 | 0 | 1 | 2 | 5 | 8 | 9 |\n| y | –6 | –8 | –4 | 1 | 3 | 2 | 3 | 12 | 15 |\n\nb)\n| x | –10 | –8 | –4 | 2 | 3 | 6 | 7 | 2 | 9 |\n| y | –1 | 0 | 2 | –3 | 5 | 6 | 11 | 4 | 2 |",
+      "official_solution": "a) Quan sát bảng a, ta thấy với mỗi giá trị của $x$, chỉ có duy nhất một giá trị tương ứng của $y$.\nDo đó $y$ là một hàm số của $x$.\n- Tập xác định của hàm số là tập hợp các giá trị của biến số $x$:\n$D = \\{-5; -3; -1; 0; 1; 2; 5; 8; 9\\}$.\n- Tập giá trị của hàm số là tập hợp các giá trị của $y$:\n$T = \\{-8; -6; -4; 1; 2; 3; 12; 15\\}$ (chú ý giá trị 3 xuất hiện hai lần chỉ liệt kê một lần).\n\nb) Quan sát bảng b, tại giá trị $x = 2$, có hai giá trị tương ứng của $y$ là $y = -3$ và $y = 4$.\nVì một giá trị của $x$ tương ứng với nhiều hơn một giá trị của $y$, nên đại lượng $y$ không phải là hàm số của $x$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hàm số cho bởi bảng: mỗi giá trị $x$ chỉ được tương ứng với duy nhất một giá trị $y$. Tập xác định là tập các giá trị $x$, tập giá trị là tập các giá trị $y$.",
+      "final_answer": "$a)$ $y$ là hàm số của $x$; $D = \\{-5; -3; -1; 0; 1; 2; 5; 8; 9\\}$, $T = \\{-8; -6; -4; 1; 2; 3; 12; 15\\}$; $b)$ $y$ không là hàm số của $x$ (vì $x = 2$ cho hai giá trị $y = -3$ và $y = 4$).",
+      "strategy_steps": [
+        "Bước 1: Kiểm tra xem các giá trị x trong bảng a có bị lặp lại với các giá trị y khác nhau không để kết luận là hàm số.",
+        "Bước 2: Viết tập xác định D và tập giá trị T của bảng a.",
+        "Bước 3: Chỉ ra phản ví dụ x = 2 có 2 giá trị y khác nhau trong bảng b để kết luận không phải hàm số."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Kiểm tra định nghĩa hàm số từ bảng số liệu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xét bảng a",
+              "expected_outcome": "Khẳng định $y$ là hàm số, chỉ đúng $D$ và $T$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xét bảng b",
+              "expected_outcome": "Chỉ ra giá trị $x = 2$ nhận hai giá trị $y = -3$ và $y = 4$, kết luận $y$ không là hàm số của $x$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Liệt kê trùng phần tử trong tập giá trị T (ví dụ viết hai số 3 trong tập hợp).",
+        "Không để ý $x = 2$ xuất hiện 2 lần ở 2 cột khác nhau trong bảng b."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B15_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 15: Hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-4-trang-7-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị hàm số",
+        "kiểm tra đường thẳng đứng",
+        "vertical line test",
+        "tập xác định và tập giá trị"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 15: Hàm số. Trong các hình 6.6, 6.7, 6.8, hình nào là đồ thị hàm số? Nêu TXĐ và tập giá trị. Phương pháp: dùng quy tắc đường thẳng đứng (đường thẳng x = c cắt đồ thị tại tối đa 1 điểm); đọc khoảng hình chiếu lên Ox (TXĐ) và Oy (TGT)."
+    },
+    "raw_data": {
+      "raw_problem": "Trong các hình: Hình 6.6, Hình 6.7, Hình 6.8, hình nào là đồ thị của hàm số? Nếu là đồ thị hàm số thì hãy nêu tập xác định và tập giá trị của hàm số đó.",
+      "official_solution": "* Hình 6.6:\nDựa vào hình vẽ, ta thấy với một giá trị của $x$, chẳng hạn khi $x = 4$, ta có thể nhận được hai giá trị tương ứng của $y$ là $y = 3$ hoặc $y = -3$ (đường thẳng $x = 4$ cắt đường cong tại 2 điểm).\nDo đó, Hình 6.6 không phải là đồ thị của hàm số.\n\n* Hình 6.7:\nVới mỗi giá trị của $x$, đường thẳng vuông góc với trục $Ox$ tại $x$ chỉ cắt đồ thị tại duy nhất một điểm, do đó đồ thị biểu diễn một hàm số.\n- Hình chiếu của đồ thị lên trục hoành $Ox$ là đoạn $[-3; 5]$, nên tập xác định là $D = [-3; 5]$.\n- Hình chiếu của đồ thị lên trục tung $Oy$ từ điểm thấp nhất đến cao nhất là đoạn $[-2; 4]$, nên tập giá trị là $T = [-2; 4]$.\n\n* Hình 6.8:\nVới mỗi giá trị của $x$, chỉ có duy nhất một giá trị của $y$ tương ứng, do đó đồ thị biểu diễn một hàm số.\n- Hình chiếu của đồ thị lên trục $Ox$ là đoạn $[-4; 4]$, nên tập xác định là $D = [-4; 4]$.\n- Hình chiếu của đồ thị lên trục $Oy$ là đoạn $[0; 3]$, nên tập giá trị là $T = [0; 3]$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy tắc đường thẳng vuông góc trục hoành (vertical line test): đồ thị là hàm số khi và chỉ khi mỗi đường thẳng song song với $Oy$ cắt đồ thị tại tối đa 1 điểm. TXĐ là hình chiếu lên $Ox$, tập giá trị là hình chiếu lên $Oy$.",
+      "final_answer": "Hình 6.7 và Hình 6.8 là đồ thị hàm số (Hình 6.6 không phải); Hình 6.7 có $D = [-3; 5], T = [-2; 4]$; Hình 6.8 có $D = [-4; 4], T = [0; 3]$.",
+      "strategy_steps": [
+        "Bước 1: Kiểm tra quy tắc đường thẳng đứng để nhận biết đồ thị hàm số cho từng hình.",
+        "Bước 2: Tìm tập xác định bằng cách chiếu đồ thị lên trục hoành Ox.",
+        "Bước 3: Tìm tập giá trị bằng cách chiếu đồ thị lên trục tung Oy."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Kiểm tra tiêu chuẩn đồ thị hàm số và đọc hình chiếu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Nhận xét Hình 6.6",
+              "expected_outcome": "Khẳng định Hình 6.6 không là đồ thị hàm số (chỉ ra phản ví dụ tại $x = 4$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Nhận xét Hình 6.7",
+              "expected_outcome": "Khẳng định là đồ thị hàm số; tìm đúng $D = [-3; 5]$ và $T = [-2; 4]$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Nhận xét Hình 6.8",
+              "expected_outcome": "Khẳng định là đồ thị hàm số; tìm đúng $D = [-4; 4]$ và $T = [0; 3]$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đọc nhầm tập giá trị từ trục $Ox$ thay vì trục $Oy$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B15_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 15: Hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-5-trang-8-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị chuyển động",
+        "chạy 100m",
+        "hàm số quãng đường theo thời gian",
+        "về đích đầu tiên"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 15: Hàm số. Cuộc thi chạy 100m của ba học sinh, Hình 6.9 mô tả quãng đường y theo thời gian t. a) Đường biểu diễn có là đồ thị hàm số không; b) Ai về đích đầu tiên, cả ba có chạy hết quãng đường không. Phương pháp: mỗi thời điểm t chỉ có 1 quãng đường y; người về đích trước có thời gian t nhỏ nhất khi y = 100m."
+    },
+    "raw_data": {
+      "raw_problem": "Trong một cuộc thi chạy 100 m, có ba học sinh dự thi. Biểu đồ trên Hình 6.9 mô tả quãng đường chạy được $y\\text{ (m)}$ theo thời gian $t\\text{ (s)}$ của mỗi học sinh.\na) Đường biểu diễn quãng đường chạy được của mỗi học sinh có là đồ thị hàm số hay không?\nb) Học sinh nào về đích đầu tiên? Hãy cho biết ba học sinh đó có chạy hết quãng đường thi theo quy định hay không.",
+      "official_solution": "a) Tại mỗi thời điểm $t$ tính từ khi xuất phát, mỗi học sinh chỉ ở duy nhất một vị trí tương ứng với một quãng đường $y$ xác định. Do đó với mỗi giá trị của $t$ chỉ xác định được duy nhất một giá trị tương ứng của $y$.\nVì vậy, đường biểu diễn quãng đường chạy được của cả ba học sinh đều là đồ thị của hàm số quãng đường theo thời gian $y = s(t)$.\n\nb) Căn cứ vào đồ thị trên Hình 6.9:\n- Điểm kết thúc quãng đường ứng với $y = 100\\text{ m}$. Cả ba đường biểu diễn đều đạt đến mốc $y = 100\\text{ m}$, do đó cả ba học sinh đều đã chạy hết quãng đường $100\\text{ m}$ theo quy định.\n- Quan sát trục thời gian $t$ tại mốc $y = 100\\text{ m}$, học sinh thứ nhất hoàn thành quãng đường với thời gian $t$ ngắn nhất, tiếp theo là học sinh thứ hai và cuối cùng là học sinh thứ ba.\nVậy học sinh thứ nhất là người về đích đầu tiên."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ý nghĩa thực tế của hàm số: đại lượng quãng đường $y$ phụ thuộc duy nhất vào thời gian $t$. Đọc đồ thị thời gian về đích tại tung độ $y = 100\\text{ m}$.",
+      "final_answer": "$a)$ Đường biểu diễn của mỗi học sinh đều là đồ thị hàm số; $b)$ Học sinh thứ nhất về đích đầu tiên; cả ba học sinh đều hoàn thành hết quãng đường quy định $100\\text{ m}$.",
+      "strategy_steps": [
+        "Bước 1: Giải thích tại sao quãng đường theo thời gian là hàm số ở ý a.",
+        "Bước 2: Quan sát mốc tung độ y = 100 m để khẳng định cả 3 bạn đều chạy hết 100 m ở ý b.",
+        "Bước 3: So sánh hoành độ t tại mốc y = 100 m để xác định bạn về đích sớm nhất."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đọc và phân tích đồ thị quãng đường theo thời gian",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Khẳng định đồ thị hàm số ở câu a",
+              "expected_outcome": "Khẳng định đường biểu diễn của cả 3 học sinh đều là đồ thị hàm số và giải thích.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định người về đích và việc hoàn thành quãng đường ở câu b",
+              "expected_outcome": "Khẳng định học sinh 1 về đích đầu tiên và cả 3 học sinh đều chạy hết $100\\text{ m}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm người có đồ thị dốc hơn hoặc cao hơn tại cùng t là người chạy chậm hơn."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B15_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 15: Hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-6-trang-8-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "vẽ đồ thị hàm số",
+        "tập giá trị",
+        "đồng biến nghịch biến",
+        "hàm số phân nhánh"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 15: Hàm số. Vẽ đồ thị, chỉ ra tập giá trị, khoảng đồng biến nghịch biến: a) y = -1/2 x + 5; b) y = 3x^2; c) y = x^2 nếu x >= 0 và -x - 1 nếu x < 0. Phương pháp: vẽ đường thẳng, parabol và đồ thị ghép nhánh, đọc tập giá trị từ hình chiếu lên Oy và chiều biến thiên."
+    },
+    "raw_data": {
+      "raw_problem": "Vẽ đồ thị của các hàm số sau và chỉ ra tập giá trị, các khoảng đồng biến, nghịch biến của chúng.\na) $y = -\\frac{1}{2}x + 5$;\nb) $y = 3x^2$;\nc) $y = \\begin{cases} x^2 & \\text{khi } x \\ge 0 \\\\ -x - 1 & \\text{khi } x < 0 \\end{cases}$.",
+      "official_solution": "a) Xét hàm số $y = -\\frac{1}{2}x + 5$:\n- Đồ thị là đường thẳng đi qua hai điểm $(0; 5)$ và $(10; 0)$.\n- Tập giá trị của hàm số là $T = \\mathbb{R}$.\n- Hệ số $a = -\\frac{1}{2} < 0$, đồ thị luôn đi xuống từ trái sang phải nên hàm số nghịch biến trên $\\mathbb{R}$.\n\nb) Xét hàm số $y = 3x^2$:\n- Đồ thị là một parabol có đỉnh là gốc toạ độ $O(0; 0)$, trục đối xứng là trục tung $Oy$ ($x = 0$), bề lõm quay lên trên, đi qua các điểm $(1; 3)$ và $(-1; 3)$.\n- Tập giá trị của hàm số là $T = [0; +\\infty)$.\n- Hàm số nghịch biến trên khoảng $(-\\infty; 0)$ và đồng biến trên khoảng $(0; +\\infty)$.\n\nc) Xét hàm số $y = \\begin{cases} x^2 & \\text{khi } x \\ge 0 \\\\ -x - 1 & \\text{khi } x < 0 \\end{cases}$:\n- Khi $x \\ge 0$: đồ thị là nửa parabol $y = x^2$ với đỉnh $(0; 0)$, đi qua điểm $(1; 1)$.\n- Khi $x < 0$: đồ thị là nửa đường thẳng $y = -x - 1$ đi qua điểm $(-1; 0)$ và hướng tới $(-1)$ tại $x = 0$ (điểm $(0; -1)$ để hở).\n- Tập giá trị của hàm số: nhánh $x < 0$ có $y > -1$, nhánh $x \\ge 0$ có $y \\ge 0$. Hợp lại ta được tập giá trị $T = (-1; +\\infty)$.\n- Khoảng biến thiên: trên $(-\\infty; 0)$, hàm bậc nhất có hệ số $-1 < 0$ nên nghịch biến trên $(-\\infty; 0)$; trên $(0; +\\infty)$, hàm số $y = x^2$ đồng biến trên $(0; +\\infty)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cách vẽ đồ thị hàm bậc nhất, hàm bậc hai và hàm cho bởi nhiều công thức. Đọc tập giá trị và các khoảng đồng biến, nghịch biến từ đồ thị.",
+      "final_answer": "$a)$ $T = \\mathbb{R}$, nghịch biến trên $\\mathbb{R}$; $b)$ $T = [0; +\\infty)$, nghịch biến trên $(-\\infty; 0)$, đồng biến trên $(0; +\\infty)$; $c)$ $T = (-1; +\\infty)$, nghịch biến trên $(-\\infty; 0)$, đồng biến trên $(0; +\\infty)$.",
+      "strategy_steps": [
+        "Bước 1: Vẽ đồ thị đường thẳng y = -1/2 x + 5, chỉ ra T = R và tính nghịch biến ở ý a.",
+        "Bước 2: Vẽ parabol y = 3x^2, chỉ ra đỉnh, T = [0; +inf), khoảng đồng biến, nghịch biến ở ý b.",
+        "Bước 3: Ghép hai nhánh đồ thị ở ý c, xác định tập giá trị T = (-1; +inf) và các khoảng đơn điệu."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Vẽ đồ thị và khảo sát tính chất hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Khảo sát hàm số ở câu a",
+              "expected_outcome": "Vẽ đúng đường thẳng, kết luận $T = \\mathbb{R}$ và nghịch biến trên $\\mathbb{R}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Khảo sát hàm số ở câu b",
+              "expected_outcome": "Vẽ đúng parabol đỉnh $O(0; 0)$, kết luận $T = [0; +\\infty)$, nghịch biến trên $(-\\infty; 0)$, đồng biến trên $(0; +\\infty)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Khảo sát hàm số ở câu c",
+              "expected_outcome": "Vẽ đúng đồ thị ghép nhánh, kết luận $T = (-1; +\\infty)$, nghịch biến trên $(-\\infty; 0)$, đồng biến trên $(0; +\\infty)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ở ý c, lấy nhầm mút $[-1; +\\infty)$ thay vì $(-1; +\\infty)$ do điểm $(0; -1)$ không thuộc đồ thị nhánh $x < 0$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B15_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 15: Hàm số",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-7-trang-8-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đổi thang nhiệt độ",
+        "Celsius sang Fahrenheit",
+        "hàm số bậc nhất",
+        "bảng giá trị nhiệt độ"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 15: Hàm số. Đổi nhiệt độ từ Celsius sang Fahrenheit: nhân với 9/5 rồi cộng 32. a) Viết công thức F theo C; b) Hoàn thành bảng giá trị F ứng với C = -10, 0, 10, 20, 30, 40. Phương pháp: F = (9/5)C + 32, thay từng giá trị C để tính F."
+    },
+    "raw_data": {
+      "raw_problem": "Để đổi nhiệt độ từ thang Celsius sang thang Fahrenheit, ta nhân nhiệt độ theo thang Celsius với $\\frac{9}{5}$ sau đó cộng với $32$.\na) Viết công thức tính nhiệt độ $F$ ở thang Fahrenheit theo nhiệt độ $C$ ở thang Celsius. Như vậy ta có $F$ là một hàm số của $C$.\nb) Hoàn thành bảng sau:\n| C (Celsius) | –10 | 0 | 10 | 20 | 30 | 40 |\n| F (Fahrenheit) | ? | ? | ? | ? | ? | ? |",
+      "official_solution": "a) Theo đề bài, để đổi từ thang Celsius sang Fahrenheit, ta nhân nhiệt độ $C$ với $\\frac{9}{5}$ rồi cộng với $32$. Công thức hàm số là:\n$F = f(C) = \\frac{9}{5}C + 32$.\n\nb) Thay các giá trị $C$ vào công thức trên:\n- Với $C = -10 \\Rightarrow F = \\frac{9}{5}(-10) + 32 = -18 + 32 = 14$;\n- Với $C = 0 \\Rightarrow F = \\frac{9}{5}(0) + 32 = 32$;\n- Với $C = 10 \\Rightarrow F = \\frac{9}{5}(10) + 32 = 18 + 32 = 50$;\n- Với $C = 20 \\Rightarrow F = \\frac{9}{5}(20) + 32 = 36 + 32 = 68$;\n- Với $C = 30 \\Rightarrow F = \\frac{9}{5}(30) + 32 = 54 + 32 = 86$;\n- Với $C = 40 \\Rightarrow F = \\frac{9}{5}(40) + 32 = 72 + 32 = 104$.\n\nTa có bảng hoàn thiện:\n| C (Celsius) | –10 | 0 | 10 | 20 | 30 | 40 |\n| F (Fahrenheit) | 14 | 32 | 50 | 68 | 86 | 104 |"
+    },
+    "distilled_rubric": {
+      "core_concept": "Hàm số bậc nhất biểu thị mối quan hệ chuyển đổi đơn vị đo lường: $F = \\frac{9}{5}C + 32$.",
+      "final_answer": "$a)$ $F = \\frac{9}{5}C + 32$; $b)$ Các giá trị $F$ tương ứng là: $14, 32, 50, 68, 86, 104$.",
+      "strategy_steps": [
+        "Bước 1: Thiết lập công thức hàm số bậc nhất từ mô tả bài toán ở ý a.",
+        "Bước 2: Thay lần lượt từng giá trị C vào công thức để tính giá trị F ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập công thức và tính giá trị hàm số bậc nhất",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Viết công thức hàm số",
+              "expected_outcome": "Viết đúng $F = \\frac{9}{5}C + 32$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Điền bảng giá trị",
+              "expected_outcome": "Tính chính xác cả 6 giá trị: $14, 32, 50, 68, 86, 104$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai dấu khi $C = -10$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B15_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 15: Hàm số",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-8-trang-8-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tiền phòng khách sạn",
+        "hàm số từng khúc",
+        "tính giá trị hàm số",
+        "ý nghĩa thực tế"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 15: Hàm số. Giá phòng khách sạn 750k/ngày cho 2 ngày đầu, 500k/ngày tiếp theo. a) Viết công thức T(x); b) Tính T(2), T(5), T(7) và nêu ý nghĩa. Phương pháp: hàm ghép T = 750x nếu x <= 2 và 1500 + 500(x - 2) nếu x > 2."
+    },
+    "raw_data": {
+      "raw_problem": "Giá phòng của một khách sạn là 750 nghìn đồng một ngày cho hai ngày đầu tiên và 500 nghìn đồng cho mỗi ngày tiếp theo. Tổng số tiền $T$ phải trả là một hàm số của số ngày $x$ mà khách ở tại khách sạn.\na) Viết công thức của hàm số $T = T(x)$.\nb) Tính $T(2), T(5), T(7)$ và cho biết ý nghĩa của mỗi giá trị này.",
+      "official_solution": "a) Đơn vị tính: nghìn đồng.\n+) Nếu khách ở $x \\le 2$ ngày ($x \\in \\mathbb{N}^*$):\n$T(x) = 750x$.\n+) Nếu khách ở $x > 2$ ngày:\nSố tiền cho 2 ngày đầu là $2 \\cdot 750 = 1\\,500$ nghìn đồng.\nSố ngày tiếp theo là $x - 2$ ngày, mỗi ngày $500$ nghìn đồng, tiền là $500(x - 2)$.\nTổng số tiền là: $T(x) = 1\\,500 + 500(x - 2) = 500x + 500$.\nVậy công thức của hàm số là:\n$T(x) = \\begin{cases} 750x & \\text{nếu } 1 \\le x \\le 2 \\\\ 500x + 500 & \\text{nếu } x > 2 \\end{cases}$ (với $x \\in \\mathbb{N}^*$, đơn vị: nghìn đồng).\n\nb) Tính các giá trị:\n- $T(2) = 750 \\cdot 2 = 1\\,500$ (nghìn đồng) = $1\\,500\\,000$ đồng.\nÝ nghĩa: Số tiền khách phải trả khi ở khách sạn 2 ngày là $1\\,500\\,000$ đồng.\n- $T(5) = 500 \\cdot 5 + 500 = 3\\,000$ (nghìn đồng) = $3\\,000\\,000$ đồng.\nÝ nghĩa: Số tiền khách phải trả khi ở khách sạn 5 ngày là $3\\,000\\,000$ đồng.\n- $T(7) = 500 \\cdot 7 + 500 = 4\\,000$ (nghìn đồng) = $4\\,000\\,000$ đồng.\nÝ nghĩa: Số tiền khách phải trả khi ở khách sạn 7 ngày là $4\\,000\\,000$ đồng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hàm số cho bởi nhiều công thức mô hình hóa chi phí lũy thoái trong kinh tế: $T(x) = \\begin{cases} 750x & (x \\le 2) \\\\ 500x + 500 & (x > 2) \\end{cases}$.",
+      "final_answer": "$a)$ $T(x) = \\begin{cases} 750x & (1 \\le x \\le 2) \\\\ 500x + 500 & (x > 2) \\end{cases}$ (nghìn đồng); $b)$ $T(2) = 1\\,500$ nghìn đồng, $T(5) = 3\\,000$ nghìn đồng, $T(7) = 4\\,000$ nghìn đồng.",
+      "strategy_steps": [
+        "Bước 1: Viết công thức tính tiền cho hai trường hợp x <= 2 và x > 2 ở ý a.",
+        "Bước 2: Thay x = 2, 5, 7 vào đúng nhánh công thức để tính giá trị ở ý b.",
+        "Bước 3: Nêu ý nghĩa số tiền trả tương ứng với 2 ngày, 5 ngày và 7 ngày ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Mô hình hóa hàm số từng khúc và tính giá trị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Lập công thức hàm số T(x)",
+              "expected_outcome": "Viết đúng công thức hàm số từng khúc cho $x \\le 2$ và $x > 2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính giá trị và nêu ý nghĩa",
+              "expected_outcome": "Tính đúng $T(2) = 1\\,500, T(5) = 3\\,000, T(7) = 4\\,000$ (nghìn đồng) và nêu rõ ý nghĩa.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên trừ 2 ngày đầu tiên khi tính tiền các ngày tiếp theo: viết nhầm $500x$ thay vì $500(x - 2)$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B15_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 15: Hàm số",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-9-trang-8-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "giá nước sinh hoạt",
+        "hàm số từng bậc",
+        "tính tiền nước lũy tiến"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 15: Hàm số. Bảng giá nước sinh hoạt theo 4 mức sử dụng: 10m3 đầu giá 5973; từ 10-20m3 giá 7052; từ 20-30m3 giá 8669; trên 30m3 giá 15929. a) Viết công thức tính số tiền y theo lượng nước x; b) Tính tiền nước khi dùng 18m3 và 25m3. Phương pháp: tính lũy tiến từng bậc."
+    },
+    "raw_data": {
+      "raw_problem": "Bảng sau đây cho biết giá nước sinh hoạt (chưa tính thuế VAT) của hộ dân cư theo mức sử dụng:\n1. $10\\text{ m}^3$ đầu tiên: $5\\,973\\text{ đồng/m}^3$\n2. Từ trên $10\\text{ m}^3$ đến $20\\text{ m}^3$: $7\\,052\\text{ đồng/m}^3$\n3. Từ trên $20\\text{ m}^3$ đến $30\\text{ m}^3$: $8\\,669\\text{ đồng/m}^3$\n4. Trên $30\\text{ m}^3$: $15\\,929\\text{ đồng/m}^3$\na) Viết công thức tính số tiền nước sinh hoạt $y$ (đồng) phải trả theo lượng nước sử dụng $x\\text{ (m}^3\\text{)}$.\nb) Tính số tiền phải trả khi hộ dân cư sử dụng $18\\text{ m}^3$ và $25\\text{ m}^3$ nước sinh hoạt.",
+      "official_solution": "a) Đặt lượng nước sử dụng là $x\\text{ (m}^3\\text{)}, x \\ge 0$.\n+) Nếu $0 \\le x \\le 10$:\n$y = 5\\,973x$.\n+) Nếu $10 < x \\le 20$:\n$10\\text{ m}^3$ đầu hết: $10 \\cdot 5\\,973 = 59\\,730$ đồng.\nLượng nước vượt quá $10\\text{ m}^3$ là $x - 10\\text{ m}^3$, tiền là $7\\,052(x - 10)$.\n$y = 59\\,730 + 7\\,052(x - 10) = 7\\,052x - 10\\,790$.\n+) Nếu $20 < x \\le 30$:\n$10\\text{ m}^3$ đầu hết $59\\,730$ đồng, $10\\text{ m}^3$ tiếp theo hết $10 \\cdot 7\\,052 = 70\\,520$ đồng.\nLượng nước vượt quá $20\\text{ m}^3$ là $x - 20\\text{ m}^3$, tiền là $8\\,669(x - 20)$.\n$y = 59\\,730 + 70\\,520 + 8\\,669(x - 20) = 130\\,250 + 8\\,669(x - 20) = 8\\,669x - 43\\,130$.\n+) Nếu $x > 30$:\n$30\\text{ m}^3$ đầu hết: $130\\,250 + 10 \\cdot 8\\,669 = 216\\,940$ đồng.\nLượng nước vượt quá $30\\text{ m}^3$ là $x - 30\\text{ m}^3$, tiền là $15\\,929(x - 30)$.\n$y = 216\\,940 + 15\\,929(x - 30) = 15\\,929x - 260\\,930$.\n\nVậy công thức hàm số là:\n$y = \\begin{cases} 5\\,973x & \\text{nếu } 0 \\le x \\le 10 \\\\ 7\\,052x - 10\\,790 & \\text{nếu } 10 < x \\le 20 \\\\ 8\\,669x - 43\\,130 & \\text{nếu } 20 < x \\le 30 \\\\ 15\\,929x - 260\\,930 & \\text{nếu } x > 30 \\end{cases}$\n\nb) \n- Khi $x = 18\\text{ m}^3$, rơi vào khoảng $10 < x \\le 20$:\n$y(18) = 59\\,730 + 7\\,052 \\cdot (18 - 10) = 59\\,730 + 7\\,052 \\cdot 8 = 59\\,730 + 56\\,416 = 116\\,146$ (đồng).\n- Khi $x = 25\\text{ m}^3$, rơi vào khoảng $20 < x \\le 30$:\n$y(25) = 130\\,250 + 8\\,669 \\cdot (25 - 20) = 130\\,250 + 8\\,669 \\cdot 5 = 130\\,250 + 43\\,345 = 173\\,595$ (đồng)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hàm số tính giá cước lũy tiến theo từng khoảng giá trị của mức tiêu thụ.",
+      "final_answer": "$a)$ Công thức 4 khoảng: $5\\,973x$ ($x \\le 10$), $7\\,052x - 10\\,790$ ($10 < x \\le 20$), $8\\,669x - 43\\,130$ ($20 < x \\le 30$), $15\\,929x - 260\\,930$ ($x > 30$); $b)$ Dùng $18\\text{ m}^3$ hết $116\\,146$ đồng; dùng $25\\text{ m}^3$ hết $173\\,595$ đồng.",
+      "strategy_steps": [
+        "Bước 1: Tính chi phí tích lũy và lượng vượt mức cho từng khoảng tiêu thụ ở ý a.",
+        "Bước 2: Viết công thức hàm số từng khúc hoàn chỉnh.",
+        "Bước 3: Xác định khoảng tương ứng và tính số tiền khi x = 18 và x = 25 ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Thiết lập hàm số tính cước lũy tiến bậc thang",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Viết công thức tính tiền nước y(x)",
+              "expected_outcome": "Viết đúng công thức 4 nhánh bậc thang.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính số tiền khi x = 18 m3",
+              "expected_outcome": "Tính đúng $116\\,146$ đồng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính số tiền khi x = 25 m3",
+              "expected_outcome": "Tính đúng $173\\,595$ đồng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Áp dụng đơn giá của bậc cao nhất cho toàn bộ lượng nước tiêu thụ thay vì tính cộng dồn từng bậc."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C06_B15_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 6: Hàm số, đồ thị và ứng dụng",
+      "sub_topic": "Bài 15: Hàm số",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-6-10-trang-9-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển động thẳng đều",
+        "phương trình toạ độ",
+        "đồ thị toạ độ thời gian",
+        "hai xe gặp nhau"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 15: Hàm số. Xe máy xuất phát từ A lúc 6h v = 40 km/h; ô tô xuất phát từ B lúc 8h v = 80 km/h, AB = 20 km. Gốc A, mốc 6h. a) Viết phương trình chuyển động của hai xe; b) Vẽ đồ thị; c) Tìm thời điểm và vị trí hai xe gặp nhau. Phương pháp: x1 = 40t, x2 = 20 + 80(t - 2) với t >= 2; giải x1 = x2."
+    },
+    "raw_data": {
+      "raw_problem": "Có hai địa điểm $A, B$ cùng nằm trên một tuyến quốc lộ thẳng. Khoảng cách giữa $A$ và $B$ là $20\\text{ km}$. Một xe máy xuất phát từ $A$ lúc $6$ giờ và chạy với vận tốc $40\\text{ km/h}$ theo chiều từ $A$ đến $B$. Một ô tô xuất phát từ $B$ lúc $8$ giờ và chạy với vận tốc $80\\text{ km/h}$ theo cùng chiều với xe máy. Coi chuyển động của xe máy và ô tô là thẳng đều. Chọn $A$ làm mốc, chọn thời điểm $6$ giờ làm mốc thời gian ($t = 0$) và chọn chiều từ $A$ đến $B$ làm chiều dương.\na) Viết phương trình chuyển động của xe máy và ô tô theo biến thời gian $t$ (giờ).\nb) Vẽ đồ thị toạ độ – thời gian của xe máy và ô tô trên cùng một hệ trục toạ độ.\nc) Dựa vào đồ thị hoặc giải phương trình, tìm thời điểm và vị trí hai xe gặp nhau.",
+      "official_solution": "Chọn gốc toạ độ tại $A$, chiều dương từ $A$ đến $B$, gốc thời gian lúc $6$ giờ ($t = 0$). Khi đó vị trí của $B$ có toạ độ $x_B = 20\\text{ (km)}$.\n\na) Phương trình chuyển động của hai xe:\n- Xe máy: xuất phát lúc $6$ giờ ($t = 0$) từ $A$ ($x_0 = 0$) với vận tốc $v_1 = 40\\text{ km/h}$:\n$x_1 = 40t$ (với $t \\ge 0$).\n- Ô tô: xuất phát lúc $8$ giờ ($t = 2\\text{ h}$) từ vị trí $B$ ($x_B = 20\\text{ km}$) với vận tốc $v_2 = 80\\text{ km/h}$:\n$x_2 = 20 + 80(t - 2) = 80t - 140$ (với $t \\ge 2$).\n\nb) Vẽ đồ thị toạ độ – thời gian:\n- Đồ thị của xe máy là tia thẳng xuất phát từ gốc toạ độ $O(0; 0)$ đi qua điểm $(2; 80), (3{,}5; 140)$.\n- Đồ thị của ô tô là tia thẳng bắt đầu từ điểm $(2; 20)$ đi qua điểm $(3; 100), (3{,}5; 140)$.\n\nc) Hai xe gặp nhau khi toạ độ của chúng bằng nhau:\n$x_1 = x_2 \\Leftrightarrow 40t = 80t - 140 \\Leftrightarrow 40t = 140 \\Leftrightarrow t = 3{,}5\\text{ (giờ)}$.\nThời điểm hai xe gặp nhau là: $6 + 3{,}5 = 9{,}5$ giờ = $9$ giờ $30$ phút.\nVị trí hai xe gặp nhau có toạ độ:\n$x = 40 \\cdot 3{,}5 = 140\\text{ (km)}$.\nVậy hai xe gặp nhau lúc $9$ giờ $30$ phút tại vị trí cách $A$ một khoảng $140\\text{ km}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương trình chuyển động thẳng đều: $x(t) = x_0 + v(t - t_0)$. Giao điểm của hai đồ thị toạ độ – thời gian xác định thời điểm và vị trí hai xe gặp nhau.",
+      "final_answer": "$a)$ Xe máy: $x_1 = 40t$ ($t \\ge 0$), Ô tô: $x_2 = 80t - 140$ ($t \\ge 2$); $b)$ Đồ thị hai tia thẳng cắt nhau tại điểm $(3{,}5; 140)$; $c)$ Hai xe gặp nhau lúc $9$ giờ $30$ phút tại vị trí cách $A$ một khoảng $140\\text{ km}$.",
+      "strategy_steps": [
+        "Bước 1: Viết phương trình toạ độ của xe máy x1 và ô tô x2 theo mốc t = 0 lúc 6h ở ý a.",
+        "Bước 2: Vẽ đồ thị toạ độ - thời gian của hai chuyển động trên cùng hệ trục ở ý b.",
+        "Bước 3: Giải phương trình x1 = x2 để tìm thời điểm gặp nhau t = 3,5h (lúc 9h30) và vị trí x = 140 km ở ý c."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập phương trình chuyển động và giải phương trình toạ độ gặp nhau",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Viết phương trình chuyển động của hai xe",
+              "expected_outcome": "Viết đúng $x_1 = 40t$ và $x_2 = 20 + 80(t - 2) = 80t - 140$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Vẽ đồ thị toạ độ – thời gian",
+              "expected_outcome": "Vẽ đúng hai đường biểu diễn cắt nhau tại điểm $(3{,}5; 140)$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm thời điểm và vị trí gặp nhau",
+              "expected_outcome": "Tính đúng $t = 3{,}5\\text{ h} \\Rightarrow$ gặp nhau lúc $9\\text{h}30$ cách $A$ $140\\text{ km}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên trừ 2 giờ xuất phát muộn của ô tô: viết nhầm $x_2 = 20 + 80t$."
+      ]
+    }
+  }
+]

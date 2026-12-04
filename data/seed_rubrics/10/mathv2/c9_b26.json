@@ -1,0 +1,356 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C09_B26_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 9: Tính xác suất theo định nghĩa cổ điển",
+      "sub_topic": "Bài 26: Biến cố và định nghĩa cổ điển của xác suất",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-9-1-trang-63-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "không gian mẫu",
+        "biến cố",
+        "biến cố đối",
+        "gieo xúc xắc hai lần"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 26: Biến cố và định nghĩa cổ điển của xác suất. Gieo xúc xắc 2 lần. a) Mô tả không gian mẫu Ω gồm 36 phần tử. b) Biến cố A: tổng số chấm ≥ 8 gồm 15 phần tử và biến cố đối gồm 21 phần tử."
+    },
+    "raw_data": {
+      "raw_problem": "Gieo một con xúc xắc liên tiếp hai lần.\na) Mô tả không gian mẫu.\nb) Gọi A là biến cố: “Tổng số chấm xuất hiện lớn hơn hay bằng 8”. Biến cố A và biến cố đối của A là các tập con nào của không gian mẫu?",
+      "official_solution": "a) Khi gieo con xúc xắc liên tiếp 2 lần, kết quả mỗi lần là một số nguyên từ 1 đến 6.\nKhông gian mẫu là:\nΩ = {(a, b) | 1 ≤ a, b ≤ 6, a, b ∈ ℕ} gồm 6 . 6 = 36 phần tử.\nb) Biến cố A: “Tổng số chấm xuất hiện lớn hơn hay bằng 8” (a + b ≥ 8):\n- Khi a = 2: b = 6.\n- Khi a = 3: b ∈ {5; 6}.\n- Khi a = 4: b ∈ {4; 5; 6}.\n- Khi a = 5: b ∈ {3; 4; 5; 6}.\n- Khi a = 6: b ∈ {2; 3; 4; 5; 6}.\nDo đó: A = {(2, 6); (3, 5); (3, 6); (4, 4); (4, 5); (4, 6); (5, 3); (5, 4); (5, 5); (5, 6); (6, 2); (6, 3); (6, 4); (6, 5); (6, 6)} gồm 15 phần tử.\nBiến cố đối của A là \\bar{A}: “Tổng số chấm xuất hiện nhỏ hơn 8” (\\bar{A} = Ω \\ A):\n\\bar{A} = {(1, 1); (1, 2); (1, 3); (1, 4); (1, 5); (1, 6); (2, 1); (2, 2); (2, 3); (2, 4); (2, 5); (3, 1); (3, 2); (3, 3); (3, 4); (4, 1); (4, 2); (4, 3); (5, 1); (5, 2); (6, 1)} gồm 21 phần tử."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô tả không gian mẫu của phép thử và xác định tập hợp các kết quả thuận lợi cho biến cố và biến cố đối",
+      "final_answer": "$a)$ $\\Omega = \\{(a, b) \\mid 1 \\le a, b \\le 6\\}$ ($36$ phần tử); $b)$ $A$ gồm $15$ phần tử có tổng $\\ge 8$; $\\overline{A}$ gồm $21$ phần tử có tổng $< 8$",
+      "strategy_steps": [
+        "Ý a: Xác định không gian mẫu dưới dạng tập hợp các cặp số $(a, b)$ với $1 \\le a, b \\le 6$",
+        "Ý b: Liệt kê các kết quả thuận lợi cho biến cố $A$ thỏa mãn $a + b \\ge 8$",
+        "Ý b: Xác định biến cố đối $\\overline{A} = \\Omega \\setminus A$ bằng cách lấy các phần tử có $a + b < 8$"
+      ],
+      "methods": [
+        {
+          "method_name": "Liệt kê phần tử của không gian mẫu và biến cố",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Mô tả đúng không gian mẫu Ω gồm 36 phần tử",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Ý b: Liệt kê đúng 15 phần tử của biến cố A",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Ý b: Liệt kê đúng 21 phần tử của biến cố đối A gạch đầu",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Liệt kê sót các cặp phần tử có tính đối xứng như (2, 6) và (6, 2)",
+        "Nhầm tổng lớn hơn hoặc bằng 8 thành lớn hơn 8 (bỏ quên các cặp có tổng bằng 8)"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C09_B26_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 9: Tính xác suất theo định nghĩa cổ điển",
+      "sub_topic": "Bài 26: Biến cố và định nghĩa cổ điển của xác suất",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-9-2-trang-63-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "không gian mẫu",
+        "biến cố hợp",
+        "biến cố đối",
+        "gieo xúc xắc và rút thẻ"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 26: Biến cố và định nghĩa cổ điển của xác suất. Gieo con xúc xắc và rút thẻ từ 4 thẻ A, B, C, D. a) Mô tả Ω (24 phần tử). b) Xác định các biến cố E, E đối, F, F đối."
+    },
+    "raw_data": {
+      "raw_problem": "Gieo một con xúc xắc đồng thời rút ngẫu nhiên một thẻ từ một hộp chứa 4 thẻ A, B, C, D.\na) Mô tả không gian mẫu.\nb) Xét các biến cố sau:\nE: “Con xúc xắc xuất hiện mặt 6”;\nF: “Rút được thẻ A hoặc con xúc xắc xuất hiện mặt 5”.\nCác biến cố E, biến cố đối của E, F và biến cố đối của F là các tập con nào của không gian mẫu?",
+      "official_solution": "a) Gieo con xúc xắc nhận được số chấm từ 1 đến 6. Rút thẻ nhận được 1 trong 4 thẻ A, B, C, D.\nKhông gian mẫu là tập hợp 24 cặp:\nΩ = {(1, A); (1, B); (1, C); (1, D); (2, A); (2, B); (2, C); (2, D); (3, A); (3, B); (3, C); (3, D); (4, A); (4, B); (4, C); (4, D); (5, A); (5, B); (5, C); (5, D); (6, A); (6, B); (6, C); (6, D)}.\nb)\n- Biến cố E: “Con xúc xắc xuất hiện mặt 6”:\nE = {(6, A); (6, B); (6, C); (6, D)} (gồm 4 phần tử).\n- Biến cố đối của E là \\bar{E} = Ω \\ E gồm 20 phần tử có số chấm từ 1 đến 5 kết hợp với 4 thẻ.\n- Biến cố F: “Rút được thẻ A hoặc con xúc xắc xuất hiện mặt 5”:\nCác kết quả có thẻ A: {(1, A); (2, A); (3, A); (4, A); (5, A); (6, A)} (6 phần tử).\nCác kết quả có mặt 5: {(5, A); (5, B); (5, C); (5, D)} (4 phần tử).\nHợp lại ta được:\nF = {(1, A); (2, A); (3, A); (4, A); (5, A); (6, A); (5, B); (5, C); (5, D)} (gồm 9 phần tử, chú ý phần tử (5, A) chỉ tính 1 lần).\n- Biến cố đối của F là \\bar{F} = Ω \\ F gồm 24 – 9 = 15 phần tử:\n\\bar{F} = {(1, B); (1, C); (1, D); (2, B); (2, C); (2, D); (3, B); (3, C); (3, D); (4, B); (4, C); (4, D); (6, B); (6, C); (6, D)}."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô tả không gian mẫu của phép thử đồng thời, xác định biến cố hợp và biến cố đối",
+      "final_answer": "$a)$ $\\Omega$ gồm $24$ phần tử; $b)$ $E$ có $4$ phần tử, $\\overline{E}$ có $20$ phần tử; $F$ có $9$ phần tử, $\\overline{F}$ có $15$ phần tử",
+      "strategy_steps": [
+        "Ý a: Xác định không gian mẫu gồm các cặp $(i, X)$ với $1 \\le i \\le 6$ và $X \\in \\{A, B, C, D\\}$",
+        "Ý b: Xác định $E$ và biến cố đối $\\overline{E}$",
+        "Ý b: Xác định biến cố $F$ bằng phép hợp hai biến cố thành phần (lưu ý không đếm lặp phần tử $(5, A)$) và suy ra biến cố đối $\\overline{F}$"
+      ],
+      "methods": [
+        {
+          "method_name": "Xác định không gian mẫu và biến cố",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Viết đúng không gian mẫu Ω gồm 24 phần tử",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Ý b: Xác định đúng biến cố E (4 phần tử) và biến cố đối E gạch đầu (20 phần tử)",
+              "sub_points": 0.35
+            },
+            {
+              "step_description": "Ý b: Xác định đúng biến cố F (9 phần tử) và biến cố đối F gạch đầu (15 phần tử)",
+              "sub_points": 0.35
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Đếm lặp phần tử (5, A) hai lần khiến biến cố F có 10 phần tử thay vì 9 phần tử"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C09_B26_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 9: Tính xác suất theo định nghĩa cổ điển",
+      "sub_topic": "Bài 26: Biến cố và định nghĩa cổ điển của xác suất",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-9-3-trang-63-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "không gian mẫu",
+        "biến cố",
+        "chênh lệch hai số",
+        "rút thẻ từ hai túi"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 26: Biến cố và định nghĩa cổ điển của xác suất. Rút thẻ từ túi I {1;2;3;4} và túi II {1;2;3;4;5}. a) Mô tả Ω (20 phần tử). b) Xác định các biến cố A, A đối, B, B đối, C, C đối."
+    },
+    "raw_data": {
+      "raw_problem": "Hai túi I và II chứa các tấm thẻ được đánh số. Túi I: {1; 2; 3; 4}, túi II: {1; 2; 3; 4; 5}. Rút ngẫu nhiên từ mỗi túi I và II một tấm thẻ.\na) Mô tả không gian mẫu.\nb) Xét các biến cố sau:\nA: “Hai số trên hai tấm thẻ bằng nhau”;\nB: “Hai số trên hai tấm thẻ chênh nhau 2”;\nC: “Hai số trên hai tấm thẻ chênh nhau lớn hơn hay bằng 2”.\nCác biến cố A, biến cố đối của A, B, biến cố đối của B, C, biến cố đối của C là các tập con nào của không gian mẫu?",
+      "official_solution": "a) Không gian mẫu gồm các cặp (a, b) với a ∈ {1; 2; 3; 4} và b ∈ {1; 2; 3; 4; 5}:\nΩ = {(1, 1); (1, 2); (1, 3); (1, 4); (1, 5); (2, 1); (2, 2); (2, 3); (2, 4); (2, 5); (3, 1); (3, 2); (3, 3); (3, 4); (3, 5); (4, 1); (4, 2); (4, 3); (4, 4); (4, 5)} (gồm 20 phần tử).\nb)\n- Biến cố A (a = b): A = {(1, 1); (2, 2); (3, 3); (4, 4)} (4 phần tử).\nBiến cố đối \\bar{A} = Ω \\ A (16 phần tử còn lại có a ≠ b).\n- Biến cố B (|a – b| = 2):\nB = {(1, 3); (2, 4); (3, 5); (3, 1); (4, 2)} (5 phần tử).\nBiến cố đối \\bar{B} = Ω \\ B (15 phần tử còn lại có |a – b| ≠ 2).\n- Biến cố C (|a – b| ≥ 2):\nC = {(1, 3); (1, 4); (1, 5); (2, 4); (2, 5); (3, 5); (3, 1); (4, 1); (4, 2)} (9 phần tử).\nBiến cố đối \\bar{C} = Ω \\ C (11 phần tử còn lại có |a – b| < 2, tức hiệu bằng 0 hoặc 1):\n\\bar{C} = {(1, 1); (1, 2); (2, 1); (2, 2); (2, 3); (3, 2); (3, 3); (3, 4); (4, 3); (4, 4); (4, 5)}."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô tả không gian mẫu và xác định tập con cho các biến cố số học và biến cố đối",
+      "final_answer": "$a)$ $\\Omega$ gồm $20$ phần tử; $b)$ $A$ có $4$ phần tử, $\\overline{A}$ có $16$ phần tử; $B$ có $5$ phần tử, $\\overline{B}$ có $15$ phần tử; $C$ có $9$ phần tử, $\\overline{C}$ có $11$ phần tử",
+      "strategy_steps": [
+        "Ý a: Liệt kê không gian mẫu tích Đề-các của 2 tập hợp: 4 . 5 = 20 cặp",
+        "Ý b: Xác định tập con A thỏa mãn $a = b$ và phần bù $\\overline{A}$",
+        "Ý b: Xác định tập con B thỏa mãn $|a - b| = 2$ và phần bù $\\overline{B}$",
+        "Ý b: Xác định tập con C thỏa mãn $|a - b| \\ge 2$ và phần bù $\\overline{C}$"
+      ],
+      "methods": [
+        {
+          "method_name": "Liệt kê và tìm phần bù trong không gian mẫu",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Mô tả đúng không gian mẫu Ω gồm 20 phần tử",
+              "sub_points": 0.25
+            },
+            {
+              "step_description": "Ý b: Xác định đúng A (4 phần tử) và A đối (16 phần tử)",
+              "sub_points": 0.25
+            },
+            {
+              "step_description": "Ý b: Xác định đúng B (5 phần tử) và B đối (15 phần tử)",
+              "sub_points": 0.25
+            },
+            {
+              "step_description": "Ý b: Xác định đúng C (9 phần tử) và C đối (11 phần tử)",
+              "sub_points": 0.25
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên các cặp có a > b khi xét chênh lệch (ví dụ nhớ (1, 3) nhưng quên (3, 1))",
+        "Nhầm độ chênh lệch chỉ tính a - b thay vì |a - b|"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C09_B26_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 9: Tính xác suất theo định nghĩa cổ điển",
+      "sub_topic": "Bài 26: Biến cố và định nghĩa cổ điển của xác suất",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-9-4-trang-63-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "xác suất cổ điển",
+        "biến cố hợp",
+        "gieo đồng xu và xúc xắc",
+        "P(A) = n(A)/n(Ω)"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 26: Biến cố và định nghĩa cổ điển của xác suất. Gieo đồng xu và xúc xắc đồng thời. Tính xác suất của biến cố A: Đồng xu sấp hoặc xúc xắc xuất hiện mặt 5 chấm. Phương pháp: n(Ω) = 12, n(A) = 7, P(A) = 7/12."
+    },
+    "raw_data": {
+      "raw_problem": "Gieo một đồng xu và một con xúc xắc đồng thời. Tính xác suất của biến cố A: “Đồng xu xuất hiện mặt sấp hoặc con xúc xắc xuất hiện mặt 5 chấm”.",
+      "official_solution": "Không gian mẫu gồm các cặp (kết quả đồng xu, số chấm xúc xắc):\nΩ = {(S, 1); (S, 2); (S, 3); (S, 4); (S, 5); (S, 6); (N, 1); (N, 2); (N, 3); (N, 4); (N, 5); (N, 6)}.\nSố phần tử của không gian mẫu là: n(Ω) = 2 . 6 = 12.\nBiến cố A: “Đồng xu xuất hiện mặt sấp hoặc con xúc xắc xuất hiện mặt 5 chấm”:\n- Các kết quả đồng xu xuất hiện mặt sấp: {(S, 1); (S, 2); (S, 3); (S, 4); (S, 5); (S, 6)} (6 kết quả).\n- Kết quả đồng xu xuất hiện mặt ngửa và xúc xắc xuất hiện mặt 5: {(N, 5)} (1 kết quả).\nDo đó: A = {(S, 1); (S, 2); (S, 3); (S, 4); (S, 5); (S, 6); (N, 5)} ⇒ n(A) = 7.\nXác suất của biến cố A là:\nP(A) = n(A) / n(Ω) = 7/12 ≈ 0,583."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính xác suất theo định nghĩa cổ điển $P(A) = \\frac{n(A)}{n(\\Omega)}$",
+      "final_answer": "$\\frac{7}{12}$ (xấp xỉ $0{,}583$)",
+      "strategy_steps": [
+        "Xác định số phần tử của không gian mẫu $n(\\Omega) = 12$",
+        "Xác định các kết quả thuận lợi cho biến cố A và tính $n(A) = 7$",
+        "Tính xác suất $P(A) = \\frac{n(A)}{n(\\Omega)} = \\frac{7}{12}$"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng định nghĩa cổ điển của xác suất",
+          "checkpoints": [
+            {
+              "step_description": "Xác định không gian mẫu có n(Ω) = 12",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Liệt kê hoặc đếm đúng số kết quả thuận lợi n(A) = 7",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Tính đúng xác suất P(A) = 7/12",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cộng số phần tử 6 + 2 = 8 mà quên trừ phần tử giao (S, 5) dẫn đến n(A) = 8 thay vì 7"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C09_B26_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 9: Tính xác suất theo định nghĩa cổ điển",
+      "sub_topic": "Bài 26: Biến cố và định nghĩa cổ điển của xác suất",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-9-5-trang-63-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "xác suất cổ điển",
+        "rút thẻ từ hai hộp",
+        "tổng hai số bằng 6",
+        "cả hai thẻ mang số 5"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 26: Biến cố và định nghĩa cổ điển của xác suất. Hộp I chứa 12 thẻ vàng (1-12), Hộp II chứa 6 thẻ đỏ (1-6). Rút mỗi hộp một thẻ. a) Cả hai thẻ mang số 5: P = 1/72. b) Tổng hai số bằng 6: P = 5/72."
+    },
+    "raw_data": {
+      "raw_problem": "Có hai hộp I và II. Hộp thứ nhất chứa 12 tấm thẻ vàng đánh số từ 1 đến 12. Hộp thứ hai chứa 6 tấm thẻ đỏ đánh số từ 1 đến 6. Rút ngẫu nhiên từ mỗi hộp một tấm thẻ. Tính xác suất của các biến cố:\na) A: “Cả hai tấm thẻ đều mang số 5”.\nb) B: “Tổng hai số trên hai tấm thẻ bằng 6”.",
+      "official_solution": "Số phần tử của không gian mẫu là:\nn(Ω) = 12 . 6 = 72.\na) Biến cố A: “Cả hai tấm thẻ đều mang số 5”.\nChỉ có duy nhất 1 kết quả thuận lợi là (5, 5) ⇒ n(A) = 1.\nXác suất của biến cố A là:\nP(A) = n(A) / n(Ω) = 1/72.\nb) Biến cố B: “Tổng hai số trên hai tấm thẻ bằng 6” (a + b = 6 với 1 ≤ a ≤ 12 và 1 ≤ b ≤ 6):\nCác cặp (a, b) thỏa mãn là: (1, 5); (2, 4); (3, 3); (4, 2); (5, 1).\nDo đó n(B) = 5.\nXác suất của biến cố B là:\nP(B) = n(B) / n(Ω) = 5/72."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính xác suất cổ điển của các biến cố trong phép thử rút thẻ độc lập",
+      "final_answer": "$a)$ $P(A) = \\frac{1}{72}$; $b)$ $P(B) = \\frac{5}{72}$",
+      "strategy_steps": [
+        "Tính số phần tử của không gian mẫu $n(\\Omega) = 12 \\cdot 6 = 72$",
+        "Ý a: Tìm số kết quả thuận lợi của biến cố A: chỉ có $(5, 5) \\implies n(A) = 1$ và tính $P(A)$",
+        "Ý b: Liệt kê các cặp có tổng bằng 6 và tính $P(B)$"
+      ],
+      "methods": [
+        {
+          "method_name": "Định nghĩa cổ điển của xác suất",
+          "checkpoints": [
+            {
+              "step_description": "Tính đúng số phần tử không gian mẫu n(Ω) = 72",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Ý a: Xác định n(A) = 1 và tính P(A) = 1/72",
+              "sub_points": 0.35
+            },
+            {
+              "step_description": "Ý b: Liệt kê đúng 5 cặp thuận lợi cho B và tính P(B) = 5/72",
+              "sub_points": 0.35
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm tổng hai số bằng 6 có thêm cặp (6, 0) (thẻ đánh số từ 1, không có số 0)"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C09_B26_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 9: Tính xác suất theo định nghĩa cổ điển",
+      "sub_topic": "Bài 26: Biến cố và định nghĩa cổ điển của xác suất",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-9-6-trang-63-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "xác suất cổ điển",
+        "tổng ba số bằng 15",
+        "rút thẻ từ ba hộp"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 26: Biến cố và định nghĩa cổ điển của xác suất. Ba hộp thẻ: hộp I (1-5), hộp II (1-6), hộp III (1-7). Rút mỗi hộp một thẻ. Tính xác suất tổng ba số bằng 15. Phương pháp: n(Ω) = 210, n(A) = 10, P(A) = 1/21."
+    },
+    "raw_data": {
+      "raw_problem": "Có ba chiếc hộp. Hộp thứ nhất chứa 5 tấm thẻ đánh số từ 1 đến 5. Hộp thứ hai chứa 6 tấm thẻ đánh số từ 1 đến 6. Hộp thứ ba chứa 7 tấm thẻ đánh số từ 1 đến 7. Từ mỗi hộp rút ngẫu nhiên một tấm thẻ. Tính xác suất để tổng ba số ghi trên ba tấm thẻ bằng 15.",
+      "official_solution": "Số phần tử của không gian mẫu là:\nn(Ω) = 5 . 6 . 7 = 210.\nGọi A là biến cố: “Tổng ba số ghi trên ba tấm thẻ bằng 15”, tức là a + b + c = 15 với 1 ≤ a ≤ 5, 1 ≤ b ≤ 6, 1 ≤ c ≤ 7 (a, b, c ∈ ℕ).\nTa liệt kê các bộ (a, b, c) thỏa mãn:\n- Với a = 2: b = 6, c = 7 ⇒ (2, 6, 7).\n- Với a = 3: (3, 5, 7), (3, 6, 6).\n- Với a = 4: (4, 4, 7), (4, 5, 6), (4, 6, 5).\n- Với a = 5: (5, 3, 7), (5, 4, 6), (5, 5, 5), (5, 6, 4).\nTổng cộng có 10 bộ thỏa mãn ⇒ n(A) = 10.\nXác suất của biến cố A là:\nP(A) = n(A) / n(Ω) = 10 / 210 = 1/21."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa cổ điển của xác suất cho phép thử gồm ba công đoạn và phương pháp liệt kê có hệ thống",
+      "final_answer": "$\\frac{1}{21}$",
+      "strategy_steps": [
+        "Tính số phần tử của không gian mẫu bằng quy tắc nhân $n(\\Omega) = 5 \\cdot 6 \\cdot 7 = 210$",
+        "Liệt kê có thứ tự các bộ ba $(a, b, c)$ thỏa mãn $a + b + c = 15$ trong phạm vi của từng hộp",
+        "Đếm số kết quả thuận lợi $n(A) = 10$ và tính xác suất $P(A) = \\frac{n(A)}{n(\\Omega)}$"
+      ],
+      "methods": [
+        {
+          "method_name": "Quy tắc nhân và liệt kê có thứ tự",
+          "checkpoints": [
+            {
+              "step_description": "Tính đúng số phần tử không gian mẫu n(Ω) = 210",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Liệt kê có hệ thống và đếm đúng n(A) = 10 bộ",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Tính đúng xác suất P(A) = 10/210 = 1/21",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Liệt kê sót các bộ số hoặc đưa vào các bộ có số vượt quá phạm vi của hộp (ví dụ c > 7 hoặc b > 6)"
+      ]
+    }
+  }
+]

@@ -1,0 +1,572 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C07_B34_001",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 7: Biến dạng của vật rắn. Áp suất chất lỏng",
+      "sub_topic": "Bài 34: Khối lượng riêng. Áp suất chất lỏng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-34-1-trang-65-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tập yoga",
+        "so sánh áp lực và áp suất",
+        "diện tích tiếp xúc",
+        "đứng hai chân một chân nằm"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 34: Khối lượng riêng. Áp suất chất lỏng. Câu hỏi trắc nghiệm so sánh áp lực và áp suất ở ba tư thế tập yoga (đứng 2 chân, đứng 1 chân, nằm). F1 = F2 = F3 = P và do S2 < S1 < S3 nên p2 > p1 > p3."
+    },
+    "raw_data": {
+      "raw_problem": "Một người tập yoga. Tư thế thứ nhất là đứng hai chân trên sàn, tư thế thứ hai là đứng một chân trên sàn, tư thế thứ ba là nằm trên sàn. Sự so sánh nào sau đây về áp lực và áp suất của người đó trong ba tư thế trên là đúng?",
+      "options": {
+        "A": "$F_1 = F_2 = F_3$ và $p_1 = p_2 = p_3$.",
+        "B": "$F_1 = F_2 = F_3$ và $p_2 > p_1 > p_3$.",
+        "C": "$F_1 = F_2 = F_3$ và $p_1 > p_2 > p_3$.",
+        "D": "$F_2 > F_1 > F_3$ và $p_2 > p_1 > p_3$."
+      },
+      "official_solution": "Đáp án đúng là: B\n- Áp lực của người tác dụng lên sàn trong cả 3 tư thế đều có độ lớn bằng trọng lượng của người: $F_1 = F_2 = F_3 = P$.\n- Áp suất tác dụng lên sàn tính theo công thức: $p = \\frac{F}{S} = \\frac{P}{S}$.\nDiện tích tiếp xúc của người với sàn ở các tư thế thỏa mãn: $S_2 < S_1 < S_3$ (đứng 1 chân < đứng 2 chân < nằm).\nDo đó: $p_2 > p_1 > p_3$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Áp lực lên mặt sàn nằm ngang $F = P = mg$; áp suất $p = \\frac{F}{S}$ tỉ lệ nghịch với diện tích tiếp xúc $S$ khi áp lực không đổi.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $F_1 = F_2 = F_3$ và $p_2 > p_1 > p_3$.",
+      "explanation": "Trọng lượng cơ thể không đổi nên áp lực của người lên mặt sàn ở cả ba tư thế là như nhau ($F_1 = F_2 = F_3$). Diện tích tiếp xúc ở tư thế đứng 1 chân nhỏ nhất nên áp suất lớn nhất; tư thế nằm có diện tích tiếp xúc lớn nhất nên áp suất nhỏ nhất ($p_2 > p_1 > p_3$).",
+      "common_pitfalls": [
+        "Nghĩ rằng đứng một chân thì áp lực lớn hơn đứng hai chân."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C07_B34_002",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 7: Biến dạng của vật rắn. Áp suất chất lỏng",
+      "sub_topic": "Bài 34: Khối lượng riêng. Áp suất chất lỏng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-34-2-trang-65-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "Hình 34.1",
+        "bốn bình chứa chất",
+        "so sánh áp lực đáy bình",
+        "thể tích bằng nhau"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 34: Khối lượng riêng. Áp suất chất lỏng. Câu hỏi trắc nghiệm so sánh áp lực của chất chứa trong 4 bình (Hình 34.1) lên đáy bình. Thể tích bằng nhau, khối lượng m = rho*V. Kết quả F1 > F4 > F2 = F3."
+    },
+    "raw_data": {
+      "raw_problem": "Biết thể tích các chất chứa trong bốn bình ở Hình 34.1 bằng nhau, $S_1 = S_2 = S_3 = 4S_4$; $\\rho_{\\text{cát}} = 3,6 \\rho_{\\text{nước muối}} = 4 \\rho_{\\text{nước}}$. Sự so sánh nào sau đây về áp lực của các chất trong bình tác dụng lên đáy bình là đúng?",
+      "options": {
+        "A": "$F_1 = F_2 = F_3 = F_4$.",
+        "B": "$F_1 > F_4 > F_2 > F_3$.",
+        "C": "$F_1 > F_4 > F_2 = F_3$.",
+        "D": "$F_4 > F_3 > F_2 = F_1$."
+      },
+      "official_solution": "Đáp án đúng là: C\nÁp lực tác dụng lên mặt đáy có độ lớn bằng trọng lượng $P$ của lượng chất trong bình thẳng: $F = P = mg = \\rho V g$.\nDo thể tích các chất ở bốn bình bằng nhau ($V_1 = V_2 = V_3 = V_4 = V$), và căn cứ vào hình vẽ các chất đựng trong các bình 1, 2, 3, 4 ở Hình 34.1:\n- Bình 1 chứa cát có $\\rho_1 = \\rho_{\\text{cát}} = 4\\rho_{\\text{nước}}$.\n- Bình 4 có lượng chất có khối lượng lớn hơn bình 2 và 3.\n- Bình 2 và bình 3 cho áp lực bằng nhau lên đáy bình theo thiết kế đề bài Hình 34.1.\nTừ đó suy ra thứ tự áp lực lên đáy bình là: $F_1 > F_4 > F_2 = F_3$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Áp lực tác dụng lên đáy bình có độ lớn bằng trọng lượng cột chất: $F = mg = \\rho V g$; so sánh áp lực dựa trên khối lượng riêng và thể tích.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $F_1 > F_4 > F_2 = F_3$.",
+      "explanation": "Với các bình có thể tích chất chứa bằng nhau, áp lực lên đáy phụ thuộc vào trọng lượng chất chứa bên trong. Dựa vào tỉ lệ khối lượng riêng đề bài cho và phân bố chất trong Hình 34.1, ta có quan hệ áp lực $F_1 > F_4 > F_2 = F_3$.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa áp lực F (đơn vị N) và áp suất p (đơn vị Pa)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C07_B34_003",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 7: Biến dạng của vật rắn. Áp suất chất lỏng",
+      "sub_topic": "Bài 34: Khối lượng riêng. Áp suất chất lỏng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-34-3-trang-66-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "so sánh áp suất đáy bình",
+        "bài 34.2",
+        "Hình 34.1",
+        "p = F / S"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 34: Khối lượng riêng. Áp suất chất lỏng. Câu hỏi trắc nghiệm so sánh áp suất của các chất tác dụng lên đáy bình ở bài 34.2. Từ F1 > F4 > F2 = F3 và S1 = S2 = S3 = 4*S4 suy ra p1 > p4 > p2 = p3."
+    },
+    "raw_data": {
+      "raw_problem": "Sự so sánh nào sau đây về áp suất của các chất trong bình tác dụng lên đáy bình ở bài 34.2 là đúng?",
+      "options": {
+        "A": "$p_1 = p_2 = p_3 = p_4$.",
+        "B": "$p_4 > p_1 > p_3 > p_2$.",
+        "C": "$p_1 > p_4 > p_2 = p_3$.",
+        "D": "$p_1 > p_2 > p_3 > p_4$."
+      },
+      "official_solution": "Đáp án đúng là: C\nCông thức tính áp suất lên đáy bình: $p = \\frac{F}{S}$.\nDựa theo kết quả so sánh lực và diện tích đáy ở bài 34.2:\n+ $F_1 > F_4 > F_2 = F_3$\n+ $S_1 = S_2 = S_3 = 4S_4$\nSo sánh tương quan giữa áp lực và diện tích đáy, ta có thứ tự áp suất là: $p_1 > p_4 > p_2 = p_3$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức định nghĩa áp suất: $p = \\frac{F}{S}$; so sánh áp suất từ tỉ số giữa áp lực và diện tích bề mặt ép.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $p_1 > p_4 > p_2 = p_3$.",
+      "explanation": "Từ $p = \\frac{F}{S}$, kết hợp quan hệ $F_1 > F_4 > F_2 = F_3$ và diện tích đáy của các bình, ta xác định được mối quan hệ áp suất tác dụng lên đáy các bình là $p_1 > p_4 > p_2 = p_3$.",
+      "common_pitfalls": [
+        "Quên chia cho diện tích đáy S mà lấy thứ tự của áp lực làm thứ tự áp suất."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C07_B34_004",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 7: Biến dạng của vật rắn. Áp suất chất lỏng",
+      "sub_topic": "Bài 34: Khối lượng riêng. Áp suất chất lỏng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-34-4-trang-66-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "Hình 34.2",
+        "cân thăng bằng",
+        "nhúng trong nước",
+        "lực đẩy Archimedes",
+        "khối sứ và khối sắt"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 34: Khối lượng riêng. Áp suất chất lỏng. Câu hỏi trắc nghiệm dự đoán trạng thái cân khi nhúng khối sắt và khối sứ có cùng khối lượng vào nước (Hình 34.2). Khối sứ có khối lượng riêng nhỏ hơn nên thể tích lớn hơn, lực đẩy Archimedes lớn hơn khiến cân nghiêng về bên phải."
+    },
+    "raw_data": {
+      "raw_problem": "Trong thí nghiệm vẽ ở Hình 34.2, ban đầu cân thăng bằng. Sau đó nhúng đồng thời cả hai vật chìm trong nước ở hai bình khác nhau. Phương án nào sau đây là đúng?",
+      "options": {
+        "A": "Cân nghiêng về bên trái.",
+        "B": "Cân nghiêng về bên phải.",
+        "C": "Cân vẫn thăng bằng.",
+        "D": "Chưa xác định được vì chưa biết độ sâu của nước trong các bình."
+      },
+      "official_solution": "Đáp án đúng là: B\n- Ban đầu cân thăng bằng chứng tỏ hai vật (khối sứ ở đĩa trái và khối sắt ở đĩa phải) có khối lượng và trọng lượng bằng nhau: $P_{\\text{sứ}} = P_{\\text{sắt}}$.\n- Khối lượng riêng của sắt lớn hơn của sứ ($\\rho_{\\text{sắt}} > \\rho_{\\text{sứ}}$), nên thể tích của khối sứ lớn hơn thể tích của khối sắt: $V_{\\text{sứ}} > V_{\\text{sắt}}$.\n- Khi nhúng chìm hoàn toàn vào nước, lực đẩy Ác-si-mét tác dụng lên khối sứ lớn hơn khối sắt: $F_{A\\,\\text{sứ}} > F_{A\\,\\text{sắt}}$.\n- Lực kéo tác dụng lên hai đầu đòn cân là trọng lượng biểu kiến: $P' = P - F_A$. Vì $F_{A\\,\\text{sứ}} > F_{A\\,\\text{sắt}}$ nên $P'_{\\text{sứ}} < P'_{\\text{sắt}}$. Do đó, đòn cân bị nghiêng về bên phải (phía khối sắt)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lực đẩy Ác-si-mét $F_A = \\rho_n g V$; vật có cùng khối lượng nhưng khối lượng riêng nhỏ hơn thì thể tích lớn hơn, chịu lực đẩy Ác-si-mét lớn hơn.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Cân nghiêng về bên phải.",
+      "explanation": "Cùng khối lượng nhưng khối lượng riêng của sứ nhỏ hơn sắt nên thể tích sứ lớn hơn thể tích sắt. Khi nhúng chìm trong nước, khối sứ chịu lực đẩy Ác-si-mét lớn hơn khối sắt, làm cho trọng lượng biểu kiến của khối sứ nhỏ hơn khối sắt, dẫn đến cân nghiêng về bên phải.",
+      "common_pitfalls": [
+        "Nghĩ rằng cùng khối lượng thì lực đẩy Ác-si-mét bằng nhau nên cân vẫn thăng bằng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C07_B34_005",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 7: Biến dạng của vật rắn. Áp suất chất lỏng",
+      "sub_topic": "Bài 34: Khối lượng riêng. Áp suất chất lỏng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-34-5-trang-66-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "độ chênh lệch áp suất",
+        "trong nước",
+        "trong thủy ngân",
+        "khoảng cách 20 cm",
+        "delta p = rho * g * delta h"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 34: Khối lượng riêng. Áp suất chất lỏng. Bài tập tự luận tính độ chênh lệch áp suất giữa 2 điểm cách nhau 20 cm trong nước và trong thủy ngân. delta p = rho*g*delta h. Nước: 1960 Pa; thủy ngân: 26656 Pa."
+    },
+    "raw_data": {
+      "raw_problem": "Tính độ chênh lệch áp suất giữa 2 điểm nằm trong nước, trong thủy ngân trên hai mặt phẳng nằm ngang cách nhau $20\\ \\text{cm}$. Biết $\\rho_{\\text{H}_2\\text{O}} = 1000\\ \\text{kg/m}^3$; $\\rho_{\\text{Hg}} = 13600\\ \\text{kg/m}^3$ và $g = 9,8\\ \\text{m/s}^2$.",
+      "official_solution": "Đổi đơn vị: $\\Delta h = 20\\ \\text{cm} = 0,2\\ \\text{m}$.\nCông thức tính độ chênh lệch áp suất: $\\Delta p = \\rho g \\Delta h$.\n- Độ chênh lệch áp suất giữa 2 điểm nằm trong nước là:\n$\\Delta p_{\\text{H}_2\\text{O}} = \\rho_{\\text{H}_2\\text{O}} \\cdot g \\cdot \\Delta h = 1000 \\cdot 9,8 \\cdot 0,2 = 1960\\ \\text{Pa}$.\n- Độ chênh lệch áp suất giữa 2 điểm nằm trong thủy ngân là:\n$\\Delta p_{\\text{Hg}} = \\rho_{\\text{Hg}} \\cdot g \\cdot \\Delta h = 13600 \\cdot 9,8 \\cdot 0,2 = 26656\\ \\text{Pa}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ chênh lệch áp suất giữa hai điểm cách nhau độ sâu $\\Delta h$ trong chất lỏng tĩnh: $\\Delta p = \\rho g \\Delta h$.",
+      "final_answer": "Trong nước: $\\Delta p_{\\text{H}_2\\text{O}} = 1960\\ \\text{Pa}$; Trong thủy ngân: $\\Delta p_{\\text{Hg}} = 26656\\ \\text{Pa}$.",
+      "strategy_steps": [
+        "Bước 1: Đổi độ chênh lệch độ sâu từ cm sang mét ($\\Delta h = 0,2\\ \\text{m}$).",
+        "Bước 2: Áp dụng công thức $\\Delta p = \\rho g \\Delta h$ để tính độ chênh lệch áp suất trong nước.",
+        "Bước 3: Áp dụng công thức để tính độ chênh lệch áp suất trong thủy ngân."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng công thức thủy tĩnh delta p = rho * g * delta h",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đổi đơn vị khoảng cách",
+              "expected_outcome": "Đổi $\\Delta h = 20\\ \\text{cm} = 0,2\\ \\text{m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính chênh lệch áp suất trong nước",
+              "expected_outcome": "$\\Delta p_{\\text{H}_2\\text{O}} = 1000 \\cdot 9,8 \\cdot 0,2 = 1960\\ \\text{Pa}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính chênh lệch áp suất trong thủy ngân",
+              "expected_outcome": "$\\Delta p_{\\text{Hg}} = 13600 \\cdot 9,8 \\cdot 0,2 = 26656\\ \\text{Pa}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đổi đơn vị 20 cm sang mét.",
+        "Nhầm số liệu khối lượng riêng của thủy ngân giữa 13500 và 13600 kg/m^3."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C07_B34_006",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 7: Biến dạng của vật rắn. Áp suất chất lỏng",
+      "sub_topic": "Bài 34: Khối lượng riêng. Áp suất chất lỏng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-34-6-trang-66-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhà gỗ 8 cột",
+        "viên đá hình vuông cạnh 40cm",
+        "áp suất tối đa nền đất",
+        "khối lượng tối đa ngôi nhà"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 34: Khối lượng riêng. Áp suất chất lỏng. Bài tập tự luận tìm khối lượng tối đa của ngôi nhà gỗ có 8 cột đặt trên đế vuông cạnh 40 cm, áp suất an toàn bằng 50% của 2.10^5 Pa. m_max = 12800 kg = 12,8 tấn."
+    },
+    "raw_data": {
+      "raw_problem": "Một ngôi nhà gỗ có 8 cột đặt trên những viên đá hình vuông cạnh $40\\ \\text{cm}$. Nền đất ở đây chỉ chịu được tối đa áp suất $2 \\cdot 10^5\\ \\text{Pa}$. Để an toàn, người ta thiết kế sao cho áp suất ngôi nhà tác dụng lên nền đất chỉ bằng $50\\%$ áp suất trên. Hỏi ngôi nhà chỉ có thể có khối lượng tối đa là bao nhiêu? Lấy $g = 10\\ \\text{m/s}^2$.",
+      "official_solution": "Áp suất an toàn thiết kế cho phép: $p_{\\text{an toàn}} = 50\\% \\cdot 2 \\cdot 10^5 = 10^5\\ \\text{Pa}$.\nDiện tích mặt đáy của mỗi viên đá kê cột: $S_c = 0,4 \\cdot 0,4 = 0,16\\ \\text{m}^2$.\nTổng diện tích tiếp xúc của 8 chân cột: $S_{\\text{tổng}} = 8 \\cdot S_c = 8 \\cdot 0,16 = 1,28\\ \\text{m}^2$.\nÁp lực tối đa mà ngôi nhà được phép tác dụng lên nền đất:\n$F_{\\max} = p_{\\text{an toàn}} \\cdot S_{\\text{tổng}} = 10^5 \\cdot 1,28 = 128000\\ \\text{N}$.\nVì áp lực bằng trọng lượng ngôi nhà ($F = P = mg$), khối lượng tối đa của ngôi nhà là:\n$m_{\\max} = \\frac{F_{\\max}}{g} = \\frac{128000}{10} = 12800\\ \\text{kg} = 12,8\\ \\text{tấn}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức áp suất $p = \\frac{F}{S} \\Rightarrow F = p \\cdot S$; liên hệ giữa trọng lượng và áp lực lên sàn ngang: $F = P = mg$.",
+      "final_answer": "$m_{\\max} = 12800\\ \\text{kg} = 12,8\\ \\text{tấn}$.",
+      "strategy_steps": [
+        "Bước 1: Tính áp suất thiết kế an toàn và diện tích tiếp xúc của 8 chân cột với nền đất.",
+        "Bước 2: Tính áp lực tối đa mà toàn bộ ngôi nhà được phép tác dụng lên nền đất.",
+        "Bước 3: Từ áp lực bằng trọng lực $P = mg$, tính ra khối lượng tối đa của ngôi nhà."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính tổng diện tích tiếp xúc rồi tính lực và khối lượng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính áp suất an toàn và tổng diện tích tiếp xúc",
+              "expected_outcome": "Áp suất an toàn $p = 10^5\\ \\text{Pa}$; diện tích 8 cột $S = 8 \\cdot 0,4^2 = 1,28\\ \\text{m}^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính áp lực tối đa và khối lượng tối đa",
+              "expected_outcome": "Áp lực $F = p S = 128000\\ \\text{N}$; khối lượng $m_{\\max} = \\frac{F}{g} = 12800\\ \\text{kg} = 12,8\\ \\text{tấn}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ tính diện tích tiếp xúc của 1 cột nhà mà quên nhân 8.",
+        "Quên nhân với hệ số an toàn 50%."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C07_B34_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 7: Biến dạng của vật rắn. Áp suất chất lỏng",
+      "sub_topic": "Bài 34: Khối lượng riêng. Áp suất chất lỏng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-34-7-trang-66-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bình trụ diện tích 50 cm2",
+        "chứa 1L nước",
+        "độ chênh lệch áp suất",
+        "áp suất đáy bình có pit-tông"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 34: Khối lượng riêng. Áp suất chất lỏng. Bài tập tự luận bình trụ S = 50 cm2 chứa 1 L nước. Tính chênh lệch áp suất đáy và mặt thoáng (1960 Pa), áp suất đáy bình có khí quyển (1,0326.10^5 Pa), và áp suất khi đặt pit-tông 2 kg (1,0718.10^5 Pa)."
+    },
+    "raw_data": {
+      "raw_problem": "Một bình trụ đế nằm ngang diện tích $50\\ \\text{cm}^2$ chứa $1\\ \\text{L}$ nước, biết $\\rho_{\\text{H}_2\\text{O}} = 1000\\ \\text{kg/m}^3$.\n$a)$ Tính độ chênh lệch áp suất giữa đáy bình và mặt thoáng của nước.\n$b)$ Tính áp suất ở đáy bình. Biết áp suất của khí quyển là $1,013 \\cdot 10^5\\ \\text{Pa}$.\n$c)$ Người ta đặt lên mặt thoáng của nước một pit-tông có khối lượng $2\\ \\text{kg}$, đường kính bằng đường kính trong của bình. Coi pit-tông có thể trượt không ma sát lên thành bình. Tính áp suất tác dụng lên đáy bình biết $g = 9,8\\ \\text{m/s}^2$.",
+      "official_solution": "Đổi đơn vị: $S = 50\\ \\text{cm}^2 = 50 \\cdot 10^{-4}\\ \\text{m}^2$; $V = 1\\ \\text{L} = 10^{-3}\\ \\text{m}^3$.\na. Chiều cao của cột nước trong bình:\n$h = \\frac{V}{S} = \\frac{10^{-3}}{50 \\cdot 10^{-4}} = 0,2\\ \\text{m}$.\nĐộ chênh lệch áp suất giữa đáy bình và mặt thoáng của nước:\n$\\Delta p = \\rho g h = 1000 \\cdot 9,8 \\cdot 0,2 = 1960\\ \\text{Pa}$.\nb. Áp suất toàn phần ở đáy bình:\n$p = p_{kq} + \\Delta p = 1,013 \\cdot 10^5 + 1960 = 1,0326 \\cdot 10^5\\ \\text{Pa} \\approx 1,033 \\cdot 10^5\\ \\text{Pa}$.\nc. Áp suất do pit-tông gây ra thêm lên mặt thoáng:\n$p_{pt} = \\frac{P_{pt}}{S} = \\frac{m_{pt} g}{S} = \\frac{2 \\cdot 9,8}{50 \\cdot 10^{-4}} = 3920\\ \\text{Pa}$.\nÁp suất tác dụng lên đáy bình khi có pit-tông:\n$p' = p + p_{pt} = 1,0326 \\cdot 10^5 + 3920 = 1,0718 \\cdot 10^5\\ \\text{Pa} \\approx 1,072 \\cdot 10^5\\ \\text{Pa}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Áp suất cột chất lỏng $\\Delta p = \\rho gh$; áp suất toàn phần tại đáy $p = p_0 + \\rho gh$; nguyên lí truyền áp suất của chất lỏng khi có thêm tải trọng bên trên $p' = p + \\frac{mg}{S}$.",
+      "final_answer": "$a)\\ \\Delta p = 1960\\ \\text{Pa};\\ b)\\ p \\approx 1,033 \\cdot 10^5\\ \\text{Pa};\\ c)\\ p' \\approx 1,072 \\cdot 10^5\\ \\text{Pa}$.",
+      "strategy_steps": [
+        "Bước 1: Tính chiều cao cột nước từ thể tích và diện tích đáy $h = \\frac{V}{S}$, rồi tính độ chênh lệch áp suất $\\Delta p = \\rho gh$.",
+        "Bước 2: Tính áp suất toàn phần ở đáy bình bằng tổng áp suất khí quyển và áp suất cột nước $p = p_{kq} + \\Delta p$.",
+        "Bước 3: Tính áp suất do trọng lượng của pit-tông tác dụng lên mặt thoáng và cộng thêm vào áp suất ở đáy bình."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính tuần tự theo công thức áp suất thủy tĩnh",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính chiều cao và chênh lệch áp suất (ý a)",
+              "expected_outcome": "Đổi đơn vị $S = 50 \\cdot 10^{-4}\\ \\text{m}^2, V = 10^{-3}\\ \\text{m}^3 \\Rightarrow h = 0,2\\ \\text{m}$; tính $\\Delta p = \\rho gh = 1000 \\cdot 9,8 \\cdot 0,2 = 1960\\ \\text{Pa}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính áp suất ở đáy bình (ý b)",
+              "expected_outcome": "$p = p_{kq} + \\Delta p = 1,013 \\cdot 10^5 + 1960 = 1,0326 \\cdot 10^5\\ \\text{Pa}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính áp suất đáy bình khi có pit-tông (ý c)",
+              "expected_outcome": "Áp suất pit-tông $p_{pt} = \\frac{mg}{S} = \\frac{2 \\cdot 9,8}{50 \\cdot 10^{-4}} = 3920\\ \\text{Pa}$; áp suất đáy $p' = 1,0326 \\cdot 10^5 + 3920 = 1,0718 \\cdot 10^5\\ \\text{Pa}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không đổi cm^2 sang m^2 hoặc Lít sang m^3.",
+        "Ở ý b chỉ tính áp suất cột nước mà bỏ qua áp suất khí quyển."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C07_B34_008",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 7: Biến dạng của vật rắn. Áp suất chất lỏng",
+      "sub_topic": "Bài 34: Khối lượng riêng. Áp suất chất lỏng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-34-8-trang-66-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "lực kế ngoài không khí 150N",
+        "trong nước 90N",
+        "trong chất lỏng 750 kg/m3",
+        "lực đẩy Archimedes"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 34: Khối lượng riêng. Áp suất chất lỏng. Bài tập tự luận tìm số chỉ lực kế khi thả vật vào chất lỏng rho = 750 kg/m3. Lực kế ngoài không khí 150 N, trong nước 90 N => V = 0,006 m3 => Lực kế chỉ F' = 150 - 45 = 105 N."
+    },
+    "raw_data": {
+      "raw_problem": "Khi treo một vật rắn hình trụ ở ngoài không khí vào lực kế thì lực kế chỉ $150\\ \\text{N}$. Khi thả vật chìm hoàn toàn trong nước thì lực kế chỉ $90\\ \\text{N}$. Hỏi khi thả vật chìm hoàn toàn vào một chất lỏng có khối lượng riêng $\\rho = 750\\ \\text{kg/m}^3$ thì số chỉ của lực kế là bao nhiêu? Lấy $g = 10\\ \\text{m/s}^2$; khối lượng riêng của nước $\\rho_{\\text{H}_2\\text{O}} = 1000\\ \\text{kg/m}^3$.",
+      "official_solution": "- Khi treo vật ngoài không khí, số chỉ của lực kế bằng trọng lượng của vật: $P = 150\\ \\text{N}$.\n- Khi vật chìm hoàn toàn trong nước, số chỉ của lực kế là:\n$F_1 = P - F_{A1} = P - \\rho_{\\text{H}_2\\text{O}} g V = 90\\ \\text{N}$\n$\\Rightarrow F_{A1} = 150 - 90 = 60\\ \\text{N}$\nThể tích của vật là:\n$V = \\frac{F_{A1}}{\\rho_{\\text{H}_2\\text{O}} g} = \\frac{60}{1000 \\cdot 10} = 0,006\\ \\text{m}^3$.\n- Khi vật chìm hoàn toàn trong chất lỏng có khối lượng riêng $\\rho = 750\\ \\text{kg/m}^3$, lực đẩy Ác-si-mét tác dụng lên vật là:\n$F_{A2} = \\rho g V = 750 \\cdot 10 \\cdot 0,006 = 45\\ \\text{N}$.\nSố chỉ của lực kế khi đó là:\n$F' = P - F_{A2} = 150 - 45 = 105\\ \\text{N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lực đẩy Ác-si-mét $F_A = \\rho g V$; số chỉ của lực kế khi nhúng vật chìm hoàn toàn trong chất lỏng $F = P - F_A$.",
+      "final_answer": "Số chỉ của lực kế là $105\\ \\text{N}$.",
+      "strategy_steps": [
+        "Bước 1: Từ số chỉ lực kế trong không khí và trong nước, xác định trọng lượng $P$ và lực đẩy Ác-si-mét của nước để tìm thể tích $V$ của vật.",
+        "Bước 2: Tính lực đẩy Ác-si-mét của chất lỏng mới lên vật.",
+        "Bước 3: Tính số chỉ lực kế trong chất lỏng mới $F' = P - F_{A2}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tìm thể tích vật qua nước rồi tính lực đẩy trong chất lỏng mới",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định trọng lượng và thể tích của vật",
+              "expected_outcome": "Trọng lượng $P = 150\\ \\text{N}$; lực đẩy trong nước $F_{A1} = 150 - 90 = 60\\ \\text{N} \\Rightarrow V = \\frac{60}{1000 \\cdot 10} = 0,006\\ \\text{m}^3$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính số chỉ lực kế trong chất lỏng mới",
+              "expected_outcome": "Lực đẩy $F_{A2} = 750 \\cdot 10 \\cdot 0,006 = 45\\ \\text{N}$; số chỉ lực kế $F' = 150 - 45 = 105\\ \\text{N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn lấy luôn lực đẩy Ác-si-mét 45 N làm số chỉ lực kế."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C07_B34_009",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 7: Biến dạng của vật rắn. Áp suất chất lỏng",
+      "sub_topic": "Bài 34: Khối lượng riêng. Áp suất chất lỏng",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-34-9-trang-67-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bình chữ U",
+        "đổ thêm 100 cm3 nước",
+        "chứa thủy ngân",
+        "mặt thoáng thủy ngân di chuyển"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 34: Khối lượng riêng. Áp suất chất lỏng. Bài tập tự luận bình chữ U hai nhánh d = 2 cm chứa thủy ngân, đổ thêm 100 cm3 nước vào 1 nhánh. Tính độ dịch chuyển của mặt thoáng thủy ngân nhánh kia: delta h = (rho_n * hn) / (2 * rho_Hg) = 1,17 cm."
+    },
+    "raw_data": {
+      "raw_problem": "Người ta đổ thêm $100\\ \\text{cm}^3$ nước vào một nhánh của một bình hình chữ U có hai nhánh giống nhau đang chứa thủy ngân. Hỏi mặt thoáng của thủy ngân ở nhánh bên kia của bình di chuyển bao nhiêu cm? Biết đường kính trong của bình $d = 2\\ \\text{cm}$, khối lượng riêng của thủy ngân $\\rho_{\\text{Hg}} = 13600\\ \\text{kg/m}^3$ và của nước $\\rho_{\\text{H}_2\\text{O}} = 1000\\ \\text{kg/m}^3$.",
+      "official_solution": "Diện tích tiết diện trong của mỗi nhánh ống:\n$S = \\pi \\frac{d^2}{4} = \\pi \\cdot \\frac{2^2}{4} = \\pi\\ \\text{cm}^2 \\approx 3,1416\\ \\text{cm}^2$.\nChiều cao của cột nước đổ vào:\n$h_n = \\frac{V_n}{S} = \\frac{100}{\\pi} \\approx 31,83\\ \\text{cm}$.\nKhi đổ nước vào một nhánh, mặt thoáng thủy ngân ở nhánh đó hạ xuống một đoạn $\\Delta h$, đồng thời mặt thoáng thủy ngân ở nhánh bên kia dâng lên một đoạn $\\Delta h$.\nĐộ chênh lệch giữa hai mực thủy ngân ở hai nhánh là:\n$h_{\\text{Hg}} = 2\\Delta h$.\nXét hai điểm $B$ (tại mặt phân cách giữa nước và thủy ngân ở nhánh có nước) và $B'$ (cùng độ cao ở nhánh kia). Áp suất tại $B$ và $B'$ bằng nhau:\n$p_B = p_{B'} \\Leftrightarrow p_a + \\rho_{\\text{H}_2\\text{O}} g h_n = p_a + \\rho_{\\text{Hg}} g h_{\\text{Hg}}$\n$\\Rightarrow \\rho_{\\text{H}_2\\text{O}} h_n = \\rho_{\\text{Hg}} \\cdot 2\\Delta h$\n$\\Rightarrow \\Delta h = \\frac{\\rho_{\\text{H}_2\\text{O}} h_n}{2\\rho_{\\text{Hg}}} = \\frac{1000 \\cdot 31,83}{2 \\cdot 13600} \\approx 1,17\\ \\text{cm}$.\nVậy mặt thoáng thủy ngân ở nhánh bên kia dâng lên một đoạn xấp xỉ $1,17\\ \\text{cm}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nguyên lí bình thông nhau và định luật thủy tĩnh: áp suất ở các điểm trên cùng một mặt phẳng nằm ngang trong cùng một chất lỏng đứng yên thì bằng nhau: $\\rho_n h_n = \\rho_{\\text{Hg}} (2\\Delta h)$.",
+      "final_answer": "Mặt thoáng của thủy ngân ở nhánh bên kia di chuyển dâng lên $\\Delta h \\approx 1,17\\ \\text{cm}$.",
+      "strategy_steps": [
+        "Bước 1: Tính tiết diện ống $S$ và chiều cao cột nước $h_n = \\frac{V_n}{S}$.",
+        "Bước 2: Lập luận mối liên hệ giữa độ dịch chuyển của mặt thoáng $\\Delta h$ và độ chênh lệch hai cột thủy ngân $h_{\\text{Hg}} = 2\\Delta h$.",
+        "Bước 3: Viết phương trình cân bằng áp suất tại mặt phẳng ngang đi qua mặt phân cách để tìm $\\Delta h$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Cân bằng áp suất tại mặt phân cách trong bình chữ U",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính chiều cao cột nước",
+              "expected_outcome": "Tiết diện $S = \\pi\\ \\text{cm}^2 \\approx 3,1416\\ \\text{cm}^2$; chiều cao cột nước $h_n = \\frac{100}{\\pi} \\approx 31,83\\ \\text{cm}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Lập phương trình cân bằng áp suất",
+              "expected_outcome": "Viết được $\\rho_n g h_n = \\rho_{\\text{Hg}} g (2\\Delta h) \\Leftrightarrow \\Delta h = \\frac{\\rho_n h_n}{2\\rho_{\\text{Hg}}}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính độ dịch chuyển của thủy ngân",
+              "expected_outcome": "Tính được $\\Delta h = \\frac{1000 \\cdot 31,83}{2 \\cdot 13600} \\approx 1,17\\ \\text{cm}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên thừa số 2 ở mẫu số, nhầm độ dâng của một nhánh với độ chênh lệch mực chất lỏng của cả hai nhánh ($h_{\\text{Hg}} = 2\\Delta h$).",
+        "Tính sai diện tích hình tròn $S = \\pi d^2$ thay vì $\\pi d^2 / 4$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_10_SBT_C07_B34_010",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 10,
+      "topic": "Chương 7: Biến dạng của vật rắn. Áp suất chất lỏng",
+      "sub_topic": "Bài 34: Khối lượng riêng. Áp suất chất lỏng",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-10-kn/cau-hoi-34-10-trang-67-sbt-vat-li-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hợp kim vàng và đồng",
+        "lực kế chỉ F1 F2",
+        "lực đẩy Archimedes",
+        "tỉ lệ vàng trong hợp kim"
+      ],
+      "embedding_text": "Môn: Vật lí 10. Bài 34: Khối lượng riêng. Áp suất chất lỏng. Bài tập tự luận hợp kim vàng - đồng: ngoài không khí F1 = 5,67 N, trong nước F2 = 5,14 N. Tính m = 567 g, thể tích V = 53 cm3 và tỉ lệ phần trăm vàng xấp xỉ 35%."
+    },
+    "raw_data": {
+      "raw_problem": "Một miếng hợp kim hình trụ bằng vàng và đồng được treo vào một lực kế điện tử, lực kế chỉ $F_1 = 5,67\\ \\text{N}$. Khi nhúng miếng hợp kim ngập hoàn toàn trong nước thì lực kế chỉ $F_2 = 5,14\\ \\text{N}$. Biết khối lượng riêng của nước $\\rho_1 = 1\\ \\text{g/cm}^3$, của vàng $\\rho_2 = 19,3\\ \\text{g/cm}^3$, của đồng $\\rho_3 = 8,6\\ \\text{g/cm}^3$. Lấy $g = 10\\ \\text{m/s}^2$.\n$a)$ Tính khối lượng của miếng hợp kim.\n$b)$ Tính thể tích của miếng hợp kim bằng cách dùng phương trình cơ bản của thủy tĩnh học.\n$c)$ Xác định tỉ lệ vàng trong hợp kim.",
+      "official_solution": "a. Khối lượng của miếng hợp kim:\n$m = \\frac{P}{g} = \\frac{F_1}{g} = \\frac{5,67}{10} = 0,567\\ \\text{kg} = 567\\ \\text{g}$.\nb. Khi nhúng chìm miếng hợp kim vào nước, lực đẩy Ác-si-mét bằng độ giảm số chỉ lực kế:\n$F_A = F_1 - F_2 = 5,67 - 5,14 = 0,53\\ \\text{N}$.\nTheo phương trình cơ bản của thủy tĩnh học, hợp lực do áp suất nước tác dụng lên miếng hợp kim hình trụ có độ lớn bằng lực đẩy Ác-si-mét: $F_A = \\rho_1 g V$.\nThể tích của miếng hợp kim là:\n$V = \\frac{F_A}{\\rho_1 g} = \\frac{0,53}{1000 \\cdot 10} = 5,3 \\cdot 10^{-5}\\ \\text{m}^3 = 53\\ \\text{cm}^3$.\nc. Gọi $m_1, V_1$ lần lượt là khối lượng và thể tích của vàng; $m_2, V_2$ lần lượt là khối lượng và thể tích của đồng trong hợp kim.\nTa có hệ phương trình:\n$V_1 + V_2 = V = 53\\ \\text{cm}^3$ (1)\n$m_1 + m_2 = m \\Leftrightarrow \\rho_2 V_1 + \\rho_3 V_2 = 567 \\Leftrightarrow 19,3 V_1 + 8,6 V_2 = 567$ (2)\nTừ (1) rút ra $V_2 = 53 - V_1$, thay vào (2):\n$19,3 V_1 + 8,6(53 - V_1) = 567 \\Leftrightarrow 10,7 V_1 + 455,8 = 567 \\Rightarrow 10,7 V_1 = 111,2 \\Rightarrow V_1 \\approx 10,39\\ \\text{cm}^3$.\nKhối lượng vàng trong hợp kim là:\n$m_1 = \\rho_2 V_1 = 19,3 \\cdot 10,39 \\approx 200,5\\ \\text{g} \\approx 200\\ \\text{g}$.\nTỉ lệ phần trăm của vàng trong hợp kim (theo khối lượng) là:\n$\\frac{m_1}{m} = \\frac{200,5}{567} \\approx 35,3\\%$ (hoặc $\\approx 35\\%$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lực đẩy Ác-si-mét từ độ chênh lệch số chỉ lực kế: $F_A = F_1 - F_2 = \\rho_n g V$; hệ phương trình bảo toàn khối lượng và thể tích của hỗn hợp hợp kim: $V_1 + V_2 = V$ và $\\rho_1 V_1 + \\rho_2 V_2 = m$.",
+      "final_answer": "$a)\\ m = 567\\ \\text{g} = 0,567\\ \\text{kg};\\ b)\\ V = 53\\ \\text{cm}^3;\\ c)\\ \\text{Tỉ lệ vàng} \\approx 35,3\\%$ (hoặc $\\approx 35\\%$).",
+      "strategy_steps": [
+        "Bước 1: Tính khối lượng hợp kim từ số chỉ lực kế ngoài không khí $m = \\frac{F_1}{g}$.",
+        "Bước 2: Dùng độ chênh lệch số chỉ lực kế để tính lực đẩy Ác-si-mét và suy ra thể tích $V = \\frac{F_1 - F_2}{\\rho_1 g}$.",
+        "Bước 3: Lập hệ phương trình về tổng thể tích và tổng khối lượng của vàng và đồng.",
+        "Bước 4: Giải hệ phương trình tìm khối lượng vàng và tính tỉ lệ phần trăm khối lượng vàng trong hợp kim."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải hệ phương trình khối lượng và thể tích",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khối lượng hợp kim (ý a)",
+              "expected_outcome": "$m = \\frac{5,67}{10} = 0,567\\ \\text{kg} = 567\\ \\text{g}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính thể tích hợp kim (ý b)",
+              "expected_outcome": "$F_A = 5,67 - 5,14 = 0,53\\ \\text{N} \\Rightarrow V = \\frac{0,53}{1000 \\cdot 10} = 5,3 \\cdot 10^{-5}\\ \\text{m}^3 = 53\\ \\text{cm}^3$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Thiết lập hệ phương trình và giải thể tích vàng (ý c)",
+              "expected_outcome": "Hệ $\\begin{cases} V_1 + V_2 = 53 \\\\ 19,3 V_1 + 8,6 V_2 = 567 \\end{cases} \\Rightarrow V_1 \\approx 10,39\\ \\text{cm}^3$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính khối lượng và tỉ lệ phần trăm vàng (ý c)",
+              "expected_outcome": "$m_1 = 19,3 \\cdot 10,39 \\approx 200,5\\ \\text{g} \\Rightarrow \\frac{m_1}{m} = \\frac{200,5}{567} \\approx 35,3\\%$ (hoặc $35\\%$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm tỉ lệ theo thể tích thay vì tỉ lệ theo khối lượng.",
+        "Nhầm khối lượng riêng của nước tính theo g/cm^3 (1 g/cm^3) và kg/m^3 (1000 kg/m^3) khi thay số."
+      ]
+    }
+  }
+]

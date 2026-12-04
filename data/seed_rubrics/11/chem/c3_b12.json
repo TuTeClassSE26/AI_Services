@@ -1,0 +1,428 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C03_B12_001",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 3: Đại cương về hoá học hữu cơ",
+      "sub_topic": "Bài 12: Công thức phân tử hợp chất hữu cơ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-12-1-trang-45-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Công thức phân tử cho biết thông tin nào sau đây về phân tử hợp chất hữu cơ?",
+      "options": {
+        "A": "Thành phần nguyên tố và số lượng nguyên tử của mỗi nguyên tố.",
+        "B": "Thành phần nguyên tố và tỉ lệ số lượng nguyên tử của mỗi nguyên tố.",
+        "C": "Số lượng nguyên tử mỗi nguyên tố và trật tự liên kết giữa các nguyên tử.",
+        "D": "Tỉ lệ số lượng nguyên tử của mỗi nguyên tố và trật tự liên kết giữa các nguyên tử."
+      },
+      "official_solution": "Đáp án đúng là: A\nCông thức phân tử biểu thị số lượng nguyên tử của mỗi nguyên tố trong phân tử hợp chất hữu cơ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ý nghĩa của công thức phân tử",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Thành phần nguyên tố và số lượng nguyên tử của mỗi nguyên tố.",
+      "explanation": "Công thức phân tử cho biết thành phần các nguyên tố hoá học và số lượng nguyên tử chính xác của mỗi nguyên tố trong một phân tử hợp chất hữu cơ.",
+      "common_pitfalls": [
+        "Nhầm với công thức đơn giản nhất (chỉ cho biết tỉ lệ tối giản số lượng nguyên tử).",
+        "Nhầm với công thức cấu tạo (cho biết thêm trật tự liên kết)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C03_B12_002",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 3: Đại cương về hoá học hữu cơ",
+      "sub_topic": "Bài 12: Công thức phân tử hợp chất hữu cơ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-12-2-trang-45-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Công thức nào sau đây là công thức phân tử của acetic acid?",
+      "options": {
+        "A": "CH3-COOH.",
+        "B": "C2H4O2.",
+        "C": "CH2O.",
+        "D": "CxHyO2."
+      },
+      "official_solution": "Đáp án đúng là: B\nCông thức phân tử của acetic acid là C2H4O2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức phân tử của acetic acid",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: C2H4O2.",
+      "explanation": "Acetic acid có công thức cấu tạo thu gọn là $\\text{CH}_3\\text{COOH}$, gom tất cả các nguyên tử lại được công thức phân tử là $\\text{C}_2\\text{H}_4\\text{O}_2$.",
+      "common_pitfalls": [
+        "Chọn CH3COOH (đây là công thức cấu tạo thu gọn chứ không phải công thức phân tử).",
+        "Chọn CH2O (đây là công thức đơn giản nhất)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C03_B12_003",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 3: Đại cương về hoá học hữu cơ",
+      "sub_topic": "Bài 12: Công thức phân tử hợp chất hữu cơ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-12-3-trang-45-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Công thức phân tử của methyl formate và glucose lần lượt là C2H4O2 và C6H12O6. Công thức đơn giản nhất của hai chất này là",
+      "options": {
+        "A": "CH2O.",
+        "B": "C2H4O2.",
+        "C": "C4H8O4.",
+        "D": "C6H12O6."
+      },
+      "official_solution": "Đáp án đúng là: A\nCông thức đơn giản nhất của cả hai chất là CH2O."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thiết lập công thức đơn giản nhất từ công thức phân tử",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: CH2O.",
+      "explanation": "Rút gọn tỉ lệ số nguyên tử về dạng số nguyên tối giản: với $\\text{C}_2\\text{H}_4\\text{O}_2$ ta có $2:4:2 = 1:2:1$; với $\\text{C}_6\\text{H}_{12}\\text{O}_6$ ta có $6:12:6 = 1:2:1$. Do đó công thức đơn giản nhất của cả hai chất đều là $\\text{CH}_2\\text{O}$.",
+      "common_pitfalls": [
+        "Nghĩ hai chất có công thức phân tử khác nhau thì không thể có cùng công thức đơn giản nhất."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C03_B12_004",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 3: Đại cương về hoá học hữu cơ",
+      "sub_topic": "Bài 12: Công thức phân tử hợp chất hữu cơ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-12-4-trang-46-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong phương pháp phổ khối lượng, đối với các hợp chất đơn giản, thường mảnh có giá trị m/z lớn nhất ứng với mảnh ion phân tử [M+] và giá trị này bằng giá trị ...... của chất nghiên cứu. Cụm từ thích hợp điền vào chỗ trống là.",
+      "options": {
+        "A": "phân tử khối.",
+        "B": "nguyên tử khối.",
+        "C": "điện tích ion.",
+        "D": "khối lượng."
+      },
+      "official_solution": "Đáp án đúng là: A\nTrong phương pháp phổ khối lượng, đối với các hợp chất đơn giản, thường mảnh có giá trị m/z lớn nhất ứng với mảnh ion phân tử [M+] và giá trị này bằng giá trị phân tử khối của chất nghiên cứu."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ý nghĩa của pic ion phân tử [M+] trên phổ khối lượng (MS)",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: phân tử khối.",
+      "explanation": "Mảnh ion phân tử $[\\text{M}^+]$ được tạo thành khi phân tử mất đi 1 electron ($z = +1$). Vì khối lượng của electron không đáng kể, giá trị $m/z$ của ion phân tử này bằng đúng phân tử khối của hợp chất.",
+      "common_pitfalls": [
+        "Nhầm phân tử khối với nguyên tử khối hoặc điện tích."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C03_B12_005",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 3: Đại cương về hoá học hữu cơ",
+      "sub_topic": "Bài 12: Công thức phân tử hợp chất hữu cơ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-12-5-trang-46-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phổ khối lượng của phân tử acetic acid cho thấy các tín hiệu mảnh m/z gồm 15, 29, 43, 45 và tín hiệu có m/z lớn nhất tại 60.\nPhân tử khối của acetic acid bằng",
+      "options": {
+        "A": "43.",
+        "B": "45.",
+        "C": "60.",
+        "D": "29."
+      },
+      "official_solution": "Đáp án đúng là: C\nTừ phổ khối lượng cho biết mảnh có m/z lớn nhất ứng với ion phân tử [M+] tại m/z = 60, do đó phân tử khối của acetic acid là 60 g/mol."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đọc phân tử khối từ phổ khối lượng MS của acetic acid",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 60.",
+      "explanation": "Pic ion phân tử $[\\text{M}^+]$ của acetic acid xuất hiện tại $m/z = 60$, tương ứng với phân tử khối $M = 60\\text{ g/mol}$ (phù hợp với công thức phân tử $\\text{C}_2\\text{H}_4\\text{O}_2$: $12 \\cdot 2 + 4 + 16 \\cdot 2 = 60$).",
+      "common_pitfalls": [
+        "Nhầm sang pic cơ bản có cường độ tương đối lớn nhất tại m/z = 43 ([CH3CO]+)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C03_B12_006",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 3: Đại cương về hoá học hữu cơ",
+      "sub_topic": "Bài 12: Công thức phân tử hợp chất hữu cơ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-12-6-trang-46-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phổ khối lượng của phân tử benzene cho thấy các tín hiệu mảnh m/z gồm 26, 39, 50, 76, 77 và tín hiệu có m/z lớn nhất tại 78.\nPhân tử khối của benzene bằng",
+      "options": {
+        "A": "76.",
+        "B": "77.",
+        "C": "78.",
+        "D": "79."
+      },
+      "official_solution": "Đáp án đúng là: C\nTừ phổ khối lượng cho biết mảnh ion phân tử [M+] có m/z lớn nhất bằng 78, do đó phân tử khối của benzene là 78 g/mol."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đọc phân tử khối từ phổ khối lượng MS của benzene",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 78.",
+      "explanation": "Pic ion phân tử $[\\text{M}^+]$ của benzene có $m/z = 78$, vậy phân tử khối của benzene là 78 (phù hợp với $\\text{C}_6\\text{H}_6$: $12 \\cdot 6 + 6 = 78$).",
+      "common_pitfalls": [
+        "Chọn pic mảnh mất 1 hydrogen tại m/z = 77 ([C6H5]+)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C03_B12_007",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 3: Đại cương về hoá học hữu cơ",
+      "sub_topic": "Bài 12: Công thức phân tử hợp chất hữu cơ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-12-7-trang-47-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Một hợp chất hữu cơ A chứa 32% C, 4% H và 64% O về khối lượng. Biết một phân tử A có 6 nguyên tử oxygen, công thức phân tử của A là",
+      "options": {
+        "A": "C2H3O3.",
+        "B": "C4H6O6.",
+        "C": "C6H12O6.",
+        "D": "C6H4O6."
+      },
+      "official_solution": "Đáp án đúng là: B\nĐặt CTPT của A là CxHyOz.\nTỉ lệ số mol các nguyên tố:\nx : y : z = 32/12 : 4/1 : 64/16 = 2,67 : 4 : 4 = 2 : 3 : 3.\nCông thức đơn giản nhất của A là (C2H3O3)n.\nTheo đề bài, một phân tử A có 6 nguyên tử oxygen nên 3n = 6 ⇒ n = 2.\nCông thức phân tử của A là C4H6O6."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định công thức phân tử từ phần trăm khối lượng và số nguyên tử",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: C4H6O6.",
+      "explanation": "Tỉ lệ mol các nguyên tố: $n_C : n_H : n_O = \\frac{32}{12} : \\frac{4}{1} : \\frac{64}{16} = 2,67 : 4 : 4 = 2 : 3 : 3 \\implies$ Công thức đơn giản nhất là $\\text{C}_2\\text{H}_3\\text{O}_3$.\nVì phân tử có 6 nguyên tử oxygen nên công thức phân tử là $(\\text{C}_2\\text{H}_3\\text{O}_3)_2 = \\text{C}_4\\text{H}_6\\text{O}_6$.",
+      "common_pitfalls": [
+        "Dừng lại ở công thức đơn giản nhất C2H3O3 mà không nhân hệ số n = 2 theo dữ kiện 6 nguyên tử O."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C03_B12_008",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 3: Đại cương về hoá học hữu cơ",
+      "sub_topic": "Bài 12: Công thức phân tử hợp chất hữu cơ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-12-8-trang-47-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một hợp chất hữu cơ X chứa 37,5% C, 3,2% H và 59,3% F về khối lượng. Cho bay hơi 1,00 g chất này tại 90 °C với áp suất 0,50 bar thì thể tích thu được là 0,93 L. Xác định công thức phân tử của X.",
+      "official_solution": "Đặt công thức phân tử của X là CxHyFz.\n1) Tìm công thức đơn giản nhất:\nx : y : z = %mC / 12 : %mH / 1 : %mF / 19 = 37,5 / 12 : 3,2 / 1 : 59,3 / 19 = 3,125 : 3,200 : 3,121 ≈ 1 : 1 : 1.\n(Lưu ý: Lời giải gốc của VietJack ghi nhầm mẫu số của %mF là 16 thay vì 19 nhưng kết quả tính 3,12 là đúng với 19).\nCông thức thực nghiệm của X là (CHF)n.\n2) Tìm phân tử khối của X:\nÁp dụng phương trình trạng thái khí lí tưởng pV = nRT (với p = 0,50 bar, V = 0,93 L, T = 90 + 273,15 = 363,15 K, R = 0,08314 bar.L/(mol.K)):\nnX = (0,50 * 0,93) / (0,08314 * 363,15) ≈ 0,0154 mol.\nPhân tử khối: M = 1,00 / 0,0154 ≈ 64,9 g/mol ≈ 64 g/mol.\n3) Xác định công thức phân tử:\nM(CHF) = 12 + 1 + 19 = 32 g/mol.\n32n ≈ 64 ⇒ n = 2.\nVậy công thức phân tử của X là C2H2F2."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định công thức phân tử từ thành phần phần trăm khối lượng và phương trình trạng thái khí lí tưởng",
+      "final_answer": "$\\text{C}_2\\text{H}_2\\text{F}_2$",
+      "strategy_steps": [
+        "Lập tỉ lệ mol giữa C, H, F để tìm công thức đơn giản nhất (CHF)n.",
+        "Sử dụng phương trình trạng thái khí lí tưởng pV = nRT để tính số mol và phân tử khối của X.",
+        "Tìm giá trị n từ khối lượng mol để suy ra công thức phân tử C2H2F2."
+      ],
+      "methods": [
+        {
+          "method_name": "Thiết lập công thức thực nghiệm và xác định khối lượng mol theo phương trình khí lí tưởng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm công thức đơn giản nhất",
+              "expected_outcome": "Lập tỉ lệ $x : y : z = \\frac{37,5}{12} : \\frac{3,2}{1} : \\frac{59,3}{19} = 3,125 : 3,200 : 3,121 \\approx 1 : 1 : 1$, suy ra công thức đơn giản nhất là $\\text{CHF}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Nhầm khối lượng mol của Fluorine là 16 (của O) thay vì 19 (F = 19)."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Tính phân tử khối của X",
+              "expected_outcome": "Áp dụng $n = \\frac{pV}{RT} = \\frac{0,50 \\cdot 0,93}{0,08314 \\cdot 363,15} \\approx 0,0154\\text{ mol} \\implies M_X = \\frac{1,00}{0,0154} \\approx 64,9\\text{ g/mol}$ (hoặc dùng $R = 0,082$ tính ra $\\approx 64\\text{ g/mol}$).",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Quên đổi nhiệt độ 90 °C sang Kelvin (363 K).",
+                "Dùng sai hằng số khí R với đơn vị bar (cần dùng R = 0,08314 bar.L/(mol.K))."
+              ]
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định công thức phân tử",
+              "expected_outcome": "Thiết lập phương trình $32n = 64 \\implies n = 2$, kết luận công thức phân tử là $\\text{C}_2\\text{H}_2\\text{F}_2$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Tính sai phân tử khối của mảnh CHF (12 + 1 + 19 = 32)."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lỗi mẫu số của Fluorine (lấy 16 thay vì 19)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C03_B12_009",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 3: Đại cương về hoá học hữu cơ",
+      "sub_topic": "Bài 12: Công thức phân tử hợp chất hữu cơ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-12-9-trang-47-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Vitamin C (ascorbic acid) chứa 40,92% C, 4,58% H và 54,50% O về khối lượng. Phổ khối lượng của ascorbic acid cho thấy tín hiệu ion phân tử [M+] có m/z = 176.\nXác định công thức thực nghiệm và công thức phân tử của ascorbic acid.",
+      "official_solution": "Đặt công thức phân tử của ascorbic acid là CxHyOz.\n1) Xác định công thức thực nghiệm (công thức đơn giản nhất):\nTỉ lệ mol các nguyên tố:\nx : y : z = 40,92/12 : 4,58/1 : 54,50/16 = 3,41 : 4,58 : 3,41 = 1 : 1,34 : 1 = 3 : 4 : 3.\nVậy công thức thực nghiệm của ascorbic acid là C3H4O3.\n2) Xác định công thức phân tử:\nCông thức phân tử có dạng (C3H4O3)n.\nTừ phổ khối lượng, pic ion phân tử [M+] tại m/z = 176 cho biết phân tử khối của ascorbic acid là 176 g/mol.\nTa có: M(C3H4O3) = 12 * 3 + 4 * 1 + 16 * 3 = 88 g/mol.\n88n = 176 ⇒ n = 2.\nVậy công thức phân tử của ascorbic acid là C6H8O6."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định công thức thực nghiệm và công thức phân tử kết hợp phổ khối lượng MS",
+      "final_answer": "Công thức thực nghiệm: $\\text{C}_3\\text{H}_4\\text{O}_3$; Công thức phân tử: $\\text{C}_6\\text{H}_8\\text{O}_6$",
+      "strategy_steps": [
+        "Lập tỉ lệ mol C, H, O từ thành phần phần trăm khối lượng và quy đồng về số nguyên tối giản để tìm công thức thực nghiệm C3H4O3.",
+        "Đọc giá trị phân tử khối từ pic ion phân tử trên phổ khối lượng (m/z = 176).",
+        "Tính hệ số n và kết luận công thức phân tử C6H8O6."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích nguyên tố kết hợp phổ khối lượng MS",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm công thức thực nghiệm",
+              "expected_outcome": "Tính được tỉ lệ: $x : y : z = \\frac{40,92}{12} : \\frac{4,58}{1} : \\frac{54,50}{16} = 3,41 : 4,58 : 3,41 = 1 : 1,34 : 1 = 3 : 4 : 3$, kết luận công thức thực nghiệm là $\\text{C}_3\\text{H}_4\\text{O}_3$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Làm tròn 1,34 thành 1 dẫn tới sai tỉ lệ."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Đọc phân tử khối từ phổ khối lượng",
+              "expected_outcome": "Từ pic ion phân tử $[\\text{M}^+]$ có $m/z = 176$, suy ra phân tử khối của vitamin C là $176\\text{ g/mol}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Đọc nhầm pic cơ bản hoặc pic phân mảnh khác trên phổ."
+              ]
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định công thức phân tử",
+              "expected_outcome": "Giải phương trình $88n = 176 \\implies n = 2$, kết luận công thức phân tử là $\\text{C}_6\\text{H}_8\\text{O}_6$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Tính sai phân tử khối của C3H4O3."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Sai số khi quy tròn tỉ lệ 1,34 thành số nguyên."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C03_B12_010",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 3: Đại cương về hoá học hữu cơ",
+      "sub_topic": "Bài 12: Công thức phân tử hợp chất hữu cơ",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-12-10-trang-47-sbt-hoa-hoc-lop-11.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Đốt cháy 20,63 mg hợp chất Y, chỉ chứa C, H và O, bằng lượng dư khí oxygen tạo 57,94 mg CO2 và 11,85 mg H2O.\na) Tính khối lượng (theo mg) của C, H và O trong hợp chất Y.\nb) Xác định công thức thực nghiệm của Y.\nc) Dựa trên phổ khối lượng của Y cho thấy tín hiệu ion phân tử có m/z lớn nhất tại 94, xác định công thức phân tử của Y.",
+      "official_solution": "a) Khối lượng các nguyên tố trong 20,63 mg hợp chất Y:\nmC = (57,94 * 12) / 44 = 15,80 mg\nmH = (11,85 * 2) / 18 = 1,32 mg\nmO = mY - mC - mH = 20,63 - 15,80 - 1,32 = 3,51 mg.\nb) Xác định công thức thực nghiệm của Y:\nĐặt công thức của Y là CxHyOz.\nx : y : z = nC : nH : nO = 15,80/12 : 1,32/1 : 3,51/16 = 1,317 : 1,320 : 0,219 ≈ 6 : 6 : 1.\nVậy công thức thực nghiệm của Y là C6H6O.\nc) Xác định công thức phân tử của Y:\nTừ phổ khối lượng của Y, pic ion phân tử [M+] có m/z = 94 ⇒ phân tử khối M(Y) = 94 g/mol.\nKhối lượng mol của công thức thực nghiệm: M(C6H6O) = 12 * 6 + 6 * 1 + 16 = 94 g/mol.\n94n = 94 ⇒ n = 1.\nVậy công thức phân tử của Y là C6H6O."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân tích định lượng nguyên tố từ sản phẩm cháy và xác định công thức phân tử qua phổ khối lượng",
+      "final_answer": "$a)\\ m_C = 15,80\\text{ mg};\\ m_H = 1,32\\text{ mg};\\ m_O = 3,51\\text{ mg}$; $b)\\ \\text{C}_6\\text{H}_6\\text{O}$; $c)\\ \\text{C}_6\\text{H}_6\\text{O}$",
+      "strategy_steps": [
+        "Ý a: Tính khối lượng nguyên tố C từ CO2, H từ H2O và O bằng khối lượng hợp chất trừ khối lượng C và H.",
+        "Ý b: Lập tỉ lệ số mol các nguyên tố nC : nH : nO để suy ra công thức thực nghiệm C6H6O.",
+        "Ý c: Đọc phân tử khối M = 94 từ pic ion phân tử trên phổ MS và xác định công thức phân tử C6H6O."
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp phân tích khối lượng và xác định CTPT",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khối lượng C, H, O (ý a)",
+              "expected_outcome": "Tính đúng: $m_C = \\frac{57,94 \\cdot 12}{44} \\approx 15,80\\text{ mg}$; $m_H = \\frac{11,85 \\cdot 2}{18} \\approx 1,32\\text{ mg}$; $m_O = 20,63 - (15,80 + 1,32) = 3,51\\text{ mg}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Quên nhân 2 trong khối lượng hydrogen từ nước (2/18)."
+              ]
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định công thức thực nghiệm (ý b)",
+              "expected_outcome": "Thiết lập tỉ lệ: $x : y : z = \\frac{15,80}{12} : \\frac{1,32}{1} : \\frac{3,51}{16} \\approx 1,317 : 1,320 : 0,219 \\approx 6 : 6 : 1$, kết luận công thức thực nghiệm là $\\text{C}_6\\text{H}_6\\text{O}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Chia nhầm khối lượng cho phân tử khối CO2/H2O thay vì nguyên tử khối C, H, O."
+              ]
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định công thức phân tử (ý c)",
+              "expected_outcome": "Đọc được $M = 94$ từ phổ MS, thiết lập $(12 \\cdot 6 + 6 + 16)n = 94 \\implies n = 1$, kết luận CTPT là $\\text{C}_6\\text{H}_6\\text{O}$.",
+              "is_mandatory": true,
+              "common_pitfalls": [
+                "Không nêu giá trị m/z từ phổ khối lượng."
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lỗi tính sai khối lượng oxygen do làm tròn sớm các giá trị mC và mH."
+      ]
+    }
+  }
+]

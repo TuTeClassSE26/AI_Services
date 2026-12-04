@@ -1,0 +1,923 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B02_001",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 2: Xà phòng và chất giặt rửa",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-2-1-trang-9-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "xà phòng",
+        "chất giặt rửa",
+        "đặc điểm chung",
+        "ưa nước",
+        "kị nước"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 2: Xà phòng và chất giặt rửa. Câu hỏi trắc nghiệm nhận biết đặc điểm chung về cấu tạo phân tử của xà phòng và chất giặt rửa: đều gồm phần phân cực ưa nước và phần không phân cực kị nước."
+    },
+    "raw_data": {
+      "raw_problem": "Xà phòng và chất giặt rửa có đặc điểm chung nào sau đây?",
+      "options": {
+        "A": "Không tan trong nước.",
+        "B": "Là muối sodium hoặc potassium của acid béo.",
+        "C": "Là muối sulfonate hoặc sulfate của acid béo.",
+        "D": "Thường có cấu tạo gồm hai phần là phần không phân cực (kị nước) và phần phân cực (ưa nước)."
+      },
+      "official_solution": "Đáp án đúng là: D.\nXà phòng và chất giặt rửa có đặc điểm chung là: thường có cấu tạo gồm hai phần là phần không phân cực (kị nước) và phần phân cực (ưa nước)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phân tử xà phòng và chất giặt rửa tổng hợp đều có đặc điểm cấu tạo chung gồm hai phần: đuôi dài không phân cực (kị nước, ưa dầu mỡ) và đầu phân cực (ưa nước).",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Thường có cấu tạo gồm hai phần là phần không phân cực (kị nước) và phần phân cực (ưa nước).",
+      "explanation": "Cả xà phòng và chất giặt rửa đều hoạt động bề mặt nhờ cấu trúc lưỡng tính: phần gốc hydrocarbon dài không phân cực (kị nước) xâm nhập vào vết bẩn dầu mỡ, và phần ion hoặc nhóm phân cực (ưa nước) tương tác với nước để cuốn trôi vết bẩn.",
+      "common_pitfalls": [
+        "Nhầm B là đặc điểm chung của cả hai (chỉ đúng với xà phòng, chất giặt rửa tổng hợp thường là muối alkylsulfate hoặc alkylbenzene sulfonate).",
+        "Nhầm xà phòng không tan trong nước (xà phòng tan được trong nước)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B02_002",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 2: Xà phòng và chất giặt rửa",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-2-2-trang-10-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "thành phần xà phòng",
+        "muối sodium acid béo",
+        "C15H31COONa",
+        "sodium palmitate"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 2: Xà phòng và chất giặt rửa. Câu hỏi trắc nghiệm nhận biết chất được sử dụng làm xà phòng là muối sodium hoặc potassium của acid béo (C15H31COONa)."
+    },
+    "raw_data": {
+      "raw_problem": "Chất nào sau đây được sử dụng làm xà phòng?",
+      "options": {
+        "A": "$\\text{CH}_3\\text{COOK}$.",
+        "B": "$\\text{C}_{15}\\text{H}_{31}\\text{COONa}$.",
+        "C": "$\\text{CH}_3[\\text{CH}_2]_{11}\\text{OSO}_3\\text{Na}$.",
+        "D": "$\\text{C}_{15}\\text{H}_{31}\\text{COOCH}_3$."
+      },
+      "official_solution": "Đáp án đúng là: B.\nXà phòng là hỗn hợp muối sodium hoặc potassium của các acid béo và một số chất phụ gia.\n$\\Rightarrow \\text{C}_{15}\\text{H}_{31}\\text{COONa}$ là muối sodium của acid béo (palmitic acid) nên được sử dụng làm xà phòng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xà phòng là hỗn hợp muối sodium hoặc potassium của các acid béo (như stearic acid, palmitic acid, oleic acid).",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $\\text{C}_{15}\\text{H}_{31}\\text{COONa}$.",
+      "explanation": "$\\text{C}_{15}\\text{H}_{31}\\text{COONa}$ (sodium palmitate) là muối sodium của acid béo palmitic acid nên được sử dụng làm thành phần chính của xà phòng. $\\text{CH}_3\\text{COOK}$ là muối của acid hữu cơ mạch ngắn không phải acid béo; $\\text{CH}_3[\\text{CH}_2]_{11}\\text{OSO}_3\\text{Na}$ là chất giặt rửa tổng hợp; $\\text{C}_{15}\\text{H}_{31}\\text{COOCH}_3$ là ester.",
+      "common_pitfalls": [
+        "Nhầm chất giặt rửa tổng hợp $\\text{CH}_3[\\text{CH}_2]_{11}\\text{OSO}_3\\text{Na}$ với xà phòng.",
+        "Nhầm ester $\\text{C}_{15}\\text{H}_{31}\\text{COOCH}_3$ với muối xà phòng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B02_003",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 2: Xà phòng và chất giặt rửa",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-2-3-trang-10-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chất giặt rửa tự nhiên",
+        "nước quả bồ kết",
+        "saponin"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 2: Xà phòng và chất giặt rửa. Câu hỏi trắc nghiệm nhận biết chất giặt rửa tự nhiên là nước quả bồ kết (chứa hợp chất saponin có tính giặt rửa)."
+    },
+    "raw_data": {
+      "raw_problem": "Dung dịch nào sau đây là chất giặt rửa tự nhiên?",
+      "options": {
+        "A": "Nước quả cam.",
+        "B": "Nước quả chanh.",
+        "C": "Nước quả bồ kết.",
+        "D": "Nước quả dâu."
+      },
+      "official_solution": "Đáp án đúng là: C.\nNước quả bồ kết là chất giặt rửa tự nhiên."
+    },
+    "distilled_rubric": {
+      "core_concept": "Một số thực vật như quả bồ kết, quả bồ hòn chứa chất giặt rửa tự nhiên (saponin) có khả năng tạo bọt và làm sạch chất bẩn.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Nước quả bồ kết.",
+      "explanation": "Từ xa xưa con người đã dùng nước quả bồ kết, quả bồ hòn để gội đầu và giặt giũ vì trong chúng chứa các chất saponin có tính năng giặt rửa tự nhiên.",
+      "common_pitfalls": [
+        "Nhầm nước chanh (có tính acid) là chất giặt rửa tự nhiên."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B02_004",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 2: Xà phòng và chất giặt rửa",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-2-4-trang-10-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "sản xuất xà phòng",
+        "thủy phân dầu mỡ",
+        "xà phòng hóa",
+        "dung dịch NaOH"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 2: Xà phòng và chất giặt rửa. Câu hỏi trắc nghiệm về phản ứng điều chế xà phòng: thủy phân dầu thực vật hoặc mỡ động vật bằng dung dịch kiềm NaOH."
+    },
+    "raw_data": {
+      "raw_problem": "Sản phẩm của phản ứng nào sau đây dùng để sản xuất xà phòng?",
+      "options": {
+        "A": "Thủy phân tinh bột.",
+        "B": "Thủy phân ester có mạch carbon ngắn (< 12C) bằng dung dịch NaOH.",
+        "C": "Thủy phân dầu thực vật hoặc mỡ động vật bằng dung dịch NaOH.",
+        "D": "Thủy phân dầu thực vật hoặc mỡ động vật trong môi trường acid."
+      },
+      "official_solution": "Đáp án đúng là: C.\nSản phẩm của phản ứng thủy phân dầu thực vật hoặc mỡ động vật bằng dung dịch NaOH dùng để sản xuất xà phòng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xà phòng được điều chế công nghiệp bằng phản ứng xà phòng hóa: đun chất béo (dầu thực vật hoặc mỡ động vật) với dung dịch kiềm (NaOH hoặc KOH).",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Thủy phân dầu thực vật hoặc mỡ động vật bằng dung dịch NaOH.",
+      "explanation": "Khi đun nóng chất béo trong dầu mỡ động/thực vật với dung dịch NaOH, phản ứng thủy phân tạo ra muối sodium của acid béo (thành phần chính của xà phòng) và glycerol.",
+      "common_pitfalls": [
+        "Chọn D: thủy phân trong môi trường acid tạo ra acid béo tự do chứ không phải muối xà phòng.",
+        "Chọn B: ester mạch ngắn không tạo ra muối của acid béo có tính giặt rửa."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B02_005",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 2: Xà phòng và chất giặt rửa",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-2-5-trang-10-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "thủy phân triglyceride",
+        "C17H35COONa",
+        "tristearin",
+        "sodium stearate"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 2: Xà phòng và chất giặt rửa. Câu hỏi trắc nghiệm xác định công thức cấu tạo của triglyceride X khi thủy phân hoàn toàn tạo xà phòng C17H35COONa là tristearin (C17H35COO)3C3H5."
+    },
+    "raw_data": {
+      "raw_problem": "Thủy phân hoàn toàn triglyceride X bằng dung dịch NaOH thu được xà phòng có công thức là $\\text{C}_{17}\\text{H}_{35}\\text{COONa}$. Công thức cấu tạo của X là",
+      "options": {
+        "A": "$(\\text{C}_{17}\\text{H}_{35}\\text{COO})_3\\text{C}_3\\text{H}_5$.",
+        "B": "$(\\text{C}_{17}\\text{H}_{33}\\text{COO})_3\\text{C}_3\\text{H}_5$.",
+        "C": "$\\text{C}_{17}\\text{H}_{35}\\text{COOC}_3\\text{H}_5$.",
+        "D": "$(\\text{C}_{15}\\text{H}_{31}\\text{COO})_3\\text{C}_3\\text{H}_5$."
+      },
+      "official_solution": "Đáp án đúng là: A.\nPhương trình hoá học minh hoạ:\n$(\\text{C}_{17}\\text{H}_{35}\\text{COO})_3\\text{C}_3\\text{H}_5 + 3\\text{NaOH} \\xrightarrow{t^\\circ} 3\\text{C}_{17}\\text{H}_{35}\\text{COONa} + \\text{C}_3\\text{H}_5(\\text{OH})_3$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Thủy phân hoàn toàn triglyceride chứa 3 gốc acid béo đồng nhất $(\\text{RCOO})_3\\text{C}_3\\text{H}_5$ bằng $\\text{NaOH}$ thu được duy nhất muối $\\text{RCOONa}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $(\\text{C}_{17}\\text{H}_{35}\\text{COO})_3\\text{C}_3\\text{H}_5$.",
+      "explanation": "Xà phòng thu được chỉ chứa muối $\\text{C}_{17}\\text{H}_{35}\\text{COONa}$ nên triglyceride X phải được cấu tạo từ 3 gốc stearic acid và khung glycerol, có công thức là $(\\text{C}_{17}\\text{H}_{35}\\text{COO})_3\\text{C}_3\\text{H}_5$ (tristearin).",
+      "common_pitfalls": [
+        "Nhầm công thức của gốc stearate ($\\text{C}_{17}\\text{H}_{35}-$) với oleate ($\\text{C}_{17}\\text{H}_{33}-$) hoặc palmitate ($\\text{C}_{15}\\text{H}_{31}-$).",
+        "Nhầm công thức triglyceride thành ester đơn chức (phương án C)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B02_006",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 2: Xà phòng và chất giặt rửa",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-2-6-trang-10-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chất giặt rửa tổng hợp",
+        "nguồn gốc sản xuất",
+        "dầu mỏ"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 2: Xà phòng và chất giặt rửa. Câu hỏi trắc nghiệm nhận biết nguyên liệu chính để sản xuất chất giặt rửa tổng hợp là dầu mỏ."
+    },
+    "raw_data": {
+      "raw_problem": "Chất giặt rửa tổng hợp chủ yếu được sản xuất từ",
+      "options": {
+        "A": "mỡ động vật.",
+        "B": "dầu thực vật.",
+        "C": "quả bồ kết, bồ hòn.",
+        "D": "dầu mỏ."
+      },
+      "official_solution": "Đáp án đúng là: D.\nChất giặt rửa tổng hợp chủ yếu được sản xuất từ dầu mỏ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chất giặt rửa tổng hợp được tổng hợp theo phương pháp hóa học từ các hydrocarbon có nguồn gốc từ dầu mỏ.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: dầu mỏ.",
+      "explanation": "Trong khi xà phòng được sản xuất từ chất béo (dầu thực vật, mỡ động vật), chất giặt rửa tổng hợp chủ yếu được sản xuất từ các sản phẩm của quá trình chế biến dầu mỏ.",
+      "common_pitfalls": [
+        "Nhầm nguồn gốc sản xuất của chất giặt rửa tổng hợp với xà phòng (mỡ động vật, dầu thực vật)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B02_007",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 2: Xà phòng và chất giặt rửa",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-2-7-trang-10-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "dầu ăn vào dung dịch xà phòng",
+        "nhũ tương",
+        "hòa tan dầu",
+        "hiện tượng"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 2: Xà phòng và chất giặt rửa. Câu hỏi trắc nghiệm về hiện tượng khi cho vài giọt dầu ăn vào dung dịch xà phòng và lắc đều: dầu ăn tan vào dung dịch xà phòng tạo nhũ tương."
+    },
+    "raw_data": {
+      "raw_problem": "Khi cho vài giọt dầu ăn vào dung dịch xà phòng, lắc đều. Hiện tượng quan sát được là",
+      "options": {
+        "A": "dầu ăn không tan và nổi lên trên.",
+        "B": "dầu ăn không tan và chìm xuống dưới.",
+        "C": "dầu ăn tan vào dung dịch xà phòng.",
+        "D": "dầu ăn kết tủa lắng xuống dưới đáy."
+      },
+      "official_solution": "Đáp án đúng là: C.\nKhi cho vài giọt dầu ăn vào dung dịch xà phòng, lắc đều. Hiện tượng quan sát được là dầu ăn tan vào dung dịch xà phòng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cơ chế giặt rửa của xà phòng: đầu kị nước của phân tử xà phòng xâm nhập vào hạt dầu ăn, đầu ưa nước quay ra ngoài hướng về nước, giúp phân tán dầu ăn vào nước tạo hệ nhũ tương (tan vào dung dịch).",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: dầu ăn tan vào dung dịch xà phòng.",
+      "explanation": "Trong nước tinh khiết, dầu ăn không tan và nhẹ hơn nước nên nổi lên trên. Tuy nhiên khi có dung dịch xà phòng, xà phòng đóng vai trò chất nhũ hóa làm các hạt dầu phân tán đều tạo hỗn hợp đồng nhất (dầu ăn tan vào dung dịch xà phòng).",
+      "common_pitfalls": [
+        "Nhầm với hiện tượng của dầu ăn trong nước cất (chọn A: không tan và nổi lên trên)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B02_008",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 2: Xà phòng và chất giặt rửa",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-2-8-trang-10-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chất giặt rửa tổng hợp",
+        "sodium alkylsulfate",
+        "CH3[CH2]11OSO3Na",
+        "sodium lauryl sulfate"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 2: Xà phòng và chất giặt rửa. Câu hỏi trắc nghiệm nhận biết hợp chất được sử dụng làm chất giặt rửa tổng hợp là muối sodium alkylsulfate CH3[CH2]11OSO3Na."
+    },
+    "raw_data": {
+      "raw_problem": "Hợp chất nào sau đây được sử dụng làm chất giặt rửa tổng hợp?",
+      "options": {
+        "A": "$\\text{CH}_3\\text{COONa}$.",
+        "B": "$\\text{CH}_3[\\text{CH}_2]_{12}\\text{COONa}$.",
+        "C": "$\\text{CH}_3[\\text{CH}_2]_{12}\\text{COOCH}_3$.",
+        "D": "$\\text{CH}_3[\\text{CH}_2]_{11}\\text{OSO}_3\\text{Na}$."
+      },
+      "official_solution": "Đáp án đúng là: D.\nChất giặt rửa tổng hợp thường là muối sodium alkylsulfate hoặc alkylbenzene sulfonate.\n$\\Rightarrow \\text{CH}_3[\\text{CH}_2]_{11}\\text{OSO}_3\\text{Na}$ được dùng làm chất giặt rửa tổng hợp."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chất giặt rửa tổng hợp thường là muối sodium alkylsulfate (như $\\text{CH}_3[\\text{CH}_2]_{11}\\text{OSO}_3\\text{Na}$) hoặc muối sodium alkylbenzene sulfonate.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: $\\text{CH}_3[\\text{CH}_2]_{11}\\text{OSO}_3\\text{Na}$.",
+      "explanation": "Chất giặt rửa tổng hợp phổ biến là sodium lauryl sulfate $\\text{CH}_3[\\text{CH}_2]_{11}\\text{OSO}_3\\text{Na}$. Phương án B là xà phòng; A là muối carboxylic acid mạch ngắn; C là ester.",
+      "common_pitfalls": [
+        "Nhầm xà phòng $\\text{CH}_3[\\text{CH}_2]_{12}\\text{COONa}$ với chất giặt rửa tổng hợp."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B02_009",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 2: Xà phòng và chất giặt rửa",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-2-9-trang-10-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "xà phòng trong nước cứng",
+        "kết tủa muối canxi magie",
+        "giảm tác dụng giặt rửa"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 2: Xà phòng và chất giặt rửa. Câu hỏi trắc nghiệm giải thích lí do không nên dùng xà phòng khi giặt rửa trong nước cứng do tạo kết tủa với ion Ca2+ và Mg2+ làm giảm tác dụng giặt rửa."
+    },
+    "raw_data": {
+      "raw_problem": "Không nên dùng xà phòng khi giặt rửa với nước cứng vì",
+      "options": {
+        "A": "cần dùng lượng nước nhiều hơn.",
+        "B": "gây ô nhiễm môi trường.",
+        "C": "ion $\\text{Ca}^{2+}$, $\\text{Mg}^{2+}$ làm giảm độ bền sợi vải.",
+        "D": "xuất hiện kết tủa làm giảm tác dụng giặt rửa của xà phòng."
+      },
+      "official_solution": "Đáp án đúng là: D\nKhông nên dùng xà phòng khi giặt rửa với nước cứng vì xuất hiện kết tủa làm giảm tác dụng giặt rửa của xà phòng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trong nước cứng chứa nhiều ion $\\text{Ca}^{2+}$ và $\\text{Mg}^{2+}$, chúng tạo kết tủa với gốc acid béo $(\\text{RCOO})_2\\text{Ca}$ và $(\\text{RCOO})_2\\text{Mg}$ không tan, làm mất tính năng giặt rửa của xà phòng.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: xuất hiện kết tủa làm giảm tác dụng giặt rửa của xà phòng.",
+      "explanation": "Khi giặt bằng xà phòng trong nước cứng, các ion $\\text{Ca}^{2+}$ và $\\text{Mg}^{2+}$ phản ứng với ion carboxylate của xà phòng tạo kết tủa không tan, làm hao phí xà phòng, bám lên vải làm ố vàng và giảm tác dụng tẩy rửa.",
+      "common_pitfalls": [
+        "Nhầm nguyên nhân là do tiêu tốn nước (phương án A) hoặc do ion làm hỏng vải trực tiếp (phương án C)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B02_010",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 2: Xà phòng và chất giặt rửa",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-2-10-trang-11-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồng phân triglyceride",
+        "sodium oleate",
+        "sodium stearate",
+        "sodium palmitate",
+        "số đồng phân cấu tạo"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 2: Xà phòng và chất giặt rửa. Câu hỏi trắc nghiệm tính số đồng phân cấu tạo của triglyceride X khi xà phòng hóa thu được 3 muối khác nhau oleate, stearate và palmitate. Số đồng phân cấu tạo là 3."
+    },
+    "raw_data": {
+      "raw_problem": "Khi xà phòng hóa triglyceride X bằng dung dịch NaOH dư, đun nóng, thu được xà phòng gồm hỗn hợp ba muối sodium oleate, sodium stearate và sodium palmitate. Số đồng phân cấu tạo có thể có của X là",
+      "options": {
+        "A": "2.",
+        "B": "1.",
+        "C": "3.",
+        "D": "4."
+      },
+      "official_solution": "Đáp án đúng là: C.\nSố đồng phân cấu tạo có thể có của X là 3:\n- Gốc palmitate ở vị trí C số 2 của glycerol;\n- Gốc stearate ở vị trí C số 2 của glycerol;\n- Gốc oleate ở vị trí C số 2 của glycerol."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khung glycerol $\\text{CH}_2(\\text{OH})-\\text{CH}(\\text{OH})-\\text{CH}_2(\\text{OH})$ có tính đối xứng trục qua nguyên tử carbon số 2; khi liên kết với 3 gốc acid béo khác nhau $\\text{R}_1, \\text{R}_2, \\text{R}_3$, số đồng phân cấu tạo bằng số cách chọn 1 trong 3 gốc nằm ở vị trí carbon số 2.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 3.",
+      "explanation": "Triglyceride X tạo bởi 3 gốc acid béo khác nhau. Vì vị trí số 1 và số 3 của glycerol đối xứng nhau, mỗi đồng phân chỉ khác nhau ở gốc acid béo nằm ở vị trí số 2 (carbon ở giữa). Có 3 gốc acid béo nên có đúng 3 đồng phân cấu tạo thỏa mãn.",
+      "common_pitfalls": [
+        "Tính hoán vị $3! = 6$ mà quên mất tính đối xứng của khung glycerol (vị trí 1 và 3 tương đương nhau)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B02_011",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 2: Xà phòng và chất giặt rửa",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-2-11-trang-11-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đúng sai xà phòng",
+        "tripalmitin",
+        "chất giặt rửa tổng hợp",
+        "nguyên liệu sản xuất xà phòng"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 2: Xà phòng và chất giặt rửa. Câu hỏi trắc nghiệm Đúng/Sai gồm 4 ý về cấu tạo xà phòng/chất giặt rửa, sản phẩm xà phòng hóa tripalmitin, nguồn gốc chất giặt rửa tổng hợp và nguyên liệu sản xuất xà phòng."
+    },
+    "raw_data": {
+      "raw_problem": "Các phát biểu sau đây đúng hay sai?\na) Xà phòng và chất giặt rửa thường có cấu tạo gồm hai phần: ưa nước và kị nước.\nb) Xà phòng hóa tripalmitin với dung dịch NaOH thu được sản phẩm là $\\text{C}_{15}\\text{H}_{29}\\text{COONa}$ và glycerol.\nc) Chất giặt rửa tổng hợp thường được điều chế từ chất béo.\nd) Mỡ động vật, dầu thực vật là nguyên liệu để sản xuất xà phòng.",
+      "official_solution": "a) Đúng;\nb) Sai vì xà phòng hóa tripalmitin với dung dịch NaOH thu được sản phẩm là $\\text{C}_{15}\\text{H}_{31}\\text{COONa}$ và glycerol.\nc) Sai vì chất giặt rửa tổng hợp thường được điều chế từ dầu mỏ.\nd) Đúng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cấu tạo lưỡng tính của xà phòng/chất giặt rửa, công thức của tripalmitin $(\\text{C}_{15}\\text{H}_{31}\\text{COO})_3\\text{C}_3\\text{H}_5$, nguồn gốc dầu mỏ của chất giặt rửa tổng hợp và nguồn gốc chất béo của xà phòng.",
+      "final_answer": "$a)$ Đúng; $b)$ Sai; $c)$ Sai; $d)$ Đúng.",
+      "strategy_steps": [
+        "Bước 1: Đánh giá phát biểu a về cấu tạo phân tử của xà phòng và chất giặt rửa.",
+        "Bước 2: Viết phương trình phản ứng xà phòng hóa tripalmitin để xác định muối tạo thành ở ý b.",
+        "Bước 3: Xác định nguồn nguyên liệu sản xuất chất giặt rửa tổng hợp ở ý c.",
+        "Bước 4: Xác định nguồn nguyên liệu sản xuất xà phòng truyền thống ở ý d."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Kiểm tra từng phát biểu lý thuyết",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Xà phòng và chất giặt rửa đều có đầu phân cực ưa nước và đuôi hydrocarbon kị nước $\\Rightarrow$ ý a) Đúng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Tripalmitin là $(\\text{C}_{15}\\text{H}_{31}\\text{COO})_3\\text{C}_3\\text{H}_5$ nên sản phẩm muối xà phòng là $\\text{C}_{15}\\text{H}_{31}\\text{COONa}$ (không phải $\\text{C}_{15}\\text{H}_{29}\\text{COONa}$) $\\Rightarrow$ ý b) Sai.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "Chất giặt rửa tổng hợp được sản xuất từ dầu mỏ, không phải từ chất béo $\\Rightarrow$ ý c) Sai.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý d",
+              "expected_outcome": "Dầu mỡ động/thực vật là nguyên liệu chủ yếu để sản xuất xà phòng $\\Rightarrow$ ý d) Đúng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm công thức muối sodium palmitate thành $\\text{C}_{15}\\text{H}_{29}\\text{COONa}$.",
+        "Nhầm nguyên liệu sản xuất chất giặt rửa tổng hợp là chất béo."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B02_012",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 2: Xà phòng và chất giặt rửa",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-2-12-trang-11-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đúng sai chất giặt rửa",
+        "sodium alkylsulfate",
+        "nước cứng",
+        "phản ứng xà phòng hóa"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 2: Xà phòng và chất giặt rửa. Câu hỏi trắc nghiệm Đúng/Sai gồm 4 ý về thành phần chất giặt rửa tổng hợp, cấu trúc đầu ưa nước - đuôi kị nước, sử dụng xà phòng trong nước cứng và định nghĩa phản ứng xà phòng hóa."
+    },
+    "raw_data": {
+      "raw_problem": "Các phát biểu sau đây đúng hay sai?\na) Chất giặt rửa thường là muối sodium alkylsulfate hoặc alkylbenzene sulfonate.\nb) Phân tử chất giặt rửa gồm một đầu kị nước gắn với một đầu ưa nước.\nc) Khi giặt rửa bằng nước cứng nên sử dụng xà phòng.\nd) Phản ứng thủy phân chất béo trong môi trường kiềm (NaOH, KOH) thuộc loại phản ứng xà phòng hóa.",
+      "official_solution": "a) Đúng;\nb) Đúng;\nc) Sai vì xà phòng bị giảm tác dụng khi giặt rửa trong nước cứng.\nd) Đúng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thành phần cấu tạo chất giặt rửa tổng hợp, nguyên tắc hoạt động bề mặt và sự khác biệt giữa xà phòng và chất giặt rửa tổng hợp khi dùng trong nước cứng.",
+      "final_answer": "$a)$ Đúng; $b)$ Đúng; $c)$ Sai; $d)$ Đúng.",
+      "strategy_steps": [
+        "Bước 1: Xác định thành phần hóa học phổ biến của chất giặt rửa tổng hợp ở ý a.",
+        "Bước 2: Xem xét cấu tạo phân tử của chất giặt rửa ở ý b.",
+        "Bước 3: Đánh giá tính phù hợp của xà phòng khi dùng trong nước cứng ở ý c.",
+        "Bước 4: Kiểm tra định nghĩa phản ứng xà phòng hóa ở ý d."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Kiểm tra tính đúng sai từng mệnh đề",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Chất giặt rửa tổng hợp thông dụng là sodium alkylsulfate hoặc sodium alkylbenzene sulfonate $\\Rightarrow$ ý a) Đúng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Phân tử chất giặt rửa luôn gồm một đầu ưa nước và một đuôi kị nước $\\Rightarrow$ ý b) Đúng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "Trong nước cứng, xà phòng tạo kết tủa với $\\text{Ca}^{2+}, \\text{Mg}^{2+}$ làm giảm tác dụng tẩy rửa nên không nên dùng xà phòng (nên dùng chất giặt rửa tổng hợp) $\\Rightarrow$ ý c) Sai.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý d",
+              "expected_outcome": "Thủy phân chất béo trong dung dịch kiềm được gọi là phản ứng xà phòng hóa $\\Rightarrow$ ý d) Đúng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm rằng xà phòng có thể dùng tốt trong nước cứng (phải là chất giặt rửa tổng hợp)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B02_013",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 2: Xà phòng và chất giặt rửa",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-2-13-trang-11-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phân hủy sinh học",
+        "mạch carbon không phân nhánh",
+        "thân thiện môi trường",
+        "chất giặt rửa tổng hợp"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 2: Xà phòng và chất giặt rửa. Câu hỏi trắc nghiệm hình ảnh xác định chất giặt rửa thân thiện với môi trường nhất. Tiêu chí: chất có mạch carbon không phân nhánh dễ bị vi sinh vật phân hủy sinh học (chất C)."
+    },
+    "raw_data": {
+      "raw_problem": "Thông thường, nếu mạch carbon của chất giặt rửa tổng hợp không phân nhánh thì chất tẩy rửa đó dễ phân hủy sinh học hơn so với mạch carbon phân nhánh. Cho các chất giặt rửa có cấu trúc ở các phương án A, B, C, D (như hình vẽ trong SBT). Chất tẩy rửa nào sau đây thân thiện với môi trường nhất?",
+      "options": {
+        "A": "Chất A (mạch alkyl phân nhánh liên kết với vòng benzene gắn nhóm $-\\text{SO}_3\\text{Na}$).",
+        "B": "Chất B (mạch alkyl có nhóm tert-butyl ở cuối mạch liên kết với vòng benzene gắn nhóm $-\\text{SO}_3\\text{Na}$).",
+        "C": "Chất C (mạch alkyl mạch thẳng không phân nhánh $\\text{CH}_3[\\text{CH}_2]_{11}-$ liên kết với vòng benzene gắn nhóm $-\\text{SO}_3\\text{Na}$).",
+        "D": "Chất D (mạch alkyl phân nhánh nhiều vị trí liên kết với vòng benzene gắn nhóm $-\\text{SO}_3\\text{Na}$)."
+      },
+      "official_solution": "Đáp án đúng là: C\nVì mạch carbon liên kết với vòng benzene không phân nhánh nên chất tẩy rửa đó dễ phân hủy sinh học hơn so với mạch carbon phân nhánh."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chất giặt rửa tổng hợp có mạch alkyl thẳng không phân nhánh (linear alkylbenzene sulfonate - LAS) dễ bị vi sinh vật phân hủy sinh học trong môi trường nước thải hơn so với chất có nhánh.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Chất C (mạch alkyl mạch thẳng không phân nhánh liên kết với vòng benzene gắn nhóm $-\\text{SO}_3\\text{Na}$).",
+      "explanation": "Dựa vào hình vẽ công thức cấu tạo của 4 chất, ta thấy các chất A, B, D đều có nhánh trên mạch hydrocarbon nên khó phân hủy sinh học. Chỉ có chất C có mạch hydrocarbon thẳng (không phân nhánh) nên vi sinh vật dễ dàng phân hủy sinh học nhất, do đó thân thiện với môi trường nhất.",
+      "common_pitfalls": [
+        "Không quan sát kĩ các nhánh methyl trên mạch carbon dẫn đến chọn nhầm A hoặc B."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B02_014",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 2: Xà phòng và chất giặt rửa",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-2-14-trang-12-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đúng sai tính chất xà phòng",
+        "chất kị nước",
+        "sức căng bề mặt",
+        "cation Ca2+ Mg2+"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 2: Xà phòng và chất giặt rửa. Câu hỏi trắc nghiệm Đúng/Sai gồm 4 ý về khái niệm chất kị nước, thành phần xà phòng, tác động của nước cứng và sức căng bề mặt của dung dịch xà phòng."
+    },
+    "raw_data": {
+      "raw_problem": "Các phát biểu sau đây đúng hay sai?\na) Chất kị nước là những chất không tan trong dầu mỡ, hydrocarbon,...\nb) Muối sodium hoặc potassium của carboxylic acid được dùng làm xà phòng.\nc) Xà phòng bị giảm hoặc mất tác dụng tẩy rửa khi dùng nước cứng vì gốc acid béo dễ kết tủa với cation $\\text{Ca}^{2+}$, $\\text{Mg}^{2+}$.\nd) Xà phòng, chất giặt rửa tan vào nước tạo dung dịch có sức căng bề mặt nhỏ làm cho vật cần giặt rửa dễ thấm ướt.",
+      "official_solution": "a) Sai vì chất kị nước là những chất tan trong dầu mỡ, hydrocarbon,...\nb) Sai vì muối sodium hoặc potassium của carboxylic acid béo mới được dùng làm xà phòng.\nc) Đúng;\nd) Đúng;"
+    },
+    "distilled_rubric": {
+      "core_concept": "Khái niệm chất kị nước (ưa dầu mỡ), định nghĩa xà phòng (phải là muối của acid béo), tương tác ion trong nước cứng và tác dụng giảm sức căng bề mặt của chất hoạt động bề mặt.",
+      "final_answer": "$a)$ Sai; $b)$ Sai; $c)$ Đúng; $d)$ Đúng.",
+      "strategy_steps": [
+        "Bước 1: Kiểm tra định nghĩa chất kị nước ở ý a.",
+        "Bước 2: Kiểm tra khái niệm muối xà phòng (phân biệt carboxylic acid thường và acid béo) ở ý b.",
+        "Bước 3: Đánh giá cơ chế kết tủa của gốc acid béo với cation kim loại hóa trị II ở ý c.",
+        "Bước 4: Xem xét vai trò giảm sức căng bề mặt của xà phòng ở ý d."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Kiểm tra tính đúng sai từng mệnh đề",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Chất kị nước là chất không tan trong nước nhưng tan tốt trong dung môi không phân cực như dầu mỡ, hydrocarbon $\\Rightarrow$ ý a) Sai.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Phải là muối của acid béo (mạch dài không phân nhánh từ 12 đến 24 carbon), không phải carboxylic acid bất kì $\\Rightarrow$ ý b) Sai.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "Các muối $(\\text{RCOO})_2\\text{Ca}$ và $(\\text{RCOO})_2\\text{Mg}$ kết tủa làm giảm hoặc mất tác dụng giặt rửa của xà phòng $\\Rightarrow$ ý c) Đúng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý d",
+              "expected_outcome": "Chất hoạt động bề mặt làm giảm sức căng bề mặt của nước, giúp dung dịch giặt rửa thấm ướt bề mặt sợi vải tốt hơn $\\Rightarrow$ ý d) Đúng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm chất kị nước là không tan trong cả dầu mỡ.",
+        "Quên điều kiện acid béo trong định nghĩa muối xà phòng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B02_015",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 2: Xà phòng và chất giặt rửa",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-2-15-trang-12-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "thí nghiệm xà phòng",
+        "nước giặt rửa tổng hợp",
+        "dung dịch CaCl2",
+        "dầu ăn",
+        "nhũ tương"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 2: Xà phòng và chất giặt rửa. Thí nghiệm so sánh khả năng hòa tan dầu ăn của nước cất, nước xà phòng, xà phòng trong nước cứng (CaCl2) và chất giặt rửa tổng hợp trong nước cứng."
+    },
+    "raw_data": {
+      "raw_problem": "Có 4 ống nghiệm: ống (1) chứa 3 mL nước cất; ống (2) chứa 3 mL nước xà phòng; ống (3) chứa 3 mL nước xà phòng và 3 giọt dung dịch $\\text{CaCl}_2$ bão hòa; ống (4) chứa 3 mL nước giặt rửa tổng hợp và 3 giọt dung dịch $\\text{CaCl}_2$ bão hòa. Cho vào mỗi ống nghiệm 3 giọt dầu ăn và lắc đều.\na) Trong ống nghiệm (1), dầu ăn không tan và chìm xuống dưới.\nb) Trong ống nghiệm (2), dầu ăn tan tạo hỗn hợp đồng nhất.\nc) Trong ống nghiệm (3) có xuất hiện kết tủa.\nd) Trong ống nghiệm (4), dầu ăn tan tạo hỗn hợp đồng nhất.",
+      "official_solution": "a) Sai vì dầu ăn nhẹ hơn nước nên nổi lên trên.\nb) Đúng vì gốc kị nước của xà phòng hòa tan được dầu ăn tạo tạo hỗn hợp đồng nhất.\nc) Đúng vì có phản ứng tạo kết tủa giữa gốc acid béo và ion $\\text{Ca}^{2+}$.\nd) Đúng vì nước giặt rửa tổng hợp không tạo kết tủa với $\\text{CaCl}_2$ và hòa tan được $\\text{CaCl}_2$ tạo hỗn hợp đồng nhất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc tính vật lí của dầu ăn (nhẹ hơn nước), tác dụng nhũ hóa của xà phòng, phản ứng kết tủa của xà phòng với ion $\\text{Ca}^{2+}$, và tính năng ưu việt của chất giặt rửa tổng hợp không bị kết tủa trong nước cứng.",
+      "final_answer": "$a)$ Sai; $b)$ Đúng; $c)$ Đúng; $d)$ Đúng.",
+      "strategy_steps": [
+        "Bước 1: Phân tích ống 1 (dầu ăn và nước cất: dầu ăn không tan và nổi lên trên).",
+        "Bước 2: Phân tích ống 2 (dầu ăn và nước xà phòng: xà phòng nhũ hóa dầu ăn tạo hỗn hợp phân tán đồng nhất).",
+        "Bước 3: Phân tích ống 3 (xà phòng gặp $\\text{Ca}^{2+}$ tạo kết tủa $(\\text{RCOO})_2\\text{Ca}$).",
+        "Bước 4: Phân tích ống 4 (chất giặt rửa tổng hợp không tạo kết tủa với $\\text{Ca}^{2+}$ và vẫn nhũ hóa tốt dầu ăn)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích hiện tượng hóa học từng ống nghiệm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra hiện tượng ống (1)",
+              "expected_outcome": "Dầu ăn không tan trong nước cất và nhẹ hơn nước nên nổi lên trên mặt nước $\\Rightarrow$ ý a) Sai.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra hiện tượng ống (2)",
+              "expected_outcome": "Xà phòng có tính hoạt động bề mặt, nhũ hóa dầu ăn tạo nhũ tương đồng nhất $\\Rightarrow$ ý b) Đúng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra hiện tượng ống (3)",
+              "expected_outcome": "Ion $\\text{Ca}^{2+}$ phản ứng với ion carboxylate của xà phòng tạo kết tủa muối canxi của acid béo $(\\text{RCOO})_2\\text{Ca}$ $\\Rightarrow$ ý c) Đúng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra hiện tượng ống (4)",
+              "expected_outcome": "Chất giặt rửa tổng hợp không bị kết tủa bởi $\\text{Ca}^{2+}$, vẫn giữ nguyên khả năng nhũ hóa dầu ăn thành hỗn hợp đồng nhất $\\Rightarrow$ ý d) Đúng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm dầu ăn nặng hơn nước nên chìm xuống dưới ở ống 1.",
+        "Nghĩ rằng chất giặt rửa tổng hợp cũng bị kết tủa bởi ion $\\text{Ca}^{2+}$ giống xà phòng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B02_016",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 2: Xà phòng và chất giặt rửa",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-2-16-trang-12-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "thông tắc cống",
+        "xà phòng hóa tristearin",
+        "NaOH rắn",
+        "tính khối lượng tristearin"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 2: Xà phòng và chất giặt rửa. Bài tập tự luận giải thích hiện tượng thông tắc cống bằng NaOH rắn và tính khối lượng tristearin tối đa có thể bị xà phòng hóa bởi 12 g NaOH."
+    },
+    "raw_data": {
+      "raw_problem": "Đường ống thoát nước của bồn rửa chén, bát sau khi sử dụng một thời gian có thể bị tắc do chất béo dạng rắn (như glyceryl tristearate (tristearin) có trong mỡ động vật) đọng ở trong đường ống. Để thông tắc, có thể cho một ít NaOH dạng rắn vào đường ống thoát.\na) Giải thích hiện tượng và viết phương trình hóa học của phản ứng xảy ra trong quá trình thông tắc.\nb) Nếu dùng 12 g NaOH rắn thì có thể xà phòng hóa tối đa được bao nhiêu gam tristearin?",
+      "official_solution": "a) Phương trình hóa học:\n$(\\text{C}_{17}\\text{H}_{35}\\text{COO})_3\\text{C}_3\\text{H}_5 + 3\\text{NaOH} \\xrightarrow{t^\\circ} 3\\text{C}_{17}\\text{H}_{35}\\text{COONa} + \\text{C}_3\\text{H}_5(\\text{OH})_3$\n$\\text{NaOH}$ hòa tan vào nước và tỏa nhiệt làm cho phản ứng xà phòng hóa xảy ra nhanh hơn. Xà phòng tạo thành tan được trong nước làm cho đường ống không bị tắc.\nb) $M_{\\text{tristearin}} = 890\\ \\text{g/mol}$.\nSố mol $\\text{NaOH}$: $n_{\\text{NaOH}} = \\frac{12}{40} = 0,3\\ \\text{mol}$.\nTheo phương trình phản ứng: $n_{\\text{tristearin}} = \\frac{1}{3} n_{\\text{NaOH}} = 0,1\\ \\text{mol}$.\nKhối lượng tristearin tối đa được xà phòng hóa là: $m_{\\text{tristearin}} = 0,1 \\cdot 890 = 89\\ \\text{gam}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quá trình xà phòng hóa chất béo rắn bằng dung dịch kiềm nóng biến chất béo không tan thành muối xà phòng và glycerol tan được trong nước để thông tắc đường ống; tỉ lệ mol phản ứng $n_{\\text{tristearin}} : n_{\\text{NaOH}} = 1 : 3$.",
+      "final_answer": "$a)$ $(\\text{C}_{17}\\text{H}_{35}\\text{COO})_3\\text{C}_3\\text{H}_5 + 3\\text{NaOH} \\rightarrow 3\\text{C}_{17}\\text{H}_{35}\\text{COONa} + \\text{C}_3\\text{H}_5(\\text{OH})_3$, $\\text{NaOH}$ tan tỏa nhiệt thúc đẩy phản ứng tạo muối tan; $b)$ $89\\ \\text{g}$.",
+      "strategy_steps": [
+        "Bước 1: Viết phương trình hóa học xà phòng hóa tristearin bằng NaOH.",
+        "Bước 2: Giải thích hiện tượng: NaOH rắn tan tỏa nhiệt mạnh kích thích phản ứng thủy phân, biến mỡ rắn thành muối xà phòng và glycerol tan cuốn trôi tắc nghẽn.",
+        "Bước 3: Tính số mol NaOH từ khối lượng 12 g.",
+        "Bước 4: Suy ra số mol tristearin dựa vào tỉ lệ 1:3 và tính khối lượng $m = n \\times 890$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải thích theo cơ chế xà phòng hóa và tính theo phương trình hóa học",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phương trình hóa học ý a",
+              "expected_outcome": "Viết đúng PTHH: $(\\text{C}_{17}\\text{H}_{35}\\text{COO})_3\\text{C}_3\\text{H}_5 + 3\\text{NaOH} \\xrightarrow{t^\\circ} 3\\text{C}_{17}\\text{H}_{35}\\text{COONa} + \\text{C}_3\\text{H}_5(\\text{OH})_3$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích hiện tượng ý a",
+              "expected_outcome": "Nêu được $\\text{NaOH}$ rắn tan vào nước tỏa nhiệt lớn giúp phản ứng xà phòng hóa diễn ra nhanh, chuyển hóa tristearin rắn không tan thành xà phòng và glycerol tan được trong nước, giải tỏa tắc nghẽn.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính số mol NaOH ý b",
+              "expected_outcome": "$n_{\\text{NaOH}} = \\frac{12}{40} = 0,3\\ \\text{mol}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính khối lượng tristearin ý b",
+              "expected_outcome": "$n_{\\text{tristearin}} = \\frac{1}{3} n_{\\text{NaOH}} = 0,1\\ \\text{mol} \\Rightarrow m_{\\text{tristearin}} = 0,1 \\times 890 = 89\\ \\text{g}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên tỉ lệ 1:3 giữa tristearin và NaOH (lấy $n_{\\text{tristearin}} = n_{\\text{NaOH}}$).",
+        "Tính sai phân tử khối của tristearin ($M = 890\\ \\text{g/mol}$) hoặc của NaOH ($M = 40\\ \\text{g/mol}$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_12_SBT_C01_B02_017",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "topic": "Chương 1: Ester - lipid",
+      "sub_topic": "Bài 2: Xà phòng và chất giặt rửa",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-2-17-trang-12-sbt-hoa-hoc-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chỉ số xà phòng hóa",
+        "stearic acid",
+        "tristearin",
+        "số miligam KOH"
+      ],
+      "embedding_text": "Môn: Hóa học 12. Bài 2: Xà phòng và chất giặt rửa. Bài tập tính chỉ số xà phòng hóa của chất béo chứa 3,55% stearic acid và 89% tristearin về khối lượng. Chỉ số xà phòng hóa tính được là 175."
+    },
+    "raw_data": {
+      "raw_problem": "Chỉ số xà phòng hóa là số miligam KOH dùng để trung hòa hết triglyceride và trung hòa hết lượng acid tự do trong 1 gam chất béo. Một chất béo chứa 3,55% stearic acid và 89% tristearin về khối lượng, còn lại là các chất khác không tham gia phản ứng với KOH. Tính chỉ số xà phòng hóa của chất béo trên.",
+      "official_solution": "Xét trong 1 gam chất béo:\n$M_{\\text{stearic acid}} = 284\\ \\text{g/mol}$; $M_{\\text{tristearin}} = 890\\ \\text{g/mol}$.\nKhối lượng các chất phản ứng:\n$m_{\\text{stearic acid}} = 0,0355\\ \\text{g} \\Rightarrow n_{\\text{stearic acid}} = \\frac{0,0355}{284} = 1,25 \\times 10^{-4}\\ \\text{mol}$.\n(Lời giải gốc VietJack ghi nhầm $1,15 \\times 10^{-4}\\ \\text{mol}$ nhưng bên dưới dùng đúng $1,25 \\times 10^{-4}\\ \\text{mol}$).\n$m_{\\text{tristearin}} = 0,89\\ \\text{g} \\Rightarrow n_{\\text{tristearin}} = \\frac{0,89}{890} = 0,001\\ \\text{mol}$.\nCác phương trình hoá học:\n$\\text{C}_{17}\\text{H}_{35}\\text{COOH} + \\text{KOH} \\rightarrow \\text{C}_{17}\\text{H}_{35}\\text{COOK} + \\text{H}_2\\text{O}$\n$(\\text{C}_{17}\\text{H}_{35}\\text{COO})_3\\text{C}_3\\text{H}_5 + 3\\text{KOH} \\xrightarrow{t^\\circ} 3\\text{C}_{17}\\text{H}_{35}\\text{COOK} + \\text{C}_3\\text{H}_5(\\text{OH})_3$\nTổng số mol $\\text{KOH}$ phản ứng:\n$n_{\\text{KOH}} = n_{\\text{stearic acid}} + 3n_{\\text{tristearin}} = 1,25 \\times 10^{-4} + 3 \\times 0,001 = 0,003125\\ \\text{mol}$.\nKhối lượng $\\text{KOH}$ cần dùng:\n$m_{\\text{KOH}} = 0,003125 \\times 56 = 0,175\\ \\text{g} = 175\\ \\text{mg}$.\nVậy chỉ số xà phòng hóa của chất béo trên là 175."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chỉ số xà phòng hóa là số miligam KOH cần để tác dụng với cả acid béo tự do ($1\\ \\text{mol}\\ \\text{acid} : 1\\ \\text{mol}\\ \\text{KOH}$) và triglyceride ($1\\ \\text{mol}\\ \\text{triglyceride} : 3\\ \\text{mol}\\ \\text{KOH}$) có trong 1 gam chất béo.",
+      "final_answer": "Chỉ số xà phòng hóa của chất béo là $175$.",
+      "strategy_steps": [
+        "Bước 1: Tính khối lượng và số mol của stearic acid và tristearin trong 1 gam chất béo.",
+        "Bước 2: Viết phương trình phản ứng của KOH với stearic acid (tỉ lệ 1:1) và với tristearin (tỉ lệ 1:3).",
+        "Bước 3: Tính tổng số mol KOH tiêu tốn.",
+        "Bước 4: Tính khối lượng KOH theo gam, đổi sang miligam để kết luận chỉ số xà phòng hóa."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính toán dựa trên định nghĩa chỉ số xà phòng hóa",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính số mol các chất trong 1 gam chất béo",
+              "expected_outcome": "$n_{\\text{stearic acid}} = \\frac{0,0355}{284} = 1,25 \\times 10^{-4}\\ \\text{mol}$; $n_{\\text{tristearin}} = \\frac{0,89}{890} = 0,001\\ \\text{mol}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Viết phương trình phản ứng với KOH",
+              "expected_outcome": "$\\text{C}_{17}\\text{H}_{35}\\text{COOH} + \\text{KOH} \\rightarrow \\text{C}_{17}\\text{H}_{35}\\text{COOK} + \\text{H}_2\\text{O}$ và $(\\text{C}_{17}\\text{H}_{35}\\text{COO})_3\\text{C}_3\\text{H}_5 + 3\\text{KOH} \\xrightarrow{t^\\circ} 3\\text{C}_{17}\\text{H}_{35}\\text{COOK} + \\text{C}_3\\text{H}_5(\\text{OH})_3$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính tổng số mol KOH",
+              "expected_outcome": "$n_{\\text{KOH}} = 1,25 \\times 10^{-4} + 3 \\times 0,001 = 0,003125\\ \\text{mol}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính khối lượng KOH và chỉ số xà phòng hóa",
+              "expected_outcome": "$m_{\\text{KOH}} = 0,003125 \\times 56 = 0,175\\ \\text{g} = 175\\ \\text{mg} \\Rightarrow$ Chỉ số xà phòng hóa là $175$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên tỉ lệ 1:3 của tristearin với KOH.",
+        "Chỉ tính KOH tác dụng với triglyceride mà quên acid béo tự do (chỉ số este hóa thay vì chỉ số xà phòng hóa).",
+        "Quên đổi đơn vị từ gam sang miligam."
+      ]
+    }
+  }
+]

@@ -1,0 +1,653 @@
+[
+  {
+    "id": "HOAHOC_10_SBT_C03_B13_001",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 13: Liên kết hydrogen và tương tác van der Waals",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-13-1-trang-34-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Liên kết hydrogen là loại liên kết hóa học được hình thành giữa các nguyên tử nào sau đây?",
+      "options": {
+        "A": "Phi kim và hydrogen trong hai phân tử khác nhau.",
+        "B": "Phi kim và hydrogen trong cùng một phân tử.",
+        "C": "Phi kim có độ âm điện lớn và nguyên tử hydrogen",
+        "D": "F, O, N, … có độ âm điện lớn, đồng thời có cặp electron hóa trị chưa liên kết với nguyên tử hydrogen linh động."
+      },
+      "official_solution": "Đáp án đúng là: D\nLiên kết hydrogen được hình thành giữa nguyên tử hydrogen (mang điện tích dương từng phần) đã liên kết với một nguyên tử có độ âm điện lớn (F, O, N) với một nguyên tử có độ âm điện lớn khác (F, O, N,...) còn cặp electron hóa trị chưa liên kết."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa và điều kiện hình thành liên kết hydrogen",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: F, O, N, … có độ âm điện lớn, đồng thời có cặp electron hóa trị chưa liên kết với nguyên tử hydrogen linh động.",
+      "explanation": "Liên kết hydrogen là một loại tương tác tĩnh điện yếu giữa nguyên tử H linh động (đã liên kết cộng hóa trị với nguyên tử có độ âm điện lớn như F, O, N) với một nguyên tử có độ âm điện lớn khác còn cặp electron tự do.",
+      "common_pitfalls": "Chỉ chọn 'phi kim và hydrogen' mà không nêu điều kiện phi kim phải có độ âm điện lớn (F, O, N) và còn cặp electron tự do."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B13_002",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 13: Liên kết hydrogen và tương tác van der Waals",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-13-2-trang-34-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Tương tác van der Waals được hình thành do",
+      "options": {
+        "A": "tương tác tĩnh điện lưỡng cực – lưỡng cực giữa các nguyên tử",
+        "B": "tương tác tĩnh điện lưỡng cực – lưỡng cực giữa các phân tử.",
+        "C": "tương tác tĩnh điện lưỡng cực – lưỡng cực giữa các nguyên tử hay phân tử.",
+        "D": "Lực hút tĩnh điện giữa các phân tử phân cực."
+      },
+      "official_solution": "Đáp án đúng là: C\nTương tác van der Waals là lực tương tác tĩnh điện yếu giữa các lưỡng cực (lưỡng cực vĩnh viễn hoặc lưỡng cực cảm ứng) giữa các nguyên tử hay phân tử."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bản chất của tương tác van der Waals",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: tương tác tĩnh điện lưỡng cực – lưỡng cực giữa các nguyên tử hay phân tử.",
+      "explanation": "Tương tác van der Waals là lực hút tĩnh điện yếu giữa các lưỡng cực cảm ứng hoặc lưỡng cực tạm thời/vĩnh viễn giữa các nguyên tử (như khí hiếm) hoặc các phân tử khi chúng ở khoảng cách gần nhau.",
+      "common_pitfalls": "Bỏ sót nguyên tử (tương tác van der Waals cũng tồn tại giữa các nguyên tử khí hiếm He, Ne, Ar,...)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B13_003",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 13: Liên kết hydrogen và tương tác van der Waals",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-13-3-trang-34-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Chất nào sau đây có thể tạo liên kết hydrogen?",
+      "options": {
+        "A": "PF_3",
+        "B": "CH_4",
+        "C": "CH_3OH",
+        "D": "H_2S"
+      },
+      "official_solution": "Đáp án đúng là: C\nCH_3OH (methanol) có nguyên tử H liên kết trực tiếp với nguyên tử O có độ âm điện lớn (nhóm -O-H), tạo nguyên tử H linh động và O còn 2 cặp electron tự do nên có thể tạo liên kết hydrogen liên phân tử. PF_3, CH_4, H_2S không tạo được liên kết hydrogen liên phân tử."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhận biết chất có khả năng tạo liên kết hydrogen (nhóm -OH trong alcohol)",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: CH_3OH",
+      "explanation": "$CH_3OH$ có liên kết $O-H$ phân cực mạnh và nguyên tử O còn cặp electron tự do nên các phân tử $CH_3OH$ có thể tạo liên kết hydrogen với nhau hoặc với nước. $CH_4$ có liên kết C-H không linh động, $H_2S$ có độ âm điện của S không đủ lớn.",
+      "common_pitfalls": "Nhầm $H_2S$ tạo liên kết hydrogen (độ âm điện của S nhỏ hơn nhiều so với O nên không tạo được liên kết hydrogen đáng kể)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B13_004",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 13: Liên kết hydrogen và tương tác van der Waals",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-13-4-trang-34-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Chất nào sau đây không thể tạo được liên kết hydrogen?",
+      "options": {
+        "A": "H_2O",
+        "B": "CH_4",
+        "C": "CH_3OH",
+        "D": "NH_3"
+      },
+      "official_solution": "Đáp án đúng là: B\nCH_4 (methane) không có nguyên tử H liên kết với các nguyên tử có độ âm điện mạnh (F, O, N) và nguyên tử C không còn cặp electron tự do nên không thể tạo liên kết hydrogen. H_2O, CH_3OH, NH_3 đều tạo được liên kết hydrogen."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chất không có khả năng tạo liên kết hydrogen (Hydrocarbon CH_4)",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: CH_4",
+      "explanation": "Phân tử $CH_4$ chỉ gồm các liên kết C-H không phân cực, không có nguyên tử H linh động và C không có cặp electron tự do nên không thể tạo liên kết hydrogen. $H_2O, CH_3OH, NH_3$ đều có liên kết H-O hoặc H-N nên tạo được liên kết hydrogen.",
+      "common_pitfalls": "Nghĩ rằng chất nào có nguyên tử H cũng tạo được liên kết hydrogen."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B13_005",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 13: Liên kết hydrogen và tương tác van der Waals",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-13-5-trang-34-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Tương tác van der Waals tồn tại giữa những",
+      "options": {
+        "A": "ion",
+        "B": "hạt proton",
+        "C": "hạt neutron",
+        "D": "phân tử"
+      },
+      "official_solution": "Đáp án đúng là: D\nTương tác van der Waals là lực tương tác tĩnh điện yếu tồn tại giữa các phân tử (hoặc giữa các nguyên tử khí hiếm)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đối tượng tồn tại tương tác van der Waals",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: phân tử",
+      "explanation": "Tương tác van der Waals là lực liên kết yếu tồn tại giữa các phân tử (lực liên phân tử), hoặc giữa các nguyên tử khí hiếm, quyết định tính chất vật lí như nhiệt độ sôi, nhiệt độ nóng chảy của các chất phân tử.",
+      "common_pitfalls": "Nhầm với lực liên kết ion (giữa các ion) hoặc lực hạt nhân (giữa proton và neutron)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B13_006",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 13: Liên kết hydrogen và tương tác van der Waals",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-13-6-trang-34-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các chất sau: F_2, Cl_2, Br_2, I_2. Chất có nhiệt độ nóng chảy thấp nhất là",
+      "options": {
+        "A": "F_2",
+        "B": "Cl_2",
+        "C": "Br_2",
+        "D": "I_2"
+      },
+      "official_solution": "Đáp án đúng là: A\nTrong dãy phân tử halogen từ F_2 đến I_2, khối lượng phân tử và số electron tăng dần làm tương tác van der Waals tăng dần ⇒ nhiệt độ nóng chảy và nhiệt độ sôi tăng dần. F_2 có phân tử khối và số electron nhỏ nhất nên tương tác van der Waals yếu nhất ⇒ nhiệt độ nóng chảy thấp nhất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ảnh hưởng của tương tác van der Waals đến nhiệt độ nóng chảy trong dãy halogen",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: F_2",
+      "explanation": "Trong nhóm halogen, kích thước phân tử và số electron tăng dần theo thứ tự $F_2 < Cl_2 < Br_2 < I_2$. Tương tác van der Waals tăng dần làm nhiệt độ nóng chảy tăng dần: $F_2 (-219,6^\\circ\\text{C}) < Cl_2 (-101^\\circ\\text{C}) < Br_2 (-7,2^\\circ\\text{C}) < I_2 (113,7^\\circ\\text{C})$. Do đó $F_2$ có nhiệt độ nóng chảy thấp nhất.",
+      "common_pitfalls": "Nhầm $I_2$ có nhiệt độ nóng chảy thấp nhất."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B13_007",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 13: Liên kết hydrogen và tương tác van der Waals",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-13-7-trang-34-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các chất sau: F_2, Cl_2, Br_2, I_2. Chất có nhiệt độ sôi cao nhất là",
+      "options": {
+        "A": "F_2",
+        "B": "Cl_2",
+        "C": "Br_2",
+        "D": "I_2"
+      },
+      "official_solution": "Đáp án đúng là: D\nTrong dãy halogen, phân tử I_2 có phân tử khối lớn nhất và nhiều electron nhất nên tương tác van der Waals giữa các phân tử I_2 là mạnh nhất ⇒ I_2 có nhiệt độ sôi cao nhất (ở điều kiện thường I_2 là chất rắn và dễ thăng hoa ở 184,3 °C)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt độ sôi cao nhất trong dãy halogen do tương tác van der Waals mạnh nhất",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: I_2",
+      "explanation": "Phân tử $I_2$ có kích thước lớn nhất và số electron nhiều nhất (106 electron) trong dãy halogen, dẫn đến độ phân cực cảm ứng lớn nhất và tương tác van der Waals mạnh nhất. Vì vậy $I_2$ có nhiệt độ sôi cao nhất.",
+      "common_pitfalls": "Nhầm $F_2$ có nhiệt độ sôi cao nhất vì F có độ âm điện lớn nhất."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B13_008",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 13: Liên kết hydrogen và tương tác van der Waals",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-13-8-trang-34-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Dãy chất nào sau đây xếp theo thứ tự nhiệt độ sôi tăng dần?",
+      "options": {
+        "A": "H_2O, H_2S, CH_4",
+        "B": "H_2S, CH_4, H_2O",
+        "C": "CH_4, H_2O, H_2S",
+        "D": "CH_4, H_2S, H_2O"
+      },
+      "official_solution": "Đáp án đúng là: D\n- H_2O có liên kết hydrogen liên phân tử bền vững nên có nhiệt độ sôi cao nhất (100 °C).\n- CH_4 và H_2S không có liên kết hydrogen: H_2S (M = 34) có phân tử khối lớn hơn CH_4 (M = 16) và là phân tử phân cực nên có tương tác van der Waals lớn hơn CH_4 ⇒ nhiệt độ sôi của H_2S (-60 °C) cao hơn CH_4 (-161,5 °C).\n⇒ Thứ tự nhiệt độ sôi tăng dần: CH_4 < H_2S < H_2O."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh nhiệt độ sôi dựa vào liên kết hydrogen và tương tác van der Waals",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: CH_4, H_2S, H_2O",
+      "explanation": "Nước có liên kết hydrogen liên phân tử nên nhiệt độ sôi cao nhất ($100^\\circ\\text{C}$). Giữa $CH_4$ và $H_2S$, $H_2S$ có phân tử khối lớn hơn và phân cực hơn nên tương tác van der Waals mạnh hơn $CH_4$, do đó $T_s(CH_4) < T_s(H_2S) < T_s(H_2O)$.",
+      "common_pitfalls": "Xếp H_2O đứng đầu vì nhầm chiều tăng dần với giảm dần."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B13_009",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 13: Liên kết hydrogen và tương tác van der Waals",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-13-9-trang-35-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các khí hiếm sau: He, Ne, Ar, Kr, Xe. Khí hiếm có nhiệt độ nóng chảy thấp nhất và cao nhất lần lượt là",
+      "options": {
+        "A": "Xe và He",
+        "B": "Ar và Ne",
+        "C": "He và Xe",
+        "D": "He và Kr"
+      },
+      "official_solution": "Đáp án đúng là: C\nTheo chiều tăng dần của điện tích hạt nhân trong nhóm VIIIA (từ He đến Xe), bán kính nguyên tử và khối lượng nguyên tử tăng dần ⇒ Tương tác van der Waals tăng dần ⇒ Nhiệt độ nóng chảy tăng dần từ He đến Xe.\nVậy khí hiếm có nhiệt độ nóng chảy thấp nhất là He và cao nhất là Xe."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy luật biến đổi nhiệt độ nóng chảy của khí hiếm theo tương tác van der Waals",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: He và Xe",
+      "explanation": "Trong nhóm VIIIA từ trên xuống dưới ($He \\rightarrow Ne \\rightarrow Ar \\rightarrow Kr \\rightarrow Xe$), số electron và kích thước nguyên tử tăng dần làm tương tác van der Waals tăng dần. Do đó, nhiệt độ nóng chảy thấp nhất là He (khoảng $-272^\\circ\\text{C}$) và cao nhất là Xe (khoảng $-112^\\circ\\text{C}$).",
+      "common_pitfalls": "Đọc ngược thứ tự yêu cầu (thấp nhất trước, cao nhất sau thành A: Xe và He)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B13_010",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 13: Liên kết hydrogen và tương tác van der Waals",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-13-10-trang-35-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các chất sau: C_2H_6, H_2O, NH_3, PF_3, C_2H_5OH. Số chất tạo được liên kết hydrogen là",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "5"
+      },
+      "official_solution": "Đáp án đúng là: B\nCác chất tạo được liên kết hydrogen liên phân tử gồm 3 chất: H_2O (chứa O-H), NH_3 (chứa N-H), C_2H_5OH (chứa O-H).\nC_2H_6 chỉ chứa C-H (không phân cực) và PF_3 không có nguyên tử H liên kết với phi kim có độ âm điện lớn nên không tạo được liên kết hydrogen."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đếm số chất có khả năng tạo liên kết hydrogen liên phân tử",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 3",
+      "explanation": "Chỉ các phân tử chứa nguyên tử H liên kết trực tiếp với F, O, N mới có khả năng tạo liên kết hydrogen. Trong dãy trên có 3 chất thỏa mãn: $H_2O, NH_3, C_2H_5OH$. $C_2H_6$ và $PF_3$ không tạo được liên kết hydrogen.",
+      "common_pitfalls": "Đếm cả PF_3 do nhầm lẫn giữa F trong PF_3 với F liên kết với H (HF)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B13_011",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 13: Liên kết hydrogen và tương tác van der Waals",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-13-11-trang-35-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Giữa H_2O và HF có thể tạo ra ít nhất bao nhiêu liên kết hydrogen?",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "5"
+      },
+      "official_solution": "Đáp án đúng là: C\nMột phân tử nước có 2 nguyên tử H linh động và 2 cặp electron tự do trên nguyên tử O, do đó xung quanh 1 phân tử H_2O có thể tạo tối đa 4 liên kết hydrogen với 4 phân tử HF (2 liên kết qua 2 nguyên tử H của H_2O với F của 2 phân tử HF, và 2 liên kết qua 2 cặp electron tự do của O với H của 2 phân tử HF khác)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Số lượng liên kết hydrogen tối đa xung quanh một phân tử nước",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 4",
+      "explanation": "Phân tử nước $H_2O$ có cấu hình tứ diện gồm 2 liên kết $O-H$ (2 tâm cho H) và 2 cặp electron tự do trên nguyên tử Oxygen (2 tâm nhận H). Do đó, một phân tử nước có thể tạo được tối đa 4 liên kết hydrogen với các phân tử xung quanh như HF.",
+      "common_pitfalls": "Chỉ tính 2 liên kết hydrogen tạo bởi 2 nguyên tử H mà quên 2 cặp electron tự do của nguyên tử Oxygen."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B13_012",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 13: Liên kết hydrogen và tương tác van der Waals",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-13-12-trang-35-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Nhiệt độ sôi của từng chất methane, ethane, propane và butane là một trong bốn nhiệt độ sau: 0 °C; -164 °C; -42 °C và -88 °C. Nhiệt độ sôi -88 °C là của chất nào sau đây?",
+      "options": {
+        "A": "methane",
+        "B": "propane",
+        "C": "ethane",
+        "D": "butane"
+      },
+      "official_solution": "Đáp án đúng là: C\nTrong dãy alkane đồng đẳng, khi số nguyên tử carbon tăng, phân tử khối và kích thước phân tử tăng làm tương tác van der Waals tăng ⇒ nhiệt độ sôi tăng dần:\n- Methane (CH_4, M = 16): -164 °C\n- Ethane (C_2H_6, M = 30): -88 °C\n- Propane (C_3H_8, M = 44): -42 °C\n- Butane (C_4H_{10}, M = 58): 0 °C\nVậy nhiệt độ sôi -88 °C là của ethane."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy luật biến đổi nhiệt độ sôi theo phân tử khối trong dãy đồng đẳng alkane",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: ethane",
+      "explanation": "Từ $CH_4$ đến $C_4H_{10}$, phân tử khối tăng dần nên tương tác van der Waals tăng dần, dẫn đến nhiệt độ sôi tăng dần: $CH_4 (-164^\\circ\\text{C}) < C_2H_6 (-88^\\circ\\text{C}) < C_3H_8 (-42^\\circ\\text{C}) < C_4H_{10} (0^\\circ\\text{C})$. Do đó nhiệt độ sôi $-88^\\circ\\text{C}$ ứng với ethane.",
+      "common_pitfalls": "Gán nhầm $-88^\\circ\\text{C}$ cho propane (nhớ rằng nhiệt độ âm càng lớn thì giá trị càng thấp)."
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B13_013",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 13: Liên kết hydrogen và tương tác van der Waals",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-13-13-trang-35-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các chất sau: C_2H_6; CH_3OH; CH_3COOH. Chất nào có thể tạo được liên kết hydrogen? Vì sao?",
+      "official_solution": "Các chất có thể tạo được liên kết hydrogen là CH_3OH và CH_3COOH.\nGiải thích:\n- CH_3OH (methanol) và CH_3COOH (acetic acid) đều chứa nhóm -OH, trong đó nguyên tử O có độ âm điện lớn (3,44) hút mạnh electron của liên kết O-H làm nguyên tử hydrogen mang điện tích dương từng phần (hydrogen linh động). Đồng thời, nguyên tử O còn các cặp electron tự do chưa liên kết. Do đó, giữa các phân tử này có thể hình thành liên kết hydrogen liên phân tử (hoặc liên kết hydrogen với phân tử nước).\n- C_2H_6 (ethane) chỉ chứa các liên kết C-C và C-H không phân cực, không có nguyên tử H linh động và không có cặp electron tự do nên không thể tạo liên kết hydrogen."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện cần và đủ để một chất hữu cơ tạo được liên kết hydrogen",
+      "final_answer": "CH_3OH và CH_3COOH tạo được liên kết hydrogen vì có nguyên tử H linh động liên kết với O và nguyên tử O còn cặp electron tự do; C_2H_6 không tạo được.",
+      "strategy_steps": [
+        "Xác định hai chất tạo được liên kết hydrogen là CH_3OH và CH_3COOH.",
+        "Giải thích điều kiện: có liên kết O-H phân cực tạo H linh động và O còn cặp electron tự do.",
+        "Giải thích lý do C_2H_6 không tạo được liên kết hydrogen."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích cấu trúc nhóm chức và độ âm điện",
+          "checkpoints": [
+            {
+              "step_description": "Xác định các chất tạo được liên kết hydrogen",
+              "expected_output": "Hai chất có thể tạo được liên kết hydrogen là $CH_3OH$ (alcohol) và $CH_3COOH$ (carboxylic acid)."
+            },
+            {
+              "step_description": "Giải thích chi tiết cơ chế",
+              "expected_output": "Cả hai chất đều có nhóm $-OH$, nguyên tử H liên kết với nguyên tử O có độ âm điện lớn nên H linh động mang điện tích $\\delta^+$, và nguyên tử O còn các cặp electron tự do mang điện tích $\\delta^-$. Ngược lại $C_2H_6$ chỉ có liên kết $C-H$ không phân cực nên không tạo được liên kết hydrogen."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ nêu tên chất mà không giải thích điều kiện tạo liên kết hydrogen."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B13_014",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 13: Liên kết hydrogen và tương tác van der Waals",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-13-14-trang-35-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Khối lượng mol (g/mol) của nước, ammonia và methane lần lượt bằng 18, 17 và 16. Nước sôi ở 100 °C, còn ammonia sôi ở -33,35 °C và methane sôi ở -161,58 °C. Giải thích vì sao các chất trên có khối lượng mol xấp xỉ nhau nhưng nhiệt độ sôi của chúng lại chênh lệch nhau.",
+      "official_solution": "Các chất có khối lượng mol xấp xỉ nhau nhưng nhiệt độ sôi chênh lệch rất lớn do sự khác biệt về loại và độ bền của lực liên kết giữa các phân tử:\n- Nước (H_2O, Ts = 100 °C): nguyên tử O có độ âm điện lớn hơn N, liên kết O-H phân cực mạnh hơn N-H, và mỗi phân tử H_2O có 2 nguyên tử H cùng 2 cặp electron tự do nên tạo được mạng lưới không gian bền vững với 4 liên kết hydrogen trên mỗi phân tử ⇒ nhiệt độ sôi cao nhất.\n- Ammonia (NH_3, Ts = -33,35 °C): nguyên tử N có độ âm điện nhỏ hơn O nên liên kết N-H phân cực yếu hơn liên kết O-H, đồng thời N chỉ có 1 cặp electron tự do nên tạo được ít liên kết hydrogen hơn và liên kết hydrogen yếu hơn H_2O ⇒ nhiệt độ sôi thấp hơn nước nhiều.\n- Methane (CH_4, Ts = -161,58 °C): là phân tử không phân cực, hoàn toàn không tạo được liên kết hydrogen mà chỉ tồn tại lực tương tác van der Waals rất yếu giữa các phân tử ⇒ nhiệt độ sôi thấp nhất."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh nhiệt độ sôi của H_2O, NH_3, CH_4 dựa trên mức độ liên kết hydrogen và tương tác van der Waals",
+      "final_answer": "H_2O có liên kết hydrogen bền nhất và nhiều nhất (mạng 4 liên kết/phân tử) nên Ts = 100 °C; NH_3 có liên kết hydrogen yếu hơn và ít hơn nên Ts = -33,35 °C; CH_4 không có liên kết hydrogen mà chỉ có tương tác van der Waals rất yếu nên Ts = -161,58 °C.",
+      "strategy_steps": [
+        "Giải thích vì sao H_2O có nhiệt độ sôi cao nhất (liên kết O-H phân cực mạnh, tạo mạng lưới 4 liên kết hydrogen bền vững).",
+        "Giải thích vì sao NH_3 có nhiệt độ sôi trung bình (liên kết N-H kém phân cực hơn O-H, ít cặp electron tự do hơn).",
+        "Giải thích vì sao CH_4 có nhiệt độ sôi thấp nhất (không phân cực, chỉ có lực van der Waals yếu)."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích bản chất tương tác liên phân tử",
+          "checkpoints": [
+            {
+              "step_description": "Giải thích nhiệt độ sôi của nước",
+              "expected_output": "Nước tạo liên kết hydrogen liên phân tử bền nhất do O có độ âm điện lớn hơn N, và mỗi phân tử nước tạo được trung bình 4 liên kết hydrogen hình thành mạng lưới không gian ba chiều bền vững."
+            },
+            {
+              "step_description": "Giải thích nhiệt độ sôi của ammonia",
+              "expected_output": "Ammonia tạo liên kết hydrogen yếu hơn nước do N có độ âm điện nhỏ hơn O, và N chỉ có 1 cặp electron tự do nên số lượng liên kết hydrogen tạo được ít hơn nước."
+            },
+            {
+              "step_description": "Giải thích nhiệt độ sôi của methane",
+              "expected_output": "Methane là phân tử không phân cực, không tạo được liên kết hydrogen giữa các phân tử mà chỉ có tương tác van der Waals rất yếu nên nhiệt độ sôi thấp nhất."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không so sánh độ âm điện giữa O và N để giải thích độ bền liên kết hydrogen của H_2O lớn hơn NH_3."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B13_015",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 13: Liên kết hydrogen và tương tác van der Waals",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-13-15-trang-35-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong dung dịch ethanol (C_2H_5OH) có những kiểu liên kết hydrogen nào? Kiểu nào bền nhất và kém bền nhất? Mô tả bằng hình vẽ.",
+      "official_solution": "Dung dịch ethanol gồm các phân tử C_2H_5OH và H_2O. Có 4 kiểu liên kết hydrogen liên phân tử:\n1) Giữa các phân tử nước với nhau: H-O-H...O(H)-H\n2) Giữa các phân tử ethanol với nhau: C_2H_5-O-H...O(C_2H_5)-H\n3) Giữa H của nước với O của ethanol: H-O-H...O(C_2H_5)-H\n4) Giữa H của ethanol với O của nước: C_2H_5-O-H...O(H)-H\nSo sánh độ bền:\n- Kiểu bền nhất: kiểu (3) H-O-H...O(C_2H_5)-H (hoặc kiểu 1 giữa nước với nước), do nhóm ethyl C_2H_5 đẩy electron làm tăng mật độ điện tích âm trên nguyên tử O của ethanol, trong khi H của nước mang điện tích dương lớn hơn H của ethanol.\n- Kiểu kém bền nhất: kiểu (2) C_2H_5-O-H...O(C_2H_5)-H (giữa ethanol với ethanol) do gốc C_2H_5 cồng kềnh gây cản trở không gian và làm giảm độ linh động của nguyên tử H."
+    },
+    "distilled_rubric": {
+      "core_concept": "Các kiểu liên kết hydrogen trong hệ hỗn hợp ethanol - nước và đánh giá độ bền tương đối",
+      "final_answer": "Có 4 kiểu liên kết hydrogen: H_2O...H_2O, C_2H_5OH...C_2H_5OH, H_2O...C_2H_5OH, C_2H_5OH...H_2O. Kiểu bền nhất là giữa H của H_2O và O của C_2H_5OH (hoặc H_2O...H_2O); kiểu kém bền nhất là C_2H_5OH...C_2H_5OH.",
+      "strategy_steps": [
+        "Liệt kê đầy đủ 4 kiểu liên kết hydrogen giữa phân tử nước và phân tử ethanol.",
+        "Đánh giá kiểu liên kết hydrogen bền nhất dựa vào mật độ điện tích và hiệu ứng đẩy electron của gốc ethyl.",
+        "Đánh giá kiểu liên kết hydrogen kém bền nhất do cản trở không gian của gốc C_2H_5.",
+        "Mô tả biểu diễn liên kết bằng dấu ba chấm (...)."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích 4 tổ hợp cho - nhận liên kết hydrogen",
+          "checkpoints": [
+            {
+              "step_description": "Liệt kê 4 kiểu liên kết hydrogen",
+              "expected_output": "Liệt kê đúng 4 kiểu: (1) $H-O-H \\cdots O(H)-H$; (2) $C_2H_5-O-H \\cdots O(C_2H_5)-H$; (3) $H-O-H \\cdots O(C_2H_5)-H$; (4) $C_2H_5-O-H \\cdots O(H)-H$."
+            },
+            {
+              "step_description": "Chỉ ra kiểu bền nhất và kém bền nhất kèm giải thích",
+              "expected_output": "Kiểu bền nhất là liên kết giữa nguyên tử H của nước với nguyên tử O của ethanol (do O của ethanol tích điện âm lớn hơn nhờ nhóm $C_2H_5$ đẩy electron). Kiểu kém bền nhất là giữa ethanol với ethanol do gốc $C_2H_5$ có kích thước lớn cản trở không gian."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ liệt kê 2 kiểu (nước - nước và ethanol - ethanol) mà quên 2 kiểu liên phân tử chéo giữa nước và ethanol."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B13_016",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 13: Liên kết hydrogen và tương tác van der Waals",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-13-16-trang-35-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong phân tử nước và ammonia, phân tử nào có thể tạo nhiều liên kết hydrogen hơn? Vì sao?",
+      "official_solution": "Phân tử nước có thể tạo nhiều liên kết hydrogen hơn phân tử ammonia.\nGiải thích:\nSố liên kết hydrogen trung bình mà một phân tử có thể tạo thành phụ thuộc vào số nguyên tử H linh động và số cặp electron tự do trên nguyên tử có độ âm điện lớn:\n- Trong phân tử nước (H_2O): nguyên tử O có 2 cặp electron tự do và liên kết với 2 nguyên tử H linh động. Do đó, tỉ lệ số nguyên tử H linh động và số cặp electron tự do là 2 : 2 = 1 : 1 hoàn hảo. Mỗi phân tử H_2O có thể tạo tối đa 4 liên kết hydrogen (2 liên kết cho qua H và 2 liên kết nhận qua cặp electron tự do của O).\n- Trong phân tử ammonia (NH_3): nguyên tử N có 3 nguyên tử H linh động nhưng chỉ có duy nhất 1 cặp electron tự do. Do thiếu cặp electron tự do để nhận liên kết, nên trung bình mỗi phân tử NH_3 chỉ có thể tạo được tối đa 2 liên kết hydrogen (1 cho và 1 nhận).\nVậy nước tạo được nhiều liên kết hydrogen hơn ammonia."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh khả năng tạo số lượng liên kết hydrogen của H_2O và NH_3 dựa vào số cặp electron tự do và số nguyên tử H linh động",
+      "final_answer": "Phân tử nước tạo được nhiều liên kết hydrogen hơn (tối đa 4 liên kết/phân tử) so với ammonia (tối đa 2 liên kết/phân tử).",
+      "strategy_steps": [
+        "Khẳng định phân tử nước tạo được nhiều liên kết hydrogen hơn phân tử ammonia.",
+        "Phân tích cấu trúc phân tử H_2O (2 nguyên tử H linh động và 2 cặp electron tự do => tạo tối đa 4 liên kết hydrogen).",
+        "Phân tích cấu trúc phân tử NH_3 (3 nguyên tử H nhưng chỉ có 1 cặp electron tự do => tạo tối đa 2 liên kết hydrogen)."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích số trung tâm cho - nhận liên kết hydrogen",
+          "checkpoints": [
+            {
+              "step_description": "Phân tích phân tử nước (H_2O)",
+              "expected_output": "$H_2O$ có 2 nguyên tử H linh động và nguyên tử O có 2 cặp electron tự do. Số tâm cho bằng số tâm nhận nên mỗi phân tử $H_2O$ tạo được tối đa 4 liên kết hydrogen."
+            },
+            {
+              "step_description": "Phân tích phân tử ammonia (NH_3)",
+              "expected_output": "$NH_3$ có 3 nguyên tử H linh động nhưng nguyên tử N chỉ có 1 cặp electron tự do. Bị giới hạn bởi số cặp electron tự do nên trung bình mỗi phân tử $NH_3$ chỉ tạo được 2 liên kết hydrogen."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nghĩ rằng NH_3 có 3 nguyên tử H thì tạo được nhiều liên kết hydrogen hơn H_2O (bỏ qua điều kiện cần phải có cặp electron tự do để nhận liên kết)."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B13_017",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 13: Liên kết hydrogen và tương tác van der Waals",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-13-17-trang-35-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Dầu mỏ chứa hỗn hợp nhiều hydrocarbon như: octane (C_8H_{18}) có trong xăng; butane (C_4H_{10}) có trong gas. Khi chưng cất dầu mỏ, octane hay butane sẽ bay hơi trước? Giải thích.",
+      "official_solution": "Khi chưng cất dầu mỏ, butane (C_4H_{10}) sẽ bay hơi trước octane (C_8H_{18}).\nGiải thích:\n- Cả octane và butane đều là các hydrocarbon không phân cực, giữa các phân tử chỉ tồn tại lực tương tác van der Waals yếu.\n- Phân tử khối và kích thước phân tử của butane (M = 58 g/mol) nhỏ hơn nhiều so với octane (M = 114 g/mol), số electron của butane (34e) ít hơn octane (66e).\n- Do đó, tương tác van der Waals giữa các phân tử butane yếu hơn nhiều so với giữa các phân tử octane, dẫn đến nhiệt độ sôi của butane (khoảng -0,5 °C) thấp hơn nhiều so với octane (khoảng 125,6 °C).\nVì có nhiệt độ sôi thấp hơn nên butane sẽ bay hơi trước khi chưng cất phân đoạn dầu mỏ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng tương tác van der Waals giải thích thứ tự bay hơi của các hydrocarbon trong chưng cất dầu mỏ",
+      "final_answer": "Butane bay hơi trước vì phân tử khối nhỏ hơn, tương tác van der Waals yếu hơn nên nhiệt độ sôi thấp hơn octane.",
+      "strategy_steps": [
+        "Khẳng định butane bay hơi trước octane.",
+        "So sánh phân tử khối và số electron giữa butane ($C_4H_{10}$) và octane ($C_8H_{18}$).",
+        "Kết luận tương tác van der Waals của butane yếu hơn nên nhiệt độ sôi thấp hơn và bay hơi trước."
+      ],
+      "methods": [
+        {
+          "method_name": "So sánh tương tác van der Waals và nhiệt độ sôi",
+          "checkpoints": [
+            {
+              "step_description": "Kết luận chất bay hơi trước",
+              "expected_output": "Khi chưng cất dầu mỏ, butane ($C_4H_{10}$) sẽ bay hơi trước octane ($C_8H_{18}$)."
+            },
+            {
+              "step_description": "Giải thích dựa trên tương tác van der Waals",
+              "expected_output": "Cả hai đều là hydrocarbon không phân cực. Butane có khối lượng phân tử ($M=58$) và số electron nhỏ hơn octane ($M=114$) nên tương tác van der Waals giữa các phân tử butane yếu hơn nhiều, dẫn đến nhiệt độ sôi của butane thấp hơn octane (butane sôi ở $\\approx 0^\\circ\\text{C}$, octane sôi ở $\\approx 126^\\circ\\text{C}$)."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nghĩ chất có phân tử khối lớn hơn sẽ bay hơi trước."
+      ]
+    }
+  },
+  {
+    "id": "HOAHOC_10_SBT_C03_B13_018",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 3: Liên kết hóa học",
+      "sub_topic": "Bài 13: Liên kết hydrogen và tương tác van der Waals",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-13-18-trang-35-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các chất và các trị số nhiệt độ sôi (°C) sau:\nH_2O, H_2S, H_2Se, H_2Te và -42; -2; 100; -61.\nGhép các trị số nhiệt độ sôi vào mỗi chất sao cho phù hợp và giải thích.",
+      "official_solution": "Ghép các trị số nhiệt độ sôi:\n- H_2O: 100 °C\n- H_2Te: -2 °C\n- H_2Se: -42 °C\n- H_2S: -61 °C\nGiải thích:\n- H_2O có nhiệt độ sôi cao bất thường (100 °C) do giữa các phân tử H_2O có liên kết hydrogen liên phân tử bền vững, cần nhiều nhiệt lượng để phá vỡ.\n- Các chất H_2S, H_2Se, H_2Te không tạo được liên kết hydrogen liên phân tử. Đi từ H_2S đến H_2Te, khối lượng phân tử và kích thước phân tử tăng dần (M_{H2S} = 34, M_{H2Se} = 81, M_{H2Te} = 130), số electron tăng làm tương tác van der Waals giữa các phân tử tăng dần ⇒ nhiệt độ sôi tăng dần: H_2S (-61 °C) < H_2Se (-42 °C) < H_2Te (-2 °C)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Giải thích quy luật nhiệt độ sôi của hydride nhóm VIA (hiện tượng liên kết hydrogen của H_2O và tương tác van der Waals của H_2S, H_2Se, H_2Te)",
+      "final_answer": "H_2O (100 °C), H_2Te (-2 °C), H_2Se (-42 °C), H_2S (-61 °C).",
+      "strategy_steps": [
+        "Ghép nhiệt độ sôi cao nhất (100 °C) cho H_2O do có liên kết hydrogen.",
+        "Ghép 3 giá trị nhiệt độ sôi còn lại tăng dần từ H_2S (-61 °C) đến H_2Se (-42 °C) và H_2Te (-2 °C) do tương tác van der Waals tăng dần.",
+        "Trình bày lời giải thích khoa học đầy đủ."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích liên kết hydrogen và biến thiên tương tác van der Waals",
+          "checkpoints": [
+            {
+              "step_description": "Ghép đúng nhiệt độ sôi cho 4 chất",
+              "expected_output": "Ghép đúng: $H_2O$ là $100^\\circ\\text{C}$; $H_2Te$ là $-2^\\circ\\text{C}$; $H_2Se$ là $-42^\\circ\\text{C}$; $H_2S$ là $-61^\\circ\\text{C}$."
+            },
+            {
+              "step_description": "Giải thích nhiệt độ sôi của H_2O",
+              "expected_output": "$H_2O$ có nhiệt độ sôi cao vượt trội ($100^\\circ\\text{C}$) do có liên kết hydrogen liên phân tử bền vững."
+            },
+            {
+              "step_description": "Giải thích dãy H_2S, H_2Se, H_2Te",
+              "expected_output": "Từ $H_2S$ đến $H_2Te$ không có liên kết hydrogen. Khối lượng phân tử và số electron tăng dần làm tương tác van der Waals tăng dần, dẫn đến nhiệt độ sôi tăng dần: $H_2S (-61^\\circ\\text{C}) < H_2Se (-42^\\circ\\text{C}) < H_2Te (-2^\\circ\\text{C})$."
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ghép nhầm $H_2S$ có nhiệt độ sôi cao hơn $H_2Te$ do nhầm lẫn giữa các số âm."
+      ]
+    }
+  }
+]

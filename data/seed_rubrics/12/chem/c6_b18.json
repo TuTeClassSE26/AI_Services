@@ -1,0 +1,420 @@
+[
+  {
+    "id": "HOAHOC_12_SBT_C06_B18_001",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-18-1-trang-63-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 18: Cấu tạo và liên kết trong tinh thể kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho biết số thứ tự của Mg trong bảng tuần hoàn là 12. Vị trí của Mg trong bảng tuần hoàn là",
+      "options": {
+        "A": "chu kì 3, nhóm IIIA.",
+        "B": "chu kì 3, nhóm IIB.",
+        "C": "chu kì 3, nhóm IIA.",
+        "D": "chu kì 2, nhóm IIA."
+      },
+      "official_solution": "Đáp án đúng là: C\nCấu hình electron nguyên tử Mg (Z = 12): 1s2 2s2 2p6 3s2 (hay [Ne]3s2).\n- Có 3 lớp electron => thuộc chu kì 3.\n- Có 2 electron hóa trị ở phân lớp s => thuộc nhóm IIA."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định vị trí của nguyên tố kim loại trong bảng tuần hoàn từ số hiệu nguyên tử",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: chu kì 3, nhóm IIA.",
+      "explanation": "Nguyên tử Mg có $Z = 12$, cấu hình electron: $1s^2 2s^2 2p^6 3s^2$. Số lớp electron là 3 nên thuộc chu kì 3. Nguyên tố s có 2 electron hóa trị nên thuộc nhóm IIA.",
+      "common_pitfalls": "Nhầm nhóm IIA với IIB (nguyên tố chuyển tiếp) hoặc IIIA (Al)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B18_002",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-18-2-trang-63-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 18: Cấu tạo và liên kết trong tinh thể kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho biết số thứ tự của Al trong bảng tuần hoàn là 13. Số electron lớp ngoài cùng của Al là",
+      "options": {
+        "A": "1.",
+        "B": "2.",
+        "C": "3.",
+        "D": "4."
+      },
+      "official_solution": "Đáp án đúng là: C\nCấu hình electron của Al (Z = 13): 1s2 2s2 2p6 3s2 3p1 (hay [Ne]3s2 3p1).\nLớp ngoài cùng là lớp thứ 3 có 2 + 1 = 3 electron."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định số electron lớp ngoài cùng của nguyên tử kim loại",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 3.",
+      "explanation": "Cấu hình electron của Al ($Z = 13$): $1s^2 2s^2 2p^6 3s^2 3p^1$. Lớp ngoài cùng là lớp $n = 3$, có $2 + 1 = 3$ electron ($3s^2 3p^1$).",
+      "common_pitfalls": "Chỉ đếm electron ở phân lớp ngoài cùng 3p (chọn 1) mà quên cộng phân lớp 3s."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B18_003",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-18-3-trang-63-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 18: Cấu tạo và liên kết trong tinh thể kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Hình vẽ nào sau đây có thể được dùng để mô tả cấu trúc tinh thể kim loại?\nA. Hình vẽ mô tả các ion dương kim loại nằm tại các nút mạng và các electron tự do chuyển động xung quanh.\nB. Hình vẽ mô tả tinh thể phân tử I2.\nC. Hình vẽ mô tả tinh thể ion NaCl gồm các ion âm và ion dương xen kẽ.\nD. Hình vẽ mô tả tinh thể nguyên tử mạng không gian cộng hóa trị.",
+      "options": {
+        "A": "Hình vẽ mô tả các ion dương kim loại tại nút mạng và đám mây electron tự do.",
+        "B": "Hình vẽ mô tả mạng tinh thể phân tử.",
+        "C": "Hình vẽ mô tả mạng tinh thể ion.",
+        "D": "Hình vẽ mô tả mạng tinh thể nguyên tử."
+      },
+      "official_solution": "Đáp án đúng là: A\nTrong tinh thể kim loại, nguyên tử và ion dương kim loại nằm ở các nút mạng tinh thể, các electron hóa trị tách khỏi nguyên tử chuyển động tự do trong toàn bộ tinh thể tạo thành 'biển electron' gắn kết các ion dương kim loại lại với nhau. Do đó hình A mô tả cấu trúc tinh thể kim loại."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhận biết mô hình cấu trúc mạng tinh thể kim loại",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Hình vẽ mô tả các ion dương kim loại tại nút mạng và đám mây electron tự do.",
+      "explanation": "Mô hình tinh thể kim loại đặc trưng gồm các ion dương kim loại tại các nút mạng tinh thể và các electron hóa trị chuyển động tự do (khí electron / biển electron) bao quanh và liên kết các nút mạng.",
+      "common_pitfalls": "Nhầm lẫn giữa tinh thể kim loại với tinh thể ion (chứa cả cation và anion riêng biệt xen kẽ)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B18_004",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-18-4-trang-64-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 18: Cấu tạo và liên kết trong tinh thể kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong định nghĩa về liên kết kim loại: “Liên kết kim loại là liên kết hình thành do lực hút tĩnh điện giữa các electron...(1)... với các ion...(2)... kim loại ở các nút mạng”. Các từ cần điền vào vị trí (1), (2) là",
+      "options": {
+        "A": "ngoài cùng, dương",
+        "B": "tự do, dương.",
+        "C": "hóa trị, lưỡng cực.",
+        "D": "hóa trị, âm."
+      },
+      "official_solution": "Đáp án đúng là: B\nLiên kết kim loại là liên kết hình thành do lực hút tĩnh điện giữa các electron tự do với các ion dương kim loại ở các nút mạng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa liên kết kim loại",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: tự do, dương.",
+      "explanation": "Định nghĩa chuẩn: Liên kết kim loại là liên kết được hình thành do lực hút tĩnh điện giữa các electron tự do và các ion dương kim loại ở các nút mạng tinh thể.",
+      "common_pitfalls": "Nhầm từ 'tự do' thành 'ngoài cùng' hoặc 'hóa trị', hoặc nhầm ion 'dương' thành ion 'âm'."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B18_005",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-18-5-trang-64-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 18: Cấu tạo và liên kết trong tinh thể kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Những tính chất vật lí chung của kim loại (dẫn điện, dẫn nhiệt, dẻo, ánh kim) gây nên bởi",
+      "options": {
+        "A": "các electron tự do trong mạng tinh thể kim loại.",
+        "B": "kiểu cấu tạo mạng tinh thể kim loại.",
+        "C": "khối lượng riêng của kim loại.",
+        "D": "tính chất của kim loại."
+      },
+      "official_solution": "Đáp án đúng là: A\nNhững tính chất vật lí chung của kim loại (tính dẻo, tính dẫn điện, tính dẫn nhiệt, có ánh kim) đều do sự có mặt của các electron tự do trong mạng tinh thể kim loại gây nên."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nguyên nhân gây ra các tính chất vật lí chung của kim loại",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: các electron tự do trong mạng tinh thể kim loại.",
+      "explanation": "Bốn tính chất vật lí chung của kim loại (dẫn điện, dẫn nhiệt, tính dẻo, ánh kim) đều do các electron tự do trong mạng tinh thể kim loại quyết định.",
+      "common_pitfalls": "Quy kết tính chất vật lí chung cho cấu trúc kiểu mạng tinh thể (kiểu mạng chỉ ảnh hưởng tới khối lượng riêng, độ cứng riêng biệt)."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B18_006",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-18-6-trang-64-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 18: Cấu tạo và liên kết trong tinh thể kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Cho các phát biểu sau đây về vị trí và cấu tạo của kim loại:\n(1) Hầu hết các kim loại chỉ có từ 1 electron đến 3 electron lớp ngoài cùng.\n(2) Tất cả các nguyên tố phân nhóm B (phân nhóm phụ) đều là kim loại.\n(3) Ở trạng thái rắn, đơn chất kim loại có cấu tạo tinh thể.\n(4) Các kim loại đều có bán kính nhỏ hơn các phi kim thuộc cùng 1 chu kì.\n(5) Liên kết kim loại là liên kết được hình thành giữa các nguyên tử và ion dương kim loại trong mạng tinh thể do sự tham gia của các electron tự do.\nNhững phát biểu đúng là",
+      "options": {
+        "A": "(1), (2), (3), (5).",
+        "B": "(1), (2), (3),(4), (5).",
+        "C": "(1), (2), (3).",
+        "D": "(1), (3), (5)."
+      },
+      "official_solution": "Đáp án đúng là: A\nCác phát biểu đúng: (1), (2), (3), (5).\nPhát biểu (4) sai vì trong cùng một chu kì theo chiều tăng điện tích hạt nhân, bán kính nguyên tử giảm dần, do kim loại đứng đầu chu kì nên bán kính nguyên tử kim loại lớn hơn các phi kim trong cùng chu kì."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc điểm vị trí, cấu tạo nguyên tử và tinh thể của kim loại",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: (1), (2), (3), (5).",
+      "explanation": "Trong cùng một chu kì, từ trái sang phải, bán kính nguyên tử có xu hướng giảm dần nên nguyên tử kim loại có bán kính lớn hơn nguyên tử phi kim. Do đó (4) sai. Các phát biểu (1), (2), (3), (5) đều đúng theo lí thuyết đại cương về kim loại.",
+      "pitfalls": "Nhầm rằng kim loại có bán kính nhỏ hơn phi kim trong cùng chu kì."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B18_007",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-18-7-trang-64-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 18: Cấu tạo và liên kết trong tinh thể kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu nào sau đây đúng?",
+      "options": {
+        "A": "các ion dương kim loại nằm ở các nút mạng tinh thể và các electron hóa trị chuyển động tự do xung quanh.",
+        "B": "các electron hóa trị ở các nút mạng và các ion dương kim loại chuyển động tự do.",
+        "C": "các electron hóa trị và các ion dương kim loại chuyển động tự do trong toàn bộ mạng tinh thể.",
+        "D": "các electron hóa trị nằm ở giữa các nguyên tử kim loại cạnh nhau."
+      },
+      "official_solution": "Đáp án đúng là: A\nTrong tinh thể kim loại, các ion dương kim loại nằm cố định tại các nút mạng tinh thể và các electron hóa trị tách ra chuyển động tự do xung quanh toàn bộ mạng tinh thể."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sự phân bố hạt mang điện trong mạng tinh thể kim loại",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: các ion dương kim loại nằm ở các nút mạng tinh thể và các electron hóa trị chuyển động tự do xung quanh.",
+      "explanation": "Trong cấu trúc tinh thể kim loại, các hạt nằm tại các vị trí xác định (nút mạng) là ion dương (cation) kim loại, còn electron hóa trị chuyển động tự do tương đối trong không gian giữa các nút mạng.",
+      "pitfalls": "Nhầm tưởng ion kim loại chuyển động tự do và electron nằm ở nút mạng."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B18_008",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-18-8-trang-65-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 18: Cấu tạo và liên kết trong tinh thể kim loại",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu nào sau đây đúng?\nTrong mạng tinh thể kim loại, liên kết kim loại được hình thành do",
+      "options": {
+        "A": "sự góp chung electron của các nguyên tử kim loại cạnh nhau.",
+        "B": "lực hút tĩnh điện giữa các electron hóa trị ở các nút mạng với các ion dương kim loại chuyển động tự do.",
+        "C": "lực hút tĩnh điện giữa các electron hóa trị tự do với các ion dương kim loại chuyển động tự do trong toàn bộ mạng tinh thể.",
+        "D": "lực hút tĩnh điện giữa các electron hóa trị tự do với các ion dương kim loại ở các nút mạng."
+      },
+      "official_solution": "Đáp án đúng là: D\nTrong mạng tinh thể kim loại, liên kết kim loại được hình thành do lực hút tĩnh điện giữa các electron hóa trị tự do với các ion dương kim loại ở các nút mạng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bản chất lực tương tác tạo nên liên kết kim loại",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: lực hút tĩnh điện giữa các electron hóa trị tự do với các ion dương kim loại ở các nút mạng.",
+      "explanation": "Liên kết kim loại là liên kết sinh ra bởi lực hút tĩnh điện giữa đám mây electron hóa trị tự do và các ion dương kim loại cố định tại các nút mạng tinh thể.",
+      "pitfalls": "Nhầm lẫn sang liên kết cộng hóa trị (góp chung electron) hoặc nhầm vị trí của ion dương."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B18_009",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-18-9-trang-65-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 18: Cấu tạo và liên kết trong tinh thể kim loại",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "a) Nguyên tử kim loại thường có 1, 2 hoặc 3 electron ở lớp ngoài cùng.\nb) Trong bảng tuần hoàn, các nhóm A bao gồm các nguyên tố s và nguyên tố p.\nc) Trong 1 chu kì, kim loại có bán kính nhỏ hơn phi kim.\nd) Kim loại có ánh kim do các electron tự do phản xạ ánh sáng nhìn thấy được.",
+      "official_solution": "a) Đúng. Nguyên tử kim loại thường có ít electron lớp ngoài cùng (1, 2 hoặc 3e).\nb) Đúng. Phân nhóm chính (nhóm A) gồm các nguyên tố s (nhóm IA, IIA) và nguyên tố p (nhóm IIIA đến VIIIA).\nc) Sai. Trong 1 chu kì, từ trái sang phải điện tích hạt nhân tăng dần, lực hút của hạt nhân với electron tăng làm bán kính nguyên tử giảm dần. Kim loại ở đầu chu kì nên có bán kính lớn hơn phi kim.\nd) Đúng. Các electron tự do phản xạ hầu hết các tia sáng nhìn thấy được chiếu tới bề mặt kim loại, tạo nên ánh kim."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc điểm cấu tạo nguyên tử và nguồn gốc tính chất ánh kim của kim loại",
+      "final_answer": "$a)$ Đúng; $b)$ Đúng; $c)$ Sai; $d)$ Đúng.",
+      "strategy_steps": [
+        "Bước 1: Đánh giá số electron lớp ngoài cùng của nguyên tử kim loại (thường là 1, 2, 3 e).",
+        "Bước 2: Xác định loại nguyên tố tạo nên nhóm A trong bảng tuần hoàn (nguyên tố s và p).",
+        "Bước 3: So sánh bán kính nguyên tử kim loại và phi kim trong cùng chu kì (kim loại đứng trước nên bán kính lớn hơn).",
+        "Bước 4: Giải thích nguồn gốc ánh kim của kim loại dựa trên sự phản xạ ánh sáng của electron tự do.",
+        "Bước 5: Kết luận từng ý a, b, c, d."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích lí thuyết cấu tạo nguyên tử và tinh thể kim loại",
+          "checkpoints": [
+            {
+              "checkpoint_id": "CP1",
+              "description": "Ý a: Đúng. Nguyên tử kim loại thường có 1, 2 hoặc 3 electron lớp ngoài cùng (dễ nhường e để đạt cấu hình bền).",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP2",
+              "description": "Ý b: Đúng. Nhóm A trong bảng tuần hoàn gồm các nguyên tố thuộc khối s và khối p.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP3",
+              "description": "Ý c: Sai. Trong cùng một chu kì, kim loại nằm ở bên trái (số hiệu nguyên tử nhỏ hơn phi kim) nên có bán kính nguyên tử lớn hơn phi kim.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP4",
+              "description": "Ý d: Đúng. Các electron tự do có khả năng phản xạ tốt các tia sáng nhìn thấy được, tạo nên vẻ sáng lấp lánh gọi là ánh kim.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm quy luật biến đổi bán kính nguyên tử trong cùng một chu kì."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B18_010",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-18-10-trang-65-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 18: Cấu tạo và liên kết trong tinh thể kim loại",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "a) Nguyên tử của hầu hết các nguyên tố kim loại đều có ít electron ở lớp ngoài cùng.\nb) Những tính chất vật lí chung của kim loại chủ yếu do các electron tự do trong mạng tinh thể kim loại gây ra.\nc) Tính chất hóa học chung của kim loại là tính oxi hóa.\nd) Nguyên tắc điều chế kim loại là khử ion kim loại thành nguyên tử.",
+      "official_solution": "a) Đúng. Nguyên tử của hầu hết các nguyên tố kim loại chỉ có 1, 2 hoặc 3 electron ở lớp ngoài cùng.\nb) Đúng. Bốn tính chất vật lí chung của kim loại (dẻo, dẫn điện, dẫn nhiệt, ánh kim) đều do các electron tự do gây ra.\nc) Sai. Tính chất hóa học đặc trưng của kim loại là tính khử (dễ nhường electron: M → M^n+ + ne).\nd) Đúng. Nguyên tắc chung để điều chế kim loại là khử ion kim loại thành nguyên tử tự do: M^n+ + ne → M."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất hóa học chung và nguyên tắc điều chế kim loại",
+      "final_answer": "$a)$ Đúng; $b)$ Đúng; $c)$ Sai; $d)$ Đúng.",
+      "strategy_steps": [
+        "Bước 1: Nhận định về số e ngoài cùng của kim loại (ít e ngoài cùng).",
+        "Bước 2: Xác định vai trò của electron tự do đối với các tính chất vật lí chung.",
+        "Bước 3: Xác định tính chất hóa học đặc trưng của kim loại (tính khử, không phải tính oxi hóa).",
+        "Bước 4: Nêu nguyên tắc điều chế kim loại (khử ion kim loại thành nguyên tử tự do).",
+        "Bước 5: Kết luận từng ý a, b, c, d."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích đặc tính chung của kim loại",
+          "checkpoints": [
+            {
+              "checkpoint_id": "CP1",
+              "description": "Ý a: Đúng. Đa số nguyên tử kim loại có 1, 2 hoặc 3 electron ở lớp ngoài cùng.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP2",
+              "description": "Ý b: Đúng. Các electron tự do chuyển động trong mạng tinh thể gây nên các tính chất vật lí chung (dẻo, dẫn điện, dẫn nhiệt, ánh kim).",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP3",
+              "description": "Ý c: Sai. Kim loại dễ nhường electron nên tính chất hóa học chung đặc trưng là tính khử.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP4",
+              "description": "Ý d: Đúng. Nguyên tắc điều chế kim loại là khử ion kim loại thành nguyên tử: $M^{n+} + ne \\rightarrow M$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm tính chất hóa học chung của kim loại là tính oxi hóa do nhầm giữa 'chất khử' và 'sự khử'."
+    }
+  },
+  {
+    "id": "HOAHOC_12_SBT_C06_B18_011",
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-12-kn/cau-18-11-trang-65-sbt-hoa-hoc-12.jsp",
+      "topic": "Chương 6: Đại cương về kim loại",
+      "sub_topic": "Bài 18: Cấu tạo và liên kết trong tinh thể kim loại",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "a) Liên kết kim loại và liên kết cộng hóa trị đều có sự tham gia của các electron.\nb) Liên kết kim loại khác với liên kết cộng hóa trị ở số electron dùng chung.\nc) Liên kết kim loại và liên kết ion đều sinh ra bởi lực hút tĩnh điện.\nd) Liên kết kim loại khác với liên kết ion ở loại hạt mang điện tham gia.",
+      "official_solution": "Cả 4 phát biểu đều đúng:\na) Đúng. Cả hai liên kết đều do electron tham gia liên kết.\nb) Đúng. Liên kết cộng hóa trị có số electron dùng chung xác định (cặp e chung định xứ giữa hai nguyên tử), còn liên kết kim loại là electron dùng chung cho toàn bộ mạng tinh thể (không định xứ).\nc) Đúng. Cả liên kết kim loại và liên kết ion đều có bản chất là lực hút tĩnh điện.\nd) Đúng. Liên kết ion hình thành giữa cation và anion, trong khi liên kết kim loại hình thành giữa cation kim loại và các electron tự do."
+    },
+    "distilled_rubric": {
+      "core_concept": "So sánh bản chất của liên kết kim loại với liên kết cộng hóa trị và liên kết ion",
+      "final_answer": "$a)$ Đúng; $b)$ Đúng; $c)$ Đúng; $d)$ Đúng.",
+      "strategy_steps": [
+        "Bước 1: So sánh liên kết kim loại với liên kết cộng hóa trị về sự tham gia của electron và tính định xứ/không định xứ.",
+        "Bước 2: So sánh liên kết kim loại với liên kết ion về bản chất lực hút tĩnh điện.",
+        "Bước 3: So sánh hạt mang điện tham gia trong liên kết ion (cation và anion) và liên kết kim loại (cation và electron tự do).",
+        "Bước 4: Kết luận từng ý a, b, c, d (tất cả đều đúng)."
+      ],
+      "methods": [
+        {
+          "method_name": "Phân tích so sánh các loại liên kết hóa học",
+          "checkpoints": [
+            {
+              "checkpoint_id": "CP1",
+              "description": "Ý a: Đúng. Cả liên kết cộng hóa trị và liên kết kim loại đều có bản chất từ sự tham gia gắn kết của các electron.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP2",
+              "description": "Ý b: Đúng. Liên kết cộng hóa trị là các cặp electron dùng chung định xứ giữa 2 nguyên tử, còn liên kết kim loại là các electron dùng chung phân bố tự do trong toàn bộ tinh thể.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP3",
+              "description": "Ý c: Đúng. Cả hai liên kết đều được hình thành bởi lực hút tĩnh điện giữa các phần tử mang điện trái dấu.",
+              "is_mandatory": true
+            },
+            {
+              "checkpoint_id": "CP4",
+              "description": "Ý d: Đúng. Liên kết ion xảy ra giữa các cation kim loại và anion phi kim; liên kết kim loại xảy ra giữa các cation kim loại và các electron tự do.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Không nắm vững tính định xứ và không định xứ của các electron dùng chung trong liên kết cộng hóa trị và liên kết kim loại."
+    }
+  }
+]

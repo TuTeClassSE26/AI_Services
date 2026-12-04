@@ -1,0 +1,1034 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B06_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-1-trang-43-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 6: Vectơ trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ",
+        "hình chóp",
+        "mặt phẳng",
+        "vectơ đối"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 6: Vectơ trong không gian. Yêu cầu xác định các vectơ có điểm đầu là S, vectơ nằm trong mặt phẳng (SAB) và vectơ đối của vectơ \\overrightarrow{BC}. Phương pháp giải then chốt là phân tích các vectơ theo định nghĩa và thuộc tính của chúng."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp tứ giác S.ABCD. Trong các vectơ có điểm đầu và điểm cuối phân biệt thuộc tập {S, A, B, C, D}: a) Những vectơ nào có điểm đầu là S? b) Những vectơ nào có giá nằm trong mặt phẳng (SAB)? c) Vectơ nào là vectơ đối của vectơ \\overrightarrow{BC} ?",
+      "official_solution": "[Hình vẽ: ../sbt-toan-12-kn/images/bai-2-1-trang-43-sbt-toan-12-tap-1.PNG] a) Những vectơ có điểm đầu là S là: \\overrightarrow{SA} , \\overrightarrow{SB} , \\overrightarrow{SC} , \\overrightarrow{SD} . b) Những vectơ có giá nằm trong mặt phẳng (SAB) là: \\overrightarrow{SA} , \\overrightarrow{SB} , \\overrightarrow{BS} , \\overrightarrow{AS} , \\overrightarrow{AB} , \\overrightarrow{BA} . c) Vectơ đối của vectơ \\overrightarrow{BC}  là: \\overrightarrow{CB} ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa và tính chất của vectơ trong không gian.",
+      "final_answer": "$a)$ \\overrightarrow{SA}, \\overrightarrow{SB}, \\overrightarrow{SC}, \\overrightarrow{SD}; $b)$ \\overrightarrow{SA}, \\overrightarrow{SB}, \\overrightarrow{BS}, \\overrightarrow{AS}, \\overrightarrow{AB}, \\overrightarrow{BA}; $c)$ \\overrightarrow{CB}$",
+      "strategy_steps": [
+        "Bước 1: Xác định các vectơ có điểm đầu là S.",
+        "Bước 2: Xác định các vectơ có giá nằm trong mặt phẳng (SAB).",
+        "Bước 3: Tìm vectơ đối của vectơ \\overrightarrow{BC}."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích vectơ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Các vectơ \\overrightarrow{SA}, \\overrightarrow{SB}, \\overrightarrow{SC}, \\overrightarrow{SD}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Các vectơ \\overrightarrow{SA}, \\overrightarrow{SB}, \\overrightarrow{BS}, \\overrightarrow{AS}, \\overrightarrow{AB}, \\overrightarrow{BA}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "Vectơ \\overrightarrow{CB}",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các vectơ có điểm đầu và điểm cuối.",
+        "Không xác định đúng mặt phẳng chứa các vectơ.",
+        "Sai sót trong việc tìm vectơ đối."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B06_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-2-trang-44-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 6: Vectơ trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ",
+        "hình hộp",
+        "cùng phương",
+        "vectơ đối"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 6: Vectơ trong không gian. Yêu cầu xác định các vectơ cùng phương, vectơ bằng và vectơ đối. Phương pháp giải then chốt là sử dụng tính chất hình bình hành."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình hộp ABCD.A'B'C'D'. Trong các vectơ có điểm đầu và điểm cuối là hai đỉnh phân biệt của hình hộp:\na) Vectơ nào cùng phương với vectơ $\\overrightarrow{AC}$ ?\nb) Vectơ nào bằng vectơ $\\overrightarrow{AD^{'}}$ ?\nc) Những vectơ nào là vectơ đối của vectơ $\\overrightarrow{AA^{'}}$ ?",
+      "official_solution": "[Hình vẽ: ../sbt-toan-12-kn/images/bai-2-2-trang-44-sbt-toan-12-tap-1.PNG]\na) Ta có tứ giác ACC ' A ' là hình bình hành nên AC // A ' C ' , suy ra $\\overrightarrow{A^{'}C^{'}}$  cùng phương với vectơ $\\overrightarrow{AC}$ .\nDo đó, các vec tơ $\\overrightarrow{CA}$ , $\\overrightarrow{A^{'}C^{'}}$  và $\\overrightarrow{C^{'}A^{'}}$  cũng cùng phương với $\\overrightarrow{AC}$ .\nVectơ cùng phương với vectơ $\\overrightarrow{AC}$  là: $\\overrightarrow{CA}$ , $\\overrightarrow{A^{'}C^{'}}$  và $\\overrightarrow{C^{'}A^{'}}$ .\nb) Tứ giác ABC ' D ' là hình bình hành nên $\\overrightarrow{AD^{'}}=\\overrightarrow{BC^{'}}$ .\nc) Vectơ đối của vectơ $\\overrightarrow{AA^{'}}$  là: $\\overrightarrow{A^{'}A}$ , $\\overrightarrow{B^{'}B}$ , $\\overrightarrow{C^{'}C}$ , $\\overrightarrow{D^{'}D}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất của vectơ trong hình hộp và hình bình hành.",
+      "final_answer": "$a)$ \\overrightarrow{CA}, \\overrightarrow{A^{'}C^{'}}, \\overrightarrow{C^{'}A^{'}}, $ $b)$ \\overrightarrow{AD^{'}} = \\overrightarrow{BC^{'}}, $ $c)$ \\overrightarrow{A^{'}A}, \\overrightarrow{B^{'}B}, \\overrightarrow{C^{'}C}, \\overrightarrow{D^{'}D}$",
+      "strategy_steps": [
+        "Bước 1: Xác định các vectơ trong hình hộp.",
+        "Bước 2: Sử dụng tính chất hình bình hành để tìm vectơ cùng phương.",
+        "Bước 3: Tìm vectơ đối của vectơ đã cho."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng tính chất hình bình hành",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Vectơ cùng phương với $\\overrightarrow{AC}$ là $\\overrightarrow{CA}, \\overrightarrow{A^{'}C^{'}}, \\overrightarrow{C^{'}A^{'}}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Vectơ bằng $\\overrightarrow{AD^{'}}$ là $\\overrightarrow{BC^{'}}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "Vectơ đối của $\\overrightarrow{AA^{'}}$ là $\\overrightarrow{A^{'}A}, \\overrightarrow{B^{'}B}, \\overrightarrow{C^{'}C}, \\overrightarrow{D^{'}D}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa vectơ cùng phương và vectơ bằng.",
+        "Không nhận ra tính chất hình bình hành trong bài toán.",
+        "Quên xác định vectơ đối đúng cách."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B06_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-3-trang-44-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 6: Vectơ trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ",
+        "hình hộp chữ nhật",
+        "độ dài vectơ",
+        "toán 12"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Vectơ trong không gian. Yêu cầu chính của bài toán: Tính độ dài của các vectơ trong hình hộp chữ nhật. Phương pháp giải then chốt: Sử dụng định lý Pythagore trong tam giác vuông."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình hộp chữ nhật ABCD.A'B'C'D' có AB = AD = 1 và AA' = 2. Tính độ dài của các vectơ sau:\na) $\\overrightarrow{BD}$ ;\nb) $\\overrightarrow{CD^{'}}$ ;\nc) $\\overrightarrow{AC^{'}}$ .",
+      "official_solution": "a) Ta có tam giác ABD vuông tại A và AB = AD = 1, Suy ra $\\overrightarrow{BD}$ = BD = $\\sqrt{AB^{2}+AD^{2}}$ = $\\sqrt{2}$ .\nb) Tam giác CDD ' vuông tại D có CD = AB = 1, DD ' = AA ' = 2. Do đó, $\\overrightarrow{CD^{'}}$ = CD ' = $\\sqrt{5}$ .\nc) Do AB = AD = 1 nên đáy ABCD là hình vuông, suy ra AC = BD = $\\sqrt{2}$ . Tam giác ACC ' vuông tại C, có AC = $\\sqrt{2}$ và CC ' = 2. Suy ra $\\overrightarrow{AC^{'}}$ = AC ' = $\\sqrt{CC^{'}^{2}+AC^{2}}$ = $\\sqrt{6}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định lý Pythagore trong tam giác vuông.",
+      "final_answer": "$a)$ $\\sqrt{2}$; $b)$ $\\sqrt{5}$; $c)$ $\\sqrt{6}$.",
+      "strategy_steps": [
+        "Bước 1: Xác định các cạnh của hình hộp chữ nhật và các vectơ cần tính.",
+        "Bước 2: Áp dụng định lý Pythagore để tính độ dài của từng vectơ."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng định lý Pythagore",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính độ dài vectơ $\\overrightarrow{BD}$",
+              "expected_outcome": "$\\sqrt{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính độ dài vectơ $\\overrightarrow{CD^{'}}$",
+              "expected_outcome": "$\\sqrt{5}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính độ dài vectơ $\\overrightarrow{AC^{'}}$",
+              "expected_outcome": "$\\sqrt{6}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các cạnh trong tam giác vuông.",
+        "Không áp dụng đúng định lý Pythagore.",
+        "Quên tính toán chiều cao trong hình hộp chữ nhật."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B06_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-4-trang-44-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 6: Vectơ trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ",
+        "không gian",
+        "điểm phân biệt",
+        "chứng minh"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 6: Vectơ trong không gian. Yêu cầu chứng minh các đẳng thức liên quan đến vectơ trong không gian. Phương pháp giải then chốt là sử dụng tính chất của vectơ."
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian, cho năm điểm phân biệt A, B, C, D, E. Chứng minh rằng:\na) $\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CD}=\\overrightarrow{AE}-\\overrightarrow{DE}$ ;\nb) $\\overrightarrow{AB}+\\overrightarrow{DE}=\\overrightarrow{AE}-\\overrightarrow{BD}$ ;\nc) $\\overrightarrow{BC}+\\overrightarrow{DE}=\\overrightarrow{BE}-\\overrightarrow{CD}$ .",
+      "official_solution": "a) Ta có: $\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CD}=$ $\\overrightarrow{AC}$  + $\\overrightarrow{CD}$  = $\\overrightarrow{AD}$  = $\\overrightarrow{AE}+$ $\\overrightarrow{ED}$  = $\\overrightarrow{AE}-\\overrightarrow{DE}$ . Vậy $\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CD}=\\overrightarrow{AE}-\\overrightarrow{DE}$ .\nb) Ta có: $\\overrightarrow{AB}+\\overrightarrow{BD}=\\overrightarrow{AD}=\\overrightarrow{AE}+$ $\\overrightarrow{ED}$ ⇒ $\\overrightarrow{AB}+\\overrightarrow{BD}=\\overrightarrow{AE}+$ $\\overrightarrow{ED}$ ⇔  $\\overrightarrow{AB}-\\overrightarrow{ED}=\\overrightarrow{AE}-\\overrightarrow{BD}$ ⇔ $\\overrightarrow{AB}+\\overrightarrow{DE}=\\overrightarrow{AE}-\\overrightarrow{BD}$. Vậy ta có đpcm.\nc) Ta có: $\\overrightarrow{BC}+\\overrightarrow{CD}=\\overrightarrow{BD}=\\overrightarrow{BE}+$ $\\overrightarrow{ED}$ ⇒ $\\overrightarrow{BC}+\\overrightarrow{CD}=\\overrightarrow{BE}+$ $\\overrightarrow{ED}$ ⇔ $\\overrightarrow{BC}-\\overrightarrow{ED}=\\overrightarrow{BE}-\\overrightarrow{CD}$ ⇔ $\\overrightarrow{BC}+\\overrightarrow{DE}=\\overrightarrow{BE}-\\overrightarrow{CD}$. Vậy ta có đpcm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất của vectơ trong không gian.",
+      "final_answer": "$a)$ $\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CD}=\\overrightarrow{AE}-\\overrightarrow{DE}$; $b)$ $\\overrightarrow{AB}+\\overrightarrow{DE}=\\overrightarrow{AE}-\\overrightarrow{BD}$; $c)$ $\\overrightarrow{BC}+\\overrightarrow{DE}=\\overrightarrow{BE}-\\overrightarrow{CD}$.",
+      "strategy_steps": [
+        "Bước 1: Xác định các vectơ liên quan đến các điểm A, B, C, D, E.",
+        "Bước 2: Áp dụng các tính chất của vectơ để chứng minh từng đẳng thức."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Chứng minh tính chất vectơ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh ý a",
+              "expected_outcome": "$\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CD}=\\overrightarrow{AE}-\\overrightarrow{DE}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh ý b",
+              "expected_outcome": "$\\overrightarrow{AB}+\\overrightarrow{DE}=\\overrightarrow{AE}-\\overrightarrow{BD}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chứng minh ý c",
+              "expected_outcome": "$\\overrightarrow{BC}+\\overrightarrow{DE}=\\overrightarrow{BE}-\\overrightarrow{CD}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc xác định hướng của các vectơ.",
+        "Sử dụng sai các tính chất của vectơ.",
+        "Không phân biệt rõ các điểm trong không gian."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B06_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-5-trang-44-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 6: Vectơ trong không gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "tứ diện",
+        "vectơ",
+        "chứng minh",
+        "đại số vectơ"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 6: Vectơ trong không gian. Yêu cầu chứng minh các biểu thức vectơ liên quan đến tứ diện ABCD. Phương pháp giải then chốt là sử dụng tính chất của vectơ trong không gian."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ diện ABCD. Gọi E, F là các điểm lần lượt thuộc các cạnh AB, CD sao cho AE = \\frac{1}{3} AB và CF = \\frac{1}{3} CD. Chứng minh rằng:\na) \\overrightarrow{EF}=\\overrightarrow{AD}-\\frac{1}{3}\\overrightarrow{AB}-\\frac{2}{3}\\overrightarrow{CD} ;\nb) \\overrightarrow{EF}=\\overrightarrow{BC}+\\frac{2}{3}\\overrightarrow{AB}+\\frac{1}{3}\\overrightarrow{CD} ;\nc) \\overrightarrow{EF}=\\frac{1}{3}\\overrightarrow{AD}+\\frac{2}{3}\\overrightarrow{BC}+\\frac{1}{3}\\overrightarrow{AB}.",
+      "official_solution": "[Hình vẽ: ../sbt-toan-12-kn/images/bai-2-5-trang-44-sbt-toan-12-tap-1.PNG]\na) Ta có: \\overrightarrow{EF}=\\overrightarrow{EA}+\\overrightarrow{AD}+\\overrightarrow{DF}\n= -\\overrightarrow{AE}+\\overrightarrow{AD}-\\overrightarrow{FD}\n= \\overrightarrow{AD}-\\frac{1}{3}\\overrightarrow{AB}-\\frac{2}{3}\\overrightarrow{CD}.\nVậy \\overrightarrow{EF}=\\overrightarrow{AD}-\\frac{1}{3}\\overrightarrow{AB}-\\frac{2}{3}\\overrightarrow{CD}.\nb) Ta có: \\overrightarrow{EF}=\\overrightarrow{EB}+\\overrightarrow{BC}+\\overrightarrow{CF}\n= \\frac{2}{3}\\overrightarrow{AB}+\\overrightarrow{CB}+\\frac{1}{3}\\overrightarrow{CD}.\nVậy \\overrightarrow{EF}=\\overrightarrow{BC}+\\frac{2}{3}\\overrightarrow{AB}+\\frac{1}{3}\\overrightarrow{CD}.\nc) Từ câu a và b, ta có:\n3\\overrightarrow{EF}=\\overrightarrow{AD}-\\frac{1}{3}\\overrightarrow{AB}-\\frac{2}{3}\\overrightarrow{CD}+2\\frac{2}{3}\\overrightarrow{AB}+\\overrightarrow{CB}+\\frac{1}{3}\\overrightarrow{CD}\n= \\overrightarrow{AD}-\\frac{1}{3}\\overrightarrow{AB}-\\frac{2}{3}\\overrightarrow{CD}\n= \\overrightarrow{AD}+\\overrightarrow{AD}-\\frac{1}{3}\\overrightarrow{AB}-\\frac{2}{3}\\overrightarrow{CD}+\\left(-\\frac{2}{3}\\overrightarrow{CD}+\\frac{2}{3}\\overrightarrow{CD}\\right)+2\\overrightarrow{CB}\n= \\overrightarrow{AD}+2\\overrightarrow{CB}+\\overrightarrow{AB}\n\\Rightarrow \\overrightarrow{EF}=\\frac{1}{3}\\overrightarrow{AD}+\\frac{2}{3}\\overrightarrow{BC}+\\frac{1}{3}\\overrightarrow{AB}.\nVậy ta có đpcm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất của vectơ trong không gian và các phép toán với vectơ.",
+      "final_answer": "$a)$ \\overrightarrow{EF}=\\overrightarrow{AD}-\\frac{1}{3}\\overrightarrow{AB}-\\frac{2}{3}\\overrightarrow{CD}$; $b)$ \\overrightarrow{EF}=\\overrightarrow{BC}+\\frac{2}{3}\\overrightarrow{AB}+\\frac{1}{3}\\overrightarrow{CD}$; $c)$ \\overrightarrow{EF}=\\frac{1}{3}\\overrightarrow{AD}+\\frac{2}{3}\\overrightarrow{BC}+\\frac{1}{3}\\overrightarrow{AB}$.",
+      "strategy_steps": [
+        "Bước 1: Xác định các vectơ liên quan đến điểm E và F.",
+        "Bước 2: Sử dụng các tính chất của vectơ để chứng minh từng biểu thức.",
+        "Bước 3: Kết hợp các kết quả từ a) và b) để chứng minh c)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng tính chất của vectơ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh ý a",
+              "expected_outcome": "\\overrightarrow{EF}=\\overrightarrow{AD}-\\frac{1}{3}\\overrightarrow{AB}-\\frac{2}{3}\\overrightarrow{CD}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh ý b",
+              "expected_outcome": "\\overrightarrow{EF}=\\overrightarrow{BC}+\\frac{2}{3}\\overrightarrow{AB}+\\frac{1}{3}\\overrightarrow{CD}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chứng minh ý c",
+              "expected_outcome": "\\overrightarrow{EF}=\\frac{1}{3}\\overrightarrow{AD}+\\frac{2}{3}\\overrightarrow{BC}+\\frac{1}{3}\\overrightarrow{AB}",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc xác định vectơ từ các điểm.",
+        "Sử dụng sai các phép toán vectơ.",
+        "Không kết hợp đúng các kết quả từ các ý a) và b) để chứng minh c)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B06_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-6-trang-44-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 6: Vectơ trong không gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "tứ diện",
+        "trọng tâm",
+        "vectơ",
+        "chứng minh"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 6: Vectơ trong không gian. Yêu cầu chứng minh các đẳng thức liên quan đến vectơ EF và MN, CD. Phương pháp giải then chốt là sử dụng định lý Thales và tính chất của trọng tâm."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ diện ABCD. Gọi M, N lần lượt là trung điểm của các cạnh BC, BD. Gọi E, F lần lượt là trọng tâm của các tam giác ABC, ABD. Chứng minh rằng:\na) $\\overrightarrow{EF}=\\frac{2}{3}\\overrightarrow{MN}$ ;\nb) $\\overrightarrow{EF}=\\frac{1}{3}\\overrightarrow{CD}$ .",
+      "official_solution": "[Hình vẽ: ../sbt-toan-12-kn/images/bai-2-6-trang-44-sbt-toan-12-tap-1.PNG]\na) Xét tam giác AMN, ta có: AE = $\\frac{2}{3}$ AM, AF = $\\frac{2}{3}$ AN (E, F là trọng tâm tam giác ABC, ABD).\nTheo định lí Thales đảo suy EF // MN và EF = $\\frac{2}{3}$ MN.\nVì $\\overrightarrow{EF}$  và $\\overrightarrow{MN}$  cùng hướng nên $\\overrightarrow{EF}=\\frac{2}{3}\\overrightarrow{MN}$ .\nb) Xét tam giác BCD, có M, N là trung điểm CB, DB nên MN là đường trung bình của tam giác.\nTa có: MN // CD và MN = $\\frac{1}{2}$ CD.\n$\\overrightarrow{CD}$  và $\\overrightarrow{MN}$  cùng hướng nên $\\overrightarrow{MN}=\\frac{1}{2}\\overrightarrow{CD}$ .\nDo đó, $\\overrightarrow{EF}=\\frac{2}{3}\\overrightarrow{MN}=\\frac{2}{3}.\\frac{1}{2}\\overrightarrow{CD}=\\frac{1}{3}\\overrightarrow{CD}$ .\nVậy $\\overrightarrow{EF}=\\frac{1}{3}\\overrightarrow{CD}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất của trọng tâm và định lý Thales.",
+      "final_answer": "$a)$ $\\overrightarrow{EF}=\\frac{2}{3}\\overrightarrow{MN}$; $b)$ $\\overrightarrow{EF}=\\frac{1}{3}\\overrightarrow{CD}$.",
+      "strategy_steps": [
+        "Bước 1: Xét tam giác AMN để chứng minh ý a.",
+        "Bước 2: Sử dụng định lý Thales để kết luận về vectơ EF và MN.",
+        "Bước 3: Xét tam giác BCD để chứng minh ý b.",
+        "Bước 4: Kết hợp các kết quả để chứng minh mối quan hệ giữa EF và CD."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng định lý Thales và tính chất trọng tâm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh ý a",
+              "expected_outcome": "$\\overrightarrow{EF}=\\frac{2}{3}\\overrightarrow{MN}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh ý b",
+              "expected_outcome": "$\\overrightarrow{EF}=\\frac{1}{3}\\overrightarrow{CD}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các vectơ và không xác định đúng hướng.",
+        "Sử dụng sai định lý Thales hoặc không áp dụng đúng tính chất của trọng tâm."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B06_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-7-trang-44-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 6: Vectơ trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một tòa chung cư có chiều cao của các tầng như nhau. Một thang máy di chuyển từ tầng 10 lên tầng 26 của tòa nhà, sau đó di chuyển từ tầng 26 xuống tầng 18. Hãy cho biết mối liên hệ về phương, hướng, độ dài của các vectơ biểu diễn độ dịch chuyển của thang máy trong hai lần di chuyển đó, từ đó phát biểu một đẳng thức liên hệ giữa hai vectơ đó.",
+      "official_solution": "Gọi vectơ thể hiện độ dịch chuyển của thang máy từ tầng 10 lên tầng 26 là $\\overrightarrow{a}$. Gọi vectơ thể hiện độ dịch chuyển của thang máy từ tầng 26 xuống tầng 18 là $\\overrightarrow{b}$. Khi đó, $\\overrightarrow{a}$ và $\\overrightarrow{b}$ cùng phương và ngược hướng. Hơn nữa độ dài của $\\overrightarrow{a}$ bằng độ cao của 16 tầng, độ dài của $\\overrightarrow{b}$ bằng độ cao của 8 tầng, suy ra $\\overrightarrow{a}=2\\overrightarrow{b}$. Từ cách lập luận trên suy ra $\\overrightarrow{a}=-2\\overrightarrow{b}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ dịch chuyển của vectơ trong không gian.",
+      "final_answer": "$a)$ \\overrightarrow{a} = 2\\overrightarrow{b}; $b)$ \\overrightarrow{a} = -2\\overrightarrow{b}$.",
+      "strategy_steps": [
+        "Bước 1: Xác định vectơ độ dịch chuyển từ tầng 10 lên tầng 26.",
+        "Bước 2: Xác định vectơ độ dịch chuyển từ tầng 26 xuống tầng 18.",
+        "Bước 3: So sánh phương, hướng và độ dài của hai vectơ.",
+        "Bước 4: Phát biểu đẳng thức liên hệ giữa hai vectơ."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích vectơ độ dịch chuyển",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định vectơ \\overrightarrow{a}",
+              "expected_outcome": "$\\overrightarrow{a}$ được xác định chính xác.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định vectơ \\overrightarrow{b}",
+              "expected_outcome": "$\\overrightarrow{b}$ được xác định chính xác.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "So sánh phương và hướng của hai vectơ",
+              "expected_outcome": "Xác định được rằng $\\overrightarrow{a}$ và $\\overrightarrow{b}$ cùng phương và ngược hướng.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Phát biểu đẳng thức liên hệ",
+              "expected_outcome": "Đẳng thức $\\overrightarrow{a} = 2\\overrightarrow{b}$ và $\\overrightarrow{a} = -2\\overrightarrow{b}$ được phát biểu chính xác.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không xác định đúng độ dài của các vectơ.",
+        "Nhầm lẫn giữa phương và hướng của vectơ.",
+        "Không phát biểu đúng đẳng thức liên hệ giữa hai vectơ."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ",
+        "độ dịch chuyển",
+        "thang máy",
+        "phương",
+        "hướng",
+        "đẳng thức"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 6: Vectơ trong không gian. Yêu cầu chính của bài toán là xác định mối liên hệ giữa các vectơ độ dịch chuyển của thang máy. Phương pháp giải then chốt là phân tích vectơ độ dịch chuyển."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B06_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-8-trang-45-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 6: Vectơ trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ",
+        "trọng lực",
+        "phản lực",
+        "bàn cân"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 6: Vectơ trong không gian. Yêu cầu giải thích mối quan hệ giữa các vectơ phản lực và vectơ trọng lực. Phương pháp giải then chốt là phân tích vectơ."
+    },
+    "raw_data": {
+      "raw_problem": "Một chiếc bàn cân đối được đặt trên mặt sàn nằm ngang, mặt bàn song song với mặt sàn và ba chân bàn vuông góc với mặt sàn. Trọng lực tác dụng lên bàn (biểu thị bởi vectơ $\\overrightarrow{u}$ ) phân tán đều qua các chân bàn và tạo nên các phản lực từ mặt sàn lên các chân bàn (biểu thị bởi các vectơ $\\overrightarrow{x},\\overrightarrow{y},\\overrightarrow{z}$ ). Hãy giải thích vì sao $\\overrightarrow{x}=\\overrightarrow{y}=\\overrightarrow{z}=−\\frac{1}{3}\\overrightarrow{u}$. [Hình vẽ: ../sbt-toan-12-kn/images/bai-2-8-trang-45-sbt-toan-12-tap-1.PNG]",
+      "official_solution": "Các vectơ $\\overrightarrow{x},\\overrightarrow{y},\\overrightarrow{z}$  đôi một cùng phương vì giá của chúng đề vuông góc với mặt đất. Ba vectơ đó cùng hướng vì đều ngược hướng với trọng lực. Ba vectơ đó có độ lớn bằng nhau vì trọng lực phân tán đều qua ba chân bàn. Do đó $\\overrightarrow{x}=\\overrightarrow{y}=\\overrightarrow{z}$. Hai vectơ $\\overrightarrow{x}$  và $\\overrightarrow{u}$  cùng phương, ngược hướng và $\\overrightarrow{x}=\\frac{1}{3}\\overrightarrow{u}$  nên $\\overrightarrow{x}=−\\frac{1}{3}\\overrightarrow{u}$. Vậy $\\overrightarrow{x}=\\overrightarrow{y}=\\overrightarrow{z}=−\\frac{1}{3}\\overrightarrow{u}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa các vectơ phản lực và vectơ trọng lực.",
+      "final_answer": "$\\overrightarrow{x}=\\overrightarrow{y}=\\overrightarrow{z}=−\\frac{1}{3}\\overrightarrow{u}$",
+      "strategy_steps": [
+        "Bước 1: Xác định các vectơ phản lực và trọng lực.",
+        "Bước 2: Phân tích mối quan hệ giữa các vectơ này.",
+        "Bước 3: Kết luận về độ lớn và hướng của các vectơ phản lực."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích vectơ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải thích mối quan hệ giữa $\\overrightarrow{x}$ và $\\overrightarrow{u}$",
+              "expected_outcome": "$\\overrightarrow{x}=−\\frac{1}{3}\\overrightarrow{u}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh $\\overrightarrow{x}=\rightarrow{y}=\rightarrow{z}$",
+              "expected_outcome": "$\\overrightarrow{x}=\\overrightarrow{y}=\\overrightarrow{z}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nhận ra rằng các vectơ phản lực phải cùng phương.",
+        "Nhầm lẫn giữa hướng và độ lớn của các vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B06_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-9-trang-45-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 6: Vectơ trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ",
+        "hình hộp",
+        "biểu diễn vectơ",
+        "không gian"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 6: Vectơ trong không gian. Yêu cầu biểu diễn các vectơ qua ba vectơ đã cho. Phương pháp giải then chốt là sử dụng các phép toán vectơ."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình hộp ABCD.A ' B ' C ' D ' . Đặt $\\overrightarrow{AA^{'}}=\\overrightarrow{x}$ , $\\overrightarrow{AB}=\\overrightarrow{y}$ và $\\overrightarrow{AC}=\\overrightarrow{z}$ . Hãy biểu diễn các vectơ sau qua ba vectơ $\\overrightarrow{x},\\overrightarrow{y},\\overrightarrow{z}$ : a) $\\overrightarrow{AD}$ ; b) $\\overrightarrow{AC^{'}}$ ; c) $\\overrightarrow{BD^{'}}$ .",
+      "official_solution": "a) Ta có: $\\overrightarrow{AD}=\\overrightarrow{AC}−\\overrightarrow{AB}=\\overrightarrow{z}−\\overrightarrow{y}$ . b) Ta có: $\\overrightarrow{AC^{'}}=\\overrightarrow{AA^{'}}+\\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{x}+\\overrightarrow{y}+\\overrightarrow{z}−\\overrightarrow{y}=\\overrightarrow{x}+\\overrightarrow{z}$ . c) Ta có: $\\overrightarrow{BD^{'}}=\\overrightarrow{BA}+\\overrightarrow{BC}+\\overrightarrow{BB^{'}}=−\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AA^{'}}=−\\overrightarrow{y}+\\overrightarrow{z}−\\overrightarrow{y}+\\overrightarrow{x}=\\overrightarrow{x}−2\\overrightarrow{y}+\\overrightarrow{z}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Biểu diễn vectơ trong không gian bằng các vectơ cơ sở.",
+      "final_answer": "$a)$ $\\overrightarrow{AD}=\\overrightarrow{z}−\\overrightarrow{y}$; $b)$ $\\overrightarrow{AC^{'}}=\\overrightarrow{x}+\\overrightarrow{z}$; $c)$ $\\overrightarrow{BD^{'}}=\\overrightarrow{x}−2\\overrightarrow{y}+\\overrightarrow{z}$.",
+      "strategy_steps": [
+        "Bước 1: Xác định các vectơ cơ sở $\\overrightarrow{x}, \\overrightarrow{y}, \\overrightarrow{z}$.",
+        "Bước 2: Tính $\\overrightarrow{AD}$ bằng cách sử dụng $\\overrightarrow{AC}$ và $\\overrightarrow{AB}$.",
+        "Bước 3: Tính $\\overrightarrow{AC^{'}}$ bằng cách cộng các vectơ $\\overrightarrow{AA^{'}}$, $\\overrightarrow{AB}$ và $\\overrightarrow{AD}$.",
+        "Bước 4: Tính $\\overrightarrow{BD^{'}}$ bằng cách sử dụng các vectơ $\\overrightarrow{BA}$, $\\overrightarrow{BC}$ và $\\overrightarrow{BB^{'}}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Biểu diễn vectơ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính $\\overrightarrow{AD}$",
+              "expected_outcome": "$\\overrightarrow{AD}=\\overrightarrow{z}−\\overrightarrow{y}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính $\\overrightarrow{AC^{'}}$",
+              "expected_outcome": "$\\overrightarrow{AC^{'}}=\\overrightarrow{x}+\\overrightarrow{z}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính $\\overrightarrow{BD^{'}}$",
+              "expected_outcome": "$\\overrightarrow{BD^{'}}=\\overrightarrow{x}−2\\overrightarrow{y}+\\overrightarrow{z}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các vectơ cơ sở.",
+        "Sử dụng sai phép toán vectơ.",
+        "Quên dấu âm trong các phép tính."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B06_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-10-trang-45-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 6: Vectơ trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "hình bình hành",
+        "vectơ",
+        "chứng minh",
+        "không gian"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 6: Vectơ trong không gian. Yêu cầu chứng minh các đẳng thức liên quan đến vectơ trong không gian. Phương pháp giải then chốt là sử dụng tính chất của hình bình hành."
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian, cho hai hình bình hành ABCD và A ' B ' C ' D ' . Chứng minh rằng:\na) $\\overrightarrow{BB^{'}}+\\overrightarrow{DD^{'}}=\\overrightarrow{AB^{'}}+\\overrightarrow{AD^{'}}−\\overrightarrow{AB}−\\overrightarrow{AD}$ ;\nb) $\\overrightarrow{BB^{'}}+\\overrightarrow{DD^{'}}=\\overrightarrow{CC^{'}}$ .",
+      "official_solution": "a) Ta có: $\\overrightarrow{BB^{'}}=\\overrightarrow{AB^{'}}−\\overrightarrow{AB}$  và $\\overrightarrow{DD^{'}}=\\overrightarrow{AD^{'}}−\\overrightarrow{AD}$ .\nSuy ra $\\overrightarrow{BB^{'}}+\\overrightarrow{DD^{'}}=\\overrightarrow{AB^{'}}+\\overrightarrow{AD^{'}}−\\overrightarrow{AB}−\\overrightarrow{AD}$ .\nb) Vì tứ giác ABCD là hình bình hành nên $\\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AC}$ .\nVì tứ giác A ' B ' C ' D ' là hình bình hành nên $\\overrightarrow{AB^{'}}+\\overrightarrow{AD^{'}}=\\overrightarrow{AC^{'}}$ .\nKết hợp với câu a suy ra\n$\\overrightarrow{BB^{'}}+\\overrightarrow{DD^{'}}=\\overrightarrow{AB^{'}}+\\overrightarrow{AD^{'}}−\\overrightarrow{AB}−\\overrightarrow{AD}=\\overrightarrow{AC^{'}}−\\overrightarrow{AC}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất của hình bình hành trong không gian.",
+      "final_answer": "$a)$ $\\overrightarrow{BB^{'}}+\\overrightarrow{DD^{'}}=\\overrightarrow{AB^{'}}+\\overrightarrow{AD^{'}}−\\overrightarrow{AB}−\\overrightarrow{AD}$; $b)$ $\\overrightarrow{BB^{'}}+\\overrightarrow{DD^{'}}=\\overrightarrow{CC^{'}}$.",
+      "strategy_steps": [
+        "Bước 1: Sử dụng định nghĩa vectơ để biểu diễn các vectơ liên quan.",
+        "Bước 2: Áp dụng tính chất của hình bình hành để chứng minh các đẳng thức."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng tính chất hình bình hành",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh đẳng thức cho ý a",
+              "expected_outcome": "$\\overrightarrow{BB^{'}}+\\overrightarrow{DD^{'}}=\\overrightarrow{AB^{'}}+\\overrightarrow{AD^{'}}−\\overrightarrow{AB}−\\overrightarrow{AD}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh đẳng thức cho ý b",
+              "expected_outcome": "$\\overrightarrow{BB^{'}}+\\overrightarrow{DD^{'}}=\\overrightarrow{CC^{'}}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không sử dụng đúng tính chất của hình bình hành.",
+        "Nhầm lẫn trong việc biểu diễn các vectơ.",
+        "Bỏ sót các bước chứng minh cần thiết."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B06_011",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-11-trang-45-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 6: Vectơ trong không gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình lăng trụ đứng ABCD.A ' B ' C ' D ' . Biết rằng AA ' = 2 và tứ giác ABCD là hình thoi có AB = 1 và $\\vec{ABC}$  = 60°, hãy tính góc giữa các cặp vectơ sau và từ đó tính tích vô hướng của mỗi cặp vectơ đó: a) $\\overrightarrow{AB}$  và $\\overrightarrow{A^{'}D^{'}}$ ; b) $\\overrightarrow{AA^{'}}$  và $\\overrightarrow{BD}$ ; c) $\\overrightarrow{AB}$  và $\\overrightarrow{A^{'}C^{'}}$ .",
+      "official_solution": "a) Ta có: $\\overrightarrow{AB},\\overrightarrow{A^{'}D^{'}}=\\overrightarrow{AB},\\overrightarrow{AD}=\\vec{BAC}=180°−60°=120°$ . Do đó, $\\overrightarrow{AB}.\\overrightarrow{A^{'}D^{'}}=AB.A^{'}D^{'}.cos\\overrightarrow{AB},\\overrightarrow{A^{'}D^{'}}$  = 1.1. cos120° = $−\\frac{1}{2}$ b) Ta có: AA ' vuông góc với mặt phẳng (ABCD) nên $\\overrightarrow{AA^{'}},\\overrightarrow{BD}$  = 90° . Do đó, $\\overrightarrow{AA^{'}}.\\overrightarrow{BD}$  = AA ' .BD.cos90° = 0. c) Tam giác ABC có AB = BC = 1 và $\\vec{ABC}$  = 60° nên tam giác ABC đều. Do đó, $\\vec{BAC}$  = 60° và AC = 1. Ta có: $\\overrightarrow{AB},\\overrightarrow{A^{'}C^{'}}=\\overrightarrow{AB},\\overrightarrow{AC}=\\vec{BAC}$  = 60° và $\\overrightarrow{AB}.\\overrightarrow{A^{'}C^{'}}$  = AB.A ' C ' .cos60° = 1.1. $\\frac{1}{2}$  = $\\frac{1}{2}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tích vô hướng của hai vectơ và góc giữa chúng.",
+      "final_answer": "$a)$ -\\frac{1}{2}; $b)$ 0; $c)$ \\frac{1}{2}$",
+      "strategy_steps": [
+        "Bước 1: Tính góc giữa các cặp vectơ theo công thức góc giữa hai vectơ.",
+        "Bước 2: Tính tích vô hướng của các cặp vectơ dựa trên góc đã tính."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính góc và tích vô hướng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính góc giữa $\\overrightarrow{AB}$ và $\\overrightarrow{A^{'}D^{'}}$",
+              "expected_outcome": "120°",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tích vô hướng của $\\overrightarrow{AB}$ và $\\overrightarrow{A^{'}D^{'}}$",
+              "expected_outcome": "-\\frac{1}{2}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính góc giữa $\\overrightarrow{AA^{'}}$ và $\\overrightarrow{BD}$",
+              "expected_outcome": "90°",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính tích vô hướng của $\\overrightarrow{AA^{'}}$ và $\\overrightarrow{BD}$",
+              "expected_outcome": "0",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Tính góc giữa $\\overrightarrow{AB}$ và $\\overrightarrow{A^{'}C^{'}}$",
+              "expected_outcome": "60°",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Tính tích vô hướng của $\\overrightarrow{AB}$ và $\\overrightarrow{A^{'}C^{'}}$",
+              "expected_outcome": "\\frac{1}{2}",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các vectơ và không xác định đúng góc giữa chúng.",
+        "Tính sai tích vô hướng do nhầm lẫn trong công thức."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ",
+        "tích vô hướng",
+        "góc giữa vectơ",
+        "hình lăng trụ",
+        "hình thoi"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 6: Vectơ trong không gian. Yêu cầu chính của bài toán là tính góc và tích vô hướng của các cặp vectơ. Phương pháp giải then chốt là sử dụng công thức tính góc và tích vô hướng."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B06_012",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-12-trang-46-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 6: Vectơ trong không gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "vectơ",
+        "tích vô hướng",
+        "không gian",
+        "toán học"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 6: Vectơ trong không gian. Yêu cầu tính các tích vô hướng của hai vectơ trong không gian. Phương pháp giải then chốt là sử dụng công thức tích vô hướng và tính toán các biểu thức."
+    },
+    "raw_data": {
+      "raw_problem": "Trong không gian, cho hai vectơ $\\overrightarrow{a}$  và $\\overrightarrow{b}$  thỏa mãn $\\overrightarrow{a}$  = 1, $\\overrightarrow{b}$  = 2 và $\\overrightarrow{a},\\overrightarrow{b}$  = 45°. Tính các tích vô hướng sau:\na) $\\overrightarrow{a}+\\overrightarrow{b}^{2}$ ;\nb) $\\overrightarrow{a}+\\overrightarrow{b}.\\overrightarrow{a}−\\overrightarrow{b}$ ;\nc) $2\\overrightarrow{a}−\\overrightarrow{b}.\\overrightarrow{a}+3\\overrightarrow{b}$ .",
+      "official_solution": "a) Ta có: $\\overrightarrow{a}+\\overrightarrow{b}^{2}$  = $\\overrightarrow{a}^{2}+2\\overrightarrow{a}\\overrightarrow{b}+\\overrightarrow{b}^{2}$ = 1 ^{2} + 2 ^{2} + 2.1.2.cos45° = 5 + 2 \\sqrt{2} .\nb) Ta có: $\\overrightarrow{a}+\\overrightarrow{b}.\\overrightarrow{a}−\\overrightarrow{b}$ = $\\overrightarrow{a}^{2}−\\overrightarrow{b}^{2}$  = 1 ^{2} – 2 ^{2} = −3.\nc) Ta có: $2\\overrightarrow{a}−\\overrightarrow{b}.\\overrightarrow{a}+3\\overrightarrow{b}$  = $2\\overrightarrow{a}^{2}−3\\overrightarrow{b}^{2}+5\\overrightarrow{a}.\\overrightarrow{b}$  = 2.1 ^{2} – 3.2 ^{2} + 5.1.2.cos45° = −10 + 5 \\sqrt{2} ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tích vô hướng của hai vectơ trong không gian.",
+      "final_answer": "$a)$ $5 + 2 \\sqrt{2}$; $b)$ $-3$; $c)$ $-10 + 5 \\sqrt{2}$.",
+      "strategy_steps": [
+        "Bước 1: Tính tích vô hướng cho từng biểu thức.",
+        "Bước 2: Áp dụng công thức tích vô hướng và tính toán các giá trị cần thiết."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính tích vô hướng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính $\\overrightarrow{a}+\\overrightarrow{b}^{2}$",
+              "expected_outcome": "$5 + 2 \\sqrt{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính $\\overrightarrow{a}+\\overrightarrow{b}.\\overrightarrow{a}−\\overrightarrow{b}$",
+              "expected_outcome": "$-3$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính $2\\overrightarrow{a}−\\overrightarrow{b}.\\overrightarrow{a}+3\\overrightarrow{b}$",
+              "expected_outcome": "$-10 + 5 \\sqrt{2}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc áp dụng công thức tích vô hướng.",
+        "Tính toán sai các giá trị của vectơ.",
+        "Quên tính các hệ số trong biểu thức."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B06_013",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-13-trang-46-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 6: Vectơ trong không gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "tứ diện",
+        "trung điểm",
+        "vectơ",
+        "giao điểm",
+        "hình bình hành"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 6: Vectơ trong không gian. Yêu cầu chứng minh rằng tổng các vectơ từ G đến các đỉnh của tứ diện bằng vectơ không. Phương pháp giải then chốt là sử dụng tính chất của hình bình hành và vectơ."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ diện ABCD. Gọi M, N, P, Q lần lượt là trung điểm của các cạnh AB, BC, CD, DA. Gọi G là giao điểm của MP và NQ. Chứng minh rằng $\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}+\\overrightarrow{GD}=\\overrightarrow{0}.$",
+      "official_solution": "[Hình vẽ: ../sbt-toan-12-kn/images/bai-2-13-trang-46-sbt-toan-12-tap-1.PNG] Vì MN là đường trung bình của tam giác ABC nên MN // AC và MN = $\\frac{1}{2}$ AC. Vì PQ là đường trung bình của tam giác ADC nên NP // AC và NP = $\\frac{1}{2}$ AC. Do dó, MN //AC và MNPQ là hình bình hành. Theo đề bài, G là giao điểm của MNPQ là hình bình hành và G là giao điểm MP và NQ nên G là trung điểm của mỗi đoạn thẳng đó. Ta có: $\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}+\\overrightarrow{GD}$ = $2\\overrightarrow{GM}+2\\overrightarrow{GP}$ = 2 $\\overrightarrow{GM}+\\overrightarrow{GP}$ = 2. $\\overrightarrow{0}$ = $\\overrightarrow{0}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính chất của hình bình hành và vectơ.",
+      "final_answer": "$a)$ \\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} + \\overrightarrow{GD} = \\overrightarrow{0}$.",
+      "strategy_steps": [
+        "Bước 1: Xác định các trung điểm M, N, P, Q của các cạnh tứ diện.",
+        "Bước 2: Chứng minh MN và PQ là các đường trung bình và là hình bình hành.",
+        "Bước 3: Sử dụng tính chất của hình bình hành để chứng minh tổng các vectơ từ G đến các đỉnh bằng vectơ không."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng tính chất hình bình hành",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh MN // AC và MN = \\frac{1}{2} AC",
+              "expected_outcome": "MN // AC và MN = \\frac{1}{2} AC.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Chứng minh PQ // AC và PQ = \\frac{1}{2} AC",
+              "expected_outcome": "PQ // AC và PQ = \\frac{1}{2} AC.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Chứng minh G là trung điểm của MP và NQ",
+              "expected_outcome": "G là trung điểm của MP và NQ.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính tổng các vectơ từ G đến các đỉnh",
+              "expected_outcome": "\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} + \\overrightarrow{GD} = \\overrightarrow{0}",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không xác định đúng các trung điểm.",
+        "Nhầm lẫn trong việc áp dụng tính chất của hình bình hành.",
+        "Tính toán sai khi cộng các vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B06_014",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-14-trang-46-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 6: Vectơ trong không gian",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "tích vô hướng",
+        "vectơ",
+        "hình lập phương",
+        "độ dài cạnh"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 6: Vectơ trong không gian. Yêu cầu tính các tích vô hướng của các vectơ trong hình lập phương. Phương pháp giải then chốt là sử dụng tính chất vuông góc và công thức tích vô hướng."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình lập phương ABCD.A'B'C'D' có độ dài các cạnh bằng a. Tính các tích vô hướng sau theo a:\n\na) $\\overrightarrow{AC}.\\overrightarrow{B^{'}D^{'}}$ ;\nb) $\\overrightarrow{BD}.\\overrightarrow{B^{'}C^{'}}$ ;\nc) $\\overrightarrow{A^{'}B^{'}}.\\overrightarrow{AC^{'}}$ .",
+      "official_solution": "a) Do hai vectơ $\\overrightarrow{AC}$  và $\\overrightarrow{B^{'}D^{'}}$  vuông góc với nhau nên $\\overrightarrow{AC}.\\overrightarrow{B^{'}D^{'}}$  = 0\nb) Ta có: $\\overrightarrow{BD}.\\overrightarrow{B^{'}C^{'}}$  = $\\overrightarrow{BD}.\\overrightarrow{BC}$  = $BD.BD.cos45° = a.a \\sqrt{2} .cos45° = a ^{2} $.\nc) Ta có: $\\overrightarrow{A^{'}B^{'}}.\\overrightarrow{AC^{'}}$  = $\\overrightarrow{AB}.\\overrightarrow{AC^{'}}$ = $\\overrightarrow{AB}.\\overrightarrow{AA^{'}}+\\overrightarrow{AC}$ = $\\overrightarrow{AB}.\\overrightarrow{AA^{'}}+\\overrightarrow{AB}.\\overrightarrow{AC}$ = 0 + $AB.AC.cos45° = a.a \\sqrt{2} . \\frac{\\sqrt{2}}{2}  = a ^{2} $."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tích vô hướng của hai vectơ",
+      "final_answer": "$a)$ 0; $b)$ a^{2}; $c)$ a^{2}.",
+      "strategy_steps": [
+        "Bước 1: Xác định các vectơ cần tính tích vô hướng.",
+        "Bước 2: Áp dụng tính chất vuông góc cho ý a.",
+        "Bước 3: Tính tích vô hướng cho ý b bằng công thức.",
+        "Bước 4: Sử dụng công thức cho ý c và tính toán."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính tích vô hướng của vectơ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "0",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "a^{2}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "a^{2}",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các vectơ vuông góc và không vuông góc.",
+        "Sử dụng sai công thức tính tích vô hướng.",
+        "Quên tính toán các góc giữa các vectơ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C02_B06_015",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-2-15-trang-46-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 2: Vectơ và hệ tọa độ trong không gian",
+      "sub_topic": "Bài 6: Vectơ trong không gian",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp S.ABC có SA = SB = SC và $\\vec{ASB} = \\vec{BSC} = \\vec{CSA}$. Chứng minh rằng $\\overrightarrow{SA}.\\overrightarrow{BC} = \\overrightarrow{SB}.\\overrightarrow{AC} = \\overrightarrow{SC}.\\overrightarrow{AB} = 0$.",
+      "official_solution": "[Hình vẽ: ../sbt-toan-12-kn/images/bai-2-15-trang-46-sbt-toan-12-tap-1.PNG] Ta có: $\\overrightarrow{SA}.\\overrightarrow{BC} = \\overrightarrow{SA}\\overrightarrow{SC} - \\overrightarrow{SB} = \\overrightarrow{SA}.\\overrightarrow{SC} - \\overrightarrow{SA}.\\overrightarrow{SB} = SA.SC.cos \\vec{ASC} - SA.SB.cos \\vec{ASB} = 0.$ $\\overrightarrow{SB}.\\overrightarrow{AC} = \\overrightarrow{SB}\\overrightarrow{SC} - \\overrightarrow{SA} = \\overrightarrow{SB}.\\overrightarrow{SC} - \\overrightarrow{SA}.\\overrightarrow{SB} = SC.SB.cos \\vec{BSC} - SA.SB.cos \\vec{ASB} = 0.$ $\\overrightarrow{SC}.\\overrightarrow{AB} = \\overrightarrow{SC}\\overrightarrow{SB} - \\overrightarrow{SA} = \\overrightarrow{SB}.\\overrightarrow{SC} - \\overrightarrow{SA}.\\overrightarrow{SC} = SC.SB.cos \\vec{BSC} - SA.SC.cos \\vec{ASC} = 0.$ Vậy $\\overrightarrow{SA}.\\overrightarrow{BC} = \\overrightarrow{SB}.\\overrightarrow{AC} = \\overrightarrow{SC}.\\overrightarrow{AB} = 0$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tích vô hướng của hai vectơ.",
+      "final_answer": "$a)$ \\overrightarrow{SA}.\\overrightarrow{BC} = 0; $b)$ \\overrightarrow{SB}.\\overrightarrow{AC} = 0; $c)$ \\overrightarrow{SC}.\\overrightarrow{AB} = 0$.",
+      "strategy_steps": [
+        "Bước 1: Tính $\\overrightarrow{SA}.\\overrightarrow{BC}$ và chứng minh nó bằng 0.",
+        "Bước 2: Tính $\\overrightarrow{SB}.\\overrightarrow{AC}$ và chứng minh nó bằng 0.",
+        "Bước 3: Tính $\\overrightarrow{SC}.\\overrightarrow{AB}$ và chứng minh nó bằng 0."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng tính chất của tích vô hướng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a: Tính $\\overrightarrow{SA}.\\overrightarrow{BC}$",
+              "expected_outcome": "$\\overrightarrow{SA}.\\overrightarrow{BC} = 0$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b: Tính $\\overrightarrow{SB}.\\overrightarrow{AC}$",
+              "expected_outcome": "$\\overrightarrow{SB}.\\overrightarrow{AC} = 0$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c: Tính $\\overrightarrow{SC}.\\overrightarrow{AB}$",
+              "expected_outcome": "$\\overrightarrow{SC}.\\overrightarrow{AB} = 0$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính tích vô hướng.",
+        "Không sử dụng đúng công thức cos trong tính toán.",
+        "Bỏ sót các điều kiện của bài toán."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "hình chóp",
+        "tích vô hướng",
+        "vectơ",
+        "chứng minh"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 6: Vectơ trong không gian. Yêu cầu chứng minh các tích vô hướng bằng 0. Phương pháp giải then chốt là sử dụng tính chất của tích vô hướng."
+    }
+  }
+]

@@ -1,0 +1,604 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B22_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 22: Ba đường conic",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-28-trang-46-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Ba đường conic",
+        "Xác định các yếu tố tiêu điểm ",
+        "ba đường conic",
+        "elip",
+        "hypebol",
+        "parabol"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 22: Ba đường conic. Đề bài: Cho elip (E) có phương trình x^2/36 + y^2/16 = 1. Tìm tiêu điểm và tiêu cự của elip.. Khái niệm/Phương pháp: Xác định các yếu tố tiêu điểm và tiêu cự của elip từ phương trình chính tắc $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$."
+    },
+    "raw_data": {
+      "raw_problem": "Cho elip (E) có phương trình x^2/36 + y^2/16 = 1. Tìm tiêu điểm và tiêu cự của elip.",
+      "official_solution": "Dựa vào phương trình chính tắc của (E): x^2/36 + y^2/16 = 1, ta có:\na^2 = 36 ⇒ a = 6;\nb^2 = 16 ⇒ b = 4.\nSuy ra c = √(a^2 – b^2) = √(36 – 16) = √20 = 2√5.\nVậy elip có hai tiêu điểm là F_1(–2√5; 0), F_2(2√5; 0) và tiêu cự là 2c = 4√5."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định các yếu tố tiêu điểm và tiêu cự của elip từ phương trình chính tắc $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$",
+      "final_answer": "Hai tiêu điểm $F_1(-2\\sqrt{5}; 0)$, $F_2(2\\sqrt{5}; 0)$; Tiêu cự $2c = 4\\sqrt{5}$",
+      "strategy_steps": [
+        "Xác định $a^2 = 36$ và $b^2 = 16$ từ phương trình chính tắc",
+        "Tính $c = \\sqrt{a^2 - b^2}$",
+        "Xác định tọa độ hai tiêu điểm $(\\pm c; 0)$ và tiêu cự $2c$"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng hệ thức liên hệ của elip c^2 = a^2 - b^2",
+          "checkpoints": [
+            {
+              "step_description": "Xác định a = 6, b = 4 và tính đúng c = 2√5",
+              "sub_points": 0.5
+            },
+            {
+              "step_description": "Kết luận đúng hai tiêu điểm F_1(-2√5; 0), F_2(2√5; 0) và tiêu cự 2c = 4√5",
+              "sub_points": 0.5
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm công thức tính c của elip với hypebol (nhầm dấu giữa a^2 và b^2)",
+        "Nhầm tiêu cự là c thay vì 2c"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B22_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 22: Ba đường conic",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-29-trang-46-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Ba đường conic",
+        "Xác định tiêu điểm và tiêu cự ",
+        "ba đường conic",
+        "elip",
+        "hypebol",
+        "parabol"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 22: Ba đường conic. Đề bài: Cho hypebol (H) có phương trình x^2/16 – y^2/20 = 1. Tìm tiêu điểm và tiêu cự của hypebol.. Khái niệm/Phương pháp: Xác định tiêu điểm và tiêu cự của hypebol từ phương trình chính tắc $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hypebol (H) có phương trình x^2/16 – y^2/20 = 1. Tìm tiêu điểm và tiêu cự của hypebol.",
+      "official_solution": "Dựa vào phương trình chính tắc của (H): x^2/16 – y^2/20 = 1, ta có:\na^2 = 16 ⇒ a = 4;\nb^2 = 20 ⇒ b = √20 = 2√5.\nSuy ra c = √(a^2 + b^2) = √(16 + 20) = √36 = 6.\nVậy hypebol (H) có hai tiêu điểm là F_1(–6; 0), F_2(6; 0) và tiêu cự là 2c = 12."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định tiêu điểm và tiêu cự của hypebol từ phương trình chính tắc $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$",
+      "final_answer": "Hai tiêu điểm $F_1(-6; 0)$, $F_2(6; 0)$; Tiêu cự $2c = 12$",
+      "strategy_steps": [
+        "Xác định $a^2 = 16$ và $b^2 = 20$ từ phương trình chính tắc",
+        "Tính $c = \\sqrt{a^2 + b^2}$",
+        "Xác định tọa độ hai tiêu điểm $(\\pm c; 0)$ và tiêu cự $2c$"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng hệ thức liên hệ của hypebol c^2 = a^2 + b^2",
+          "checkpoints": [
+            {
+              "step_description": "Xác định a^2 = 16, b^2 = 20 và tính đúng c = 6",
+              "sub_points": 0.5
+            },
+            {
+              "step_description": "Kết luận hai tiêu điểm F_1(-6; 0), F_2(6; 0) và tiêu cự 2c = 12",
+              "sub_points": 0.5
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn công thức c^2 = a^2 + b^2 của hypebol thành c^2 = a^2 - b^2 của elip"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B22_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 22: Ba đường conic",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-30-trang-46-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Ba đường conic",
+        "Xác định tiêu điểm và phương t",
+        "ba đường conic",
+        "elip",
+        "hypebol",
+        "parabol"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 22: Ba đường conic. Đề bài: Cho parabol (P) có phương trình y^2 = 4x. Tìm tiêu điểm và đường chuẩn của parabol.. Khái niệm/Phương pháp: Xác định tiêu điểm và phương trình đường chuẩn của parabol từ phương trình chính tắc $y^2 = 2px$."
+    },
+    "raw_data": {
+      "raw_problem": "Cho parabol (P) có phương trình y^2 = 4x. Tìm tiêu điểm và đường chuẩn của parabol.",
+      "official_solution": "Dựa vào phương trình chính tắc của (P): y^2 = 4x, ta có:\n2p = 4 ⇔ p = 2 ⇒ p/2 = 1.\nVậy parabol (P) có tiêu điểm là F(1; 0) và đường chuẩn là Δ: x = –1 (hay x + 1 = 0)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định tiêu điểm và phương trình đường chuẩn của parabol từ phương trình chính tắc $y^2 = 2px$",
+      "final_answer": "Tiêu điểm $F(1; 0)$; Đường chuẩn $\\Delta: x = -1$ (hay $x + 1 = 0$)",
+      "strategy_steps": [
+        "Đồng nhất $2px = 4x$ để tìm tham số tiêu $p$",
+        "Tính $p/2$",
+        "Viết tọa độ tiêu điểm $F(p/2; 0)$ và phương trình đường chuẩn $\\Delta: x = -p/2$"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng công thức chính tắc của parabol",
+          "checkpoints": [
+            {
+              "step_description": "Tìm được p = 2 và p/2 = 1",
+              "sub_points": 0.5
+            },
+            {
+              "step_description": "Kết luận đúng tiêu điểm F(1; 0) và đường chuẩn x = -1",
+              "sub_points": 0.5
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn 2p = 4 thành p = 4",
+        "Nhầm dấu phương trình đường chuẩn x = p/2 thay vì x = -p/2"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B22_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 22: Ba đường conic",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-31-trang-46-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Ba đường conic",
+        "Lập phương trình chính tắc của",
+        "ba đường conic",
+        "elip",
+        "hypebol",
+        "parabol"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 22: Ba đường conic. Đề bài: Viết phương trình chính tắc của elip (E), biết (E) đi qua điểm A(6; 0) và có tiêu cự bằng 8.. Khái niệm/Phương pháp: Lập phương trình chính tắc của elip khi biết một đỉnh và tiêu cự."
+    },
+    "raw_data": {
+      "raw_problem": "Viết phương trình chính tắc của elip (E), biết (E) đi qua điểm A(6; 0) và có tiêu cự bằng 8.",
+      "official_solution": "Phương trình chính tắc của (E) có dạng x^2/a^2 + y^2/b^2 = 1 (a > b > 0).\nVì (E) đi qua điểm A(6; 0) nên: 6^2/a^2 + 0^2/b^2 = 1 ⇔ a^2 = 36 ⇒ a = 6.\nDo (E) có tiêu cự bằng 8 nên 2c = 8 ⇒ c = 4.\nSuy ra b^2 = a^2 – c^2 = 6^2 – 4^2 = 36 – 16 = 20.\nVậy phương trình chính tắc của elip (E) là: x^2/36 + y^2/20 = 1."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lập phương trình chính tắc của elip khi biết một đỉnh và tiêu cự",
+      "final_answer": "$\\frac{x^2}{36} + \\frac{y^2}{20} = 1$",
+      "strategy_steps": [
+        "Gọi dạng phương trình chính tắc $x^2/a^2 + y^2/b^2 = 1$",
+        "Thay tọa độ điểm A(6; 0) tìm $a^2$",
+        "Từ tiêu cự $2c = 8$ suy ra $c = 4$",
+        "Tính $b^2 = a^2 - c^2$ và viết phương trình chính tắc"
+      ],
+      "methods": [
+        {
+          "method_name": "Xác định các hệ số của elip từ giả thiết",
+          "checkpoints": [
+            {
+              "step_description": "Xác định a = 6 và a^2 = 36",
+              "sub_points": 0.35
+            },
+            {
+              "step_description": "Tìm c = 4 và tính đúng b^2 = 36 - 16 = 20",
+              "sub_points": 0.35
+            },
+            {
+              "step_description": "Viết đúng phương trình chính tắc x^2/36 + y^2/20 = 1",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm tiêu cự 2c = 8 thành c = 8",
+        "Tính sai b^2 = a^2 + c^2 thay vì a^2 - c^2"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B22_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 22: Ba đường conic",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-32-trang-46-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Ba đường conic",
+        "Lập phương trình chính tắc của",
+        "ba đường conic",
+        "elip",
+        "hypebol",
+        "parabol"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 22: Ba đường conic. Đề bài: Viết phương trình chính tắc của hypebol (H), biết (H) đi qua điểm M(3√2; –4) và có một tiêu điểm là F_2(5; 0).. Khái niệm/Phương pháp: Lập phương trình chính tắc của hypebol khi biết tiêu điểm và một điểm thuộc hypebol."
+    },
+    "raw_data": {
+      "raw_problem": "Viết phương trình chính tắc của hypebol (H), biết (H) đi qua điểm M(3√2; –4) và có một tiêu điểm là F_2(5; 0).",
+      "official_solution": "Phương trình chính tắc của (H) có dạng: x^2/a^2 – y^2/b^2 = 1 (a, b > 0).\nDo (H) có tiêu điểm F_2(5; 0) nên c = 5 ⇒ a^2 + b^2 = c^2 = 25 ⇔ a^2 = 25 – b^2.\nVì (H) đi qua M(3√2; –4) nên:\n(3√2)^2 / a^2 – (–4)^2 / b^2 = 1 ⇔ 18/a^2 – 16/b^2 = 1 (1).\nĐặt t = b^2 (0 < t < 25), ta có a^2 = 25 – t. Thay vào (1):\n18 / (25 – t) – 16 / t = 1 ⇔ 18t – 16(25 – t) = t(25 – t)\n⇔ 18t – 400 + 16t = 25t – t^2 ⇔ t^2 + 9t – 400 = 0\n⇔ t = 16 (thỏa mãn) hoặc t = –25 (loại).\nVới t = 16 ⇒ b^2 = 16, suy ra a^2 = 25 – 16 = 9.\nVậy phương trình chính tắc của hypebol (H) là: x^2/9 – y^2/16 = 1."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lập phương trình chính tắc của hypebol khi biết tiêu điểm và một điểm thuộc hypebol",
+      "final_answer": "$\\frac{x^2}{9} - \\frac{y^2}{16} = 1$",
+      "strategy_steps": [
+        "Từ tiêu điểm F_2(5; 0) suy ra $c = 5$ và mối liên hệ $a^2 = 25 - b^2$",
+        "Thay tọa độ điểm M vào phương trình chính tắc, lập phương trình ẩn $t = b^2$",
+        "Giải phương trình bậc hai tìm t dương thỏa mãn $t < 25$",
+        "Suy ra $a^2, b^2$ và kết luận phương trình chính tắc"
+      ],
+      "methods": [
+        {
+          "method_name": "Quy về phương trình bậc hai theo ẩn b^2",
+          "checkpoints": [
+            {
+              "step_description": "Xác định c = 5 và mối quan hệ a^2 + b^2 = 25",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Thay tọa độ M lập phương trình 18/(25 - t) - 16/t = 1 và quy đồng ra t^2 + 9t - 400 = 0",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Giải ra t = b^2 = 16, a^2 = 9 và kết luận x^2/9 - y^2/16 = 1",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm mối liên hệ của hypebol thành a^2 - b^2 = c^2",
+        "Quy đồng sai biểu thức dẫn đến phương trình bậc hai sai nghiệm"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B22_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 22: Ba đường conic",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-33-trang-46-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Ba đường conic",
+        "Lập phương trình chính tắc của",
+        "ba đường conic",
+        "elip",
+        "hypebol",
+        "parabol"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 22: Ba đường conic. Đề bài: Viết phương trình chính tắc của parabol (P), biết rằng (P) có đường chuẩn là đường thẳng Δ: x + 4 = 0. Tìm toạ độ điểm M thuộc (P) sao cho khoảng cách. Khái niệm/Phương pháp: Lập phương trình chính tắc của parabol từ đường chuẩn và áp dụng tính chất $MF = d(M, \\Delta)$."
+    },
+    "raw_data": {
+      "raw_problem": "Viết phương trình chính tắc của parabol (P), biết rằng (P) có đường chuẩn là đường thẳng Δ: x + 4 = 0. Tìm toạ độ điểm M thuộc (P) sao cho khoảng cách từ M đến tiêu điểm của (P) bằng 5.",
+      "official_solution": "Phương trình chính tắc của (P) có dạng y^2 = 2px (p > 0).\nĐường chuẩn của (P) là Δ: x + 4 = 0 ⇔ x = –4 ⇔ –p/2 = –4 ⇔ p = 8.\nVậy phương trình chính tắc của (P) là: y^2 = 16x.\nTiêu điểm của (P) là F(4; 0).\nGọi M(x_0; y_0) thuộc (P). Theo định nghĩa parabol, khoảng cách từ M đến tiêu điểm bằng khoảng cách từ M đến đường chuẩn Δ:\nMF = d(M, Δ) = |x_0 + 4|.\nTheo đề bài MF = 5 ⇔ |x_0 + 4| = 5.\n- TH1: x_0 + 4 = 5 ⇔ x_0 = 1.\n- TH2: x_0 + 4 = –5 ⇔ x_0 = –9.\nVì M thuộc parabol y^2 = 16x nên x_0 ≥ 0, do đó loại x_0 = –9.\nVới x_0 = 1, ta có y_0^2 = 16.1 = 16 ⇔ y_0 = ±4.\nVậy có hai điểm M thỏa mãn là M(1; 4) và M(1; –4)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Lập phương trình chính tắc của parabol từ đường chuẩn và áp dụng tính chất $MF = d(M, \\Delta)$",
+      "final_answer": "Phương trình chính tắc: $y^2 = 16x$; Tọa độ điểm $M$: $M_1(1; 4)$ và $M_2(1; -4)$",
+      "strategy_steps": [
+        "Từ phương trình đường chuẩn $x = -4$ suy ra $p = 8$ và lập phương trình chính tắc $y^2 = 16x$",
+        "Sử dụng định nghĩa parabol $MF = d(M, \\Delta)$ để thiết lập phương trình $|x_0 + 4| = 5$",
+        "Giải tìm hoành độ $x_0$, loại nghiệm âm vì $x_0 \\ge 0$",
+        "Thay vào phương trình tìm $y_0$ và kết luận tọa độ điểm M"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng định nghĩa và tính chất bán kính qua tiêu của parabol",
+          "checkpoints": [
+            {
+              "step_description": "Xác định p = 8 và lập đúng phương trình y^2 = 16x",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Thiết lập MF = |x_0 + 4| = 5, giải ra x_0 = 1 (loại x_0 = -9)",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Tính y_0 = ±4 và kết luận hai điểm M(1; 4) và M(1; -4)",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không loại nghiệm x_0 = -9 dẫn đến bế tắc khi tính y^2 = -144",
+        "Quên dấu ± khi giải phương trình y_0^2 = 16"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B22_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 22: Ba đường conic",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-34-trang-46-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Ba đường conic",
+        "Tương giao giữa đường thẳng và",
+        "ba đường conic",
+        "elip",
+        "hypebol",
+        "parabol"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 22: Ba đường conic. Đề bài: Cho parabol (P) có phương trình là y^2 = 16x. Gọi Δ là đường thẳng bất kì đi qua tiêu điểm F của (P) và không trùng với trục hoành. Chứng minh rằng Δ . Khái niệm/Phương pháp: Tương giao giữa đường thẳng và parabol, sử dụng định lí Viète để chứng minh tích khoảng cách không đổi."
+    },
+    "raw_data": {
+      "raw_problem": "Cho parabol (P) có phương trình là y^2 = 16x. Gọi Δ là đường thẳng bất kì đi qua tiêu điểm F của (P) và không trùng với trục hoành. Chứng minh rằng Δ luôn cắt (P) tại hai điểm phân biệt A, B, đồng thời tích các khoảng cách từ A và B đến trục hoành không đổi.",
+      "official_solution": "Parabol (P): y^2 = 16x có 2p = 16 ⇒ p = 8 ⇒ p/2 = 4. Tiêu điểm là F(4; 0).\nGọi VTCP của đường thẳng Δ là u = (a; b). Vì Δ không trùng với trục hoành nên b ≠ 0.\nPhương trình tham số của Δ đi qua F(4; 0) là:\n{ x = 4 + at\n{ y = bt\nTọa độ giao điểm của Δ và (P) là nghiệm của phương trình:\n(bt)^2 = 16(4 + at) ⇔ b^2 t^2 – 16at – 64 = 0 (1).\nPhương trình (1) có Δ' = (–8a)^2 – b^2.(–64) = 64a^2 + 64b^2 = 64(a^2 + b^2).\nVì b ≠ 0 nên a^2 + b^2 > 0 ⇒ Δ' > 0, do đó phương trình (1) luôn có hai nghiệm phân biệt t_1, t_2.\nSuy ra Δ luôn cắt (P) tại hai điểm phân biệt A(4 + at_1; bt_1) và B(4 + at_2; bt_2).\nKhoảng cách từ A và B đến trục hoành lần lượt là d(A, Ox) = |y_A| = |bt_1| và d(B, Ox) = |y_B| = |bt_2|.\nTích các khoảng cách là:\nd(A, Ox) . d(B, Ox) = |bt_1 . bt_2| = b^2 |t_1 t_2|.\nTheo định lí Viète đối với phương trình (1): t_1 t_2 = –64 / b^2.\nDo đó: d(A, Ox) . d(B, Ox) = b^2 . |–64 / b^2| = b^2 . (64 / b^2) = 64 (không đổi).\nVậy tích các khoảng cách từ A và B đến trục hoành là hằng số bằng 64."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tương giao giữa đường thẳng và parabol, sử dụng định lí Viète để chứng minh tích khoảng cách không đổi",
+      "final_answer": "Đã chứng minh $\\Delta$ luôn cắt $(P)$ tại hai điểm phân biệt và tích khoảng cách $d(A, Ox) \\cdot d(B, Ox) = 64$ không đổi",
+      "strategy_steps": [
+        "Xác định tiêu điểm F(4; 0) và viết phương trình tham số của đường thẳng $\\Delta$ qua F với VTCP $(a; b)$ ($b \\ne 0$)",
+        "Thiết lập phương trình hoành độ/tung độ giao điểm: $b^2 t^2 - 16at - 64 = 0$",
+        "Chứng minh $\\Delta' = 64(a^2 + b^2) > 0$ với mọi $b \\ne 0$ để suy ra luôn có hai giao điểm phân biệt",
+        "Tính tích khoảng cách đến Ox bằng $b^2 |t_1 t_2|$, dùng định lí Viète chỉ ra tích bằng 64 không phụ thuộc vào $\\Delta$"
+      ],
+      "methods": [
+        {
+          "method_name": "Phương pháp tọa độ kết hợp định lí Viète",
+          "checkpoints": [
+            {
+              "step_description": "Xác định F(4; 0), lập phương trình tham số Δ và phương trình tương giao b^2 t^2 - 16at - 64 = 0",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Chứng minh Δ' = 64(a^2 + b^2) > 0 với b ≠ 0 nên luôn có hai giao điểm phân biệt",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Áp dụng định lí Viète t_1 t_2 = -64/b^2, tính tích khoảng cách = 64 không đổi",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên điều kiện b khác 0 khi đường thẳng không trùng trục Ox",
+        "Bỏ quên dấu giá trị tuyệt đối khi tính khoảng cách từ điểm đến trục Ox"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B22_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 22: Ba đường conic",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-35-trang-46-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Ba đường conic",
+        "Ứng dụng phương trình elip tro",
+        "ba đường conic",
+        "elip",
+        "hypebol",
+        "parabol"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 22: Ba đường conic. Đề bài: Một người kĩ sư thiết kế một đường hầm một chiều có mặt cắt là một nửa hình elip, chiều rộng của hầm là 12 m, khoảng cách từ điểm cao nhất của elip so. Khái niệm/Phương pháp: Ứng dụng phương trình elip trong bài toán thực tế thiết kế đường hầm."
+    },
+    "raw_data": {
+      "raw_problem": "Một người kĩ sư thiết kế một đường hầm một chiều có mặt cắt là một nửa hình elip, chiều rộng của hầm là 12 m, khoảng cách từ điểm cao nhất của elip so với mặt đường là 3 m. Người kĩ sư này muốn đưa ra cảnh báo cho các loại xe có thể đi qua hầm. Biết rằng những loại xe tải có chiều cao 2,8 m thì có chiều rộng không quá 3 m. Hỏi chiếc xe tải có chiều cao 2,8 m có thể đi qua hầm được không?",
+      "official_solution": "Gắn hệ trục tọa độ Oxy sao cho mặt đường trùng với trục Ox, điểm cao nhất của hầm nằm trên trục Oy.\nPhương trình chính tắc của elip (E) có dạng: x^2/a^2 + y^2/b^2 = 1 (a > b > 0).\nChiều rộng của hầm là 12 m nên độ dài trục lớn là 2a = 12 ⇒ a = 6 (điểm trên trục hoành có hoành độ 6).\nKhoảng cách từ điểm cao nhất của elip so với mặt đường là 3 m nên b = 3 (điểm đỉnh trên trục tung là (0; 3)).\nPhương trình của elip là: x^2/36 + y^2/9 = 1.\nXét chiếc xe tải có chiều rộng 3 m và chiều cao 2,8 m. Khi xe đi chính giữa hầm, khoảng cách từ tâm xe đến mỗi bên mép xe là 3/2 = 1,5 m, ứng với x = 1,5.\nThay x = 1,5 vào phương trình elip để tìm chiều cao tương ứng y của vòm hầm:\n(1,5)^2 / 36 + y^2 / 9 = 1 ⇔ 2,25 / 36 + y^2 / 9 = 1 ⇔ y^2 / 9 = 1 – 0,0625 = 0,9375\n⇒ y^2 = 8,4375 ⇒ y = √8,4375 ≈ 2,905 (m).\nDo chiều cao vòm hầm tại vị trí mép xe là khoảng 2,905 m > 2,8 m nên chiếc xe tải có chiều cao 2,8 m có thể đi qua hầm được (khi xe đi vào chính giữa hầm)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng phương trình elip trong bài toán thực tế thiết kế đường hầm",
+      "final_answer": "Xe tải có thể đi qua hầm được (chiều cao hầm tại mép ngoài xe là xấp xỉ $2{,}905\\text{ m} > 2{,}8\\text{ m}$ khi xe đi chính giữa hầm)",
+      "strategy_steps": [
+        "Gắn hệ trục tọa độ Oxy, xác định bán trục lớn $a = 6$ và bán trục nhỏ $b = 3$",
+        "Lập phương trình elip mô tả mặt cắt vòm hầm: $x^2/36 + y^2/9 = 1$",
+        "Xác định hoành độ mép ngoài của xe tải khi đi chính giữa hầm: $x = 3/2 = 1{,}5$",
+        "Tính tung độ $y$ của elip tại $x = 1{,}5$, so sánh với chiều cao xe $2{,}8\\text{ m}$ và kết luận"
+      ],
+      "methods": [
+        {
+          "method_name": "Mô hình hóa hình học bằng phương trình elip",
+          "checkpoints": [
+            {
+              "step_description": "Xác định a = 6, b = 3 và lập đúng phương trình elip x^2/36 + y^2/9 = 1",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Xác định hoành độ mép xe x = 1,5 và tính y = 3√(1 - 1,5^2/36) ≈ 2,905 m",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "So sánh 2,905 m > 2,8 m và kết luận xe có thể đi qua hầm",
+              "sub_points": 0.2
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm bề rộng hầm 12 m thành a = 12 thay vì 2a = 12",
+        "Quên chia đôi bề rộng xe (dùng x = 3 thay vì x = 1,5)"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B22_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 22: Ba đường conic",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-36-trang-47-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Ba đường conic",
+        "Bán kính qua tiêu của elip, đị",
+        "ba đường conic",
+        "elip",
+        "hypebol",
+        "parabol"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 22: Ba đường conic. Đề bài: Cho điểm M(x_0; y_0) thuộc elip (E) có phương trình x^2/2 + y^2/1 = 1. a) Tính MF_1^2 – MF_2^2 theo x_0; y_0. Từ đó tính MF_1, MF_2 theo x_0; y_0. b) . Khái niệm/Phương pháp: Bán kính qua tiêu của elip, định lí côsin và bài toán tìm điểm nhìn hai tiêu điểm dưới góc lớn nhất."
+    },
+    "raw_data": {
+      "raw_problem": "Cho điểm M(x_0; y_0) thuộc elip (E) có phương trình x^2/2 + y^2/1 = 1.\na) Tính MF_1^2 – MF_2^2 theo x_0; y_0. Từ đó tính MF_1, MF_2 theo x_0; y_0.\nb) Tìm điểm M sao cho MF_2 = 2MF_1.\nc) Tìm M sao cho góc nhìn của M tới hai điểm F_1; F_2 (tức là góc F_1 M F_2) là lớn nhất?",
+      "official_solution": "Từ phương trình của (E): a = √2, b = 1 ⇒ c = √(a^2 – b^2) = √(2 – 1) = 1.\nTiêu điểm là F_1(–1; 0), F_2(1; 0).\na) MF_1^2 = (x_0 + 1)^2 + y_0^2 = x_0^2 + 2x_0 + 1 + y_0^2.\nMF_2^2 = (x_0 – 1)^2 + y_0^2 = x_0^2 – 2x_0 + 1 + y_0^2.\nMF_1^2 – MF_2^2 = 4x_0.\nMặt khác MF_1 + MF_2 = 2a = 2√2.\nSuy ra MF_1 – MF_2 = (MF_1^2 – MF_2^2) / (MF_1 + MF_2) = 4x_0 / (2√2) = √2 x_0.\nTừ hệ: { MF_1 + MF_2 = 2√2; MF_1 – MF_2 = √2 x_0 }, ta có:\nMF_1 = √2 + (x_0 / √2);\nMF_2 = √2 – (x_0 / √2).\nb) MF_2 = 2MF_1 ⇔ √2 – (x_0 / √2) = 2(√2 + (x_0 / √2)) ⇔ 3x_0 / √2 = –√2 ⇔ x_0 = –2/3.\nThay vào phương trình (E): (–2/3)^2 / 2 + y_0^2 = 1 ⇔ 2/9 + y_0^2 = 1 ⇔ y_0^2 = 7/9 ⇔ y_0 = ±√7/3.\nVậy M(–2/3; √7/3) hoặc M(–2/3; –√7/3).\nc) Áp dụng định lí côsin trong tam giác MF_1 F_2:\ncos(F_1 M F_2) = (MF_1^2 + MF_2^2 – F_1 F_2^2) / (2 MF_1 MF_2).\nTa có F_1 F_2 = 2c = 2 ⇒ F_1 F_2^2 = 4.\nMF_1^2 + MF_2^2 = (√2 + x_0/√2)^2 + (√2 – x_0/√2)^2 = 2 + 2x_0 + x_0^2/2 + 2 – 2x_0 + x_0^2/2 = 4 + x_0^2.\nMF_1 . MF_2 = 2 – x_0^2/2 = (4 – x_0^2) / 2.\nDo đó: cos(F_1 M F_2) = (4 + x_0^2 – 4) / (4 – x_0^2) = x_0^2 / (4 – x_0^2).\nDo M thuộc (E) nên x_0^2 / 2 ≤ 1 ⇒ 0 ≤ x_0^2 ≤ 2 ⇒ 4 – x_0^2 > 0 ⇒ cos(F_1 M F_2) ≥ 0.\nVì hàm côsin nghịch biến trên [0; 90°], góc F_1 M F_2 lớn nhất khi cos(F_1 M F_2) nhỏ nhất.\ncos(F_1 M F_2) = 0 khi và chỉ khi x_0 = 0 ⇒ y_0^2 = 1 ⇒ y_0 = ±1.\nKhi đó góc lớn nhất bằng 90° đạt được tại M(0; 1) hoặc M(0; –1)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bán kính qua tiêu của elip, định lí côsin và bài toán tìm điểm nhìn hai tiêu điểm dưới góc lớn nhất",
+      "final_answer": "$a)$ $MF_1^2 - MF_2^2 = 4x_0$, $MF_1 = \\sqrt{2} + \\frac{x_0}{\\sqrt{2}}$, $MF_2 = \\sqrt{2} - \\frac{x_0}{\\sqrt{2}}$; $b)$ $M\\left(-\\frac{2}{3}; \\frac{\\sqrt{7}}{3}\\right)$ hoặc $M\\left(-\\frac{2}{3}; -\\frac{\\sqrt{7}}{3}\\right)$; $c)$ Góc nhìn lớn nhất bằng $90^\\circ$ khi $M(0; 1)$ hoặc $M(0; -1)$",
+      "strategy_steps": [
+        "Ý a: Tính hiệu bình phương khoảng cách, kết hợp $MF_1 + MF_2 = 2a = 2\\sqrt{2}$ để suy ra biểu thức $MF_1, MF_2$",
+        "Ý b: Giải phương trình $MF_2 = 2MF_1$ tìm $x_0$, thay vào phương trình elip tìm $y_0$",
+        "Ý c: Biểu diễn $\\cos(\\widehat{F_1MF_2})$ theo $x_0$ bằng định lí côsin, tìm giá trị nhỏ nhất của cos để góc lớn nhất"
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng bán kính qua tiêu và định lí côsin trong tam giác tiêu điểm",
+          "checkpoints": [
+            {
+              "step_description": "Ý a: Tính MF_1^2 - MF_2^2 = 4x_0 và suy ra MF_1 = √2 + x_0/√2, MF_2 = √2 - x_0/√2",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Ý b: Giải phương trình tìm x_0 = -2/3, suy ra M(-2/3; √7/3) hoặc M(-2/3; -√7/3)",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Ý c: Lập công thức cos(F_1 M F_2) = x_0^2 / (4 - x_0^2) ≥ 0; chỉ ra góc đạt lớn nhất 90° khi x_0 = 0 ⇒ M(0; ±1)",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn góc lớn nhất khi cosin lớn nhất (hàm cos nghịch biến từ 0° đến 90° nên cos nhỏ nhất thì góc lớn nhất)",
+        "Thiết lập sai biểu thức định lí côsin"
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C07_B22_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 7: Phương pháp tọa độ trong mặt phẳng",
+      "sub_topic": "Bài 22: Ba đường conic",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-7-37-trang-47-sbt-toan-lop-10-tap-2-ket-noi.jsp",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "Ba đường conic",
+        "Ứng dụng quỹ đạo elip trong ch",
+        "ba đường conic",
+        "elip",
+        "hypebol",
+        "parabol"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 22: Ba đường conic. Đề bài: Mặt Trăng chuyển động quanh Trái Đất theo quỹ đạo là một đường elip với tâm Trái Đất là một tiêu điểm. Độ dài trục lớn, độ dài trục nhỏ của quỹ đạo lầ. Khái niệm/Phương pháp: Ứng dụng quỹ đạo elip trong chuyển động thiên văn: khoảng cách cận điểm ($a - c$) và viễn điểm ($a + c$)."
+    },
+    "raw_data": {
+      "raw_problem": "Mặt Trăng chuyển động quanh Trái Đất theo quỹ đạo là một đường elip với tâm Trái Đất là một tiêu điểm. Độ dài trục lớn, độ dài trục nhỏ của quỹ đạo lần lượt là 768 800 km và 767 640 km. Tìm khoảng cách lớn nhất và bé nhất từ tâm của Trái Đất đến Mặt Trăng.",
+      "official_solution": "Độ dài trục lớn là 2a = 768 800 km ⇒ a = 384 400 km.\nĐộ dài trục nhỏ là 2b = 767 640 km ⇒ b = 383 820 km.\nNửa tiêu cự c là:\nc = √(a^2 – b^2) = √( 384 400^2 – 383 820^2 ) ≈ 21 108 (km).\nVì tâm Trái Đất là một tiêu điểm của quỹ đạo elip nên:\n- Khoảng cách lớn nhất từ tâm Trái Đất đến Mặt Trăng (khoảng cách viễn điểm) là:\nr_max = a + c ≈ 384 400 + 21 108 = 405 508 (km).\n- Khoảng cách bé nhất từ tâm Trái Đất đến Mặt Trăng (khoảng cách cận điểm) là:\nr_min = a – c ≈ 384 400 – 21 108 = 363 292 (km)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng quỹ đạo elip trong chuyển động thiên văn: khoảng cách cận điểm ($a - c$) và viễn điểm ($a + c$)",
+      "final_answer": "Khoảng cách lớn nhất xấp xỉ $405\\,508\\text{ km}$; Khoảng cách bé nhất xấp xỉ $363\\,292\\text{ km}$",
+      "strategy_steps": [
+        "Từ độ dài trục lớn và trục nhỏ tìm bán trục lớn $a$ và bán trục nhỏ $b$",
+        "Tính nửa tiêu cự $c = \\sqrt{a^2 - b^2}$",
+        "Áp dụng công thức khoảng cách lớn nhất $a + c$ và bé nhất $a - c$ từ tiêu điểm đến điểm trên elip"
+      ],
+      "methods": [
+        {
+          "method_name": "Áp dụng tính chất hình học của elip trong quỹ đạo thiên văn",
+          "checkpoints": [
+            {
+              "step_description": "Tính đúng bán trục a = 384 400 km và b = 383 820 km",
+              "sub_points": 0.3
+            },
+            {
+              "step_description": "Tính đúng c = √(a^2 - b^2) ≈ 21 108 km",
+              "sub_points": 0.4
+            },
+            {
+              "step_description": "Tính đúng khoảng cách lớn nhất a + c ≈ 405 508 km và bé nhất a - c ≈ 363 292 km",
+              "sub_points": 0.3
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm độ dài trục lớn 2a và trục nhỏ 2b thành a và b",
+        "Nhầm lẫn khoảng cách lớn nhất và nhỏ nhất là 2a và 2b thay vì a + c và a - c"
+      ]
+    }
+  }
+]

@@ -1,0 +1,856 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B01_001",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 1: Khái niệm về cân bằng hoá học",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-1-1-trang-5-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phản ứng thuận nghịch",
+        "phản ứng một chiều",
+        "mũi tên thuận nghịch"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 1: Khái niệm về cân bằng hoá học. Dạng câu hỏi trắc nghiệm nhận biết phản ứng thuận nghịch: phản ứng xảy ra đồng thời theo hai chiều ngược nhau trong cùng điều kiện và được biểu diễn bằng mũi tên hai chiều ngược nhau."
+    },
+    "raw_data": {
+      "raw_problem": "Phản ứng nào sau đây là phản ứng thuận nghịch?",
+      "options": {
+        "A": "$\\text{Mg} + 2\\text{HCl} \\rightarrow \\text{MgCl}_2 + \\text{H}_2$.",
+        "B": "$2\\text{SO}_2 + \\text{O}_2 \\rightleftharpoons 2\\text{SO}_3$.",
+        "C": "$\\text{C}_2\\text{H}_5\\text{OH} + 3\\text{O}_2 \\xrightarrow{t^\\circ} 2\\text{CO}_2 + 3\\text{H}_2\\text{O}$.",
+        "D": "$2\\text{KClO}_3 \\xrightarrow{t^\\circ} 2\\text{KCl} + 3\\text{O}_2$."
+      },
+      "official_solution": "Đáp án đúng là: B\nPhản ứng thuận nghịch là phản ứng xảy ra theo 2 chiều ngược nhau là chiều thuận và chiều nghịch và được biểu diễn bằng hai nửa mũi tên ngược chiều $\\rightleftharpoons$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng thuận nghịch là phản ứng trong cùng điều kiện xảy ra đồng thời theo hai chiều ngược nhau, biểu diễn bằng mũi tên $\\rightleftharpoons$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $2\\text{SO}_2 + \\text{O}_2 \\rightleftharpoons 2\\text{SO}_3$.",
+      "explanation": "Phản ứng thuận nghịch xảy ra theo cả hai chiều thuận và nghịch trong cùng điều kiện, được biểu diễn bằng hai nửa mũi tên ngược chiều $\\rightleftharpoons$. Vì vậy đáp án B là phản ứng thuận nghịch. Các phương án A, C, D đều là phản ứng một chiều.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa phản ứng một chiều và phản ứng thuận nghịch.",
+        "Không chú ý ký hiệu mũi tên thuận nghịch $\\rightleftharpoons$ để nhận diện phản ứng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B01_002",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 1: Khái niệm về cân bằng hoá học",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-1-2-trang-5-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị cân bằng nồng độ",
+        "HI",
+        "H2",
+        "I2",
+        "trạng thái cân bằng"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 1: Khái niệm về cân bằng hoá học. Dạng câu hỏi trắc nghiệm đọc đồ thị nồng độ các chất theo thời gian để xác định nồng độ HI ở trạng thái cân bằng."
+    },
+    "raw_data": {
+      "raw_problem": "Cho $5\\ \\text{mol}\\ \\text{H}_2$ và $5\\ \\text{mol}\\ \\text{I}_2$ vào bình kín dung tích $1\\ \\text{lít}$ và nung nóng đến $227^\\circ\\text{C}$. Đồ thị biểu diễn sự thay đổi nồng độ các chất theo thời gian được cho trong hình vẽ (khi phản ứng đạt tới trạng thái cân bằng, nồng độ của hydrogen iodide tăng lên đến $8,64\\ \\text{M}$, nồng độ của hydrogen và iodine giảm xuống còn $0,68\\ \\text{M}$). Nồng độ của $\\text{HI}$ ở trạng thái cân bằng là",
+      "options": {
+        "A": "$0,68\\ \\text{M}$.",
+        "B": "$5,00\\ \\text{M}$.",
+        "C": "$3,38\\ \\text{M}$.",
+        "D": "$8,64\\ \\text{M}$."
+      },
+      "official_solution": "Đáp án đúng là: D\nPhương trình phản ứng: $\\text{H}_2(g) + \\text{I}_2(g) \\rightleftharpoons 2\\text{HI}(g)$.\nNhìn vào đồ thị ta thấy ở trạng thái cân bằng $[\\text{H}_2] = [\\text{I}_2] = 0,68\\ \\text{M}$; $[\\text{HI}] = 8,64\\ \\text{M}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tại trạng thái cân bằng hoá học, nồng độ của các chất phản ứng và sản phẩm không đổi theo thời gian, ứng với đoạn đồ thị nằm ngang song song trục hoành.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: $8,64\\ \\text{M}$.",
+      "explanation": "Khi phản ứng đạt trạng thái cân bằng, nồng độ các chất không đổi. Từ đồ thị, đường biểu diễn nồng độ của sản phẩm $\\text{HI}$ ở trạng thái cân bằng đạt giá trị ổn định là $8,64\\ \\text{M}$.",
+      "common_pitfalls": [
+        "Đọc nhầm nồng độ cân bằng của chất phản ứng $\\text{H}_2, \\text{I}_2$ là $0,68\\ \\text{M}$.",
+        "Nhầm nồng độ ban đầu $5,00\\ \\text{M}$ với nồng độ cân bằng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B01_003",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 1: Khái niệm về cân bằng hoá học",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-1-3-trang-6-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "biểu thức hằng số cân bằng",
+        "Kc",
+        "Br2",
+        "H2",
+        "HBr"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 1: Khái niệm về cân bằng hoá học. Dạng câu hỏi trắc nghiệm nhận biết biểu thức hằng số cân bằng nồng độ Kc của phản ứng tổng hợp hydrobromic acid."
+    },
+    "raw_data": {
+      "raw_problem": "Cho phản ứng hoá học sau: $\\text{Br}_2(g) + \\text{H}_2(g) \\rightleftharpoons 2\\text{HBr}(g)$. Biểu thức hằng số cân bằng ($K_C$) của phản ứng trên là",
+      "options": {
+        "A": "$K_C = \\frac{2[\\text{HBr}]}{[\\text{Br}_2][\\text{H}_2]}$.",
+        "B": "$K_C = \\frac{[\\text{HBr}]^2}{[\\text{H}_2][\\text{Br}_2]}$.",
+        "C": "$K_C = \\frac{[\\text{H}_2][\\text{Br}_2]}{[\\text{HBr}]^2}$.",
+        "D": "$K_C = \\frac{[\\text{H}_2][\\text{Br}_2]}{2[\\text{HBr}]}$."
+      },
+      "official_solution": "Đáp án đúng là: B\nBiểu thức hằng số cân bằng ($K_C$) của phản ứng trên là: $K_C = \\frac{[\\text{HBr}]^2}{[\\text{H}_2][\\text{Br}_2]}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Biểu thức hằng số cân bằng $K_C$ bằng tích số nồng độ cân bằng các chất sản phẩm chia tích số nồng độ cân bằng các chất phản ứng, mỗi nồng độ được nâng lên lũy thừa bằng hệ số tỉ lượng tương ứng.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $K_C = \\frac{[\\text{HBr}]^2}{[\\text{H}_2][\\text{Br}_2]}$.",
+      "explanation": "Với phản ứng thuận nghịch $\\text{Br}_2(g) + \\text{H}_2(g) \\rightleftharpoons 2\\text{HBr}(g)$, tích nồng độ sản phẩm là $[\\text{HBr}]^2$ và tích nồng độ chất tham gia là $[\\text{H}_2][\\text{Br}_2]$. Do đó $K_C = \\frac{[\\text{HBr}]^2}{[\\text{H}_2][\\text{Br}_2]}$.",
+      "common_pitfalls": [
+        "Lấy hệ số tỉ lượng làm hệ số nhân thay vì số mũ lũy thừa (chọn A hoặc D).",
+        "Viết đảo ngược tỉ số giữa chất tham gia và sản phẩm (chọn C)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B01_004",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 1: Khái niệm về cân bằng hoá học",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-1-4-trang-6-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tính Kc",
+        "PCl3",
+        "Cl2",
+        "PCl5",
+        "nồng độ cân bằng"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 1: Khái niệm về cân bằng hoá học. Dạng câu hỏi trắc nghiệm tính giá trị hằng số cân bằng Kc của phản ứng giữa PCl3 và Cl2 khi đã biết nồng độ các chất ở trạng thái cân bằng."
+    },
+    "raw_data": {
+      "raw_problem": "Cho phản ứng hoá học sau: $\\text{PCl}_3(g) + \\text{Cl}_2(g) \\rightleftharpoons \\text{PCl}_5(g)$. Ở $T^\\circ\\text{C}$, nồng độ các chất ở trạng thái cân bằng như sau: $[\\text{PCl}_5] = 0,059\\ \\text{mol/L}$; $[\\text{PCl}_3] = [\\text{Cl}_2] = 0,035\\ \\text{mol/L}$. Hằng số cân bằng $K_C$ của phản ứng tại $T^\\circ\\text{C}$ là",
+      "options": {
+        "A": "$1,68$.",
+        "B": "$48,16$.",
+        "C": "$0,02$.",
+        "D": "$16,95$."
+      },
+      "official_solution": "Đáp án đúng là: B\nHằng số cân bằng $K_C$ của phản ứng tại $T^\\circ\\text{C}$ là:\n$K_C = \\frac{[\\text{PCl}_5]}{[\\text{PCl}_3][\\text{Cl}_2]} = \\frac{0,059}{0,035 \\cdot 0,035} \\approx 48,16$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thay trực tiếp nồng độ cân bằng của các chất vào biểu thức hằng số cân bằng $K_C = \\frac{[\\text{PCl}_5]}{[\\text{PCl}_3][\\text{Cl}_2]}$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: $48,16$.",
+      "explanation": "Áp dụng biểu thức hằng số cân bằng: $K_C = \\frac{[\\text{PCl}_5]}{[\\text{PCl}_3][\\text{Cl}_2]} = \\frac{0,059}{0,035 \\times 0,035} \\approx 48,16$.",
+      "common_pitfalls": [
+        "Tính nghịch đảo $\\frac{[\\text{PCl}_3][\\text{Cl}_2]}{[\\text{PCl}_5]} \\approx 0,02$ (chọn C).",
+        "Quên nhân nồng độ của Cl2 ở mẫu số, chỉ chia cho 0,035 được 1,68 (chọn A)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B01_005",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 1: Khái niệm về cân bằng hoá học",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-1-5-trang-6-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển dịch cân bằng",
+        "tổng hợp NH3",
+        "tăng áp suất",
+        "nguyên lí Le Chatelier"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 1: Khái niệm về cân bằng hoá học. Dạng câu hỏi trắc nghiệm vận dụng nguyên lí Le Chatelier để xác định yếu tố làm cân bằng tổng hợp ammonia chuyển dịch sang phải."
+    },
+    "raw_data": {
+      "raw_problem": "Cho phản ứng hoá học sau: $\\text{N}_2(g) + 3\\text{H}_2(g) \\rightleftharpoons 2\\text{NH}_3(g) \\quad \\Delta_r \\text{H}^\\circ_{298} = -92\\ \\text{kJ}$. Yếu tố nào sau đây cần tác động để cân bằng trên chuyển dịch sang phải?",
+      "options": {
+        "A": "Thêm chất xúc tác.",
+        "B": "Giảm nồng độ $\\text{N}_2$ hoặc $\\text{H}_2$.",
+        "C": "Tăng áp suất.",
+        "D": "Tăng nhiệt độ."
+      },
+      "official_solution": "Đáp án đúng là: C\nKhi tăng áp suất, cân bằng chuyển dịch theo chiều làm giảm áp suất tức là chuyển dịch theo chiều giảm số mol khí. Như vậy, khi tăng áp suất, cân bằng chuyển dịch theo chiều thuận (chuyển dịch sang phải)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nguyên lí Le Chatelier: khi tăng áp suất, cân bằng chuyển dịch theo chiều làm giảm số mol khí.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Tăng áp suất.",
+      "explanation": "Vế trái có $1 + 3 = 4\\ \\text{mol}$ khí, vế phải có $2\\ \\text{mol}$ khí. Khi tăng áp suất, hệ chuyển dịch theo chiều giảm số mol khí (từ 4 xuống 2 mol), tức là chiều thuận (sang phải). Chất xúc tác không làm chuyển dịch cân bằng; giảm nồng độ chất phản ứng làm chuyển dịch sang trái; tăng nhiệt độ phản ứng tỏa nhiệt ($\\Delta_r \\text{H}^\\circ < 0$) làm chuyển dịch sang trái.",
+      "common_pitfalls": [
+        "Nhầm lẫn chất xúc tác có thể làm cân bằng chuyển dịch.",
+        "Quên rằng phản ứng có $\\Delta_r \\text{H}^\\circ < 0$ là phản ứng tỏa nhiệt, nên tăng nhiệt độ sẽ làm chuyển dịch sang trái."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B01_006",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 1: Khái niệm về cân bằng hoá học",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-1-6-trang-6-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "thay đổi áp suất",
+        "cân bằng không chuyển dịch",
+        "số mol khí hai vế",
+        "chất rắn"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 1: Khái niệm về cân bằng hoá học. Dạng câu hỏi trắc nghiệm thông hiểu về điều kiện áp suất không làm chuyển dịch cân bằng: tổng số mol khí ở hai vế phương trình bằng nhau."
+    },
+    "raw_data": {
+      "raw_problem": "Cân bằng hoá học nào sau đây không bị chuyển dịch khi thay đổi áp suất?",
+      "options": {
+        "A": "$2\\text{SO}_2(g) + \\text{O}_2(g) \\rightleftharpoons 2\\text{SO}_3(g)$.",
+        "B": "$\\text{C}(s) + \\text{H}_2\\text{O}(g) \\rightleftharpoons \\text{CO}(g) + \\text{H}_2(g)$.",
+        "C": "$\\text{PCl}_3(g) + \\text{Cl}_2(g) \\rightleftharpoons \\text{PCl}_5(g)$.",
+        "D": "$3\\text{Fe}(s) + 4\\text{H}_2\\text{O}(g) \\rightleftharpoons \\text{Fe}_3\\text{O}_4(s) + 4\\text{H}_2(g)$."
+      },
+      "official_solution": "Đáp án đúng là: D\nKhi thay đổi áp suất, cân bằng không bị chuyển dịch khi tổng số mol khí ở chất phản ứng bằng tổng số mol khí ở sản phẩm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cân bằng hoá học không bị chuyển dịch khi thay đổi áp suất nếu tổng số mol chất khí ở hai vế phản ứng bằng nhau (chất rắn không tính).",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: $3\\text{Fe}(s) + 4\\text{H}_2\\text{O}(g) \\rightleftharpoons \\text{Fe}_3\\text{O}_4(s) + 4\\text{H}_2(g)$.",
+      "explanation": "Ở phản ứng D, các chất rắn $\\text{Fe}(s)$ và $\\text{Fe}_3\\text{O}_4(s)$ không tính vào số mol khí. Số mol khí ở vế trái là 4 mol ($\\text{H}_2\\text{O}$) và vế phải là 4 mol ($\\text{H}_2$). Do số mol khí hai vế bằng nhau nên việc thay đổi áp suất không làm chuyển dịch cân bằng. Ở phản ứng B, $\\text{C}(s)$ là chất rắn nên số mol khí biến thiên từ 1 lên 2, cân bằng vẫn bị chuyển dịch.",
+      "common_pitfalls": [
+        "Tính cả hệ số của chất rắn $\\text{C}(s)$, $\\text{Fe}(s)$ vào số mol khí.",
+        "Nhầm lẫn phản ứng B không chuyển dịch vì tưởng hệ số hai vế đều là $1+1=2$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B01_007",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 1: Khái niệm về cân bằng hoá học",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-1-7-trang-6-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển dịch sang phải",
+        "chiều thuận",
+        "phản ứng tỏa nhiệt",
+        "giảm nhiệt độ",
+        "NH3 và O2"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 1: Khái niệm về cân bằng hoá học. Dạng câu hỏi trắc nghiệm vận dụng nguyên lí Le Chatelier cho phản ứng oxi hóa NH3 tỏa nhiệt: giảm nhiệt độ giúp cân bằng chuyển dịch theo chiều thuận (sang phải)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho cân bằng hoá học sau: $4\\text{NH}_3(g) + 5\\text{O}_2(g) \\rightleftharpoons 4\\text{NO}(g) + 6\\text{H}_2\\text{O}(g) \\quad \\Delta_r \\text{H}^\\circ_{298} = -905\\ \\text{kJ}$. Yếu tố nào sau đây cần tác động để cân bằng trên chuyển dịch sang phải?",
+      "options": {
+        "A": "Giảm nhiệt độ.",
+        "B": "Tăng áp suất.",
+        "C": "Giảm nồng độ của $\\text{O}_2$.",
+        "D": "Thêm xúc tác $\\text{Pt}$."
+      },
+      "official_solution": "Đáp án đúng là: A\nPhản ứng có $\\Delta_r \\text{H}^\\circ_{298} = -905\\ \\text{kJ} < 0$, vậy đây là phản ứng tỏa nhiệt.\nKhi giảm nhiệt độ, cân bằng chuyển dịch theo chiều làm tăng nhiệt độ tức là chiều tỏa nhiệt (chiều thuận, chuyển dịch sang phải)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nguyên lí Le Chatelier về nhiệt độ: khi giảm nhiệt độ, cân bằng chuyển dịch theo chiều tỏa nhiệt ($\\Delta_r \\text{H}^\\circ < 0$).",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: Giảm nhiệt độ.",
+      "explanation": "Phản ứng có $\\Delta_r \\text{H}^\\circ_{298} = -905\\ \\text{kJ} < 0$ nên chiều thuận là chiều tỏa nhiệt. Khi giảm nhiệt độ, cân bằng chuyển dịch theo chiều tỏa nhiệt (chiều thuận, sang phải). Tăng áp suất làm chuyển dịch sang trái (vì vế trái có $4+5=9$ mol khí, vế phải có $4+6=10$ mol khí); giảm nồng độ $\\text{O}_2$ làm chuyển dịch sang trái; thêm xúc tác không làm chuyển dịch cân bằng.",
+      "common_pitfalls": [
+        "Nhầm chiều ảnh hưởng của áp suất do không đếm kỹ số mol khí ở hai vế ($9 < 10$).",
+        "Nhầm phản ứng tỏa nhiệt thành thu nhiệt."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B01_008",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 1: Khái niệm về cân bằng hoá học",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-1-8-trang-7-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nồng độ cân bằng",
+        "N2O4",
+        "NO2",
+        "Kc",
+        "4,84.10^-3"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 1: Khái niệm về cân bằng hoá học. Dạng câu hỏi trắc nghiệm kiểm tra nồng độ các chất tại thời điểm cân bằng thỏa mãn biểu thức hằng số cân bằng Kc của phản ứng phân li N2O4 thành NO2."
+    },
+    "raw_data": {
+      "raw_problem": "Cho phản ứng hoá học sau: $\\text{N}_2\\text{O}_4(g) \\rightleftharpoons 2\\text{NO}_2(g) \\quad K_C = 4,84 \\cdot 10^{-3}$. Phương án nào sau đây là nồng độ của các chất tại thời điểm cân bằng?",
+      "options": {
+        "A": "$[\\text{N}_2\\text{O}_4(g)] = 4,84 \\cdot 10^{-1}\\ \\text{M}; [\\text{NO}_2(g)] = 1,0 \\cdot 10^{-4}\\ \\text{M}$.",
+        "B": "$[\\text{N}_2\\text{O}_4(g)] = 1,0 \\cdot 10^{-1}\\ \\text{M}; [\\text{NO}_2(g)] = 4,84 \\cdot 10^{-4}\\ \\text{M}$.",
+        "C": "$[\\text{N}_2\\text{O}_4(g)] = 1,0 \\cdot 10^{-1}\\ \\text{M}; [\\text{NO}_2(g)] = 2,20 \\cdot 10^{-2}\\ \\text{M}$.",
+        "D": "$[\\text{N}_2\\text{O}_4(g)] = 5,0 \\cdot 10^{-2}\\ \\text{M}; [\\text{NO}_2(g)] = 1,10 \\cdot 10^{-2}\\ \\text{M}$."
+      },
+      "official_solution": "Đáp án đúng là: C\nTại thời điểm cân bằng: $K_c = \\frac{[\\text{NO}_2]^2}{[\\text{N}_2\\text{O}_4]} = 4,84 \\cdot 10^{-3}$.\nThay các giá trị vào biểu thức:\nPhương án C: $\\frac{(2,20 \\cdot 10^{-2})^2}{1,0 \\cdot 10^{-1}} = \\frac{4,84 \\cdot 10^{-4}}{0,1} = 4,84 \\cdot 10^{-3}$.\nVậy cặp giá trị $[\\text{N}_2\\text{O}_4(g)] = 1,0 \\cdot 10^{-1}\\ \\text{M}; [\\text{NO}_2(g)] = 2,20 \\cdot 10^{-2}\\ \\text{M}$ là phù hợp."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nồng độ tại trạng thái cân bằng phải thỏa mãn biểu thức hằng số cân bằng $K_C = \\frac{[\\text{NO}_2]^2}{[\\text{N}_2\\text{O}_4]}$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $[\\text{N}_2\\text{O}_4(g)] = 1,0 \\cdot 10^{-1}\\ \\text{M}; [\\text{NO}_2(g)] = 2,20 \\cdot 10^{-2}\\ \\text{M}$.",
+      "explanation": "Áp dụng biểu thức $K_C = \\frac{[\\text{NO}_2]^2}{[\\text{N}_2\\text{O}_4]}$. Với phương án C, ta có: $\\frac{(2,20 \\times 10^{-2})^2}{1,0 \\times 10^{-1}} = 4,84 \\times 10^{-3} = K_C$. Các phương án khác không thỏa mãn biểu thức này.",
+      "common_pitfalls": [
+        "Quên bình phương nồng độ của $\\text{NO}_2$, dẫn đến nhầm sang phương án B.",
+        "Lấy tỉ số $[\\text{N}_2\\text{O}_4]/[\\text{NO}_2]$ thay vì $[\\text{NO}_2]^2/[\\text{N}_2\\text{O}_4]$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B01_009",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 1: Khái niệm về cân bằng hoá học",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-1-9-trang-7-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phản ứng tỏa nhiệt",
+        "chuyển dịch cân bằng khi tăng nhiệt độ",
+        "chuyển dịch cân bằng khi tăng áp suất",
+        "nguyên lí Le Chatelier"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 1: Khái niệm về cân bằng hoá học. Dạng bài tự luận gồm 3 ý trắc nghiệm a, b, c: xác định phản ứng tỏa nhiệt dựa vào dấu enthalpy, xác định chuyển dịch cân bằng khi tăng nhiệt độ và khi tăng áp suất theo nguyên lí Le Chatelier."
+    },
+    "raw_data": {
+      "raw_problem": "Cho các phản ứng hoá học sau:\n(1) $2\\text{NO}(g) + \\text{O}_2(g) \\rightleftharpoons 2\\text{NO}_2(g) \\quad \\Delta_r \\text{H}^\\circ_{298} = -115\\ \\text{kJ}$\n(2) $2\\text{SO}_2(g) + \\text{O}_2(g) \\rightleftharpoons 2\\text{SO}_3(g) \\quad \\Delta_r \\text{H}^\\circ_{298} = -198\\ \\text{kJ}$\n(3) $\\text{N}_2(g) + 3\\text{H}_2(g) \\rightleftharpoons 2\\text{NH}_3(g) \\quad \\Delta_r \\text{H}^\\circ_{298} = -92\\ \\text{kJ}$\n(4) $\\text{C}(s) + \\text{H}_2\\text{O}(g) \\rightleftharpoons \\text{CO}(g) + \\text{H}_2(g) \\quad \\Delta_r \\text{H}^\\circ_{298} = 130\\ \\text{kJ}$\n(5) $\\text{CaCO}_3(s) \\rightleftharpoons \\text{CaO}(s) + \\text{CO}_2(g) \\quad \\Delta_r \\text{H}^\\circ_{298} = 178\\ \\text{kJ}$\n\na) Các phản ứng toả nhiệt là\nA. (1); (2) và (3).\nB. (1) và (3).\nC. (1), (2), (4) và (5).\nD. (1); (2); (3) và (5).\n\nb) Khi tăng nhiệt độ, các cân bằng hoá học chuyển dịch theo chiều thuận là\nA. (1); (2) và (3).\nB. (1); (2) và (5).\nC. (4) và (5).\nD. (3) và (5).\n\nc) Khi tăng áp suất, các cân bằng hoá học chuyển dịch theo chiều thuận là\nA. (1); (2) và (3).\nB. (1); (3) và (4).\nC. (2); (3) và (4).\nD. (3); (4) và (5).",
+      "official_solution": "a) Đáp án đúng là: A\nPhản ứng tỏa nhiệt là phản ứng có $\\Delta_r \\text{H}^\\circ_{298} < 0$.\nVậy các phản ứng tỏa nhiệt là (1); (2) và (3).\n\nb) Đáp án đúng là: C\nKhi tăng nhiệt độ, các cân bằng hoá học chuyển dịch theo chiều làm giảm nhiệt độ, tức là chiều thu nhiệt. Các phản ứng thu nhiệt là các phản ứng có $\\Delta_r \\text{H}^\\circ_{298} > 0$. Vậy đó là các phản ứng (4) và (5).\n\nc) Đáp án đúng là: A\nKhi tăng áp suất, các cân bằng hoá học chuyển dịch theo chiều làm giảm áp suất, tức là giảm số mol khí. Vậy các phản ứng chuyển dịch theo chiều thuận khi tăng áp suất là phản ứng (1); (2) và (3)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng tỏa nhiệt có $\\Delta_r \\text{H}^\\circ < 0$, thu nhiệt có $\\Delta_r \\text{H}^\\circ > 0$. Tăng nhiệt độ cân bằng chuyển dịch theo chiều thu nhiệt; tăng áp suất cân bằng chuyển dịch theo chiều giảm số mol khí.",
+      "final_answer": "$a)$ Đáp án A: (1); (2) và (3); $b)$ Đáp án C: (4) và (5); $c)$ Đáp án A: (1); (2) và (3).",
+      "strategy_steps": [
+        "Bước 1: Xác định các phản ứng tỏa nhiệt dựa vào dấu $\\Delta_r \\text{H}^\\circ_{298} < 0$ cho ý a.",
+        "Bước 2: Dựa vào nguyên lí Le Chatelier, tăng nhiệt độ làm cân bằng chuyển dịch theo chiều thu nhiệt ($\\Delta_r \\text{H}^\\circ_{298} > 0$) để chọn các phản ứng cho ý b.",
+        "Bước 3: Đếm số mol chất khí ở hai vế của từng phản ứng để xác định phản ứng có số mol khí giảm khi chuyển dịch theo chiều thuận để chọn cho ý c."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Vận dụng dấu enthalpy và nguyên lí Le Chatelier",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a (Phản ứng tỏa nhiệt)",
+              "expected_outcome": "Phản ứng tỏa nhiệt có $\\Delta_r \\text{H}^\\circ_{298} < 0$, gồm (1), (2), (3) nên chọn đáp án A.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b (Ảnh hưởng của nhiệt độ)",
+              "expected_outcome": "Tăng nhiệt độ cân bằng chuyển dịch theo chiều thu nhiệt ($\\Delta_r \\text{H}^\\circ_{298} > 0$), gồm (4), (5) nên chọn đáp án C.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c (Ảnh hưởng của áp suất)",
+              "expected_outcome": "Tăng áp suất cân bằng chuyển dịch theo chiều giảm số mol khí; các phản ứng (1), (2), (3) có số mol khí giảm từ vế trái sang vế phải nên chọn đáp án A.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm dấu enthalpy: tưởng $\\Delta_r \\text{H}^\\circ > 0$ là tỏa nhiệt.",
+        "Tính cả chất rắn $\\text{C}(s)$ hoặc $\\text{CaCO}_3(s), \\text{CaO}(s)$ vào số mol khí khi xét ảnh hưởng của áp suất."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B01_010",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 1: Khái niệm về cân bằng hoá học",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-1-10-trang-7-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tính Kc từ bảng số liệu",
+        "SO2 và O2 tạo SO3",
+        "nhận xét giá trị Kc",
+        "600 độ C"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 1: Khái niệm về cân bằng hoá học. Dạng bài tự luận tính giá trị hằng số cân bằng Kc ở hai thí nghiệm từ bảng số liệu nồng độ và nhận xét tính không đổi của Kc ở nhiệt độ xác định."
+    },
+    "raw_data": {
+      "raw_problem": "Các kết quả trong bảng sau đây được ghi lại từ hai thí nghiệm giữa khí sulfur dioxide và khí oxygen để tạo thành khí sulfur trioxide ở $600^\\circ\\text{C}$:\n\n| Thí nghiệm | Nồng độ ban đầu $\\text{SO}_2$ (mol/L) | Nồng độ ban đầu $\\text{O}_2$ (mol/L) | Nồng độ ban đầu $\\text{SO}_3$ (mol/L) | Nồng độ cân bằng $\\text{SO}_2$ (mol/L) | Nồng độ cân bằng $\\text{O}_2$ (mol/L) | Nồng độ cân bằng $\\text{SO}_3$ (mol/L) |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: |\n| Thí nghiệm 1 | 2,000 | 1,500 | 3,000 | 1,500 | 1,250 | 3,500 |\n| Thí nghiệm 2 | 0,500 | 0 | 0,350 | 0,590 | 0,045 | 0,260 |\n\nTính giá trị $K_c$ ở hai thí nghiệm và nhận xét kết quả thu được.",
+      "official_solution": "Hằng số cân bằng của phản ứng $2\\text{SO}_2(g) + \\text{O}_2(g) \\rightleftharpoons 2\\text{SO}_3(g)$ là:\n$K_c = \\frac{[\\text{SO}_3]^2}{[\\text{SO}_2]^2 \\cdot [\\text{O}_2]}$\n\n- Thí nghiệm 1: $K_c = \\frac{3,5^2}{1,5^2 \\cdot 1,25} \\approx 4,355$;\n- Thí nghiệm 2: $K_c = \\frac{0,26^2}{0,59^2 \\cdot 0,045} \\approx 4,315$.\n\nNhận xét: Giá trị $K_c$ ở hai thí nghiệm gần bằng nhau, mặc dù nồng độ các chất khác nhau."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hằng số cân bằng nồng độ $K_c = \\frac{[\\text{SO}_3]^2}{[\\text{SO}_2]^2 [\\text{O}_2]}$; ở nhiệt độ xác định, $K_c$ có giá trị xác định và không phụ thuộc vào nồng độ ban đầu của các chất.",
+      "final_answer": "$a)$ Thí nghiệm 1: $K_c \\approx 4,355$; $b)$ Thí nghiệm 2: $K_c \\approx 4,315$; $c)$ Nhận xét: Giá trị $K_c$ ở hai thí nghiệm xấp xỉ bằng nhau, chứng tỏ ở một nhiệt độ xác định, hằng số cân bằng $K_c$ không đổi dù nồng độ các chất thay đổi.",
+      "strategy_steps": [
+        "Bước 1: Viết phương trình phản ứng thuận nghịch và biểu thức hằng số cân bằng $K_c$.",
+        "Bước 2: Thay nồng độ ở trạng thái cân bằng của thí nghiệm 1 vào biểu thức để tính $K_c$.",
+        "Bước 3: Thay nồng độ ở trạng thái cân bằng của thí nghiệm 2 vào biểu thức để tính $K_c$.",
+        "Bước 4: So sánh hai giá trị $K_c$ vừa tính và rút ra kết luận nhận xét."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính toán theo biểu thức định luật tác dụng khối lượng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Viết biểu thức Kc",
+              "expected_outcome": "Biểu thức hằng số cân bằng đúng: $K_c = \\frac{[\\text{SO}_3]^2}{[\\text{SO}_2]^2 [\\text{O}_2]}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính Kc ở thí nghiệm 1",
+              "expected_outcome": "$K_c = \\frac{3,5^2}{1,5^2 \\cdot 1,25} \\approx 4,355$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính Kc ở thí nghiệm 2",
+              "expected_outcome": "$K_c = \\frac{0,26^2}{0,59^2 \\cdot 0,045} \\approx 4,315$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Nhận xét kết quả",
+              "expected_outcome": "Nhận xét giá trị $K_c$ ở hai thí nghiệm xấp xỉ bằng nhau, khẳng định ở nhiệt độ xác định thì hằng số cân bằng $K_c$ là không đổi.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy nồng độ ban đầu thay vì nồng độ ở trạng thái cân bằng để tính $K_c$.",
+        "Quên lũy thừa bậc 2 của nồng độ $\\text{SO}_3$ hoặc $\\text{SO}_2$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B01_011",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 1: Khái niệm về cân bằng hoá học",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-1-11-trang-8-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "điều chế styrene",
+        "polystyrene",
+        "chuyển dịch cân bằng",
+        "áp suất nhiệt độ nồng độ chất xúc tác"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 1: Khái niệm về cân bằng hoá học. Dạng bài tự luận dự đoán chiều chuyển dịch cân bằng của phản ứng điều chế styrene từ ethylbenzene dưới tác động của áp suất, nhiệt độ, nồng độ và chất xúc tác."
+    },
+    "raw_data": {
+      "raw_problem": "Polystyrene là một loại nhựa thông dụng được dùng để làm đường ống nước. Nguyên liệu để sản xuất polystyrene là styrene ($\\text{C}_6\\text{H}_5\\text{CH}=\\text{CH}_2$). Styrene được điều chế từ phản ứng sau:\n$$\\text{C}_6\\text{H}_5\\text{CH}_2\\text{CH}_3(g) \\rightleftharpoons \\text{C}_6\\text{H}_5\\text{CH}=\\text{CH}_2(g) + \\text{H}_2(g) \\quad \\Delta_r \\text{H}^\\circ_{298} = 123\\ \\text{kJ}$$\nCân bằng hoá học của phản ứng trên sẽ chuyển dịch theo chiều nào nếu:\na) Tăng áp suất của bình phản ứng.\nb) Tăng nhiệt độ của phản ứng.\nc) Tăng nồng độ của $\\text{C}_6\\text{H}_5\\text{CH}_2\\text{CH}_3$.\nd) Thêm chất xúc tác.\ne) Tách styrene ra khỏi bình phản ứng.",
+      "official_solution": "a) Tăng áp suất của bình phản ứng: Cân bằng chuyển dịch theo chiều nghịch là chiều làm giảm số mol khí.\nb) Tăng nhiệt độ của phản ứng: Cân bằng chuyển dịch theo chiều thuận tức chiều phản ứng thu nhiệt.\nc) Tăng nồng độ của $\\text{C}_6\\text{H}_5\\text{CH}_2\\text{CH}_3$: Cân bằng chuyển dịch theo chiều thuận, là chiều làm giảm nồng độ của $\\text{C}_6\\text{H}_5\\text{CH}_2\\text{CH}_3$.\nd) Thêm chất xúc tác: Cân bằng không chuyển dịch. Chất xúc tác chỉ làm tăng tốc độ của cả phản ứng thuận và phản ứng nghịch, làm phản ứng nhanh đạt đến trạng thái cân bằng.\ne) Tách styrene ra khỏi bình phản ứng: Cân bằng chuyển dịch theo chiều thuận, là chiều làm tăng nồng độ styrene."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vận dụng nguyên lí chuyển dịch cân bằng Le Chatelier đối với các yếu tố áp suất, nhiệt độ, nồng độ và tính trơ của chất xúc tác đối với vị trí cân bằng.",
+      "final_answer": "$a)$ Chuyển dịch theo chiều nghịch; $b)$ Chuyển dịch theo chiều thuận; $c)$ Chuyển dịch theo chiều thuận; $d)$ Cân bằng không chuyển dịch; $e)$ Chuyển dịch theo chiều thuận.",
+      "strategy_steps": [
+        "Bước 1: So sánh số mol khí ở hai vế để xác định chiều chuyển dịch khi tăng áp suất (ý a).",
+        "Bước 2: Căn cứ vào dấu $\\Delta_r \\text{H}^\\circ_{298} > 0$ (phản ứng thu nhiệt) để xác định chiều chuyển dịch khi tăng nhiệt độ (ý b).",
+        "Bước 3: Vận dụng nguyên lí Le Chatelier khi tăng nồng độ chất phản ứng (ý c).",
+        "Bước 4: Nêu tính chất của chất xúc tác không làm chuyển dịch cân bằng (ý d).",
+        "Bước 5: Vận dụng nguyên lí Le Chatelier khi giảm nồng độ sản phẩm do tách khỏi hệ (ý e)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Biện luận theo nguyên lí chuyển dịch cân bằng Le Chatelier",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a (Tăng áp suất)",
+              "expected_outcome": "Cân bằng chuyển dịch theo chiều nghịch (chiều làm giảm số mol khí từ 2 mol về 1 mol).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b (Tăng nhiệt độ)",
+              "expected_outcome": "Cân bằng chuyển dịch theo chiều thuận (chiều phản ứng thu nhiệt do $\\Delta_r \\text{H}^\\circ_{298} > 0$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c (Tăng nồng độ chất tham gia)",
+              "expected_outcome": "Cân bằng chuyển dịch theo chiều thuận (chiều làm giảm nồng độ của $\\text{C}_6\\text{H}_5\\text{CH}_2\\text{CH}_3$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý d (Thêm xúc tác)",
+              "expected_outcome": "Cân bằng không chuyển dịch vì chất xúc tác chỉ làm tăng tốc độ phản ứng thuận và nghịch như nhau.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Kiểm tra ý e (Tách styrene)",
+              "expected_outcome": "Cân bằng chuyển dịch theo chiều thuận (chiều làm tăng nồng độ styrene bị tách ra).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cho rằng chất xúc tác làm chuyển dịch cân bằng sang chiều thuận.",
+        "Quên rằng việc tách sản phẩm ra khỏi bình phản ứng tương đương với việc giảm nồng độ sản phẩm, dẫn đến cân bằng chuyển dịch theo chiều thuận."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B01_012",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 1: Khái niệm về cân bằng hoá học",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-1-12-trang-8-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tính nồng độ cân bằng",
+        "PCl3",
+        "Cl2",
+        "PCl5",
+        "Kc = 49"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 1: Khái niệm về cân bằng hoá học. Dạng bài tự luận tính nồng độ các chất ở trạng thái cân bằng của phản ứng giữa PCl3 và Cl2 trong bình kín 8 lít khi biết số mol ban đầu và giá trị hằng số cân bằng Kc."
+    },
+    "raw_data": {
+      "raw_problem": "Phosphorus trichloride ($\\text{PCl}_3$) phản ứng với chlorine ($\\text{Cl}_2$) tạo thành phosphorus pentachloride ($\\text{PCl}_5$) theo phản ứng:\n$$\\text{PCl}_3(g) + \\text{Cl}_2(g) \\rightleftharpoons \\text{PCl}_5(g)$$\nCho $0,75\\ \\text{mol}\\ \\text{PCl}_3$ và $0,75\\ \\text{mol}\\ \\text{Cl}_2$ vào bình kín dung tích $8\\ \\text{lít}$ ở $227^\\circ\\text{C}$. Tính nồng độ các chất ở trạng thái cân bằng, biết giá trị hằng số cân bằng $K_c$ ở $227^\\circ\\text{C}$ là $49$.",
+      "official_solution": "Phương trình phản ứng: $\\text{PCl}_3(g) + \\text{Cl}_2(g) \\rightleftharpoons \\text{PCl}_5(g)$\nNồng độ ban đầu của các chất trong bình $8\\ \\text{lít}$:\n$[\\text{PCl}_3]_{\\text{bđ}} = [\\text{Cl}_2]_{\\text{bđ}} = \\frac{0,75}{8} = 0,09375\\ \\text{mol/L}$\n\nGọi $x$ (mol/L) là nồng độ của $\\text{PCl}_5$ ở trạng thái cân bằng ($0 < x < 0,09375$).\nNồng độ các chất ở thời điểm cân bằng:\n$[\\text{PCl}_5] = x\\ (\\text{mol/L})$\n$[\\text{PCl}_3] = [\\text{Cl}_2] = 0,09375 - x\\ (\\text{mol/L})$\n\nBiểu thức hằng số cân bằng:\n$K_c = \\frac{[\\text{PCl}_5]}{[\\text{PCl}_3][\\text{Cl}_2]} = \\frac{x}{(0,09375 - x)^2} = 49$\n\nGiải phương trình bậc hai:\n$49(0,09375 - x)^2 = x \\Leftrightarrow 49(x^2 - 0,1875x + 0,008789) - x = 0$\n$\\Leftrightarrow 49x^2 - 10,1875x + 0,43066 = 0$\nGiải ra ta được: $x \\approx 0,05904\\ \\text{mol/L}$ (thỏa mãn điều kiện $x < 0,09375$).\n\nNồng độ các chất ở trạng thái cân bằng là:\n$[\\text{PCl}_5] \\approx 0,059\\ \\text{mol/L}$\n$[\\text{PCl}_3] = [\\text{Cl}_2] = 0,09375 - 0,059 = 0,03475\\ \\text{mol/L} \\approx 0,0347\\ \\text{mol/L}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính nồng độ mol ban đầu từ số mol và thể tích bình, biểu diễn nồng độ cân bằng theo ẩn $x$, lập phương trình hằng số cân bằng $K_c = \\frac{[\\text{PCl}_5]}{[\\text{PCl}_3][\\text{Cl}_2]}$ và giải tìm nồng độ cân bằng.",
+      "final_answer": "$[\\text{PCl}_5] \\approx 0,059\\ \\text{mol/L}$; $[\\text{PCl}_3] = [\\text{Cl}_2] \\approx 0,0347\\ \\text{mol/L}$.",
+      "strategy_steps": [
+        "Bước 1: Tính nồng độ ban đầu của PCl3 và Cl2 theo công thức $C_M = n / V$.",
+        "Bước 2: Đặt ẩn $x$ là nồng độ mol của PCl5 sinh ra tại cân bằng, suy ra nồng độ cân bằng của PCl3 và Cl2.",
+        "Bước 3: Lập phương trình biểu thức hằng số cân bằng $K_c = 49$.",
+        "Bước 4: Giải phương trình bậc hai tìm nghiệm $x$ hợp lệ và kết luận nồng độ cân bằng của các chất."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải phương trình hằng số cân bằng nồng độ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Nồng độ ban đầu của các chất",
+              "expected_outcome": "Tính được $[\\text{PCl}_3]_{\\text{bđ}} = [\\text{Cl}_2]_{\\text{bđ}} = \\frac{0,75}{8} = 0,09375\\ \\text{M}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thiết lập phương trình Kc",
+              "expected_outcome": "Thiết lập phương trình: $\\frac{x}{(0,09375 - x)^2} = 49$ với $0 < x < 0,09375$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải và kết luận nồng độ cân bằng",
+              "expected_outcome": "Tìm được $x \\approx 0,059\\ \\text{mol/L} \\Rightarrow [\\text{PCl}_5] \\approx 0,059\\ \\text{mol/L}$ và $[\\text{PCl}_3] = [\\text{Cl}_2] \\approx 0,0347\\ \\text{mol/L}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên chia thể tích $V = 8\\ \\text{lít}$ dẫn đến sử dụng nhầm số mol làm nồng độ trong biểu thức $K_c$.",
+        "Không loại nghiệm phương trình bậc hai lớn hơn nồng độ ban đầu ($x > 0,09375$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B01_013",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 1: Khái niệm về cân bằng hoá học",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-1-13-trang-8-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đọc đồ thị HI",
+        "tính Kc phản ứng H2 I2",
+        "hiệu suất phản ứng",
+        "bình 2 lít"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 1: Khái niệm về cân bằng hoá học. Dạng bài tự luận đọc đồ thị động học để xác định lượng HI tại cân bằng, tính nồng độ các chất, hằng số cân bằng Kc và hiệu suất phản ứng."
+    },
+    "raw_data": {
+      "raw_problem": "Trong một bình kín xảy ra cân bằng hoá học sau:\n$$\\text{H}_2(g) + \\text{I}_2(g) \\rightleftharpoons 2\\text{HI}(g)$$\nCho $1\\ \\text{mol}\\ \\text{H}_2$ và $1\\ \\text{mol}\\ \\text{I}_2$ vào bình kín, dung tích $2\\ \\text{lít}$. Lượng $\\text{HI}$ tạo thành theo thời gian được biểu diễn bằng đồ thị hình vẽ (khi phản ứng đạt tới trạng thái cân bằng, số mol $\\text{HI}$ tạo thành đạt giá trị không đổi là $1,7\\ \\text{mol}$).\na) Xác định nồng độ các chất ở thời điểm cân bằng.\nb) Tính hằng số cân bằng $K_C$.\nc) Tính hiệu suất của phản ứng.",
+      "official_solution": "a) Nhìn vào đồ thị ta thấy số mol $\\text{HI}$ tại thời điểm cân bằng là $1,7\\ \\text{mol}$.\nTheo phương trình hoá học: Số mol $\\text{H}_2$ và $\\text{I}_2$ phản ứng là $\\frac{1,7}{2} = 0,85\\ \\text{mol}$.\nSố mol $\\text{H}_2$ và $\\text{I}_2$ còn lại tại cân bằng là: $1 - 0,85 = 0,15\\ \\text{mol}$.\nNồng độ các chất tại thời điểm cân bằng trong bình dung tích $2\\ \\text{lít}$:\n$[\\text{H}_2] = [\\text{I}_2] = \\frac{1 - 0,85}{2} = \\frac{0,15}{2} = 0,075\\ \\text{mol/L}$\n$[\\text{HI}] = \\frac{1,7}{2} = 0,85\\ \\text{mol/L}$\n\nb) Phương trình phản ứng: $\\text{H}_2(g) + \\text{I}_2(g) \\rightleftharpoons 2\\text{HI}(g)$\nLượng chất ban đầu (mol): $1 \\quad 1 \\quad 0$\nLượng chất phản ứng (mol): $0,85 \\quad 0,85 \\quad 1,7$\nNồng độ tại cân bằng (mol/L): $\\frac{0,15}{2} \\quad \\frac{0,15}{2} \\quad \\frac{1,7}{2}$\nBiểu thức hằng số cân bằng:\n$K_c = \\frac{[\\text{HI}]^2}{[\\text{H}_2][\\text{I}_2]} = \\frac{(0,85)^2}{0,075 \\cdot 0,075} = \\frac{\\left(\\frac{1,7}{2}\\right)^2}{\\frac{0,15}{2} \\cdot \\frac{0,15}{2}} \\approx 128,444$\n\nc) Hiệu suất phản ứng tính theo chất phản ứng ban đầu:\n$H\\% = \\frac{n_{\\text{phản ứng}}}{n_{\\text{ban đầu}}} \\cdot 100\\% = \\frac{0,85}{1,0} \\cdot 100\\% = 85\\%$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đọc lượng chất sản phẩm ở trạng thái cân bằng từ đồ thị, tính nồng độ cân bằng $C = n/V$, hằng số cân bằng $K_c = \\frac{[\\text{HI}]^2}{[\\text{H}_2][\\text{I}_2]}$ và hiệu suất $H = \\frac{n_{pư}}{n_{bđ}} \\cdot 100\\%$.",
+      "final_answer": "$a)$ $[\\text{H}_2] = [\\text{I}_2] = 0,075\\ \\text{mol/L}$; $[\\text{HI}] = 0,85\\ \\text{mol/L}$; $b)$ $K_c \\approx 128,444$; $c)$ $H = 85\\%$.",
+      "strategy_steps": [
+        "Bước 1: Đọc đồ thị lấy số mol HI ở trạng thái cân bằng ($1,7\\ \\text{mol}$), tính số mol H2, I2 phản ứng và còn lại, chia thể tích $2\\ \\text{lít}$ để được nồng độ cân bằng (ý a).",
+        "Bước 2: Thay nồng độ cân bằng vào biểu thức $K_c = \\frac{[\\text{HI}]^2}{[\\text{H}_2][\\text{I}_2]}$ để tính giá trị hằng số cân bằng (ý b).",
+        "Bước 3: Tính hiệu suất phản ứng theo số mol H2 đã phản ứng chia cho số mol ban đầu (ý c)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Khai thác đồ thị động học và tính toán theo phương trình hóa học",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Nồng độ các chất tại cân bằng (ý a)",
+              "expected_outcome": "Đọc đồ thị $n_{\\text{HI}} = 1,7\\ \\text{mol} \\Rightarrow [\\text{HI}] = \\frac{1,7}{2} = 0,85\\ \\text{M}$; $[\\text{H}_2] = [\\text{I}_2] = \\frac{1 - 0,85}{2} = 0,075\\ \\text{M}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính hằng số cân bằng Kc (ý b)",
+              "expected_outcome": "Áp dụng biểu thức $K_c = \\frac{[\\text{HI}]^2}{[\\text{H}_2][\\text{I}_2]} = \\frac{0,85^2}{0,075 \\cdot 0,075} \\approx 128,444$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính hiệu suất phản ứng (ý c)",
+              "expected_outcome": "Tính được $H\\% = \\frac{0,85}{1,0} \\cdot 100\\% = 85\\%$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên chia thể tích $V = 2\\ \\text{lít}$ ở ý a.",
+        "Quên bình phương nồng độ của $\\text{HI}$ khi tính $K_c$.",
+        "Lấy số mol $\\text{HI}$ ($1,7\\ \\text{mol}$) thay vì số mol $\\text{H}_2$ phản ứng ($0,85\\ \\text{mol}$) để tính hiệu suất dẫn đến kết quả sai $> 100\\%$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B01_014",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 1: Khái niệm về cân bằng hoá học",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-1-14-trang-9-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "động cơ ô tô",
+        "tạo khí NO",
+        "N2 phản ứng O2",
+        "Kc = 0,01",
+        "tính lượng khí tạo thành"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 1: Khái niệm về cân bằng hoá học. Dạng bài tự luận tính lượng khí NO tạo thành ở 2000 độ C từ hỗn hợp N2 và O2 trong bình kín 1 lít khi biết hằng số cân bằng Kc = 0,01."
+    },
+    "raw_data": {
+      "raw_problem": "Khi xăng cháy trong động cơ ô tô sẽ tạo ra nhiệt độ cao, lúc đó $\\text{N}_2$ phản ứng với $\\text{O}_2$ tạo thành $\\text{NO}$:\n$$\\text{N}_2(g) + \\text{O}_2(g) \\rightleftharpoons 2\\text{NO}(g) \\quad (1)$$\n$\\text{NO}$ khi được giải phóng ra không khí nhanh chóng kết hợp với $\\text{O}_2$ tạo thành $\\text{NO}_2$ là một khí gây ô nhiễm môi trường. Ở $2000^\\circ\\text{C}$, hằng số cân bằng $K_c$ của phản ứng (1) là $0,01$.\nNếu trong bình kín dung tích $1\\ \\text{lít}$ có $4\\ \\text{mol}\\ \\text{N}_2$ và $0,1\\ \\text{mol}\\ \\text{O}_2$ thì ở $2000^\\circ\\text{C}$ lượng khí $\\text{NO}$ tạo thành là bao nhiêu (giả thiết $\\text{NO}$ chưa phản ứng với $\\text{O}_2$)?",
+      "official_solution": "Phương trình phản ứng: $\\text{N}_2(g) + \\text{O}_2(g) \\rightleftharpoons 2\\text{NO}(g)$\nBan đầu trong bình $1\\ \\text{lít}$:\n$[\\text{N}_2] = 4\\ \\text{mol/L}, [\\text{O}_2] = 0,1\\ \\text{mol/L}, [\\text{NO}] = 0\\ \\text{mol/L}$.\nGọi $x$ (mol) là lượng $\\text{O}_2$ phản ứng ($0 < x < 0,1$).\nTại thời điểm cân bằng:\n$[\\text{N}_2] = 4 - x\\ (\\text{mol/L})$\n$[\\text{O}_2] = 0,1 - x\\ (\\text{mol/L})$\n$[\\text{NO}] = 2x\\ (\\text{mol/L})$\n\nHằng số cân bằng:\n$K_c = \\frac{[\\text{NO}]^2}{[\\text{N}_2][\\text{O}_2]} = \\frac{(2x)^2}{(4 - x)(0,1 - x)} = \\frac{4x^2}{(0,1 - x)(4 - x)} = 0,01$\n\nGiải phương trình bậc hai:\n$4x^2 = 0,01(x^2 - 4,1x + 0,4) \\Leftrightarrow 3,99x^2 + 0,041x - 0,004 = 0$\nNghiệm dương thỏa mãn: $x \\approx 0,027$.\n\nVậy số mol khí $\\text{NO}$ tạo thành là:\n$n_{\\text{NO}} = 2x \\cdot 1 = 2 \\cdot 0,027 = 0,054\\ \\text{mol}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Biểu diễn nồng độ cân bằng theo lượng phản ứng $x$, lập phương trình hằng số cân bằng $K_c = \\frac{[\\text{NO}]^2}{[\\text{N}_2][\\text{O}_2]} = 0,01$ và tính lượng chất sản phẩm $n_{\\text{NO}} = 2x$.",
+      "final_answer": "Lượng khí $\\text{NO}$ tạo thành là $0,054\\ \\text{mol}$.",
+      "strategy_steps": [
+        "Bước 1: Viết phương trình phản ứng và xác định nồng độ ban đầu của N2 và O2 trong bình 1 lít.",
+        "Bước 2: Đặt ẩn $x$ là số mol O2 phản ứng, xác định nồng độ các chất ở trạng thái cân bằng.",
+        "Bước 3: Lập phương trình $K_c = \\frac{(2x)^2}{(4-x)(0,1-x)} = 0,01$.",
+        "Bước 4: Giải phương trình bậc hai tìm $x$ và tính số mol NO tạo thành ($n_{\\text{NO}} = 2x$)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập và giải phương trình bậc hai theo hằng số cân bằng Kc",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Biểu diễn nồng độ ở trạng thái cân bằng",
+              "expected_outcome": "Đặt $x$ là số mol $\\text{O}_2$ phản ứng ($0 < x < 0,1$). Nồng độ cân bằng: $[\\text{N}_2] = 4 - x$, $[\\text{O}_2] = 0,1 - x$, $[\\text{NO}] = 2x$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thiết lập phương trình Kc",
+              "expected_outcome": "$\\frac{4x^2}{(4 - x)(0,1 - x)} = 0,01 \\Leftrightarrow 3,99x^2 + 0,041x - 0,004 = 0$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính số mol NO tạo thành",
+              "expected_outcome": "Giải phương trình được $x \\approx 0,027\\ \\text{mol}$; suy ra $n_{\\text{NO}} = 2x = 0,054\\ \\text{mol}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dừng lại ở nghiệm $x \\approx 0,027\\ \\text{mol}$ mà quên nhân hệ số 2 để tìm lượng $\\text{NO}$.",
+        "Quên bình phương tử số (viết $2x$ thay vì $(2x)^2 = 4x^2$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B01_015",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 1: Khái niệm về cân bằng hoá học",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-1-15-trang-9-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "CoCl2",
+        "phức cobalt",
+        "đổi màu dung dịch",
+        "nguyên lí Le Chatelier",
+        "HCl",
+        "AgNO3",
+        "nhiệt độ"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 1: Khái niệm về cân bằng hoá học. Dạng bài tự luận dự đoán sự biến đổi màu sắc của dung dịch muối CoCl2 khi thêm HCl đặc, ngâm vào nước nóng và thêm dung dịch AgNO3 theo nguyên lí Le Chatelier."
+    },
+    "raw_data": {
+      "raw_problem": "Trong dung dịch muối $\\text{CoCl}_2$ (màu hồng) tồn tại cân bằng hoá học sau:\n$$\\underset{\\text{màu hồng}}{[\\text{Co}(\\text{H}_2\\text{O})_6]^{2+}} + 4\\text{Cl}^- \\rightleftharpoons \\underset{\\text{màu xanh}}{[\\text{CoCl}_4]^{2-}} + 6\\text{H}_2\\text{O} \\quad \\Delta_r \\text{H}^\\circ_{298} > 0$$\nDự đoán sự biến đổi màu sắc của ống nghiệm đựng dung dịch $\\text{CoCl}_2$ trong các trường hợp sau:\na) Thêm từ từ $\\text{HCl}$ đặc.\nb) Ngâm ống nghiệm vào cốc nước nóng.\nc) Thêm một vài giọt dung dịch $\\text{AgNO}_3$.",
+      "official_solution": "a) Thêm $\\text{HCl}$: Cân bằng chuyển dịch theo chiều làm giảm nồng độ $[\\text{Cl}^-]$, tức là chuyển dịch theo chiều thuận, dung dịch chuyển màu xanh.\nb) Ngâm ống nghiệm vào cốc nước nóng: Cân bằng chuyển dịch theo chiều thuận (chiều thu nhiệt), dung dịch chuyển màu xanh.\nc) Thêm một vài giọt dung dịch $\\text{AgNO}_3$: $\\text{Ag}^+ + \\text{Cl}^- \\rightarrow \\text{AgCl}\\downarrow$ (kết tủa trắng), nồng độ $\\text{Cl}^-$ giảm, cân bằng chuyển dịch theo chiều nghịch, dung dịch có màu hồng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nguyên lí Le Chatelier: cân bằng chuyển dịch theo chiều chống lại sự thay đổi về nồng độ ion $\\text{Cl}^-$ và nhiệt độ trong phản ứng tạo phức.",
+      "final_answer": "$a)$ Dung dịch chuyển sang màu xanh; $b)$ Dung dịch chuyển sang màu xanh; $c)$ Dung dịch có màu hồng (hoặc màu hồng đậm hơn) và xuất hiện kết tủa trắng $\\text{AgCl}$.",
+      "strategy_steps": [
+        "Bước 1: Phân tích ảnh hưởng của việc tăng nồng độ Cl- khi thêm HCl đặc (ý a).",
+        "Bước 2: Phân tích ảnh hưởng của việc tăng nhiệt độ đối với phản ứng thu nhiệt $\\Delta_r \\text{H}^\\circ_{298} > 0$ khi ngâm vào cốc nước nóng (ý b).",
+        "Bước 3: Viết phản ứng tạo kết tủa giữa ion Ag+ và Cl-, từ đó xác định chiều chuyển dịch cân bằng khi nồng độ Cl- giảm (ý c)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Dự đoán hiện tượng chuyển dịch màu sắc theo nguyên lí Le Chatelier",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a (Thêm HCl đặc)",
+              "expected_outcome": "Thêm $\\text{HCl}$ làm tăng $[\\text{Cl}^-]$, cân bằng chuyển dịch theo chiều thuận tạo $[\\text{CoCl}_4]^{2-}$, dung dịch chuyển sang màu xanh.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b (Ngâm vào nước nóng)",
+              "expected_outcome": "Tăng nhiệt độ làm cân bằng chuyển dịch theo chiều thu nhiệt (chiều thuận vì $\\Delta_r \\text{H}^\\circ_{298} > 0$), dung dịch chuyển sang màu xanh.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c (Thêm AgNO3)",
+              "expected_outcome": "$\\text{Ag}^+ + \\text{Cl}^- \\rightarrow \\text{AgCl}\\downarrow$ làm giảm nồng độ $\\text{Cl}^-$, cân bằng chuyển dịch theo chiều nghịch tạo $[\\text{Co}(\\text{H}_2\\text{O})_6]^{2+}$, dung dịch có màu hồng.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nhận ra ion $\\text{Ag}^+$ kết hợp với $\\text{Cl}^-$ tạo kết tủa $\\text{AgCl}$ làm giảm nồng độ $\\text{Cl}^-$.",
+        "Nhầm chiều phản ứng thu nhiệt khi tăng nhiệt độ."
+      ]
+    }
+  }
+]

@@ -1,0 +1,540 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B27_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 27: Thể tích",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-33-trang-41-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "thể tích khối chóp",
+        "đường cao hình chóp",
+        "diện tích tam giác",
+        "công thức sin diện tích"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 27: Thể tích. Bài 7.33: Cho hình chóp S.ABC có SA vuông góc (ABC); AB = a, AC = a căn 2, góc SBA = 60 độ, góc BAC = 45 độ. Tính thể tích khối chóp S.ABC."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABC$ có $SA \\perp (ABC)$; $AB = a$, $AC = a\\sqrt{2}$ và $\\widehat{SBA} = 60^\\circ$, $\\widehat{BAC} = 45^\\circ$. Tính theo $a$ thể tích khối chóp $S.ABC$.",
+      "official_solution": "Xét tam giác $SAB$ vuông tại $A$, có đường cao $SA = AB \\cdot \\tan 60^\\circ = a\\sqrt{3}$.\nDiện tích tam giác đáy $ABC$ là:\n$S_{ABC} = \\frac{1}{2} \\cdot AB \\cdot AC \\cdot \\sin \\widehat{BAC} = \\frac{1}{2} \\cdot a \\cdot a\\sqrt{2} \\cdot \\sin 45^\\circ = \\frac{1}{2} \\cdot a \\cdot a\\sqrt{2} \\cdot \\frac{\\sqrt{2}}{2} = \\frac{a^2}{2}$.\nThể tích khối chóp $S.ABC$ là:\n$V_{S.ABC} = \\frac{1}{3} \\cdot S_{ABC} \\cdot SA = \\frac{1}{3} \\cdot \\frac{a^2}{2} \\cdot a\\sqrt{3} = \\frac{a^3\\sqrt{3}}{6}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tính thể tích khối chóp $V = \\frac{1}{3} S_{đáy} h$ kết hợp công thức diện tích tam giác qua hai cạnh và góc xen giữa.",
+      "final_answer": "$V_{S.ABC} = \\frac{a^3\\sqrt{3}}{6}$",
+      "strategy_steps": [
+        "Tính chiều cao SA của hình chóp qua tam giác vuông SAB.",
+        "Tính diện tích đáy tam giác ABC theo công thức $S = \\frac{1}{2} AB \\cdot AC \\cdot \\sin \\widehat{BAC}$.",
+        "Áp dụng công thức thể tích khối chóp $V = \\frac{1}{3} S_{ABC} \\cdot SA$."
+      ],
+      "methods": [
+        {
+          "method_name": "Tính trực tiếp chiều cao và diện tích đáy",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính chiều cao SA",
+              "step_description": "Tam giác SAB vuông tại A: $SA = AB \\cdot \\tan 60^\\circ = a\\sqrt{3}$.",
+              "expected_outcome": "$SA = a\\sqrt{3}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính diện tích đáy ABC",
+              "step_description": "Tính $S_{ABC} = \\frac{1}{2} \\cdot a \\cdot a\\sqrt{2} \\cdot \\sin 45^\\circ = \\frac{a^2}{2}$.",
+              "expected_outcome": "$S_{ABC} = \\frac{a^2}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính thể tích khối chóp",
+              "step_description": "Tính $V_{S.ABC} = \\frac{1}{3} \\cdot \\frac{a^2}{2} \\cdot a\\sqrt{3} = \\frac{a^3\\sqrt{3}}{6}$.",
+              "expected_outcome": "$V_{S.ABC} = \\frac{a^3\\sqrt{3}}{6}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên nhân hệ số 1/3 trong công thức thể tích khối chóp.",
+        "Nhầm $\\tan 60^\\circ$ thành $\\sin 60^\\circ$ khi tính chiều cao SA."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B27_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 27: Thể tích",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-34-trang-41-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "khối chóp đều",
+        "đáy hình vuông",
+        "góc giữa mặt bên và mặt đáy",
+        "thể tích hình chóp đều"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 27: Thể tích. Bài 7.34: Cho khối chóp đều S.ABCD có đáy ABCD là hình vuông cạnh a, góc giữa mặt phẳng (SCD) và (ABCD) bằng 60 độ. Tính thể tích khối chóp S.ABCD."
+    },
+    "raw_data": {
+      "raw_problem": "Cho khối chóp đều $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh bằng $a$, góc giữa mặt phẳng $(SCD)$ và mặt phẳng $(ABCD)$ bằng $60^\\circ$. Tính theo $a$ thể tích khối chóp $S.ABCD$.",
+      "official_solution": "Gọi $O$ là giao điểm của $AC$ và $BD$. Vì $S.ABCD$ là hình chóp đều nên $SO \\perp (ABCD)$.\nKẻ $OM \\perp CD$ tại $M$.\nVì $SO \\perp (ABCD) \\implies SO \\perp CD$, kết hợp $OM \\perp CD$ suy ra $CD \\perp (SOM) \\implies SM \\perp CD$.\nDo đó góc giữa mặt phẳng $(SCD)$ và mặt phẳng $(ABCD)$ là $(SM, OM) = \\widehat{SMO} = 60^\\circ$.\nVì $O$ là tâm hình vuông $ABCD$ nên $OM$ là đường trung bình của tam giác $BCD$, do đó $OM = \\frac{BC}{2} = \\frac{a}{2}$.\nXét tam giác $SOM$ vuông tại $O$, có:\n$SO = OM \\cdot \\tan \\widehat{SMO} = \\frac{a}{2} \\cdot \\tan 60^\\circ = \\frac{a\\sqrt{3}}{2}$.\nDiện tích đáy hình vuông $ABCD$ là $S_{ABCD} = a^2$.\nVậy thể tích khối chóp $S.ABCD$ là:\n$V_{S.ABCD} = \\frac{1}{3} \\cdot S_{ABCD} \\cdot SO = \\frac{1}{3} \\cdot a^2 \\cdot \\frac{a\\sqrt{3}}{2} = \\frac{a^3\\sqrt{3}}{6}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Xác định góc giữa mặt bên và mặt đáy của hình chóp đều để tính chiều cao, từ đó tính thể tích khối chóp.",
+      "final_answer": "$V_{S.ABCD} = \\frac{a^3\\sqrt{3}}{6}$",
+      "strategy_steps": [
+        "Xác định đường cao SO với O là tâm hình vuông đáy.",
+        "Kẻ $OM \\perp CD$, xác định góc phẳng giữa (SCD) và đáy là góc SMO = 60 độ.",
+        "Tính OM = a/2, suy ra chiều cao SO = a căn 3 / 2, rồi tính thể tích."
+      ],
+      "methods": [
+        {
+          "method_name": "Xác định chiều cao từ góc giữa mặt bên và mặt đáy",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định góc giữa (SCD) và (ABCD)",
+              "sub_question": null,
+              "step_description": "Chỉ ra $SO \\perp (ABCD)$, kẻ $OM \\perp CD \\implies SM \\perp CD$, góc giữa (SCD) và đáy là $\\widehat{SMO} = 60^\\circ$.",
+              "expected_outcome": "$\\widehat{SMO} = 60^\\circ$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính chiều cao SO và thể tích khối chóp",
+              "sub_question": null,
+              "step_description": "Tính $OM = \\frac{a}{2}, SO = \\frac{a\\sqrt{3}}{2}$. Thể tích $V = \\frac{1}{3} \\cdot a^2 \\cdot \\frac{a\\sqrt{3}}{2} = \\frac{a^3\\sqrt{3}}{6}$.",
+              "expected_outcome": "$V_{S.ABCD} = \\frac{a^3\\sqrt{3}}{6}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn khoảng cách từ tâm đến cạnh OM với nửa đường chéo OA.",
+        "Tính sai góc giữa mặt phẳng bên và đáy."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B27_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 27: Thể tích",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-35-trang-41-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình lăng trụ",
+        "thể tích hình lăng trụ",
+        "mặt bên vuông góc đáy",
+        "tam giác đều"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 27: Thể tích. Bài 7.35: Hình lăng trụ ABC.A'B'C' có A'B'C' và AA'C' là hai tam giác đều cạnh a. Biết (ACC'A') vuông góc (A'B'C'). Tính thể tích khối lăng trụ ABC.A'B'C'."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình lăng trụ $ABC.A'B'C'$ có $A'B'C'$ và $AA'C'$ là hai tam giác đều cạnh $a$. Biết $(ACC'A') \\perp (A'B'C')$. Tính theo $a$ thể tích khối lăng trụ $ABC.A'B'C'$.",
+      "official_solution": "Kẻ $AH \\perp A'C'$ tại $H$.\nVì $(ACC'A') \\perp (A'B'C')$ theo giao tuyến $A'C'$ nên $AH \\perp (A'B'C')$.\nTam giác $A'B'C'$ là tam giác đều cạnh $a$ nên diện tích đáy là:\n$S_{A'B'C'} = \\frac{a^2\\sqrt{3}}{4}$.\nTam giác $AA'C'$ là tam giác đều cạnh $a$, $AH$ là đường cao nên:\n$AH = \\frac{a\\sqrt{3}}{2}$.\nVậy thể tích khối lăng trụ $ABC.A'B'C'$ là:\n$V_{ABC.A'B'C'} = S_{A'B'C'} \\cdot AH = \\frac{a^2\\sqrt{3}}{4} \\cdot \\frac{a\\sqrt{3}}{2} = \\frac{3a^3}{8}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức thể tích khối lăng trụ $V = S_{đáy} \\cdot h$ với chiều cao kẻ từ đỉnh thuộc mặt bên vuông góc với đáy.",
+      "final_answer": "$V_{ABC.A'B'C'} = \\frac{3a^3}{8}$",
+      "strategy_steps": [
+        "Xác định đường cao AH hạ từ A xuống giao tuyến A'C' của hai mặt phẳng vuông góc.",
+        "Tính diện tích đáy tam giác đều A'B'C' cạnh a.",
+        "Tính độ dài đường cao AH của tam giác đều AA'C' cạnh a.",
+        "Nhân diện tích đáy với chiều cao để ra thể tích khối lăng trụ."
+      ],
+      "methods": [
+        {
+          "method_name": "Tính chiều cao và diện tích đáy của khối lăng trụ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định và tính chiều cao AH",
+              "step_description": "Kẻ $AH \\perp A'C' \\implies AH \\perp (A'B'C')$. Tam giác đều AA'C' cạnh a có đường cao $AH = \\frac{a\\sqrt{3}}{2}$.",
+              "expected_outcome": "$AH = \\frac{a\\sqrt{3}}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính diện tích đáy và thể tích lăng trụ",
+              "step_description": "Tính $S_{A'B'C'} = \\frac{a^2\\sqrt{3}}{4}$. Thể tích $V = S_{A'B'C'} \\cdot AH = \\frac{a^2\\sqrt{3}}{4} \\cdot \\frac{a\\sqrt{3}}{2} = \\frac{3a^3}{8}$.",
+              "expected_outcome": "$V = \\frac{3a^3}{8}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm công thức thể tích lăng trụ với hình chóp (chia thêm 3).",
+        "Không nhận ra AH vuông góc với mặt phẳng đáy (A'B'C')."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B27_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 27: Thể tích",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-36-trang-41-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tứ diện có các cạnh bên bằng nhau",
+        "định lí côsin",
+        "chân đường cao là tâm đường tròn ngoại tiếp",
+        "thể tích tứ diện"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 27: Thể tích. Bài 7.36: Tứ diện OABC có OA = OB = OC = a và góc AOB = 90, BOC = 60, COA = 120 độ. Tính thể tích khối tứ diện OABC."
+    },
+    "raw_data": {
+      "raw_problem": "Cho tứ diện $OABC$ có $OA = OB = OC = a$ và $\\widehat{AOB} = 90^\\circ$; $\\widehat{BOC} = 60^\\circ$; $\\widehat{COA} = 120^\\circ$. Tính theo $a$ thể tích khối tứ diện $OABC$.",
+      "official_solution": "Xét tam giác $OAB$ vuông tại $O$, có $AB = \\sqrt{OA^2 + OB^2} = \\sqrt{a^2 + a^2} = a\\sqrt{2}$.\nXét tam giác $BOC$ có $OB = OC = a$ và $\\widehat{BOC} = 60^\\circ$ nên tam giác $BOC$ là tam giác đều $\\implies BC = a$.\nÁp dụng định lí côsin trong tam giác $OAC$:\n$AC^2 = OA^2 + OC^2 - 2 \\cdot OA \\cdot OC \\cdot \\cos 120^\\circ = a^2 + a^2 - 2a^2 \\left(-\\frac{1}{2}\\right) = 3a^2 \\implies AC = a\\sqrt{3}$.\nNhận thấy $AB^2 + BC^2 = 2a^2 + a^2 = 3a^2 = AC^2$, do đó tam giác $ABC$ vuông tại $B$.\nDiện tích tam giác đáy $ABC$ là:\n$S_{ABC} = \\frac{1}{2} \\cdot AB \\cdot BC = \\frac{1}{2} \\cdot a\\sqrt{2} \\cdot a = \\frac{a^2\\sqrt{2}}{2}$.\nKẻ $OH \\perp (ABC)$ tại $H$.\nVì $OA = OB = OC$ nên hình chiếu $H$ cách đều ba đỉnh $A, B, C$, tức $H$ là tâm đường tròn ngoại tiếp tam giác vuông $ABC$.\nDo đó $H$ là trung điểm của cạnh huyền $AC$, suy ra $AH = \\frac{AC}{2} = \\frac{a\\sqrt{3}}{2}$.\nXét tam giác $OAH$ vuông tại $H$, có:\n$OH = \\sqrt{OA^2 - AH^2} = \\sqrt{a^2 - \\frac{3a^2}{4}} = \\frac{a}{2}$.\nVậy thể tích khối tứ diện $OABC$ là:\n$V_{OABC} = \\frac{1}{3} \\cdot S_{ABC} \\cdot OH = \\frac{1}{3} \\cdot \\frac{a^2\\sqrt{2}}{2} \\cdot \\frac{a}{2} = \\frac{a^3\\sqrt{2}}{12}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khối chóp có các cạnh bên bằng nhau thì chân đường cao trùng với tâm đường tròn ngoại tiếp mặt đáy.",
+      "final_answer": "$V_{OABC} = \\frac{a^3\\sqrt{2}}{12}$",
+      "strategy_steps": [
+        "Tính ba cạnh của đáy ABC bằng định lí côsin và Pytago để nhận ra tam giác ABC vuông tại B.",
+        "Chỉ ra chân đường cao H hạ từ O là trung điểm cạnh huyền AC.",
+        "Tính chiều cao OH và diện tích đáy ABC, sau đó tính thể tích tứ diện."
+      ],
+      "methods": [
+        {
+          "method_name": "Xác định tâm ngoại tiếp đáy và tính thể tích khối chóp",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính các cạnh và diện tích tam giác ABC",
+              "step_description": "Tính $AB = a\\sqrt{2}, BC = a, AC = a\\sqrt{3}$. Nhận xét $\\triangle ABC$ vuông tại B và $S_{ABC} = \\frac{a^2\\sqrt{2}}{2}$.",
+              "expected_outcome": "$S_{ABC} = \\frac{a^2\\sqrt{2}}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định chân đường cao H và tính chiều cao OH",
+              "step_description": "Vì $OA=OB=OC$ nên H là tâm ngoại tiếp $\\triangle ABC$ (trung điểm AC). Tính $AH = \\frac{a\\sqrt{3}}{2} \\implies OH = \\frac{a}{2}$.",
+              "expected_outcome": "$OH = \\frac{a}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính thể tích khối tứ diện",
+              "step_description": "Tính $V_{OABC} = \\frac{1}{3} \\cdot S_{ABC} \\cdot OH = \\frac{1}{3} \\cdot \\frac{a^2\\sqrt{2}}{2} \\cdot \\frac{a}{2} = \\frac{a^3\\sqrt{2}}{12}$.",
+              "expected_outcome": "$V_{OABC} = \\frac{a^3\\sqrt{2}}{12}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai cạnh AC do nhầm dấu của $\\cos 120^\\circ = -1/2$.",
+        "Không nhận ra tam giác ABC vuông tại B để xác định vị trí chân đường cao H."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B27_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 27: Thể tích",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-37-trang-41-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "hình chóp đáy hình thoi",
+        "đường cao SO vuông góc đáy",
+        "khoảng cách từ điểm đến mặt phẳng",
+        "thể tích hình chóp"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 27: Thể tích. Bài 7.37: S.ABCD đáy hình thoi tâm O, SO vuông góc đáy, AC = 2a căn 3, BD = 2a, khoảng cách từ A đến (SBC) bằng a căn 3 / 2. Tính thể tích khối chóp S.ABCD."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi tâm $O$, biết $SO \\perp (ABCD)$, $AC = 2a\\sqrt{3}$, $BD = 2a$ và khoảng cách từ điểm $A$ đến mặt phẳng $(SBC)$ bằng $\\frac{a\\sqrt{3}}{2}$. Tính theo $a$ thể tích khối chóp $S.ABCD$.",
+      "official_solution": "Kẻ $OM \\perp BC$ tại $M$, mà $BC \\perp SO$ (do $SO \\perp (ABCD)$) nên $BC \\perp (SOM)$.\nKẻ $OH \\perp SM$ tại $H$, suy ra $OH \\perp (SBC)$, do đó $d(O, (SBC)) = OH$.\nVì $O$ là trung điểm $AC$ nên $d(A, (SBC)) = 2 \\cdot d(O, (SBC)) = 2OH = \\frac{a\\sqrt{3}}{2} \\implies OH = \\frac{a\\sqrt{3}}{4}$.\nVì $ABCD$ là hình thoi tâm $O$ nên $AC \\perp BD$, $OB = \\frac{BD}{2} = a$, $OC = \\frac{AC}{2} = a\\sqrt{3}$.\nXét tam giác $OBC$ vuông tại $O$, có đường cao $OM$:\n$\\frac{1}{OM^2} = \\frac{1}{OB^2} + \\frac{1}{OC^2} = \\frac{1}{a^2} + \\frac{1}{3a^2} = \\frac{4}{3a^2} \\implies OM = \\frac{a\\sqrt{3}}{2}$.\nXét tam giác $SOM$ vuông tại $O$, có đường cao $OH$:\n$\\frac{1}{OH^2} = \\frac{1}{SO^2} + \\frac{1}{OM^2} \\iff \\frac{16}{3a^2} = \\frac{1}{SO^2} + \\frac{4}{3a^2} \\implies \\frac{1}{SO^2} = \\frac{12}{3a^2} = \\frac{4}{a^2} \\implies SO = \\frac{a}{2}$.\nDiện tích hình thoi $ABCD$ là:\n$S_{ABCD} = \\frac{1}{2} AC \\cdot BD = \\frac{1}{2} \\cdot 2a\\sqrt{3} \\cdot 2a = 2a^2\\sqrt{3}$.\nVậy thể tích khối chóp $S.ABCD$ là:\n$V_{S.ABCD} = \\frac{1}{3} \\cdot S_{ABCD} \\cdot SO = \\frac{1}{3} \\cdot 2a^2\\sqrt{3} \\cdot \\frac{a}{2} = \\frac{a^3\\sqrt{3}}{3}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa thể tích khối chóp, khoảng cách từ chân đường cao đến mặt bên và hệ thức lượng trong tam giác vuông.",
+      "final_answer": "$V_{S.ABCD} = \\frac{a^3\\sqrt{3}}{3}$",
+      "strategy_steps": [
+        "Quy đổi khoảng cách từ A về chân đường cao O: $d(O, (SBC)) = \\frac{1}{2} d(A, (SBC))$.",
+        "Tính đoạn OM là đường cao tam giác vuông OBC.",
+        "Dùng hệ thức lượng trong tam giác vuông SOM để tính chiều cao SO.",
+        "Tính diện tích đáy hình thoi và tính thể tích hình chóp."
+      ],
+      "methods": [
+        {
+          "method_name": "Tính chiều cao qua khoảng cách và tính thể tích",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Quy đổi khoảng cách và tính OM",
+              "sub_question": null,
+              "step_description": "Tính $OH = d(O, (SBC)) = \\frac{a\\sqrt{3}}{4}$. Trong $\\triangle OBC$ vuông tại O, tính $\\frac{1}{OM^2} = \\frac{1}{OB^2} + \\frac{1}{OC^2} \\implies OM = \\frac{a\\sqrt{3}}{2}$.",
+              "expected_outcome": "$OH = \\frac{a\\sqrt{3}}{4}$ và $OM = \\frac{a\\sqrt{3}}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính chiều cao SO",
+              "sub_question": null,
+              "step_description": "Trong tam giác vuông SOM: $\\frac{1}{SO^2} = \\frac{1}{OH^2} - \\frac{1}{OM^2} = \\frac{4}{a^2} \\implies SO = \\frac{a}{2}$.",
+              "expected_outcome": "$SO = \\frac{a}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính thể tích khối chóp",
+              "sub_question": null,
+              "step_description": "Tính $S_{ABCD} = 2a^2\\sqrt{3}$. Thể tích $V = \\frac{1}{3} \\cdot 2a^2\\sqrt{3} \\cdot \\frac{a}{2} = \\frac{a^3\\sqrt{3}}{3}$.",
+              "expected_outcome": "$V_{S.ABCD} = \\frac{a^3\\sqrt{3}}{3}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên tỉ số 2 khi đổi khoảng cách từ điểm A về tâm O.",
+        "Nhầm công thức diện tích hình thoi (quên chia 2 tích hai đường chéo)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B27_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 27: Thể tích",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-38-trang-41-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "tỉ số thể tích khối chóp",
+        "công thức Simson",
+        "hình chóp tam giác",
+        "đường cao kẻ từ đỉnh"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 27: Thể tích. Bài 7.38: S.ABC có SA vuông góc đáy, SA = a, đáy ABC vuông tại A, AB = a, AC = a căn 3. Kẻ AM vuông góc SB tại M, AN vuông góc SC tại N. Tính thể tích S.AMN."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABC$ có $SA \\perp (ABC)$, $SA = a$ và đáy $ABC$ là tam giác vuông tại $A$, $AB = a$, $AC = a\\sqrt{3}$. Kẻ $AM$ vuông góc với $SB$ tại $M$, $AN$ vuông góc với $SC$ tại $N$. Tính theo $a$ thể tích khối chóp $S.AMN$.",
+      "official_solution": "Áp dụng công thức tỉ số thể tích đối với khối chóp tam giác:\n$\\frac{V_{S.AMN}}{V_{S.ABC}} = \\frac{SA}{SA} \\cdot \\frac{SM}{SB} \\cdot \\frac{SN}{SC} = \\frac{SM}{SB} \\cdot \\frac{SN}{SC}$.\nThể tích khối chóp $S.ABC$ là:\n$V_{S.ABC} = \\frac{1}{3} \\cdot S_{ABC} \\cdot SA = \\frac{1}{3} \\cdot \\frac{1}{2} AB \\cdot AC \\cdot SA = \\frac{1}{6} \\cdot a \\cdot a\\sqrt{3} \\cdot a = \\frac{a^3\\sqrt{3}}{6}$.\nXét tam giác $SAB$ vuông tại $A$ có $SA = AB = a$ nên tam giác $SAB$ vuông cân tại $A$.\nĐường cao $AM$ đồng thời là trung tuyến, suy ra $M$ là trung điểm $SB$, do đó $\\frac{SM}{SB} = \\frac{1}{2}$.\nXét tam giác $SAC$ vuông tại $A$ có $SA = a, AC = a\\sqrt{3} \\implies SC = \\sqrt{a^2 + 3a^2} = 2a$.\nĐường cao $AN$ thỏa mãn hệ thức lượng: $SA^2 = SN \\cdot SC \\implies \\frac{SN}{SC} = \\frac{SA^2}{SC^2} = \\frac{a^2}{4a^2} = \\frac{1}{4}$.\nDo đó:\n$\\frac{V_{S.AMN}}{V_{S.ABC}} = \\frac{1}{2} \\cdot \\frac{1}{4} = \\frac{1}{8} \\implies V_{S.AMN} = \\frac{1}{8} V_{S.ABC} = \\frac{1}{8} \\cdot \\frac{a^3\\sqrt{3}}{6} = \\frac{a^3\\sqrt{3}}{48}$.\nVậy $V_{S.AMN} = \\frac{a^3\\sqrt{3}}{48}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức tỉ số thể tích khối chóp tam giác (công thức Simson) $\\frac{V_{S.A'B'C'}}{V_{S.ABC}} = \\frac{SA'}{SA} \\cdot \\frac{SB'}{SB} \\cdot \\frac{SC'}{SC}$.",
+      "final_answer": "$V_{S.AMN} = \\frac{a^3\\sqrt{3}}{48}$",
+      "strategy_steps": [
+        "Tính thể tích khối chóp toàn phần S.ABC.",
+        "Tính các tỉ số $\\frac{SM}{SB}$ và $\\frac{SN}{SC}$ qua hệ thức lượng trong các tam giác vuông SAB và SAC.",
+        "Áp dụng công thức tỉ số thể tích để tìm $V_{S.AMN}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Sử dụng công thức tỉ số thể tích Simson",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính thể tích khối chóp S.ABC",
+              "step_description": "Tính $S_{ABC} = \\frac{a^2\\sqrt{3}}{2} \\implies V_{S.ABC} = \\frac{1}{3} S_{ABC} \\cdot SA = \\frac{a^3\\sqrt{3}}{6}$.",
+              "expected_outcome": "$V_{S.ABC} = \\frac{a^3\\sqrt{3}}{6}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính các tỉ số đoạn thẳng SM/SB và SN/SC",
+              "step_description": "Tam giác vuông cân SAB có M là trung điểm SB $\\implies \\frac{SM}{SB} = \\frac{1}{2}$. Tam giác vuông SAC có $\\frac{SN}{SC} = \\frac{SA^2}{SC^2} = \\frac{1}{4}$.",
+              "expected_outcome": "$\\frac{SM}{SB} = \\frac{1}{2}$ và $\\frac{SN}{SC} = \\frac{1}{4}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính thể tích khối chóp S.AMN",
+              "step_description": "Áp dụng tỉ số $\\frac{V_{S.AMN}}{V_{S.ABC}} = \\frac{1}{8} \\implies V_{S.AMN} = \\frac{a^3\\sqrt{3}}{48}$.",
+              "expected_outcome": "$V_{S.AMN} = \\frac{a^3\\sqrt{3}}{48}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ áp dụng công thức tỉ số thể tích cho chóp tam giác, không áp dụng cho chóp tứ giác.",
+        "Tính nhầm tỉ số $\\frac{SN}{SC} = \\frac{SA}{SC} = \\frac{1}{2}$ thay vì $\\frac{SA^2}{SC^2} = \\frac{1}{4}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B27_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 27: Thể tích",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-39-trang-41-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "thể tích hình chóp",
+        "diện tích các mặt",
+        "hệ phương trình tích các cạnh",
+        "đường cao vuông góc đáy"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 27: Thể tích. Bài 7.39: S.ABC có SA vuông góc đáy, góc BAC = 60 độ, diện tích tam giác ABC, SAB, SAC lần lượt là 3 căn 3, 9, 12. Tính thể tích khối chóp S.ABC."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hình chóp $S.ABC$ có $SA \\perp (ABC)$ và $\\widehat{BAC} = 60^\\circ$, biết diện tích các tam giác $ABC$, $SAB$ và $SAC$ lần lượt là $3\\sqrt{3}$; $9$; $12$. Tính thể tích khối chóp $S.ABC$.",
+      "official_solution": "Đặt $SA = a$, $AB = b$, $AC = c$.\nKhi đó thể tích khối chóp là:\n$V_{S.ABC} = \\frac{1}{3} S_{ABC} \\cdot SA = \\frac{1}{3} \\cdot 3\\sqrt{3} \\cdot a = a\\sqrt{3}$.\nTheo đề bài ta có:\n$S_{ABC} = \\frac{1}{2} bc \\cdot \\sin 60^\\circ = 3\\sqrt{3} \\iff \\frac{bc\\sqrt{3}}{4} = 3\\sqrt{3} \\implies bc = 12$.\nVì $SA \\perp (ABC)$ nên $SA \\perp AB$, do đó tam giác $SAB$ vuông tại $A$:\n$S_{SAB} = \\frac{1}{2} ab = 9 \\implies ab = 18$.\nVì $SA \\perp (ABC)$ nên $SA \\perp AC$, do đó tam giác $SAC$ vuông tại $A$:\n$S_{SAC} = \\frac{1}{2} ac = 12 \\implies ac = 24$.\nNhân ba đẳng thức vế theo vế ta được:\n$(abc)^2 = (bc)(ab)(ac) = 12 \\cdot 18 \\cdot 24 = 5\\,184 = 72^2 \\implies abc = 72$.\nTừ đó $a = \\frac{abc}{bc} = \\frac{72}{12} = 6$.\nVậy thể tích khối chóp $S.ABC$ là:\n$V_{S.ABC} = \\frac{1}{3} \\cdot S_{ABC} \\cdot SA = \\frac{1}{3} \\cdot 3\\sqrt{3} \\cdot 6 = 6\\sqrt{3}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thiết lập hệ phương trình tích các kích thước từ diện tích các mặt tam giác vuông và tam giác đáy để tính thể tích.",
+      "final_answer": "$V_{S.ABC} = 6\\sqrt{3}$",
+      "strategy_steps": [
+        "Đặt các độ dài SA = a, AB = b, AC = c.",
+        "Biểu diễn diện tích ba tam giác ABC, SAB, SAC theo a, b, c để tìm các tích bc, ab, ac.",
+        "Nhân các tích lại để tìm tích abc, từ đó tìm chiều cao a và tính thể tích."
+      ],
+      "methods": [
+        {
+          "method_name": "Đại số hóa hình học qua hệ phương trình tích các cạnh",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Biểu diễn diện tích các mặt theo a, b, c",
+              "step_description": "Thiết lập $bc = 12$ (từ $S_{ABC}$), $ab = 18$ (từ $S_{SAB}$) và $ac = 24$ (từ $S_{SAC}$).",
+              "expected_outcome": "$bc = 12, ab = 18, ac = 24$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm chiều cao SA = a",
+              "step_description": "Nhân các biểu thức: $(abc)^2 = 12 \\times 18 \\times 24 = 72^2 \\implies abc = 72 \\implies a = \\frac{72}{12} = 6$.",
+              "expected_outcome": "$SA = a = 6$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính thể tích khối chóp",
+              "step_description": "Tính $V_{S.ABC} = \\frac{1}{3} S_{ABC} \\cdot SA = \\frac{1}{3} \\cdot 3\\sqrt{3} \\cdot 6 = 6\\sqrt{3}$.",
+              "expected_outcome": "$V_{S.ABC} = 6\\sqrt{3}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên nhân $\\sin 60^\\circ$ trong diện tích tam giác đáy ABC.",
+        "Tính sai căn bậc hai của $(abc)^2$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_11_SBT_C07_B27_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 11,
+      "topic": "Chương 7: Quan hệ vuông góc trong không gian",
+      "sub_topic": "Bài 27: Thể tích",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-11-kn/bai-7-40-trang-41-sbt-toan-lop-11-tap-2.jsp"
+    },
+    "search_context": {
+      "keywords": [
+        "bài toán thực tế",
+        "cắt góc tấm tôn",
+        "thể tích hình hộp chữ nhật lớn nhất",
+        "bất đẳng thức AM-GM"
+      ],
+      "embedding_text": "Môn: Toán 11. Bài 27: Thể tích. Bài 7.40: Cắt bỏ 4 hình vuông góc tấm tôn hình vuông cạnh 1m để gò thành thùng hộp chữ nhật không nắp. Hỏi cạnh hình vuông cắt đi bằng bao nhiêu để thể tích thùng lớn nhất?"
+    },
+    "raw_data": {
+      "raw_problem": "Người ta cắt bỏ bốn hình vuông cùng kích thước ở bốn góc của một tấm tôn hình vuông có cạnh $1\\text{ m}$ để gò lại thành một chiếc thùng có dạng hình hộp chữ nhật không nắp. Hỏi cạnh của các hình vuông cần bỏ đi có độ dài bằng bao nhiêu để thùng hình hộp nhận được có thể tích lớn nhất.",
+      "official_solution": "Gọi $x\\text{ (m)}$ là độ dài cạnh của mỗi hình vuông nhỏ bị cắt bỏ tại bốn góc (với điều kiện $0 < x < \\frac{1}{2}$).\nSau khi gấp mép lại, đáy của thùng là hình vuông có cạnh là $1 - 2x\\text{ (m)}$, và chiều cao của thùng là $x\\text{ (m)}$.\nThể tích khối hình hộp chữ nhật nhận được là:\n$V(x) = (1 - 2x)^2 \\cdot x = \\frac{1}{4} (1 - 2x)(1 - 2x)(4x)$.\nÁp dụng bất đẳng thức AM-GM (Cô-si) cho ba số dương $1 - 2x$, $1 - 2x$ và $4x$:\n$(1 - 2x)(1 - 2x)(4x) \\le \\left( \\frac{(1 - 2x) + (1 - 2x) + 4x}{3} \\right)^3 = \\left( \\frac{2}{3} \\right)^3 = \\frac{8}{27}$.\nDo đó:\n$V(x) \\le \\frac{1}{4} \\cdot \\frac{8}{27} = \\frac{2}{27}\\text{ m}^3$.\nDấu “=” xảy ra khi và chỉ khi:\n$1 - 2x = 4x \\iff 6x = 1 \\iff x = \\frac{1}{6}\\text{ m}$ (thỏa mãn $0 < x < \\frac{1}{2}$).\nVậy để thùng nhận được có thể tích lớn nhất thì cạnh các hình vuông bị cắt bỏ phải bằng $\\frac{1}{6}\\text{ m}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mô hình hóa hình học bài toán tối ưu thể tích khối hộp chữ nhật bằng bất đẳng thức AM-GM.",
+      "final_answer": "Cạnh của các hình vuông cắt bỏ có độ dài bằng $\\frac{1}{6}\\text{ m}$",
+      "strategy_steps": [
+        "Đặt ẩn x là độ dài cạnh hình vuông cắt bỏ với điều kiện $0 < x < 1/2$.",
+        "Thiết lập hàm thể tích theo biến x: $V(x) = (1-2x)^2 \\cdot x$.",
+        "Áp dụng bất đẳng thức AM-GM cho ba số $1-2x, 1-2x, 4x$ để tìm giá trị lớn nhất và điểm đạt dấu bằng."
+      ],
+      "methods": [
+        {
+          "method_name": "Mô hình hóa thể tích và dùng bất đẳng thức AM-GM",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập biểu thức thể tích theo biến x",
+              "step_description": "Gọi x là cạnh hình vuông cắt bỏ ($0 < x < 1/2$). Chiều cao là x, đáy là hình vuông cạnh $1-2x$. Thể tích $V(x) = x(1-2x)^2$.",
+              "expected_outcome": "$V(x) = x(1-2x)^2$ với $0 < x < \\frac{1}{2}$",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm giá trị lớn nhất bằng bất đẳng thức AM-GM",
+              "step_description": "Biến đổi $V(x) = \\frac{1}{4}(1-2x)(1-2x)(4x) \\le \\frac{1}{4}\\left(\\frac{2}{3}\\right)^3 = \\frac{2}{27}$. Dấu bằng xảy ra khi $1-2x = 4x \\iff x = \\frac{1}{6}$.",
+              "expected_outcome": "$x = \\frac{1}{6}\\text{ m}$",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Thiếu điều kiện xác định của biến $x$ ($0 < x < 1/2$).",
+        "Không nhân thêm hệ số 4 vào x trước khi áp dụng AM-GM dẫn đến tổng các biến không triệt tiêu được $x$."
+      ]
+    }
+  }
+]

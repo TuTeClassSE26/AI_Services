@@ -1,0 +1,452 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B13_001",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-13-1-trang-25-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 13: Sóng dừng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Tại điểm phản xạ thì sóng phản xạ",
+      "options": {
+        "A": "luôn ngược pha với sóng tới.",
+        "B": "ngược pha với sóng tới nếu vật cản là cố định.",
+        "C": "ngược pha với sóng tới nếu vật cản là tự do.",
+        "D": "cùng pha với sóng tới nếu vật cản là cố định."
+      },
+      "official_solution": "Đáp án đúng là B\nTại điểm phản xạ thì sóng phản xạ ngược pha với sóng tới nếu vật cản là cố định."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc điểm của sóng phản xạ tại điểm phản xạ: ngược pha với sóng tới nếu vật cản cố định; cùng pha với sóng tới nếu vật cản tự do.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: ngược pha với sóng tới nếu vật cản là cố định.",
+      "explanation": "Tại điểm phản xạ, sóng phản xạ luôn ngược pha với sóng tới nếu đầu phản xạ là vật cản cố định, và cùng pha với sóng tới nếu đầu phản xạ là vật cản tự do.",
+      "common_pitfalls": "Khẳng định sóng phản xạ 'luôn ngược pha' mà không phân biệt đầu cố định hay tự do."
+    },
+    "id": "VATLI_11_SBT_C02_B13_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B13_002",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-13-2-trang-25-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 13: Sóng dừng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong hiện tượng sóng dừng trên một sợi dây có hai đầu cố định, khoảng cách giữa hai nút hoặc hai bụng liên tiếp bằng",
+      "options": {
+        "A": "một bước sóng.",
+        "B": "hai bước sóng.",
+        "C": "một phần tư bước sóng.",
+        "D": "một nửa bước sóng."
+      },
+      "official_solution": "Đáp án đúng là D\nTrong hiện tượng sóng dừng trên một sợi dây có hai đầu cố định, khoảng cách giữa hai nút hoặc hai bụng liên tiếp bằng một nửa bước sóng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách giữa hai nút sóng liên tiếp hoặc hai bụng sóng liên tiếp trong sóng dừng bằng nửa bước sóng ($\\frac{\\lambda}{2}$).",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: một nửa bước sóng.",
+      "explanation": "Trong sóng dừng, khoảng cách giữa hai nút liên tiếp hoặc hai bụng liên tiếp bằng $\\frac{\\lambda}{2}$; khoảng cách từ một nút đến một bụng kề nó là $\\frac{\\lambda}{4}$.",
+      "common_pitfalls": "Nhầm khoảng cách giữa 2 nút liên tiếp bằng 1 bước sóng."
+    },
+    "id": "VATLI_11_SBT_C02_B13_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B13_003",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-13-3-trang-25-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 13: Sóng dừng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong hiện tượng sóng dừng trên một sợi dây mà hai đầu được giữ cố định thì độ dài của bước sóng phải bằng",
+      "options": {
+        "A": "khoảng cách giữa hai nút hoặc hai bụng.",
+        "B": "độ dài của dây.",
+        "C": "hai lần độ dài của dây.",
+        "D": "hai lần khoảng cách giữa hai nút hoặc hai bụng kề nhau."
+      },
+      "official_solution": "Đáp án đúng là D\nTrong hiện tượng sóng dừng trên một sợi dây mà hai đầu được giữ cố định thì độ dài của bước sóng phải bằng hai lần khoảng cách giữa hai nút hoặc hai bụng kề nhau"
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa bước sóng $\\lambda$ và khoảng cách giữa hai nút liên tiếp: $d_{\\text{nút-nút}} = \\frac{\\lambda}{2} \\Rightarrow \\lambda = 2 \\cdot d_{\\text{nút-nút}}$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: hai lần khoảng cách giữa hai nút hoặc hai bụng kề nhau.",
+      "explanation": "Vì khoảng cách giữa hai nút hoặc hai bụng kề nhau bằng một nửa bước sóng ($d = \\frac{\\lambda}{2}$) nên bước sóng bằng hai lần khoảng cách giữa hai nút hoặc hai bụng kề nhau ($\\lambda = 2d$).",
+      "common_pitfalls": "Đồng nhất bước sóng với chiều dài sợi dây hoặc khoảng cách giữa hai nút kề nhau."
+    },
+    "id": "VATLI_11_SBT_C02_B13_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B13_004",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-13-4-trang-25-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 13: Sóng dừng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Để tạo một sóng dừng giữa hai đầu dây cố định thì độ dài của dây bằng",
+      "options": {
+        "A": "một số nguyên lần bước sóng.",
+        "B": "một số lẻ lần nửa bước sóng.",
+        "C": "một số nguyên lần nửa bước sóng.",
+        "D": "một số lẻ lần bước sóng."
+      },
+      "official_solution": "Đáp án đúng là C\nĐể tạo một sóng dừng giữa hai đầu dây cố định thì độ dài của dây bằng một số nguyên lần nửa bước sóng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện sóng dừng trên dây hai đầu cố định: $L = k\\frac{\\lambda}{2}$ ($k \\in \\mathbb{N}^*$).",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: một số nguyên lần nửa bước sóng.",
+      "explanation": "Điều kiện có sóng dừng trên dây có hai đầu cố định là chiều dài dây phải bằng một số nguyên lần nửa bước sóng: $L = k\\frac{\\lambda}{2}$.",
+      "common_pitfalls": "Nhầm điều kiện dây hai đầu cố định với dây một đầu cố định một đầu tự do ($L = (2k+1)\\frac{\\lambda}{4}$)."
+    },
+    "id": "VATLI_11_SBT_C02_B13_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B13_005",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-13-5-trang-26-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 13: Sóng dừng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Sóng dừng trên một sợi dây dài 1 m (hai đầu cố định) có hai bụng sóng. Bước sóng trên dây là",
+      "options": {
+        "A": "0,25 m.",
+        "B": "0,5 m .",
+        "C": "1 m.",
+        "D": "2 m ."
+      },
+      "official_solution": "Đáp án đúng là C\nDây có hai đầu cố định có 2 bụng sóng nên k = 2: $l=k\\frac{\\lambda}{2}\\Rightarrow \\lambda=\\frac{2l}{k}=\\frac{2.1}{2}=1m$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức sóng dừng hai đầu cố định có số bụng sóng $k$: $L = k\\frac{\\lambda}{2} \\Rightarrow \\lambda = \\frac{2L}{k}$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 1 m.",
+      "explanation": "Dây hai đầu cố định có 2 bụng sóng tương ứng với số bó sóng $k = 2$: $L = k\\frac{\\lambda}{2} = 2 \\cdot \\frac{\\lambda}{2} = \\lambda \\Rightarrow \\lambda = L = 1\\text{ m}$.",
+      "common_pitfalls": "Nhầm số bụng là 2 thì bước sóng bằng $\\frac{L}{2} = 0,5\\text{ m}$."
+    },
+    "id": "VATLI_11_SBT_C02_B13_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B13_006",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-13-6-trang-26-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 13: Sóng dừng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trên một sợi dây dài 90 m có sóng dừng. Kể cả hai nút ở hai đầu dây thì trên dây có 10 nút sóng. Biết tần số của sóng truyền trên dây là 200 Hz . Tốc độ truyền sóng trên dây là",
+      "options": {
+        "A": "40 m/s.",
+        "B": "40 cm/s.",
+        "C": "90 m/s.",
+        "D": "90 cm/s ."
+      },
+      "official_solution": "Đáp án đúng là A\nGiữa hai đầu dây có 10 điểm đứng yên nên: $\\text{d}=4,5\\lambda\\Rightarrow \\lambda=\\frac{\\text{d}}{4,5}=\\frac{90}{4,5}=20\\text{cm}.$\nÁp dụng công thức: v = $\\lambda$ f = 0,2.200 = 40 m/s"
+    },
+    "distilled_rubric": {
+      "core_concept": "Dây hai đầu cố định có $N$ nút thì có $k = N - 1$ bó sóng: $L = (N-1)\\frac{\\lambda}{2}$; tốc độ truyền sóng $v = \\lambda f$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 40 m/s. (Lưu ý: Đề bài in nhầm 'dài 90 m' thay vì 'dài 90 cm'; với chiều dài thực tế $L = 90\\text{ cm} = 0,9\\text{ m}$ cho ra tốc độ $40\\text{ m/s}$)",
+      "explanation": "Trên dây có 10 nút sóng (kể cả 2 đầu dây) thì số bó sóng là $k = 10 - 1 = 9$. Đề bài in nhầm đơn vị '90 m' thay vì '90 cm'. Với chiều dài chuẩn $L = 90\\text{ cm} = 0,9\\text{ m}$: $L = 9\\frac{\\lambda}{2} = 4,5\\lambda \\Rightarrow \\lambda = \\frac{0,9}{4,5} = 0,2\\text{ m} = 20\\text{ cm}$. Tốc độ truyền sóng: $v = \\lambda f = 0,2 \\cdot 200 = 40\\text{ m/s}$.",
+      "common_pitfalls": "Đếm nhầm 10 nút là 10 bó sóng hoặc không nhận ra lỗi in đơn vị mét thay vì centimet."
+    },
+    "id": "VATLI_11_SBT_C02_B13_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B13_007",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-13-7-trang-26-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 13: Sóng dừng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Sóng dừng trên một dây đàn dài 0,6 m, hai đầu cố định có một bụng sóng duy nhất (ở giữa dây).\na) Tính bước sóng $\\lambda$ của sóng trên dây.\nb) Nếu dây dao động với ba bụng sóng thì bước sóng là bao nhiêu?",
+      "official_solution": "a) Trên dây chỉ có một bó sóng nên: L = $\\frac{\\lambda}{2}\\Rightarrow$ $\\lambda$ = 2L = 1,2 m .\nb) Trên dây có ba bụng sóng nên: L = 3 $\\frac{\\lambda}{2}\\Rightarrow$ $\\lambda$ = $\\frac{2L}{3}=\\frac{1,2}{3}=0,4\\text{m}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện sóng dừng trên dây hai đầu cố định: $L = k\\frac{\\lambda}{2}$, với $k$ là số bụng sóng.",
+      "final_answer": "$a) \\lambda = 1,2\\text{ m}; b) \\lambda' = 0,4\\text{ m}$",
+      "strategy_steps": [
+        "Áp dụng điều kiện sóng dừng với 1 bụng sóng ($k = 1$): $L = \\frac{\\lambda}{2} \\Rightarrow \\lambda = 2L$.",
+        "Áp dụng điều kiện sóng dừng với 3 bụng sóng ($k = 3$): $L = 3\\frac{\\lambda'}{2} \\Rightarrow \\lambda' = \\frac{2L}{3}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Công thức sóng dừng hai đầu cố định",
+          "checkpoints": [
+            {
+              "step_description": "Trường hợp 1 bụng sóng ($k = 1$): $L = 1 \\cdot \\frac{\\lambda}{2} \\Rightarrow \\lambda = 2L = 2 \\cdot 0,6 = 1,2\\text{ m}$.",
+              "sub_items": [
+                "a) Tính bước sóng khi có một bụng sóng duy nhất"
+              ]
+            },
+            {
+              "step_description": "Trường hợp 3 bụng sóng ($k = 3$): $L = 3 \\cdot \\frac{\\lambda'}{2} \\Rightarrow \\lambda' = \\frac{2L}{3} = \\frac{2 \\cdot 0,6}{3} = 0,4\\text{ m}$.",
+              "sub_items": [
+                "b) Tính bước sóng khi dao động với ba bụng sóng"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm số bụng sóng $k$ với số nút sóng $k+1$."
+    },
+    "id": "VATLI_11_SBT_C02_B13_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B13_008",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-13-8-trang-26-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 13: Sóng dừng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trên một sợi dây dài 1,2 m có một hệ sóng dừng. Kể cả hai đầu dây thì trên dây có tất cả 4 nút sóng. Biết tốc độ truyền sóng trên dây là v = 80 m/s , tính tần số dao động của dây.",
+      "official_solution": "Trên dây có 4 nút nên k = 3: L = 1,5 $\\lambda\\Rightarrow \\lambda$ = $\\frac{\\text{L}}{1,5}=\\frac{1,2}{1,5}=0,8\\text{m}$ .\nÁp dụng công thức: v = $\\lambda$ f $\\Rightarrow f=\\frac{v}{\\lambda}=\\frac{80}{0,8}=100\\text{Hz}$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối liên hệ giữa số nút sóng và số bó sóng $k = N - 1$ trên dây hai đầu cố định; công thức tính tần số sóng $f = \\frac{v}{\\lambda}$.",
+      "final_answer": "$f = 100\\text{ Hz}$",
+      "strategy_steps": [
+        "Xác định số bó sóng từ số nút: $k = N - 1 = 4 - 1 = 3$.",
+        "Tính bước sóng $\\lambda$ từ điều kiện sóng dừng: $L = k\\frac{\\lambda}{2} \\Rightarrow \\lambda = \\frac{2L}{k}$.",
+        "Tính tần số dao động: $f = \\frac{v}{\\lambda}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Tính bước sóng và tần số từ số nút sóng",
+          "checkpoints": [
+            {
+              "step_description": "Xác định số bó sóng: Kể cả 2 đầu dây có 4 nút sóng nên số bó sóng là $k = 4 - 1 = 3$. Chiều dài dây $L = 3\\frac{\\lambda}{2} = 1,5\\lambda \\Rightarrow \\lambda = \\frac{L}{1,5} = \\frac{1,2}{1,5} = 0,8\\text{ m}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tính tần số sóng: $f = \\frac{v}{\\lambda} = \\frac{80}{0,8} = 100\\text{ Hz}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Lấy nhầm $k = 4$ dẫn đến tính sai bước sóng và tần số."
+    },
+    "id": "VATLI_11_SBT_C02_B13_008"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B13_009",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-13-9-trang-26-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 13: Sóng dừng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Hình 13.1 mô tả sóng dừng trên một sợi dây có chiều dài L = 0,9 m, hai đầu cố định.\na) Tính bước sóng $\\lambda$ của sóng trên dây.\nb) Nếu tần số là 180 Hz . Tính tốc độ của sóng.\nc) Thay đổi tần số đến 360 Hz thì bước sóng bây giờ bằng bao nhiêu?",
+      "official_solution": "a) Trên hình vẽ các định được k = 3: $L=3\\frac{\\lambda}{2}\\Rightarrow \\lambda=\\frac{2.\\text{L}}{3}=\\frac{2⋅0,9}{3}=0,6\\text{m}$ .\nb) v = $\\lambda$ f = 0,6.180 = 108 m/s.\nc)"
+    },
+    "distilled_rubric": {
+      "core_concept": "Đọc số bó sóng trên hình vẽ để tính bước sóng $\\lambda = \\frac{2L}{k}$; tính tốc độ truyền sóng $v = \\lambda f$; tính bước sóng mới $\\lambda' = \\frac{v}{f'}$ khi tần số thay đổi và tốc độ không đổi.",
+      "final_answer": "$a) \\lambda = 0,6\\text{ m}; b) v = 108\\text{ m/s}; c) \\lambda' = 0,3\\text{ m}$",
+      "strategy_steps": [
+        "Đếm số bó sóng trên Hình 13.1 ($k = 3$) và tính bước sóng ban đầu $\\lambda = \\frac{2L}{3}$.",
+        "Tính tốc độ truyền sóng trên dây $v = \\lambda f$.",
+        "Vì tốc độ sóng $v$ chỉ phụ thuộc môi trường dây căng nên không đổi khi tần số thay đổi, tính bước sóng mới $\\lambda' = \\frac{v}{f'}$ khi $f' = 360\\text{ Hz}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Đọc hình ảnh sóng dừng và tính toán các đại lượng đặc trưng",
+          "checkpoints": [
+            {
+              "step_description": "Từ Hình 13.1, trên dây có 3 bó sóng ($k = 3$): $L = 3\\frac{\\lambda}{2} \\Rightarrow \\lambda = \\frac{2L}{3} = \\frac{2 \\cdot 0,9}{3} = 0,6\\text{ m}$.",
+              "sub_items": [
+                "a) Tính bước sóng λ của sóng trên dây"
+              ]
+            },
+            {
+              "step_description": "Tính tốc độ truyền sóng: $v = \\lambda f = 0,6 \\cdot 180 = 108\\text{ m/s}$.",
+              "sub_items": [
+                "b) Tính tốc độ của sóng"
+              ]
+            },
+            {
+              "step_description": "Khi thay đổi tần số đến $f' = 360\\text{ Hz}$, tốc độ truyền sóng trên dây không đổi nên bước sóng mới là: $\\lambda' = \\frac{v}{f'} = \\frac{108}{360} = 0,3\\text{ m} = 30\\text{ cm}$. (Lưu ý: Lời giải trên VietJack để trống mục c).",
+              "sub_items": [
+                "c) Tính bước sóng khi tần số là 360 Hz"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên rằng tốc độ truyền sóng trên sợi dây xác định chỉ phụ thuộc vào lực căng và mật độ khối lượng của dây nên giữ không đổi khi tần số thay đổi."
+    },
+    "id": "VATLI_11_SBT_C02_B13_009"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B13_010",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-13-10-trang-26-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 13: Sóng dừng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một nam châm điện có dòng điện xoay chiều tần số 50 Hz chạy qua. Đặt nam châm điện phía trên một dây thép AB căng ngang với hai đầu cố định, chiều dài sợi dây là 0,6 m (Hình 13.2). Người ta thấy trên dây có sóng dừng với 2 bụng sóng. Tính tốc độ truyền sóng trên dây.\nHình 13. 2",
+      "official_solution": "Khi có dòng điện xoay chiều chạy qua, nam châm điện sẽ tác dụng lên dây AB một lực tuần hoàn làm dây dao động cưỡng bức. Trong một chu kì, dòng điện có độ lớn cực đại hai lần nên nam châm điện sẽ hút dây dẫn mạnh hai lần, vì vậy tần số dao động của dây bằng hai lần tần số dao động của dòng điện: f = 2.50 = 100 Hz.\nVì trên dây có hai bó sóng và hai đầu là nút nên: $\\text{L}=2\\frac{\\lambda}{2}\\Rightarrow \\lambda=\\text{L}=0,6\\text{m.}$\nVậy v = $\\lambda$ f = 0,6.100 = 60 m/s."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tần số kích thích của lực từ nam châm điện lên dây thép bằng 2 lần tần số của dòng điện xoay chiều ($f_{\\text{dây}} = 2f_{\\text{điện}}$); điều kiện sóng dừng hai đầu cố định.",
+      "final_answer": "$v = 60\\text{ m/s}$",
+      "strategy_steps": [
+        "Giải thích lực hút của nam châm điện có tần số bằng hai lần tần số dòng điện xoay chiều do nam châm luôn hút thép dù chiều dòng điện đảo: $f_{\\text{dây}} = 2f$.",
+        "Tính bước sóng $\\lambda$ từ điều kiện sóng dừng với 2 bụng sóng trên dây hai đầu cố định.",
+        "Tính tốc độ truyền sóng $v = \\lambda f_{\\text{dây}}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Tần số kích thích của nam châm điện và tốc độ sóng dừng",
+          "checkpoints": [
+            {
+              "step_description": "Xác định tần số dao động của dây: Nam châm điện hút dây thép 2 lần trong 1 chu kì dòng điện, do đó tần số dao động cưỡng bức của dây là $f_{\\text{dây}} = 2f = 2 \\cdot 50 = 100\\text{ Hz}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tính bước sóng: Dây hai đầu cố định có 2 bụng sóng ($k = 2$) nên $L = 2 \\cdot \\frac{\\lambda}{2} = \\lambda \\Rightarrow \\lambda = L = 0,6\\text{ m}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tính tốc độ truyền sóng: $v = \\lambda f_{\\text{dây}} = 0,6 \\cdot 100 = 60\\text{ m/s}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Lấy trực tiếp tần số dao động của dây bằng tần số dòng điện ($50\\text{ Hz}$) dẫn đến tính sai tốc độ thành $30\\text{ m/s}$."
+    },
+    "id": "VATLI_11_SBT_C02_B13_010"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B13_011",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-13-11-trang-26-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 13: Sóng dừng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Một sợi dây AB dài 1 m, đầu A cố định, đầu B gắn với cần rung có tần số thay đổi được. B được coi là nút sóng. Ban đầu trên dây có sóng dừng. Khi tần số tăng thêm 20 Hz thì số nút trên dây tăng thêm 7 nút. Sau khoảng thời gian bằng bao nhiêu thì sóng phản xạ từ A truyền hết một lần chiều dài sợi dây?",
+      "official_solution": "$\\text{Δ}f=\\text{Δ}k\\frac{v}{2L}\\Rightarrow v=\\frac{2L.\\text{Δ}f}{\\text{Δ}k}=\\frac{40}{7}\\text{m}/\\text{s}$ .\nThời gian sóng truyền từ A đến B: $t=\\frac{L}{v}=0,175\\text{s}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Độ biến thiên tần số sóng dừng trên dây hai đầu cố định: $\\Delta f = \\Delta k \\frac{v}{2L}$; thời gian truyền sóng hết chiều dài dây $t = \\frac{L}{v}$.",
+      "final_answer": "$t = 0,175\\text{ s}$",
+      "strategy_steps": [
+        "Nhận định hai đầu A, B là nút sóng: tần số các hoạ âm là $f = k \\frac{v}{2L}$.",
+        "Thiết lập mối quan hệ độ biến thiên tần số và độ tăng số nút sóng: số nút tăng thêm 7 tương ứng số bó sóng tăng $\\Delta k = 7$: $\\Delta f = \\Delta k \\frac{v}{2L}$.",
+        "Tính tốc độ truyền sóng $v = \\frac{2L \\cdot \\Delta f}{\\Delta k}$.",
+        "Tính thời gian sóng truyền hết chiều dài sợi dây: $t = \\frac{L}{v}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Biến thiên tần số và thời gian truyền sóng",
+          "checkpoints": [
+            {
+              "step_description": "Thiết lập hệ thức: Tần số sóng dừng hai đầu cố định là $f = k\\frac{v}{2L}$. Khi số nút tăng thêm 7 thì số bó sóng tăng thêm $\\Delta k = 7$: $\\Delta f = \\Delta k \\frac{v}{2L} \\Rightarrow v = \\frac{2L \\cdot \\Delta f}{\\Delta k}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tính tốc độ truyền sóng: $v = \\frac{2 \\cdot 1 \\cdot 20}{7} = \\frac{40}{7}\\text{ m/s}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Thời gian sóng truyền hết một lần chiều dài sợi dây: $t = \\frac{L}{v} = \\frac{1}{\\frac{40}{7}} = \\frac{7}{40} = 0,175\\text{ s}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Nhầm số nút tăng thêm 7 là $\\Delta k = 6$ hoặc $\\Delta k = 8$ (độ tăng số nút luôn bằng đúng độ tăng số bó sóng $\\Delta N = \\Delta k$)."
+    },
+    "id": "VATLI_11_SBT_C02_B13_011"
+  }
+]

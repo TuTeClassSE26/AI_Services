@@ -1,0 +1,684 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B01_001",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 1: Thành phần của nguyên tử",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-1-1-trang-4-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "cấu tạo nguyên tử",
+        "phát biểu không đúng",
+        "cấu trúc rỗng",
+        "đặc khít"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 1: Thành phần của nguyên tử. Câu hỏi trắc nghiệm nhận biết phát biểu không đúng về cấu trúc nguyên tử: nguyên tử có cấu trúc rỗng, không phải đặc khít."
+    },
+    "raw_data": {
+      "raw_problem": "Phát biểu nào sau đây không đúng?",
+      "options": {
+        "A": "Nguyên tử được cấu thành từ các hạt cơ bản là proton, neutron và electron.",
+        "B": "Nguyên tử có cấu trúc đặc khít, gồm vỏ nguyên tử và hạt nhân nguyên tử.",
+        "C": "Hạt nhân nguyên tử cấu thành từ các hạt proton và neutron.",
+        "D": "Vỏ nguyên tử cấu thành từ các hạt electron."
+      },
+      "official_solution": "Đáp án đúng là: B\nNguyên tử có cấu trúc rỗng (không đặc khít), gồm hạt nhân ở tâm (chứa proton mang điện tích dương và neutron không mang điện) và vỏ nguyên tử (chứa các electron mang điện tích âm chuyển động xung quanh)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cấu tạo nguyên tử: nguyên tử có cấu trúc rỗng gồm hạt nhân ở tâm mang điện tích dương và lớp vỏ electron mang điện tích âm.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Nguyên tử có cấu trúc đặc khít, gồm vỏ nguyên tử và hạt nhân nguyên tử.",
+      "explanation": "Nguyên tử có cấu trúc rỗng chứ không đặc khít, vì kích thước hạt nhân rất nhỏ so với kích thước toàn bộ nguyên tử (khoảng 1/10000). Vì vậy phát biểu B là sai.",
+      "common_pitfalls": [
+        "Nhầm lẫn nguyên tử đặc khít với cấu trúc rỗng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B01_002",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 1: Thành phần của nguyên tử",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-1-2-trang-4-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hạt cơ bản",
+        "khối lượng và điện tích",
+        "proton neutron electron",
+        "amu"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 1: Thành phần của nguyên tử. Câu hỏi trắc nghiệm nhận biết sự tương ứng giữa hạt cơ bản với khối lượng và điện tích: Neutron có m xấp xỉ 1 amu và q = 0."
+    },
+    "raw_data": {
+      "raw_problem": "Trường hợp nào sau đây có sự tương ứng giữa hạt cơ bản với khối lượng và điện tích của chúng?",
+      "options": {
+        "A": "Proton, $m \\approx 0,00055\\ \\text{amu}$, $q = +1$.",
+        "B": "Neutron, $m \\approx 1\\ \\text{amu}$, $q = 0$.",
+        "C": "Electron, $m \\approx 1\\ \\text{amu}$, $q = -1$.",
+        "D": "Proton, $m \\approx 1\\ \\text{amu}$, $q = -1$."
+      },
+      "official_solution": "Đáp án đúng là: B\nSự tương ứng đúng giữa hạt cơ bản với khối lượng và điện tích tương đối là:\n- Proton: $m \\approx 1\\ \\text{amu}$, $q = +1$.\n- Neutron: $m \\approx 1\\ \\text{amu}$, $q = 0$.\n- Electron: $m \\approx 0,00055\\ \\text{amu}$, $q = -1$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đặc tính các hạt cơ bản trong nguyên tử: proton ($m \\approx 1\\ \\text{amu}, q = +1$), neutron ($m \\approx 1\\ \\text{amu}, q = 0$), electron ($m \\approx 0,00055\\ \\text{amu}, q = -1$).",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: Neutron, $m \\approx 1\\ \\text{amu}$, $q = 0$.",
+      "explanation": "Phương án B đúng vì hạt neutron không mang điện ($q = 0$) và có khối lượng xấp xỉ $1\\ \\text{amu}$. Phương án A sai khối lượng proton, C sai khối lượng electron, D sai dấu điện tích của proton.",
+      "common_pitfalls": [
+        "Nhầm lẫn khối lượng của electron ($0,00055\\ \\text{amu}$) với proton ($1\\ \\text{amu}$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B01_003",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 1: Thành phần của nguyên tử",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-1-3-trang-4-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đường kính nguyên tử",
+        "đường kính hạt nhân",
+        "tỉ lệ kích thước",
+        "10^2 pm"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 1: Thành phần của nguyên tử. Câu hỏi trắc nghiệm kích thước nguyên tử lớn hơn hạt nhân khoảng 10000 lần. Nếu đường kính nguyên tử là 10^2 pm thì đường kính hạt nhân khoảng 10^-2 pm."
+    },
+    "raw_data": {
+      "raw_problem": "Nếu đường kính của nguyên tử khoảng $10^2\\ \\text{pm}$ thì đường kính của hạt nhân khoảng",
+      "options": {
+        "A": "$10^2\\ \\text{pm}$.",
+        "B": "$10^{-4}\\ \\text{pm}$.",
+        "C": "$10^{-2}\\ \\text{pm}$.",
+        "D": "$10^4\\ \\text{pm}$."
+      },
+      "official_solution": "Đáp án đúng là: C\nKích thước của nguyên tử lớn hơn khoảng $10^4$ (10 000) lần kích thước của hạt nhân nguyên tử.\nDo đó, nếu đường kính nguyên tử khoảng $10^2\\ \\text{pm}$ thì đường kính của hạt nhân chỉ khoảng:\n$d_{\\text{hn}} = \\frac{10^2}{10^4} = 10^{-2}\\ \\text{pm}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đường kính nguyên tử lớn hơn đường kính hạt nhân khoảng $10^4$ lần: $d_{\\text{nguyên tử}} \\approx 10^4 \\cdot d_{\\text{hạt nhân}}$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $10^{-2}\\ \\text{pm}$.",
+      "explanation": "Đường kính nguyên tử lớn gấp khoảng $10^4$ lần đường kính hạt nhân. Do đó đường kính hạt nhân là $d_{\\text{hạt nhân}} = \\frac{d_{\\text{nguyên tử}}}{10^4} = \\frac{10^2}{10^4} = 10^{-2}\\ \\text{pm}$.",
+      "common_pitfalls": [
+        "Lấy $10^2 \\cdot 10^4 = 10^6$ hoặc nhầm với $10^{-4}$ do chia sai lũy thừa."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B01_004",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 1: Thành phần của nguyên tử",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-1-4-trang-4-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "điền bảng nguyên tử",
+        "số e số p số n",
+        "số khối A",
+        "Z",
+        "Carbon Nitrogen Oxygen Sodium"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 1: Thành phần của nguyên tử. Bài tập tự luận điền bảng thông tin số hạt p, e, n và số khối của Carbon, Nitrogen, Oxygen, Sodium. Áp dụng Z = p = e và A = p + n."
+    },
+    "raw_data": {
+      "raw_problem": "Viết lại bảng sau vào vở và điền thông tin còn thiếu vào các ô trống:\n\n| Nguyên tố | Kí hiệu | Z | Số e | Số p | Số n | Số khối |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: |\n| Carbon | C | 6 | 6 | ? | 6 | ? |\n| Nitrogen | N | 7 | ? | 7 | ? | 14 |\n| Oxygen | O | 8 | 8 | ? | 8 | ? |\n| Sodium (natri) | Na | 11 | ? | 11 | ? | 23 |",
+      "official_solution": "Áp dụng mối quan hệ giữa các loại hạt trong nguyên tử:\n- Trong nguyên tử trung hòa điện: Số $e =$ Số $p = Z$.\n- Số khối: $A =$ Số $p +$ Số $n$.\n\nBảng thông tin hoàn chỉnh:\n| Nguyên tố | Kí hiệu | Z | Số e | Số p | Số n | Số khối |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: |\n| Carbon | C | 6 | 6 | **6** | 6 | **12** |\n| Nitrogen | N | 7 | **7** | 7 | **7** | 14 |\n| Oxygen | O | 8 | 8 | **8** | 8 | **16** |\n| Sodium (natri) | Na | 11 | **11** | 11 | **12** | 23 |"
+    },
+    "distilled_rubric": {
+      "core_concept": "Trong nguyên tử: $Z = p = e$; số khối $A = p + n \\Rightarrow n = A - p$.",
+      "final_answer": "Carbon: số $p = 6$, số khối $A = 12$; Nitrogen: số $e = 7$, số $n = 7$; Oxygen: số $p = 8$, số khối $A = 16$; Sodium: số $e = 11$, số $n = 12$.",
+      "strategy_steps": [
+        "Bước 1: Sử dụng tính trung hòa điện của nguyên tử: số e = số p = Z để điền các ô số p và số e còn thiếu.",
+        "Bước 2: Sử dụng công thức số khối A = p + n để tính số khối của Carbon, Oxygen và tính số neutron của Nitrogen, Sodium."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng công thức liên hệ số hạt p, e, n và số khối A",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Điền thông tin cho Carbon và Nitrogen",
+              "expected_outcome": "Carbon: Số $p = 6$, Số khối $A = 6 + 6 = 12$; Nitrogen: Số $e = 7$, Số $n = 14 - 7 = 7$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Điền thông tin cho Oxygen và Sodium",
+              "expected_outcome": "Oxygen: Số $p = 8$, Số khối $A = 8 + 8 = 16$; Sodium: Số $e = 11$, Số $n = 23 - 11 = 12$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy nhầm số khối trừ số electron hoặc nhầm số n của Sodium thành 11."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B01_005",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 1: Thành phần của nguyên tử",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-1-5-trang-5-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tạo ra chùm electron",
+        "phóng điện hiệu điện thế cao",
+        "khối lượng electron",
+        "điện tích electron"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 1: Thành phần của nguyên tử. Bài tập tự luận về cách tạo chùm electron (phóng điện cao áp ~10000 V qua không khí loãng ~1,3.10^-6 bar) và nêu khối lượng m_e = 9,109.10^-31 kg, điện tích q_e = -1,602.10^-19 C."
+    },
+    "raw_data": {
+      "raw_problem": "Bằng cách nào có thể tạo ra chùm electron? Nêu khối lượng và điện tích của electron.",
+      "official_solution": "- Có thể tạo ra chùm electron bằng cách phóng điện với hiệu điện thế rất cao (khoảng $10\\ 000\\ \\text{V}$) qua không khí loãng ở áp suất rất thấp (khoảng $1,3 \\cdot 10^{-6}\\ \\text{bar}$).\n- Khối lượng của electron: $m_e \\approx 9,109 \\cdot 10^{-31}\\ \\text{kg}$ (hoặc $\\approx 0,00055\\ \\text{amu}$).\n- Điện tích của electron: $q_e = -1,602 \\cdot 10^{-19}\\ \\text{C}$ (hay điện tích quy ước là $-1$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thí nghiệm tạo tia âm cực (chùm electron) và các giá trị vật lí cơ bản của electron: $m_e \\approx 9,109 \\cdot 10^{-31}\\ \\text{kg}, q_e = -1,602 \\cdot 10^{-19}\\ \\text{C}$.",
+      "final_answer": "Cách tạo chùm electron: phóng điện cao áp qua chất khí ở áp suất thấp; Khối lượng $m_e \\approx 9,109 \\cdot 10^{-31}\\ \\text{kg}$; Điện tích $q_e = -1,602 \\cdot 10^{-19}\\ \\text{C}$.",
+      "strategy_steps": [
+        "Bước 1: Trình bày phương pháp tạo chùm electron bằng phóng điện qua khí loãng ở hiệu điện thế cao.",
+        "Bước 2: Nêu chính xác khối lượng của electron theo kg (hoặc amu).",
+        "Bước 3: Nêu chính xác điện tích của electron theo Coulomb (C)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Trình bày cách tạo chùm electron và các thông số vật lí",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Nêu cách tạo ra chùm electron",
+              "expected_outcome": "Phóng điện với hiệu điện thế cao (khoảng $10\\ 000\\ \\text{V}$) qua không khí loãng ở áp suất rất thấp (ống tia âm cực).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Nêu khối lượng và điện tích của electron",
+              "expected_outcome": "Khối lượng $m_e \\approx 9,109 \\cdot 10^{-31}\\ \\text{kg}$ (hoặc $0,00055\\ \\text{amu}$); Điện tích $q_e = -1,602 \\cdot 10^{-19}\\ \\text{C}$ (hoặc $-1$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên dấu âm trong điện tích của electron ($q_e < 0$).",
+        "Ghi sai bậc lũy thừa của khối lượng ($10^{-31}\\ \\text{kg}$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B01_006",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 1: Thành phần của nguyên tử",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-1-6-trang-5-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "fluorine",
+        "9 electron",
+        "số khối 19",
+        "tổng số hạt proton electron neutron"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 1: Thành phần của nguyên tử. Câu hỏi trắc nghiệm tính tổng số hạt trong nguyên tử fluorine có 9 electron và số khối 19. p = e = 9, n = 19 - 9 = 10 => tổng số hạt = 9 + 9 + 10 = 28 hạt."
+    },
+    "raw_data": {
+      "raw_problem": "Fluorine và hợp chất của nó được sử dụng làm chất chống sâu răng, chất cách điện, chất làm lạnh, vật liệu chống dính, ... Nguyên tử fluorine chứa 9 electron và có số khối là 19. Tổng số hạt proton, electron và neutron trong nguyên tử fluorine là:",
+      "options": {
+        "A": "19.",
+        "B": "28.",
+        "C": "30.",
+        "D": "32."
+      },
+      "official_solution": "Đáp án đúng là: B\nTrong nguyên tử fluorine:\n- Số proton = số electron = 9.\n- Số neutron = số khối – số proton = $19 - 9 = 10$.\nTổng số hạt proton, electron và neutron là: $9 + 9 + 10 = 28$ hạt\n(hoặc tổng hạt $= A + e = 19 + 9 = 28$ hạt)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tổng số hạt trong nguyên tử: $N_{\\text{tổng}} = p + e + n = 2p + n = A + p = A + e$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 28.",
+      "explanation": "Fluorine có $e = 9 \\Rightarrow p = 9$. Số hạt trong hạt nhân là số khối $A = p + n = 19$. Tổng số hạt trong nguyên tử là $A + e = 19 + 9 = 28$ hạt.",
+      "common_pitfalls": [
+        "Chỉ tính số hạt trong hạt nhân (chọn đáp án A: 19)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B01_007",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 1: Thành phần của nguyên tử",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-1-7-trang-5-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "khối lượng magnesium",
+        "đổi kg sang amu",
+        "1 amu = 1.661e-27 kg",
+        "khối lượng theo amu"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 1: Thành phần của nguyên tử. Câu hỏi trắc nghiệm đổi khối lượng tuyệt đối của nguyên tử magnesium 39,8271.10^-27 kg sang amu: m = 39,8271.10^-27 / 1,661.10^-27 = 23,978 amu."
+    },
+    "raw_data": {
+      "raw_problem": "Khối lượng của nguyên tử magnesium là $39,8271 \\cdot 10^{-27}\\ \\text{kg}$. Khối lượng của magnesium theo amu là",
+      "options": {
+        "A": "23,978.",
+        "B": "$66,133 \\cdot 10^{-51}$.",
+        "C": "24,000.",
+        "D": "$23,985 \\cdot 10^{-3}$."
+      },
+      "official_solution": "Đáp án đúng là: A\nTa có: $1\\ \\text{amu} \\approx 1,661 \\cdot 10^{-27}\\ \\text{kg}$.\nKhối lượng của nguyên tử magnesium theo amu là:\n$m = \\frac{39,8271 \\cdot 10^{-27}}{1,661 \\cdot 10^{-27}} \\approx 23,978\\ \\text{amu}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy đổi khối lượng từ $\\text{kg}$ sang $\\text{amu}$: $m\\ (\\text{amu}) = \\frac{m\\ (\\text{kg})}{1,661 \\cdot 10^{-27}}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 23,978.",
+      "explanation": "Sử dụng hệ số chuyển đổi $1\\ \\text{amu} \\approx 1,661 \\cdot 10^{-27}\\ \\text{kg}$, ta có khối lượng theo amu của magnesium là $\\frac{39,8271 \\cdot 10^{-27}}{1,661 \\cdot 10^{-27}} \\approx 23,978\\ \\text{amu}$.",
+      "common_pitfalls": [
+        "Nhân với $1,661 \\cdot 10^{-27}$ thay vì chia, dẫn đến kết quả lũy thừa $10^{-51}$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B01_008",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 1: Thành phần của nguyên tử",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-1-8-trang-5-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "khối lượng tuyệt đối oxygen",
+        "tính khối lượng theo amu",
+        "khối lượng mol nguyên tử",
+        "g/mol"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 1: Thành phần của nguyên tử. Bài tập tự luận tính khối lượng nguyên tử oxygen theo amu (15,99 amu) và khối lượng mol nguyên tử theo g/mol (15,99 g/mol) từ khối lượng tuyệt đối 26,5595.10^-27 kg."
+    },
+    "raw_data": {
+      "raw_problem": "Khối lượng tuyệt đối của một nguyên tử oxygen bằng $26,5595 \\cdot 10^{-27}\\ \\text{kg}$. Hãy tính khối lượng nguyên tử (theo amu) và khối lượng mol nguyên tử (theo g) của nguyên tử này.",
+      "official_solution": "Ta có: $1\\ \\text{amu} \\approx 1,661 \\cdot 10^{-27}\\ \\text{kg}$.\n- Khối lượng của nguyên tử oxygen theo amu là:\n$m = \\frac{26,5595 \\cdot 10^{-27}}{1,661 \\cdot 10^{-27}} \\approx 15,99\\ \\text{amu}$.\n- Vì khối lượng mol nguyên tử tính bằng gam có trị số bằng khối lượng nguyên tử tính bằng amu nên khối lượng mol nguyên tử của oxygen là:\n$M = 15,99\\ \\text{g/mol}$ (hay khối lượng của $1\\ \\text{mol}$ nguyên tử oxygen là $15,99\\ \\text{g}$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quy đổi khối lượng nguyên tử ra $\\text{amu}$ ($m_{\\text{amu}} = \\frac{m_{\\text{kg}}}{1,661 \\cdot 10^{-27}}$) và liên hệ về mặt trị số giữa khối lượng nguyên tử (amu) với khối lượng mol nguyên tử (g/mol).",
+      "final_answer": "Khối lượng nguyên tử $\\approx 15,99\\ \\text{amu}$; Khối lượng mol nguyên tử $\\approx 15,99\\ \\text{g/mol}$.",
+      "strategy_steps": [
+        "Bước 1: Áp dụng hệ số chuyển đổi $1\\ \\text{amu} = 1,661 \\cdot 10^{-27}\\ \\text{kg}$ để tính khối lượng nguyên tử oxygen theo amu.",
+        "Bước 2: Nêu mối liên hệ về trị số giữa khối lượng nguyên tử theo amu và khối lượng mol nguyên tử theo g/mol để suy ra kết quả."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Quy đổi đơn vị sang amu và xác định khối lượng mol",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khối lượng nguyên tử theo amu",
+              "expected_outcome": "Khối lượng theo amu: $m = \\frac{26,5595 \\cdot 10^{-27}}{1,661 \\cdot 10^{-27}} \\approx 15,99\\ \\text{amu}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định khối lượng mol nguyên tử",
+              "expected_outcome": "Khối lượng mol nguyên tử của oxygen có trị số tương ứng là $M = 15,99\\ \\text{g/mol}$ (hoặc tính $m \\cdot N_A = 26,5595 \\cdot 10^{-24}\\ \\text{g} \\cdot 6,022 \\cdot 10^{23} \\approx 15,99\\ \\text{g/mol}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm khối lượng mol đơn chất phân tử $O_2$ (32 g/mol) thay vì khối lượng mol nguyên tử O."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B01_009",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 1: Thành phần của nguyên tử",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-1-9-trang-5-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tổng số hạt là 10",
+        "điều kiện bền của hạt nhân",
+        "số khối",
+        "nguyên tố X"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 1: Thành phần của nguyên tử. Câu hỏi trắc nghiệm tìm số khối của nguyên tử X có tổng số hạt p + e + n = 10. Dùng điều kiện bền 1 <= n/Z <= 1,52 suy ra Z = 3, n = 4 => số khối A = 7 (Lithium)."
+    },
+    "raw_data": {
+      "raw_problem": "Tổng số hạt proton, neutron và electron trong nguyên tử của nguyên tố X là 10. Số khối của nguyên tử nguyên tố X là",
+      "options": {
+        "A": "3.",
+        "B": "4.",
+        "C": "6.",
+        "D": "7."
+      },
+      "official_solution": "Đáp án đúng là: D\nNguyên tử trung hòa về điện nên số $p =$ số $e = Z$.\nTổng số hạt: $2Z + N = 10 \\Rightarrow N = 10 - 2Z$.\nĐối với các nguyên tử bền ($Z \\le 82$), ta có bất đẳng thức:\n$1 \\le \\frac{N}{Z} \\le 1,52 \\Leftrightarrow Z \\le 10 - 2Z \\le 1,52Z$\n$\\Leftrightarrow 3Z \\le 10$ và $10 \\le 3,52Z \\Leftrightarrow 2,84 \\le Z \\le 3,33$.\nVì $Z$ là số nguyên dương nên chọn $Z = 3$.\nKhi đó: $N = 10 - 2 \\cdot 3 = 4$.\nSố khối của nguyên tử X là: $A = Z + N = 3 + 4 = 7$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bất đẳng thức tỉ lệ hạt trong nguyên tử bền ($1 \\le \\frac{N}{Z} \\le 1,52$ với $Z \\le 82$); số khối $A = Z + N$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: 7.",
+      "explanation": "Tổng số hạt $2Z + N = 10 \\Rightarrow N = 10 - 2Z$. Với nguyên tử bền $1 \\le \\frac{N}{Z} \\le 1,52$, thay $N$ vào giải được $2,84 \\le Z \\le 3,33 \\Rightarrow Z = 3$. Số neutron $N = 4$, suy ra số khối $A = Z + N = 7$.",
+      "common_pitfalls": [
+        "Lấy nhầm Z = 3 làm số khối (chọn đáp án A)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B01_010",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 1: Thành phần của nguyên tử",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-1-10-trang-5-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nguyên tử helium",
+        "2 proton 2 neutron 2 electron",
+        "phần trăm khối lượng electron"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 1: Thành phần của nguyên tử. Câu hỏi trắc nghiệm tính % khối lượng electron trong nguyên tử helium (2p, 2n, 2e). %me = (2*0,00055) / (2 + 2 + 2*0,00055) * 100% = 0,0272%."
+    },
+    "raw_data": {
+      "raw_problem": "Nguyên tử helium có 2 proton, 2 neutron và 2 electron. Khối lượng của các electron chiếm bao nhiêu % khối lượng nguyên tử helium?",
+      "options": {
+        "A": "2,72%.",
+        "B": "0,272%.",
+        "C": "0,0272%.",
+        "D": "0,0227%."
+      },
+      "official_solution": "Đáp án đúng là: C\nKhối lượng tương đối của các hạt: $m_p \\approx 1\\ \\text{amu}, m_n \\approx 1\\ \\text{amu}, m_e \\approx 0,00055\\ \\text{amu}$.\nTổng khối lượng của các electron trong nguyên tử helium:\n$m_{\\text{electron}} = 2 \\cdot 0,00055 = 0,0011\\ \\text{amu}$.\nKhối lượng của toàn bộ nguyên tử helium:\n$m_{\\text{nguyên tử}} = 2 \\cdot 1 + 2 \\cdot 1 + 0,0011 = 4,0011\\ \\text{amu}$.\nPhần trăm khối lượng của electron chiếm trong nguyên tử helium là:\n$\\% m_e = \\frac{0,0011}{4,0011} \\cdot 100\\% \\approx 0,0275\\% \\approx 0,0272\\%$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phần trăm khối lượng electron trong nguyên tử: $\\% m_e = \\frac{\\sum m_e}{m_{\\text{nguyên tử}}} \\cdot 100\\%$; khối lượng electron rất nhỏ so với hạt nhân.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 0,0272%.",
+      "explanation": "Khối lượng electron bằng $2 \\cdot 9,109 \\cdot 10^{-31}\\ \\text{kg}$, tổng khối lượng helium $m \\approx 2 \\cdot 1,673 \\cdot 10^{-27} + 2 \\cdot 1,675 \\cdot 10^{-27} \\approx 6,696 \\cdot 10^{-27}\\ \\text{kg}$. Tỉ lệ phần trăm $\\% m_e = \\frac{2 \\cdot 9,109 \\cdot 10^{-31}}{6,696 \\cdot 10^{-27}} \\cdot 100\\% \\approx 0,0272\\%$.",
+      "common_pitfalls": [
+        "Sai bậc thập phân (chọn 0,272% hoặc 2,72%)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B01_011",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 1: Thành phần của nguyên tử",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-1-11-trang-5-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tổng số hạt 40",
+        "hạt mang điện nhiều hơn không mang điện 12",
+        "nguyên tố X",
+        "số khối A",
+        "Aluminium"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 1: Thành phần của nguyên tử. Bài tập tự luận nguyên tử X có tổng số hạt 40, hạt mang điện nhiều hơn không mang điện là 12. Giải hệ: 2p + n = 40 và 2p - n = 12 => p = e = 13, n = 14; số khối A = 27."
+    },
+    "raw_data": {
+      "raw_problem": "Hợp kim chứa nguyên tố X nhẹ và bền, dùng chế tạo vỏ máy bay, tên lửa. Nguyên tố X còn được sử dụng trong xây dựng, ngành điện và đồ gia dụng. Nguyên tử của nguyên tố X có tổng số hạt (proton, electron, neutron) là 40. Tổng số hạt mang điện nhiều hơn tổng số hạt không mang điện là 12.\n$a)$ Tính số hạt mỗi loại (proton, electron, neutron) trong nguyên tử X.\n$b)$ Tính số khối của nguyên tử X.",
+      "official_solution": "a) Trong nguyên tử trung hòa về điện nên số proton bằng số electron ($p = e$).\nTheo đề bài ta có:\n- Tổng số hạt: $p + e + n = 40 \\Leftrightarrow 2p + n = 40$ (1)\n- Số hạt mang điện nhiều hơn số hạt không mang điện là 12: $(p + e) - n = 12 \\Leftrightarrow 2p - n = 12$ (2)\nCộng (1) và (2) theo vế: $4p = 52 \\Rightarrow p = e = 13$.\nThay vào (1): $n = 40 - 2 \\cdot 13 = 14$.\nVậy trong nguyên tử X có 13 proton, 13 electron và 14 neutron (X là nhôm/aluminium).\nb) Số khối của nguyên tử X là:\n$A = p + n = 13 + 14 = 27$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hệ phương trình số hạt: tổng hạt $2p + n$ và hiệu hạt mang điện với không mang điện $2p - n$; số khối $A = p + n$.",
+      "final_answer": "$a)\\ p = 13,\\ e = 13,\\ n = 14;\\ b)\\ A = 27$.",
+      "strategy_steps": [
+        "Bước 1: Thiết lập hệ phương trình gồm phương trình tổng số hạt và phương trình hiệu số hạt mang điện và không mang điện.",
+        "Bước 2: Giải hệ phương trình tìm số lượng từng loại hạt $p, e, n$.",
+        "Bước 3: Tính số khối $A = p + n$ của nguyên tử X."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập và giải hệ phương trình hai ẩn p và n",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập hệ phương trình (ý a)",
+              "expected_outcome": "Thiết lập đúng hệ $\\begin{cases} 2p + n = 40 \\\\ 2p - n = 12 \\end{cases}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải tìm số hạt p, e, n (ý a)",
+              "expected_outcome": "Giải ra $p = e = 13$ và $n = 14$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính số khối của nguyên tử X (ý b)",
+              "expected_outcome": "Số khối $A = p + n = 13 + 14 = 27$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên rằng hạt mang điện gồm cả proton và electron ($p + e = 2p$) nên chỉ ghi $p - n = 12$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B01_012",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 1: Thành phần của nguyên tử",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-1-12-trang-5-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "aluminium 13p 14n",
+        "27g nhôm",
+        "tính khối lượng proton neutron electron",
+        "số Avogadro"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 1: Thành phần của nguyên tử. Bài tập tự luận tính khối lượng proton, neutron, electron trong 27 g nhôm (1 mol = 6,022.10^23 nguyên tử). mp = 13,097 g; mn = 14,122 g; me = 7,13.10^-3 g."
+    },
+    "raw_data": {
+      "raw_problem": "Nguyên tử aluminium (nhôm) gồm 13 proton và 14 neutron. Tính khối lượng proton, neutron, electron có trong $27\\ \\text{g}$ nhôm.",
+      "official_solution": "Số mol nguyên tử nhôm trong $27\\ \\text{g}$ là: $n_{\\text{Al}} = \\frac{27}{27} = 1\\ \\text{mol}$.\nSố nguyên tử nhôm là: $N = 1 \\cdot N_A = 6,022 \\cdot 10^{23}\\ \\text{nguyên tử}$.\nTrong 1 nguyên tử nhôm có: 13 proton, 14 neutron và 13 electron.\n- Khối lượng proton có trong $27\\ \\text{g}$ nhôm là:\n$m_p = 13 \\cdot (1,673 \\cdot 10^{-24}\\ \\text{g}) \\cdot (6,022 \\cdot 10^{23}) \\approx 13,0972\\ \\text{g}$.\n- Khối lượng neutron có trong $27\\ \\text{g}$ nhôm là:\n$m_n = 14 \\cdot (1,675 \\cdot 10^{-24}\\ \\text{g}) \\cdot (6,022 \\cdot 10^{23}) \\approx 14,1216\\ \\text{g}$.\n- Khối lượng electron có trong $27\\ \\text{g}$ nhôm là:\n$m_e = 13 \\cdot (9,109 \\cdot 10^{-28}\\ \\text{g}) \\cdot (6,022 \\cdot 10^{23}) \\approx 7,131 \\cdot 10^{-3}\\ \\text{g}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính khối lượng từng loại hạt trong một lượng chất: $m_{\\text{hạt}} = (\\text{số hạt trong 1 nguyên tử}) \\cdot m_{1\\text{hạt}} \\cdot n \\cdot N_A$.",
+      "final_answer": "$m_p \\approx 13,097\\ \\text{g};\\ m_n \\approx 14,122\\ \\text{g};\\ m_e \\approx 7,131 \\cdot 10^{-3}\\ \\text{g}$.",
+      "strategy_steps": [
+        "Bước 1: Tính số mol và số nguyên tử nhôm có trong 27 g nhôm thông qua số Avogadro $N_A = 6,022 \\cdot 10^{23}$.",
+        "Bước 2: Tính khối lượng proton trong 27 g nhôm.",
+        "Bước 3: Tính khối lượng neutron trong 27 g nhôm.",
+        "Bước 4: Tính khối lượng electron trong 27 g nhôm."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Nhân khối lượng từng hạt với tổng số hạt trong 1 mol nguyên tử",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính số nguyên tử trong 27g nhôm",
+              "expected_outcome": "Số mol $n = 1\\ \\text{mol} \\Rightarrow$ Số nguyên tử $N = 6,022 \\cdot 10^{23}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính khối lượng proton và neutron",
+              "expected_outcome": "$m_p = 13 \\cdot 1,673 \\cdot 10^{-24} \\cdot 6,022 \\cdot 10^{23} \\approx 13,1\\ \\text{g}$; $m_n = 14 \\cdot 1,675 \\cdot 10^{-24} \\cdot 6,022 \\cdot 10^{23} \\approx 14,12\\ \\text{g}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính khối lượng electron",
+              "expected_outcome": "$m_e = 13 \\cdot 9,109 \\cdot 10^{-28} \\cdot 6,022 \\cdot 10^{23} \\approx 7,131 \\cdot 10^{-3}\\ \\text{g}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm đơn vị giữa gam và kilôgam khi nhân khối lượng một hạt với số Avogadro.",
+        "Quên nhân với số Avogadro (chỉ tính khối lượng hạt của một nguyên tử duy nhất)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_10_SBT_C01_B01_013",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 10,
+      "topic": "Chương 1: Cấu tạo nguyên tử",
+      "sub_topic": "Bài 1: Thành phần của nguyên tử",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-hoa-hoc-10-kn/bai-1-13-trang-5-sbt-hoa-hoc-lop-10-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "khối lượng hạt nhân boron",
+        "5 proton 6 neutron",
+        "so sánh khối lượng nguyên tử và hạt nhân",
+        "nhận xét"
+      ],
+      "embedding_text": "Môn: Hóa học 10. Bài 1: Thành phần của nguyên tử. Bài tập tự luận tính khối lượng hạt nhân (1,8415.10^-23 g) và khối lượng nguyên tử (1,8422.10^-23 g) của boron (5p, 6n, 5e). So sánh và nhận xét khối lượng nguyên tử tập trung hầu như hoàn toàn ở hạt nhân."
+    },
+    "raw_data": {
+      "raw_problem": "Xác định khối lượng của hạt nhân nguyên tử boron chứa 5 proton, 6 neutron và khối lượng nguyên tử boron. So sánh hai kết quả tính được và nêu nhận xét.",
+      "official_solution": "Trong nguyên tử boron (B): số $p =$ số $e = 5$; số $n = 6$.\n- Khối lượng hạt nhân nguyên tử boron là:\n$m_{\\text{hn}} = 5 m_p + 6 m_n = 5 \\cdot (1,673 \\cdot 10^{-24}) + 6 \\cdot (1,675 \\cdot 10^{-24}) = 1,8415 \\cdot 10^{-23}\\ \\text{g}$.\n- Khối lượng của toàn bộ nguyên tử boron là:\n$m_{\\text{nt}} = m_{\\text{hn}} + 5 m_e = 1,8415 \\cdot 10^{-23} + 5 \\cdot (9,109 \\cdot 10^{-28}) = 1,84196 \\cdot 10^{-23}\\ \\text{g} \\approx 1,842 \\cdot 10^{-23}\\ \\text{g}$.\n- So sánh và nhận xét:\nTỉ số giữa khối lượng nguyên tử và khối lượng hạt nhân:\n$\\frac{m_{\\text{nt}}}{m_{\\text{hn}}} = \\frac{1,842 \\cdot 10^{-23}}{1,8415 \\cdot 10^{-23}} \\approx 1,0003 \\approx 1$.\nNhận xét: Khối lượng của các electron rất nhỏ so với khối lượng hạt nhân, do đó khối lượng nguyên tử tập trung chủ yếu ở hạt nhân nguyên tử."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khối lượng hạt nhân $m_{\\text{hn}} = m_p + m_n$; khối lượng nguyên tử $m_{\\text{nt}} = m_{\\text{hn}} + m_e \\approx m_{\\text{hn}}$; khối lượng nguyên tử tập trung hầu hết ở hạt nhân.",
+      "final_answer": "Khối lượng hạt nhân $\\approx 1,8415 \\cdot 10^{-23}\\ \\text{g}$; Khối lượng nguyên tử $\\approx 1,842 \\cdot 10^{-23}\\ \\text{g}$; Nhận xét: Khối lượng nguyên tử tập trung chủ yếu ở hạt nhân.",
+      "strategy_steps": [
+        "Bước 1: Tính khối lượng hạt nhân từ tổng khối lượng của 5 proton và 6 neutron.",
+        "Bước 2: Tính khối lượng nguyên tử bằng cách cộng thêm khối lượng của 5 electron vào khối lượng hạt nhân.",
+        "Bước 3: Lập tỉ số so sánh và đưa ra kết luận nhận xét về sự phân bố khối lượng trong nguyên tử."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính trực tiếp khối lượng hạt nhân, khối lượng nguyên tử và so sánh",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính khối lượng hạt nhân boron",
+              "expected_outcome": "$m_{\\text{hn}} = 5 \\cdot 1,673 \\cdot 10^{-24} + 6 \\cdot 1,675 \\cdot 10^{-24} = 1,8415 \\cdot 10^{-23}\\ \\text{g}$ (hoặc $1,8415 \\cdot 10^{-26}\\ \\text{kg}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính khối lượng nguyên tử boron",
+              "expected_outcome": "$m_{\\text{nt}} = m_{\\text{hn}} + 5 \\cdot 9,109 \\cdot 10^{-28} \\approx 1,842 \\cdot 10^{-23}\\ \\text{g}$ (hoặc $1,842 \\cdot 10^{-26}\\ \\text{kg}$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "So sánh và nêu nhận xét",
+              "expected_outcome": "Tỉ số $\\frac{m_{\\text{nt}}}{m_{\\text{hn}}} \\approx 1,0003$; nhận xét: khối lượng electron không đáng kể, khối lượng nguyên tử tập trung hầu như hoàn toàn ở hạt nhân.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ghi nhầm đơn vị kg thành g hoặc ngược lại.",
+        "Quên đưa ra nhận xét theo yêu cầu đề bài."
+      ]
+    }
+  }
+]

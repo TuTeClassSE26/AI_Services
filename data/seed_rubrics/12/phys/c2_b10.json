@@ -1,0 +1,433 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 10: Định luật Charles",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-10-1-trang-30-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật Charles",
+        "khí lý tưởng",
+        "tỉ lệ thuận"
+      ],
+      "embedding_text": "Biểu thức nào sau đây không phù hợp với nội dung của định luật Charles"
+    },
+    "raw_data": {
+      "raw_problem": "Biểu thức nào sau đây không phù hợp với nội dung của định luật Charles",
+      "options": {
+        "A": "$\\frac{V}{T}=$ hằng số.",
+        "B": "$\\frac{V_{1}}{T_{1}}=\\frac{V_{2}}{T_{2}}.$",
+        "C": "$V=V_{0}(1+\\alpha t).$",
+        "D": "$V~\\frac{1}{T}.$"
+      },
+      "official_solution": "Đáp án đúng là D. Định luật Charles cho biết V và T tỉ lệ thuận."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật Charles",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: $V~\\frac{1}{T}.$",
+      "explanation": "Định luật Charles khẳng định rằng thể tích V và nhiệt độ T tỉ lệ thuận với nhau, do đó biểu thức D không phù hợp.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các biểu thức tỉ lệ thuận và tỉ lệ nghịch."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B10_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 10: Định luật Charles",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-10-2-trang-30-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đồ thị",
+        "quá trình đẳng áp",
+        "định luật Charles"
+      ],
+      "embedding_text": "Đồ thị nào sau đây không phù hợp với quá trình đẳng áp?"
+    },
+    "raw_data": {
+      "raw_problem": "Đồ thị nào sau đây không phù hợp với quá trình đẳng áp?",
+      "options": {
+        "A": "Đồ thị A biểu diễn theo thang nhiệt độ C thì phải có đường nét đứt ở phần âm của trục Ot.",
+        "B": "Đồ thị B biểu diễn quá trình đẳng áp.",
+        "C": "Đồ thị C biểu diễn quá trình đẳng tích.",
+        "D": "Đồ thị D biểu diễn theo thang độ K thì gốc đồ thị xuất phát từ gốc toạ độ."
+      },
+      "official_solution": "Đáp án đúng là C. A – đúng, biểu diễn theo thang nhiệt độ C thì phải có đường nét đứt ở phần âm của trục Ot. B – đẳng áp. C – đẳng tích. D – đúng, biểu diễn theo thang độ K thì gốc đồ thị xuất phát từ gốc toạ độ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Quá trình đẳng áp và đẳng tích trong khí lý tưởng.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Đồ thị C biểu diễn quá trình đẳng tích.",
+      "explanation": "Đồ thị C không phù hợp với quá trình đẳng áp vì nó biểu diễn quá trình đẳng tích, trong khi đồ thị B mới là đồ thị thể hiện quá trình đẳng áp.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa quá trình đẳng áp và đẳng tích."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B10_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 10: Định luật Charles",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-10-3-trang-30-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đẳng áp",
+        "khí",
+        "định luật Charles"
+      ],
+      "embedding_text": "Trong hiện tượng nào sau đây có quá trình đẳng áp của một lượng khí xác định?"
+    },
+    "raw_data": {
+      "raw_problem": "Trong hiện tượng nào sau đây có quá trình đẳng áp của một lượng khí xác định?",
+      "options": {
+        "A": "Thổi không khí vào một quả bóng bay.",
+        "B": "Quả bóng bàn bị bẹp nhúng vào nước nóng, phồng lên như cũ.",
+        "C": "Không khí trong một xi lanh đặt nằm ngang có áp suất bằng áp suất khí quyển bên ngoài, được đun nóng thì đẩy pit-tông chuyển động không ma sát trong xi lanh.",
+        "D": "Không khí trong một xi lanh đặt thẳng đứng được đun nóng đẩy pit-tông chuyển động nhanh dần."
+      },
+      "official_solution": "Đáp án đúng là C"
+    },
+    "distilled_rubric": {
+      "core_concept": "Quá trình đẳng áp trong khí lí tưởng",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Không khí trong một xi lanh đặt nằm ngang có áp suất bằng áp suất khí quyển bên ngoài, được đun nóng thì đẩy pit-tông chuyển động không ma sát trong xi lanh.",
+      "explanation": "Trong trường hợp C, áp suất bên trong xi lanh bằng áp suất khí quyển bên ngoài, do đó quá trình đun nóng không làm thay đổi áp suất, mà chỉ làm tăng thể tích khí, dẫn đến việc pit-tông chuyển động.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các trường hợp có sự thay đổi áp suất và không thay đổi áp suất."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B10_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 10: Định luật Charles",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-10-4-trang-30-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật Charles",
+        "khí lý tưởng",
+        "thể tích khí",
+        "nhiệt độ tuyệt đối"
+      ],
+      "embedding_text": "Nội dung của câu nào sau đây không phù hợp với định luật Charles?"
+    },
+    "raw_data": {
+      "raw_problem": "Nội dung của câu nào sau đây không phù hợp với định luật Charles?",
+      "options": {
+        "A": "Trong quá trình đẳng áp, thể tích của một lượng khí xác định tỉ lệ với nhiệt độ tuyệt đối.",
+        "B": "Hệ số nở đẳng áp của mọi chất khí đều bằng $\\frac{1}{273}$",
+        "C": "Đường biểu diễn quá trình đẳng áp trong hệ toạ độ (V – T) là đường thẳng đi qua gốc toạ độ.",
+        "D": "Trong quá trình đẳng áp, khi nhiệt độ tăng từ 20 °C lên 40 °C thì thể tích khí tăng lên gấp đôi."
+      },
+      "official_solution": "Đáp án đúng là D. V tỉ lệ thuận với T (K) chứ không tỉ lệ thuận với t (^{\\circ}\\text{C})."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật Charles",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Trong quá trình đẳng áp, khi nhiệt độ tăng từ 20 °C lên 40 °C thì thể tích khí tăng lên gấp đôi.",
+      "explanation": "Đáp án D sai vì thể tích khí tỉ lệ thuận với nhiệt độ tuyệt đối (K), không phải với nhiệt độ Celsius.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa nhiệt độ Celsius và nhiệt độ tuyệt đối.",
+        "Không hiểu rõ định luật Charles."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B10_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 10: Định luật Charles",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-10-5-trang-31-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật Charles",
+        "khí lý tưởng",
+        "thể tích",
+        "nhiệt độ Kelvin"
+      ],
+      "embedding_text": "Hãy dùng các số liệu trong bảng ghi kết quả thí nghiệm về quá trình đẳng áp của một lượng khí không đổi để xác định mối quan hệ giữa thể tích và nhiệt độ Kelvin."
+    },
+    "raw_data": {
+      "raw_problem": "Hãy dùng các số liệu trong bảng ghi kết quả thí nghiệm về quá trình đẳng áp của một lượng khí không đổi trong bảng dưới đây để xác định mối quan hệ giữa thể tích và nhiệt độ Kelvin của lượng khí và vẽ đồ thị biểu diễn mối quan hệ này.",
+      "official_solution": "Bước 1: Đổi nhiệt độ trong bảng ra nhiệt độ tuyệt đối.\nNhiệt độ (°C) \n\n Nhiệt độ (K) \n\n 87 \n 107 \n 127 \n 147 \n\n 360 \n 380 \n 400 \n 420\nBước 2: Tính các giá trị của \\frac{V}{T} để chứng tỏ \\frac{V}{T} = hằng số.\nNhiệt độ (K) \n\n Thể tích (cm ^{3} ) \n Tỉ số V/T \n\n 360 \n 380 \n 400 \n 420 \n\n 3,4 \n 3,6 \n 3,8 \n 4,0 \n\n 0,009 \n 0,009 \n 0,009 \n 0,009\nBước 3 : Vẽ đồ thị."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật Charles về khí lý tưởng.",
+      "final_answer": "Tỉ số \\frac{V}{T} = 0,009; mối quan hệ giữa thể tích và nhiệt độ Kelvin là tỉ lệ thuận.",
+      "strategy_steps": [
+        "Bước 1: Đổi nhiệt độ từ độ C sang Kelvin.",
+        "Bước 2: Tính tỉ số \\frac{V}{T} cho từng giá trị.",
+        "Bước 3: Vẽ đồ thị thể hiện mối quan hệ giữa thể tích và nhiệt độ Kelvin."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính toán và vẽ đồ thị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đổi nhiệt độ từ độ C sang Kelvin",
+              "expected_outcome": "Nhiệt độ được chuyển đổi chính xác sang Kelvin.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tỉ số \\frac{V}{T}",
+              "expected_outcome": "Tính toán chính xác các giá trị tỉ số \\frac{V}{T}.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Vẽ đồ thị",
+              "expected_outcome": "Đồ thị thể hiện mối quan hệ giữa thể tích và nhiệt độ Kelvin.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Sai sót trong việc chuyển đổi nhiệt độ từ độ C sang Kelvin.",
+        "Tính toán sai tỉ số \\frac{V}{T}.",
+        "Không vẽ đồ thị đúng cách."
+      ],
+      "correction_notes": "Không có lỗi chính tả hay nhầm lẫn trong lời giải gốc."
+    },
+    "id": "VATLI_12_SBT_C02_B10_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 10: Định luật Charles",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-10-6-trang-31-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "Định luật Charles",
+        "thể tích khí",
+        "nhiệt độ",
+        "áp suất"
+      ],
+      "embedding_text": "Khi tăng nhiệt độ của một lượng khí từ 32 °C lên 117 °C và giữ áp suất khí không đổi thì thể tích khí tăng thêm 1,7 lít."
+    },
+    "raw_data": {
+      "raw_problem": "Khi tăng nhiệt độ của một lượng khí từ 32 °C lên 117 °C và giữ áp suất khí không đổi thì thể tích khí tăng thêm 1,7 lít. Tính thể tích lượng khí trước và sau khi tăng nhiệt độ.",
+      "official_solution": "Sử dụng định luật Charles: \\frac{V_{1}}{T_{1}}=\\frac{V_{2}}{T_{2}}\\Rightarrow\\frac{V_{1}}{32+273}=\\frac{V_{1}+1,7}{117+273}\\Rightarrow V_{1} = 6,1 \\text{ lít}; V_{2} = 7,8 \\text{ lít}."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật Charles về khí lý tưởng.",
+      "final_answer": "$V_{1} = 6,1 \\text{ lít}; V_{2} = 7,8 \\text{ lít}$",
+      "strategy_steps": [
+        "Bước 1: Xác định nhiệt độ ban đầu và cuối.",
+        "Bước 2: Áp dụng định luật Charles để thiết lập phương trình.",
+        "Bước 3: Giải phương trình để tìm giá trị của $V_{1}$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng định luật Charles",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập phương trình từ định luật Charles",
+              "expected_outcome": "Phương trình \\frac{V_{1}}{T_{1}}=\\frac{V_{2}}{T_{2}} được thiết lập chính xác.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải phương trình để tìm $V_{1}$",
+              "expected_outcome": "Tính toán chính xác để tìm $V_{1}$ và $V_{2}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc chuyển đổi độ C sang Kelvin.",
+        "Không giữ áp suất không đổi trong quá trình tính toán."
+      ],
+      "correction_notes": "Không có lỗi chính tả hay nhầm lẫn trong lời giải gốc."
+    },
+    "id": "VATLI_12_SBT_C02_B10_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_12_SBT_C02_B10_007",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 10: Định luật Charles",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-10-7-trang-31-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật Charles",
+        "quá trình đẳng áp",
+        "đồ thị V-T",
+        "đồ thị p-V",
+        "xi lanh"
+      ],
+      "embedding_text": "Môn: Vật lí 12. Bài 10: Định luật Charles. Đề bài về đun nóng khí trong xi lanh nằm ngang từ 27 °C đến 57 °C dưới áp suất khí quyển không đổi. Yêu cầu tính thể tích ở 57 °C và vẽ đồ thị biểu diễn quá trình trong hệ tọa độ (V - T) và (p - V). Phương pháp áp dụng định luật Charles V1/T1 = V2/T2."
+    },
+    "raw_data": {
+      "raw_problem": "Một xi lanh đặt nằm ngang chứa $100\\text{ cm}^3$ khí ở nhiệt độ $27^{\\circ}\\text{C}$, dưới áp suất bằng áp suất khí quyển bên ngoài. Người ta đun nóng bình lên đến $57^{\\circ}\\text{C}$ cho xi lanh chuyển động gần như đều. Coi ma sát giữa xi lanh và pit-tông không đáng kể.\n1. Tính thể tích khí trong xi lanh ở $57^{\\circ}\\text{C}$.\n2. Vẽ đồ thị biểu diễn quá trình trên theo toạ độ $(V - T)$ và $(p - V)$.",
+      "official_solution": "1. Do pit-tông chuyển động không ma sát nên áp suất khí luôn bằng áp suất khí quyển (quá trình đẳng áp). Đổi nhiệt độ: $T_1 = 27 + 273 = 300\\text{ K}$, $T_2 = 57 + 273 = 330\\text{ K}$. Áp dụng định luật Charles:\n$$\\frac{V_1}{T_1} = \\frac{V_2}{T_2} \\Rightarrow V_2 = V_1 \\cdot \\frac{T_2}{T_1} = 100 \\cdot \\frac{330}{300} = 110\\text{ cm}^3.$$\n2. Đồ thị:\n- Trong hệ tọa độ $(V - T)$: là đoạn thẳng có đường kéo dài đi qua gốc tọa độ $O$.\n- Trong hệ tọa độ $(p - V)$: là đoạn thẳng song song với trục thể tích $OV$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật Charles cho quá trình đẳng áp: thể tích của một lượng khí xác định tỉ lệ thuận với nhiệt độ tuyệt đối ($\\frac{V}{T} = \\text{const}$).",
+      "final_answer": "$1)$ $V_2 = 110\\text{ cm}^3$; $2)$ Đồ thị $(V - T)$ là đoạn thẳng hướng về gốc tọa độ, đồ thị $(p - V)$ là đoạn thẳng song song trục hoành.",
+      "strategy_steps": [
+        "Bước 1: Xác định quá trình đẳng áp và đổi nhiệt độ từ độ C sang Kelvin.",
+        "Bước 2: Sử dụng biểu thức định luật Charles $\\frac{V_1}{T_1} = \\frac{V_2}{T_2}$ để tính $V_2$.",
+        "Bước 3: Xác định dạng đồ thị đẳng áp trong hệ tọa độ $(V - T)$ và $(p - V)$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Vận dụng định luật Charles",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đổi nhiệt độ tuyệt đối",
+              "expected_outcome": "$T_1 = 300\\text{ K}$, $T_2 = 330\\text{ K}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính thể tích ở 57 °C",
+              "expected_outcome": "$\\frac{V_1}{T_1} = \\frac{V_2}{T_2} \\Rightarrow V_2 = \\frac{100 \\cdot 330}{300} = 110\\text{ cm}^3$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Mô tả đồ thị (V-T) và (p-V)",
+              "expected_outcome": "Nêu đúng đồ thị $(V - T)$ có đường kéo dài qua gốc tọa độ $O$ và đồ thị $(p - V)$ là đường thẳng vuông góc trục $Op$ (song song trục $OV$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đổi nhiệt độ sang Kelvin (dùng trực tiếp độ C: $\\frac{100}{27} = \\frac{V_2}{57}$).",
+        "Vẽ nhầm đồ thị đẳng áp trong hệ tọa độ $(p - V)$ thành đường xiên."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 2: Khí lí tưởng",
+      "sub_topic": "Bài 10: Định luật Charles",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-10-8-trang-31-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "định luật Charles",
+        "quá trình đẳng áp",
+        "quá trình đẳng tích",
+        "quá trình đẳng nhiệt",
+        "quá trình nở vì nhiệt"
+      ],
+      "embedding_text": "Xung quanh hiện tượng quả bóng bàn bị bẹp được nhúng vào nước nóng thì phồng lên như cũ"
+    },
+    "raw_data": {
+      "raw_problem": "Xung quanh hiện tượng quả bóng bàn bị bẹp được nhúng vào nước nóng thì phồng lên như cũ. Đây là một hiện tượng đơn giản mà ngay cả những người chưa từng chơi bóng bàn cũng biết. Tuy nhiên, khi có người sử dụng hiện tượng này làm ví dụ cho sự nở vì nhiệt của chất khí, cho định luật Charles (trước đây gọi là định luật Gay Lussac) thì có khá nhiều ý kiến khác nhau. Ý kiến chấp nhận cũng có, ý kiến chấp nhận nhưng đề nghị nói rõ thêm cũng có, ý kiến phản đối dữ dội vì coi đây là một sai lầm hoàn toàn cũng có,... Em quan niệm thế nào về hiện tượng này? Hãy nhớ lại những kiến thức đã học về chất khí để trả lời các câu hỏi sau đây nhằm thể hiện quan điểm của mình về hiện tượng gây tranh cãi trên. 1. Hiện tượng quả bóng bàn bị bẹp được nhúng vào nước thì phồng lên như cũ liên quan đến đẳng quá trình nào của chất khí? A. Vì trong hiện tượng này, thể tích khí tăng theo nhiệt độ nên liên quan đến quá trình đẳng áp. B. Vì trong hiện tượng này, áp suất khí tăng theo nhiệt độ nên liên quan đến quá trình đẳng tích. C. Vì trong hiện tượng này có sự thay đổi thể tích và áp suất nên liên quan đến quá trình đẳng nhiệt. D. Hiện tượng này không phải là một đẳng quá trình. 2. Nội dung câu nào dưới đây là đúng, sai? Nội dung Đánh giá Đúng Sai a) Định luật Charles là định luật về quá trình biến đổi thể tích của một lượng khí theo nhiệt độ khi áp suất không đổi. Do đó không thể áp dụng định luật này cho chất khí trong quả bóng bàn bẹp nhúng vào nước nóng, phồng lên như cũ. b) Cả 3 thông số trạng thái p, V và T của lượng khí trong quả bóng bàn ở hiện tượng nêu trên đều thay đổi. Đây là trường hợp mà chúng ta chưa đề cập tới cả trong bài học này lẫn các bài học trước đây về chất khí. 3. Tại sao quá trình biến đổi trạng thái của không khí trong quả bóng bị xẹp khi được nhúng vào nước nóng không phải là quá trình đẳng áp? 4. Hãy nghĩ ra một phương án thí nghiệm đơn giản để chứng tỏ, nếu coi quá trình biến đổi trạng thái của không khí trong quả bóng bàn bị xẹp khi được nhúng vào nước nóng phồng lên như cũ là quá trình nở vì nhiệt và dùng định luật Charles để xác định nhiệt độ của nước có thể làm cho không khí trong quả bóng dãn nở lấy lại thể tích cũ, thì kết quả tìm được sẽ không đúng với thực tế.",
+      "official_solution": "1. Cả 3 thông số trạng thái p, V và T của lượng khí trong quả bóng bàn ở hiện tượng nêu trên đều thay đổi. Đáp án đúng là D. 2. a) và b) đều đúng. 3. Muốn cho quả bóng phồng lên thì áp lực của không khí bên trong bóng tác dụng lên vỏ bóng phải lớn hơn áp lực của không khí bên ngoài và lực đàn hồi của vỏ bóng bị biến dạng. Do đó áp suất của không khí bên trong bóng phải tăng, quá trình này không phải đẳng áp vì cả thể tích và áp suất của khí trong quả bóng đều thay đổi. 4. Tuỳ theo HS. Chỉ yêu cầu các em đưa ra phương án thí nghiệm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật Charles về sự nở vì nhiệt của chất khí",
+      "final_answer": "1. Đáp án đúng là D; 2. a) và b) đều đúng; 3. Quá trình không phải đẳng áp vì áp suất bên trong tăng; 4. Phương án thí nghiệm tùy theo học sinh.",
+      "strategy_steps": [
+        "Bước 1: Xác định các thông số trạng thái của khí trong quả bóng.",
+        "Bước 2: Phân tích sự thay đổi của áp suất và thể tích khi nhúng vào nước nóng.",
+        "Bước 3: Đưa ra phương án thí nghiệm để kiểm chứng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích hiện tượng nở vì nhiệt",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra sự thay đổi áp suất và thể tích",
+              "expected_outcome": "Mô tả rõ ràng sự thay đổi của p, V, T trong quá trình.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Đưa ra phương án thí nghiệm",
+              "expected_outcome": "Phương án thí nghiệm hợp lý để chứng minh.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các quá trình đẳng áp, đẳng tích và đẳng nhiệt.",
+        "Không hiểu rõ về định luật Charles."
+      ]
+    },
+    "id": "VATLI_12_SBT_C02_B10_008"
+  }
+]

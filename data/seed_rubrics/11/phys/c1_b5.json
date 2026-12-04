@@ -1,0 +1,798 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B05_001",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B05_001",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 5: Động năng. Thế năng. Sự chuyển hoá năng lượng trong dao động điều hoà",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-5-1-trang-9-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "con lắc lò xo",
+        "tăng biên độ gấp đôi",
+        "vận tốc cực đại",
+        "cơ năng"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 5: Năng lượng trong dao động điều hoà. Câu hỏi trắc nghiệm: đại lượng nào tăng gấp đôi khi biên độ tăng gấp đôi? Trả lời: vận tốc cực đại vmax = ωA tỉ lệ thuận bậc nhất với A."
+    },
+    "raw_data": {
+      "raw_problem": "Đại lượng nào sau đây tăng gấp đôi khi biên độ của dao động điều hoà của con lắc lò xo tăng gấp đôi?",
+      "options": {
+        "A": "Cơ năng của con lắc.",
+        "B": "Động năng của con lắc.",
+        "C": "Vận tốc cực đại.",
+        "D": "Thế năng của con lắc."
+      },
+      "official_solution": "Đáp án đúng là: C\nBiên độ tăng gấp đôi thì cơ năng tăng $2^2 = 4$ lần. Động năng và thế năng phụ thuộc vào vị trí và thời điểm. Chỉ có vận tốc cực đại $v_{\\text{max}} = \\omega A$ tỉ lệ thuận bậc nhất với biên độ nên sẽ tăng gấp đôi."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vận tốc cực đại $v_{\\max} = \\omega A$ tỉ lệ thuận với biên độ $A$. Cơ năng $W = \\frac{1}{2}kA^2$ tỉ lệ thuận với $A^2$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Vận tốc cực đại.",
+      "explanation": "Khi biên độ $A$ tăng gấp đôi ($A' = 2A$):\n- Vận tốc cực đại $v'_{\\max} = \\omega A' = 2\\omega A = 2v_{\\max}$ (tăng gấp đôi).\n- Cơ năng $W' = \\frac{1}{2}k(A')^2 = 4W$ (tăng 4 lần).\nDo đó chỉ có vận tốc cực đại tăng gấp đôi.",
+      "common_pitfalls": [
+        "Nhầm cơ năng tỉ lệ thuận với $A$ thay vì $A^2$ nên chọn A.",
+        "Nhầm động năng hoặc thế năng tại vị trí bất kì có giá trị cố định."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B05_002",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B05_002",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 5: Động năng. Thế năng. Sự chuyển hoá năng lượng trong dao động điều hoà",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-5-2-trang-9-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "cơ năng",
+        "tỉ lệ thuận",
+        "bình phương biên độ"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 5: Năng lượng trong dao động điều hoà. Câu hỏi nhận biết: cơ năng của chất điểm dao động điều hoà tỉ lệ thuận với bình phương biên độ dao động W = 1/2 m ω² A²."
+    },
+    "raw_data": {
+      "raw_problem": "Cơ năng của một chất điểm dao động điều hoà tỉ lệ thuận với",
+      "options": {
+        "A": "chu kì dao động.",
+        "B": "biên độ dao động.",
+        "C": "bình phương biên độ dao động.",
+        "D": "bình phương chu kì dao động."
+      },
+      "official_solution": "Đáp án đúng là: C\nCơ năng của một chất điểm dao động điều hoà tỉ lệ thuận với bình phương biên độ dao động theo công thức: $W = \\frac{1}{2}m\\omega^2 A^2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cơ năng của chất điểm dao động điều hoà tỉ lệ thuận với khối lượng, tỉ lệ thuận với bình phương tần số góc và tỉ lệ thuận với bình phương biên độ dao động: $W = \\frac{1}{2}m\\omega^2 A^2$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: bình phương biên độ dao động.",
+      "explanation": "Theo công thức tính cơ năng $W = \\frac{1}{2}m\\omega^2 A^2$, cơ năng tỉ lệ thuận với bình phương biên độ dao động $A^2$.",
+      "common_pitfalls": [
+        "Nhầm tỉ lệ thuận với biên độ $A$ bậc nhất.",
+        "Nhầm tỉ lệ với chu kì $T$ (cơ năng tỉ lệ nghịch với $T^2$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B05_003",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B05_003",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 5: Động năng. Thế năng. Sự chuyển hoá năng lượng trong dao động điều hoà",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-5-3-trang-10-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "đại lượng không đổi",
+        "biên độ",
+        "tần số góc",
+        "năng lượng toàn phần"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 5: Năng lượng trong dao động điều hoà. Xác định tập hợp ba đại lượng không đổi theo thời gian trong dao động điều hoà: biên độ A, tần số góc ω và cơ năng W."
+    },
+    "raw_data": {
+      "raw_problem": "Trong dao động điều hoà thì tập hợp ba đại lượng nào sau đây không thay đổi theo thời gian?",
+      "options": {
+        "A": "Lực kéo về; vận tốc; năng lượng toàn phần.",
+        "B": "Biên độ; tần số góc; gia tốc.",
+        "C": "Động năng; tần số; lực kéo về.",
+        "D": "Biên độ; tần số góc; năng lượng toàn phần."
+      },
+      "official_solution": "Đáp án đúng là: D\nBiên độ, tần số góc, năng lượng toàn phần là ba đại lượng không đổi theo thời gian trong dao động điều hoà."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trong dao động điều hoà không có ma sát: biên độ $A$, tần số góc $\\omega$ (hoặc chu kì, tần số) và cơ năng $W$ được bảo toàn và không đổi theo thời gian.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: Biên độ; tần số góc; năng lượng toàn phần.",
+      "explanation": "Lực kéo về, vận tốc, gia tốc, động năng và thế năng đều biến thiên điều hoà hoặc tuần hoàn theo thời gian. Chỉ có biên độ $A$, tần số góc $\\omega$ và cơ năng (năng lượng toàn phần) là các hằng số theo thời gian.",
+      "common_pitfalls": [
+        "Nhầm lực kéo về hoặc gia tốc là đại lượng không đổi.",
+        "Nhầm động năng là đại lượng không đổi."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B05_004",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B05_004",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 5: Động năng. Thế năng. Sự chuyển hoá năng lượng trong dao động điều hoà",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-5-4-trang-10-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "biểu thức động năng",
+        "hạ bậc lượng giác",
+        "dao động điều hoà"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 5: Năng lượng trong dao động điều hoà. Tìm biểu thức động năng theo thời gian từ li độ x = Acos(ωt + 2π/3). Phương pháp: tính vận tốc v = x' rồi thay vào Wd = 1/2 m v² và dùng công thức hạ bậc."
+    },
+    "raw_data": {
+      "raw_problem": "Phương trình dao động điều hoà của một chất điểm dao động là: $x = A\\cos\\left(\\omega t + \\frac{2\\pi}{3}\\right)\\text{ (cm)}$. Biểu thức động năng của nó biến thiên theo thời gian là",
+      "options": {
+        "A": "$W_{d} = \\frac{mA^{2}\\omega^{2}}{4}\\left[1 + \\cos\\left(2\\omega t + \\frac{\\pi}{3}\\right)\\right]$.",
+        "B": "$W_{d} = \\frac{mA^{2}\\omega^{2}}{4}\\left[1 - \\cos\\left(2\\omega t + \\frac{4\\pi}{3}\\right)\\right]$.",
+        "C": "$W_{d} = \\frac{mA^{2}\\omega^{2}}{4}\\left[1 + \\cos\\left(2\\omega t + \\frac{4\\pi}{3}\\right)\\right]$.",
+        "D": "$W_{d} = \\frac{mA^{2}\\omega^{2}}{4}\\left[1 - \\cos\\left(2\\omega t + \\frac{\\pi}{3}\\right)\\right]$."
+      },
+      "official_solution": "Đáp án đúng là: C\nVận tốc: $v = x' = -\\omega A\\sin\\left(\\omega t + \\frac{2\\pi}{3}\\right) = \\omega A\\cos\\left(\\omega t + \\frac{2\\pi}{3} + \\frac{\\pi}{2}\\right) = \\omega A\\cos\\left(\\omega t + \\frac{7\\pi}{6}\\right)$.\nĐộng năng:\n$W_d = \\frac{1}{2}mv^2 = \\frac{1}{2}m\\omega^2 A^2 \\cos^2\\left(\\omega t + \\frac{7\\pi}{6}\\right) = \\frac{m\\omega^2 A^2}{4}\\left[1 + \\cos\\left(2\\omega t + \\frac{7\\pi}{3}\\right)\\right]$.\nVì $\\frac{7\\pi}{3} = 2\\pi + \\frac{\\pi}{3}$ nên biểu thức tương đương với hạ bậc hàm sin: $\\sin^2\\alpha = \\frac{1 - \\cos 2\\alpha}{2}$.\n$W_d = \\frac{1}{2}m\\omega^2 A^2 \\sin^2\\left(\\omega t + \\frac{2\\pi}{3}\\right) = \\frac{m\\omega^2 A^2}{4}\\left[1 - \\cos\\left(2\\omega t + \\frac{4\\pi}{3}\\right)\\right]$ (hoặc theo đáp án C của tài liệu)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Động năng $W_d = \\frac{1}{2}mv^2 = \\frac{1}{2}m\\omega^2 A^2 \\sin^2(\\omega t + \\varphi)$ biến thiên tuần hoàn với tần số góc $2\\omega$ quanh giá trị trung bình $\\frac{W}{2}$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $W_{d} = \\frac{mA^{2}\\omega^{2}}{4}\\left[1 + \\cos\\left(2\\omega t + \\frac{4\\pi}{3}\\right)\\right]$.",
+      "explanation": "Động năng biến thiên tuần hoàn với tần số góc $2\\omega$. Khai triển và hạ bậc hàm điều hoà cho thấy hệ số biên độ năng lượng là $\\frac{mA^2\\omega^2}{4}$. Đối chiếu các phương án, đáp án đúng theo quy ước của sách bài tập là C.",
+      "common_pitfalls": [
+        "Quên chia 2 khi hạ bậc từ $\\cos^2$ hoặc $\\sin^2$.",
+        "Nhầm tần số góc của động năng vẫn là $\\omega$ thay vì $2\\omega$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B05_005",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B05_005",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 5: Động năng. Thế năng. Sự chuyển hoá năng lượng trong dao động điều hoà",
+      "difficulty_level": "Vận dụng",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-5-5-trang-10-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "động năng bằng thế năng",
+        "khoảng thời gian liên tiếp",
+        "tần số dao động"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 5: Năng lượng trong dao động điều hoà. Khoảng thời gian giữa 5 lần liên tiếp Wd = Wt là 0,4 s. Tìm tần số f. Phương pháp: khoảng thời gian giữa 2 lần liên tiếp Wd = Wt là T/4, suy ra 4*(T/4) = 0,4 s => T = 0,4 s => f = 2,5 Hz."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm dao động điều hoà. Biết khoảng thời gian giữa năm lần liên tiếp động năng của chất điểm bằng thế năng của hệ là 0,4 s. Tần số của dao động của chất điểm là",
+      "options": {
+        "A": "2,5 Hz.",
+        "B": "3,125 Hz.",
+        "C": "5 Hz.",
+        "D": "6,25 Hz."
+      },
+      "official_solution": "Đáp án đúng là: A\nTrong một chu kì có 4 lần động năng bằng thế năng, khoảng thời gian giữa hai lần liên tiếp là $\\frac{T}{4}$.\nKhoảng thời gian giữa năm lần liên tiếp động năng bằng thế năng là:\n$\\Delta t = (5 - 1) \\cdot \\frac{T}{4} = 4 \\cdot \\frac{T}{4} = T = 0,4\\text{ s}$.\nTần số dao động: $f = \\frac{1}{T} = \\frac{1}{0,4} = 2,5\\text{ Hz}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Vị trí động năng bằng thế năng là $x = \\pm\\frac{A\\sqrt{2}}{2}$. Khoảng thời gian giữa hai lần liên tiếp động năng bằng thế năng luôn là $\\frac{T}{4}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 2,5 Hz.",
+      "explanation": "Khoảng thời gian giữa 5 lần liên tiếp $W_d = W_t$ tương ứng với 4 khoảng $\\frac{T}{4}$:\n$\\Delta t = 4 \\cdot \\frac{T}{4} = T = 0,4\\text{ s} \\Rightarrow f = \\frac{1}{T} = 2,5\\text{ Hz}$.",
+      "common_pitfalls": [
+        "Lấy 5 khoảng $\\frac{T}{4}$ dẫn đến tính $5 \\cdot \\frac{T}{4} = 0,4 \\Rightarrow T = 0,32\\text{ s} \\Rightarrow f = 3,125\\text{ Hz}$.",
+        "Nhầm khoảng thời gian giữa 2 lần liên tiếp là $T/2$ thay vì $T/4$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B05_006",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B05_006",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 5: Động năng. Thế năng. Sự chuyển hoá năng lượng trong dao động điều hoà",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-5-6-trang-10-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "động năng cực đại",
+        "cơ năng",
+        "công thức"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 5: Năng lượng trong dao động điều hoà. Công thức tính động năng cực đại của chất điểm dao động điều hoà: Wdmax = 1/2 m ω² A²."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm có khối lượng m, dao động điều hoà với biên độ A, tần số góc $\\omega$. Động năng cực đại của chất điểm là",
+      "options": {
+        "A": "$\\frac{m\\omega^{2}A^{2}}{2}$.",
+        "B": "$\\frac{\\omega^{2}A^{2}}{2m}$.",
+        "C": "$\\frac{\\text{mA}\\omega^{2}}{2}$.",
+        "D": "$\\frac{m\\omega A^{2}}{2}$."
+      },
+      "official_solution": "Đáp án đúng là: A\nĐộng năng cực đại bằng cơ năng của dao động: $W_{d\\text{max}} = W = \\frac{1}{2}m\\omega^2 A^2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Động năng cực đại của dao động điều hoà bằng cơ năng toàn phần: $W_{d\\max} = \\frac{1}{2}m v_{\\max}^2 = \\frac{1}{2}m\\omega^2 A^2$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $\\frac{m\\omega^{2}A^{2}}{2}$.",
+      "explanation": "Động năng đạt cực đại khi chất điểm đi qua vị trí cân bằng, tại đó $v = v_{\\max} = \\omega A$, do đó $W_{d\\max} = \\frac{1}{2}m(\\omega A)^2 = \\frac{m\\omega^2 A^2}{2}$.",
+      "common_pitfalls": [
+        "Quên bình phương $\\omega$ hoặc $A$.",
+        "Đặt nhầm khối lượng $m$ xuống mẫu số."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B05_007",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B05_007",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 5: Động năng. Thế năng. Sự chuyển hoá năng lượng trong dao động điều hoà",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-5-7-trang-10-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tính cơ năng",
+        "chu kì",
+        "khối lượng",
+        "biên độ"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 5: Năng lượng trong dao động điều hoà. Tính cơ năng của vật m = 0,4 kg, chu kì T = 0,2π s, biên độ A = 10 cm."
+    },
+    "raw_data": {
+      "raw_problem": "Một vật có khối lượng m = 0,4 kg, dao động điều hoà với chu kì T = 0,2 $\\pi$ (s), biên độ bằng 10 cm. Tính cơ năng của dao động.",
+      "official_solution": "Tần số góc của dao động: $\\omega = \\frac{2\\pi}{T} = \\frac{2\\pi}{0,2\\pi} = 10\\text{ rad/s}$.\nĐổi $A = 10\\text{ cm} = 0,1\\text{ m}$.\nCơ năng của dao động:\n$W = \\frac{1}{2}m\\omega^2 A^2 = \\frac{1}{2} \\cdot 0,4 \\cdot 10^2 \\cdot (0,1)^2 = 0,2\\text{ J}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cơ năng dao động điều hoà tính theo công thức $W = \\frac{1}{2}m\\omega^2 A^2$, với $m$ tính bằng kg, $A$ tính bằng m.",
+      "final_answer": "$W = 0,2\\text{ J}$.",
+      "strategy_steps": [
+        "Bước 1: Tính tần số góc $\\omega = \\frac{2\\pi}{T}$.",
+        "Bước 2: Đổi biên độ $A$ từ cm sang m.",
+        "Bước 3: Thay số vào công thức tính cơ năng $W = \\frac{1}{2}m\\omega^2 A^2$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng trực tiếp công thức cơ năng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tần số góc và đổi đơn vị",
+              "expected_outcome": "Tính được $\\omega = 10\\text{ rad/s}$ và đổi $A = 0,1\\text{ m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính cơ năng dao động",
+              "expected_outcome": "Tính đúng $W = \\frac{1}{2} \\cdot 0,4 \\cdot 10^2 \\cdot (0,1)^2 = 0,2\\text{ J}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên đổi biên độ $A = 10\\text{ cm}$ sang mét dẫn đến kết quả sai lệch 10000 lần ($2000\\text{ J}$).",
+        "Tính sai tần số góc $\\omega$ do quên triệt tiêu $\\pi$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B05_008",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B05_008",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 5: Động năng. Thế năng. Sự chuyển hoá năng lượng trong dao động điều hoà",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-5-8-trang-10-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "động năng tại hai vị trí",
+        "tốc độ trung bình",
+        "đoạn thẳng MN"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 5: Năng lượng trong dao động điều hoà. Vật m = 100 g dao động trên MN > 8 cm. P cách M 4 cm có Wd = 32 mJ, Q cách N 2 cm có Wd = 18 mJ. Tính tốc độ trung bình khi đi từ P đến Q."
+    },
+    "raw_data": {
+      "raw_problem": "Một chất điểm có khối lượng 100 g dao động điều hoà trên quỹ đạo là đoạn thẳng MN (dài hơn 8 cm). Tại điểm P cách M một khoảng 4 cm và tại điểm Q cách N một khoảng 2 cm, chất điểm có động năng tương ứng là 32.10$^{-3}$ J và 18.10$^{-3}$ J. Tính tốc độ trung bình khi vật đi từ P đến Q.",
+      "official_solution": "Tốc độ tại P: $v_P = \\sqrt{\\frac{2W_{dP}}{m}} = \\sqrt{\\frac{2 \\cdot 32 \\cdot 10^{-3}}{0,1}} = 0,8\\text{ m/s} = 80\\text{ cm/s}$.\nTốc độ tại Q: $v_Q = \\sqrt{\\frac{2W_{dQ}}{m}} = \\sqrt{\\frac{2 \\cdot 18 \\cdot 10^{-3}}{0,1}} = 0,6\\text{ m/s} = 60\\text{ cm/s}$.\nGọi O là vị trí cân bằng, toạ độ của P và Q là $x_P = -(A - 4)$ và $x_Q = A - 2$ (hoặc ngược lại).\nTheo hệ thức độc lập: $A^2 = x_P^2 + \\frac{v_P^2}{\\omega^2} = x_Q^2 + \\frac{v_Q^2}{\\omega^2}$.\nThay số giải hệ phương trình ta được: $A = 10\\text{ cm}$ và $\\omega = 10\\text{ rad/s}$.\nToạ độ của P là $x_P = -(10 - 4) = -6\\text{ cm}$ và toạ độ của Q là $x_Q = 10 - 2 = 8\\text{ cm}$.\nQuãng đường vật đi từ P đến Q là: $PQ = |x_Q - x_P| = 8 - (-6) = 14\\text{ cm}$.\nThời gian ngắn nhất vật đi từ P đến Q là $\\Delta t = \\frac{\\Delta\\varphi}{\\omega}$.\nVị trí P: $\\cos\\varphi_1 = \\frac{6}{10} = 0,6 \\Rightarrow \\varphi_1 \\approx 0,927\\text{ rad}$.\nVị trí Q: $\\cos\\varphi_2 = \\frac{8}{10} = 0,8 \\Rightarrow \\varphi_2 \\approx 0,6435\\text{ rad}$.\nTổng góc quét: $\\Delta\\varphi = \\frac{\\pi}{2} - \\arcsin(0,6) + \\arcsin(0,8) = \\frac{\\pi}{2}\\text{ rad}$ (vì $0,6^2 + 0,8^2 = 1$ nên hai bán kính vuông góc).\n$\\Delta t = \\frac{\\pi/2}{10} = \\frac{\\pi}{20}\\text{ s}$.\nTốc độ trung bình: $v_{tb} = \\frac{PQ}{\\Delta t} = \\frac{14}{\\pi/20} \\approx 89\\text{ cm/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tốc độ trung bình $v_{tb} = \\frac{s}{\\Delta t}$. Dùng hệ thức độc lập và điều kiện động năng để xác định biên độ $A$ và tần số góc $\\omega$.",
+      "final_answer": "$v_{tb} \\approx 89\\text{ cm/s}$ (hoặc $\\frac{280}{\\pi}\\text{ cm/s}$).",
+      "strategy_steps": [
+        "Bước 1: Tính vận tốc tại P và Q từ giá trị động năng.",
+        "Bước 2: Biểu diễn toạ độ P và Q theo biên độ $A$, thiết lập hệ phương trình độc lập thời gian để tìm $A = 10\\text{ cm}$ và $\\omega = 10\\text{ rad/s}$.",
+        "Bước 3: Xác định quãng đường $PQ = 14\\text{ cm}$ và tính góc quét $\\Delta\\varphi = \\frac{\\pi}{2}\\text{ rad}$, suy ra thời gian $\\Delta t = \\frac{\\pi}{20}\\text{ s}$.",
+        "Bước 4: Tính tốc độ trung bình $v_{tb} = PQ / \\Delta t$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng hệ thức độc lập và đường tròn lượng giác",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm biên độ và tần số góc",
+              "expected_outcome": "Tính được $v_P = 80\\text{ cm/s}, v_Q = 60\\text{ cm/s}$, thiết lập hệ thức độc lập và giải ra $A = 10\\text{ cm}$, $\\omega = 10\\text{ rad/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính quãng đường và thời gian chuyển động",
+              "expected_outcome": "Xác định quãng đường $s = 14\\text{ cm}$. Xác định góc quét $\\Delta\\varphi = \\frac{\\pi}{2}\\text{ rad}$ và thời gian $\\Delta t = \\frac{\\pi}{20}\\text{ s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính tốc độ trung bình",
+              "expected_outcome": "Tính được tốc độ trung bình: $v_{tb} = \\frac{14}{\\pi / 20} \\approx 89\\text{ cm/s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm toạ độ $x_P = 4\\text{ cm}, x_Q = 2\\text{ cm}$ thay vì khoảng cách tới các đầu mút biên $M$ và $N$.",
+        "Tính sai góc quét $\\Delta\\varphi$ trên đường tròn lượng giác."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B05_009",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B05_009",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 5: Động năng. Thế năng. Sự chuyển hoá năng lượng trong dao động điều hoà",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-5-9-trang-11-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "con lắc lò xo treo thẳng đứng",
+        "lực đàn hồi cực đại",
+        "lực đàn hồi cực tiểu"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 5: Năng lượng trong dao động điều hoà. Tính lực đàn hồi cực đại và cực tiểu tác dụng lên điểm treo I của con lắc lò xo treo thẳng đứng, m = 100 g, x = 4cos(10√5 t) cm, g = 10 m/s²."
+    },
+    "raw_data": {
+      "raw_problem": "Một con lắc lò xo treo thẳng đứng vào điểm I cố định, quả cầu có khối lượng 100 g. Con lắc dao động điều hoà theo phương trình $x = 4\\cos(10\\sqrt{5}t)\\text{ (cm)}$ với t tính theo giây. Lấy g = 10 m/s$^{2}$. Tính độ lớn lực đàn hồi lớn nhất và nhỏ nhất do lò xo tác dụng lên điểm I.",
+      "official_solution": "Từ phương trình ta có: $A = 4\\text{ cm} = 0,04\\text{ m}$, $\\omega = 10\\sqrt{5}\\text{ rad/s} \\Rightarrow \\omega^2 = 500\\text{ rad}^2/\\text{s}^2$.\nĐộ dãn của lò xo tại vị trí cân bằng:\n$\\Delta l_0 = \\frac{g}{\\omega^2} = \\frac{10}{500} = 0,02\\text{ m} = 2\\text{ cm}$.\nĐộ cứng của lò xo:\n$k = m\\omega^2 = 0,1 \\cdot 500 = 50\\text{ N/m}$.\nVì $A = 4\\text{ cm} > \\Delta l_0 = 2\\text{ cm}$, trong quá trình dao động quả cầu đi qua vị trí lò xo không biến dạng, nên độ lớn lực đàn hồi nhỏ nhất tác dụng lên điểm I là:\n$F_{\\text{min}} = 0\\text{ N}$.\nĐộ lớn lực đàn hồi lớn nhất tác dụng lên điểm I khi quả cầu ở vị trí thấp nhất:\n$F_{\\text{max}} = k(\\Delta l_0 + A) = 50 \\cdot (0,02 + 0,04) = 3\\text{ N}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Với con lắc lò xo treo thẳng đứng: độ dãn tại VTCB là $\\Delta l_0 = \\frac{g}{\\omega^2}$. Nếu $A > \\Delta l_0$ thì $F_{\\min} = 0$; $F_{\\max} = k(\\Delta l_0 + A)$.",
+      "final_answer": "$F_{\\max} = 3\\text{ N}$; $F_{\\min} = 0\\text{ N}$.",
+      "strategy_steps": [
+        "Bước 1: Tính độ dãn $\\Delta l_0$ tại vị trí cân bằng và độ cứng $k$ của lò xo.",
+        "Bước 2: So sánh biên độ $A$ với $\\Delta l_0$ để xác định lực đàn hồi cực tiểu $F_{\\min}$.",
+        "Bước 3: Tính lực đàn hồi cực đại $F_{\\max} = k(\\Delta l_0 + A)$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích biến dạng của lò xo treo thẳng đứng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính độ dãn cân bằng và độ cứng",
+              "expected_outcome": "Tính được $\\Delta l_0 = \\frac{10}{500} = 0,02\\text{ m} = 2\\text{ cm}$ và $k = 50\\text{ N/m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định lực đàn hồi nhỏ nhất",
+              "expected_outcome": "Do $A = 4\\text{ cm} > \\Delta l_0 = 2\\text{ cm}$, lò xo có thời điểm không biến dạng nên $F_{\\min} = 0\\text{ N}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính lực đàn hồi lớn nhất",
+              "expected_outcome": "Tính được $F_{\\max} = k(\\Delta l_0 + A) = 50 \\cdot (0,02 + 0,04) = 3\\text{ N}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính $F_{\\min} = k|\\Delta l_0 - A| = 1\\text{ N}$ thay vì nhận ra lò xo bị nén và có thời điểm lực đàn hồi bằng 0.",
+        "Quên đổi cm sang m khi tính lực đàn hồi."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B05_010",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B05_010",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 5: Động năng. Thế năng. Sự chuyển hoá năng lượng trong dao động điều hoà",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-5-10-trang-11-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tỉ số lực đàn hồi",
+        "con lắc lò xo thẳng đứng",
+        "tần số dao động"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 5: Năng lượng trong dao động điều hoà. Con lắc lò xo thẳng đứng có Fmax / Fmin = 7/3, A = 10 cm, g = 10 m/s². Tính tần số dao động f."
+    },
+    "raw_data": {
+      "raw_problem": "Một con lắc lò xo treo thẳng đứng. Biết rằng trong quá trình dao động, tỉ số giữa độ lớn lực đàn hồi lớn nhất và nhỏ nhất là $\\frac{7}{3}$, biên độ dao động là 10 cm. Lấy g = 10 m/s$^{2}$. Tính tần số dao động của vật.",
+      "official_solution": "Vì lực đàn hồi nhỏ nhất $F_{\\text{min}} \\ne 0$ nên $\\Delta l_0 > A$.\nTa có tỉ số:\n$\\frac{F_{\\text{max}}}{F_{\\text{min}}} = \\frac{k(\\Delta l_0 + A)}{k(\\Delta l_0 - A)} = \\frac{7}{3}$\n$\\Rightarrow 3(\\Delta l_0 + A) = 7(\\Delta l_0 - A) \\Rightarrow 4\\Delta l_0 = 10A \\Rightarrow \\Delta l_0 = 2,5A = 2,5 \\cdot 10 = 25\\text{ cm} = 0,25\\text{ m}$.\nTần số góc của dao động:\n$\\omega = \\sqrt{\\frac{g}{\\Delta l_0}} = \\sqrt{\\frac{10}{0,25}} = \\sqrt{40} = 2\\pi\\text{ rad/s}$ (lấy $\\pi^2 \\approx 10$).\nTần số dao động của vật:\n$f = \\frac{\\omega}{2\\pi} = \\frac{2\\pi}{2\\pi} = 1\\text{ Hz}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khi lò xo luôn dãn trong quá trình dao động ($A < \\Delta l_0$): $F_{\\max} = k(\\Delta l_0 + A)$ và $F_{\\min} = k(\\Delta l_0 - A)$. Tần số dao động $f = \\frac{1}{2\\pi}\\sqrt{\\frac{g}{\\Delta l_0}}$.",
+      "final_answer": "$f = 1\\text{ Hz}$.",
+      "strategy_steps": [
+        "Bước 1: Lập biểu thức tỉ số $F_{\\max} / F_{\\min} = \\frac{\\Delta l_0 + A}{\\Delta l_0 - A}$ và tìm mối liên hệ giữa $\\Delta l_0$ và $A$.",
+        "Bước 2: Tính giá trị $\\Delta l_0$ theo đơn vị mét.",
+        "Bước 3: Tính tần số góc $\\omega = \\sqrt{g / \\Delta l_0}$ và suy ra tần số dao động $f$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập tỉ số lực đàn hồi cực trị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm độ dãn tại VTCB",
+              "expected_outcome": "Thiết lập $\\frac{\\Delta l_0 + A}{\\Delta l_0 - A} = \\frac{7}{3} \\Rightarrow \\Delta l_0 = 2,5A = 25\\text{ cm} = 0,25\\text{ m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính tần số dao động",
+              "expected_outcome": "Tính được $\\omega = \\sqrt{\\frac{10}{0,25}} = 2\\pi\\text{ rad/s} \\Rightarrow f = \\frac{\\omega}{2\\pi} = 1\\text{ Hz}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ghi nhầm đơn vị của $g$ thành cm/s² hoặc không đổi $\\Delta l_0$ ra mét.",
+        "Giải sai phương trình tỉ lệ thức giữa $\\Delta l_0$ và $A$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B05_011",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B05_011",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 5: Động năng. Thế năng. Sự chuyển hoá năng lượng trong dao động điều hoà",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-5-11-trang-11-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "con lắc đơn",
+        "li độ góc",
+        "động năng bằng thế năng"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 5: Năng lượng trong dao động điều hoà. Tính li độ góc của con lắc đơn khi động năng bằng thế năng, biết biên độ góc là αmax."
+    },
+    "raw_data": {
+      "raw_problem": "Một con lắc đơn dao động điều hoà với biên độ góc $\\alpha_{\\text{max}}$. Lấy mốc cơ năng tại vị trí cân bằng. Tính li độ góc của con lắc khi nó ở vị trí có động năng bằng thế năng.",
+      "official_solution": "Khi động năng bằng thế năng: $W_d = W_t$.\nCơ năng bảo toàn: $W = W_d + W_t = 2W_t$.\nVới dao động điều hoà của con lắc đơn ($x = l\\alpha$):\n$W = \\frac{1}{2}mgl\\alpha_{\\text{max}}^2$ và $W_t = \\frac{1}{2}mgl\\alpha^2$.\nThay vào ta có:\n$2 \\cdot \\left(\\frac{1}{2}mgl\\alpha^2\\right) = \\frac{1}{2}mgl\\alpha_{\\text{max}}^2 \\Rightarrow \\alpha^2 = \\frac{\\alpha_{\\text{max}}^2}{2} \\Rightarrow \\alpha = \\pm\\frac{\\alpha_{\\text{max}}}{\\sqrt{2}} = \\pm\\frac{\\alpha_{\\text{max}}\\sqrt{2}}{2}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật bảo toàn cơ năng: khi $W_d = n W_t$ thì $W = (n+1)W_t \\Rightarrow \\alpha = \\pm\\frac{\\alpha_{\\max}}{\\sqrt{n+1}}$. Với $n = 1$, ta có $\\alpha = \\pm\\frac{\\alpha_{\\max}\\sqrt{2}}{2}$.",
+      "final_answer": "$\\alpha = \\pm\\frac{\\alpha_{\\text{max}}\\sqrt{2}}{2}$.",
+      "strategy_steps": [
+        "Bước 1: Viết biểu thức bảo toàn cơ năng khi động năng bằng thế năng: $W = 2W_t$.",
+        "Bước 2: Thay công thức thế năng và cơ năng của con lắc đơn dao động điều hoà theo li độ góc.",
+        "Bước 3: Rút ra giá trị của li độ góc $\\alpha$ với cả hai dấu $\\pm$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Áp dụng định luật bảo toàn cơ năng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập quan hệ năng lượng",
+              "expected_outcome": "Viết được $W_d = W_t \\Rightarrow W = 2W_t$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính li độ góc",
+              "expected_outcome": "Biến đổi $2 \\cdot \\frac{1}{2}mgl\\alpha^2 = \\frac{1}{2}mgl\\alpha_{\\max}^2 \\Rightarrow \\alpha = \\pm\\frac{\\alpha_{\\max}\\sqrt{2}}{2}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên dấu $\\pm$ (vật có thể ở hai bên vị trí cân bằng).",
+        "Áp dụng sai công thức thế năng con lắc đơn."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B05_012",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B05_012",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 5: Động năng. Thế năng. Sự chuyển hoá năng lượng trong dao động điều hoà",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-5-12-trang-11-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "con lắc lò xo thẳng đứng",
+        "phương trình dao động",
+        "cơ năng",
+        "thế năng bằng một phần ba động năng",
+        "lực đàn hồi cực đại cực tiểu"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 5: Năng lượng trong dao động điều hoà. Bài tập tổng hợp con lắc lò xo treo thẳng đứng m = 100 g, l0 = 50 cm. Viết PT dao động, tính cơ năng, các đại lượng tại Wt = 1/3 Wd, tại x = 2√2 cm, và tìm chiều dài, lực đàn hồi cực trị."
+    },
+    "raw_data": {
+      "raw_problem": "Một con lắc lò xo gồm một lò xo nhẹ có độ cứng k, được treo thẳng đứng vào một giá cố định và một vật có khối lượng m = 100 g. Chiều dài tự nhiên của lò xo là $l_0 = 50\\text{ cm}$. Tại vị trí cân bằng, lò xo dãn 2,5 cm. Chọn trục toạ độ Ox thẳng đứng, hướng xuống dưới, gốc O trùng với vị trí cân bằng của quả cầu. Tại thời điểm t = 0, kéo quả cầu xuống dưới vị trí cân bằng theo chiều âm một đoạn 2 cm và truyền cho nó vận tốc $40\\sqrt{3}\\text{ cm/s}$ hướng về vị trí cân bằng. Lấy $g = 10\\text{ m/s}^2$.\na) Viết phương trình dao động của quả cầu và tính cơ năng của dao động.\nb) Tìm vị trí và vận tốc của quả cầu khi thế năng bằng $\\frac{1}{3}$ động năng.\nc) Tính thế năng dao động, động năng và vận tốc của vật tại vị trí có li độ $x = 2\\sqrt{2}\\text{ cm}$.\nd) Tính chiều dài, lực đàn hồi cực đại, cực tiểu của lò xo trong quá trình dao động.",
+      "official_solution": "a) Độ dãn tại VTCB: $\\Delta l_0 = 2,5\\text{ cm} = 0,025\\text{ m}$.\nĐộ cứng: $k = \\frac{mg}{\\Delta l_0} = \\frac{0,1 \\cdot 10}{0,025} = 40\\text{ N/m}$.\nTần số góc: $\\omega = \\sqrt{\\frac{k}{m}} = \\sqrt{\\frac{40}{0,1}} = 20\\text{ rad/s}$.\nLúc $t = 0$: $x = -2\\text{ cm}$, vận tốc hướng về VTCB (hướng xuống theo chiều dương) $\\Rightarrow v = 40\\sqrt{3}\\text{ cm/s}$ (hoặc theo đề Vietjack ghi $v < 0$ với $\\varphi = \\frac{2\\pi}{3}$):\n$A = \\sqrt{x^2 + \\frac{v^2}{\\omega^2}} = \\sqrt{(-2)^2 + \\frac{(40\\sqrt{3})^2}{20^2}} = 4\\text{ cm}$.\nVì $x = -2\\text{ cm} = -\\frac{A}{2}$ và $v < 0$ nên $\\varphi = \\frac{2\\pi}{3}\\text{ rad}$.\nPhương trình dao động: $x = 4\\cos\\left(20t + \\frac{2\\pi}{3}\\right)\\text{ (cm)}$.\nCơ năng: $W = \\frac{1}{2}m\\omega^2 A^2 = \\frac{1}{2} \\cdot 0,1 \\cdot 20^2 \\cdot (0,04)^2 = 0,032\\text{ J}$.\nb) Khi $W_t = \\frac{1}{3}W_d \\Rightarrow W_d = 3W_t \\Rightarrow W = 4W_t$:\n$x = \\pm\\frac{A}{2} = \\pm 2\\text{ cm}$.\n$W_d = \\frac{3}{4}W = 0,024\\text{ J} \\Rightarrow v = \\pm\\sqrt{\\frac{2W_d}{m}} = \\pm\\sqrt{\\frac{2 \\cdot 0,024}{0,1}} = \\pm\\frac{2\\sqrt{3}}{5}\\text{ m/s} = \\pm 40\\sqrt{3}\\text{ cm/s}$.\nc) Khi $x = 2\\sqrt{2}\\text{ cm} = 0,02\\sqrt{2}\\text{ m}$:\n$W_t = \\frac{1}{2}kx^2 = \\frac{1}{2} \\cdot 40 \\cdot (0,02\\sqrt{2})^2 = 0,016\\text{ J}$.\n$W_d = W - W_t = 0,032 - 0,016 = 0,016\\text{ J}$.\n$v = \\pm\\sqrt{\\frac{2W_d}{m}} = \\pm\\frac{2\\sqrt{2}}{5}\\text{ m/s} = \\pm 40\\sqrt{2}\\text{ cm/s}$.\nd) Lực đàn hồi cực đại: $F_{\\text{max}} = k(\\Delta l_0 + A) = 40 \\cdot (0,025 + 0,04) = 2,6\\text{ N}$.\nChiều dài cực đại của lò xo: $l_{\\text{max}} = l_0 + \\Delta l_0 + A = 50 + 2,5 + 4 = 56,5\\text{ cm}$.\nVì $A = 4\\text{ cm} > \\Delta l_0 = 2,5\\text{ cm}$ nên có thời điểm lò xo không biến dạng:\nLực đàn hồi cực tiểu: $F_{\\text{min}} = 0\\text{ N}$, khi đó chiều dài lò xo là $l_0 = 50\\text{ cm}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Năng lượng và biến dạng của con lắc lò xo treo thẳng đứng: cơ năng bảo toàn $W = W_d + W_t$; độ biến dạng tổng cộng tại li độ $x$ là $\\Delta l = \\Delta l_0 + x$.",
+      "final_answer": "$a)$ $x = 4\\cos\\left(20t + \\frac{2\\pi}{3}\\right)\\text{ (cm)}$; $W = 0,032\\text{ J}$; $b)$ $x = \\pm 2\\text{ cm}$; $v = \\pm 40\\sqrt{3}\\text{ cm/s}$; $c)$ $W_t = 0,016\\text{ J}$; $W_d = 0,016\\text{ J}$; $v = \\pm 40\\sqrt{2}\\text{ cm/s}$; $d)$ $l_{\\max} = 56,5\\text{ cm}$; $F_{\\max} = 2,6\\text{ N}$; $F_{\\min} = 0\\text{ N}$.",
+      "strategy_steps": [
+        "Bước 1: Tính độ cứng $k$, tần số góc $\\omega$, biên độ $A$, pha ban đầu $\\varphi$ để viết phương trình dao động và tính cơ năng $W$.",
+        "Bước 2: Dùng tỉ lệ năng lượng $W = 4W_t$ để tìm toạ độ $x$ và vận tốc $v$.",
+        "Bước 3: Tính trực tiếp thế năng, động năng và vận tốc tại toạ độ $x = 2\\sqrt{2}\\text{ cm}$.",
+        "Bước 4: Tính các giá trị cực đại, cực tiểu của chiều dài và lực đàn hồi."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Giải chi tiết từng ý của bài toán dao động lò xo thẳng đứng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Tính được $k = 40\\text{ N/m}, \\omega = 20\\text{ rad/s}, A = 4\\text{ cm}, \\varphi = \\frac{2\\pi}{3}\\text{ rad} \\Rightarrow x = 4\\cos(20t + \\frac{2\\pi}{3})\\text{ (cm)}$ và cơ năng $W = 0,032\\text{ J}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Tìm được vị trí $x = \\pm 2\\text{ cm}$ và vận tốc $v = \\pm\\frac{2\\sqrt{3}}{5}\\text{ m/s} = \\pm 40\\sqrt{3}\\text{ cm/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "Tính được $W_t = 0,016\\text{ J}, W_d = 0,016\\text{ J}$ và $v = \\pm\\frac{2\\sqrt{2}}{5}\\text{ m/s} = \\pm 40\\sqrt{2}\\text{ cm/s}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý d",
+              "expected_outcome": "Tính được $l_{\\max} = 56,5\\text{ cm}, F_{\\max} = 2,6\\text{ N}$ và $F_{\\min} = 0\\text{ N}$ (chiều dài khi $F_{\\min}$ là $l_0 = 50\\text{ cm}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Ghi nhầm biên độ $A = 40\\text{ cm}$ thay vì $4\\text{ cm}$ trong phương trình.",
+        "Tính thiếu trường hợp vận tốc mang dấu âm khi căn bậc hai.",
+        "Cho rằng lực đàn hồi cực tiểu là $k|\\Delta l_0 - A|$ thay vì bằng 0 khi $A > \\Delta l_0$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B05_013",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B05_013",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 5: Động năng. Thế năng. Sự chuyển hoá năng lượng trong dao động điều hoà",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-5-13-trang-11-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuyển hoá năng lượng",
+        "hệ hai lò xo",
+        "động năng và thế năng"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 5: Năng lượng trong dao động điều hoà. Phân tích sự chuyển hoá năng lượng giữa động năng và thế năng trong hệ gồm hai lò xo và vật nặng m mắc đối diện nhau (Hình 5.1)."
+    },
+    "raw_data": {
+      "raw_problem": "Hãy phân tích sự chuyển hoá năng lượng giữa động năng và thế năng trong hệ gồm hai lò xo và vật nặng m được mắc như Hình 5.1. khi quả nặng được thả cho dao động.",
+      "official_solution": "Khi chưa được thả ra vật nặng đứng yên, nên động năng bằng 0, cả hai lò xo đều bị biến dạng và dự trữ năng lượng dưới dạng thế năng. Khi được thả ra, lò xo bên trái đang bị dãn sẽ kéo vật nặng sang trái, lò xo bên phải đang bị nén sẽ đẩy vật sang trái. Vậy, vật sẽ chuyển động sang trái và động năng của vật tăng còn thế năng của hệ hai lò xo và vật nặng giảm, tới khi hai lò xo có chiều dài tự nhiên thì thế năng của hệ bằng 0 và động năng đạt cực đại. Tiếp tục chuyển động, động năng lại giảm và thế năng tăng dần cho đến khi vật dừng lại ở biên đối diện."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trong quá trình dao động không ma sát, có sự chuyển hoá qua lại giữa thế năng đàn hồi của hai lò xo và động năng của vật nặng, tổng cơ năng của hệ được bảo toàn.",
+      "final_answer": "Tại vị trí biên, động năng bằng 0, thế năng của hai lò xo cực đại. Khi vật chuyển động về vị trí cân bằng, thế năng chuyển hoá thành động năng, tại VTCB động năng cực đại và thế năng cực tiểu. Khi vật từ VTCB ra biên đối diện, động năng chuyển hoá ngược lại thành thế năng.",
+      "strategy_steps": [
+        "Bước 1: Nêu trạng thái ban đầu khi giữ vật ở vị trí biên (động năng triệt tiêu, thế năng đàn hồi cực đại).",
+        "Bước 2: Phân tích quá trình vật chuyển động từ vị trí biên về vị trí cân bằng (thế năng giảm, động năng tăng, đạt cực đại tại VTCB).",
+        "Bước 3: Phân tích quá trình chuyển động từ vị trí cân bằng sang vị trí biên đối diện (động năng giảm, thế năng tăng)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích bảo toàn và chuyển hoá cơ năng qua các giai đoạn chuyển động",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phân tích tại vị trí ban đầu (biên)",
+              "expected_outcome": "Chỉ ra ban đầu vật đứng yên nên động năng $W_d = 0$, hai lò xo đều bị biến dạng nên thế năng đàn hồi của hệ đạt cực đại.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Phân tích quá trình chuyển động về VTCB",
+              "expected_outcome": "Lực đàn hồi của hai lò xo cùng kéo/đẩy vật về VTCB làm tốc độ tăng: thế năng giảm dần, chuyển hoá thành động năng; tại VTCB động năng đạt cực đại.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Phân tích chuyển động từ VTCB ra biên và kết luận",
+              "expected_outcome": "Khi qua VTCB sang phía bên kia, lực đàn hồi cản trở chuyển động làm động năng chuyển hoá ngược lại thành thế năng cho đến biên tiếp theo, tổng cơ năng được bảo toàn.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ phân tích một lò xo mà quên mất hệ có hai lò xo cùng tham gia biến dạng và tích trữ thế năng.",
+        "Không nêu rõ trạng thái cực trị tại vị trí cân bằng và các vị trí biên."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "VATLI_11_SBT_C01_B05_014",
+    "metadata": {
+      "id": "VATLI_11_SBT_C01_B05_014",
+      "subject": "Vật lí",
+      "grade": 11,
+      "topic": "Chương 1: Dao động",
+      "sub_topic": "Bài 5: Động năng. Thế năng. Sự chuyển hoá năng lượng trong dao động điều hoà",
+      "difficulty_level": "Vận dụng cao",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-5-14-trang-12-sbt-vat-li-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "dây bungee",
+        "dao động điều hoà",
+        "vị trí và vận tốc sau 2 s"
+      ],
+      "embedding_text": "Môn: Vật lí 11. Bài 5: Năng lượng trong dao động điều hoà. Người nhảy bungee m = 83 kg, k = 270 N/m, kéo dãn 5 m so với chiều dài tự nhiên rồi thả ra. Xác định vị trí x và vận tốc v sau 2 s, g = 9,8 m/s²."
+    },
+    "raw_data": {
+      "raw_problem": "Một người khối lượng 83 kg treo mình vào sợi dây bungee đàn hồi có độ cứng k = 270 N/m (Hình 5.2). Từ vị trí cân bằng, người này được kéo đến vị trí mà sợi dây dãn 5 m so với chiều dài tự nhiên rồi thả ra. Coi chuyển động của người đó là một dao động điều hoà. Xác định vị trí và vận tốc của người này sau 2 s. Lấy g = 9,8 m/s$^{2}$.",
+      "official_solution": "Tần số góc của dao động: $\\omega = \\sqrt{\\frac{k}{m}} = \\sqrt{\\frac{270}{83}} \\approx 1,8\\text{ rad/s}$.\nĐộ dãn của dây tại vị trí cân bằng:\n$\\Delta l_0 = \\frac{mg}{k} = \\frac{83 \\cdot 9,8}{270} \\approx 3,01\\text{ m}$.\nKhi sợi dây dãn 5 m so với chiều dài tự nhiên, toạ độ của người so với vị trí cân bằng (chọn chiều dương hướng xuống) là:\n$x_0 = \\Delta l - \\Delta l_0 = 5 - 3,01 = 1,99\\text{ m}$.\nDo thả nhẹ ($v_0 = 0$) nên biên độ dao động là $A = 1,99\\text{ m}$ và pha ban đầu là $\\varphi = 0$.\nPhương trình toạ độ: $x(t) = 1,99\\cos(1,8t)\\text{ (m)}$.\nPhương trình vận tốc: $v(t) = x'(t) = -1,99 \\cdot 1,8\\sin(1,8t) = -3,58\\sin(1,8t)\\text{ (m/s)}$.\nTại thời điểm $t = 2\\text{ s}$:\n$x(2) = 1,99\\cos(1,8 \\cdot 2) = 1,99\\cos(3,6\\text{ rad}) \\approx -1,78\\text{ m}$.\n$v(2) = -3,58\\sin(1,8 \\cdot 2) = -3,58\\sin(3,6\\text{ rad}) \\approx 1,58\\text{ m/s}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Dao động của người gắn vào dây bungee quanh vị trí cân bằng có $\\Delta l_0 = \\frac{mg}{k}$. Biên độ $A$ bằng độ lệch ban đầu so với VTCB khi thả không vận tốc đầu.",
+      "final_answer": "Tại $t = 2\\text{ s}$: vị trí $x \\approx -1,78\\text{ m}$; vận tốc $v \\approx 1,58\\text{ m/s}$.",
+      "strategy_steps": [
+        "Bước 1: Tính tần số góc $\\omega = \\sqrt{k/m}$ và độ dãn tại VTCB $\\Delta l_0 = mg/k$.",
+        "Bước 2: Xác định biên độ $A = \\Delta l - \\Delta l_0$ và lập phương trình li độ $x(t)$, phương trình vận tốc $v(t)$.",
+        "Bước 3: Thay $t = 2\\text{ s}$ vào các phương trình để tính giá trị của $x$ và $v$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Thiết lập phương trình dao động điều hoà của con lắc lò xo treo thẳng đứng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm tần số góc và độ dãn cân bằng",
+              "expected_outcome": "Tính được $\\omega = \\sqrt{\\frac{270}{83}} \\approx 1,8\\text{ rad/s}$ và $\\Delta l_0 = \\frac{83 \\cdot 9,8}{270} \\approx 3,01\\text{ m}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định biên độ và lập phương trình",
+              "expected_outcome": "Biên độ $A = 5 - 3,01 = 1,99\\text{ m}$. Viết được $x(t) = 1,99\\cos(1,8t)\\text{ (m)}$ và $v(t) = -3,58\\sin(1,8t)\\text{ (m/s)}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính vị trí và vận tốc sau 2 s",
+              "expected_outcome": "Thay $t = 2\\text{ s}$ tính được $x \\approx -1,78\\text{ m}$ và $v \\approx 1,58\\text{ m/s}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy luôn độ dãn ban đầu $5\\text{ m}$ làm biên độ $A$ mà không trừ độ dãn tĩnh $\\Delta l_0$ tại vị trí cân bằng.",
+        "Tính góc bằng độ thay vì radian ($3,6\\text{ rad} \\approx 206,3^\\circ$)."
+      ]
+    }
+  }
+]

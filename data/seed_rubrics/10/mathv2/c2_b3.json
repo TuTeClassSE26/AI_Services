@@ -1,0 +1,307 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C02_B03_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 2: Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
+      "sub_topic": "Bài 3: Bất phương trình bậc nhất hai ẩn",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-2-1-trang-18-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bất phương trình bậc nhất hai ẩn",
+        "biểu diễn miền nghiệm",
+        "mặt phẳng tọa độ",
+        "nửa mặt phẳng bờ d"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 3: Bất phương trình bậc nhất hai ẩn. Bài toán yêu cầu biểu diễn miền nghiệm của bất phương trình bậc nhất hai ẩn -3x + y < 4 trên mặt phẳng tọa độ Oxy, sau đó suy ra miền nghiệm của các bất phương trình liên quan có dấu bằng hoặc dấu ngược chiều. Phương pháp then chốt là vẽ đường thẳng bờ và thử với gốc tọa độ O(0; 0)."
+    },
+    "raw_data": {
+      "raw_problem": "Cho bất phương trình bậc nhất hai ẩn $-3x + y < 4$.\na) Biểu diễn miền nghiệm của bất phương trình đã cho trên mặt phẳng tọa độ;\nb) Từ đó suy ra miền nghiệm của bất phương trình $-3x + y \\le 4$ và miền nghiệm của bất phương trình $-3x + y \\ge 4$.",
+      "official_solution": "a) Biểu diễn miền nghiệm của bất phương trình $-3x + y < 4$ trên mặt phẳng tọa độ:\n- Bước 1: Vẽ đường thẳng $d: -3x + y = 4$ đi qua hai điểm $(0; 4)$ và $(1; 7)$ (hoặc $(-1; 1)$).\n- Bước 2: Chọn gốc tọa độ $O(0; 0) \\notin d$, thay vào biểu thức $-3x + y$ ta có $-3 \\cdot 0 + 0 = 0 < 4$ (thỏa mãn bất phương trình).\nDo đó miền nghiệm của bất phương trình $-3x + y < 4$ là nửa mặt phẳng bờ $d$ chứa gốc tọa độ $O(0; 0)$ và không kể bờ $d$ (bỏ đi đường thẳng $d$).\n\nb) Từ kết quả câu a, ta suy ra:\n- Miền nghiệm của bất phương trình $-3x + y \\le 4$ là nửa mặt phẳng bờ $d$ chứa gốc tọa độ $O(0; 0)$ kể cả bờ $d$ (gồm miền nghiệm ở câu a và đường thẳng $d$).\n- Miền nghiệm của bất phương trình $-3x + y \\ge 4$ là nửa mặt phẳng bờ $d$ không chứa gốc tọa độ $O(0; 0)$ kể cả bờ $d$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Để biểu diễn miền nghiệm của bất phương trình $ax + by < c$, ta vẽ đường thẳng bờ $ax + by = c$, thử một điểm không thuộc bờ (thường là gốc tọa độ $O$). Dấu $<$ không lấy bờ, dấu $\\le$ lấy cả bờ, dấu $\\ge$ lấy nửa mặt phẳng đối diện kể cả bờ.",
+      "final_answer": "$a)$ Nửa mặt phẳng bờ $d: -3x + y = 4$ chứa gốc tọa độ $O(0; 0)$ không kể bờ $d$; $b)$ Miền nghiệm của $-3x + y \\le 4$ là nửa mặt phẳng bờ $d$ chứa $O(0; 0)$ kể cả bờ $d$; Miền nghiệm của $-3x + y \\ge 4$ là nửa mặt phẳng bờ $d$ không chứa $O(0; 0)$ kể cả bờ $d$.",
+      "strategy_steps": [
+        "Bước 1: Vẽ đường thẳng bờ d: -3x + y = 4 bằng cách xác định hai điểm phân biệt.",
+        "Bước 2: Thử điểm O(0; 0) vào biểu thức để xác định nửa mặt phẳng nghiệm cho câu a.",
+        "Bước 3: Suy ra miền nghiệm của bất phương trình có dấu bằng và dấu ngược chiều ở câu b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Biểu diễn miền nghiệm bằng phương pháp đường thẳng bờ và điểm kiểm tra",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Biểu diễn miền nghiệm ở ý a",
+              "expected_outcome": "Vẽ đúng đường thẳng bờ $d: -3x + y = 4$, thử điểm $O(0; 0)$ thỏa mãn, kết luận miền nghiệm là nửa mặt phẳng bờ $d$ chứa $O(0; 0)$ và không kể bờ $d$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Suy ra miền nghiệm ở ý b",
+              "expected_outcome": "Xác định đúng miền nghiệm của $-3x + y \\le 4$ là nửa mặt phẳng bờ $d$ chứa $O$ kể cả bờ, và của $-3x + y \\ge 4$ là nửa mặt phẳng bờ $d$ không chứa $O$ kể cả bờ.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên phân biệt giữa việc lấy bờ (khi có dấu bằng) và không lấy bờ (khi là dấu bất đẳng thức ngặt).",
+        "Thử nhầm điểm thuộc đường thẳng bờ dẫn đến không phân biệt được hai nửa mặt phẳng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C02_B03_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 2: Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
+      "sub_topic": "Bài 3: Bất phương trình bậc nhất hai ẩn",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-2-2-trang-18-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "dạng tổng quát",
+        "bất phương trình bậc nhất hai ẩn",
+        "chuyển vế",
+        "biểu diễn miền nghiệm"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 3: Bất phương trình bậc nhất hai ẩn. Bài toán yêu cầu chuyển vế đưa bất phương trình 2x + 3y + 3 <= 5x + 2y + 3 về dạng tổng quát và biểu diễn miền nghiệm trên mặt phẳng Oxy. Phương pháp then chốt là thu gọn về ax + by <= c và chọn điểm thử khác gốc tọa độ khi đường thẳng bờ đi qua gốc tọa độ."
+    },
+    "raw_data": {
+      "raw_problem": "Cho bất phương trình $2x + 3y + 3 \\le 5x + 2y + 3$.\nBằng cách chuyển vế, hãy đưa bất phương trình trên về dạng tổng quát của bất phương trình bậc nhất hai ẩn. Biểu diễn miền nghiệm của bất phương trình bậc nhất hai ẩn đó trên mặt phẳng tọa độ.",
+      "official_solution": "• Chuyển vế và thu gọn bất phương trình:\n$2x + 3y + 3 \\le 5x + 2y + 3 \\Leftrightarrow 2x + 3y + 3 - 5x - 2y - 3 \\le 0 \\Leftrightarrow -3x + y \\le 0$ (hoặc $3x - y \\ge 0$).\n\n• Biểu diễn miền nghiệm của bất phương trình $-3x + y \\le 0$ trên mặt phẳng tọa độ:\n- Bước 1: Vẽ đường thẳng $d: -3x + y = 0$. Đường thẳng này đi qua gốc tọa độ $O(0; 0)$ và điểm $(1; 3)$.\n- Bước 2: Vì đường thẳng $d$ đi qua gốc tọa độ, ta chọn một điểm kiểm tra không thuộc $d$, chẳng hạn điểm $M(0; 1)$.\nThay tọa độ điểm $M(0; 1)$ vào biểu thức $-3x + y$ ta được: $-3 \\cdot 0 + 1 = 1 > 0$ (không thỏa mãn bất phương trình $\\le 0$).\nDo đó miền nghiệm của bất phương trình $-3x + y \\le 0$ là nửa mặt phẳng bờ $d$ không chứa điểm $M(0; 1)$, tính cả bờ $d$ (miền không bị gạch)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bất phương trình bậc nhất hai ẩn có dạng tổng quát là $ax + by \\le c$ (hoặc $\\ge c, < c, > c$). Khi đường thẳng bờ đi qua gốc tọa độ $O(0; 0)$, điểm kiểm tra phải chọn là một điểm $M(x_0; y_0)$ không nằm trên đường thẳng bờ.",
+      "final_answer": "Bất phương trình dạng tổng quát: $-3x + y \\le 0$ (hoặc $3x - y \\ge 0$); Miền nghiệm là nửa mặt phẳng bờ $d: -3x + y = 0$ không chứa điểm $(0; 1)$, tính cả bờ $d$.",
+      "strategy_steps": [
+        "Bước 1: Chuyển toàn bộ các hạng tử về một vế và rút gọn để đưa về dạng tổng quát.",
+        "Bước 2: Vẽ đường thẳng bờ d: -3x + y = 0 qua gốc tọa độ O(0; 0) và (1; 3).",
+        "Bước 3: Chọn điểm kiểm tra M(0; 1) không thuộc d, thay vào để xác định nửa mặt phẳng nghiệm."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Thu gọn đại số và biểu diễn hình học với điểm kiểm tra ngoài gốc tọa độ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Đưa về dạng tổng quát",
+              "expected_outcome": "Biến đổi tương đương đưa về đúng dạng $-3x + y \\le 0$ (hoặc $3x - y \\ge 0$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Biểu diễn miền nghiệm trên mặt phẳng tọa độ",
+              "expected_outcome": "Vẽ đúng đường thẳng bờ $d: -3x + y = 0$, chọn điểm thử hợp lệ ngoài $d$ (như $(0; 1)$ hoặc $(1; 0)$) và xác định đúng nửa mặt phẳng nghiệm tính cả bờ.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Vẫn chọn thử điểm $O(0; 0)$ khi đường thẳng bờ đã đi qua gốc tọa độ, dẫn đến không xác định được miền nghiệm.",
+        "Quên lấy bờ đường thẳng $d$ khi bất phương trình có dấu $\\le$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C02_B03_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 2: Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
+      "sub_topic": "Bài 3: Bất phương trình bậc nhất hai ẩn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-2-3-trang-18-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "xác định bất phương trình từ hình vẽ",
+        "phương trình đường thẳng qua hai điểm",
+        "miền không bị gạch",
+        "nửa mặt phẳng bờ d"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 3: Bất phương trình bậc nhất hai ẩn. Bài toán yêu cầu xác định bất phương trình bậc nhất hai ẩn từ hình vẽ cho trước (H.2.3) có đường thẳng bờ d đi qua (0; -2) và (4; 0). Phương pháp then chốt là lập phương trình đường thẳng bờ và thay tọa độ điểm thuộc miền nghiệm để xác định chiều của dấu bất đẳng thức."
+    },
+    "raw_data": {
+      "raw_problem": "Xác định một bất phương trình bậc nhất hai ẩn nhận nửa mặt phẳng bờ là đường thẳng $d$ (miền không bị gạch) làm miền nghiệm (H.2.3, biết đường thẳng $d$ đi qua hai điểm $(0; -2)$ và $(4; 0)$, miền không bị gạch chứa gốc tọa độ $O(0; 0)$ và tính cả bờ $d$).",
+      "official_solution": "• Xác định phương trình đường thẳng bờ $d$:\nĐường thẳng $d$ đi qua hai điểm $A(0; -2)$ và $B(4; 0)$.\nGọi phương trình đường thẳng $d$ có dạng: $y = ax + b$ ($a \\ne 0$).\n- Thay $x = 0; y = -2$ vào ta có: $-2 = a \\cdot 0 + b \\Rightarrow b = -2$.\n- Thay $x = 4; y = 0$ và $b = -2$ vào ta có: $0 = 4a - 2 \\Rightarrow a = \\frac{1}{2}$.\nDo đó phương trình đường thẳng $d$ là: $y = \\frac{1}{2}x - 2 \\Leftrightarrow 2y = x - 4 \\Leftrightarrow x - 2y = 4$ (hay $x - 2y - 4 = 0$).\n\n• Xác định dấu của bất phương trình:\nTheo hình vẽ, miền không bị gạch chứa gốc tọa độ $O(0; 0)$ và đường thẳng bờ $d$ là nét liền (tính cả bờ $d$).\nThay tọa độ $O(0; 0)$ vào vế trái biểu thức $x - 2y$, ta có: $0 - 2 \\cdot 0 = 0 < 4$.\nDo đó bất phương trình bậc nhất hai ẩn cần tìm là: $x - 2y \\le 4$ (hoặc $x - 2y - 4 \\le 0$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Để lập bất phương trình từ hình vẽ miền nghiệm: Bước 1 tìm phương trình đường thẳng bờ $ax + by = c$; Bước 2 lấy một điểm thuộc miền nghiệm (thường là $O(0; 0)$) thay vào để xác định dấu $\\le$ hoặc $\\ge$.",
+      "final_answer": "$x - 2y \\le 4$ (hoặc $x - 2y - 4 \\le 0$).",
+      "strategy_steps": [
+        "Bước 1: Tìm phương trình đường thẳng d đi qua hai điểm đã cho (0; -2) và (4; 0).",
+        "Bước 2: Chuyển phương trình đường thẳng về dạng tổng quát x - 2y = 4.",
+        "Bước 3: Thử tọa độ điểm O(0; 0) nằm trong miền không bị gạch để xác định chiều bất đẳng thức kèm dấu bằng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập phương trình đường thẳng bờ và kiểm tra điểm thuộc miền nghiệm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Lập phương trình đường thẳng bờ d",
+              "expected_outcome": "Tìm đúng phương trình đường thẳng $d: y = \\frac{1}{2}x - 2 \\Leftrightarrow x - 2y = 4$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định dấu bất phương trình",
+              "expected_outcome": "Thay tọa độ $O(0; 0)$ được $0 < 4$, kết hợp nét liền lấy bờ để kết luận bất phương trình là $x - 2y \\le 4$ (hoặc $x - 2y - 4 \\le 0$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lập sai hệ số góc của đường thẳng dẫn đến phương trình đường thẳng sai.",
+        "Xác định nhầm chiều dấu bất đẳng thức (viết $x - 2y \\ge 4$ thay vì $\\le 4$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C02_B03_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 2: Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
+      "sub_topic": "Bài 3: Bất phương trình bậc nhất hai ẩn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-2-4-trang-19-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "biểu diễn miền nghiệm",
+        "nghiệm nguyên âm",
+        "bất phương trình bậc nhất hai ẩn",
+        "tìm cặp số nguyên"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 3: Bất phương trình bậc nhất hai ẩn. Bài toán cho bất phương trình x + 2y >= -4, yêu cầu biểu diễn miền nghiệm trên mặt phẳng tọa độ và tìm tất cả các cặp nghiệm nguyên âm (x; y). Phương pháp then chốt là biểu diễn miền nghiệm và chặn khoảng giá trị của biến nguyên âm."
+    },
+    "raw_data": {
+      "raw_problem": "Cho bất phương trình $x + 2y \\ge -4$.\na) Biểu diễn miền nghiệm của bất phương trình đã cho trên mặt phẳng tọa độ;\nb) Từ đó tìm tất cả các cặp số nguyên âm $(x; y)$ thỏa mãn bất phương trình đã cho.",
+      "official_solution": "a) Biểu diễn miền nghiệm của bất phương trình $x + 2y \\ge -4$ trên mặt phẳng tọa độ:\n- Bước 1: Vẽ đường thẳng $d: x + 2y = -4$ đi qua hai điểm $(0; -2)$ và $(-4; 0)$.\n- Bước 2: Chọn gốc tọa độ $O(0; 0) \\notin d$, thay vào biểu thức $x + 2y$ ta được: $0 + 2 \\cdot 0 = 0 > -4$ (thỏa mãn).\nDo đó miền nghiệm của bất phương trình $x + 2y \\ge -4$ là nửa mặt phẳng bờ $d$ chứa gốc tọa độ $O(0; 0)$ kể cả bờ $d$ (miền không bị gạch).\n\nb) Tìm các cặp số nguyên âm $(x; y)$ thỏa mãn:\nVì $x, y$ là các số nguyên âm nên $x, y \\in \\{-1; -2; -3; \\dots\\}$, tức là $x \\le -1$ và $y \\le -1$.\n- Nếu $y \\le -2$, thì $2y \\le -4$. Vì $x$ là số nguyên âm ($x \\le -1$) nên $x + 2y \\le -1 + (-4) = -5 < -4$ (không thỏa mãn $x + 2y \\ge -4$).\n- Do đó chỉ có thể $y = -1$.\nThay $y = -1$ vào bất phương trình ta có: $x + 2(-1) \\ge -4 \\Leftrightarrow x - 2 \\ge -4 \\Leftrightarrow x \\ge -2$.\nVì $x$ là số nguyên âm ($x < 0$) nên $x \\in \\{-2; -1\\}$.\nVậy có 2 cặp số nguyên âm $(x; y)$ thỏa mãn bất phương trình là: $(-1; -1)$ và $(-2; -1)$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Để tìm nghiệm nguyên âm thỏa mãn bất phương trình bậc nhất hai ẩn, ta kết hợp miền nghiệm hình học với điều kiện ràng buộc đại số $x \\le -1, y \\le -1$ để chặn giá trị của một ẩn rồi suy ra ẩn còn lại.",
+      "final_answer": "$a)$ Nửa mặt phẳng bờ $d: x + 2y = -4$ chứa gốc tọa độ $O(0; 0)$ kể cả bờ $d$; $b)$ $(x; y) \\in \\{(-1; -1), (-2; -1)\\}$.",
+      "strategy_steps": [
+        "Bước 1: Vẽ đường thẳng bờ d: x + 2y = -4 và thử điểm O(0; 0) để biểu diễn miền nghiệm ở câu a.",
+        "Bước 2: Sử dụng điều kiện nguyên âm y <= -1 và x <= -1 để chứng minh y không thể nhỏ hơn hoặc bằng -2.",
+        "Bước 3: Với y = -1, giải bất phương trình tìm x nguyên âm tương ứng để kết luận câu b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Biểu diễn miền nghiệm và chặn giá trị biến nguyên âm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Biểu diễn miền nghiệm ở ý a",
+              "expected_outcome": "Vẽ đúng đường thẳng qua $(0; -2)$ và $(-4; 0)$, xác định đúng miền nghiệm là nửa mặt phẳng bờ $d$ chứa $O(0; 0)$ kể cả bờ $d$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tìm các cặp số nguyên âm ở ý b",
+              "expected_outcome": "Lập luận chặn được $y = -1$ và tìm ra $x \\in \\{-2; -1\\}$, kết luận đúng 2 cặp nghiệm $(-1; -1)$ và $(-2; -1)$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên điều kiện nguyên âm dẫn đến liệt kê thừa các nghiệm có chứa số 0.",
+        "Thử mò điểm mà không lập luận chặn biến dẫn đến thiếu sót trường hợp nghiệm."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C02_B03_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 2: Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
+      "sub_topic": "Bài 3: Bất phương trình bậc nhất hai ẩn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-2-5-trang-19-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bài toán thực tế",
+        "pha trộn cà phê",
+        "thiết lập bất phương trình",
+        "biểu diễn miền nghiệm thực tế"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 3: Bất phương trình bậc nhất hai ẩn. Bài toán thực tế về trộn hai loại cà phê giá 140 nghìn và 180 nghìn/kg để giá trung bình không vượt quá 170 nghìn/kg. Phương pháp then chốt là lập biểu thức giá trung bình, thu gọn về bất phương trình bậc nhất hai ẩn và biểu diễn miền nghiệm với điều kiện không âm."
+    },
+    "raw_data": {
+      "raw_problem": "Một cửa hàng bán lẻ bán hai loại hạt cà phê. Loại thứ nhất giá 140 nghìn đồng/kg và loại thứ hai giá 180 nghìn đồng/kg. Cửa hàng trộn $x$ kg loại thứ nhất và $y$ kg loại thứ hai sao cho hạt cà phê đã trộn có giá không quá 170 nghìn đồng/kg.\na) Viết bất phương trình bậc nhất hai ẩn $x, y$ thỏa mãn điều kiện đề bài;\nb) Biểu diễn miền nghiệm của bất phương trình tìm được ở câu a trên mặt phẳng tọa độ.",
+      "official_solution": "a) Điều kiện: $x \\ge 0,\\ y \\ge 0$ và $x + y > 0$.\n- Giá tiền của $x$ kg cà phê loại thứ nhất là: $140x$ (nghìn đồng).\n- Giá tiền của $y$ kg cà phê loại thứ hai là: $180y$ (nghìn đồng).\n- Tổng số tiền sau khi trộn là: $140x + 180y$ (nghìn đồng).\n- Tổng khối lượng cà phê sau khi trộn là: $x + y$ (kg).\n- Vì giá của hỗn hợp cà phê sau khi trộn không quá 170 nghìn đồng/kg nên ta có bất phương trình:\n$\\frac{140x + 180y}{x + y} \\le 170 \\Leftrightarrow 140x + 180y \\le 170(x + y)$\n$\\Leftrightarrow 140x - 170x + 180y - 170y \\le 0$\n$\\Leftrightarrow -30x + 10y \\le 0 \\Leftrightarrow -3x + y \\le 0$ (hoặc $3x - y \\ge 0$).\nVậy bất phương trình bậc nhất hai ẩn cần tìm là: $-3x + y \\le 0$.\n\nb) Biểu diễn miền nghiệm của bất phương trình $-3x + y \\le 0$ với $x \\ge 0, y \\ge 0$ trên mặt phẳng tọa độ:\n- Bước 1: Vẽ đường thẳng $d: -3x + y = 0$ đi qua hai điểm $(0; 0)$ và $(1; 3)$.\n- Bước 2: Chọn điểm kiểm tra $M(1; 0)$ (thuộc góc phần tư thứ nhất, không thuộc $d$). Thay vào biểu thức ta có: $-3 \\cdot 1 + 0 = -3 < 0$ (thỏa mãn $\\le 0$).\nDo đó miền nghiệm của bất phương trình là nửa mặt phẳng bờ $d$ chứa điểm $M(1; 0)$ kể cả bờ $d$, giới hạn bởi điều kiện $x \\ge 0, y \\ge 0$ (thuộc góc phần tư thứ nhất)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Bài toán thực tế thiết lập bất phương trình bậc nhất hai ẩn bằng cách so sánh chi phí tổng thể: $140x + 180y \\le 170(x + y)$, rút gọn về $-3x + y \\le 0$ và kết hợp với các điều kiện thực tế của khối lượng $x \\ge 0, y \\ge 0$.",
+      "final_answer": "$a)$ $-3x + y \\le 0$ (hoặc $3x - y \\ge 0$) với điều kiện $x \\ge 0,\\ y \\ge 0,\\ x + y > 0$; $b)$ Nửa mặt phẳng bờ $d: -3x + y = 0$ chứa điểm $(1; 0)$ kể cả bờ $d$ trong góc phần tư thứ nhất.",
+      "strategy_steps": [
+        "Bước 1: Tính chi phí của từng loại cà phê và tổng chi phí của hỗn hợp theo x và y.",
+        "Bước 2: Lập bất phương trình theo điều kiện giá trung bình không quá 170 nghìn đồng/kg và rút gọn.",
+        "Bước 3: Biểu diễn miền nghiệm của bất phương trình rút gọn trên mặt phẳng tọa độ có xét điều kiện biến không âm."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập bất phương trình từ bài toán thực tế và biểu diễn hình học",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập bất phương trình ở ý a",
+              "expected_outcome": "Lập bất phương trình $140x + 180y \\le 170(x + y)$ và rút gọn đúng thành $-3x + y \\le 0$ (kèm điều kiện $x \\ge 0, y \\ge 0$).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Biểu diễn miền nghiệm ở ý b",
+              "expected_outcome": "Vẽ đúng đường thẳng bờ $d: -3x + y = 0$ qua $(0; 0)$ và $(1; 3)$, xác định đúng miền nghiệm chứa điểm $(1; 0)$ kể cả bờ trong góc phần tư thứ nhất.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên nhân $(x + y)$ với 170 khi so sánh tổng tiền mà chỉ ghi $140x + 180y \\le 170$.",
+        "Quên điều kiện thực tế $x \\ge 0, y \\ge 0$ dẫn đến lấy cả miền nghiệm ở các góc phần tư mang giá trị âm."
+      ]
+    }
+  }
+]

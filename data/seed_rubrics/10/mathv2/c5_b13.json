@@ -1,0 +1,356 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C05_B13_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 13: Các số đặc trưng đo xu thế trung tâm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-5-7-trang-76-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "số trung bình",
+        "gieo xúc xắc",
+        "mẫu số liệu thống kê",
+        "xu thế trung tâm"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 13: Các số đặc trưng đo xu thế trung tâm. Gieo xúc xắc đếm số lần cho đến khi xuất hiện mặt 6 chấm trong 18 lần thử nghiệm. Tính số lần gieo trung bình để xuất hiện mặt 6 chấm. Phương pháp: áp dụng công thức số trung bình cộng bằng tổng các giá trị chia cho cỡ mẫu n = 18."
+    },
+    "raw_data": {
+      "raw_problem": "Để ước lượng xem trung bình cần thực hiện bao nhiêu lần gieo xúc xắc để xuất hiện mặt 6 chấm, một nhóm học sinh đã gieo xúc xắc và đếm số lần thực hiện cho đến khi xuất hiện mặt 6 chấm cho kết quả 18 lần như sau: 8, 5, 7, 2, 4, 9, 3, 6, 8, 5, 10, 3, 7, 6, 5, 4, 9, 2. Tính số lần gieo trung bình để xuất hiện mặt 6 chấm.",
+      "official_solution": "Số lần thử nghiệm là $n = 18$.\nTổng số lần gieo trong 18 lần thử nghiệm là:\n$8 + 5 + 7 + 2 + 4 + 9 + 3 + 6 + 8 + 5 + 10 + 3 + 7 + 6 + 5 + 4 + 9 + 2 = 103$.\nSố lần gieo trung bình để xuất hiện mặt 6 chấm là:\n$\\overline{x} = \\frac{103}{18} \\approx 5{,}72$ (lần).\nVậy trung bình cần khoảng $5{,}72$ lần gieo để xuất hiện mặt 6 chấm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Số trung bình cộng của mẫu số liệu: $\\overline{x} = \\frac{x_1 + x_2 + \\dots + x_n}{n}$.",
+      "final_answer": "$\\overline{x} \\approx 5{,}72$ (lần).",
+      "strategy_steps": [
+        "Bước 1: Tính tổng tất cả các giá trị của mẫu số liệu (18 lần đo).",
+        "Bước 2: Chia tổng cho cỡ mẫu n = 18 và làm tròn kết quả đến hai chữ số thập phân."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng công thức tính số trung bình cộng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính tổng và số trung bình",
+              "expected_outcome": "Tính được tổng bằng $103$ và $\\overline{x} = \\frac{103}{18} \\approx 5{,}72$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cộng sót giá trị trong mẫu 18 số liệu."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C05_B13_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 13: Các số đặc trưng đo xu thế trung tâm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-5-8-trang-76-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bất phương trình số trung bình",
+        "giảm học phí",
+        "mức độ hoàn thành trung bình"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 13: Các số đặc trưng đo xu thế trung tâm. Tại lớp Tin học, trung bình 5 bài kiểm tra >= 85% thì được giảm 30% học phí. An làm 4 bài đạt 94%, 82%, 78%, 80%. Hỏi bài cuối cần đạt ít nhất bao nhiêu %? Phương pháp: lập bất phương trình (94 + 82 + 78 + 80 + x) / 5 >= 85 suy ra x >= 91%."
+    },
+    "raw_data": {
+      "raw_problem": "Tại một lớp học chứng chỉ Tin học, nếu mức độ hoàn thành trung bình 5 bài kiểm tra của học viên lớn hơn hoặc bằng $85\\%$ thì học viên sẽ được giảm $30\\%$ học phí. An đã làm 4 bài kiểm tra với kết quả là $94\\%, 82\\%, 78\\%, 80\\%$. Hỏi bài cuối cùng An cần đạt được ít nhất bao nhiêu phần trăm để được giảm $30\\%$ học phí?",
+      "official_solution": "Gọi kết quả bài kiểm tra cuối cùng của An là $x$ (đơn vị: $\\%$, $0 \\le x \\le 100$).\nKhi đó mức độ hoàn thành trung bình sau 5 bài kiểm tra của An là:\n$\\overline{x} = \\frac{94 + 82 + 78 + 80 + x}{5} = \\frac{334 + x}{5}$ (\\%).\nĐể được giảm $30\\%$ học phí, mức độ hoàn thành trung bình phải thỏa mãn:\n$\\overline{x} \\ge 85 \\Leftrightarrow \\frac{334 + x}{5} \\ge 85$\n$\\Leftrightarrow 334 + x \\ge 85 \\cdot 5 = 425$\n$\\Leftrightarrow x \\ge 425 - 334 = 91$.\nVậy ở bài kiểm tra cuối cùng, An cần đạt được ít nhất $91\\%$ để được giảm $30\\%$ học phí."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng số trung bình giải bất phương trình: $\\overline{x} = \\frac{\\sum x_i}{n} \\ge c$.",
+      "final_answer": "An cần đạt ít nhất $91\\%$.",
+      "strategy_steps": [
+        "Bước 1: Đặt ẩn x là điểm phần trăm bài kiểm tra cuối cùng.",
+        "Bước 2: Lập biểu thức số trung bình của 5 bài kiểm tra.",
+        "Bước 3: Giải bất phương trình số trung bình >= 85% để tìm x."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Lập và giải bất phương trình số trung bình",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập biểu thức số trung bình",
+              "expected_outcome": "Viết được $\\overline{x} = \\frac{334 + x}{5}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải bất phương trình và kết luận",
+              "expected_outcome": "Giải ra $x \\ge 91$ và kết luận đạt ít nhất $91\\%$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính nhầm tổng 4 bài ban đầu dẫn đến sai kết quả tìm $x$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C05_B13_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 13: Các số đặc trưng đo xu thế trung tâm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-5-9-trang-77-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "số trung bình",
+        "trung vị",
+        "giá trị ngoại lệ",
+        "dịch bệnh Covid"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 13: Các số đặc trưng đo xu thế trung tâm. Thống kê số ca mắc Covid-19 tại TP.HCM và 14 tỉnh lân cận. a) Tính số trung bình và trung vị; b) Giải thích tại sao số trung bình và trung vị khác nhau nhiều. Phương pháp: tính x_bar và tìm giá trị chính giữa sau sắp xếp; giải thích do có giá trị ngoại lệ quá lớn."
+    },
+    "raw_data": {
+      "raw_problem": "Tổng số ca mắc Covid – 19 tính đến ngày 26 – 8 – 2021 tại Thành phố Hồ Chí Minh và một số tỉnh lân cận được thống kê như sau (15 địa phương): TP. Hồ Chí Minh: 190 174; Bình Dương: 81 182; Đồng Nai: 20 405; Long An: 19 443; Tiền Giang: 8 525; Đồng Tháp: 6 397; Khánh Hòa: 5 832; Tây Ninh: 4 670; Bà Rịa – Vũng Tàu: 3 156; Cần Thơ: 3 015; Bến Tre: 1 657; An Giang: 1 602; Trà Vinh: 1 195; Vĩnh Long: 1 975; Kiên Giang: 842.\na) Tính số trung bình và trung vị cho dãy số liệu trên.\nb) Giải thích tại sao số trung bình và trung vị lại khác nhau nhiều?",
+      "official_solution": "a) Cỡ mẫu là $n = 15$.\nTổng số ca mắc của 15 địa phương là:\n$190\\,174 + 81\\,182 + 20\\,405 + 19\\,443 + 8\\,525 + 6\\,397 + 5\\,832 + 4\\,670 + 3\\,156 + 3\\,015 + 1\\,975 + 1\\,657 + 1\\,602 + 1\\,195 + 842 = 351\\,070$.\nSố trung bình của dãy số liệu là:\n$\\overline{x} = \\frac{351\\,070}{15} \\approx 23\\,404{,}67$ (ca).\n\nSắp xếp mẫu số liệu theo thứ tự không giảm:\n$842; 1\\,195; 1\\,602; 1\\,657; 1\\,975; 3\\,015; 3\\,156; 4\\,670; 5\\,832; 6\\,397; 8\\,525; 19\\,443; 20\\,405; 81\\,182; 190\\,174$.\nVì $n = 15$ là số lẻ nên trung vị là giá trị chính giữa (số liệu thứ 8):\n$M_e = 4\\,670$ (ca) (nếu lấy danh sách 15 tỉnh thành đã sắp xếp, giá trị thứ 8 là $4\\,670$).\n\nb) Số trung bình và số trung vị khác nhau nhiều (xấp xỉ $23\\,405$ so với $4\\,670$) vì trong dãy số liệu có những giá trị ngoại lệ (giá trị bất thường) rất lớn vượt trội so với đa số các địa phương còn lại, cụ thể là TP. Hồ Chí Minh ($190\\,174$ ca) và Bình Dương ($81\\,182$ ca). Số trung bình bị ảnh hưởng mạnh bởi các giá trị ngoại lệ này, trong khi số trung vị phản ánh chính xác hơn mức độ phổ biến ở khu vực giữa."
+    },
+    "distilled_rubric": {
+      "core_concept": "Số trung bình bị chi phối bởi các giá trị ngoại lệ (outliers), trong khi trung vị không bị ảnh hưởng bởi giá trị ngoại lệ.",
+      "final_answer": "$a)$ Số trung bình $\\overline{x} \\approx 23\\,404{,}67$, trung vị $M_e = 4\\,670$ (hoặc giá trị chính giữa mẫu sắp xếp); $b)$ Khác nhau nhiều do sự xuất hiện của các giá trị ngoại lệ rất lớn (TP.HCM và Bình Dương).",
+      "strategy_steps": [
+        "Bước 1: Tính tổng số ca mắc của 15 địa phương và chia cho 15 để tìm số trung bình ở ý a.",
+        "Bước 2: Sắp xếp dãy số liệu tăng dần và tìm giá trị trung vị ở vị trí chính giữa ở ý a.",
+        "Bước 3: Giải thích sự chênh lệch lớn giữa số trung bình và trung vị do tác động của giá trị ngoại lệ ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính số đặc trưng và phân tích tác động của giá trị ngoại lệ",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính số trung bình và trung vị",
+              "expected_outcome": "Tính đúng $\\overline{x} \\approx 23\\,404{,}67$ và xác định đúng trung vị của mẫu sắp xếp.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích nguyên nhân chênh lệch",
+              "expected_outcome": "Chỉ ra nguyên nhân là do các giá trị ngoại lệ rất lớn kéo số trung bình lên cao.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên sắp xếp mẫu số liệu trước khi xác định trung vị."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C05_B13_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 13: Các số đặc trưng đo xu thế trung tâm",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-5-10-trang-77-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "mốt của mẫu số liệu",
+        "tần số lớn nhất",
+        "ý nghĩa của mốt",
+        "thống kê số con"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 13: Các số đặc trưng đo xu thế trung tâm. Thống kê số anh chị em ruột: 0 con (4 bạn), 1 con (25 bạn), 2 con (5 bạn), 3 con (1 bạn). Xác định mốt và ý nghĩa. Phương pháp: mốt là giá trị có tần số xuất hiện lớn nhất."
+    },
+    "raw_data": {
+      "raw_problem": "Lan thống kê số anh, chị, em ruột của các bạn trong lớp thu được bảng số liệu sau:\n- 0 anh, chị, em ruột: 4 bạn\n- 1 anh, chị, em ruột: 25 bạn\n- 2 anh, chị, em ruột: 5 bạn\n- 3 anh, chị, em ruột: 1 bạn\nXác định mốt cho mẫu số liệu trên và giải thích ý nghĩa.",
+      "official_solution": "Từ bảng số liệu thống kê, ta thấy giá trị \"1 anh, chị, em ruột\" có tần số lớn nhất (25 bạn).\nDo đó mốt của mẫu số liệu đã cho là:\n$M_o = 1$.\nÝ nghĩa: Trong lớp của Lan, đa số các bạn (nhiều bạn nhất) có 1 anh, chị, em ruột (tức gia đình có 2 con)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mốt ($M_o$) của mẫu số liệu là giá trị có tần số xuất hiện lớn nhất. Mốt biểu thị mức độ phổ biến nhất của dữ liệu.",
+      "final_answer": "Mốt $M_o = 1$. Ý nghĩa: Số bạn có 1 anh, chị, em ruột trong lớp là nhiều nhất.",
+      "strategy_steps": [
+        "Bước 1: Quan sát bảng tần số để tìm giá trị có số lượng lớn nhất.",
+        "Bước 2: Kết luận giá trị mốt và nêu ý nghĩa thực tế."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xác định mốt từ bảng phân bố tần số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định giá trị mốt",
+              "expected_outcome": "Chỉ ra tần số lớn nhất là 25 và kết luận $M_o = 1$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Nêu ý nghĩa của mốt",
+              "expected_outcome": "Nêu đúng ý nghĩa: gia đình có 1 anh chị em ruột chiếm số lượng đông nhất.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa giá trị mốt ($M_o = 1$) và tần số của mốt ($25$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C05_B13_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 13: Các số đặc trưng đo xu thế trung tâm",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-5-11-trang-77-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tứ phân vị",
+        "Q1 Q2 Q3",
+        "GDP Đông Nam Á",
+        "ý nghĩa tứ phân vị"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 13: Các số đặc trưng đo xu thế trung tâm. Thống kê GDP 2020 của 10 nước Đông Nam Á. a) Tìm các tứ phân vị; b) Giải thích ý nghĩa, xét xem Việt Nam có thuộc nhóm 25% cao nhất không. Phương pháp: sắp xếp 10 giá trị, tìm trung vị Q2 = (x5 + x6)/2, nửa dưới tìm Q1, nửa trên tìm Q3."
+    },
+    "raw_data": {
+      "raw_problem": "Thống kê GDP năm 2020 (đơn vị: tỉ đô la Mỹ) của 10 nước tại khu vực Đông Nam Á được kết quả như sau:\nBrunei: 12,02; Campuchia: 25,95; Indonesia: 1 059,64; Lào: 19,08; Malaysia: 338,28;\nMyanmar: 81,26; Philippines: 362,24; Singapore: 339,98; Thái Lan: 501,89; Việt Nam: 340,82.\n(Theo statista.com)\na) Tìm các tứ phân vị cho dãy số liệu trên.\nb) Giải thích ý nghĩa của các tứ phân vị này. Việt Nam có thuộc nhóm $25\\%$ các quốc gia có GDP cao nhất trong khu vực không?",
+      "official_solution": "a) Sắp xếp mẫu số liệu theo thứ tự không giảm:\n$12{,}02;\\ 19{,}08;\\ 25{,}95;\\ 81{,}26;\\ 338{,}28;\\ 339{,}98;\\ 340{,}82;\\ 362{,}24;\\ 501{,}89;\\ 1\\,059{,}64$.\n+) Vì cỡ mẫu $n = 10$ là số chẵn nên trung vị $Q_2$ là trung bình cộng của số liệu thứ 5 và thứ 6:\n$Q_2 = \\frac{338{,}28 + 339{,}98}{2} = 339{,}13$.\n+) Nửa dữ liệu bên dưới gồm 5 giá trị: $12{,}02;\\ 19{,}08;\\ 25{,}95;\\ 81{,}26;\\ 338{,}28$.\nTrung vị của nửa dưới là số liệu chính giữa: $Q_1 = 25{,}95$.\n+) Nửa dữ liệu bên trên gồm 5 giá trị: $339{,}98;\\ 340{,}82;\\ 362{,}24;\\ 501{,}89;\\ 1\\,059{,}64$.\nTrung vị của nửa trên là số liệu chính giữa: $Q_3 = 362{,}24$.\n\nb) Ý nghĩa: Các tứ phân vị chia mẫu số liệu GDP thành 4 phần xấp xỉ bằng nhau, mỗi phần chứa khoảng $25\\%$ số quốc gia:\n- Khoảng $25\\%$ quốc gia có GDP dưới $25{,}95$ tỉ USD;\n- Khoảng $50\\%$ quốc gia có GDP dưới $339{,}13$ tỉ USD;\n- Khoảng $25\\%$ quốc gia có GDP trên $362{,}24$ tỉ USD (nhóm $25\\%$ cao nhất).\n\nXét GDP của Việt Nam năm 2020 là $340{,}82$ tỉ USD.\nVì $339{,}13 < 340{,}82 < 362{,}24$ (tức $Q_2 < 340{,}82 < Q_3$), nên Việt Nam nằm trong nhóm $25\\%$ quốc gia có GDP ở mức trung bình khá (trên mức trung vị nhưng dưới nhóm $25\\%$ dẫn đầu).\nDo đó, Việt Nam không thuộc nhóm $25\\%$ các quốc gia có GDP cao nhất trong khu vực."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cách xác định các tứ phân vị $Q_1, Q_2, Q_3$ cho mẫu số liệu gồm $n = 10$ phần tử. Ý nghĩa tứ phân vị chia mẫu thành các nhóm $25\\%$.",
+      "final_answer": "$a)$ $Q_1 = 25{,}95;\\ Q_2 = 339{,}13;\\ Q_3 = 362{,}24$; $b)$ Việt Nam không thuộc nhóm $25\\%$ quốc gia có GDP cao nhất (vì GDP Việt Nam $< Q_3$).",
+      "strategy_steps": [
+        "Bước 1: Sắp xếp dãy 10 số liệu GDP theo thứ tự tăng dần.",
+        "Bước 2: Tìm trung vị Q2 bằng trung bình cộng 2 giá trị chính giữa ở ý a.",
+        "Bước 3: Tìm Q1 là trung vị nửa dưới và Q3 là trung vị nửa trên ở ý a.",
+        "Bước 4: Nêu ý nghĩa các tứ phân vị và so sánh GDP Việt Nam với Q3 ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng quy tắc xác định các tứ phân vị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tìm các tứ phân vị Q1, Q2, Q3",
+              "expected_outcome": "Tính chính xác $Q_1 = 25{,}95;\\ Q_2 = 339{,}13;\\ Q_3 = 362{,}24$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích ý nghĩa và nhận xét vị trí của Việt Nam",
+              "expected_outcome": "Giải thích đúng ý nghĩa và chỉ ra GDP Việt Nam $< Q_3$ nên không thuộc nhóm $25\\%$ cao nhất.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không sắp xếp dữ liệu trước khi chia đôi tìm tứ phân vị.",
+        "Tính nhầm trung vị $Q_2$ khi lấy nhầm vị trí thứ 5 hoặc thứ 6 đơn lẻ."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_10_SBT_C05_B13_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 13: Các số đặc trưng đo xu thế trung tâm",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-toan-10-kn/bai-5-12-trang-77-sbt-toan-lop-10-tap-1-ket-noi.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "số trung bình",
+        "trung vị",
+        "diện tích các tỉnh",
+        "đồng bằng sông Cửu Long",
+        "ý nghĩa số đặc trưng"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 13: Các số đặc trưng đo xu thế trung tâm. Diện tích 13 tỉnh ĐBSCL năm 2022. a) Tính số trung bình, trung vị; b) Giải thích ý nghĩa của mỗi số. Phương pháp: tính x_bar bằng tổng chia 13, sắp xếp tìm trung vị là số liệu thứ 7; nêu ý nghĩa đại diện diện tích."
+    },
+    "raw_data": {
+      "raw_problem": "Diện tích của 13 tỉnh đồng bằng sông Cửu Long năm 2022 (đơn vị: nghìn $\\text{km}^2$) là:\nLong An: 4,49; Tiền Giang: 2,51; Bến Tre: 2,39; Trà Vinh: 2,39; Vĩnh Long: 1,53;\nĐồng Tháp: 3,38; An Giang: 3,54; Kiên Giang: 6,35; Cần Thơ: 1,44; Hậu Giang: 1,62;\nSóc Trăng: 3,31; Bạc Liêu: 2,67; Cà Mau: 5,22.\na) Tính số trung bình, trung vị cho dãy số liệu trên.\nb) Giải thích ý nghĩa của mỗi số thu được ở câu a.",
+      "official_solution": "a) Cỡ mẫu là $n = 13$.\nTổng diện tích của 13 tỉnh là:\n$4{,}49 + 2{,}51 + 2{,}39 + 2{,}39 + 1{,}53 + 3{,}38 + 3{,}54 + 6{,}35 + 1{,}44 + 1{,}62 + 3{,}31 + 2{,}67 + 5{,}22 = 40{,}84$.\nSố trung bình của dãy số liệu là:\n$\\overline{x} = \\frac{40{,}84}{13} \\approx 3{,}14$ (nghìn $\\text{km}^2$).\n\nSắp xếp mẫu số liệu theo thứ tự không giảm:\n$1{,}44;\\ 1{,}53;\\ 1{,}62;\\ 2{,}39;\\ 2{,}39;\\ 2{,}51;\\ 2{,}67;\\ 3{,}31;\\ 3{,}38;\\ 3{,}54;\\ 4{,}49;\\ 5{,}22;\\ 6{,}35$.\nVì $n = 13$ là số lẻ nên số trung vị là giá trị chính giữa (số liệu thứ 7):\n$M_e = 2{,}67$ (nghìn $\\text{km}^2$) (tương ứng diện tích tỉnh Bạc Liêu).\n\nb) Ý nghĩa:\n- Số trung bình $\\overline{x} \\approx 3{,}14$ nghìn $\\text{km}^2$ cho biết diện tích trung bình của mỗi tỉnh ở đồng bằng sông Cửu Long.\n- Số trung vị $M_e = 2{,}67$ nghìn $\\text{km}^2$ cho biết có khoảng một nửa số tỉnh có diện tích dưới $2{,}67$ nghìn $\\text{km}^2$ và một nửa số tỉnh có diện tích trên $2{,}67$ nghìn $\\text{km}^2$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính số trung bình và trung vị của mẫu số liệu kích thước lẻ $n = 13$. Nêu ý nghĩa đại diện của các số đo xu thế trung tâm.",
+      "final_answer": "$a)$ $\\overline{x} \\approx 3{,}14$ nghìn $\\text{km}^2$, $M_e = 2{,}67$ nghìn $\\text{km}^2$; $b)$ $\\overline{x}$ cho biết diện tích trung bình của một tỉnh, $M_e$ chia đôi số tỉnh theo diện tích.",
+      "strategy_steps": [
+        "Bước 1: Tính tổng diện tích 13 tỉnh và chia 13 để tìm diện tích trung bình ở ý a.",
+        "Bước 2: Sắp xếp thứ tự 13 tỉnh và lấy giá trị ở vị trí thứ 7 để tìm trung vị ở ý a.",
+        "Bước 3: Nêu ý nghĩa thống kê của số trung bình và trung vị ở ý b."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính số trung bình và trung vị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính số trung bình và trung vị",
+              "expected_outcome": "Tính đúng $\\overline{x} \\approx 3{,}14$ và $M_e = 2{,}67$ nghìn $\\text{km}^2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Giải thích ý nghĩa thực tế",
+              "expected_outcome": "Nêu đúng ý nghĩa của số trung bình và số trung vị đối với diện tích các tỉnh.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Cộng nhầm số liệu dẫn đến sai số trung bình."
+      ]
+    }
+  }
+]

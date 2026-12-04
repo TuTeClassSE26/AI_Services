@@ -1,0 +1,816 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B02_001",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 2: Cân bằng trong dung dịch nước",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-2-1-trang-9-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "pha loãng dung dịch NaOH",
+        "thay đổi pH",
+        "nồng độ OH-",
+        "nồng độ H+"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 2: Cân bằng trong dung dịch nước. Dạng câu hỏi trắc nghiệm tính toán sự thay đổi giá trị pH khi pha loãng dung dịch base mạnh NaOH bằng nước từ 10 mL lên 1000 mL."
+    },
+    "raw_data": {
+      "raw_problem": "Thêm nước vào $10\\ \\text{mL}$ dung dịch $\\text{NaOH}\\ 1,0\\ \\text{mol/L}$, thu được $1000\\ \\text{mL}$ dung dịch A. Dung dịch A có pH thay đổi như thế nào so với dung dịch ban đầu?",
+      "options": {
+        "A": "pH giảm đi 2 đơn vị.",
+        "B": "pH giảm đi 1 đơn vị.",
+        "C": "pH tăng 2 đơn vị.",
+        "D": "pH tăng gấp đôi."
+      },
+      "official_solution": "Đáp án đúng là: A\nBan đầu: $[\\text{OH}^-] = 1,0\\ \\text{M} \\Rightarrow [\\text{H}^+] = 10^{-14}\\ \\text{M} \\Rightarrow \\text{pH} = 14$.\nKhi thêm nước từ $10\\ \\text{mL}$ lên $1000\\ \\text{mL}$ (thể tích tăng 100 lần), nồng độ ion $\\text{OH}^-$ trong dung dịch giảm 100 lần:\n$[\\text{OH}^-]_A = \\frac{1,0 \\cdot 10}{1000} = 0,01\\ \\text{M} = 10^{-2}\\ \\text{M} \\Rightarrow [\\text{H}^+] = 10^{-12}\\ \\text{M} \\Rightarrow \\text{pH}_A = 12$.\nVậy pH của dung dịch giảm đi: $14 - 12 = 2$ đơn vị."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khi pha loãng dung dịch base mạnh bằng nước, nồng độ $\\text{OH}^-$ giảm đi bao nhiêu lần thì nồng độ $\\text{H}^+$ tăng bấy nhiêu lần, dẫn đến giá trị pH giảm về gần 7.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: pH giảm đi 2 đơn vị.",
+      "explanation": "Thể tích dung dịch tăng từ $10\\ \\text{mL}$ lên $1000\\ \\text{mL}$ (tăng 100 lần), do đó nồng độ $\\text{OH}^-$ giảm 100 lần (từ $1\\ \\text{M}$ xuống $0,01\\ \\text{M}$). Suy ra nồng độ $\\text{H}^+$ tăng 100 lần (từ $10^{-14}\\ \\text{M}$ lên $10^{-12}\\ \\text{M}$), làm pH giảm từ 14 xuống 12, tức giảm đi 2 đơn vị.",
+      "common_pitfalls": [
+        "Nghĩ rằng pha loãng base làm tăng pH.",
+        "Nhầm lẫn giữa giảm 2 đơn vị pH với giảm 2 lần."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B02_002",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 2: Cân bằng trong dung dịch nước",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-2-2-trang-10-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "bảo toàn điện tích",
+        "dung dịch trung hòa điện",
+        "Mg2+",
+        "Na+",
+        "Cl-",
+        "SO42-"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 2: Cân bằng trong dung dịch nước. Dạng câu hỏi trắc nghiệm áp dụng định luật bảo toàn điện tích trong dung dịch để tìm số mol ion SO42-."
+    },
+    "raw_data": {
+      "raw_problem": "Trong dung dịch trung hoà về điện, tổng đại số điện tích của các ion bằng không. Dung dịch có chứa $0,01\\ \\text{mol}\\ \\text{Mg}^{2+}$; $0,01\\ \\text{mol}\\ \\text{Na}^+$; $0,02\\ \\text{mol}\\ \\text{Cl}^-$ và $x\\ \\text{mol}\\ \\text{SO}_4^{2-}$. Giá trị của $x$ là",
+      "options": {
+        "A": "$0,01$.",
+        "B": "$0,02$.",
+        "C": "$0,05$.",
+        "D": "$0,005$."
+      },
+      "official_solution": "Đáp án đúng là: D\nTheo định luật bảo toàn điện tích trong dung dịch:\nTổng số mol điện tích dương = Tổng số mol điện tích âm\n$2 \\cdot n_{\\text{Mg}^{2+}} + 1 \\cdot n_{\\text{Na}^+} = 1 \\cdot n_{\\text{Cl}^-} + 2 \\cdot n_{\\text{SO}_4^{2-}}$\n$\\Rightarrow 2 \\cdot 0,01 + 1 \\cdot 0,01 = 1 \\cdot 0,02 + 2 \\cdot x$\n$\\Rightarrow 0,03 = 0,02 + 2x \\Rightarrow 2x = 0,01 \\Rightarrow x = 0,005$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định luật bảo toàn điện tích: $\\sum n_{\\text{ion dương}} \\cdot |z_+| = \\sum n_{\\text{ion âm}} \\cdot |z_-|$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: $0,005$.",
+      "explanation": "Áp dụng định luật bảo toàn điện tích: $2 \\cdot n_{\\text{Mg}^{2+}} + n_{\\text{Na}^+} = n_{\\text{Cl}^-} + 2 \\cdot n_{\\text{SO}_4^{2-}} \\Leftrightarrow 2 \\cdot 0,01 + 0,01 = 0,02 + 2x \\Rightarrow 2x = 0,01 \\Rightarrow x = 0,005$.",
+      "common_pitfalls": [
+        "Quên nhân hệ số điện tích 2 của $\\text{Mg}^{2+}$ hoặc $\\text{SO}_4^{2-}$ (lấy $0,01 + 0,01 = 0,02 + x \\Rightarrow x = 0$).",
+        "Tính nhầm $2x = 0,01 \\Rightarrow x = 0,02$ hoặc $0,05$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B02_003",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 2: Cân bằng trong dung dịch nước",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-2-3-trang-10-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "thủy phân muối",
+        "pH > 7",
+        "Na2CO3",
+        "gốc acid yếu",
+        "môi trường base"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 2: Cân bằng trong dung dịch nước. Dạng câu hỏi trắc nghiệm nhận biết dung dịch muối có pH > 7 do ion gốc acid yếu bị thủy phân tạo ion OH-."
+    },
+    "raw_data": {
+      "raw_problem": "Trong dung dịch nước, cation kim loại mạnh, gốc acid mạnh không bị thuỷ phân, còn cation kim loại trung bình và yếu bị thuỷ phân tạo môi trường acid, gốc acid yếu bị thuỷ phân tạo môi trường base. Dung dịch muối nào sau đây có pH > 7?",
+      "options": {
+        "A": "$\\text{KNO}_3$.",
+        "B": "$\\text{K}_2\\text{SO}_4$.",
+        "C": "$\\text{Na}_2\\text{CO}_3$.",
+        "D": "$\\text{NaCl}$."
+      },
+      "official_solution": "Đáp án đúng là: C\n$\\text{Na}_2\\text{CO}_3$ tạo bởi cation kim loại mạnh ($\\text{Na}^+$) và gốc acid yếu ($\\text{CO}_3^{2-}$).\nTrong dung dịch, ion $\\text{CO}_3^{2-}$ bị thuỷ phân theo phương trình thuận nghịch:\n$\\text{CO}_3^{2-} + \\text{H}_2\\text{O} \\rightleftharpoons \\text{HCO}_3^- + \\text{OH}^-$\nSự tạo thành ion $\\text{OH}^-$ làm cho dung dịch có môi trường base (pH > 7)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Muối tạo bởi cation kim loại mạnh và anion gốc acid yếu bị thủy phân trong nước tạo môi trường base (pH > 7).",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: $\\text{Na}_2\\text{CO}_3$.",
+      "explanation": "Các muối $\\text{KNO}_3, \\text{K}_2\\text{SO}_4, \\text{NaCl}$ đều được tạo bởi cation kim loại mạnh và gốc acid mạnh nên không bị thủy phân, dung dịch có môi trường trung tính ($\text{pH} \\approx 7$). Muối $\\text{Na}_2\\text{CO}_3$ có anion $\\text{CO}_3^{2-}$ là gốc acid yếu bị thủy phân nhận $\\text{H}^+$ từ nước tạo ra ion $\\text{OH}^-$, làm dung dịch có pH > 7.",
+      "common_pitfalls": [
+        "Nghĩ rằng mọi muối trung hòa đều có môi trường trung tính pH = 7.",
+        "Nhầm lẫn giữa cation kim loại mạnh và gốc acid mạnh."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B02_004",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 2: Cân bằng trong dung dịch nước",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-2-4-trang-10-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "dung dịch acid có pH cao nhất",
+        "độ mạnh acid halogen",
+        "HF",
+        "HCl",
+        "HBr",
+        "HI"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 2: Cân bằng trong dung dịch nước. Dạng câu hỏi trắc nghiệm so sánh pH của các dung dịch hydrohalic acid cùng nồng độ 0,1 M: acid yếu nhất điện li ít nhất nên có nồng độ H+ nhỏ nhất và pH cao nhất."
+    },
+    "raw_data": {
+      "raw_problem": "Trong các dung dịch acid sau có cùng nồng độ $0,1\\ \\text{M}$, dung dịch nào có pH cao nhất?",
+      "options": {
+        "A": "$\\text{HF}$.",
+        "B": "$\\text{HCl}$.",
+        "C": "$\\text{HBr}$.",
+        "D": "$\\text{HI}$."
+      },
+      "official_solution": "Đáp án đúng là: A\nĐộ mạnh của các acid giảm dần theo dãy: $\\text{HI} > \\text{HBr} > \\text{HCl} > \\text{HF}$.\nCác acid $\\text{HCl}, \\text{HBr}, \\text{HI}$ là các acid mạnh, điện li hoàn toàn tạo $[\\text{H}^+] = 0,1\\ \\text{M} \\Rightarrow \\text{pH} = 1$.\n$\\text{HF}$ là acid yếu, điện li không hoàn toàn nên $[\\text{H}^+] < 0,1\\ \\text{M} \\Rightarrow \\text{pH} > 1$.\nDo đó dung dịch $\\text{HF}$ có pH cao nhất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Trong các dung dịch acid có cùng nồng độ, acid càng yếu thì mức độ điện li tạo ion $\\text{H}^+$ càng nhỏ, nồng độ $[\\text{H}^+]$ càng nhỏ nên giá trị pH càng cao.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: $\\text{HF}$.",
+      "explanation": "Trong dãy hydrohalic acid, $\\text{HCl}, \\text{HBr}, \\text{HI}$ đều là acid mạnh điện li hoàn toàn tạo $[\\text{H}^+] = 0,1\\ \\text{M}$ ($\\text{pH} = 1$). Riêng $\\text{HF}$ là acid yếu chỉ điện li một phần nên $[\\text{H}^+] < 0,1\\ \\text{M}$, dẫn tới $\\text{pH} > 1$. Vì vậy dung dịch $\\text{HF}$ có pH cao nhất.",
+      "common_pitfalls": [
+        "Nhầm lẫn pH cao nhất với acid mạnh nhất (chọn HI). Cần nhớ pH càng cao thì tính acid càng yếu.",
+        "Tưởng HF là acid mạnh do F có độ âm điện lớn nhất."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B02_005",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 2: Cân bằng trong dung dịch nước",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-2-5-trang-10-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "mưa acid",
+        "nước mưa ô nhiễm",
+        "pH 4,5 và 5,7",
+        "nồng độ H+",
+        "nồng độ OH-"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 2: Cân bằng trong dung dịch nước. Dạng câu hỏi trắc nghiệm kiểm tra nhận xét sai về nồng độ ion H+ và OH- trong nước mưa bị ô nhiễm (pH = 4,5) so với nước mưa không bị ô nhiễm (pH = 5,7)."
+    },
+    "raw_data": {
+      "raw_problem": "Tại khu vực bị ô nhiễm, pH của nước mưa đo được là 4,5 còn pH của nước mưa tại khu vực không bị ô nhiễm là 5,7. Nhận xét nào sau đây không đúng?",
+      "options": {
+        "A": "Nồng độ ion $\\text{H}^+$ dung dịch nước mưa bị ô nhiễm là $10^{-4,5}$.",
+        "B": "Nồng độ ion $\\text{H}^+$ trong dung dịch nước mưa không bị ô nhiễm là $10^{-5,7}$.",
+        "C": "Nồng độ ion $\\text{H}^+$ trong nước mưa bị ô nhiễm thấp hơn so với trong nước mưa không bị ô nhiễm.",
+        "D": "Nồng độ ion $\\text{OH}^-$ trong nước mưa bị ô nhiễm thấp hơn so với trong nước mưa không bị ô nhiễm."
+      },
+      "official_solution": "Đáp án đúng là: C\n- Nồng độ ion $\\text{H}^+$ trong nước mưa bị ô nhiễm: $[\\text{H}^+] = 10^{-\\text{pH}} = 10^{-4,5}\\ \\text{M}$.\n- Nồng độ ion $\\text{H}^+$ trong nước mưa không bị ô nhiễm: $[\\text{H}^+] = 10^{-\\text{pH}} = 10^{-5,7}\\ \\text{M}$.\nVì $10^{-4,5} > 10^{-5,7}$ nên nồng độ ion $\\text{H}^+$ trong nước mưa bị ô nhiễm cao hơn so với trong nước mưa không bị ô nhiễm. Do đó nhận xét C là không đúng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa pH và nồng độ ion: $[\\text{H}^+] = 10^{-\\text{pH}}$. Dung dịch có pH càng nhỏ thì nồng độ ion $\\text{H}^+$ càng lớn và nồng độ ion $\\text{OH}^-$ càng nhỏ.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Nồng độ ion $\\text{H}^+$ trong nước mưa bị ô nhiễm thấp hơn so với trong nước mưa không bị ô nhiễm.",
+      "explanation": "Ta có $[\\text{H}^+]_{\\text{ô nhiễm}} = 10^{-4,5}\\ \\text{M}$ và $[\\text{H}^+]_{\\text{không ô nhiễm}} = 10^{-5,7}\\ \\text{M}$. Do $10^{-4,5} > 10^{-5,7}$ nên nồng độ $\\text{H}^+$ trong nước mưa bị ô nhiễm phải cao hơn trong nước mưa không bị ô nhiễm. Vì vậy khẳng định C là sai.",
+      "common_pitfalls": [
+        "So sánh nhầm số mũ âm: thấy 4,5 < 5,7 nên vội kết luận nồng độ $10^{-4,5} < 10^{-5,7}$.",
+        "Không đọc kỹ yêu cầu tìm nhận xét 'không đúng'."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B02_006",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 2: Cân bằng trong dung dịch nước",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-2-6-trang-10-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "phương trình điện li",
+        "chất điện li mạnh",
+        "chất điện li yếu",
+        "acid base muối"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 2: Cân bằng trong dung dịch nước. Dạng bài tự luận viết phương trình điện li của các chất acid yếu, acid mạnh, base mạnh, base yếu và muối trong dung dịch nước."
+    },
+    "raw_data": {
+      "raw_problem": "Viết phương trình điện li của các chất sau:\n- Acid yếu: $\\text{HCOOH}, \\text{HCN}$; acid mạnh: $\\text{HCl}, \\text{HNO}_3$.\n- Base mạnh: $\\text{KOH}, \\text{Ba(OH)}_2$; base yếu: $\\text{Cu(OH)}_2$.\n- Muối: $\\text{KNO}_3, \\text{Na}_2\\text{CO}_3, \\text{FeCl}_3$.",
+      "official_solution": "Phương trình điện li của các chất:\n- Acid yếu (điện li không hoàn toàn, dùng mũi tên thuận nghịch $\\rightleftharpoons$):\n$\\text{HCOOH} \\rightleftharpoons \\text{H}^+ + \\text{HCOO}^-$\n$\\text{HCN} \\rightleftharpoons \\text{H}^+ + \\text{CN}^-$\n\n- Acid mạnh (điện li hoàn toàn, dùng mũi tên một chiều $\\rightarrow$):\n$\\text{HCl} \\rightarrow \\text{H}^+ + \\text{Cl}^-$\n$\\text{HNO}_3 \\rightarrow \\text{H}^+ + \\text{NO}_3^-$\n\n- Base mạnh (điện li hoàn toàn, dùng mũi tên một chiều $\\rightarrow$):\n$\\text{KOH} \\rightarrow \\text{K}^+ + \\text{OH}^-$\n$\\text{Ba(OH)}_2 \\rightarrow \\text{Ba}^{2+} + 2\\text{OH}^-$\n\n- Base yếu (điện li không hoàn toàn, dùng mũi tên thuận nghịch $\\rightleftharpoons$):\n$\\text{Cu(OH)}_2 \\rightleftharpoons \\text{Cu}^{2+} + 2\\text{OH}^-$\n\n- Muối (chất điện li mạnh, phân li hoàn toàn thành ion):\n$\\text{KNO}_3 \\rightarrow \\text{K}^+ + \\text{NO}_3^-$\n$\\text{Na}_2\\text{CO}_3 \\rightarrow 2\\text{Na}^+ + \\text{CO}_3^{2-}$\n$\\text{FeCl}_3 \\rightarrow \\text{Fe}^{3+} + 3\\text{Cl}^-$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Chất điện li mạnh (acid mạnh, base mạnh, hầu hết các muối) điện li hoàn toàn biểu diễn bằng mũi tên một chiều $\\rightarrow$. Chất điện li yếu (acid yếu, base không tan/yếu) điện li một phần biểu diễn bằng mũi tên thuận nghịch $\\rightleftharpoons$.",
+      "final_answer": "$a)$ Acid yếu: $\\text{HCOOH} \\rightleftharpoons \\text{H}^+ + \\text{HCOO}^-$, $\\text{HCN} \\rightleftharpoons \\text{H}^+ + \\text{CN}^-$; $b)$ Acid mạnh: $\\text{HCl} \\rightarrow \\text{H}^+ + \\text{Cl}^-$, $\\text{HNO}_3 \\rightarrow \\text{H}^+ + \\text{NO}_3^-$; $c)$ Base: $\\text{KOH} \\rightarrow \\text{K}^+ + \\text{OH}^-$, $\\text{Ba(OH)}_2 \\rightarrow \\text{Ba}^{2+} + 2\\text{OH}^-$, $\\text{Cu(OH)}_2 \\rightleftharpoons \\text{Cu}^{2+} + 2\\text{OH}^-$; $d)$ Muối: $\\text{KNO}_3 \\rightarrow \\text{K}^+ + \\text{NO}_3^-$, $\\text{Na}_2\\text{CO}_3 \\rightarrow 2\\text{Na}^+ + \\text{CO}_3^{2-}$, $\\text{FeCl}_3 \\rightarrow \\text{Fe}^{3+} + 3\\text{Cl}^-$.",
+      "strategy_steps": [
+        "Bước 1: Phân loại chất điện li mạnh và chất điện li yếu.",
+        "Bước 2: Sử dụng mũi tên một chiều $\\rightarrow$ cho chất điện li mạnh và mũi tên hai chiều $\\rightleftharpoons$ cho chất điện li yếu.",
+        "Bước 3: Viết đúng điện tích và hệ số tỉ lượng của các cation và anion tương ứng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Viết phương trình điện li theo bản chất chất điện li",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phương trình điện li của các acid",
+              "expected_outcome": "Dùng đúng mũi tên $\\rightleftharpoons$ cho $\\text{HCOOH}, \\text{HCN}$ và mũi tên $\\rightarrow$ cho $\\text{HCl}, \\text{HNO}_3$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Phương trình điện li của các base",
+              "expected_outcome": "Dùng đúng mũi tên $\\rightarrow$ cho $\\text{KOH}, \\text{Ba(OH)}_2$ và mũi tên $\\rightleftharpoons$ cho $\\text{Cu(OH)}_2$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Phương trình điện li của các muối",
+              "expected_outcome": "Dùng mũi tên $\\rightarrow$ và cân bằng đúng số lượng ion cho $\\text{KNO}_3, \\text{Na}_2\\text{CO}_3, \\text{FeCl}_3$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Dùng nhầm mũi tên một chiều $\\rightarrow$ cho chất điện li yếu (HCOOH, HCN, Cu(OH)2).",
+        "Viết sai điện tích ion (ví dụ viết $\\text{Ba}^+$ thay vì $\\text{Ba}^{2+}$, $\\text{Fe}^{2+}$ thay vì $\\text{Fe}^{3+}$)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B02_007",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 2: Cân bằng trong dung dịch nước",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-2-7-trang-10-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "thuyết Bronsted-Lowry",
+        "acid base Bronsted",
+        "cho nhận proton",
+        "cặp acid-base liên hợp"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 2: Cân bằng trong dung dịch nước. Dạng bài tự luận xác định acid và base theo thuyết Brønsted-Lowry cho cả chiều thuận và chiều nghịch trong 4 phản ứng cân bằng proton."
+    },
+    "raw_data": {
+      "raw_problem": "Dựa vào thuyết acid-base của Brønsted-Lowry, hãy xác định acid, base trong các phản ứng sau:\na) $\\text{HCOOH} + \\text{H}_2\\text{O} \\rightleftharpoons \\text{HCOO}^- + \\text{H}_3\\text{O}^+$\nb) $\\text{HCN} + \\text{H}_2\\text{O} \\rightleftharpoons \\text{CN}^- + \\text{H}_3\\text{O}^+$\nc) $\\text{S}^{2-} + \\text{H}_2\\text{O} \\rightleftharpoons \\text{HS}^- + \\text{OH}^-$\nd) $(\\text{CH}_3)_2\\text{NH} + \\text{H}_2\\text{O} \\rightleftharpoons (\\text{CH}_3)_2\\text{NH}_2^+ + \\text{OH}^-$",
+      "official_solution": "Theo thuyết Brønsted-Lowry: Acid là chất nhường $\\text{H}^+$ (proton), base là chất nhận $\\text{H}^+$.\na) $\\text{HCOOH} + \\text{H}_2\\text{O} \\rightleftharpoons \\text{HCOO}^- + \\text{H}_3\\text{O}^+$:\n- Chiều thuận: $\\text{HCOOH}$ nhường $\\text{H}^+$ cho $\\text{H}_2\\text{O}$ nên $\\text{HCOOH}$ là acid, $\\text{H}_2\\text{O}$ là base.\n- Chiều nghịch: $\\text{H}_3\\text{O}^+$ nhường $\\text{H}^+$ cho $\\text{HCOO}^-$ nên $\\text{H}_3\\text{O}^+$ là acid, $\\text{HCOO}^-$ là base.\n\nb) $\\text{HCN} + \\text{H}_2\\text{O} \\rightleftharpoons \\text{CN}^- + \\text{H}_3\\text{O}^+$:\n- Chiều thuận: $\\text{HCN}$ nhường $\\text{H}^+$ cho $\\text{H}_2\\text{O}$ nên $\\text{HCN}$ là acid, $\\text{H}_2\\text{O}$ là base.\n- Chiều nghịch: $\\text{H}_3\\text{O}^+$ nhường $\\text{H}^+$ cho $\\text{CN}^-$ nên $\\text{H}_3\\text{O}^+$ là acid, $\\text{CN}^-$ là base.\n\nc) $\\text{S}^{2-} + \\text{H}_2\\text{O} \\rightleftharpoons \\text{HS}^- + \\text{OH}^+$:\n- Chiều thuận: $\\text{H}_2\\text{O}$ nhường $\\text{H}^+$ cho $\\text{S}^{2-}$ nên $\\text{H}_2\\text{O}$ là acid, $\\text{S}^{2-}$ là base.\n- Chiều nghịch: $\\text{HS}^-$ nhường $\\text{H}^+$ cho $\\text{OH}^-$ nên $\\text{HS}^-$ là acid, $\\text{OH}^-$ là base.\n\nd) $(\\text{CH}_3)_2\\text{NH} + \\text{H}_2\\text{O} \\rightleftharpoons (\\text{CH}_3)_2\\text{NH}_2^+ + \\text{OH}^-$:\n- Chiều thuận: $\\text{H}_2\\text{O}$ nhường $\\text{H}^+$ cho $(\\text{CH}_3)_2\\text{NH}$ nên $\\text{H}_2\\text{O}$ là acid, $(\\text{CH}_3)_2\\text{NH}$ là base.\n- Chiều nghịch: $(\\text{CH}_3)_2\\text{NH}_2^+$ nhường $\\text{H}^+$ cho $\\text{OH}^-$ nên $(\\text{CH}_3)_2\\text{NH}_2^+$ là acid, $\\text{OH}^-$ là base."
+    },
+    "distilled_rubric": {
+      "core_concept": "Thuyết Brønsted-Lowry: Acid là chất cho proton ($\\text{H}^+$), Base là chất nhận proton ($\\text{H}^+$). Trong phản ứng thuận nghịch, mỗi vế đều gồm một acid và một base.",
+      "final_answer": "$a)$ Thuận: $\\text{HCOOH}$ (acid), $\\text{H}_2\\text{O}$ (base); Nghịch: $\\text{H}_3\\text{O}^+$ (acid), $\\text{HCOO}^-$ (base); $b)$ Thuận: $\\text{HCN}$ (acid), $\\text{H}_2\\text{O}$ (base); Nghịch: $\\text{H}_3\\text{O}^+$ (acid), $\\text{CN}^-$ (base); $c)$ Thuận: $\\text{H}_2\\text{O}$ (acid), $\\text{S}^{2-}$ (base); Nghịch: $\\text{HS}^-$ (acid), $\\text{OH}^-$ (base); $d)$ Thuận: $\\text{H}_2\\text{O}$ (acid), $(\\text{CH}_3)_2\\text{NH}$ (base); Nghịch: $(\\text{CH}_3)_2\\text{NH}_2^+$ (acid), $\\text{OH}^-$ (base).",
+      "strategy_steps": [
+        "Bước 1: Nêu định nghĩa acid (cho H+) và base (nhận H+) theo thuyết Brønsted-Lowry.",
+        "Bước 2: Xét sự cho - nhận proton giữa các chất ở vế trái trong chiều phản ứng thuận.",
+        "Bước 3: Xét sự cho - nhận proton giữa các chất ở vế phải trong chiều phản ứng nghịch."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xác định vai trò cho nhận proton theo cặp liên hợp",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra phản ứng a",
+              "expected_outcome": "Chiều thuận: HCOOH (acid), H2O (base); Chiều nghịch: H3O+ (acid), HCOO- (base).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra phản ứng b",
+              "expected_outcome": "Chiều thuận: HCN (acid), H2O (base); Chiều nghịch: H3O+ (acid), CN- (base).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra phản ứng c",
+              "expected_outcome": "Chiều thuận: H2O (acid), S2- (base); Chiều nghịch: HS- (acid), OH- (base).",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra phản ứng d",
+              "expected_outcome": "Chiều thuận: H2O (acid), (CH3)2NH (base); Chiều nghịch: (CH3)2NH2+ (acid), OH- (base).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ xác định acid/base ở vế trái (chiều thuận) mà bỏ quên vế phải (chiều nghịch).",
+        "Nhầm lẫn vai trò của H2O: trong phản ứng a, b H2O đóng vai trò là base, nhưng trong phản ứng c, d H2O lại là acid (tính chất lưỡng tính)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B02_008",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 2: Cân bằng trong dung dịch nước",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-2-8-trang-11-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "tính pH sau pha loãng",
+        "dung dịch HCl 1M",
+        "dung dịch NaOH 1M",
+        "pha loãng 10 lần"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 2: Cân bằng trong dung dịch nước. Dạng bài tự luận tính giá trị pH sau khi pha loãng 10 mL dung dịch acid mạnh HCl 1 M và 10 mL dung dịch base mạnh NaOH 1 M thành 100 mL."
+    },
+    "raw_data": {
+      "raw_problem": "Cho dung dịch $\\text{HCl}\\ 1\\ \\text{M}$ (dung dịch A) và dung dịch $\\text{NaOH}\\ 1\\ \\text{M}$ (dung dịch B).\na) Lấy $10\\ \\text{mL}$ dung dịch A, thêm nước để được $100\\ \\text{mL}$. Tính pH của dung dịch sau khi pha loãng.\nb) Lấy $10\\ \\text{mL}$ dung dịch B, thêm nước để được $100\\ \\text{mL}$. Tính pH của dung dịch sau khi pha loãng.",
+      "official_solution": "a) Số mol $\\text{HCl}$ lấy ra: $n_{\\text{HCl}} = 10 \\cdot 10^{-3} \\cdot 1 = 0,01\\ \\text{mol}$.\nNồng độ của dung dịch A sau khi pha loãng thành $100\\ \\text{mL}$ là:\n$C_M = \\frac{0,01}{100 \\cdot 10^{-3}} = 0,1\\ \\text{M}$\n$\\text{HCl}$ là acid mạnh điện li hoàn toàn: $[\\text{H}^+] = C_M = 0,1\\ \\text{M} = 10^{-1}\\ \\text{M}$\n$\\Rightarrow \\text{pH} = -\\log[\\text{H}^+] = -\\log(0,1) = 1,0$.\n\nb) Số mol $\\text{NaOH}$ lấy ra: $n_{\\text{NaOH}} = 10 \\cdot 10^{-3} \\cdot 1 = 0,01\\ \\text{mol}$.\nNồng độ của dung dịch B sau khi pha loãng thành $100\\ \\text{mL}$ là:\n$C_M = \\frac{0,01}{100 \\cdot 10^{-3}} = 0,1\\ \\text{M}$\n$\\text{NaOH}$ là base mạnh điện li hoàn toàn: $[\\text{OH}^-] = 0,1\\ \\text{M} = 10^{-1}\\ \\text{M}$\n$\\Rightarrow [\\text{H}^+] = \\frac{10^{-14}}{[\\text{OH}^-]} = \\frac{10^{-14}}{10^{-1}} = 10^{-13}\\ \\text{M}$\n$\\Rightarrow \\text{pH} = -\\log(10^{-13}) = 13,0$ (hoặc $\\text{pOH} = 1 \\Rightarrow \\text{pH} = 14 - 1 = 13,0$)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức pha loãng dung dịch $C_1 V_1 = C_2 V_2$; tính pH dung dịch acid mạnh $\\text{pH} = -\\log[\\text{H}^+]$ và base mạnh $\\text{pH} = 14 + \\log[\\text{OH}^-]$.",
+      "final_answer": "$a)$ $\\text{pH} = 1,0$; $b)$ $\\text{pH} = 13,0$.",
+      "strategy_steps": [
+        "Bước 1: Tính nồng độ dung dịch HCl sau khi pha loãng 10 lần, suy ra [H+] và tính pH (ý a).",
+        "Bước 2: Tính nồng độ dung dịch NaOH sau khi pha loãng 10 lần, suy ra [OH-].",
+        "Bước 3: Từ [OH-] suy ra [H+] hoặc pOH để tính giá trị pH của dung dịch base (ý b)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính pH qua nồng độ mol sau pha loãng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính pH dung dịch acid sau pha loãng (ý a)",
+              "expected_outcome": "Tính được $[\\text{H}^+] = 0,1\\ \\text{M} \\Rightarrow \\text{pH} = 1,0$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính pH dung dịch base sau pha loãng (ý b)",
+              "expected_outcome": "Tính được $[\\text{OH}^-] = 0,1\\ \\text{M} \\Rightarrow [\\text{H}^+] = 10^{-13}\\ \\text{M} \\Rightarrow \\text{pH} = 13,0$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính nhầm pH của dung dịch NaOH: tính $\\text{pOH} = 1$ rồi quên lấy $14 - \\text{pOH}$ mà kết luận pH = 1.",
+        "Nhầm lẫn thể tích sau pha loãng là $100 + 10 = 110\\ \\text{mL}$ thay vì đề bài cho 'thêm nước để được $100\\ \\text{mL}$'."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B02_009",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 2: Cân bằng trong dung dịch nước",
+      "difficulty_level": "Nhận biết",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-2-9-trang-11-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "baking soda",
+        "pH = 8,3",
+        "môi trường base",
+        "nồng độ ion H+"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 2: Cân bằng trong dung dịch nước. Dạng bài tự luận xác định môi trường của dung dịch baking soda có pH = 8,3 và tính nồng độ ion H+."
+    },
+    "raw_data": {
+      "raw_problem": "Một dung dịch baking soda có pH = 8,3.\na) Môi trường của dung dịch trên là acid, base hay trung tính?\nb) Tính nồng độ ion $\\text{H}^+$ của dung dịch trên.",
+      "official_solution": "a) Vì dung dịch có $\\text{pH} = 8,3 > 7$ nên môi trường của dung dịch là môi trường base.\nb) Nồng độ ion $\\text{H}^+$ của dung dịch là:\n$[\\text{H}^+] = 10^{-\\text{pH}} = 10^{-8,3}\\ \\text{M} \\approx 5,01 \\cdot 10^{-9}\\ \\text{mol/L}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Dung dịch có pH > 7 có môi trường base; nồng độ ion hydrogen tính theo công thức $[\\text{H}^+] = 10^{-\\text{pH}}$.",
+      "final_answer": "$a)$ Môi trường base (do $\\text{pH} = 8,3 > 7$); $b)$ $[\\text{H}^+] = 10^{-8,3}\\ \\text{M}$ (hoặc $\\approx 5,01 \\cdot 10^{-9}\\ \\text{M}$).",
+      "strategy_steps": [
+        "Bước 1: So sánh giá trị pH với 7 để kết luận môi trường dung dịch (ý a).",
+        "Bước 2: Áp dụng công thức $[\\text{H}^+] = 10^{-\\text{pH}}$ để tính nồng độ ion H+ (ý b)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đánh giá môi trường và tính nồng độ ion qua pH",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định môi trường (ý a)",
+              "expected_outcome": "Khẳng định môi trường base vì $\\text{pH} = 8,3 > 7$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính nồng độ H+ (ý b)",
+              "expected_outcome": "$[\\text{H}^+] = 10^{-8,3}\\ \\text{M}$ (xấp xỉ $5,01 \\cdot 10^{-9}\\ \\text{M}$).",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn thang pH: tưởng pH > 7 là môi trường acid.",
+        "Viết công thức tính nồng độ sai thành $[\\text{H}^+] = -\\log(8,3)$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B02_010",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 2: Cân bằng trong dung dịch nước",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-2-10-trang-11-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "aspirin",
+        "acetylsalicylic acid",
+        "pH = 2,8",
+        "tính [H+] và [OH-]"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 2: Cân bằng trong dung dịch nước. Dạng bài tự luận tính nồng độ ion H+ và ion OH- của dung dịch thuốc aspirin có giá trị pH = 2,8."
+    },
+    "raw_data": {
+      "raw_problem": "Aspirin là một loại thuốc có thành phần chính là acetylsalicylic acid. Nếu hoà tan thuốc này vào nước, người ta xác định được pH của dung dịch tạo thành là 2,8. Tính nồng độ $\\text{H}^+$ và nồng độ $\\text{OH}^-$ của dung dịch tạo thành.",
+      "official_solution": "Ta có: $\\text{pH} = -\\log[\\text{H}^+] \\Rightarrow [\\text{H}^+] = 10^{-\\text{pH}}$.\n- Nồng độ của ion $\\text{H}^+$ trong dung dịch là:\n$[\\text{H}^+] = 10^{-2,8}\\ \\text{M} \\approx 1,58 \\cdot 10^{-3}\\ \\text{mol/L}$.\n- Nồng độ của ion $\\text{OH}^-$ trong dung dịch là:\n$[\\text{OH}^-] = \\frac{10^{-14}}{[\\text{H}^+]} = \\frac{10^{-14}}{10^{-2,8}} = 10^{-11,2}\\ \\text{M} \\approx 6,31 \\cdot 10^{-12}\\ \\text{mol/L}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tính nồng độ qua pH: $[\\text{H}^+] = 10^{-\\text{pH}}$ và tích số ion của nước $[\\text{H}^+][\\text{OH}^-] = 10^{-14} \\Rightarrow [\\text{OH}^-] = \\frac{10^{-14}}{[\\text{H}^+]}$.",
+      "final_answer": "$[\\text{H}^+] = 10^{-2,8}\\ \\text{M}$ ($\\approx 1,58 \\cdot 10^{-3}\\ \\text{M}$); $[\\text{OH}^-] = 10^{-11,2}\\ \\text{M}$ ($\\approx 6,31 \\cdot 10^{-12}\\ \\text{M}$).",
+      "strategy_steps": [
+        "Bước 1: Tính nồng độ ion H+ theo công thức $[\\text{H}^+] = 10^{-\\text{pH}}$.",
+        "Bước 2: Sử dụng tích số ion của nước ở 25°C để tính nồng độ ion OH-."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng định nghĩa pH và tích số ion của nước",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính nồng độ H+",
+              "expected_outcome": "$[\\text{H}^+] = 10^{-2,8}\\ \\text{M} \\approx 1,58 \\cdot 10^{-3}\\ \\text{M}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính nồng độ OH-",
+              "expected_outcome": "$[\\text{OH}^-] = \\frac{10^{-14}}{10^{-2,8}} = 10^{-11,2}\\ \\text{M} \\approx 6,31 \\cdot 10^{-12}\\ \\text{M}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Lấy nhầm $[\\text{OH}^-] = 10^{-(14 - 2,8)} = 10^{-11,2}$ nhưng tính sai số mũ âm.",
+        "Quên đơn vị nồng độ mol/L (M)."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B02_011",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 2: Cân bằng trong dung dịch nước",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-2-11-trang-11-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuẩn độ nước vôi trong",
+        "CaO hòa tan",
+        "Ca(OH)2",
+        "chuẩn độ bằng HCl",
+        "tính pH dung dịch nước vôi trong"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 2: Cân bằng trong dung dịch nước. Dạng bài tự luận tính nồng độ Ca(OH)2 trong nước vôi trong qua phép chuẩn độ bằng HCl 0,1 M, xác định khối lượng CaO ban đầu và tính pH của dung dịch."
+    },
+    "raw_data": {
+      "raw_problem": "Hoà tan hoàn toàn a gam $\\text{CaO}$ vào nước thu được $500\\ \\text{mL}$ dung dịch nước vôi trong (dung dịch A). Chuẩn độ $5\\ \\text{mL}$ dung dịch A bằng $\\text{HCl}\\ 0,1\\ \\text{M}$ thấy hết $12,1\\ \\text{mL}$.\na) Tính nồng độ $\\text{Ca(OH)}_2$ trong dung dịch nước vôi trong.\nb) Tính lượng $\\text{CaO}$ đã bị hoà tan.\nc) Tính pH của dung dịch nước vôi trong.",
+      "official_solution": "Các phương trình hoá học:\n$\\text{CaO} + \\text{H}_2\\text{O} \\rightarrow \\text{Ca(OH)}_2$\n$\\text{Ca(OH)}_2 + 2\\text{HCl} \\rightarrow \\text{CaCl}_2 + 2\\text{H}_2\\text{O}$\n\na) Số mol $\\text{HCl}$ dùng để chuẩn độ $5\\ \\text{mL}$ dung dịch A là:\n$n_{\\text{HCl}} = 12,1 \\cdot 10^{-3} \\cdot 0,1 = 12,1 \\cdot 10^{-4}\\ \\text{mol}$.\nTheo phương trình phản ứng: $n_{\\text{Ca(OH)}_2\\ (5\\ \\text{mL})} = \\frac{n_{\\text{HCl}}}{2} = \\frac{12,1 \\cdot 10^{-4}}{2} = 6,05 \\cdot 10^{-4}\\ \\text{mol}$.\nNồng độ $\\text{Ca(OH)}_2$ trong dung dịch nước vôi trong là:\n$C_{M(\\text{Ca(OH)}_2)} = \\frac{6,05 \\cdot 10^{-4}}{5 \\cdot 10^{-3}} = 0,121\\ \\text{M}$.\n\nb) Trong $500\\ \\text{mL}$ dung dịch A, số mol $\\text{Ca(OH)}_2$ là:\n$n_{\\text{Ca(OH)}_2\\ (500\\ \\text{mL})} = 0,121 \\cdot 0,5 = 6,05 \\cdot 10^{-2}\\ \\text{mol}$.\nTheo phản ứng hòa tan, số mol $\\text{CaO}$ bằng số mol $\\text{Ca(OH)}_2$:\n$n_{\\text{CaO}} = 6,05 \\cdot 10^{-2}\\ \\text{mol}$.\nKhối lượng $\\text{CaO}$ đã hòa tan là:\n$a = m_{\\text{CaO}} = 6,05 \\cdot 10^{-2} \\cdot 56 = 3,388\\ \\text{g}$.\n\nc) $\\text{Ca(OH)}_2$ là base mạnh, điện li hoàn toàn:\n$\\text{Ca(OH)}_2 \\rightarrow \\text{Ca}^{2+} + 2\\text{OH}^-$\nNồng độ ion $\\text{OH}^-$ trong dung dịch A là:\n$[\\text{OH}^-] = 2 \\cdot C_{M(\\text{Ca(OH)}_2)} = 2 \\cdot 0,121 = 0,242\\ \\text{M}$.\nTa có: $\\text{pOH} = -\\log[\\text{OH}^-] = -\\log(0,242) \\approx 0,616$.\nVậy giá trị pH của dung dịch nước vôi trong là:\n$\\text{pH} = 14 - \\text{pOH} = 14 - 0,616 = 13,384 \\approx 13,38$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng chuẩn độ acid-base: $n_{\\text{OH}^-} = n_{\\text{H}^+}$; tính lượng chất ban đầu qua nồng độ và thể tích toàn phần; tính pH dung dịch base mạnh $\\text{pH} = 14 + \\log[\\text{OH}^-]$.",
+      "final_answer": "$a)$ $C_{M(\\text{Ca(OH)}_2)} = 0,121\\ \\text{M}$; $b)$ $a = 3,388\\ \\text{g}$; $c)$ $\\text{pH} \\approx 13,38$.",
+      "strategy_steps": [
+        "Bước 1: Tính số mol HCl tiêu tốn trong phép chuẩn độ, suy ra số mol Ca(OH)2 có trong 5 mL dung dịch A và tính nồng độ mol (ý a).",
+        "Bước 2: Tính tổng số mol Ca(OH)2 trong 500 mL dung dịch A, suy ra số mol CaO phản ứng và khối lượng a gam (ý b).",
+        "Bước 3: Xác định nồng độ OH- (gấp đôi nồng độ Ca(OH)2), tính pOH và suy ra pH của dung dịch (ý c)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính toán định lượng theo phương pháp chuẩn độ thể tích",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính nồng độ Ca(OH)2 (ý a)",
+              "expected_outcome": "$n_{\\text{HCl}} = 1,21 \\cdot 10^{-3}\\ \\text{mol} \\Rightarrow n_{\\text{Ca(OH)}_2} = 6,05 \\cdot 10^{-4}\\ \\text{mol} \\Rightarrow C_M = \\frac{6,05 \\cdot 10^{-4}}{0,005} = 0,121\\ \\text{M}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính lượng CaO đã hòa tan (ý b)",
+              "expected_outcome": "Tổng $n_{\\text{Ca(OH)}_2} = 0,121 \\cdot 0,5 = 0,0605\\ \\text{mol} \\Rightarrow a = 0,0605 \\cdot 56 = 3,388\\ \\text{g}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính pH của dung dịch nước vôi trong (ý c)",
+              "expected_outcome": "$[\\text{OH}^-] = 2 \\cdot 0,121 = 0,242\\ \\text{M} \\Rightarrow \\text{pH} = 14 - (-\\log 0,242) \\approx 13,38$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên tỉ lệ phản ứng 1:2 giữa Ca(OH)2 và HCl dẫn đến tính sai gấp đôi số mol Ca(OH)2.",
+        "Nhầm lẫn giữa 5 mL đem chuẩn độ và 500 mL thể tích ban đầu của bình.",
+        "Quên nhân 2 khi tính nồng độ ion OH- từ nồng độ Ca(OH)2."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B02_012",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 2: Cân bằng trong dung dịch nước",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-2-12-trang-11-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "hàm lượng CaCO3 trong vỏ trứng",
+        "chuẩn độ ngược",
+        "HCl dư",
+        "NaOH 0,1M"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 2: Cân bằng trong dung dịch nước. Dạng bài tự luận chuẩn độ ngược: hòa tan vỏ trứng bằng dung dịch HCl dư rồi chuẩn độ lượng acid dư bằng dung dịch NaOH để xác định hàm lượng CaCO3."
+    },
+    "raw_data": {
+      "raw_problem": "Vỏ trứng có chứa calcium ở dạng $\\text{CaCO}_3$. Để xác định hàm lượng $\\text{CaCO}_3$ trong vỏ trứng, trong phòng thí nghiệm người ta có thể làm như sau:\nLấy $1,0\\ \\text{g}$ vỏ trứng khô, đã được làm sạch, hoà tan hoàn toàn trong $50\\ \\text{mL}$ dung dịch $\\text{HCl}\\ 0,4\\ \\text{M}$. Lọc dung dịch sau phản ứng thu được $50\\ \\text{mL}$ dung dịch A. Lấy $10,0\\ \\text{mL}$ dung dịch A chuẩn độ với dung dịch $\\text{NaOH}\\ 0,1\\ \\text{M}$ thấy hết $5,6\\ \\text{mL}$. Xác định hàm lượng $\\text{CaCO}_3$ trong vỏ trứng (giả thiết các tạp chất khác trong vỏ trứng không phản ứng với $\\text{HCl}$).",
+      "official_solution": "Các phương trình hoá học:\n$\\text{CaCO}_3 + 2\\text{HCl} \\rightarrow \\text{CaCl}_2 + \\text{CO}_2\\uparrow + \\text{H}_2\\text{O}$\n$\\text{HCl}_{\\text{dư}} + \\text{NaOH} \\rightarrow \\text{NaCl} + \\text{H}_2\\text{O}$\n\nSố mol $\\text{NaOH}$ dùng để chuẩn độ $10,0\\ \\text{mL}$ dung dịch A là:\n$n_{\\text{NaOH}} = 5,6 \\cdot 10^{-3} \\cdot 0,1 = 5,6 \\cdot 10^{-4}\\ \\text{mol}$.\nSuy ra số mol $\\text{HCl}$ dư trong $10,0\\ \\text{mL}$ dung dịch A là: $5,6 \\cdot 10^{-4}\\ \\text{mol}$.\n\nSố mol $\\text{HCl}$ dư trong toàn bộ $50\\ \\text{mL}$ dung dịch A là:\n$n_{\\text{HCl dư}} = 5,6 \\cdot 10^{-4} \\cdot \\frac{50}{10} = 2,8 \\cdot 10^{-3}\\ \\text{mol}$.\n\nTổng số mol $\\text{HCl}$ ban đầu đưa vào là:\n$n_{\\text{HCl ban đầu}} = 50 \\cdot 10^{-3} \\cdot 0,4 = 20 \\cdot 10^{-3}\\ \\text{mol} = 0,02\\ \\text{mol}$.\n\nSố mol $\\text{HCl}$ đã tham gia phản ứng với $\\text{CaCO}_3$ trong vỏ trứng là:\n$n_{\\text{HCl pư}} = n_{\\text{HCl ban đầu}} - n_{\\text{HCl dư}} = 20 \\cdot 10^{-3} - 2,8 \\cdot 10^{-3} = 17,2 \\cdot 10^{-3}\\ \\text{mol}$.\n\nTheo phương trình phản ứng, số mol $\\text{CaCO}_3$ có trong mẫu vỏ trứng là:\n$n_{\\text{CaCO}_3} = \\frac{n_{\\text{HCl pư}}}{2} = \\frac{17,2 \\cdot 10^{-3}}{2} = 8,6 \\cdot 10^{-3}\\ \\text{mol}$.\n\nKhối lượng $\\text{CaCO}_3$ trong $1,0\\ \\text{g}$ vỏ trứng là:\n$m_{\\text{CaCO}_3} = 8,6 \\cdot 10^{-3} \\cdot 100 = 0,86\\ \\text{g}$.\n\nHàm lượng $\\text{CaCO}_3$ trong vỏ trứng là:\n\\%\\text{CaCO}_3 = \\frac{0,86}{1,0} \\cdot 100\\% = 86\\%$.\n(Nếu tính theo hàm lượng nguyên tố calcium: \\%\\text{Ca} = \\frac{8,6 \\cdot 10^{-3} \\cdot 40}{1,0} \\cdot 100\\% = 34,4\\%)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phương pháp chuẩn độ ngược: dùng lượng dư xác định acid để hòa tan chất rắn, sau đó chuẩn độ lượng acid dư bằng base tiêu chuẩn để suy ra lượng acid đã phản ứng và hàm lượng chất cần tìm.",
+      "final_answer": "Hàm lượng $\\text{CaCO}_3$ trong vỏ trứng là $86\\%$ (hàm lượng nguyên tố $\\text{Ca}$ là $34,4\\%$).",
+      "strategy_steps": [
+        "Bước 1: Tính số mol NaOH chuẩn độ, suy ra số mol HCl dư trong 10 mL và trong toàn bộ 50 mL dung dịch A.",
+        "Bước 2: Tính số mol HCl ban đầu và số mol HCl đã phản ứng với CaCO3.",
+        "Bước 3: Dựa vào phương trình hóa học suy ra số mol và khối lượng CaCO3.",
+        "Bước 4: Tính phần trăm khối lượng CaCO3 trong 1,0 g vỏ trứng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Kỹ thuật chuẩn độ ngược acid-base",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính số mol HCl dư",
+              "expected_outcome": "$n_{\\text{HCl dư (10 mL)}} = 5,6 \\cdot 10^{-4}\\ \\text{mol} \\Rightarrow n_{\\text{HCl dư (50 mL)}} = 2,8 \\cdot 10^{-3}\\ \\text{mol}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính số mol HCl phản ứng với CaCO3",
+              "expected_outcome": "$n_{\\text{HCl pư}} = 0,02 - 2,8 \\cdot 10^{-3} = 17,2 \\cdot 10^{-3}\\ \\text{mol}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính hàm lượng CaCO3",
+              "expected_outcome": "$n_{\\text{CaCO}_3} = 8,6 \\cdot 10^{-3}\\ \\text{mol} \\Rightarrow m_{\\text{CaCO}_3} = 0,86\\ \\text{g} \\Rightarrow \\%\\text{CaCO}_3 = 86\\%$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên nhân hệ số 5 khi quy đổi từ 10 mL dung dịch chuẩn độ sang 50 mL dung dịch A.",
+        "Quên chia 2 khi tính số mol CaCO3 từ số mol HCl phản ứng."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B02_013",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 2: Cân bằng trong dung dịch nước",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-2-13-trang-11-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "Nabica",
+        "NaHCO3",
+        "trung hòa acid dạ dày",
+        "HCl 0,035M",
+        "thể tích HCl được trung hòa"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 2: Cân bằng trong dung dịch nước. Dạng bài tự luận viết phương trình phản ứng của thuốc Nabica (NaHCO3) trung hòa acid HCl dạ dày và tính thể tích dung dịch HCl 0,035 M được trung hòa bởi 0,588 g NaHCO3."
+    },
+    "raw_data": {
+      "raw_problem": "Nabica là một loại thuốc có thành phần chính là $\\text{NaHCO}_3$, được dùng để trung hoà bớt lượng acid $\\text{HCl}$ dư trong dạ dày.\na) Viết phương trình hoá học của phản ứng trung hoà trên.\nb) Giả thiết nồng độ dung dịch $\\text{HCl}$ trong dạ dày là $0,035\\ \\text{M}$, tính thể tích dung dịch $\\text{HCl}$ được trung hoà khi bệnh nhân uống $0,588\\ \\text{g}$ bột $\\text{NaHCO}_3$.",
+      "official_solution": "a) Phương trình hoá học của phản ứng trung hoà:\n$\\text{NaHCO}_3 + \\text{HCl} \\rightarrow \\text{NaCl} + \\text{H}_2\\text{O} + \\text{CO}_2\\uparrow$\n\nb) Số mol $\\text{NaHCO}_3$ trong $0,588\\ \\text{g}$ thuốc là:\n$n_{\\text{NaHCO}_3} = \\frac{0,588}{84} = 7 \\cdot 10^{-3}\\ \\text{mol} = 0,007\\ \\text{mol}$.\nTheo phương trình phản ứng, số mol $\\text{HCl}$ được trung hoà là:\n$n_{\\text{HCl}} = n_{\\text{NaHCO}_3} = 7 \\cdot 10^{-3}\\ \\text{mol}$.\nThể tích dung dịch $\\text{HCl}\\ 0,035\\ \\text{M}$ được trung hoà là:\n$V_{\\text{dd HCl}} = \\frac{n_{\\text{HCl}}}{C_M} = \\frac{7 \\cdot 10^{-3}}{0,035} = 0,2\\ \\text{lít} = 200\\ \\text{mL}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Phản ứng giữa muối hydrogencarbonate và acid clohydric: $\\text{HCO}_3^- + \\text{H}^+ \\rightarrow \\text{H}_2\\text{O} + \\text{CO}_2$; tính thể tích dung dịch theo công thức $V = n / C_M$.",
+      "final_answer": "$a)$ $\\text{NaHCO}_3 + \\text{HCl} \\rightarrow \\text{NaCl} + \\text{CO}_2\\uparrow + \\text{H}_2\\text{O}$; $b)$ $V = 200\\ \\text{mL}$ (hoặc $0,2\\ \\text{lít}$).",
+      "strategy_steps": [
+        "Bước 1: Viết đúng phương trình phản ứng hoá học giữa NaHCO3 và HCl (ý a).",
+        "Bước 2: Tính số mol NaHCO3 từ khối lượng 0,588 g và phân tử khối (84 g/mol).",
+        "Bước 3: Dựa vào tỉ lệ mol 1:1 tính số mol HCl được trung hòa và tính thể tích dung dịch HCl 0,035 M (ý b)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính toán lượng chất theo phương trình phản ứng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Phương trình phản ứng trung hòa (ý a)",
+              "expected_outcome": "Viết đúng: $\\text{NaHCO}_3 + \\text{HCl} \\rightarrow \\text{NaCl} + \\text{CO}_2\\uparrow + \\text{H}_2\\text{O}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính thể tích dung dịch HCl (ý b)",
+              "expected_outcome": "$n_{\\text{NaHCO}_3} = 7 \\cdot 10^{-3}\\ \\text{mol} \\Rightarrow n_{\\text{HCl}} = 7 \\cdot 10^{-3}\\ \\text{mol} \\Rightarrow V = \\frac{7 \\cdot 10^{-3}}{0,035} = 0,2\\ \\text{lít} = 200\\ \\text{mL}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Tính sai khối lượng mol của NaHCO3 (84 g/mol).",
+        "Nhầm lẫn công thức tính thể tích: lấy $n \\times C_M$ thay vì $n / C_M$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "HOAHOC_11_SBT_C01_B02_014",
+    "metadata": {
+      "subject": "Hóa học",
+      "grade": 11,
+      "topic": "Chương 1: Cân bằng hoá học",
+      "sub_topic": "Bài 2: Cân bằng trong dung dịch nước",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://vietjack.com/sbt-hoa-hoc-11-kn/bai-2-14-trang-12-sbt-hoa-hoc-lop-11.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "chuẩn độ NH3",
+        "HCl dư",
+        "NaOH 0,1M",
+        "tính nồng độ NH3 ban đầu"
+      ],
+      "embedding_text": "Môn: Hóa học 11. Bài 2: Cân bằng trong dung dịch nước. Dạng bài tự luận tính nồng độ ban đầu của dung dịch NH3 bằng phương pháp chuẩn độ lượng HCl dư với dung dịch NaOH chuẩn."
+    },
+    "raw_data": {
+      "raw_problem": "Một học sinh thực hiện thí nghiệm sau: Lấy $10\\ \\text{mL}$ dung dịch $\\text{HCl}\\ 0,2\\ \\text{M}$ cho vào $5\\ \\text{mL}$ dung dịch $\\text{NH}_3$ thu được dung dịch A. Chuẩn độ lượng $\\text{HCl}$ dư trong dung dịch A bằng dung dịch $\\text{NaOH}\\ 0,1\\ \\text{M}$ thấy phản ứng hết $10,2\\ \\text{mL}$. Tính nồng độ của dung dịch $\\text{NH}_3$ ban đầu.",
+      "official_solution": "Các phương trình hoá học:\n$\\text{NH}_3 + \\text{HCl} \\rightarrow \\text{NH}_4\\text{Cl}$\n$\\text{HCl}_{\\text{dư}} + \\text{NaOH} \\rightarrow \\text{NaCl} + \\text{H}_2\\text{O}$\n\nSố mol $\\text{HCl}$ ban đầu là:\n$n_{\\text{HCl bđ}} = 10 \\cdot 10^{-3} \\cdot 0,2 = 2 \\cdot 10^{-3}\\ \\text{mol}$.\n\nSố mol $\\text{NaOH}$ phản ứng với $\\text{HCl}$ dư:\n$n_{\\text{NaOH}} = 10,2 \\cdot 10^{-3} \\cdot 0,1 = 1,02 \\cdot 10^{-3}\\ \\text{mol}$.\nSuy ra số mol $\\text{HCl}$ dư trong dung dịch A là: $n_{\\text{HCl dư}} = 1,02 \\cdot 10^{-3}\\ \\text{mol}$.\n\nSố mol $\\text{HCl}$ đã phản ứng với $\\text{NH}_3$ là:\n$n_{\\text{HCl pư}} = n_{\\text{HCl bđ}} - n_{\\text{HCl dư}} = 2 \\cdot 10^{-3} - 1,02 \\cdot 10^{-3} = 0,98 \\cdot 10^{-3}\\ \\text{mol}$.\n\nTheo phương trình phản ứng, số mol $\\text{NH}_3$ trong $5\\ \\text{mL}$ dung dịch ban đầu là:\n$n_{\\text{NH}_3} = n_{\\text{HCl pư}} = 0,98 \\cdot 10^{-3}\\ \\text{mol}$.\n\nNồng độ của dung dịch $\\text{NH}_3$ ban đầu là:\n$C_{M(\\text{NH}_3)} = \\frac{n_{\\text{NH}_3}}{V_{\\text{dd}}} = \\frac{0,98 \\cdot 10^{-3}}{5 \\cdot 10^{-3}} = 0,196\\ \\text{M}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chuẩn độ ngược: lượng acid phản ứng bằng lượng acid ban đầu trừ lượng acid dư được xác định qua chuẩn độ bằng base mạnh: $n_{\\text{NH}_3} = n_{\\text{HCl bđ}} - n_{\\text{NaOH}}$.",
+      "final_answer": "Nồng độ của dung dịch $\\text{NH}_3$ ban đầu là $0,196\\ \\text{M}$.",
+      "strategy_steps": [
+        "Bước 1: Tính số mol HCl ban đầu đưa vào phản ứng.",
+        "Bước 2: Tính số mol NaOH dùng chuẩn độ, suy ra số mol HCl còn dư.",
+        "Bước 3: Lấy số mol HCl ban đầu trừ số mol HCl dư để được số mol NH3 đã phản ứng.",
+        "Bước 4: Chia số mol NH3 cho thể tích 5 mL để tìm nồng độ mol của dung dịch NH3 ban đầu."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Xác định nồng độ bằng phương pháp chuẩn độ ngược",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính số mol HCl ban đầu và HCl dư",
+              "expected_outcome": "$n_{\\text{HCl bđ}} = 2 \\cdot 10^{-3}\\ \\text{mol}$; $n_{\\text{HCl dư}} = n_{\\text{NaOH}} = 1,02 \\cdot 10^{-3}\\ \\text{mol}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính số mol NH3",
+              "expected_outcome": "$n_{\\text{NH}_3} = 2 \\cdot 10^{-3} - 1,02 \\cdot 10^{-3} = 0,98 \\cdot 10^{-3}\\ \\text{mol}$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính nồng độ NH3 ban đầu",
+              "expected_outcome": "$C_{M(\\text{NH}_3)} = \\frac{0,98 \\cdot 10^{-3}}{5 \\cdot 10^{-3}} = 0,196\\ \\text{M}$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên trừ lượng HCl dư, lấy toàn bộ $2 \\cdot 10^{-3}\\ \\text{mol}$ chia cho 5 mL.",
+        "Lấy thể tích dung dịch sau khi trộn (15 mL) thay vì 5 mL dung dịch NH3 ban đầu để tính nồng độ."
+      ]
+    }
+  }
+]

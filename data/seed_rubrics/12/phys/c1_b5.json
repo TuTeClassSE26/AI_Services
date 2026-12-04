@@ -1,0 +1,495 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 5: Nhiệt nóng chảy riêng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-5-1-trang-15-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt độ",
+        "nhiệt dung riêng",
+        "nhiệt nóng chảy riêng"
+      ],
+      "embedding_text": "Khi đo nhiệt độ của một chất đang nóng chảy, ta không thể xác định được nhiệt dung riêng hay nhiệt nóng chảy riêng của chất đó."
+    },
+    "raw_data": {
+      "raw_problem": "Khi đo nhiệt độ của một chất đang nóng chảy,",
+      "options": {
+        "A": "ta có thể xác định nhiệt dung riêng của chất đó.",
+        "B": "ta có thể xác định nhiệt nóng chảy riêng của chất đó.",
+        "C": "ta có thể xác định được cả nhiệt dung riêng và nhiệt nóng chảy riêng của chất đó.",
+        "D": "ta không thể xác định được nhiệt dung riêng hay nhiệt nóng chảy riêng của chất đó."
+      },
+      "official_solution": "Đáp án đúng là D. Khi đo nhiệt độ của một chất đang nóng chảy, ta không thể xác định được nhiệt dung riêng hay nhiệt nóng chảy riêng của chất đó."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt độ và các đại lượng liên quan đến nhiệt",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: ta không thể xác định được nhiệt dung riêng hay nhiệt nóng chảy riêng của chất đó.",
+      "explanation": "Khi chất đang nóng chảy, nhiệt độ của nó không thay đổi cho đến khi quá trình nóng chảy hoàn tất, do đó không thể xác định được nhiệt dung riêng hay nhiệt nóng chảy riêng.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa nhiệt dung riêng và nhiệt nóng chảy riêng."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B05_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 5: Nhiệt nóng chảy riêng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-5-2-trang-16-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt nóng chảy riêng",
+        "thí nghiệm",
+        "trạng thái rắn",
+        "trạng thái lỏng"
+      ],
+      "embedding_text": "Một bạn học sinh làm thí nghiệm với đầy đủ thiết bị để xác định được nhiệt nóng chảy riêng của một chất khi đã biết nhiệt dung riêng của chất đó trong trạng thái rắn và trạng thái lỏng."
+    },
+    "raw_data": {
+      "raw_problem": "Một bạn học sinh làm thí nghiệm với đầy đủ thiết bị để xác định được nhiệt nóng chảy riêng của một chất khi đã biết nhiệt dung riêng của chất đó trong trạng thái rắn và trạng thái lỏng. Hãy chỉ ra phương án thí nghiệm sai trong các phương án sau:",
+      "options": {
+        "A": "Bắt đầu thí nghiệm từ khi chất đó đang ở trạng thái rắn và kết thúc khi chất đó đã ở trạng thái lỏng.",
+        "B": "Thực hiện thí nghiệm từ khi chất đó bắt đầu đạt đến nhiệt độ nóng chảy nhưng chưa nóng chảy và kết thúc khi nóng chảy hoàn toàn và vẫn đang ở nhiệt độ nóng chảy.",
+        "C": "Bắt đầu thí nghiệm từ khi chất đó đang ở trạng thái rắn và kết thúc khi đã thấy đã có sự nóng chảy của chất đó.",
+        "D": "Thực hiện thí nghiệm từ khi chất bắt đầu đạt đến nhiệt độ nóng chảy nhưng chưa nóng chảy và kết thúc đo khi chất đó đã hoàn toàn ở trạng thái lỏng."
+      },
+      "official_solution": "Đáp án đúng là C. C – sai vì khi bắt đầu nóng chảy thì chưa thể xác định được nhiệt độ chính xác trong quá trình nóng chảy là bao nhiêu, và quá trình nóng chảy có xảy ra hoàn toàn hay không."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt nóng chảy riêng",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: Bắt đầu thí nghiệm từ khi chất đó đang ở trạng thái rắn và kết thúc khi đã thấy đã có sự nóng chảy của chất đó.",
+      "explanation": "C – sai vì khi bắt đầu nóng chảy thì chưa thể xác định được nhiệt độ chính xác trong quá trình nóng chảy là bao nhiêu, và quá trình nóng chảy có xảy ra hoàn toàn hay không.",
+      "common_pitfalls": [
+        "Không hiểu rõ quy trình thí nghiệm",
+        "Nhầm lẫn giữa trạng thái rắn và lỏng"
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B05_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 5: Nhiệt nóng chảy riêng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-5-3-trang-16-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt độ",
+        "nhiệt nóng chảy",
+        "nước đá",
+        "thí nghiệm"
+      ],
+      "embedding_text": "Trong nhiều bài toán và thí nghiệm nghiên cứu về nhiệt, nhiệt lượng,... người ta hay chọn mốc đo là 0 °C vì"
+    },
+    "raw_data": {
+      "raw_problem": "Trong nhiều bài toán và thí nghiệm nghiên cứu về nhiệt, nhiệt lượng,... người ta hay chọn mốc đo là 0 °C vì",
+      "options": {
+        "A": "0 °C là nhiệt độ chuẩn được các nhà khoa học công nhận.",
+        "B": "0 °C là nhiệt độ của nước đá đang tan và nhiệt nóng chảy riêng của nước đá khá lớn nên việc tạo ra và duy trì môi trường thực nghiệm tại 0 °C rất thuận lợi cho các thí nghiệm.",
+        "C": "0 °C là nhiệt độ trong môi trường ngăn đá của tủ lạnh (hoặc tủ đông) nên việc chọn mốc đo tại 0 °C rất thuận lợi cho các thí nghiệm.",
+        "D": "0 °C là nhiệt độ dễ tính toán."
+      },
+      "official_solution": "Đáp án đúng là B. Trong nhiều bài toán và thí nghiệm nghiên cứu về nhiệt, nhiệt lượng,... người ta hay chọn mốc đo là 0 °C vì 0 °C là nhiệt độ của nước đá đang tan và nhiệt nóng chảy riêng của nước đá khá lớn nên việc tạo ra và duy trì môi trường thực nghiệm tại 0 °C rất thuận lợi cho các thí nghiệm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt độ và nhiệt nóng chảy riêng của nước đá",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: 0 °C là nhiệt độ của nước đá đang tan và nhiệt nóng chảy riêng của nước đá khá lớn nên việc tạo ra và duy trì môi trường thực nghiệm tại 0 °C rất thuận lợi cho các thí nghiệm.",
+      "explanation": "Đáp án B đúng vì 0 °C là nhiệt độ của nước đá đang tan, điều này giúp cho việc thực hiện các thí nghiệm liên quan đến nhiệt độ và nhiệt lượng trở nên thuận lợi hơn.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa các lý do khác nhau cho việc chọn 0 °C làm mốc đo."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B05_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 5: Nhiệt nóng chảy riêng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-5-4-trang-16-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt nóng chảy riêng",
+        "nhiệt lượng",
+        "chất"
+      ],
+      "embedding_text": "Nhiệt nóng chảy riêng của một chất là nhiệt lượng cần cung cấp để 1 kg chất đó"
+    },
+    "raw_data": {
+      "raw_problem": "Nhiệt nóng chảy riêng của một chất là nhiệt lượng cần cung cấp để 1 kg chất đó",
+      "options": {
+        "A": "nóng chảy hoàn toàn ở nhiệt độ nóng chảy.",
+        "B": "nóng chảy hoàn toàn ở nhiệt độ sôi.",
+        "C": "nóng chảy hoàn toàn.",
+        "D": "tính từ nhiệt độ mà chất đó bắt đầu nóng chảy tới nhiệt độ mà chất đó nóng chảy hoàn toàn."
+      },
+      "official_solution": "Đáp án đúng là A. Nhiệt nóng chảy riêng của một chất là nhiệt lượng cần cung cấp để 1 kg chất đó nóng chảy hoàn toàn ở nhiệt độ nóng chảy."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt nóng chảy riêng",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: nóng chảy hoàn toàn ở nhiệt độ nóng chảy.",
+      "explanation": "Nhiệt nóng chảy riêng của một chất là nhiệt lượng cần cung cấp để 1 kg chất đó nóng chảy hoàn toàn ở nhiệt độ nóng chảy.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa nhiệt độ nóng chảy và nhiệt độ sôi."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B05_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 5: Nhiệt nóng chảy riêng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-5-5-trang-16-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "cầu chì",
+        "nguyên lý hoạt động",
+        "nhiệt độ nóng chảy",
+        "dây chì"
+      ],
+      "embedding_text": "Giải thích nguyên lý hoạt động của cầu chì dựa trên nhiệt độ nóng chảy của chì."
+    },
+    "raw_data": {
+      "raw_problem": "Trước đây, người ta thường sử dụng cầu chì để đảm bảo an toàn điện cho các gia đình. Hiện nay, cầu chì vẫn được sử dụng để bảo vệ một số thiết bị điện tử. Bộ phận chủ yếu của cầu chì là một dây chì có kích thước phù hợp được mắc nối tiếp để thay thế cho một đoạn dây dẫn trong mạch. Khi dòng điện tăng đột ngột (do chập điện, hiệu điện thế nguồn tăng bất thường,...) thì cầu chì sẽ ngắt mạch điện. Hãy sử dụng Bảng 4.1 và Bảng 5.1 SGK để giải thích cho nguyên lí hoạt động trên của cầu chì.",
+      "official_solution": "Cầu chì có một đoạn dây chì được mắc nối tiếp để thay thế cho một đoạn dây dẫn trong mạch điện. Ta thấy nhiệt độ nóng chảy của chì rất thấp (Bảng 5.1) so với các kim loại khác thường dùng để làm dây dẫn điện, mặt khác nhiệt dung riêng và nhiệt nóng chảy riêng của chì cũng rất thấp. Khi dòng điện tăng đột ngột thì nhiệt lượng toả ra trên đoạn dây chì đó cũng tăng đột ngột, nhiệt lượng này sẽ nhanh chóng làm nóng chảy dây chì và làm ngắt mạch điện. Vì vậy người ta sử dụng cầu chì để bảo vệ mạch điện khi dòng điện tăng quá mức cho phép."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nguyên lý hoạt động của cầu chì dựa trên nhiệt độ nóng chảy của vật liệu dẫn điện.",
+      "final_answer": "Khi dòng điện tăng đột ngột, nhiệt lượng tỏa ra làm nóng chảy dây chì và ngắt mạch điện.",
+      "strategy_steps": [
+        "Bước 1: Xác định nguyên lý hoạt động của cầu chì.",
+        "Bước 2: Phân tích nhiệt độ nóng chảy và nhiệt dung riêng của chì.",
+        "Bước 3: Giải thích cách mà dòng điện tăng đột ngột ảnh hưởng đến dây chì."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích nguyên lý hoạt động của cầu chì",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Giải thích về dây chì và nhiệt độ nóng chảy",
+              "expected_outcome": "Nêu rõ lý do tại sao dây chì được sử dụng và nhiệt độ nóng chảy của nó.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Mô tả quá trình ngắt mạch",
+              "expected_outcome": "Giải thích cách mà nhiệt lượng tỏa ra làm nóng chảy dây chì.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không nêu rõ nhiệt độ nóng chảy của chì",
+        "Thiếu giải thích về nhiệt lượng tỏa ra"
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B05_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 5: Nhiệt nóng chảy riêng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-5-6-trang-17-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt lượng",
+        "đúc kim loại",
+        "nồi đồng",
+        "nồi sắt"
+      ],
+      "embedding_text": "Tính nhiệt lượng cần cung cấp khi đúc nồi đồng và nồi sắt."
+    },
+    "raw_data": {
+      "raw_problem": "Khi đúc kim loại để tạo hình mong muốn như: vỏ máy, trục quay, xoong nồi,... người ta cần nấu chảy kim loại và đổ vào khuôn. Với nhiệt độ phòng thường được chọn là 300 K, hãy sử dụng Bảng 4.1 và Bảng 5.1 SGK để tính nhiệt lượng cần cung cấp khi 1. Đúc một chiếc nồi đồng nặng 2 kg. 2. Đúc một chiếc nồi sắt nặng 2 kg. 3. Nhận xét, so sánh về kết quả tính được ở hai ý trên để giải thích cho sự xuất hiện sớm của đồ đồng trong lịch sử loài người.",
+      "official_solution": "1. Quy đổi 300 K ≈ 27 °C. Nhiệt lượng cần cung cấp khi đúc một chiếc nồi đồng nặng 2 kg là: Q_{2} = 2.380.(1 084 - 27) + 2.180.10^{3} = 1 163 320 J. 2. Nhiệt lượng cần cung cấp khi đúc một chiếc nồi sắt nặng 2 kg là: Q_{2} = 2.440.(1 535 - 27) + 2.277.10^{3} = 1 881 040 J. 3. Ta thấy rằng nhiệt lượng dùng để đúc một nồi đồng thấp hơn với đúc một nồi sắt cùng khối lượng, ngoài ra nhiệt độ nóng chảy của đồng cũng thấp hơn của sắt và nhiều kim loại khác. Do đó chế tạo đồ đồng sẽ đơn giản hơn, không đòi hỏi quá cao về nhiệt độ cũng như nhiệt lượng. Hợp kim đồng có độ cứng phù hợp cho việc sử dụng làm công cụ sản xuất cũng như đồ dùng khác. Vì vậy thời kì đồ đồng trong lịch sử loài người hình thành khá sớm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt lượng cần cung cấp để đúc kim loại.",
+      "final_answer": "1) Q_{đồng} = 1 163 320 J; 2) Q_{sắt} = 1 881 040 J; 3) Nhiệt lượng đúc nồi đồng thấp hơn nồi sắt.",
+      "strategy_steps": [
+        "Bước 1: Quy đổi nhiệt độ từ Kelvin sang Celsius.",
+        "Bước 2: Tính nhiệt lượng cần cung cấp cho nồi đồng và nồi sắt.",
+        "Bước 3: So sánh kết quả và đưa ra nhận xét."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính nhiệt lượng cần cung cấp",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính nhiệt lượng cho nồi đồng",
+              "expected_outcome": "Q_{đồng} = 2.380.(1 084 - 27) + 2.180.10^{3}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính nhiệt lượng cho nồi sắt",
+              "expected_outcome": "Q_{sắt} = 2.440.(1 535 - 27) + 2.277.10^{3}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "So sánh và nhận xét",
+              "expected_outcome": "Nêu rõ lý do tại sao đồ đồng xuất hiện sớm hơn.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Quên quy đổi nhiệt độ",
+        "Tính sai công thức nhiệt lượng",
+        "Không so sánh kết quả"
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B05_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 5: Nhiệt nóng chảy riêng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-5-7-trang-17-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "thiếc hàn",
+        "nhiệt độ nóng chảy",
+        "nhiệt nóng chảy riêng"
+      ],
+      "embedding_text": "Hàn thiếc là một phương pháp nối kim loại với nhau bằng một kim loại hay hợp kim trung gian."
+    },
+    "raw_data": {
+      "raw_problem": "Hàn thiếc là một phương pháp nối kim loại với nhau bằng một kim loại hay hợp kim trung gian (thiếc) gọi là vảy hàn. Trong quá trình nung nóng để hàn, vảy hàn sẽ nóng chảy trước trong khi vật hàn chưa nóng chảy hoặc nóng chảy với số lượng không đáng kể. Khi đó kim loại làm vảy hàn sẽ khuếch tán thẩm thấu vào trong kim loại vật hàn tạo thành mối hàn. Thiếc hàn là hợp kim thiếc – chì có nồng độ phù hợp với mục đích sử dụng. Ví dụ thiếc hàn 60 (60%Sn và 40%Pb) được sử dụng để hàn các dây dẫn hay mối nối trong mạch điện. Thiếc hàn phải có",
+      "options": {
+        "A": "nhiệt độ nóng chảy lớn để tránh nóng chảy mối hàn trong quá trình sử dụng.",
+        "B": "nhiệt nóng chảy riêng lớn để tránh nóng chảy mối hàn trong quá trình sử dụng.",
+        "C": "nhiệt độ nóng chảy và nhiệt nóng chảy riêng nhỏ hơn của kim loại vật hàn.",
+        "D": "nhiệt độ nóng chảy và nhiệt nóng chảy riêng lớn hơn của kim loại vật hàn."
+      },
+      "official_solution": "Đáp án đúng là C. Thiếc hàn phải có nhiệt độ nóng chảy và nhiệt nóng chảy riêng nhỏ hơn của kim loại vật hàn thì mới không làm nóng chảy các kim loại cần hàn, nếu cao hơn thì các vật cần hàn sẽ bị nóng chảy trước cả thiếc hàn."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt độ nóng chảy và nhiệt nóng chảy riêng của vật liệu",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: nhiệt độ nóng chảy và nhiệt nóng chảy riêng nhỏ hơn của kim loại vật hàn.",
+      "explanation": "Thiếc hàn cần có nhiệt độ nóng chảy và nhiệt nóng chảy riêng nhỏ hơn của kim loại vật hàn để đảm bảo rằng kim loại vật hàn không bị nóng chảy trước khi thiếc hàn chảy.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa nhiệt độ nóng chảy và nhiệt nóng chảy riêng."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B05_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 5: Nhiệt nóng chảy riêng",
+      "difficulty_level": "Nhận biết",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-5-8-trang-17-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt nóng chảy riêng",
+        "nước đá",
+        "thí nghiệm"
+      ],
+      "embedding_text": "Khi muốn làm thí nghiệm để xác định nhiệt nóng chảy riêng của một chất, chúng ta có thể chọn nước đá để thí nghiệm."
+    },
+    "raw_data": {
+      "raw_problem": "Khi muốn làm thí nghiệm để xác định nhiệt nóng chảy riêng của một chất, chúng ta có thể chọn nước đá để thí nghiệm vì",
+      "options": {
+        "A": "nước đá có nhiệt độ nóng chảy ở mức an toàn và nhiệt độ nóng chảy riêng ở mức độ khá cao.",
+        "B": "nhiệt nóng chảy riêng của nước đá thấp nên dễ đo.",
+        "C": "nước đá có sẵn hơn các chất khác",
+        "D": "nhiệt dung riêng của nước lỏng cao làm nhiệt độ sẽ tăng chậm nên dễ đo."
+      },
+      "official_solution": "Đáp án đúng là A. Khi muốn làm thí nghiệm để xác định nhiệt nóng chảy riêng của một chất, chúng ta có thể chọn nước đá để thí nghiệm vì nước đá có nhiệt độ nóng chảy ở mức an toàn và nhiệt độ nóng chảy riêng ở mức độ khá cao."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt nóng chảy riêng",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: nước đá có nhiệt độ nóng chảy ở mức an toàn và nhiệt độ nóng chảy riêng ở mức độ khá cao.",
+      "explanation": "Đáp án A đúng vì nước đá có nhiệt độ nóng chảy an toàn và nhiệt độ nóng chảy riêng cao, thuận lợi cho việc thực hiện thí nghiệm.",
+      "common_pitfalls": [
+        "Nhầm lẫn giữa nhiệt độ nóng chảy và nhiệt dung riêng."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B05_008"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 5: Nhiệt nóng chảy riêng",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "mcq",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-5-9-trang-17-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt nóng chảy riêng",
+        "nước đá",
+        "hao phí nhiệt"
+      ],
+      "embedding_text": "Trong thí nghiệm xác định nhiệt nóng chảy riêng của nước đá như SGK, việc sử dụng công thức $λ_{H_{2}O}=\\frac{Pτ_{N}−τ_{M}}{m}$ làm cho giá trị của nhiệt nóng chảy riêng đo được"
+    },
+    "raw_data": {
+      "raw_problem": "Trong thí nghiệm xác định nhiệt nóng chảy riêng của nước đá như SGK, việc sử dụng công thức $λ_{H_{2}O}=\\frac{Pτ_{N}−τ_{M}}{m}$ làm cho giá trị của nhiệt nóng chảy riêng đo được",
+      "options": {
+        "A": "nhỏ hơn thực tế vì chưa tính đến hao phí nhiệt.",
+        "B": "lớn hơn thực tế vì chưa tính đến hao phí nhiệt.",
+        "C": "lớn hơn thực tế do khối lượng nước đá giảm dần khi nóng chảy.",
+        "D": "nhỏ hơn thực tế vì khối lượng nước đá tăng lên khi chuyển sang trạng thái lỏng."
+      },
+      "official_solution": "Đáp án đúng là B. Trong thí nghiệm xác định nhiệt nóng chảy riêng của nước đá như SGK, việc sử dụng công thức $λ_{H_{2}O}=\\frac{Pτ_{N}−τ_{M}}{m}$ làm cho giá trị của nhiệt nóng chảy riêng đo được lớn hơn thực tế vì chưa tính đến hao phí nhiệt."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt nóng chảy riêng",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: lớn hơn thực tế vì chưa tính đến hao phí nhiệt.",
+      "explanation": "Việc sử dụng công thức $λ_{H_{2}O}=\\frac{Pτ_{N}−τ_{M}}{m}$ không tính đến hao phí nhiệt, dẫn đến giá trị đo được lớn hơn thực tế.",
+      "common_pitfalls": [
+        "Không hiểu rõ về hao phí nhiệt trong thí nghiệm."
+      ]
+    },
+    "id": "VATLI_12_SBT_C01_B05_009"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "subject": "Vật lí",
+      "grade": 12,
+      "topic": "Chương 1: Vật lí nhiệt",
+      "sub_topic": "Bài 5: Nhiệt nóng chảy riêng",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay",
+      "source_type": "SBT",
+      "source_url": "https://www.vietjack.com/sbt-vat-li-12-kn/cau-5-10-trang-18-sbt-vat-li-12.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhiệt nóng chảy riêng",
+        "nước đá",
+        "thời gian tan chảy"
+      ],
+      "embedding_text": "Trong thí nghiệm đo nhiệt nóng chảy riêng của nước đá, xác định thời gian và tính toán nhiệt nóng chảy riêng."
+    },
+    "raw_data": {
+      "raw_problem": "Trong thí nghiệm đo nhiệt nóng chảy riêng của nước đá như SGK, người ta sử dụng 0,6 kg nước đá. Oát kế đo được là 930 W. Đồ thị thực nghiệm đo được như Hình 5.1. 1. Hãy xác định thời gian để nước đá tan hoàn toàn. 2. Hãy tính nhiệt nóng chảy riêng của nước đá. 3. Nếu hao phí nhiệt lượng là 2%, hãy tính lại nhiệt nóng chảy riêng của nước đá.",
+      "official_solution": "1. Dựa vào đồ thị có thể thấy khi nhiệt độ đạt đến 100^{\\circ} C ở thời điểm 200 s thì nước đá bắt đầu nóng chảy, do đó thời gian để nước đá tan hoàn toàn theo đồ thị là 220 s. 2. Nhiệt nóng chảy riêng của nước đá tính được là: $\\lambda_{H_{2}O}=\\frac{P\\tau_{N}-\\tau_{M}}{m}=\\frac{930\\cdot220}{0,6}=341000\\text{J/Kg}$. 3. Xét đến cả hao phí năng lượng thì nhiệt nóng chảy riêng của nước đá bằng: $\\lambda_{H_{2}O}=\\frac{P\\tau_{N}-\\tau_{M}H}{m}=\\frac{930\\cdot220\\cdot98\\%}{0,6}=334180\\text{J/Kg}$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhiệt nóng chảy riêng của chất",
+      "final_answer": "$1)$ 220 s; $2)$ 341000 \\text{J/Kg}; $3)$ 334180 \\text{J/Kg}$",
+      "strategy_steps": [
+        "Bước 1: Phân tích đồ thị để xác định thời gian tan chảy.",
+        "Bước 2: Sử dụng công thức tính nhiệt nóng chảy riêng.",
+        "Bước 3: Tính lại nhiệt nóng chảy riêng khi có hao phí năng lượng."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính toán nhiệt nóng chảy riêng",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Xác định thời gian tan chảy",
+              "expected_outcome": "Thời gian tan hoàn toàn là 220 s.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính nhiệt nóng chảy riêng",
+              "expected_outcome": "Nhiệt nóng chảy riêng là 341000 J/Kg.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính lại nhiệt nóng chảy riêng với hao phí",
+              "expected_outcome": "Nhiệt nóng chảy riêng với hao phí là 334180 J/Kg.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn trong việc tính toán hao phí năng lượng.",
+        "Không xác định đúng thời gian tan chảy từ đồ thị."
+      ],
+      "correction_notes": "Sửa lỗi trong công thức tính lại nhiệt nóng chảy riêng, đảm bảo đúng cách tính hao phí."
+    },
+    "id": "VATLI_12_SBT_C01_B05_010"
+  }
+]

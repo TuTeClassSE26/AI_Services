@@ -1,0 +1,485 @@
+[
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C05_B14_011",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 14: Các số đặc trưng đo độ phân tán",
+      "difficulty_level": "Nhận biết",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-5-11-trang-88-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "khoảng biến thiên",
+        "khoảng tứ phân vị",
+        "phương sai",
+        "độ lệch chuẩn",
+        "độ phân tán"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 5.11 yêu cầu xác định đúng sai của năm khẳng định về độ lệch chuẩn, khoảng biến thiên, khoảng tứ phân vị và các số đo độ phân tán. Phương pháp là dựa vào định nghĩa: độ lệch chuẩn phản ánh mức độ phân tán quanh số trung bình, khoảng biến thiên dùng giá trị lớn nhất và nhỏ nhất, khoảng tứ phân vị bằng Q3 trừ Q1 và các số đo độ phân tán đều không âm."
+    },
+    "raw_data": {
+      "raw_problem": "Mỗi khẳng định sau đúng hay sai? (1) Nếu các giá trị của mẫu số liệu càng tập trung quanh giá trị trung bình thì độ lệch chuẩn càng lớn. (2) Khoảng biến thiên chỉ sử dụng thông tin của giá trị lớn nhất và bé nhất, bỏ qua thông tin của các giá trị còn lại. (3) Khoảng tứ phân vị có sử dụng thông tin của giá trị lớn nhất, giá trị bé nhất. (4) Khoảng tứ phân vị chính là khoảng biến thiên của nửa dưới mẫu số liệu đã sắp xếp. (5) Các số đo độ phân tán đều không âm.",
+      "official_solution": "(1) Sai. Khi các giá trị tập trung quanh giá trị trung bình hơn thì độ phân tán nhỏ hơn, vì vậy độ lệch chuẩn nhỏ hơn. (2) Đúng. Khoảng biến thiên được xác định bằng hiệu giữa giá trị lớn nhất và giá trị nhỏ nhất nên không sử dụng các giá trị còn lại. (3) Sai. Khoảng tứ phân vị được tính bởi $Q_3-Q_1$, không trực tiếp sử dụng giá trị lớn nhất và nhỏ nhất. (4) Sai. Khoảng tứ phân vị biểu thị khoảng biến thiên của 50% số liệu nằm ở giữa mẫu đã sắp xếp, không phải của nửa dưới. (5) Đúng. Khoảng biến thiên, khoảng tứ phân vị, phương sai và độ lệch chuẩn đều có giá trị không âm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Cần phân biệt các số đo độ phân tán: khoảng biến thiên $R=x_{max}-x_{min}$, khoảng tứ phân vị $\\Delta_Q=Q_3-Q_1$, phương sai và độ lệch chuẩn. Mức độ tập trung càng cao thì độ lệch chuẩn càng nhỏ.",
+      "final_answer": "$1)$ Sai; $2)$ Đúng; $3)$ Sai; $4)$ Sai; $5)$ Đúng.",
+      "strategy_steps": [
+        "Bước 1: Dựa vào ý nghĩa của độ lệch chuẩn để kiểm tra khẳng định (1).",
+        "Bước 2: Dựa vào công thức khoảng biến thiên để kiểm tra khẳng định (2).",
+        "Bước 3: Dựa vào công thức khoảng tứ phân vị để kiểm tra khẳng định (3).",
+        "Bước 4: Xác định phần dữ liệu mà khoảng tứ phân vị biểu diễn để kiểm tra khẳng định (4).",
+        "Bước 5: Kiểm tra tính không âm của khoảng biến thiên, khoảng tứ phân vị, phương sai và độ lệch chuẩn để kết luận (5)."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đối chiếu khẳng định với định nghĩa số đo độ phân tán",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra khẳng định 1",
+              "expected_outcome": "Khẳng định sai vì dữ liệu càng tập trung quanh giá trị trung bình thì độ phân tán càng nhỏ, do đó độ lệch chuẩn càng nhỏ chứ không càng lớn.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra khẳng định 2",
+              "expected_outcome": "Khẳng định đúng vì $R=x_{max}-x_{min}$ chỉ phụ thuộc vào giá trị lớn nhất và giá trị nhỏ nhất, không sử dụng các giá trị còn lại.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra khẳng định 3",
+              "expected_outcome": "Khẳng định sai vì $\\Delta_Q=Q_3-Q_1$, nên khoảng tứ phân vị sử dụng $Q_1$ và $Q_3$, không phải trực tiếp giá trị lớn nhất và nhỏ nhất.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra khẳng định 4",
+              "expected_outcome": "Khẳng định sai vì khoảng tứ phân vị là khoảng biến thiên của 50% số liệu chính giữa mẫu đã sắp xếp, không phải khoảng biến thiên của nửa dưới.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Kiểm tra khẳng định 5",
+              "expected_outcome": "Khẳng định đúng vì $x_{max}\\ge x_{min}$ nên $R\\ge0$; $Q_3\\ge Q_1$ nên $\\Delta_Q\\ge0$; phương sai là trung bình của các bình phương sai lệch và độ lệch chuẩn là căn bậc hai của phương sai nên cả hai đều không âm.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm rằng dữ liệu càng tập trung thì độ lệch chuẩn càng lớn.",
+        "Nhầm khoảng tứ phân vị với khoảng biến thiên.",
+        "Nhầm khoảng tứ phân vị với khoảng biến thiên của nửa dưới mẫu.",
+        "Cho rằng khoảng tứ phân vị sử dụng trực tiếp giá trị lớn nhất và nhỏ nhất."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C05_B14_012",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 14: Các số đặc trưng đo độ phân tán",
+      "difficulty_level": "Thông hiểu",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-5-12-trang-88-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "biểu đồ chấm điểm",
+        "khoảng biến thiên",
+        "số trung bình",
+        "phương sai",
+        "độ phân tán"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 5.12 yêu cầu so sánh hai mẫu số liệu A và B qua biểu đồ chấm điểm mà không cần tính toán. Cần xác định hai mẫu có cùng khoảng biến thiên và số trung bình hay không, sau đó dựa vào mức độ tập trung quanh số trung bình để so sánh phương sai."
+    },
+    "raw_data": {
+      "raw_problem": "Cho hai biểu đồ chấm điểm biểu diễn hai mẫu số liệu A, B như sau. Không tính toán, hãy cho biết: a) Hai mẫu số liệu này có cùng khoảng biến thiên và số trung bình không? b) Mẫu số liệu nào có phương sai lớn hơn?",
+      "official_solution": "a) Hai mẫu đều có giá trị lớn nhất là $9$ và giá trị nhỏ nhất là $3$, nên cùng khoảng biến thiên $R=9-3=6$. Hai biểu đồ đối xứng quanh giá trị $6$, vì vậy hai mẫu có cùng số trung bình bằng $6$. b) Các giá trị của mẫu B tập trung quanh giá trị trung bình hơn mẫu A nên B có độ phân tán nhỏ hơn. Vì phương sai đo mức độ phân tán quanh số trung bình nên mẫu A có phương sai lớn hơn mẫu B."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng biến thiên phụ thuộc vào hai đầu mút của mẫu; khi biểu đồ đối xứng quanh cùng một giá trị thì có thể nhận ra cùng số trung bình. Mẫu có dữ liệu phân tán xa số trung bình hơn thì có phương sai lớn hơn.",
+      "final_answer": "$a)$ Hai mẫu có cùng khoảng biến thiên $R=6$ và cùng số trung bình $\\bar{x}=6$; $b)$ Mẫu $A$ có phương sai lớn hơn.",
+      "strategy_steps": [
+        "Bước 1: Quan sát giá trị nhỏ nhất và lớn nhất trên hai biểu đồ để so sánh khoảng biến thiên.",
+        "Bước 2: Quan sát tính đối xứng của hai biểu đồ quanh giá trị $6$ để xác định số trung bình.",
+        "Bước 3: So sánh mức độ tập trung của A và B quanh số trung bình.",
+        "Bước 4: Kết luận mẫu có độ phân tán lớn hơn sẽ có phương sai lớn hơn."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Đọc trực tiếp đặc điểm phân bố từ biểu đồ chấm điểm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a - khoảng biến thiên",
+              "expected_outcome": "Cả hai mẫu đều có giá trị nhỏ nhất $3$ và lớn nhất $9$, nên $R_A=R_B=9-3=6$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý a - số trung bình",
+              "expected_outcome": "Hai biểu đồ đều đối xứng quanh $6$, nên số trung bình của cả hai mẫu đều bằng $6$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Mẫu B tập trung quanh $6$ hơn mẫu A, nên B có độ phân tán nhỏ hơn và phương sai nhỏ hơn. Do đó mẫu A có phương sai lớn hơn.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Chỉ nhìn khoảng cách giữa hai đầu mút mà kết luận phương sai bằng nhau.",
+        "Nhầm mẫu tập trung hơn quanh số trung bình là mẫu có phương sai lớn hơn.",
+        "Không nhận ra tính đối xứng của biểu đồ quanh $6$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C05_B14_013",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 14: Các số đặc trưng đo độ phân tán",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-5-13-trang-88-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "nhân mẫu số liệu với 2",
+        "cộng mẫu số liệu với 2",
+        "khoảng biến thiên",
+        "khoảng tứ phân vị",
+        "độ lệch chuẩn"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 5.13 xét mẫu gồm 10 số dương không hoàn toàn giống nhau và yêu cầu xác định sự thay đổi của khoảng biến thiên, khoảng tứ phân vị và độ lệch chuẩn khi nhân mỗi giá trị với 2 hoặc cộng mỗi giá trị với 2. Phương pháp là biểu diễn mẫu theo thứ tự a,b,c,d,e,f,g,h,i,k rồi biến đổi trực tiếp các giá trị và các số đo độ phân tán."
+    },
+    "raw_data": {
+      "raw_problem": "Cho mẫu số liệu gồm 10 số dương không hoàn toàn giống nhau. Các số đo độ phân tán (khoảng biến thiên, khoảng tứ phân vị, độ lệch chuẩn) sẽ thay đổi như thế nào nếu: a) Nhân mỗi giá trị của mẫu số liệu với 2. b) Cộng mỗi giá trị của mẫu số liệu với 2.",
+      "official_solution": "Gọi mẫu ban đầu sau khi sắp xếp là $a;b;c;d;e;f;g;h;i;k$. Khi đó giá trị nhỏ nhất là $a$, lớn nhất là $k$, nên khoảng biến thiên $R=k-a$. Vì có 10 số liệu, $Q_1=(c+d):2$, $Q_2=(e+f):2$, $Q_3=(g+h):2$ và $\\Delta_Q=Q_3-Q_1$. a) Khi nhân mỗi giá trị với $2$, mẫu mới là $2a;2b;2c;2d;2e;2f;2g;2h;2i;2k$. Khoảng biến thiên mới là $R'=2k-2a=2R$. Các tứ phân vị đều được nhân với $2$, nên $\\Delta'_Q=2\\Delta_Q$. Độ lệch chuẩn cũng được nhân với $2$. Vì vậy cả khoảng biến thiên, khoảng tứ phân vị và độ lệch chuẩn đều tăng gấp $2$ lần. b) Khi cộng mỗi giá trị với $2$, mẫu mới là $a+2;b+2;c+2;d+2;e+2;f+2;g+2;h+2;i+2;k+2$. Khoảng biến thiên mới là $R'=(k+2)-(a+2)=R$. Các tứ phân vị đều tăng thêm $2$ nên hiệu $Q'_3-Q'_1=Q_3-Q_1=\\Delta_Q$. Độ lệch chuẩn không đổi vì khoảng cách của từng giá trị tới số trung bình không thay đổi. Vì vậy cả ba số đo độ phân tán đều giữ nguyên."
+    },
+    "distilled_rubric": {
+      "core_concept": "Nhân tất cả giá trị của mẫu với một số dương làm các số đo độ phân tán tuyến tính như khoảng biến thiên, khoảng tứ phân vị và độ lệch chuẩn được nhân với số đó. Cộng cùng một hằng số vào mọi giá trị không làm thay đổi khoảng cách tương đối giữa các giá trị nên các số đo độ phân tán không đổi.",
+      "final_answer": "$a)$ Khoảng biến thiên, khoảng tứ phân vị và độ lệch chuẩn đều tăng gấp $2$ lần; $b)$ Khoảng biến thiên, khoảng tứ phân vị và độ lệch chuẩn đều không đổi.",
+      "strategy_steps": [
+        "Bước 1: Sắp xếp mẫu ban đầu thành $a;b;c;d;e;f;g;h;i;k$.",
+        "Bước 2: Biểu diễn khoảng biến thiên và khoảng tứ phân vị theo các phần tử của mẫu.",
+        "Bước 3: Với phép nhân $2$, lập mẫu mới và so sánh trực tiếp các giá trị cực trị, tứ phân vị và độ lệch chuẩn.",
+        "Bước 4: Với phép cộng $2$, lập mẫu mới và so sánh hiệu giữa các giá trị cực trị, tứ phân vị và sai lệch so với số trung bình.",
+        "Bước 5: Kết luận sự thay đổi của cả ba số đo độ phân tán cho từng phép biến đổi."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phân tích sự biến đổi tuyến tính của mẫu số liệu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a - mẫu sau khi nhân",
+              "expected_outcome": "Mẫu mới có dạng $2a;2b;2c;2d;2e;2f;2g;2h;2i;2k$, vẫn giữ nguyên thứ tự.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý a - khoảng biến thiên",
+              "expected_outcome": "$R'=2k-2a=2(k-a)=2R$, nên khoảng biến thiên tăng gấp $2$ lần.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý a - khoảng tứ phân vị",
+              "expected_outcome": "Vì $Q'_1=2Q_1$ và $Q'_3=2Q_3$, nên $\\Delta'_Q=Q'_3-Q'_1=2\\Delta_Q$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Kiểm tra ý a - độ lệch chuẩn",
+              "expected_outcome": "Mọi độ lệch so với số trung bình đều được nhân $2$, nên độ lệch chuẩn mới bằng $2$ lần độ lệch chuẩn ban đầu.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Kiểm tra ý b - khoảng biến thiên",
+              "expected_outcome": "$R'=(k+2)-(a+2)=k-a=R$, nên khoảng biến thiên không đổi.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 6,
+              "name": "Kiểm tra ý b - khoảng tứ phân vị",
+              "expected_outcome": "Có $Q'_1=Q_1+2$ và $Q'_3=Q_3+2$, nên $\\Delta'_Q=(Q_3+2)-(Q_1+2)=\\Delta_Q$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 7,
+              "name": "Kiểm tra ý b - độ lệch chuẩn",
+              "expected_outcome": "Số trung bình cũng tăng $2$, nên $(x_i+2)-(\\bar{x}+2)=x_i-\\bar{x}$; vì vậy độ lệch chuẩn không đổi.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm rằng cộng cùng một số vào mọi giá trị sẽ làm độ lệch chuẩn thay đổi.",
+        "Quên rằng các tứ phân vị cũng được nhân với $2$ khi nhân toàn bộ mẫu với $2$.",
+        "Cho rằng khoảng biến thiên thay đổi khi cộng cùng một hằng số vào mọi phần tử.",
+        "Nhầm phương sai với độ lệch chuẩn khi xét phép nhân."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C05_B14_014",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 14: Các số đặc trưng đo độ phân tán",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-5-14-trang-88-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "thuế thuốc lá",
+        "tứ phân vị",
+        "khoảng tứ phân vị",
+        "Q1",
+        "Q3"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 5.14 cho mẫu 51 thành phố với giá trị nhỏ nhất, Q1, Q2, Q3 và giá trị lớn nhất đã biết. Bài yêu cầu tính tỉ lệ thành phố có thuế lớn hơn Q1, tìm hai giá trị chứa 50% dữ liệu và tính khoảng tứ phân vị. Phương pháp là dùng vị trí các tứ phân vị trong mẫu có 51 phần tử."
+    },
+    "raw_data": {
+      "raw_problem": "Từ mẫu số liệu về thuế thuốc lá của 51 thành phố tại một quốc gia, người ta tính được: Giá trị nhỏ nhất bằng $2,5$; $Q_1=36$; $Q_2=60$; $Q_3=100$; giá trị lớn nhất bằng $205$. a) Tỉ lệ thành phố có thuế thuốc lá lớn hơn $36$ là bao nhiêu? b) Chỉ ra hai giá trị sao cho có $50\\%$ giá trị của mẫu số liệu nằm giữa hai giá trị này. c) Tìm khoảng tứ phân vị của mẫu số liệu.",
+      "official_solution": "a) Có $51$ số liệu nên trung vị là giá trị thứ $26$. Nửa bên trái có $25$ số liệu, do đó $Q_1$ là giá trị thứ $13$ và bằng $36$. Vì vậy có $51-13=38$ thành phố có giá trị lớn hơn $36$, tương ứng tỉ lệ $38:51\\approx74,51\\%$, xấp xỉ $75\\%$. b) $Q_1=36$ là giá trị thứ $13$ và $Q_3=100$ là giá trị thứ $39$. Các giá trị từ vị trí $13$ đến vị trí $39$ có $27$ phần tử, chiếm $27:51\\approx52,94\\%$ nếu tính cả hai đầu mút; theo ý nghĩa tứ phân vị, khoảng từ $Q_1$ đến $Q_3$ chứa khoảng $50\\%$ số liệu trung tâm. Do đó có thể chọn $36$ và $100$. Ngoài ra, từ giá trị nhỏ nhất $2,5$ đến trung vị $60$ cũng là một khoảng chứa $50\\%$ dữ liệu theo cách chia mẫu. c) Khoảng tứ phân vị là $\\Delta_Q=Q_3-Q_1=100-36=64$."
+    },
+    "distilled_rubric": {
+      "core_concept": "Với mẫu có 51 phần tử, $Q_1$ là giá trị thứ 13, trung vị là giá trị thứ 26 và $Q_3$ là giá trị thứ 39. Khoảng tứ phân vị được tính bằng $Q_3-Q_1$ và biểu diễn độ phân tán của khoảng 50% số liệu trung tâm.",
+      "final_answer": "$a)$ Khoảng $75\\%$ thành phố có thuế thuốc lá lớn hơn $36$; $b)$ Có thể chọn $36$ và $100$; $c)$ $\\Delta_Q=64$.",
+      "strategy_steps": [
+        "Bước 1: Xác định vị trí của $Q_1$, $Q_2$, $Q_3$ trong mẫu có 51 phần tử.",
+        "Bước 2: Tính số lượng và tỉ lệ thành phố có giá trị lớn hơn $Q_1=36$.",
+        "Bước 3: Dựa vào $Q_1$ và $Q_3$ để chọn hai giá trị chứa khoảng 50% số liệu trung tâm.",
+        "Bước 4: Tính khoảng tứ phân vị bằng $Q_3-Q_1$."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Khai thác vị trí tứ phân vị trong mẫu số liệu",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Kiểm tra ý a",
+              "expected_outcome": "Vì $Q_1=36$ là giá trị thứ $13$ trong mẫu có $51$ phần tử, có $51-13=38$ giá trị lớn hơn $36$, nên tỉ lệ là $38:51\\approx74,51\\%$, xấp xỉ $75\\%$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Kiểm tra ý b",
+              "expected_outcome": "Hai giá trị $Q_1=36$ và $Q_3=100$ xác định khoảng chứa khoảng $50\\%$ số liệu trung tâm của mẫu.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Kiểm tra ý c",
+              "expected_outcome": "$\\Delta_Q=Q_3-Q_1=100-36=64$.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm vị trí của $Q_1$ trong mẫu có 51 phần tử.",
+        "Tính sai số lượng giá trị lớn hơn $36$.",
+        "Nhầm khoảng tứ phân vị với khoảng biến thiên.",
+        "Quên công thức $\\Delta_Q=Q_3-Q_1$."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C05_B14_015",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 14: Các số đặc trưng đo độ phân tán",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-5-15-trang-88-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "cân nặng trẻ sơ sinh",
+        "khoảng biến thiên",
+        "khoảng tứ phân vị",
+        "độ lệch chuẩn",
+        "phương sai"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 5.15 yêu cầu tính khoảng biến thiên, khoảng tứ phân vị và độ lệch chuẩn của mẫu cân nặng 10 trẻ sơ sinh. Phương pháp là sắp xếp dữ liệu, xác định giá trị lớn nhất và nhỏ nhất, tìm Q1 và Q3 từ hai nửa mẫu, sau đó tính độ lệch chuẩn của mẫu."
+    },
+    "raw_data": {
+      "raw_problem": "Mẫu số liệu sau đây cho biết cân nặng của 10 trẻ sơ sinh (đơn vị kg): $2,977; 3,155; 3,920; 3,412; 4,236; 2,593; 3,270; 3,813; 4,042; 3,387$. Hãy tìm khoảng biến thiên, khoảng tứ phân vị và độ lệch chuẩn cho mẫu số liệu này.",
+      "official_solution": "Sắp xếp mẫu theo thứ tự không giảm được $2,593;2,977;3,155;3,270;3,387;3,412;3,813;3,920;4,042;4,236$. Giá trị nhỏ nhất là $2,593$ kg và lớn nhất là $4,236$ kg, nên khoảng biến thiên $R=4,236-2,593=1,643$ kg. Vì có 10 số liệu, $Q_2=(3,387+3,412):2=3,3995$ kg. Nửa dưới có 5 số liệu nên $Q_1=3,155$ kg; nửa trên có 5 số liệu nên $Q_3=3,920$ kg. Do đó khoảng tứ phân vị $\\Delta_Q=3,920-3,155=0,765$ kg. Tính theo công thức độ lệch chuẩn của mẫu số liệu thu được $s\\approx0,49$ kg."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng biến thiên là hiệu giữa giá trị lớn nhất và nhỏ nhất; khoảng tứ phân vị là $Q_3-Q_1$; độ lệch chuẩn được tính từ phương sai của mẫu và phản ánh mức độ phân tán quanh số trung bình.",
+      "final_answer": "$a)$ Khoảng biến thiên $R=1,643$ kg; $b)$ Khoảng tứ phân vị $\\Delta_Q=0,765$ kg; $c)$ Độ lệch chuẩn $s\\approx0,49$ kg.",
+      "strategy_steps": [
+        "Bước 1: Sắp xếp 10 cân nặng theo thứ tự không giảm.",
+        "Bước 2: Lấy giá trị lớn nhất trừ giá trị nhỏ nhất để tính khoảng biến thiên.",
+        "Bước 3: Xác định $Q_1$ và $Q_3$ từ hai nửa mẫu.",
+        "Bước 4: Tính $\\Delta_Q=Q_3-Q_1$.",
+        "Bước 5: Tính số trung bình và phương sai, rồi lấy căn bậc hai của phương sai để tìm độ lệch chuẩn."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính trực tiếp các số đo độ phân tán",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Sắp xếp mẫu số liệu",
+              "expected_outcome": "Mẫu được sắp xếp thành $2,593;2,977;3,155;3,270;3,387;3,412;3,813;3,920;4,042;4,236$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính khoảng biến thiên",
+              "expected_outcome": "Giá trị lớn nhất là $4,236$ và nhỏ nhất là $2,593$, nên $R=4,236-2,593=1,643$ kg.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Xác định các tứ phân vị",
+              "expected_outcome": "Với 10 số liệu, $Q_1=3,155$ kg và $Q_3=3,920$ kg.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính khoảng tứ phân vị",
+              "expected_outcome": "$\\Delta_Q=Q_3-Q_1=3,920-3,155=0,765$ kg.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Tính độ lệch chuẩn",
+              "expected_outcome": "Từ số trung bình và phương sai của mẫu, lấy căn bậc hai của phương sai thu được $s\\approx0,49$ kg.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không sắp xếp dữ liệu trước khi tìm tứ phân vị.",
+        "Nhầm $Q_1$ hoặc $Q_3$ với giá trị chính giữa.",
+        "Tính sai hiệu giữa giá trị lớn nhất và nhỏ nhất.",
+        "Nhầm phương sai với độ lệch chuẩn."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.0.0",
+    "id": "TOAN_10_SGK_C05_B14_016",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 10,
+      "topic": "Chương 5: Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "sub_topic": "Bài 14: Các số đặc trưng đo độ phân tán",
+      "difficulty_level": "Vận dụng",
+      "source_type": "SGK",
+      "source_url": "https://vietjack.com/toan-10-kn/bai-5-16-trang-88-toan-lop-10-tap-1.jsp",
+      "source_provider": "VietJack"
+    },
+    "search_context": {
+      "keywords": [
+        "giá trị bất thường",
+        "tỉ lệ thất nghiệp",
+        "tứ phân vị",
+        "khoảng tứ phân vị",
+        "quy tắc 1,5 IQR"
+      ],
+      "embedding_text": "Môn: Toán 10. Bài 5.16 yêu cầu tìm các giá trị bất thường trong mẫu tỉ lệ thất nghiệp năm 2007. Phương pháp là sắp xếp mẫu, xác định Q1 và Q3, tính khoảng tứ phân vị rồi kiểm tra các giá trị nằm ngoài khoảng [Q1 - 1,5ΔQ; Q3 + 1,5ΔQ]."
+    },
+    "raw_data": {
+      "raw_problem": "Tỉ lệ thất nghiệp ở một quốc gia vào năm 2007 (đơn vị %) được cho như sau: $7,8; 3,2; 7,7; 8,7; 8,6; 8,4; 7,2; 3,6; 5,0; 4,4; 6,7; 7,0; 4,5; 6,0; 5,4$. Hãy tìm các giá trị bất thường (nếu có) của mẫu số liệu trên.",
+      "official_solution": "Sắp xếp mẫu theo thứ tự không giảm được $3,2;3,6;4,4;4,5;5,0;5,4;6,0;6,7;7,0;7,2;7,7;7,8;8,4;8,6;8,7$. Có $15$ số liệu nên trung vị là giá trị thứ $8$, do đó $Q_2=6,7$. Nửa dưới có 7 số liệu nên $Q_1=4,5$; nửa trên có 7 số liệu nên $Q_3=7,8$. Khoảng tứ phân vị là $\\Delta_Q=7,8-4,5=3,3$. Cận dưới để phát hiện giá trị bất thường là $Q_1-1,5\\Delta_Q=4,5-4,95=-0,45$. Cận trên là $Q_3+1,5\\Delta_Q=7,8+4,95=12,75$. Tất cả các giá trị của mẫu đều nằm trong khoảng $[-0,45;12,75]$, nên không có giá trị bất thường."
+    },
+    "distilled_rubric": {
+      "core_concept": "Một giá trị được xem là bất thường theo quy tắc tứ phân vị nếu nhỏ hơn $Q_1-1,5\\Delta_Q$ hoặc lớn hơn $Q_3+1,5\\Delta_Q$, trong đó $\\Delta_Q=Q_3-Q_1$.",
+      "final_answer": "$a)$ Mẫu số liệu không có giá trị bất thường.",
+      "strategy_steps": [
+        "Bước 1: Sắp xếp mẫu số liệu theo thứ tự không giảm.",
+        "Bước 2: Xác định $Q_1$, $Q_2$, $Q_3$.",
+        "Bước 3: Tính khoảng tứ phân vị $\\Delta_Q=Q_3-Q_1$.",
+        "Bước 4: Tính hai cận $Q_1-1,5\\Delta_Q$ và $Q_3+1,5\\Delta_Q$.",
+        "Bước 5: So sánh từng giá trị của mẫu với hai cận để xác định giá trị bất thường."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Phát hiện giá trị bất thường bằng khoảng tứ phân vị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Sắp xếp mẫu số liệu",
+              "expected_outcome": "Dãy tăng dần là $3,2;3,6;4,4;4,5;5,0;5,4;6,0;6,7;7,0;7,2;7,7;7,8;8,4;8,6;8,7$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Xác định tứ phân vị",
+              "expected_outcome": "Với $15$ số liệu, $Q_2=6,7$, $Q_1=4,5$ và $Q_3=7,8$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính khoảng tứ phân vị",
+              "expected_outcome": "$\\Delta_Q=Q_3-Q_1=7,8-4,5=3,3$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính cận phát hiện giá trị bất thường",
+              "expected_outcome": "Cận dưới là $4,5-1,5\\times3,3=-0,45$ và cận trên là $7,8+1,5\\times3,3=12,75$.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 5,
+              "name": "Kết luận giá trị bất thường",
+              "expected_outcome": "Mọi giá trị đều nằm trong khoảng $[-0,45;12,75]$, nên không có giá trị nào nhỏ hơn cận dưới hoặc lớn hơn cận trên. Vì vậy mẫu không có giá trị bất thường.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không sắp xếp mẫu trước khi tìm tứ phân vị.",
+        "Tính sai $\\Delta_Q=Q_3-Q_1$.",
+        "Dùng sai hệ số $1,5$ khi xác định cận.",
+        "Nhầm giá trị lớn nhất hoặc nhỏ nhất với giá trị bất thường mà không kiểm tra theo quy tắc tứ phân vị."
+      ]
+    }
+  }
+]

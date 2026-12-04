@@ -1,0 +1,453 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B12_001",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-12-1-trang-23-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 12: Giao thoa sóng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Hiện tượng giao thoa sóng là hiện tượng",
+      "options": {
+        "A": "giao nhau của hai sóng tại một điểm trong môi trường.",
+        "B": "tổng hợp của hai dao động.",
+        "C": "tạo thành các gợn lồi lõm.",
+        "D": "hai sóng khi gặp nhau có những điểm cường độ sóng luôn tăng cường hoặc triệt tiêu nhau."
+      },
+      "official_solution": "Đáp án đúng là D\nHiện tượng giao thoa sóng là hiện tượng hai sóng khi gặp nhau có những điểm cường độ sóng luôn tăng cường hoặc triệt tiêu nhau."
+    },
+    "distilled_rubric": {
+      "core_concept": "Định nghĩa hiện tượng giao thoa sóng: hiện tượng hai sóng kết hợp khi gặp nhau tạo ra các điểm luôn tăng cường hoặc triệt tiêu nhau.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: hai sóng khi gặp nhau có những điểm cường độ sóng luôn tăng cường hoặc triệt tiêu nhau.",
+      "explanation": "Hiện tượng giao thoa sóng là hiện tượng hai sóng kết hợp khi gặp nhau có những điểm biên độ (cường độ) sóng luôn tăng cường lẫn nhau (cực đại) hoặc triệt tiêu nhau (cực tiểu).",
+      "common_pitfalls": "Nhầm lẫn hiện tượng giao thoa với sự giao nhau đơn thuần của hai sóng bất kì."
+    },
+    "id": "VATLI_11_SBT_C02_B12_001"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B12_002",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-12-2-trang-23-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 12: Giao thoa sóng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Hai nguồn kết hợp là hai nguồn có",
+      "options": {
+        "A": "cùng biên độ.",
+        "B": "cùng tần số.",
+        "C": "cùng pha ban đầu.",
+        "D": "cùng tần số và hiệu số pha không đổi theo thời gian."
+      },
+      "official_solution": "Đáp án đúng là D\nHai nguồn kết hợp là hai nguồn có cùng tần số và hiệu số pha không đổi theo thời gian."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện của hai nguồn kết hợp: cùng phương dao động, cùng tần số và có hiệu số pha không đổi theo thời gian.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: cùng tần số và hiệu số pha không đổi theo thời gian.",
+      "explanation": "Hai nguồn kết hợp là hai nguồn dao động cùng phương, có cùng tần số và có độ lệch pha (hiệu số pha) không đổi theo thời gian.",
+      "common_pitfalls": "Nghĩ rằng hai nguồn kết hợp bắt buộc phải cùng biên độ hoặc cùng pha ban đầu."
+    },
+    "id": "VATLI_11_SBT_C02_B12_002"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B12_003",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-12-3-trang-23-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 12: Giao thoa sóng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Hai sóng phát ra từ hai nguồn kết hợp. Cực đại giao thoa nằm tại các điểm có hiệu khoảng cách tới hai nguồn sóng bằng",
+      "options": {
+        "A": "một ước số của bước sóng.",
+        "B": "một bội số nguyên của bước sóng.",
+        "C": "một bội số lẻ của nửa bước sóng.",
+        "D": "một ước số của nửa bước sóng."
+      },
+      "official_solution": "Đáp án đúng là B\nCực đại giao thoa nằm tại các điểm có hiệu khoảng cách tới hai nguồn sóng bằng một bội số nguyên của bước sóng."
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện cực đại giao thoa của hai nguồn cùng pha: hiệu đường đi bằng một số nguyên lần bước sóng: $d_2 - d_1 = k\\lambda$.",
+      "correct_option": "B",
+      "final_answer": "Đáp án B: một bội số nguyên của bước sóng.",
+      "explanation": "Trong giao thoa sóng cơ của hai nguồn đồng pha, các điểm cực đại giao thoa có hiệu đường đi đến hai nguồn bằng số nguyên lần bước sóng: $d_2 - d_1 = k\\lambda$ ($k \\in \\mathbb{Z}$).",
+      "common_pitfalls": "Nhầm điều kiện cực đại với điều kiện cực tiểu ($d_2 - d_1 = (k + 0,5)\\lambda$ là bội số lẻ của nửa bước sóng)."
+    },
+    "id": "VATLI_11_SBT_C02_B12_003"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B12_004",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-12-4-trang-23-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 12: Giao thoa sóng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong thí nghiệm về giao thoa sóng nước Hình 12.1, tốc độ truyền sóng là 1,5 m/s , cần rung có tần số 40 Hz. Khoảng cách giữa hai điểm cực đại giao thoa cạnh nhau trên đoạn thẳng S _{1} S _{2} là\nHình 12.1",
+      "options": {
+        "A": "1,875 cm.",
+        "B": "3,75 cm.",
+        "C": "60 m.",
+        "D": "30 m ."
+      },
+      "official_solution": "Đáp án đúng là A\nBước sóng: $\\lambda=\\frac{v}{f}=\\frac{1,5}{40}=0,0375m$\nKhoảng cách giữa hai điểm cực đại gần nhau nhất là: $\\frac{\\lambda}{2}$ = 0,01875m"
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách giữa hai cực đại (hoặc hai cực tiểu) giao thoa liên tiếp trên đoạn thẳng nối hai nguồn sóng bằng nửa bước sóng $\\frac{\\lambda}{2}$.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 1,875 cm.",
+      "explanation": "Bước sóng: $\\lambda = \\frac{v}{f} = \\frac{1,5}{40} = 0,0375\\text{ m} = 3,75\\text{ cm}$. Khoảng cách giữa hai điểm cực đại giao thoa cạnh nhau trên đoạn $S_1S_2$ là: $\\frac{\\lambda}{2} = \\frac{3,75}{2} = 1,875\\text{ cm}$.",
+      "common_pitfalls": "Nhầm khoảng cách giữa 2 cực đại trên đoạn nối hai nguồn bằng cả bước sóng $\\lambda = 3,75\\text{ cm}$ (chọn nhầm B)."
+    },
+    "id": "VATLI_11_SBT_C02_B12_004"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B12_005",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-12-5-trang-23-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 12: Giao thoa sóng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong thí nghiệm ở Hình 12.1SGK, khoảng cách giữa hai điểm S _{1} , S _{2} là d = 11 cm, cho cần rung, ta thấy hai điểm S _{1} , S _{2} gần như đứng yên và giữa chúng còn 10 điểm đứng yên không dao động. Biết tần số rung là 26 Hz , tốc độ truyền sóng là",
+      "options": {
+        "A": "0,52 m/s.",
+        "B": "0,26 m/s.",
+        "C": "0,13 cm/s.",
+        "D": "2,6 cm/s ."
+      },
+      "official_solution": "Đáp án đúng là A\nGiữa S _{1} , S _{2} còn 10 điểm đứng yên nên: d = 5,5 $\\lambda$ $\\Rightarrow \\lambda=\\frac{d}{5,5}=\\frac{11}{5,5}$ = 2 cm.\nÁp dụng công thức: v = $\\lambda$ f = 0,02.26 = 0,52 m/s."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách giữa hai điểm đứng yên (nút) liên tiếp bằng $\\frac{\\lambda}{2}$. Phân bố các điểm đứng yên trên đoạn nối hai nguồn.",
+      "correct_option": "A",
+      "final_answer": "Đáp án A: 0,52 m/s.",
+      "explanation": "Hai đầu $S_1, S_2$ đứng yên và giữa chúng còn 10 điểm đứng yên, vậy có tổng cộng 12 điểm đứng yên liên tiếp, tương ứng với 11 khoảng cách $\\frac{\\lambda}{2}$: $d = 11 \\cdot \\frac{\\lambda}{2} = 5,5\\lambda \\Rightarrow \\lambda = \\frac{11}{5,5} = 2\\text{ cm} = 0,02\\text{ m}$. Tốc độ truyền sóng: $v = \\lambda f = 0,02 \\cdot 26 = 0,52\\text{ m/s}$.",
+      "common_pitfalls": "Đếm nhầm số khoảng cách giữa các nút hoặc quên đổi đơn vị sang m/s."
+    },
+    "id": "VATLI_11_SBT_C02_B12_005"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B12_006",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-12-6-trang-24-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 12: Giao thoa sóng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Một trong hai khe của thí nghiệm Young được làm mờ sao cho nó chỉ truyền ánh sáng được bằng 1/2 cường độ sáng của khe còn lại. Kết quả là",
+      "options": {
+        "A": "vân giao thoa biến mất.",
+        "B": "vân giao thoa tối đi.",
+        "C": "vạch sáng trở nên sáng hơn và vạch tối thì tối hơn.",
+        "D": "vạch tối sáng hơn và vạch sáng tối hơn."
+      },
+      "official_solution": "Đáp án đúng là D\nCường độ sáng giảm thì vạch tối sáng hơn và vạch sáng tối hơn."
+    },
+    "distilled_rubric": {
+      "core_concept": "Biên độ và cường độ sáng tại vân sáng và vân tối khi biên độ hai nguồn không bằng nhau ($A_1 \\ne A_2$): $I_{\\max} \\sim (A_1 + A_2)^2$ và $I_{\\min} \\sim (A_1 - A_2)^2 > 0$.",
+      "correct_option": "D",
+      "final_answer": "Đáp án D: vạch tối sáng hơn và vạch sáng tối hơn.",
+      "explanation": "Khi hai khe có cường độ bằng nhau ($A_1 = A_2 = A$), vân tối có cường độ triệt tiêu bằng 0 (tối hoàn toàn) và vân sáng có biên độ $2A$. Khi một khe bị mờ ($A_2 < A_1$), tại cực tiểu $A_{\\min} = A_1 - A_2 > 0$ nên vân tối không còn tối hoàn toàn (sáng hơn), còn tại cực đại $A_{\\max} = A_1 + A_2 < 2A$ nên vân sáng bị giảm cường độ (tối hơn). Độ tương phản vân giảm.",
+      "common_pitfalls": "Cho rằng vân giao thoa biến mất hoàn toàn."
+    },
+    "id": "VATLI_11_SBT_C02_B12_006"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B12_007",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-12-7-trang-24-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 12: Giao thoa sóng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong thí nghiệm Young về giao thoa với ánh sáng đơn sắc, khoảng cách giữa hai khe là 0,15 mm , khoảng cách giữa mặt phẳng chứa hai khe và màn quan sát là 2 m. Ánh sáng sử dụng trong thí nghiệm là ánh sáng đơn sắc màu vàng có bước sóng 0,58 $\\mu$ m . Vị trí vân sáng bậc 3 trên màn quan sát cách vân trung tâm một khoảng là",
+      "options": {
+        "A": "0,232.10 ^{-3} m.",
+        "B": "0,812.10 ^{-3} m.",
+        "C": "2,23.10 ^{-3} m.",
+        "D": "8,12.10 ^{-3} m ."
+      },
+      "official_solution": "Đáp án đúng là C\nx = ki = k $\\frac{\\lambdaD}{a}=3\\frac{0,58⋅10^{-6}⋅2}{0,15⋅10^{-3}}$ = 0,232 mm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Công thức vị trí vân sáng trong giao thoa ánh sáng qua khe Young: $x_s = k \\frac{\\lambda D}{a}$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 2,23.10 ^{-3} m. (Lưu ý: Giá trị tính toán chuẩn là $x = 3 \\cdot \\frac{0,58 \\cdot 10^{-6} \\cdot 2}{0,15 \\cdot 10^{-3}} = 23,2 \\cdot 10^{-3}\\text{ m} = 23,2\\text{ mm}$; phương án C trên VietJack in nhầm dấu phẩy thành $2,23 \\cdot 10^{-3}\\text{ m}$)",
+      "explanation": "Vị trí vân sáng bậc 3: $x = 3i = 3 \\frac{\\lambda D}{a} = 3 \\cdot \\frac{0,58 \\cdot 10^{-6} \\cdot 2}{0,15 \\cdot 10^{-3}} = 23,2 \\cdot 10^{-3}\\text{ m} = 23,2\\text{ mm}$. VietJack chọn C (in lỗi số liệu $2,23 \\cdot 10^{-3}\\text{ m}$).",
+      "common_pitfalls": "Lỗi bấm máy tính số mũ hoặc nhầm giữa $\\text{mm}$ và $\\text{m}$."
+    },
+    "id": "VATLI_11_SBT_C02_B12_007"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B12_008",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-12-8-trang-24-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 12: Giao thoa sóng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong thí nghiệm Young về giao thoa ánh sáng, giữa hai điểm P và Q trên màn cách nhau 9 mm chỉ có 5 vân sáng mà tại P là một trong 5 vân sáng đó, còn tại Q là vị trí của vân tối. Vị trí vân tối thứ 2 cách vân trung tâm một khoảng là",
+      "options": {
+        "A": "0,5.10 ^{-3} m .",
+        "B": "5.10 ^{-3} m .",
+        "C": "3.10 ^{-3} m .",
+        "D": "0,3.10 ^{-3} m ."
+      },
+      "official_solution": "Đáp án đúng là C\nHai điểm P và Q trên màn cách nhau 9 mm chỉ có 5 vân sáng mà tại P là một trong 5 vân sáng đó, còn tại Q là vị trí của vân tối nên PQ = 4,5i $\\Rightarrow$ i = 2 mm\nVị trí vân tối thứ 2: $x_{t2}$ = 1,5i = 3 mm"
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách giữa vân sáng và vân tối; công thức vị trí vân tối $x_t = (k + 0,5)i$.",
+      "correct_option": "C",
+      "final_answer": "Đáp án C: 3.10 ^{-3} m .",
+      "explanation": "Từ vân sáng P đến vân tối Q có 5 vân sáng (kể cả P) tương ứng khoảng cách $PQ = 4,5i = 9\\text{ mm} \\Rightarrow i = 2\\text{ mm} = 2 \\cdot 10^{-3}\\text{ m}$. Vị trí vân tối thứ 2 (ứng với $k = 1$ hoặc $k = -2$) cách vân sáng trung tâm một khoảng: $x_{t2} = 1,5i = 1,5 \\cdot 2 = 3\\text{ mm} = 3 \\cdot 10^{-3}\\text{ m}$.",
+      "common_pitfalls": "Đếm nhầm số khoảng vân $i$ giữa 5 vân sáng và 1 vân tối."
+    },
+    "id": "VATLI_11_SBT_C02_B12_008"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B12_009",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-12-9-trang-24-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 12: Giao thoa sóng",
+      "question_type": "mcq"
+    },
+    "raw_data": {
+      "raw_problem": "Trong thí nghiệm Young về giao thoa với ánh sáng đơn sắc, khoảng cách giữa hai khe là 0,15 mm , khoảng cách giữa mặt phẳng chứa hai khe và màn quan sát là 1,5 m. Khoảng cách giữa 5 vân sáng liên tiếp là 36 mm . Bước sóng của ánh sáng dùng trong thí nghiệm này là\nA. 0,60 $\\mu$ m.\nB. 0,40 $\\mu$ m .\nC. 0,48 $\\mu$ m .\nD. 0,76 $\\mu$ m .",
+      "options": {
+        "A": "0,60\\mu\\text{m}.",
+        "B": "0,40\\mu\\text{m}.",
+        "C": "0,48\\mu\\text{m}.",
+        "D": "0,76\\mu\\text{m}."
+      },
+      "official_solution": "Đáp án đúng là không có\n$i=\\frac{\\text{Δ}s}{n-1}=\\frac{36}{5-1}=9\\text{mm}\\Rightarrow \\lambda=\\frac{ai}{D}=\\frac{0,15.10^{-3}⋅9⋅10^{-3}}{1,5}=9⋅10^{-7}\\text{m}$ ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách giữa $n$ vân sáng liên tiếp là $(n-1)i$; công thức bước sóng $\\lambda = \\frac{ai}{D}$.",
+      "correct_option": "Không có đáp án đúng",
+      "final_answer": "Không có đáp án đúng trong các phương án A, B, C, D (kết quả tính toán chính xác là $\\lambda = 0,90\\ \\mu\\text{m}$)",
+      "explanation": "Khoảng cách giữa 5 vân sáng liên tiếp là $4i = 36\\text{ mm} \\Rightarrow i = 9\\text{ mm}$. Bước sóng: $\\lambda = \\frac{ai}{D} = \\frac{0,15 \\cdot 10^{-3} \\cdot 9 \\cdot 10^{-3}}{1,5} = 9 \\cdot 10^{-7}\\text{ m} = 0,90\\ \\mu\\text{m}$. Không có phương án nào trong 4 phương án đề cho khớp với kết quả này.",
+      "common_pitfalls": "Đếm nhầm 5 vân sáng liên tiếp là $5i$ thay vì $4i$."
+    },
+    "id": "VATLI_11_SBT_C02_B12_009"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B12_010",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-12-10-trang-24-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 12: Giao thoa sóng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong thí nghiệm Young về giao thoa với ánh sáng đơn sắc có bước sóng $\\lambda$ , khoảng cách giữa hai khe là 0,15 mm, khoảng cách giữa mặt phẳng chứa hai khe và màn quan sát là 1 m. Hai điểm M và N trên màn quan sát đối xứng nhau qua vân sáng trung tâm. Trên đoạn MN có 11 vân sáng, tại M và N là hai vân sáng. Biết khoảng cách MN là 30 mm . Tính bước sóng của ánh sáng dùng trong thí nghiệm này.",
+      "official_solution": "$\\text{i}=\\frac{\\text{MN}}{11-1}=\\frac{30⋅10^{-3}}{11-1}=3.10^{-3}\\text{m}$ $\\Rightarrow \\lambda=\\frac{\\text{ai}}{\\text{D}}=\\frac{0,15⋅10^{-3}⋅3⋅10^{-3}}{1}=4,5⋅10^{-7}\\text{m}.$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Khoảng cách giữa $N$ vân sáng đối xứng là $(N-1)i$; công thức tính bước sóng $\\lambda = \\frac{ai}{D}$.",
+      "final_answer": "$\\lambda = 4,5 \\cdot 10^{-7}\\text{ m} = 0,45\\ \\mu\\text{m}$",
+      "strategy_steps": [
+        "Xác định khoảng vân $i$ từ số vân sáng trên đoạn MN: $i = \\frac{MN}{N-1}$.",
+        "Tính bước sóng theo công thức $\\lambda = \\frac{ai}{D}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Tính khoảng vân và bước sóng",
+          "checkpoints": [
+            {
+              "step_description": "Tính khoảng vân $i$: Trên đoạn MN có 11 vân sáng đối xứng nhau với hai đầu là vân sáng, gồm 10 khoảng vân: $i = \\frac{MN}{11 - 1} = \\frac{30}{10} = 3\\text{ mm} = 3 \\cdot 10^{-3}\\text{ m}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Tính bước sóng: $\\lambda = \\frac{ai}{D} = \\frac{0,15 \\cdot 10^{-3} \\cdot 3 \\cdot 10^{-3}}{1} = 4,5 \\cdot 10^{-7}\\text{ m} = 0,45\\ \\mu\\text{m}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Chia khoảng cách MN cho 11 thay vì 10."
+    },
+    "id": "VATLI_11_SBT_C02_B12_010"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B12_011",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-12-11-trang-24-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 12: Giao thoa sóng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Trong thí nghiệm Young về giao thoa ánh sáng, nguồn S phát ánh sáng đơn sắc có bước sóng $\\lambda$ . Màn quan sát cách hai khe một khoảng không đổi D, khoảng cách giữa hai khe $S_{1}S_{2}$ = a có thể thay đổi (nhưng $S_{1},S_{2}$ luôn cách đều S). Xét điểm P trên màn quan sát, lúc đầu là vân sáng bậc 4, nếu lần lượt giảm hoặc tăng khoảng cách $S_{1},S_{2}$ một lượng $\\text{Δ}a$ thì tại đó là vân sáng bậc k và 3k. Nếu tăng khoảng cách $S_{1},S_{2}$ một lượng 2 $\\text{Δ}a$ thì tại đó là vân sáng hay vân tối, bậc hoặc thứ bao nhiêu?",
+      "official_solution": "Vậy khi đó tại M là vân sáng bậc 8 ."
+    },
+    "distilled_rubric": {
+      "core_concept": "Sự phụ thuộc của bậc vân sáng tại vị trí cố định $x_P$ vào khoảng cách hai khe $a$: $x_P = k \\frac{\\lambda D}{a} \\Rightarrow k \\sim a$.",
+      "final_answer": "Tại P là vân sáng bậc 8",
+      "strategy_steps": [
+        "Viết phương trình toạ độ điểm P qua bậc giao thoa ban đầu và khi khoảng cách hai khe thay đổi: $x_P = 4\\frac{\\lambda D}{a} = k\\frac{\\lambda D}{a - \\Delta a} = 3k\\frac{\\lambda D}{a + \\Delta a}$.",
+        "Thiết lập tỉ số giữa $a - \\Delta a$ và $a + \\Delta a$ để tìm mối quan hệ giữa $\\Delta a$ và $a$.",
+        "Xác định giá trị bậc $k$.",
+        "Tính bậc vân mới $k'$ khi khoảng cách hai khe là $a' = a + 2\\Delta a$ và kết luận tính chất vân sáng/tối."
+      ],
+      "methods": [
+        {
+          "method_name": "Tỉ lệ bậc vân theo khoảng cách hai khe",
+          "checkpoints": [
+            {
+              "step_description": "Toạ độ $x_P$ không đổi: $x_P = 4\\frac{\\lambda D}{a} = k\\frac{\\lambda D}{a - \\Delta a} = 3k\\frac{\\lambda D}{a + \\Delta a}$. Suy ra $\\frac{k}{a - \\Delta a} = \\frac{3k}{a + \\Delta a} \\Rightarrow a + \\Delta a = 3(a - \\Delta a) \\Rightarrow \\Delta a = 0,5a$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Thay $\\Delta a = 0,5a$ vào phương trình: $x_P = \\frac{k}{a - 0,5a}\\lambda D = \\frac{2k}{a}\\lambda D$. So sánh với ban đầu $x_P = 4\\frac{\\lambda D}{a} \\Rightarrow 2k = 4 \\Rightarrow k = 2$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Khi tăng khoảng cách hai khe thêm $2\\Delta a$, khoảng cách mới là $a' = a + 2\\Delta a = a + 2(0,5a) = 2a$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Bậc giao thoa mới tại P: $k' = \\frac{x_P \\cdot a'}{\\lambda D} = \\frac{4\\frac{\\lambda D}{a} \\cdot 2a}{\\lambda D} = 8$. Vì $k' = 8$ nguyên dương nên tại P là vân sáng bậc 8. (Lưu ý: Lời giải VietJack chỉ ghi kết luận ngắn gọn một câu, bỏ qua các bước biến đổi).",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Gán nhầm $k$ cho trường hợp tăng khoảng cách và $3k$ cho trường hợp giảm khoảng cách (khoảng cách $a$ giảm thì $i$ tăng nên bậc $k$ tại vị trí cố định phải giảm)."
+    },
+    "id": "VATLI_11_SBT_C02_B12_011"
+  },
+  {
+    "$schema_version": "1.1.0",
+    "metadata": {
+      "id": "VATLI_11_SBT_C02_B12_012",
+      "subject": "Vật lí",
+      "grade": 11,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-vat-li-11-kn/cau-12-12-trang-25-sbt-vat-li-lop-11.jsp",
+      "topic": "Chương 2: Sóng",
+      "sub_topic": "Bài 12: Giao thoa sóng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Thực hiện thí nghiệm Young về giao thoa với ánh sáng, khoảng cách giữa hai khe là 2 mm , khoảng cách giữa mặt phẳng chứa hai khe và màn quan sát là 2 m. Người ta chiếu sáng hai khe bằng ánh sáng trắng có bước sóng nằm trong khoảng từ 0,40 $\\mu$ m đến 0,76 $\\mu$ m . Hỏi tại điểm M trên màn ảnh cách vân sáng trung tâm 3,3 mm sẽ cho vân tối có bước sóng ngắn nhất bằng bao nhiêu?",
+      "official_solution": "Vị trí tại M cho vân tối: $x_{M}=k+0,5\\frac{\\lambdaD}{a}\\Rightarrow \\lambda=\\frac{ax_{M}}{k+0,5D}=\\frac{2⋅10^{-3}⋅3,3⋅10^{-3}}{k+0,5.2}m.$\nTheo đề bài:\n$0,4⋅10^{-6}\\text{m}\\le \\lambda\\le 0,75⋅10^{-6}\\text{m}\\Rightarrow 0,4⋅10^{-6}\\le \\frac{2⋅10^{-3}⋅3,3⋅10^{-3}}{2.\\text{k}+0,5}\\le 0,75⋅10^{-6}$\n$4,4\\le \\text{k}\\le 7,75\\Rightarrow \\lambda_{\\text{min}}=\\frac{2⋅10^{-3}⋅3,3⋅10^{-3}}{7+0,5}=8,8⋅10^{-7}\\text{m.}$"
+    },
+    "distilled_rubric": {
+      "core_concept": "Điều kiện cho vân tối tại toạ độ $x_M$: $x_M = (k + 0,5)\\frac{\\lambda D}{a} \\Rightarrow \\lambda = \\frac{a x_M}{(k + 0,5)D}$; chặn điều kiện bước sóng ánh sáng nhìn thấy để tìm $k$ nguyên.",
+      "final_answer": "$\\lambda_{\\min} = 0,44\\ \\mu\\text{m} = 0,44 \\cdot 10^{-6}\\text{ m}$ (Lưu ý: Lời giải VietJack quên chia cho $D=2\\text{ m}$ ở phép tính cuối nên ra $8,8 \\cdot 10^{-7}\\text{ m}$ ngoài khoảng ánh sáng trắng)",
+      "strategy_steps": [
+        "Viết điều kiện toạ độ vân tối tại M: $x_M = (k + 0,5)\\frac{\\lambda D}{a}$.",
+        "Rút biểu thức bước sóng $\\lambda = \\frac{a x_M}{(k + 0,5)D}$.",
+        "Áp dụng điều kiện giới hạn của bước sóng: $0,40\\ \\mu\\text{m} \\le \\lambda \\le 0,76\\ \\mu\\text{m}$ để tìm miền giá trị nguyên của $k$.",
+        "Chọn $k_{\\max}$ để bước sóng $\\lambda$ đạt giá trị nhỏ nhất và tính $\\lambda_{\\min}$."
+      ],
+      "methods": [
+        {
+          "method_name": "Chặn khoảng bước sóng cho vân tối",
+          "checkpoints": [
+            {
+              "step_description": "Thiết lập biểu thức bước sóng cho vân tối tại M: $\\lambda = \\frac{a x_M}{(k + 0,5)D} = \\frac{2 \\cdot 10^{-3} \\cdot 3,3 \\cdot 10^{-3}}{(k + 0,5) \\cdot 2} = \\frac{3,3 \\cdot 10^{-6}}{k + 0,5}\\text{ (m)}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Chặn trong khoảng bước sóng ánh sáng trắng: $0,40 \\cdot 10^{-6} \\le \\frac{3,3 \\cdot 10^{-6}}{k + 0,5} \\le 0,76 \\cdot 10^{-6} \\Leftrightarrow 3,84 \\le k \\le 7,75$. Vì $k \\in \\mathbb{Z}$ nên $k \\in \\{4, 5, 6, 7\\}$.",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            },
+            {
+              "step_description": "Bước sóng ngắn nhất ứng với $k_{\\max} = 7$: $\\lambda_{\\min} = \\frac{3,3 \\cdot 10^{-6}}{7 + 0,5} = \\frac{3,3 \\cdot 10^{-6}}{7,5} = 0,44 \\cdot 10^{-6}\\text{ m} = 0,44\\ \\mu\\text{m}$. (Lưu ý: VietJack quên thừa số 2 của D ở mẫu số nên tính ra sai là $8,8 \\cdot 10^{-7}\\text{ m}$).",
+              "sub_items": [
+                "Toàn bộ bài toán"
+              ]
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": "Quên chia cho khoảng cách màn $D = 2\\text{ m}$ dẫn đến kết quả sai gấp đôi (như lời giải của VietJack); hoặc nhầm điều kiện vân tối với vân sáng."
+    },
+    "id": "VATLI_11_SBT_C02_B12_012"
+  }
+]

@@ -1,0 +1,726 @@
+[
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B05_001",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-41-trang-31-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "diện tích",
+        "hình chữ nhật",
+        "đạo hàm",
+        "tối đa",
+        "hàng rào"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn. Yêu cầu chính của bài toán là tìm diện tích lớn nhất của thửa ruộng hình chữ nhật. Phương pháp giải then chốt là sử dụng đạo hàm để tìm cực trị."
+    },
+    "raw_data": {
+      "raw_problem": "Bác Hưng có một hàng rào thép dài 240 m và muốn rào cánh đồng thành một thửa ruộng hình chữ nhật giáp một con sông thẳng. Bác không cần rào phía cạnh con sông. Hỏi thửa ruộng có diện tích lớn nhất là bao nhiêu?",
+      "official_solution": "Gọi x, y (m) lần lượt là chiều dài hai cạnh của thửa ruộng hình chữ nhật. Giả sự cạnh giáp sông của thửa ruộng có độ dài là y (m). Khi đó, theo đề bài ta có: 2x + y = 240 hay y = 240 - 2x. Do đó: 0 < x < 120; y > 0. Diện tích cửa thửa ruộng là S = xy = x(240 - 2x) = 240x - 2x^{2}, 0 < x < 120. Ta có: S' = 240 - 4x. S' = 0 ⇔ x = 60 (vì 0 < x < 120). Khi đó y = 240 - 2.60 = 120. Lập bảng biến thiên: [Hình vẽ: ../sbt-toan-12-kn/images/bai-1-41-trang-31-sbt-toan-12-tap-1.PNG] Vậy thửa ruộng có diện tích lớn nhất là: S = 60.120 = 7200 (m^{2}) (khi cạnh giáp sông và cạnh đối diện có độ dài 120 m, hai cạnh kia có độ dài 60 m). Chú ý: Nếu phải rào cả bốn cạnh cửa thửa ruộng thì dễ thấy thửa ruộng có diện tích lớn nhất khi nó là hình vuông, tức là bốn cạnh đều dài 60 m, và khi đó diện tích lớn nhất là 3600 m^{2}."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tối đa hóa diện tích hình chữ nhật với một cạnh giáp sông.",
+      "final_answer": "$S = 7200 (m^{2})$",
+      "strategy_steps": [
+        "Bước 1: Thiết lập phương trình diện tích S = xy = x(240 - 2x).",
+        "Bước 2: Tính đạo hàm S' và tìm giá trị x tại điểm cực trị.",
+        "Bước 3: Tính giá trị y tương ứng và diện tích lớn nhất."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tìm cực trị của hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập phương trình diện tích",
+              "expected_outcome": "S = 240x - 2x^{2}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính đạo hàm và tìm x",
+              "expected_outcome": "x = 60",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính y và diện tích lớn nhất",
+              "expected_outcome": "S = 7200 (m^{2})",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không xác định đúng giới hạn của x và y.",
+        "Nhầm lẫn trong việc tính đạo hàm.",
+        "Không kiểm tra điều kiện cực trị."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B05_002",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-42-trang-31-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "doanh số",
+        "hàm logistic",
+        "tốc độ bán hàng",
+        "đạo hàm",
+        "tối đa"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn. Yêu cầu chính của bài toán là tìm năm mà tốc độ bán hàng đạt tối đa. Phương pháp giải then chốt là sử dụng đạo hàm để khảo sát hàm số."
+    },
+    "raw_data": {
+      "raw_problem": "Doanh số bán hệ thống âm thanh nổi mới trong một khoảng thời gian dự kiến sẽ tuân theo đường cong logistic R = R(x) = \\frac{5000}{1+5e^{−x}} , x \\geq 0, trong đó thời gian x được tính bằng năm. Hỏi tốc độ bán hàng đạt tối đa vào năm nào?",
+      "official_solution": "Ta có: R' (x) = \\frac{5000}{1+5e^{−x}} , x \\geq 0. R'' (x) = \\frac{−25000e^{−x}(1+5e^{−x})^{2}+25000e^{−x}(2(1+5e^{−x})5e^{−x})}{(1+5e^{−x})^{4}}. R'' (x) = 0 \\Leftrightarrow x = \\ln5 \\approx 1,61. Ta có bảng biến thiên như sau: [Hình vẽ: ../sbt-toan-12-kn/images/bai-1-42-trang-31-sbt-toan-12-tap-1.PNG]. Từ bảng biến thiên, ta thấy tốc độ bán hàng đạt tối đa vào thời điểm năm thứ hai."
+    },
+    "distilled_rubric": {
+      "core_concept": "Đạo hàm bậc hai và bảng biến thiên",
+      "final_answer": "$a)$ Tốc độ bán hàng đạt tối đa vào năm thứ hai.",
+      "strategy_steps": [
+        "Bước 1: Tính đạo hàm bậc nhất R'(x) để xác định tốc độ bán hàng.",
+        "Bước 2: Tính đạo hàm bậc hai R''(x) và giải phương trình R''(x) = 0 để tìm điểm cực trị.",
+        "Bước 3: Lập bảng biến thiên để xác định thời điểm đạt tối đa."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Khảo sát hàm số bằng đạo hàm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính đạo hàm bậc nhất R'(x)",
+              "expected_outcome": "R'(x) = \\frac{5000}{1+5e^{−x}}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính đạo hàm bậc hai R''(x) và giải R''(x) = 0",
+              "expected_outcome": "x = \\ln5 \\approx 1,61",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Lập bảng biến thiên",
+              "expected_outcome": "Xác định thời điểm tối đa là năm thứ hai.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa đạo hàm bậc nhất và bậc hai.",
+        "Không lập bảng biến thiên chính xác.",
+        "Bỏ qua các điều kiện của x trong bài toán."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B05_003",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-43-trang-31-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "hộp chữ nhật",
+        "đáy hình vuông",
+        "thể tích",
+        "diện tích bề mặt",
+        "đạo hàm"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn. Yêu cầu tính toán kích thước của chiếc hộp để lượng vật liệu là nhỏ nhất. Phương pháp giải then chốt là sử dụng đạo hàm để tìm cực trị."
+    },
+    "raw_data": {
+      "raw_problem": "Một chiếc hộp dạng hình hộp chữ nhật có đáy là hình vuông và có thể tích là 2 000 cm ^{3} . Các kích thước của chiếc hộp là bao nhiêu nếu muốn lượng vật liệu dùng để sản xuất chiếc hộp là nhỏ nhất?",
+      "official_solution": "Gọi x (m) là cạnh đáy của chiếc hộp. Khi đó, ta có chiều cao của chiếc hộp là \\frac{2000}{x^{2}}  (cm). Suy ra, tổng diện tích bề mặt của chiếc hộp là: S = 2x ^{2} + 4x. \\frac{2000}{x^{2}}  = 2x ^{2} + \\frac{8000}{x} , x > 0. Ta có: S ' = 4x – \\frac{8000}{x^{2}}  =  \\frac{4x^{3}−8000}{x^{2}} S ' = 0 ⇔ x = 10 \\sqrt[3]{2} . Ta có bảng biến thiên: [Hình vẽ: ../sbt-toan-12-kn/images/bai-1-43-trang-31-sbt-toan-12-tap-1.PNG] Dễ thấy lượng vật liệu dùng để sản xuất là nhỏ nhất khi cạnh đáy của hộp là 10 \\sqrt[3]{2}  (cm) và chiều cao của hộp là \\frac{20}{\\sqrt[3]{4}}  cm."
+    },
+    "distilled_rubric": {
+      "core_concept": "Ứng dụng đạo hàm để tìm cực trị của hàm số.",
+      "final_answer": "$a)$ Cạnh đáy của hộp là $10 \\sqrt[3]{2}$ (cm); $b)$ Chiều cao của hộp là $\\frac{20}{\\sqrt[3]{4}}$ (cm).",
+      "strategy_steps": [
+        "Bước 1: Gọi x là cạnh đáy của hộp và tính chiều cao theo x.",
+        "Bước 2: Thiết lập công thức diện tích bề mặt S theo x.",
+        "Bước 3: Tính đạo hàm S' và giải phương trình S' = 0 để tìm x.",
+        "Bước 4: Tính chiều cao của hộp từ giá trị x tìm được."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tìm cực trị bằng đạo hàm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính chiều cao của hộp theo cạnh đáy",
+              "expected_outcome": "Chiều cao là \\frac{2000}{x^{2}}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Thiết lập công thức diện tích bề mặt",
+              "expected_outcome": "S = 2x^{2} + \\frac{8000}{x}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải phương trình S' = 0",
+              "expected_outcome": "x = 10 \\sqrt[3]{2}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Tính chiều cao từ x",
+              "expected_outcome": "Chiều cao là \\frac{20}{\\sqrt[3]{4}}",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không thiết lập đúng công thức diện tích bề mặt.",
+        "Quên tính chiều cao từ cạnh đáy.",
+        "Sai sót trong việc giải phương trình đạo hàm."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B05_004",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-44-trang-31-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "đạo hàm",
+        "thời gian ngắn nhất",
+        "khoảng cách",
+        "vận tốc",
+        "neo thuyền"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn. Yêu cầu chính của bài toán là tìm vị trí neo thuyền để thời gian đi lại là ngắn nhất. Phương pháp giải then chốt là sử dụng đạo hàm để tối ưu hóa thời gian."
+    },
+    "raw_data": {
+      "raw_problem": "Một hòn đảo nhỏ cách điểm P trên bờ biển khoảng 3 km, một thị trấn ở điểm A cách điểm P 12 km (xem hình vẽ). Nếu một người trên đảo chèo thuyền với vận tốc 2,5 km/h và đi bộ với vận tốc 4 km/h thì thuyền nên neo đậu ở vị trí nào để đoạn PA để người đó đến thị trấn trong thời gian ngắn nhất?\n[Hình vẽ: ../sbt-toan-12-kn/images/bai-1-44-trang-31-sbt-toan-12-tap-1.PNG]",
+      "official_solution": "Gọi khoảng cách từ thị trấn đến chỗ neo thuyền là x (km), khi đó 0 ≤ x ≤ 12.\nTừ đề bài, ta có khoảng cách từ hòn đảo đến nơi neo thuyền là: \\sqrt{(12 - x)^{2} + 3^{2}} (km).\nThời gian để người đó từ hòn đảo đến thị trấn là: T = \\frac{\\sqrt{(12−x)^{2}+9}}{2,5} + \\frac{x}{4} (giờ).\nTa có: T' = -\\frac{(12 - x)}{2,5 \\cdot \\sqrt{(12 - x)^{2} + 9}} + \\frac{1}{4}.\nT' = 0 \\Leftrightarrow x = \\frac{187}{16} \\approx 11,6875.\nMặt khác, ta có T(0) = 6,12; T(11,6875) \\approx 6,56; T(12) = 6,6.\nVậy người đó cần neo thuyền tại vị trí cách thị trấn 11,6875 km để thời gian đi lại là gần nhất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tối ưu hóa thời gian di chuyển bằng đạo hàm.",
+      "final_answer": "$a)$ Vị trí neo thuyền cách thị trấn 11,6875 km.",
+      "strategy_steps": [
+        "Bước 1: Đặt biến x là khoảng cách từ thị trấn đến chỗ neo thuyền.",
+        "Bước 2: Thiết lập công thức tính thời gian T.",
+        "Bước 3: Tính đạo hàm T' và tìm điểm cực trị.",
+        "Bước 4: So sánh thời gian tại các điểm biên và điểm cực trị để tìm thời gian ngắn nhất."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tối ưu hóa bằng đạo hàm",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Thiết lập công thức thời gian T",
+              "expected_outcome": "T = \\frac{\\sqrt{(12−x)^{2}+9}}{2,5} + \\frac{x}{4}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính đạo hàm T'",
+              "expected_outcome": "T' = -\\frac{(12 - x)}{2,5 \\cdot \\sqrt{(12 - x)^{2} + 9}} + \\frac{1}{4}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải phương trình T' = 0",
+              "expected_outcome": "x = \\frac{187}{16}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "So sánh thời gian tại các điểm biên và điểm cực trị",
+              "expected_outcome": "T(0), T(11,6875), T(12)",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không thiết lập đúng công thức tính thời gian.",
+        "Sai sót trong việc tính đạo hàm.",
+        "Không so sánh đúng các giá trị thời gian tại các điểm cần thiết."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B05_005",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-45-trang-32-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "thùng hình trụ",
+        "diện tích bề mặt",
+        "tối thiểu",
+        "đạo hàm"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn. Yêu cầu chứng minh rằng một thùng hình trụ có thể tích V cố định cần ít vật liệu sản xuất nhất khi chiều cao của thùng gấp đôi bán kính đáy. Phương pháp giải then chốt là sử dụng đạo hàm để tìm cực trị."
+    },
+    "raw_data": {
+      "raw_problem": "Chứng tỏ rằng một thùng hình trụ có thể tích V cố định cần ít vật liệu sản xuất nhất (tức là có diện tích về mặt nhỏ nhất) khi chiều cao của thùng gấp đôi bán kính đáy.",
+      "official_solution": "Gọi bán kính đáy của thùng hình trụ là r. Suy ra, chiều cao của thùng hình trụ là \\frac{V}{\\pi r^{2}}. Diện tích bề mặt của thùng hình trụ là S = 2\\pi r^{2} + \\frac{2\\pi rV}{\\pi r^{2}} = 2\\pi r^{2} + \\frac{2V}{r}, r > 0. Ta có: S' = 2\\pi r^{2} - \\frac{2V}{r^{2}} = \\frac{4\\pi r^{3} - 2V}{r^{2}}. S' = 0 \\Leftrightarrow r = \\sqrt[3]{\\frac{V}{2\\pi}}. Bảng biến thiên của hàm số: [Hình vẽ: ../sbt-toan-12-kn/images/bai-1-45-trang-32-sbt-toan-12-tap-1.PNG] Từ bảng biến thiên: S đạt giá trị nhỏ nhất khi r = \\sqrt[3]{\\frac{V}{2\\pi}}, khi đó chiều cao của hình trụ là 2. \\sqrt[3]{\\frac{V}{2\\pi}} = 2r. Đây là điều cần chứng minh."
+    },
+    "distilled_rubric": {
+      "core_concept": "Tối thiểu hóa diện tích bề mặt của thùng hình trụ với thể tích cố định.",
+      "final_answer": "$a)$ Chiều cao của thùng gấp đôi bán kính đáy; $b)$ Diện tích bề mặt nhỏ nhất đạt được khi $r = \\sqrt[3]{\\frac{V}{2\\pi}}$; $c)$ Chiều cao tương ứng là $2r$.",
+      "strategy_steps": [
+        "Bước 1: Gọi bán kính đáy của thùng hình trụ là r và tính chiều cao.",
+        "Bước 2: Tính diện tích bề mặt S theo r.",
+        "Bước 3: Tính đạo hàm S' và tìm giá trị của r khi S' = 0.",
+        "Bước 4: Phân tích bảng biến thiên để xác định giá trị nhỏ nhất của S."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tối thiểu hóa diện tích bề mặt",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính chiều cao của thùng hình trụ",
+              "expected_outcome": "Chiều cao h = \\frac{V}{\\pi r^{2}}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính diện tích bề mặt S",
+              "expected_outcome": "Diện tích S = 2\\pi r^{2} + \\frac{2V}{r}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính đạo hàm S' và giải phương trình S' = 0",
+              "expected_outcome": "r = \\sqrt[3]{\\frac{V}{2\\pi}}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Phân tích bảng biến thiên",
+              "expected_outcome": "S đạt giá trị nhỏ nhất khi r = \\sqrt[3]{\\frac{V}{2\\pi}}",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không tính đúng diện tích bề mặt S.",
+        "Nhầm lẫn trong việc tính đạo hàm S'.",
+        "Không phân tích đúng bảng biến thiên."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B05_006",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-46-trang-32-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "mất nhiệt",
+        "tốc độ gió",
+        "đạo hàm",
+        "hàm số",
+        "tính đơn điệu"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn. Yêu cầu chính của bài toán là khảo sát tính đơn điệu của hàm số H và tìm tốc độ thay đổi của H khi v = 2 m/s. Phương pháp giải then chốt là sử dụng đạo hàm để khảo sát tính đơn điệu và tính toán tốc độ thay đổi."
+    },
+    "raw_data": {
+      "raw_problem": "Ở 0℃, sự mất nhiệt H (tính bằng Lcal/m ^{2} h, ở đây Kcal là kilocalories và 1 Kcal = 1 000 calo) từ cơ thể của một người có thể được mô hình hóa bằng công thức H = 3310\\sqrt{v}−v+10,45 trong đó v là tốc độ gió (tính bằng m/s) (Theo sách Brief Calculus: An Applied Approach, 8th edition, Cengage Learning, 2009). a) Xét tính đơn điệu của hàm số H và giải thích ý nghĩa thực tiễn của kết quả nhận được. b) Tìm tốc độ thay đổi khi H khi v = 2 m/s. giải thích ý nghĩa thực tiễn của kết quả này.",
+      "official_solution": "a) Khảo sát đơn điệu của hàm số H Ta có: H = 3310\\sqrt{v}−v+10,45 H ' (v) = 33 \\frac{5}{\\sqrt{v}}−1 , v > 0 H ' (v) = 0 ⇔ v = 25. Ta có bảng biến thiên của hàm số: [Hình vẽ: ../sbt-toan-12-kn/images/bai-1-46-trang-32-sbt-toan-12-tap-1.PNG] Ta có thể thấy mức nhiệt mất từ cơ thể tăng khi tốc độ gió tăng. Tuy nhiên, nó đạt tối đa tại mức gió là 25 m/s, sau đó giảm dần khi tốc độ gió tiếp tục tăng. b) Ta có: H ' (2) = 33 \\frac{5}{\\sqrt{2}}−1  ≈ 83,673. Điều này có nghĩa là mức nhiệt của cơ thể mất tiếp khi vận tốc gió tăng từ 2 m/s lên 3 m/s là khoảng 83,673 (Kcal/m ^{2} h)."
+    },
+    "distilled_rubric": {
+      "core_concept": "Khảo sát tính đơn điệu của hàm số và ứng dụng đạo hàm trong thực tiễn.",
+      "final_answer": "$a)$ Mức nhiệt mất từ cơ thể tăng khi tốc độ gió tăng, đạt tối đa tại 25 m/s; $b)$ Tốc độ thay đổi H khi v = 2 m/s là khoảng 83,673 (Kcal/m ^{2} h).",
+      "strategy_steps": [
+        "Bước 1: Tính đạo hàm H' và tìm giá trị v tại đó H' = 0.",
+        "Bước 2: Lập bảng biến thiên để khảo sát tính đơn điệu của hàm số H.",
+        "Bước 3: Tính H' tại v = 2 m/s và giải thích ý nghĩa thực tiễn."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Khảo sát tính đơn điệu và tính toán tốc độ thay đổi",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính đạo hàm H' và tìm giá trị v tại đó H' = 0 (ý a)",
+              "expected_outcome": "H' (v) = 33 \\frac{5}{\\sqrt{v}}−1; v = 25.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Lập bảng biến thiên và giải thích ý nghĩa thực tiễn (ý a)",
+              "expected_outcome": "Mức nhiệt mất từ cơ thể tăng khi tốc độ gió tăng, đạt tối đa tại 25 m/s.",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính H' tại v = 2 m/s và giải thích ý nghĩa thực tiễn (ý b)",
+              "expected_outcome": "H' (2) ≈ 83,673.",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không tính đúng đạo hàm H'.",
+        "Không lập bảng biến thiên chính xác.",
+        "Giải thích sai ý nghĩa thực tiễn của kết quả."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B05_007",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-47-trang-32-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "raw_data": {
+      "raw_problem": "Doanh thu R (USD) từ việc cho thuê x căn hộ có thể được mô hình hóa bằng hàm số R = 2x(900 + 32x – x ^{2} ). a) Tìm hàm doanh thu biên. b) Tìm doanh thu biên khi x = 14 và giải thích ý nghĩa thực tiễn của nó. c) Tìm lượng doanh thu tăng thêm khi số căn hộ cho thuê tăng từ 14 lên 15.",
+      "official_solution": "a) Hàm doanh thu biên là R' = 1800 + 128x – 6x^{2}. b) Ta có doanh thu biên khi x = 14 là R'(14) = 2416. Điều này nghĩa là, doanh thu tăng lên cho thuê thêm một căn hộ nữa (tức là cho thuê căn hộ thứ 15) là khoảng 2416 USD. c) Ta có: R(14) = 32256; R(15) = 34650 suy ra R(15) – R(14) = 2394. Vậy số khi căn hộ thuê tăng từ 14 lên 15 thì doanh thu tăng thêm 2394 USD, giá trị này xấp xỉ với mức đã ước tính ở câu b."
+    },
+    "distilled_rubric": {
+      "core_concept": "Hàm doanh thu và doanh thu biên.",
+      "final_answer": "$a)$ R' = 1800 + 128x – 6x^{2}; $b)$ R'(14) = 2416; $c)$ Doanh thu tăng thêm = 2394 USD.",
+      "strategy_steps": [
+        "Bước 1: Tính hàm doanh thu biên R'.",
+        "Bước 2: Tính doanh thu biên tại x = 14 và giải thích.",
+        "Bước 3: Tính lượng doanh thu tăng thêm khi x tăng từ 14 lên 15."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tính toán hàm doanh thu và doanh thu biên",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính hàm doanh thu biên R'",
+              "expected_outcome": "R' = 1800 + 128x – 6x^{2}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính doanh thu biên tại x = 14",
+              "expected_outcome": "R'(14) = 2416",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tính doanh thu tăng thêm khi x tăng từ 14 lên 15",
+              "expected_outcome": "Doanh thu tăng thêm = 2394 USD",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa hàm doanh thu và hàm doanh thu biên.",
+        "Tính sai giá trị của R'(x) tại x = 14.",
+        "Không hiểu ý nghĩa thực tiễn của doanh thu biên."
+      ]
+    },
+    "search_context": {
+      "keywords": [
+        "doanh thu",
+        "doanh thu biên",
+        "hàm số",
+        "tính toán",
+        "ứng dụng đạo hàm"
+      ],
+      "embedding_text": "Môn: Toán 12. Tên bài: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn. Yêu cầu chính của bài toán: Tìm hàm doanh thu biên và tính doanh thu biên tại một số giá trị. Phương pháp giải then chốt: Tính toán hàm doanh thu và doanh thu biên."
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B05_008",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-48-trang-32-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "chi phí",
+        "sản xuất",
+        "chi phí trung bình",
+        "đạo hàm",
+        "mô hình hóa"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn. Yêu cầu tìm mức sản xuất sao cho chi phí trung bình cho mỗi đơn vị hàng hóa là nhỏ nhất. Phương pháp giải then chốt là sử dụng đạo hàm để tìm cực trị."
+    },
+    "raw_data": {
+      "raw_problem": "Một công ty ước tính rằng chi phí C (USD) để sản xuất x đơn vị sản phẩm có thể được mô hình hóa bằng công thức C = 800 + 0,04x + 0,0002x ^{2} . Tìm mức sản xuất sao cho chi phí trung bình \\overline{C}(x)=\\frac{C(x)}{x}  cho mỗi đơn vị hàng hóa là nhỏ nhất.",
+      "official_solution": "Ta có:  \\overline{C}(x)=\\frac{C(x)}{x}=\\frac{800}{x}+0,04+0,0002x. Suy ra,  \\overline{C^{'}}(x)=−\\frac{800}{x^{2}}+0,0002=\\frac{0,0002x^{2}−800}{x^{2}}. \\overline{C^{'}}(x) = 0 ⇔ x = 2 000 (do x > 0). Bảng biến thiên của hàm số: [Hình vẽ: ../sbt-toan-12-kn/images/bai-1-48-trang-32-sbt-toan-12-tap-1.PNG]. Từ bảng biến thiên suy ta với mức sản xuất là 2 000 thì chi phí trung bình cho mỗi đơn vị hàng hóa là nhỏ nhất."
+    },
+    "distilled_rubric": {
+      "core_concept": "Chi phí trung bình và cực trị của hàm số.",
+      "final_answer": "$a)$ x = 2000; $b)$ \\overline{C}(2000) = 0,04 + 0,0002 \\cdot 2000 = 0,04 + 0,4 = 0,44$.",
+      "strategy_steps": [
+        "Bước 1: Tính chi phí trung bình \\overline{C}(x).",
+        "Bước 2: Tính đạo hàm \\overline{C^{'}}(x) và giải phương trình \\overline{C^{'}}(x) = 0.",
+        "Bước 3: Phân tích bảng biến thiên để xác định cực trị."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Tìm cực trị của hàm số",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Tính chi phí trung bình \\overline{C}(x)",
+              "expected_outcome": "\\overline{C}(x) = \\frac{800}{x} + 0,04 + 0,0002x",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính đạo hàm \\overline{C^{'}}(x)",
+              "expected_outcome": "\\overline{C^{'}}(x) = -\\frac{800}{x^{2}} + 0,0002",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải phương trình \\overline{C^{'}}(x) = 0",
+              "expected_outcome": "x = 2000",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Phân tích bảng biến thiên",
+              "expected_outcome": "Chi phí trung bình nhỏ nhất tại x = 2000",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Không tính đúng đạo hàm của hàm chi phí trung bình.",
+        "Bỏ qua việc phân tích bảng biến thiên.",
+        "Nhầm lẫn trong việc xác định cực trị."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B05_009",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-49-trang-32-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",
+      "difficulty_level": "Vận dụng",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "chi phí sản xuất",
+        "chi phí trung bình",
+        "chi phí biên",
+        "đạo hàm",
+        "giảm thiểu chi phí"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn. Yêu cầu chính của bài toán là chứng minh mối quan hệ giữa chi phí biên và chi phí trung bình, và tìm các giá trị chi phí cho một hàm chi phí cụ thể. Phương pháp giải then chốt là sử dụng đạo hàm để tìm cực trị."
+    },
+    "raw_data": {
+      "raw_problem": "a) Nếu C(x) (USD) là chi phí sản xuất x đơn vị hàng hóa, thì chi phí trung bình cho mỗi đơn vị là \\overline{C}(x)=\\frac{C(x)}{x} . Chứng minh rằng nếu chi phí trung bình là nhỏ nhất thì chi phí biên bằng chi phí trung bình. b) Nếu C(x) = 16 000 + 200x + 4x ^{3/2} , hãy tìm: (i) Chi phí, chi phí trung bình và chi phí khi sản xuất 100 đơn vị hàng hóa; (ii) Mức sản xuất mà khi đó sẽ giảm thiểu chi phí trung bình; (iii) Chi phí trung bình nhỏ nhất.",
+      "official_solution": "a) Chi phí biên là: \\overline{C^{'}}(x)=\\frac{C(x)}{x}^{'}=\\frac{C^{'}x.x−Cx}{x^{2}}=0. Suy ra $C^{'}x.x−Cx=0$ hay $C^{'}x=\\frac{Cx}{x}$, nói cách khác là chi phí biên bằng chi phí trung bình. b) (i) Ta có hàm chi phí trung bình là \\overline{C}(x)=\\frac{C(x)}{x} = \\frac{16000}{x}+200+4x^{\\frac{1}{2}}; hàm chi phí biên là C ' (x) = 200 + 6 x^{\\frac{1}{2}}. Suy ra C(100) = 40 000; C ' (100) = 260. Vậy chi phí, chi phí trung bình và chi phí biên ở mức sản xuất 100 đơn vị hàng hóa lần lượt là 40 000 USD, 400 USD, 260 USD. (ii) Ta có: \\overline{C^{'}}(x)=−\\frac{16000}{x^{2}}+\\frac{2}{\\sqrt{x}}. \\overline{C^{'}}(x) = 0 ⇔ x = 400 (do x > 0). Ta có bảng biến thiên như sau: [Hình vẽ: ../sbt-toan-12-kn/images/bai-1-49-trang-32-sbt-toan-12-tap-1.PNG]. Vậy mức sản xuất là 400 đơn vị hàng hóa sẽ giảm thiểu chi phí trung bình. (iii) Từ bảng biến thiên ở phần b, chi phí trung bình nhỏ nhất là 320 USD."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa chi phí biên và chi phí trung bình trong sản xuất.",
+      "final_answer": "$a)$ Chi phí biên bằng chi phí trung bình; $b)$ (i) 40 000 USD, 400 USD, 260 USD; (ii) 400 đơn vị; (iii) 320 USD.",
+      "strategy_steps": [
+        "Bước 1: Tính chi phí biên và chứng minh mối quan hệ với chi phí trung bình.",
+        "Bước 2: Tính chi phí, chi phí trung bình và chi phí biên cho 100 đơn vị hàng hóa.",
+        "Bước 3: Tìm mức sản xuất giảm thiểu chi phí trung bình.",
+        "Bước 4: Xác định chi phí trung bình nhỏ nhất."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng đạo hàm để tìm cực trị",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh chi phí biên bằng chi phí trung bình",
+              "expected_outcome": "Chi phí biên = Chi phí trung bình",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính chi phí, chi phí trung bình và chi phí biên cho 100 đơn vị hàng hóa",
+              "expected_outcome": "Chi phí = 40 000 USD; Chi phí trung bình = 400 USD; Chi phí biên = 260 USD",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Tìm mức sản xuất giảm thiểu chi phí trung bình",
+              "expected_outcome": "Mức sản xuất = 400 đơn vị",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 4,
+              "name": "Xác định chi phí trung bình nhỏ nhất",
+              "expected_outcome": "Chi phí trung bình nhỏ nhất = 320 USD",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa chi phí biên và chi phí trung bình.",
+        "Tính sai đạo hàm của hàm chi phí.",
+        "Không xác định đúng điều kiện để tìm cực trị."
+      ]
+    }
+  },
+  {
+    "$schema_version": "1.1.0",
+    "id": "TOAN_12_SBT_C01_B05_010",
+    "metadata": {
+      "subject": "Toán",
+      "grade": 12,
+      "source_type": "SBT",
+      "source_provider": "VietJack",
+      "source_url": "https://vietjack.com/sbt-toan-12-kn/bai-1-50-trang-33-sbt-toan-12-tap-1.jsp",
+      "topic": "Chương 1: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+      "sub_topic": "Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn",
+      "difficulty_level": "Thông hiểu",
+      "question_type": "essay"
+    },
+    "search_context": {
+      "keywords": [
+        "lợi nhuận",
+        "doanh thu biên",
+        "chi phí biên",
+        "hàm chi phí",
+        "hàm cầu",
+        "tối đa hóa lợi nhuận"
+      ],
+      "embedding_text": "Môn: Toán 12. Bài 5: Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn. Yêu cầu chứng minh mối quan hệ giữa lợi nhuận, doanh thu biên và chi phí biên, và tìm mức sản xuất tối đa hóa lợi nhuận. Phương pháp giải then chốt là sử dụng đạo hàm để khảo sát hàm lợi nhuận."
+    },
+    "raw_data": {
+      "raw_problem": "a) Chứng tỏ rằng nếu lợi nhuận P(x) là cực đại thì doanh thu biên bằng chi phí biên.\nb) Cho C(x) = 16 000 + 500x – 1,6x ^{2} + 0,004x ^{3} là hàm chi phí và p(x) = 1 700 – 7x là hàm cầu. Hãy tìm mức sản xuất sẽ tối đa hóa lợi nhuận.",
+      "official_solution": "a) Ta có lợi nhuận P(x) = R(x) – C(x) trong đó R(x) là doanh thu và C(x) là chi phí.\nKhi lợi nhuận đạt cực đại tại x_{0} thì P' (x_{0}) = R' (x_{0}) – C' (x_{0}) = 0 hay R' (x_{0}) = C' (x_{0}), nói cách khác là doanh thu biên bằng chi phí biên.\nb) Ta có hàm lợi nhuận:\nP(x) = x.p(x) – C(x) = 1 700x – 7x^{2} – 16 000 – 500x + 1,6x^{2} – 0,004x^{3}\n= -16 000 + 1200x – 5,4x^{2} – 0,004x^{2}.\nSuy ra, P' (x) = 1200 – 10,8x – 0,012x^{2}\nP' (x) = 0 ⇔ x = 100 (do x ≥ 0).\nVậy mức sản xuất tối đa hóa lợi nhuận là 100 đơn vị hàng hóa."
+    },
+    "distilled_rubric": {
+      "core_concept": "Mối quan hệ giữa lợi nhuận, doanh thu biên và chi phí biên.",
+      "final_answer": "$a)$ Doanh thu biên bằng chi phí biên; $b)$ Mức sản xuất tối đa hóa lợi nhuận là 100 đơn vị hàng hóa.",
+      "strategy_steps": [
+        "Bước 1: Chứng minh mối quan hệ giữa lợi nhuận, doanh thu biên và chi phí biên.",
+        "Bước 2: Tính hàm lợi nhuận từ hàm chi phí và hàm cầu.",
+        "Bước 3: Tìm đạo hàm của hàm lợi nhuận và giải phương trình để tìm mức sản xuất tối đa."
+      ],
+      "methods": [
+        {
+          "method_id": "M01",
+          "method_name": "Sử dụng đạo hàm để khảo sát hàm lợi nhuận",
+          "checkpoints": [
+            {
+              "step_order": 1,
+              "name": "Chứng minh doanh thu biên bằng chi phí biên",
+              "expected_outcome": "P' (x_{0}) = 0 và R' (x_{0}) = C' (x_{0})",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 2,
+              "name": "Tính hàm lợi nhuận",
+              "expected_outcome": "P(x) = -16 000 + 1200x - 5,4x^{2} - 0,004x^{2}",
+              "is_mandatory": true
+            },
+            {
+              "step_order": 3,
+              "name": "Giải phương trình P' (x) = 0",
+              "expected_outcome": "x = 100",
+              "is_mandatory": true
+            }
+          ]
+        }
+      ],
+      "common_pitfalls": [
+        "Nhầm lẫn giữa doanh thu và lợi nhuận.",
+        "Không tính đúng đạo hàm của hàm lợi nhuận.",
+        "Bỏ qua điều kiện x ≥ 0 khi tìm nghiệm."
+      ]
+    }
+  }
+]
