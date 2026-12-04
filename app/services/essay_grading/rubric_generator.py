@@ -251,6 +251,7 @@ class RubricGeneratorService:
                 grade=effective_grade,
                 topic=effective_topic,
                 top_k=5,
+                question_type="essay",
             )
         )
 

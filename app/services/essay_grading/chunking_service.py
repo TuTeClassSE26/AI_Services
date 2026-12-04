@@ -38,6 +38,16 @@ class ChunkingService:
             return sub_clean
         return f"Bài học: {sub_clean}"
 
+    @staticmethod
+    def format_options(options: dict[str, str]) -> str:
+        """Render MCQ options as one line: 'A. ...; B. ...'."""
+        return "; ".join(f"{key}. {text}" for key, text in options.items())
+
+    @staticmethod
+    def is_mcq(doc: DistilledRubricDocument) -> bool:
+        """Return whether the seed item is a multiple-choice question."""
+        return doc.metadata.question_type == "mcq"
+
     def synthesize_parent_embedding_text(self, doc: DistilledRubricDocument) -> str:
         """Synthesize rich context embedding text for the Parent Document."""
         meta = doc.metadata
@@ -50,6 +60,19 @@ class ChunkingService:
         sub_label = self._format_sub_topic_label(meta.sub_topic)
         if sub_label:
             parts.append(sub_label)
+
+        if self.is_mcq(doc):
+            # Essay text below must stay unchanged: ContentHash is its SHA-256,
+            # so any change re-embeds every existing essay chunk.
+            parts.append("Dạng câu: Trắc nghiệm")
+            parts.append(f"Đề bài: {doc.raw_data.raw_problem}")
+            if doc.raw_data.options:
+                parts.append(f"Phương án: {self.format_options(doc.raw_data.options)}")
+            parts.append(f"Ý tưởng cốt lõi: {rubric.core_concept}")
+            parts.append(f"Đáp án: {rubric.final_answer}")
+            if rubric.explanation:
+                parts.append(f"Giải thích: {rubric.explanation}")
+            return " | ".join(parts)
 
         parts.extend(
             [
@@ -100,6 +123,7 @@ class ChunkingService:
             doc.metadata.sub_topic or "",
             keywords_str,
             doc.raw_data.raw_problem,
+            self.format_options(doc.raw_data.options),
             method_name,
             doc.distilled_rubric.final_answer,
         ]
@@ -139,10 +163,15 @@ class ChunkingService:
             common_pitfalls=doc.distilled_rubric.common_pitfalls,
             keywords=doc.search_context.keywords,
             source_quality_rank=doc.metadata.source_quality_rank,
+            question_type=doc.metadata.question_type,
+            options=doc.raw_data.options,
+            correct_option=doc.distilled_rubric.correct_option,
+            explanation=doc.distilled_rubric.explanation,
             extra={
                 "strategy_steps": doc.distilled_rubric.strategy_steps,
                 "source_url": doc.metadata.source_url,
                 "source_provider": doc.metadata.source_provider,
+                "source_type": doc.metadata.source_type,
             },
         )
 
@@ -180,6 +209,10 @@ class ChunkingService:
                 common_pitfalls=doc.distilled_rubric.common_pitfalls,
                 keywords=doc.search_context.keywords,
                 source_quality_rank=doc.metadata.source_quality_rank,
+                question_type=doc.metadata.question_type,
+                options=doc.raw_data.options,
+                correct_option=doc.distilled_rubric.correct_option,
+                explanation=doc.distilled_rubric.explanation,
                 extra={
                     "source_url": doc.metadata.source_url,
                     "source_provider": doc.metadata.source_provider,

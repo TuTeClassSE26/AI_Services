@@ -34,6 +34,10 @@ class RubricMetadata(APIModel):
     source_quality_rank: int = Field(
         4, description="Thứ hạng chất lượng nguồn (1: Giáo viên -> 4: Web)"
     )
+    question_type: Literal["essay", "mcq"] = Field(
+        "essay", description="Dạng câu: essay (tự luận) hoặc mcq (trắc nghiệm)"
+    )
+    source_type: str | None = Field(None, description="Nguồn sách: SGK, SBT, CD...")
 
 
 class SearchContext(APIModel):
@@ -55,6 +59,10 @@ class RawData(APIModel):
     )
     official_solution: str = Field(
         ..., description="Lời giải chi tiết ban đầu để đối chiếu"
+    )
+    options: dict[str, str] = Field(
+        default_factory=dict,
+        description="Các phương án A/B/C/D (chỉ có ở câu trắc nghiệm)",
     )
 
 
@@ -152,6 +160,12 @@ class DistilledRubric(APIModel):
     common_pitfalls: list[str] = Field(
         default_factory=list, description="Các lỗi sai thường gặp của học sinh"
     )
+    correct_option: str | None = Field(
+        None, description="Phương án đúng (chỉ có ở câu trắc nghiệm)"
+    )
+    explanation: str | None = Field(
+        None, description="Giải thích đáp án (chỉ có ở câu trắc nghiệm)"
+    )
 
 
 class DistilledRubricDocument(APIModel):
@@ -198,6 +212,12 @@ class ChunkPayload(APIModel):
     common_pitfalls: list[str] = Field(default_factory=list)
     keywords: list[str] = Field(default_factory=list)
     source_quality_rank: int = 4
+    question_type: str = Field(
+        "essay", description="essay hoặc mcq; chunk cũ không có trường này là essay"
+    )
+    options: dict[str, str] = Field(default_factory=dict)
+    correct_option: str | None = None
+    explanation: str | None = None
     extra: dict[str, Any] = Field(default_factory=dict)
 
 

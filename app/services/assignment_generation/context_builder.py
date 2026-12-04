@@ -330,6 +330,8 @@ def _chunk_lines(item: RetrievalResultItem) -> list[str]:
     problem = (payload.raw_problem or "").strip()
     if problem:
         lines.append(f"Sample problem: {problem}")
+    for key, text in payload.options.items():
+        lines.append(f"Option {key}: {text}")
     for pitfall in payload.common_pitfalls:
         text = pitfall.strip()
         if text:
