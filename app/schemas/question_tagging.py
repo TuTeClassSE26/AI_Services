@@ -14,6 +14,7 @@ class CognitiveLevel(StrEnum):
     RECOGNIZE = "Recognize"
     UNDERSTAND = "Understand"
     APPLY = "Apply"
+    APPLY_HIGH = "ApplyHigh"
 
 
 class _CamelModel(BaseModel):

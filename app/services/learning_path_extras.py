@@ -68,6 +68,7 @@ _LEVEL_TO_DIFFICULTY = {
     CognitiveLevelName.RECOGNIZE: Difficulty.EASY,
     CognitiveLevelName.UNDERSTAND: Difficulty.MEDIUM,
     CognitiveLevelName.APPLY: Difficulty.HARD,
+    CognitiveLevelName.APPLY_HIGH: Difficulty.VERY_HARD,
 }
 
 _HINT_SYSTEM = """Bạn là giáo viên viết GỢI Ý TỪNG BƯỚC cho câu hỏi trắc nghiệm của học sinh.
@@ -207,7 +208,8 @@ def build_teacher_request(
         difficulty_distribution=DifficultyDistribution(
             easy=1.0 if difficulty == Difficulty.EASY else 0.0,
             medium=1.0 if difficulty == Difficulty.MEDIUM else 0.0,
-            hard=1.0 if difficulty == Difficulty.HARD else 0.0,
+            # The distribution only knows three levels; the plan below carries Vận dụng cao itself.
+            hard=1.0 if difficulty in (Difficulty.HARD, Difficulty.VERY_HARD) else 0.0,
         ),
         total_score=float(count),
         question_plan=[

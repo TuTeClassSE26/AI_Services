@@ -30,6 +30,9 @@ class Difficulty(StrEnum):
     EASY = "easy"
     MEDIUM = "medium"
     HARD = "hard"
+    # Vận dụng cao: only set by a question plan (learning-path challenge sets); the teacher's difficulty
+    # distribution stays easy / medium / hard.
+    VERY_HARD = "very_hard"
 
     def level_label(self) -> str:
         """Vietnamese cognitive level shown to the writer. The stored code stays easy/medium/hard."""
@@ -37,6 +40,7 @@ class Difficulty(StrEnum):
             Difficulty.EASY: "Nhận biết",
             Difficulty.MEDIUM: "Thông hiểu",
             Difficulty.HARD: "Vận dụng",
+            Difficulty.VERY_HARD: "Vận dụng cao (nhiều bước, không theo mẫu, phải kết hợp nhiều kiến thức)",
         }[self]
 
 

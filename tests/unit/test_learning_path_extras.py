@@ -125,6 +125,16 @@ def test_build_teacher_request_is_mcq_only_with_one_difficulty_in_target_order()
     ]
 
 
+
+def test_build_teacher_request_asks_the_writer_for_van_dung_cao_on_challenge_slots():
+    request = build_teacher_request("Toán", 9, _slot(CognitiveLevelName.APPLY_HIGH))
+
+    # The distribution only knows easy/medium/hard; the plan carries the real level to the writer.
+    assert request.difficulty_distribution.hard == 1.0
+    assert {p.difficulty for p in request.question_plan or []} == {Difficulty.VERY_HARD}
+    assert Difficulty.VERY_HARD.level_label().startswith("Vận dụng cao")
+
+
 def _mcq(
     sequence: int, status=VerificationStatus.PASSED, correct=("B",)
 ) -> GeneratedMcq:

@@ -149,6 +149,7 @@ class CognitiveLevelName(StrEnum):
     RECOGNIZE = "Recognize"
     UNDERSTAND = "Understand"
     APPLY = "Apply"
+    APPLY_HIGH = "ApplyHigh"
 
 
 class QuestionTarget(APIModel):

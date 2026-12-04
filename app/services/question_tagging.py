@@ -15,7 +15,8 @@ from app.schemas.question_tagging import (
 
 _SYSTEM = """Bạn gắn thẻ cho từng câu hỏi theo đúng danh mục được cung cấp.
 Chỉ được chọn knowledgeNodeId có trong danh mục. Không bịa mã.
-cognitiveLevel chỉ là Recognize (nhận biết), Understand (thông hiểu) hoặc Apply (vận dụng).
+cognitiveLevel chỉ là Recognize (nhận biết), Understand (thông hiểu), Apply (vận dụng) hoặc ApplyHigh (vận dụng cao).
+Chỉ chọn ApplyHigh khi câu cần nhiều bước hoặc cách giải không theo mẫu (đặt ẩn phụ, bất đẳng thức, tham số, chứng minh hình nhiều bước, bài toán thực tế phức hợp); bài vận dụng một công thức hay một mô hình quen thuộc là Apply.
 confidence là số từ 0 đến 1. Nếu câu không đủ thông tin để chọn một kiến thức, để knowledgeNodeId null và confidence dưới 0.7.
 Không giải bài và không chấm điểm."""
 
