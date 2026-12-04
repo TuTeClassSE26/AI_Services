@@ -479,8 +479,13 @@ class HybridRetrievalService:
         whole_word_topic: bool = False,
         distinctive_subtopic: bool = False,
         chapter_titles: list[str] | None = None,
+        question_type: str | None = None,
     ) -> list[RetrievalResultItem]:
-        """Search reference rubrics matching query text and metadata constraints."""
+        """Search reference rubrics matching query text and metadata constraints.
+
+        ``question_type`` ("essay" or "mcq") keeps only chunks of that kind;
+        chunks seeded before the field existed count as "essay".
+        """
         if top_k <= 0:
             raise JobValidationError("top_k must be positive")
         if not query_text.strip():
@@ -491,7 +496,7 @@ class HybridRetrievalService:
         cache_key = (
             f"{subject}:{grade}:{topic}:{token_key}:{min_topic_hits}:"
             f"{whole_word_topic}:{distinctive_subtopic}:{chapter_key}:"
-            f"{doc_type}:{top_k}:{query_text.strip()}"
+            f"{doc_type}:{question_type}:{top_k}:{query_text.strip()}"
         )
         cached_result = self._cache.get(cache_key)
         if cached_result is not None:
@@ -522,6 +527,7 @@ class HybridRetrievalService:
                 whole_word_topic=whole_word_topic,
                 distinctive_subtopic=distinctive_subtopic,
                 chapter_titles=chapter_titles,
+                question_type=question_type,
             )
             if top_results:
                 self._cache.set(cache_key, top_results)
@@ -634,6 +640,7 @@ class HybridRetrievalService:
         whole_word_topic: bool = False,
         distinctive_subtopic: bool = False,
         chapter_titles: list[str] | None = None,
+        question_type: str | None = None,
     ) -> list[RetrievalResultItem]:
         """Run the topic-filtered hybrid query for one already embedded text."""
         if topic_tokens is None:
@@ -668,6 +675,10 @@ class HybridRetrievalService:
                             $10::text[] IS NULL
                             OR btrim(kc."Metadata"->>'topic') = ANY($10::text[])
                         )
+                        AND (
+                            $11::varchar IS NULL
+                            OR COALESCE(kc."Metadata"->>'questionType', 'essay') = $11
+                        )
                     ORDER BY kce."Embedding" <=> $1
                     LIMIT 40
                 )
@@ -695,6 +706,7 @@ class HybridRetrievalService:
                 whole_word_topic,
                 distinctive_subtopic,
                 chapter_titles,
+                question_type,
             )
         else:
             lexical_topic_hits = _topic_hit_count_sql("kc", "$4", "$6", "$7")
@@ -720,6 +732,10 @@ class HybridRetrievalService:
                         $8::text[] IS NULL
                         OR btrim(kc."Metadata"->>'topic') = ANY($8::text[])
                     )
+                    AND (
+                        $9::varchar IS NULL
+                        OR COALESCE(kc."Metadata"->>'questionType', 'essay') = $9
+                    )
                 ORDER BY kc."Id"
                 LIMIT 50;
                 """
@@ -733,6 +749,7 @@ class HybridRetrievalService:
                 whole_word_topic,
                 distinctive_subtopic,
                 chapter_titles,
+                question_type,
             )
 
         return map_retrieval_rows(

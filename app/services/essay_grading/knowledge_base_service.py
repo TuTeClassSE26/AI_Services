@@ -3,6 +3,7 @@
 import hashlib
 import json
 import logging
+from collections import Counter
 from pathlib import Path
 
 import asyncpg
@@ -13,6 +14,7 @@ from app.core.config import Settings, get_settings
 from app.core.exceptions import JobValidationError
 from app.schemas.chunk import DistilledRubricDocument, KnowledgeChunk
 from app.services.embedding_service import EmbeddingService
+from app.services.essay_grading.seed_normalizer import normalize_seed_item
 
 logger = logging.getLogger(__name__)
 
@@ -375,13 +377,26 @@ class KnowledgeBaseService:
             try:
                 with open(f, encoding="utf-8") as fp:
                     data = json.load(fp)
-                    if isinstance(data, list):
-                        for item in data:
-                            all_docs.append(DistilledRubricDocument(**item))
-                    elif isinstance(data, dict):
-                        all_docs.append(DistilledRubricDocument(**data))
-            except (OSError, ValueError, TypeError, ValidationError) as error:
-                raise JobValidationError("Invalid seed rubric file") from error
+            except (OSError, ValueError) as error:
+                raise JobValidationError(f"Invalid seed rubric file {f}") from error
+            items = data if isinstance(data, list) else [data]
+            for item in items:
+                if not isinstance(item, dict):
+                    raise JobValidationError(f"Invalid seed rubric item in {f}")
+                try:
+                    all_docs.append(
+                        DistilledRubricDocument(**normalize_seed_item(item))
+                    )
+                except (TypeError, ValidationError) as error:
+                    item_id = item.get("id") or item.get("metadata", {}).get("id")
+                    raise JobValidationError(
+                        f"Invalid seed rubric item {item_id} in {f}: {error}"
+                    ) from error
+
+        id_counts = Counter(d.id for d in all_docs)
+        duplicate_ids = sorted(i for i, n in id_counts.items() if n > 1)
+        if duplicate_ids:
+            logger.warning("Duplicate seed rubric ids: %s", ", ".join(duplicate_ids))
 
         if not all_docs:
             logger.info("No rubric documents found in %s", seed_dir_path)

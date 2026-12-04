@@ -149,6 +149,7 @@ async def ingest_official_rubric(
         subject=effective_subject,
         grade=effective_grade,
         top_k=5,
+        question_type="essay",
     )
     if rag_matches and rag_matches[0].payload:
         best_payload = rag_matches[0].payload
