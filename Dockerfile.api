@@ -23,6 +23,8 @@ FROM base AS final
 
 COPY app ./app
 COPY config ./config
+# Tracked seed rubrics: the startup sync embeds new ones into pgvector.
+COPY data/seed_rubrics ./data/seed_rubrics
 
 EXPOSE 8000
 

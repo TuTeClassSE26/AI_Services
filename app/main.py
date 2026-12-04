@@ -1,5 +1,7 @@
 """FastAPI runtime and safe validation error handling."""
 
+import asyncio
+import contextlib
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -19,19 +21,34 @@ settings = get_settings()
 configure_logging(settings.app_env)
 
 
+async def _sync_knowledge_base() -> None:
+    """Embed new seed rubrics; a failure is logged and never stops the API."""
+    try:
+        kb_service = build_knowledge_base_service(settings)
+        synced = await kb_service.sync_seed_rubrics()
+        logger.info("Knowledge base startup sync finished, %d chunks upserted", synced)
+    except Exception as e:
+        logger.error("Failed to auto-sync knowledge base on startup: %s", e)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    """Execute startup and shutdown lifecycle hooks."""
+    """Execute startup and shutdown lifecycle hooks.
+
+    The seed sync runs in the background: embedding thousands of new chunks
+    takes minutes, longer than the deploy health check waits.
+    """
+    sync_task: asyncio.Task[None] | None = None
     if settings.knowledge_base_auto_sync_on_startup:
         logger.info("Auto-sync knowledge base on startup is ENABLED")
-        try:
-            kb_service = build_knowledge_base_service(settings)
-            await kb_service.sync_seed_rubrics()
-        except Exception as e:
-            logger.error("Failed to auto-sync knowledge base on startup: %s", e)
+        sync_task = asyncio.create_task(_sync_knowledge_base())
     else:
         logger.info("Auto-sync knowledge base on startup is DISABLED")
     yield
+    if sync_task is not None and not sync_task.done():
+        sync_task.cancel()
+        with contextlib.suppress(asyncio.CancelledError):
+            await sync_task
 
 
 app = FastAPI(
