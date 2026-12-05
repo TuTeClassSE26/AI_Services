@@ -1,0 +1,353 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH01_REVIEW_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+   "sub_topic": "Ôn tập Chương 1",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-1.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Hệ thống các kiến thức đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương.",
+    "Ôn tập Chương 1"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 1. Hệ thống các kiến thức đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương."
+  },
+  "raw_data": {
+   "raw_problem": "Trong các hệ thức sau, hệ thức nào không phải là phương trình bậc nhất hai ẩn?",
+   "options": {
+    "A": "2x + 3y = - 5.",
+    "B": "0x - 7y = 1.",
+    "C": "0x + 0y = 2.",
+    "D": "4x - 0y = 11."
+   },
+   "official_solution": "Đáp án đúng là: C\nPhương trình bậc nhất hai ẩn x, y là hệ thức dạng: ax + by = c trong đó a, b, c là những số cho trước, $a\\ne 0$ hoặc $b\\ne 0.$\nTa thấy hệ thức ở phương án C có cả hai số a, b đều bằng 0.\nDo đó hệ thức ở phương án C không phải là phương trình bậc nhất hai ẩn."
+  },
+  "distilled_rubric": {
+   "core_concept": "Hệ thống các kiến thức đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương.",
+   "final_answer": "Đáp án C: 0x + 0y = 2.",
+   "correct_option": "C",
+   "explanation": "Phương trình bậc nhất hai ẩn x, y là hệ thức dạng: ax + by = c trong đó a, b, c là những số cho trước, $a\\ne 0$ hoặc $b\\ne 0.$\nTa thấy hệ thức ở phương án C có cả hai số a, b đều bằng 0.\nDo đó hệ thức ở phương án C không phải là phương trình bậc nhất hai ẩn.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH01_REVIEW_Q002",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+   "sub_topic": "Ôn tập Chương 1",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-1.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Hệ thống các kiến thức đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương.",
+    "Ôn tập Chương 1"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 1. Hệ thống các kiến thức đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương."
+  },
+  "raw_data": {
+   "raw_problem": "Hệ số a, b và c tương ứng của phương trình bậc nhất hai ẩn -7x - 12 = 0 là",
+   "options": {
+    "A": "a = -7, b= 0, c = 12.",
+    "B": "a = -7, b = -12, c = 0.",
+    "C": "a = 0, b = -7, c = 12.",
+    "D": "a = 0, b = -12, c =0."
+   },
+   "official_solution": "Đáp án đúng là: A\nPhương trình bậc nhất hai ẩn x, y là hệ thức dạng ã + by = c với $a\\ne 0$ hoặc $b\\ne 0.$\nTa viết phương trình -7x -12 = 0 thành -7x + 0y = 12.\nDo đó, ta có a = -7, b = 0, c = 12.\nVậy ta chọn phương án A."
+  },
+  "distilled_rubric": {
+   "core_concept": "Hệ thống các kiến thức đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương.",
+   "final_answer": "Đáp án A: a = -7, b= 0, c = 12.",
+   "correct_option": "A",
+   "explanation": "Phương trình bậc nhất hai ẩn x, y là hệ thức dạng ã + by = c với $a\\ne 0$ hoặc $b\\ne 0.$\nTa viết phương trình -7x -12 = 0 thành -7x + 0y = 12.\nDo đó, ta có a = -7, b = 0, c = 12.\nVậy ta chọn phương án A.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH01_REVIEW_Q003",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+   "sub_topic": "Ôn tập Chương 1",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-1.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Hệ thống các kiến thức đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương.",
+    "Ôn tập Chương 1"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 1. Hệ thống các kiến thức đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương."
+  },
+  "raw_data": {
+   "raw_problem": "Cặp số nào sau đây là nghiệm của phương trình 3x - 2y + 1 = 0?",
+   "options": {
+    "A": "(- 1; 1).",
+    "B": "(5; 3).",
+    "C": "(0;1).",
+    "D": "(-1; -1)."
+   },
+   "official_solution": "Đáp án đúng là: D\n⦁ Thay x = -1, y = 1 vào phương trình 3x -2y +1 = 0 ta được:\n$3\\cdot \\left(-1\\right)-2\\cdot 1+1=-4\\ne 0.$\nDo đó cặp $a=2,b=9,c=10$ số (-1; 1) không là nghiệm của phương trình 3x - 2y +1 =0.\n⦁ Thay x = 5, y = 3 vào phương trình 3x - 2y + 1 = 0, ta được:\n$3\\cdot 5-2\\cdot 3+1=10\\ne 0.$\nDo đó cặp số (5; 3) không là nghiệm của phương trình 3x - 2y +1 = 0\n⦁ Thay x = 0, y = 1 vào phương trình 3x - 2y + 1 = 0 ta được:\nDo đó cặp số (0; 1) không là nghiệm của phương trình 3x - 2y + 1 = 0.\n⦁ Thay x = -1, y = -1 vào phương trình 3x - 2y +1 = 0 ta được:\n$3\\cdot \\left(-1\\right)-2\\cdot \\left(-1\\right)+1=0$ (đúng).\nDo đó cặp số (-1; 1) là nghiệm của phương trình 3x - 2y + 1= 0\nVậy ta chọn phương án D."
+  },
+  "distilled_rubric": {
+   "core_concept": "Hệ thống các kiến thức đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương.",
+   "final_answer": "Đáp án D: (-1; -1).",
+   "correct_option": "D",
+   "explanation": "⦁ Thay x = -1, y = 1 vào phương trình 3x -2y +1 = 0 ta được:\n$3\\cdot \\left(-1\\right)-2\\cdot 1+1=-4\\ne 0.$\nDo đó cặp $a=2,b=9,c=10$ số (-1; 1) không là nghiệm của phương trình 3x - 2y +1 =0.\n⦁ Thay x = 5, y = 3 vào phương trình 3x - 2y + 1 = 0, ta được:\n$3\\cdot 5-2\\cdot 3+1=10\\ne 0.$\nDo đó cặp số (5; 3) không là nghiệm của phương trình 3x - 2y +1 = 0\n⦁ Thay x = 0, y = 1 vào phương trình 3x - 2y + 1 = 0 ta được:\nDo đó cặp số (0; 1) không là nghiệm của phương trình 3x - 2y + 1 = 0.\n⦁ Thay x = -1, y = -1 vào phương trình 3x - 2y +1 = 0 ta được:\n$3\\cdot \\left(-1\\right)-2\\cdot \\left(-1\\right)+1=0$ (đúng).\nDo đó cặp số (-1; 1) là nghiệm của phương trình 3x - 2y + 1= 0\nVậy ta chọn phương án D.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH01_REVIEW_Q004",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+   "sub_topic": "Ôn tập Chương 1",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-1.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Luyện tập giải hệ phương trình bậc nhất hai ẩn bằng phương pháp thế hay phương pháp cộng đại số.",
+    "Ôn tập Chương 1"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 1. Luyện tập giải hệ phương trình bậc nhất hai ẩn bằng phương pháp thế hay phương pháp cộng đại số."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hệ phương trình $\\left\\{\\begin{array}{l}2x+9y=10\\\\5y-3x=-6\\end{array}\\right.,$ hệ số a, b, c và ${a}^{'},{b}^{'},{c}^{'}$ của hệ phương trình theo dạng hệ hai phương trình bậc nhất một ẩn là",
+   "options": {
+    "A": "$a=9,b=10,c=2$ và ${a}^{'}=5,{b}^{'}=-3,{c}^{'}=-6.$",
+    "B": "$a=2,b=9,c=10$ và ${a}^{'}=-3,{b}^{'}=5,{c}^{'}=-6.$",
+    "C": "$a=9,b=2,c=-10$ và ${a}^{'}=5,{b}^{'}=3,{c}^{'}=-6.$",
+    "D": "$a=2,b=9,c=10$ và ${a}^{'}=-3,{b}^{'}=-5,{c}^{'}=6.$"
+   },
+   "official_solution": "Đáp án đúng là: B\nTa viết hệ phương trình $\\left\\{\\begin{array}{l}2x+9y=10\\\\5y-3x=-6\\end{array}\\right.$ thành $\\left\\{\\begin{array}{l}2x+9y=10\\\\-3x+5y=-6\\end{array}\\right.$ có dạng $\\left\\{\\begin{array}{l}ax+by=c\\\\{a}^{'}x+{b}^{'}y={c}^{'}\\end{array}\\right..$\nTrong đó, $a=2,b=9,c=10$ và ${a}^{'}=-3,{b}^{'}=5,{c}^{'}=-6.$\nVậy ta chọn phương án B."
+  },
+  "distilled_rubric": {
+   "core_concept": "Luyện tập giải hệ phương trình bậc nhất hai ẩn bằng phương pháp thế hay phương pháp cộng đại số.",
+   "final_answer": "Đáp án B: $a=2,b=9,c=10$ và ${a}^{'}=-3,{b}^{'}=5,{c}^{'}=-6.$",
+   "correct_option": "B",
+   "explanation": "Ta viết hệ phương trình $\\left\\{\\begin{array}{l}2x+9y=10\\\\5y-3x=-6\\end{array}\\right.$ thành $\\left\\{\\begin{array}{l}2x+9y=10\\\\-3x+5y=-6\\end{array}\\right.$ có dạng $\\left\\{\\begin{array}{l}ax+by=c\\\\{a}^{'}x+{b}^{'}y={c}^{'}\\end{array}\\right..$\nTrong đó, $a=2,b=9,c=10$ và ${a}^{'}=-3,{b}^{'}=5,{c}^{'}=-6.$\nVậy ta chọn phương án B.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH01_REVIEW_Q005",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+   "sub_topic": "Ôn tập Chương 1",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-1.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Luyện tập giải hệ phương trình bậc nhất hai ẩn bằng phương pháp thế hay phương pháp cộng đại số.",
+    "Ôn tập Chương 1"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 1. Luyện tập giải hệ phương trình bậc nhất hai ẩn bằng phương pháp thế hay phương pháp cộng đại số."
+  },
+  "raw_data": {
+   "raw_problem": "Cặp số (1; -5) là nghiệm của hệ phương trình nào trong các hệ phương trình sau đây?",
+   "options": {
+    "A": "$\\left\\{\\begin{array}{l}x-5y=13\\\\x-y=3.\\end{array}\\right.$",
+    "B": "$\\left\\{\\begin{array}{l}x-5y=13\\\\2x-3y=-1.\\end{array}\\right.$",
+    "C": "$\\left\\{\\begin{array}{l}x-y=6\\\\2x+y=-3.\\end{array}\\right.$",
+    "D": "$\\left\\{\\begin{array}{l}x+y=8\\\\x-y=3.\\end{array}\\right.$"
+   },
+   "official_solution": "Đáp án đúng là: C\n⦁ Thay x = 1; y = -5 vào phương trình x - 5y = 13 ta được: $1-5\\cdot \\left(-5\\right)=26\\ne 13.$\nDo đó cặp số (1; - 5) không là nghiệm của hệ phương trình ở các phương án A, B.\n⦁ Thay x = 1; y = - 5 vào mỗi phương trình trong hệ ở phương án C, ta được 1 - (- 5) = 6(đúng);\n2 . 1 + (- 5) = - 3(đúng).\nDo đó cặp số (1; - 5) là nghiệm của từng phương trình trong hệ phương trình ở phương án C.\nVì vậy cặp số (1; - 5) là nghiệm của hệ phương trình ở phương án C.\n⦁ Thay x = 1, y = -5 vào phương trình x + y = 8 ta được: $1+\\left(-5\\right)=-4\\ne 8$\nDo đó cặp số (1; - 5) không là nghiệm của hệ phương trình ở phương án D.\nVậy ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Luyện tập giải hệ phương trình bậc nhất hai ẩn bằng phương pháp thế hay phương pháp cộng đại số.",
+   "final_answer": "Đáp án C: $\\left\\{\\begin{array}{l}x-y=6\\\\2x+y=-3.\\end{array}\\right.$",
+   "correct_option": "C",
+   "explanation": "⦁ Thay x = 1; y = -5 vào phương trình x - 5y = 13 ta được: $1-5\\cdot \\left(-5\\right)=26\\ne 13.$\nDo đó cặp số (1; - 5) không là nghiệm của hệ phương trình ở các phương án A, B.\n⦁ Thay x = 1; y = - 5 vào mỗi phương trình trong hệ ở phương án C, ta được 1 - (- 5) = 6(đúng);\n2 . 1 + (- 5) = - 3(đúng).\nDo đó cặp số (1; - 5) là nghiệm của từng phương trình trong hệ phương trình ở phương án C.\nVì vậy cặp số (1; - 5) là nghiệm của hệ phương trình ở phương án C.\n⦁ Thay x = 1, y = -5 vào phương trình x + y = 8 ta được: $1+\\left(-5\\right)=-4\\ne 8$\nDo đó cặp số (1; - 5) không là nghiệm của hệ phương trình ở phương án D.\nVậy ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH01_REVIEW_Q008",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+   "sub_topic": "Ôn tập Chương 1",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-1.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Hệ thống các kiến thức đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương.",
+    "Ôn tập Chương 1"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 1. Hệ thống các kiến thức đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương."
+  },
+  "raw_data": {
+   "raw_problem": "Với giá trị nào của ${x}_{0}$ để cặp số $\\left({x}_{0};-2\\right)$ là nghiệm của phương trình x - 7y = 21?",
+   "options": {
+    "A": "${x}_{0}=7.$",
+    "B": "${x}_{0}=-1.$",
+    "C": "${x}_{0}=-2.$",
+    "D": "${x}_{0}=2.$"
+   },
+   "official_solution": "Đáp án đúng là: A\nThay $x={x}_{0},y=-2$ vào phương trình đã cho, ta có:\n${x}_{0}-7\\cdot \\left(-2\\right)=21$ hay ${x}_{0}=7.$\nVậy ta chọn phương án A."
+  },
+  "distilled_rubric": {
+   "core_concept": "Hệ thống các kiến thức đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương.",
+   "final_answer": "Đáp án A: ${x}_{0}=7.$",
+   "correct_option": "A",
+   "explanation": "Thay $x={x}_{0},y=-2$ vào phương trình đã cho, ta có:\n${x}_{0}-7\\cdot \\left(-2\\right)=21$ hay ${x}_{0}=7.$\nVậy ta chọn phương án A.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH01_REVIEW_Q009",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+   "sub_topic": "Ôn tập Chương 1",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-1.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Luyện tập giải hệ phương trình bậc nhất hai ẩn bằng phương pháp thế hay phương pháp cộng đại số.",
+    "Ôn tập Chương 1"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 1. Luyện tập giải hệ phương trình bậc nhất hai ẩn bằng phương pháp thế hay phương pháp cộng đại số."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hệ phương trình $\\left\\{\\begin{array}{l}-x-3y=2\\\\5x+9y=-11\\end{array}\\right..$ Khi giải hệ phương trình bằng phương pháp thế (biểu diễn x theo y , ta được phương trình ẩn y là",
+   "options": {
+    "A": "-6y = -21.",
+    "B": "y = - 3y - 2.",
+    "C": "- 6y = - 1.",
+    "D": "6y = - 1."
+   },
+   "official_solution": "Đáp án đúng là: C\nTa có: $\\left\\{\\begin{array}{l}-x-3y=2 \\left(1\\right)\\\\5x+9y=-11 \\left(2\\right)\\end{array}\\right.$\nTừ phương trình (1), ta có: x = - 3y - 2 (3)\nThế (3) vào phương trình (2), ta được:\n$5\\cdot \\left(-3y-2\\right)+9y=-11$\n$-15y-10+9y=-11$\n$-6y=-1.$\n\n\n\nVậy ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Luyện tập giải hệ phương trình bậc nhất hai ẩn bằng phương pháp thế hay phương pháp cộng đại số.",
+   "final_answer": "Đáp án C: - 6y = - 1.",
+   "correct_option": "C",
+   "explanation": "Ta có: $\\left\\{\\begin{array}{l}-x-3y=2 \\left(1\\right)\\\\5x+9y=-11 \\left(2\\right)\\end{array}\\right.$\nTừ phương trình (1), ta có: x = - 3y - 2 (3)\nThế (3) vào phương trình (2), ta được:\n$5\\cdot \\left(-3y-2\\right)+9y=-11$\n$-15y-10+9y=-11$\n$-6y=-1.$\n\n\n\nVậy ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH01_REVIEW_Q010",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+   "sub_topic": "Ôn tập Chương 1",
+   "difficulty_level": "Vận dụng",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-1.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Hệ thống các kiến thức đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương.",
+    "Ôn tập Chương 1"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 1. Hệ thống các kiến thức đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương."
+  },
+  "raw_data": {
+   "raw_problem": "Với giá trị dương nào của m thì phương trình $2x-{\\left(m-2\\right)}^{2}y=5$ nhận cặp số (- 10; - 1) làm nghiệm?",
+   "options": {
+    "A": "m = 3.",
+    "B": "m = - 3.",
+    "C": "m= 7.",
+    "D": "m = 7 hoặc m = -3"
+   },
+   "official_solution": "Đáp án đúng là: C\nThay x = - 10, y = - 1 vào phương trình đã cho, ta được:\n$2\\cdot \\left(-10\\right)-{\\left(m-2\\right)}^{2}\\cdot \\left(-1\\right)=5$\n$-20+{\\left(m-2\\right)}^{2}=5$\n${m}^{2}-4m+4-25=0$\n${m}^{2}-4m-21=0$\n${m}^{2}+3m-7m-21=0$\n$m\\left(m+3\\right)-7\\left(m+3\\right)=0$\n$\\left(m+3\\right)\\left(m-7\\right)=0$\n\n\nm + 3 = 0 hoặc m - 7 = 0\nm = -3 hoặc m = 7\nSo với điều kiện m > 0 ta nhận m = 7\nVậy m = 7 thỏa mãn yêu cầu bài toán.\nDo đó ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Hệ thống các kiến thức đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương.",
+   "final_answer": "Đáp án C: m= 7.",
+   "correct_option": "C",
+   "explanation": "Thay x = - 10, y = - 1 vào phương trình đã cho, ta được:\n$2\\cdot \\left(-10\\right)-{\\left(m-2\\right)}^{2}\\cdot \\left(-1\\right)=5$\n$-20+{\\left(m-2\\right)}^{2}=5$\n${m}^{2}-4m+4-25=0$\n${m}^{2}-4m-21=0$\n${m}^{2}+3m-7m-21=0$\n$m\\left(m+3\\right)-7\\left(m+3\\right)=0$\n$\\left(m+3\\right)\\left(m-7\\right)=0$\n\n\nm + 3 = 0 hoặc m - 7 = 0\nm = -3 hoặc m = 7\nSo với điều kiện m > 0 ta nhận m = 7\nVậy m = 7 thỏa mãn yêu cầu bài toán.\nDo đó ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH01_REVIEW_Q101",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+   "sub_topic": "Ôn tập Chương 1",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-1.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Hệ thống các kiến thức đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương.",
+    "Ôn tập Chương 1"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 1. Hệ thống các kiến thức đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương."
+  },
+  "raw_data": {
+   "raw_problem": "Tháng thứ nhất, hai tổ sản xuất được 1 000 chi tiết máy. Tháng thứ hai tổ I vượt mức 20% và tổ II vượt mức 15% so với tháng thứ nhất. Vì vậy hai tổ đã sản xuất được 1 170 chi tiết máy. Giả sử tháng thứ nhất tổ I sản xuất được a chi tiết máy, tổ II sản xuất được b chi tiết máy a,b>0.",
+   "options": {
+    "a": "a+b=1 000.",
+    "b": "Hệ phương trình biểu diễn bài toán là $\\left\\{\\begin{array}{l}a+b= 1 000\\\\1,2a+1,5b=1 170\\end{array}\\right.$",
+    "c": "Tháng thứ nhất tổ I sản xuất được 600 chi tiết máy, tổ II sản xuất được 400 chi tiết máy.",
+    "d": "Tháng thứ hai thì tổ II sản xuất được nhiều hơn tổ I là 210 chi tiết máy."
+   },
+   "official_solution": "a) Đúng.\nVì tháng thứ nhất hai tổ sản xuất được 1000 chi tiết máy nên a+b=1 000.\nb) Sai.\nVì tháng thứ hai, tổ I vượt mức 20% nên số chi tiết máy tổ I làm được trong tháng thứ hai là 1,2a (chi tiết máy).\nVì tháng thứ hai, tổ II vượt mức 15% nên số chi tiết máy tổ II làm được trong tháng thứ hai là 1,15b (chi tiết máy).\nDo đó, phương trình biểu diễn số sản phẩm hai tổ sản xuất được trong tháng thứ hai là 1,2a+1,15b=1170.\nVậy hệ phương trình biểu diễn bài toán là: $\\left\\{\\begin{array}{l}a+b= 1 000\\\\1,2a+1,15b=1 170\\end{array}\\right.$.\nc) Sai.\nTa có hệ phương trình $\\left\\{\\begin{array}{l}a+b= 1 000\\\\1,2a+1,15b=1 170\\end{array}\\right.$\nCó a+b=1 000 nên thay a=1 000-b vào phương trình 1,2a+1,15b=1170, ta được:\n$1,2\\cdot \\left(1 000-b\\right)+1,15b=1 170$\n1 200-1,2b+1,15b=1 170\n0,05b=30\nb=600 (thỏa mãn)\nSuy ra a=400 (thỏa mãn)\nVậy tháng thứ nhất tổ I sản xuất được 400 chi tiết máy, tổ II sản xuất được 600 chi tiết máy.\nd) Đúng.\nTháng thứ hai, tổ I sản xuất được số chi tiết máy là $400\\cdot 1,2=480$ (chi tiết máy)\nTháng thứ hai, tổ II sản xuất được số chi tiết máy là: $600\\cdot 1,15=690$ (chi tiết máy)\nDo đó, tháng thứ hai, tổ II sản xuất được nhiều hơn tổ I số chi tiết máy là: 690-480=210 (chi tiết máy)."
+  },
+  "distilled_rubric": {
+   "core_concept": "Hệ thống các kiến thức đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương.",
+   "final_answer": "a) Đúng; b) Sai; c) Sai; d) Đúng",
+   "correct_option": null,
+   "explanation": "a) Đúng.\nVì tháng thứ nhất hai tổ sản xuất được 1000 chi tiết máy nên a+b=1 000.\nb) Sai.\nVì tháng thứ hai, tổ I vượt mức 20% nên số chi tiết máy tổ I làm được trong tháng thứ hai là 1,2a (chi tiết máy).\nVì tháng thứ hai, tổ II vượt mức 15% nên số chi tiết máy tổ II làm được trong tháng thứ hai là 1,15b (chi tiết máy).\nDo đó, phương trình biểu diễn số sản phẩm hai tổ sản xuất được trong tháng thứ hai là 1,2a+1,15b=1170.\nVậy hệ phương trình biểu diễn bài toán là: $\\left\\{\\begin{array}{l}a+b= 1 000\\\\1,2a+1,15b=1 170\\end{array}\\right.$.\nc) Sai.\nTa có hệ phương trình $\\left\\{\\begin{array}{l}a+b= 1 000\\\\1,2a+1,15b=1 170\\end{array}\\right.$\nCó a+b=1 000 nên thay a=1 000-b vào phương trình 1,2a+1,15b=1170, ta được:\n$1,2\\cdot \\left(1 000-b\\right)+1,15b=1 170$\n1 200-1,2b+1,15b=1 170\n0,05b=30\nb=600 (thỏa mãn)\nSuy ra a=400 (thỏa mãn)\nVậy tháng thứ nhất tổ I sản xuất được 400 chi tiết máy, tổ II sản xuất được 600 chi tiết máy.\nd) Đúng.\nTháng thứ hai, tổ I sản xuất được số chi tiết máy là $400\\cdot 1,2=480$ (chi tiết máy)\nTháng thứ hai, tổ II sản xuất được số chi tiết máy là: $600\\cdot 1,15=690$ (chi tiết máy)\nDo đó, tháng thứ hai, tổ II sản xuất được nhiều hơn tổ I số chi tiết máy là: 690-480=210 (chi tiết máy).",
+   "common_pitfalls": []
+  }
+ }
+]

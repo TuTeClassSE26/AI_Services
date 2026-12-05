@@ -1,0 +1,392 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B06_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 17: Vị trí tương đối của hai đường tròn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-17-vi-tri-tuong-doi-cua-hai-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết các vị trí tương đối của hai đường tròn.",
+    "Vị trí tương đối của hai đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 17: Vị trí tương đối của hai đường tròn. Nhận biết các vị trí tương đối của hai đường tròn."
+  },
+  "raw_data": {
+   "raw_problem": "Nếu hai đường tròn phân biệt tiếp xúc nhau thì số điểm chung của hai đường tròn là",
+   "options": {
+    "A": "2.",
+    "B": "1.",
+    "C": "3.",
+    "D": "4."
+   },
+   "official_solution": "Đáp án: B\nNếu hai đường tròn có duy nhất một điểm chung thì ta nói đó là hai đường tròn tiếp xúc nhau.\nDo đó ta chọn phương án B."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết các vị trí tương đối của hai đường tròn.",
+   "final_answer": "Đáp án B: 1.",
+   "correct_option": "B",
+   "explanation": "Nếu hai đường tròn có duy nhất một điểm chung thì ta nói đó là hai đường tròn tiếp xúc nhau.\nDo đó ta chọn phương án B.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B06_Q002",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 17: Vị trí tương đối của hai đường tròn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-17-vi-tri-tuong-doi-cua-hai-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết các vị trí tương đối của hai đường tròn.",
+    "Vị trí tương đối của hai đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 17: Vị trí tương đối của hai đường tròn. Nhận biết các vị trí tương đối của hai đường tròn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hai đường tròn $\\left(O;R\\right)$ và $\\left({O}^{'};r\\right)$ với $R>r$ cắt nhau tại hai điểm phân biệt và $O{O}^{'}=d.$ Chọn khẳng định đúng?",
+   "options": {
+    "A": "$d>R+r.$",
+    "B": "$d=R-r.$",
+    "C": "$d<R-r.$",
+    "D": "$R-r<d<R+r.$"
+   },
+   "official_solution": "Đáp án: D\n\nTa thấy hai đường tròn $\\left(O;R\\right)$ và $\\left({O}^{'};r\\right)$ với $R>r$ khi $R-r<d<R+r$ với $R>r$\nDo đó ta chọn phương án D."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết các vị trí tương đối của hai đường tròn.",
+   "final_answer": "Đáp án D: $R-r<d<R+r.$",
+   "correct_option": "D",
+   "explanation": "Ta thấy hai đường tròn $\\left(O;R\\right)$ và $\\left({O}^{'};r\\right)$ với $R>r$ khi $R-r<d<R+r$ với $R>r$\nDo đó ta chọn phương án D.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B06_Q003",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 17: Vị trí tương đối của hai đường tròn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-17-vi-tri-tuong-doi-cua-hai-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết các vị trí tương đối của hai đường tròn.",
+    "Vị trí tương đối của hai đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 17: Vị trí tương đối của hai đường tròn. Nhận biết các vị trí tương đối của hai đường tròn."
+  },
+  "raw_data": {
+   "raw_problem": "Nếu hai đường tròn không cắt nhau thì số điểm chung của hai đường tròn là",
+   "options": {
+    "A": "0.",
+    "B": "1.",
+    "C": "2.",
+    "D": "3."
+   },
+   "official_solution": "Đáp án: A\nNếu hai đường tròn không có điểm chung nào thì ta nói đó là hai đường tròn không cắt nhau.\nDo đó ta chọn phương án A."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết các vị trí tương đối của hai đường tròn.",
+   "final_answer": "Đáp án A: 0.",
+   "correct_option": "A",
+   "explanation": "Nếu hai đường tròn không có điểm chung nào thì ta nói đó là hai đường tròn không cắt nhau.\nDo đó ta chọn phương án A.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B06_Q004",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 17: Vị trí tương đối của hai đường tròn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-17-vi-tri-tuong-doi-cua-hai-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết các vị trí tương đối của hai đường tròn.",
+    "Vị trí tương đối của hai đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 17: Vị trí tương đối của hai đường tròn. Nhận biết các vị trí tương đối của hai đường tròn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hai đường tròn tròn $\\left(O;R\\right)$ và $\\left({O}^{'};r\\right)$ sao cho $O{O}^{'}<R-r$, với $R>r$. Khi đó ta nói",
+   "options": {
+    "A": "hai đường tròn $\\left(O;R\\right)$ và $\\left({O}^{'};r\\right)$ ở ngoài nhau.",
+    "B": "đường tròn $\\left(O;R\\right)$ đựng $\\left({O}^{'};r\\right)$",
+    "C": "đường tròn $\\left({O}^{'};r\\right)$ và $\\left(O;R\\right)$.",
+    "D": "hai đường tròn $\\left(O;R\\right)$ và $\\left({O}^{'};r\\right)$ cắt nhau."
+   },
+   "official_solution": "Đáp án: B\nVì hai đường tròn tròn $\\left(O;R\\right)$ và $\\left({O}^{'};r\\right)$ có $O{O}^{'}<R-r$, với $R>r$ nên ta nói đường tròn $\\left(O;R\\right)$ đựng $\\left({O}^{'};r\\right)$\nVậy ta chọn phương án B."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết các vị trí tương đối của hai đường tròn.",
+   "final_answer": "Đáp án B: đường tròn $\\left(O;R\\right)$ đựng $\\left({O}^{'};r\\right)$",
+   "correct_option": "B",
+   "explanation": "Vì hai đường tròn tròn $\\left(O;R\\right)$ và $\\left({O}^{'};r\\right)$ có $O{O}^{'}<R-r$, với $R>r$ nên ta nói đường tròn $\\left(O;R\\right)$ đựng $\\left({O}^{'};r\\right)$\nVậy ta chọn phương án B.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B06_Q005",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 17: Vị trí tương đối của hai đường tròn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-17-vi-tri-tuong-doi-cua-hai-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết các vị trí tương đối của hai đường tròn.",
+    "Vị trí tương đối của hai đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 17: Vị trí tương đối của hai đường tròn. Nhận biết các vị trí tương đối của hai đường tròn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hai đường tròn $\\left(O;R\\right)$ và $\\left({O}^{'};r\\right)$ với $R>r$. Ta nói hai đường tròn $\\left(O;R\\right)$ và $\\left({O}^{'};r\\right)$ ở ngoài nhau khi",
+   "options": {
+    "A": "$O{O}^{'}<R+r.$",
+    "B": "$O{O}^{'}<R-r.$",
+    "C": "$O{O}^{'}>R+r.$",
+    "D": "$O{O}^{'}=R+r.$"
+   },
+   "official_solution": "Đáp án: C\nCho hai đường tròn $\\left(O;R\\right)$ và $\\left({O}^{'};r\\right)$ với $R>r$. Ta nói hai đường tròn $\\left(O;R\\right)$ và $\\left({O}^{'};r\\right)$ ở ngoài nhau khi $O{O}^{'}>R+r.$\nVậy ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết các vị trí tương đối của hai đường tròn.",
+   "final_answer": "Đáp án C: $O{O}^{'}>R+r.$",
+   "correct_option": "C",
+   "explanation": "Cho hai đường tròn $\\left(O;R\\right)$ và $\\left({O}^{'};r\\right)$ với $R>r$. Ta nói hai đường tròn $\\left(O;R\\right)$ và $\\left({O}^{'};r\\right)$ ở ngoài nhau khi $O{O}^{'}>R+r.$\nVậy ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B06_Q006",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 17: Vị trí tương đối của hai đường tròn",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-17-vi-tri-tuong-doi-cua-hai-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết các vị trí tương đối của hai đường tròn.",
+    "Vị trí tương đối của hai đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 17: Vị trí tương đối của hai đường tròn. Nhận biết các vị trí tương đối của hai đường tròn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hai đường tròn $\\left(O;5\\text{ cm}\\right)$ và $\\left(I;R\\right)$ với $R<5\\text{ cm}.$ Biết $OI=3\\text{ cm},$ giá trị của R để hai đường tròn tiếp xúc trong là",
+   "options": {
+    "A": "1 cm",
+    "B": "2 cm",
+    "C": "4 cm",
+    "D": "8 cm"
+   },
+   "official_solution": "Đáp án: B\nĐể hai đường tròn $\\left(O;5\\text{ cm}\\right)$ và $\\left(I;R\\right)$ tiếp xúc trong thì $OI=5-R>0$\nSuy ra $R=5-OI=5-3=2\\text{ (cm).}$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết các vị trí tương đối của hai đường tròn.",
+   "final_answer": "Đáp án B: 2 cm",
+   "correct_option": "B",
+   "explanation": "Để hai đường tròn $\\left(O;5\\text{ cm}\\right)$ và $\\left(I;R\\right)$ tiếp xúc trong thì $OI=5-R>0$\nSuy ra $R=5-OI=5-3=2\\text{ (cm).}$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B06_Q007",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 17: Vị trí tương đối của hai đường tròn",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-17-vi-tri-tuong-doi-cua-hai-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết các vị trí tương đối của hai đường tròn.",
+    "Vị trí tương đối của hai đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 17: Vị trí tương đối của hai đường tròn. Nhận biết các vị trí tương đối của hai đường tròn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hai đường tròn $\\left(O;5\\text{ cm}\\right)$ và $\\left(I;R\\right)$. Biết $OI=7\\text{ cm},$ giá trị của R để hai đường tròn ở ngoài nhau là",
+   "options": {
+    "A": "1 cm",
+    "B": "2 cm",
+    "C": "6 cm",
+    "D": "12 cm"
+   },
+   "official_solution": "Đáp án: A\nĐể hai đường tròn $\\left(O;5\\text{ cm}\\right)$ và $\\left(I;R\\right)$ ở ngoài nhau thì $OI>5+R$\nHay $7>5+R$ suy ra $R<2\\text{ cm}.$\nTrong các phương án trên, ta thấy chỉ có giá trị $R=1\\text{ cm }$ thỏa mãn điều kiện trên.\nVậy ta chọn phương án A."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết các vị trí tương đối của hai đường tròn.",
+   "final_answer": "Đáp án A: 1 cm",
+   "correct_option": "A",
+   "explanation": "Để hai đường tròn $\\left(O;5\\text{ cm}\\right)$ và $\\left(I;R\\right)$ ở ngoài nhau thì $OI>5+R$\nHay $7>5+R$ suy ra $R<2\\text{ cm}.$\nTrong các phương án trên, ta thấy chỉ có giá trị $R=1\\text{ cm }$ thỏa mãn điều kiện trên.\nVậy ta chọn phương án A.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B06_Q008",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 17: Vị trí tương đối của hai đường tròn",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-17-vi-tri-tuong-doi-cua-hai-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết các vị trí tương đối của hai đường tròn.",
+    "Vị trí tương đối của hai đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 17: Vị trí tương đối của hai đường tròn. Nhận biết các vị trí tương đối của hai đường tròn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho đường tròn $\\left(I;R\\right)$ có đường kính 12 dm và đường tròn $\\left(J;{R}^{'}\\right)$ có đường kính 18dm. Nếu $IJ=15\\text{ dm }$ thì hai đường tròn $\\left(I\\right), \\left(J\\right)$ có vị trí tương đối là",
+   "options": {
+    "A": "tiếp xúc trong.",
+    "B": "tiếp xúcngoài.",
+    "C": "ở ngoài nhau.",
+    "D": "đựng nhau."
+   },
+   "official_solution": "Đáp án: B\n\nĐường tròn $\\left(I\\right)$ có bán kính $R=\\frac{12}{2}=6\\text{ (dm).}$\nĐường tròn $\\left(J\\right)$ có bán kính ${R}^{'}=\\frac{18}{2}=9\\text{ (dm).}$\nTa có $R+{R}^{'}=6+9=15\\text{ (dm).}$\nDo đó $R+{R}^{'}=IJ.$\nVậy hai đường tròn $\\left(I\\right), \\left(J\\right)$ tiếp xúc ngoài với nhau.\nDo đó ta chọn phương án B."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết các vị trí tương đối của hai đường tròn.",
+   "final_answer": "Đáp án B: tiếp xúcngoài.",
+   "correct_option": "B",
+   "explanation": "Đường tròn $\\left(I\\right)$ có bán kính $R=\\frac{12}{2}=6\\text{ (dm).}$\nĐường tròn $\\left(J\\right)$ có bán kính ${R}^{'}=\\frac{18}{2}=9\\text{ (dm).}$\nTa có $R+{R}^{'}=6+9=15\\text{ (dm).}$\nDo đó $R+{R}^{'}=IJ.$\nVậy hai đường tròn $\\left(I\\right), \\left(J\\right)$ tiếp xúc ngoài với nhau.\nDo đó ta chọn phương án B.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B06_Q009",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 17: Vị trí tương đối của hai đường tròn",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-17-vi-tri-tuong-doi-cua-hai-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết các vị trí tương đối của hai đường tròn.",
+    "Vị trí tương đối của hai đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 17: Vị trí tương đối của hai đường tròn. Nhận biết các vị trí tương đối của hai đường tròn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho đường tròn $\\left({O}_{1}\\right)$ và $\\left({O}_{2}\\right)$ tiếp xúc ngoài tại A và một đường thẳng $\\left(d\\right)$ tiếp xúc với $\\left({O}_{1}\\right)$, $\\left({O}_{2}\\right)$ lần lượt tại B, C. Tam giác $ABC$ là",
+   "options": {
+    "A": "tam giác tù.",
+    "B": "tam giác cân.",
+    "C": "tam giác vuông.",
+    "D": "tam giác vuông cân."
+   },
+   "official_solution": "Đáp án: C\n\nVì ${O}_{1}A={O}_{1}B$ nên tam giác ${O}_{1}AB$ cân tại $\\left({O}_{1}\\right)$. Do đó $\\widehat{{O}_{1}AB}=\\widehat{{O}_{1}BA}.$\nChứng minh tương tự, ta được $\\widehat{{O}_{2}AC}=\\widehat{{O}_{2}CA}.$\nTa có đường thẳng $\\left(d\\right)$ tiếp xúc với $\\left({O}_{1}\\right),\\left({O}_{2}\\right)$ lần lượt tại B, C nên ${O}_{1}B\\perp BC$ tại B và ${O}_{2}C\\perp BC$ tại C\nXét tứ giác ${O}_{1}BC{O}_{2}$ ta có: $\\widehat{{O}_{1}}+\\widehat{{O}_{2}}=360^{\\circ}-\\widehat{B }-\\widehat{C }=360^{\\circ}-90^{\\circ}-90^{\\circ}=180^{\\circ}$\nSuy ra $\\left(180^{\\circ}-\\widehat{{O}_{1}AB}-\\widehat{{O}_{1}BA}\\right)+\\left(180^{\\circ}-\\widehat{{O}_{2}AC}-\\widehat{{O}_{2}CA}\\right)=180^{\\circ}$\nKhi đó $2\\cdot \\widehat{{O}_{1}AB}+2\\cdot \\widehat{{O}_{2}AC}=180^{\\circ}$\nVì vậy $2\\cdot \\left(\\widehat{{O}_{1}AB}+\\widehat{{O}_{2}AC}\\right)=180^{\\circ}$\nSuy ra $\\widehat{{O}_{1}AB}+\\widehat{{O}_{2}AC}=90^{\\circ}$\nTa có $\\widehat{{O}_{1}AB}+\\widehat{BAC}+\\widehat{{O}_{2}AC}=180^{\\circ}$\nSuy ra $\\widehat{BAC}=180^{\\circ}-\\left(\\widehat{{O}_{1}AB}+\\widehat{{O}_{2}AC}\\right)=180^{\\circ}-90^{\\circ}=90^{\\circ}.$\nVậy tam giác $ABC$ vuông tại A.\nDo đó ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết các vị trí tương đối của hai đường tròn.",
+   "final_answer": "Đáp án C: tam giác vuông.",
+   "correct_option": "C",
+   "explanation": "Vì ${O}_{1}A={O}_{1}B$ nên tam giác ${O}_{1}AB$ cân tại $\\left({O}_{1}\\right)$. Do đó $\\widehat{{O}_{1}AB}=\\widehat{{O}_{1}BA}.$\nChứng minh tương tự, ta được $\\widehat{{O}_{2}AC}=\\widehat{{O}_{2}CA}.$\nTa có đường thẳng $\\left(d\\right)$ tiếp xúc với $\\left({O}_{1}\\right),\\left({O}_{2}\\right)$ lần lượt tại B, C nên ${O}_{1}B\\perp BC$ tại B và ${O}_{2}C\\perp BC$ tại C\nXét tứ giác ${O}_{1}BC{O}_{2}$ ta có: $\\widehat{{O}_{1}}+\\widehat{{O}_{2}}=360^{\\circ}-\\widehat{B }-\\widehat{C }=360^{\\circ}-90^{\\circ}-90^{\\circ}=180^{\\circ}$\nSuy ra $\\left(180^{\\circ}-\\widehat{{O}_{1}AB}-\\widehat{{O}_{1}BA}\\right)+\\left(180^{\\circ}-\\widehat{{O}_{2}AC}-\\widehat{{O}_{2}CA}\\right)=180^{\\circ}$\nKhi đó $2\\cdot \\widehat{{O}_{1}AB}+2\\cdot \\widehat{{O}_{2}AC}=180^{\\circ}$\nVì vậy $2\\cdot \\left(\\widehat{{O}_{1}AB}+\\widehat{{O}_{2}AC}\\right)=180^{\\circ}$\nSuy ra $\\widehat{{O}_{1}AB}+\\widehat{{O}_{2}AC}=90^{\\circ}$\nTa có $\\widehat{{O}_{1}AB}+\\widehat{BAC}+\\widehat{{O}_{2}AC}=180^{\\circ}$\nSuy ra $\\widehat{BAC}=180^{\\circ}-\\left(\\widehat{{O}_{1}AB}+\\widehat{{O}_{2}AC}\\right)=180^{\\circ}-90^{\\circ}=90^{\\circ}.$\nVậy tam giác $ABC$ vuông tại A.\nDo đó ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B06_Q010",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 17: Vị trí tương đối của hai đường tròn",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-17-vi-tri-tuong-doi-cua-hai-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết các vị trí tương đối của hai đường tròn.",
+    "Vị trí tương đối của hai đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 17: Vị trí tương đối của hai đường tròn. Nhận biết các vị trí tương đối của hai đường tròn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho đường tròn $\\left(A;10\\text{ cm}\\right), \\left(B;15\\text{ cm}\\right), \\left(C;15\\text{ cm}\\right)$ tiếp xúc ngoài với nhau đôi một. Hai đường tròn $\\left(B\\right)$ và $\\left(C\\right)$ tiếp xúc nhau tại ${A}^{'}.$ Đường tròn $\\left(A\\right)$ tiếp xúc với đường tròn $\\left(B\\right)$ và $\\left(C\\right)$ lần lượt tại ${C}^{'},{B}^{'}.$ Cho các nhận định sau:\n(i) $A{A}^{'}$ là tiếp tuyến chung của hai đường tròn $\\left(B\\right)$ và $\\left(C\\right)$\n(ii) $A{A}^{'}=15\\text{ cm}.$\nKhẳng định nào sau đây là đúng nhất?",
+   "options": {
+    "A": "Chỉ có (i) đúng.",
+    "B": "Chỉ có (ii) đúng.",
+    "C": "Cả (i) và (ii) đều đúng.",
+    "D": "Cả (i) và (ii) đều sai."
+   },
+   "official_solution": "Đáp án: A\n\nTa có:\n⦁ $AB=A{C}^{'}+{C}^{'}B=10+15=25\\text{ (cm)};$\n⦁ $AC=A{B}^{'}+{B}^{'}C=10+15=25\\text{ (cm)};$\n⦁ $BC=B{A}^{'}+{A}^{'}C=15+15=30\\text{ (cm).}$\nSuy ra tam giác $ABC$ cân tại A\nVì $B{A}^{'}={A}^{'}C=15\\text{ (cm) }$ nên ${A}^{'}$ là trung điểm\nTam giác $ABC$ cân tại A có $A{A}^{'}$ là đường trung tuyến nên $A{A}^{'}$ cũng là đường cao của tam giác $ABC$ hay $A{A}^{'}\\perp BC$ tại ${A}^{'}$ thuộc cả hai đường tròn $\\left(B;15\\text{ cm}\\right), \\left(C;15\\text{ cm}\\right).$\nVì vậy $A{A}^{'}$ là tiếp tuyến chung của hai đường tròn $\\left(B;15\\text{ cm}\\right), \\left(C;15\\text{ cm}\\right).$\nÁp dụng định lí Pythagore cho tam giác $A{A}^{'}B$ vuông tại ${A}^{'}$ ta được: $A{B}^{2}=A{{A}^{'}}^{2}+B{{A}^{'}}^{2}.$\nSuy ra $A{{A}^{'}}^{2}=A{B}^{2}-B{{A}^{'}}^{2}={25}^{2}-{15}^{2}=400.$ Do đó $A{A}^{'}=20\\text{ (cm).}$\nDo đó chỉ có nhận định (i) là đúng. Vậy ta chọn phương án A."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết các vị trí tương đối của hai đường tròn.",
+   "final_answer": "Đáp án A: Chỉ có (i) đúng.",
+   "correct_option": "A",
+   "explanation": "Ta có:\n⦁ $AB=A{C}^{'}+{C}^{'}B=10+15=25\\text{ (cm)};$\n⦁ $AC=A{B}^{'}+{B}^{'}C=10+15=25\\text{ (cm)};$\n⦁ $BC=B{A}^{'}+{A}^{'}C=15+15=30\\text{ (cm).}$\nSuy ra tam giác $ABC$ cân tại A\nVì $B{A}^{'}={A}^{'}C=15\\text{ (cm) }$ nên ${A}^{'}$ là trung điểm\nTam giác $ABC$ cân tại A có $A{A}^{'}$ là đường trung tuyến nên $A{A}^{'}$ cũng là đường cao của tam giác $ABC$ hay $A{A}^{'}\\perp BC$ tại ${A}^{'}$ thuộc cả hai đường tròn $\\left(B;15\\text{ cm}\\right), \\left(C;15\\text{ cm}\\right).$\nVì vậy $A{A}^{'}$ là tiếp tuyến chung của hai đường tròn $\\left(B;15\\text{ cm}\\right), \\left(C;15\\text{ cm}\\right).$\nÁp dụng định lí Pythagore cho tam giác $A{A}^{'}B$ vuông tại ${A}^{'}$ ta được: $A{B}^{2}=A{{A}^{'}}^{2}+B{{A}^{'}}^{2}.$\nSuy ra $A{{A}^{'}}^{2}=A{B}^{2}-B{{A}^{'}}^{2}={25}^{2}-{15}^{2}=400.$ Do đó $A{A}^{'}=20\\text{ (cm).}$\nDo đó chỉ có nhận định (i) là đúng. Vậy ta chọn phương án A.",
+   "common_pitfalls": []
+  }
+ }
+]

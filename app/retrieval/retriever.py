@@ -2,19 +2,13 @@
 
 from app.schemas.documents import VectorSearchResult
 from app.services.embedding_service import EmbeddingService
-from app.services.vector_service import VectorService
 
 
 class DocumentRetriever:
-    """Coordinate query embedding and Qdrant-backed vector search later."""
+    """Teacher-document retrieval, not implemented yet. Knowledge RAG lives in pgvector (essay_grading retrieval)."""
 
-    def __init__(
-        self,
-        embedding_service: EmbeddingService,
-        vector_service: VectorService,
-    ) -> None:
+    def __init__(self, embedding_service: EmbeddingService) -> None:
         self._embedding_service = embedding_service
-        self._vector_service = vector_service
 
     async def retrieve(
         self,

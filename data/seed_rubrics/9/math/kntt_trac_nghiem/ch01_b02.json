@@ -1,0 +1,392 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH01_B02_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+   "sub_topic": "Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-2-giai-he-hai-phuong-trinh-bac-nhat-hai-an.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số.",
+    "Giải hệ hai phương trình bậc nhất hai ẩn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn. Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số."
+  },
+  "raw_data": {
+   "raw_problem": "Hệ phương trình $\\left\\{\\begin{array}{l}x+y=3\\\\x+2y=-5\\end{array}\\right.$ nhận cặp số nào sau đây là nghiệm?",
+   "options": {
+    "A": "(-11; 8).",
+    "B": "(11; - 8).",
+    "C": "(-11; - 8).",
+    "D": "(11; 8)."
+   },
+   "official_solution": "Đáp án đúng là: B\nCách 1. ⦁ Thay x = - 11> và y = 8 vào hệ phương trình đã cho, ta được: $\\left\\{\\begin{array}{l}-11+8=-3\\ne 3\\\\-11+2\\cdot 8=5\\ne -5\\end{array}\\right.$.\nDo đó cặp số (-11; 8) không là nghiệm của hệ phương trình $\\left\\{\\begin{array}{l}x+y=3\\\\x+2y=-5\\end{array}\\right.$.\n⦁ Tương tự, ta thay lần lượt các cặp số ở phương án B, C, D vào hệ phương trình đã cho thì thấy rằng chỉ có cặp số (11; -8) là nghiệm của hệ phương trình đó.\nVậy ta chọn phương án B.\nCách 2. Bấm máy tính.\nHệ phương trình $\\left\\{\\begin{array}{l}x+y=3\\\\x+2y=-5\\end{array}\\right.$\nSử dụng máy tính cầm tay, ta lần lượt bấm các phím theo thứ tự:\n\nTrên màn hình hiện ra kết quả x =11 ấn thêm phím ta thấy màn hình hiện kết quả y = - 8.\nVậy hệ phương trình đã cho có nghiệm là (11; - 8)\nCách 3. Giải hệ phương trình $\\left\\{\\begin{array}{l}x+y=3 \\left(1\\right)\\\\x+2y=-5 \\left(2\\right)\\end{array}\\right.$\nTừ phương trình (1) ta có x = 3 - y.\nThế x = 3 - y vào phương trình (2) ta được phương trình 3 - y + 2y = - 5 hay y = - 8\nThay y = - 8 vào phương trình x = 3 - y, ta được x = 3 - (- 8)= 3 + 8 = 11.\nNhư vậy, hệ phương trình đã cho có nghiệm là (11; - 8)."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số.",
+   "final_answer": "Đáp án B: (11; - 8).",
+   "correct_option": "B",
+   "explanation": "Cách 1. ⦁ Thay x = - 11> và y = 8 vào hệ phương trình đã cho, ta được: $\\left\\{\\begin{array}{l}-11+8=-3\\ne 3\\\\-11+2\\cdot 8=5\\ne -5\\end{array}\\right.$.\nDo đó cặp số (-11; 8) không là nghiệm của hệ phương trình $\\left\\{\\begin{array}{l}x+y=3\\\\x+2y=-5\\end{array}\\right.$.\n⦁ Tương tự, ta thay lần lượt các cặp số ở phương án B, C, D vào hệ phương trình đã cho thì thấy rằng chỉ có cặp số (11; -8) là nghiệm của hệ phương trình đó.\nVậy ta chọn phương án B.\nCách 2. Bấm máy tính.\nHệ phương trình $\\left\\{\\begin{array}{l}x+y=3\\\\x+2y=-5\\end{array}\\right.$\nSử dụng máy tính cầm tay, ta lần lượt bấm các phím theo thứ tự:\n\nTrên màn hình hiện ra kết quả x =11 ấn thêm phím ta thấy màn hình hiện kết quả y = - 8.\nVậy hệ phương trình đã cho có nghiệm là (11; - 8)\nCách 3. Giải hệ phương trình $\\left\\{\\begin{array}{l}x+y=3 \\left(1\\right)\\\\x+2y=-5 \\left(2\\right)\\end{array}\\right.$\nTừ phương trình (1) ta có x = 3 - y.\nThế x = 3 - y vào phương trình (2) ta được phương trình 3 - y + 2y = - 5 hay y = - 8\nThay y = - 8 vào phương trình x = 3 - y, ta được x = 3 - (- 8)= 3 + 8 = 11.\nNhư vậy, hệ phương trình đã cho có nghiệm là (11; - 8).",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH01_B02_Q002",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+   "sub_topic": "Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-2-giai-he-hai-phuong-trinh-bac-nhat-hai-an.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số.",
+    "Giải hệ hai phương trình bậc nhất hai ẩn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn. Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hệ phương trình $\\left\\{\\begin{array}{l}x+y=5 \\left(1\\right)\\\\2x+y=-3 \\left(2\\right)\\end{array}\\right..$ Khi giải hệ phương trình bằng phương pháp cộng đại số, để được phương trình bậc nhất một ẩn, cách đơn giản nhất là",
+   "options": {
+    "A": "Cộng từng vế của phương trình (1) với phương trình (2).",
+    "B": "Trừ từng vế của phương trình (1) cho phương trình (2).",
+    "C": "Nhân hai vế phương trình (1) với 2 rồi trừ từng vế của phương trình mới cho phương trình (2).",
+    "D": "Nhân hai vế phương trình (1) với 2 rồi cộng từng vế của phương trình mới với phương trình (2)."
+   },
+   "official_solution": "Đáp án đúng là: B\nTừ hệ phương trình đã cho, cách đơn giản nhất để thu được phương trình bậc nhất một ẩn bằng phương pháp cộng đại số là trừ từng vế của phương trình (1) cho phương trình (2).\nKhi đó ta thu được $x+y-2x-y=5-\\left(-3\\right)$\nTức là - x = 8, đây là phương trình bậc nhất một ẩn.\nVậy ta chọn phương án B."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số.",
+   "final_answer": "Đáp án B: Trừ từng vế của phương trình (1) cho phương trình (2).",
+   "correct_option": "B",
+   "explanation": "Từ hệ phương trình đã cho, cách đơn giản nhất để thu được phương trình bậc nhất một ẩn bằng phương pháp cộng đại số là trừ từng vế của phương trình (1) cho phương trình (2).\nKhi đó ta thu được $x+y-2x-y=5-\\left(-3\\right)$\nTức là - x = 8, đây là phương trình bậc nhất một ẩn.\nVậy ta chọn phương án B.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH01_B02_Q003",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+   "sub_topic": "Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-2-giai-he-hai-phuong-trinh-bac-nhat-hai-an.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số.",
+    "Giải hệ hai phương trình bậc nhất hai ẩn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn. Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hệ phương trình $\\left\\{\\begin{array}{l}-2x+2y=-1\\\\3x+y=7\\end{array}\\right..$ Khi giải hệ phương trình bằng phương pháp thế (biểu diễn y theo x, ta được hệ thức biểu diễn y theo x là",
+   "options": {
+    "A": "y = 7+ 3x.",
+    "B": "y = 7 - 3x.",
+    "C": "y = 3x - 7.",
+    "D": "y = -1 + 2x."
+   },
+   "official_solution": "Đáp án đúng là: B\nXét phương trình $\\left\\{\\begin{array}{l}-2x+2y=-1 \\left(1\\right)\\\\3x+y=7 \\left(2\\right)\\end{array}\\right.$\nTừ phương trình (2), ta có: y = 7 - 3x.\nVậy ta chọn phương án B."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số.",
+   "final_answer": "Đáp án B: y = 7 - 3x.",
+   "correct_option": "B",
+   "explanation": "Xét phương trình $\\left\\{\\begin{array}{l}-2x+2y=-1 \\left(1\\right)\\\\3x+y=7 \\left(2\\right)\\end{array}\\right.$\nTừ phương trình (2), ta có: y = 7 - 3x.\nVậy ta chọn phương án B.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH01_B02_Q004",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+   "sub_topic": "Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-2-giai-he-hai-phuong-trinh-bac-nhat-hai-an.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số.",
+    "Giải hệ hai phương trình bậc nhất hai ẩn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn. Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hệ phương trình $\\left\\{\\begin{array}{l}4x+7y=1 \\left(1\\right)\\\\-x-5y=0 \\left(2\\right)\\end{array}\\right..$ Khi giải hệ phương trình bằng phương pháp cộng đại số, để được phương trình bậc nhất một ẩn, một trong những cách đơn giản nhất là",
+   "options": {
+    "A": "Cộng từng vế của phương trình (1) với phương trình (2).",
+    "B": "Trừ từng vế của phương trình (1) cho phương trình (2).",
+    "C": "Nhân hai vế phương trình (1) với 5 và nhân hai vế phương trình (2) với 7, rồi cộng từng vế của hai phương trình mới với nhau.",
+    "D": "Nhân phương trình (2) với 4 rồi cộng từng vế của phương trình mới với phương trình (1)."
+   },
+   "official_solution": "Đáp án đúng là: D\nTừ hệ phương trình đã cho, cách đơn giản nhất để thu được phương trình bậc nhất một ẩn bằng phương pháp cộng đại số là nhân phương trình (2) với 4, ta được phương trình mới là - 4x - 20y = 0 rồi cộng từng vế của phương trình này với phương trình (1).\nKhi đó ta thu được 4x + (-4x) + 7y + (- 20y)= 1+ 0, tức là -13y = 1\nVậy ta chọn phương án D."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số.",
+   "final_answer": "Đáp án D: Nhân phương trình (2) với 4 rồi cộng từng vế của phương trình mới với phương trình (1).",
+   "correct_option": "D",
+   "explanation": "Từ hệ phương trình đã cho, cách đơn giản nhất để thu được phương trình bậc nhất một ẩn bằng phương pháp cộng đại số là nhân phương trình (2) với 4, ta được phương trình mới là - 4x - 20y = 0 rồi cộng từng vế của phương trình này với phương trình (1).\nKhi đó ta thu được 4x + (-4x) + 7y + (- 20y)= 1+ 0, tức là -13y = 1\nVậy ta chọn phương án D.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH01_B02_Q006",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+   "sub_topic": "Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-2-giai-he-hai-phuong-trinh-bac-nhat-hai-an.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số.",
+    "Giải hệ hai phương trình bậc nhất hai ẩn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn. Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số."
+  },
+  "raw_data": {
+   "raw_problem": "Biết hệ phương trình $\\left\\{\\begin{array}{l}ax-3y=1\\\\x+by=-5\\end{array}\\right.$ nhận cặp số (2; - 3) là một nghiệm. Khi đó, giá trị của a, b là",
+   "options": {
+    "A": "a = 4; $b=\\frac{7}{3}$.",
+    "B": "a = - 4; $b=\\frac{7}{3}$.",
+    "C": "a = 4; $b=-\\frac{7}{3}$.",
+    "D": "a = - 4; $b=-\\frac{7}{3}$."
+   },
+   "official_solution": "Đáp án đúng là: B\nVì hệ phương trình $\\left\\{\\begin{array}{l}ax-3y=1\\\\x+by=-5\\end{array}\\right.$ nhận cặp số (2; -3) là nghiệm nên ta thay x = 2 và y = - 3 vào hai phương trình của hệ đã cho, ta được: $\\left\\{\\begin{array}{l}a\\cdot 2-3\\cdot \\left(-3\\right)=1\\\\2+b\\cdot \\left(-3\\right)=-5\\end{array}\\right.$ hay $\\left\\{\\begin{array}{l}2a=-8\\\\-3b=-7\\end{array}\\right.$ nên $\\left\\{\\begin{array}{l}a=-4\\\\b=\\frac{7}{3}\\end{array}\\right.$.\nVậy a = - 4; $b=\\frac{7}{3}$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số.",
+   "final_answer": "Đáp án B: a = - 4; $b=\\frac{7}{3}$.",
+   "correct_option": "B",
+   "explanation": "Vì hệ phương trình $\\left\\{\\begin{array}{l}ax-3y=1\\\\x+by=-5\\end{array}\\right.$ nhận cặp số (2; -3) là nghiệm nên ta thay x = 2 và y = - 3 vào hai phương trình của hệ đã cho, ta được: $\\left\\{\\begin{array}{l}a\\cdot 2-3\\cdot \\left(-3\\right)=1\\\\2+b\\cdot \\left(-3\\right)=-5\\end{array}\\right.$ hay $\\left\\{\\begin{array}{l}2a=-8\\\\-3b=-7\\end{array}\\right.$ nên $\\left\\{\\begin{array}{l}a=-4\\\\b=\\frac{7}{3}\\end{array}\\right.$.\nVậy a = - 4; $b=\\frac{7}{3}$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH01_B02_Q007",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+   "sub_topic": "Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-2-giai-he-hai-phuong-trinh-bac-nhat-hai-an.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số.",
+    "Giải hệ hai phương trình bậc nhất hai ẩn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn. Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số."
+  },
+  "raw_data": {
+   "raw_problem": "Hệ phương trình $\\left\\{\\begin{array}{l}3\\left(x+y\\right)+2\\left(x-y\\right)=6\\\\\\left(x+y\\right)+3\\left(x-y\\right)=4\\end{array}\\right.$ nhận cặp số nào sau đây là nghiệm?",
+   "options": {
+    "A": "$\\left(\\frac{8}{7}; \\frac{2}{7}\\right)$.",
+    "B": "$\\left(-\\frac{8}{7}; \\frac{2}{7}\\right)$.",
+    "C": "$\\left(\\frac{8}{7}; -\\frac{2}{7}\\right)$.",
+    "D": "$\\left(-\\frac{8}{7}; -\\frac{2}{7}\\right)$."
+   },
+   "official_solution": "Đáp án đúng là: A\nTừ phương trình thứ nhất của hệ ta có: $3x+3y+2x-2y=6$ hay $5x+y=6.$\nTừ phương trình thứ hai của hệ ta có: $x+y+3x-3y=4$ hay $4x-2y=4$ suy ra $2x-y=2$.\nTừ đó, ta có hệ phương trình $\\left\\{\\begin{array}{l}5x+y=6\\\\2x-y=2\\end{array}\\right..$\nSử dụng máy tính cầm tay, ta lần lượt bấm các phím theo thứ tự:\n\nTrên màn hình hiện ra kết quả $x=\\frac{8}{7},$ ấn thêm phím ta thấy màn hình hiện kết quả $y=\\frac{2}{7}.$\nVậy hệ phương trình đã cho có nghiệm là $\\left(\\frac{8}{7}; \\frac{2}{7}\\right)$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số.",
+   "final_answer": "Đáp án A: $\\left(\\frac{8}{7}; \\frac{2}{7}\\right)$.",
+   "correct_option": "A",
+   "explanation": "Từ phương trình thứ nhất của hệ ta có: $3x+3y+2x-2y=6$ hay $5x+y=6.$\nTừ phương trình thứ hai của hệ ta có: $x+y+3x-3y=4$ hay $4x-2y=4$ suy ra $2x-y=2$.\nTừ đó, ta có hệ phương trình $\\left\\{\\begin{array}{l}5x+y=6\\\\2x-y=2\\end{array}\\right..$\nSử dụng máy tính cầm tay, ta lần lượt bấm các phím theo thứ tự:\n\nTrên màn hình hiện ra kết quả $x=\\frac{8}{7},$ ấn thêm phím ta thấy màn hình hiện kết quả $y=\\frac{2}{7}.$\nVậy hệ phương trình đã cho có nghiệm là $\\left(\\frac{8}{7}; \\frac{2}{7}\\right)$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH01_B02_Q008",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+   "sub_topic": "Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-2-giai-he-hai-phuong-trinh-bac-nhat-hai-an.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số.",
+    "Giải hệ hai phương trình bậc nhất hai ẩn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn. Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hệ phương trình $\\left\\{\\begin{array}{l}x+y=2\\\\2x-5y=11\\end{array}\\right.$ có nghiệm là (x; y). Khi đó tổng của x và y bằng",
+   "options": {
+    "A": "- 1.",
+    "B": "3.",
+    "C": "- 2",
+    "D": "2."
+   },
+   "official_solution": "Đáp án đúng là: D\nCách 1. Sử dụng máy tính cầm tay, ta lần lượt bấm các phím theo thứ tự:\n\nTrên màn hình hiện ra kết quả x = 3 ấn thêm phím ta thấy màn hình hiện kết quả y = -1.\nNhư vậy, hệ phương trình đã cho có nghiệm là (3; - 1).\nKhi đó, $x+y=3+\\left(-1\\right)=2$.\nCách 2. Xét hệ phương trình $\\left\\{\\begin{array}{l}x+y=2 \\left(1\\right)\\\\2x-5y=11 \\left(2\\right)\\end{array}\\right.$\nTừ phương trình (1) ta có x = 2 - y.\nThế x = 2- y vào phương trình (2) ta được phương trình $2\\left(2-y\\right)-5y=11$.\nGiải phương trình:\n$2\\left(2-y\\right)-5y=11$\n$4-2y-5y=11$\n-7y = 7\ny = - 1\nThay y = -1 vào phương trình x = 2 - y, ta được $x=2-\\left(-1\\right)=3$.\nNhư vậy, hệ phương trình đã cho có nghiệm là (3; - 1).\nKhi đó, $x+y=3+\\left(-1\\right)=2$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số.",
+   "final_answer": "Đáp án D: 2.",
+   "correct_option": "D",
+   "explanation": "Cách 1. Sử dụng máy tính cầm tay, ta lần lượt bấm các phím theo thứ tự:\n\nTrên màn hình hiện ra kết quả x = 3 ấn thêm phím ta thấy màn hình hiện kết quả y = -1.\nNhư vậy, hệ phương trình đã cho có nghiệm là (3; - 1).\nKhi đó, $x+y=3+\\left(-1\\right)=2$.\nCách 2. Xét hệ phương trình $\\left\\{\\begin{array}{l}x+y=2 \\left(1\\right)\\\\2x-5y=11 \\left(2\\right)\\end{array}\\right.$\nTừ phương trình (1) ta có x = 2 - y.\nThế x = 2- y vào phương trình (2) ta được phương trình $2\\left(2-y\\right)-5y=11$.\nGiải phương trình:\n$2\\left(2-y\\right)-5y=11$\n$4-2y-5y=11$\n-7y = 7\ny = - 1\nThay y = -1 vào phương trình x = 2 - y, ta được $x=2-\\left(-1\\right)=3$.\nNhư vậy, hệ phương trình đã cho có nghiệm là (3; - 1).\nKhi đó, $x+y=3+\\left(-1\\right)=2$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH01_B02_Q009",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+   "sub_topic": "Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-2-giai-he-hai-phuong-trinh-bac-nhat-hai-an.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số.",
+    "Giải hệ hai phương trình bậc nhất hai ẩn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn. Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hệ phương trình $\\left\\{\\begin{array}{l}x+3y=1\\\\2x-y=-5\\end{array}\\right.$ có nghiệm là (x; y). Tổng lập phương của x và y là",
+   "options": {
+    "A": "- 1.",
+    "B": "-7.",
+    "C": "1.",
+    "D": "5."
+   },
+   "official_solution": "Đáp án đúng là: B\nCách 1. Sử dụng máy tính cầm tay, ta lần lượt bấm các phím theo thứ tự:\n\nTrên màn hình hiện ra kết quả x = - 2 ấn thêm phím ta thấy màn hình hiện kết quả y = 1.\nNhư vậy, hệ phương trình đã cho có nghiệm là (- 2; 1).\nKhi đó, ${x}^{3}+{y}^{3}={\\left(-2\\right)}^{3}+{1}^{3}=-7$.\nCách 2. Xét hệ phương trình $\\left\\{\\begin{array}{l}x+3y=1 \\left(1\\right)\\\\2x-y=-5 \\left(2\\right)\\end{array}\\right.$\nTừ (1) suy ra x = 1 - 3y. Thế x = 1 - 3y vào (2) ta được phương trình $2\\left(1-3y\\right)-y=-5$.\nGiải phương trình:\n$2\\left(1-3y\\right)-y=-5$\n2 - 6y - y = - 5\n- 7y = - 7\ny = 1\nThay y = 1 vào phương trình x = 1 - 3y, ta được: x = 1 - 3.1= - 2\nNhư vậy, hệ phương trình đã cho có nghiệm là (- 2; 1).\nKhi đó, ${x}^{3}+{y}^{3}={\\left(-2\\right)}^{3}+{1}^{3}=-7$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số.",
+   "final_answer": "Đáp án B: -7.",
+   "correct_option": "B",
+   "explanation": "Cách 1. Sử dụng máy tính cầm tay, ta lần lượt bấm các phím theo thứ tự:\n\nTrên màn hình hiện ra kết quả x = - 2 ấn thêm phím ta thấy màn hình hiện kết quả y = 1.\nNhư vậy, hệ phương trình đã cho có nghiệm là (- 2; 1).\nKhi đó, ${x}^{3}+{y}^{3}={\\left(-2\\right)}^{3}+{1}^{3}=-7$.\nCách 2. Xét hệ phương trình $\\left\\{\\begin{array}{l}x+3y=1 \\left(1\\right)\\\\2x-y=-5 \\left(2\\right)\\end{array}\\right.$\nTừ (1) suy ra x = 1 - 3y. Thế x = 1 - 3y vào (2) ta được phương trình $2\\left(1-3y\\right)-y=-5$.\nGiải phương trình:\n$2\\left(1-3y\\right)-y=-5$\n2 - 6y - y = - 5\n- 7y = - 7\ny = 1\nThay y = 1 vào phương trình x = 1 - 3y, ta được: x = 1 - 3.1= - 2\nNhư vậy, hệ phương trình đã cho có nghiệm là (- 2; 1).\nKhi đó, ${x}^{3}+{y}^{3}={\\left(-2\\right)}^{3}+{1}^{3}=-7$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH01_B02_Q010",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+   "sub_topic": "Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-2-giai-he-hai-phuong-trinh-bac-nhat-hai-an.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số.",
+    "Giải hệ hai phương trình bậc nhất hai ẩn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn. Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số."
+  },
+  "raw_data": {
+   "raw_problem": "Cho (x; y) là nghiệm của hệ phương trình $\\left\\{\\begin{array}{l}\\frac{3}{x}+\\frac{2}{y}=7\\\\\\frac{2}{x}-\\frac{5}{y}=-27\\end{array}\\right.$ và cùng với các khẳng định sau:\n(i) Hệ phương trình cho điều kiện xác định là $x\\ne 0$ và $y\\ne 0.$\n(ii) Hệ phương trình có nghiệm là (- 1; 5).\n(iii) Tổng bình phương của x và y lớn hơn 20.\nCó bao nhiêu khẳng định đúng trong các khẳng định trên?",
+   "options": {
+    "A": "0.",
+    "B": "1.",
+    "C": "2.",
+    "D": "3."
+   },
+   "official_solution": "Đáp án đúng là: B\nHệ phương trình cho điều kiện xác định là $x\\ne 0$ và $y\\ne 0.$\nNhân hai vế của phương trình thứ nhất của hệ với 2 và nhân hai vế của phương trình thứ hai của hệ với 3, ta được hệ mới: $\\left\\{\\begin{array}{l}\\frac{6}{x}+\\frac{4}{y}=14\\\\\\frac{6}{x}-\\frac{15}{y}=-81\\end{array}\\right.$\nTrừ từng vế phương trình thứ nhất cho phương trình thứ hai của hệ mới, ta được:\n$\\frac{19}{y}=95,$ suy ra $\\frac{1}{y}=5$ nên $y=\\frac{1}{5}$ (thỏa mãn).\nThay $\\frac{1}{y}=5$ vào phương trình $\\frac{3}{x}+\\frac{2}{y}=7$, ta được:\n$\\frac{3}{x}+2\\cdot 5=7$ suy ra $\\frac{3}{x}=-3$ nên x = - 1 (thỏa mãn).\nNhư vậy, hệ phương trình đã cho có nghiệm là $\\left(-1; \\frac{1}{5}\\right)$.\nTổng bình phương của x và y là: ${\\left(-1\\right)}^{2}+{\\left(\\frac{1}{5}\\right)}^{2}=\\frac{26}{25}<20$.\nVậy chỉ có 1 khẳng định đúng là (i). Ta chọn phương án B."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số.",
+   "final_answer": "Đáp án B: 1.",
+   "correct_option": "B",
+   "explanation": "Hệ phương trình cho điều kiện xác định là $x\\ne 0$ và $y\\ne 0.$\nNhân hai vế của phương trình thứ nhất của hệ với 2 và nhân hai vế của phương trình thứ hai của hệ với 3, ta được hệ mới: $\\left\\{\\begin{array}{l}\\frac{6}{x}+\\frac{4}{y}=14\\\\\\frac{6}{x}-\\frac{15}{y}=-81\\end{array}\\right.$\nTrừ từng vế phương trình thứ nhất cho phương trình thứ hai của hệ mới, ta được:\n$\\frac{19}{y}=95,$ suy ra $\\frac{1}{y}=5$ nên $y=\\frac{1}{5}$ (thỏa mãn).\nThay $\\frac{1}{y}=5$ vào phương trình $\\frac{3}{x}+\\frac{2}{y}=7$, ta được:\n$\\frac{3}{x}+2\\cdot 5=7$ suy ra $\\frac{3}{x}=-3$ nên x = - 1 (thỏa mãn).\nNhư vậy, hệ phương trình đã cho có nghiệm là $\\left(-1; \\frac{1}{5}\\right)$.\nTổng bình phương của x và y là: ${\\left(-1\\right)}^{2}+{\\left(\\frac{1}{5}\\right)}^{2}=\\frac{26}{25}<20$.\nVậy chỉ có 1 khẳng định đúng là (i). Ta chọn phương án B.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH01_B02_Q101",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+   "sub_topic": "Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-2-giai-he-hai-phuong-trinh-bac-nhat-hai-an.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số.",
+    "Giải hệ hai phương trình bậc nhất hai ẩn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn. Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hệ phương trình $\\left\\{\\begin{array}{l}3\\left(x+1\\right)+2\\left(x+2y\\right)=4 \\left(1\\right)\\\\4\\left(x+1\\right)-\\left(x+2y\\right)=9 \\left(2\\right) \\end{array}\\right.$. Khi đó",
+   "options": {
+    "a": "Thu gọn hệ phương trình được hệ $\\left\\{\\begin{array}{l}5x+4y=1\\\\3x-2y=5\\end{array}\\right.$.",
+    "b": "Nhân hai vế của phương trình (2) với 2 được phương trình 6x-4y=5.",
+    "c": "Nghiệm của hệ phương trình là $\\left\\{\\begin{array}{l}x=1\\\\y=-1\\end{array}\\right.$.",
+    "d": "Nghiệm của hệ phương trình trên của là nghiệm của phương trình 7x-8y=1."
+   },
+   "official_solution": "a) Đúng.\nTa có: $\\left\\{\\begin{array}{l}3\\left(x+1\\right)+2\\left(x+2y\\right)=4 \\left(1\\right)\\\\4\\left(x+1\\right)-\\left(x+2y\\right)=9 \\left(2\\right) \\end{array}\\right.$\n$\\left\\{\\begin{array}{l}3x+3+2x+4y=4 \\\\4x+4-x-2y=9 \\end{array}\\right.$\n$\\left\\{\\begin{array}{l}5x+4y=1 \\\\3x-2y=5 \\end{array}\\right.$\nVậy thu gọn hệ phương trình trên được hệ $\\left\\{\\begin{array}{l}5x+4y=1\\\\3x-2y=5\\end{array}\\right.$.\nb) Sai.\nNhận hai vế của phương trình (2) với 2 được 6x-4y=10.\nc) Đúng.\nGiải hệ phương trình $\\left\\{\\begin{array}{l}5x+4y=1\\\\3x-2y=5\\end{array}\\right.$, ta có:\n$\\left\\{\\begin{array}{l}5x+4y=1\\\\6x-4y=10\\end{array}\\right.$\n$\\left\\{\\begin{array}{l}5x+4y=1\\\\11x=11\\end{array}\\right.$\n$\\left\\{\\begin{array}{l}5x+4y=1\\\\x=1\\end{array}\\right.$\n$\\left\\{\\begin{array}{l}y=-1\\\\x=1\\end{array}\\right.$.\nVậy nghiệm của hệ phương trình là $\\left\\{\\begin{array}{l}x=1\\\\y=-1\\end{array}\\right.$.\nd) Sai.\nThay $\\left\\{\\begin{array}{l}x=1\\\\y=-1\\end{array}\\right.$ vào phương trình 7x-8y=1, được $7\\cdot 1-8\\cdot \\left(-1\\right)=15\\ne 1$.\nDo đó, $\\left\\{\\begin{array}{l}x=1\\\\y=-1\\end{array}\\right.$ không là nghiệm của phương trình 7x-8y=1."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số.",
+   "final_answer": "a) Đúng; b) Sai; c) Đúng; d) Sai",
+   "correct_option": null,
+   "explanation": "a) Đúng.\nTa có: $\\left\\{\\begin{array}{l}3\\left(x+1\\right)+2\\left(x+2y\\right)=4 \\left(1\\right)\\\\4\\left(x+1\\right)-\\left(x+2y\\right)=9 \\left(2\\right) \\end{array}\\right.$\n$\\left\\{\\begin{array}{l}3x+3+2x+4y=4 \\\\4x+4-x-2y=9 \\end{array}\\right.$\n$\\left\\{\\begin{array}{l}5x+4y=1 \\\\3x-2y=5 \\end{array}\\right.$\nVậy thu gọn hệ phương trình trên được hệ $\\left\\{\\begin{array}{l}5x+4y=1\\\\3x-2y=5\\end{array}\\right.$.\nb) Sai.\nNhận hai vế của phương trình (2) với 2 được 6x-4y=10.\nc) Đúng.\nGiải hệ phương trình $\\left\\{\\begin{array}{l}5x+4y=1\\\\3x-2y=5\\end{array}\\right.$, ta có:\n$\\left\\{\\begin{array}{l}5x+4y=1\\\\6x-4y=10\\end{array}\\right.$\n$\\left\\{\\begin{array}{l}5x+4y=1\\\\11x=11\\end{array}\\right.$\n$\\left\\{\\begin{array}{l}5x+4y=1\\\\x=1\\end{array}\\right.$\n$\\left\\{\\begin{array}{l}y=-1\\\\x=1\\end{array}\\right.$.\nVậy nghiệm của hệ phương trình là $\\left\\{\\begin{array}{l}x=1\\\\y=-1\\end{array}\\right.$.\nd) Sai.\nThay $\\left\\{\\begin{array}{l}x=1\\\\y=-1\\end{array}\\right.$ vào phương trình 7x-8y=1, được $7\\cdot 1-8\\cdot \\left(-1\\right)=15\\ne 1$.\nDo đó, $\\left\\{\\begin{array}{l}x=1\\\\y=-1\\end{array}\\right.$ không là nghiệm của phương trình 7x-8y=1.",
+   "common_pitfalls": []
+  }
+ }
+]

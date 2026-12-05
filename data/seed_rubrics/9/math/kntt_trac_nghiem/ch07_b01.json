@@ -1,0 +1,353 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B01_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 18: Hàm số y = ax 2 (a ≠ 0)",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-18-ham-so-y-bang-ax-mu-hai.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Thiết lập bảng giá trị của hàm số y = a x 2 ( a ≠ 0 ).",
+    "Hàm số y = ax 2 (a ≠ 0)"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 18: Hàm số y = ax 2 (a ≠ 0). Thiết lập bảng giá trị của hàm số y = a x 2 ( a ≠ 0 )."
+  },
+  "raw_data": {
+   "raw_problem": "Hàm số $y=a{x}^{2} \\left(a\\ne 0\\right)$ xác định với",
+   "options": {
+    "A": "mọi giá trị $x\\in \\mathbb{R}.$",
+    "B": "mọi giá trị $x\\in ℤ.$",
+    "C": "mọi giá trị $x\\in ℕ.$",
+    "D": "mọi giá trị $x\\in {ℕ}^{*}.$"
+   },
+   "official_solution": "Đáp án: A\nHàm số $y=a{x}^{2} \\left(a\\ne 0\\right)$ xác định với mọi giá trị $x\\in \\mathbb{R}.$\nĐồ thị hàm số $y=a{x}^{2} \\left(a\\ne 0\\right)$ là một đường cong."
+  },
+  "distilled_rubric": {
+   "core_concept": "Thiết lập bảng giá trị của hàm số y = a x 2 ( a ≠ 0 ).",
+   "final_answer": "Đáp án A: mọi giá trị $x\\in \\mathbb{R}.$",
+   "correct_option": "A",
+   "explanation": "Hàm số $y=a{x}^{2} \\left(a\\ne 0\\right)$ xác định với mọi giá trị $x\\in \\mathbb{R}.$\nĐồ thị hàm số $y=a{x}^{2} \\left(a\\ne 0\\right)$ là một đường cong.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B01_Q002",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 18: Hàm số y = ax 2 (a ≠ 0)",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-18-ham-so-y-bang-ax-mu-hai.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết tính đối xứng trục và trục đối xứng của đồ thị hàm số y = a x 2 ( a ≠ 0 ). .",
+    "Hàm số y = ax 2 (a ≠ 0)"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 18: Hàm số y = ax 2 (a ≠ 0). Nhận biết tính đối xứng trục và trục đối xứng của đồ thị hàm số y = a x 2 ( a ≠ 0 ). ."
+  },
+  "raw_data": {
+   "raw_problem": "Kết luận nào sau đây là sai khi nói về đồ thị hàm số $y=a{x}^{2} \\left(a\\ne 0\\right)$?",
+   "options": {
+    "A": "Đồ thị hàm số nhận trục tung làm trục đối xứng.",
+    "B": "Với $a<0$ thì đồ thị nằm phía dưới trục hoành và $O\\left(0;0\\right)$ là điểm cao nhất của đồ thị.",
+    "C": "Với $a>0$ thì đồ thị nằm phía trên trục hoành và $O\\left(0;0\\right)$ là điểm cao nhất của đồ thị.",
+    "D": "Với $a>0$ thì đồ thị nằm phía trên trục hoành và $O\\left(0;0\\right)$ là điểm thấp nhất của đồ thị."
+   },
+   "official_solution": "Đáp án: C\nĐồ thị của hàm số $y=a{x}^{2} \\left(a\\ne 0\\right)$ là một đường cong, gọi là đường parabol, có các tính chất sau:\nCó đỉnh là gốc tọa độ $O;$\nCó trục đối xứng là $Oy;$\nNằm phía trên trục hoành nếu $a>0$ và nằm phía dưới trục hoành nếu $a<0$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết tính đối xứng trục và trục đối xứng của đồ thị hàm số y = a x 2 ( a ≠ 0 ). .",
+   "final_answer": "Đáp án C: Với $a>0$ thì đồ thị nằm phía trên trục hoành và $O\\left(0;0\\right)$ là điểm cao nhất của đồ thị.",
+   "correct_option": "C",
+   "explanation": "Đồ thị của hàm số $y=a{x}^{2} \\left(a\\ne 0\\right)$ là một đường cong, gọi là đường parabol, có các tính chất sau:\nCó đỉnh là gốc tọa độ $O;$\nCó trục đối xứng là $Oy;$\nNằm phía trên trục hoành nếu $a>0$ và nằm phía dưới trục hoành nếu $a<0$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B01_Q003",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 18: Hàm số y = ax 2 (a ≠ 0)",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-18-ham-so-y-bang-ax-mu-hai.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết tính đối xứng trục và trục đối xứng của đồ thị hàm số y = a x 2 ( a ≠ 0 ). .",
+    "Hàm số y = ax 2 (a ≠ 0)"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 18: Hàm số y = ax 2 (a ≠ 0). Nhận biết tính đối xứng trục và trục đối xứng của đồ thị hàm số y = a x 2 ( a ≠ 0 ). ."
+  },
+  "raw_data": {
+   "raw_problem": "Điểm đối xứng với điểm $\\left(x;y\\right)$ qua trục $Oy$ là",
+   "options": {
+    "A": "$O\\left(0;0\\right)$",
+    "B": "$\\left(-x;y\\right).$",
+    "C": "$\\left(x;y\\right).$",
+    "D": "$\\left(x;-y\\right).$"
+   },
+   "official_solution": "Đáp án: B\nHai điểm $\\left(x;y\\right).$ và $\\left(-x;y\\right)$ đối xứng nhau qua trục tung $Oy$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết tính đối xứng trục và trục đối xứng của đồ thị hàm số y = a x 2 ( a ≠ 0 ). .",
+   "final_answer": "Đáp án B: $\\left(-x;y\\right).$",
+   "correct_option": "B",
+   "explanation": "Hai điểm $\\left(x;y\\right).$ và $\\left(-x;y\\right)$ đối xứng nhau qua trục tung $Oy$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B01_Q005",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 18: Hàm số y = ax 2 (a ≠ 0)",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-18-ham-so-y-bang-ax-mu-hai.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Thiết lập bảng giá trị của hàm số y = a x 2 ( a ≠ 0 ).",
+    "Hàm số y = ax 2 (a ≠ 0)"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 18: Hàm số y = ax 2 (a ≠ 0). Thiết lập bảng giá trị của hàm số y = a x 2 ( a ≠ 0 )."
+  },
+  "raw_data": {
+   "raw_problem": "Điểm nào sau đây thuộc đồ thị hàm số $y=3{x}^{2} ?$",
+   "options": {
+    "A": "$\\left(-1 ; -3\\right).$",
+    "B": "$\\left(4 ; 12\\right).$",
+    "C": "$\\left(-2 ; -6\\right).$",
+    "D": "$\\left(1 ; 3\\right).$"
+   },
+   "official_solution": "Đáp án: D\n+Điểm $\\left(-1 ; -3\\right)$ không thuộc đồ thị hàm số $y=3{x}^{2}$ vì $3{\\left(-1\\right)}^{2}=3\\ne -3.$\n+Điểm $\\left(4 ; 12\\right)$ không thuộc đồ thị hàm số $y=3{x}^{2}$ vì ${3.4}^{2}=48\\ne 12.$\n+Điểm $\\left(-2 ; -6\\right)$ không thuộc đồ thị hàm số $y=3{x}^{2}$ vì $2.{\\left(-2\\right)}^{2}=8\\ne -6.$\n+Đi $\\left(1 ; 3\\right)$ thuộc đồ thị hàm số $y=3{x}^{2}$ vì ${3.1}^{2}=3.$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Thiết lập bảng giá trị của hàm số y = a x 2 ( a ≠ 0 ).",
+   "final_answer": "Đáp án D: $\\left(1 ; 3\\right).$",
+   "correct_option": "D",
+   "explanation": "+Điểm $\\left(-1 ; -3\\right)$ không thuộc đồ thị hàm số $y=3{x}^{2}$ vì $3{\\left(-1\\right)}^{2}=3\\ne -3.$\n+Điểm $\\left(4 ; 12\\right)$ không thuộc đồ thị hàm số $y=3{x}^{2}$ vì ${3.4}^{2}=48\\ne 12.$\n+Điểm $\\left(-2 ; -6\\right)$ không thuộc đồ thị hàm số $y=3{x}^{2}$ vì $2.{\\left(-2\\right)}^{2}=8\\ne -6.$\n+Đi $\\left(1 ; 3\\right)$ thuộc đồ thị hàm số $y=3{x}^{2}$ vì ${3.1}^{2}=3.$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B01_Q006",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 18: Hàm số y = ax 2 (a ≠ 0)",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-18-ham-so-y-bang-ax-mu-hai.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Thiết lập bảng giá trị của hàm số y = a x 2 ( a ≠ 0 ).",
+    "Hàm số y = ax 2 (a ≠ 0)"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 18: Hàm số y = ax 2 (a ≠ 0). Thiết lập bảng giá trị của hàm số y = a x 2 ( a ≠ 0 )."
+  },
+  "raw_data": {
+   "raw_problem": "Trong mặt phẳng tọa độ $Oxy$, cho hàm số $y=\\left(m+2\\right){x}^{2}$ có đồ thị đi qua điểm $\\left(-1 ; 3\\right).$ Khi đó giá trị của $m$ tương ứng là",
+   "options": {
+    "A": "$m=-1.$",
+    "B": "$m=1.$",
+    "C": "$m=0.$",
+    "D": "$m=2.$"
+   },
+   "official_solution": ""
+  },
+  "distilled_rubric": {
+   "core_concept": "Thiết lập bảng giá trị của hàm số y = a x 2 ( a ≠ 0 ).",
+   "final_answer": "Đáp án B: $m=1.$",
+   "correct_option": "B",
+   "explanation": null,
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B01_Q007",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 18: Hàm số y = ax 2 (a ≠ 0)",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-18-ham-so-y-bang-ax-mu-hai.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Vẽ đồ thị của hàm số y = a x 2 ( a ≠ 0 ).",
+    "Hàm số y = ax 2 (a ≠ 0)"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 18: Hàm số y = ax 2 (a ≠ 0). Vẽ đồ thị của hàm số y = a x 2 ( a ≠ 0 )."
+  },
+  "raw_data": {
+   "raw_problem": "Để vẽ được đồ thị hàm số $y=\\frac{-1}{4}{x}^{2}$ cần xác định các điểm nào sau đây?",
+   "options": {
+    "A": "$\\left(-4; -4\\right); \\left(-2; -1\\right); \\left(0; 0\\right); \\left(2; -1\\right); \\left(4; -4\\right).$",
+    "B": "$\\left(-4; 4\\right); \\left(-2; -1\\right); \\left(0; 0\\right); \\left(2; -1\\right); \\left(4; -4\\right).$",
+    "C": "$\\left(-4; -4\\right); \\left(-2; 1\\right); \\left(0; 0\\right); \\left(2; -1\\right); \\left(4; -4\\right).$",
+    "D": "$\\left(-4; -4\\right); \\left(2; -1\\right); \\left(0; 0\\right); \\left(2; 1\\right); \\left(4; -4\\right).$"
+   },
+   "official_solution": ""
+  },
+  "distilled_rubric": {
+   "core_concept": "Vẽ đồ thị của hàm số y = a x 2 ( a ≠ 0 ).",
+   "final_answer": "Đáp án A: $\\left(-4; -4\\right); \\left(-2; -1\\right); \\left(0; 0\\right); \\left(2; -1\\right); \\left(4; -4\\right).$",
+   "correct_option": "A",
+   "explanation": null,
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B01_Q008",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 18: Hàm số y = ax 2 (a ≠ 0)",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-18-ham-so-y-bang-ax-mu-hai.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Thiết lập bảng giá trị của hàm số y = a x 2 ( a ≠ 0 ).",
+    "Hàm số y = ax 2 (a ≠ 0)"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 18: Hàm số y = ax 2 (a ≠ 0). Thiết lập bảng giá trị của hàm số y = a x 2 ( a ≠ 0 )."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hàm số $y=-2{x}^{2}$ có đồ thị là $\\left(P\\right).$ Tọa độ các điểm thuộc $\\left(P\\right)$ có tung độ bằng -6 là",
+   "options": {
+    "A": "$\\left(\\sqrt{3}; -6\\right); \\left(-\\sqrt{3}; -6\\right).$",
+    "B": "$\\left(-6; \\sqrt{3}\\right); \\left(-6; -\\sqrt{3}\\right).$",
+    "C": "$\\left(\\sqrt{3}; -6\\right).$",
+    "D": "$\\left(-72;-6\\right).$"
+   },
+   "official_solution": "Đáp án: A\nĐiểm thuộc $\\left(P\\right)$ có tung độ bằng -6 thì hoành độ $x$ thỏa mãn phương trình $-6=-2{x}^{2}$ nên ${x}^{2}=3.$\nDo đó $x=3$ hoặc $x=-3$\nVậy tọa độ các điểm cần tìm là $\\left(\\sqrt{3}; -6\\right); \\left(-\\sqrt{3}; -6\\right).$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Thiết lập bảng giá trị của hàm số y = a x 2 ( a ≠ 0 ).",
+   "final_answer": "Đáp án A: $\\left(\\sqrt{3}; -6\\right); \\left(-\\sqrt{3}; -6\\right).$",
+   "correct_option": "A",
+   "explanation": "Điểm thuộc $\\left(P\\right)$ có tung độ bằng -6 thì hoành độ $x$ thỏa mãn phương trình $-6=-2{x}^{2}$ nên ${x}^{2}=3.$\nDo đó $x=3$ hoặc $x=-3$\nVậy tọa độ các điểm cần tìm là $\\left(\\sqrt{3}; -6\\right); \\left(-\\sqrt{3}; -6\\right).$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B01_Q009",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 18: Hàm số y = ax 2 (a ≠ 0)",
+   "difficulty_level": "Vận dụng",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-18-ham-so-y-bang-ax-mu-hai.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải quyết một số vấn đề thực tiễn gắn với hàm số y = a x 2 ( a ≠ 0 ). .",
+    "Hàm số y = ax 2 (a ≠ 0)"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 18: Hàm số y = ax 2 (a ≠ 0). Giải quyết một số vấn đề thực tiễn gắn với hàm số y = a x 2 ( a ≠ 0 ). ."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hàm số $y={x}^{2}$ có đồ thị là $\\left(P\\right).$ Đường thẳng đi qua hai điểm thuộc $\\left(P\\right)$ có hoành độ bằng -1 và 2 là",
+   "options": {
+    "A": "$y=-x+2.$",
+    "B": "$y=x+2.$",
+    "C": "$y=-x-2.$",
+    "D": "$y=x-2.$"
+   },
+   "official_solution": "Đáp án: B\n+Điểm thuộc $\\left(P\\right)$ có hoành độ bằng -1 thì tung độ là $y={\\left(-1\\right)}^{2}=1.$\nKhi đó, điểm $\\left(-1 ; 1\\right)$ đi qua hai điểm thuộc $\\left(P\\right)$ có hoành độ bằng -1.\n+Điểm thuộc $\\left(P\\right)$ có hoành độ bằng 2 thì tung độ là $y={2}^{2}=4.$\nKhi đó, điểm $\\left(2 ; 4\\right)$ đi qua hai điểm thuộc $\\left(P\\right)$ có hoành độ bằng 2.\nĐường thẳng cần tìm có dạng $y=ax+b \\left(d\\right)$\nĐường thẳng đi qua hai điểm thuộc $\\left(P\\right)$ có hoành độ bằng -1 và 2 nên ta có\n\nVậy đường thẳng cần tìm là $y=x+2.$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải quyết một số vấn đề thực tiễn gắn với hàm số y = a x 2 ( a ≠ 0 ). .",
+   "final_answer": "Đáp án B: $y=x+2.$",
+   "correct_option": "B",
+   "explanation": "+Điểm thuộc $\\left(P\\right)$ có hoành độ bằng -1 thì tung độ là $y={\\left(-1\\right)}^{2}=1.$\nKhi đó, điểm $\\left(-1 ; 1\\right)$ đi qua hai điểm thuộc $\\left(P\\right)$ có hoành độ bằng -1.\n+Điểm thuộc $\\left(P\\right)$ có hoành độ bằng 2 thì tung độ là $y={2}^{2}=4.$\nKhi đó, điểm $\\left(2 ; 4\\right)$ đi qua hai điểm thuộc $\\left(P\\right)$ có hoành độ bằng 2.\nĐường thẳng cần tìm có dạng $y=ax+b \\left(d\\right)$\nĐường thẳng đi qua hai điểm thuộc $\\left(P\\right)$ có hoành độ bằng -1 và 2 nên ta có\n\nVậy đường thẳng cần tìm là $y=x+2.$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B01_Q101",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 18: Hàm số y = ax 2 (a ≠ 0)",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-18-ham-so-y-bang-ax-mu-hai.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Vẽ đồ thị của hàm số y = a x 2 ( a ≠ 0 ).",
+    "Hàm số y = ax 2 (a ≠ 0)"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 18: Hàm số y = ax 2 (a ≠ 0). Vẽ đồ thị của hàm số y = a x 2 ( a ≠ 0 )."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hàm số $\\left(P\\right):y=\\frac{a{x}^{2}}{2}$ có đồ thị là parabol (P). Với a = 4 thì:",
+   "options": {
+    "a": "Đồ thị hàm số (P) nằm trên trục hoành.",
+    "b": "Đồ thị hàm số (P) đi qua điểm $A\\left(-\\sqrt{3};6\\right)$.",
+    "c": "Đồ thị (P) không đi qua điểm B(-2; -8).",
+    "d": "Các điểm trên (P) là $\\left(-\\frac{1}{2};\\frac{1}{2}\\right)$; $\\left(\\frac{1}{2};\\frac{1}{2}\\right)$; (0; 0) cách đều hai trục đều tọa độ."
+   },
+   "official_solution": "Đáp án đúng là:\na) Đúng.\nb) Đúng.\nc) Sai.\nd) Đúng.\na) Đúng.\nVới a = 4 thì $\\left(P\\right):y=\\frac{4{x}^{2}}{2}=2{x}^{2}$.\nVì hệ số của (P) lớn hơn 0 nên đồ thì của hàm số (P) nằm trên trục hoành.\nb) Đúng.\nThay tọa độ điểm $A\\left(-\\sqrt{3};6\\right)$ vào (P): y = 2x2, ta được: $2\\cdot {\\left(\\sqrt{3}\\right)}^{2}=6$.\nDo đó, đồ thị hàm số (P) đi qua điểm $A\\left(-\\sqrt{3};6\\right)$.\nc) Sai.\nThay x = -2 vào (P), ta được: 2.(-2)2 = -8.\nDo đó, đồ thị (P) đi qua điểm B(-2; -8).\nVậy c đúng.\nd) Đúng.\nGọi A(x0; y0) là điểm thuộc đồ thị hàm số y = 2x2 cách đều hai trục tọa độ.\nTa có: d(A; Ox) = |y0| = $2{x}_{0}^{2}$; d(A; Oy) = |x0|. Theo giả thiết thì ta có: $2{x}_{0}^{2}$ = |x0|.\nSuy ra |x0| = 0 hoặc |x0| = $\\frac{1}{2}$.\nSuy ra x0 = $\\frac{1}{2}$ hoặc x0 = $-\\frac{1}{2}$; x0 = 0\nVậy $\\left(\\frac{1}{2};\\frac{1}{2}\\right)$; $\\left(-\\frac{1}{2};\\frac{1}{2}\\right)$; $\\left(0;0\\right)$ là các điểm trên parabol cách đều hai trục tọa độ."
+  },
+  "distilled_rubric": {
+   "core_concept": "Vẽ đồ thị của hàm số y = a x 2 ( a ≠ 0 ).",
+   "final_answer": "a) Đúng; b) Đúng; c) Sai; d) Đúng",
+   "correct_option": null,
+   "explanation": "a) Đúng.\nb) Đúng.\nc) Sai.\nd) Đúng.\na) Đúng.\nVới a = 4 thì $\\left(P\\right):y=\\frac{4{x}^{2}}{2}=2{x}^{2}$.\nVì hệ số của (P) lớn hơn 0 nên đồ thì của hàm số (P) nằm trên trục hoành.\nb) Đúng.\nThay tọa độ điểm $A\\left(-\\sqrt{3};6\\right)$ vào (P): y = 2x2, ta được: $2\\cdot {\\left(\\sqrt{3}\\right)}^{2}=6$.\nDo đó, đồ thị hàm số (P) đi qua điểm $A\\left(-\\sqrt{3};6\\right)$.\nc) Sai.\nThay x = -2 vào (P), ta được: 2.(-2)2 = -8.\nDo đó, đồ thị (P) đi qua điểm B(-2; -8).\nVậy c đúng.\nd) Đúng.\nGọi A(x0; y0) là điểm thuộc đồ thị hàm số y = 2x2 cách đều hai trục tọa độ.\nTa có: d(A; Ox) = |y0| = $2{x}_{0}^{2}$; d(A; Oy) = |x0|. Theo giả thiết thì ta có: $2{x}_{0}^{2}$ = |x0|.\nSuy ra |x0| = 0 hoặc |x0| = $\\frac{1}{2}$.\nSuy ra x0 = $\\frac{1}{2}$ hoặc x0 = $-\\frac{1}{2}$; x0 = 0\nVậy $\\left(\\frac{1}{2};\\frac{1}{2}\\right)$; $\\left(-\\frac{1}{2};\\frac{1}{2}\\right)$; $\\left(0;0\\right)$ là các điểm trên parabol cách đều hai trục tọa độ.",
+   "common_pitfalls": []
+  }
+ }
+]

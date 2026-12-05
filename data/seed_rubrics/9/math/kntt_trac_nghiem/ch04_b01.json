@@ -1,0 +1,392 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH04_B01_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "sub_topic": "Bài 11: Tỉ số lượng giác của góc nhọn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết sin, côsin, tang, côtang của góc nhọn.",
+    "Tỉ số lượng giác của góc nhọn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 11: Tỉ số lượng giác của góc nhọn. Nhận biết sin, côsin, tang, côtang của góc nhọn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho tam giác MNP vuông tại M có góc nhọn P bằng $\\alpha .$ Khi đó $\\cos \\alpha$ bằng",
+   "options": {
+    "A": "$\\cos \\alpha =\\frac{MP}{NP}.$",
+    "B": "$\\cos \\alpha =\\frac{MN}{MP}.$",
+    "C": "$\\cos \\alpha =\\frac{MN}{NP}.$",
+    "D": "$\\cos \\alpha =\\frac{MP}{MN}.$"
+   },
+   "official_solution": "Đáp án: A\n\nTheo định nghĩa tỉ số lượng giác trong tam giác vuông, ta có tam giác MNP vuông tại M nên $\\cos \\alpha =\\frac{MP}{NP}.$\nVậy ta chọn phương án A."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết sin, côsin, tang, côtang của góc nhọn.",
+   "final_answer": "Đáp án A: $\\cos \\alpha =\\frac{MP}{NP}.$",
+   "correct_option": "A",
+   "explanation": "Theo định nghĩa tỉ số lượng giác trong tam giác vuông, ta có tam giác MNP vuông tại M nên $\\cos \\alpha =\\frac{MP}{NP}.$\nVậy ta chọn phương án A.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH04_B01_Q002",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "sub_topic": "Bài 11: Tỉ số lượng giác của góc nhọn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết sin, côsin, tang, côtang của góc nhọn.",
+    "Tỉ số lượng giác của góc nhọn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 11: Tỉ số lượng giác của góc nhọn. Nhận biết sin, côsin, tang, côtang của góc nhọn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho góc nhọn $\\alpha .$ Khẳng định nào sau đây đúng?",
+   "options": {
+    "A": "$0<\\sin \\alpha <1 ; 0<\\cos \\alpha <1.$",
+    "B": "< $-1<\\sin \\alpha <1 ; -1<\\cos \\alpha <1.$",
+    "C": "$-1<\\sin \\alpha <0 ; -1<\\cos \\alpha <0.$",
+    "D": "$-1\\le \\sin \\alpha <0 ; -1\\le \\cos \\alpha <0.$"
+   },
+   "official_solution": "Đáp án: A\nTheo định nghĩa tỉ số lượng giác trong tam giác vuông, ta có các tỉ số lượng giác của góc nhọn $\\alpha$ luôn dương và $\\sin \\alpha <1 ; \\cos \\alpha <1.$\nDo đó $0<\\sin \\alpha <1 ; 0<\\cos \\alpha <1.$\nVậy ta chọn phương án A."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết sin, côsin, tang, côtang của góc nhọn.",
+   "final_answer": "Đáp án A: $0<\\sin \\alpha <1 ; 0<\\cos \\alpha <1.$",
+   "correct_option": "A",
+   "explanation": "Theo định nghĩa tỉ số lượng giác trong tam giác vuông, ta có các tỉ số lượng giác của góc nhọn $\\alpha$ luôn dương và $\\sin \\alpha <1 ; \\cos \\alpha <1.$\nDo đó $0<\\sin \\alpha <1 ; 0<\\cos \\alpha <1.$\nVậy ta chọn phương án A.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH04_B01_Q003",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "sub_topic": "Bài 11: Tỉ số lượng giác của góc nhọn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết sin, côsin, tang, côtang của góc nhọn.",
+    "Tỉ số lượng giác của góc nhọn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 11: Tỉ số lượng giác của góc nhọn. Nhận biết sin, côsin, tang, côtang của góc nhọn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho $\\beta$ là góc nhọn bất kì. Khẳng định nào sau đây đúng?",
+   "options": {
+    "A": "$\\sin \\beta =\\frac{1}{\\tan \\beta }.$",
+    "B": "$\\cos \\beta =\\frac{1}{\\tan \\beta }.$",
+    "C": "$\\cot \\beta =\\frac{1}{\\tan \\beta }.$",
+    "D": "$\\cot \\beta =\\frac{1}{\\sin \\beta }.$"
+   },
+   "official_solution": "Đáp án: C\nTheo định nghĩa tỉ số lượng giác trong tam giác vuông, ta có $\\cot \\beta =\\frac{1}{\\tan \\beta }.$\nVậy ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết sin, côsin, tang, côtang của góc nhọn.",
+   "final_answer": "Đáp án C: $\\cot \\beta =\\frac{1}{\\tan \\beta }.$",
+   "correct_option": "C",
+   "explanation": "Theo định nghĩa tỉ số lượng giác trong tam giác vuông, ta có $\\cot \\beta =\\frac{1}{\\tan \\beta }.$\nVậy ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH04_B01_Q004",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "sub_topic": "Bài 11: Tỉ số lượng giác của góc nhọn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết sin, côsin, tang, côtang của góc nhọn.",
+    "Tỉ số lượng giác của góc nhọn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 11: Tỉ số lượng giác của góc nhọn. Nhận biết sin, côsin, tang, côtang của góc nhọn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho tam giác vuông có góc nhọn $\\alpha .$ Khẳng định nào sau đây sai?",
+   "options": {
+    "A": "Tỉ số giữa cạnh đối và cạnh kề được gọi là tang của góc $\\alpha$ kí hiệu $\\tan \\alpha .$",
+    "B": "Tỉ số giữa cạnh đối và cạnh huyền được gọi là sin của góc $\\alpha$ kí hiệu $\\sin \\alpha .$",
+    "C": "Tỉ số giữa cạnh huyền và cạnh kề được gọi là côsin của góc $\\alpha$ kí hiệu $cot\\alpha .$",
+    "D": "Tỉ số giữa cạnh kề và cạnh huyền được gọi là côsin của góc $\\alpha$ kí hiệu $cos\\alpha .$"
+   },
+   "official_solution": "Đáp án: C\nPhương án A, B, D đúng.\nPhương án C sai. Sửa lại: Tỉ số giữa cạnh kề và cạnh đối được gọi là côtang của góc $\\alpha$ kí hiệu $cot\\alpha .$\nVậy ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết sin, côsin, tang, côtang của góc nhọn.",
+   "final_answer": "Đáp án C: Tỉ số giữa cạnh huyền và cạnh kề được gọi là côsin của góc $\\alpha$ kí hiệu $cot\\alpha .$",
+   "correct_option": "C",
+   "explanation": "Phương án A, B, D đúng.\nPhương án C sai. Sửa lại: Tỉ số giữa cạnh kề và cạnh đối được gọi là côtang của góc $\\alpha$ kí hiệu $cot\\alpha .$\nVậy ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH04_B01_Q005",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "sub_topic": "Bài 11: Tỉ số lượng giác của góc nhọn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải thích quan hệ giữa tỉ số lượng giác của hai góc phụ nhau.",
+    "Tỉ số lượng giác của góc nhọn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 11: Tỉ số lượng giác của góc nhọn. Giải thích quan hệ giữa tỉ số lượng giác của hai góc phụ nhau."
+  },
+  "raw_data": {
+   "raw_problem": "Cho $\\alpha ,\\beta$ là hai góc phụ nhau. Kết luận nào sau đây đúng?",
+   "options": {
+    "A": "$\\sin \\alpha =\\cot \\beta .$",
+    "B": "$\\sin \\alpha =\\tan \\beta .$",
+    "C": "$\\sin \\alpha =\\cos \\beta .$",
+    "D": "$\\text{cos}\\alpha =\\cot \\beta .$"
+   },
+   "official_solution": "Đáp án: C\nVì $\\alpha ,\\beta$ là hai góc phụ nhau nên $\\beta =90^{\\circ}-\\alpha .$\nTheo định lí tỉ số lượng giác của hai góc phụ nhau, ta có:\n$\\sin \\alpha =\\cos \\left(90^{\\circ}-\\alpha \\right)=\\cos \\beta ;$\n$\\tan \\alpha =\\cot \\left(90^{\\circ}-\\alpha \\right)=\\cot \\beta .$\nVậy ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải thích quan hệ giữa tỉ số lượng giác của hai góc phụ nhau.",
+   "final_answer": "Đáp án C: $\\sin \\alpha =\\cos \\beta .$",
+   "correct_option": "C",
+   "explanation": "Vì $\\alpha ,\\beta$ là hai góc phụ nhau nên $\\beta =90^{\\circ}-\\alpha .$\nTheo định lí tỉ số lượng giác của hai góc phụ nhau, ta có:\n$\\sin \\alpha =\\cos \\left(90^{\\circ}-\\alpha \\right)=\\cos \\beta ;$\n$\\tan \\alpha =\\cot \\left(90^{\\circ}-\\alpha \\right)=\\cot \\beta .$\nVậy ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH04_B01_Q006",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "sub_topic": "Bài 11: Tỉ số lượng giác của góc nhọn",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải thích quan hệ giữa tỉ số lượng giác của hai góc phụ nhau.",
+    "Tỉ số lượng giác của góc nhọn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 11: Tỉ số lượng giác của góc nhọn. Giải thích quan hệ giữa tỉ số lượng giác của hai góc phụ nhau."
+  },
+  "raw_data": {
+   "raw_problem": "Cho tam giác ABC vuông tại A. Trong các khẳng định sau, khẳng định nào đúng?",
+   "options": {
+    "A": "$\\sin B=\\tan C.$",
+    "B": "$\\tan B=\\cos C.$",
+    "C": "$\\sin C=\\cos B.$",
+    "D": "$\\frac{AB}{AC}=\\frac{\\cos C}{\\cos B}.$"
+   },
+   "official_solution": "Đáp án: C\n\nCách 1.Do tam giác ABC vuông tại A nên\n⦁ $\\sin B=\\frac{AC}{BC}$ và $\\tan C=\\frac{AB}{AC}.$ Suy ra $\\sin B\\ne \\tan C.$ Do đó phương án A sai.\n⦁ $\\tan B=\\frac{AC}{AB}$ và $\\cos C=\\frac{AC}{BC}.$ Suy ra $\\tan B\\ne \\cos C.$ Do đó phương án B sai.\n⦁ $\\sin C=\\frac{AB}{BC}$ và $\\cos B=\\frac{AB}{BC}.$ Suy ra $\\sin C=\\cos B.$ Do đó phương án C đúng.\n⦁ $\\cos B=\\frac{AB}{BC}$ và $\\cos C=\\frac{AC}{BC}.$\nSuy ra $\\frac{\\cos C}{\\cos B}=\\frac{AC}{BC}:\\frac{AB}{BC}=\\frac{AC}{BC}\\cdot \\frac{BC}{AB}=\\frac{AC}{AB}\\ne \\frac{AB}{AC}.$ Do đó phương án D sai.\nVậy ta chọn phương án C.\nCách 2. Vì tam giác ABC vuông tại A nên $\\widehat{B }+\\widehat{C }=90^{\\circ},$ do đó hai góc A và B là hai góc phụ nhau.\nDo đó $\\sin B=\\cos C; \\cos B=\\sin C; \\tan B=\\cot C; \\cot B=\\tan C.$\nVậy ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải thích quan hệ giữa tỉ số lượng giác của hai góc phụ nhau.",
+   "final_answer": "Đáp án C: $\\sin C=\\cos B.$",
+   "correct_option": "C",
+   "explanation": "Cách 1.Do tam giác ABC vuông tại A nên\n⦁ $\\sin B=\\frac{AC}{BC}$ và $\\tan C=\\frac{AB}{AC}.$ Suy ra $\\sin B\\ne \\tan C.$ Do đó phương án A sai.\n⦁ $\\tan B=\\frac{AC}{AB}$ và $\\cos C=\\frac{AC}{BC}.$ Suy ra $\\tan B\\ne \\cos C.$ Do đó phương án B sai.\n⦁ $\\sin C=\\frac{AB}{BC}$ và $\\cos B=\\frac{AB}{BC}.$ Suy ra $\\sin C=\\cos B.$ Do đó phương án C đúng.\n⦁ $\\cos B=\\frac{AB}{BC}$ và $\\cos C=\\frac{AC}{BC}.$\nSuy ra $\\frac{\\cos C}{\\cos B}=\\frac{AC}{BC}:\\frac{AB}{BC}=\\frac{AC}{BC}\\cdot \\frac{BC}{AB}=\\frac{AC}{AB}\\ne \\frac{AB}{AC}.$ Do đó phương án D sai.\nVậy ta chọn phương án C.\nCách 2. Vì tam giác ABC vuông tại A nên $\\widehat{B }+\\widehat{C }=90^{\\circ},$ do đó hai góc A và B là hai góc phụ nhau.\nDo đó $\\sin B=\\cos C; \\cos B=\\sin C; \\tan B=\\cot C; \\cot B=\\tan C.$\nVậy ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH04_B01_Q007",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "sub_topic": "Bài 11: Tỉ số lượng giác của góc nhọn",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết sin, côsin, tang, côtang của góc nhọn.",
+    "Tỉ số lượng giác của góc nhọn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 11: Tỉ số lượng giác của góc nhọn. Nhận biết sin, côsin, tang, côtang của góc nhọn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho tam giác ABC vuông tại C có $AC=1\\text{ cm}, BC=2\\text{ cm}.$ Tỉ số lượng giác $\\sin B, \\cos B$ là",
+   "options": {
+    "A": "$\\sin B=\\frac{\\sqrt{5}}{5};\\cos B=\\frac{2\\sqrt{5}}{5}.$",
+    "B": "$\\sin B=\\frac{1}{\\sqrt{3}};\\cos B=\\frac{2\\sqrt{3}}{3}.$",
+    "C": "$\\sin B=\\frac{2\\sqrt{5}}{5};\\cos B=\\frac{\\sqrt{5}}{5}.$",
+    "D": "$\\sin B=\\frac{1}{2};\\cos B=\\frac{2}{\\sqrt{5}}.$"
+   },
+   "official_solution": "Đáp án: A\n\nÁp dụng định lí Pythagore cho tam giác ABC vuông tại C, ta được:\n$A{B}^{2}=A{C}^{2}+B{C}^{2}={1}^{2}+{2}^{2}=5.$ Suy ra $AB=\\sqrt{5}\\text{ (cm).}$\nVì tam giác ABC vuông tại C nên $\\sin B=\\frac{AC}{AB}=\\frac{1}{\\sqrt{5}}=\\frac{\\sqrt{5}}{5}; \\cos B=\\frac{BC}{AB}=\\frac{2}{\\sqrt{5}}=\\frac{2\\sqrt{5}}{5}.$\nVậy ta chọn phương án A."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết sin, côsin, tang, côtang của góc nhọn.",
+   "final_answer": "Đáp án A: $\\sin B=\\frac{\\sqrt{5}}{5};\\cos B=\\frac{2\\sqrt{5}}{5}.$",
+   "correct_option": "A",
+   "explanation": "Áp dụng định lí Pythagore cho tam giác ABC vuông tại C, ta được:\n$A{B}^{2}=A{C}^{2}+B{C}^{2}={1}^{2}+{2}^{2}=5.$ Suy ra $AB=\\sqrt{5}\\text{ (cm).}$\nVì tam giác ABC vuông tại C nên $\\sin B=\\frac{AC}{AB}=\\frac{1}{\\sqrt{5}}=\\frac{\\sqrt{5}}{5}; \\cos B=\\frac{BC}{AB}=\\frac{2}{\\sqrt{5}}=\\frac{2\\sqrt{5}}{5}.$\nVậy ta chọn phương án A.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH04_B01_Q008",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "sub_topic": "Bài 11: Tỉ số lượng giác của góc nhọn",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết sin, côsin, tang, côtang của góc nhọn.",
+    "Tỉ số lượng giác của góc nhọn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 11: Tỉ số lượng giác của góc nhọn. Nhận biết sin, côsin, tang, côtang của góc nhọn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho tam giác ABC vuông tại C có $AC=1,2\\text{ cm}, AB=1,5\\text{ cm}.$ Tỉ số lượng giác $\\tan B$ là",
+   "options": {
+    "A": "$\\tan B=\\frac{4\\sqrt{41}}{41}.$",
+    "B": "$\\tan B=\\frac{4}{3}.$",
+    "C": "$\\tan B=\\frac{3}{4}.$",
+    "D": "$\\tan B=\\frac{4}{5}.$"
+   },
+   "official_solution": "Đáp án: B\n\nÁp dụng định lí Pythagore cho tam giác ABC vuông tại C, ta được:\n$B{C}^{2}=A{B}^{2}-A{C}^{2}=1,{5}^{2}-1,{2}^{2}=0,81.$\nSuy ra $BC=0,9\\text{ (cm).}$\nVì tam giác ABC vuông tại C nên $\\tan B=\\frac{AC}{BC}=\\frac{1,2}{0,9}=\\frac{4}{3}.$\nVậy ta chọn phương án B."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết sin, côsin, tang, côtang của góc nhọn.",
+   "final_answer": "Đáp án B: $\\tan B=\\frac{4}{3}.$",
+   "correct_option": "B",
+   "explanation": "Áp dụng định lí Pythagore cho tam giác ABC vuông tại C, ta được:\n$B{C}^{2}=A{B}^{2}-A{C}^{2}=1,{5}^{2}-1,{2}^{2}=0,81.$\nSuy ra $BC=0,9\\text{ (cm).}$\nVì tam giác ABC vuông tại C nên $\\tan B=\\frac{AC}{BC}=\\frac{1,2}{0,9}=\\frac{4}{3}.$\nVậy ta chọn phương án B.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH04_B01_Q009",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "sub_topic": "Bài 11: Tỉ số lượng giác của góc nhọn",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết sin, côsin, tang, côtang của góc nhọn.",
+    "Tỉ số lượng giác của góc nhọn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 11: Tỉ số lượng giác của góc nhọn. Nhận biết sin, côsin, tang, côtang của góc nhọn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho tam giác DEF vuông tại D có $DE=\\sqrt{2}\\text{ cm}, EF=\\sqrt{10}\\text{ cm}.$ Tỉ số lượng giác $\\cot E$ là",
+   "options": {
+    "A": "$\\cot E=\\frac{1}{2}.$",
+    "B": "$\\cot E=2.$",
+    "C": "$\\cot E=\\frac{\\sqrt{5}}{5}.$",
+    "D": "$\\cot E=\\sqrt{5}.$"
+   },
+   "official_solution": "Đáp án: A\n\nÁp dụng định lí Pythagore cho tam giác DEF vuông tại D, ta được:\n$D{F}^{2}=E{F}^{2}-D{E}^{2}={\\left(\\sqrt{10}\\right)}^{2}-{\\left(\\sqrt{2}\\right)}^{2}=8.$ Suy ra $DF=2\\sqrt{2}\\text{ (cm).}$\nVì tam giác DEF vuông tại D nên $\\cot E=\\frac{DE}{DF}=\\frac{\\sqrt{2}}{2\\sqrt{2}}=\\frac{1}{2}.$\nVậy ta chọn phương án A."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết sin, côsin, tang, côtang của góc nhọn.",
+   "final_answer": "Đáp án A: $\\cot E=\\frac{1}{2}.$",
+   "correct_option": "A",
+   "explanation": "Áp dụng định lí Pythagore cho tam giác DEF vuông tại D, ta được:\n$D{F}^{2}=E{F}^{2}-D{E}^{2}={\\left(\\sqrt{10}\\right)}^{2}-{\\left(\\sqrt{2}\\right)}^{2}=8.$ Suy ra $DF=2\\sqrt{2}\\text{ (cm).}$\nVì tam giác DEF vuông tại D nên $\\cot E=\\frac{DE}{DF}=\\frac{\\sqrt{2}}{2\\sqrt{2}}=\\frac{1}{2}.$\nVậy ta chọn phương án A.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH04_B01_Q010",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "sub_topic": "Bài 11: Tỉ số lượng giác của góc nhọn",
+   "difficulty_level": "Vận dụng",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải thích bảng tỉ số lượng giác của các góc 30°, 45°, 60°.",
+    "Tỉ số lượng giác của góc nhọn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 11: Tỉ số lượng giác của góc nhọn. Giải thích bảng tỉ số lượng giác của các góc 30°, 45°, 60°."
+  },
+  "raw_data": {
+   "raw_problem": "Một mảnh vườn hình chữ nhật có chiều dài 30 m, chiều rộng $10\\sqrt{3}\\text{ m}.$ Khi đó góc giữa đường chéo và chiều dài của mảnh vườn bằng",
+   "options": {
+    "A": "$30^{\\circ}.$",
+    "B": "$45^{\\circ}.$",
+    "C": "$60^{\\circ}.$",
+    "D": "$75^{\\circ}.$"
+   },
+   "official_solution": "Đáp án: A\n\nGọi $MNPQ$ là mảnh vườn hình chữ nhật và $\\alpha$ là góc giữa đường chéo NQvà chiều dài MNcủa mảnh vườn hình chữ nhật.\nVì tam giác MNQvuông tại Mnên $\\tan \\alpha =\\tan \\widehat{MNQ}=\\frac{MQ}{MN}=\\frac{10\\sqrt{3}}{30}=\\frac{\\sqrt{3}}{3}.$\nSử dụng máy tính cầm tay, chuyển máy tính về chế độ “độ”, sau đó ấn liên tiếp các phím\n\nMàn hình hiện lên kết quả: 30. Nghĩa là, $\\alpha =30^{\\circ}.$\nDo đó góc giữa đường chéo và chiều dài của mảnh vườn bằng $30^{\\circ}.$\nVậy ta chọn phương án A."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải thích bảng tỉ số lượng giác của các góc 30°, 45°, 60°.",
+   "final_answer": "Đáp án A: $30^{\\circ}.$",
+   "correct_option": "A",
+   "explanation": "Gọi $MNPQ$ là mảnh vườn hình chữ nhật và $\\alpha$ là góc giữa đường chéo NQvà chiều dài MNcủa mảnh vườn hình chữ nhật.\nVì tam giác MNQvuông tại Mnên $\\tan \\alpha =\\tan \\widehat{MNQ}=\\frac{MQ}{MN}=\\frac{10\\sqrt{3}}{30}=\\frac{\\sqrt{3}}{3}.$\nSử dụng máy tính cầm tay, chuyển máy tính về chế độ “độ”, sau đó ấn liên tiếp các phím\n\nMàn hình hiện lên kết quả: 30. Nghĩa là, $\\alpha =30^{\\circ}.$\nDo đó góc giữa đường chéo và chiều dài của mảnh vườn bằng $30^{\\circ}.$\nVậy ta chọn phương án A.",
+   "common_pitfalls": []
+  }
+ }
+]

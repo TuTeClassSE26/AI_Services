@@ -1,0 +1,392 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH03_B05_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 10: Căn bậc ba và căn thức bậc ba",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết căn bậc ba của một số thực.",
+    "Căn bậc ba và căn thức bậc ba"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 10: Căn bậc ba và căn thức bậc ba. Nhận biết căn bậc ba của một số thực."
+  },
+  "raw_data": {
+   "raw_problem": "Căn bậc ba của 64 là",
+   "options": {
+    "A": "16.",
+    "B": "4.",
+    "C": "1.",
+    "D": "–4."
+   },
+   "official_solution": "Đáp án: B\nTa thấy $64={4}^{3}$ nên căn bậc 3 của 64 là 4."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết căn bậc ba của một số thực.",
+   "final_answer": "Đáp án B: 4.",
+   "correct_option": "B",
+   "explanation": "Ta thấy $64={4}^{3}$ nên căn bậc 3 của 64 là 4.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH03_B05_Q003",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 10: Căn bậc ba và căn thức bậc ba",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết căn bậc ba của một số thực.",
+    "Căn bậc ba và căn thức bậc ba"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 10: Căn bậc ba và căn thức bậc ba. Nhận biết căn bậc ba của một số thực."
+  },
+  "raw_data": {
+   "raw_problem": "Khẳng định nào sau đây đúng?",
+   "options": {
+    "A": "$\\sqrt[3]{a}=x$ thì ${a}^{3}=x$.",
+    "B": "$\\sqrt[3]{a}=-x$ thì ${a}^{3}=-x$.",
+    "C": "$\\sqrt[3]{a}=x$ thì $a={x}^{3}$.",
+    "D": "$\\sqrt[3]{a}=-x$ thì $a=-{x}^{3}$."
+   },
+   "official_solution": "Đáp án: C\nLập phương hai vế của biểu thức $\\sqrt[3]{a}=x$ ta được ${\\left(\\sqrt[3]{a}\\right)}^{3}={x}^{3}$ hay $a={x}^{3}$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết căn bậc ba của một số thực.",
+   "final_answer": "Đáp án C: $\\sqrt[3]{a}=x$ thì $a={x}^{3}$.",
+   "correct_option": "C",
+   "explanation": "Lập phương hai vế của biểu thức $\\sqrt[3]{a}=x$ ta được ${\\left(\\sqrt[3]{a}\\right)}^{3}={x}^{3}$ hay $a={x}^{3}$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH03_B05_Q004",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 10: Căn bậc ba và căn thức bậc ba",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết căn bậc ba của một số thực.",
+    "Căn bậc ba và căn thức bậc ba"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 10: Căn bậc ba và căn thức bậc ba. Nhận biết căn bậc ba của một số thực."
+  },
+  "raw_data": {
+   "raw_problem": "Cho $A=\\sqrt[3]{12}$ và $B=\\sqrt[3]{15}$. Khẳng định đúng trong các khẳng định sau là:",
+   "options": {
+    "A": "$A>B$.",
+    "B": "$A<B$.",
+    "C": "$A=B$.",
+    "D": "$A+B=0$."
+   },
+   "official_solution": "Đáp án: B\nDo $12<15$ nên $\\sqrt[3]{12}<\\sqrt[3]{15}$ hay $A<B$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết căn bậc ba của một số thực.",
+   "final_answer": "Đáp án B: $A<B$.",
+   "correct_option": "B",
+   "explanation": "Do $12<15$ nên $\\sqrt[3]{12}<\\sqrt[3]{15}$ hay $A<B$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH03_B05_Q005",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 10: Căn bậc ba và căn thức bậc ba",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết căn thức bậc ba của một biểu thức đại số.",
+    "Căn bậc ba và căn thức bậc ba"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 10: Căn bậc ba và căn thức bậc ba. Nhận biết căn thức bậc ba của một biểu thức đại số."
+  },
+  "raw_data": {
+   "raw_problem": "Khẳng định đúng trong các khẳng định sau là:",
+   "options": {
+    "A": "$\\sqrt[3]{ab}=\\sqrt[3]{a}.\\sqrt[3]{b}$.",
+    "B": "$\\sqrt[3]{ab}=\\sqrt{a}.\\sqrt{b}$.",
+    "C": "${\\left(\\sqrt[3]{a}\\right)}^{3}=-a,a>0$.",
+    "D": "$\\frac{\\sqrt[3]{a}}{\\sqrt[3]{b}}=\\frac{a}{b}$."
+   },
+   "official_solution": "Đáp án: A\nKhẳng định A đúng.\nKhẳng định B sai vì $\\sqrt[3]{ab}=\\sqrt[3]{a}.\\sqrt[3]{b}$.\nKhẳng định C sai vì ${\\left(\\sqrt[3]{a}\\right)}^{3}=a$.\nKhẳng định D sai vì $\\frac{\\sqrt[3]{a}}{\\sqrt[3]{b}}=\\sqrt[3]{\\frac{a}{b}}$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết căn thức bậc ba của một biểu thức đại số.",
+   "final_answer": "Đáp án A: $\\sqrt[3]{ab}=\\sqrt[3]{a}.\\sqrt[3]{b}$.",
+   "correct_option": "A",
+   "explanation": "Khẳng định A đúng.\nKhẳng định B sai vì $\\sqrt[3]{ab}=\\sqrt[3]{a}.\\sqrt[3]{b}$.\nKhẳng định C sai vì ${\\left(\\sqrt[3]{a}\\right)}^{3}=a$.\nKhẳng định D sai vì $\\frac{\\sqrt[3]{a}}{\\sqrt[3]{b}}=\\sqrt[3]{\\frac{a}{b}}$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH03_B05_Q006",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 10: Căn bậc ba và căn thức bậc ba",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính được giá trị cảu một số căn thức bậc ba tại những giá trị đã cho của biến (trường hợp đơn giản). Sử dụng được các tính chất A 3 3 = A = A 3 3 để rút gọn, tính số trị một số biểu thức chứa căn bậc ba.",
+    "Căn bậc ba và căn thức bậc ba"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 10: Căn bậc ba và căn thức bậc ba. Tính được giá trị cảu một số căn thức bậc ba tại những giá trị đã cho của biến (trường hợp đơn giản). Sử dụng được các tính chất A 3 3 = A = A 3 3 để rút gọn, tính số trị một số biểu thức chứa căn bậc ba."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hai biểu thức:\n$M=\\sqrt[3]{{\\left(17\\sqrt{5}+38\\right)}^{3}}-\\sqrt[3]{{\\left(17\\sqrt{5}-38\\right)}^{3}}$ và $N=\\sqrt[3]{{\\left(17\\sqrt{5}-38\\right)}^{3}}-\\sqrt[3]{{\\left(17\\sqrt{5}+38\\right)}^{3}}$.\nKhẳng định đúng trong các khẳng định sau là",
+   "options": {
+    "A": "$M>N$.",
+    "B": "$M<N$.",
+    "C": "$M=N$.",
+    "D": "Không có đáp án đúng."
+   },
+   "official_solution": "Đáp án: A\nTa có $M=\\sqrt[3]{{\\left(17\\sqrt{5}+38\\right)}^{3}}-\\sqrt[3]{{\\left(17\\sqrt{5}-38\\right)}^{3}}$\n$=\\left(17\\sqrt{5}+38\\right)-\\left(17\\sqrt{5}-38\\right)$\n$=17\\sqrt{5}+38-17\\sqrt{5}+38=76$.\n$N=\\sqrt[3]{{\\left(17\\sqrt{5}-38\\right)}^{3}}-\\sqrt[3]{{\\left(17\\sqrt{5}+38\\right)}^{3}}$\n$=\\left(17\\sqrt{5}-38\\right)-\\left(17\\sqrt{5}+38\\right)$\n$=17\\sqrt{5}-38-17\\sqrt{5}-38=-76$.\nVậy $M>N$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính được giá trị cảu một số căn thức bậc ba tại những giá trị đã cho của biến (trường hợp đơn giản). Sử dụng được các tính chất A 3 3 = A = A 3 3 để rút gọn, tính số trị một số biểu thức chứa căn bậc ba.",
+   "final_answer": "Đáp án A: $M>N$.",
+   "correct_option": "A",
+   "explanation": "Ta có $M=\\sqrt[3]{{\\left(17\\sqrt{5}+38\\right)}^{3}}-\\sqrt[3]{{\\left(17\\sqrt{5}-38\\right)}^{3}}$\n$=\\left(17\\sqrt{5}+38\\right)-\\left(17\\sqrt{5}-38\\right)$\n$=17\\sqrt{5}+38-17\\sqrt{5}+38=76$.\n$N=\\sqrt[3]{{\\left(17\\sqrt{5}-38\\right)}^{3}}-\\sqrt[3]{{\\left(17\\sqrt{5}+38\\right)}^{3}}$\n$=\\left(17\\sqrt{5}-38\\right)-\\left(17\\sqrt{5}+38\\right)$\n$=17\\sqrt{5}-38-17\\sqrt{5}-38=-76$.\nVậy $M>N$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH03_B05_Q007",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 10: Căn bậc ba và căn thức bậc ba",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính được giá trị cảu một số căn thức bậc ba tại những giá trị đã cho của biến (trường hợp đơn giản). Sử dụng được các tính chất A 3 3 = A = A 3 3 để rút gọn, tính số trị một số biểu thức chứa căn bậc ba.",
+    "Căn bậc ba và căn thức bậc ba"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 10: Căn bậc ba và căn thức bậc ba. Tính được giá trị cảu một số căn thức bậc ba tại những giá trị đã cho của biến (trường hợp đơn giản). Sử dụng được các tính chất A 3 3 = A = A 3 3 để rút gọn, tính số trị một số biểu thức chứa căn bậc ba."
+  },
+  "raw_data": {
+   "raw_problem": "Giá trị biểu thức $5\\sqrt{144}-\\sqrt[3]{125}+7$ là",
+   "options": {
+    "A": "62.",
+    "B": "-72.",
+    "C": "-62.",
+    "D": "-58."
+   },
+   "official_solution": "Đáp án: A\n$5\\sqrt{144}-\\sqrt[3]{125}+7$\n$=5\\sqrt{{12}^{2}}-\\sqrt[3]{{5}^{3}}+7$\n$=5\\cdot 12-5+7$\n$=62-5+7=62.$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính được giá trị cảu một số căn thức bậc ba tại những giá trị đã cho của biến (trường hợp đơn giản). Sử dụng được các tính chất A 3 3 = A = A 3 3 để rút gọn, tính số trị một số biểu thức chứa căn bậc ba.",
+   "final_answer": "Đáp án A: 62.",
+   "correct_option": "A",
+   "explanation": "$5\\sqrt{144}-\\sqrt[3]{125}+7$\n$=5\\sqrt{{12}^{2}}-\\sqrt[3]{{5}^{3}}+7$\n$=5\\cdot 12-5+7$\n$=62-5+7=62.$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH03_B05_Q008",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 10: Căn bậc ba và căn thức bậc ba",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết căn thức bậc ba của một biểu thức đại số.",
+    "Căn bậc ba và căn thức bậc ba"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 10: Căn bậc ba và căn thức bậc ba. Nhận biết căn thức bậc ba của một biểu thức đại số."
+  },
+  "raw_data": {
+   "raw_problem": "Giá trị của x để biểu thức $\\sqrt[3]{\\frac{-2}{x-1}}$ có nghĩa là",
+   "options": {
+    "A": "$x>1$.",
+    "B": "$x<1$.",
+    "C": "$x\\ne 1$.",
+    "D": "$x\\ne 0$."
+   },
+   "official_solution": "Đáp án: C\nBiểu thức $\\sqrt[3]{\\frac{-2}{x-1}}$ có nghĩa khi $x-1\\ne 0$ hay $x\\ne 1$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết căn thức bậc ba của một biểu thức đại số.",
+   "final_answer": "Đáp án C: $x\\ne 1$.",
+   "correct_option": "C",
+   "explanation": "Biểu thức $\\sqrt[3]{\\frac{-2}{x-1}}$ có nghĩa khi $x-1\\ne 0$ hay $x\\ne 1$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH03_B05_Q009",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 10: Căn bậc ba và căn thức bậc ba",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính được giá trị cảu một số căn thức bậc ba tại những giá trị đã cho của biến (trường hợp đơn giản). Sử dụng được các tính chất A 3 3 = A = A 3 3 để rút gọn, tính số trị một số biểu thức chứa căn bậc ba.",
+    "Căn bậc ba và căn thức bậc ba"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 10: Căn bậc ba và căn thức bậc ba. Tính được giá trị cảu một số căn thức bậc ba tại những giá trị đã cho của biến (trường hợp đơn giản). Sử dụng được các tính chất A 3 3 = A = A 3 3 để rút gọn, tính số trị một số biểu thức chứa căn bậc ba."
+  },
+  "raw_data": {
+   "raw_problem": "Giá trị biểu thức $\\sqrt[3]{\\frac{343{a}^{3}{b}^{6}}{-216}}$ là",
+   "options": {
+    "A": "$\\frac{7}{6}a{b}^{2}$.",
+    "B": "$-\\frac{7}{6}a{b}^{2}$.",
+    "C": "$-\\frac{6}{7}a{b}^{2}$.",
+    "D": "$\\frac{6}{7}a{b}^{2}$."
+   },
+   "official_solution": "Đáp án: B\nTa có $\\sqrt[3]{\\frac{343{a}^{3}{b}^{6}}{-216}}=\\sqrt[3]{\\frac{{\\left(7a{b}^{2}\\right)}^{3}}{{\\left(-6\\right)}^{3}}}=\\sqrt[3]{{\\left(-\\frac{7}{6}a{b}^{2}\\right)}^{3}}=-\\frac{7}{6}a{b}^{2}$ >."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính được giá trị cảu một số căn thức bậc ba tại những giá trị đã cho của biến (trường hợp đơn giản). Sử dụng được các tính chất A 3 3 = A = A 3 3 để rút gọn, tính số trị một số biểu thức chứa căn bậc ba.",
+   "final_answer": "Đáp án B: $-\\frac{7}{6}a{b}^{2}$.",
+   "correct_option": "B",
+   "explanation": "Ta có $\\sqrt[3]{\\frac{343{a}^{3}{b}^{6}}{-216}}=\\sqrt[3]{\\frac{{\\left(7a{b}^{2}\\right)}^{3}}{{\\left(-6\\right)}^{3}}}=\\sqrt[3]{{\\left(-\\frac{7}{6}a{b}^{2}\\right)}^{3}}=-\\frac{7}{6}a{b}^{2}$ >.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH03_B05_Q010",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 10: Căn bậc ba và căn thức bậc ba",
+   "difficulty_level": "Vận dụng",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính được giá trị (đúng hoặc gần đúng) căn bậc ba của một số thực bằng MTCT.",
+    "Căn bậc ba và căn thức bậc ba"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 10: Căn bậc ba và căn thức bậc ba. Tính được giá trị (đúng hoặc gần đúng) căn bậc ba của một số thực bằng MTCT."
+  },
+  "raw_data": {
+   "raw_problem": "Thể tích của một khối bê tông có dạng hình lập phương là khoảng $220 348{\\text{ cm}}^{\\text{3}}$. Độ dài cạnh của khối bê tông đó là bao nhiêu? (làm tròn kết quả đến hàng phần mười)",
+   "options": {
+    "A": "$60,1\\text{ cm}$.",
+    "B": "60,2 cm.",
+    "C": "60,3 cm.",
+    "D": "60,4 cm."
+   },
+   "official_solution": "Đáp án: D\nGọi $a \\left(\\text{cm}\\right)$ là độ dài cạnh của khối bê tông dạng hình lập phương ( $a>0$).\nThể tích của khối bê tông đó là ${a}^{3} \\left({\\text{cm}}^{\\text{3}}\\right)\\text{.}$\nTheo bài, ta có: ${a}^{3}=220 348$\nSuy ra $a=\\sqrt{22 0348}\\approx 60,4$\nVậy độ dài cạnh của khối bê tông đó là khoảng 60,4 cm."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính được giá trị (đúng hoặc gần đúng) căn bậc ba của một số thực bằng MTCT.",
+   "final_answer": "Đáp án D: 60,4 cm.",
+   "correct_option": "D",
+   "explanation": "Gọi $a \\left(\\text{cm}\\right)$ là độ dài cạnh của khối bê tông dạng hình lập phương ( $a>0$).\nThể tích của khối bê tông đó là ${a}^{3} \\left({\\text{cm}}^{\\text{3}}\\right)\\text{.}$\nTheo bài, ta có: ${a}^{3}=220 348$\nSuy ra $a=\\sqrt{22 0348}\\approx 60,4$\nVậy độ dài cạnh của khối bê tông đó là khoảng 60,4 cm.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH03_B05_Q101",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 10: Căn bậc ba và căn thức bậc ba",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính được giá trị cảu một số căn thức bậc ba tại những giá trị đã cho của biến (trường hợp đơn giản). Sử dụng được các tính chất A 3 3 = A = A 3 3 để rút gọn, tính số trị một số biểu thức chứa căn bậc ba.",
+    "Căn bậc ba và căn thức bậc ba"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 10: Căn bậc ba và căn thức bậc ba. Tính được giá trị cảu một số căn thức bậc ba tại những giá trị đã cho của biến (trường hợp đơn giản). Sử dụng được các tính chất A 3 3 = A = A 3 3 để rút gọn, tính số trị một số biểu thức chứa căn bậc ba."
+  },
+  "raw_data": {
+   "raw_problem": "Cho $A=\\sqrt[3]{7+5\\sqrt{2}}$ và $B=\\sqrt[3]{7-5\\sqrt{2}}$. Ta có:",
+   "options": {
+    "a": "$A=1+\\sqrt{2}$",
+    "b": "B < 1.",
+    "c": "A > B.",
+    "d": "A + B > 2."
+   },
+   "official_solution": "a) Đúng.\nTa có: $A=\\sqrt[3]{7+5\\sqrt{2}}=$ $\\sqrt[3]{1+{3.1}^{2}.\\sqrt{2}+3.2.1+2\\sqrt{2}}$ $=\\sqrt[3]{{\\left(1+\\sqrt{2}\\right)}^{3}}=1+\\sqrt{2}$.\nVậy $A=1+\\sqrt{2}$.\nb) Đúng.\nTa có: $B=\\sqrt[3]{7-5\\sqrt{2}}=\\sqrt[3]{{\\left(1-\\sqrt{2}\\right)}^{3}}$ $=1-\\sqrt{2}<1$.\nDo đó, B < 1.\nc) Đúng.\nTa có: $A=1+\\sqrt{2}>1$ và B < 1 nên A > B\nd) Sai.\nTa có : $A+B=1+\\sqrt{2}+1-\\sqrt{2}=2$.\nVậy A + B = 2."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính được giá trị cảu một số căn thức bậc ba tại những giá trị đã cho của biến (trường hợp đơn giản). Sử dụng được các tính chất A 3 3 = A = A 3 3 để rút gọn, tính số trị một số biểu thức chứa căn bậc ba.",
+   "final_answer": "a) Đúng; b) Đúng; c) Đúng; d) Sai",
+   "correct_option": null,
+   "explanation": "a) Đúng.\nTa có: $A=\\sqrt[3]{7+5\\sqrt{2}}=$ $\\sqrt[3]{1+{3.1}^{2}.\\sqrt{2}+3.2.1+2\\sqrt{2}}$ $=\\sqrt[3]{{\\left(1+\\sqrt{2}\\right)}^{3}}=1+\\sqrt{2}$.\nVậy $A=1+\\sqrt{2}$.\nb) Đúng.\nTa có: $B=\\sqrt[3]{7-5\\sqrt{2}}=\\sqrt[3]{{\\left(1-\\sqrt{2}\\right)}^{3}}$ $=1-\\sqrt{2}<1$.\nDo đó, B < 1.\nc) Đúng.\nTa có: $A=1+\\sqrt{2}>1$ và B < 1 nên A > B\nd) Sai.\nTa có : $A+B=1+\\sqrt{2}+1-\\sqrt{2}=2$.\nVậy A + B = 2.",
+   "common_pitfalls": []
+  }
+ }
+]

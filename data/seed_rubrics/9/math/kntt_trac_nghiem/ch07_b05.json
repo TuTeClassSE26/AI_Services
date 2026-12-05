@@ -1,0 +1,158 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B05_Q006",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 21: Giải bài toán bằng cách lập phương trình",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-21-giai-bai-toan-bang-cach-lap-phuong-trinh.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc hai một ẩn.",
+    "Giải bài toán bằng cách lập phương trình"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 21: Giải bài toán bằng cách lập phương trình. Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc hai một ẩn."
+  },
+  "raw_data": {
+   "raw_problem": "Hai vòi nước cùng chảy vào bể thì 6 giờ đầy bể. Nếu mỗi vòi chảy một mình cho đây bể thì vòi thứ hai cần nhiều hơn vòi thứ nhất 3 giờ. Nếu gọi thời gian vòi thứ nhất chảy một mình đầy bể là $x$ (giờ) với $x>6.$ Phương trình của bài toán này là",
+   "options": {
+    "A": "$\\frac{1}{x}+\\frac{1}{x+3}=\\frac{1}{6}.$",
+    "B": "$\\frac{1}{x}+\\frac{1}{x-3}=\\frac{1}{6}.$",
+    "C": "$\\frac{1}{x}-\\frac{1}{x+3}=\\frac{1}{6}.$",
+    "D": "$\\frac{1}{x}-\\frac{1}{x-3}=\\frac{1}{6}.$"
+   },
+   "official_solution": "Đáp án: A\nGọi thời gian vòi thứ nhất chảy một mình đầy bể là $x$ (giờ) với $x>6.$\nVì nều mỗi vòi chảy một mình cho đây bể thì vòi thứ hai cần nhiều hơn vòi thứ nhất 3 giờ nên thời gian vòi thứ hai chảy một mình đầy bể là $x-3$ (giờ)\nTrong 1 giờ, vòi thứ nhất chảy được $\\frac{1}{x}$ (bể)\nTrong 1 giờ, vòi thứ nhất chảy được $\\frac{1}{x-3}$ (bể)\nTrong 1 giờ, cả hai vòi chảy được $\\frac{1}{6}$ (bể)\nPhương trình của bài toán là: $\\frac{1}{x}+\\frac{1}{x+3}=\\frac{1}{6}.$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc hai một ẩn.",
+   "final_answer": "Đáp án A: $\\frac{1}{x}+\\frac{1}{x+3}=\\frac{1}{6}.$",
+   "correct_option": "A",
+   "explanation": "Gọi thời gian vòi thứ nhất chảy một mình đầy bể là $x$ (giờ) với $x>6.$\nVì nều mỗi vòi chảy một mình cho đây bể thì vòi thứ hai cần nhiều hơn vòi thứ nhất 3 giờ nên thời gian vòi thứ hai chảy một mình đầy bể là $x-3$ (giờ)\nTrong 1 giờ, vòi thứ nhất chảy được $\\frac{1}{x}$ (bể)\nTrong 1 giờ, vòi thứ nhất chảy được $\\frac{1}{x-3}$ (bể)\nTrong 1 giờ, cả hai vòi chảy được $\\frac{1}{6}$ (bể)\nPhương trình của bài toán là: $\\frac{1}{x}+\\frac{1}{x+3}=\\frac{1}{6}.$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B05_Q007",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 21: Giải bài toán bằng cách lập phương trình",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-21-giai-bai-toan-bang-cach-lap-phuong-trinh.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc hai một ẩn.",
+    "Giải bài toán bằng cách lập phương trình"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 21: Giải bài toán bằng cách lập phương trình. Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc hai một ẩn."
+  },
+  "raw_data": {
+   "raw_problem": "Một đội xe cần phải chuyên chở 150 tấn hàng. Hôm làm việc có 5 xe được điều đi làm việc khác nên mỗi xe còn lại phải chở thêm 5 tấn. Nếu gọi số xe ban đầu là $x$. Phương trình của bài toán này là",
+   "options": {
+    "A": "$\\frac{150}{x+5}-\\frac{150}{x}=5$.",
+    "B": "$\\frac{150}{x-5}-\\frac{150}{x}=5$.",
+    "C": "$\\frac{150}{x-5}+\\frac{150}{x}=5$.",
+    "D": "$\\frac{150}{x+5}+\\frac{150}{x}=5$."
+   },
+   "official_solution": "Đáp án: B\nGọi số xe ban đầu là $x$ (xe) $\\left(x>0, x\\in {ℕ}^{*}\\right)$.\nTrong thực tế, số xe là $x-5$ (xe)\nTrong dự định, số hàng mỗi xe chở là $\\frac{150}{x}$ (tấn)\nTrong thực tế, mỗi xe chờ được số tấn hàng là $\\frac{150}{x-5}$ (tấn)\nVì trong thực tế, mỗi xe còn lại phải chở thêm tấn nên ta có phương trình: $\\frac{150}{x-5}-\\frac{150}{x}=5$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc hai một ẩn.",
+   "final_answer": "Đáp án B: $\\frac{150}{x-5}-\\frac{150}{x}=5$.",
+   "correct_option": "B",
+   "explanation": "Gọi số xe ban đầu là $x$ (xe) $\\left(x>0, x\\in {ℕ}^{*}\\right)$.\nTrong thực tế, số xe là $x-5$ (xe)\nTrong dự định, số hàng mỗi xe chở là $\\frac{150}{x}$ (tấn)\nTrong thực tế, mỗi xe chờ được số tấn hàng là $\\frac{150}{x-5}$ (tấn)\nVì trong thực tế, mỗi xe còn lại phải chở thêm tấn nên ta có phương trình: $\\frac{150}{x-5}-\\frac{150}{x}=5$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B05_Q009",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 21: Giải bài toán bằng cách lập phương trình",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-21-giai-bai-toan-bang-cach-lap-phuong-trinh.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc hai một ẩn.",
+    "Giải bài toán bằng cách lập phương trình"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 21: Giải bài toán bằng cách lập phương trình. Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc hai một ẩn."
+  },
+  "raw_data": {
+   "raw_problem": "Tìm hai số tự nhiên liên tiếp có tổng các bình phương của nó là 85",
+   "options": {
+    "A": "4 và 5",
+    "B": "8 và 9",
+    "C": "6 và 7",
+    "D": "7 và 8"
+   },
+   "official_solution": ""
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc hai một ẩn.",
+   "final_answer": "Đáp án C: 6 và 7",
+   "correct_option": "C",
+   "explanation": null,
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B05_Q101",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 21: Giải bài toán bằng cách lập phương trình",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-21-giai-bai-toan-bang-cach-lap-phuong-trinh.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc hai một ẩn.",
+    "Giải bài toán bằng cách lập phương trình"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 21: Giải bài toán bằng cách lập phương trình. Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc hai một ẩn."
+  },
+  "raw_data": {
+   "raw_problem": "Một mảnh đất hình chữ nhật có độ dài đường chéo là 26 m, chiều dài hơn chiều rộng 14 m. Nếu gọi chiều rộng của mảnh đất là x (m) với x > 0. Khi đó:",
+   "options": {
+    "a": "Chiều dài của mảnh đất hình chữ nhật tính theo x là x + 14 (m) .",
+    "b": "Phương trình biểu diễn bài toán là (x + 14)2 - x2 = 262.",
+    "c": "Chiều rộng của mảnh đất là 10 m.",
+    "d": "Diện tích của mảnh đất lớn hơn 250 (m2) ."
+   },
+   "official_solution": "Đáp án đúng là: a) Đúng. b) Sai. c) Đúng. d) Sai.\na) Đúng.\nVì chiều dài hơn chiều rộng 14 m nên ta có chiều dài là x + 14 (m).\nb) Sai.\nĐể biểu diễn phương trình bài toán, ta sử dụng định lí Pythagore trong tam giác vuông có các cạnh x + 14 (m), x (m), 26 m, được: x2 + (x + 14)2 = 262.\nc) Đúng.\nGiải phương trình, được: x2 + (x + 14)2 = 262\nx2 + x2 + 28x + 196 = 676\n2x2 + 28x - 480 = 0\nx2 + 14x - 240 = 0\nTa có: $\\Delta '$ = 72 - 1.(-240) = 289\nPhương trình có hai nghiệm phân biệt ${x}_{1}=\\frac{-7-\\sqrt{289}}{1}=-24$ (không thỏa mãn điều kiện); ${x}_{2}=\\frac{-7+\\sqrt{289}}{1}=10$ (thỏa mãn điều kiện);\nVậy chiều rộng của mảnh đất hình chữ nhật là 10 m và chiều dài của mảnh đất hình chữ nhật là 10 + 14 = 24 (m).\nd) Sai.\nDiện tích của mảnh đất là: 10.24 = 240 (m2)."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc hai một ẩn.",
+   "final_answer": "a) Đúng; b) Sai; c) Đúng; d) Sai",
+   "correct_option": null,
+   "explanation": "a) Đúng.\nVì chiều dài hơn chiều rộng 14 m nên ta có chiều dài là x + 14 (m).\nb) Sai.\nĐể biểu diễn phương trình bài toán, ta sử dụng định lí Pythagore trong tam giác vuông có các cạnh x + 14 (m), x (m), 26 m, được: x2 + (x + 14)2 = 262.\nc) Đúng.\nGiải phương trình, được: x2 + (x + 14)2 = 262\nx2 + x2 + 28x + 196 = 676\n2x2 + 28x - 480 = 0\nx2 + 14x - 240 = 0\nTa có: $\\Delta '$ = 72 - 1.(-240) = 289\nPhương trình có hai nghiệm phân biệt ${x}_{1}=\\frac{-7-\\sqrt{289}}{1}=-24$ (không thỏa mãn điều kiện); ${x}_{2}=\\frac{-7+\\sqrt{289}}{1}=10$ (thỏa mãn điều kiện);\nVậy chiều rộng của mảnh đất hình chữ nhật là 10 m và chiều dài của mảnh đất hình chữ nhật là 10 + 14 = 24 (m).\nd) Sai.\nDiện tích của mảnh đất là: 10.24 = 240 (m2).",
+   "common_pitfalls": []
+  }
+ }
+]

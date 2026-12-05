@@ -1,0 +1,353 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH11_REVIEW_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Ôn tập Chương 10",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-10.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Ôn tập các kiến thức trong chương X: Hình trụ và hình nón, hình cầu.",
+    "Ôn tập Chương 10"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 10. Ôn tập các kiến thức trong chương X: Hình trụ và hình nón, hình cầu."
+  },
+  "raw_data": {
+   "raw_problem": "Gọi $l,h,R$ lần lượt là độ dài đường sinh, chiều cao và bán kính của hình trụ. Đẳng thức luôn đúng là",
+   "options": {
+    "A": "$R=h.$",
+    "B": "$l=h.$",
+    "C": "${l}^{2}={h}^{2}+{R}^{2}.$",
+    "D": "${R}^{2}={h}^{2}+{l}^{2}.$"
+   },
+   "official_solution": "Đáp án: B\nTrong hình trụ, ta có độ dài đường sinh luôn bằng chiều cao của hình trụ.\nTức là, $l=h.$\nVậy ta chọn phương án B."
+  },
+  "distilled_rubric": {
+   "core_concept": "Ôn tập các kiến thức trong chương X: Hình trụ và hình nón, hình cầu.",
+   "final_answer": "Đáp án B: $l=h.$",
+   "correct_option": "B",
+   "explanation": "Trong hình trụ, ta có độ dài đường sinh luôn bằng chiều cao của hình trụ.\nTức là, $l=h.$\nVậy ta chọn phương án B.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH11_REVIEW_Q003",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Ôn tập Chương 10",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-10.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Ôn tập các kiến thức trong chương X: Hình trụ và hình nón, hình cầu.",
+    "Ôn tập Chương 10"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 10. Ôn tập các kiến thức trong chương X: Hình trụ và hình nón, hình cầu."
+  },
+  "raw_data": {
+   "raw_problem": "Khi quay một tam giác vuông quanh đường thẳng cố định chứa một cạnh góc vuông của tam giác vuông đó thì ta được",
+   "options": {
+    "A": "hình lập phương.",
+    "B": "hình cầu.",
+    "C": "hình trụ.",
+    "D": "hình nón."
+   },
+   "official_solution": "Đáp án: D\nKhi quay một tam giác vuông quanh đường thẳng cố định chứa một cạnh góc vuông của tam giác vuông đó thì ta được một hình nón.\n\nDo đó ta chọn phương án D."
+  },
+  "distilled_rubric": {
+   "core_concept": "Ôn tập các kiến thức trong chương X: Hình trụ và hình nón, hình cầu.",
+   "final_answer": "Đáp án D: hình nón.",
+   "correct_option": "D",
+   "explanation": "Khi quay một tam giác vuông quanh đường thẳng cố định chứa một cạnh góc vuông của tam giác vuông đó thì ta được một hình nón.\n\nDo đó ta chọn phương án D.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH11_REVIEW_Q004",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Ôn tập Chương 10",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-10.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính diện tích xung quanh, thể tích hình trụ, hình nón.",
+    "Ôn tập Chương 10"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 10. Tính diện tích xung quanh, thể tích hình trụ, hình nón."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hình nón có bán kính đáy $r=\\sqrt{3}\\text{ cm},$ độ dài đường sinh $l=4\\text{ cm}.$ Diện tích xung quanh của hình nón đó bằng",
+   "options": {
+    "A": "$4\\pi \\sqrt{3}{\\text{ cm}}^{2}.$",
+    "B": "$\\pi \\sqrt{39}{\\text{ cm}}^{2}.$",
+    "C": "$8\\pi \\sqrt{3}{\\text{ cm}}^{2}.$",
+    "D": "$12\\pi {\\text{ cm}}^{2}.$"
+   },
+   "official_solution": "Đáp án: A\nDiện tích xung quanh của hình nón đó là: ${S}_{xq}=\\pi rl=\\pi \\cdot \\sqrt{3}\\cdot 4=4\\pi \\sqrt{3}{\\text{ (cm}}^{2}\\text{).}$\n\nVậy ta chọn phương án A."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính diện tích xung quanh, thể tích hình trụ, hình nón.",
+   "final_answer": "Đáp án A: $4\\pi \\sqrt{3}{\\text{ cm}}^{2}.$",
+   "correct_option": "A",
+   "explanation": "Diện tích xung quanh của hình nón đó là: ${S}_{xq}=\\pi rl=\\pi \\cdot \\sqrt{3}\\cdot 4=4\\pi \\sqrt{3}{\\text{ (cm}}^{2}\\text{).}$\n\nVậy ta chọn phương án A.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH11_REVIEW_Q005",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Ôn tập Chương 10",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-10.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính diện tích mặt cầu, thể tích hình cầu.",
+    "Ôn tập Chương 10"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 10. Tính diện tích mặt cầu, thể tích hình cầu."
+  },
+  "raw_data": {
+   "raw_problem": "Nếu cắt một hình cầu bởi một mặt phẳng không đi qua tâm hình cầu thì phần chung giữa chúng là một",
+   "options": {
+    "A": "hình chữ nhật.",
+    "B": "đường tròn.",
+    "C": "đường tròn lớn.",
+    "D": "hình tròn."
+   },
+   "official_solution": "Đáp án: D\nNếu cắt một hình cầu bởi một mặt phẳng không đi qua tâm hình cầu thì phần chung giữa chúng là một hình tròn.\n\nDo đó ta chọn phương án D."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính diện tích mặt cầu, thể tích hình cầu.",
+   "final_answer": "Đáp án D: hình tròn.",
+   "correct_option": "D",
+   "explanation": "Nếu cắt một hình cầu bởi một mặt phẳng không đi qua tâm hình cầu thì phần chung giữa chúng là một hình tròn.\n\nDo đó ta chọn phương án D.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH11_REVIEW_Q006",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Ôn tập Chương 10",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-10.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính diện tích xung quanh, thể tích hình trụ, hình nón.",
+    "Ôn tập Chương 10"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 10. Tính diện tích xung quanh, thể tích hình trụ, hình nón."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hình trụ có đường kính đáy $10\\text{ cm},$ chiều cao $4\\text{ cm}$ Diện tích xung quanh của hình trụ này là",
+   "options": {
+    "A": "$80\\pi {\\text{ cm}}^{2}.$",
+    "B": "$20\\pi {\\text{ cm}}^{2}.$",
+    "C": "$90\\pi {\\text{ cm}}^{2}.$",
+    "D": "$40\\pi {\\text{ cm}}^{2}.$"
+   },
+   "official_solution": "Đáp án: D\nBán kính đáy của hình trụ đó là: $r=\\frac{10}{2}=5\\text{ (cm).}$\nDiện tích xung quanh của hình trụ đó là: ${S}_{xq}=2\\pi rh=2\\pi \\cdot 5\\cdot 4=40\\pi {\\text{ (cm}}^{2}\\text{).}$\nVậy ta chọn phương án D."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính diện tích xung quanh, thể tích hình trụ, hình nón.",
+   "final_answer": "Đáp án D: $40\\pi {\\text{ cm}}^{2}.$",
+   "correct_option": "D",
+   "explanation": "Bán kính đáy của hình trụ đó là: $r=\\frac{10}{2}=5\\text{ (cm).}$\nDiện tích xung quanh của hình trụ đó là: ${S}_{xq}=2\\pi rh=2\\pi \\cdot 5\\cdot 4=40\\pi {\\text{ (cm}}^{2}\\text{).}$\nVậy ta chọn phương án D.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH11_REVIEW_Q007",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Ôn tập Chương 10",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-10.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính diện tích xung quanh, thể tích hình trụ, hình nón.",
+    "Ôn tập Chương 10"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 10. Tính diện tích xung quanh, thể tích hình trụ, hình nón."
+  },
+  "raw_data": {
+   "raw_problem": "Một hình trụ có chiều cao bằng $a$ và chu vi đường tròn đáy bằng $4\\pi a.$ Thể tích của khối trụ này bằng",
+   "options": {
+    "A": "$2\\pi {a}^{3}.$",
+    "B": "$\\frac{4}{3}\\pi {a}^{3}.$",
+    "C": "$4\\pi {a}^{3}.$",
+    "D": "$16\\pi {a}^{3}.$"
+   },
+   "official_solution": "Đáp án: C\nBán kính đáy của hình trụ đó là: $r=\\frac{C}{2\\pi }=\\frac{4\\pi a}{2\\pi }=2a.$\nThể tích của khối trụ đó là: $V=\\pi {r}^{2}h=\\pi \\cdot {\\left(2a\\right)}^{2}\\cdot a=4\\pi {a}^{3}.$\nVậy ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính diện tích xung quanh, thể tích hình trụ, hình nón.",
+   "final_answer": "Đáp án C: $4\\pi {a}^{3}.$",
+   "correct_option": "C",
+   "explanation": "Bán kính đáy của hình trụ đó là: $r=\\frac{C}{2\\pi }=\\frac{4\\pi a}{2\\pi }=2a.$\nThể tích của khối trụ đó là: $V=\\pi {r}^{2}h=\\pi \\cdot {\\left(2a\\right)}^{2}\\cdot a=4\\pi {a}^{3}.$\nVậy ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH11_REVIEW_Q008",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Ôn tập Chương 10",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-10.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính diện tích xung quanh, thể tích hình trụ, hình nón.",
+    "Ôn tập Chương 10"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 10. Tính diện tích xung quanh, thể tích hình trụ, hình nón."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hình nón có chiều cao bằng $a$ và đường kính đường tròn đáy bằng $2a$ Thể tích của hình nón bằng",
+   "options": {
+    "A": "$\\frac{\\pi {a}^{3}}{3}.$",
+    "B": "$\\frac{4\\pi {a}^{3}}{3}.$",
+    "C": "$4\\pi {a}^{3}.$",
+    "D": "$\\pi {a}^{3}.$"
+   },
+   "official_solution": "Đáp án: A\nBán kính đường tròn đáy là: $r=\\frac{2a}{2}=a.$\nThể tích của hình nón là: $V=\\frac{1}{3}\\pi {r}^{2}h=\\frac{1}{3}\\pi \\cdot {a}^{2}\\cdot a=\\frac{\\pi {a}^{3}}{3}.$\nVậy ta chọn phương án A."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính diện tích xung quanh, thể tích hình trụ, hình nón.",
+   "final_answer": "Đáp án A: $\\frac{\\pi {a}^{3}}{3}.$",
+   "correct_option": "A",
+   "explanation": "Bán kính đường tròn đáy là: $r=\\frac{2a}{2}=a.$\nThể tích của hình nón là: $V=\\frac{1}{3}\\pi {r}^{2}h=\\frac{1}{3}\\pi \\cdot {a}^{2}\\cdot a=\\frac{\\pi {a}^{3}}{3}.$\nVậy ta chọn phương án A.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH11_REVIEW_Q009",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Ôn tập Chương 10",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-10.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Ôn tập các công thức tính diện tích xung quanh của hình trụ và hình nón, diện tích mặt cầu và thể tích mặt cầu.",
+    "Ôn tập Chương 10"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 10. Ôn tập các công thức tính diện tích xung quanh của hình trụ và hình nón, diện tích mặt cầu và thể tích mặt cầu."
+  },
+  "raw_data": {
+   "raw_problem": "Một hình nón có độ dài đường sinh là $9\\text{ dm}$ và diện tích xung quanh bằng $54\\pi {\\text{ dm}}^{2}.$ Bán kính đáy của hình nón đó bằng",
+   "options": {
+    "A": "$12\\text{ dm}.$",
+    "B": "$9\\text{ dm}.$",
+    "C": "$6\\text{ dm}.$",
+    "D": "$3\\text{ dm}.$"
+   },
+   "official_solution": "Đáp án: C\nGọi $r\\text{ (dm)}$ là bán kính đáy của hình nón.\nCông thức tính diện tích xung quanh của hình nón là: ${S}_{xq}=\\pi rl{\\text{ (dm}}^{2}\\text{).}$\nTheo bài, ta có: $\\pi rl=54\\pi$\nSuy ra $\\pi r\\cdot 9=54\\pi$\nDo đó $r=\\frac{54\\pi }{9\\pi }=6\\text{ (dm).}$\nVậy ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Ôn tập các công thức tính diện tích xung quanh của hình trụ và hình nón, diện tích mặt cầu và thể tích mặt cầu.",
+   "final_answer": "Đáp án C: $6\\text{ dm}.$",
+   "correct_option": "C",
+   "explanation": "Gọi $r\\text{ (dm)}$ là bán kính đáy của hình nón.\nCông thức tính diện tích xung quanh của hình nón là: ${S}_{xq}=\\pi rl{\\text{ (dm}}^{2}\\text{).}$\nTheo bài, ta có: $\\pi rl=54\\pi$\nSuy ra $\\pi r\\cdot 9=54\\pi$\nDo đó $r=\\frac{54\\pi }{9\\pi }=6\\text{ (dm).}$\nVậy ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH11_REVIEW_Q010",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Ôn tập Chương 10",
+   "difficulty_level": "Vận dụng",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-10.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Vận dụng các kiến thức về hình trụ, hình nón và hình cầu để giải quyết một số vấn đề thực tiễn.",
+    "Ôn tập Chương 10"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 10. Vận dụng các kiến thức về hình trụ, hình nón và hình cầu để giải quyết một số vấn đề thực tiễn."
+  },
+  "raw_data": {
+   "raw_problem": "Một bồn chứa xăng hình trụ có đường kính đáy $2,2\\text{ m}$ và chiều cao $3,5\\text{ m}.$ Biết rằng, cứ $1 kg$ sơn thì sơn được $8{\\text{ m}}^{2}.$ Giả sử bềdày thành bồn chứa xăng không đáng kể và lấy $\\pi \\approx 3,14.$ Hỏi để sơn bề mặt ngoài của bồn chứa xăng hết bao nhiêu ki-lô-gam sơn (kết quả làm tròn đến hàng đơn vị)?",
+   "options": {
+    "A": "1kg sơn.",
+    "B": "2kg sơn.",
+    "C": "3kg sơn.",
+    "D": "4kg sơn."
+   },
+   "official_solution": "Đáp án: D\nBán kính đáy của bồn chứa xăng là: $r=\\frac{2,2}{2}=1,1\\text{ (m).}$\nDiện tích toàn phần của bồn chứa xăng là:\n${S}_{tp}=2\\pi r\\left(h+r\\right)=2\\pi \\cdot 1,1\\cdot \\left(3,5+1,1\\right)=10,12\\pi {\\text{ (m}}^{2}\\text{).}$\nSố ki-lô-gam sơn cần dùng để sơn bề mặt ngoài của bồn chứa xăng là:\n$\\frac{10,12\\pi }{8}\\approx \\frac{10,12\\cdot 3,14}{8}\\approx 4 \\left(kg\\right)\\text{.}$\nVậy ta chọn phương án D."
+  },
+  "distilled_rubric": {
+   "core_concept": "Vận dụng các kiến thức về hình trụ, hình nón và hình cầu để giải quyết một số vấn đề thực tiễn.",
+   "final_answer": "Đáp án D: 4kg sơn.",
+   "correct_option": "D",
+   "explanation": "Bán kính đáy của bồn chứa xăng là: $r=\\frac{2,2}{2}=1,1\\text{ (m).}$\nDiện tích toàn phần của bồn chứa xăng là:\n${S}_{tp}=2\\pi r\\left(h+r\\right)=2\\pi \\cdot 1,1\\cdot \\left(3,5+1,1\\right)=10,12\\pi {\\text{ (m}}^{2}\\text{).}$\nSố ki-lô-gam sơn cần dùng để sơn bề mặt ngoài của bồn chứa xăng là:\n$\\frac{10,12\\pi }{8}\\approx \\frac{10,12\\cdot 3,14}{8}\\approx 4 \\left(kg\\right)\\text{.}$\nVậy ta chọn phương án D.",
+   "common_pitfalls": []
+  }
+ }
+]

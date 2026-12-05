@@ -1,0 +1,392 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B01_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 13: Mở đầu về đường tròn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-13-mo-dau-ve-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết tâm đối xứng và trục đối xứng của đường tròn.",
+    "Mở đầu về đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 13: Mở đầu về đường tròn. Nhận biết tâm đối xứng và trục đối xứng của đường tròn."
+  },
+  "raw_data": {
+   "raw_problem": "Tâm đối xứng của đường tròn là",
+   "options": {
+    "A": "Điểm bất kì bên trong đường tròn.",
+    "B": "Điểm bất kì bên ngoài đường tròn.",
+    "C": "Điểm bất kì trên đường tròn.",
+    "D": "Tâm của đường tròn."
+   },
+   "official_solution": "Đáp án: D\nTâm đối xứng của đường tròn là tâm của đường tròn đó.\nVậy ta chọn phương án D."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết tâm đối xứng và trục đối xứng của đường tròn.",
+   "final_answer": "Đáp án D: Tâm của đường tròn.",
+   "correct_option": "D",
+   "explanation": "Tâm đối xứng của đường tròn là tâm của đường tròn đó.\nVậy ta chọn phương án D.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B01_Q002",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 13: Mở đầu về đường tròn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-13-mo-dau-ve-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết tâm đối xứng và trục đối xứng của đường tròn.",
+    "Mở đầu về đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 13: Mở đầu về đường tròn. Nhận biết tâm đối xứng và trục đối xứng của đường tròn."
+  },
+  "raw_data": {
+   "raw_problem": "Khẳng định nào sau đây là đúng khi nói về trục đối xứng của đường tròn?",
+   "options": {
+    "A": "Đường tròn không có trục đối xứng.",
+    "B": "Đường tròn có duy nhất một trục đối xứng.",
+    "C": "Đường tròn có hai trục đối xứng là hai đường thẳng đi qua tâm và vuông góc với nhau.",
+    "D": "Đường tròn có vô số trục đối xứng."
+   },
+   "official_solution": "Đáp án: D\nĐường tròn là hình có trục đối xứng.\nMỗi đường thẳng đi qua tâm của đường tròn là một trục đối xứng của đường tròn.\nDo đó đường tròn có vô số trục đối xứng.\nVậy ta chọn phương án D."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết tâm đối xứng và trục đối xứng của đường tròn.",
+   "final_answer": "Đáp án D: Đường tròn có vô số trục đối xứng.",
+   "correct_option": "D",
+   "explanation": "Đường tròn là hình có trục đối xứng.\nMỗi đường thẳng đi qua tâm của đường tròn là một trục đối xứng của đường tròn.\nDo đó đường tròn có vô số trục đối xứng.\nVậy ta chọn phương án D.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B01_Q003",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 13: Mở đầu về đường tròn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-13-mo-dau-ve-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết một điểm thuộc hay không thuộc một đường tròn.",
+    "Mở đầu về đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 13: Mở đầu về đường tròn. Nhận biết một điểm thuộc hay không thuộc một đường tròn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho đường tròn $\\left(O;5\\text{ cm}\\right)$ và một điểm K bất kì. Biết rằng $OK=7\\text{ cm}.$ Khẳng định nào sau đây đúng?",
+   "options": {
+    "A": "Điểm K nằm trong đường tròn $\\left(O;5\\text{ cm}\\right)$",
+    "B": "Điểm K nằm ngoài đường tròn $\\left(O;5\\text{ cm}\\right)$",
+    "C": "Điểm K nằm trên đường tròn $\\left(O;5\\text{ cm}\\right)$",
+    "D": "Điểm K thuộc đường tròn $\\left(O;5\\text{ cm}\\right)$"
+   },
+   "official_solution": "Đáp án: B\nTa thấy đường tròn $\\left(O;5\\text{ cm}\\right)$ có bán kính $R=5\\text{ (cm).}$\nVì $7\\text{ (cm)}>5\\text{ (cm)}$ nên $OK>R.$\nDo đó điểm K nằm ngoài đường tròn $\\left(O;5\\text{ cm}\\right)$\nVậy ta chọn phương án B."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết một điểm thuộc hay không thuộc một đường tròn.",
+   "final_answer": "Đáp án B: Điểm K nằm ngoài đường tròn $\\left(O;5\\text{ cm}\\right)$",
+   "correct_option": "B",
+   "explanation": "Ta thấy đường tròn $\\left(O;5\\text{ cm}\\right)$ có bán kính $R=5\\text{ (cm).}$\nVì $7\\text{ (cm)}>5\\text{ (cm)}$ nên $OK>R.$\nDo đó điểm K nằm ngoài đường tròn $\\left(O;5\\text{ cm}\\right)$\nVậy ta chọn phương án B.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B01_Q004",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 13: Mở đầu về đường tròn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-13-mo-dau-ve-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết một điểm thuộc hay không thuộc một đường tròn.",
+    "Mở đầu về đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 13: Mở đầu về đường tròn. Nhận biết một điểm thuộc hay không thuộc một đường tròn."
+  },
+  "raw_data": {
+   "raw_problem": "Hình tròn tâm O bán kính R là hình gồm các điểm",
+   "options": {
+    "A": "nằm trên và nằm trong đường tròn $\\left(O ;R\\right).$",
+    "B": "nằm trên đường tròn $\\left(O ;R\\right).$",
+    "C": "nằm trong đường tròn $\\left(O ;R\\right).$",
+    "D": "nằm ngoài đường tròn $\\left(O ;R\\right).$"
+   },
+   "official_solution": "Đáp án: A\nHình tròn tâm O bán kính R là hình gồm các điểm nằm trên và nằm trong đường tròn $\\left(O ;R\\right).$\nVậy ta chọn phương án A."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết một điểm thuộc hay không thuộc một đường tròn.",
+   "final_answer": "Đáp án A: nằm trên và nằm trong đường tròn $\\left(O ;R\\right).$",
+   "correct_option": "A",
+   "explanation": "Hình tròn tâm O bán kính R là hình gồm các điểm nằm trên và nằm trong đường tròn $\\left(O ;R\\right).$\nVậy ta chọn phương án A.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B01_Q005",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 13: Mở đầu về đường tròn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-13-mo-dau-ve-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết một điểm thuộc hay không thuộc một đường tròn.",
+    "Mở đầu về đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 13: Mở đầu về đường tròn. Nhận biết một điểm thuộc hay không thuộc một đường tròn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho đường tròn $\\left(O ;R\\right)$ và một điểm G bất kì. Ta nói điểm G nằm trên đường tròn $\\left(O ;R\\right)$ nếu",
+   "options": {
+    "A": "$OG>R.$",
+    "B": "$OG<R.$",
+    "C": "$OG=R.$",
+    "D": "$OG\\ne R.$"
+   },
+   "official_solution": "Đáp án: C\nCho đường tròn $\\left(O ;R\\right).$ Ta có điểm G nằm trên đường tròn $\\left(O ;R\\right)$ nếu $OG=R.$\nVậy ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết một điểm thuộc hay không thuộc một đường tròn.",
+   "final_answer": "Đáp án C: $OG=R.$",
+   "correct_option": "C",
+   "explanation": "Cho đường tròn $\\left(O ;R\\right).$ Ta có điểm G nằm trên đường tròn $\\left(O ;R\\right)$ nếu $OG=R.$\nVậy ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B01_Q006",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 13: Mở đầu về đường tròn",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-13-mo-dau-ve-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết một điểm thuộc hay không thuộc một đường tròn.",
+    "Mở đầu về đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 13: Mở đầu về đường tròn. Nhận biết một điểm thuộc hay không thuộc một đường tròn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho tam giác ABC vuông tại A có $BC=12\\text{ cm}.$ Bán kính đường tròn đi qua ba đỉnh của tam giác đó bằng",
+   "options": {
+    "A": "4 cm",
+    "B": "5 cm",
+    "C": "6 cm",
+    "D": "8 cm"
+   },
+   "official_solution": ""
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết một điểm thuộc hay không thuộc một đường tròn.",
+   "final_answer": "Đáp án C: 6 cm",
+   "correct_option": "C",
+   "explanation": null,
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B01_Q007",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 13: Mở đầu về đường tròn",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-13-mo-dau-ve-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết một điểm thuộc hay không thuộc một đường tròn.",
+    "Mở đầu về đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 13: Mở đầu về đường tròn. Nhận biết một điểm thuộc hay không thuộc một đường tròn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hình chữ nhật ABCD có $AC=16\\text{ cm}.$ Biết rằng bốn điểm cùng thuộc một đường tròn. Gọi O là giao điểm của hai đường chéo AC và BD . Tâm và bán kính của đường tròn đó là",
+   "options": {
+    "A": "Tâm D bán kính $R=16\\text{ cm}.$",
+    "B": "Tâm O bán kính $R=16\\text{ cm}.$",
+    "C": "Tâm O bán kính $R=8\\text{ cm}.$",
+    "D": "Tâm O bán kính $R=4\\text{ cm}.$"
+   },
+   "official_solution": "Đáp án: C\n\nTa có O là giao điểm của hai đường chéo AC và BD\nSuy ra O là trung điểm của AC và BD\nDo đó $OA=OC$ và $OB=OD.$\nMà AC = BD (do AC và BD là hai đường chéo của hình chữ nhật ).\nSuy ra $OA=OC=OB=OD.$\nNhư vậy bốn điểm $A,B,C,D$ cùng thuộc đường tròn tâm O bán kính OA\nVì O là trung điểm của AC nên $OA=\\frac{AC}{2}=\\frac{16}{2}=8\\text{ (cm).}$\nVậy đường tròn cần tìm có tâm O bán kính $R=OA=8\\text{ (cm)}$.\nDo đó ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết một điểm thuộc hay không thuộc một đường tròn.",
+   "final_answer": "Đáp án C: Tâm O bán kính $R=8\\text{ cm}.$",
+   "correct_option": "C",
+   "explanation": "Ta có O là giao điểm của hai đường chéo AC và BD\nSuy ra O là trung điểm của AC và BD\nDo đó $OA=OC$ và $OB=OD.$\nMà AC = BD (do AC và BD là hai đường chéo của hình chữ nhật ).\nSuy ra $OA=OC=OB=OD.$\nNhư vậy bốn điểm $A,B,C,D$ cùng thuộc đường tròn tâm O bán kính OA\nVì O là trung điểm của AC nên $OA=\\frac{AC}{2}=\\frac{16}{2}=8\\text{ (cm).}$\nVậy đường tròn cần tìm có tâm O bán kính $R=OA=8\\text{ (cm)}$.\nDo đó ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B01_Q008",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 13: Mở đầu về đường tròn",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-13-mo-dau-ve-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết tâm đối xứng và trục đối xứng của đường tròn.",
+    "Mở đầu về đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 13: Mở đầu về đường tròn. Nhận biết tâm đối xứng và trục đối xứng của đường tròn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho đường tròn $\\left(O;R\\right).$ Đường thẳng d đi qua tâm Ocắt đường tròn (O) tại hai điểm A, C. Đường thẳng ${d}^{'}$ (khác d) đi qua tâm O cắt đường tròn (O) tại hai điểm $B,D.$ Khi đó tứ giác ABCDlà hình gì?",
+   "options": {
+    "A": "Hình vuông.",
+    "B": "Hình chữ nhật.",
+    "C": "Hình bình hành.",
+    "D": "Hình thoi."
+   },
+   "official_solution": "Đáp án: B\n\nVì đường thẳng d đi qua tâm O cắt đường tròn $\\left(O;R\\right)$ tại hai điểm $A,C$ nên $OA=OC=R$.\nChứng minh tương tự, ta được $OB=OD=R$.\nDo đó tứ giác ABCDcó hai đường chéo AC và BD cắt nhau tại trung điểm O của mỗi đường nên là hình bình hành.\nMà $AC=BD=2R$ nên tứ giác ABCDlà hình chữ nhật.\nDo đó ta chọn phương án B."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết tâm đối xứng và trục đối xứng của đường tròn.",
+   "final_answer": "Đáp án B: Hình chữ nhật.",
+   "correct_option": "B",
+   "explanation": "Vì đường thẳng d đi qua tâm O cắt đường tròn $\\left(O;R\\right)$ tại hai điểm $A,C$ nên $OA=OC=R$.\nChứng minh tương tự, ta được $OB=OD=R$.\nDo đó tứ giác ABCDcó hai đường chéo AC và BD cắt nhau tại trung điểm O của mỗi đường nên là hình bình hành.\nMà $AC=BD=2R$ nên tứ giác ABCDlà hình chữ nhật.\nDo đó ta chọn phương án B.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B01_Q009",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 13: Mở đầu về đường tròn",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-13-mo-dau-ve-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết một điểm thuộc hay không thuộc một đường tròn.",
+    "Mở đầu về đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 13: Mở đầu về đường tròn. Nhận biết một điểm thuộc hay không thuộc một đường tròn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hình vuông ABCD cạnh a. Khẳng định nào sau đây đúng?",
+   "options": {
+    "A": "Đường tròn đi qua cả bốn đỉnh của hình vuông ABCD cạnh a có tâm là điểm A và bán kính $R=a\\sqrt{2}.$",
+    "B": "Đường tròn đi qua cả bốn đỉnh của hình vuông ABCD cạnh a có tâm là giao điểm của hai đường chéo AC, BD và bán kính $R=a\\sqrt{2}.$",
+    "C": "Đường tròn đi qua cả bốn đỉnh của hình vuông ABCD cạnh a có tâm là điểm Av $AC=BD$ à bán kính $R=\\frac{a\\sqrt{2}}{2}.$",
+    "D": "Đường tròn đi qua cả bốn đỉnh của hình vuông ABCD cạnh a có tâm là giao điểm của hai đường chéo AC, BD và bán kính $R=\\frac{a\\sqrt{2}}{2}.$"
+   },
+   "official_solution": "Đáp án: D\n\nGọi O là giao điểm của hai đường chéo AC và BD của hình vuông ABCD\nSuy ra O là trung điểm của AC và BD\nDo đó $OA=OC$ và $OB=OD$.\nMà $AC=BD$ (do AC và BD là hai đường chéo của hình vuông ).\nVì vậy $OA=OC=OB=OD.$\nVậy bốn điểm $A,B,C,D$ của hình vuông ABCD cùng thuộc đường tròn tâm O bán kính OA\nTa có $AB=BC=a$ (do ABCD là hình vuông cạnh a).\nÁp dụng định lí Pythagore cho tam giác ABC vuông tại B ta được:\n$A{C}^{2}=A{B}^{2}+B{C}^{2}={a}^{2}+{a}^{2}=2{a}^{2}.$\nSuy ra $AC=a\\sqrt{2}.$ Do đó $OA=\\frac{AC}{2}=\\frac{a\\sqrt{2}}{2}.$\nVậy đường tròn đi qua cả bốn đỉnh của hình vuông ABCD cạnh a có tâm là giao điểm của hai đường chéo AC, BD và bán kính $R=\\frac{a\\sqrt{2}}{2}.$\nDo đó ta chọn phương án D."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết một điểm thuộc hay không thuộc một đường tròn.",
+   "final_answer": "Đáp án D: Đường tròn đi qua cả bốn đỉnh của hình vuông ABCD cạnh a có tâm là giao điểm của hai đường chéo AC, BD và bán kính $R=\\frac{a\\sqrt{2}}{2}.$",
+   "correct_option": "D",
+   "explanation": "Gọi O là giao điểm của hai đường chéo AC và BD của hình vuông ABCD\nSuy ra O là trung điểm của AC và BD\nDo đó $OA=OC$ và $OB=OD$.\nMà $AC=BD$ (do AC và BD là hai đường chéo của hình vuông ).\nVì vậy $OA=OC=OB=OD.$\nVậy bốn điểm $A,B,C,D$ của hình vuông ABCD cùng thuộc đường tròn tâm O bán kính OA\nTa có $AB=BC=a$ (do ABCD là hình vuông cạnh a).\nÁp dụng định lí Pythagore cho tam giác ABC vuông tại B ta được:\n$A{C}^{2}=A{B}^{2}+B{C}^{2}={a}^{2}+{a}^{2}=2{a}^{2}.$\nSuy ra $AC=a\\sqrt{2}.$ Do đó $OA=\\frac{AC}{2}=\\frac{a\\sqrt{2}}{2}.$\nVậy đường tròn đi qua cả bốn đỉnh của hình vuông ABCD cạnh a có tâm là giao điểm của hai đường chéo AC, BD và bán kính $R=\\frac{a\\sqrt{2}}{2}.$\nDo đó ta chọn phương án D.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B01_Q010",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 13: Mở đầu về đường tròn",
+   "difficulty_level": "Vận dụng",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-13-mo-dau-ve-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết một điểm thuộc hay không thuộc một đường tròn.",
+    "Mở đầu về đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 13: Mở đầu về đường tròn. Nhận biết một điểm thuộc hay không thuộc một đường tròn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho tam giác ABC cân tại A có $\\widehat{A }=120^{\\circ}.$ Biết rằng các đỉnh của tam giác nằm trên đường tròn tâm O bán kính 4 cm.Khi đó diện tích tam giác ABC bằng",
+   "options": {
+    "A": "$4\\sqrt{3}{\\text{ cm}}^{2}.$",
+    "B": "$2\\sqrt{3}{\\text{ cm}}^{2}.$",
+    "C": "$\\frac{\\sqrt{3}}{2}{\\text{ cm}}^{2}.$",
+    "D": "$\\frac{\\sqrt{3}}{4}{\\text{ cm}}^{2}.$"
+   },
+   "official_solution": "Đáp án: A\n\nKẻ $AH\\perp BC$ tại H\nTam giác ABC cân tại A có AH là đường cao nên AHcũng là đường trung trực của đoạn BC\nDo đó B, C đối xứng với nhau qua AH\nMà $B,C\\in \\left(O\\right)$, suy ra đường thẳng AH đi qua O\nTam giác ABC cân tại A có AH là đường cao nên AHcũng là đường phân giác của tam giác ABC. Do đó $\\widehat{OAC}=\\frac{\\widehat{BAC}}{2}=\\frac{120^{\\circ}}{2}=60^{\\circ}.$\nXét tam giác OAC cân tại O(do $OC=OA=R=4\\text{ cm})$ có $\\widehat{OAC}=60^{\\circ}$ nên tam giác OAC đều.\nDo đó $AC=OC=OA=R=4\\text{ cm}.$\nXét $\\Delta ACH$ vuông tại H ta có:\n⦁ $AH=AC\\cdot \\cos \\widehat{OAC}=4\\cdot \\cos 60^{\\circ}=2\\text{ (cm);}$\n⦁ $CH=AC\\cdot \\sin \\widehat{OAC}=4\\cdot \\sin 60^{\\circ}=2\\sqrt{3}\\text{ (cm).}$\nVì H là trung điểm BC(do B, C đối xứng với nhau qua AH) nên $BC=2\\cdot HC=2\\cdot 2\\sqrt{3}=4\\sqrt{3}\\text{ (cm).}$\nVậy ${S}_{\\Delta ABC}=\\frac{1}{2}\\cdot AH\\cdot BC=\\frac{1}{2}\\cdot 2\\cdot 4\\sqrt{3}=4\\sqrt{3}{\\text{ (cm}}^{2}\\text{).}$\nDo đó ta chọn phương án A."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết một điểm thuộc hay không thuộc một đường tròn.",
+   "final_answer": "Đáp án A: $4\\sqrt{3}{\\text{ cm}}^{2}.$",
+   "correct_option": "A",
+   "explanation": "Kẻ $AH\\perp BC$ tại H\nTam giác ABC cân tại A có AH là đường cao nên AHcũng là đường trung trực của đoạn BC\nDo đó B, C đối xứng với nhau qua AH\nMà $B,C\\in \\left(O\\right)$, suy ra đường thẳng AH đi qua O\nTam giác ABC cân tại A có AH là đường cao nên AHcũng là đường phân giác của tam giác ABC. Do đó $\\widehat{OAC}=\\frac{\\widehat{BAC}}{2}=\\frac{120^{\\circ}}{2}=60^{\\circ}.$\nXét tam giác OAC cân tại O(do $OC=OA=R=4\\text{ cm})$ có $\\widehat{OAC}=60^{\\circ}$ nên tam giác OAC đều.\nDo đó $AC=OC=OA=R=4\\text{ cm}.$\nXét $\\Delta ACH$ vuông tại H ta có:\n⦁ $AH=AC\\cdot \\cos \\widehat{OAC}=4\\cdot \\cos 60^{\\circ}=2\\text{ (cm);}$\n⦁ $CH=AC\\cdot \\sin \\widehat{OAC}=4\\cdot \\sin 60^{\\circ}=2\\sqrt{3}\\text{ (cm).}$\nVì H là trung điểm BC(do B, C đối xứng với nhau qua AH) nên $BC=2\\cdot HC=2\\cdot 2\\sqrt{3}=4\\sqrt{3}\\text{ (cm).}$\nVậy ${S}_{\\Delta ABC}=\\frac{1}{2}\\cdot AH\\cdot BC=\\frac{1}{2}\\cdot 2\\cdot 4\\sqrt{3}=4\\sqrt{3}{\\text{ (cm}}^{2}\\text{).}$\nDo đó ta chọn phương án A.",
+   "common_pitfalls": []
+  }
+ }
+]

@@ -1,0 +1,431 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH02_REVIEW_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "sub_topic": "Ôn tập Chương 2",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Luyện tập giải các phương trình quy về phương trình bậc nhất một ẩn.",
+    "Ôn tập Chương 2"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 2. Luyện tập giải các phương trình quy về phương trình bậc nhất một ẩn."
+  },
+  "raw_data": {
+   "raw_problem": "Điều kiện xác định của phương trình $\\frac{1}{{x}^{2}+4}=\\frac{1}{x-2}$ là",
+   "options": {
+    "A": "$x\\ne 2.$",
+    "B": "$x\\ne -2$.",
+    "C": "$x\\ne 2; x\\ne -2.$",
+    "D": "$x\\ne -4$."
+   },
+   "official_solution": "Đáp án đúng là: A\nTa có: ${x}^{2}+4>0$ với mọi $x\\in \\mathbb{R}.$\nDo đó điều kiện xác định của phương trình đã cho là $x-2\\ne 0,$ hay $x\\ne 2.$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Luyện tập giải các phương trình quy về phương trình bậc nhất một ẩn.",
+   "final_answer": "Đáp án A: $x\\ne 2.$",
+   "correct_option": "A",
+   "explanation": "Ta có: ${x}^{2}+4>0$ với mọi $x\\in \\mathbb{R}.$\nDo đó điều kiện xác định của phương trình đã cho là $x-2\\ne 0,$ hay $x\\ne 2.$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH02_REVIEW_Q002",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "sub_topic": "Ôn tập Chương 2",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Luyện tập giải các phương trình quy về phương trình bậc nhất một ẩn.",
+    "Ôn tập Chương 2"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 2. Luyện tập giải các phương trình quy về phương trình bậc nhất một ẩn."
+  },
+  "raw_data": {
+   "raw_problem": "Phương trình $\\left(ax+b\\right)\\left(cx+d\\right)=0 \\left(a\\ne 0, c\\ne 0\\right)$ có nhiều nhất bao nhiêu nghiệm?",
+   "options": {
+    "A": "Vô nghiệm.",
+    "B": "1 nghiệm.",
+    "C": "2 nghiệm.",
+    "D": "3 nghiệm."
+   },
+   "official_solution": "Đáp án đúng là: C\nGiải phương trình $\\left(ax+b\\right)\\left(cx+d\\right)=0 \\left(a\\ne 0, c\\ne 0\\right)$ ta được nhiều nhất là hai nghiệm, đó là $x=-\\frac{b}{a}$ và $x=-\\frac{d}{c}$ nếu $\\frac{d}{c}\\ne \\frac{b}{a}.$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Luyện tập giải các phương trình quy về phương trình bậc nhất một ẩn.",
+   "final_answer": "Đáp án C: 2 nghiệm.",
+   "correct_option": "C",
+   "explanation": "Giải phương trình $\\left(ax+b\\right)\\left(cx+d\\right)=0 \\left(a\\ne 0, c\\ne 0\\right)$ ta được nhiều nhất là hai nghiệm, đó là $x=-\\frac{b}{a}$ và $x=-\\frac{d}{c}$ nếu $\\frac{d}{c}\\ne \\frac{b}{a}.$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH02_REVIEW_Q003",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "sub_topic": "Ôn tập Chương 2",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Luyện tập sử dụng bất đẳng thức và liên hệ giữa thứ tự với phép cộng và phép nhân.",
+    "Ôn tập Chương 2"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 2. Luyện tập sử dụng bất đẳng thức và liên hệ giữa thứ tự với phép cộng và phép nhân."
+  },
+  "raw_data": {
+   "raw_problem": "Cho a > b và các khẳng định sau:\n(I) a - 5 > b - 5.\n(II) a - 5 > b.\n(III) a + 3 > b + 2.\nCó bao nhiêu khẳng định đúng trong các khẳng định sau:",
+   "options": {
+    "A": "0",
+    "B": "1",
+    "C": "2",
+    "D": "3"
+   },
+   "official_solution": "Đáp án đúng là: C\n⦁ Vì a > b nên a - 5 > b - 5. Do đó (I) đúng.\n⦁ Ta có a - 5 > b - 5, mà b > b - 5 nên ta chưa đủ dữ kiện để kết luận a - 5 > b.\nDo đó (II) sai.\n⦁ Vì a > b nên a + 2 > b + 2.\nMà a + 3 > a + 2 (do $a+3=a+2+1>a+2).$\nSuy ra a + 3 > b + 2.\nDo đó (III) đúng.\nVì vậy có hai khẳng định đúng là (I) và (III).\nVậy ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Luyện tập sử dụng bất đẳng thức và liên hệ giữa thứ tự với phép cộng và phép nhân.",
+   "final_answer": "Đáp án C: 2",
+   "correct_option": "C",
+   "explanation": "⦁ Vì a > b nên a - 5 > b - 5. Do đó (I) đúng.\n⦁ Ta có a - 5 > b - 5, mà b > b - 5 nên ta chưa đủ dữ kiện để kết luận a - 5 > b.\nDo đó (II) sai.\n⦁ Vì a > b nên a + 2 > b + 2.\nMà a + 3 > a + 2 (do $a+3=a+2+1>a+2).$\nSuy ra a + 3 > b + 2.\nDo đó (III) đúng.\nVì vậy có hai khẳng định đúng là (I) và (III).\nVậy ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH02_REVIEW_Q004",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "sub_topic": "Ôn tập Chương 2",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Luyện tập sử dụng bất đẳng thức và liên hệ giữa thứ tự với phép cộng và phép nhân.",
+    "Ôn tập Chương 2"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 2. Luyện tập sử dụng bất đẳng thức và liên hệ giữa thứ tự với phép cộng và phép nhân."
+  },
+  "raw_data": {
+   "raw_problem": "Khi nhân cả hai vế của bất đẳng thức $-5x\\le 45$ với $\\frac{-2}{5},$ ta được bất đẳng thức nào sau đây?",
+   "options": {
+    "A": "$2x\\le 18.$",
+    "B": "2x > 18.",
+    "C": "$2x\\le -18.$",
+    "D": "$2x\\ge -18.$"
+   },
+   "official_solution": "Đáp án đúng là: D\nKhi nhân cả hai vế của bất đẳng thức $-5x\\le 45$ với $\\frac{-2}{5}$ (là một số âm), thì bất đẳng thức đổi chiều, ta được\n$-5x\\cdot \\left(\\frac{-2}{5}\\right)\\ge 45\\cdot \\left(\\frac{-2}{5}\\right)$\n\nTức là, $2x\\ge -18.$\nVậy ta chọn phương án D."
+  },
+  "distilled_rubric": {
+   "core_concept": "Luyện tập sử dụng bất đẳng thức và liên hệ giữa thứ tự với phép cộng và phép nhân.",
+   "final_answer": "Đáp án D: $2x\\ge -18.$",
+   "correct_option": "D",
+   "explanation": "Khi nhân cả hai vế của bất đẳng thức $-5x\\le 45$ với $\\frac{-2}{5}$ (là một số âm), thì bất đẳng thức đổi chiều, ta được\n$-5x\\cdot \\left(\\frac{-2}{5}\\right)\\ge 45\\cdot \\left(\\frac{-2}{5}\\right)$\n\nTức là, $2x\\ge -18.$\nVậy ta chọn phương án D.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH02_REVIEW_Q005",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "sub_topic": "Ôn tập Chương 2",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Ôn tập kĩ năng áp dụng cách giải phương trình và bất phương trình bậc nhất một ẩn để giải quyết các bài toán thực tế liên quan.",
+    "Ôn tập Chương 2"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 2. Ôn tập kĩ năng áp dụng cách giải phương trình và bất phương trình bậc nhất một ẩn để giải quyết các bài toán thực tế liên quan."
+  },
+  "raw_data": {
+   "raw_problem": "Giả sử a là số tiết học của học sinh trong một ngày. Dùng kí hiệu để viết bất đẳng thức trong trường hợp: “Trong một ngày, học sinh có thể học tối đa 8 tiết học” ta được",
+   "options": {
+    "A": "$a\\ge 8.$",
+    "B": "$a\\le 8.$",
+    "C": "$a\\ne 8.$",
+    "D": "a > 8."
+   },
+   "official_solution": "Đáp án đúng là: B\nVì trong một ngày, học sinh có thể học tối đa 8 tiết học nên ta có $a\\le 8.$\nVậy ta chọn phương án B."
+  },
+  "distilled_rubric": {
+   "core_concept": "Ôn tập kĩ năng áp dụng cách giải phương trình và bất phương trình bậc nhất một ẩn để giải quyết các bài toán thực tế liên quan.",
+   "final_answer": "Đáp án B: $a\\le 8.$",
+   "correct_option": "B",
+   "explanation": "Vì trong một ngày, học sinh có thể học tối đa 8 tiết học nên ta có $a\\le 8.$\nVậy ta chọn phương án B.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH02_REVIEW_Q006",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "sub_topic": "Ôn tập Chương 2",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Luyện tập giải các phương trình quy về phương trình bậc nhất một ẩn.",
+    "Ôn tập Chương 2"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 2. Luyện tập giải các phương trình quy về phương trình bậc nhất một ẩn."
+  },
+  "raw_data": {
+   "raw_problem": "Tổng các nghiệm của phương trình $\\left(\\frac{1}{3}x-3\\right)\\left(x+8\\right)=0$ là",
+   "options": {
+    "A": "5.",
+    "B": "1.",
+    "C": "- 5.",
+    "D": "- 1."
+   },
+   "official_solution": "Đáp án đúng là: B\nGiải phương trình:\n$\\left(\\frac{1}{3}x-3\\right)\\left(x+8\\right)=0$\n\n$\\frac{1}{3}x-3=0$ hoặc x + 8 = 0\nx = 9 hoặc x = - 8.\nDo đó phương trình đã cho có hai nghiệm là x = 9 và x = - 8.\nVậy tổng các nghiệm của phương trình đó là: 9 + ( - 8) = 1"
+  },
+  "distilled_rubric": {
+   "core_concept": "Luyện tập giải các phương trình quy về phương trình bậc nhất một ẩn.",
+   "final_answer": "Đáp án B: 1.",
+   "correct_option": "B",
+   "explanation": "Giải phương trình:\n$\\left(\\frac{1}{3}x-3\\right)\\left(x+8\\right)=0$\n\n$\\frac{1}{3}x-3=0$ hoặc x + 8 = 0\nx = 9 hoặc x = - 8.\nDo đó phương trình đã cho có hai nghiệm là x = 9 và x = - 8.\nVậy tổng các nghiệm của phương trình đó là: 9 + ( - 8) = 1",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH02_REVIEW_Q007",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "sub_topic": "Ôn tập Chương 2",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Luyện tập giải các phương trình quy về phương trình bậc nhất một ẩn.",
+    "Ôn tập Chương 2"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 2. Luyện tập giải các phương trình quy về phương trình bậc nhất một ẩn."
+  },
+  "raw_data": {
+   "raw_problem": "Số nghiệm của phương trình $\\frac{1}{x-1}-\\frac{7}{x-2}=\\frac{1}{\\left(x-1\\right)\\left(2-x\\right)}$ là",
+   "options": {
+    "A": "0.",
+    "B": "1.",
+    "C": "2.",
+    "D": "3."
+   },
+   "official_solution": "Đáp án đúng là: A\nĐiều kiện xác định: $x\\ne 1; x\\ne 2.$\n$\\frac{1}{x-1}-\\frac{7}{x-2}=\\frac{1}{\\left(x-1\\right)\\left(2-x\\right)}$\n$\\frac{1\\cdot \\left(x-2\\right)}{\\left(x-1\\right)\\left(x-2\\right)}-\\frac{7\\cdot \\left(x-1\\right)}{\\left(x-1\\right)\\left(x-2\\right)}=\\frac{-1}{\\left(x-1\\right)\\left(x-2\\right)}$\n$1\\cdot \\left(x-2\\right)-7\\cdot \\left(x-1\\right)=-1$\nx - 2 - 7x + 7 = - 1\n- 6x = - 6\nx = 1 (không thỏa mãn điều kiện).\nVậy phương trình vô nghiệm. Ta chọn phương án A."
+  },
+  "distilled_rubric": {
+   "core_concept": "Luyện tập giải các phương trình quy về phương trình bậc nhất một ẩn.",
+   "final_answer": "Đáp án A: 0.",
+   "correct_option": "A",
+   "explanation": "Điều kiện xác định: $x\\ne 1; x\\ne 2.$\n$\\frac{1}{x-1}-\\frac{7}{x-2}=\\frac{1}{\\left(x-1\\right)\\left(2-x\\right)}$\n$\\frac{1\\cdot \\left(x-2\\right)}{\\left(x-1\\right)\\left(x-2\\right)}-\\frac{7\\cdot \\left(x-1\\right)}{\\left(x-1\\right)\\left(x-2\\right)}=\\frac{-1}{\\left(x-1\\right)\\left(x-2\\right)}$\n$1\\cdot \\left(x-2\\right)-7\\cdot \\left(x-1\\right)=-1$\nx - 2 - 7x + 7 = - 1\n- 6x = - 6\nx = 1 (không thỏa mãn điều kiện).\nVậy phương trình vô nghiệm. Ta chọn phương án A.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH02_REVIEW_Q008",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "sub_topic": "Ôn tập Chương 2",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Luyện tập sử dụng bất đẳng thức và liên hệ giữa thứ tự với phép cộng và phép nhân.",
+    "Ôn tập Chương 2"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 2. Luyện tập sử dụng bất đẳng thức và liên hệ giữa thứ tự với phép cộng và phép nhân."
+  },
+  "raw_data": {
+   "raw_problem": "Nếu m < n thì",
+   "options": {
+    "A": "2 - m < 2 - n.",
+    "B": "-7m < - 7n.",
+    "C": "3m - 2 > 3n - 2.",
+    "D": "- 2m + 4 > - 2n + 4."
+   },
+   "official_solution": "Đáp án đúng là: D\n⦁ Vì m < n nên - m > - n.\nSuy ra 2 - m > 2 - n.\nDo đó phương án A là sai.\n⦁ Vì m < n nên -7m < - 7n.\nDo đó phương án B là sai.\n⦁ Vì m < n nên 3m < 3n.\nSuy ra 3m - 2 < 3n - 2.\nDo đó phương án C là sai.\n⦁ Vì m < n nên -2m > - 2n.\nSuy ra - 2m + 4 > - 2n + 4.\nDo đó phương án D là đúng.\nVậy ta chọn phương án D."
+  },
+  "distilled_rubric": {
+   "core_concept": "Luyện tập sử dụng bất đẳng thức và liên hệ giữa thứ tự với phép cộng và phép nhân.",
+   "final_answer": "Đáp án D: - 2m + 4 > - 2n + 4.",
+   "correct_option": "D",
+   "explanation": "⦁ Vì m < n nên - m > - n.\nSuy ra 2 - m > 2 - n.\nDo đó phương án A là sai.\n⦁ Vì m < n nên -7m < - 7n.\nDo đó phương án B là sai.\n⦁ Vì m < n nên 3m < 3n.\nSuy ra 3m - 2 < 3n - 2.\nDo đó phương án C là sai.\n⦁ Vì m < n nên -2m > - 2n.\nSuy ra - 2m + 4 > - 2n + 4.\nDo đó phương án D là đúng.\nVậy ta chọn phương án D.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH02_REVIEW_Q009",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "sub_topic": "Ôn tập Chương 2",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Ôn tập kĩ năng giải phương trình và bất phương trình bậc nhất một ẩn, các phương trình quy về phương trình bậc nhất một ẩn.",
+    "Ôn tập Chương 2"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 2. Ôn tập kĩ năng giải phương trình và bất phương trình bậc nhất một ẩn, các phương trình quy về phương trình bậc nhất một ẩn."
+  },
+  "raw_data": {
+   "raw_problem": "Với giá trị nào của thì biểu thức 10 x - 12 là số dương?",
+   "options": {
+    "A": "$x>\\frac{5}{6}.$",
+    "B": "$x>\\frac{6}{5}.$",
+    "C": "$x<\\frac{6}{5}.$",
+    "D": "$x=\\frac{6}{5}.$"
+   },
+   "official_solution": "Đáp án đúng là: B\nTa có biểu thức 10x - 12 là số dương, tức là 10x - 12 > 0.\nGiải phương trình:\n10x - 12 > 0\n10x > 12\n$x>\\frac{12}{10}$\n$x>\\frac{6}{5}.$\nVậy $x>\\frac{6}{5}$ thỏa mãn yêu cầu bài toán.\nDo đó ta chọn phương án B."
+  },
+  "distilled_rubric": {
+   "core_concept": "Ôn tập kĩ năng giải phương trình và bất phương trình bậc nhất một ẩn, các phương trình quy về phương trình bậc nhất một ẩn.",
+   "final_answer": "Đáp án B: $x>\\frac{6}{5}.$",
+   "correct_option": "B",
+   "explanation": "Ta có biểu thức 10x - 12 là số dương, tức là 10x - 12 > 0.\nGiải phương trình:\n10x - 12 > 0\n10x > 12\n$x>\\frac{12}{10}$\n$x>\\frac{6}{5}.$\nVậy $x>\\frac{6}{5}$ thỏa mãn yêu cầu bài toán.\nDo đó ta chọn phương án B.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH02_REVIEW_Q010",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "sub_topic": "Ôn tập Chương 2",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Luyện tập giải các phương trình quy về phương trình bậc nhất một ẩn.",
+    "Ôn tập Chương 2"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 2. Luyện tập giải các phương trình quy về phương trình bậc nhất một ẩn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho phương trình $\\frac{1}{x+1}-\\frac{2{x}^{2}-m}{{x}^{3}+1}=\\frac{4}{{x}^{2}-x+1}.$ Biết x = 0 là một nghiệm của phương trình. Nghiệm còn lại là",
+   "options": {
+    "A": "x = - 5.",
+    "B": "x = 5.",
+    "C": "x = 2.",
+    "D": "x = -1."
+   },
+   "official_solution": "Đáp án đúng là: A\nVới x = 0 ta có:\n$\\frac{1}{0+1}-\\frac{2\\cdot {0}^{2}-m}{{0}^{3}+1}=\\frac{4}{{0}^{2}-0+1}.$\n1 - ( - m) = 4\n1 + m = 4\nm = 3\nVới m = 3 ta có phương trình: $\\frac{1}{x+1}-\\frac{2{x}^{2}-3}{{x}^{3}+1}=\\frac{4}{{x}^{2}-x+1}$ (1)\nĐiều kiện xác định: $x\\ne -1.$\nTừ (1), ta có:\n$\\frac{1}{x+1}-\\frac{2{x}^{2}-3}{\\left(x+1\\right)\\left({x}^{2}-x+1\\right)}=\\frac{4}{{x}^{2}-x+1}$\n$\\frac{{x}^{2}-x+1}{\\left(x+1\\right)\\left({x}^{2}-x+1\\right)}-\\frac{2{x}^{2}-3}{\\left(x+1\\right)\\left({x}^{2}-x+1\\right)}=\\frac{4\\left(x+1\\right)}{\\left(x+1\\right)\\left({x}^{2}-x+1\\right)}$\n${x}^{2}-x+1-\\left(2{x}^{2}-3\\right)=4\\left(x+1\\right)$\n${x}^{2}-x+1-2{x}^{2}+3=4x+4$\n$-{x}^{2}-5x=0$\nx = 0 hoặc x + 5 = 0\nx = 0 hoặc x = - 5\nDo đó phương trình (2) có hai nghiệm là x = 0 và x = - 5.\nTa thấy, hai nghiệm x = 0 và x = - 5 đều thỏa mãn điều kiện của phương trình (1).\nVậy nghiệm còn lại của phương trình đã cho là x = - 5\nDo đó ta chọn phương án A."
+  },
+  "distilled_rubric": {
+   "core_concept": "Luyện tập giải các phương trình quy về phương trình bậc nhất một ẩn.",
+   "final_answer": "Đáp án A: x = - 5.",
+   "correct_option": "A",
+   "explanation": "Với x = 0 ta có:\n$\\frac{1}{0+1}-\\frac{2\\cdot {0}^{2}-m}{{0}^{3}+1}=\\frac{4}{{0}^{2}-0+1}.$\n1 - ( - m) = 4\n1 + m = 4\nm = 3\nVới m = 3 ta có phương trình: $\\frac{1}{x+1}-\\frac{2{x}^{2}-3}{{x}^{3}+1}=\\frac{4}{{x}^{2}-x+1}$ (1)\nĐiều kiện xác định: $x\\ne -1.$\nTừ (1), ta có:\n$\\frac{1}{x+1}-\\frac{2{x}^{2}-3}{\\left(x+1\\right)\\left({x}^{2}-x+1\\right)}=\\frac{4}{{x}^{2}-x+1}$\n$\\frac{{x}^{2}-x+1}{\\left(x+1\\right)\\left({x}^{2}-x+1\\right)}-\\frac{2{x}^{2}-3}{\\left(x+1\\right)\\left({x}^{2}-x+1\\right)}=\\frac{4\\left(x+1\\right)}{\\left(x+1\\right)\\left({x}^{2}-x+1\\right)}$\n${x}^{2}-x+1-\\left(2{x}^{2}-3\\right)=4\\left(x+1\\right)$\n${x}^{2}-x+1-2{x}^{2}+3=4x+4$\n$-{x}^{2}-5x=0$\nx = 0 hoặc x + 5 = 0\nx = 0 hoặc x = - 5\nDo đó phương trình (2) có hai nghiệm là x = 0 và x = - 5.\nTa thấy, hai nghiệm x = 0 và x = - 5 đều thỏa mãn điều kiện của phương trình (1).\nVậy nghiệm còn lại của phương trình đã cho là x = - 5\nDo đó ta chọn phương án A.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH02_REVIEW_Q101",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "sub_topic": "Ôn tập Chương 2",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-2.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Luyện tập sử dụng bất đẳng thức và liên hệ giữa thứ tự với phép cộng và phép nhân.",
+    "Ôn tập Chương 2"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 2. Luyện tập sử dụng bất đẳng thức và liên hệ giữa thứ tự với phép cộng và phép nhân."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hai số a, b cho a + 11 > 12 và b - 15 < -16. Khi đó:",
+   "options": {
+    "a": "a là số dương.",
+    "b": "b là số dương.",
+    "c": "a > b.",
+    "d": "a + 5 > b + 4."
+   },
+   "official_solution": "a) Đúng.\nVì a + 11 > 12 nên a + 11 + (-11) > 12 + (-11) hay a >1.\nVậy a là số dương\nb) Sai.\nCó b -15 < -16 nên b - 15 + 15 < -16 + 15 hay b < -1.\nDo đó b là số âm\nc) Đúng.\nVì a > 1 và b < -1 nên b< -1 < 1 < a và b < a.\nd) Đúng.\nVì b < a nên a + 5 > b + 5 > b + 4. Do đó a + 5 > b + 4."
+  },
+  "distilled_rubric": {
+   "core_concept": "Luyện tập sử dụng bất đẳng thức và liên hệ giữa thứ tự với phép cộng và phép nhân.",
+   "final_answer": "a) Đúng; b) Sai; c) Đúng; d) Đúng",
+   "correct_option": null,
+   "explanation": "a) Đúng.\nVì a + 11 > 12 nên a + 11 + (-11) > 12 + (-11) hay a >1.\nVậy a là số dương\nb) Sai.\nCó b -15 < -16 nên b - 15 + 15 < -16 + 15 hay b < -1.\nDo đó b là số âm\nc) Đúng.\nVì a > 1 và b < -1 nên b< -1 < 1 < a và b < a.\nd) Đúng.\nVì b < a nên a + 5 > b + 5 > b + 4. Do đó a + 5 > b + 4.",
+   "common_pitfalls": []
+  }
+ }
+]

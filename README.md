@@ -33,7 +33,7 @@ for request fields, partial failures, and stale-result handling.
 LangGraph is reserved for stateful, conditional agent orchestration such as the
 Teaching Assistant. LangChain provides prompts, tools, structured-output
 boundaries, and simple chains. Deterministic workflows remain pipelines, while
-RAG-specific loading, chunking, and Qdrant retrieval live in `retrieval/`.
+RAG-specific loading, chunking, and pgvector retrieval live in `retrieval/` (vectors are stored in the Backend Postgres, table `knowledge_chunk_embeddings`).
 
 ```text
 FastAPI
@@ -74,14 +74,14 @@ services you intend to use:
 cp .env.example .env
 ```
 
-Start the API, worker scaffold, RabbitMQ, and Qdrant:
+Start the API and the worker (RabbitMQ and Postgres/pgvector come from the Backend compose):
 
 ```bash
 docker compose up --build
 ```
 
-RabbitMQ management is available at `http://localhost:15672`, Qdrant at
-`http://localhost:6333`, and FastAPI at `http://localhost:8000`.
+RabbitMQ management is available at `http://localhost:15672` and FastAPI at
+`http://localhost:8000`.
 
 For local Python development:
 
@@ -113,7 +113,7 @@ GET http://localhost:8000/api/v1/health
 - `retrieval/`: document loading, chunking, embedding coordination, and RAG.
 - `pipelines/`: deterministic document and generation workflows.
 - `services/`: application-facing AI, document, vector, and storage operations.
-- `clients/`: thin integrations with OpenAI, Azure, Qdrant, S3, and Backend APIs.
+- `clients/`: thin integrations with OpenAI, Azure, Voyage, S3, and Backend APIs.
 - `messaging/`: RabbitMQ lifecycle, serialization, publishing, and consumption.
 - `workers/handlers/`: one handler per asynchronous job type.
 - `schemas/`: Pydantic API, queue message, and internal data contracts.

@@ -1,0 +1,392 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH11_B01_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Bài 31: Hình trụ và hình nón",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-31-hinh-tru-va-hinh-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Mô tả đường sinh, chiều cao, bán kính đáy của hình trụ; mô tả đỉnh, đường sinh, chiều cao, bán kính đáy của hình nón.",
+    "Hình trụ và hình nón"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 31: Hình trụ và hình nón. Mô tả đường sinh, chiều cao, bán kính đáy của hình trụ; mô tả đỉnh, đường sinh, chiều cao, bán kính đáy của hình nón."
+  },
+  "raw_data": {
+   "raw_problem": "Hình chữ nhật có chiều dài $8\\text{ cm},$ chiều rộng $6\\text{ cm.}$ Quay hình chữ nhật đó một vòng quanh chiều dài của nó ta được một hình trụ có chiều cao $h$ và bán kính đáy $r$\nKết luận nào sau đâylà đúng?",
+   "options": {
+    "A": "$r=8\\text{ cm}; h=6\\text{ cm}.$",
+    "B": "$r=4\\text{ cm}; h=3\\text{ cm}.$",
+    "C": "$r=3\\text{ cm}; h=4\\text{ cm}.$",
+    "D": "$r=6\\text{ cm}; h=8\\text{ cm}.$"
+   },
+   "official_solution": "Đáp án: D\n\nTa có chiều cao của hình trụ là chiều dài của hình chữ nhật. Suy ra $h=8\\text{ cm}.$\nLại có bán kính của hình trụ là chiều rộng của hình chữ nhật. Suy ra $r=6\\text{ cm}.$\nVậy ta chọn phương án D."
+  },
+  "distilled_rubric": {
+   "core_concept": "Mô tả đường sinh, chiều cao, bán kính đáy của hình trụ; mô tả đỉnh, đường sinh, chiều cao, bán kính đáy của hình nón.",
+   "final_answer": "Đáp án D: $r=6\\text{ cm}; h=8\\text{ cm}.$",
+   "correct_option": "D",
+   "explanation": "Ta có chiều cao của hình trụ là chiều dài của hình chữ nhật. Suy ra $h=8\\text{ cm}.$\nLại có bán kính của hình trụ là chiều rộng của hình chữ nhật. Suy ra $r=6\\text{ cm}.$\nVậy ta chọn phương án D.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH11_B01_Q002",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Bài 31: Hình trụ và hình nón",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-31-hinh-tru-va-hinh-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính diện tích xung quanh và thể tích của hình trụ, hình nón.",
+    "Hình trụ và hình nón"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 31: Hình trụ và hình nón. Tính diện tích xung quanh và thể tích của hình trụ, hình nón."
+  },
+  "raw_data": {
+   "raw_problem": "Gọi $h, r$ lần lượt là chiều cao và bán kính đáy của hình trụ $\\left(T\\right).$ Thể tích $V$ của hình trụ $\\left(T\\right)$ có công thức là",
+   "options": {
+    "A": "$V=\\frac{4}{3}\\pi {r}^{2}h.$",
+    "B": "$V=\\frac{2}{3}\\pi {r}^{2}h.$",
+    "C": "$V=\\pi {r}^{2}h.$",
+    "D": "$V=\\frac{1}{3}\\pi {r}^{2}h.$"
+   },
+   "official_solution": "Đáp án: C\nThể tích $V$ của hình trụ $\\left(T\\right)$ có công thức là: $V=\\pi {r}^{2}h.$\nDo đó ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính diện tích xung quanh và thể tích của hình trụ, hình nón.",
+   "final_answer": "Đáp án C: $V=\\pi {r}^{2}h.$",
+   "correct_option": "C",
+   "explanation": "Thể tích $V$ của hình trụ $\\left(T\\right)$ có công thức là: $V=\\pi {r}^{2}h.$\nDo đó ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH11_B01_Q003",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Bài 31: Hình trụ và hình nón",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-31-hinh-tru-va-hinh-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính diện tích xung quanh và thể tích của hình trụ, hình nón.",
+    "Hình trụ và hình nón"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 31: Hình trụ và hình nón. Tính diện tích xung quanh và thể tích của hình trụ, hình nón."
+  },
+  "raw_data": {
+   "raw_problem": "Gọi $l,h,r$ lần lượt là độ dài đường sinh, chiều cao và bán kính đáy của hình trụ $\\left(T\\right)$. Diện tích toàn phần ${S}_{tp}$ của hình trụ $\\left(T\\right)$ có công thức là",
+   "options": {
+    "A": "${S}_{tp}=\\pi rl+\\pi {r}^{2}.$",
+    "B": "${S}_{tp}=2\\pi rh+2\\pi {r}^{2}.$",
+    "C": "${S}_{tp}=\\pi rh+\\pi {r}^{2}.$",
+    "D": "${S}_{tp}=\\pi rl+2\\pi {r}^{2}.$"
+   },
+   "official_solution": "Đáp án: B\nDiện tích toàn phần ${S}_{tp}$ của hình trụ $\\left(T\\right)$ có công thức là: ${S}_{tp}=2\\pi rh+2\\pi {r}^{2}.$\nDo đó ta chọn phương án B."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính diện tích xung quanh và thể tích của hình trụ, hình nón.",
+   "final_answer": "Đáp án B: ${S}_{tp}=2\\pi rh+2\\pi {r}^{2}.$",
+   "correct_option": "B",
+   "explanation": "Diện tích toàn phần ${S}_{tp}$ của hình trụ $\\left(T\\right)$ có công thức là: ${S}_{tp}=2\\pi rh+2\\pi {r}^{2}.$\nDo đó ta chọn phương án B.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH11_B01_Q004",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Bài 31: Hình trụ và hình nón",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-31-hinh-tru-va-hinh-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính diện tích xung quanh và thể tích của hình trụ, hình nón.",
+    "Hình trụ và hình nón"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 31: Hình trụ và hình nón. Tính diện tích xung quanh và thể tích của hình trụ, hình nón."
+  },
+  "raw_data": {
+   "raw_problem": "Diện tích xung quanh của hình nón có bán kính đáy $r$ và chiều cao $h$ là",
+   "options": {
+    "A": "${S}_{xq}=\\pi rh.$",
+    "B": "${S}_{xq}=\\pi r\\sqrt{{r}^{2}+{h}^{2}}.$",
+    "C": "${S}_{xq}=\\frac{1}{3}\\pi {r}^{2}h.$",
+    "D": "${S}_{xq}=\\pi r\\sqrt{{r}^{2}-{h}^{2}}.$"
+   },
+   "official_solution": "Đáp án: B\nTa có: ${l}^{2}={h}^{2}+{r}^{2}$, suy ra $l=\\sqrt{{h}^{2}+{r}^{2}}.$\nDiện tích xung quanh của hình nón là: ${S}_{xq}=\\pi rl=\\pi r\\sqrt{{h}^{2}+{r}^{2}}.$\nVậy ta chọn phương án B."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính diện tích xung quanh và thể tích của hình trụ, hình nón.",
+   "final_answer": "Đáp án B: ${S}_{xq}=\\pi r\\sqrt{{r}^{2}+{h}^{2}}.$",
+   "correct_option": "B",
+   "explanation": "Ta có: ${l}^{2}={h}^{2}+{r}^{2}$, suy ra $l=\\sqrt{{h}^{2}+{r}^{2}}.$\nDiện tích xung quanh của hình nón là: ${S}_{xq}=\\pi rl=\\pi r\\sqrt{{h}^{2}+{r}^{2}}.$\nVậy ta chọn phương án B.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH11_B01_Q005",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Bài 31: Hình trụ và hình nón",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-31-hinh-tru-va-hinh-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính diện tích xung quanh và thể tích của hình trụ, hình nón.",
+    "Hình trụ và hình nón"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 31: Hình trụ và hình nón. Tính diện tích xung quanh và thể tích của hình trụ, hình nón."
+  },
+  "raw_data": {
+   "raw_problem": "Thể tích của hình nón có bán kính $r$ và chiều cao $h$ là",
+   "options": {
+    "A": "$V=\\frac{1}{3}\\pi {r}^{2}h$.",
+    "B": "$V=\\pi {r}^{2}h$.",
+    "C": "$V=\\frac{4}{3}\\pi {r}^{2}h$.",
+    "D": "$V=3\\pi {r}^{2}h$."
+   },
+   "official_solution": "Đáp án: A\nThể tích của hình nón có bán kính bán kính $r$ và chiều cao $h$ là: $V=\\frac{1}{3}\\pi {r}^{2}h$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính diện tích xung quanh và thể tích của hình trụ, hình nón.",
+   "final_answer": "Đáp án A: $V=\\frac{1}{3}\\pi {r}^{2}h$.",
+   "correct_option": "A",
+   "explanation": "Thể tích của hình nón có bán kính bán kính $r$ và chiều cao $h$ là: $V=\\frac{1}{3}\\pi {r}^{2}h$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH11_B01_Q006",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Bài 31: Hình trụ và hình nón",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-31-hinh-tru-va-hinh-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính diện tích xung quanh và thể tích của hình trụ, hình nón.",
+    "Hình trụ và hình nón"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 31: Hình trụ và hình nón. Tính diện tích xung quanh và thể tích của hình trụ, hình nón."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hình chữ nhật có chiều dài $3\\text{ cm},$ chiều rộng $2\\text{ cm}$ Quay hình chữ nhật đó một vòng quanh chiều dài của nó ta được một hình trụ có diện tích xung quanh bằng",
+   "options": {
+    "A": "$6\\pi {\\text{ cm}}^{2}.$",
+    "B": "$12{\\text{ cm}}^{2}.$",
+    "C": "$12\\pi {\\text{ cm}}^{2}.$",
+    "D": "$18\\pi {\\text{ cm}}^{2}.$"
+   },
+   "official_solution": "Đáp án: C\nTa mô tả như hình vẽ sau với $AB=3\\text{ cm},BC=2\\text{ cm}.$\n\nDiện tích xung quanh của hình trụ tạo thành là:\n${S}_{xq}=2\\pi rh=2\\pi \\cdot BC\\cdot AB=2\\pi \\cdot 2\\cdot 3=12\\pi {\\text{ (cm}}^{2}\\text{).}$\nVậy ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính diện tích xung quanh và thể tích của hình trụ, hình nón.",
+   "final_answer": "Đáp án C: $12\\pi {\\text{ cm}}^{2}.$",
+   "correct_option": "C",
+   "explanation": "Ta mô tả như hình vẽ sau với $AB=3\\text{ cm},BC=2\\text{ cm}.$\n\nDiện tích xung quanh của hình trụ tạo thành là:\n${S}_{xq}=2\\pi rh=2\\pi \\cdot BC\\cdot AB=2\\pi \\cdot 2\\cdot 3=12\\pi {\\text{ (cm}}^{2}\\text{).}$\nVậy ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH11_B01_Q007",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Bài 31: Hình trụ và hình nón",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-31-hinh-tru-va-hinh-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính diện tích xung quanh và thể tích của hình trụ, hình nón.",
+    "Hình trụ và hình nón"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 31: Hình trụ và hình nón. Tính diện tích xung quanh và thể tích của hình trụ, hình nón."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hình chữ nhật $MNPQ$ có $MN=16\\text{ cm},NP=12\\text{ cm}.$ Khi quay hình chữ nhật đã cho một vòng quanh cạnh $MN$ ta được một hình trụ có diện tích toàn phần (lấy $\\pi \\approx 3,14)$ khoảng",
+   "options": {
+    "A": "$2 813,44{\\text{ cm}}^{2}.$",
+    "B": "$1 055,04{\\text{ cm}}^{2}.$",
+    "C": "$2 110,08{\\text{ cm}}^{2}.$",
+    "D": "$1 205,76{\\text{ cm}}^{2}.$"
+   },
+   "official_solution": "Đáp án: C\n\nDiện tích toàn phần của hình trụ tạo thành là:\n${S}_{tp}=2\\pi rh+2\\pi {r}^{2}=2\\pi \\cdot NP\\cdot MN+2\\pi \\cdot N{P}^{2}=2\\pi \\cdot 12\\cdot 16+2\\pi \\cdot {12}^{2}=672\\pi \\approx 2 110,08{\\text{ (cm}}^{2}).$\nVậy ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính diện tích xung quanh và thể tích của hình trụ, hình nón.",
+   "final_answer": "Đáp án C: $2 110,08{\\text{ cm}}^{2}.$",
+   "correct_option": "C",
+   "explanation": "Diện tích toàn phần của hình trụ tạo thành là:\n${S}_{tp}=2\\pi rh+2\\pi {r}^{2}=2\\pi \\cdot NP\\cdot MN+2\\pi \\cdot N{P}^{2}=2\\pi \\cdot 12\\cdot 16+2\\pi \\cdot {12}^{2}=672\\pi \\approx 2 110,08{\\text{ (cm}}^{2}).$\nVậy ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH11_B01_Q008",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Bài 31: Hình trụ và hình nón",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-31-hinh-tru-va-hinh-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính diện tích xung quanh và thể tích của hình trụ, hình nón.",
+    "Hình trụ và hình nón"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 31: Hình trụ và hình nón. Tính diện tích xung quanh và thể tích của hình trụ, hình nón."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hình chữ nhật có chiều dài $10\\text{ cm},$ chiều rộng $7\\text{ cm}$. Quay hình chữ nhật đó một vòng quanh chiều dài của nó ta được một hình trụ có thể tích bằng",
+   "options": {
+    "A": "$700\\pi {\\text{ cm}}^{3}.$",
+    "B": "$490\\pi {\\text{ cm}}^{3}.$",
+    "C": "$980\\pi {\\text{ cm}}^{3}.$",
+    "D": "$\\frac{490\\pi }{3}{\\text{ cm}}^{3}.$"
+   },
+   "official_solution": "Đáp án: B\n\nTheo đề, ta có $AB=10\\text{ cm},BC=7\\text{ cm}.$\nThể tích của hình trụ đó là:\n$V=\\pi {r}^{2}h=\\pi \\cdot B{C}^{2}\\cdot AB=\\pi \\cdot {7}^{2}\\cdot 10=490\\pi {\\text{ (cm}}^{3}\\text{).}$\nVậy thể tích của hình trụ đó bằng $490\\pi {\\text{ cm}}^{3}.$\nDo đó ta chọn phương án B."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính diện tích xung quanh và thể tích của hình trụ, hình nón.",
+   "final_answer": "Đáp án B: $490\\pi {\\text{ cm}}^{3}.$",
+   "correct_option": "B",
+   "explanation": "Theo đề, ta có $AB=10\\text{ cm},BC=7\\text{ cm}.$\nThể tích của hình trụ đó là:\n$V=\\pi {r}^{2}h=\\pi \\cdot B{C}^{2}\\cdot AB=\\pi \\cdot {7}^{2}\\cdot 10=490\\pi {\\text{ (cm}}^{3}\\text{).}$\nVậy thể tích của hình trụ đó bằng $490\\pi {\\text{ cm}}^{3}.$\nDo đó ta chọn phương án B.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH11_B01_Q009",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Bài 31: Hình trụ và hình nón",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-31-hinh-tru-va-hinh-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính diện tích xung quanh và thể tích của hình trụ, hình nón.",
+    "Hình trụ và hình nón"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 31: Hình trụ và hình nón. Tính diện tích xung quanh và thể tích của hình trụ, hình nón."
+  },
+  "raw_data": {
+   "raw_problem": "Cho hình trụ có bán kính đáy $r=8\\text{ cm}$ và diện tích toàn phần $564\\pi {\\text{ cm}}^{2}.$ Chiều cao của hình trụ bằng",
+   "options": {
+    "A": "$27,25\\text{ cm}.$",
+    "B": "$32,25\\text{ cm}.$",
+    "C": "$70,5\\text{ cm}.$",
+    "D": "$\\text{54,5 cm}.$"
+   },
+   "official_solution": "Đáp án: A\nGọi chiều cao của hình trụ là $h\\text{ (cm).}$\nCông thức tính diện tích toàn phần của hình trụ là ${S}_{tp}=2\\pi r\\left(h+r\\right)$\nSuy ra: $2\\pi \\cdot 8\\left(h+8\\right)=564\\pi$\nNên $h+8=35,25$\nDo đó $h=27,25\\text{ (cm).}$\nVậy ta chọn phương án A."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính diện tích xung quanh và thể tích của hình trụ, hình nón.",
+   "final_answer": "Đáp án A: $27,25\\text{ cm}.$",
+   "correct_option": "A",
+   "explanation": "Gọi chiều cao của hình trụ là $h\\text{ (cm).}$\nCông thức tính diện tích toàn phần của hình trụ là ${S}_{tp}=2\\pi r\\left(h+r\\right)$\nSuy ra: $2\\pi \\cdot 8\\left(h+8\\right)=564\\pi$\nNên $h+8=35,25$\nDo đó $h=27,25\\text{ (cm).}$\nVậy ta chọn phương án A.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH11_B01_Q010",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Bài 31: Hình trụ và hình nón",
+   "difficulty_level": "Vận dụng",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-31-hinh-tru-va-hinh-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải quyết một số vấn đề thực tiễn gắn với việc tính thể tích, diện tích xung quanh của hình trụ, hình nón.",
+    "Hình trụ và hình nón"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 31: Hình trụ và hình nón. Giải quyết một số vấn đề thực tiễn gắn với việc tính thể tích, diện tích xung quanh của hình trụ, hình nón."
+  },
+  "raw_data": {
+   "raw_problem": "Một hình trụ $\\left(T\\right)$ được tạo ra khi quay hình chữ nhật $ABCD$ một vòng quanh cạnh $AB$. Biết $AC=2a\\sqrt{2}$ và $\\widehat{ACB}=45^{\\circ}.$ Thể tích $V$ của hình trụ $\\left(T\\right)$ là",
+   "options": {
+    "A": "$V=16\\pi {a}^{3}.$",
+    "B": "$V=8\\pi {a}^{3}.$",
+    "C": "$V=4\\pi {a}^{3}.$",
+    "D": "$V=12\\pi {a}^{3}.$"
+   },
+   "official_solution": "Đáp án: B\n\nVì $ABCD$ là hình chữ nhật nên $AB\\perp BC.$\nVì tam giác $ABC$ vuông tại $B$ nên:\n⦁ $AB=AC\\cdot \\sin \\widehat{ACB}=2a\\sqrt{2}\\cdot \\sin 45^{\\circ}=2a.$\n⦁ $BC=AC\\cdot \\cos \\widehat{ACB}=2a\\sqrt{2}\\cdot \\cos 45^{\\circ}=2a.$\nThể tích $V$ của hình trụ $\\left(T\\right)$ là:\n$V=\\pi {r}^{2}h=\\pi \\cdot B{C}^{2}\\cdot AB=\\pi \\cdot {\\left(2a\\right)}^{2}\\cdot 2a=8\\pi {a}^{3}.$\nVậy ta chọn phương án B."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải quyết một số vấn đề thực tiễn gắn với việc tính thể tích, diện tích xung quanh của hình trụ, hình nón.",
+   "final_answer": "Đáp án B: $V=8\\pi {a}^{3}.$",
+   "correct_option": "B",
+   "explanation": "Vì $ABCD$ là hình chữ nhật nên $AB\\perp BC.$\nVì tam giác $ABC$ vuông tại $B$ nên:\n⦁ $AB=AC\\cdot \\sin \\widehat{ACB}=2a\\sqrt{2}\\cdot \\sin 45^{\\circ}=2a.$\n⦁ $BC=AC\\cdot \\cos \\widehat{ACB}=2a\\sqrt{2}\\cdot \\cos 45^{\\circ}=2a.$\nThể tích $V$ của hình trụ $\\left(T\\right)$ là:\n$V=\\pi {r}^{2}h=\\pi \\cdot B{C}^{2}\\cdot AB=\\pi \\cdot {\\left(2a\\right)}^{2}\\cdot 2a=8\\pi {a}^{3}.$\nVậy ta chọn phương án B.",
+   "common_pitfalls": []
+  }
+ }
+]

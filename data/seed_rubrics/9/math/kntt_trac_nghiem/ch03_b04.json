@@ -1,0 +1,431 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH03_B04_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-9-bien-doi-don-gian-va-rut-gon-bieu-thuc-chua.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Thực hiện phép trục căn thức bậc hai ở mẫu.",
+    "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai. Thực hiện phép trục căn thức bậc hai ở mẫu."
+  },
+  "raw_data": {
+   "raw_problem": "Khử mẫu biểu thức $\\sqrt{\\frac{3}{7}}$ ta được",
+   "options": {
+    "A": "$\\frac{3}{7}$.",
+    "B": "$\\frac{3\\sqrt{7}}{7}$.",
+    "C": "$\\frac{3}{\\sqrt{7}}$.",
+    "D": "$\\frac{\\sqrt{21}}{7}$."
+   },
+   "official_solution": "Đáp án: D\nTa có $\\sqrt{\\frac{3}{7}}=\\frac{\\sqrt{3}}{\\sqrt{7}}=\\frac{\\sqrt{3}.\\sqrt{7}}{\\sqrt{7}.\\sqrt{7}}=\\frac{\\sqrt{27}}{7}$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Thực hiện phép trục căn thức bậc hai ở mẫu.",
+   "final_answer": "Đáp án D: $\\frac{\\sqrt{21}}{7}$.",
+   "correct_option": "D",
+   "explanation": "Ta có $\\sqrt{\\frac{3}{7}}=\\frac{\\sqrt{3}}{\\sqrt{7}}=\\frac{\\sqrt{3}.\\sqrt{7}}{\\sqrt{7}.\\sqrt{7}}=\\frac{\\sqrt{27}}{7}$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH03_B04_Q002",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-9-bien-doi-don-gian-va-rut-gon-bieu-thuc-chua.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Thực hiện phép đưa thừa số ra ngoài, đưa thừa số vào trong dấu căn bậc hai.",
+    "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai. Thực hiện phép đưa thừa số ra ngoài, đưa thừa số vào trong dấu căn bậc hai."
+  },
+  "raw_data": {
+   "raw_problem": "Đưa thừa số ra ngoài dấu căn của $\\sqrt{96}$, ta được",
+   "options": {
+    "A": "$4\\sqrt{6}$.",
+    "B": "$3\\sqrt{8}$",
+    "C": "$5\\sqrt{6}$.",
+    "D": "$3\\sqrt{10}$."
+   },
+   "official_solution": "Đáp án: A\nTa có $\\sqrt{96}=\\sqrt{16\\cdot 6}=\\sqrt{16}\\cdot \\sqrt{6}=4\\sqrt{6}$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Thực hiện phép đưa thừa số ra ngoài, đưa thừa số vào trong dấu căn bậc hai.",
+   "final_answer": "Đáp án A: $4\\sqrt{6}$.",
+   "correct_option": "A",
+   "explanation": "Ta có $\\sqrt{96}=\\sqrt{16\\cdot 6}=\\sqrt{16}\\cdot \\sqrt{6}=4\\sqrt{6}$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH03_B04_Q003",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-9-bien-doi-don-gian-va-rut-gon-bieu-thuc-chua.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Thực hiện phép đưa thừa số ra ngoài, đưa thừa số vào trong dấu căn bậc hai.",
+    "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai. Thực hiện phép đưa thừa số ra ngoài, đưa thừa số vào trong dấu căn bậc hai."
+  },
+  "raw_data": {
+   "raw_problem": "Đưa thừa số vào trong dấu căn của $3\\sqrt{11}$ ta được",
+   "options": {
+    "A": "$\\sqrt{33}$.",
+    "B": "$\\sqrt{99}$.",
+    "C": "$\\sqrt{22}$.",
+    "D": "$\\sqrt{14}$."
+   },
+   "official_solution": "Đáp án: B\nTa có $3\\sqrt{11}=\\sqrt{{3}^{2}.11}=\\sqrt{9.11}=\\sqrt{99}$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Thực hiện phép đưa thừa số ra ngoài, đưa thừa số vào trong dấu căn bậc hai.",
+   "final_answer": "Đáp án B: $\\sqrt{99}$.",
+   "correct_option": "B",
+   "explanation": "Ta có $3\\sqrt{11}=\\sqrt{{3}^{2}.11}=\\sqrt{9.11}=\\sqrt{99}$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH03_B04_Q004",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-9-bien-doi-don-gian-va-rut-gon-bieu-thuc-chua.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Thực hiện phép đưa thừa số ra ngoài, đưa thừa số vào trong dấu căn bậc hai.",
+    "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai. Thực hiện phép đưa thừa số ra ngoài, đưa thừa số vào trong dấu căn bậc hai."
+  },
+  "raw_data": {
+   "raw_problem": "Cho biểu thức $A<0, B\\ge 0$, khẳng định nào sau đây đúng?",
+   "options": {
+    "A": "$\\sqrt{{A}^{2}B}=A\\sqrt{B}$.",
+    "B": "$\\sqrt{{A}^{2}B}=-A\\sqrt{B}$.",
+    "C": "$\\sqrt{{A}^{2}B}=-B\\sqrt{A}$.",
+    "D": "$\\sqrt{{A}^{2}B}=B\\sqrt{A}$."
+   },
+   "official_solution": "Đáp án: B\nTa có $\\sqrt{{A}^{2}B}=\\sqrt{{A}^{2}}.\\sqrt{B}=\\left(A\\right)\\sqrt{B}=-A\\sqrt{B}$ (do $A<0$)."
+  },
+  "distilled_rubric": {
+   "core_concept": "Thực hiện phép đưa thừa số ra ngoài, đưa thừa số vào trong dấu căn bậc hai.",
+   "final_answer": "Đáp án B: $\\sqrt{{A}^{2}B}=-A\\sqrt{B}$.",
+   "correct_option": "B",
+   "explanation": "Ta có $\\sqrt{{A}^{2}B}=\\sqrt{{A}^{2}}.\\sqrt{B}=\\left(A\\right)\\sqrt{B}=-A\\sqrt{B}$ (do $A<0$).",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH03_B04_Q005",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-9-bien-doi-don-gian-va-rut-gon-bieu-thuc-chua.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Thực hiện phép đưa thừa số ra ngoài, đưa thừa số vào trong dấu căn bậc hai.",
+    "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai. Thực hiện phép đưa thừa số ra ngoài, đưa thừa số vào trong dấu căn bậc hai."
+  },
+  "raw_data": {
+   "raw_problem": "Chọn phát biểu sai trong các phát biểu sau:",
+   "options": {
+    "A": "Nếu a là một số dương và b là một số không âm thì $\\sqrt{{a}^{2}b}=a\\sqrt{b}$.",
+    "B": "Nếu a và b là hai số không âm thì $\\sqrt{{a}^{2}b}=a\\sqrt{b}$.",
+    "C": "Nếu hai số a,b không âm thì $a\\sqrt{b}=-\\sqrt{{a}^{2}b}$.",
+    "D": "Với các biểu thức A, B và B > 0, ta có: $\\frac{A}{\\sqrt{B}}=\\frac{A\\sqrt{B}}{B}$."
+   },
+   "official_solution": "Đáp án: C\nVới hai số a,b không âm thì $a\\sqrt{b}=\\sqrt{{a}^{2}b}$ nên khẳng định C là khẳng định sai."
+  },
+  "distilled_rubric": {
+   "core_concept": "Thực hiện phép đưa thừa số ra ngoài, đưa thừa số vào trong dấu căn bậc hai.",
+   "final_answer": "Đáp án C: Nếu hai số a,b không âm thì $a\\sqrt{b}=-\\sqrt{{a}^{2}b}$.",
+   "correct_option": "C",
+   "explanation": "Với hai số a,b không âm thì $a\\sqrt{b}=\\sqrt{{a}^{2}b}$ nên khẳng định C là khẳng định sai.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH03_B04_Q006",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-9-bien-doi-don-gian-va-rut-gon-bieu-thuc-chua.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Thực hiện phép đưa thừa số ra ngoài, đưa thừa số vào trong dấu căn bậc hai.",
+    "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai. Thực hiện phép đưa thừa số ra ngoài, đưa thừa số vào trong dấu căn bậc hai."
+  },
+  "raw_data": {
+   "raw_problem": "Giá trị của biểu thức $\\sqrt{200\\sqrt{3}-100}$ là",
+   "options": {
+    "A": "$100\\sqrt{\\sqrt{3}-1}$.",
+    "B": "$10\\sqrt{2\\sqrt{3}-1}$.",
+    "C": "$100\\sqrt{\\sqrt{3}+1}$.",
+    "D": "$10\\sqrt{2\\sqrt{3}+1}$."
+   },
+   "official_solution": "Đáp án: B\nTa có $\\sqrt{200\\sqrt{3}-100}$\n$=\\sqrt{100.2\\sqrt{3}-100}$\n$=\\sqrt{100.\\left(2\\sqrt{3}-1\\right)}$\n$=\\sqrt{100}.\\sqrt{2\\sqrt{3}-1}$\n$=10\\sqrt{2\\sqrt{3}-1}$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Thực hiện phép đưa thừa số ra ngoài, đưa thừa số vào trong dấu căn bậc hai.",
+   "final_answer": "Đáp án B: $10\\sqrt{2\\sqrt{3}-1}$.",
+   "correct_option": "B",
+   "explanation": "Ta có $\\sqrt{200\\sqrt{3}-100}$\n$=\\sqrt{100.2\\sqrt{3}-100}$\n$=\\sqrt{100.\\left(2\\sqrt{3}-1\\right)}$\n$=\\sqrt{100}.\\sqrt{2\\sqrt{3}-1}$\n$=10\\sqrt{2\\sqrt{3}-1}$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH03_B04_Q007",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-9-bien-doi-don-gian-va-rut-gon-bieu-thuc-chua.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Thực hiện phép trục căn thức bậc hai ở mẫu.",
+    "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai. Thực hiện phép trục căn thức bậc hai ở mẫu."
+  },
+  "raw_data": {
+   "raw_problem": "Trục căn thức ở mẫu của $\\frac{x+\\sqrt{5}}{\\sqrt{x}}$ ta được",
+   "options": {
+    "A": "$\\sqrt{x}+5$.",
+    "B": "$\\frac{\\sqrt{x}+\\sqrt{5}}{x}$.",
+    "C": "$\\frac{x+\\sqrt{5}}{x}$.",
+    "D": "$\\frac{\\sqrt{x}\\left(x+\\sqrt{5}\\right)}{x}$."
+   },
+   "official_solution": "Đáp án: D\nTa có $\\frac{x+\\sqrt{5}}{\\sqrt{x}}=\\frac{\\left(x+\\sqrt{5}\\right)\\sqrt{x}}{\\sqrt{x}\\cdot \\sqrt{x}}=\\frac{\\sqrt{x}\\left(x+\\sqrt{5}\\right)}{x}$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Thực hiện phép trục căn thức bậc hai ở mẫu.",
+   "final_answer": "Đáp án D: $\\frac{\\sqrt{x}\\left(x+\\sqrt{5}\\right)}{x}$.",
+   "correct_option": "D",
+   "explanation": "Ta có $\\frac{x+\\sqrt{5}}{\\sqrt{x}}=\\frac{\\left(x+\\sqrt{5}\\right)\\sqrt{x}}{\\sqrt{x}\\cdot \\sqrt{x}}=\\frac{\\sqrt{x}\\left(x+\\sqrt{5}\\right)}{x}$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH03_B04_Q008",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-9-bien-doi-don-gian-va-rut-gon-bieu-thuc-chua.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Rút gọn biểu thức chứa căn bậc hai.",
+    "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai. Rút gọn biểu thức chứa căn bậc hai."
+  },
+  "raw_data": {
+   "raw_problem": "Rút gọn biểu thức $\\sqrt{128{a}^{4}{b}^{4}}-5{b}^{2}$ ta được",
+   "options": {
+    "A": "${b}^{2}\\left(8\\sqrt{2}{a}^{2}-5\\right)$.",
+    "B": "$8\\sqrt{2}{a}^{2}-5$.",
+    "C": "${b}^{2}\\left(64\\sqrt{2}{a}^{2}-5\\right)$.",
+    "D": "$64\\sqrt{2}{a}^{2}-5$."
+   },
+   "official_solution": "Đáp án: A\nTa có $\\sqrt{128{a}^{4}{b}^{4}}-5{b}^{2}$\n$=\\sqrt{2.64{a}^{4}{b}^{4}}-5{b}^{2}$\n$=\\sqrt{2.{\\left(8{a}^{2}{b}^{2}\\right)}^{2}}-5{b}^{2}$\n$=\\sqrt{2}.\\sqrt{{\\left(8{a}^{2}{b}^{2}\\right)}^{2}}-5{b}^{2}$\n$=\\sqrt{2}.8{a}^{2}{b}^{2}-5{b}^{2}$\n$={b}^{2}\\left(8\\sqrt{2}{a}^{2}-5\\right)$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Rút gọn biểu thức chứa căn bậc hai.",
+   "final_answer": "Đáp án A: ${b}^{2}\\left(8\\sqrt{2}{a}^{2}-5\\right)$.",
+   "correct_option": "A",
+   "explanation": "Ta có $\\sqrt{128{a}^{4}{b}^{4}}-5{b}^{2}$\n$=\\sqrt{2.64{a}^{4}{b}^{4}}-5{b}^{2}$\n$=\\sqrt{2.{\\left(8{a}^{2}{b}^{2}\\right)}^{2}}-5{b}^{2}$\n$=\\sqrt{2}.\\sqrt{{\\left(8{a}^{2}{b}^{2}\\right)}^{2}}-5{b}^{2}$\n$=\\sqrt{2}.8{a}^{2}{b}^{2}-5{b}^{2}$\n$={b}^{2}\\left(8\\sqrt{2}{a}^{2}-5\\right)$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH03_B04_Q009",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-9-bien-doi-don-gian-va-rut-gon-bieu-thuc-chua.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Rút gọn biểu thức chứa căn bậc hai.",
+    "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai. Rút gọn biểu thức chứa căn bậc hai."
+  },
+  "raw_data": {
+   "raw_problem": "Giá trị của biểu thức $3\\sqrt{5}-\\sqrt{6-2\\sqrt{5}}$ là",
+   "options": {
+    "A": "$2\\sqrt{5}+1$.",
+    "B": "$2\\sqrt{5}-1$.",
+    "C": "$\\sqrt{5}-1$.",
+    "D": "$\\sqrt{5}+1$."
+   },
+   "official_solution": "Đáp án: A\nTa có $3\\sqrt{5}-\\sqrt{6-2\\sqrt{5}}$\n$=3\\sqrt{5}-\\sqrt{{1}^{2}-2.1.\\sqrt{5}+{\\left(\\sqrt{5}\\right)}^{2}}$\n$=3\\sqrt{5}-\\sqrt{{\\left(1-\\sqrt{5}\\right)}^{2}}$\n\n\n$=3\\sqrt{5}-\\left(\\sqrt{5}-1\\right)$\n$=2\\sqrt{5}+1$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Rút gọn biểu thức chứa căn bậc hai.",
+   "final_answer": "Đáp án A: $2\\sqrt{5}+1$.",
+   "correct_option": "A",
+   "explanation": "Ta có $3\\sqrt{5}-\\sqrt{6-2\\sqrt{5}}$\n$=3\\sqrt{5}-\\sqrt{{1}^{2}-2.1.\\sqrt{5}+{\\left(\\sqrt{5}\\right)}^{2}}$\n$=3\\sqrt{5}-\\sqrt{{\\left(1-\\sqrt{5}\\right)}^{2}}$\n\n\n$=3\\sqrt{5}-\\left(\\sqrt{5}-1\\right)$\n$=2\\sqrt{5}+1$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH03_B04_Q010",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+   "difficulty_level": "Vận dụng",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-9-bien-doi-don-gian-va-rut-gon-bieu-thuc-chua.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Rút gọn biểu thức chứa căn bậc hai.",
+    "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai. Rút gọn biểu thức chứa căn bậc hai."
+  },
+  "raw_data": {
+   "raw_problem": "Áp suất $P \\left({\\text{lb/ in}}^{\\text{2}}\\right)$ cần thiết để ép nước qua một ống dài $L \\left(\\text{ft}\\right)$ và đường kính d (in) với tốc độ v (ft/s) được cho bởi công thức: $P=0,00161\\cdot \\frac{{v}^{2}L}{d}$.\n(Nguồn: Engineering Problems Illustrating Mathematics, John W. Cell, năm 1943)\nBiểu thức biểu diễn của v theo P, L và d là",
+   "options": {
+    "A": "$v=\\sqrt{\\frac{Pd}{0,00161L}}$.",
+    "B": "$v=P\\sqrt{\\frac{d}{0,00161L}}$.",
+    "C": "$v=d\\sqrt{\\frac{P}{0,00161L}}$.",
+    "D": "$v=L\\sqrt{\\frac{Pd}{0,00161}}$."
+   },
+   "official_solution": "Đáp án: A\nTừ công thức $P=0,00161\\cdot \\frac{{v}^{2}L}{d}$, ta có: ${v}^{2}L=\\frac{Pd}{0,00161}$\nKhi đó ${v}^{2}=\\frac{Pd}{0,00161L}$ nên $v=\\sqrt{\\frac{Pd}{0,00161L}}$.\nVậy biểu thức biểu diễn của v theo P, L và d là $v=\\sqrt{\\frac{Pd}{0,00161L}}$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Rút gọn biểu thức chứa căn bậc hai.",
+   "final_answer": "Đáp án A: $v=\\sqrt{\\frac{Pd}{0,00161L}}$.",
+   "correct_option": "A",
+   "explanation": "Từ công thức $P=0,00161\\cdot \\frac{{v}^{2}L}{d}$, ta có: ${v}^{2}L=\\frac{Pd}{0,00161}$\nKhi đó ${v}^{2}=\\frac{Pd}{0,00161L}$ nên $v=\\sqrt{\\frac{Pd}{0,00161L}}$.\nVậy biểu thức biểu diễn của v theo P, L và d là $v=\\sqrt{\\frac{Pd}{0,00161L}}$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH03_B04_Q101",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-9-bien-doi-don-gian-va-rut-gon-bieu-thuc-chua.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Rút gọn biểu thức chứa căn bậc hai.",
+    "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai. Rút gọn biểu thức chứa căn bậc hai."
+  },
+  "raw_data": {
+   "raw_problem": "Cho biểu thức $A=\\frac{15\\sqrt{x}-19}{x+2\\sqrt{x}-3}-\\frac{3\\sqrt{x}-2}{1-\\sqrt{x}}-\\frac{2\\sqrt{x}+3}{\\sqrt{x}+3}$. Khi đó:",
+   "options": {
+    "a": "Điều kiện xác định của A là $x\\ge 0, x\\ne 1, x\\ne 9$.",
+    "b": "Rút gọn $A=\\frac{\\sqrt{x}+22}{\\sqrt{x}+3}$.",
+    "c": "Để A nhận giá trị nguyên thì $\\sqrt{x}+3\\in$ Ư(19).",
+    "d": "Không có giá trị nào của x thỏa mãn để A nguyên."
+   },
+   "official_solution": "a) Sai.\nVới mọi $x\\ge 0$, ta có điều kiện xác định của biểu thức A là:\n• $x+2\\sqrt{x}-3\\ne 0$ hay $\\left(\\sqrt{x}+3\\right)\\left(\\sqrt{x}-1\\right)\\ne 0$ suy ra $\\sqrt{x}+3\\ne 0$ (luôn đúng) và $\\sqrt{x}-1\\ne 0$.\nDo đó $x\\ne 1$.\n• $\\sqrt{x}-1\\ne 0$ suy ra $x\\ne 1$.\n• $\\sqrt{x}+3\\ne 0$ (luôn đúng với $x\\ge 0$).\nVậy điều kiện xác định của A là $x\\ge 0, x\\ne 1$.\nb) Đúng.\nVới $x\\ge 0, x\\ne 1$, ta có:\n$A=\\frac{15\\sqrt{x}-19}{x+2\\sqrt{x}-3}-\\frac{3\\sqrt{x}-2}{1-\\sqrt{x}}-\\frac{2\\sqrt{x}+3}{\\sqrt{x}+3}$\n$=\\frac{15\\sqrt{x}-19}{\\left(\\sqrt{x}+3\\right)\\left(\\sqrt{x}-1\\right)}+\\frac{\\left(3\\sqrt{x}-2\\right)\\left(\\sqrt{x}+3\\right)}{\\left(\\sqrt{x}+3\\right)\\left(\\sqrt{x}-1\\right)}$ $-\\frac{\\left(2\\sqrt{x}+3\\right)\\left(\\sqrt{x}-1\\right)}{\\left(\\sqrt{x}+3\\right)\\left(\\sqrt{x}-1\\right)}$\n$=\\frac{15\\sqrt{x}-19+3x+7\\sqrt{x}-6-2x-\\sqrt{x}+3}{\\left(\\sqrt{x}+3\\right)\\left(\\sqrt{x}-1\\right)}$\n$=\\frac{x+21\\sqrt{x}-22}{\\left(\\sqrt{x}+3\\right)\\left(\\sqrt{x}-1\\right)}$\n$=\\frac{\\left(\\sqrt{x}-1\\right)\\left(\\sqrt{x}+22\\right)}{\\left(\\sqrt{x}+3\\right)\\left(\\sqrt{x}-1\\right)}$\n$=\\frac{\\sqrt{x}+22}{\\sqrt{x}+3}$\nVậy $A=\\frac{\\sqrt{x}+22}{\\sqrt{x}+3}$ với $x\\ge 0, x\\ne 1$.\nc) Đúng.\nTa có: $A=\\frac{\\sqrt{x}+22}{\\sqrt{x}+3}=1+\\frac{19}{\\sqrt{x}+3}$ với $x\\ge 0, x\\ne 1$.\nĐể A nhận giá trị nguyên thì $\\frac{19}{\\sqrt{x}+3}$ nguyên.\nSuy ra $\\sqrt{x}+3$ là Ư(19).\nd) Sai.\nMà Ư(19) $=\\left\\{1; 19; -1; -19\\right\\}$.\nNhận thấy $\\sqrt{x}+3\\ge 3$ với $x\\ge 0, x\\ne 1$.\nSuy ra $\\sqrt{x}+3$ = 19 hay x = 256 (thỏa mãn).\nVậy x = 256 thì A nhận giá trị nguyên."
+  },
+  "distilled_rubric": {
+   "core_concept": "Rút gọn biểu thức chứa căn bậc hai.",
+   "final_answer": "a) Sai; b) Đúng; c) Đúng; d) Sai",
+   "correct_option": null,
+   "explanation": "a) Sai.\nVới mọi $x\\ge 0$, ta có điều kiện xác định của biểu thức A là:\n• $x+2\\sqrt{x}-3\\ne 0$ hay $\\left(\\sqrt{x}+3\\right)\\left(\\sqrt{x}-1\\right)\\ne 0$ suy ra $\\sqrt{x}+3\\ne 0$ (luôn đúng) và $\\sqrt{x}-1\\ne 0$.\nDo đó $x\\ne 1$.\n• $\\sqrt{x}-1\\ne 0$ suy ra $x\\ne 1$.\n• $\\sqrt{x}+3\\ne 0$ (luôn đúng với $x\\ge 0$).\nVậy điều kiện xác định của A là $x\\ge 0, x\\ne 1$.\nb) Đúng.\nVới $x\\ge 0, x\\ne 1$, ta có:\n$A=\\frac{15\\sqrt{x}-19}{x+2\\sqrt{x}-3}-\\frac{3\\sqrt{x}-2}{1-\\sqrt{x}}-\\frac{2\\sqrt{x}+3}{\\sqrt{x}+3}$\n$=\\frac{15\\sqrt{x}-19}{\\left(\\sqrt{x}+3\\right)\\left(\\sqrt{x}-1\\right)}+\\frac{\\left(3\\sqrt{x}-2\\right)\\left(\\sqrt{x}+3\\right)}{\\left(\\sqrt{x}+3\\right)\\left(\\sqrt{x}-1\\right)}$ $-\\frac{\\left(2\\sqrt{x}+3\\right)\\left(\\sqrt{x}-1\\right)}{\\left(\\sqrt{x}+3\\right)\\left(\\sqrt{x}-1\\right)}$\n$=\\frac{15\\sqrt{x}-19+3x+7\\sqrt{x}-6-2x-\\sqrt{x}+3}{\\left(\\sqrt{x}+3\\right)\\left(\\sqrt{x}-1\\right)}$\n$=\\frac{x+21\\sqrt{x}-22}{\\left(\\sqrt{x}+3\\right)\\left(\\sqrt{x}-1\\right)}$\n$=\\frac{\\left(\\sqrt{x}-1\\right)\\left(\\sqrt{x}+22\\right)}{\\left(\\sqrt{x}+3\\right)\\left(\\sqrt{x}-1\\right)}$\n$=\\frac{\\sqrt{x}+22}{\\sqrt{x}+3}$\nVậy $A=\\frac{\\sqrt{x}+22}{\\sqrt{x}+3}$ với $x\\ge 0, x\\ne 1$.\nc) Đúng.\nTa có: $A=\\frac{\\sqrt{x}+22}{\\sqrt{x}+3}=1+\\frac{19}{\\sqrt{x}+3}$ với $x\\ge 0, x\\ne 1$.\nĐể A nhận giá trị nguyên thì $\\frac{19}{\\sqrt{x}+3}$ nguyên.\nSuy ra $\\sqrt{x}+3$ là Ư(19).\nd) Sai.\nMà Ư(19) $=\\left\\{1; 19; -1; -19\\right\\}$.\nNhận thấy $\\sqrt{x}+3\\ge 3$ với $x\\ge 0, x\\ne 1$.\nSuy ra $\\sqrt{x}+3$ = 19 hay x = 256 (thỏa mãn).\nVậy x = 256 thì A nhận giá trị nguyên.",
+   "common_pitfalls": []
+  }
+ }
+]

@@ -1,0 +1,353 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH09_REVIEW_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 8: Xác suất của biến cố trong một số mô hình xác suất đơn giản",
+   "sub_topic": "Ôn tập Chương 8",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-8.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Củng cố các khái niệm phép thử, không gian mẫu, kết quả thuận lợi cho biến cố liên quan tới phép thử.",
+    "Ôn tập Chương 8"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 8. Củng cố các khái niệm phép thử, không gian mẫu, kết quả thuận lợi cho biến cố liên quan tới phép thử."
+  },
+  "raw_data": {
+   "raw_problem": "Các kết quả của phép thử nào sau đây không cùng khả năng xảy ra?",
+   "options": {
+    "A": "Gieo một con xúc xắc 2 lần.",
+    "B": "Tung một đồng xu 2 lần.",
+    "C": "Chọn ngẫu nhiên một số có 3 chữ số.",
+    "D": "Xạ thủ bắn vào một tấm bia hình tròn có các đường tròn đồng tâm."
+   },
+   "official_solution": "Đáp án: D\nKhả năng xuất hiện các mặt của 1 con xúc xắc là như nhau nên các kết quả của phép thử A là đồng khả năng.\nKhả năng xuất hiện các mặt của 1 đồng xu là như nhau nên các kết quả của phép thử B là đồng khả năng.\nKhả năng xuất hiện được chọn của các số là như nhau nên các kết quả của phép thử C là đồng khả năng.\nCác vòng tròn đồng tâm trên tấm bia có diện tích khác nhau nên các kết quả của phép thử D không đồng khả năng."
+  },
+  "distilled_rubric": {
+   "core_concept": "Củng cố các khái niệm phép thử, không gian mẫu, kết quả thuận lợi cho biến cố liên quan tới phép thử.",
+   "final_answer": "Đáp án D: Xạ thủ bắn vào một tấm bia hình tròn có các đường tròn đồng tâm.",
+   "correct_option": "D",
+   "explanation": "Khả năng xuất hiện các mặt của 1 con xúc xắc là như nhau nên các kết quả của phép thử A là đồng khả năng.\nKhả năng xuất hiện các mặt của 1 đồng xu là như nhau nên các kết quả của phép thử B là đồng khả năng.\nKhả năng xuất hiện được chọn của các số là như nhau nên các kết quả của phép thử C là đồng khả năng.\nCác vòng tròn đồng tâm trên tấm bia có diện tích khác nhau nên các kết quả của phép thử D không đồng khả năng.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH09_REVIEW_Q002",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 8: Xác suất của biến cố trong một số mô hình xác suất đơn giản",
+   "sub_topic": "Ôn tập Chương 8",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-8.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Củng cố các khái niệm phép thử, không gian mẫu, kết quả thuận lợi cho biến cố liên quan tới phép thử.",
+    "Ôn tập Chương 8"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 8. Củng cố các khái niệm phép thử, không gian mẫu, kết quả thuận lợi cho biến cố liên quan tới phép thử."
+  },
+  "raw_data": {
+   "raw_problem": "Trong một hộp có các tờ giấy giống nhau ghi các số từ 1 đến 18. Lấy ngẫu nhiên một tờ giấy trong hộp. Số phần tử của không gian mẫu của phép thử là",
+   "options": {
+    "A": "1.",
+    "B": "9.",
+    "C": "18.",
+    "D": "24."
+   },
+   "official_solution": "Đáp án: C\nKhông gian mẫu của phép thử là .\nVậy không gian mẫu của phép thử có $\\frac{18-1}{1}+1=18$ (phần tử)."
+  },
+  "distilled_rubric": {
+   "core_concept": "Củng cố các khái niệm phép thử, không gian mẫu, kết quả thuận lợi cho biến cố liên quan tới phép thử.",
+   "final_answer": "Đáp án C: 18.",
+   "correct_option": "C",
+   "explanation": "Không gian mẫu của phép thử là .\nVậy không gian mẫu của phép thử có $\\frac{18-1}{1}+1=18$ (phần tử).",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH09_REVIEW_Q003",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 8: Xác suất của biến cố trong một số mô hình xác suất đơn giản",
+   "sub_topic": "Ôn tập Chương 8",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-8.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Ôn tập các khái niệm phép thử, không gian mẫu, kết quả thuận lợi cho biến cố liên quan đến phép thử.",
+    "Ôn tập Chương 8"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 8. Ôn tập các khái niệm phép thử, không gian mẫu, kết quả thuận lợi cho biến cố liên quan đến phép thử."
+  },
+  "raw_data": {
+   "raw_problem": "Chọn ngẫu nhiên một số tự nhiên có 3 chữ số. Số kết quả thuận lợi cho biến cố “Số được chọn chia hết cho 10” là",
+   "options": {
+    "A": "900.",
+    "B": "90.",
+    "C": "9.",
+    "D": "5."
+   },
+   "official_solution": "Đáp án: B\nCác kết quả thuận lợi cho biến cố là $100 ; 110 ; 120 ; \\ldots ; 980 ; 990.$\nSố kết quả thuận lợi cho biến cố là $\\frac{990-100}{10}+1=90$ (kết quả)."
+  },
+  "distilled_rubric": {
+   "core_concept": "Ôn tập các khái niệm phép thử, không gian mẫu, kết quả thuận lợi cho biến cố liên quan đến phép thử.",
+   "final_answer": "Đáp án B: 90.",
+   "correct_option": "B",
+   "explanation": "Các kết quả thuận lợi cho biến cố là $100 ; 110 ; 120 ; \\ldots ; 980 ; 990.$\nSố kết quả thuận lợi cho biến cố là $\\frac{990-100}{10}+1=90$ (kết quả).",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH09_REVIEW_Q004",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 8: Xác suất của biến cố trong một số mô hình xác suất đơn giản",
+   "sub_topic": "Ôn tập Chương 8",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-8.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Ôn tập các khái niệm phép thử, không gian mẫu, kết quả thuận lợi cho biến cố liên quan đến phép thử.",
+    "Ôn tập Chương 8"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 8. Ôn tập các khái niệm phép thử, không gian mẫu, kết quả thuận lợi cho biến cố liên quan đến phép thử."
+  },
+  "raw_data": {
+   "raw_problem": "Một hộp chứa 4 quả cầu trắng và 6 quả cầu xanh có kích thước và khối lượng như nhau. Lấy ngẫu nhiên 3 quả cầu từ trong hộp. Hoạt động nào sau đây không phải là biến cố của phép thử trên?",
+   "options": {
+    "A": "Ba quả cầu lấy ra cùng màu với nhau.",
+    "B": "Ba quả cầu lấy ra có ít nhất một quả màu trắng.",
+    "C": "Ba quả cầu lấy ra gồm có ba màu.",
+    "D": "Ba quả cầu lấy ra có nhiều nhất hai quả cầu màu xanh."
+   },
+   "official_solution": "Đáp án: C\nCác quả cầu trong hộp chỉ có hai màu trắng và xanh nên không thể xảy ra trường hợp lấy được ba quả cầu có ba màu."
+  },
+  "distilled_rubric": {
+   "core_concept": "Ôn tập các khái niệm phép thử, không gian mẫu, kết quả thuận lợi cho biến cố liên quan đến phép thử.",
+   "final_answer": "Đáp án C: Ba quả cầu lấy ra gồm có ba màu.",
+   "correct_option": "C",
+   "explanation": "Các quả cầu trong hộp chỉ có hai màu trắng và xanh nên không thể xảy ra trường hợp lấy được ba quả cầu có ba màu.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH09_REVIEW_Q005",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 8: Xác suất của biến cố trong một số mô hình xác suất đơn giản",
+   "sub_topic": "Ôn tập Chương 8",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-8.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Củng cố các khái niệm phép thử, không gian mẫu, kết quả thuận lợi cho biến cố liên quan tới phép thử.",
+    "Ôn tập Chương 8"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 8. Củng cố các khái niệm phép thử, không gian mẫu, kết quả thuận lợi cho biến cố liên quan tới phép thử."
+  },
+  "raw_data": {
+   "raw_problem": "Bạn An viết lên bảng một số tự nhiên có 2 chữ số và nhỏ hơn 50. Số kết quả thuận lợi của biến cố “Số được viết là số tròn chục” là",
+   "options": {
+    "A": "10.",
+    "B": "15.",
+    "C": "20.",
+    "D": "30."
+   },
+   "official_solution": "Đáp án: C\nKhông gian mẫu của phép thử là\nKhông gian mẫu của phép thử có $\\frac{50-10}{1}+1=41$ (phần tử).\nCác kết quả thuận lợi cho biến cố là $10 ; 20 ; 30 ; 40; 50.$\nDo đó có 5 kết quả thuận lợi cho biến cố."
+  },
+  "distilled_rubric": {
+   "core_concept": "Củng cố các khái niệm phép thử, không gian mẫu, kết quả thuận lợi cho biến cố liên quan tới phép thử.",
+   "final_answer": "Đáp án C: 20.",
+   "correct_option": "C",
+   "explanation": "Không gian mẫu của phép thử là\nKhông gian mẫu của phép thử có $\\frac{50-10}{1}+1=41$ (phần tử).\nCác kết quả thuận lợi cho biến cố là $10 ; 20 ; 30 ; 40; 50.$\nDo đó có 5 kết quả thuận lợi cho biến cố.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH09_REVIEW_Q006",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 8: Xác suất của biến cố trong một số mô hình xác suất đơn giản",
+   "sub_topic": "Ôn tập Chương 8",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-8.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Rèn luyện kĩ năng mô tả không gian mẫu và tính xác suất của biến cố.",
+    "Ôn tập Chương 8"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 8. Rèn luyện kĩ năng mô tả không gian mẫu và tính xác suất của biến cố."
+  },
+  "raw_data": {
+   "raw_problem": "Lấy ngẫu nhiên hai viên bi từ một thùng có 4 bi xanh, 5 bi đỏ và 6 bi vàng. Số phần tử của không gian mẫu là",
+   "options": {
+    "A": "30.",
+    "B": "17.",
+    "C": "105.",
+    "D": "210."
+   },
+   "official_solution": "Đáp án: C\nTổng số bi trong thùng là $4+5+6=15$ (viên bi).\nSố cách chọn ngẫu nhiên 1 viên bi là 15 cách chọn.\nSố cách chọn ngẫu nhiên viên bi còn lại là 14 cách chọn.\nSuy ra số cách lấy ngẫu nhiên hai viên bi từ thùng là $15\\cdot 14=210$ (cách).\nTuy nhiên mỗi cách chọn đã bị tính 2 lần.\nDo đó số phần tử của không gian mẫu là: $\\frac{210}{2}=105$ (phần tử)."
+  },
+  "distilled_rubric": {
+   "core_concept": "Rèn luyện kĩ năng mô tả không gian mẫu và tính xác suất của biến cố.",
+   "final_answer": "Đáp án C: 105.",
+   "correct_option": "C",
+   "explanation": "Tổng số bi trong thùng là $4+5+6=15$ (viên bi).\nSố cách chọn ngẫu nhiên 1 viên bi là 15 cách chọn.\nSố cách chọn ngẫu nhiên viên bi còn lại là 14 cách chọn.\nSuy ra số cách lấy ngẫu nhiên hai viên bi từ thùng là $15\\cdot 14=210$ (cách).\nTuy nhiên mỗi cách chọn đã bị tính 2 lần.\nDo đó số phần tử của không gian mẫu là: $\\frac{210}{2}=105$ (phần tử).",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH09_REVIEW_Q007",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 8: Xác suất của biến cố trong một số mô hình xác suất đơn giản",
+   "sub_topic": "Ôn tập Chương 8",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-8.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Rèn luyện kĩ năng mô tả không gian mẫu và tính xác suất của biến cố.",
+    "Ôn tập Chương 8"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 8. Rèn luyện kĩ năng mô tả không gian mẫu và tính xác suất của biến cố."
+  },
+  "raw_data": {
+   "raw_problem": "Một xạ thủ bắn vào một tấm bia được chia thành các ô bằng nhau đánh số từ 1 đến 10. Xác suất để xạ thủ bắn được điểm tốt (từ 8 đến 10 điểm) là",
+   "options": {
+    "A": "$\\frac{3}{10}$.",
+    "B": "$\\frac{5}{10}$.",
+    "C": "$\\frac{8}{10}$.",
+    "D": "$\\frac{9}{10}$."
+   },
+   "official_solution": "Đáp án: A\nKhông gian mẫu của phép thử là\nKhông gian mẫu của phép thử có 10 phần tử.\nVì các ô trên tấm bảng bằng nhau nên các kết quả của phép thử có cùng khả năng xảy ra.\nCó 3 kết quả thuận lợi cho phép thử là 8; 9; 10.\nVậy xác suất để xạ thủ bắn được điểm tốt là $P=\\frac{3}{10}.$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Rèn luyện kĩ năng mô tả không gian mẫu và tính xác suất của biến cố.",
+   "final_answer": "Đáp án A: $\\frac{3}{10}$.",
+   "correct_option": "A",
+   "explanation": "Không gian mẫu của phép thử là\nKhông gian mẫu của phép thử có 10 phần tử.\nVì các ô trên tấm bảng bằng nhau nên các kết quả của phép thử có cùng khả năng xảy ra.\nCó 3 kết quả thuận lợi cho phép thử là 8; 9; 10.\nVậy xác suất để xạ thủ bắn được điểm tốt là $P=\\frac{3}{10}.$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH09_REVIEW_Q008",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 8: Xác suất của biến cố trong một số mô hình xác suất đơn giản",
+   "sub_topic": "Ôn tập Chương 8",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-8.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Ôn tập kĩ năng mô tả không gian mẫu và tính xác suất của biến cố.",
+    "Ôn tập Chương 8"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 8. Ôn tập kĩ năng mô tả không gian mẫu và tính xác suất của biến cố."
+  },
+  "raw_data": {
+   "raw_problem": "Một lô hàng có 1000 sản phẩm, trong đó có 50 sản phẩm không đạt yêu cầu. Lấy ngẫu nhiên từ lô hàng đó 1 sản phẩm. Xác suất để sản phẩm lấy ra là sản phẩm tốt là",
+   "options": {
+    "A": "0,94.",
+    "B": "0,95.",
+    "C": "0,96.",
+    "D": "0,97."
+   },
+   "official_solution": ""
+  },
+  "distilled_rubric": {
+   "core_concept": "Ôn tập kĩ năng mô tả không gian mẫu và tính xác suất của biến cố.",
+   "final_answer": "Đáp án B: 0,95.",
+   "correct_option": "B",
+   "explanation": null,
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH09_REVIEW_Q010",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 8: Xác suất của biến cố trong một số mô hình xác suất đơn giản",
+   "sub_topic": "Ôn tập Chương 8",
+   "difficulty_level": "Vận dụng",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-8.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Ôn tập kĩ năng mô tả không gian mẫu và tính xác suất của biến cố.",
+    "Ôn tập Chương 8"
+   ],
+   "embedding_text": "Môn: Toán 9. Ôn tập Chương 8. Ôn tập kĩ năng mô tả không gian mẫu và tính xác suất của biến cố."
+  },
+  "raw_data": {
+   "raw_problem": "Chọn ngẫu nhiên một số tự nhiên có 3 chữ số. Gọi $A$ là biến cố “Số tự nhiên được chọn gồm 3 chữ số $3 ; 4 ; 5$ ”. Xác suất của biến cố $A$ là",
+   "options": {
+    "A": "$\\frac{1}{900}$.",
+    "B": "$\\frac{2}{300}$.",
+    "C": "$\\frac{2}{333}$.",
+    "D": "$\\frac{1}{999}$."
+   },
+   "official_solution": "Đáp án: B\nKhông gian mẫu của phép thử là\nKhông gian mẫu của phép thử có $\\frac{999-100}{1}+1=900$ (phần tử).\nKhả năng được chọn của các số là như nhau nên các kết quả của phép thử là đồng khả năng.\nSố kết quả thuận lợi cho biến cố $A$ là số các số tự nhiên có 3 chữ số khác nhau được tạo thành từ 3 chữ số $3 ; 4 ; 5$.\nCó 6 kết quả thuận lợi cho biến cố A là $345 ; 354 ; 435 ; 453 ; 543 ; 534.$\nVậy xác suất xảy ra biến cố $P\\left(A\\right)=\\frac{6}{900}=\\frac{2}{300}.$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Ôn tập kĩ năng mô tả không gian mẫu và tính xác suất của biến cố.",
+   "final_answer": "Đáp án B: $\\frac{2}{300}$.",
+   "correct_option": "B",
+   "explanation": "Không gian mẫu của phép thử là\nKhông gian mẫu của phép thử có $\\frac{999-100}{1}+1=900$ (phần tử).\nKhả năng được chọn của các số là như nhau nên các kết quả của phép thử là đồng khả năng.\nSố kết quả thuận lợi cho biến cố $A$ là số các số tự nhiên có 3 chữ số khác nhau được tạo thành từ 3 chữ số $3 ; 4 ; 5$.\nCó 6 kết quả thuận lợi cho biến cố A là $345 ; 354 ; 435 ; 453 ; 543 ; 534.$\nVậy xác suất xảy ra biến cố $P\\left(A\\right)=\\frac{6}{900}=\\frac{2}{300}.$",
+   "common_pitfalls": []
+  }
+ }
+]

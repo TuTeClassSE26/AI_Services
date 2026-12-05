@@ -1,0 +1,353 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B04_Q002",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 20: Định lí Viète và ứng dụng",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-20-dinh-li-viete-va-ung-dung.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng.",
+    "Định lí Viète và ứng dụng"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 20: Định lí Viète và ứng dụng. Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng."
+  },
+  "raw_data": {
+   "raw_problem": "Cho phương trình $a{x}^{2}+bx+c=0 \\left(a\\ne 0\\right)$ Nếu $a+b+c=0$ thì nghiệm của phương trình là",
+   "options": {
+    "A": "${x}_{1}=1; {x}_{2}=\\frac{-c}{a}.$",
+    "B": "${x}_{1}=1; {x}_{2}=\\frac{c}{a}.$",
+    "C": "${x}_{1}=-1; {x}_{2}=\\frac{c}{a}.$",
+    "D": "${x}_{1}=-1; {x}_{2}=\\frac{-c}{a}.$"
+   },
+   "official_solution": "Đáp án: B\nXét phương trình $a{x}^{2}+bx+c=0 \\left(a\\ne 0\\right)$.\nNếu $a+b+c=0$ thì phương trình có một nghiệm là ${x}_{1}=1$, còn nghiệm kia là ${x}_{2}=\\frac{c}{a}.$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng.",
+   "final_answer": "Đáp án B: ${x}_{1}=1; {x}_{2}=\\frac{c}{a}.$",
+   "correct_option": "B",
+   "explanation": "Xét phương trình $a{x}^{2}+bx+c=0 \\left(a\\ne 0\\right)$.\nNếu $a+b+c=0$ thì phương trình có một nghiệm là ${x}_{1}=1$, còn nghiệm kia là ${x}_{2}=\\frac{c}{a}.$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B04_Q003",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 20: Định lí Viète và ứng dụng",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-20-dinh-li-viete-va-ung-dung.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng.",
+    "Định lí Viète và ứng dụng"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 20: Định lí Viète và ứng dụng. Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng."
+  },
+  "raw_data": {
+   "raw_problem": "Cho phương trình $a{x}^{2}+bx+c=0 \\left(a\\ne 0\\right)$ Nếu $a-b+c=0$ thì nghiệm của phương trình là",
+   "options": {
+    "A": "${x}_{1}=1; {x}_{2}=\\frac{-c}{a}.$",
+    "B": "${x}_{1}=-1; {x}_{2}=\\frac{c}{a}.$",
+    "C": "${x}_{1}=-1; {x}_{2}=\\frac{-c}{a}.$",
+    "D": "${x}_{1}=1; {x}_{2}=\\frac{c}{a}.$"
+   },
+   "official_solution": "Đáp án: C\nXét phương trình $a{x}^{2}+bx+c=0 \\left(a\\ne 0\\right)$.\nNếu $a-b+c=0$ thì phương trình có một nghiệm là ${x}_{1}=-1$, còn nghiệm kia là ${x}_{2}=-\\frac{c}{a}.$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng.",
+   "final_answer": "Đáp án C: ${x}_{1}=-1; {x}_{2}=\\frac{-c}{a}.$",
+   "correct_option": "C",
+   "explanation": "Xét phương trình $a{x}^{2}+bx+c=0 \\left(a\\ne 0\\right)$.\nNếu $a-b+c=0$ thì phương trình có một nghiệm là ${x}_{1}=-1$, còn nghiệm kia là ${x}_{2}=-\\frac{c}{a}.$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B04_Q004",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 20: Định lí Viète và ứng dụng",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-20-dinh-li-viete-va-ung-dung.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải thích định lí Viète.",
+    "Định lí Viète và ứng dụng"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 20: Định lí Viète và ứng dụng. Giải thích định lí Viète."
+  },
+  "raw_data": {
+   "raw_problem": "Hai số ${x}_{1}; {x}_{2}$ có tổng là $S$ và tích là $P$ (điều kiện ${S}^{2}-4P\\ge 0$). Khi đó ${x}_{1}; {x}_{2}$ là nghiệm của phương trình nào sau đây?",
+   "options": {
+    "A": "${x}^{2}+Sx+P=0.$",
+    "B": "${x}^{2}-Sx+P=0.$",
+    "C": "${x}^{2}+Sx-P=0.$",
+    "D": "${x}^{2}-Sx-P=0.$"
+   },
+   "official_solution": "Đáp án: B\nNếu hai số có tổng bằng $S$ và tích bằng $P$ thì hai số đó là hai nghiệm của phương trình bậc hai ${x}^{2}-Sx+P=0.$\nĐiều kiện để có hai số đó là ${S}^{2}-4P\\ge 0$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải thích định lí Viète.",
+   "final_answer": "Đáp án B: ${x}^{2}-Sx+P=0.$",
+   "correct_option": "B",
+   "explanation": "Nếu hai số có tổng bằng $S$ và tích bằng $P$ thì hai số đó là hai nghiệm của phương trình bậc hai ${x}^{2}-Sx+P=0.$\nĐiều kiện để có hai số đó là ${S}^{2}-4P\\ge 0$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B04_Q005",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 20: Định lí Viète và ứng dụng",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-20-dinh-li-viete-va-ung-dung.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải thích định lí Viète.",
+    "Định lí Viète và ứng dụng"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 20: Định lí Viète và ứng dụng. Giải thích định lí Viète."
+  },
+  "raw_data": {
+   "raw_problem": "Gọi ${x}_{1}; {x}_{2}$ là hai nghiệm của phương trình ${x}^{2}-3x+2=0$ khi đó ta có",
+   "options": {
+    "A": "${x}_{1}+{x}_{2}=3; {x}_{1}{x}_{2}=2.$",
+    "B": "${x}_{1}+{x}_{2}=-3; {x}_{1}{x}_{2}=2.$",
+    "C": "${x}_{1}+{x}_{2}=3; {x}_{1}{x}_{2}=-2.$",
+    "D": "${x}_{1}+{x}_{2}=-3; {x}_{1}{x}_{2}=-2.$"
+   },
+   "official_solution": "Đáp án: A\nTheo định lí Viète, ta có: ${x}_{1}+{x}_{2}=3; {x}_{1}{x}_{2}=2.$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải thích định lí Viète.",
+   "final_answer": "Đáp án A: ${x}_{1}+{x}_{2}=3; {x}_{1}{x}_{2}=2.$",
+   "correct_option": "A",
+   "explanation": "Theo định lí Viète, ta có: ${x}_{1}+{x}_{2}=3; {x}_{1}{x}_{2}=2.$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B04_Q006",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 20: Định lí Viète và ứng dụng",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-20-dinh-li-viete-va-ung-dung.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng.",
+    "Định lí Viète và ứng dụng"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 20: Định lí Viète và ứng dụng. Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng."
+  },
+  "raw_data": {
+   "raw_problem": "Nghiệm của phương trình ${x}^{2}-3x+2=0$ là",
+   "options": {
+    "A": "${x}_{1}=1; {x}_{2}=2.$",
+    "B": "${x}_{1}=-1; {x}_{2}=2.$",
+    "C": "${x}_{1}=1; {x}_{2}=-2.$",
+    "D": "${x}_{1}=-1; {x}_{2}=-2.$"
+   },
+   "official_solution": "Đáp án: A\nPhương trình ${x}^{2}-3x+2=0$ có $a=1 ; b=-3 ; c=2$.\nTa có $a+b+c=1+\\left(-3\\right)+2=0$ nên phương trình đã cho có hai nghiệm: ${x}_{1}=1; {x}_{2}=2.$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng.",
+   "final_answer": "Đáp án A: ${x}_{1}=1; {x}_{2}=2.$",
+   "correct_option": "A",
+   "explanation": "Phương trình ${x}^{2}-3x+2=0$ có $a=1 ; b=-3 ; c=2$.\nTa có $a+b+c=1+\\left(-3\\right)+2=0$ nên phương trình đã cho có hai nghiệm: ${x}_{1}=1; {x}_{2}=2.$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B04_Q007",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 20: Định lí Viète và ứng dụng",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-20-dinh-li-viete-va-ung-dung.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng.",
+    "Định lí Viète và ứng dụng"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 20: Định lí Viète và ứng dụng. Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng."
+  },
+  "raw_data": {
+   "raw_problem": "Phương trình $\\sqrt{2}{x}^{2}+x-\\sqrt{2}+1=0$ có nghiệm là bao nhiêu?",
+   "options": {
+    "A": "${x}_{1}=-1; {x}_{2}=\\frac{\\sqrt{2}-1}{\\sqrt{2}}.$",
+    "B": "${x}_{1}=1; {x}_{2}=\\frac{-\\sqrt{2}-1}{\\sqrt{2}}.$",
+    "C": "${x}_{1}=-1; {x}_{2}=\\frac{-\\sqrt{2}+1}{\\sqrt{2}}.$",
+    "D": "${x}_{1}=1; {x}_{2}=\\frac{\\sqrt{2}+1}{\\sqrt{2}}.$"
+   },
+   "official_solution": "Đáp án: A\nPhương trình $\\sqrt{2}{x}^{2}+x-\\sqrt{2}+1=0$ có $a=\\sqrt{2} ; b=1 ; c=-\\sqrt{2}+1$.\nTa có $a-b+c=\\sqrt{2}-1+\\left(-\\sqrt{2}+1\\right)=0$ nên phương trình có hai nghiệm: ${x}_{1}=-1; {x}_{2}=\\frac{\\sqrt{2}-1}{\\sqrt{2}}.$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng.",
+   "final_answer": "Đáp án A: ${x}_{1}=-1; {x}_{2}=\\frac{\\sqrt{2}-1}{\\sqrt{2}}.$",
+   "correct_option": "A",
+   "explanation": "Phương trình $\\sqrt{2}{x}^{2}+x-\\sqrt{2}+1=0$ có $a=\\sqrt{2} ; b=1 ; c=-\\sqrt{2}+1$.\nTa có $a-b+c=\\sqrt{2}-1+\\left(-\\sqrt{2}+1\\right)=0$ nên phương trình có hai nghiệm: ${x}_{1}=-1; {x}_{2}=\\frac{\\sqrt{2}-1}{\\sqrt{2}}.$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B04_Q008",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 20: Định lí Viète và ứng dụng",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-20-dinh-li-viete-va-ung-dung.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải thích định lí Viète.",
+    "Định lí Viète và ứng dụng"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 20: Định lí Viète và ứng dụng. Giải thích định lí Viète."
+  },
+  "raw_data": {
+   "raw_problem": "Hai số có $S={x}_{1}+{x}_{2}=-6; P={x}_{1}{x}_{2}=-8$ là nghiệm của phương trình nào?",
+   "options": {
+    "A": "${x}^{2}+6x-8=0.$",
+    "B": "${x}^{2}-6x-8=0.$",
+    "C": "${x}^{2}+6x+8=0.$",
+    "D": "$-{x}^{2}+6x-8=0.$"
+   },
+   "official_solution": "Đáp án: A\nXét điều kiện để có hai số đó là ${\\left(-6\\right)}^{2}-4\\cdot \\left(-8\\right)=78>0$ (thỏa mãn).\nVậy hai số có $S={x}_{1}+{x}_{2}=-6; P={x}_{1}{x}_{2}=-8$ là nghiệm của phương trình ${x}^{2}+6x-8=0.$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải thích định lí Viète.",
+   "final_answer": "Đáp án A: ${x}^{2}+6x-8=0.$",
+   "correct_option": "A",
+   "explanation": "Xét điều kiện để có hai số đó là ${\\left(-6\\right)}^{2}-4\\cdot \\left(-8\\right)=78>0$ (thỏa mãn).\nVậy hai số có $S={x}_{1}+{x}_{2}=-6; P={x}_{1}{x}_{2}=-8$ là nghiệm của phương trình ${x}^{2}+6x-8=0.$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B04_Q009",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 20: Định lí Viète và ứng dụng",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-20-dinh-li-viete-va-ung-dung.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải thích định lí Viète.",
+    "Định lí Viète và ứng dụng"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 20: Định lí Viète và ứng dụng. Giải thích định lí Viète."
+  },
+  "raw_data": {
+   "raw_problem": "Phương trình nào đưới đây có hai nghiệm $3+\\sqrt{2}$ và $3-\\sqrt{2}$",
+   "options": {
+    "A": "${x}^{2}+6x+7=0.$",
+    "B": "${x}^{2}-6x+7=0.$",
+    "C": "${x}^{2}-7x+6=0.$",
+    "D": "${x}^{2}+7x+6=0.$"
+   },
+   "official_solution": "Đáp án: B\nTổng của hai nghiệm là $3+\\sqrt{2}+3-\\sqrt{2}=6$ và tích của hai nghiệm là $\\left(3+\\sqrt{2}\\right)\\left(3-\\sqrt{2}\\right)=9-2=7.$\nDo đó $3+\\sqrt{2}$ và $3-\\sqrt{2}$ là nghiệm của phương trình ${x}^{2}-6x+7=0.$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải thích định lí Viète.",
+   "final_answer": "Đáp án B: ${x}^{2}-6x+7=0.$",
+   "correct_option": "B",
+   "explanation": "Tổng của hai nghiệm là $3+\\sqrt{2}+3-\\sqrt{2}=6$ và tích của hai nghiệm là $\\left(3+\\sqrt{2}\\right)\\left(3-\\sqrt{2}\\right)=9-2=7.$\nDo đó $3+\\sqrt{2}$ và $3-\\sqrt{2}$ là nghiệm của phương trình ${x}^{2}-6x+7=0.$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH07_B04_Q101",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 20: Định lí Viète và ứng dụng",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-20-dinh-li-viete-va-ung-dung.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải thích định lí Viète.",
+    "Định lí Viète và ứng dụng"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 20: Định lí Viète và ứng dụng. Giải thích định lí Viète."
+  },
+  "raw_data": {
+   "raw_problem": "Cho phương trình x2 - 2(m + 1)x + 4m - 1 = 0 (1) với m là tham số. Khi đó:",
+   "options": {
+    "a": "Phương trình luôn có hai nghiệm phân biệt với mọi m.",
+    "b": "Theo định lí Viète, có: $\\left\\{\\begin{array}{l}{x}_{1}+{x}_{2}=-2(m+1)\\\\{x}_{1}{x}_{2}=4m-1\\end{array}\\right.$.",
+    "c": "Chỉ với m = 1 thì phương trình (1) có hai nghiệm x1; x2 thỏa mãn ${x}_{1}^{2}+{x}_{2}^{2}=10$.",
+    "d": "Hệ thức liên hệ giữa x1; x2 không phụ thuộc vào m là 2x1 + 2x2 - x1x2 = 5."
+   },
+   "official_solution": "Đáp án đúng là: a) Đúng. b) Sai. c) Sai. d) Đúng.\na) Đúng.\nNhận thấy phương trình (1) có biệt thức là $\\Delta '={[-(m+1)]}^{2}-4m+1={m}^{2}-2m+2$.\nTa có: $\\Delta '={m}^{2}-2m+2={(m-1)}^{2}+1\\ge 1$ với mọi m.\nVậy phương trình luôn có hai nghiệm phân biệt với mọi m.\nb) Sai.\nÁp dụng định lí Viète, ta có: $\\left\\{\\begin{array}{l}{x}_{1}+{x}_{2}=2(m+1)\\\\{x}_{1}{x}_{2}=4m-1\\end{array}\\right.$.\nc) Sai.\nTheo đề, ta có: ${x}_{1}^{2}+{x}_{2}^{2}=10$\n${x}_{1}^{2}+{x}_{2}^{2}+2{x}_{1}{x}_{2}-2{x}_{1}{x}_{2}=10$\n(x1 + x2)2 - 2x1x2 = 10\n4(m + 1)2 - 2(4m - 1) = 10\n4m2 + 8m + 4 - 8m + 2 - 10 = 0\n4m2 - 4 = 0\nm2 = 1\nm = 1 hoặc m = -1 (thỏa mãn).\nVậy m = 1 và m = -1 là giá trị cần tìm.\nd) Đúng.\nTừ hệ thức Viète ta được: $\\left\\{\\begin{array}{l}{x}_{1}+{x}_{2}=2(m+1)\\\\{x}_{1}{x}_{2}=4m-1\\end{array}\\right.$\nTa có: x1 + x2 = 2(m + 1) hay x1 + x2 = 2m + 2 suy ra 2m = x1 + x2 - 2 (*)\nThay (*) vào x1x2 = 4m -1, ta được: x1x2 = 2(x1 + x2 - 2) - 1 suy ra 2x1 + 2x2 - x1x2 = 5.\nVậy biểu thức 2x1 + 2x2 - x1x2 = 5 luôn đúng với mọi m."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải thích định lí Viète.",
+   "final_answer": "a) Đúng; b) Sai; c) Sai; d) Đúng",
+   "correct_option": null,
+   "explanation": "a) Đúng.\nNhận thấy phương trình (1) có biệt thức là $\\Delta '={[-(m+1)]}^{2}-4m+1={m}^{2}-2m+2$.\nTa có: $\\Delta '={m}^{2}-2m+2={(m-1)}^{2}+1\\ge 1$ với mọi m.\nVậy phương trình luôn có hai nghiệm phân biệt với mọi m.\nb) Sai.\nÁp dụng định lí Viète, ta có: $\\left\\{\\begin{array}{l}{x}_{1}+{x}_{2}=2(m+1)\\\\{x}_{1}{x}_{2}=4m-1\\end{array}\\right.$.\nc) Sai.\nTheo đề, ta có: ${x}_{1}^{2}+{x}_{2}^{2}=10$\n${x}_{1}^{2}+{x}_{2}^{2}+2{x}_{1}{x}_{2}-2{x}_{1}{x}_{2}=10$\n(x1 + x2)2 - 2x1x2 = 10\n4(m + 1)2 - 2(4m - 1) = 10\n4m2 + 8m + 4 - 8m + 2 - 10 = 0\n4m2 - 4 = 0\nm2 = 1\nm = 1 hoặc m = -1 (thỏa mãn).\nVậy m = 1 và m = -1 là giá trị cần tìm.\nd) Đúng.\nTừ hệ thức Viète ta được: $\\left\\{\\begin{array}{l}{x}_{1}+{x}_{2}=2(m+1)\\\\{x}_{1}{x}_{2}=4m-1\\end{array}\\right.$\nTa có: x1 + x2 = 2(m + 1) hay x1 + x2 = 2m + 2 suy ra 2m = x1 + x2 - 2 (*)\nThay (*) vào x1x2 = 4m -1, ta được: x1x2 = 2(x1 + x2 - 2) - 1 suy ra 2x1 + 2x2 - x1x2 = 5.\nVậy biểu thức 2x1 + 2x2 - x1x2 = 5 luôn đúng với mọi m.",
+   "common_pitfalls": []
+  }
+ }
+]

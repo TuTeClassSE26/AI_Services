@@ -1,0 +1,353 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B02_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 14: Cung và dây của một đường tròn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-14-cung-va-day-cua-mot-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết cung, dây cung, đường kính của đường tròn và quen hệ giữa độ dài dây và đường kính.",
+    "Cung và dây của một đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 14: Cung và dây của một đường tròn. Nhận biết cung, dây cung, đường kính của đường tròn và quen hệ giữa độ dài dây và đường kính."
+  },
+  "raw_data": {
+   "raw_problem": "Cho đường tròn $\\left(O\\right)$ đường kính AB và dây CD không đi qua tâm. Khẳng định nào sau đây là đúng?",
+   "options": {
+    "A": "$AB<CD.$",
+    "B": "$AB>CD.$",
+    "C": "$AB=CD.$",
+    "D": "$AB\\ge CD.$"
+   },
+   "official_solution": "Đáp án: B\nTa có trong một đường tròn, đường kính là dây cung lớn nhất.\nTrong đường tròn $\\left(O\\right)$ đường kính AB và dây CD không đi qua tâm nên $AB>CD.$\nVậy ta chọn phương án B."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết cung, dây cung, đường kính của đường tròn và quen hệ giữa độ dài dây và đường kính.",
+   "final_answer": "Đáp án B: $AB>CD.$",
+   "correct_option": "B",
+   "explanation": "Ta có trong một đường tròn, đường kính là dây cung lớn nhất.\nTrong đường tròn $\\left(O\\right)$ đường kính AB và dây CD không đi qua tâm nên $AB>CD.$\nVậy ta chọn phương án B.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B02_Q003",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 14: Cung và dây của một đường tròn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-14-cung-va-day-cua-mot-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết góc ở tâm, cung bị chắn.",
+    "Cung và dây của một đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 14: Cung và dây của một đường tròn. Nhận biết góc ở tâm, cung bị chắn."
+  },
+  "raw_data": {
+   "raw_problem": "Góc ở tâm là góc",
+   "options": {
+    "A": "có hai cạnh là hai đường kính của đường tròn.",
+    "B": "có đỉnh nằm trên đường tròn.",
+    "C": "có đỉnh trùng với tâm đường tròn.",
+    "D": "có đỉnh nằm trên bán kính của đường tròn."
+   },
+   "official_solution": "Đáp án: C\nGóc ở tâm là góc có đỉnh trùng với tâm của đường tròn.\nDo đó ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết góc ở tâm, cung bị chắn.",
+   "final_answer": "Đáp án C: có đỉnh trùng với tâm đường tròn.",
+   "correct_option": "C",
+   "explanation": "Góc ở tâm là góc có đỉnh trùng với tâm của đường tròn.\nDo đó ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B02_Q004",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 14: Cung và dây của một đường tròn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-14-cung-va-day-cua-mot-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết và xác định số đo của một cung.",
+    "Cung và dây của một đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 14: Cung và dây của một đường tròn. Nhận biết và xác định số đo của một cung."
+  },
+  "raw_data": {
+   "raw_problem": "Trong một đường tròn, số đo cung nhỏ bằng",
+   "options": {
+    "A": "số đo của góc ở tâm chắn cung đó.",
+    "B": "số đo của nửa đường tròn.",
+    "C": "nửa số đo của góc ở tâm chắn cung lớn.",
+    "D": "hai lần số đo của góc ở tâm chắn cung lớn."
+   },
+   "official_solution": "Đáp án: A\nTrong một đường tròn, số đo cung nhỏ bằng số đo của góc ở tâm chắn cung đó.\nDo đó ta chọn phương án A."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết và xác định số đo của một cung.",
+   "final_answer": "Đáp án A: số đo của góc ở tâm chắn cung đó.",
+   "correct_option": "A",
+   "explanation": "Trong một đường tròn, số đo cung nhỏ bằng số đo của góc ở tâm chắn cung đó.\nDo đó ta chọn phương án A.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B02_Q005",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 14: Cung và dây của một đường tròn",
+   "difficulty_level": "Nhận biết",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-14-cung-va-day-cua-mot-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết và xác định số đo của một cung.",
+    "Cung và dây của một đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 14: Cung và dây của một đường tròn. Nhận biết và xác định số đo của một cung."
+  },
+  "raw_data": {
+   "raw_problem": "Trong một đường tròn, số đo cung lớn bằng",
+   "options": {
+    "A": "số đo cung nhỏ.",
+    "B": "số đo của nửa đường tròn.",
+    "C": "hiệu giữa $360^{\\circ}$ và số đo của cung nhỏ (có chung hai mút với cung lớn).",
+    "D": "tổng giữa $360^{\\circ}$ và số đo của cung nhỏ (có chung hai mút với cung lớn)."
+   },
+   "official_solution": "Đáp án: C\nTrong một đường tròn, số đo cung lớn bằng hiệu giữa $360^{\\circ}$ và số đo của cung nhỏ có chung hai mút.\nDo đó ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết và xác định số đo của một cung.",
+   "final_answer": "Đáp án C: hiệu giữa $360^{\\circ}$ và số đo của cung nhỏ (có chung hai mút với cung lớn).",
+   "correct_option": "C",
+   "explanation": "Trong một đường tròn, số đo cung lớn bằng hiệu giữa $360^{\\circ}$ và số đo của cung nhỏ có chung hai mút.\nDo đó ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B02_Q006",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 14: Cung và dây của một đường tròn",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-14-cung-va-day-cua-mot-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết góc ở tâm, cung bị chắn.",
+    "Cung và dây của một đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 14: Cung và dây của một đường tròn. Nhận biết góc ở tâm, cung bị chắn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho đường tròn $\\left(O\\right)$ đi qua hai điểm A, B . Biết $\\widehat{AOB}=100^{\\circ}$ thì số đo của cung lớn là",
+   "options": {
+    "A": "$50^{\\circ}$.",
+    "B": "$80^{\\circ}$.",
+    "C": "$100^{\\circ}$",
+    "D": "$260^{\\circ}$"
+   },
+   "official_solution": "Đáp án: D\n\nTa có số đo cung lớn AB là $360^{\\circ}-\\widehat{AOB}=360^{\\circ}-100^{\\circ}=260^{\\circ}.$"
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết góc ở tâm, cung bị chắn.",
+   "final_answer": "Đáp án D: $260^{\\circ}$",
+   "correct_option": "D",
+   "explanation": "Ta có số đo cung lớn AB là $360^{\\circ}-\\widehat{AOB}=360^{\\circ}-100^{\\circ}=260^{\\circ}.$",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B02_Q007",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 14: Cung và dây của một đường tròn",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-14-cung-va-day-cua-mot-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết cung, dây cung, đường kính của đường tròn và quen hệ giữa độ dài dây và đường kính.",
+    "Cung và dây của một đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 14: Cung và dây của một đường tròn. Nhận biết cung, dây cung, đường kính của đường tròn và quen hệ giữa độ dài dây và đường kính."
+  },
+  "raw_data": {
+   "raw_problem": "Cho đường tròn $\\left(O\\right)$ có bán kính $R=5\\text{ cm}.$ Khoảng cách từ tâm đến dây AB là 3cm. Độ dài dây AB bằng",
+   "options": {
+    "A": "4 cm",
+    "B": "6 cm",
+    "C": "8 cm",
+    "D": "12 cm"
+   },
+   "official_solution": "Đáp án đúng là: C\n\nKẻ $OH\\perp AB$ tại H\nVì khoảng cách từ tâm đến dây AB là 3 cm nên ta có\nÁp dụng định lí Pythagore cho tam giác OHB vuông tại H ta được: $O{H}^{2}+H{B}^{2}=O{B}^{2}.$\nSuy ra $H{B}^{2}=O{B}^{2}-O{H}^{2}={R}^{2}-O{H}^{2}={5}^{2}-{3}^{2}=16$. Do đó $HB=4\\text{ (cm).}$\nTam giác OAB cân tại O (do $OA=OB=R$) có OH là đường cao nên cũng là đường trung tuyến của tam giác. Do đó H là trung điểm AB\nSuy ra $AB=2\\cdot HB=2\\cdot 4=8\\text{ (cm).}$\nVậy ta chọn phương án B."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết cung, dây cung, đường kính của đường tròn và quen hệ giữa độ dài dây và đường kính.",
+   "final_answer": "Đáp án C: 8 cm",
+   "correct_option": "C",
+   "explanation": "Kẻ $OH\\perp AB$ tại H\nVì khoảng cách từ tâm đến dây AB là 3 cm nên ta có\nÁp dụng định lí Pythagore cho tam giác OHB vuông tại H ta được: $O{H}^{2}+H{B}^{2}=O{B}^{2}.$\nSuy ra $H{B}^{2}=O{B}^{2}-O{H}^{2}={R}^{2}-O{H}^{2}={5}^{2}-{3}^{2}=16$. Do đó $HB=4\\text{ (cm).}$\nTam giác OAB cân tại O (do $OA=OB=R$) có OH là đường cao nên cũng là đường trung tuyến của tam giác. Do đó H là trung điểm AB\nSuy ra $AB=2\\cdot HB=2\\cdot 4=8\\text{ (cm).}$\nVậy ta chọn phương án B.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B02_Q008",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 14: Cung và dây của một đường tròn",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-14-cung-va-day-cua-mot-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết góc ở tâm, cung bị chắn.",
+    "Cung và dây của một đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 14: Cung và dây của một đường tròn. Nhận biết góc ở tâm, cung bị chắn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho đường tròn $\\left(O;R\\right)$ và dây cung $MN=R\\sqrt{3}.$ Kẻ $OI\\perp MN$ tại I. Số đo cung nhỏ MNbằng",
+   "options": {
+    "A": "$90^{\\circ}.$",
+    "B": "$145^{\\circ}.$",
+    "C": "$120^{\\circ}.$",
+    "D": "$150^{\\circ}.$"
+   },
+   "official_solution": "Đáp án: C\n\nTam giác OMN cân tại O (do $OM=ON=R$) có $OI$ là đường cao nên $OI$ cũng là đường trung tuyến.Do đó I là trung điểm MN. Vì vậy $IN=\\frac{MN}{2}=\\frac{R\\sqrt{3}}{2}.$\nVì tam giác OIN vuông tại I nên $\\sin \\widehat{ION}=\\frac{IN}{ON}=\\frac{\\frac{R\\sqrt{3}}{2}}{R}=\\frac{\\sqrt{3}}{2}.$ Suy ra $\\widehat{ION}=60^{\\circ}.$\nTam giác OMN cân tại O (do $OM=ON=R$) có $OI$ là đường cao nên $OI$ cũng là đường phân giác của tam giác. Do đó $\\widehat{MON}=2\\cdot \\widehat{ION}=2\\cdot 60^{\\circ}=120^{\\circ}.$\nVì vậy $\\text{sđ}\\overset{\\frown}{MN}=\\widehat{MON}=120^{\\circ}.$\nVậy ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết góc ở tâm, cung bị chắn.",
+   "final_answer": "Đáp án C: $120^{\\circ}.$",
+   "correct_option": "C",
+   "explanation": "Tam giác OMN cân tại O (do $OM=ON=R$) có $OI$ là đường cao nên $OI$ cũng là đường trung tuyến.Do đó I là trung điểm MN. Vì vậy $IN=\\frac{MN}{2}=\\frac{R\\sqrt{3}}{2}.$\nVì tam giác OIN vuông tại I nên $\\sin \\widehat{ION}=\\frac{IN}{ON}=\\frac{\\frac{R\\sqrt{3}}{2}}{R}=\\frac{\\sqrt{3}}{2}.$ Suy ra $\\widehat{ION}=60^{\\circ}.$\nTam giác OMN cân tại O (do $OM=ON=R$) có $OI$ là đường cao nên $OI$ cũng là đường phân giác của tam giác. Do đó $\\widehat{MON}=2\\cdot \\widehat{ION}=2\\cdot 60^{\\circ}=120^{\\circ}.$\nVì vậy $\\text{sđ}\\overset{\\frown}{MN}=\\widehat{MON}=120^{\\circ}.$\nVậy ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B02_Q009",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 14: Cung và dây của một đường tròn",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-14-cung-va-day-cua-mot-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết và xác định số đo của một cung.",
+    "Cung và dây của một đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 14: Cung và dây của một đường tròn. Nhận biết và xác định số đo của một cung."
+  },
+  "raw_data": {
+   "raw_problem": "Cho tam giác ABC cân tại A. Vẽ đường tròn tâm O đường kính BC Đường tròn $\\left(O\\right)$ cắt $AB,AC$ lần lượt tại $I,K.$ Biết $\\widehat{BAC}=40^{\\circ}.$ Số đo của cung nhỏ IK bằng",
+   "options": {
+    "A": "$30^{\\circ}.$",
+    "B": "$40^{\\circ}.$",
+    "C": "$60^{\\circ}.$",
+    "D": "$100^{\\circ}.$"
+   },
+   "official_solution": "Đáp án: D\n\nVì tam giác ABC cân tại A nên $\\widehat{ABC}=\\widehat{ACB}.$\nTam giác ABC có: $\\widehat{BAC}+\\widehat{ABC}+\\widehat{ACB}=180^{\\circ}$ (định lí tổng ba góc của một tam giác)\nSuy ra $2\\widehat{ACB}=180^{\\circ}-\\widehat{BAC}=180^{\\circ}-40^{\\circ}=140^{\\circ}.$\nDo đó $\\widehat{ACB}=70^{\\circ}.$ Vì vậy $\\widehat{ABC}=\\widehat{ACB}=70^{\\circ}.$\nVì tam giác OBI cân tại O (do $OI=OB$) nên $\\widehat{IBO}=\\widehat{BIO}=70^{\\circ}.$\nTam giác OBI có: $\\widehat{BOI}+\\widehat{IBO}+\\widehat{BIO}=180^{\\circ}$ (định lí tổng ba góc của một tam giác)\nSuy ra $\\widehat{BOI}=180^{\\circ}-\\left(\\widehat{IBO}+\\widehat{BIO}\\right)=180^{\\circ}-\\left(70^{\\circ}+70^{\\circ}\\right)=40^{\\circ}.$\nThực hiện tương tự, ta thu được $\\widehat{COK}=40^{\\circ}.$\nĐường tròn $\\left(O\\right)$ có BC là đường kính hay ba điểm B, O , C thằng hàng, đo đó $\\widehat{BOC}=180^{\\circ}$ nên $\\widehat{BOI}+\\widehat{IOK}+\\widehat{COK}=180^{\\circ}$\nSuy ra $\\widehat{IOK}=180^{\\circ}-\\left(\\widehat{BOI}+\\widehat{COK}\\right)=180^{\\circ}-\\left(40^{\\circ}+40^{\\circ}\\right)=100^{\\circ}.$\nVậy $\\text{sđ}\\overset{\\frown}{IK}=\\widehat{IOK}=100^{\\circ}.$\nDo đó ta chọn phương án D."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết và xác định số đo của một cung.",
+   "final_answer": "Đáp án D: $100^{\\circ}.$",
+   "correct_option": "D",
+   "explanation": "Vì tam giác ABC cân tại A nên $\\widehat{ABC}=\\widehat{ACB}.$\nTam giác ABC có: $\\widehat{BAC}+\\widehat{ABC}+\\widehat{ACB}=180^{\\circ}$ (định lí tổng ba góc của một tam giác)\nSuy ra $2\\widehat{ACB}=180^{\\circ}-\\widehat{BAC}=180^{\\circ}-40^{\\circ}=140^{\\circ}.$\nDo đó $\\widehat{ACB}=70^{\\circ}.$ Vì vậy $\\widehat{ABC}=\\widehat{ACB}=70^{\\circ}.$\nVì tam giác OBI cân tại O (do $OI=OB$) nên $\\widehat{IBO}=\\widehat{BIO}=70^{\\circ}.$\nTam giác OBI có: $\\widehat{BOI}+\\widehat{IBO}+\\widehat{BIO}=180^{\\circ}$ (định lí tổng ba góc của một tam giác)\nSuy ra $\\widehat{BOI}=180^{\\circ}-\\left(\\widehat{IBO}+\\widehat{BIO}\\right)=180^{\\circ}-\\left(70^{\\circ}+70^{\\circ}\\right)=40^{\\circ}.$\nThực hiện tương tự, ta thu được $\\widehat{COK}=40^{\\circ}.$\nĐường tròn $\\left(O\\right)$ có BC là đường kính hay ba điểm B, O , C thằng hàng, đo đó $\\widehat{BOC}=180^{\\circ}$ nên $\\widehat{BOI}+\\widehat{IOK}+\\widehat{COK}=180^{\\circ}$\nSuy ra $\\widehat{IOK}=180^{\\circ}-\\left(\\widehat{BOI}+\\widehat{COK}\\right)=180^{\\circ}-\\left(40^{\\circ}+40^{\\circ}\\right)=100^{\\circ}.$\nVậy $\\text{sđ}\\overset{\\frown}{IK}=\\widehat{IOK}=100^{\\circ}.$\nDo đó ta chọn phương án D.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH05_B02_Q010",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 14: Cung và dây của một đường tròn",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-14-cung-va-day-cua-mot-duong-tron.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết cung, dây cung, đường kính của đường tròn và quen hệ giữa độ dài dây và đường kính.",
+    "Cung và dây của một đường tròn"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 14: Cung và dây của một đường tròn. Nhận biết cung, dây cung, đường kính của đường tròn và quen hệ giữa độ dài dây và đường kính."
+  },
+  "raw_data": {
+   "raw_problem": "Cho đường tròn $\\left(O ;R\\right)$ có hai dây $AB,CD$ vuông góc với nhau tại M. Giả sử $AB=16\\text{ cm},CD=12\\text{ cm},MC=2\\text{ cm}.$ Kẻ $OH\\perp AB$ tại H, $OK\\perp CD$ tại K. Khi đó diện tích tứ giác $OHMK$ bằng",
+   "options": {
+    "A": "$2+\\sqrt{11}{\\text{ cm}}^{2}.$",
+    "B": "$4+2\\sqrt{11}{\\text{ cm}}^{2}.$",
+    "C": "$8\\sqrt{11}{\\text{ cm}}^{2}.$",
+    "D": "$4\\sqrt{11}{\\text{ cm}}^{2}.$"
+   },
+   "official_solution": "Đáp án: C\n\nTam giác $OAB$ cân tại O (do $OA=OB=R)$ có OH là đường cao nên OH cũng là đường trung tuyến của tam giác. Do đó H là trung điểm AB.\nVì vậy $HA=HB=\\frac{AB}{2}=\\frac{16}{2}=8\\text{ (cm).}$\nChứng minh tương tự, ta được $KC=KD=\\frac{CD}{2}=\\frac{12}{2}=6\\text{ (cm).}$\nTa có $KC=KM+MC.$ Suy ra $KM=KC-MC=6-2=4\\text{ (cm).}$\nTứ giác $OHMK$ có: $\\widehat{OKM}=\\widehat{KMH}=\\widehat{OHM}=90^{\\circ}$ nên tứ giác $OHMK$ là hình chữ nhật.\nDo đó $OH=KM=4\\text{ (cm).}$\nÁp dụng định lí Pythagore cho tam giác OHB vuông tại H ta được:\n$O{B}^{2}=O{H}^{2}+H{B}^{2}={4}^{2}+{8}^{2}=80$. Suy ra $R=OB=4\\sqrt{5}\\text{ (cm).}$\nÁp dụng định lí Pythagore cho tam giác OKD vuông tại K ta được: $O{D}^{2}=O{K}^{2}+K{D}^{2}.$\nSuy ra $O{K}^{2}=O{D}^{2}-K{D}^{2}={R}^{2}-K{D}^{2}={\\left(4\\sqrt{5}\\right)}^{2}-{6}^{2}=44$\nDo đó $OK=2\\sqrt{11}\\text{ (cm).}$\nVậy diện tích hình chữ nhật $OHMK$ là: $S=KM\\cdot OK=4\\cdot 2\\sqrt{11}=8\\sqrt{11}{\\text{ (cm}}^{2}\\text{).}$\nDo đó ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết cung, dây cung, đường kính của đường tròn và quen hệ giữa độ dài dây và đường kính.",
+   "final_answer": "Đáp án C: $8\\sqrt{11}{\\text{ cm}}^{2}.$",
+   "correct_option": "C",
+   "explanation": "Tam giác $OAB$ cân tại O (do $OA=OB=R)$ có OH là đường cao nên OH cũng là đường trung tuyến của tam giác. Do đó H là trung điểm AB.\nVì vậy $HA=HB=\\frac{AB}{2}=\\frac{16}{2}=8\\text{ (cm).}$\nChứng minh tương tự, ta được $KC=KD=\\frac{CD}{2}=\\frac{12}{2}=6\\text{ (cm).}$\nTa có $KC=KM+MC.$ Suy ra $KM=KC-MC=6-2=4\\text{ (cm).}$\nTứ giác $OHMK$ có: $\\widehat{OKM}=\\widehat{KMH}=\\widehat{OHM}=90^{\\circ}$ nên tứ giác $OHMK$ là hình chữ nhật.\nDo đó $OH=KM=4\\text{ (cm).}$\nÁp dụng định lí Pythagore cho tam giác OHB vuông tại H ta được:\n$O{B}^{2}=O{H}^{2}+H{B}^{2}={4}^{2}+{8}^{2}=80$. Suy ra $R=OB=4\\sqrt{5}\\text{ (cm).}$\nÁp dụng định lí Pythagore cho tam giác OKD vuông tại K ta được: $O{D}^{2}=O{K}^{2}+K{D}^{2}.$\nSuy ra $O{K}^{2}=O{D}^{2}-K{D}^{2}={R}^{2}-K{D}^{2}={\\left(4\\sqrt{5}\\right)}^{2}-{6}^{2}=44$\nDo đó $OK=2\\sqrt{11}\\text{ (cm).}$\nVậy diện tích hình chữ nhật $OHMK$ là: $S=KM\\cdot OK=4\\cdot 2\\sqrt{11}=8\\sqrt{11}{\\text{ (cm}}^{2}\\text{).}$\nDo đó ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ }
+]

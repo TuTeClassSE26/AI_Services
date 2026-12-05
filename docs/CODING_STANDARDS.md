@@ -18,7 +18,7 @@ agents/       LangGraph cho workflow có nhánh/trạng thái
 chains/       LangChain prompt → LLM, không cần graph
 pipelines/    Workflow xác định (exam import, summarization…)
 services/     Use case; stage implement Protocol, không import SDK provider
-clients/      OpenAI, Azure, Qdrant, S3, Backend HTTP
+clients/      OpenAI, Azure, Voyage, S3, Backend HTTP
 messaging/    RabbitMQ serialize / publish / consume / retry / DLQ
 workers/      Handler theo job type; compose pipeline ở worker root
 schemas/      Pydantic contract (API, queue, model trung gian)
@@ -60,7 +60,7 @@ khi ingest. Provider embedding cũng phải được inject từ composition roo
 
 ### Dependency injection
 
-Azure, OpenAI, Qdrant, S3, RabbitMQ được tạo ở composition root (`app/worker.py` / `WorkerRuntime`) rồi **inject** vào pipeline và handler. Cấm `AzureDocumentClient()` / `OpenAI()` bên trong stage. HTTP dùng FastAPI `Depends` khi có route; worker dùng constructor injection.
+Azure, OpenAI, Voyage, S3, RabbitMQ được tạo ở composition root (`app/worker.py` / `WorkerRuntime`) rồi **inject** vào pipeline và handler. Cấm `AzureDocumentClient()` / `OpenAI()` bên trong stage. HTTP dùng FastAPI `Depends` khi có route; worker dùng constructor injection.
 
 ---
 

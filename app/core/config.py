@@ -36,10 +36,6 @@ class Settings(BaseSettings):
     exam_import_ocr_provider: Literal["mathpix", "azure"] = "mathpix"
     exam_import_llm_allow_answer_extraction: bool = False
 
-    qdrant_url: str = "http://localhost:6333"
-    qdrant_api_key: str | None = None
-    qdrant_collection_documents: str = "tuteclass_documents"
-
     aws_access_key_id: str | None = None
     aws_secret_access_key: str | None = None
     aws_session_token: str | None = None

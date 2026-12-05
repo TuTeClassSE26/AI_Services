@@ -346,7 +346,7 @@ Khởi động hạ tầng local:
 
 ```powershell
 Copy-Item .env.example .env
-docker compose up --build rabbitmq qdrant
+docker compose up --build   # RabbitMQ + Postgres chạy từ compose của BackEnd
 ```
 
 `docker-compose.yml` đọc `.env.example` làm mặc định và `.env` làm override nếu

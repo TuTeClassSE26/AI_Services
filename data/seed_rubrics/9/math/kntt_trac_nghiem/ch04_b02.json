@@ -1,0 +1,197 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH04_B02_Q006",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "sub_topic": "Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-12-mot-so-he-thuc-giua-canh-goc-trong-tam.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải thích một số hệ thức giữa cạnh và góc trong tam giác vuông.",
+    "Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng. Giải thích một số hệ thức giữa cạnh và góc trong tam giác vuông."
+  },
+  "raw_data": {
+   "raw_problem": "Cho tam giác ABC vuông tại A có $AC=10\\text{ cm}, \\widehat{C}=30^{\\circ}.$ Độ dài cạnh AB bằng",
+   "options": {
+    "A": "$\\frac{5\\sqrt{3}}{3}$ (cm).",
+    "B": "$\\frac{10\\sqrt{3}}{3}$ (cm).",
+    "C": "$5\\sqrt{3}$ (cm).",
+    "D": "$10\\sqrt{3}$ (cm)."
+   },
+   "official_solution": "Đáp án: B\n\nVì tam giác ABC vuông tại A nên $AB=AC.\\tan C=10.\\tan 30^{\\circ}=\\frac{10\\sqrt{3}}{3}$ (cm).\nDo đó ta chọn phương án B."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải thích một số hệ thức giữa cạnh và góc trong tam giác vuông.",
+   "final_answer": "Đáp án B: $\\frac{10\\sqrt{3}}{3}$ (cm).",
+   "correct_option": "B",
+   "explanation": "Vì tam giác ABC vuông tại A nên $AB=AC.\\tan C=10.\\tan 30^{\\circ}=\\frac{10\\sqrt{3}}{3}$ (cm).\nDo đó ta chọn phương án B.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH04_B02_Q007",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "sub_topic": "Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-12-mot-so-he-thuc-giua-canh-goc-trong-tam.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải thích một số hệ thức giữa cạnh và góc trong tam giác vuông.",
+    "Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng. Giải thích một số hệ thức giữa cạnh và góc trong tam giác vuông."
+  },
+  "raw_data": {
+   "raw_problem": "Cho tam giác ABC vuông tại A có $AC=20\\text{ cm}, \\widehat{C }=60^{\\circ}.$ Độ dài cạnh BCbằng",
+   "options": {
+    "A": "40 (cm).",
+    "B": "$40\\sqrt{3}$ (cm).",
+    "C": "$20\\sqrt{3}$ (cm).",
+    "D": "20 (cm)."
+   },
+   "official_solution": "Đáp án: A\n\nVì tam giác ABC vuông tại A nên $AC=BC.\\cos C.$\nSuy ra $BC=\\frac{AC}{\\cos C}=\\frac{20}{\\cos 60^{\\circ}}=40$ (cm).\nVậy ta chọn phương án A."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải thích một số hệ thức giữa cạnh và góc trong tam giác vuông.",
+   "final_answer": "Đáp án A: 40 (cm).",
+   "correct_option": "A",
+   "explanation": "Vì tam giác ABC vuông tại A nên $AC=BC.\\cos C.$\nSuy ra $BC=\\frac{AC}{\\cos C}=\\frac{20}{\\cos 60^{\\circ}}=40$ (cm).\nVậy ta chọn phương án A.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH04_B02_Q008",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "sub_topic": "Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-12-mot-so-he-thuc-giua-canh-goc-trong-tam.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải tam giác vuông.",
+    "Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng. Giải tam giác vuông."
+  },
+  "raw_data": {
+   "raw_problem": "Cho tam giác ABC vuông tại A có $BC=12\\text{ cm}, \\widehat{B}=40^{\\circ}.$ Kết quả nào sau đây là đúng?",
+   "options": {
+    "A": "$AC\\approx 9,19\\text{ cm}; \\widehat{C }=50^{\\circ}.$",
+    "B": "$AC\\approx 7,71\\text{ cm}; \\widehat{C }=50^{\\circ}.$",
+    "C": "$AC\\approx 9,1\\text{ cm}; \\widehat{C }=50^{\\circ}.$",
+    "D": "$AC\\approx 7,8\\text{ cm}; \\widehat{C }=50^{\\circ}.$"
+   },
+   "official_solution": "Đáp án: B\n\nVì tam giác ABC vuông tại A nên $AC=BC.\\sin B=12.\\sin 40^{\\circ}\\approx 7,71$ (cm).\nTam giác ABC vuông tại A nên $\\widehat{B}+\\widehat{C}=90^{\\circ}$ (tổng hai góc nhọn của tam giác vuông).\nSuy ra $\\widehat{C}=90^{\\circ}-\\widehat{B}=90^{\\circ}-40^{\\circ}=50^{\\circ}.$\nVậy ta chọn phương án B."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải tam giác vuông.",
+   "final_answer": "Đáp án B: $AC\\approx 7,71\\text{ cm}; \\widehat{C }=50^{\\circ}.$",
+   "correct_option": "B",
+   "explanation": "Vì tam giác ABC vuông tại A nên $AC=BC.\\sin B=12.\\sin 40^{\\circ}\\approx 7,71$ (cm).\nTam giác ABC vuông tại A nên $\\widehat{B}+\\widehat{C}=90^{\\circ}$ (tổng hai góc nhọn của tam giác vuông).\nSuy ra $\\widehat{C}=90^{\\circ}-\\widehat{B}=90^{\\circ}-40^{\\circ}=50^{\\circ}.$\nVậy ta chọn phương án B.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH04_B02_Q009",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "sub_topic": "Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng",
+   "difficulty_level": "Thông hiểu",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-12-mot-so-he-thuc-giua-canh-goc-trong-tam.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải tam giác vuông.",
+    "Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng. Giải tam giác vuông."
+  },
+  "raw_data": {
+   "raw_problem": "Cho tam giác ABC vuông tại A có $AC=16\\text{ cm}, \\sin B=\\frac{3}{5}.$ Kết quả nào sau đây là sai?",
+   "options": {
+    "A": "$\\cos C=\\frac{3}{5}.$",
+    "B": "$\\cos B=\\frac{4}{5}.$",
+    "C": "$BC=26,6$ cm.",
+    "D": "$AB=21,3$ cm."
+   },
+   "official_solution": "Đáp án: C\n\nXét tam giác ABC vuông tại A, có:\n⦁ $\\widehat{B }+\\widehat{C }=90^{\\circ}$ nên $\\cos C=\\sin B=\\frac{3}{5}.$ Do đó phương án A là khẳng định đúng.\n⦁ $\\sin B=\\frac{AC}{BC}.$ Suy ra $BC=\\frac{AC}{\\sin B}=\\frac{16}{\\frac{3}{5}}=\\frac{80}{3}\\approx 26,7$ (cm). Do đó phương án C là khẳng định sai.\n⦁ $B{C}^{2}=A{B}^{2}+A{C}^{2}$ (theo định lí Pythagore)\nSuy ra $A{B}^{2}=B{C}^{2}-A{C}^{2}={\\left(\\frac{80}{3}\\right)}^{2}-{16}^{2}=\\frac{4096}{9}.$ Do đó $AB=\\frac{64}{3}\\approx 21,3$ (cm).\nNhư vậy phương án D là khẳng định đúng.\n⦁ $\\cos B=\\frac{AB}{BC}=\\frac{\\frac{64}{3}}{\\frac{80}{3}}=\\frac{4}{5}.$ Do đó phương án B là khẳng định đúng.\nVậy ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải tam giác vuông.",
+   "final_answer": "Đáp án C: $BC=26,6$ cm.",
+   "correct_option": "C",
+   "explanation": "Xét tam giác ABC vuông tại A, có:\n⦁ $\\widehat{B }+\\widehat{C }=90^{\\circ}$ nên $\\cos C=\\sin B=\\frac{3}{5}.$ Do đó phương án A là khẳng định đúng.\n⦁ $\\sin B=\\frac{AC}{BC}.$ Suy ra $BC=\\frac{AC}{\\sin B}=\\frac{16}{\\frac{3}{5}}=\\frac{80}{3}\\approx 26,7$ (cm). Do đó phương án C là khẳng định sai.\n⦁ $B{C}^{2}=A{B}^{2}+A{C}^{2}$ (theo định lí Pythagore)\nSuy ra $A{B}^{2}=B{C}^{2}-A{C}^{2}={\\left(\\frac{80}{3}\\right)}^{2}-{16}^{2}=\\frac{4096}{9}.$ Do đó $AB=\\frac{64}{3}\\approx 21,3$ (cm).\nNhư vậy phương án D là khẳng định đúng.\n⦁ $\\cos B=\\frac{AB}{BC}=\\frac{\\frac{64}{3}}{\\frac{80}{3}}=\\frac{4}{5}.$ Do đó phương án B là khẳng định đúng.\nVậy ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_KNTT_TN_CH04_B02_Q010",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "sub_topic": "Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng",
+   "difficulty_level": "Vận dụng",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-12-mot-so-he-thuc-giua-canh-goc-trong-tam.jsp",
+   "source_provider": "VietJack"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải quyết một số vấn đề thực tế gắn với tỉ số lượng giác của góc nhọn.",
+    "Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng. Giải quyết một số vấn đề thực tế gắn với tỉ số lượng giác của góc nhọn."
+  },
+  "raw_data": {
+   "raw_problem": "Cho tam giác ABC có $BC=9\\text{ cm}, \\widehat{ABC}=50^{\\circ}$ và $\\widehat{ACB}=35^{\\circ}.$ Gọi N là chân đường vuông góc hạ từ A xuống cạnh BC. Độ dài AN gần nhất với giá trị nào dưới đây?",
+   "options": {
+    "A": "2 cm",
+    "B": "3 cm",
+    "C": "4 cm",
+    "D": "5 cm"
+   },
+   "official_solution": "Đáp án: C\n\nTam giác ABC có AN là đường cao. Suy ra $AN\\perp BC$ tại N\nVì tam giác ABN vuông tại N nên $\\tan B=\\frac{AN}{BN}.$ Suy ra $BN=\\frac{AN}{\\tan B}.$\nTương tự, vì tam giác ACN vuông tại N nên $\\tan C=\\frac{AN}{CN}.$ Suy ra $CN=\\frac{AN}{\\tan C}.$\nTa có $BN+CN=BC=9$ hay $\\frac{AN}{\\tan B}+\\frac{AN}{\\tan C}=9$\nTức là, $AN\\left(\\frac{1}{\\tan 50^{\\circ}}+\\frac{1}{\\tan 35^{\\circ}}\\right)=9$\nKhi đó $AN=9:\\left(\\frac{1}{\\tan 50^{\\circ}}+\\frac{1}{\\tan 35^{\\circ}}\\right)\\approx 3,97\\approx 4$ (cm).\nVậy độ dài AN gần nhất với giá trị là 4 cm.\nDo đó ta chọn phương án C."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải quyết một số vấn đề thực tế gắn với tỉ số lượng giác của góc nhọn.",
+   "final_answer": "Đáp án C: 4 cm",
+   "correct_option": "C",
+   "explanation": "Tam giác ABC có AN là đường cao. Suy ra $AN\\perp BC$ tại N\nVì tam giác ABN vuông tại N nên $\\tan B=\\frac{AN}{BN}.$ Suy ra $BN=\\frac{AN}{\\tan B}.$\nTương tự, vì tam giác ACN vuông tại N nên $\\tan C=\\frac{AN}{CN}.$ Suy ra $CN=\\frac{AN}{\\tan C}.$\nTa có $BN+CN=BC=9$ hay $\\frac{AN}{\\tan B}+\\frac{AN}{\\tan C}=9$\nTức là, $AN\\left(\\frac{1}{\\tan 50^{\\circ}}+\\frac{1}{\\tan 35^{\\circ}}\\right)=9$\nKhi đó $AN=9:\\left(\\frac{1}{\\tan 50^{\\circ}}+\\frac{1}{\\tan 35^{\\circ}}\\right)\\approx 3,97\\approx 4$ (cm).\nVậy độ dài AN gần nhất với giá trị là 4 cm.\nDo đó ta chọn phương án C.",
+   "common_pitfalls": []
+  }
+ }
+]
