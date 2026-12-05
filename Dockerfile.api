@@ -16,6 +16,8 @@ COPY tests ./tests
 COPY tools ./tools
 COPY docs ./docs
 COPY config ./config
+# Unit tests check the seed rubrics the API image ships (test_seed_rubrics_toan9).
+COPY data/seed_rubrics ./data/seed_rubrics
 
 CMD ["python", "-m", "pytest", "tests/unit"]
 

@@ -27,7 +27,11 @@ def test_every_seed_rubric_parses_and_ids_are_unique():
 
 
 def test_toan_9_bank_becomes_one_mcq_chunk_per_question_with_level_and_answer():
-    docs = _docs(SEED / "9" / "math")
+    folder = SEED / "9" / "math"
+    assert (
+        folder.is_dir()
+    ), f"{folder} missing: the test image must copy data/seed_rubrics"
+    docs = _docs(folder)
     assert len(docs) >= 380
     assert {d.metadata.subject for d in docs} == {"Toán"}
     assert {d.metadata.grade for d in docs} == {9}
