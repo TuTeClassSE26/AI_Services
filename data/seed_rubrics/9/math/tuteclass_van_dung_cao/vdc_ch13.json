@@ -1,0 +1,82 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH13_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Bài tập ôn tập cuối năm",
+   "sub_topic": "Bài tập ôn tập cuối năm",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Vận dụng được các kiến thức đã học trong năm học để giải quyết một số vấn đề thực tiễn.",
+    "Bài tập ôn tập cuối năm",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài tập ôn tập cuối năm. Vận dụng được các kiến thức đã học trong năm học để giải quyết một số vấn đề thực tiễn.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Cho hai số dương $x, y$ thỏa mãn $x + y = 1$. Giá trị nhỏ nhất của $\\left(1 + \\frac{1}{x}\\right)\\left(1 + \\frac{1}{y}\\right)$ là",
+   "options": {
+    "A": "$9$",
+    "B": "$8$",
+    "C": "$4$",
+    "D": "$5$"
+   },
+   "official_solution": "Khai triển: $1 + \\frac{x + y}{xy} + \\frac{1}{xy} = 1 + \\frac{2}{xy}$. Vì $xy \\le \\frac{(x + y)^2}{4} = \\frac{1}{4}$ nên biểu thức $\\ge 1 + 8 = 9$, dấu bằng khi $x = y = \\frac{1}{2}$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Vận dụng được các kiến thức đã học trong năm học để giải quyết một số vấn đề thực tiễn.",
+   "final_answer": "Đáp án A: $9$",
+   "correct_option": "A",
+   "explanation": "Khai triển: $1 + \\frac{x + y}{xy} + \\frac{1}{xy} = 1 + \\frac{2}{xy}$. Vì $xy \\le \\frac{(x + y)^2}{4} = \\frac{1}{4}$ nên biểu thức $\\ge 1 + 8 = 9$, dấu bằng khi $x = y = \\frac{1}{2}$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH13_Q002",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Bài tập ôn tập cuối năm",
+   "sub_topic": "Bài tập ôn tập cuối năm",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Vận dụng được các kiến thức đã học trong năm học để giải quyết một số vấn đề thực tiễn.",
+    "Bài tập ôn tập cuối năm",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài tập ôn tập cuối năm. Vận dụng được các kiến thức đã học trong năm học để giải quyết một số vấn đề thực tiễn.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Trên parabol $y = x^2$ lấy hai điểm $A, B$ có hoành độ lần lượt là $-1$ và $2$. Điểm $C(0; c)$ thẳng hàng với $A$ và $B$ khi",
+   "options": {
+    "A": "$c = 1$",
+    "B": "$c = 2$",
+    "C": "$c = 3$",
+    "D": "$c = -2$"
+   },
+   "official_solution": "$A(-1; 1)$, $B(2; 4)$. Đường thẳng $AB$: $y = ax + b$ với $-a + b = 1$, $2a + b = 4$, nên $a = 1, b = 2$. $C$ thuộc $AB$ khi $c = 2$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Vận dụng được các kiến thức đã học trong năm học để giải quyết một số vấn đề thực tiễn.",
+   "final_answer": "Đáp án B: $c = 2$",
+   "correct_option": "B",
+   "explanation": "$A(-1; 1)$, $B(2; 4)$. Đường thẳng $AB$: $y = ax + b$ với $-a + b = 1$, $2a + b = 4$, nên $a = 1, b = 2$. $C$ thuộc $AB$ khi $c = 2$.",
+   "common_pitfalls": []
+  }
+ }
+]

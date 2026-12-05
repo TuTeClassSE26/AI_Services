@@ -1,0 +1,402 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH02_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "sub_topic": "Bài 4: Phương trình quy về phương trình bậc nhất một ẩn",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải phương trình tích dạng (ax + b)(cx + d) = 0.",
+    "Phương trình quy về phương trình bậc nhất một ẩn",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 4: Phương trình quy về phương trình bậc nhất một ẩn. Giải phương trình tích dạng (ax + b)(cx + d) = 0.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Tổng các nghiệm của phương trình $(2x - 1)^2 - (x + 3)^2 = 0$ là",
+   "options": {
+    "A": "$\\frac{14}{3}$",
+    "B": "$\\frac{10}{3}$",
+    "C": "$4$",
+    "D": "$-\\frac{10}{3}$"
+   },
+   "official_solution": "$(2x - 1 - x - 3)(2x - 1 + x + 3) = 0 \\Leftrightarrow (x - 4)(3x + 2) = 0$, nghiệm $x = 4$, $x = -\\frac{2}{3}$. Tổng bằng $\\frac{10}{3}$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải phương trình tích dạng (ax + b)(cx + d) = 0.",
+   "final_answer": "Đáp án B: $\\frac{10}{3}$",
+   "correct_option": "B",
+   "explanation": "$(2x - 1 - x - 3)(2x - 1 + x + 3) = 0 \\Leftrightarrow (x - 4)(3x + 2) = 0$, nghiệm $x = 4$, $x = -\\frac{2}{3}$. Tổng bằng $\\frac{10}{3}$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH02_Q002",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "sub_topic": "Bài 4: Phương trình quy về phương trình bậc nhất một ẩn",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải phương trình chứa ẩn ở mẫu quy về phương trình bậc nhất.",
+    "Phương trình quy về phương trình bậc nhất một ẩn",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 4: Phương trình quy về phương trình bậc nhất một ẩn. Giải phương trình chứa ẩn ở mẫu quy về phương trình bậc nhất.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Số nghiệm của phương trình $\\frac{x + 2}{x - 2} - \\frac{1}{x} = \\frac{2}{x(x - 2)}$ là",
+   "options": {
+    "A": "0",
+    "B": "2",
+    "C": "1",
+    "D": "3"
+   },
+   "official_solution": "Điều kiện $x \\ne 0, x \\ne 2$. Quy đồng: $x(x + 2) - (x - 2) = 2 \\Leftrightarrow x(x + 1) = 0$, nên $x = 0$ (loại) hoặc $x = -1$ (nhận). Phương trình có 1 nghiệm."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải phương trình chứa ẩn ở mẫu quy về phương trình bậc nhất.",
+   "final_answer": "Đáp án C: 1",
+   "correct_option": "C",
+   "explanation": "Điều kiện $x \\ne 0, x \\ne 2$. Quy đồng: $x(x + 2) - (x - 2) = 2 \\Leftrightarrow x(x + 1) = 0$, nên $x = 0$ (loại) hoặc $x = -1$ (nhận). Phương trình có 1 nghiệm.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH02_Q003",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "sub_topic": "Bài 4: Phương trình quy về phương trình bậc nhất một ẩn",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải phương trình chứa ẩn ở mẫu quy về phương trình bậc nhất.",
+    "Phương trình quy về phương trình bậc nhất một ẩn",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 4: Phương trình quy về phương trình bậc nhất một ẩn. Giải phương trình chứa ẩn ở mẫu quy về phương trình bậc nhất.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Với giá trị nào của $m$ thì phương trình $\\frac{x + m}{x - 1} = 2$ vô nghiệm?",
+   "options": {
+    "A": "$m = 1$",
+    "B": "$m = -2$",
+    "C": "$m = 2$",
+    "D": "$m = -1$"
+   },
+   "official_solution": "Điều kiện $x \\ne 1$. Phương trình tương đương $x = m + 2$; vô nghiệm khi $m + 2 = 1$, tức $m = -1$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải phương trình chứa ẩn ở mẫu quy về phương trình bậc nhất.",
+   "final_answer": "Đáp án D: $m = -1$",
+   "correct_option": "D",
+   "explanation": "Điều kiện $x \\ne 1$. Phương trình tương đương $x = m + 2$; vô nghiệm khi $m + 2 = 1$, tức $m = -1$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH02_Q004",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "sub_topic": "Bài 5: Bất đẳng thức và tính chất",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Vận dụng được các tính chất bắc cầu và các tính chất liên quan đến phép cộng; phép nhân của bất đẳng thức.",
+    "Bất đẳng thức và tính chất",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 5: Bất đẳng thức và tính chất. Vận dụng được các tính chất bắc cầu và các tính chất liên quan đến phép cộng; phép nhân của bất đẳng thức.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Cho hai số thực $a, b$ thỏa mãn $a + b = 2$. Giá trị nhỏ nhất của $a^2 + b^2$ là",
+   "options": {
+    "A": "$2$",
+    "B": "$4$",
+    "C": "$1$",
+    "D": "$0$"
+   },
+   "official_solution": "$2(a^2 + b^2) - (a + b)^2 = (a - b)^2 \\ge 0$ nên $a^2 + b^2 \\ge \\frac{(a + b)^2}{2} = 2$, dấu bằng khi $a = b = 1$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Vận dụng được các tính chất bắc cầu và các tính chất liên quan đến phép cộng; phép nhân của bất đẳng thức.",
+   "final_answer": "Đáp án A: $2$",
+   "correct_option": "A",
+   "explanation": "$2(a^2 + b^2) - (a + b)^2 = (a - b)^2 \\ge 0$ nên $a^2 + b^2 \\ge \\frac{(a + b)^2}{2} = 2$, dấu bằng khi $a = b = 1$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH02_Q005",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "sub_topic": "Bài 5: Bất đẳng thức và tính chất",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Vận dụng được các tính chất bắc cầu và các tính chất liên quan đến phép cộng; phép nhân của bất đẳng thức.",
+    "Bất đẳng thức và tính chất",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 5: Bất đẳng thức và tính chất. Vận dụng được các tính chất bắc cầu và các tính chất liên quan đến phép cộng; phép nhân của bất đẳng thức.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Với $x > 0$, giá trị nhỏ nhất của biểu thức $x + \\frac{4}{x}$ là",
+   "options": {
+    "A": "$2$",
+    "B": "$4$",
+    "C": "$5$",
+    "D": "$8$"
+   },
+   "official_solution": "$x + \\frac{4}{x} - 4 = \\frac{(x - 2)^2}{x} \\ge 0$ nên $x + \\frac{4}{x} \\ge 4$, dấu bằng khi $x = 2$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Vận dụng được các tính chất bắc cầu và các tính chất liên quan đến phép cộng; phép nhân của bất đẳng thức.",
+   "final_answer": "Đáp án B: $4$",
+   "correct_option": "B",
+   "explanation": "$x + \\frac{4}{x} - 4 = \\frac{(x - 2)^2}{x} \\ge 0$ nên $x + \\frac{4}{x} \\ge 4$, dấu bằng khi $x = 2$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH02_Q006",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "sub_topic": "Bài 5: Bất đẳng thức và tính chất",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Vận dụng được các tính chất bắc cầu và các tính chất liên quan đến phép cộng; phép nhân của bất đẳng thức.",
+    "Bất đẳng thức và tính chất",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 5: Bất đẳng thức và tính chất. Vận dụng được các tính chất bắc cầu và các tính chất liên quan đến phép cộng; phép nhân của bất đẳng thức.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Cho $a > b$. Xét các khẳng định: (i) $-3a + 1 < -3b + 1$; (ii) $a^2 > b^2$; (iii) $2a - 5 > 2b - 7$; (iv) $\\frac{a}{-2} > \\frac{b}{-2}$. Số khẳng định luôn đúng là",
+   "options": {
+    "A": "1",
+    "B": "3",
+    "C": "2",
+    "D": "4"
+   },
+   "official_solution": "(i) đúng (nhân với $-3$ đổi chiều rồi cộng 1). (ii) sai, ví dụ $a = 1, b = -2$. (iii) đúng vì $2a - 5 > 2b - 5 > 2b - 7$. (iv) sai vì chia cho số âm phải đổi chiều. Có 2 khẳng định đúng."
+  },
+  "distilled_rubric": {
+   "core_concept": "Vận dụng được các tính chất bắc cầu và các tính chất liên quan đến phép cộng; phép nhân của bất đẳng thức.",
+   "final_answer": "Đáp án C: 2",
+   "correct_option": "C",
+   "explanation": "(i) đúng (nhân với $-3$ đổi chiều rồi cộng 1). (ii) sai, ví dụ $a = 1, b = -2$. (iii) đúng vì $2a - 5 > 2b - 5 > 2b - 7$. (iv) sai vì chia cho số âm phải đổi chiều. Có 2 khẳng định đúng.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH02_Q007",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "sub_topic": "Bài 6: Bất phương trình bậc nhất một ẩn",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải bất phương trình bậc nhất một ẩn.",
+    "Bất phương trình bậc nhất một ẩn",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 6: Bất phương trình bậc nhất một ẩn. Giải bất phương trình bậc nhất một ẩn.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Bất phương trình $\\frac{x - 1}{3} - \\frac{2x + 1}{2} \\ge -3$ có bao nhiêu nghiệm nguyên dương?",
+   "options": {
+    "A": "4",
+    "B": "2",
+    "C": "5",
+    "D": "3"
+   },
+   "official_solution": "Nhân hai vế với 6: $2x - 2 - 6x - 3 \\ge -18 \\Leftrightarrow -4x \\ge -13 \\Leftrightarrow x \\le \\frac{13}{4}$. Các nghiệm nguyên dương là 1, 2, 3."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải bất phương trình bậc nhất một ẩn.",
+   "final_answer": "Đáp án D: 3",
+   "correct_option": "D",
+   "explanation": "Nhân hai vế với 6: $2x - 2 - 6x - 3 \\ge -18 \\Leftrightarrow -4x \\ge -13 \\Leftrightarrow x \\le \\frac{13}{4}$. Các nghiệm nguyên dương là 1, 2, 3.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH02_Q008",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "sub_topic": "Bài 6: Bất phương trình bậc nhất một ẩn",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải bất phương trình bậc nhất một ẩn.",
+    "Bất phương trình bậc nhất một ẩn",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 6: Bất phương trình bậc nhất một ẩn. Giải bất phương trình bậc nhất một ẩn.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Giá trị lớn nhất của $m$ để $x = 2$ là một nghiệm của bất phương trình $3x - m \\ge 2m - 3$ là",
+   "options": {
+    "A": "$m = 3$",
+    "B": "$m = 1$",
+    "C": "$m = 9$",
+    "D": "$m = -3$"
+   },
+   "official_solution": "Thay $x = 2$: $6 - m \\ge 2m - 3 \\Leftrightarrow m \\le 3$. Giá trị lớn nhất là $m = 3$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải bất phương trình bậc nhất một ẩn.",
+   "final_answer": "Đáp án A: $m = 3$",
+   "correct_option": "A",
+   "explanation": "Thay $x = 2$: $6 - m \\ge 2m - 3 \\Leftrightarrow m \\le 3$. Giá trị lớn nhất là $m = 3$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH02_Q009",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "sub_topic": "Bài 6: Bất phương trình bậc nhất một ẩn",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải bất phương trình bậc nhất một ẩn.",
+    "Bất phương trình bậc nhất một ẩn",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 6: Bất phương trình bậc nhất một ẩn. Giải bất phương trình bậc nhất một ẩn.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Giá cước taxi: 12 nghìn đồng cho 1 km đầu tiên và 9 nghìn đồng cho mỗi km tiếp theo. Với 120 nghìn đồng, hành khách đi được nhiều nhất bao nhiêu ki-lô-mét (số nguyên)?",
+   "options": {
+    "A": "12 km",
+    "B": "13 km",
+    "C": "14 km",
+    "D": "11 km"
+   },
+   "official_solution": "Đi $x$ km ($x \\ge 1$) hết $12 + 9(x - 1)$ nghìn đồng. $12 + 9(x - 1) \\le 120 \\Leftrightarrow x \\le 13$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải bất phương trình bậc nhất một ẩn.",
+   "final_answer": "Đáp án B: 13 km",
+   "correct_option": "B",
+   "explanation": "Đi $x$ km ($x \\ge 1$) hết $12 + 9(x - 1)$ nghìn đồng. $12 + 9(x - 1) \\le 120 \\Leftrightarrow x \\le 13$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH02_Q010",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "sub_topic": "Bài tập cuối chương 2",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Ôn tập kĩ năng áp dụng cách giải phương trình và bất phương trình bậc nhất một ẩn để giải quyết các bài toán thực tế liên quan.",
+    "Bài tập cuối chương 2",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài tập cuối chương 2. Ôn tập kĩ năng áp dụng cách giải phương trình và bất phương trình bậc nhất một ẩn để giải quyết các bài toán thực tế liên quan.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Có bao nhiêu số nguyên $x$ thỏa mãn đồng thời $2x - 3 < x + 5$ và $3(x + 1) \\ge x - 7$?",
+   "options": {
+    "A": "12",
+    "B": "14",
+    "C": "13",
+    "D": "15"
+   },
+   "official_solution": "$2x - 3 < x + 5 \\Leftrightarrow x < 8$; $3(x + 1) \\ge x - 7 \\Leftrightarrow x \\ge -5$. Các số nguyên từ $-5$ đến $7$: 13 số."
+  },
+  "distilled_rubric": {
+   "core_concept": "Ôn tập kĩ năng áp dụng cách giải phương trình và bất phương trình bậc nhất một ẩn để giải quyết các bài toán thực tế liên quan.",
+   "final_answer": "Đáp án C: 13",
+   "correct_option": "C",
+   "explanation": "$2x - 3 < x + 5 \\Leftrightarrow x < 8$; $3(x + 1) \\ge x - 7 \\Leftrightarrow x \\ge -5$. Các số nguyên từ $-5$ đến $7$: 13 số.",
+   "common_pitfalls": []
+  }
+ }
+]

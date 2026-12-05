@@ -1,0 +1,402 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH03_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 7: Căn bậc hai và căn thức bậc hai",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Sử dụng được hằng đẳng thức căn bậc hai của một bình phương để đơn giản căn thức bậc hai.",
+    "Căn bậc hai và căn thức bậc hai",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 7: Căn bậc hai và căn thức bậc hai. Sử dụng được hằng đẳng thức căn bậc hai của một bình phương để đơn giản căn thức bậc hai.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Với $x < 3$, biểu thức $\\sqrt{x^2 - 6x + 9} + x - 1$ bằng",
+   "options": {
+    "A": "$2x - 4$",
+    "B": "$-2$",
+    "C": "$4 - 2x$",
+    "D": "$2$"
+   },
+   "official_solution": "$\\sqrt{x^2 - 6x + 9} = |x - 3| = 3 - x$ khi $x < 3$, nên biểu thức bằng $3 - x + x - 1 = 2$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Sử dụng được hằng đẳng thức căn bậc hai của một bình phương để đơn giản căn thức bậc hai.",
+   "final_answer": "Đáp án D: $2$",
+   "correct_option": "D",
+   "explanation": "$\\sqrt{x^2 - 6x + 9} = |x - 3| = 3 - x$ khi $x < 3$, nên biểu thức bằng $3 - x + x - 1 = 2$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH03_Q002",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 7: Căn bậc hai và căn thức bậc hai",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Sử dụng được hằng đẳng thức căn bậc hai của một bình phương để đơn giản căn thức bậc hai.",
+    "Căn bậc hai và căn thức bậc hai",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 7: Căn bậc hai và căn thức bậc hai. Sử dụng được hằng đẳng thức căn bậc hai của một bình phương để đơn giản căn thức bậc hai.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Có bao nhiêu số nguyên $x$ thỏa mãn $\\sqrt{(x - 1)^2} + \\sqrt{(x - 5)^2} = 4$?",
+   "options": {
+    "A": "5",
+    "B": "4",
+    "C": "3",
+    "D": "Vô số"
+   },
+   "official_solution": "Phương trình là $|x - 1| + |x - 5| = 4$. Vì $|x - 1| + |5 - x| \\ge |x - 1 + 5 - x| = 4$, dấu bằng khi $1 \\le x \\le 5$. Có 5 số nguyên: 1, 2, 3, 4, 5."
+  },
+  "distilled_rubric": {
+   "core_concept": "Sử dụng được hằng đẳng thức căn bậc hai của một bình phương để đơn giản căn thức bậc hai.",
+   "final_answer": "Đáp án A: 5",
+   "correct_option": "A",
+   "explanation": "Phương trình là $|x - 1| + |x - 5| = 4$. Vì $|x - 1| + |5 - x| \\ge |x - 1 + 5 - x| = 4$, dấu bằng khi $1 \\le x \\le 5$. Có 5 số nguyên: 1, 2, 3, 4, 5.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH03_Q003",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 8: Khai căn bậc hai với phép nhân và phép chia",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Vận dụng tính toán đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một tích, một thương).",
+    "Khai căn bậc hai với phép nhân và phép chia",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 8: Khai căn bậc hai với phép nhân và phép chia. Vận dụng tính toán đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một tích, một thương).. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Giá trị của biểu thức $\\sqrt{7 + 4\\sqrt{3}} - \\sqrt{7 - 4\\sqrt{3}}$ là",
+   "options": {
+    "A": "$4$",
+    "B": "$2\\sqrt{3}$",
+    "C": "$2$",
+    "D": "$4\\sqrt{3}$"
+   },
+   "official_solution": "$7 \\pm 4\\sqrt{3} = (2 \\pm \\sqrt{3})^2$ nên biểu thức bằng $(2 + \\sqrt{3}) - (2 - \\sqrt{3}) = 2\\sqrt{3}$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Vận dụng tính toán đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một tích, một thương).",
+   "final_answer": "Đáp án B: $2\\sqrt{3}$",
+   "correct_option": "B",
+   "explanation": "$7 \\pm 4\\sqrt{3} = (2 \\pm \\sqrt{3})^2$ nên biểu thức bằng $(2 + \\sqrt{3}) - (2 - \\sqrt{3}) = 2\\sqrt{3}$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH03_Q004",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 8: Khai căn bậc hai với phép nhân và phép chia",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Vận dụng tính toán đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một tích, một thương).",
+    "Khai căn bậc hai với phép nhân và phép chia",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 8: Khai căn bậc hai với phép nhân và phép chia. Vận dụng tính toán đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một tích, một thương).. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Giá trị của biểu thức $\\sqrt{6 + 2\\sqrt{5}} \\cdot \\left(\\sqrt{5} - 1\\right)$ là",
+   "options": {
+    "A": "$6$",
+    "B": "$2\\sqrt{5}$",
+    "C": "$4$",
+    "D": "$5$"
+   },
+   "official_solution": "$6 + 2\\sqrt{5} = (\\sqrt{5} + 1)^2$ nên biểu thức bằng $(\\sqrt{5} + 1)(\\sqrt{5} - 1) = 5 - 1 = 4$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Vận dụng tính toán đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một tích, một thương).",
+   "final_answer": "Đáp án C: $4$",
+   "correct_option": "C",
+   "explanation": "$6 + 2\\sqrt{5} = (\\sqrt{5} + 1)^2$ nên biểu thức bằng $(\\sqrt{5} + 1)(\\sqrt{5} - 1) = 5 - 1 = 4$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH03_Q005",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Thực hiện phép trục căn thức bậc hai ở mẫu.",
+    "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai. Thực hiện phép trục căn thức bậc hai ở mẫu.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Giá trị của tổng $S = \\frac{1}{\\sqrt{1} + \\sqrt{2}} + \\frac{1}{\\sqrt{2} + \\sqrt{3}} + \\ldots + \\frac{1}{\\sqrt{99} + \\sqrt{100}}$ là",
+   "options": {
+    "A": "$10$",
+    "B": "$99$",
+    "C": "$\\sqrt{99}$",
+    "D": "$9$"
+   },
+   "official_solution": "Trục căn thức ở mẫu: $\\frac{1}{\\sqrt{k} + \\sqrt{k + 1}} = \\sqrt{k + 1} - \\sqrt{k}$. Cộng lại: $S = \\sqrt{100} - \\sqrt{1} = 9$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Thực hiện phép trục căn thức bậc hai ở mẫu.",
+   "final_answer": "Đáp án D: $9$",
+   "correct_option": "D",
+   "explanation": "Trục căn thức ở mẫu: $\\frac{1}{\\sqrt{k} + \\sqrt{k + 1}} = \\sqrt{k + 1} - \\sqrt{k}$. Cộng lại: $S = \\sqrt{100} - \\sqrt{1} = 9$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH03_Q006",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Rút gọn biểu thức chứa căn bậc hai.",
+    "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai. Rút gọn biểu thức chứa căn bậc hai.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Cho $P = \\left(\\frac{\\sqrt{x}}{\\sqrt{x} - 1} - \\frac{1}{x - \\sqrt{x}}\\right) : \\left(\\frac{1}{\\sqrt{x} + 1} + \\frac{2}{x - 1}\\right)$ với $x > 0, x \\ne 1$. Giá trị của $P$ khi $x = 4$ là",
+   "options": {
+    "A": "$\\frac{3}{2}$",
+    "B": "$3$",
+    "C": "$\\frac{5}{2}$",
+    "D": "$2$"
+   },
+   "official_solution": "Ngoặc thứ nhất bằng $\\frac{x - 1}{\\sqrt{x}(\\sqrt{x} - 1)} = \\frac{\\sqrt{x} + 1}{\\sqrt{x}}$, ngoặc thứ hai bằng $\\frac{\\sqrt{x} + 1}{x - 1} = \\frac{1}{\\sqrt{x} - 1}$. Vậy $P = \\frac{x - 1}{\\sqrt{x}}$; với $x = 4$, $P = \\frac{3}{2}$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Rút gọn biểu thức chứa căn bậc hai.",
+   "final_answer": "Đáp án A: $\\frac{3}{2}$",
+   "correct_option": "A",
+   "explanation": "Ngoặc thứ nhất bằng $\\frac{x - 1}{\\sqrt{x}(\\sqrt{x} - 1)} = \\frac{\\sqrt{x} + 1}{\\sqrt{x}}$, ngoặc thứ hai bằng $\\frac{\\sqrt{x} + 1}{x - 1} = \\frac{1}{\\sqrt{x} - 1}$. Vậy $P = \\frac{x - 1}{\\sqrt{x}}$; với $x = 4$, $P = \\frac{3}{2}$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH03_Q007",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Rút gọn biểu thức chứa căn bậc hai.",
+    "Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai. Rút gọn biểu thức chứa căn bậc hai.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Có bao nhiêu số nguyên $x$ để biểu thức $A = \\frac{\\sqrt{x} + 3}{\\sqrt{x} - 2}$ có giá trị nguyên?",
+   "options": {
+    "A": "4",
+    "B": "3",
+    "C": "2",
+    "D": "6"
+   },
+   "official_solution": "$A = 1 + \\frac{5}{\\sqrt{x} - 2}$. Nếu $\\sqrt{x}$ vô tỉ thì $A$ vô tỉ, nên $\\sqrt{x} = n$ nguyên và $n - 2 \\in \\{\\pm 1; \\pm 5\\}$, $n \\ge 0$: $n \\in \\{1; 3; 7\\}$, tức $x \\in \\{1; 9; 49\\}$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Rút gọn biểu thức chứa căn bậc hai.",
+   "final_answer": "Đáp án B: 3",
+   "correct_option": "B",
+   "explanation": "$A = 1 + \\frac{5}{\\sqrt{x} - 2}$. Nếu $\\sqrt{x}$ vô tỉ thì $A$ vô tỉ, nên $\\sqrt{x} = n$ nguyên và $n - 2 \\in \\{\\pm 1; \\pm 5\\}$, $n \\ge 0$: $n \\in \\{1; 3; 7\\}$, tức $x \\in \\{1; 9; 49\\}$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH03_Q008",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 10: Căn bậc ba và căn thức bậc ba",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính được giá trị cảu một số căn thức bậc ba tại những giá trị đã cho của biến (trường hợp đơn giản). Sử dụng được các tính chất A 3 3 = A = A 3 3 để rút gọn, tính số trị một số biểu thức chứa căn bậc ba.",
+    "Căn bậc ba và căn thức bậc ba",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 10: Căn bậc ba và căn thức bậc ba. Tính được giá trị cảu một số căn thức bậc ba tại những giá trị đã cho của biến (trường hợp đơn giản). Sử dụng được các tính chất A 3 3 = A = A 3 3 để rút gọn, tính số trị một số biểu thức chứa căn bậc ba.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Giá trị của biểu thức $\\sqrt[3]{2 + \\sqrt{5}} + \\sqrt[3]{2 - \\sqrt{5}}$ là",
+   "options": {
+    "A": "$2$",
+    "B": "$\\sqrt[3]{4}$",
+    "C": "$1$",
+    "D": "$0$"
+   },
+   "official_solution": "Đặt $s$ là giá trị cần tìm, $a = \\sqrt[3]{2 + \\sqrt{5}}$, $b = \\sqrt[3]{2 - \\sqrt{5}}$: $a^3 + b^3 = 4$, $ab = \\sqrt[3]{4 - 5} = -1$. Từ $s^3 = a^3 + b^3 + 3abs$ có $s^3 + 3s - 4 = 0 \\Leftrightarrow (s - 1)(s^2 + s + 4) = 0$, nên $s = 1$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính được giá trị cảu một số căn thức bậc ba tại những giá trị đã cho của biến (trường hợp đơn giản). Sử dụng được các tính chất A 3 3 = A = A 3 3 để rút gọn, tính số trị một số biểu thức chứa căn bậc ba.",
+   "final_answer": "Đáp án C: $1$",
+   "correct_option": "C",
+   "explanation": "Đặt $s$ là giá trị cần tìm, $a = \\sqrt[3]{2 + \\sqrt{5}}$, $b = \\sqrt[3]{2 - \\sqrt{5}}$: $a^3 + b^3 = 4$, $ab = \\sqrt[3]{4 - 5} = -1$. Từ $s^3 = a^3 + b^3 + 3abs$ có $s^3 + 3s - 4 = 0 \\Leftrightarrow (s - 1)(s^2 + s + 4) = 0$, nên $s = 1$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH03_Q009",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài 10: Căn bậc ba và căn thức bậc ba",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính được giá trị cảu một số căn thức bậc ba tại những giá trị đã cho của biến (trường hợp đơn giản). Sử dụng được các tính chất A 3 3 = A = A 3 3 để rút gọn, tính số trị một số biểu thức chứa căn bậc ba.",
+    "Căn bậc ba và căn thức bậc ba",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 10: Căn bậc ba và căn thức bậc ba. Tính được giá trị cảu một số căn thức bậc ba tại những giá trị đã cho của biến (trường hợp đơn giản). Sử dụng được các tính chất A 3 3 = A = A 3 3 để rút gọn, tính số trị một số biểu thức chứa căn bậc ba.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Số nghiệm của phương trình $\\sqrt[3]{x + 1} = x + 1$ là",
+   "options": {
+    "A": "2",
+    "B": "1",
+    "C": "0",
+    "D": "3"
+   },
+   "official_solution": "Đặt $t = \\sqrt[3]{x + 1}$: $t = t^3 \\Leftrightarrow t(t - 1)(t + 1) = 0$, nên $x + 1 \\in \\{0; 1; -1\\}$, tức $x \\in \\{-1; 0; -2\\}$: 3 nghiệm."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính được giá trị cảu một số căn thức bậc ba tại những giá trị đã cho của biến (trường hợp đơn giản). Sử dụng được các tính chất A 3 3 = A = A 3 3 để rút gọn, tính số trị một số biểu thức chứa căn bậc ba.",
+   "final_answer": "Đáp án D: 3",
+   "correct_option": "D",
+   "explanation": "Đặt $t = \\sqrt[3]{x + 1}$: $t = t^3 \\Leftrightarrow t(t - 1)(t + 1) = 0$, nên $x + 1 \\in \\{0; 1; -1\\}$, tức $x \\in \\{-1; 0; -2\\}$: 3 nghiệm.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH03_Q010",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 3: Căn bậc hai và căn bậc ba",
+   "sub_topic": "Bài tập cuối chương 3",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Ôn tập biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai.",
+    "Bài tập cuối chương 3",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài tập cuối chương 3. Ôn tập biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Cho $x = \\sqrt{3 + 2\\sqrt{2}} - \\sqrt{3 - 2\\sqrt{2}}$. Giá trị của $x^2 + 2x$ là",
+   "options": {
+    "A": "$8$",
+    "B": "$4$",
+    "C": "$6$",
+    "D": "$2$"
+   },
+   "official_solution": "$3 \\pm 2\\sqrt{2} = (\\sqrt{2} \\pm 1)^2$ nên $x = (\\sqrt{2} + 1) - (\\sqrt{2} - 1) = 2$ và $x^2 + 2x = 8$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Ôn tập biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai.",
+   "final_answer": "Đáp án A: $8$",
+   "correct_option": "A",
+   "explanation": "$3 \\pm 2\\sqrt{2} = (\\sqrt{2} \\pm 1)^2$ nên $x = (\\sqrt{2} + 1) - (\\sqrt{2} - 1) = 2$ và $x^2 + 2x = 8$.",
+   "common_pitfalls": []
+  }
+ }
+]

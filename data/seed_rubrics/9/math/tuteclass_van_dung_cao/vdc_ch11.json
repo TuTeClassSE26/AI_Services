@@ -1,0 +1,202 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH11_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Bài 31: Hình trụ và hình nón",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính diện tích xung quanh và thể tích của hình trụ, hình nón.",
+    "Hình trụ và hình nón",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 31: Hình trụ và hình nón. Tính diện tích xung quanh và thể tích của hình trụ, hình nón.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Một hình nón có bán kính đáy 3 cm và diện tích xung quanh $15\\pi$ cm². Thể tích hình nón là",
+   "options": {
+    "A": "$15\\pi$ cm³",
+    "B": "$36\\pi$ cm³",
+    "C": "$45\\pi$ cm³",
+    "D": "$12\\pi$ cm³"
+   },
+   "official_solution": "$S_{xq} = \\pi r l = 15\\pi$ cho $l = 5$ cm, chiều cao $h = \\sqrt{25 - 9} = 4$ cm. $V = \\frac{1}{3}\\pi r^2 h = 12\\pi$ cm³."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính diện tích xung quanh và thể tích của hình trụ, hình nón.",
+   "final_answer": "Đáp án D: $12\\pi$ cm³",
+   "correct_option": "D",
+   "explanation": "$S_{xq} = \\pi r l = 15\\pi$ cho $l = 5$ cm, chiều cao $h = \\sqrt{25 - 9} = 4$ cm. $V = \\frac{1}{3}\\pi r^2 h = 12\\pi$ cm³.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH11_Q002",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Bài 31: Hình trụ và hình nón",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải quyết một số vấn đề thực tiễn gắn với việc tính thể tích, diện tích xung quanh của hình trụ, hình nón.",
+    "Hình trụ và hình nón",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 31: Hình trụ và hình nón. Giải quyết một số vấn đề thực tiễn gắn với việc tính thể tích, diện tích xung quanh của hình trụ, hình nón.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Quay tam giác vuông có hai cạnh góc vuông 3 cm và 4 cm một vòng quanh cạnh huyền. Thể tích hình tạo thành là",
+   "options": {
+    "A": "$\\frac{48\\pi}{5}$ cm³",
+    "B": "$12\\pi$ cm³",
+    "C": "$16\\pi$ cm³",
+    "D": "$\\frac{96\\pi}{5}$ cm³"
+   },
+   "official_solution": "Hình tạo thành gồm hai hình nón chung đáy, bán kính đáy là đường cao ứng với cạnh huyền $r = \\frac{3 \\cdot 4}{5} = \\frac{12}{5}$ cm, tổng hai chiều cao bằng cạnh huyền 5 cm. $V = \\frac{1}{3}\\pi r^2 \\cdot 5 = \\frac{48\\pi}{5}$ cm³."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải quyết một số vấn đề thực tiễn gắn với việc tính thể tích, diện tích xung quanh của hình trụ, hình nón.",
+   "final_answer": "Đáp án A: $\\frac{48\\pi}{5}$ cm³",
+   "correct_option": "A",
+   "explanation": "Hình tạo thành gồm hai hình nón chung đáy, bán kính đáy là đường cao ứng với cạnh huyền $r = \\frac{3 \\cdot 4}{5} = \\frac{12}{5}$ cm, tổng hai chiều cao bằng cạnh huyền 5 cm. $V = \\frac{1}{3}\\pi r^2 \\cdot 5 = \\frac{48\\pi}{5}$ cm³.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH11_Q003",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Bài tập cuối chương 10",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Vận dụng các kiến thức về hình trụ, hình nón và hình cầu để giải quyết một số vấn đề thực tiễn.",
+    "Bài tập cuối chương 10",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài tập cuối chương 10. Vận dụng các kiến thức về hình trụ, hình nón và hình cầu để giải quyết một số vấn đề thực tiễn.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Một cốc hình trụ có bán kính đáy 3 cm, chiều cao 12 cm, đang chứa nước cao 8 cm. Thả vào cốc 4 viên bi sắt hình cầu bán kính 1,5 cm (chìm hoàn toàn). Mực nước trong cốc lúc này cao",
+   "options": {
+    "A": "9 cm",
+    "B": "10 cm",
+    "C": "12 cm",
+    "D": "11 cm"
+   },
+   "official_solution": "Thể tích 4 viên bi: $4 \\cdot \\frac{4}{3}\\pi \\cdot 1{,}5^3 = 18\\pi$ cm³. Nước dâng thêm $\\frac{18\\pi}{\\pi \\cdot 3^2} = 2$ cm, mực nước cao 10 cm (chưa tràn cốc)."
+  },
+  "distilled_rubric": {
+   "core_concept": "Vận dụng các kiến thức về hình trụ, hình nón và hình cầu để giải quyết một số vấn đề thực tiễn.",
+   "final_answer": "Đáp án B: 10 cm",
+   "correct_option": "B",
+   "explanation": "Thể tích 4 viên bi: $4 \\cdot \\frac{4}{3}\\pi \\cdot 1{,}5^3 = 18\\pi$ cm³. Nước dâng thêm $\\frac{18\\pi}{\\pi \\cdot 3^2} = 2$ cm, mực nước cao 10 cm (chưa tràn cốc).",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH11_Q004",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Bài 32: Hình cầu",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải quyết một số vấn đề thực tiễn gắn với việc tính diện tích mặt cầu, thể tích hình cầu.",
+    "Hình cầu",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 32: Hình cầu. Giải quyết một số vấn đề thực tiễn gắn với việc tính diện tích mặt cầu, thể tích hình cầu.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Một quả bóng hình cầu đặt vừa khít trong một hộp hình lập phương cạnh 20 cm. Tỉ số giữa thể tích quả bóng và thể tích hộp là",
+   "options": {
+    "A": "$\\frac{\\pi}{4}$",
+    "B": "$\\frac{\\pi}{3}$",
+    "C": "$\\frac{\\pi}{6}$",
+    "D": "$\\frac{2\\pi}{3}$"
+   },
+   "official_solution": "Bán kính bóng bằng nửa cạnh hộp, $R = 10$ cm. $\\frac{\\frac{4}{3}\\pi \\cdot 10^3}{20^3} = \\frac{\\pi}{6}$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải quyết một số vấn đề thực tiễn gắn với việc tính diện tích mặt cầu, thể tích hình cầu.",
+   "final_answer": "Đáp án C: $\\frac{\\pi}{6}$",
+   "correct_option": "C",
+   "explanation": "Bán kính bóng bằng nửa cạnh hộp, $R = 10$ cm. $\\frac{\\frac{4}{3}\\pi \\cdot 10^3}{20^3} = \\frac{\\pi}{6}$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH11_Q005",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 10: Một số hình khối trong thực tiễn",
+   "sub_topic": "Bài 32: Hình cầu",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính diện tích mặt cầu, thể tích hình cầu.",
+    "Hình cầu",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 32: Hình cầu. Tính diện tích mặt cầu, thể tích hình cầu.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Một hình cầu nằm vừa khít trong một hình trụ (tiếp xúc hai đáy và mặt xung quanh). Tỉ số giữa diện tích mặt cầu và diện tích xung quanh của hình trụ là",
+   "options": {
+    "A": "$\\frac{2}{3}$",
+    "B": "$\\frac{1}{2}$",
+    "C": "$\\frac{3}{2}$",
+    "D": "$1$"
+   },
+   "official_solution": "Hình trụ có bán kính đáy $R$ và chiều cao $2R$: $S_{xq} = 2\\pi R \\cdot 2R = 4\\pi R^2$, bằng diện tích mặt cầu. Tỉ số bằng 1."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính diện tích mặt cầu, thể tích hình cầu.",
+   "final_answer": "Đáp án D: $1$",
+   "correct_option": "D",
+   "explanation": "Hình trụ có bán kính đáy $R$ và chiều cao $2R$: $S_{xq} = 2\\pi R \\cdot 2R = 4\\pi R^2$, bằng diện tích mặt cầu. Tỉ số bằng 1.",
+   "common_pitfalls": []
+  }
+ }
+]

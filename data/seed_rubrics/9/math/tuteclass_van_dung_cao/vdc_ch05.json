@@ -1,0 +1,322 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH05_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 15: Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính độ dài cung tròn.",
+    "Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 15: Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên. Tính độ dài cung tròn.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Đường tròn $(O; 6\\text{ cm})$ có dây $AB = 6\\sqrt{3}$ cm. Độ dài cung nhỏ $AB$ là",
+   "options": {
+    "A": "$2\\pi$ cm",
+    "B": "$8\\pi$ cm",
+    "C": "$6\\pi$ cm",
+    "D": "$4\\pi$ cm"
+   },
+   "official_solution": "Gọi $H$ là trung điểm $AB$: $\\sin\\widehat{AOH} = \\frac{3\\sqrt{3}}{6} = \\frac{\\sqrt{3}}{2}$, nên $\\widehat{AOB} = 120^\\circ$. Độ dài cung nhỏ $AB$ là $\\frac{\\pi \\cdot 6 \\cdot 120}{180} = 4\\pi$ cm."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính độ dài cung tròn.",
+   "final_answer": "Đáp án D: $4\\pi$ cm",
+   "correct_option": "D",
+   "explanation": "Gọi $H$ là trung điểm $AB$: $\\sin\\widehat{AOH} = \\frac{3\\sqrt{3}}{6} = \\frac{\\sqrt{3}}{2}$, nên $\\widehat{AOB} = 120^\\circ$. Độ dài cung nhỏ $AB$ là $\\frac{\\pi \\cdot 6 \\cdot 120}{180} = 4\\pi$ cm.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH05_Q002",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 15: Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính diện tích hình quạt tròn và hình vành khuyên.",
+    "Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 15: Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên. Tính diện tích hình quạt tròn và hình vành khuyên.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Cho hai đường tròn đồng tâm. Một dây của đường tròn lớn tiếp xúc với đường tròn nhỏ và có độ dài 10 cm. Diện tích hình vành khuyên giới hạn bởi hai đường tròn là",
+   "options": {
+    "A": "$25\\pi$ cm²",
+    "B": "$100\\pi$ cm²",
+    "C": "$50\\pi$ cm²",
+    "D": "$10\\pi$ cm²"
+   },
+   "official_solution": "Bán kính nhỏ $r$ vuông góc với dây tại trung điểm, nên $R^2 = r^2 + 5^2$. Diện tích vành khuyên $\\pi(R^2 - r^2) = 25\\pi$ cm², không phụ thuộc $r$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính diện tích hình quạt tròn và hình vành khuyên.",
+   "final_answer": "Đáp án A: $25\\pi$ cm²",
+   "correct_option": "A",
+   "explanation": "Bán kính nhỏ $r$ vuông góc với dây tại trung điểm, nên $R^2 = r^2 + 5^2$. Diện tích vành khuyên $\\pi(R^2 - r^2) = 25\\pi$ cm², không phụ thuộc $r$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH05_Q003",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 15: Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Tính diện tích hình quạt tròn và hình vành khuyên.",
+    "Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 15: Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên. Tính diện tích hình quạt tròn và hình vành khuyên.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Một hình quạt tròn có bán kính 12 cm và diện tích $24\\pi$ cm². Độ dài cung của hình quạt đó là",
+   "options": {
+    "A": "$2\\pi$ cm",
+    "B": "$4\\pi$ cm",
+    "C": "$6\\pi$ cm",
+    "D": "$8\\pi$ cm"
+   },
+   "official_solution": "$S = \\frac{\\pi R^2 n}{360} = 24\\pi$ cho $n = 60^\\circ$; độ dài cung $l = \\frac{\\pi R n}{180} = 4\\pi$ cm (hoặc dùng $S = \\frac{lR}{2}$)."
+  },
+  "distilled_rubric": {
+   "core_concept": "Tính diện tích hình quạt tròn và hình vành khuyên.",
+   "final_answer": "Đáp án B: $4\\pi$ cm",
+   "correct_option": "B",
+   "explanation": "$S = \\frac{\\pi R^2 n}{360} = 24\\pi$ cho $n = 60^\\circ$; độ dài cung $l = \\frac{\\pi R n}{180} = 4\\pi$ cm (hoặc dùng $S = \\frac{lR}{2}$).",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH05_Q004",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 16: Vị trí tương đối của đường thẳng và đường tròn",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Áp dụng tính chất của hai tiếp tuyến cắt nhau trong giải toán.",
+    "Vị trí tương đối của đường thẳng và đường tròn",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 16: Vị trí tương đối của đường thẳng và đường tròn. Áp dụng tính chất của hai tiếp tuyến cắt nhau trong giải toán.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Từ điểm $A$ nằm ngoài đường tròn $(O; 3\\text{ cm})$ với $OA = 5$ cm, kẻ hai tiếp tuyến $AB, AC$ ($B, C$ là tiếp điểm). Độ dài $BC$ là",
+   "options": {
+    "A": "$\\frac{12}{5}$ cm",
+    "B": "4 cm",
+    "C": "$\\frac{24}{5}$ cm",
+    "D": "6 cm"
+   },
+   "official_solution": "$AB = \\sqrt{5^2 - 3^2} = 4$ cm. $OA$ là trung trực của $BC$; gọi $H = OA \\cap BC$ thì $BH = \\frac{AB \\cdot OB}{OA} = \\frac{12}{5}$, nên $BC = \\frac{24}{5}$ cm."
+  },
+  "distilled_rubric": {
+   "core_concept": "Áp dụng tính chất của hai tiếp tuyến cắt nhau trong giải toán.",
+   "final_answer": "Đáp án C: $\\frac{24}{5}$ cm",
+   "correct_option": "C",
+   "explanation": "$AB = \\sqrt{5^2 - 3^2} = 4$ cm. $OA$ là trung trực của $BC$; gọi $H = OA \\cap BC$ thì $BH = \\frac{AB \\cdot OB}{OA} = \\frac{12}{5}$, nên $BC = \\frac{24}{5}$ cm.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH05_Q005",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 16: Vị trí tương đối của đường thẳng và đường tròn",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Áp dụng tính chất của hai tiếp tuyến cắt nhau trong giải toán.",
+    "Vị trí tương đối của đường thẳng và đường tròn",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 16: Vị trí tương đối của đường thẳng và đường tròn. Áp dụng tính chất của hai tiếp tuyến cắt nhau trong giải toán.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Từ điểm $M$ nằm ngoài đường tròn $(O; 5\\text{ cm})$ kẻ hai tiếp tuyến $MA, MB$ với $\\widehat{AMB} = 60^\\circ$. Chu vi tam giác $MAB$ là",
+   "options": {
+    "A": "$10\\sqrt{3}$ cm",
+    "B": "15 cm",
+    "C": "$5\\sqrt{3}$ cm",
+    "D": "$15\\sqrt{3}$ cm"
+   },
+   "official_solution": "$MA = MB$ và $\\widehat{AMB} = 60^\\circ$ nên tam giác $MAB$ đều. $MO$ là phân giác: $MA = \\frac{OA}{\\tan 30^\\circ} = 5\\sqrt{3}$ cm. Chu vi $15\\sqrt{3}$ cm."
+  },
+  "distilled_rubric": {
+   "core_concept": "Áp dụng tính chất của hai tiếp tuyến cắt nhau trong giải toán.",
+   "final_answer": "Đáp án D: $15\\sqrt{3}$ cm",
+   "correct_option": "D",
+   "explanation": "$MA = MB$ và $\\widehat{AMB} = 60^\\circ$ nên tam giác $MAB$ đều. $MO$ là phân giác: $MA = \\frac{OA}{\\tan 30^\\circ} = 5\\sqrt{3}$ cm. Chu vi $15\\sqrt{3}$ cm.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH05_Q006",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 17: Vị trí tương đối của hai đường tròn",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết các vị trí tương đối của hai đường tròn.",
+    "Vị trí tương đối của hai đường tròn",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 17: Vị trí tương đối của hai đường tròn. Nhận biết các vị trí tương đối của hai đường tròn.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Hai đường tròn $(O; 5\\text{ cm})$ và $(O'; 3\\text{ cm})$ cắt nhau tại $A$ và $B$ với $AB = 6$ cm. Độ dài $OO'$ là",
+   "options": {
+    "A": "4 cm",
+    "B": "8 cm",
+    "C": "7 cm",
+    "D": "5 cm"
+   },
+   "official_solution": "$OO'$ là trung trực của $AB$, cắt $AB$ tại trung điểm $H$, $AH = 3$ cm. $OH = \\sqrt{25 - 9} = 4$ cm, $O'H = \\sqrt{9 - 9} = 0$ (tức $O' \\equiv H$). Vậy $OO' = 4$ cm."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết các vị trí tương đối của hai đường tròn.",
+   "final_answer": "Đáp án A: 4 cm",
+   "correct_option": "A",
+   "explanation": "$OO'$ là trung trực của $AB$, cắt $AB$ tại trung điểm $H$, $AH = 3$ cm. $OH = \\sqrt{25 - 9} = 4$ cm, $O'H = \\sqrt{9 - 9} = 0$ (tức $O' \\equiv H$). Vậy $OO' = 4$ cm.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH05_Q007",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài 17: Vị trí tương đối của hai đường tròn",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết các vị trí tương đối của hai đường tròn.",
+    "Vị trí tương đối của hai đường tròn",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 17: Vị trí tương đối của hai đường tròn. Nhận biết các vị trí tương đối của hai đường tròn.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Hai đường tròn $(O; 4\\text{ cm})$ và $(O'; 1\\text{ cm})$ tiếp xúc ngoài. Một tiếp tuyến chung ngoài tiếp xúc với hai đường tròn tại $A$ và $B$. Độ dài $AB$ là",
+   "options": {
+    "A": "5 cm",
+    "B": "4 cm",
+    "C": "3 cm",
+    "D": "$2\\sqrt{5}$ cm"
+   },
+   "official_solution": "$OO' = 4 + 1 = 5$ cm. $OA$ và $O'B$ cùng vuông góc với $AB$ nên $AB^2 = OO'^2 - (OA - O'B)^2 = 25 - 9 = 16$, $AB = 4$ cm."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết các vị trí tương đối của hai đường tròn.",
+   "final_answer": "Đáp án B: 4 cm",
+   "correct_option": "B",
+   "explanation": "$OO' = 4 + 1 = 5$ cm. $OA$ và $O'B$ cùng vuông góc với $AB$ nên $AB^2 = OO'^2 - (OA - O'B)^2 = 25 - 9 = 16$, $AB = 4$ cm.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH05_Q008",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 5: Đường tròn",
+   "sub_topic": "Bài tập cuối chương 5",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Ôn tập kĩ năng sử dụng các kiến thức đã học ở chương V để giải các bài toán hình học.",
+    "Bài tập cuối chương 5",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài tập cuối chương 5. Ôn tập kĩ năng sử dụng các kiến thức đã học ở chương V để giải các bài toán hình học.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Cho tam giác đều cạnh 6 cm nội tiếp một đường tròn. Diện tích phần hình tròn nằm ngoài tam giác là",
+   "options": {
+    "A": "$12\\pi - 18\\sqrt{3}$ cm²",
+    "B": "$36\\pi - 9\\sqrt{3}$ cm²",
+    "C": "$12\\pi - 9\\sqrt{3}$ cm²",
+    "D": "$9\\pi - 9\\sqrt{3}$ cm²"
+   },
+   "official_solution": "Bán kính đường tròn ngoại tiếp tam giác đều cạnh $a$ là $\\frac{a\\sqrt{3}}{3} = 2\\sqrt{3}$ cm, diện tích hình tròn $12\\pi$ cm². Diện tích tam giác $\\frac{36\\sqrt{3}}{4} = 9\\sqrt{3}$ cm². Phần cần tìm: $12\\pi - 9\\sqrt{3}$ cm²."
+  },
+  "distilled_rubric": {
+   "core_concept": "Ôn tập kĩ năng sử dụng các kiến thức đã học ở chương V để giải các bài toán hình học.",
+   "final_answer": "Đáp án C: $12\\pi - 9\\sqrt{3}$ cm²",
+   "correct_option": "C",
+   "explanation": "Bán kính đường tròn ngoại tiếp tam giác đều cạnh $a$ là $\\frac{a\\sqrt{3}}{3} = 2\\sqrt{3}$ cm, diện tích hình tròn $12\\pi$ cm². Diện tích tam giác $\\frac{36\\sqrt{3}}{4} = 9\\sqrt{3}$ cm². Phần cần tìm: $12\\pi - 9\\sqrt{3}$ cm².",
+   "common_pitfalls": []
+  }
+ }
+]

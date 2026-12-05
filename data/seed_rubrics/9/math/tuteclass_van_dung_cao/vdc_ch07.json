@@ -1,0 +1,482 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH07_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 18: Hàm số y = ax 2 (a ≠ 0)",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải quyết một số vấn đề thực tiễn gắn với hàm số y = a x 2 ( a ≠ 0 ). .",
+    "Hàm số y = ax 2 (a ≠ 0)",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 18: Hàm số y = ax 2 (a ≠ 0). Giải quyết một số vấn đề thực tiễn gắn với hàm số y = a x 2 ( a ≠ 0 ). .. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Quãng đường rơi tự do của một vật được tính bởi $s = 5t^2$ ($s$ tính bằng mét, $t$ tính bằng giây). Thả một vật từ độ cao 180 m. Trong giây cuối cùng trước khi chạm đất, vật rơi được",
+   "options": {
+    "A": "45 m",
+    "B": "5 m",
+    "C": "125 m",
+    "D": "55 m"
+   },
+   "official_solution": "$5t^2 = 180 \\Rightarrow t = 6$ s. Sau 5 s vật rơi được $5 \\cdot 25 = 125$ m, nên trong giây cuối vật rơi $180 - 125 = 55$ m."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải quyết một số vấn đề thực tiễn gắn với hàm số y = a x 2 ( a ≠ 0 ). .",
+   "final_answer": "Đáp án D: 55 m",
+   "correct_option": "D",
+   "explanation": "$5t^2 = 180 \\Rightarrow t = 6$ s. Sau 5 s vật rơi được $5 \\cdot 25 = 125$ m, nên trong giây cuối vật rơi $180 - 125 = 55$ m.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH07_Q002",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 18: Hàm số y = ax 2 (a ≠ 0)",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Vẽ đồ thị của hàm số y = a x 2 ( a ≠ 0 ).",
+    "Hàm số y = ax 2 (a ≠ 0)",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 18: Hàm số y = ax 2 (a ≠ 0). Vẽ đồ thị của hàm số y = a x 2 ( a ≠ 0 ).. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Đường thẳng $y = 2x + 3$ cắt parabol $y = x^2$ tại hai điểm $A$ và $B$. Diện tích tam giác $OAB$ ($O$ là gốc tọa độ) là",
+   "options": {
+    "A": "6",
+    "B": "12",
+    "C": "3",
+    "D": "8"
+   },
+   "official_solution": "$x^2 = 2x + 3 \\Leftrightarrow x = -1$ hoặc $x = 3$, nên $A(-1; 1)$, $B(3; 9)$. Đường thẳng cắt $Oy$ tại $(0; 3)$, nên $S = \\frac{1}{2} \\cdot 3 \\cdot (1 + 3) = 6$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Vẽ đồ thị của hàm số y = a x 2 ( a ≠ 0 ).",
+   "final_answer": "Đáp án A: 6",
+   "correct_option": "A",
+   "explanation": "$x^2 = 2x + 3 \\Leftrightarrow x = -1$ hoặc $x = 3$, nên $A(-1; 1)$, $B(3; 9)$. Đường thẳng cắt $Oy$ tại $(0; 3)$, nên $S = \\frac{1}{2} \\cdot 3 \\cdot (1 + 3) = 6$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH07_Q003",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 19: Phương trình bậc hai một ẩn",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải phương trình bậc hai một ẩn.",
+    "Phương trình bậc hai một ẩn",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 19: Phương trình bậc hai một ẩn. Giải phương trình bậc hai một ẩn.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Biết phương trình $x^2 - 2(m + 1)x + m^2 + 3 = 0$ có nghiệm kép. Nghiệm kép đó bằng",
+   "options": {
+    "A": "$1$",
+    "B": "$2$",
+    "C": "$-2$",
+    "D": "$4$"
+   },
+   "official_solution": "$\\Delta' = (m + 1)^2 - (m^2 + 3) = 2m - 2 = 0 \\Leftrightarrow m = 1$. Nghiệm kép $x = m + 1 = 2$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải phương trình bậc hai một ẩn.",
+   "final_answer": "Đáp án B: $2$",
+   "correct_option": "B",
+   "explanation": "$\\Delta' = (m + 1)^2 - (m^2 + 3) = 2m - 2 = 0 \\Leftrightarrow m = 1$. Nghiệm kép $x = m + 1 = 2$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH07_Q004",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 19: Phương trình bậc hai một ẩn",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải phương trình bậc hai một ẩn.",
+    "Phương trình bậc hai một ẩn",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 19: Phương trình bậc hai một ẩn. Giải phương trình bậc hai một ẩn.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Số nghiệm của phương trình $(x^2 - 2x)^2 - 2(x^2 - 2x) - 3 = 0$ là",
+   "options": {
+    "A": "4",
+    "B": "2",
+    "C": "3",
+    "D": "1"
+   },
+   "official_solution": "Đặt $t = x^2 - 2x$: $t^2 - 2t - 3 = 0 \\Leftrightarrow t = 3$ hoặc $t = -1$. $x^2 - 2x = 3$ cho $x = 3$, $x = -1$; $x^2 - 2x = -1$ cho $x = 1$. Có 3 nghiệm."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải phương trình bậc hai một ẩn.",
+   "final_answer": "Đáp án C: 3",
+   "correct_option": "C",
+   "explanation": "Đặt $t = x^2 - 2x$: $t^2 - 2t - 3 = 0 \\Leftrightarrow t = 3$ hoặc $t = -1$. $x^2 - 2x = 3$ cho $x = 3$, $x = -1$; $x^2 - 2x = -1$ cho $x = 1$. Có 3 nghiệm.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH07_Q005",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 19: Phương trình bậc hai một ẩn",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Vận dụng phương trình bậc hai một ẩn vào giải quyết bài toán thực tiễn.",
+    "Phương trình bậc hai một ẩn",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 19: Phương trình bậc hai một ẩn. Vận dụng phương trình bậc hai một ẩn vào giải quyết bài toán thực tiễn.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Một mảnh đất hình chữ nhật có diện tích 360 m². Nếu tăng chiều rộng 2 m và giảm chiều dài 6 m thì diện tích không đổi. Chu vi mảnh đất là",
+   "options": {
+    "A": "76 m",
+    "B": "84 m",
+    "C": "100 m",
+    "D": "92 m"
+   },
+   "official_solution": "Gọi chiều rộng $x$, chiều dài $\\frac{360}{x}$: $(x + 2)\\left(\\frac{360}{x} - 6\\right) = 360 \\Leftrightarrow x^2 + 2x - 120 = 0$, $x = 10$. Chiều dài 36 m, chu vi $2(10 + 36) = 92$ m."
+  },
+  "distilled_rubric": {
+   "core_concept": "Vận dụng phương trình bậc hai một ẩn vào giải quyết bài toán thực tiễn.",
+   "final_answer": "Đáp án D: 92 m",
+   "correct_option": "D",
+   "explanation": "Gọi chiều rộng $x$, chiều dài $\\frac{360}{x}$: $(x + 2)\\left(\\frac{360}{x} - 6\\right) = 360 \\Leftrightarrow x^2 + 2x - 120 = 0$, $x = 10$. Chiều dài 36 m, chu vi $2(10 + 36) = 92$ m.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH07_Q006",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 20: Định lí Viète và ứng dụng",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng.",
+    "Định lí Viète và ứng dụng",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 20: Định lí Viète và ứng dụng. Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Gọi $x_1, x_2$ là hai nghiệm của phương trình $x^2 - 5x + 3 = 0$. Giá trị của $x_1^3 + x_2^3$ là",
+   "options": {
+    "A": "80",
+    "B": "125",
+    "C": "98",
+    "D": "35"
+   },
+   "official_solution": "Theo định lí Viète: $x_1 + x_2 = 5$, $x_1x_2 = 3$. $x_1^3 + x_2^3 = (x_1 + x_2)^3 - 3x_1x_2(x_1 + x_2) = 125 - 45 = 80$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng.",
+   "final_answer": "Đáp án A: 80",
+   "correct_option": "A",
+   "explanation": "Theo định lí Viète: $x_1 + x_2 = 5$, $x_1x_2 = 3$. $x_1^3 + x_2^3 = (x_1 + x_2)^3 - 3x_1x_2(x_1 + x_2) = 125 - 45 = 80$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH07_Q007",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 20: Định lí Viète và ứng dụng",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng.",
+    "Định lí Viète và ứng dụng",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 20: Định lí Viète và ứng dụng. Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Giá trị của $m$ để phương trình $x^2 - 2x + m - 1 = 0$ có hai nghiệm $x_1, x_2$ thỏa mãn $x_1^2 + x_2^2 = 10$ là",
+   "options": {
+    "A": "$m = 2$",
+    "B": "$m = -2$",
+    "C": "$m = -3$",
+    "D": "$m = 3$"
+   },
+   "official_solution": "Cần $\\Delta' = 2 - m \\ge 0$. Viète: $x_1 + x_2 = 2$, $x_1x_2 = m - 1$, nên $4 - 2(m - 1) = 10 \\Leftrightarrow m = -2$ (thỏa mãn)."
+  },
+  "distilled_rubric": {
+   "core_concept": "Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng.",
+   "final_answer": "Đáp án B: $m = -2$",
+   "correct_option": "B",
+   "explanation": "Cần $\\Delta' = 2 - m \\ge 0$. Viète: $x_1 + x_2 = 2$, $x_1x_2 = m - 1$, nên $4 - 2(m - 1) = 10 \\Leftrightarrow m = -2$ (thỏa mãn).",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH07_Q008",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 20: Định lí Viète và ứng dụng",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng.",
+    "Định lí Viète và ứng dụng",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 20: Định lí Viète và ứng dụng. Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Tổng các giá trị của $m$ để phương trình $x^2 - (m + 2)x + m + 1 = 0$ có hai nghiệm phân biệt $x_1, x_2$ thỏa mãn $x_1 = 2x_2$ là",
+   "options": {
+    "A": "$1$",
+    "B": "$-\\frac{1}{2}$",
+    "C": "$\\frac{1}{2}$",
+    "D": "$\\frac{3}{2}$"
+   },
+   "official_solution": "$a + b + c = 0$ nên hai nghiệm là $1$ và $m + 1$, phân biệt khi $m \\ne 0$. $1 = 2(m + 1)$ cho $m = -\\frac{1}{2}$; $m + 1 = 2$ cho $m = 1$. Tổng $\\frac{1}{2}$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Vận dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng.",
+   "final_answer": "Đáp án C: $\\frac{1}{2}$",
+   "correct_option": "C",
+   "explanation": "$a + b + c = 0$ nên hai nghiệm là $1$ và $m + 1$, phân biệt khi $m \\ne 0$. $1 = 2(m + 1)$ cho $m = -\\frac{1}{2}$; $m + 1 = 2$ cho $m = 1$. Tổng $\\frac{1}{2}$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH07_Q009",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 21: Giải bài toán bằng cách lập phương trình",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc hai một ẩn.",
+    "Giải bài toán bằng cách lập phương trình",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 21: Giải bài toán bằng cách lập phương trình. Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc hai một ẩn.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Một ô tô đi quãng đường 120 km với vận tốc dự định. Đi được nửa quãng đường, xe nghỉ 12 phút; để đến đúng giờ, xe tăng vận tốc thêm 10 km/h trên nửa quãng đường còn lại. Vận tốc dự định là",
+   "options": {
+    "A": "60 km/h",
+    "B": "40 km/h",
+    "C": "45 km/h",
+    "D": "50 km/h"
+   },
+   "official_solution": "$\\frac{60}{v} - \\frac{60}{v + 10} = \\frac{1}{5} \\Leftrightarrow v^2 + 10v - 3000 = 0$, nghiệm dương $v = 50$ km/h."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc hai một ẩn.",
+   "final_answer": "Đáp án D: 50 km/h",
+   "correct_option": "D",
+   "explanation": "$\\frac{60}{v} - \\frac{60}{v + 10} = \\frac{1}{5} \\Leftrightarrow v^2 + 10v - 3000 = 0$, nghiệm dương $v = 50$ km/h.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH07_Q010",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài 21: Giải bài toán bằng cách lập phương trình",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc hai một ẩn.",
+    "Giải bài toán bằng cách lập phương trình",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 21: Giải bài toán bằng cách lập phương trình. Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc hai một ẩn.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Một nhóm bạn dự định chia đều 360 cuốn vở. Do có 4 bạn vắng nên mỗi bạn có mặt nhận thêm 3 cuốn. Số bạn trong nhóm lúc đầu là",
+   "options": {
+    "A": "24",
+    "B": "20",
+    "C": "30",
+    "D": "28"
+   },
+   "official_solution": "$\\frac{360}{n - 4} - \\frac{360}{n} = 3 \\Leftrightarrow n^2 - 4n - 480 = 0$, nghiệm dương $n = 24$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải quyết một số vấn đề thực tiễn gắn với phương trình bậc hai một ẩn.",
+   "final_answer": "Đáp án A: 24",
+   "correct_option": "A",
+   "explanation": "$\\frac{360}{n - 4} - \\frac{360}{n} = 3 \\Leftrightarrow n^2 - 4n - 480 = 0$, nghiệm dương $n = 24$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH07_Q011",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài tập cuối chương 6",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Vận dụng phương trình bậc hai một ẩn và định lí Viète giải quyết một số vấn đề thực tiễn.",
+    "Bài tập cuối chương 6",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài tập cuối chương 6. Vận dụng phương trình bậc hai một ẩn và định lí Viète giải quyết một số vấn đề thực tiễn.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Đường thẳng $y = mx + 1$ cắt parabol $y = x^2$ tại hai điểm có hoành độ $x_1, x_2$ thỏa mãn $|x_1 - x_2| = 2\\sqrt{2}$ khi",
+   "options": {
+    "A": "$m = 2$",
+    "B": "$m = \\pm 2$",
+    "C": "$m = 4$",
+    "D": "$m = \\pm 4$"
+   },
+   "official_solution": "$x^2 - mx - 1 = 0$ luôn có hai nghiệm ($ac < 0$). $(x_1 - x_2)^2 = (x_1 + x_2)^2 - 4x_1x_2 = m^2 + 4 = 8$, nên $m = \\pm 2$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Vận dụng phương trình bậc hai một ẩn và định lí Viète giải quyết một số vấn đề thực tiễn.",
+   "final_answer": "Đáp án B: $m = \\pm 2$",
+   "correct_option": "B",
+   "explanation": "$x^2 - mx - 1 = 0$ luôn có hai nghiệm ($ac < 0$). $(x_1 - x_2)^2 = (x_1 + x_2)^2 - 4x_1x_2 = m^2 + 4 = 8$, nên $m = \\pm 2$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH07_Q012",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "sub_topic": "Bài tập cuối chương 6",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Vận dụng phương trình bậc hai một ẩn và định lí Viète giải quyết một số vấn đề thực tiễn.",
+    "Bài tập cuối chương 6",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài tập cuối chương 6. Vận dụng phương trình bậc hai một ẩn và định lí Viète giải quyết một số vấn đề thực tiễn.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Gọi $x_1, x_2$ là hai nghiệm của phương trình $x^2 - mx + m - 2 = 0$. Giá trị nhỏ nhất của $x_1^2 + x_2^2$ là",
+   "options": {
+    "A": "$4$",
+    "B": "$2$",
+    "C": "$3$",
+    "D": "$0$"
+   },
+   "official_solution": "$\\Delta = m^2 - 4m + 8 = (m - 2)^2 + 4 > 0$ với mọi $m$. $x_1^2 + x_2^2 = m^2 - 2(m - 2) = (m - 1)^2 + 3 \\ge 3$, dấu bằng khi $m = 1$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Vận dụng phương trình bậc hai một ẩn và định lí Viète giải quyết một số vấn đề thực tiễn.",
+   "final_answer": "Đáp án C: $3$",
+   "correct_option": "C",
+   "explanation": "$\\Delta = m^2 - 4m + 8 = (m - 2)^2 + 4 > 0$ với mọi $m$. $x_1^2 + x_2^2 = m^2 - 2(m - 2) = (m - 1)^2 + 3 \\ge 3$, dấu bằng khi $m = 1$.",
+   "common_pitfalls": []
+  }
+ }
+]

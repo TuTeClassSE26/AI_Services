@@ -1,0 +1,282 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH10_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 9: Đường tròn ngoại tiếp và đường tròn nội tiếp",
+   "sub_topic": "Bài 27: Góc nội tiếp",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải thích mối liên hệ giữa số đo góc nội tiếp với số đo góc ở tâm chắn cùng một cung.",
+    "Góc nội tiếp",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 27: Góc nội tiếp. Giải thích mối liên hệ giữa số đo góc nội tiếp với số đo góc ở tâm chắn cùng một cung.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Tam giác $ABC$ nội tiếp đường tròn $(O)$ có $\\widehat{BAC} = 70^\\circ$. Số đo góc $\\widehat{OBC}$ là",
+   "options": {
+    "A": "$20^\\circ$",
+    "B": "$30^\\circ$",
+    "C": "$40^\\circ$",
+    "D": "$10^\\circ$"
+   },
+   "official_solution": "Góc ở tâm $\\widehat{BOC} = 2\\widehat{BAC} = 140^\\circ$ (tam giác nhọn tại $A$). Tam giác $OBC$ cân tại $O$ nên $\\widehat{OBC} = \\frac{180^\\circ - 140^\\circ}{2} = 20^\\circ$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải thích mối liên hệ giữa số đo góc nội tiếp với số đo góc ở tâm chắn cùng một cung.",
+   "final_answer": "Đáp án A: $20^\\circ$",
+   "correct_option": "A",
+   "explanation": "Góc ở tâm $\\widehat{BOC} = 2\\widehat{BAC} = 140^\\circ$ (tam giác nhọn tại $A$). Tam giác $OBC$ cân tại $O$ nên $\\widehat{OBC} = \\frac{180^\\circ - 140^\\circ}{2} = 20^\\circ$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH10_Q002",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 9: Đường tròn ngoại tiếp và đường tròn nội tiếp",
+   "sub_topic": "Bài 27: Góc nội tiếp",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải thích mối liên hệ giữa số đo góc nội tiếp với số đo góc ở tâm chắn cùng một cung.",
+    "Góc nội tiếp",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 27: Góc nội tiếp. Giải thích mối liên hệ giữa số đo góc nội tiếp với số đo góc ở tâm chắn cùng một cung.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Tam giác $ABC$ nội tiếp đường tròn $(O; 4\\text{ cm})$ có $\\widehat{BAC} = 30^\\circ$. Độ dài $BC$ là",
+   "options": {
+    "A": "$4\\sqrt{3}$ cm",
+    "B": "4 cm",
+    "C": "2 cm",
+    "D": "8 cm"
+   },
+   "official_solution": "$\\widehat{BOC} = 2 \\cdot 30^\\circ = 60^\\circ$, tam giác $OBC$ cân có góc $60^\\circ$ nên đều: $BC = OB = 4$ cm."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải thích mối liên hệ giữa số đo góc nội tiếp với số đo góc ở tâm chắn cùng một cung.",
+   "final_answer": "Đáp án B: 4 cm",
+   "correct_option": "B",
+   "explanation": "$\\widehat{BOC} = 2 \\cdot 30^\\circ = 60^\\circ$, tam giác $OBC$ cân có góc $60^\\circ$ nên đều: $BC = OB = 4$ cm.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH10_Q003",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 9: Đường tròn ngoại tiếp và đường tròn nội tiếp",
+   "sub_topic": "Bài 28: Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Xác định được tâm và bán kính đường tròn nội tiếp tam giác, trong đó có tâm và bán kính đường tròn nội tiếp tam giác đều.",
+    "Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 28: Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác. Xác định được tâm và bán kính đường tròn nội tiếp tam giác, trong đó có tâm và bán kính đường tròn nội tiếp tam giác đều.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Tam giác vuông có hai cạnh góc vuông 6 cm và 8 cm. Bán kính đường tròn nội tiếp tam giác là",
+   "options": {
+    "A": "5 cm",
+    "B": "3 cm",
+    "C": "2 cm",
+    "D": "4 cm"
+   },
+   "official_solution": "Cạnh huyền 10 cm, diện tích 24 cm², nửa chu vi 12 cm. $S = p \\cdot r$ cho $r = \\frac{24}{12} = 2$ cm."
+  },
+  "distilled_rubric": {
+   "core_concept": "Xác định được tâm và bán kính đường tròn nội tiếp tam giác, trong đó có tâm và bán kính đường tròn nội tiếp tam giác đều.",
+   "final_answer": "Đáp án C: 2 cm",
+   "correct_option": "C",
+   "explanation": "Cạnh huyền 10 cm, diện tích 24 cm², nửa chu vi 12 cm. $S = p \\cdot r$ cho $r = \\frac{24}{12} = 2$ cm.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH10_Q004",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 9: Đường tròn ngoại tiếp và đường tròn nội tiếp",
+   "sub_topic": "Bài 28: Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Xác định được tâm và bán kính đường tròn ngoại tiếp tam giác, trong đó có tâm và bán kính đường tròn ngoại tiếp tam giác vuông, tam giác đều.",
+    "Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 28: Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác. Xác định được tâm và bán kính đường tròn ngoại tiếp tam giác, trong đó có tâm và bán kính đường tròn ngoại tiếp tam giác vuông, tam giác đều.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Một tam giác đều có bán kính đường tròn ngoại tiếp bằng 4 cm. Diện tích tam giác đó là",
+   "options": {
+    "A": "$48\\sqrt{3}$ cm²",
+    "B": "$6\\sqrt{3}$ cm²",
+    "C": "$24\\sqrt{3}$ cm²",
+    "D": "$12\\sqrt{3}$ cm²"
+   },
+   "official_solution": "$R = \\frac{a\\sqrt{3}}{3} = 4$ cho $a = 4\\sqrt{3}$ cm. Diện tích $\\frac{a^2\\sqrt{3}}{4} = \\frac{48\\sqrt{3}}{4} = 12\\sqrt{3}$ cm²."
+  },
+  "distilled_rubric": {
+   "core_concept": "Xác định được tâm và bán kính đường tròn ngoại tiếp tam giác, trong đó có tâm và bán kính đường tròn ngoại tiếp tam giác vuông, tam giác đều.",
+   "final_answer": "Đáp án D: $12\\sqrt{3}$ cm²",
+   "correct_option": "D",
+   "explanation": "$R = \\frac{a\\sqrt{3}}{3} = 4$ cho $a = 4\\sqrt{3}$ cm. Diện tích $\\frac{a^2\\sqrt{3}}{4} = \\frac{48\\sqrt{3}}{4} = 12\\sqrt{3}$ cm².",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH10_Q005",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 9: Đường tròn ngoại tiếp và đường tròn nội tiếp",
+   "sub_topic": "Bài 29: Tứ giác nội tiếp",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết được tứ giác nội tiếp đường tròn và giải thích được định lí về tổng hai góc đối của tứ giác nội tiếp bằng .",
+    "Tứ giác nội tiếp",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 29: Tứ giác nội tiếp. Nhận biết được tứ giác nội tiếp đường tròn và giải thích được định lí về tổng hai góc đối của tứ giác nội tiếp bằng .. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Tứ giác $ABCD$ nội tiếp đường tròn có $\\widehat{A} - \\widehat{C} = 40^\\circ$ và $\\widehat{B} = 2\\widehat{D}$. Số đo góc $\\widehat{A}$ là",
+   "options": {
+    "A": "$110^\\circ$",
+    "B": "$70^\\circ$",
+    "C": "$120^\\circ$",
+    "D": "$100^\\circ$"
+   },
+   "official_solution": "Tứ giác nội tiếp: $\\widehat{A} + \\widehat{C} = 180^\\circ$, kết hợp $\\widehat{A} - \\widehat{C} = 40^\\circ$ cho $\\widehat{A} = 110^\\circ$ (và $\\widehat{B} = 120^\\circ$, $\\widehat{D} = 60^\\circ$)."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết được tứ giác nội tiếp đường tròn và giải thích được định lí về tổng hai góc đối của tứ giác nội tiếp bằng .",
+   "final_answer": "Đáp án A: $110^\\circ$",
+   "correct_option": "A",
+   "explanation": "Tứ giác nội tiếp: $\\widehat{A} + \\widehat{C} = 180^\\circ$, kết hợp $\\widehat{A} - \\widehat{C} = 40^\\circ$ cho $\\widehat{A} = 110^\\circ$ (và $\\widehat{B} = 120^\\circ$, $\\widehat{D} = 60^\\circ$).",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH10_Q006",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 9: Đường tròn ngoại tiếp và đường tròn nội tiếp",
+   "sub_topic": "Bài 29: Tứ giác nội tiếp",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận biết được tứ giác nội tiếp đường tròn và giải thích được định lí về tổng hai góc đối của tứ giác nội tiếp bằng .",
+    "Tứ giác nội tiếp",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 29: Tứ giác nội tiếp. Nhận biết được tứ giác nội tiếp đường tròn và giải thích được định lí về tổng hai góc đối của tứ giác nội tiếp bằng .. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Cho tam giác nhọn $ABC$, các đường cao $BD$ và $CE$ cắt nhau tại $H$. Trong sáu điểm $A, B, C, D, E, H$ có bao nhiêu bộ bốn điểm là bốn đỉnh của một tứ giác nội tiếp?",
+   "options": {
+    "A": "1",
+    "B": "2",
+    "C": "3",
+    "D": "4"
+   },
+   "official_solution": "$ADHE$ nội tiếp vì $\\widehat{ADH} + \\widehat{AEH} = 180^\\circ$; $BCDE$ nội tiếp vì $D, E$ cùng nhìn $BC$ dưới góc vuông. Các bộ còn lại hoặc có ba điểm thẳng hàng ($A, E, B$; $A, D, C$; $B, H, D$; $C, H, E$) hoặc không cùng nằm trên một đường tròn ($H$ nằm trong tam giác $ABC$)."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận biết được tứ giác nội tiếp đường tròn và giải thích được định lí về tổng hai góc đối của tứ giác nội tiếp bằng .",
+   "final_answer": "Đáp án B: 2",
+   "correct_option": "B",
+   "explanation": "$ADHE$ nội tiếp vì $\\widehat{ADH} + \\widehat{AEH} = 180^\\circ$; $BCDE$ nội tiếp vì $D, E$ cùng nhìn $BC$ dưới góc vuông. Các bộ còn lại hoặc có ba điểm thẳng hàng ($A, E, B$; $A, D, C$; $B, H, D$; $C, H, E$) hoặc không cùng nằm trên một đường tròn ($H$ nằm trong tam giác $ABC$).",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH10_Q007",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 9: Đường tròn ngoại tiếp và đường tròn nội tiếp",
+   "sub_topic": "Bài 30: Đa giác đều",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Nhận dạng được đa giác đều. Nhận biết được những hình phẳng có dạng đa giác đều trong tự nhiên, nghệ thuật, kiến trúc, công nghệ chế tạo,...",
+    "Đa giác đều",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 30: Đa giác đều. Nhận dạng được đa giác đều. Nhận biết được những hình phẳng có dạng đa giác đều trong tự nhiên, nghệ thuật, kiến trúc, công nghệ chế tạo,.... Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Một đa giác đều có 20 đường chéo. Số đo mỗi góc trong của đa giác đó là",
+   "options": {
+    "A": "$120^\\circ$",
+    "B": "$140^\\circ$",
+    "C": "$135^\\circ$",
+    "D": "$144^\\circ$"
+   },
+   "official_solution": "Đa giác $n$ cạnh có $\\frac{n(n - 3)}{2}$ đường chéo: $n(n - 3) = 40 \\Rightarrow n = 8$. Mỗi góc trong $\\frac{(8 - 2) \\cdot 180^\\circ}{8} = 135^\\circ$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Nhận dạng được đa giác đều. Nhận biết được những hình phẳng có dạng đa giác đều trong tự nhiên, nghệ thuật, kiến trúc, công nghệ chế tạo,...",
+   "final_answer": "Đáp án C: $135^\\circ$",
+   "correct_option": "C",
+   "explanation": "Đa giác $n$ cạnh có $\\frac{n(n - 3)}{2}$ đường chéo: $n(n - 3) = 40 \\Rightarrow n = 8$. Mỗi góc trong $\\frac{(8 - 2) \\cdot 180^\\circ}{8} = 135^\\circ$.",
+   "common_pitfalls": []
+  }
+ }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH08_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 7: Tần số và tần số tương đối",
+   "sub_topic": "Bài 23: Bảng tần số tương đối và biểu đồ tần số tương đối",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Thiết lập được bảng tần số tương đối, biểu đồ tần số tương đối.",
+    "Bảng tần số tương đối và biểu đồ tần số tương đối",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 23: Bảng tần số tương đối và biểu đồ tần số tương đối. Thiết lập được bảng tần số tương đối, biểu đồ tần số tương đối.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Khảo sát 40 học sinh về số anh chị em ruột, tần số tương đối của các giá trị 0, 1, 2, 3 lần lượt là 15%, 45%, 30%, 10%. Khảo sát thêm 10 học sinh, ai cũng có đúng 1 anh chị em. Tần số tương đối của giá trị 1 trong cả 50 học sinh là",
+   "options": {
+    "A": "55%",
+    "B": "45%",
+    "C": "50%",
+    "D": "56%"
+   },
+   "official_solution": "Lúc đầu có $40 \\cdot 45\\% = 18$ học sinh có 1 anh chị em; sau khi thêm là $28$ trên $50$ học sinh, tức $\\frac{28}{50} = 56\\%$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Thiết lập được bảng tần số tương đối, biểu đồ tần số tương đối.",
+   "final_answer": "Đáp án D: 56%",
+   "correct_option": "D",
+   "explanation": "Lúc đầu có $40 \\cdot 45\\% = 18$ học sinh có 1 anh chị em; sau khi thêm là $28$ trên $50$ học sinh, tức $\\frac{28}{50} = 56\\%$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH08_Q002",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 7: Tần số và tần số tương đối",
+   "sub_topic": "Bài 24: Bảng tần số, tần số tương đối ghép nhóm và biểu đồ",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Thiết lập bảng tần số ghép nhóm, bảng tần số tương đối ghép nhóm.",
+    "Bảng tần số, tần số tương đối ghép nhóm và biểu đồ",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 24: Bảng tần số, tần số tương đối ghép nhóm và biểu đồ. Thiết lập bảng tần số ghép nhóm, bảng tần số tương đối ghép nhóm.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Thời gian tự học (phút) của một nhóm học sinh được ghép nhóm: $[0; 10)$ có 5 bạn, $[10; 20)$ có 13 bạn, $[20; 30)$ có $x$ bạn, $[30; 40)$ có 7 bạn. Biết tần số tương đối của nhóm $[20; 30)$ là 37,5%. Giá trị của $x$ là",
+   "options": {
+    "A": "15",
+    "B": "10",
+    "C": "12",
+    "D": "9"
+   },
+   "official_solution": "$\\frac{x}{25 + x} = \\frac{3}{8} \\Leftrightarrow 8x = 75 + 3x \\Leftrightarrow x = 15$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Thiết lập bảng tần số ghép nhóm, bảng tần số tương đối ghép nhóm.",
+   "final_answer": "Đáp án A: 15",
+   "correct_option": "A",
+   "explanation": "$\\frac{x}{25 + x} = \\frac{3}{8} \\Leftrightarrow 8x = 75 + 3x \\Leftrightarrow x = 15$.",
+   "common_pitfalls": []
+  }
+ }
+]

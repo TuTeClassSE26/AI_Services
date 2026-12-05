@@ -38,7 +38,12 @@ def test_toan_9_bank_becomes_one_mcq_chunk_per_question_with_level_and_answer():
     assert {d.metadata.question_type for d in docs} == {"mcq"}
     levels = Counter(d.metadata.difficulty_level for d in docs)
     assert set(levels) == {"Nhận biết", "Thông hiểu", "Vận dụng", "Vận dụng cao"}
-    assert levels["Vận dụng cao"] >= 10
+    # Ten reviewed VietJack items plus the Vận dụng cao set written for TuteClass (BackEnd vdc_toan9.py).
+    assert levels["Vận dụng cao"] >= 70
+    written = [d for d in docs if d.id.startswith("TOAN_9_TUTECLASS_VDC_")]
+    assert len(written) >= 60
+    assert {d.metadata.difficulty_level for d in written} == {"Vận dụng cao"}
+    assert all(d.raw_data.official_solution for d in written)
     # Every item states its answer; MCQs name the reviewed key among their options.
     for doc in docs:
         assert doc.distilled_rubric.final_answer

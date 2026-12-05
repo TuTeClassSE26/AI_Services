@@ -1,0 +1,242 @@
+[
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH04_Q001",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "sub_topic": "Bài 11: Tỉ số lượng giác của góc nhọn",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải thích quan hệ giữa tỉ số lượng giác của hai góc phụ nhau.",
+    "Tỉ số lượng giác của góc nhọn",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 11: Tỉ số lượng giác của góc nhọn. Giải thích quan hệ giữa tỉ số lượng giác của hai góc phụ nhau.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Giá trị của $A = \\sin^2 10^\\circ + \\sin^2 20^\\circ + \\sin^2 30^\\circ + \\ldots + \\sin^2 80^\\circ$ là",
+   "options": {
+    "A": "$8$",
+    "B": "$4$",
+    "C": "$\\frac{9}{2}$",
+    "D": "$\\frac{7}{2}$"
+   },
+   "official_solution": "$\\sin(90^\\circ - \\alpha) = \\cos\\alpha$ nên ghép $\\sin^2 10^\\circ + \\sin^2 80^\\circ = \\sin^2 10^\\circ + \\cos^2 10^\\circ = 1$, tương tự các cặp $(20^\\circ, 70^\\circ), (30^\\circ, 60^\\circ), (40^\\circ, 50^\\circ)$. Vậy $A = 4$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải thích quan hệ giữa tỉ số lượng giác của hai góc phụ nhau.",
+   "final_answer": "Đáp án B: $4$",
+   "correct_option": "B",
+   "explanation": "$\\sin(90^\\circ - \\alpha) = \\cos\\alpha$ nên ghép $\\sin^2 10^\\circ + \\sin^2 80^\\circ = \\sin^2 10^\\circ + \\cos^2 10^\\circ = 1$, tương tự các cặp $(20^\\circ, 70^\\circ), (30^\\circ, 60^\\circ), (40^\\circ, 50^\\circ)$. Vậy $A = 4$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH04_Q002",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "sub_topic": "Bài 11: Tỉ số lượng giác của góc nhọn",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải thích quan hệ giữa tỉ số lượng giác của hai góc phụ nhau.",
+    "Tỉ số lượng giác của góc nhọn",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 11: Tỉ số lượng giác của góc nhọn. Giải thích quan hệ giữa tỉ số lượng giác của hai góc phụ nhau.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Cho góc nhọn $\\alpha$ có $\\tan\\alpha = 2$. Giá trị của $\\frac{\\sin\\alpha + \\cos\\alpha}{\\sin\\alpha - \\cos\\alpha}$ là",
+   "options": {
+    "A": "$\\frac{1}{3}$",
+    "B": "$-3$",
+    "C": "$3$",
+    "D": "$2$"
+   },
+   "official_solution": "Chia tử và mẫu cho $\\cos\\alpha > 0$: $\\frac{\\tan\\alpha + 1}{\\tan\\alpha - 1} = \\frac{3}{1} = 3$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải thích quan hệ giữa tỉ số lượng giác của hai góc phụ nhau.",
+   "final_answer": "Đáp án C: $3$",
+   "correct_option": "C",
+   "explanation": "Chia tử và mẫu cho $\\cos\\alpha > 0$: $\\frac{\\tan\\alpha + 1}{\\tan\\alpha - 1} = \\frac{3}{1} = 3$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH04_Q003",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "sub_topic": "Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải quyết một số vấn đề thực tế gắn với tỉ số lượng giác của góc nhọn.",
+    "Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng. Giải quyết một số vấn đề thực tế gắn với tỉ số lượng giác của góc nhọn.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Hai bạn đứng cùng phía của một tòa nhà, trên cùng một đường thẳng đi qua chân tòa nhà, cách nhau 20 m. Bạn ở xa nhìn đỉnh tòa nhà dưới góc $30^\\circ$, bạn ở gần nhìn dưới góc $45^\\circ$ so với phương ngang (bỏ qua chiều cao của mắt). Chiều cao của tòa nhà xấp xỉ",
+   "options": {
+    "A": "20,0 m",
+    "B": "34,6 m",
+    "C": "14,6 m",
+    "D": "27,3 m"
+   },
+   "official_solution": "Gọi chiều cao là $h$: khoảng cách đến chân nhà là $\\frac{h}{\\tan 30^\\circ} = h\\sqrt{3}$ và $\\frac{h}{\\tan 45^\\circ} = h$. Do đó $h\\sqrt{3} - h = 20$, $h = \\frac{20}{\\sqrt{3} - 1} = 10(\\sqrt{3} + 1) \\approx 27{,}3$ m."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải quyết một số vấn đề thực tế gắn với tỉ số lượng giác của góc nhọn.",
+   "final_answer": "Đáp án D: 27,3 m",
+   "correct_option": "D",
+   "explanation": "Gọi chiều cao là $h$: khoảng cách đến chân nhà là $\\frac{h}{\\tan 30^\\circ} = h\\sqrt{3}$ và $\\frac{h}{\\tan 45^\\circ} = h$. Do đó $h\\sqrt{3} - h = 20$, $h = \\frac{20}{\\sqrt{3} - 1} = 10(\\sqrt{3} + 1) \\approx 27{,}3$ m.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH04_Q004",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "sub_topic": "Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Giải quyết một số vấn đề thực tế gắn với tỉ số lượng giác của góc nhọn.",
+    "Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng. Giải quyết một số vấn đề thực tế gắn với tỉ số lượng giác của góc nhọn.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Một chiếc thang dài 4 m được coi là an toàn khi góc giữa thang và mặt đất từ $60^\\circ$ đến $70^\\circ$. Khoảng cách nào sau đây từ chân thang đến chân tường là an toàn?",
+   "options": {
+    "A": "1,5 m",
+    "B": "1,2 m",
+    "C": "2,2 m",
+    "D": "2,5 m"
+   },
+   "official_solution": "Khoảng cách là $4\\cos\\alpha$ với $60^\\circ \\le \\alpha \\le 70^\\circ$, tức từ $4\\cos 70^\\circ \\approx 1{,}37$ m đến $4\\cos 60^\\circ = 2$ m. Chỉ 1,5 m nằm trong khoảng này."
+  },
+  "distilled_rubric": {
+   "core_concept": "Giải quyết một số vấn đề thực tế gắn với tỉ số lượng giác của góc nhọn.",
+   "final_answer": "Đáp án A: 1,5 m",
+   "correct_option": "A",
+   "explanation": "Khoảng cách là $4\\cos\\alpha$ với $60^\\circ \\le \\alpha \\le 70^\\circ$, tức từ $4\\cos 70^\\circ \\approx 1{,}37$ m đến $4\\cos 60^\\circ = 2$ m. Chỉ 1,5 m nằm trong khoảng này.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH04_Q005",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "sub_topic": "Bài tập cuối chương 4",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Vận dụng hệ thức lượng trong tam giác vuông để giải quyết một số vấn đề thực tiễn.",
+    "Bài tập cuối chương 4",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài tập cuối chương 4. Vận dụng hệ thức lượng trong tam giác vuông để giải quyết một số vấn đề thực tiễn.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$ với $BH = 4$ cm, $CH = 9$ cm. Giá trị của $\\tan B$ là",
+   "options": {
+    "A": "$\\frac{2}{3}$",
+    "B": "$\\frac{3}{2}$",
+    "C": "$\\frac{6}{13}$",
+    "D": "$\\frac{4}{9}$"
+   },
+   "official_solution": "$\\widehat{BAH} = \\widehat{C}$ (cùng phụ $\\widehat{B}$) nên $\\tan B = \\frac{AH}{BH}$ và $\\tan C = \\frac{AH}{CH}$; $\\tan B \\cdot \\tan C = 1$ cho $AH^2 = BH \\cdot CH = 36$, $AH = 6$. Vậy $\\tan B = \\frac{6}{4} = \\frac{3}{2}$."
+  },
+  "distilled_rubric": {
+   "core_concept": "Vận dụng hệ thức lượng trong tam giác vuông để giải quyết một số vấn đề thực tiễn.",
+   "final_answer": "Đáp án B: $\\frac{3}{2}$",
+   "correct_option": "B",
+   "explanation": "$\\widehat{BAH} = \\widehat{C}$ (cùng phụ $\\widehat{B}$) nên $\\tan B = \\frac{AH}{BH}$ và $\\tan C = \\frac{AH}{CH}$; $\\tan B \\cdot \\tan C = 1$ cho $AH^2 = BH \\cdot CH = 36$, $AH = 6$. Vậy $\\tan B = \\frac{6}{4} = \\frac{3}{2}$.",
+   "common_pitfalls": []
+  }
+ },
+ {
+  "$schema_version": "1.1.0",
+  "id": "TOAN_9_TUTECLASS_VDC_CH04_Q006",
+  "metadata": {
+   "subject": "Toán",
+   "grade": 9,
+   "topic": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "sub_topic": "Bài tập cuối chương 4",
+   "difficulty_level": "Vận dụng cao",
+   "question_type": "mcq",
+   "source_type": "TN",
+   "source_url": null,
+   "source_provider": "TuteClass"
+  },
+  "search_context": {
+   "keywords": [
+    "Vận dụng hệ thức lượng trong tam giác vuông để giải quyết một số vấn đề thực tiễn.",
+    "Bài tập cuối chương 4",
+    "Vận dụng cao"
+   ],
+   "embedding_text": "Môn: Toán 9. Bài tập cuối chương 4. Vận dụng hệ thức lượng trong tam giác vuông để giải quyết một số vấn đề thực tiễn.. Vận dụng cao"
+  },
+  "raw_data": {
+   "raw_problem": "Cho tam giác $ABC$ có $AB = 6$ cm, $\\widehat{B} = 60^\\circ$, $\\widehat{C} = 45^\\circ$. Độ dài cạnh $AC$ là",
+   "options": {
+    "A": "$3\\sqrt{2}$ cm",
+    "B": "$6\\sqrt{2}$ cm",
+    "C": "$3\\sqrt{6}$ cm",
+    "D": "$2\\sqrt{6}$ cm"
+   },
+   "official_solution": "Kẻ đường cao $AH$: $AH = AB\\sin 60^\\circ = 3\\sqrt{3}$ cm. Trong tam giác $AHC$ vuông tại $H$: $AC = \\frac{AH}{\\sin 45^\\circ} = 3\\sqrt{3} \\cdot \\sqrt{2} = 3\\sqrt{6}$ cm."
+  },
+  "distilled_rubric": {
+   "core_concept": "Vận dụng hệ thức lượng trong tam giác vuông để giải quyết một số vấn đề thực tiễn.",
+   "final_answer": "Đáp án C: $3\\sqrt{6}$ cm",
+   "correct_option": "C",
+   "explanation": "Kẻ đường cao $AH$: $AH = AB\\sin 60^\\circ = 3\\sqrt{3}$ cm. Trong tam giác $AHC$ vuông tại $H$: $AC = \\frac{AH}{\\sin 45^\\circ} = 3\\sqrt{3} \\cdot \\sqrt{2} = 3\\sqrt{6}$ cm.",
+   "common_pitfalls": []
+  }
+ }
+]
