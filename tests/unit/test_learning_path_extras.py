@@ -125,7 +125,6 @@ def test_build_teacher_request_is_mcq_only_with_one_difficulty_in_target_order()
     ]
 
 
-
 def test_build_teacher_request_asks_the_writer_for_van_dung_cao_on_challenge_slots():
     request = build_teacher_request("Toán", 9, _slot(CognitiveLevelName.APPLY_HIGH))
 
