@@ -24,6 +24,8 @@ _MATH_REGION = re.compile(
     r"\\end\{(?:equation\*?|align\*?|aligned|gather\*?|gathered|cases)\}"
 )
 _SPACED_COMMAND = re.compile(r"\\[ \t]+([A-Za-z]+)")
+# "\ " is a LaTeX space. Outside $...$ it shows as a literal backslash ("a)\ 6√5").
+_TEXT_LATEX_SPACE = re.compile(r"(?<!\\)\\ ")
 _FORMULA_CHAR = set("=+-*/<>|()[],:;!|&·")
 
 
@@ -35,10 +37,10 @@ def repair_generation_latex(text: str) -> str:
     parts: list[str] = []
     cursor = 0
     for match in _MATH_REGION.finditer(cleaned):
-        parts.append(_wrap_bare_latex(cleaned[cursor : match.start()]))
+        parts.append(_repair_text(cleaned[cursor : match.start()]))
         parts.append(_collapse_spaced_commands(match.group()))
         cursor = match.end()
-    parts.append(_wrap_bare_latex(cleaned[cursor:]))
+    parts.append(_repair_text(cleaned[cursor:]))
     return "".join(parts)
 
 
@@ -80,6 +82,10 @@ def repair_generated_item(question: GeneratedItem) -> GeneratedItem:
             "solution_method": _repair_method(question.solution_method),
         }
     )
+
+
+def _repair_text(text: str) -> str:
+    return _wrap_bare_latex(_TEXT_LATEX_SPACE.sub(" ", text))
 
 
 def _collapse_spaced_commands(region: str) -> str:
