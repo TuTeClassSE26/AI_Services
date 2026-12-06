@@ -577,3 +577,40 @@ async def test_essay_bad_approximation_needs_review() -> None:
     assert result.verification_status == VerificationStatus.NEEDS_REVIEW
     assert ESSAY_NUMERIC_MISMATCH in result.reject_reasons
     assert "152.25" in result.final_answer
+
+
+@pytest.mark.asyncio
+async def test_true_false_verifier_wins_conflict_without_warning() -> None:
+    llm = _MockLLM(
+        TrueFalseIndependentSolveResult(
+            statements=[
+                TrueFalseStatementVerdict(id="a", is_correct=False),
+                TrueFalseStatementVerdict(id="b", is_correct=True),
+            ],
+        )
+    )
+    result = await verify_true_false_cascade(
+        llm,
+        _true_false_slot(),
+        TrueFalseDraftWithSolution(
+            stem="Một chiếc thang dài 5 m tựa vào tường.",
+            solution="Xét từng mệnh đề.",
+            statements=[
+                TrueFalseStatementDraftWithVerdict(
+                    id="a",
+                    content="Khoảng cách lớn nhất là 3 m.",
+                    model_is_correct=True,
+                ),
+                TrueFalseStatementDraftWithVerdict(
+                    id="b", content="Góc nhỏ nhất là 53 độ.", model_is_correct=True
+                ),
+            ],
+        ),
+        [],
+        use_llm=True,
+        use_sympy=False,
+    )
+    assert result.verification_status == VerificationStatus.PASSED
+    assert result.reject_reasons == []
+    assert [item.is_correct for item in result.statements] == [False, True]
+    assert [item.model_is_correct for item in result.statements] == [True, True]
