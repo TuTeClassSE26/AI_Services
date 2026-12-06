@@ -403,6 +403,20 @@ class RubricGeneratorService:
         similarity_score = 0.0
         rag_context_text = "Không tìm thấy bài toán mẫu trực tiếp. Hãy giải bài toán và thiết lập barem sư phạm theo chuẩn Bộ GD&ĐT."
 
+        # A stored sample that contradicts itself ("A = 1\sqrt{3} = 3", final answer
+        # 3\sqrt{3}) must be neither returned as-is nor shown to the LLM: on tuteclass.site an
+        # unconfirmed AI rubric indexed as official made every new rubric for the same
+        # problem come back with the wrong answer.
+        if retrieved_items:
+            sample_issues = validate_rubric_consistency(retrieved_items[0].payload)
+            if sample_issues:
+                logger.warning(
+                    "Ignoring self-contradicting RAG sample chunk_id=%s issues=%s",
+                    retrieved_items[0].chunk_id,
+                    sample_issues,
+                )
+                retrieved_items = []
+
         if retrieved_items:
             best_match = retrieved_items[0]
             matched_chunk_id = best_match.chunk_id
