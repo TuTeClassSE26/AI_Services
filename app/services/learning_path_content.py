@@ -15,6 +15,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import re
 from typing import Any, Protocol, TypeVar
 
 from pydantic import BaseModel
@@ -96,17 +97,39 @@ QUY TẮC BẮT BUỘC:
 4. example / commonMistake / hint: tuỳ chọn, mỗi mục ≤ 40 từ.
 5. Viết đúng số thẻ yêu cầu (flashcardCount) nếu đủ nội dung; ít hơn cũng được, không lặp ý.
 6. sessions: với mỗi sessionKey được cung cấp, viết title (≤ 12 từ, hấp dẫn kiểu nhiệm vụ game) và goal (1 câu, xưng "em"). Không thêm sessionKey lạ.
-7. Không nhắc điểm số, không nhận xét thái độ học sinh."""
+7. Không nhắc điểm số, không nhận xét thái độ học sinh.
+8. back phải trả lời ĐÚNG câu hỏi ở front và đúng với "name" của kiến thức đó; không đem công thức của kiến thức khác sang (ví dụ: hằng đẳng thức căn bậc hai của một bình phương là $\\sqrt{A^2} = |A|$, không phải $a^2 - b^2 = (a-b)(a+b)$). Trước khi trả về, tự đọc lại từng thẻ và sửa thẻ sai.
+9. Trong JSON, mọi lệnh LaTeX phải viết với HAI dấu gạch chéo ngược (\\\\text, \\\\frac, \\\\sqrt), nếu không ký tự sẽ bị hỏng."""
 
 _RATIONALE_SYSTEM = """Bạn giải thích ngắn cho GIÁO VIÊN vì sao lộ trình có cấu trúc như vậy.
 Chỉ dùng dữ liệu trong input (chiến lược từng bài, tỉ lệ đầu vào nếu có). Không bịa số liệu, không tính toán lại.
 REMEDIATE = lấp lỗ hổng, CONSOLIDATE = củng cố, EXTEND = nâng cao. Tối đa 4 câu, tiếng Việt."""
 
 
+# A LaTeX command written with a single backslash in the LLM's JSON is decoded as a
+# control character: "\text" becomes TAB + "ext", "\frac" FORMFEED + "rac", ... Whitespace
+# folding then erases it and the card shows "$ ext{√}f(x)$". Put the backslash back first.
+_LATEX_ESCAPES = (
+    (re.compile(r"\t(?=(?:ext|imes|heta|an|riangle|au|op|ilde)\b)"), r"\\t"),
+    (re.compile(r"\f(?=(?:rac|orall)\b)"), r"\\f"),
+    (re.compile(r"\x08(?=(?:eta|ar|egin|ig|inom|oxed|ot|ullet)\b)"), r"\\b"),
+    (re.compile(r"\r(?=(?:ight|ho|angle|m)\b)"), r"\\r"),
+    (re.compile(r"\x0b(?=(?:ec|arepsilon|arphi)\b)"), r"\\v"),
+    (re.compile(r"\n(?=(?:eq|abla|otin|ot|u|e|i)\b)"), r"\\n"),
+)
+
+
+def restore_latex_escapes(text: str) -> str:
+    """Undo JSON-decoded LaTeX commands (``\\text`` read as TAB + ``ext``)."""
+    for pattern, replacement in _LATEX_ESCAPES:
+        text = pattern.sub(replacement, text)
+    return text
+
+
 def _clip(text: str | None, limit: int) -> str | None:
     if text is None:
         return None
-    cleaned = " ".join(text.split())
+    cleaned = " ".join(restore_latex_escapes(text).split())
     if not cleaned:
         return None
     return cleaned if len(cleaned) <= limit else cleaned[: limit - 1].rstrip() + "…"
