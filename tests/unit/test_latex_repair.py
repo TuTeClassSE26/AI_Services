@@ -135,3 +135,18 @@ def test_essay_repairs_the_stem_and_checkpoint_text() -> None:
     assert repaired.solution_method.checkpoints[0].expected_outcome == (
         r"$|\overrightarrow{F_2}|=18(\sqrt3+1)\,\mathrm{N}$"
     )
+
+
+def test_latex_space_outside_math_becomes_a_plain_space():
+    # Stored AI answer key: the "\ " after "a)" was shown to the teacher as a backslash.
+    text = r"a)\ $6\sqrt{5}$" "\n\n" r"c)\ $A=5\sqrt{3},$\ $B=6\sqrt{2},$\ A>B"
+
+    assert repair_generation_latex(text) == (
+        r"a) $6\sqrt{5}$" "\n\n" r"c) $A=5\sqrt{3},$ $B=6\sqrt{2},$ A>B"
+    )
+
+
+def test_latex_line_break_outside_math_is_kept():
+    text = r"dòng một \\ dòng hai"
+
+    assert repair_generation_latex(text) == text
