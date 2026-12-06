@@ -251,3 +251,18 @@ def test_values_for_different_inputs_are_not_a_contradiction() -> None:
         r"Khi $x = 9$: $A = 5$",
     )
     assert validate_rubric_consistency(rubric) == []
+
+
+def test_sentence_starting_with_phan_is_not_a_section_heading() -> None:
+    blocks = [
+        _block("Phần I. Trắc nghiệm (mỗi câu 0,5 điểm)"),
+        _block("Câu 1. Một mảnh vườn hình chữ nhật có diện tích 120 m2."),
+        _block("Phần còn lại của mảnh vườn dùng để trồng rau. Tính diện tích đó."),
+        _block("Câu 2. Tính căn bậc hai của 49."),
+        _block("Câu 3. Tính 2 + 2."),
+        _block("PHẦN TỰ LUẬN (6 điểm)"),
+        _block("Câu 4. Rút gọn A"),
+    ]
+    questions = [_question_at(blocks[i], blocks[i].text or "") for i in (1, 3, 4, 6)]
+    apply_section_scores(questions, blocks)
+    assert [q.score for q in questions] == [0.5, 0.5, 0.5, 6.0]
