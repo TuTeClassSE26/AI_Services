@@ -81,6 +81,12 @@ def _take_argument(text: str, start: int) -> tuple[str, int] | None:
         end = _closing(text, command.end() - 1)
         if end is None:
             return None
+        # \frac{1}{2}, \dfrac{x}{3}, \binom{n}{k}: take every argument group, not just the first.
+        while end + 1 < len(text) and text[end + 1] == "{":
+            next_end = _closing(text, end + 1)
+            if next_end is None:
+                return None
+            end = next_end
         return text[index : end + 1], end + 1
 
     for pattern in (_NUMBER, _LETTER):
