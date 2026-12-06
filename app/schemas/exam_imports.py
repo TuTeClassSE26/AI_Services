@@ -1,5 +1,7 @@
 """Contracts for the exam import command, pipeline, and integration events."""
 
+import re
+import unicodedata
 from datetime import UTC, datetime
 from enum import StrEnum
 from typing import Any, Literal
@@ -183,6 +185,39 @@ class StructuredQuestion(APIModel):
     image: str | None = None
     source_block_ids: list[UUID] = Field(default_factory=list)
     metadata: dict[str, Any] = Field(default_factory=dict)
+    score: float | None = Field(
+        default=None,
+        gt=0,
+        description=(
+            "Points the document gives this question ('(2 điểm)', 'mỗi câu 2 điểm'). "
+            "The Backend scales all scores to a total of 10, keeping these proportions."
+        ),
+    )
+
+    @model_validator(mode="after")
+    def _score_from_stem(self) -> "StructuredQuestion":
+        if self.score is None:
+            self.score = score_written_in_stem(self.stem)
+        return self
+
+
+_STEM_SCORE = re.compile(
+    r"[(\[]\s*(\d+(?:[.,]\d+)?)\s*(?:điểm|đ)\s*[)\]]", re.IGNORECASE
+)
+
+
+def score_written_in_stem(stem: str | None) -> float | None:
+    """The points printed beside a question, e.g. 'Câu 3 (2,5 điểm)'."""
+    if not stem:
+        return None
+    # Points are printed right after "Câu N" ("Câu 3 (2 điểm). ..."); further in, "(20đ)"
+    # is more likely a price in the problem itself.
+    head = unicodedata.normalize("NFC", stem)[:40]
+    match = _STEM_SCORE.search(head)
+    if not match:
+        return None
+    value = float(match.group(1).replace(",", "."))
+    return value if value > 0 else None
 
 
 class ExamImportRequested(BaseJobMessage):

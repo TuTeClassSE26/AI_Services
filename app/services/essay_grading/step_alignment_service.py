@@ -400,6 +400,14 @@ class StepAlignmentService:
             review_reasons.append(
                 "Cần giáo viên kiểm tra cách giải khác hoặc mức độ khớp barem."
             )
+        elif _only_final_step_marked_wrong(step_evaluations):
+            # Every earlier step agrees with the rubric but the conclusion does not: that is
+            # also what a rubric with a wrong final answer looks like, so never quick-approve it.
+            risk_level = ReviewRiskLevel.MEDIUM_RISK_REVIEW_RECOMMENDED
+            review_reasons.append(
+                "Các bước trước đều đúng nhưng bước cuối bị trừ điểm; "
+                "cần kiểm tra lại đáp số trong barem trước khi duyệt."
+            )
 
         return EssayGradingResult(
             submission_id=submission_id,
@@ -433,3 +441,13 @@ class StepAlignmentService:
             tier1_fully_resolved=False,
             llm_adjudication_used=True,
         )
+
+
+def _only_final_step_marked_wrong(step_evaluations: list[StepEvaluation]) -> bool:
+    """True when all steps but the last are correct and the last one lost points."""
+    if len(step_evaluations) < 2:
+        return False
+    *earlier, last = step_evaluations
+    return all(step.status == StepEvaluationStatus.CORRECT for step in earlier) and (
+        last.status != StepEvaluationStatus.CORRECT or last.deduction > 0
+    )

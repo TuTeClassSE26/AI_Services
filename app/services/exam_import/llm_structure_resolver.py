@@ -163,6 +163,15 @@ class ExtractedQuestionItem(_LlmStructuredModel):
         default_factory=list,
         description="Document block IDs that contributed to this question.",
     )
+    score: float | None = Field(
+        default=None,
+        description=(
+            "Points the document assigns to THIS question: '(2 điểm)' next to it, or a "
+            "section rule such as 'mỗi câu 2 điểm' / 'Phần tự luận (6 điểm)' shared by "
+            "its questions (a section total over several questions without per-question "
+            "points is split equally). null when the document gives no points."
+        ),
+    )
 
     @field_validator("source_block_ids", mode="before")
     @classmethod
@@ -170,6 +179,15 @@ class ExtractedQuestionItem(_LlmStructuredModel):
         if not value:
             return []
         return [str(item) for item in value]
+
+    @field_validator("score", mode="before")
+    @classmethod
+    def _positive_score(cls, value: Any) -> float | None:
+        try:
+            number = float(str(value).replace(",", ".")) if value is not None else None
+        except ValueError:
+            return None
+        return number if number and number > 0 else None
 
     @field_validator("choices", mode="before")
     @classmethod
@@ -270,6 +288,7 @@ Output schema (strict JSON fields):
 - questions[].answer: comma-joined answers or null for essay
 - questions[].image: fig_*.png / table_*.png or null
 - questions[].source_block_ids: every block used for that question
+- questions[].score: points the document prints for the question ("(2 điểm)", "mỗi câu 2 điểm", "Phần II. Tự luận (6 điểm)"); a section total over several questions without per-question points is split equally; null when no points are printed. Never invent points.
 
 Rules:
 - Extract ONLY questions on THIS page/chunk.
@@ -886,6 +905,7 @@ class LLMStructureResolver:
                     question_type=question_type,
                     image=image,
                     source_block_ids=_to_uuids(q.source_block_ids),
+                    score=q.score,
                 )
             )
         await self._save_checkpoint(fingerprint, questions)
