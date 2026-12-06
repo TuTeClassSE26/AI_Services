@@ -23,6 +23,7 @@ from app.services.exam_import.question_parser import (
     is_exam_chrome_stem,
 )
 from app.services.exam_import.section_scores import apply_section_scores
+from app.services.exam_import.sqrt_repair import repair_question_roots
 
 logger = logging.getLogger(__name__)
 
@@ -58,11 +59,8 @@ class HybridStructureResolver:
         parsed = self._parser.parse(blocks)
         if not parsed.questions:
             logger.info("Deterministic parser found no questions; falling back to GPT")
-            return apply_section_scores(
-                sort_questions_by_source_order(
-                    await self._resolve_with_llm(blocks, issues, media_crops, job_id),
-                    blocks,
-                ),
+            return _finish(
+                await self._resolve_with_llm(blocks, issues, media_crops, job_id),
                 blocks,
             )
 
@@ -111,9 +109,7 @@ class HybridStructureResolver:
                 missed_blocks, issues, media_crops, job_id
             )
             kept = _merge_questions(tuple(kept), extra, blocks)
-        return apply_section_scores(
-            sort_questions_by_source_order(kept, blocks), blocks
-        )
+        return _finish(kept, blocks)
 
     async def _classify_unknown(
         self,
@@ -202,3 +198,11 @@ def _merge_questions(
 
 def _normalize(stem: str) -> str:
     return " ".join(stem.casefold().split())
+
+
+def _finish(
+    questions: list[StructuredQuestion], blocks: list[DocumentBlock]
+) -> list[StructuredQuestion]:
+    """Order, clean up OCR roots and fill section points on the final question list."""
+    ordered = sort_questions_by_source_order(questions, blocks)
+    return apply_section_scores(repair_question_roots(ordered), blocks)
