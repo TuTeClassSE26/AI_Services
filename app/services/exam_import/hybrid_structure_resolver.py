@@ -22,6 +22,7 @@ from app.services.exam_import.question_parser import (
     DeterministicQuestionParser,
     is_exam_chrome_stem,
 )
+from app.services.exam_import.section_scores import apply_section_scores
 
 logger = logging.getLogger(__name__)
 
@@ -57,8 +58,11 @@ class HybridStructureResolver:
         parsed = self._parser.parse(blocks)
         if not parsed.questions:
             logger.info("Deterministic parser found no questions; falling back to GPT")
-            return sort_questions_by_source_order(
-                await self._resolve_with_llm(blocks, issues, media_crops, job_id),
+            return apply_section_scores(
+                sort_questions_by_source_order(
+                    await self._resolve_with_llm(blocks, issues, media_crops, job_id),
+                    blocks,
+                ),
                 blocks,
             )
 
@@ -107,7 +111,9 @@ class HybridStructureResolver:
                 missed_blocks, issues, media_crops, job_id
             )
             kept = _merge_questions(tuple(kept), extra, blocks)
-        return sort_questions_by_source_order(kept, blocks)
+        return apply_section_scores(
+            sort_questions_by_source_order(kept, blocks), blocks
+        )
 
     async def _classify_unknown(
         self,
