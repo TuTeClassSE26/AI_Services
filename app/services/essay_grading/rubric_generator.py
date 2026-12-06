@@ -230,6 +230,8 @@ def validate_rubric_consistency(result: "LLMRubricSynthesisOutput") -> list[str]
                         f"({left_value:g} ≠ {right_value:g})."
                     )
 
+    issues.extend(_named_value_contradictions(result))
+
     if result.checkpoints:
         last_step = _single_value(result.checkpoints[-1].expected_outcome)
         final = _single_value(result.final_answer)
@@ -242,6 +244,46 @@ def validate_rubric_consistency(result: "LLMRubricSynthesisOutput") -> list[str]
 
 
 CONSISTENCY_PREFIX = "Barem tự mâu thuẫn: "
+
+# A named expression ("A", "P") is simplified to one value. A rubric whose step 4 ends on
+# "A = \sqrt{3}" while step 5 and the final answer say "A = 3\sqrt{3}" contradicts itself
+# even though the final answer matches the last step.
+_EXPRESSION_NAME = re.compile(r"[A-Z]")
+# "khi x = 4: A = 3; khi x = 9: A = 5" gives A several values on purpose.
+_SUBSTITUTION = re.compile(r"(?:khi|tại|với|thay)\s*\$?\s*[a-z]\s*=", re.IGNORECASE)
+
+
+def _named_value_contradictions(result: "LLMRubricSynthesisOutput") -> list[str]:
+    texts = [("final_answer", result.final_answer)]
+    texts.extend(
+        (f"bước {index}", cp.expected_outcome)
+        for index, cp in enumerate(result.checkpoints or [], start=1)
+    )
+    if any(_SUBSTITUTION.search(text or "") for _, text in texts):
+        return []
+
+    values: dict[str, list[tuple[str, float, str]]] = {}
+    for label, text in texts:
+        if not text or _MULTI_VALUE.search(text):
+            continue
+        for sides in _formula_sides(text):
+            name = sides[0]
+            value = _simple_scalar_value(sides[-1])
+            if _EXPRESSION_NAME.fullmatch(name) and value is not None:
+                values.setdefault(name, []).append((label, value, sides[-1]))
+
+    issues: list[str] = []
+    for name, found in values.items():
+        first_label, first_value, first_text = found[0]
+        for label, value, text in found[1:]:
+            if not _close(first_value, value):
+                issues.append(
+                    f"{CONSISTENCY_PREFIX}{name} ra hai giá trị khác nhau: "
+                    f"${name} = {first_text}$ ở {first_label} nhưng "
+                    f"${name} = {text}$ ở {label}."
+                )
+                break
+    return issues
 
 
 class GeneratedRubricResult(APIModel):

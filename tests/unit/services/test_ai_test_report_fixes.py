@@ -216,3 +216,38 @@ def test_document_without_any_points_is_left_alone() -> None:
     questions = [_question_at(b, b.text or "") for b in blocks]
     apply_section_scores(questions, blocks)
     assert [q.score for q in questions] == [None, None]
+
+
+# --- #2 on tuteclass.site: step 4 found A = √3, step 5 and finalAnswer said 3√3 ----------
+
+
+def test_named_expression_with_two_values_across_steps_is_flagged() -> None:
+    issues = validate_rubric_consistency(
+        _rubric(
+            r"$A = 3\sqrt{3}$",
+            r"$\sqrt{12} = 2\sqrt{3}$, $\sqrt{27} = 3\sqrt{3}$, $\sqrt{48} = 4\sqrt{3}$",
+            r"$A = 2\sqrt{3} + 3\sqrt{3} - 4\sqrt{3}$",
+            r"$A = (2 + 3 - 4)\sqrt{3} = 1\sqrt{3} = \sqrt{3}$",
+            r"$A = 3\sqrt{3}$",
+        )
+    )
+    assert any("A ra hai giá trị khác nhau" in issue for issue in issues)
+
+
+def test_named_expression_with_one_value_passes() -> None:
+    rubric = _rubric(
+        r"$A = \sqrt{3}$",
+        r"$A = 2\sqrt{3} + 3\sqrt{3} - 4\sqrt{3}$",
+        r"$A = (2 + 3 - 4)\sqrt{3} = 1\sqrt{3} = \sqrt{3}$",
+        r"$A = \sqrt{3}$",
+    )
+    assert validate_rubric_consistency(rubric) == []
+
+
+def test_values_for_different_inputs_are_not_a_contradiction() -> None:
+    rubric = _rubric(
+        r"a) $A = 3$; b) $A = 5$",
+        r"Khi $x = 4$: $A = 3$",
+        r"Khi $x = 9$: $A = 5$",
+    )
+    assert validate_rubric_consistency(rubric) == []
