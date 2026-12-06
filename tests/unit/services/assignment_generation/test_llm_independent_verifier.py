@@ -597,7 +597,9 @@ async def test_true_false_verifier_wins_conflict_without_warning() -> None:
             solution="Xét từng mệnh đề.",
             statements=[
                 TrueFalseStatementDraftWithVerdict(
-                    id="a", content="Khoảng cách lớn nhất là 3 m.", model_is_correct=True
+                    id="a",
+                    content="Khoảng cách lớn nhất là 3 m.",
+                    model_is_correct=True,
                 ),
                 TrueFalseStatementDraftWithVerdict(
                     id="b", content="Góc nhỏ nhất là 53 độ.", model_is_correct=True
