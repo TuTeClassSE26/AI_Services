@@ -23,8 +23,13 @@ from app.schemas.exam_imports import DocumentBlock, StructuredQuestion
 
 TOTAL_POINTS = 10.0
 _NUMBER = r"(\d+(?:[.,]\d+)?)"
+# "Phần I", "PHẦN 2", "Phần A", "Phần trắc nghiệm / tự luận / đúng sai / trả lời ngắn".
+# A plain sentence such as "Phần còn lại của mảnh vườn ..." inside a question is not a
+# heading: treating it as one cut the real section short.
 _SECTION_HEADING = re.compile(
-    r"^\s*(?:#+\s*)?(?:\*\*)?\s*(?:ph[ầa]n|part)\b|^\s*(?:#+\s*)?[IVX]+\s*[.)]",
+    r"^\s*(?:#+\s*)?(?:\*\*)?\s*(?:ph[ầa]n|part)\s*"
+    r"(?:[IVX]+\b|\d+\b|[A-D]\b|tr[ắa]c\s*nghi[ệe]m|t[ựu]\s*lu[ậa]n|[đd][úu]ng|tr[ảa]\s*l[ờo]i)"
+    r"|^\s*(?:#+\s*)?[IVX]+\s*[.)]",
     re.IGNORECASE,
 )
 _PER_QUESTION = re.compile(

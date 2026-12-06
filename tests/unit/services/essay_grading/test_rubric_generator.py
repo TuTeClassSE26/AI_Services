@@ -320,3 +320,76 @@ async def test_rubric_generator_self_corrects_failed_math_validation(
         == r"$\left|2\overrightarrow{AB}-\overrightarrow{AC}\right|=6$"
     )
     assert mock_llm_client.create_structured_completion.await_count == 2
+
+
+@pytest.mark.asyncio
+async def test_self_contradicting_rag_sample_is_neither_reused_nor_shown_to_the_llm(
+    mock_retrieval_service, mock_llm_client
+):
+    """tuteclass.site: an unconfirmed AI rubric indexed as official kept coming back."""
+    poisoned = RetrievalResultItem(
+        chunk_id="chunk_bad",
+        doc_id="doc_bad",
+        chunk_type="PARENT_DOC",
+        final_score=0.97,
+        vector_score=0.97,
+        lexical_score=0.97,
+        metadata_score=1.0,
+        payload=ChunkPayload(
+            doc_id="doc_bad",
+            chunk_type="PARENT_DOC",
+            subject="Toán",
+            grade=9,
+            topic="Căn bậc hai",
+            raw_problem=r"Rút gọn biểu thức $A=\sqrt{12}+\sqrt{27}-\sqrt{48}$.",
+            core_concept="Đưa thừa số ra ngoài dấu căn",
+            final_answer=r"$A = 3\sqrt{3}$",
+            checkpoints=[
+                SemanticCheckpoint(
+                    step_order=1,
+                    name="Đưa thừa số ra ngoài",
+                    expected_outcome=r"$\sqrt{12} = 2\sqrt{3}$",
+                ),
+                SemanticCheckpoint(
+                    step_order=2,
+                    name="Kết luận",
+                    expected_outcome=r"$A = 1\sqrt{3} = 3$",
+                ),
+            ],
+        ),
+        raw_content="Rút gọn biểu thức",
+    )
+    mock_retrieval_service.retrieve_reference_rubrics.return_value = [poisoned]
+    mock_llm_client.create_structured_completion.return_value = (
+        LLMRubricSynthesisOutput(
+            core_concept="Đưa thừa số ra ngoài dấu căn",
+            final_answer=r"$A = \sqrt{3}$",
+            strategy_steps=["Đưa thừa số ra ngoài rồi cộng"],
+            method_name="Biến đổi căn thức",
+            checkpoints=[
+                SemanticCheckpoint(
+                    step_order=1,
+                    name="Đưa thừa số ra ngoài",
+                    expected_outcome=r"$A = 2\sqrt{3} + 3\sqrt{3} - 4\sqrt{3}$",
+                ),
+                SemanticCheckpoint(
+                    step_order=2, name="Kết luận", expected_outcome=r"$A = \sqrt{3}$"
+                ),
+            ],
+            common_pitfalls=[],
+        )
+    )
+    service = RubricGeneratorService(mock_retrieval_service, mock_llm_client)
+
+    result = await service.generate_rubric_for_question(
+        raw_problem=r"Rút gọn biểu thức $A=\sqrt{12}+\sqrt{27}-\sqrt{48}$.",
+        question_id="q_poisoned",
+        subject="Toán",
+        grade=9,
+    )
+
+    mock_llm_client.create_structured_completion.assert_awaited_once()
+    prompt = str(mock_llm_client.create_structured_completion.await_args)
+    assert "chunk_bad" not in prompt
+    assert result.matched_chunk_id is None
+    assert result.final_answer == r"$A = \sqrt{3}$"

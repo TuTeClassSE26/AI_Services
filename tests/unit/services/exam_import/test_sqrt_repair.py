@@ -65,3 +65,17 @@ def test_llm_path_postprocess_repairs_roots_too() -> None:
     question = StructuredQuestion(stem=r"Rút gọn $A=\sqrt{ } 12+\sqrt{ } 27$.")
     (fixed,) = apply_latex_postprocess([question], [])
     assert fixed.stem == r"Rút gọn $A=\sqrt{12}+\sqrt{27}$."
+
+
+@pytest.mark.parametrize(
+    ("ocr", "expected"),
+    [
+        (r"$\sqrt{ } \frac{1}{2}$", r"$\sqrt{\frac{1}{2}}$"),
+        (r"$\sqrt{ }\dfrac{x}{3}+1$", r"$\sqrt{\dfrac{x}{3}}+1$"),
+        (r"$\sqrt{ }\frac{1}{2$", r"$\sqrt{ }\frac{1}{2$"),
+    ],
+)
+def test_commands_with_several_arguments_go_inside_whole(
+    ocr: str, expected: str
+) -> None:
+    assert repair_empty_roots(ocr) == expected
