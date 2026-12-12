@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from difflib import SequenceMatcher
 
 from app.schemas.assignment_generation import (
@@ -23,7 +24,9 @@ NO_COMPATIBLE_CHECKER = "no compatible checker"
 _NEAR_COPY_THRESHOLD = 0.9
 _TASK = re.compile(
     r"(\?|chọn|tìm|giải|xác định|viết|kiểm tra|chứng minh|xác nhận|tính|"
-    r"cho biết|có thuộc|quan hệ)",
+    r"cho biết|có thuộc|quan hệ|rút gọn|so sánh|phân tích|biến đổi|trục căn|"
+    r"khử mẫu|đưa thừa số|thực hiện|sắp xếp|vẽ|điền|nêu|hãy|lập|ước lượng|"
+    r"biểu diễn|nhận xét|đúng hay sai|khẳng định|áp dụng)",
     re.IGNORECASE,
 )
 _PADDING = re.compile(r"(\\text\{\s*\}\s*){3,}|[ \t]{12,}")
@@ -65,7 +68,7 @@ def check_question_quality(
     """Return form reasons that should trigger another write."""
     reasons: list[str] = []
     texts = [stem, *(parts or [])]
-    if not _TASK.search(stem):
+    if not _TASK.search(unicodedata.normalize("NFC", stem)):
         reasons.append(STEM_HAS_NO_TASK)
     if any(not _latex_is_balanced(text) for text in texts):
         reasons.append(LATEX_UNBALANCED)

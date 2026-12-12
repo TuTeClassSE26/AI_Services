@@ -17,6 +17,7 @@ from app.services.exam_import.formula_decision import (
     rewrite_segment_pairs_to_vectors,
     single_plain_letter,
 )
+from app.services.exam_import.sqrt_repair import repair_empty_roots
 
 _WRAPPED_SINGLE_LETTER = re.compile(
     r"\$\\(?:mathbf|mathrm|mathit|boldsymbol)\{([a-zA-Z])\}\$|\$([a-zA-Z])\$",
@@ -145,6 +146,7 @@ def _fix_text(text: str, unwrap_pairs: list[tuple[str, str]]) -> str:
         return text
     fixed = _apply_not_formula_unwrap(text, unwrap_pairs)
     fixed = _fix_math_latex(fixed)
+    fixed = repair_empty_roots(fixed) or fixed
     fixed = _BARE_EXPONENT.sub(r"\1^{\2\3\4}", fixed)
     fixed = _strip_scriptstyle_wrappers(fixed)
     fixed = _scrub_garbage_math_spans(fixed)

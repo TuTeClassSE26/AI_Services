@@ -139,6 +139,150 @@ def validate_generated_rubric_math(result: "LLMRubricSynthesisOutput") -> list[s
                 f"phải là \\sqrt{{{expected_radicand:g}}}, không phải \\sqrt{{{stated_radicand:g}}}."
             )
 
+    issues.extend(validate_rubric_consistency(result))
+    return issues
+
+
+# Only integers k, √n and k√n are compared. Decimals ("1,41" is usually a rounding),
+# "2.3" (a Vietnamese multiplication dot) and products (\cdot, \times) are ambiguous, so
+# such sides are skipped rather than risk rejecting a correct rubric.
+_SIMPLE_SCALAR = re.compile(r"(?P<sign>[+-]?)(?P<coef>\d+)?(?:\\sqrt\{(?P<rad>\d+)\})?")
+_MATH_SEGMENT = re.compile(r"\$([^$]+)\$")
+# Answers with several parts, several roots or a rejected root: "the last value" is not
+# "the answer", so final answer and last step are not compared.
+_MULTI_VALUE = re.compile(
+    r"(?:^|[\s($])[a-dA-D]\)|loại|nhận|hoặc|\bvà\b|;|\\pm|\\cup|\\\{"
+    r"|\\leq?\b|\\geq?\b|<|>|≤|≥|≈|\\approx",
+    re.IGNORECASE,
+)
+
+
+def _to_latex_math(text: str) -> str:
+    """Rewrite unicode roots (√3, √(12), \\sqrt3) as \\sqrt{n} so one parser reads both."""
+    text = text.replace("\\\\", "\\")
+    text = re.sub(r"√\s*\(\s*(\d+)\s*\)", r"\\sqrt{\1}", text)
+    text = re.sub(r"√\s*(\d+)", r"\\sqrt{\1}", text)
+    return re.sub(r"\\sqrt\s*(\d)(?!\d*\})", r"\\sqrt{\1}", text)
+
+
+def _simple_scalar_value(expression: str) -> float | None:
+    """Value of an integer k, √n or k√n written in LaTeX; None for anything else."""
+    compact = re.sub(r"\s+|\\[,;! ]", "", expression)
+    while len(compact) > 2 and (compact[0], compact[-1]) in {("(", ")"), ("{", "}")}:
+        compact = compact[1:-1]
+    match = _SIMPLE_SCALAR.fullmatch(compact)
+    if not match or (match.group("coef") is None and match.group("rad") is None):
+        return None
+    coef = int(match.group("coef") or "1")
+    radicand = int(match.group("rad") or "1")
+    value = coef * radicand**0.5
+    return -value if match.group("sign") == "-" else value
+
+
+def _formula_sides(text: str) -> list[list[str]]:
+    """Each $...$ formula that holds an '=' split into its sides."""
+    chains: list[list[str]] = []
+    for segment in _MATH_SEGMENT.findall(_to_latex_math(text)):
+        sides = [side.strip() for side in segment.split("=")]
+        if len(sides) >= 2:
+            chains.append(sides)
+    return chains
+
+
+def _single_value(text: str | None) -> float | None:
+    """The one plain value a text states as its result, or None when it states several."""
+    if not text or _MULTI_VALUE.search(text):
+        return None
+    latex = _to_latex_math(text)
+    segments = _MATH_SEGMENT.findall(latex) or [latex]
+    if len(segments) != 1:
+        return None
+    return _simple_scalar_value(segments[0].split("=")[-1])
+
+
+def _close(a: float, b: float) -> bool:
+    return abs(a - b) <= 1e-6 * max(1.0, abs(a), abs(b))
+
+
+def validate_rubric_consistency(result: "LLMRubricSynthesisOutput") -> list[str]:
+    """Flag a rubric that contradicts itself.
+
+    - an equality between two plain values that is false (``1\\sqrt{3} = 3``);
+    - a single-value final answer that differs from the single value the last step ends on.
+    Ambiguous text is skipped: a false alarm would block a correct rubric.
+    """
+    issues: list[str] = []
+    texts = [result.final_answer]
+    for cp in result.checkpoints or []:
+        texts.extend([cp.expected_outcome, cp.criteria])
+    for text in texts:
+        for sides in _formula_sides(text or ""):
+            for left, right in zip(sides, sides[1:], strict=False):
+                left_value = _simple_scalar_value(left)
+                right_value = _simple_scalar_value(right)
+                if (
+                    left_value is not None
+                    and right_value is not None
+                    and not _close(left_value, right_value)
+                ):
+                    issues.append(
+                        f"{CONSISTENCY_PREFIX}Đẳng thức sai: ${left} = {right}$ "
+                        f"({left_value:g} ≠ {right_value:g})."
+                    )
+
+    issues.extend(_named_value_contradictions(result))
+
+    if result.checkpoints:
+        last_step = _single_value(result.checkpoints[-1].expected_outcome)
+        final = _single_value(result.final_answer)
+        if last_step is not None and final is not None and not _close(last_step, final):
+            issues.append(
+                f"{CONSISTENCY_PREFIX}Đáp án cuối (final_answer) không khớp kết quả "
+                f"bước cuối: {final:g} ≠ {last_step:g}."
+            )
+    return issues
+
+
+CONSISTENCY_PREFIX = "Barem tự mâu thuẫn: "
+
+# A named expression ("A", "P") is simplified to one value. A rubric whose step 4 ends on
+# "A = \sqrt{3}" while step 5 and the final answer say "A = 3\sqrt{3}" contradicts itself
+# even though the final answer matches the last step.
+_EXPRESSION_NAME = re.compile(r"[A-Z]")
+# "khi x = 4: A = 3; khi x = 9: A = 5" gives A several values on purpose.
+_SUBSTITUTION = re.compile(r"(?:khi|tại|với|thay)\s*\$?\s*[a-z]\s*=", re.IGNORECASE)
+
+
+def _named_value_contradictions(result: "LLMRubricSynthesisOutput") -> list[str]:
+    texts = [("final_answer", result.final_answer)]
+    texts.extend(
+        (f"bước {index}", cp.expected_outcome)
+        for index, cp in enumerate(result.checkpoints or [], start=1)
+    )
+    if any(_SUBSTITUTION.search(text or "") for _, text in texts):
+        return []
+
+    values: dict[str, list[tuple[str, float, str]]] = {}
+    for label, text in texts:
+        if not text or _MULTI_VALUE.search(text):
+            continue
+        for sides in _formula_sides(text):
+            name = sides[0]
+            value = _simple_scalar_value(sides[-1])
+            if _EXPRESSION_NAME.fullmatch(name) and value is not None:
+                values.setdefault(name, []).append((label, value, sides[-1]))
+
+    issues: list[str] = []
+    for name, found in values.items():
+        first_label, first_value, first_text = found[0]
+        for label, value, text in found[1:]:
+            if not _close(first_value, value):
+                issues.append(
+                    f"{CONSISTENCY_PREFIX}{name} ra hai giá trị khác nhau: "
+                    f"${name} = {first_text}$ ở {first_label} nhưng "
+                    f"${name} = {text}$ ở {label}."
+                )
+                break
     return issues
 
 
@@ -258,6 +402,20 @@ class RubricGeneratorService:
         matched_chunk_id = None
         similarity_score = 0.0
         rag_context_text = "Không tìm thấy bài toán mẫu trực tiếp. Hãy giải bài toán và thiết lập barem sư phạm theo chuẩn Bộ GD&ĐT."
+
+        # A stored sample that contradicts itself ("A = 1\sqrt{3} = 3", final answer
+        # 3\sqrt{3}) must be neither returned as-is nor shown to the LLM: on tuteclass.site an
+        # unconfirmed AI rubric indexed as official made every new rubric for the same
+        # problem come back with the wrong answer.
+        if retrieved_items:
+            sample_issues = validate_rubric_consistency(retrieved_items[0].payload)
+            if sample_issues:
+                logger.warning(
+                    "Ignoring self-contradicting RAG sample chunk_id=%s issues=%s",
+                    retrieved_items[0].chunk_id,
+                    sample_issues,
+                )
+                retrieved_items = []
 
         if retrieved_items:
             best_match = retrieved_items[0]
@@ -411,8 +569,9 @@ Hãy phân tích, giải chi tiết đề hiện tại (không chép đáp án m
                 "Correct the arithmetic errors in the previous rubric JSON:\n"
                 + "\n".join(f"- {issue}" for issue in validation_issues)
                 + "\nReturn the complete corrected JSON using the same schema. "
-                "Correct the final answer and all affected checkpoints.\nOriginal problem:\n"
-                + raw_problem
+                "Correct the final answer and all affected checkpoints. Re-solve the "
+                "problem to decide; if a flagged line is in fact correct, keep it.\n"
+                "Original problem:\n" + raw_problem
             )
             llm_result = await self._llm_client.create_structured_completion(
                 messages=[
@@ -424,9 +583,25 @@ Hãy phân tích, giải chi tiết đề hiện tại (không chép đáp án m
                 response_model=LLMRubricSynthesisOutput,
             )
             remaining_issues = validate_generated_rubric_math(llm_result)
-            if remaining_issues:
+            # The self-consistency check is a heuristic: after one correction a remaining
+            # doubt is logged, not fatal. The rubric is saved unconfirmed (isOfficial=false)
+            # and grades made with it are never offered for quick approval. Failing here
+            # would fail "Tạo Barem AI" for every question of the exam.
+            blocking = [
+                issue
+                for issue in remaining_issues
+                if not issue.startswith(CONSISTENCY_PREFIX)
+            ]
+            if blocking:
                 raise GradingValidationError(
                     "Generated rubric failed arithmetic validation after correction"
+                )
+            if remaining_issues:
+                logger.warning(
+                    "Generated rubric kept with unresolved consistency doubts "
+                    "question_id=%s issue_count=%s",
+                    question_id,
+                    len(remaining_issues),
                 )
 
         sanitized_cps = [
