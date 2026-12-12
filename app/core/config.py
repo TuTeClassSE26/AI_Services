@@ -166,6 +166,8 @@ class Settings(BaseSettings):
     ai_call_log_dir: str = "debug/ai_calls"
     # Asked for by the log viewer. In production, empty means the viewer is off.
     ai_log_viewer_password: str = ""
+    # Delete AI log files older than this many days; 0 keeps everything.
+    ai_log_retention_days: int = Field(default=0, ge=0)
     rabbitmq_assignment_generation_queue: str = "ai.assignment-generation.v1"
     rabbitmq_assignment_generation_retry_queue: str = (
         "ai.assignment-generation.retry.v1"

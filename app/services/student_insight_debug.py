@@ -13,7 +13,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from app.core import usage_meter
+from app.core import ai_log, usage_meter
 from app.core.config import Settings, get_settings
 from app.schemas.student_insight import (
     AIInsightScope,
@@ -261,6 +261,7 @@ class StudentInsightDebugSession:
                 self.scope,
                 len(self.turns),
             )
+            ai_log.prune_old_logs(self.debug_dir)
             return path
         except Exception:
             logger.exception(

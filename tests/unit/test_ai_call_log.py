@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+import time
 from collections import Counter
 from types import SimpleNamespace
 
@@ -162,3 +164,20 @@ def test_viewer_in_production_needs_the_password(
     with TestClient(probe) as client:
         for path in ("/viewer", "/calls"):
             assert client.get(path, auth=sent).status_code == status
+
+
+@pytest.mark.parametrize(("days", "kept"), [("14", False), ("0", True)])
+def test_logs_past_retention_are_deleted(
+    monkeypatch: pytest.MonkeyPatch, tmp_path, days, kept
+) -> None:
+    monkeypatch.setenv("AI_LOG_RETENTION_DAYS", days)
+    get_settings.cache_clear()
+    old, fresh = tmp_path / "old.json", tmp_path / "fresh.json"
+    old.write_text("{}")
+    fresh.write_text("{}")
+    fifteen_days_ago = time.time() - 15 * 86_400
+    os.utime(old, (fifteen_days_ago, fifteen_days_ago))
+
+    ai_log.prune_old_logs(tmp_path)
+
+    assert (old.exists(), fresh.exists()) == (kept, True)

@@ -28,6 +28,8 @@ logger = logging.getLogger(__name__)
 _MAX_TEXT_CHARS = 20_000
 _MAX_EMBED_SAMPLES = 5
 _MAX_EMBED_SAMPLE_CHARS = 500
+_PRUNE_EVERY_SECONDS = 3600
+_last_prune: dict[Path, float] = {}
 
 # feature key -> (label, {sub-call key: label}). The viewer lists them in this order.
 CATALOG: dict[str, tuple[str, dict[str, str]]] = {
@@ -168,6 +170,22 @@ def log_dir() -> Path:
     return path if path.is_absolute() else Path.cwd() / path
 
 
+def prune_old_logs(directory: Path) -> None:
+    """Delete log files past the retention period, at most hourly per directory."""
+    days = get_settings().ai_log_retention_days
+    now = time.time()
+    if days <= 0 or now - _last_prune.get(directory, 0.0) < _PRUNE_EVERY_SECONDS:
+        return
+    _last_prune[directory] = now
+    for path in directory.glob("*.json"):
+        try:
+            if now - path.stat().st_mtime > days * 86_400:
+                path.unlink()
+        except OSError:
+            # The API and the worker share the volume; the other may delete first.
+            continue
+
+
 def classify() -> tuple[str, str]:
     """Return (feature, sub-call) for the code that is calling the provider."""
     matches: list[tuple[str, str]] = []
@@ -270,6 +288,7 @@ def _write(document: dict[str, Any]) -> None:
         (directory / f"{document['id']}.json").write_text(
             json.dumps(document, ensure_ascii=False, indent=2), encoding="utf-8"
         )
+        prune_old_logs(directory)
     except Exception:
         logger.exception("Failed to write AI call log id=%s", document.get("id"))
 
