@@ -134,6 +134,9 @@ class MessageConsumer:
             job_id=str(job.job_id),
             request_id=message.message_id,
         )
+        # Retries keep the message id, so every attempt lands in the same log group.
+        meter.run_id = message.message_id or str(job.job_id)
+        meter.trigger = routing_key
         with usage_meter.metering(meter):
             await self._run_job(message, registration, job, routing_key, delivery_key)
 

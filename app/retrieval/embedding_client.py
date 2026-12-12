@@ -14,6 +14,7 @@ from typing import Any
 
 import httpx
 
+from app.core import ai_log
 from app.core.config import Settings
 
 logger = logging.getLogger(__name__)
@@ -129,7 +130,18 @@ class VoyageEmbeddingClient:
         """Embed a list of text strings by chunking into smaller batches."""
         if not texts:
             return []
+        with ai_log.capture(
+            provider="voyage",
+            operation="embeddings",
+            model=self._model,
+            request=ai_log.embedding_request(texts),
+        ) as call:
+            vectors = await self._embed_batches(texts)
+            if call:
+                call.set_output(ai_log.vector_summary(vectors))
+            return vectors
 
+    async def _embed_batches(self, texts: list[str]) -> list[list[float]]:
         batches = [
             texts[i : i + self._batch_size]
             for i in range(0, len(texts), self._batch_size)
@@ -256,7 +268,18 @@ class OpenAIEmbeddingClient:
         """Embed a list of text strings by chunking into smaller batches."""
         if not texts:
             return []
+        with ai_log.capture(
+            provider="openai",
+            operation="embeddings",
+            model=self._model,
+            request=ai_log.embedding_request(texts),
+        ) as call:
+            vectors = await self._embed_batches(texts)
+            if call:
+                call.set_output(ai_log.vector_summary(vectors))
+            return vectors
 
+    async def _embed_batches(self, texts: list[str]) -> list[list[float]]:
         batches = [
             texts[i : i + self._batch_size]
             for i in range(0, len(texts), self._batch_size)

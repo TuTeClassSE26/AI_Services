@@ -13,6 +13,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from app.core import usage_meter
 from app.core.config import Settings, get_settings
 from app.schemas.student_insight import (
     AIInsightScope,
@@ -221,8 +222,11 @@ class StudentInsightDebugSession:
 
     def _flush(self) -> Path | None:
         duration_ms = int((time.perf_counter() - self._t0) * 1000)
+        meter = usage_meter.current_meter()
         document = {
             "id": self.call_id,
+            "runId": meter.run_id if meter else None,
+            "trigger": meter.trigger if meter else None,
             "at": _iso(self.started_at),
             "finishedAt": _iso(_utc_now()),
             "durationMs": duration_ms,

@@ -14,6 +14,7 @@ from typing import Any
 
 import httpx
 
+from app.core import ai_log
 from app.core.config import Settings
 from app.core.exceptions import PermanentJobError, RetryableJobError
 
@@ -162,6 +163,20 @@ class MathpixClient:
             PermanentJobError: Empty input, missing credentials, or rejected file.
             RetryableJobError: Timeout, rate limit, or transient Mathpix error.
         """
+        with ai_log.capture(
+            provider="mathpix",
+            operation="process_document",
+            model="mathpix",
+            request={"fileName": file_name, "bytes": len(content)},
+        ) as call:
+            result = await self._process_document(content, file_name)
+            if call:
+                call.set_output({"pdfId": result.pdf_id, "mmd": result.mmd})
+            return result
+
+    async def _process_document(
+        self, content: bytes, file_name: str
+    ) -> MathpixDocumentResult:
         if not content:
             raise PermanentJobError("Mathpix input is empty.")
 
@@ -209,6 +224,20 @@ class MathpixClient:
             PermanentJobError: Empty input, missing credentials, or rejected file.
             RetryableJobError: Timeout, rate limit, or transient Mathpix error.
         """
+        with ai_log.capture(
+            provider="mathpix",
+            operation="process_document_content",
+            model="mathpix",
+            request={"fileName": file_name, "bytes": len(content)},
+        ) as call:
+            result = await self._process_document_content(content, file_name)
+            if call:
+                call.set_output({"pdfId": result.pdf_id, "mmd": result.mmd})
+            return result
+
+    async def _process_document_content(
+        self, content: bytes, file_name: str
+    ) -> MathpixDocumentContentResult:
         if not content:
             raise PermanentJobError("Mathpix input is empty.")
 
@@ -248,6 +277,20 @@ class MathpixClient:
             PermanentJobError: Empty input, missing credentials, or rejected image.
             RetryableJobError: Timeout, rate limit, or transient Mathpix error.
         """
+        with ai_log.capture(
+            provider="mathpix",
+            operation="process_image",
+            model="mathpix",
+            request={"bytes": len(content), "contentType": content_type},
+        ) as call:
+            result = await self._process_image(content, content_type)
+            if call:
+                call.set_output({"text": result.text, "confidence": result.confidence})
+            return result
+
+    async def _process_image(
+        self, content: bytes, content_type: str | None
+    ) -> MathpixImageResult:
         if not content:
             raise PermanentJobError("Mathpix input is empty.")
 

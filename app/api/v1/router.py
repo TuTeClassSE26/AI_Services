@@ -3,6 +3,7 @@
 from fastapi import APIRouter
 
 from app.api.v1 import (
+    ai_logs,
     analysis,
     assignment_generation,
     chat,
@@ -17,6 +18,7 @@ from app.api.v1 import (
 
 api_router = APIRouter()
 api_router.include_router(health.router, tags=["health"])
+api_router.include_router(ai_logs.router, prefix="/ai-logs", tags=["ai-logs"])
 api_router.include_router(chat.router, prefix="/chat", tags=["chat"])
 api_router.include_router(analysis.router, prefix="/analysis", tags=["analysis"])
 api_router.include_router(

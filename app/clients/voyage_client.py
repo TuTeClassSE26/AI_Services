@@ -4,6 +4,7 @@ import logging
 
 import httpx
 
+from app.core import ai_log
 from app.core.config import Settings, get_settings
 from app.core.exceptions import PermanentJobError, RetryableJobError
 
@@ -34,6 +35,20 @@ class VoyageClient:
         """
         if not texts:
             return []
+        with ai_log.capture(
+            provider="voyage",
+            operation="embeddings",
+            model=self.model,
+            request=ai_log.embedding_request(texts),
+        ) as call:
+            vectors = await self._embed(texts, input_type, truncation)
+            if call:
+                call.set_output(ai_log.vector_summary(vectors))
+            return vectors
+
+    async def _embed(
+        self, texts: list[str], input_type: str | None, truncation: bool
+    ) -> list[list[float]]:
         if not self.api_key:
             if self.settings.allow_mock_embedding:
                 logger.warning("Using explicitly enabled mock embeddings")

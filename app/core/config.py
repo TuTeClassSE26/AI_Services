@@ -160,6 +160,12 @@ class Settings(BaseSettings):
     # Student assessment insight calls → JSON files under debug/ (viewer UI, no DB).
     student_assessment_debug: bool = True
     student_assessment_debug_dir: str = "debug/student_assessment"
+    # Every AI provider call → one JSON file, shown at /api/v1/ai-logs/viewer.
+    # Off by default: the files hold prompts and student answers.
+    ai_call_log_enabled: bool = False
+    ai_call_log_dir: str = "debug/ai_calls"
+    # Asked for by the log viewer. In production, empty means the viewer is off.
+    ai_log_viewer_password: str = ""
     rabbitmq_assignment_generation_queue: str = "ai.assignment-generation.v1"
     rabbitmq_assignment_generation_retry_queue: str = (
         "ai.assignment-generation.retry.v1"
