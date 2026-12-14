@@ -75,8 +75,15 @@ def _stated_angle(source: str, target: str, degrees: float) -> bool:
     """Mirror the G3 validator: the angle must be written as 'góc AOB = 60'."""
     shown = int(degrees) if float(degrees).is_integer() else degrees
     pattern = (
-        r"(?:\\widehat\{" + re.escape(target) + r"\}|\\widehat\s+" + re.escape(target)
-        + r"|\\angle\s*" + re.escape(target) + r"|góc\s+" + re.escape(target) + r")\s*=\s*"
+        r"(?:\\widehat\{"
+        + re.escape(target)
+        + r"\}|\\widehat\s+"
+        + re.escape(target)
+        + r"|\\angle\s*"
+        + re.escape(target)
+        + r"|góc\s+"
+        + re.escape(target)
+        + r")\s*=\s*"
         + re.escape(str(shown))
     )
     return bool(re.search(pattern, source, re.IGNORECASE))

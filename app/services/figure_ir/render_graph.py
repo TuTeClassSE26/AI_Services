@@ -15,8 +15,16 @@ def _x_range(figure: GraphFigure) -> tuple[float, float]:
     xs = list(figure.vertical_lines) + [p.x for p in figure.points]
     if figure.shade:
         xs += [figure.shade.from_x, figure.shade.to_x]
-    low = figure.x_min if figure.x_min is not None else (min(xs + [0.0]) - 1.5 if xs else -3.5)
-    high = figure.x_max if figure.x_max is not None else (max(xs + [0.0]) + 1.5 if xs else 3.5)
+    low = (
+        figure.x_min
+        if figure.x_min is not None
+        else (min(xs + [0.0]) - 1.5 if xs else -3.5)
+    )
+    high = (
+        figure.x_max
+        if figure.x_max is not None
+        else (max(xs + [0.0]) + 1.5 if xs else 3.5)
+    )
     if high - low < 2:
         low, high = low - 1, high + 1
     return low, high
@@ -43,7 +51,11 @@ def render_graph(figure: GraphFigure) -> Canvas:
         y_low, y_high = -3.0, 3.0
     y_low, y_high = min(y_low, 0.0) - 1.0, max(y_high, 0.0) + 1.0
     span = y_high - y_low
-    y_low, y_high = (y_low - 0.05 * span, y_high + 0.05 * span) if span > 2 else (y_low - 1, y_high + 1)
+    y_low, y_high = (
+        (y_low - 0.05 * span, y_high + 0.05 * span)
+        if span > 2
+        else (y_low - 1, y_high + 1)
+    )
     box = (low, y_low, high, y_high)
     fit = _AxisFit(low, high, y_low, y_high)
     draw_axes(canvas, fit, box, ticks=(high - low) <= 16 and (y_high - y_low) <= 24)
@@ -51,8 +63,10 @@ def render_graph(figure: GraphFigure) -> Canvas:
         piece: list[tuple[float, float]] = []
         previous: float | None = None
         for x, y in row:
-            broken = y is None or not (y_low <= y <= y_high) or (
-                previous is not None and abs(y - previous) > 0.6 * (y_high - y_low)
+            broken = (
+                y is None
+                or not (y_low <= y <= y_high)
+                or (previous is not None and abs(y - previous) > 0.6 * (y_high - y_low))
             )
             if broken:
                 if len(piece) >= 2:
@@ -68,7 +82,9 @@ def render_graph(figure: GraphFigure) -> Canvas:
         if visible:
             x, y = visible[int(len(visible) * 0.88)]
             sx, sy = fit(x, y)
-            canvas.text(f"({figure.functions[index].name})", sx + 22, sy - 14, "graph_name")
+            canvas.text(
+                f"({figure.functions[index].name})", sx + 22, sy - 14, "graph_name"
+            )
     if figure.shade is not None and functions[figure.shade.upper] is not None:
         shade = figure.shade
         upper = functions[shade.upper]
@@ -127,4 +143,3 @@ class _AxisFit(Fit):
 
     def __call__(self, x: float, y: float) -> tuple[float, float]:
         return (self.ox + (x - self.x0) * self.sx, self.oy + (self.y1 - y) * self.sy)
-

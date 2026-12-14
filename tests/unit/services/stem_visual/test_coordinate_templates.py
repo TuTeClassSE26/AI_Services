@@ -28,8 +28,13 @@ from tests.unit.services.stem_visual.test_thpt_stem_visual_templates import (
 
 
 async def _run(snapshot):
-    result = await StemVisualPipeline().run_pipeline(snapshot, policy=VisualPolicy.REQUIRED)
-    assert result.status == VisualStatus.SPEC_GENERATED, (result.reason, result.findings)
+    result = await StemVisualPipeline().run_pipeline(
+        snapshot, policy=VisualPolicy.REQUIRED
+    )
+    assert result.status == VisualStatus.SPEC_GENERATED, (
+        result.reason,
+        result.findings,
+    )
     assert result.problem_data.domain == "math.figure_ir"
     rendered = NativeSvgRenderer().render(result.spec)
     assert rendered.is_successful, rendered.detail_code
@@ -72,7 +77,9 @@ async def test_coordinate_diagram_passes_full_local_gates(stem, names, vectors):
     ],
 )
 def test_point_parser_does_not_claim_other_diagrams_or_invent_points(stem):
-    assert parse_coordinate_evidence(stem).match_status == TemplateMatchStatus.UNSUPPORTED
+    assert (
+        parse_coordinate_evidence(stem).match_status == TemplateMatchStatus.UNSUPPORTED
+    )
 
 
 def test_coordinate_motion_visual_request_is_auto_required():
@@ -96,9 +103,14 @@ async def test_dot_product_question_draws_both_given_vectors_without_answer():
     arrows = [
         e
         for e in result.spec.elements
-        if isinstance(e, SegmentElement) and e.arrow_end and not e.from_point.startswith("p_axis")
+        if isinstance(e, SegmentElement)
+        and e.arrow_end
+        and not e.from_point.startswith("p_axis")
     ]
-    assert {(e.from_point, e.to_point) for e in arrows} == {("p_A", "p_B"), ("p_A", "p_C")}
+    assert {(e.from_point, e.to_point) for e in arrows} == {
+        ("p_A", "p_B"),
+        ("p_A", "p_C"),
+    }
     guides = {e.id: e for e in result.spec.elements if isinstance(e, PolylineElement)}
     for point in ("A", "B", "C"):
         assert guides[f"curve_guide_{point}_x"].style == "dashed"
@@ -107,7 +119,9 @@ async def test_dot_product_question_draws_both_given_vectors_without_answer():
     assert len(ids) == len(set(ids))
     without_arrow = replace(
         rendered,
-        output_bytes=rendered.output_bytes.replace(b' marker-end="url(#vector-arrow)"', b""),
+        output_bytes=rendered.output_bytes.replace(
+            b' marker-end="url(#vector-arrow)"', b""
+        ),
     )
     assert without_arrow.output_bytes != rendered.output_bytes
 
@@ -122,7 +136,9 @@ async def test_figure_data_points_draw_vector_requested_only_in_student_stem():
             "visual_role": "data",
         }
     )
-    snapshot = snapshot.model_copy(update={"snapshot_hash": compute_canonical_snapshot_hash(snapshot)})
+    snapshot = snapshot.model_copy(
+        update={"snapshot_hash": compute_canonical_snapshot_hash(snapshot)}
+    )
     _, figure, _ = await _run(snapshot)
     assert figure["vectors"] == ["AB"]
     assert [p["name"] for p in figure["points"]] == ["A", "B", "C"]
@@ -143,7 +159,9 @@ async def test_a_triangle_without_coordinates_is_sketched_with_its_named_points(
     assert figure["vectors"] == ["AG", "AM", "AN"]
 
 
-_VECTOR_CHAPTER_BASE = "Trong mặt phẳng Oxy, cho các điểm A(1; 2), B(4; 6), C(5; 1). Vẽ tam giác ABC. "
+_VECTOR_CHAPTER_BASE = (
+    "Trong mặt phẳng Oxy, cho các điểm A(1; 2), B(4; 6), C(5; 1). Vẽ tam giác ABC. "
+)
 
 
 @pytest.mark.asyncio
@@ -177,14 +195,23 @@ _VECTOR_CHAPTER_BASE = "Trong mặt phẳng Oxy, cho các điểm A(1; 2), B(4; 
         ),
     ],
 )
-async def test_vector_chapter_constructed_points_are_computed(construction, expected, vectors):
+async def test_vector_chapter_constructed_points_are_computed(
+    construction, expected, vectors
+):
     """Points built from the given ones (feet, midpoints, reflections, vector relations)
     are computed, so the figure draws every named point and no LLM guess is needed."""
-    draft = make_snapshot("Quan sát hình vẽ bên, hãy chọn mệnh đề đúng về các vectơ trên hình.")
-    snapshot = draft.model_copy(
-        update={"figure_source": _VECTOR_CHAPTER_BASE + construction, "visual_role": "data"}
+    draft = make_snapshot(
+        "Quan sát hình vẽ bên, hãy chọn mệnh đề đúng về các vectơ trên hình."
     )
-    snapshot = snapshot.model_copy(update={"snapshot_hash": compute_canonical_snapshot_hash(snapshot)})
+    snapshot = draft.model_copy(
+        update={
+            "figure_source": _VECTOR_CHAPTER_BASE + construction,
+            "visual_role": "data",
+        }
+    )
+    snapshot = snapshot.model_copy(
+        update={"snapshot_hash": compute_canonical_snapshot_hash(snapshot)}
+    )
     _, figure, _ = await _run(snapshot)
     points = {p["name"]: (p["x"], p["y"]) for p in figure["points"]}
     for name, (x, y) in expected.items():
@@ -198,7 +225,10 @@ def test_llm_description_with_placeholder_points_is_rejected():
     from app.services.figure_ir.models import FigureIR
     from app.services.stem_visual.figure_ir_extractor import accept_description
 
-    source = _VECTOR_CHAPTER_BASE + "Lấy H là chân đường cao kẻ từ A xuống BC. Lấy M là trung điểm của BC."
+    source = (
+        _VECTOR_CHAPTER_BASE
+        + "Lấy H là chân đường cao kẻ từ A xuống BC. Lấy M là trung điểm của BC."
+    )
     body = {
         "axes": False,
         "points": [

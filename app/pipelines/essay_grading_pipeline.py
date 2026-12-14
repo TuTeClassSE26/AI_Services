@@ -145,9 +145,15 @@ class EssayGradingPipeline:
                 ref_method = ref_method.model_copy(
                     update={"common_pitfalls": list(generated_rubric.common_pitfalls)}
                 )
-            generated_alternatives = [m for m in generated_rubric.methods if not m.is_primary and m.checkpoints]
+            generated_alternatives = [
+                m
+                for m in generated_rubric.methods
+                if not m.is_primary and m.checkpoints
+            ]
             if generated_alternatives and not ref_method.alternative_methods:
-                ref_method = ref_method.model_copy(update={"alternative_methods": generated_alternatives})
+                ref_method = ref_method.model_copy(
+                    update={"alternative_methods": generated_alternatives}
+                )
             if not ref_method.checkpoints:
                 raise GradingValidationError(
                     "Generated rubric has no usable checkpoints"
@@ -295,7 +301,11 @@ class EssayGradingPipeline:
         if isinstance(raw_ref, dict):
             root_pitfalls = [
                 str(p).strip()
-                for p in (raw_ref.get("commonPitfalls") or raw_ref.get("common_pitfalls") or [])
+                for p in (
+                    raw_ref.get("commonPitfalls")
+                    or raw_ref.get("common_pitfalls")
+                    or []
+                )
                 if isinstance(p, str) and p.strip()
             ]
             # A full rubric may contain several methods. Prefer the explicit primary.
@@ -309,20 +319,25 @@ class EssayGradingPipeline:
                     method = EssayGradingPipeline._extract_solution_method(candidate)
                     if method and method.checkpoints:
                         if root_pitfalls and not method.common_pitfalls:
-                            method = method.model_copy(update={"common_pitfalls": root_pitfalls})
+                            method = method.model_copy(
+                                update={"common_pitfalls": root_pitfalls}
+                            )
                         # The other methods of the rubric are accepted ways to solve it too.
                         alternatives = [
                             alt
                             for other in ordered
                             if other is not candidate
-                            for alt in [EssayGradingPipeline._extract_solution_method(other)]
+                            for alt in [
+                                EssayGradingPipeline._extract_solution_method(other)
+                            ]
                             if alt and alt.checkpoints
                         ]
                         if alternatives and not method.alternative_methods:
                             method = method.model_copy(
                                 update={
                                     "alternative_methods": [
-                                        alt.model_copy(update={"is_primary": False}) for alt in alternatives
+                                        alt.model_copy(update={"is_primary": False})
+                                        for alt in alternatives
                                     ]
                                 }
                             )
@@ -444,9 +459,13 @@ class EssayGradingPipeline:
                     alternative_methods=[
                         alt.model_copy(update={"is_primary": False})
                         for raw_alt in (
-                            raw_ref.get("alternative_methods") or raw_ref.get("alternativeMethods") or []
+                            raw_ref.get("alternative_methods")
+                            or raw_ref.get("alternativeMethods")
+                            or []
                         )
-                        for alt in [EssayGradingPipeline._extract_solution_method(raw_alt)]
+                        for alt in [
+                            EssayGradingPipeline._extract_solution_method(raw_alt)
+                        ]
                         if alt and alt.checkpoints
                     ],
                 )

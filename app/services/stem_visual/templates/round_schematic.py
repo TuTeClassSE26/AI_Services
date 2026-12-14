@@ -32,7 +32,9 @@ _INSIDE = re.compile(
     re.I,
 )
 
-_RING = re.compile(r"\bvành\b(?!\s+khăn)|trụ\s+rỗng|ống\s+trụ|vòng\s+đai|\bđai\s+(?:trụ|tròn)", re.I)
+_RING = re.compile(
+    r"\bvành\b(?!\s+khăn)|trụ\s+rỗng|ống\s+trụ|vòng\s+đai|\bđai\s+(?:trụ|tròn)", re.I
+)
 # A thin strip wrapped around the cylinder's wall (dải, băng, nhãn dán quanh lon).
 _BAND = re.compile(
     r"\bdải\b|\bbăng\s+(?:keo|giấy|vải|dính|trang\s+trí|kim\s+loại|nhựa)|\bnhãn\b", re.I
@@ -85,13 +87,20 @@ for _src in RECAST_SOLIDS:
     for _dst in RECAST_SOLIDS:
         if _src != _dst and _dst != "hemisphere":
             ROUND_KIND_PARTS[f"recast_{_src}_{_dst}"] = frozenset({_src, _dst})
-    ROUND_KIND_PARTS[f"recast_{_src}_cylinder_ring"] = frozenset({_src, "cylinder", "ring"})
+    ROUND_KIND_PARTS[f"recast_{_src}_cylinder_ring"] = frozenset(
+        {_src, "cylinder", "ring"}
+    )
 ROUND_KIND_PARTS.pop("recast_cylinder_cylinder_ring")
 # "_above": the ring stands on the mouth; "_band": a strip wraps the cylinder's wall.
 for _base in ("funnel_ring", "cylinder_ring"):
     ROUND_KIND_PARTS[f"{_base}_above"] = ROUND_KIND_PARTS[_base]
 BAND_BASES = (
-    "cylinder", "funnel", "funnel_ring", "funnel_ring_above", "cylinder_ring", "cylinder_ring_above",
+    "cylinder",
+    "funnel",
+    "funnel_ring",
+    "funnel_ring_above",
+    "cylinder_ring",
+    "cylinder_ring_above",
 )
 for _base in BAND_BASES:
     ROUND_KIND_PARTS[f"{_base}_band"] = ROUND_KIND_PARTS[_base] | {"band"}
@@ -143,8 +152,15 @@ def recast_kind(text: str) -> str | None:
     solids = [part for part in RECAST_SOLIDS if part in parts]
     if len(solids) != 2:
         return None
-    patterns = {"sphere": _SPHERE, "hemisphere": _HEMISPHERE, "cylinder": _CYLINDER, "cone": _CONE}
-    source, target = sorted(solids, key=lambda part: _first_position(patterns[part], text))
+    patterns = {
+        "sphere": _SPHERE,
+        "hemisphere": _HEMISPHERE,
+        "cylinder": _CYLINDER,
+        "cone": _CONE,
+    }
+    source, target = sorted(
+        solids, key=lambda part: _first_position(patterns[part], text)
+    )
     kind = f"recast_{source}_{target}" + ("_ring" if "ring" in parts else "")
     return kind if kind in ROUND_KIND_PARTS else None
 
@@ -178,7 +194,9 @@ def _base_composite_kind(text: str) -> str | None:
     if ring and not cylinder:
         return _UNSUPPORTED
     if cylinder and hemisphere:
-        return _UNSUPPORTED if ring or cone else "cylinder_hemispheres"  # viên thuốc, bồn chứa
+        return (
+            _UNSUPPORTED if ring or cone else "cylinder_hemispheres"
+        )  # viên thuốc, bồn chứa
     if cone and hemisphere:
         return "cone_hemisphere"  # kem ốc quế
     if cylinder and cone:
@@ -198,13 +216,19 @@ def round_figure_mismatch(stem: str, figure_source: str) -> str:
     kind = round_composite_kind(figure_source)
     if kind is None:
         drawn = round_solid_parts(figure_source)
-        kind = next((name for name, parts in ROUND_KIND_PARTS.items() if parts == drawn), None)
+        kind = next(
+            (name for name, parts in ROUND_KIND_PARTS.items() if parts == drawn), None
+        )
     if kind is None or kind == _UNSUPPORTED:
         return "Hình này không dựng được bằng các khối được hỗ trợ."
     described = round_solid_parts(stem)
     if described and described != ROUND_KIND_PARTS[kind]:
-        missing = ", ".join(sorted(_PART_NAMES[p] for p in described - ROUND_KIND_PARTS[kind]))
-        extra = ", ".join(sorted(_PART_NAMES[p] for p in ROUND_KIND_PARTS[kind] - described))
+        missing = ", ".join(
+            sorted(_PART_NAMES[p] for p in described - ROUND_KIND_PARTS[kind])
+        )
+        extra = ", ".join(
+            sorted(_PART_NAMES[p] for p in ROUND_KIND_PARTS[kind] - described)
+        )
         return (
             "Hình không khớp đề: "
             + (f"đề có {missing} nhưng hình không có. " if missing else "")
@@ -218,7 +242,11 @@ def round_figure_mismatch(stem: str, figure_source: str) -> str:
         if stem_above != drawn_above:
             return (
                 "Vành vẽ sai vị trí: đề "
-                + ("đặt vành lên trên miệng" if stem_above else "cho vành ôm quanh thân")
+                + (
+                    "đặt vành lên trên miệng"
+                    if stem_above
+                    else "cho vành ôm quanh thân"
+                )
                 + ", hình vẽ khác."
             )
     position = cone_position(stem)
@@ -242,10 +270,17 @@ def figure_stem_mismatch(stem: str, figure_source: str) -> str:
 
     ir = decode(figure_source)
     if ir is not None:
-        return _described_mismatch(stem, ir.round) if ir.kind == "round" and ir.round else ""
+        return (
+            _described_mismatch(stem, ir.round)
+            if ir.kind == "round" and ir.round
+            else ""
+        )
     if not stem or not figure_source or not round_solid_parts(figure_source):
         return ""
-    if round_composite_kind(figure_source) is None and len(round_solid_parts(figure_source)) > 1:
+    if (
+        round_composite_kind(figure_source) is None
+        and len(round_solid_parts(figure_source)) > 1
+    ):
         return ""
     return round_figure_mismatch(stem, figure_source)
 
@@ -264,7 +299,9 @@ def _described_mismatch(stem: str, figure: object) -> str:
     described = round_solid_parts(stem)
     if described and described != drawn:
         missing = ", ".join(sorted(_PART_NAMES[p] for p in described - drawn))
-        extra = ", ".join(sorted(_PART_NAMES[p] for p in drawn - described if p in _PART_NAMES))
+        extra = ", ".join(
+            sorted(_PART_NAMES[p] for p in drawn - described if p in _PART_NAMES)
+        )
         return (
             "Hình vẽ không khớp đề: "
             + (f"thiếu {missing}" if missing else "")
@@ -273,7 +310,11 @@ def _described_mismatch(stem: str, figure: object) -> str:
             + "."
         )
     position = cone_position(stem)
-    if position and cone_after_cylinder is not None and (position == "below") != cone_after_cylinder:
+    if (
+        position
+        and cone_after_cylinder is not None
+        and (position == "below") != cone_after_cylinder
+    ):
         return "Hình nón vẽ sai phía so với hình trụ (đề và hình ngược nhau)."
     return ""
 
@@ -559,25 +600,52 @@ def parse_round_schematic_evidence(stem: str) -> ParsedRoundSchematicEvidence:
 _NUMBER = r"(\d+(?:[.,]\d+)?)\s*(cm|dm|mm|m)\b"
 _DIMENSION_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     # How far the band's edge is from the mouth or the base.
-    ("gap", re.compile(r"cách\s+(?:mép\s+|miệng\s+|đáy\s+|mặt\s+)[^0-9]{0,40}?" + _NUMBER, re.I)),
-    ("r_in", re.compile(r"bán\s+kính\s+(?:đáy\s+)?trong\s*(?:là|bằng|=)?\s*(?:đúng\s+bằng\s+)?" + _NUMBER, re.I)),
-    ("r_out", re.compile(r"bán\s+kính\s+(?:đáy\s+)?ngoài\s*(?:là|bằng|=)?\s*" + _NUMBER, re.I)),
-    ("r", re.compile(
-        r"(?:bán\s+kính(?:\s+đáy)?(?!\s+(?:trong|ngoài))(?:\s+[rR])?(?:\s+(?:là|bằng))?|\b[rR]\s*=)\s*=?\s*"
-        + _NUMBER,
-        re.I,
-    )),
+    (
+        "gap",
+        re.compile(
+            r"cách\s+(?:mép\s+|miệng\s+|đáy\s+|mặt\s+)[^0-9]{0,40}?" + _NUMBER, re.I
+        ),
+    ),
+    (
+        "r_in",
+        re.compile(
+            r"bán\s+kính\s+(?:đáy\s+)?trong\s*(?:là|bằng|=)?\s*(?:đúng\s+bằng\s+)?"
+            + _NUMBER,
+            re.I,
+        ),
+    ),
+    (
+        "r_out",
+        re.compile(
+            r"bán\s+kính\s+(?:đáy\s+)?ngoài\s*(?:là|bằng|=)?\s*" + _NUMBER, re.I
+        ),
+    ),
+    (
+        "r",
+        re.compile(
+            r"(?:bán\s+kính(?:\s+đáy)?(?!\s+(?:trong|ngoài))(?:\s+[rR])?(?:\s+(?:là|bằng))?|\b[rR]\s*=)\s*=?\s*"
+            + _NUMBER,
+            re.I,
+        ),
+    ),
     ("l", re.compile(r"đường\s+sinh\s*(?:[lL]\s*)?(?:là|bằng|=)?\s*" + _NUMBER, re.I)),
-    ("h", re.compile(
-        r"(?:chiều\s+cao|chiều\s+dài|\bcao|\bdài|\b[hH]\s*=)\s*(?:[hH]\s*)?(?:là|bằng|=)?\s*" + _NUMBER,
-        re.I,
-    )),
+    (
+        "h",
+        re.compile(
+            r"(?:chiều\s+cao|chiều\s+dài|\bcao|\bdài|\b[hH]\s*=)\s*(?:[hH]\s*)?(?:là|bằng|=)?\s*"
+            + _NUMBER,
+            re.I,
+        ),
+    ),
 )
 _PART_WORDS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("ring", _RING),
     ("hemisphere", _HEMISPHERE),
     ("sphere", _SPHERE),
-    ("cylinder", re.compile(_CYLINDER.pattern + r"|\bcốc\b|\bthân\b|ống\b|\bbồn\b", re.I)),
+    (
+        "cylinder",
+        re.compile(_CYLINDER.pattern + r"|\bcốc\b|\bthân\b|ống\b|\bbồn\b", re.I),
+    ),
     ("cone", re.compile(_CONE.pattern + r"|\bmái\b|ốc\s+quế|\bphễu\b", re.I)),
     # A strip, band, coat, or the question: no solid of the figure.
     ("band", _BAND),
@@ -598,12 +666,19 @@ def _segments(text: str) -> list[tuple[str, str]]:
     starts: list[tuple[int, str]] = []
     for name, pattern in _PART_WORDS:
         for match in pattern.finditer(text):
-            if name != "skip" and _REFERENCE.search(text[max(0, match.start() - 40):match.start()]):
+            if name != "skip" and _REFERENCE.search(
+                text[max(0, match.start() - 40) : match.start()]
+            ):
                 continue
             starts.append((match.start(), name))
     starts.sort()
     return [
-        (name, text[start:(starts[index + 1][0] if index + 1 < len(starts) else len(text))])
+        (
+            name,
+            text[
+                start : (starts[index + 1][0] if index + 1 < len(starts) else len(text))
+            ],
+        )
         for index, (start, name) in enumerate(starts)
     ]
 
@@ -615,7 +690,9 @@ def round_dimensions(stem: str) -> tuple[tuple[str, str], ...]:
     names a solid again). The first value of each length wins; lengths of a strip, the paint
     or the question are skipped.
     """
-    text = re.sub(r"\\(?:text|mathrm)\s*\{\s*([^}]*)\}", r"\1", stem.replace("\\\\", "\\"))
+    text = re.sub(
+        r"\\(?:text|mathrm)\s*\{\s*([^}]*)\}", r"\1", stem.replace("\\\\", "\\")
+    )
     text = re.sub(r"[${}]|\\[,;!]", " ", text)
     found: dict[str, str] = {}
     for part, segment in _segments(text):
@@ -624,7 +701,9 @@ def round_dimensions(stem: str) -> tuple[tuple[str, str], ...]:
         for key, pattern in _DIMENSION_PATTERNS:
             if key in ("r_in", "r_out") and part != "ring":
                 continue
-            if (key == "gap" and part != "band") or (part == "band" and key not in ("h", "gap")):
+            if (key == "gap" and part != "band") or (
+                part == "band" and key not in ("h", "gap")
+            ):
                 continue
             match = pattern.search(segment)
             if match:

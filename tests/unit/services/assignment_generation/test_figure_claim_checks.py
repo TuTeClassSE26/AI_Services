@@ -70,10 +70,22 @@ def _case_1() -> GeneratedMcq:
             **_base(1, SOURCE_1),
             "stem": "Quan sát hình vẽ bên, hãy chọn mệnh đề đúng về hai vectơ đã được biểu diễn trên hình.",
             "choices": [
-                {"label": "A", "content": "$\\overrightarrow{HD}=\\dfrac{1}{2}\\overrightarrow{BC}$"},
-                {"label": "B", "content": "$\\overrightarrow{HD}=\\overrightarrow{BC}$"},
-                {"label": "C", "content": "$\\overrightarrow{HD}=-\\dfrac{1}{2}\\overrightarrow{BC}$"},
-                {"label": "D", "content": "$\\overrightarrow{HD}\\perp\\overrightarrow{BC}$"},
+                {
+                    "label": "A",
+                    "content": "$\\overrightarrow{HD}=\\dfrac{1}{2}\\overrightarrow{BC}$",
+                },
+                {
+                    "label": "B",
+                    "content": "$\\overrightarrow{HD}=\\overrightarrow{BC}$",
+                },
+                {
+                    "label": "C",
+                    "content": "$\\overrightarrow{HD}=-\\dfrac{1}{2}\\overrightarrow{BC}$",
+                },
+                {
+                    "label": "D",
+                    "content": "$\\overrightarrow{HD}\\perp\\overrightarrow{BC}$",
+                },
             ],
             "correctLabels": ["A"],
             "modelAnswer": "A",
@@ -105,7 +117,12 @@ _STATEMENTS_3 = [
     ("a", "Điểm D có tọa độ là (8;5).", True, True),
     ("b", "Điểm N có tọa độ là (3;-8).", False, True),
     ("c", "Ta có vectơ AK = 2 vectơ AM - 5/2 vectơ BC.", False, True),
-    ("d", "Diện tích tam giác AMN bằng 19 và đồng thời DK song song với BC.", False, False),
+    (
+        "d",
+        "Diện tích tam giác AMN bằng 19 và đồng thời DK song song với BC.",
+        False,
+        False,
+    ),
 ]
 _STEM_3 = (
     "Trong mặt phẳng Oxy, xét hình vẽ đã cho. Hãy xác định tính đúng sai của các mệnh đề sau, "
@@ -120,8 +137,15 @@ def _case_3(keys: list[bool | None] | None = None) -> GeneratedTrueFalse:
             **_base(3, SOURCE_3),
             "stem": _STEM_3,
             "statements": [
-                {"id": sid, "content": content, "isCorrect": key, "modelIsCorrect": model}
-                for (sid, content, _, model), key in zip(_STATEMENTS_3, keys, strict=True)
+                {
+                    "id": sid,
+                    "content": content,
+                    "isCorrect": key,
+                    "modelIsCorrect": model,
+                }
+                for (sid, content, _, model), key in zip(
+                    _STATEMENTS_3, keys, strict=True
+                )
             ],
         }
     )
@@ -195,7 +219,9 @@ def test_case_2_stem_referencing_hidden_relation_is_rejected() -> None:
 
 
 def test_stem_that_writes_its_relation_is_self_contained() -> None:
-    stem = "Cho D thỏa mãn hệ thức vectơ đã cho: vectơ AD = vectơ AB + vectơ AC. Tính HD."
+    stem = (
+        "Cho D thỏa mãn hệ thức vectơ đã cho: vectơ AD = vectơ AB + vectơ AC. Tính HD."
+    )
     assert not stem_references_hidden_data(stem)
     assert not stem_references_hidden_data("Quan sát hình vẽ bên, tính độ dài HD.")
 
@@ -217,7 +243,9 @@ def test_mcq_with_the_right_key_passes() -> None:
         update={
             "choices": [
                 *_case_1().choices[:3],
-                _case_1().choices[3].model_copy(
+                _case_1()
+                .choices[3]
+                .model_copy(
                     update={"content": "$\\overrightarrow{AD}=2\\overrightarrow{AM}$"}
                 ),
             ],
@@ -234,14 +262,22 @@ def test_mcq_asking_for_the_false_claim_is_inverted() -> None:
             "stem": "Quan sát hình vẽ, mệnh đề nào sau đây sai?",
             "choices": [
                 _case_1().choices[0],
-                _case_1().choices[0].model_copy(
-                    update={"label": "B", "content": "$\\overrightarrow{AD}=2\\overrightarrow{AM}$"}
+                _case_1()
+                .choices[0]
+                .model_copy(
+                    update={
+                        "label": "B",
+                        "content": "$\\overrightarrow{AD}=2\\overrightarrow{AM}$",
+                    }
                 ),
             ],
             "correct_labels": ["A"],
         }
     )
-    assert check_figure_answer(question, SOURCE_1).verification_status == VerificationStatus.PASSED
+    assert (
+        check_figure_answer(question, SOURCE_1).verification_status
+        == VerificationStatus.PASSED
+    )
 
 
 # --- generator/verifier disagreement on a figure question ------------------------------
@@ -270,8 +306,12 @@ def _true_false_slot():
                 "grade": 10,
                 "topics": ["vectors"],
                 "question_count": 1,
-                "question_distribution": QuestionDistribution(mcq=0, true_false=1, essay=0),
-                "difficulty_distribution": DifficultyDistribution(easy=1, medium=0, hard=0),
+                "question_distribution": QuestionDistribution(
+                    mcq=0, true_false=1, essay=0
+                ),
+                "difficulty_distribution": DifficultyDistribution(
+                    easy=1, medium=0, hard=0
+                ),
                 "total_score": 1,
             }
         )

@@ -71,7 +71,8 @@ class _FakeLlm:
                 {
                     "explanation": self.explanation,
                     "choices": [
-                        {"label": label, "is_correct": verdict} for label, verdict in key.items()
+                        {"label": label, "is_correct": verdict}
+                        for label, verdict in key.items()
                     ],
                 }
             )
@@ -79,7 +80,9 @@ class _FakeLlm:
             return response_model.model_validate({"explanation": self.explanation})
         except ValidationError as error:
             # The real client reports a reply that does not fit the schema as a typed error.
-            raise JobValidationError("structured output does not match the schema") from error
+            raise JobValidationError(
+                "structured output does not match the schema"
+            ) from error
 
 
 def _proposal() -> QuestionEditProposal:
@@ -377,15 +380,20 @@ async def test_teacher_can_remove_the_figure_with_an_ai_edit() -> None:
 
 
 @pytest.mark.asyncio
-async def test_a_changed_figure_is_redrawn_and_a_removed_one_is_written_into_the_stem() -> None:
+async def test_a_changed_figure_is_redrawn_and_a_removed_one_is_written_into_the_stem() -> (
+    None
+):
     redraw = await QuestionEditor(
-        _FakeStore({}), _FakeLlm(_proposal().model_copy(update={"figure_source": _NEW_FIGURE}))
+        _FakeStore({}),
+        _FakeLlm(_proposal().model_copy(update={"figure_source": _NEW_FIGURE})),
     ).edit(_figure_command("Đổi bán kính thành 6 cm, OA = 10 cm"))
     assert redraw.figure_action == "redraw"
 
     removed = await QuestionEditor(
         _FakeStore({}),
-        _FakeLlm(_proposal().model_copy(update={"content": "Cho hình vẽ bên. Tính AB."})),
+        _FakeLlm(
+            _proposal().model_copy(update={"content": "Cho hình vẽ bên. Tính AB."})
+        ),
     ).edit(_figure_command("Bỏ hình"))
     assert removed.figure_action == "remove"
     # The student no longer sees the figure: its data is now in the stem.
@@ -408,9 +416,14 @@ async def test_a_wording_edit_keeps_the_current_figure() -> None:
 
 
 @pytest.mark.asyncio
-async def test_a_point_the_figure_lacks_is_flagged_when_the_figure_data_was_not_updated() -> None:
+async def test_a_point_the_figure_lacks_is_flagged_when_the_figure_data_was_not_updated() -> (
+    None
+):
     proposal = _proposal().model_copy(
-        update={"content": "Cho hình vẽ bên. Tính độ dài AK.", "figure_source": _OLD_FIGURE}
+        update={
+            "content": "Cho hình vẽ bên. Tính độ dài AK.",
+            "figure_source": _OLD_FIGURE,
+        }
     )
     result = await QuestionEditor(_FakeStore({}), _FakeLlm(proposal)).edit(
         _figure_command("Hỏi độ dài AK")
@@ -423,7 +436,9 @@ def _text_command(prompt: str) -> QuestionEditRequested:
     return _command(
         prompt=prompt,
         image_keys=[],
-        snapshot=QuestionEditSnapshot(content="Đề cũ", question_type="ESSAY", choices=[]),
+        snapshot=QuestionEditSnapshot(
+            content="Đề cũ", question_type="ESSAY", choices=[]
+        ),
     )
 
 
@@ -436,10 +451,15 @@ class _FigureRewriteLlm(_FakeLlm):
         self.rewrites = 0
 
     async def create_structured_completion(self, messages, response_model, model=None, temperature=0.0):  # type: ignore[no-untyped-def]
-        if "figure_source" in response_model.model_fields and response_model is not QuestionEditProposal:
+        if (
+            "figure_source" in response_model.model_fields
+            and response_model is not QuestionEditProposal
+        ):
             self.rewrites += 1
             return response_model.model_validate({"figure_source": self.rewritten})
-        return await super().create_structured_completion(messages, response_model, model, temperature)
+        return await super().create_structured_completion(
+            messages, response_model, model, temperature
+        )
 
 
 _ESSAY_WITH_FIGURE = QuestionEditProposal(
@@ -461,14 +481,18 @@ async def test_asking_for_a_figure_draws_it_and_stores_a_preview() -> None:
         _text_command("Thêm hình minh họa")
     )
     assert result.figure_action == "redraw"
-    assert result.figure_preview_key and result.figure_preview_key.endswith("figure.svg")
+    assert result.figure_preview_key and result.figure_preview_key.endswith(
+        "figure.svg"
+    )
     assert store.objects[result.figure_preview_key].lstrip().startswith(b"<")
 
 
 @pytest.mark.asyncio
 async def test_an_undrawable_figure_source_is_rewritten_until_it_draws() -> None:
     llm = _FigureRewriteLlm(
-        _ESSAY_WITH_FIGURE.model_copy(update={"figure_source": "Một hình gì đó rất đẹp"}),
+        _ESSAY_WITH_FIGURE.model_copy(
+            update={"figure_source": "Một hình gì đó rất đẹp"}
+        ),
         _NEW_FIGURE,
     )
     result = await QuestionEditor(_FakeStore({}), llm).edit(_text_command("Thêm hình"))
@@ -478,9 +502,13 @@ async def test_an_undrawable_figure_source_is_rewritten_until_it_draws() -> None
 
 
 @pytest.mark.asyncio
-async def test_a_figure_request_settles_a_drawable_construction_before_the_stem() -> None:
+async def test_a_figure_request_settles_a_drawable_construction_before_the_stem() -> (
+    None
+):
     llm = _FigureRewriteLlm(
-        _ESSAY_WITH_FIGURE.model_copy(update={"figure_source": "Một hình không vẽ được"}),
+        _ESSAY_WITH_FIGURE.model_copy(
+            update={"figure_source": "Một hình không vẽ được"}
+        ),
         _NEW_FIGURE,
     )
     command = _command(
@@ -504,7 +532,10 @@ async def test_a_figure_request_settles_a_drawable_construction_before_the_stem(
 async def test_no_figure_is_promised_when_none_can_be_drawn() -> None:
     llm = _FigureRewriteLlm(
         _ESSAY_WITH_FIGURE.model_copy(
-            update={"content": "Quan sát hình bên và tính giá trị của x.", "figure_source": None}
+            update={
+                "content": "Quan sát hình bên và tính giá trị của x.",
+                "figure_source": None,
+            }
         ),
         "Vẫn không vẽ được",
     )
@@ -693,12 +724,18 @@ def _true_false_proposal(question_type: str = "TRUE_FALSE") -> QuestionEditPropo
         content="Cho tam giác ABC vuông tại A có AB = 6 cm, AC = 8 cm.",
         question_type=question_type,
         explanation="BC = 10.",
-        choices=[
-            QuestionEditChoiceProposal(label="a", content="$BC = 10$ cm", is_correct=True),
-            QuestionEditChoiceProposal(label="b", content="$\\sin B = 0,6$", is_correct=True),
-        ]
-        if question_type != "ESSAY"
-        else [],
+        choices=(
+            [
+                QuestionEditChoiceProposal(
+                    label="a", content="$BC = 10$ cm", is_correct=True
+                ),
+                QuestionEditChoiceProposal(
+                    label="b", content="$\\sin B = 0,6$", is_correct=True
+                ),
+            ]
+            if question_type != "ESSAY"
+            else []
+        ),
     )
 
 
@@ -710,8 +747,12 @@ def _true_false_command(prompt: str) -> QuestionEditRequested:
             content="Cho tam giác ABC vuông tại A có AB = 3 cm, AC = 4 cm.",
             question_type="TRUE_FALSE",
             choices=[
-                QuestionEditChoiceSnapshot(label="a", content="$BC = 5$ cm", is_correct=True),
-                QuestionEditChoiceSnapshot(label="b", content="$\\sin B = 0,8$", is_correct=True),
+                QuestionEditChoiceSnapshot(
+                    label="a", content="$BC = 5$ cm", is_correct=True
+                ),
+                QuestionEditChoiceSnapshot(
+                    label="b", content="$\\sin B = 0,8$", is_correct=True
+                ),
             ],
         ),
     )
@@ -729,15 +770,21 @@ async def test_a_true_false_question_stays_true_false_after_an_edit() -> None:
 
 
 @pytest.mark.asyncio
-async def test_an_edit_that_turns_the_question_into_an_essay_unasked_is_retried() -> None:
+async def test_an_edit_that_turns_the_question_into_an_essay_unasked_is_retried() -> (
+    None
+):
     class _TwoAnswers(_FakeLlm):
         calls = 0
 
         async def create_structured_completion(self, messages, response_model, model=None, temperature=0.0):  # type: ignore[no-untyped-def]
             if response_model is QuestionEditProposal:
                 self.calls += 1
-                return _true_false_proposal("ESSAY") if self.calls == 1 else self.proposal
-            return await super().create_structured_completion(messages, response_model, model, temperature)
+                return (
+                    _true_false_proposal("ESSAY") if self.calls == 1 else self.proposal
+                )
+            return await super().create_structured_completion(
+                messages, response_model, model, temperature
+            )
 
     llm = _TwoAnswers(_true_false_proposal())
     result = await QuestionEditor(_FakeStore({}), llm).edit(
@@ -765,11 +812,15 @@ def test_the_question_type_changes_only_when_the_teacher_asks() -> None:
     from app.services.exam_import.question_editor import requested_question_type
 
     assert requested_question_type("Tăng độ khó bài hình", "MCQ") == "MCQ"
-    assert requested_question_type("Đổi thành bài hình học kèm hình vẽ", "TRUE_FALSE") == "TRUE_FALSE"
+    assert (
+        requested_question_type("Đổi thành bài hình học kèm hình vẽ", "TRUE_FALSE")
+        == "TRUE_FALSE"
+    )
     assert requested_question_type("Đổi sang tự luận", "MCQ") == "ESSAY"
     assert requested_question_type("Chuyển thành câu đúng/sai", "MCQ") == "TRUE_FALSE"
     assert (
-        requested_question_type("Đổi loại câu giữa trắc nghiệm và tự luận.", "ESSAY") == "MCQ"
+        requested_question_type("Đổi loại câu giữa trắc nghiệm và tự luận.", "ESSAY")
+        == "MCQ"
     )
 
 
@@ -808,15 +859,25 @@ class _DescribeFromImageLlm(_FakeLlm):
                 part.get("type") == "image_url" for part in content
             )
             return response_model.model_validate(
-                {"figure_source": "Hình chóp S.ABCD.", "figure_ir": _PYRAMID_IR if sees_figure else None}
+                {
+                    "figure_source": "Hình chóp S.ABCD.",
+                    "figure_ir": _PYRAMID_IR if sees_figure else None,
+                }
             )
-        return await super().create_structured_completion(messages, response_model, model, temperature)
+        return await super().create_structured_completion(
+            messages, response_model, model, temperature
+        )
 
 
 def test_redraw_requests_are_recognised() -> None:
     from app.services.exam_import.question_editor import asks_for_redraw
 
-    for prompt in ("Vẽ lại hình cho rõ", "hình khó nhìn quá", "vẽ hình cho dễ nhìn", "Dựng lại hình chóp"):
+    for prompt in (
+        "Vẽ lại hình cho rõ",
+        "hình khó nhìn quá",
+        "vẽ hình cho dễ nhìn",
+        "Dựng lại hình chóp",
+    ):
         assert asks_for_redraw(prompt), prompt
     for prompt in ("Rút gọn đề", "Thêm hình minh họa", "Đổi sang tự luận"):
         assert not asks_for_redraw(prompt), prompt
@@ -835,14 +896,20 @@ async def test_redraw_reads_the_original_figure_and_replaces_it() -> None:
     result = await QuestionEditor(store, llm).edit(
         _command(
             prompt="Hình khó nhìn quá, vẽ lại hình",
-            snapshot=QuestionEditSnapshot(content=_PYRAMID_STEM, question_type="ESSAY", choices=[]),
+            snapshot=QuestionEditSnapshot(
+                content=_PYRAMID_STEM, question_type="ESSAY", choices=[]
+            ),
         )
     )
 
-    assert llm.describe_messages is not None  # the solid was described from the attached figure
+    assert (
+        llm.describe_messages is not None
+    )  # the solid was described from the attached figure
     assert result.figure_action == "redraw"
     assert result.figure_source and '"base":"parallelogram"' in result.figure_source
-    assert result.figure_preview_key and store.objects[result.figure_preview_key].lstrip().startswith(b"<")
+    assert result.figure_preview_key and store.objects[
+        result.figure_preview_key
+    ].lstrip().startswith(b"<")
     # The drawn figure replaces the picture of the stem.
     assert "![" not in result.content
     assert result.content.startswith("Quan sát hình vẽ bên")

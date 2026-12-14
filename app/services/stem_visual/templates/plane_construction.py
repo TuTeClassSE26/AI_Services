@@ -94,7 +94,10 @@ def _unit(a: Vec) -> Vec:
 
 def _rotate(a: Vec, degrees: float) -> Vec:
     t = math.radians(degrees)
-    return (a[0] * math.cos(t) - a[1] * math.sin(t), a[0] * math.sin(t) + a[1] * math.cos(t))
+    return (
+        a[0] * math.cos(t) - a[1] * math.sin(t),
+        a[0] * math.sin(t) + a[1] * math.cos(t),
+    )
 
 
 def _polar(center: Vec, radius: float, degrees: float) -> Vec:
@@ -159,10 +162,9 @@ def _between(x: Vec, a: Vec, b: Vec) -> bool:
     if length2 < _EPS:
         return False
     t = _dot(_sub(x, a), ab) / length2
-    return (
-        1e-6 < t < 1 - 1e-6
-        and abs(_cross(_sub(x, a), ab)) / math.sqrt(length2) < 1e-6 * max(1.0, math.sqrt(length2))
-    )
+    return 1e-6 < t < 1 - 1e-6 and abs(_cross(_sub(x, a), ab)) / math.sqrt(
+        length2
+    ) < 1e-6 * max(1.0, math.sqrt(length2))
 
 
 def _fmt(value: float) -> str:
@@ -270,7 +272,9 @@ class ConstructionState:
     def define(self, name: str, position: Vec) -> None:
         """Place a point, rejecting a conflicting position for an existing name."""
         if not all(math.isfinite(v) for v in position):
-            raise ConstructionError("DEGENERATE_CONSTRUCTION", f"Không dựng được {name}.")
+            raise ConstructionError(
+                "DEGENERATE_CONSTRUCTION", f"Không dựng được {name}."
+            )
         if name in self.points:
             if _norm(_sub(self.points[name], position)) > 1e-5 * max(1.0, self.scale()):
                 raise ConstructionError(
@@ -324,17 +328,27 @@ class ConstructionState:
     def on_circle(self, name: str, circle: Circle) -> bool:
         """Whether a defined point lies on the circle."""
         point = self.points.get(name)
-        return point is not None and abs(_norm(_sub(point, circle.center)) - circle.radius) < 1e-6 * max(1.0, circle.radius)
+        return point is not None and abs(
+            _norm(_sub(point, circle.center)) - circle.radius
+        ) < 1e-6 * max(1.0, circle.radius)
 
     # -- drawing requests -------------------------------------------------
     def seg(self, a: str, b: str, style: str = "solid") -> None:
         """Request a segment to be drawn between two points."""
-        if a != b and (a, b, style) not in self.pairs and (b, a, style) not in self.pairs:
+        if (
+            a != b
+            and (a, b, style) not in self.pairs
+            and (b, a, style) not in self.pairs
+        ):
             self.pairs.append((a, b, style))
 
     def right(self, vertex: str, a: str, b: str) -> None:
         """Mark a right angle at vertex between the two arms."""
-        if (vertex, a, b) not in self.right_angles and (vertex, b, a) not in self.right_angles:
+        if (vertex, a, b) not in self.right_angles and (
+            vertex,
+            b,
+            a,
+        ) not in self.right_angles:
             self.right_angles.append((vertex, a, b))
 
     def quantity(self, raw: str) -> Quantity:
@@ -344,7 +358,9 @@ class ConstructionState:
             r"(\d+(?:\.\d+)?)?([Ra])?(?:√(\d+))?(?:/(\d+))?(cm|mm|dm|m)?", text
         )
         if not match or (match.group(1) is None and match.group(2) is None):
-            raise ConstructionError("INVALID_GIVEN_QUANTITY", f"Không đọc được độ dài '{raw}'.")
+            raise ConstructionError(
+                "INVALID_GIVEN_QUANTITY", f"Không đọc được độ dài '{raw}'."
+            )
         coef = float(match.group(1)) if match.group(1) else 1.0
         symbol = match.group(2)
         if symbol:
@@ -355,7 +371,9 @@ class ConstructionState:
         if match.group(4):
             value /= float(match.group(4))
         if value <= 0 or not math.isfinite(value):
-            raise ConstructionError("INVALID_GIVEN_QUANTITY", f"Độ dài '{raw}' không hợp lệ.")
+            raise ConstructionError(
+                "INVALID_GIVEN_QUANTITY", f"Độ dài '{raw}' không hợp lệ."
+            )
         label = re.sub(r"\s+", " ", raw.strip())
         label = re.sub(r"\s*√\s*", "√", label)
         return Quantity(value, label, symbol is None, (match.group(5) or ""))
@@ -368,7 +386,9 @@ class ConstructionState:
             GivenLength(a, b, qty.label, qty.value if qty.numeric else None, qty.unit)
         )
 
-    def show_angle(self, arm1: str, vertex: str, arm2: str, degrees: float, target: str) -> None:
+    def show_angle(
+        self, arm1: str, vertex: str, arm2: str, degrees: float, target: str
+    ) -> None:
         """Record a given angle arc and its label."""
         if any(g.target == target for g in self.angles):
             return
@@ -441,8 +461,10 @@ def split_construction_sentences(text: str) -> list[str]:
             depth = max(0, depth - 1)
         nxt = normalized[index + 1] if index + 1 < len(normalized) else " "
         prev = normalized[index - 1] if index > 0 else " "
-        is_stop = ch in ".!?\n" and depth == 0 and not (
-            ch == "." and prev.isdigit() and nxt.isdigit()
+        is_stop = (
+            ch in ".!?\n"
+            and depth == 0
+            and not (ch == "." and prev.isdigit() and nxt.isdigit())
         )
         if is_stop:
             pieces.append("".join(current))
@@ -480,14 +502,18 @@ def _names(text: str) -> list[str]:
 def _two(token: str) -> tuple[str, str]:
     names = _names(token.strip())
     if len(names) != 2 or "".join(names) != re.sub(r"\s+", "", token.strip()):
-        raise ConstructionError("INVALID_GEOMETRY_SPECIFICATION", f"'{token}' không phải tên đoạn thẳng.")
+        raise ConstructionError(
+            "INVALID_GEOMETRY_SPECIFICATION", f"'{token}' không phải tên đoạn thẳng."
+        )
     return names[0], names[1]
 
 
 def _three(token: str) -> tuple[str, str, str]:
     names = _names(token.strip())
     if len(names) != 3:
-        raise ConstructionError("INVALID_GEOMETRY_SPECIFICATION", f"'{token}' không phải tên tam giác.")
+        raise ConstructionError(
+            "INVALID_GEOMETRY_SPECIFICATION", f"'{token}' không phải tên tam giác."
+        )
     return names[0], names[1], names[2]
 
 
@@ -516,7 +542,11 @@ def _parse_target(state: ConstructionState, text: str) -> _Target:
         raw,
         flags=re.IGNORECASE,
     )
-    circle = re.fullmatch(rf"(?:nửa\s+)?(?:đường\s+tròn\s*)?(?:\(({_PT})(?:\s*[;,][^)]*)?\))?", raw, re.IGNORECASE)
+    circle = re.fullmatch(
+        rf"(?:nửa\s+)?(?:đường\s+tròn\s*)?(?:\(({_PT})(?:\s*[;,][^)]*)?\))?",
+        raw,
+        re.IGNORECASE,
+    )
     if circle and (circle.group(1) or re.search(r"đường\s+tròn", raw, re.IGNORECASE)):
         return _Target("circle", circle=circle.group(1))
     a, b = _two(raw)
@@ -566,8 +596,15 @@ def _meet_targets(
         fresh = [
             h
             for h in hits
-            if not any(_norm(_sub(state.points[n], h)) < 1e-6 * max(1.0, circle.radius) for n in known)
-            and not any(_norm(_sub(state.points[n], h)) < 1e-6 * max(1.0, circle.radius) for n in excluded if n in state.points)
+            if not any(
+                _norm(_sub(state.points[n], h)) < 1e-6 * max(1.0, circle.radius)
+                for n in known
+            )
+            and not any(
+                _norm(_sub(state.points[n], h)) < 1e-6 * max(1.0, circle.radius)
+                for n in excluded
+                if n in state.points
+            )
         ]
         wanted = [n for n in names if n not in state.points]
         if len(fresh) < len(wanted):
@@ -590,7 +627,10 @@ def _meet_targets(
                         state.points[x], state.points[y], state.points[z]
                     ):
                         p, q = wanted
-                        state.points[p], state.points[q] = state.points[q], state.points[p]
+                        state.points[p], state.points[q] = (
+                            state.points[q],
+                            state.points[p],
+                        )
                         break
         return created
     if len(targets) != len(names):
@@ -612,7 +652,10 @@ def _meet_targets(
             hits = [
                 h
                 for h in hits
-                if not any(_norm(_sub(p, h)) < 1e-6 * max(1.0, circle.radius) for p in state.points.values())
+                if not any(
+                    _norm(_sub(p, h)) < 1e-6 * max(1.0, circle.radius)
+                    for p in state.points.values()
+                )
             ] or hits
             hits.sort(key=lambda h: _norm(_sub(h, origin)))
             state.define(name, hits[0])
@@ -668,7 +711,9 @@ def _solve_triangle(
     if any(v <= 0 or v >= 180 for v in ang.values()) or (
         len(ang) == 3 and abs(sum(ang.values()) - 180) > 1e-6
     ):
-        raise ConstructionError("INVALID_GIVEN_QUANTITY", "Tổng các góc của tam giác không bằng 180°.")
+        raise ConstructionError(
+            "INVALID_GIVEN_QUANTITY", "Tổng các góc của tam giác không bằng 180°."
+        )
 
     side: dict[str, float | None] = {v: sides.get(opp[v]) for v in names}
     known_sides = [v for v in names if side[v] is not None]
@@ -676,21 +721,29 @@ def _solve_triangle(
     def length(v: str) -> float:
         value = side[v]
         if value is None:
-            raise ConstructionError("INVALID_GIVEN_QUANTITY", "Thiếu dữ kiện cạnh của tam giác.")
+            raise ConstructionError(
+                "INVALID_GIVEN_QUANTITY", "Thiếu dữ kiện cạnh của tam giác."
+            )
         return value
 
     def law_of_sines(scale_vertex: str) -> None:
         k = length(scale_vertex) / math.sin(math.radians(ang[scale_vertex]))
         for v in names:
             computed = k * math.sin(math.radians(ang[v]))
-            if (given := side[v]) is not None and abs(given - computed) > 1e-3 * max(1.0, computed):
-                raise ConstructionError("INVALID_GIVEN_QUANTITY", "Dữ kiện tam giác mâu thuẫn.")
+            if (given := side[v]) is not None and abs(given - computed) > 1e-3 * max(
+                1.0, computed
+            ):
+                raise ConstructionError(
+                    "INVALID_GIVEN_QUANTITY", "Dữ kiện tam giác mâu thuẫn."
+                )
             side[v] = computed
 
     if len(known_sides) == 3:
         a, b, c = (length(v) for v in names)
         if a + b <= c or a + c <= b or b + c <= a:
-            raise ConstructionError("INVALID_GIVEN_QUANTITY", "Ba cạnh không lập thành tam giác.")
+            raise ConstructionError(
+                "INVALID_GIVEN_QUANTITY", "Ba cạnh không lập thành tam giác."
+            )
         computed = {
             x: math.degrees(math.acos((b * b + c * c - a * a) / (2 * b * c))),
             y: math.degrees(math.acos((a * a + c * c - b * b) / (2 * a * c))),
@@ -698,27 +751,44 @@ def _solve_triangle(
         computed[z] = 180 - computed[x] - computed[y]
         for v, value in computed.items():
             if v in ang and abs(ang[v] - value) > 0.05:
-                raise ConstructionError("INVALID_GIVEN_QUANTITY", "Dữ kiện tam giác mâu thuẫn.")
+                raise ConstructionError(
+                    "INVALID_GIVEN_QUANTITY", "Dữ kiện tam giác mâu thuẫn."
+                )
         ang = computed
     elif len(known_sides) == 2:
         missing = next(v for v in names if side[v] is None)
         p, q = known_sides
         if missing in ang:
             side[missing] = math.sqrt(
-                length(p) ** 2 + length(q) ** 2 - 2 * length(p) * length(q) * math.cos(math.radians(ang[missing]))
+                length(p) ** 2
+                + length(q) ** 2
+                - 2 * length(p) * length(q) * math.cos(math.radians(ang[missing]))
             )
             return _solve_triangle(
-                {opp[v]: length(v) for v in names}, dict(angles), names, kind, apex, notes
+                {opp[v]: length(v) for v in names},
+                dict(angles),
+                names,
+                kind,
+                apex,
+                notes,
             )
         if p in ang or q in ang:
             known_v, other_v = (p, q) if p in ang else (q, p)
-            ratio = length(other_v) * math.sin(math.radians(ang[known_v])) / length(known_v)
+            ratio = (
+                length(other_v) * math.sin(math.radians(ang[known_v])) / length(known_v)
+            )
             if ratio > 1 + 1e-9:
-                raise ConstructionError("INVALID_GIVEN_QUANTITY", "Không tồn tại tam giác với dữ kiện đã cho.")
+                raise ConstructionError(
+                    "INVALID_GIVEN_QUANTITY",
+                    "Không tồn tại tam giác với dữ kiện đã cho.",
+                )
             ang[other_v] = math.degrees(math.asin(min(1.0, ratio)))
             ang[missing] = 180 - ang[known_v] - ang[other_v]
             if ang[missing] <= 0:
-                raise ConstructionError("INVALID_GIVEN_QUANTITY", "Không tồn tại tam giác với dữ kiện đã cho.")
+                raise ConstructionError(
+                    "INVALID_GIVEN_QUANTITY",
+                    "Không tồn tại tam giác với dữ kiện đã cho.",
+                )
             law_of_sines(known_v)
         else:
             # Two sides without an angle: use the default shape for the free angle.
@@ -727,7 +797,12 @@ def _solve_triangle(
             ang_given = dict(angles)
             ang_given[missing] = default_angle
             return _solve_triangle(
-                {opp[v]: length(v) for v in known_sides}, ang_given, names, kind - {"đều"}, apex, notes
+                {opp[v]: length(v) for v in known_sides},
+                ang_given,
+                names,
+                kind - {"đều"},
+                apex,
+                notes,
             )
     if len(ang) < 3:
         ang = _default_angles(names, kind, apex, ang)
@@ -744,7 +819,10 @@ def _solve_triangle(
 
 
 def _default_angles(
-    names: tuple[str, str, str], kind: set[str], apex: str | None, known: dict[str, float]
+    names: tuple[str, str, str],
+    kind: set[str],
+    apex: str | None,
+    known: dict[str, float],
 ) -> dict[str, float]:
     x, y, z = names
     if "đều" in kind:
@@ -783,7 +861,9 @@ def _triangle(state: ConstructionState, sentence: str) -> bool:
         return False
     names = _three(match.group("n"))
     rest = match.group("rest")
-    if match.group("adj") and not re.match(r"\s*(?:bất|thường)", match.group("adj"), re.IGNORECASE):
+    if match.group("adj") and not re.match(
+        r"\s*(?:bất|thường)", match.group("adj"), re.IGNORECASE
+    ):
         # "tam giác nhọn ABC" says the same as "tam giác ABC nhọn".
         rest = f" {match.group('adj')}{rest}"
     kind: set[str] = set()
@@ -802,7 +882,9 @@ def _triangle(state: ConstructionState, sentence: str) -> bool:
     if re.search(r"\btù\b", rest, re.IGNORECASE):
         kind.add("tù")
     if apex is not None and apex not in names:
-        raise ConstructionError("INVALID_GEOMETRY_SPECIFICATION", f"Đỉnh {apex} không thuộc tam giác.")
+        raise ConstructionError(
+            "INVALID_GEOMETRY_SPECIFICATION", f"Đỉnh {apex} không thuộc tam giác."
+        )
 
     sides: dict[frozenset[str], float] = {}
     shown: list[tuple[str, str, Quantity]] = []
@@ -816,7 +898,9 @@ def _triangle(state: ConstructionState, sentence: str) -> bool:
         radius_q = state.quantity(circum.group(2))
         if radius_q.numeric:
             state.symbol_scale["R"] = radius_q.value
-    for m in re.finditer(rf"({_PT}{_PT})\s*=\s*({_PT}{_PT})\s*=\s*({_QTY})", rest_wo_circle):
+    for m in re.finditer(
+        rf"({_PT}{_PT})\s*=\s*({_PT}{_PT})\s*=\s*({_QTY})", rest_wo_circle
+    ):
         q = state.quantity(m.group(3))
         for token in (m.group(1), m.group(2)):
             sides[frozenset(_two(token))] = q.value
@@ -828,7 +912,10 @@ def _triangle(state: ConstructionState, sentence: str) -> bool:
     for m in re.finditer(rf"(?<![A-Z=]\s)({_PT}{_PT})\s*=\s*({_QTY})", rest_wo_circle):
         end1, end2 = _two(m.group(1))
         if not {end1, end2} <= set(names):
-            raise ConstructionError("INVALID_GEOMETRY_SPECIFICATION", f"Cạnh {end1}{end2} không thuộc tam giác.")
+            raise ConstructionError(
+                "INVALID_GEOMETRY_SPECIFICATION",
+                f"Cạnh {end1}{end2} không thuộc tam giác.",
+            )
         q = state.quantity(m.group(2))
         sides.setdefault(frozenset((end1, end2)), q.value)
         if not any({s[0], s[1]} == {end1, end2} for s in shown):
@@ -840,18 +927,25 @@ def _triangle(state: ConstructionState, sentence: str) -> bool:
             apex = common.pop()
             kind.add("cân")
     if "đều" in kind:
-        if m := re.search(rf"cạnh\s+(?:bằng\s+)?({_QTY})", rest_wo_circle, re.IGNORECASE):
+        if m := re.search(
+            rf"cạnh\s+(?:bằng\s+)?({_QTY})", rest_wo_circle, re.IGNORECASE
+        ):
             q = state.quantity(m.group(1))
             for i in range(3):
                 sides[frozenset((names[i], names[(i + 1) % 3]))] = q.value
             shown.append((names[1], names[2], q))
     angles: dict[str, float] = {}
     angle_marks: list[tuple[str, float]] = []
-    for m in re.finditer(rf"góc\s+({_PTS})\s*=\s*{_ANGLE}", rest_wo_circle, re.IGNORECASE):
+    for m in re.finditer(
+        rf"góc\s+({_PTS})\s*=\s*{_ANGLE}", rest_wo_circle, re.IGNORECASE
+    ):
         parts = _names(m.group(1))
         vertex = parts[1] if len(parts) == 3 else parts[0]
         if vertex not in names:
-            raise ConstructionError("INVALID_GEOMETRY_SPECIFICATION", f"Góc {m.group(1)} không thuộc tam giác.")
+            raise ConstructionError(
+                "INVALID_GEOMETRY_SPECIFICATION",
+                f"Góc {m.group(1)} không thuộc tam giác.",
+            )
         value = float(m.group("deg").replace(",", "."))
         angles[vertex] = value
         angle_marks.append((m.group(1), value))
@@ -872,7 +966,9 @@ def _triangle(state: ConstructionState, sentence: str) -> bool:
         if circum.group(2) and not sides:
             target_radius = state.symbol_scale["R"]
             k = target_radius / radius
-            pos_x, pos_y, pos_z, center = (_mul(p, k) for p in (pos_x, pos_y, pos_z, center))
+            pos_x, pos_y, pos_z, center = (
+                _mul(p, k) for p in (pos_x, pos_y, pos_z, center)
+            )
             radius = target_radius
         for name, pos in ((x, pos_x), (y, pos_y), (z, pos_z)):
             state.define(name, pos)
@@ -969,7 +1065,12 @@ def _quadrilateral(state: ConstructionState, sentence: str) -> bool:
         if angle_a is None:
             state.mark_free()
         t = math.radians(angle_a or 65.0)
-        pts = [(0, 0), (w, 0), (w + h * math.cos(t), h * math.sin(t)), (h * math.cos(t), h * math.sin(t))]
+        pts = [
+            (0, 0),
+            (w, 0),
+            (w + h * math.cos(t), h * math.sin(t)),
+            (h * math.cos(t), h * math.sin(t)),
+        ]
         if side_q:
             shown.append((a, b, side_q))
     elif kind.startswith("hình thang"):
@@ -981,9 +1082,14 @@ def _quadrilateral(state: ConstructionState, sentence: str) -> bool:
             leg_q = state.quantity(m.group(1))
             lengths.setdefault(frozenset((a, d)), leg_q)
             shown.append((a, d, leg_q))
-        if m := re.search(rf"(?:chiều|đường)\s+cao\s+(?:bằng\s+)?({_QTY})", rest, re.IGNORECASE):
+        if m := re.search(
+            rf"(?:chiều|đường)\s+cao\s+(?:bằng\s+)?({_QTY})", rest, re.IGNORECASE
+        ):
             height = state.quantity(m.group(1)).value
-        elif "vuông" not in kind and not ("cân" in kind and (frozenset((a, d)) in lengths or frozenset((b, c)) in lengths)):
+        elif "vuông" not in kind and not (
+            "cân" in kind
+            and (frozenset((a, d)) in lengths or frozenset((b, c)) in lengths)
+        ):
             state.mark_free()
         if "vuông" in kind:
             leg = get(a, d, height)
@@ -993,12 +1099,19 @@ def _quadrilateral(state: ConstructionState, sentence: str) -> bool:
             leg_qty = lengths.get(frozenset((a, d))) or lengths.get(frozenset((b, c)))
             if leg_qty is not None:
                 if leg_qty.value <= abs(off):
-                    raise ConstructionError("INVALID_GIVEN_QUANTITY", "Cạnh bên quá ngắn.")
+                    raise ConstructionError(
+                        "INVALID_GIVEN_QUANTITY", "Cạnh bên quá ngắn."
+                    )
                 height = math.sqrt(leg_qty.value**2 - off**2)
             pts = [(0, 0), (bottom, 0), (bottom - off, height), (off, height)]
         else:
             state.mark_free()
-            pts = [(0, 0), (bottom, 0), (bottom * 0.78, height), (bottom * 0.78 - top, height)]
+            pts = [
+                (0, 0),
+                (bottom, 0),
+                (bottom * 0.78, height),
+                (bottom * 0.78 - top, height),
+            ]
     else:  # tứ giác
         state.mark_free()
         if circum:
@@ -1017,7 +1130,11 @@ def _quadrilateral(state: ConstructionState, sentence: str) -> bool:
         state.seg(names[i], names[(i + 1) % 4])
     state.polygons.append(names)
     if circum:
-        center = (0.0, 0.0) if kind.startswith("tứ giác") else _circumcenter(*(state.pt(n) for n in names[:3]))
+        center = (
+            (0.0, 0.0)
+            if kind.startswith("tứ giác")
+            else _circumcenter(*(state.pt(n) for n in names[:3]))
+        )
         radius = _norm(_sub(state.pt(a), center))
         state.define(circum.group(1), center)
         state.add_circle(Circle(circum.group(1), center, radius, circum.group(1)))
@@ -1030,7 +1147,9 @@ def _quadrilateral(state: ConstructionState, sentence: str) -> bool:
         parts = _names(angle_mark)
         if len(parts) == 1 and parts[0] in names:
             i = names.index(parts[0])
-            state.show_angle(names[(i + 1) % 4], parts[0], names[(i - 1) % 4], angle_a, angle_mark)
+            state.show_angle(
+                names[(i + 1) % 4], parts[0], names[(i - 1) % 4], angle_a, angle_mark
+            )
         elif len(parts) == 3:
             state.show_angle(parts[0], parts[1], parts[2], angle_a, angle_mark)
     return True
@@ -1072,7 +1191,9 @@ def _circle_base(state: ConstructionState, sentence: str) -> bool:
     else:
         center = (0.0, 0.0)
         state.define(name, center)
-    state.add_circle(Circle(name, center, radius, name, upper_half_only=bool(match.group("half"))))
+    state.add_circle(
+        Circle(name, center, radius, name, upper_half_only=bool(match.group("half")))
+    )
     if match.group("d"):
         a, b = _two(match.group("d"))
         state.define(a, _add(center, (-radius, 0.0)))
@@ -1090,7 +1211,9 @@ def _circle_base(state: ConstructionState, sentence: str) -> bool:
 # --------------------------------------------------------------------------
 
 
-def _free_angle_on_circle(state: ConstructionState, circle: Circle, lo: float = 0.0, hi: float = 360.0) -> float:
+def _free_angle_on_circle(
+    state: ConstructionState, circle: Circle, lo: float = 0.0, hi: float = 360.0
+) -> float:
     taken = [
         _angle_of(_sub(p, circle.center))
         for n, p in state.points.items()
@@ -1129,16 +1252,26 @@ def _point_on_circle(state: ConstructionState, sentence: str) -> bool:
     if not match:
         return False
     rest = match.group("rest") or ""
-    if match.group("arc") is None and match.group("c") is None and not re.search(r"đường\s+tròn", sentence[: len(sentence) - len(rest)], re.IGNORECASE):
+    if (
+        match.group("arc") is None
+        and match.group("c") is None
+        and not re.search(
+            r"đường\s+tròn", sentence[: len(sentence) - len(rest)], re.IGNORECASE
+        )
+    ):
         return False
     name = match.group("n")
     circle = state.circle(match.group("c") or match.group("c3"))
     center, r = circle.center, circle.radius
-    if m := re.search(rf"sao\s+cho\s+góc\s+({_PTS})\s*=\s*{_ANGLE}", rest, re.IGNORECASE):
+    if m := re.search(
+        rf"sao\s+cho\s+góc\s+({_PTS})\s*=\s*{_ANGLE}", rest, re.IGNORECASE
+    ):
         parts = _names(m.group(1))
         degrees = float(m.group("deg").replace(",", "."))
         if len(parts) != 3 or name not in (parts[0], parts[2]):
-            raise ConstructionError("UNSUPPORTED_VISUAL_SCOPE", f"Chưa hỗ trợ điều kiện góc {m.group(1)}.")
+            raise ConstructionError(
+                "UNSUPPORTED_VISUAL_SCOPE", f"Chưa hỗ trợ điều kiện góc {m.group(1)}."
+            )
         ref = parts[2] if parts[0] == name else parts[0]
         vertex = parts[1]
         if vertex == circle.center_name:
@@ -1149,11 +1282,17 @@ def _point_on_circle(state: ConstructionState, sentence: str) -> bool:
             base = _angle_of(_sub(state.pt(ref), center))
             candidates = [base + 2 * degrees, base - 2 * degrees]
         else:
-            raise ConstructionError("UNSUPPORTED_VISUAL_SCOPE", f"Chưa hỗ trợ điều kiện góc {m.group(1)}.")
+            raise ConstructionError(
+                "UNSUPPORTED_VISUAL_SCOPE", f"Chưa hỗ trợ điều kiện góc {m.group(1)}."
+            )
         options = [_polar(center, r, t) for t in candidates]
         if circle.upper_half_only:
             options = [p for p in options if p[1] >= center[1] - 1e-9] or options
-        options = [p for p in options if all(_norm(_sub(p, q)) > 1e-6 for q in state.points.values())] or options
+        options = [
+            p
+            for p in options
+            if all(_norm(_sub(p, q)) > 1e-6 for q in state.points.values())
+        ] or options
         state.define(name, options[0])
         state.seg(vertex, name)
         state.seg(vertex, ref)
@@ -1163,12 +1302,19 @@ def _point_on_circle(state: ConstructionState, sentence: str) -> bool:
         p, q = _two(m.group(1))
         ref = q if p == name else p
         if name not in (p, q):
-            raise ConstructionError("UNSUPPORTED_VISUAL_SCOPE", f"Chưa hỗ trợ điều kiện {m.group(1)}.")
+            raise ConstructionError(
+                "UNSUPPORTED_VISUAL_SCOPE", f"Chưa hỗ trợ điều kiện {m.group(1)}."
+            )
         qty = state.quantity(m.group(2))
         if not state.on_circle(ref, circle):
-            raise ConstructionError("UNSUPPORTED_VISUAL_SCOPE", "Dây cung phải xuất phát từ một điểm trên đường tròn.")
+            raise ConstructionError(
+                "UNSUPPORTED_VISUAL_SCOPE",
+                "Dây cung phải xuất phát từ một điểm trên đường tròn.",
+            )
         if qty.value > 2 * r + 1e-9:
-            raise ConstructionError("INVALID_GIVEN_QUANTITY", "Dây cung dài hơn đường kính.")
+            raise ConstructionError(
+                "INVALID_GIVEN_QUANTITY", "Dây cung dài hơn đường kính."
+            )
         half = math.degrees(2 * math.asin(min(1.0, qty.value / (2 * r))))
         base = _angle_of(_sub(state.pt(ref), center))
         options = [_polar(center, r, base + half), _polar(center, r, base - half)]
@@ -1218,9 +1364,18 @@ def _point_outside(state: ConstructionState, sentence: str) -> bool:
     key = match.group("c")
     if key and key not in state.circles:
         # "Từ điểm M ở ngoài (O; R) ..." introduces the circle together with the point.
-        _circle_base(state, f"đường tròn ({key}; {match.group('r')})" if match.group("r") else f"đường tròn ({key})")
+        _circle_base(
+            state,
+            (
+                f"đường tròn ({key}; {match.group('r')})"
+                if match.group("r")
+                else f"đường tròn ({key})"
+            ),
+        )
     elif match.group("r"):
-        raise ConstructionError("INVALID_GEOMETRY_SPECIFICATION", f"Đường tròn ({key}) đã có bán kính.")
+        raise ConstructionError(
+            "INVALID_GEOMETRY_SPECIFICATION", f"Đường tròn ({key}) đã có bán kính."
+        )
     circle = state.circle(key)
     rest = match.group("rest") or ""
     outside = match.group("io").lower() == "ngoài"
@@ -1231,15 +1386,23 @@ def _point_outside(state: ConstructionState, sentence: str) -> bool:
     if m := re.search(rf"sao\s+cho\s+({_PT}{_PT})\s*=\s*({_QTY})", rest, re.IGNORECASE):
         p, q = _two(m.group(1))
         if {p, q} != {name, circle.center_name}:
-            raise ConstructionError("UNSUPPORTED_VISUAL_SCOPE", f"Chưa hỗ trợ điều kiện {m.group(1)}.")
+            raise ConstructionError(
+                "UNSUPPORTED_VISUAL_SCOPE", f"Chưa hỗ trợ điều kiện {m.group(1)}."
+            )
         shown = state.quantity(m.group(2))
         distance = shown.value
     elif rest.strip() and not re.fullmatch(r"\s*(?:\(.*\))?\s*", rest):
-        raise ConstructionError("UNSUPPORTED_VISUAL_SCOPE", f"Chưa hiểu điều kiện '{rest.strip()}'.")
+        raise ConstructionError(
+            "UNSUPPORTED_VISUAL_SCOPE", f"Chưa hiểu điều kiện '{rest.strip()}'."
+        )
     if outside and distance <= circle.radius + 1e-9:
-        raise ConstructionError("INVALID_GIVEN_QUANTITY", f"Điểm {name} phải nằm ngoài đường tròn.")
+        raise ConstructionError(
+            "INVALID_GIVEN_QUANTITY", f"Điểm {name} phải nằm ngoài đường tròn."
+        )
     if not outside and distance >= circle.radius - 1e-9:
-        raise ConstructionError("INVALID_GIVEN_QUANTITY", f"Điểm {name} phải nằm trong đường tròn.")
+        raise ConstructionError(
+            "INVALID_GIVEN_QUANTITY", f"Điểm {name} phải nằm trong đường tròn."
+        )
     direction = 180.0 if outside else 205.0
     state.define(name, _polar(circle.center, distance, direction))
     if shown is not None and circle.center_name:
@@ -1262,7 +1425,9 @@ def _chord(state: ConstructionState, sentence: str) -> bool:
     if a in state.points and b in state.points:
         return False
     rest = match.group("rest")
-    circle = state.circle(m.group(1) if (m := re.search(rf"\(({_PT})\)", rest)) else None)
+    circle = state.circle(
+        m.group(1) if (m := re.search(rf"\(({_PT})\)", rest)) else None
+    )
     length = 1.55 * circle.radius
     qty = None
     if not re.search(r"=", rest):
@@ -1270,9 +1435,13 @@ def _chord(state: ConstructionState, sentence: str) -> bool:
     if m := re.search(rf"=\s*({_QTY})", rest):
         qty = state.quantity(m.group(1))
         length = qty.value
-    if length >= 2 * circle.radius - 1e-9 and not re.search(r"đường\s+kính", rest, re.IGNORECASE):
+    if length >= 2 * circle.radius - 1e-9 and not re.search(
+        r"đường\s+kính", rest, re.IGNORECASE
+    ):
         if length > 2 * circle.radius + 1e-9:
-            raise ConstructionError("INVALID_GIVEN_QUANTITY", "Dây cung dài hơn đường kính.")
+            raise ConstructionError(
+                "INVALID_GIVEN_QUANTITY", "Dây cung dài hơn đường kính."
+            )
     half = math.degrees(math.asin(min(1.0, length / (2 * circle.radius))))
     state.define(a, _polar(circle.center, circle.radius, 270 - half))
     state.define(b, _polar(circle.center, circle.radius, 270 + half))
@@ -1301,7 +1470,11 @@ def _on_segment(state: ConstructionState, sentence: str) -> bool:
     shown = None
     if "sao cho" not in rest.lower():
         state.mark_free()
-    if m := re.search(rf"sao\s+cho\s+({_PT}{_PT})\s*=\s*(\d+(?:[.,]\d+)?)\s*({_PT}{_PT})(?![\s]*=)", rest, re.IGNORECASE):
+    if m := re.search(
+        rf"sao\s+cho\s+({_PT}{_PT})\s*=\s*(\d+(?:[.,]\d+)?)\s*({_PT}{_PT})(?![\s]*=)",
+        rest,
+        re.IGNORECASE,
+    ):
         p1, p2 = _two(m.group(1))
         q1, q2 = _two(m.group(3))
         k = float(m.group(2).replace(",", "."))
@@ -1310,8 +1483,12 @@ def _on_segment(state: ConstructionState, sentence: str) -> bool:
         elif {p1, p2} == {b, name} and {q1, q2} == {name, a}:
             t = 1 / (k + 1)
         else:
-            raise ConstructionError("UNSUPPORTED_VISUAL_SCOPE", f"Chưa hỗ trợ tỉ số {m.group(0)}.")
-    elif m := re.search(rf"sao\s+cho\s+({_PT}{_PT})\s*=\s*({_QTY})", rest, re.IGNORECASE):
+            raise ConstructionError(
+                "UNSUPPORTED_VISUAL_SCOPE", f"Chưa hỗ trợ tỉ số {m.group(0)}."
+            )
+    elif m := re.search(
+        rf"sao\s+cho\s+({_PT}{_PT})\s*=\s*({_QTY})", rest, re.IGNORECASE
+    ):
         p, q = _two(m.group(1))
         shown = state.quantity(m.group(2))
         length = _norm(_sub(pb, pa))
@@ -1320,11 +1497,17 @@ def _on_segment(state: ConstructionState, sentence: str) -> bool:
         elif {p, q} == {b, name}:
             t = 1 - shown.value / length
         else:
-            raise ConstructionError("UNSUPPORTED_VISUAL_SCOPE", f"Chưa hỗ trợ điều kiện {m.group(1)}.")
+            raise ConstructionError(
+                "UNSUPPORTED_VISUAL_SCOPE", f"Chưa hỗ trợ điều kiện {m.group(1)}."
+            )
         if match.group("what").lower().startswith(("cạnh", "đoạn")) and not 0 < t < 1:
-            raise ConstructionError("INVALID_GIVEN_QUANTITY", f"Điểm {name} không nằm trên đoạn {a}{b}.")
+            raise ConstructionError(
+                "INVALID_GIVEN_QUANTITY", f"Điểm {name} không nằm trên đoạn {a}{b}."
+            )
     elif rest.strip() and not re.fullmatch(r"\s*(?:\(.*\))?\s*", rest):
-        raise ConstructionError("UNSUPPORTED_VISUAL_SCOPE", f"Chưa hiểu điều kiện '{rest.strip()}'.")
+        raise ConstructionError(
+            "UNSUPPORTED_VISUAL_SCOPE", f"Chưa hiểu điều kiện '{rest.strip()}'."
+        )
     state.define(name, _add(pa, _mul(_sub(pb, pa), t)))
     state.seg(a, b)
     state.seg(a, name)
@@ -1332,7 +1515,9 @@ def _on_segment(state: ConstructionState, sentence: str) -> bool:
     if shown is not None:
         length_match = re.search(rf"({_PT}{_PT})\s*=", rest)
         if length_match is None:
-            raise ConstructionError("UNSUPPORTED_VISUAL_SCOPE", f"Chưa hiểu điều kiện '{rest.strip()}'.")
+            raise ConstructionError(
+                "UNSUPPORTED_VISUAL_SCOPE", f"Chưa hiểu điều kiện '{rest.strip()}'."
+            )
         p, q = _two(length_match.group(1))
         state.show_length(p, q, shown)
     return True
@@ -1353,7 +1538,9 @@ def _extension(state: ConstructionState, sentence: str) -> bool:
     name = match.group("n")
     p, q = _two(match.group("seg"))
     if o not in (p, q) or name not in (p, q):
-        raise ConstructionError("UNSUPPORTED_VISUAL_SCOPE", "Độ dài phải đo từ gốc tia.")
+        raise ConstructionError(
+            "UNSUPPORTED_VISUAL_SCOPE", "Độ dài phải đo từ gốc tia."
+        )
     origin = state.pt(o)
     direction = _unit(_sub(state.pt(through), origin))
     if match.group("opp"):
@@ -1385,9 +1572,13 @@ def _midpoint(state: ConstructionState, sentence: str) -> bool:
     if not match:
         return False
     names = _names(match.group("ns"))
-    segments = _list_items(re.sub(r"(?:đoạn(?:\s+thẳng)?|cạnh)\s+", "", match.group("ss")))
+    segments = _list_items(
+        re.sub(r"(?:đoạn(?:\s+thẳng)?|cạnh)\s+", "", match.group("ss"))
+    )
     if len(names) != len(segments):
-        raise ConstructionError("PROBLEM_EXTRACTION_AMBIGUOUS", "Số trung điểm không khớp số đoạn thẳng.")
+        raise ConstructionError(
+            "PROBLEM_EXTRACTION_AMBIGUOUS", "Số trung điểm không khớp số đoạn thẳng."
+        )
     for name, seg in zip(names, segments, strict=True):
         a, b = _two(seg)
         state.define(name, _mul(_add(state.pt(a), state.pt(b)), 0.5))
@@ -1397,11 +1588,16 @@ def _midpoint(state: ConstructionState, sentence: str) -> bool:
     return True
 
 
-def _triangle_of(state: ConstructionState, vertex: str, explicit: str | None) -> tuple[str, str]:
+def _triangle_of(
+    state: ConstructionState, vertex: str, explicit: str | None
+) -> tuple[str, str]:
     if explicit:
         tri = _three(explicit)
         if vertex not in tri:
-            raise ConstructionError("INVALID_GEOMETRY_SPECIFICATION", f"{vertex} không là đỉnh của tam giác {explicit}.")
+            raise ConstructionError(
+                "INVALID_GEOMETRY_SPECIFICATION",
+                f"{vertex} không là đỉnh của tam giác {explicit}.",
+            )
         return tuple(v for v in tri if v != vertex)  # type: ignore[return-value]
     for poly in reversed(state.polygons):
         if len(poly) == 3 and vertex in poly:
@@ -1411,13 +1607,18 @@ def _triangle_of(state: ConstructionState, vertex: str, explicit: str | None) ->
             continue
         i = poly.index(vertex)
         adjacent = [(poly[i], poly[(i + 1) % 4]), (poly[i], poly[(i - 1) % 4])]
-        opposite = [(poly[(i + 1) % 4], poly[(i + 2) % 4]), (poly[(i + 2) % 4], poly[(i + 3) % 4])]
+        opposite = [
+            (poly[(i + 1) % 4], poly[(i + 2) % 4]),
+            (poly[(i + 2) % 4], poly[(i + 3) % 4]),
+        ]
         for p, q in opposite:
             dpq = _unit(_sub(state.pt(q), state.pt(p)))
             for u, v in adjacent:
                 if abs(_cross(dpq, _unit(_sub(state.pt(v), state.pt(u))))) < 1e-6:
                     return p, q
-    raise ConstructionError("UNDEFINED_TRIANGLE", f"Không xác định được tam giác chứa đỉnh {vertex}.")
+    raise ConstructionError(
+        "UNDEFINED_TRIANGLE", f"Không xác định được tam giác chứa đỉnh {vertex}."
+    )
 
 
 _ALTITUDES = re.compile(
@@ -1439,7 +1640,9 @@ def _altitudes(state: ConstructionState, sentence: str) -> bool:
         if match.group("base") and len(pairs) == 1:
             b, c = _two(match.group("base"))
             if vertex in (b, c):
-                raise ConstructionError("INVALID_GEOMETRY_SPECIFICATION", f"Cạnh {b}{c} chứa đỉnh {vertex}.")
+                raise ConstructionError(
+                    "INVALID_GEOMETRY_SPECIFICATION", f"Cạnh {b}{c} chứa đỉnh {vertex}."
+                )
         else:
             b, c = _triangle_of(state, vertex, match.group("tri"))
         pv, pb, pc = state.pt(vertex), state.pt(b), state.pt(c)
@@ -1509,9 +1712,14 @@ def _projection(state: ConstructionState, sentence: str) -> bool:
     if not match:
         return False
     names = _names(match.group("ns"))
-    lines = [_two(re.sub(r"^(?:đường\s+thẳng|cạnh)\s+", "", item)) for item in _list_items(match.group("lines"))]
+    lines = [
+        _two(re.sub(r"^(?:đường\s+thẳng|cạnh)\s+", "", item))
+        for item in _list_items(match.group("lines"))
+    ]
     if len(names) != len(lines):
-        raise ConstructionError("PROBLEM_EXTRACTION_AMBIGUOUS", "Số hình chiếu không khớp số đường thẳng.")
+        raise ConstructionError(
+            "PROBLEM_EXTRACTION_AMBIGUOUS", "Số hình chiếu không khớp số đường thẳng."
+        )
     source = match.group("src")
     for name, (a, b) in zip(names, lines, strict=True):
         position = _foot(state.pt(source), state.pt(a), state.pt(b))
@@ -1537,18 +1745,29 @@ def _tangents_from(state: ConstructionState, sentence: str) -> bool:
     if not match:
         return False
     circle = state.circle(match.group("c"))
-    pairs = [_two(match.group("t1"))] + ([_two(match.group("t2"))] if match.group("t2") else [])
+    pairs = [_two(match.group("t1"))] + (
+        [_two(match.group("t2"))] if match.group("t2") else []
+    )
     source = pairs[0][0]
     if any(p[0] != source for p in pairs):
-        raise ConstructionError("INVALID_GEOMETRY_SPECIFICATION", "Các tiếp tuyến phải chung điểm xuất phát.")
+        raise ConstructionError(
+            "INVALID_GEOMETRY_SPECIFICATION",
+            "Các tiếp tuyến phải chung điểm xuất phát.",
+        )
     ps = state.pt(source)
     oa = _sub(ps, circle.center)
     dist = _norm(oa)
     if dist <= circle.radius + 1e-9:
-        raise ConstructionError("POINT_NOT_OUTSIDE", f"Điểm {source} không nằm ngoài đường tròn nên không kẻ được tiếp tuyến.")
+        raise ConstructionError(
+            "POINT_NOT_OUTSIDE",
+            f"Điểm {source} không nằm ngoài đường tròn nên không kẻ được tiếp tuyến.",
+        )
     half = math.degrees(math.acos(circle.radius / dist))
     base = _angle_of(oa)
-    touches = [_polar(circle.center, circle.radius, base - half), _polar(circle.center, circle.radius, base + half)]
+    touches = [
+        _polar(circle.center, circle.radius, base - half),
+        _polar(circle.center, circle.radius, base + half),
+    ]
     touches.sort(key=lambda p: (-round(p[1], 6), p[0]))
     for (s, touch_name), position in zip(pairs, touches, strict=False):
         state.define(touch_name, position)
@@ -1571,16 +1790,27 @@ def _tangent_at(state: ConstructionState, sentence: str) -> bool:
     if not match:
         return False
     circle = state.circle(match.group("c"))
-    touch_names = [match.group("m")] + ([match.group("m2")] if match.group("m2") else [])
+    touch_names = [match.group("m")] + (
+        [match.group("m2")] if match.group("m2") else []
+    )
     directions = []
     for touch in touch_names:
         if not state.on_circle(touch, circle):
-            raise ConstructionError("POINT_NOT_ON_CIRCLE", f"Điểm {touch} không thuộc đường tròn.")
+            raise ConstructionError(
+                "POINT_NOT_ON_CIRCLE", f"Điểm {touch} không thuộc đường tròn."
+            )
         directions.append(_rotate(_sub(state.pt(touch), circle.center), 90))
     if match.group("meet"):
         if len(touch_names) != 2:
-            raise ConstructionError("INVALID_GEOMETRY_SPECIFICATION", "Cần hai tiếp tuyến để cắt nhau.")
-        hit = _line_intersection(state.pt(touch_names[0]), directions[0], state.pt(touch_names[1]), directions[1])
+            raise ConstructionError(
+                "INVALID_GEOMETRY_SPECIFICATION", "Cần hai tiếp tuyến để cắt nhau."
+            )
+        hit = _line_intersection(
+            state.pt(touch_names[0]),
+            directions[0],
+            state.pt(touch_names[1]),
+            directions[1],
+        )
         meet = match.group("meet")
         state.define(meet, hit)
         created = [meet]
@@ -1588,17 +1818,31 @@ def _tangent_at(state: ConstructionState, sentence: str) -> bool:
             state.seg(touch, meet)
     else:
         if len(touch_names) != 1:
-            raise ConstructionError("UNSUPPORTED_VISUAL_SCOPE", "Chưa hỗ trợ cách viết tiếp tuyến này.")
+            raise ConstructionError(
+                "UNSUPPORTED_VISUAL_SCOPE", "Chưa hỗ trợ cách viết tiếp tuyến này."
+            )
         created = _meet_targets(
-            state, touch_names[0], state.pt(touch_names[0]), directions[0],
-            match.group("targets"), match.group("names"), sentence,
+            state,
+            touch_names[0],
+            state.pt(touch_names[0]),
+            directions[0],
+            match.group("targets"),
+            match.group("names"),
+            sentence,
         )
         for name in created:
             state.seg(touch_names[0], name)
     for touch in touch_names:
         if circle.center_name:
             state.seg(circle.center_name, touch)
-            other = next((n for n in created if _norm(_sub(state.pt(n), state.pt(touch))) > 1e-6), None)
+            other = next(
+                (
+                    n
+                    for n in created
+                    if _norm(_sub(state.pt(n), state.pt(touch))) > 1e-6
+                ),
+                None,
+            )
             if other:
                 state.right(touch, circle.center_name, other)
     return True
@@ -1649,12 +1893,16 @@ def _intersection(state: ConstructionState, sentence: str) -> bool:
         rest = match.group("rest") or ""
         if rest.strip() and not re.fullmatch(r"\s*(?:\(.*\))?\s*", rest):
             return False
-        circle_side = next((x for x in (l1, l2) if "(" in x or "tròn" in x.lower()), None)
+        circle_side = next(
+            (x for x in (l1, l2) if "(" in x or "tròn" in x.lower()), None
+        )
         if circle_side is None:
             a, b = _two(l1)
             c, d = _two(l2)
             pa, pc = state.pt(a), state.pt(c)
-            hit = _line_intersection(pa, _sub(state.pt(b), pa), pc, _sub(state.pt(d), pc))
+            hit = _line_intersection(
+                pa, _sub(state.pt(b), pa), pc, _sub(state.pt(d), pc)
+            )
             name = match.group("n")
             state.define(name, hit)
             for p, q in ((a, b), (c, d)):
@@ -1665,7 +1913,9 @@ def _intersection(state: ConstructionState, sentence: str) -> bool:
         line = l2 if circle_side == l1 else l1
         a, b = _two(line)
         pa = state.pt(a)
-        created = _meet_targets(state, a, pa, _sub(state.pt(b), pa), circle_side, match.group("n"), sentence)
+        created = _meet_targets(
+            state, a, pa, _sub(state.pt(b), pa), circle_side, match.group("n"), sentence
+        )
         for name in created:
             state.seg(a, name)
             state.seg(b, name)
@@ -1678,7 +1928,10 @@ def _intersection(state: ConstructionState, sentence: str) -> bool:
         c, d = _two(match.group("l2"))
         pa, pc = state.pt(a), state.pt(c)
         name = match.group("n")
-        state.define(name, _line_intersection(pa, _sub(state.pt(b), pa), pc, _sub(state.pt(d), pc)))
+        state.define(
+            name,
+            _line_intersection(pa, _sub(state.pt(b), pa), pc, _sub(state.pt(d), pc)),
+        )
         for p, q in ((a, b), (c, d)):
             state.seg(p, q)
             state.seg(p, name)
@@ -1687,7 +1940,14 @@ def _intersection(state: ConstructionState, sentence: str) -> bool:
     pa = state.pt(a)
     is_ray = sentence.lower().startswith("tia")
     created = _meet_targets(
-        state, a, pa, _sub(state.pt(b), pa), match.group("targets"), match.group("names"), sentence, ray=is_ray
+        state,
+        a,
+        pa,
+        _sub(state.pt(b), pa),
+        match.group("targets"),
+        match.group("names"),
+        sentence,
+        ray=is_ray,
     )
     for name in created:
         state.seg(a, name)
@@ -1715,17 +1975,29 @@ def _through(state: ConstructionState, sentence: str) -> bool:
     perpendicular = match.group("rel").lower().startswith("vuông")
     if perpendicular:
         direction = _rotate(direction, 90)
-    created = _meet_targets(state, p, origin, direction, match.group("targets"), match.group("names"), sentence)
+    created = _meet_targets(
+        state,
+        p,
+        origin,
+        direction,
+        match.group("targets"),
+        match.group("names"),
+        sentence,
+    )
     for name in created:
         state.seg(p, name)
     if len(created) == 2:
         state.seg(created[0], created[1])
     if perpendicular:
-        foot = _line_intersection(origin, direction, state.pt(a), _sub(state.pt(b), state.pt(a)))
+        foot = _line_intersection(
+            origin, direction, state.pt(a), _sub(state.pt(b), state.pt(a))
+        )
         for n, pos in state.points.items():
             if _norm(_sub(pos, foot)) < 1e-6 and created:
                 arm = a if _norm(_sub(state.pt(a), pos)) > 1e-6 else b
-                other = next((c for c in created if c != n), None) or (p if p != n else None)
+                other = next((c for c in created if c != n), None) or (
+                    p if p != n else None
+                )
                 if other:
                     state.right(n, other, arm)
                 break
@@ -1748,11 +2020,17 @@ def _secant(state: ConstructionState, sentence: str) -> bool:
     to_center = _sub(circle.center, pa)
     dist = _norm(to_center)
     if dist <= circle.radius + 1e-9:
-        raise ConstructionError("POINT_NOT_OUTSIDE", f"Điểm {a} phải nằm ngoài đường tròn.")
+        raise ConstructionError(
+            "POINT_NOT_OUTSIDE", f"Điểm {a} phải nằm ngoài đường tròn."
+        )
     half = math.degrees(math.asin(circle.radius / dist))
     rest = match.group("rest") or ""
     sign = 1.0
-    if hint := re.search(rf"tia\s+{a}{m}\s+nằm\s+giữa\s+(?:hai\s+)?tia\s+{a}({_PT})\s+và\s+{a}({_PT})", rest, re.IGNORECASE):
+    if hint := re.search(
+        rf"tia\s+{a}{m}\s+nằm\s+giữa\s+(?:hai\s+)?tia\s+{a}({_PT})\s+và\s+{a}({_PT})",
+        rest,
+        re.IGNORECASE,
+    ):
         for ref in (hint.group(1), hint.group(2)):
             if ref in state.points and ref != circle.center_name:
                 sign = 1.0 if _cross(to_center, _sub(state.pt(ref), pa)) > 0 else -1.0
@@ -1785,7 +2063,16 @@ def _bisector(state: ConstructionState, sentence: str) -> bool:
     p, v, q = _three(match.group("ang"))
     pv = state.pt(v)
     direction = _add(_unit(_sub(state.pt(p), pv)), _unit(_sub(state.pt(q), pv)))
-    created = _meet_targets(state, v, pv, direction, match.group("targets"), match.group("names"), sentence, ray=True)
+    created = _meet_targets(
+        state,
+        v,
+        pv,
+        direction,
+        match.group("targets"),
+        match.group("names"),
+        sentence,
+        ray=True,
+    )
     for name in created:
         state.seg(v, name)
     return True
@@ -1806,7 +2093,9 @@ def _center(state: ConstructionState, sentence: str) -> bool:
     what = re.sub(r"\s+", " ", match.group("what").lower())
     name = match.group("n")
     if what == "trực tâm":
-        position = _line_intersection(pa, _rotate(_sub(pc, pb), 90), pb, _rotate(_sub(pc, pa), 90))
+        position = _line_intersection(
+            pa, _rotate(_sub(pc, pb), 90), pb, _rotate(_sub(pc, pa), 90)
+        )
     elif what == "trọng tâm":
         position = ((pa[0] + pb[0] + pc[0]) / 3, (pa[1] + pb[1] + pc[1]) / 3)
     elif "ngoại" in what:
@@ -1814,7 +2103,10 @@ def _center(state: ConstructionState, sentence: str) -> bool:
     else:
         la, lb, lc = _norm(_sub(pb, pc)), _norm(_sub(pa, pc)), _norm(_sub(pa, pb))
         s = la + lb + lc
-        position = ((la * pa[0] + lb * pb[0] + lc * pc[0]) / s, (la * pa[1] + lb * pb[1] + lc * pc[1]) / s)
+        position = (
+            (la * pa[0] + lb * pb[0] + lc * pc[0]) / s,
+            (la * pa[1] + lb * pb[1] + lc * pc[1]) / s,
+        )
     state.define(name, position)
     return True
 
@@ -1844,19 +2136,31 @@ def _circle_draw(state: ConstructionState, sentence: str) -> bool:
         elif state.polygons:
             poly = list(state.polygons[-1])
         else:
-            raise ConstructionError("UNDEFINED_TRIANGLE", "Chưa có tam giác để vẽ đường tròn ngoại/nội tiếp.")
+            raise ConstructionError(
+                "UNDEFINED_TRIANGLE",
+                "Chưa có tam giác để vẽ đường tròn ngoại/nội tiếp.",
+            )
         if match.group("io").lower() == "ngoại":
             center = _circumcenter(*(state.pt(v) for v in poly[:3]))
             radius = _norm(_sub(state.pt(poly[0]), center))
-            if len(poly) == 4 and abs(_norm(_sub(state.pt(poly[3]), center)) - radius) > 1e-4 * radius:
+            if (
+                len(poly) == 4
+                and abs(_norm(_sub(state.pt(poly[3]), center)) - radius) > 1e-4 * radius
+            ):
                 raise ConstructionError("NOT_CYCLIC", "Tứ giác không nội tiếp được.")
         else:
             if len(poly) != 3:
-                raise ConstructionError("UNSUPPORTED_VISUAL_SCOPE", "Chỉ hỗ trợ đường tròn nội tiếp tam giác.")
+                raise ConstructionError(
+                    "UNSUPPORTED_VISUAL_SCOPE",
+                    "Chỉ hỗ trợ đường tròn nội tiếp tam giác.",
+                )
             pa, pb, pc = (state.pt(v) for v in poly)
             la, lb, lc = _norm(_sub(pb, pc)), _norm(_sub(pa, pc)), _norm(_sub(pa, pb))
             s = la + lb + lc
-            center = ((la * pa[0] + lb * pb[0] + lc * pc[0]) / s, (la * pa[1] + lb * pb[1] + lc * pc[1]) / s)
+            center = (
+                (la * pa[0] + lb * pb[0] + lc * pc[0]) / s,
+                (la * pa[1] + lb * pb[1] + lc * pc[1]) / s,
+            )
             semi = s / 2
             radius = math.sqrt((semi - la) * (semi - lb) * (semi - lc) / semi)
     else:
@@ -1866,7 +2170,9 @@ def _circle_draw(state: ConstructionState, sentence: str) -> bool:
     key = name or f"c{len(state.circles) + 1}"
     if name:
         state.define(name, center)
-    state.add_circle(Circle(key, center, radius, name, upper_half_only=bool(match.group("half"))))
+    state.add_circle(
+        Circle(key, center, radius, name, upper_half_only=bool(match.group("half")))
+    )
     return True
 
 
@@ -1968,7 +2274,12 @@ def _rewrite_sentences(sentences: list[str]) -> list[str]:
     for sentence in sentences:
         if m := _FROM_OUTSIDE.match(sentence):
             # "Từ điểm M ở ngoài (O; R) vẽ hai tiếp tuyến MA, MB" = place M, then draw from M.
-            circle = re.sub(r"^(?:nằm|ở)?\s*(?:bên\s+)?ngoài\s+", "", m.group("where"), flags=re.IGNORECASE)
+            circle = re.sub(
+                r"^(?:nằm|ở)?\s*(?:bên\s+)?ngoài\s+",
+                "",
+                m.group("where"),
+                flags=re.IGNORECASE,
+            )
             out.append(f"điểm {m.group('n')} nằm ngoài {circle}")
             out.append(f"Từ {m.group('n')} {m.group('verb')} {m.group('rest')}")
             continue
@@ -1984,16 +2295,27 @@ def _rewrite_sentences(sentences: list[str]) -> list[str]:
         if m := re.match(r"^(kẻ|vẽ|dựng)\s+", sentence, re.IGNORECASE):
             parts = re.split(
                 r"\s*(?:,|\bvà\b)\s*(?=(?:đường\s+(?:cao|trung\s+tuyến|phân\s+giác|tròn)|tiếp\s+tuyến)\b)",
-                sentence[m.end():],
+                sentence[m.end() :],
                 flags=re.IGNORECASE,
             )
             if len(parts) > 1:
-                out.extend(f"{m.group(1)} {part.strip()}" for part in parts if part.strip())
+                out.extend(
+                    f"{m.group(1)} {part.strip()}" for part in parts if part.strip()
+                )
                 continue
         if out and _DATA_ONLY.match(sentence) and not _SKIP_SENTENCE.match(sentence):
             # "Biết AB = 6 cm, AC = 8 cm." completes the base shape stated before.
-            data = re.sub(r"^(?:cho\s+biết|biết\s+rằng|biết|với|có)\s+", "", sentence, flags=re.IGNORECASE)
-            out[0] = f"{out[0]}, {data}" if re.search(r"\bcó\b", out[0], re.IGNORECASE) else f"{out[0]} có {data}"
+            data = re.sub(
+                r"^(?:cho\s+biết|biết\s+rằng|biết|với|có)\s+",
+                "",
+                sentence,
+                flags=re.IGNORECASE,
+            )
+            out[0] = (
+                f"{out[0]}, {data}"
+                if re.search(r"\bcó\b", out[0], re.IGNORECASE)
+                else f"{out[0]} có {data}"
+            )
             continue
         out.append(sentence)
     return out
@@ -2026,9 +2348,13 @@ def run_construction(text: str) -> tuple[ConstructionState, tuple[str, ...]]:
     """Run every construction sentence. Raises ConstructionError on failure."""
     state = ConstructionState()
     accepted: list[str] = []
-    sentences = [s for s in split_construction_sentences(text) if not _SKIP_SENTENCE.match(s)]
+    sentences = [
+        s for s in split_construction_sentences(text) if not _SKIP_SENTENCE.match(s)
+    ]
     for sentence in _rewrite_sentences(sentences):
-        clean = re.sub(r"^(?:cho\s+biết|biết\s+rằng|biết)\s+", "", sentence, flags=re.IGNORECASE)
+        clean = re.sub(
+            r"^(?:cho\s+biết|biết\s+rằng|biết)\s+", "", sentence, flags=re.IGNORECASE
+        )
         state.begin_step()
         handled = False
         for handler in _HANDLERS:
@@ -2050,7 +2376,9 @@ def run_construction(text: str) -> tuple[ConstructionState, tuple[str, ...]]:
             )
         accepted.append(clean)
         if len(accepted) > MAX_STATEMENTS:
-            raise ConstructionError("TOO_MANY_STATEMENTS", "Hình có quá nhiều bước dựng.")
+            raise ConstructionError(
+                "TOO_MANY_STATEMENTS", "Hình có quá nhiều bước dựng."
+            )
     if len(state.points) < 3:
         raise ConstructionError("UNSUPPORTED_VISUAL_SCOPE", "Hình cần ít nhất ba điểm.")
     return state, tuple(accepted)
@@ -2079,7 +2407,10 @@ def parse_plane_construction_evidence(stem: str) -> ParsedPlaneConstructionEvide
     """Parse a plane-geometry construction; UNSUPPORTED unless every sentence is understood."""
     if not _GEOMETRY_HINT.search(stem or ""):
         return ParsedPlaneConstructionEvidence()
-    if re.search(r"\b(?:Oxy|Oxyz)\b|hình\s+chóp|lăng\s+trụ|tứ\s+diện|hình\s+hộp|lập\s+phương|y\s*=", stem):
+    if re.search(
+        r"\b(?:Oxy|Oxyz)\b|hình\s+chóp|lăng\s+trụ|tứ\s+diện|hình\s+hộp|lập\s+phương|y\s*=",
+        stem,
+    ):
         return ParsedPlaneConstructionEvidence(
             reason="Coordinate or solid geometry is outside the plane construction template.",
             detail_code="UNSUPPORTED_VISUAL_SCOPE",
@@ -2092,7 +2423,14 @@ def parse_plane_construction_evidence(stem: str) -> ParsedPlaneConstructionEvide
                 "UNSUPPORTED_VISUAL_SCOPE",
                 "Một hình cơ bản thiếu số liệu; cần thêm bước dựng hoặc số đo.",
             )
-    except (ArithmeticError, KeyError, IndexError, TypeError, ValueError, RecursionError) as error:
+    except (
+        ArithmeticError,
+        KeyError,
+        IndexError,
+        TypeError,
+        ValueError,
+        RecursionError,
+    ) as error:
         if not isinstance(error, ConstructionError):
             # A solver bug must not crash the visual job: report the stem as not drawable.
             logger.warning("plane construction solver failed: %s", error, exc_info=True)
@@ -2108,7 +2446,9 @@ def parse_plane_construction_evidence(stem: str) -> ParsedPlaneConstructionEvide
         )
         return ParsedPlaneConstructionEvidence(
             match_status=status,
-            has_undrawn_step=bool(error.sentence and _CONSTRUCTION_STEP.search(error.sentence)),
+            has_undrawn_step=bool(
+                error.sentence and _CONSTRUCTION_STEP.search(error.sentence)
+            ),
             reason=str(error),
             detail_code=(
                 "UNSUPPORTED_VISUAL_SCOPE"
@@ -2187,7 +2527,12 @@ def _label_half(text: str) -> tuple[float, float]:
 def _label_box(center: Vec, text: str) -> Box:
     """Approximate ink box of a centred 18px Latin Modern label."""
     half_w, half_h = _label_half(text)
-    return (center[0] - half_w, center[1] - half_h, center[0] + half_w, center[1] + half_h)
+    return (
+        center[0] - half_w,
+        center[1] - half_h,
+        center[0] + half_w,
+        center[1] + half_h,
+    )
 
 
 def _label_offset(text: str, direction: Vec, gap: float) -> float:
@@ -2237,7 +2582,10 @@ def _box_gap(a: Box, b: Box) -> float:
     return math.hypot(dx, dy)
 
 
-_CLAIM = re.compile(r"(?:chứng\s+minh|chứng\s+tỏ|giải\s+thích\s+vì\s+sao)\b(.*?)(?=[.?!\n;]|\b[a-e]\)|$)", re.IGNORECASE)
+_CLAIM = re.compile(
+    r"(?:chứng\s+minh|chứng\s+tỏ|giải\s+thích\s+vì\s+sao)\b(.*?)(?=[.?!\n;]|\b[a-e]\)|$)",
+    re.IGNORECASE,
+)
 _CLAIM_POINT = r"([A-Z](?:'|\d)?)"
 _CLAIM_LINES = re.compile(
     rf"{_CLAIM_POINT}{_CLAIM_POINT}\s*(?:(?i:vuông\s+góc\s+với)|⊥|\\perp)\s*{_CLAIM_POINT}{_CLAIM_POINT}"
@@ -2257,7 +2605,9 @@ def proved_right_angles(stem: str) -> tuple[str, ...]:
     construction gives ("Kẻ AH vuông góc với BC") is not listed.
     """
     text = stem.replace("$", " ")
-    text = re.sub(r"\\(?:widehat|hat|angle)\s*\{\s*([A-Z'0-9 ]+?)\s*\}", r"góc \1", text)
+    text = re.sub(
+        r"\\(?:widehat|hat|angle)\s*\{\s*([A-Z'0-9 ]+?)\s*\}", r"góc \1", text
+    )
     text = re.sub(r"\^\s*\{?\\circ\}?|°", "", text).replace("∠", "góc ")
     claims: list[str] = []
     for clause in (match.group(1) for match in _CLAIM.finditer(text)):
@@ -2282,8 +2632,14 @@ def _hides_marker(
     def along(origin: str, toward: str, other: str) -> bool:
         if not all(name in points for name in (origin, toward, other)):
             return False
-        d1, d2 = _sub(points[toward], points[origin]), _sub(points[other], points[origin])
-        return _norm(d1) > _EPS and _norm(d2) > _EPS and abs(_cross(_unit(d1), _unit(d2))) < 1e-6
+        d1, d2 = _sub(points[toward], points[origin]), _sub(
+            points[other], points[origin]
+        )
+        return (
+            _norm(d1) > _EPS
+            and _norm(d2) > _EPS
+            and abs(_cross(_unit(d1), _unit(d2))) < 1e-6
+        )
 
     def on_line(name: str, a: str, b: str) -> bool:
         if name in (a, b):
@@ -2359,7 +2715,10 @@ def layout_plane_figure(
             key = frozenset((u, v))
             if key in seen:
                 if style == "solid":
-                    pieces = [(x, y, "solid") if frozenset((x, y)) == key else (x, y, s) for x, y, s in pieces]
+                    pieces = [
+                        (x, y, "solid") if frozenset((x, y)) == key else (x, y, s)
+                        for x, y, s in pieces
+                    ]
                 continue
             seen.add(key)
             pieces.append((u, v, style))
@@ -2371,7 +2730,12 @@ def layout_plane_figure(
         circles.append(
             (
                 circle.key,
-                tuple(canvas(_polar(circle.center, circle.radius, lo + (hi - lo) * i / count)) for i in range(count + 1)),
+                tuple(
+                    canvas(
+                        _polar(circle.center, circle.radius, lo + (hi - lo) * i / count)
+                    )
+                    for i in range(count + 1)
+                ),
             )
         )
 
@@ -2386,7 +2750,11 @@ def layout_plane_figure(
             d1, d2 = _sub(po, pv), _sub(pt, pv)
             if _norm(d1) < _EPS or _norm(d2) < _EPS:
                 continue
-            if abs(_cross(_unit(d1), _unit(d2))) < 1e-6 and _dot(d1, d2) > 0 and _norm(d1) < best_d:
+            if (
+                abs(_cross(_unit(d1), _unit(d2))) < 1e-6
+                and _dot(d1, d2) > 0
+                and _norm(d1) < best_d
+            ):
                 best, best_d = other, _norm(d1)
         return best
 
@@ -2407,7 +2775,10 @@ def layout_plane_figure(
             t1, sweep = t2, 2 * math.pi - sweep
         radius = 24.0
         arc = tuple(
-            (round(pv[0] + radius * math.cos(t1 + sweep * i / 16), 2), round(pv[1] - radius * math.sin(t1 + sweep * i / 16), 2))
+            (
+                round(pv[0] + radius * math.cos(t1 + sweep * i / 16), 2),
+                round(pv[1] - radius * math.sin(t1 + sweep * i / 16), 2),
+            )
             for i in range(17)
         )
         arc_key = safe_id(given.target)
@@ -2419,33 +2790,47 @@ def layout_plane_figure(
     for _, arc in arcs:
         seg_lines.extend(zip(arc, arc[1:], strict=False))
     circle_shapes = [
-        (canvas(c.center), c.radius * scale, c.upper_half_only) for c in state.circles.values()
+        (canvas(c.center), c.radius * scale, c.upper_half_only)
+        for c in state.circles.values()
     ]
     placed: list[Box] = []
 
     def clearance(p: Vec, text: str, owner: str | None = None) -> float:
         """Free space (px) around the label's ink box; negative when off canvas."""
         box = _label_box(p, text)
-        score = min((_segment_box_distance(a, b, box) for a, b in seg_lines), default=99.0)
+        score = min(
+            (_segment_box_distance(a, b, box) for a, b in seg_lines), default=99.0
+        )
         for center, radius, upper in circle_shapes:
             if upper and box[1] > center[1] + 2:
                 continue
             score = min(score, _circle_box_distance(center, radius, box))
         for name, q in points.items():
             # Keep clear of other points so no label reads as theirs.
-            score = min(score, _point_box_distance(q, box) - (3 if name == owner else 11))
-        score = min(score, min((_box_gap(box, other) for other in placed), default=99.0))
-        if not (4 <= box[0] and box[2] <= width - 4 and 4 <= box[1] and box[3] <= height - 4):
+            score = min(
+                score, _point_box_distance(q, box) - (3 if name == owner else 11)
+            )
+        score = min(
+            score, min((_box_gap(box, other) for other in placed), default=99.0)
+        )
+        if not (
+            4 <= box[0] and box[2] <= width - 4 and 4 <= box[1] and box[3] <= height - 4
+        ):
             score -= 100
         # Up to 10 px of free space matters fully; beyond that only as a tie-break.
         return min(score, 10.0) + 0.15 * min(max(score - 10.0, 0.0), 10.0)
 
-    centroid = (sum(p[0] for p in points.values()) / len(points), sum(p[1] for p in points.values()) / len(points))
+    centroid = (
+        sum(p[0] for p in points.values()) / len(points),
+        sum(p[1] for p in points.values()) / len(points),
+    )
     labels: list[CanvasLabel] = []
 
     def crowding(name: str) -> float:
         p = points[name]
-        return min((_norm(_sub(p, q)) for n, q in points.items() if n != name), default=99.0)
+        return min(
+            (_norm(_sub(p, q)) for n, q in points.items() if n != name), default=99.0
+        )
 
     # Crowded points choose first, while space around them is still free.
     point_labels: dict[str, CanvasLabel] = {}
@@ -2463,7 +2848,9 @@ def layout_plane_figure(
                 if score > best_score:
                     best, best_score = cand, score
         placed.append(_label_box(best, name))
-        point_labels[name] = CanvasLabel(f"pt_{safe_id(name)}", name, round(best[0], 2), round(best[1], 2), name)
+        point_labels[name] = CanvasLabel(
+            f"pt_{safe_id(name)}", name, round(best[0], 2), round(best[1], 2), name
+        )
     labels.extend(point_labels[name] for name in points)
 
     lengths_out: list[GivenLength] = []
@@ -2475,7 +2862,11 @@ def layout_plane_figure(
             for n, p in state.points.items()
             if n not in (given_length.a, given_length.b)
         )
-        text = f"{given_length.a}{given_length.b} = {given_length.label}" if named_inside else given_length.label
+        text = (
+            f"{given_length.a}{given_length.b} = {given_length.label}"
+            if named_inside
+            else given_length.label
+        )
         mid = _mul(_add(pa, pb), 0.5)
         direction = _sub(pb, pa)
         if _norm(direction) < _EPS:
@@ -2489,7 +2880,6 @@ def layout_plane_figure(
             if max(_norm(_sub(pa, center)), _norm(_sub(pb, center))) > radius + 2
         ]
 
-
         best, best_score = mid, -math.inf
         for sign in (1, -1):
             for gap in (5.0, 9.0, 14.0, 22.0):
@@ -2501,13 +2891,30 @@ def layout_plane_figure(
                         clearance(cand, text)
                         - 0.1 * gap
                         - 4 * abs(shift)
-                        - (6.0 if any(_norm(_sub(cand, c)) < r for c, r in crossed) else 0.0)
+                        - (
+                            6.0
+                            if any(_norm(_sub(cand, c)) < r for c, r in crossed)
+                            else 0.0
+                        )
                     )
                     if score > best_score:
                         best, best_score = cand, score
         placed.append(_label_box(best, text))
-        binding = f"LEN_{given_length.a}{given_length.b}" if given_length.value is not None and len(given_length.a) == len(given_length.b) == 1 else None
-        labels.append(CanvasLabel(f"len_{safe_id(given_length.a)}{safe_id(given_length.b)}", text, round(best[0], 2), round(best[1], 2), binding))
+        binding = (
+            f"LEN_{given_length.a}{given_length.b}"
+            if given_length.value is not None
+            and len(given_length.a) == len(given_length.b) == 1
+            else None
+        )
+        labels.append(
+            CanvasLabel(
+                f"len_{safe_id(given_length.a)}{safe_id(given_length.b)}",
+                text,
+                round(best[0], 2),
+                round(best[1], 2),
+                binding,
+            )
+        )
         lengths_out.append(given_length)
 
     for given, (arc_key, _arc), mid_t in arc_geometry:
@@ -2522,7 +2929,15 @@ def layout_plane_figure(
                 angle_best, best_score = cand, score
         assert angle_best is not None
         placed.append(_label_box(angle_best, angle_text))
-        labels.append(CanvasLabel(f"ang_{arc_key}", angle_text, round(angle_best[0], 2), round(angle_best[1], 2), f"ANG_{given.target}"))
+        labels.append(
+            CanvasLabel(
+                f"ang_{arc_key}",
+                angle_text,
+                round(angle_best[0], 2),
+                round(angle_best[1], 2),
+                f"ANG_{given.target}",
+            )
+        )
 
     for circle_key, text in state.radius_labels:
         circle = state.circles[circle_key]
@@ -2537,7 +2952,15 @@ def layout_plane_figure(
                 radius_best, best_score = cand, score
         assert radius_best is not None
         placed.append(_label_box(radius_best, text))
-        labels.append(CanvasLabel(f"rad_{safe_id(circle_key)}", text, round(radius_best[0], 2), round(radius_best[1], 2), None))
+        labels.append(
+            CanvasLabel(
+                f"rad_{safe_id(circle_key)}",
+                text,
+                round(radius_best[0], 2),
+                round(radius_best[1], 2),
+                None,
+            )
+        )
 
     return PlaneFigureLayout(
         points=points,
@@ -2552,7 +2975,9 @@ def layout_plane_figure(
 
 
 def _angle_at(state: ConstructionState, a: str, v: str, b: str) -> float:
-    u, w = _sub(state.points[a], state.points[v]), _sub(state.points[b], state.points[v])
+    u, w = _sub(state.points[a], state.points[v]), _sub(
+        state.points[b], state.points[v]
+    )
     cos = _dot(u, w) / max(_norm(u) * _norm(w), _EPS)
     return math.degrees(math.acos(max(-1.0, min(1.0, cos))))
 

@@ -577,7 +577,9 @@ class HybridRetrievalService:
             doc_type = req.get("doc_type")
             top_k = req.get("top_k", 3)
             owner = req.get("owner_teacher_id")
-            cache_key = f"{subject}:{grade}:{topic}:{doc_type}:{owner}:{top_k}:{query_text}"
+            cache_key = (
+                f"{subject}:{grade}:{topic}:{doc_type}:{owner}:{top_k}:{query_text}"
+            )
             cached_result = self._cache.get(cache_key)
             if cached_result is not None:
                 logger.debug("Rubric cache hit batch_index=%d", idx)
@@ -628,7 +630,9 @@ class HybridRetrievalService:
                     top_k=top_k,
                     owner_teacher_id=owner,
                 )
-                cache_key = f"{subject}:{grade}:{topic}:{doc_type}:{owner}:{top_k}:{query_text}"
+                cache_key = (
+                    f"{subject}:{grade}:{topic}:{doc_type}:{owner}:{top_k}:{query_text}"
+                )
                 if items:
                     self._cache.set(cache_key, items)
                 results_by_index[original_idx] = items

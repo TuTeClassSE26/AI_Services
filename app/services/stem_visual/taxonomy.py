@@ -59,7 +59,11 @@ def classify_visual(data: ProblemData) -> tuple[VisualFamily, ...]:
             oxy = json.loads(data.figure_ir).get("oxy", {})
             # Vectors in a plane figure are the vector chapter; without axes they are geometry.
             if oxy.get("vectors"):
-                return (VisualFamily.G2, VisualFamily.G3) if oxy.get("axes", True) else (VisualFamily.G2,)
+                return (
+                    (VisualFamily.G2, VisualFamily.G3)
+                    if oxy.get("axes", True)
+                    else (VisualFamily.G2,)
+                )
         return {
             "round": (VisualFamily.G8,),
             "solid": (VisualFamily.G9, VisualFamily.G8),

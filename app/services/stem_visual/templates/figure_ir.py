@@ -17,6 +17,7 @@ from app.services.stem_visual.templates.right_triangle import TemplateMatchStatu
 @dataclass(frozen=True)
 class ParsedFigureIREvidence:
     """Evidence of a figure handed over as a structured description."""
+
     template_id: str = "figure_ir_v1"
     template_version: int = 1
     match_status: TemplateMatchStatus = TemplateMatchStatus.UNSUPPORTED
@@ -36,12 +37,15 @@ def parse_figure_ir_evidence(text: str) -> ParsedFigureIREvidence:
     ir = decode(text)
     if ir is None:
         return ParsedFigureIREvidence(
-            detail_code="FIGURE_IR_INVALID", reason="Figure description is not valid JSON for its schema"
+            detail_code="FIGURE_IR_INVALID",
+            reason="Figure description is not valid JSON for its schema",
         )
     return evidence_from_ir(ir)
 
 
-def evidence_from_ir(ir: FigureIR, template_id: str = "figure_ir_v1") -> ParsedFigureIREvidence:
+def evidence_from_ir(
+    ir: FigureIR, template_id: str = "figure_ir_v1"
+) -> ParsedFigureIREvidence:
     """Evidence for a figure description, whether the AI wrote it or a wording template read it.
 
     Args:
@@ -58,19 +62,29 @@ def evidence_from_ir(ir: FigureIR, template_id: str = "figure_ir_v1") -> ParsedF
     found = problems(ir)
     if found:
         return ParsedFigureIREvidence(
-            template_id=template_id, kind=ir.kind, detail_code="FIGURE_IR_INCOMPLETE", reason="; ".join(found)
+            template_id=template_id,
+            kind=ir.kind,
+            detail_code="FIGURE_IR_INCOMPLETE",
+            reason="; ".join(found),
         )
     try:
         canvas = render_ir(ir)
     except (ValueError, ArithmeticError) as error:
         return ParsedFigureIREvidence(
-            template_id=template_id, kind=ir.kind, detail_code="FIGURE_IR_UNDRAWABLE", reason=str(error)
+            template_id=template_id,
+            kind=ir.kind,
+            detail_code="FIGURE_IR_UNDRAWABLE",
+            reason=str(error),
         )
     payload = ir.model_dump(mode="json", exclude_none=True)
     return ParsedFigureIREvidence(
         template_id=template_id,
         match_status=TemplateMatchStatus.SUPPORTED,
         kind=ir.kind,
-        ir_json=json.dumps({"kind": ir.kind, ir.kind: payload[ir.kind]}, ensure_ascii=False, sort_keys=True),
+        ir_json=json.dumps(
+            {"kind": ir.kind, ir.kind: payload[ir.kind]},
+            ensure_ascii=False,
+            sort_keys=True,
+        ),
         points=tuple(canvas.points),
     )

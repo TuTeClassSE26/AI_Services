@@ -138,7 +138,9 @@ def match_template(stem: str, hint: str = "") -> TemplateMatch:
         The chosen template's evidence, the text it read, and whether the figure is described.
     """
     described_evidence = parse_figure_ir_evidence(stem)
-    described = described_evidence.ir_json != "" or described_evidence.detail_code is not None
+    described = (
+        described_evidence.ir_json != "" or described_evidence.detail_code is not None
+    )
     # A described figure is drawn from its JSON alone: the wording templates never read it.
     text = "" if described else stem
     evidence = _wording_template(text, hint)
@@ -166,11 +168,15 @@ def _wording_template(stem: str, hint: str) -> AnyParsedEvidence:
             break
         if guard is None or guard(stem):
             # Only the coordinate reader uses the stem of hidden figure data (named vectors).
-            evidence = parse(stem, hint) if parse is parse_coordinate_evidence else parse(stem)
+            evidence = (
+                parse(stem, hint) if parse is parse_coordinate_evidence else parse(stem)
+            )
     return evidence
 
 
-def prefer_plane_construction(stem: str, evidence: AnyParsedEvidence) -> AnyParsedEvidence:
+def prefer_plane_construction(
+    stem: str, evidence: AnyParsedEvidence
+) -> AnyParsedEvidence:
     """Use the construction template when no fixed template fully drew the text.
 
     The construction grammar is strict (every sentence must parse), so a SUPPORTED
@@ -185,9 +191,10 @@ def prefer_plane_construction(stem: str, evidence: AnyParsedEvidence) -> AnyPars
     Returns:
         The construction's evidence when it draws more of the text, else ``evidence``.
     """
-    generic = isinstance(
-        evidence, (ParsedSchematicEvidence, ParsedRoundSchematicEvidence)
-    ) and getattr(evidence, "kind", None) in _BASE_SHAPE_KINDS
+    generic = (
+        isinstance(evidence, (ParsedSchematicEvidence, ParsedRoundSchematicEvidence))
+        and getattr(evidence, "kind", None) in _BASE_SHAPE_KINDS
+    )
     if evidence.match_status == TemplateMatchStatus.SUPPORTED and not generic:
         return evidence
     plane = parse_plane_construction_evidence(stem)
@@ -200,7 +207,9 @@ def prefer_plane_construction(stem: str, evidence: AnyParsedEvidence) -> AnyPars
     # A generic schematic ignores the given lengths; one fully measured shape (not a
     # sketch) drawn to scale by the construction is the better figure.
     if plane.match_status == TemplateMatchStatus.SUPPORTED and (
-        not needs_steps or len(plane.statements) >= 2 or (generic and not plane.is_sketch)
+        not needs_steps
+        or len(plane.statements) >= 2
+        or (generic and not plane.is_sketch)
     ):
         return plane
     if (
@@ -208,12 +217,17 @@ def prefer_plane_construction(stem: str, evidence: AnyParsedEvidence) -> AnyPars
         and plane.match_status == TemplateMatchStatus.INVALID
     ):
         return plane
-    if generic and evidence.match_status == TemplateMatchStatus.SUPPORTED and (
-        plane.has_undrawn_step
-        or plane.match_status == TemplateMatchStatus.INVALID
-        or (
-            getattr(evidence, "kind", None) in _BASE_SHAPE_POINTS
-            and len(figure_point_names(stem)) > _BASE_SHAPE_POINTS[getattr(evidence, "kind", "")]
+    if (
+        generic
+        and evidence.match_status == TemplateMatchStatus.SUPPORTED
+        and (
+            plane.has_undrawn_step
+            or plane.match_status == TemplateMatchStatus.INVALID
+            or (
+                getattr(evidence, "kind", None) in _BASE_SHAPE_POINTS
+                and len(figure_point_names(stem))
+                > _BASE_SHAPE_POINTS[getattr(evidence, "kind", "")]
+            )
         )
     ):
         # A bare circle/square for a text with more construction steps is an incomplete

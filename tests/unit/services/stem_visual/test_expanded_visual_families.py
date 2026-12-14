@@ -297,7 +297,8 @@ async def test_pyramid_diagram_only_labels_given_lengths():
     # SA ⊥ (ABC) and the right corner at A are marked.
     assert any(e.id.startswith("curve_right_A") for e in result.spec.elements)
     assert all(
-        "45" not in (getattr(element, "label", None) or getattr(element, "text", None) or "")
+        "45"
+        not in (getattr(element, "label", None) or getattr(element, "text", None) or "")
         for element in result.spec.elements
     )
 

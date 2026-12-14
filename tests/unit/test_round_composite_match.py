@@ -49,10 +49,14 @@ def test_cone_position() -> None:
     assert cone_position("Một vật gồm hình trụ và hình nón.") is None
 
 
-@pytest.mark.parametrize("stem", [FUNNEL_RING, TOWER + " Quanh chân tháp có một vành trụ."])
+@pytest.mark.parametrize(
+    "stem", [FUNNEL_RING, TOWER + " Quanh chân tháp có một vành trụ."]
+)
 def test_ring_solids_are_drawn(stem: str) -> None:
     result = asyncio.run(
-        StemVisualPipeline().run_pipeline(make_snapshot(stem), policy=VisualPolicy.REQUIRED)
+        StemVisualPipeline().run_pipeline(
+            make_snapshot(stem), policy=VisualPolicy.REQUIRED
+        )
     )
     assert result.status == VisualStatus.SPEC_GENERATED
 
@@ -73,8 +77,9 @@ def test_round_solid_rules_ask_for_a_single_reading() -> None:
     fields = QuestionBlueprint.model_fields
     assert "difficulty" in fields
     family = FIGURE_FAMILIES["round_solid"]
-    blueprint = QuestionBlueprint.model_construct(difficulty=type(
-        "D", (), {"value": "medium"})())
+    blueprint = QuestionBlueprint.model_construct(
+        difficulty=type("D", (), {"value": "medium"})()
+    )
     rules = family_level_rules(family, blueprint)
     assert "chiều đặt" in rules and "mặt nào" in rules
 
@@ -90,14 +95,22 @@ RECAST = (
     ("stem", "kind"),
     [
         (RECAST, "recast_sphere_cylinder_ring"),
-        ("Nung chảy một khối hình trụ để đúc thành một khối hình nón.", "recast_cylinder_cone"),
-        ("Một nửa hình cầu bằng sáp được nấu chảy rồi đúc thành nến hình trụ.", "recast_hemisphere_cylinder"),
+        (
+            "Nung chảy một khối hình trụ để đúc thành một khối hình nón.",
+            "recast_cylinder_cone",
+        ),
+        (
+            "Một nửa hình cầu bằng sáp được nấu chảy rồi đúc thành nến hình trụ.",
+            "recast_hemisphere_cylinder",
+        ),
     ],
 )
 def test_recast_kinds_are_drawn(stem: str, kind: str) -> None:
     assert round_composite_kind(stem) == kind
     result = asyncio.run(
-        StemVisualPipeline().run_pipeline(make_snapshot(stem), policy=VisualPolicy.REQUIRED)
+        StemVisualPipeline().run_pipeline(
+            make_snapshot(stem), policy=VisualPolicy.REQUIRED
+        )
     )
     assert result.status == VisualStatus.SPEC_GENERATED
 
@@ -105,7 +118,13 @@ def test_recast_kinds_are_drawn(stem: str, kind: str) -> None:
 def test_a_lone_sphere_does_not_fit_a_recast_question() -> None:
     assert "hình trụ" in figure_stem_mismatch(RECAST, "Một quả cầu bán kính R = 5 cm.")
     swapped = "Nung chảy một khối hình trụ để đúc thành một quả cầu."
-    assert figure_stem_mismatch(RECAST.replace(" Trên miệng cốc, người ta gắn một vành trang trí mỏng có dạng đường tròn trùng với đường tròn miệng cốc.", ""), swapped)
+    assert figure_stem_mismatch(
+        RECAST.replace(
+            " Trên miệng cốc, người ta gắn một vành trang trí mỏng có dạng đường tròn trùng với đường tròn miệng cốc.",
+            "",
+        ),
+        swapped,
+    )
 
 
 def test_lengths_belong_to_the_solid_that_introduces_them() -> None:
@@ -135,7 +154,11 @@ def test_lengths_belong_to_the_solid_that_introduces_them() -> None:
 
 
 def _run(stem: str):
-    return asyncio.run(StemVisualPipeline().run_pipeline(make_snapshot(stem), policy=VisualPolicy.REQUIRED))
+    return asyncio.run(
+        StemVisualPipeline().run_pipeline(
+            make_snapshot(stem), policy=VisualPolicy.REQUIRED
+        )
+    )
 
 
 def _labels(result) -> list[str]:
@@ -169,8 +192,14 @@ FUNNEL_BAND = (
     ("stem", "kind"),
     [
         (FUNNEL_BAND, "funnel_ring_above_band"),
-        ("Một lon hình trụ, quanh thân lon dán một nhãn giấy cao 8 cm.", "cylinder_band"),
-        ("Một cốc hình trụ, mép dưới của vành trụ trùng với miệng cốc.", "cylinder_ring_above"),
+        (
+            "Một lon hình trụ, quanh thân lon dán một nhãn giấy cao 8 cm.",
+            "cylinder_band",
+        ),
+        (
+            "Một cốc hình trụ, mép dưới của vành trụ trùng với miệng cốc.",
+            "cylinder_ring_above",
+        ),
         ("Một cốc hình trụ, một vành trụ ôm khít miệng cốc.", "cylinder_ring"),
     ],
 )
@@ -189,10 +218,16 @@ def test_standing_rings_and_bands_are_drawn(stem: str, kind: str) -> None:
 
 def test_the_band_and_ring_place_are_checked_and_labelled() -> None:
     hugging = "Một chiếc phễu gồm phần trên là hình trụ, phần dưới là hình nón; miệng phễu có một vành trụ."
-    assert "dải" in figure_stem_mismatch(FUNNEL_BAND, hugging + " Quanh thân có một dải.") or (
-        "vị trí" in figure_stem_mismatch(FUNNEL_BAND, hugging + " Quanh thân có một dải.")
+    assert "dải" in figure_stem_mismatch(
+        FUNNEL_BAND, hugging + " Quanh thân có một dải."
+    ) or (
+        "vị trí"
+        in figure_stem_mismatch(FUNNEL_BAND, hugging + " Quanh thân có một dải.")
     )
-    assert "dải" in figure_stem_mismatch(FUNNEL_BAND, hugging.replace("vành trụ", "vành trụ, mép dưới của vành trùng với miệng"))
+    assert "dải" in figure_stem_mismatch(
+        FUNNEL_BAND,
+        hugging.replace("vành trụ", "vành trụ, mép dưới của vành trùng với miệng"),
+    )
     result = _run(FUNNEL_BAND)
     labels = {e.id: e.text for e in result.spec.elements if e.id.startswith("lbl_dim")}
     assert labels["lbl_dim_band"] == "2 cm" and labels["lbl_dim_gap"] == "1 cm"

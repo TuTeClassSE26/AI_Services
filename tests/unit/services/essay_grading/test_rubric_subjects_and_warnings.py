@@ -12,10 +12,16 @@ from app.services.essay_grading.rubric_generator import (
 )
 
 
-def _draft(outcome: str = "$5$", final: str = "$5$", pitfalls: list[str] | None = None) -> LLMRubricDraftOutput:
+def _draft(
+    outcome: str = "$5$", final: str = "$5$", pitfalls: list[str] | None = None
+) -> LLMRubricDraftOutput:
     return LLMRubricDraftOutput(
         core_concept="c",
-        checkpoints=[LLMRubricCheckpointDraft(step_order=1, name="Kết quả", expected_outcome=outcome)],
+        checkpoints=[
+            LLMRubricCheckpointDraft(
+                step_order=1, name="Kết quả", expected_outcome=outcome
+            )
+        ],
         final_answer=final,
         common_pitfalls=pitfalls or [],
     )
@@ -29,8 +35,12 @@ async def _generate(problem: str, drafts: list[LLMRubricDraftOutput], **kwargs):
     result = await RubricGeneratorService(retrieval, llm).generate_rubric_for_question(
         raw_problem=problem, max_score=2.0, **kwargs
     )
-    system_prompt = llm.create_structured_completion.await_args_list[0].kwargs["messages"][0]["content"]
-    user_prompt = llm.create_structured_completion.await_args_list[0].kwargs["messages"][1]["content"]
+    system_prompt = llm.create_structured_completion.await_args_list[0].kwargs[
+        "messages"
+    ][0]["content"]
+    user_prompt = llm.create_structured_completion.await_args_list[0].kwargs[
+        "messages"
+    ][1]["content"]
     return result, system_prompt, user_prompt, llm
 
 
@@ -40,7 +50,9 @@ async def _generate(problem: str, drafts: list[LLMRubricDraftOutput], **kwargs):
 @pytest.mark.asyncio
 async def test_generated_pitfalls_follow_the_shared_limit():
     pitfalls = [f"Lỗi {i}" for i in range(7)]
-    result, system_prompt, _, _ = await _generate("Tính $2 + 3$.", [_draft(pitfalls=pitfalls)])
+    result, system_prompt, _, _ = await _generate(
+        "Tính $2 + 3$.", [_draft(pitfalls=pitfalls)]
+    )
     assert result.common_pitfalls == pitfalls[:MAX_COMMON_PITFALLS]
     assert MAX_COMMON_PITFALLS == 5
     assert "đề nhiều ý a), b), c) tối đa 5" in system_prompt
@@ -53,7 +65,12 @@ async def test_generated_pitfalls_follow_the_shared_limit():
 async def test_literature_prompt_builds_an_outline_not_a_calculation():
     _, system_prompt, user_prompt, _ = await _generate(
         "Viết đoạn văn khoảng 200 chữ trình bày suy nghĩ về lòng biết ơn.",
-        [_draft(outcome="Nêu được ý nghĩa của lòng biết ơn", final="Đáp án mở: đoạn văn đủ ý")],
+        [
+            _draft(
+                outcome="Nêu được ý nghĩa của lòng biết ơn",
+                final="Đáp án mở: đoạn văn đủ ý",
+            )
+        ],
         subject="Ngữ văn",
         grade=9,
     )
@@ -68,7 +85,9 @@ async def test_literature_prompt_builds_an_outline_not_a_calculation():
 
 @pytest.mark.asyncio
 async def test_math_prompt_keeps_the_calculation_wording():
-    _, system_prompt, user_prompt, _ = await _generate("Giải $x^2 - 5x + 6 = 0$.", [_draft()], subject="Toán", grade=9)
+    _, system_prompt, user_prompt, _ = await _generate(
+        "Giải $x^2 - 5x + 6 = 0$.", [_draft()], subject="Toán", grade=9
+    )
     assert "NGUYÊN TẮC TỰ GIẢI CHÍNH XÁC" in system_prompt
     assert "Vi-ét" in system_prompt
     assert "Hãy giải chính xác đề hiện tại" in user_prompt
@@ -77,7 +96,8 @@ async def test_math_prompt_keeps_the_calculation_wording():
 @pytest.mark.asyncio
 async def test_missing_subject_without_formulas_is_not_graded_as_math():
     _, system_prompt, user_prompt, _ = await _generate(
-        "Trình bày nguyên nhân bùng nổ Chiến tranh thế giới thứ nhất.", [_draft(outcome="Nêu mâu thuẫn giữa các nước đế quốc")]
+        "Trình bày nguyên nhân bùng nổ Chiến tranh thế giới thứ nhất.",
+        [_draft(outcome="Nêu mâu thuẫn giữa các nước đế quốc")],
     )
     assert "chưa rõ môn" in user_prompt
     assert "QUY ƯỚC CHẤM CHUNG" in system_prompt
@@ -87,7 +107,9 @@ async def test_missing_subject_without_formulas_is_not_graded_as_math():
 
 @pytest.mark.asyncio
 async def test_missing_subject_with_formulas_stays_math():
-    _, system_prompt, user_prompt, _ = await _generate("Giải phương trình $2x + 1 = 5$.", [_draft(outcome="$x = 2$", final="$x = 2$")])
+    _, system_prompt, user_prompt, _ = await _generate(
+        "Giải phương trình $2x + 1 = 5$.", [_draft(outcome="$x = 2$", final="$x = 2$")]
+    )
     assert "- Môn: Toán" in user_prompt
     assert "NGUYÊN TẮC TỰ GIẢI CHÍNH XÁC" in system_prompt
 
@@ -104,7 +126,9 @@ async def test_missing_subject_with_formulas_stays_math():
 )
 @pytest.mark.asyncio
 async def test_each_subject_gets_its_own_rules(subject, marker):
-    _, system_prompt, _, _ = await _generate("Đề bài.", [_draft(outcome="Ý cần có")], subject=subject)
+    _, system_prompt, _, _ = await _generate(
+        "Đề bài.", [_draft(outcome="Ý cần có")], subject=subject
+    )
     assert marker in system_prompt
 
 
@@ -123,7 +147,10 @@ _WRONG_NORM = "$|\\vec{u}| = \\sqrt{(3)^2 + (4)^2} = \\sqrt{24}$"
 async def test_unfixed_arithmetic_doubt_keeps_the_draft_with_a_warning():
     result, _, _, llm = await _generate(
         "Cho $\\vec{u} = (3; 4)$. Tính $|\\vec{u}|$.",
-        [_draft(outcome=_WRONG_NORM, final="$\\sqrt{24}$"), _draft(outcome=_WRONG_NORM, final="$\\sqrt{24}$")],
+        [
+            _draft(outcome=_WRONG_NORM, final="$\\sqrt{24}$"),
+            _draft(outcome=_WRONG_NORM, final="$\\sqrt{24}$"),
+        ],
     )
     assert llm.create_structured_completion.await_count == 2
     assert result.solution_method.checkpoints
@@ -136,7 +163,10 @@ async def test_fixed_rubric_has_no_warning():
     fixed = "$|\\vec{u}| = \\sqrt{(3)^2 + (4)^2} = \\sqrt{25} = 5$"
     result, _, _, _ = await _generate(
         "Cho $\\vec{u} = (3; 4)$. Tính $|\\vec{u}|$.",
-        [_draft(outcome=_WRONG_NORM, final="$\\sqrt{24}$"), _draft(outcome=fixed, final="$5$")],
+        [
+            _draft(outcome=_WRONG_NORM, final="$\\sqrt{24}$"),
+            _draft(outcome=fixed, final="$5$"),
+        ],
     )
     assert result.review_warnings == []
 

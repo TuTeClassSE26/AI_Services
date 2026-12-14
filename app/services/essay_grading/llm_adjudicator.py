@@ -246,7 +246,13 @@ def _grader_role(subject: str | None, grade: int | None) -> str:
     """Who grades: the subject and grade when known, otherwise a role that reads them from the problem."""
     name = (subject or "").strip()
     level = (
-        "Tiểu học" if grade and grade <= 5 else "THCS" if grade and grade <= 9 else "THPT" if grade and grade <= 12 else None
+        "Tiểu học"
+        if grade and grade <= 5
+        else (
+            "THCS"
+            if grade and grade <= 9
+            else "THPT" if grade and grade <= 12 else None
+        )
     )
     if name and grade and level:
         return f"môn {name} lớp {grade} ({level})"
@@ -257,7 +263,10 @@ def _grader_role(subject: str | None, grade: int | None) -> str:
 
 def _grading_subject_rules(subject: str | None, problem: str) -> str:
     """Subject conventions (Toán, Lý, Hóa) followed by the exception clause every prompt gets."""
-    return _GRADING_SUBJECT_RULES.get(normalize_subject(subject, problem), "") + _GRADING_EXCEPTION_RULES
+    return (
+        _GRADING_SUBJECT_RULES.get(normalize_subject(subject, problem), "")
+        + _GRADING_EXCEPTION_RULES
+    )
 
 
 class LLMAdjudicator:
@@ -362,11 +371,11 @@ class LLMAdjudicator:
                 "và áp dụng QUY TẮC CHẤM CÁCH GIẢI KHÁC.\n"
             )
         else:
-            barem_text = (
-                f"=== BAREM CHUẨN - CÁC MỐC CẦN ĐẠT ({method.method_name}) ===\n{_checkpoint_lines(method)}\n"
-            )
+            barem_text = f"=== BAREM CHUẨN - CÁC MỐC CẦN ĐẠT ({method.method_name}) ===\n{_checkpoint_lines(method)}\n"
 
-        pitfalls = [p.strip() for p in (method.common_pitfalls or []) if p and p.strip()]
+        pitfalls = [
+            p.strip() for p in (method.common_pitfalls or []) if p and p.strip()
+        ]
         pitfalls_text = ""
         if pitfalls:
             pitfalls_text = (
@@ -415,7 +424,9 @@ class LLMAdjudicator:
         grade: int | None = None,
     ) -> LLMAdjudicationResponse:
         """Evaluate student steps against reference method using LLM structured completion."""
-        messages = self._build_prompt(raw_problem, method, student_steps, subject=subject, grade=grade)
+        messages = self._build_prompt(
+            raw_problem, method, student_steps, subject=subject, grade=grade
+        )
         logger.info(
             "Invoking LLM Adjudicator for method=%s (%d checkpoints, %d student lines)",
             method.method_id,

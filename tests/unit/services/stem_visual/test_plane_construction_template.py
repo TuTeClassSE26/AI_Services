@@ -89,7 +89,10 @@ async def test_hard_figures_pass_the_full_pipeline(stem: str) -> None:
     result = await StemVisualPipeline().run_pipeline(
         snapshot, policy=VisualPolicy.REQUIRED
     )
-    assert result.status == VisualStatus.SPEC_GENERATED, (result.reason, result.findings)
+    assert result.status == VisualStatus.SPEC_GENERATED, (
+        result.reason,
+        result.findings,
+    )
     assert result.problem_data.domain == "math.plane_construction"
     rendered = NativeSvgRenderer().render(result.spec)
     reports = StrictTriangleSvgVerifier().verify_output(
@@ -166,12 +169,8 @@ def test_plane_topics_require_a_figure() -> None:
 def test_figure_data_does_not_leak_into_the_stem() -> None:
     source = HARD_FIGURES["semicircle_tangent"]
     assert figure_data_fragments(source)
-    assert stem_leaks_figure_data(
-        "Cho hình vẽ, biết AB = 10 cm. Tính CD.", source
-    )
-    assert not stem_leaks_figure_data(
-        "Dựa vào hình vẽ, tính độ dài đoạn CD.", source
-    )
+    assert stem_leaks_figure_data("Cho hình vẽ, biết AB = 10 cm. Tính CD.", source)
+    assert not stem_leaks_figure_data("Dựa vào hình vẽ, tính độ dài đoạn CD.", source)
     measurements = figure_measurements(source)
     assert "CD = 8.66" in measurements
     assert "OD = 10" in measurements

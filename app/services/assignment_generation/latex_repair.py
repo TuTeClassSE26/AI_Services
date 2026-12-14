@@ -80,7 +80,9 @@ def repair_generated_item(question: GeneratedItem) -> GeneratedItem:
                 repair_generation_latex(pitfall) for pitfall in question.common_pitfalls
             ],
             "solution_method": _repair_method(question.solution_method),
-            "alternative_methods": [_repair_method(m) for m in question.alternative_methods],
+            "alternative_methods": [
+                _repair_method(m) for m in question.alternative_methods
+            ],
         }
     )
 

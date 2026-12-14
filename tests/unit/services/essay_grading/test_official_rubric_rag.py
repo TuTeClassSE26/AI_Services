@@ -25,8 +25,18 @@ def _request(**overrides) -> IngestOfficialRubricRequest:
             "commonPitfalls": ["Quên loại nghiệm âm", "  "],
             "gradingNotes": ["Dữ liệu cũ: phải được bỏ qua"],
             "steps": [
-                {"stepNumber": 1, "description": "Tính biệt thức", "solutionKey": r"$\Delta = 25$", "maxScore": 0.5},
-                {"stepNumber": 2, "description": "Kết luận nghiệm", "solutionKey": "$x = 1$; $x = 6$", "maxScore": 0.5},
+                {
+                    "stepNumber": 1,
+                    "description": "Tính biệt thức",
+                    "solutionKey": r"$\Delta = 25$",
+                    "maxScore": 0.5,
+                },
+                {
+                    "stepNumber": 2,
+                    "description": "Kết luận nghiệm",
+                    "solutionKey": "$x = 1$; $x = 6$",
+                    "maxScore": 0.5,
+                },
             ],
         },
     }
@@ -50,7 +60,9 @@ async def test_ingest_keeps_grade_and_pitfalls_of_the_official_rubric():
     assert response.status == "success"
     assert doc.metadata.grade == 9
     assert doc.metadata.source_provider == "TeacherOfficial"
-    assert [p for p in doc.distilled_rubric.common_pitfalls if p.strip()] == ["Quên loại nghiệm âm"]
+    assert [p for p in doc.distilled_rubric.common_pitfalls if p.strip()] == [
+        "Quên loại nghiệm âm"
+    ]
     assert "grading_notes" not in doc.distilled_rubric.methods[0].model_dump()
 
 
@@ -85,7 +97,13 @@ async def test_near_identical_official_rubric_is_reused_with_its_pitfalls():
         raw_problem="Giải phương trình $x^2 - 7x + 6 = 0$.",
         core_concept="Phương trình bậc hai",
         final_answer="$x = 1$ hoặc $x = 6$",
-        checkpoints=[SemanticCheckpoint(step_order=1, name="Kết luận nghiệm", expected_outcome="$x = 1$; $x = 6$")],
+        checkpoints=[
+            SemanticCheckpoint(
+                step_order=1,
+                name="Kết luận nghiệm",
+                expected_outcome="$x = 1$; $x = 6$",
+            )
+        ],
         common_pitfalls=["Quên loại nghiệm âm"],
     )
     match = RetrievalResultItem(

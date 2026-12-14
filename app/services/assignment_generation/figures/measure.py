@@ -33,13 +33,13 @@ def _has(lengths: set[frozenset[str]], a: str, b: str) -> bool:
 def _base_is_fixed(figure: SolidFigure, lengths: set[frozenset[str]]) -> bool:
     names = figure.base_vertices
     if figure.base == "square":
-        return any(_has(lengths, names[i], names[(i + 1) % 4]) for i in range(4)) or any(
-            _has(lengths, names[i], names[i + 2]) for i in range(2)
-        )
+        return any(
+            _has(lengths, names[i], names[(i + 1) % 4]) for i in range(4)
+        ) or any(_has(lengths, names[i], names[i + 2]) for i in range(2))
     if figure.base == "rectangle":
-        return (_has(lengths, names[0], names[1]) or _has(lengths, names[2], names[3])) and (
-            _has(lengths, names[1], names[2]) or _has(lengths, names[0], names[3])
-        )
+        return (
+            _has(lengths, names[0], names[1]) or _has(lengths, names[2], names[3])
+        ) and (_has(lengths, names[1], names[2]) or _has(lengths, names[0], names[3]))
     if figure.base == "equilateral_triangle":
         return any(_has(lengths, names[i], names[(i + 1) % 3]) for i in range(3))
     # The builder puts the right angle (or the apex of an isosceles base) at right_at,
@@ -96,7 +96,11 @@ def _solid_points(figure: SolidFigure) -> dict[str, Coordinates] | None:
         return None
     points, _ = build_solid(figure)
     # An on-segment point without its ratio is placed at the middle by default.
-    guessed = {point.name for point in figure.points if point.kind == "on_segment" and not point.ratio}
+    guessed = {
+        point.name
+        for point in figure.points
+        if point.kind == "on_segment" and not point.ratio
+    }
     return {name: tuple(value) for name, value in points.items() if name not in guessed}
 
 
@@ -104,7 +108,9 @@ def _coordinate_points(figure: OxyFigure | OxyzFigure) -> dict[str, Coordinates]
     found: dict[str, Coordinates] = {}
     for point in figure.points:
         found[point.name] = (
-            (point.x, point.y) if isinstance(point, CoordPoint) else (point.x, point.y, point.z)
+            (point.x, point.y)
+            if isinstance(point, CoordPoint)
+            else (point.x, point.y, point.z)
         )
     if isinstance(figure, OxyFigure):
         for circle in figure.circles:

@@ -42,7 +42,8 @@ _POINT_COMMA = re.compile(
     rf"(?<![A-Za-z]){_NAME}\s*\(\s*({_INT})\s*,\s*({_INT})(?:\s*,\s*({_INT}))?\s*\)"
 )
 _VECTOR = re.compile(
-    r"(?:vect[oơ]|vector|\\overrightarrow\s*\{?|\\vec\s*\{?)\s*([A-Z]\d?)\s*([A-Z]\d?)", re.I
+    r"(?:vect[oơ]|vector|\\overrightarrow\s*\{?|\\vec\s*\{?)\s*([A-Z]\d?)\s*([A-Z]\d?)",
+    re.I,
 )
 _VECTOR_DEF = re.compile(
     rf"(?:\\vec\s*\{{?|\\overrightarrow\s*\{{?|vect[oơ]\s*)([a-zA-Z])\}}?\s*=\s*\(\s*({_NUMBER})\s*[,;]\s*"
@@ -53,7 +54,8 @@ _DIVIDED = re.compile(
     r"\\+overrightarrow\s*\{([A-Z])([A-Z])\}"
 )
 _MOTION = re.compile(
-    r"\b(?:đi|di\s+chuyển|chuyển\s+động)\s+từ\s+([A-Z])\s*\([^)]*\)\s+đến\s+([A-Z])", re.I
+    r"\b(?:đi|di\s+chuyển|chuyển\s+động)\s+từ\s+([A-Z])\s*\([^)]*\)\s+đến\s+([A-Z])",
+    re.I,
 )
 _PROJECTION = re.compile(
     r"hình\s+chiếu(?:\s+vuông\s+góc)?(?:\s+([A-Z]\d?'?))?\s+của\s+([A-Z](?:\s*(?:,|và)\s*[A-Z])*)\s+"
@@ -94,7 +96,9 @@ _SPACE_WORDS = re.compile(
     r"tứ\s+diện|biểu\s+diễn|mặt\s+phẳng|đường\s+thẳng",
     re.I,
 )
-_PLANE_WORDS = re.compile(r"\bOxy\b|tọa\s+độ|vect[oơ]|vector|\\overrightarrow|\\vec", re.I)
+_PLANE_WORDS = re.compile(
+    r"\bOxy\b|tọa\s+độ|vect[oơ]|vector|\\overrightarrow|\\vec", re.I
+)
 
 # A generic, scalene triangle for figures given without coordinates.
 _SKETCH_TRIANGLE = ((0.0, 0.0), (6.0, 0.0), (2.0, 4.0))
@@ -115,7 +119,9 @@ def in_space(text: str) -> bool:
     if any("z" in match.group(1) for match in _EQUATION.finditer(clean)):
         return True
     return any(
-        match.group(4) is not None for pattern in (_POINT, _POINT_COMMA) for match in pattern.finditer(clean)
+        match.group(4) is not None
+        for pattern in (_POINT, _POINT_COMMA)
+        for match in pattern.finditer(clean)
     )
 
 
@@ -136,19 +142,29 @@ def parse_coordinate_evidence(text: str, hint: str = "") -> ParsedFigureIREviden
     points = _points(clean)
     if points is None:
         return ParsedFigureIREvidence(
-            detail_code="CONFLICTING_POINT_COORDINATES", reason="A point has two different coordinates"
+            detail_code="CONFLICTING_POINT_COORDINATES",
+            reason="A point has two different coordinates",
         )
     lines = _space_lines(clean)
-    planes = _planes(clean) if (lines or in_space(clean) or any(len(p) == 3 for p in points.values())) else []
+    planes = (
+        _planes(clean)
+        if (lines or in_space(clean) or any(len(p) == 3 for p in points.values()))
+        else []
+    )
     for index, t in enumerate(parameter_marks(clean)[:4] if lines else ()):
         line = lines[0]
-        points.setdefault(f"M{index}", (line.x0 + t * line.u, line.y0 + t * line.v, line.z0 + t * line.w))
+        points.setdefault(
+            f"M{index}",
+            (line.x0 + t * line.u, line.y0 + t * line.v, line.z0 + t * line.w),
+        )
     vector_defs = list(_VECTOR_DEF.finditer(clean))
     if not points and vector_defs:
         dimension = 3 if vector_defs[0].group(4) is not None else 2
         points["O"] = (0.0,) * dimension
         for match in vector_defs:
-            points[match.group(1).upper()] = tuple(_number(match.group(i)) for i in range(2, dimension + 2))
+            points[match.group(1).upper()] = tuple(
+                _number(match.group(i)) for i in range(2, dimension + 2)
+            )
     if not points:
         points.update(_sequence_points(clean))
     sketch = not points and not lines and not planes
@@ -156,15 +172,24 @@ def parse_coordinate_evidence(text: str, hint: str = "") -> ParsedFigureIREviden
         points.update(_sketch_triangle(clean))
         if not points or not _VECTOR.search(clean):
             return ParsedFigureIREvidence()
-    dimensions = {len(value) for value in points.values()} | ({3} if lines or planes else set())
+    dimensions = {len(value) for value in points.values()} | (
+        {3} if lines or planes else set()
+    )
     if len(dimensions) != 1:
         return ParsedFigureIREvidence(
-            detail_code="MIXED_COORDINATE_DIMENSIONS", reason="Point coordinates mix Oxy and Oxyz dimensions"
+            detail_code="MIXED_COORDINATE_DIMENSIONS",
+            reason="Point coordinates mix Oxy and Oxyz dimensions",
         )
     dimension = dimensions.pop()
     words = _SPACE_WORDS if dimension == 3 else _PLANE_WORDS
     given_equations = bool(lines or planes)
-    if not (sketch or vector_defs or given_equations or words.search(clean) or _SEQUENCE.search(clean)):
+    if not (
+        sketch
+        or vector_defs
+        or given_equations
+        or words.search(clean)
+        or _SEQUENCE.search(clean)
+    ):
         return ParsedFigureIREvidence()
     if len(points) > 10 or any(abs(v) > 1_000_000 for p in points.values() for v in p):
         return ParsedFigureIREvidence(
@@ -211,7 +236,10 @@ def parse_coordinate_evidence(text: str, hint: str = "") -> ParsedFigureIREviden
         figure = FigureIR(
             kind="oxyz",
             oxyz=OxyzFigure(
-                points=[SpacePoint(name=n, x=v[0], y=v[1], z=v[2]) for n, v in points.items()],
+                points=[
+                    SpacePoint(name=n, x=v[0], y=v[1], z=v[2])
+                    for n, v in points.items()
+                ],
                 segments=segments,
                 vectors=vector_names[:6],
                 polygons=polygons,
@@ -275,12 +303,15 @@ def _named_vectors(text: str, points: dict[str, Coordinates]) -> list[tuple[str,
         dict.fromkeys(
             (m.group(1).upper(), m.group(2).upper())
             for m in _VECTOR.finditer(text)
-            if {m.group(1).upper(), m.group(2).upper()} <= set(points) and m.group(1).upper() != m.group(2).upper()
+            if {m.group(1).upper(), m.group(2).upper()} <= set(points)
+            and m.group(1).upper() != m.group(2).upper()
         )
     )
 
 
-def _divide(clean: str, points: dict[str, Coordinates], vectors: list[tuple[str, str]]) -> None:
+def _divide(
+    clean: str, points: dict[str, Coordinates], vectors: list[tuple[str, str]]
+) -> None:
     """``\\overrightarrow{AM} = \\frac13 \\overrightarrow{AB}`` places M on AB."""
     match = _DIVIDED.search(clean)
     if not match:
@@ -289,13 +320,22 @@ def _divide(clean: str, points: dict[str, Coordinates], vectors: list[tuple[str,
     start, end = match.group(7, 8)
     numerator = int(match.group(3) or match.group(5))
     denominator = int(match.group(4) or match.group(6))
-    if origin == start and {start, end} <= set(points) and target not in points and denominator:
+    if (
+        origin == start
+        and {start, end} <= set(points)
+        and target not in points
+        and denominator
+    ):
         ratio = numerator / denominator
-        points[target] = tuple(a + ratio * (b - a) for a, b in zip(points[start], points[end], strict=True))
+        points[target] = tuple(
+            a + ratio * (b - a) for a, b in zip(points[start], points[end], strict=True)
+        )
         vectors += [(origin, target), (start, end)]
 
 
-def _complete_parallelogram(clean: str, points: dict[str, Coordinates], polygons: list[str]) -> None:
+def _complete_parallelogram(
+    clean: str, points: dict[str, Coordinates], polygons: list[str]
+) -> None:
     """The missing vertex of a parallelogram ABCD from the three given ones."""
     match = _PARALLELOGRAM.search(clean)
     if not match:
@@ -306,17 +346,24 @@ def _complete_parallelogram(clean: str, points: dict[str, Coordinates], polygons
         index = missing[0]
         before, opposite, after = (names[(index + k) % 4] for k in (-1, 2, 1))
         points[names[index]] = tuple(
-            a + c - b for a, b, c in zip(points[before], points[opposite], points[after], strict=True)
+            a + c - b
+            for a, b, c in zip(
+                points[before], points[opposite], points[after], strict=True
+            )
         )
     if not missing or len(missing) == 1:
         polygons.append("".join(names))
 
 
-def _projections(clean: str, points: dict[str, Coordinates], segments: list[str]) -> None:
+def _projections(
+    clean: str, points: dict[str, Coordinates], segments: list[str]
+) -> None:
     """Projections onto axes, coordinate planes or a line AB, each joined to its point."""
     for match in _PROJECTION.finditer(clean):
         given_name, sources, targets = match.group(1), match.group(2), match.group(3)
-        named_before = re.search(r"(?<![A-Za-z])([A-Z]\d?'?)\s+là\s+$", clean[: match.start()])
+        named_before = re.search(
+            r"(?<![A-Za-z])([A-Z]\d?'?)\s+là\s+$", clean[: match.start()]
+        )
         if given_name is None and named_before:
             given_name = named_before.group(1)
         names = [name for name in re.findall(r"[A-Z]", sources) if name in points]
@@ -325,7 +372,11 @@ def _projections(clean: str, points: dict[str, Coordinates], segments: list[str]
                 foot = _foot(points[name], target, points)
                 if foot is None:
                     continue
-                label = given_name if given_name and len(names) == 1 else _free_name(name, points)
+                label = (
+                    given_name
+                    if given_name and len(names) == 1
+                    else _free_name(name, points)
+                )
                 if label is None or label in points:
                     continue
                 points[label] = foot
@@ -386,7 +437,11 @@ def _listed_vectors(text: str, points: dict[str, Coordinates]) -> list[tuple[str
 
 def _plain_vectors(text: str) -> str:
     """LaTeX vectors and fractions written as words: ``vectơ AB``, ``1/2``."""
-    text = re.sub(r"\\+(?:overrightarrow|vec)\s*\{\s*([A-Z]\d?)\s*([A-Z]\d?)\s*\}", r"vectơ \1\2", text)
+    text = re.sub(
+        r"\\+(?:overrightarrow|vec)\s*\{\s*([A-Z]\d?)\s*([A-Z]\d?)\s*\}",
+        r"vectơ \1\2",
+        text,
+    )
     text = re.sub(r"\\+[dt]?frac\s*\{\s*(\d+)\s*\}\s*\{\s*(\d+)\s*\}", r"\1/\2", text)
     text = re.sub(r"\\+[dt]?frac\s*(\d)(\d)", r"\1/\2", text)
     text = re.sub(r"\bvector\b|\bvecto\b", "vectơ", text, flags=re.I)
@@ -413,17 +468,26 @@ def _vector_relation(text: str, points: dict[str, Coordinates]) -> bool:
             if terms and term.group(1) is None:
                 break
             sign = -1.0 if term.group(1) == "-" else 1.0
-            terms.append((sign * _coefficient(term.group(2)), term.group(3), term.group(4)))
+            terms.append(
+                (sign * _coefficient(term.group(2)), term.group(3), term.group(4))
+            )
             position = term.end()
         if not terms or not all({p, q} <= set(points) for _, p, q in terms):
             continue
         size = len(next(iter(points.values())))
-        total = [sum(k * (points[q][i] - points[p][i]) for k, p, q in terms) for i in range(size)]
+        total = [
+            sum(k * (points[q][i] - points[p][i]) for k, p, q in terms)
+            for i in range(size)
+        ]
         if start in points and end not in points:
-            points[end] = tuple(round(s + t, 9) for s, t in zip(points[start], total, strict=True))
+            points[end] = tuple(
+                round(s + t, 9) for s, t in zip(points[start], total, strict=True)
+            )
             placed = True
         elif end in points and start not in points:
-            points[start] = tuple(round(e - t, 9) for e, t in zip(points[end], total, strict=True))
+            points[start] = tuple(
+                round(e - t, 9) for e, t in zip(points[end], total, strict=True)
+            )
             placed = True
     return placed
 
@@ -433,7 +497,8 @@ def _constructions(
 ) -> None:
     """Points built from the given ones (Vectors chapter): midpoints, feet of altitudes,
     reflections, centroids and points fixed by a vector relation; then the segments and
-    polygons the text asks to draw. Each step may use points placed by an earlier one."""
+    polygons the text asks to draw. Each step may use points placed by an earlier one.
+    """
     text = _plain_vectors(clean)
 
     def place(name: str, value: Coordinates) -> bool:
@@ -447,12 +512,23 @@ def _constructions(
         for m in _C_MIDPOINT.finditer(text):
             name, a, b = m.groups()
             if {a, b} <= set(points):
-                placed |= place(name, tuple((p + q) / 2 for p, q in zip(points[a], points[b], strict=True)))
+                placed |= place(
+                    name,
+                    tuple(
+                        (p + q) / 2 for p, q in zip(points[a], points[b], strict=True)
+                    ),
+                )
         for m in _MIDPOINTS.finditer(text):
-            for name, side in zip(re.findall(r"[A-Z]", m.group(1)), re.findall(r"[A-Z]{2}", m.group(2)), strict=False):
+            for name, side in zip(
+                re.findall(r"[A-Z]", m.group(1)),
+                re.findall(r"[A-Z]{2}", m.group(2)),
+                strict=False,
+            ):
                 if {side[0], side[1]} <= set(points):
                     a, b = points[side[0]], points[side[1]]
-                    placed |= place(name, tuple((p + q) / 2 for p, q in zip(a, b, strict=True)))
+                    placed |= place(
+                        name, tuple((p + q) / 2 for p, q in zip(a, b, strict=True))
+                    )
         for m in _C_FOOT.finditer(text):
             name, source, a, b = m.groups()
             if {source, a, b} <= set(points) and name not in points:
@@ -465,18 +541,31 @@ def _constructions(
             if {source, a, b} <= set(points):
                 foot = _foot(points[source], a + b, points)
                 if foot is not None:
-                    placed |= place(name, tuple(2 * f - s for f, s in zip(foot, points[source], strict=True)))
+                    placed |= place(
+                        name,
+                        tuple(
+                            2 * f - s for f, s in zip(foot, points[source], strict=True)
+                        ),
+                    )
         for m in _C_REFLECT_POINT.finditer(text):
             name, source, center = m.groups()
             if {source, center} <= set(points):
                 placed |= place(
-                    name, tuple(2 * c - s for c, s in zip(points[center], points[source], strict=True))
+                    name,
+                    tuple(
+                        2 * c - s
+                        for c, s in zip(points[center], points[source], strict=True)
+                    ),
                 )
         for m in _C_CENTROID.finditer(text):
             name, *vertices = m.groups()
             if set(vertices) <= set(points):
                 placed |= place(
-                    name, tuple(sum(points[v][i] for v in vertices) / 3 for i in range(len(points[vertices[0]])))
+                    name,
+                    tuple(
+                        sum(points[v][i] for v in vertices) / 3
+                        for i in range(len(points[vertices[0]]))
+                    ),
                 )
         placed |= _vector_relation(text, points)
         if not placed:
@@ -492,12 +581,19 @@ def _constructions(
             polygons.append(m.group(1))
 
 
-def _foot(point: Coordinates, target: str, points: dict[str, Coordinates]) -> Coordinates | None:
+def _foot(
+    point: Coordinates, target: str, points: dict[str, Coordinates]
+) -> Coordinates | None:
     if len(point) == 3 and target in _AXES_3D:
         axis = _AXES_3D[target].index(1)
-        return tuple(value if index == axis else 0.0 for index, value in enumerate(point))
+        return tuple(
+            value if index == axis else 0.0 for index, value in enumerate(point)
+        )
     if len(point) == 3 and target in _PLANES_3D:
-        return tuple(0.0 if index == _PLANES_3D[target] else value for index, value in enumerate(point))
+        return tuple(
+            0.0 if index == _PLANES_3D[target] else value
+            for index, value in enumerate(point)
+        )
     if len(point) == 2 and target in ("Ox", "Oy"):
         return (point[0], 0.0) if target == "Ox" else (0.0, point[1])
     if re.fullmatch(r"[A-Z]{2}", target) and {target[0], target[1]} <= set(points):
@@ -506,13 +602,23 @@ def _foot(point: Coordinates, target: str, points: dict[str, Coordinates]) -> Co
         length = sum(v * v for v in direction)
         if length == 0:
             return None
-        t = sum((p - q) * d for p, q, d in zip(point, a, direction, strict=True)) / length
+        t = (
+            sum((p - q) * d for p, q, d in zip(point, a, direction, strict=True))
+            / length
+        )
         return tuple(q + t * d for q, d in zip(a, direction, strict=True))
     return None
 
 
 def _free_name(name: str, points: dict[str, Coordinates]) -> str | None:
-    return next((label for label in (f"{name}'", f"{name}1", f"{name}2", f"{name}3") if label not in points), None)
+    return next(
+        (
+            label
+            for label in (f"{name}'", f"{name}1", f"{name}2", f"{name}3")
+            if label not in points
+        ),
+        None,
+    )
 
 
 def _sequence_points(clean: str) -> dict[str, Coordinates]:
@@ -541,7 +647,9 @@ def _sketch_triangle(clean: str) -> dict[str, Coordinates]:
     vertices = dict(zip(match.groups(), _SKETCH_TRIANGLE, strict=True))
     found: dict[str, Coordinates] = dict(vertices)
     for names, sides in ((m.group(1), m.group(2)) for m in _MIDPOINTS.finditer(clean)):
-        for name, side in zip(re.findall(r"[A-Z]", names), re.findall(r"[A-Z]{2}", sides), strict=False):
+        for name, side in zip(
+            re.findall(r"[A-Z]", names), re.findall(r"[A-Z]{2}", sides), strict=False
+        ):
             if {side[0], side[1]} <= set(vertices) and name not in vertices:
                 a, b = vertices[side[0]], vertices[side[1]]
                 found[name] = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
@@ -558,7 +666,9 @@ def _space_lines(clean: str) -> list[OxyzLine]:
     """Lines given in vector form or as a parametric system."""
     lines: list[OxyzLine] = []
     for index, match in enumerate(_LINE_VECTOR.finditer(clean)):
-        name = re.sub(r"[_{}]", "", match.group(1) or "") or ("d" if index == 0 else f"d{index + 1}")
+        name = re.sub(r"[_{}]", "", match.group(1) or "") or (
+            "d" if index == 0 else f"d{index + 1}"
+        )
         x0, y0, z0, u, v, w = (_number(match.group(i)) for i in range(2, 8))
         if (u, v, w) != (0, 0, 0):
             lines.append(OxyzLine(name=name, x0=x0, y0=y0, z0=z0, u=u, v=v, w=w))
@@ -568,7 +678,9 @@ def _space_lines(clean: str) -> list[OxyzLine]:
     for match in _PARAMETRIC.finditer(clean):
         sign = -1.0 if match.group(3) == "-" else 1.0
         slope = sign * (_number(match.group(4)) if match.group(4) else 1.0)
-        parts.setdefault(match.group(1), (_number(match.group(2)) if match.group(2) else 0.0, slope))
+        parts.setdefault(
+            match.group(1), (_number(match.group(2)) if match.group(2) else 0.0, slope)
+        )
     if len(parts) == 3:
         (x0, u), (y0, v), (z0, w) = parts["x"], parts["y"], parts["z"]
         lines.append(OxyzLine(name="d", x0=x0, y0=y0, z0=z0, u=u, v=v, w=w))
@@ -598,7 +710,11 @@ def _planes(clean: str) -> list[OxyzPlane]:
 def _intersection(first: OxyzPlane, second: OxyzPlane) -> OxyzLine | None:
     """The line where two planes meet (None when they are parallel)."""
     n1, n2 = (first.a, first.b, first.c), (second.a, second.b, second.c)
-    u = (n1[1] * n2[2] - n1[2] * n2[1], n1[2] * n2[0] - n1[0] * n2[2], n1[0] * n2[1] - n1[1] * n2[0])
+    u = (
+        n1[1] * n2[2] - n1[2] * n2[1],
+        n1[2] * n2[0] - n1[0] * n2[2],
+        n1[0] * n2[1] - n1[1] * n2[0],
+    )
     if max(abs(v) for v in u) < 1e-9:
         return None
     # The point of the line closest to the origin solves n1·p = -d1, n2·p = -d2, u·p = 0.
@@ -606,15 +722,29 @@ def _intersection(first: OxyzPlane, second: OxyzPlane) -> OxyzLine | None:
     rhs = (-first.d, -second.d, 0.0)
     det = _det(rows)
     point = [_det(_with_column(rows, rhs, k)) / det for k in range(3)]
-    return OxyzLine(name="d", x0=round(point[0], 6), y0=round(point[1], 6), z0=round(point[2], 6), u=u[0], v=u[1], w=u[2])
+    return OxyzLine(
+        name="d",
+        x0=round(point[0], 6),
+        y0=round(point[1], 6),
+        z0=round(point[2], 6),
+        u=u[0],
+        v=u[1],
+        w=u[2],
+    )
 
 
 def _with_column(
-    rows: tuple[tuple[float, float, float], ...], column: tuple[float, float, float], k: int
+    rows: tuple[tuple[float, float, float], ...],
+    column: tuple[float, float, float],
+    k: int,
 ) -> tuple[tuple[float, float, float], ...]:
     """The matrix with column ``k`` replaced (Cramer's rule)."""
     return tuple(
-        (column[r] if k == 0 else row[0], column[r] if k == 1 else row[1], column[r] if k == 2 else row[2])
+        (
+            column[r] if k == 0 else row[0],
+            column[r] if k == 1 else row[1],
+            column[r] if k == 2 else row[2],
+        )
         for r, row in enumerate(rows)
     )
 
@@ -642,4 +772,6 @@ def _linear(expression: str) -> tuple[float, float, float, float] | None:
 def parameter_marks(clean: str) -> tuple[int, ...]:
     """Values of t to mark on a line (``đánh dấu t = 0, 1``)."""
     match = _PARAMETER_MARKS.search(clean)
-    return tuple(int(v) for v in re.split(r"\s*[,;]\s*", match.group(1))) if match else ()
+    return (
+        tuple(int(v) for v in re.split(r"\s*[,;]\s*", match.group(1))) if match else ()
+    )

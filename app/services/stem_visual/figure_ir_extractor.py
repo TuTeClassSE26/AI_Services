@@ -46,6 +46,7 @@ def template_misses_points(source: str, objects: object) -> bool:
     named = set(_POINT_NAME.findall(source.replace("$", " ")))
     return bool(named - drawn)
 
+
 SYSTEM_PROMPT = """\
 Bạn đọc một đề toán (Việt Nam, THCS/THPT) và mô tả HÌNH VẼ của đề bằng figure_ir (JSON theo lược đồ).
 Không giải bài, không thêm dữ kiện: mọi số trong figure_ir phải có trong đề; số đề không cho thì bỏ trống.
@@ -72,7 +73,11 @@ def collapsed_points(ir: FigureIR) -> bool:
     body = getattr(ir, ir.kind, None)
     seen: set[tuple[float, ...]] = set()
     for point in getattr(body, "points", None) or ():
-        key = tuple(round(float(getattr(point, axis)), 6) for axis in ("x", "y", "z") if hasattr(point, axis))
+        key = tuple(
+            round(float(getattr(point, axis)), 6)
+            for axis in ("x", "y", "z")
+            if hasattr(point, axis)
+        )
         if key in seen:
             return True
         seen.add(key)
@@ -85,7 +90,10 @@ def accept_description(source: str, kind: str, body: object) -> str | None:
         return None
     try:
         ir = FigureIR.model_validate(
-            {"kind": kind, kind: body.model_dump() if isinstance(body, BaseModel) else body}
+            {
+                "kind": kind,
+                kind: body.model_dump() if isinstance(body, BaseModel) else body,
+            }
         )
     except ValueError:
         return None
@@ -104,7 +112,9 @@ class LlmFigureDescriber:
     def __init__(self, llm: StructuredLlmClient, model: str | None = None) -> None:
         self.llm, self.model = llm, model
 
-    async def rewrite(self, snapshot: FinalQuestionSnapshot, policy: VisualPolicy) -> str | None:
+    async def rewrite(
+        self, snapshot: FinalQuestionSnapshot, policy: VisualPolicy
+    ) -> str | None:
         """Return an encoded description, or None when the LLM fails or the guard rejects it."""
         source = snapshot.visual_source
         if policy == VisualPolicy.OFF or not source or len(source) > MAX_SOURCE_CHARS:
@@ -115,7 +125,10 @@ class LlmFigureDescriber:
         if kind is None:
             return None
         if policy == VisualPolicy.AUTO:
-            if not (snapshot.carries_figure_data or references_provided_visual(snapshot.stem)):
+            if not (
+                snapshot.carries_figure_data
+                or references_provided_visual(snapshot.stem)
+            ):
                 return None
         extracted = await RuleBasedProblemExtractor().extract_problem_data(snapshot)
         data = extracted.candidate_data
@@ -148,7 +161,11 @@ class LlmFigureDescriber:
             return None
         accepted = accept_description(source, kind, getattr(result, "figure_ir", None))
         if accepted is None:
-            logger.info("figure description rejected by guard job_id=%s kind=%s", snapshot.job_id, kind)
+            logger.info(
+                "figure description rejected by guard job_id=%s kind=%s",
+                snapshot.job_id,
+                kind,
+            )
         return accepted
 
 
@@ -158,7 +175,9 @@ class ChainedRewriter:
     def __init__(self, *rewriters: ConstructionRewriterProtocol) -> None:
         self.rewriters = rewriters
 
-    async def rewrite(self, snapshot: FinalQuestionSnapshot, policy: VisualPolicy) -> str | None:
+    async def rewrite(
+        self, snapshot: FinalQuestionSnapshot, policy: VisualPolicy
+    ) -> str | None:
         """Return the first accepted rewrite, or None."""
         for rewriter in self.rewriters:
             text = await rewriter.rewrite(snapshot, policy)

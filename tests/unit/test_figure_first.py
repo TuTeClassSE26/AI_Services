@@ -351,7 +351,6 @@ def _choices() -> list[McqChoice]:
     ]
 
 
-
 def _plain_model(model: type[BaseModel]) -> type[BaseModel]:
     """The draft model without the family's optional figure_ir field (added per family)."""
     base = model.__base__
@@ -363,6 +362,7 @@ def _plain_model(model: type[BaseModel]) -> type[BaseModel]:
     ):
         return base
     return model
+
 
 class _FigureLLM:
     def __init__(
@@ -463,7 +463,9 @@ class _FigureLLM:
 
 
 # The plain text item written when a figure item is dropped.
-TEXT_ESSAY_STEM = "Cho tam giác ABC vuông tại A có AB = 3 cm, AC = 4 cm. Tính độ dài BC."
+TEXT_ESSAY_STEM = (
+    "Cho tam giác ABC vuông tại A có AB = 3 cm, AC = 4 cm. Tính độ dài BC."
+)
 
 
 class _EmptyRetrieval:
@@ -1018,16 +1020,32 @@ async def test_composite_problem_with_a_wrong_final_answer_is_not_kept() -> None
 
 
 def test_round_solids_are_illustrated_and_stated_in_words() -> None:
-    assert classify_topic("Hình trụ và hình nón") == (VisualAffinity.REQUIRED, "round_solid")
+    assert classify_topic("Hình trụ và hình nón") == (
+        VisualAffinity.REQUIRED,
+        "round_solid",
+    )
     # A sphere equation is an Oxyz figure, never a round solid.
-    assert classify_topic("Phương trình mặt cầu") == (VisualAffinity.OPTIONAL, "coordinate_space")
-    request = _request(["Hình trụ, hình nón, hình cầu"], 4, grade=9, difficulty=(0, 0.5, 0.5), chapter=None)
-    slots = [slot for slot in build_blueprint(request) if slot.visual_role != VisualRole.NONE]
+    assert classify_topic("Phương trình mặt cầu") == (
+        VisualAffinity.OPTIONAL,
+        "coordinate_space",
+    )
+    request = _request(
+        ["Hình trụ, hình nón, hình cầu"],
+        4,
+        grade=9,
+        difficulty=(0, 0.5, 0.5),
+        chapter=None,
+    )
+    slots = [
+        slot for slot in build_blueprint(request) if slot.visual_role != VisualRole.NONE
+    ]
     assert slots and all(slot.visual_role == VisualRole.SCAFFOLD for slot in slots)
     assert {slot.visual_family for slot in slots} == {"round_solid"}
 
 
-def test_an_illustrated_solid_is_accepted_without_parts_when_the_stem_states_its_data() -> None:
+def test_an_illustrated_solid_is_accepted_without_parts_when_the_stem_states_its_data() -> (
+    None
+):
     from app.schemas.assignment_generation import (
         GeneratedMcq,
         McqChoice,
@@ -1039,14 +1057,22 @@ def test_an_illustrated_solid_is_accepted_without_parts_when_the_stem_states_its
 
     def item(stem: str) -> GeneratedMcq:
         return GeneratedMcq(
-            sequence=1, stem=stem, difficulty="medium", score=1,
-            verification_status=VerificationStatus.PASSED, visual_role=VisualRole.SCAFFOLD,
+            sequence=1,
+            stem=stem,
+            difficulty="medium",
+            score=1,
+            verification_status=VerificationStatus.PASSED,
+            visual_role=VisualRole.SCAFFOLD,
             figure_source=source,
             choices=[McqChoice(label=label, content=label) for label in "ABCD"],
         )
 
     assert accepts_figure_question(
-        item("Một bồn nước hình trụ (hình minh họa bên) có bán kính đáy 3 cm, chiều cao 5 cm. Thể tích bồn là"),
+        item(
+            "Một bồn nước hình trụ (hình minh họa bên) có bán kính đáy 3 cm, chiều cao 5 cm. Thể tích bồn là"
+        ),
         source,
     )
-    assert not accepts_figure_question(item("Một bồn nước hình trụ như hình bên. Thể tích bồn là"), source)
+    assert not accepts_figure_question(
+        item("Một bồn nước hình trụ như hình bên. Thể tích bồn là"), source
+    )

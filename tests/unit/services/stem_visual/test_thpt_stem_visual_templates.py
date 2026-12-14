@@ -53,10 +53,14 @@ async def _solid_stages(stem: str):
     prob = extracted.candidate_data
     assert prob is not None and prob.domain == "math.figure_ir"
     assert DefaultProblemValidator().validate_problem(snap, prob).is_valid is True
-    req = VisualRequirement(visual_type=VisualType.SOLID_GEOMETRY, necessity=Necessity.REQUIRED)
+    req = VisualRequirement(
+        visual_type=VisualType.SOLID_GEOMETRY, necessity=Necessity.REQUIRED
+    )
     spec_res = await RuleBasedSpecGenerator().generate_spec(prob, req)
     assert spec_res.is_successful is True and spec_res.spec is not None
-    assert DefaultSpecValidator().validate_spec(spec_res.spec, prob, req).is_valid is True
+    assert (
+        DefaultSpecValidator().validate_spec(spec_res.spec, prob, req).is_valid is True
+    )
     render_res = TrustedSvgRenderer().render(spec_res.spec)
     assert render_res.is_successful is True
     return prob, spec_res.spec, render_res.output_bytes.decode("utf-8")
@@ -79,7 +83,9 @@ async def test_solid_geometry_pyramid_quad_pipeline():
     edges = _edges(spec)
     assert len(edges) == 8
     assert 1 <= sum(style == "dashed" for style in edges.values()) <= 3
-    assert {"p_S", "p_A", "p_B", "p_C", "p_D"} <= {e.id for e in spec.elements if isinstance(e, PointElement)}
+    assert {"p_S", "p_A", "p_B", "p_C", "p_D"} <= {
+        e.id for e in spec.elements if isinstance(e, PointElement)
+    }
     assert 'stroke-dasharray="6,4"' in svg and "<circle" in svg
 
 

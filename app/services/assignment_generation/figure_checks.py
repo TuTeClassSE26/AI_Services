@@ -236,7 +236,9 @@ _FALSE_ASK = re.compile(
 )
 
 
-def _claim_key_mismatch(question: Item, points: dict[str, tuple[float, ...]] | None) -> bool:
+def _claim_key_mismatch(
+    question: Item, points: dict[str, tuple[float, ...]] | None
+) -> bool:
     """Whether a vector/coordinate claim in the key disagrees with the solved figure."""
     if not points:
         return False
@@ -252,12 +254,15 @@ def _claim_key_mismatch(question: Item, points: dict[str, tuple[float, ...]] | N
         return False
     wanted = not _FALSE_ASK.search(unicodedata.normalize("NFC", question.stem))
     verdicts = {
-        choice.label: judge_figure_claim(choice.content, points) for choice in question.choices
+        choice.label: judge_figure_claim(choice.content, points)
+        for choice in question.choices
     }
     keyed = [verdicts.get(label) for label in question.correct_labels]
     if any(verdict is not None and verdict != wanted for verdict in keyed):
         return True  # the keyed claim is false on the figure
-    others = [v for label, v in verdicts.items() if label not in question.correct_labels]
+    others = [
+        v for label, v in verdicts.items() if label not in question.correct_labels
+    ]
     if any(verdict == wanted for verdict in others):
         return True  # another choice is the right one (or a second right one)
     # Every choice judged and none is right: no correct option.

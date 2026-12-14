@@ -89,13 +89,20 @@ def _round_summary(figure: RoundFigure) -> str:
             if segment.l:
                 words.append(f"đường sinh {fmt(segment.l)} {unit}")
             if segment.kind == "cone":
-                words.append("đỉnh chúc xuống" if segment.apex == "down" else "đỉnh hướng lên")
+                words.append(
+                    "đỉnh chúc xuống" if segment.apex == "down" else "đỉnh hướng lên"
+                )
             pieces.append(", ".join(words))
         label = f"Vật {index + 1}" if len(figure.bodies) > 1 else "Vật"
         text = f"{label} (từ trên xuống): " + "; ".join(pieces) + "."
         for collar in body.collars:
-            on = _SEGMENT_NAMES[body.segments[min(collar.on, len(body.segments) - 1)].kind]
-            words = ["Dải quấn quanh" if collar.kind == "band" else "Vành trụ ôm quanh", on]
+            on = _SEGMENT_NAMES[
+                body.segments[min(collar.on, len(body.segments) - 1)].kind
+            ]
+            words = [
+                "Dải quấn quanh" if collar.kind == "band" else "Vành trụ ôm quanh",
+                on,
+            ]
             if collar.from_top is not None:
                 words.append(f"cách mép trên {fmt(collar.from_top)} {unit}")
             elif collar.at_foot:
@@ -148,11 +155,18 @@ def _solid_summary(figure: SolidFigure) -> str:
     elif figure.kind == "tetrahedron":
         head = f"Tứ diện {base}{figure.apex or 'D'}"
     else:
-        name = {"prism": "Hình lăng trụ" + ("" if figure.oblique else " đứng"), "box": "Hình hộp chữ nhật", "cube": "Hình lập phương"}[figure.kind]
+        name = {
+            "prism": "Hình lăng trụ" + ("" if figure.oblique else " đứng"),
+            "box": "Hình hộp chữ nhật",
+            "cube": "Hình lập phương",
+        }[figure.kind]
         head = f"{name} {base}.{top}, đáy là {_BASE_NAMES[figure.base]}"
     if figure.right_at:
         head += f" (vuông tại {figure.right_at})"
-    facts = [f"{length.edge} = {fmt(length.value)} {figure.unit}" for length in figure.lengths]
+    facts = [
+        f"{length.edge} = {fmt(length.value)} {figure.unit}"
+        for length in figure.lengths
+    ]
     if figure.height:
         facts.append(f"chiều cao {fmt(figure.height)} {figure.unit}")
     text = head + (": " + ", ".join(facts) if facts else "") + "."
@@ -210,7 +224,9 @@ def _oxy_summary(figure: OxyFigure) -> str:
     items += [f"đoạn {s}" for s in figure.segments]
     items += [f"đa giác {p}" for p in figure.polygons]
     for line in figure.lines:
-        items.append(f"đường thẳng {line.name}: {linear_text([(line.a, 'x'), (line.b, 'y')], line.c)} = 0")
+        items.append(
+            f"đường thẳng {line.name}: {linear_text([(line.a, 'x'), (line.b, 'y')], line.c)} = 0"
+        )
     for circle in figure.circles:
         center = circle.center_name or "I"
         items.append(
@@ -235,7 +251,9 @@ def _oxyz_summary(figure: OxyzFigure) -> str:
         items.append(_point_list(figure.points))
     items += [f"vectơ {v}" for v in figure.vectors]
     items += [f"đoạn {s}" for s in figure.segments]
-    items += [f"tam giác {p}" if len(p) == 3 else f"đa giác {p}" for p in figure.polygons]
+    items += [
+        f"tam giác {p}" if len(p) == 3 else f"đa giác {p}" for p in figure.polygons
+    ]
     for sphere in figure.spheres:
         items.append(
             f"mặt cầu ({sphere.name}) tâm {sphere.center_name}({fmt(sphere.cx)}; {fmt(sphere.cy)}; {fmt(sphere.cz)}), bán kính {fmt(sphere.r)}"

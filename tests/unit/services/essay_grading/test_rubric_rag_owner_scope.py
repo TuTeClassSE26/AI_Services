@@ -38,7 +38,14 @@ def _ingest_request(**overrides) -> IngestOfficialRubricRequest:
         "rubric": {
             "coreConcept": "Phương trình bậc hai",
             "finalAnswer": "$x = 1$ hoặc $x = 6$",
-            "steps": [{"stepNumber": 1, "description": "Kết luận", "solutionKey": "$x=1$; $x=6$", "maxScore": 1}],
+            "steps": [
+                {
+                    "stepNumber": 1,
+                    "description": "Kết luận",
+                    "solutionKey": "$x=1$; $x=6$",
+                    "maxScore": 1,
+                }
+            ],
         },
     }
     payload.update(overrides)
@@ -57,16 +64,24 @@ async def test_ingest_tags_chunks_with_owner_and_scopes_its_own_lookup():
 
     doc = kb.ingest_official_rubric.await_args.args[0]
     assert doc.metadata.owner_teacher_id == TEACHER
-    assert retrieval.retrieve_reference_rubrics.await_args.kwargs["owner_teacher_id"] == TEACHER
+    assert (
+        retrieval.retrieve_reference_rubrics.await_args.kwargs["owner_teacher_id"]
+        == TEACHER
+    )
     chunks = ChunkingService().chunk_rubric_document(doc)
     assert chunks
     assert all(c.payload.owner_teacher_id == TEACHER for c in chunks)
     assert all(c.payload.model_dump()["ownerTeacherId"] == TEACHER for c in chunks)
 
 
-@pytest.mark.parametrize("key", ["owner_teacher_id", "ownerTeacherId", "teacher_id", "teacherId"])
+@pytest.mark.parametrize(
+    "key", ["owner_teacher_id", "ownerTeacherId", "teacher_id", "teacherId"]
+)
 def test_requests_accept_owner_aliases(key):
-    assert _ingest_request(**{"ownerTeacherId": None, key: TEACHER}).owner_teacher_id == TEACHER
+    assert (
+        _ingest_request(**{"ownerTeacherId": None, key: TEACHER}).owner_teacher_id
+        == TEACHER
+    )
     gen = GenerateRubricRequest.model_validate({"rawProblem": "Đề", key: TEACHER})
     assert gen.owner_teacher_id == TEACHER
 
@@ -79,7 +94,11 @@ def _generator() -> tuple[RubricGeneratorService, MagicMock]:
         return_value=LLMRubricDraftOutput(
             core_concept="c",
             final_answer="$x=1$",
-            checkpoints=[LLMRubricCheckpointDraft(step_order=1, name="Kết quả", expected_outcome="$x=1$")],
+            checkpoints=[
+                LLMRubricCheckpointDraft(
+                    step_order=1, name="Kết quả", expected_outcome="$x=1$"
+                )
+            ],
         )
     )
     return RubricGeneratorService(retrieval, llm), retrieval
@@ -88,18 +107,32 @@ def _generator() -> tuple[RubricGeneratorService, MagicMock]:
 @pytest.mark.asyncio
 async def test_single_generation_retrieves_within_teacher_scope():
     generator, retrieval = _generator()
-    await generate_rubric(GenerateRubricRequest.model_validate({"rawProblem": "Đề", "teacherId": TEACHER}), generator)
-    assert retrieval.retrieve_reference_rubrics.await_args.kwargs["owner_teacher_id"] == TEACHER
+    await generate_rubric(
+        GenerateRubricRequest.model_validate(
+            {"rawProblem": "Đề", "teacherId": TEACHER}
+        ),
+        generator,
+    )
+    assert (
+        retrieval.retrieve_reference_rubrics.await_args.kwargs["owner_teacher_id"]
+        == TEACHER
+    )
 
 
 @pytest.mark.asyncio
 async def test_batch_generation_falls_back_to_request_level_owner():
     generator, retrieval = _generator()
     request = BatchGenerateRubricsRequest.model_validate(
-        {"teacherId": TEACHER, "questions": [{"rawProblem": "Đề 1"}, {"rawProblem": "Đề 2"}]}
+        {
+            "teacherId": TEACHER,
+            "questions": [{"rawProblem": "Đề 1"}, {"rawProblem": "Đề 2"}],
+        }
     )
     await generate_rubrics_batch(request, generator)
-    owners = [c.kwargs["owner_teacher_id"] for c in retrieval.retrieve_reference_rubrics.await_args_list]
+    owners = [
+        c.kwargs["owner_teacher_id"]
+        for c in retrieval.retrieve_reference_rubrics.await_args_list
+    ]
     assert owners == [TEACHER, TEACHER]
 
 
@@ -108,7 +141,12 @@ def test_queue_batch_job_carries_owner():
         {
             "batchJobId": "22222222-2222-2222-2222-222222222222",
             "ownerTeacherId": TEACHER,
-            "questions": [{"questionId": "33333333-3333-3333-3333-333333333333", "questionContent": "Đề"}],
+            "questions": [
+                {
+                    "questionId": "33333333-3333-3333-3333-333333333333",
+                    "questionContent": "Đề",
+                }
+            ],
         }
     )
     assert job.owner_teacher_id == TEACHER

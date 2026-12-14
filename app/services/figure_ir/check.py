@@ -39,48 +39,103 @@ def _round_problems(figure: RoundFigure) -> list[str]:
     for index, body in enumerate(figure.bodies):
         name = f"Vật {index + 1}"
         for position, segment in enumerate(body.segments):
-            if segment.kind == "ring" and segment.r and segment.r2 and segment.r2 >= segment.r:
-                found.append(f"{name}: vành có bán kính trong phải nhỏ hơn bán kính ngoài.")
+            if (
+                segment.kind == "ring"
+                and segment.r
+                and segment.r2
+                and segment.r2 >= segment.r
+            ):
+                found.append(
+                    f"{name}: vành có bán kính trong phải nhỏ hơn bán kính ngoài."
+                )
             if segment.kind == "sphere" and len(body.segments) > 1:
-                found.append(f"{name}: hình cầu nguyên không xếp chồng với khối khác; dùng nửa hình cầu.")
+                found.append(
+                    f"{name}: hình cầu nguyên không xếp chồng với khối khác; dùng nửa hình cầu."
+                )
             if segment.kind == "cone" and 0 < position < len(body.segments) - 1:
-                found.append(f"{name}: hình nón chỉ đứng ở đầu trên hoặc đầu dưới của chồng khối.")
-            if segment.kind == "cone" and segment.r and segment.h and segment.l and not math.isclose(
-                segment.l, math.hypot(segment.r, segment.h), rel_tol=0.02
+                found.append(
+                    f"{name}: hình nón chỉ đứng ở đầu trên hoặc đầu dưới của chồng khối."
+                )
+            if (
+                segment.kind == "cone"
+                and segment.r
+                and segment.h
+                and segment.l
+                and not math.isclose(
+                    segment.l, math.hypot(segment.r, segment.h), rel_tol=0.02
+                )
             ):
                 found.append(f"{name}: đường sinh nón phải bằng căn(r^2 + h^2).")
         for collar in body.collars:
             if collar.on >= len(body.segments):
-                found.append(f"{name}: dải/vành quấn quanh khối số {collar.on} không có.")
+                found.append(
+                    f"{name}: dải/vành quấn quanh khối số {collar.on} không có."
+                )
                 continue
             segment = body.segments[collar.on]
             if segment.kind not in ("cylinder", "frustum"):
-                found.append(f"{name}: dải/vành chỉ quấn quanh thân hình trụ (hoặc nón cụt).")
-            if segment.h and collar.h and (collar.from_top or 0) + collar.h > segment.h + 1e-9:
-                found.append(f"{name}: dải/vành vượt quá chiều cao của khối nó quấn quanh.")
-            if collar.kind == "ring" and collar.r_out and segment.r and collar.r_out <= segment.r:
-                found.append(f"{name}: vành ôm quanh thân phải có bán kính ngoài lớn hơn bán kính thân.")
+                found.append(
+                    f"{name}: dải/vành chỉ quấn quanh thân hình trụ (hoặc nón cụt)."
+                )
+            if (
+                segment.h
+                and collar.h
+                and (collar.from_top or 0) + collar.h > segment.h + 1e-9
+            ):
+                found.append(
+                    f"{name}: dải/vành vượt quá chiều cao của khối nó quấn quanh."
+                )
+            if (
+                collar.kind == "ring"
+                and collar.r_out
+                and segment.r
+                and collar.r_out <= segment.r
+            ):
+                found.append(
+                    f"{name}: vành ôm quanh thân phải có bán kính ngoài lớn hơn bán kính thân."
+                )
     return found
 
 
 def _solid_problems(figure: SolidFigure) -> list[str]:
     found: list[str] = []
-    quad = figure.base in ("square", "rectangle", "rhombus", "parallelogram", "trapezoid")
+    quad = figure.base in (
+        "square",
+        "rectangle",
+        "rhombus",
+        "parallelogram",
+        "trapezoid",
+    )
     if len(figure.base_vertices) != (4 if quad else 3):
-        found.append(f"Đáy {figure.base} cần {4 if quad else 3} đỉnh trong base_vertices.")
+        found.append(
+            f"Đáy {figure.base} cần {4 if quad else 3} đỉnh trong base_vertices."
+        )
     if figure.kind in ("pyramid", "tetrahedron") and not figure.apex:
         found.append("Hình chóp/tứ diện cần apex.")
-    if figure.kind in ("prism", "box", "cube") and len(figure.top_vertices) != len(figure.base_vertices):
+    if figure.kind in ("prism", "box", "cube") and len(figure.top_vertices) != len(
+        figure.base_vertices
+    ):
         found.append("Lăng trụ/hộp cần top_vertices cùng số đỉnh với đáy.")
     if figure.kind == "tetrahedron" and quad:
         found.append("Tứ diện có đáy tam giác.")
-    named = set(figure.base_vertices) | set(figure.top_vertices) | ({figure.apex} if figure.apex else set())
-    if len(named) != len(figure.base_vertices) + len(figure.top_vertices) + (1 if figure.apex else 0):
+    named = (
+        set(figure.base_vertices)
+        | set(figure.top_vertices)
+        | ({figure.apex} if figure.apex else set())
+    )
+    if len(named) != len(figure.base_vertices) + len(figure.top_vertices) + (
+        1 if figure.apex else 0
+    ):
         found.append("Các đỉnh phải có tên khác nhau.")
     if figure.foot:
         named.add(figure.foot)
-    if figure.apex_over == "vertex" and (figure.apex_ref or "") not in figure.base_vertices:
-        found.append("apex_over=vertex cần apex_ref là một đỉnh đáy (ví dụ A khi SA vuông góc đáy).")
+    if (
+        figure.apex_over == "vertex"
+        and (figure.apex_ref or "") not in figure.base_vertices
+    ):
+        found.append(
+            "apex_over=vertex cần apex_ref là một đỉnh đáy (ví dụ A khi SA vuông góc đáy)."
+        )
     if figure.apex_over == "midpoint" and not (
         len(split_points(figure.apex_ref or "")) == 2
         and set(split_points(figure.apex_ref or "")) <= set(figure.base_vertices)
@@ -91,7 +146,14 @@ def _solid_problems(figure: SolidFigure) -> list[str]:
     for length in figure.lengths:
         if not set(split_points(length.edge)) <= named:
             found.append(f"Độ dài {length.edge} dùng đỉnh chưa có.")
-    needs = {"midpoint": 2, "on_segment": 2, "centroid": 3, "center": 0, "foot": (3, 4), "intersection": 4}
+    needs = {
+        "midpoint": 2,
+        "on_segment": 2,
+        "centroid": 3,
+        "center": 0,
+        "foot": (3, 4),
+        "intersection": 4,
+    }
     for point in figure.points:
         need = needs[point.kind]
         count = len(point.of)
@@ -102,7 +164,11 @@ def _solid_problems(figure: SolidFigure) -> list[str]:
             found.append(f"Điểm {point.name} dùng điểm chưa có: {', '.join(missing)}.")
         if point.name in named:
             found.append(f"Tên điểm {point.name} bị trùng.")
-        if point.kind == "center" and not quad and figure.base not in ("equilateral_triangle",):
+        if (
+            point.kind == "center"
+            and not quad
+            and figure.base not in ("equilateral_triangle",)
+        ):
             pass  # the circumcenter of a triangle base is fine
         named.add(point.name)
     for group, label in ((figure.segments, "Đoạn"), (figure.vectors, "Vectơ")):
@@ -150,9 +216,17 @@ def _coordinate_problems(figure: OxyFigure | OxyzFigure) -> list[str]:
                 found.append(f"Mặt phẳng ({plane.name}) có vectơ pháp tuyến bằng 0.")
         for space_line in figure.lines:
             if max(abs(space_line.u), abs(space_line.v), abs(space_line.w)) < 1e-12:
-                found.append(f"Đường thẳng {space_line.name} có vectơ chỉ phương bằng 0.")
-    if not (figure.points or getattr(figure, "lines", None) or getattr(figure, "circles", None)
-            or getattr(figure, "conics", None) or getattr(figure, "spheres", None) or getattr(figure, "planes", None)):
+                found.append(
+                    f"Đường thẳng {space_line.name} có vectơ chỉ phương bằng 0."
+                )
+    if not (
+        figure.points
+        or getattr(figure, "lines", None)
+        or getattr(figure, "circles", None)
+        or getattr(figure, "conics", None)
+        or getattr(figure, "spheres", None)
+        or getattr(figure, "planes", None)
+    ):
         found.append("Hình chưa có đối tượng nào để vẽ.")
     return found
 
@@ -179,7 +253,11 @@ def _graph_problems(figure: GraphFigure) -> list[str]:
                 if upper is None or upper(x) is None:
                     found.append(f"Đồ thị không xác định tại x = {x:g} trong miền tô.")
                     break
-    if figure.x_min is not None and figure.x_max is not None and figure.x_max <= figure.x_min:
+    if (
+        figure.x_min is not None
+        and figure.x_max is not None
+        and figure.x_max <= figure.x_min
+    ):
         found.append("x_min phải nhỏ hơn x_max.")
     return found
 
@@ -205,9 +283,15 @@ def _round_numbers(figure: RoundFigure) -> list[float]:
     values: list[float] = []
     for body in figure.bodies:
         for segment in body.segments:
-            values += [v for v in (segment.r, segment.r2, segment.h, segment.l) if v is not None]
+            values += [
+                v
+                for v in (segment.r, segment.r2, segment.h, segment.l)
+                if v is not None
+            ]
         for collar in body.collars:
-            values += [v for v in (collar.from_top, collar.h, collar.r_out) if v is not None]
+            values += [
+                v for v in (collar.from_top, collar.h, collar.r_out) if v is not None
+            ]
     return values
 
 
@@ -216,7 +300,9 @@ def _figure_numbers(ir: FigureIR) -> list[float]:
     if isinstance(body, RoundFigure):
         return _round_numbers(body)
     if isinstance(body, SolidFigure):
-        return [length.value for length in body.lengths] + ([body.height] if body.height else [])
+        return [length.value for length in body.lengths] + (
+            [body.height] if body.height else []
+        )
     if isinstance(body, OxyFigure):
         values = [v for p in body.points for v in (p.x, p.y)]
         values += [v for c in body.circles for v in (c.cx, c.cy)]
@@ -235,8 +321,14 @@ def _figure_numbers(ir: FigureIR) -> list[float]:
 
 def text_numbers(text: str) -> set[float]:
     """Every number written in a text (3, 2,5, -1, 3.5), as floats."""
-    plain = re.sub(r"[A-Z]\d", "", (text or "").replace("$", " ").replace("{", " ").replace("}", " "))
-    plain = re.sub(r"\\frac\s*(\d+)\s*(\d+)", lambda m: f"{int(m[1]) / int(m[2])}", plain)
+    plain = re.sub(
+        r"[A-Z]\d",
+        "",
+        (text or "").replace("$", " ").replace("{", " ").replace("}", " "),
+    )
+    plain = re.sub(
+        r"\\frac\s*(\d+)\s*(\d+)", lambda m: f"{int(m[1]) / int(m[2])}", plain
+    )
     found: set[float] = set()
     for match in _NUMBER.finditer(plain):
         try:
@@ -261,7 +353,9 @@ def invented(ir: FigureIR, text: str) -> list[str]:
         {
             v
             for v in _figure_numbers(ir)
-            if not any(math.isclose(abs(v), w, rel_tol=1e-6, abs_tol=1e-9) for w in written)
+            if not any(
+                math.isclose(abs(v), w, rel_tol=1e-6, abs_tol=1e-9) for w in written
+            )
         }
     )
     return [f"{v:g}" for v in extra]

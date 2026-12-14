@@ -128,11 +128,15 @@ def _reconcile_decisions(
     repaired: list[LLMStepDecision] = []
     for order in orders:
         found = unique.get(order)
-        decision = found if found is not None else LLMStepDecision(
-            checkpoint_step_order=order,
-            status=StepEvaluationStatus.AMBIGUOUS,
-            feedback="AI không đánh giá được mốc này; giáo viên cần kiểm tra lại.",
-            confidence=0.0,
+        decision = (
+            found
+            if found is not None
+            else LLMStepDecision(
+                checkpoint_step_order=order,
+                status=StepEvaluationStatus.AMBIGUOUS,
+                feedback="AI không đánh giá được mốc này; giáo viên cần kiểm tra lại.",
+                confidence=0.0,
+            )
         )
         repaired.append(decision)
     return repaired
@@ -206,7 +210,11 @@ def _allocate_scores_by_weights(
     if remainder > 0:
         order = sorted(
             range(active_count),
-            key=lambda idx: (-(exact_units[idx] - allocated[idx]), -active_weights[idx], idx),
+            key=lambda idx: (
+                -(exact_units[idx] - allocated[idx]),
+                -active_weights[idx],
+                idx,
+            ),
         )
         for idx in order[:remainder]:
             allocated[idx] += 1
@@ -307,9 +315,11 @@ class StepAlignmentService:
 
         if has_custom_weights:
             weights = [
-                cp.relative_weight
-                if cp.relative_weight is not None and cp.relative_weight > 0.0
-                else 1.0
+                (
+                    cp.relative_weight
+                    if cp.relative_weight is not None and cp.relative_weight > 0.0
+                    else 1.0
+                )
                 for cp in checkpoints
             ]
             return _allocate_scores_by_weights(weights, max_possible_score)
@@ -472,7 +482,10 @@ class StepAlignmentService:
                     else StepEvaluationStatus.LOGIC_ERROR
                 )
             deduction = round(max(0.0, step_max_scores[idx] - awarded_score), 2)
-            if 0.0 < awarded_score < step_max_scores[idx] and decision.confidence < 0.85:
+            if (
+                0.0 < awarded_score < step_max_scores[idx]
+                and decision.confidence < 0.85
+            ):
                 partial_needs_review = True
             first_error = penalized and not first_error_seen
             first_error_seen = first_error_seen or penalized

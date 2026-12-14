@@ -74,7 +74,9 @@ EXAMPLE_IR: dict[str, FigureIR] = {
                 ],
                 "polygons": ["ABC"],
                 "lines": [{"name": "d", "a": 1, "b": 2, "c": -3}],
-                "circles": [{"name": "C", "cx": 1, "cy": 1, "r": 2, "center_name": "I"}],
+                "circles": [
+                    {"name": "C", "cx": 1, "cy": 1, "r": 2, "center_name": "I"}
+                ],
             },
         }
     ),
@@ -101,9 +103,13 @@ EXAMPLE_IR: dict[str, FigureIR] = {
                     {"name": "M", "x": 0, "y": 1, "z": 4},
                     {"name": "A", "x": 3, "y": 0, "z": 1},
                 ],
-                "spheres": [{"name": "S", "cx": 1, "cy": 2, "cz": 2, "r": 3, "center_name": "I"}],
+                "spheres": [
+                    {"name": "S", "cx": 1, "cy": 2, "cz": 2, "r": 3, "center_name": "I"}
+                ],
                 "planes": [{"name": "P", "a": 2, "b": 1, "c": -2, "d": 9}],
-                "lines": [{"name": "d", "x0": 3, "y0": 0, "z0": 1, "u": 1, "v": -1, "w": 2}],
+                "lines": [
+                    {"name": "d", "x0": 3, "y0": 0, "z0": 1, "u": 1, "v": -1, "w": 2}
+                ],
             },
         }
     ),

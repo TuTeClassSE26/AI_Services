@@ -90,8 +90,12 @@ async def test_explicit_solid_features(
         if point["kind"] == "midpoint":
             # The oblique projection keeps midpoints: M lies halfway on the screen too.
             start, end = (points[name] for name in point["of"])
-            assert points[point["name"]].x == pytest.approx((start.x + end.x) / 2, abs=0.02)
-            assert points[point["name"]].y == pytest.approx((start.y + end.y) / 2, abs=0.02)
+            assert points[point["name"]].x == pytest.approx(
+                (start.x + end.x) / 2, abs=0.02
+            )
+            assert points[point["name"]].y == pytest.approx(
+                (start.y + end.y) / 2, abs=0.02
+            )
     if test_id == "T11-C04-B10-L1":
         # "Tứ diện ABCD": A stands above the face BCD.
         assert points["A"].y < min(points[name].y for name in "BCD")

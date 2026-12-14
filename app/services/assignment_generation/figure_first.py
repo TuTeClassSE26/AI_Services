@@ -113,8 +113,8 @@ def _difficulty_rules(blueprint: QuestionBlueprint, grade: int | None = None) ->
 ROUND_SOLID_STATEMENT_RULE = (
     "Vật thể ghép từ khối tròn: figureSource và đề phải nêu ĐỦ mọi khối có trong vật (trụ, nón, "
     "cầu/nửa cầu, vành trụ) và nói rõ chiều đặt (khối nào ở trên, khối nào ở dưới; với phễu ghi "
-    "\"phần dưới là hình nón, đỉnh chúc xuống dưới\"). Nói rõ vị trí ghép (\"mép trên của vành trùng "
-    "với miệng phễu\", \"đặt ở chân tháp\") để chỉ có một cách hiểu. Khi hỏi diện tích cần sơn hoặc "
+    '"phần dưới là hình nón, đỉnh chúc xuống dưới"). Nói rõ vị trí ghép ("mép trên của vành trùng '
+    'với miệng phễu", "đặt ở chân tháp") để chỉ có một cách hiểu. Khi hỏi diện tích cần sơn hoặc '
     "phủ, liệt kê rõ mặt nào được tính và mặt nào không (mặt đáy, mặt hình vành khăn của vành, "
     "phần thân bị vành che, mặt tiếp giáp giữa các khối) để chỉ có một đáp án. Bài nung chảy/đúc "
     "lại: figureSource nêu cả khối ban đầu và khối đúc thành (khối ban đầu viết trước), nói rõ khối "
@@ -291,13 +291,17 @@ def stem_states_figure(stem: str, figure_source: str) -> bool:
     """Every point and number of the construction is written in the stem."""
     plain = stem.replace("$", " ")
     figure_source = summary_of(figure_source)
-    stem_points = set(re.findall(r"(?<![a-zà-ỹđA-Z])[A-Z](?:'|\d)?(?![a-zà-ỹđ])", plain))
+    stem_points = set(
+        re.findall(r"(?<![a-zà-ỹđA-Z])[A-Z](?:'|\d)?(?![a-zà-ỹđ])", plain)
+    )
     stem_numbers = {n.replace(",", ".") for n in _FIGURE_NUMBER.findall(plain)}
     numbers = {n.replace(",", ".") for n in _FIGURE_NUMBER.findall(figure_source)}
     return figure_point_names(figure_source) <= stem_points and numbers <= stem_numbers
 
 
-def _plane_question_rules(blueprint: QuestionBlueprint, grade: int | None = None) -> str:
+def _plane_question_rules(
+    blueprint: QuestionBlueprint, grade: int | None = None
+) -> str:
     return (
         f"{_difficulty_rules(blueprint, grade)}\n"
         "Đề bài bắt đầu kiểu 'Cho hình vẽ bên (độ dài tính theo cm)...' và có thể nêu quan hệ "
@@ -366,18 +370,25 @@ def _with_figure_ir(base: type[BaseModel], kind: str) -> type[BaseModel]:
         __base__=base,
         figure_ir=(
             body | None,
-            Field(default=None, description="Mô tả có cấu trúc của hình trong figure_source."),
+            Field(
+                default=None,
+                description="Mô tả có cấu trúc của hình trong figure_source.",
+            ),
         ),
     )
 
 
-def with_figure_ir_field(base: type[BaseModel], family: FigureFamily) -> type[BaseModel]:
+def with_figure_ir_field(
+    base: type[BaseModel], family: FigureFamily
+) -> type[BaseModel]:
     """``base`` plus an optional ``figure_ir`` field of the family's description model."""
     kind = figure_ir_kind(family)
     return _with_figure_ir(base, kind) if kind else base
 
 
-def attach_figure_ir(text: str, body: object, family: FigureFamily, stem: str = "") -> tuple[str, str]:
+def attach_figure_ir(
+    text: str, body: object, family: FigureFamily, stem: str = ""
+) -> tuple[str, str]:
     """(figure_source, why the description was refused or "").
 
     A drawable description that invents no number becomes the figure source (readable
@@ -388,7 +399,12 @@ def attach_figure_ir(text: str, body: object, family: FigureFamily, stem: str = 
     if kind is None or body is None:
         return text, ""
     try:
-        ir = FigureIR.model_validate({"kind": kind, kind: body.model_dump() if isinstance(body, BaseModel) else body})
+        ir = FigureIR.model_validate(
+            {
+                "kind": kind,
+                kind: body.model_dump() if isinstance(body, BaseModel) else body,
+            }
+        )
     except ValueError as error:
         return text, f"figure_ir sai lược đồ: {str(error)[:200]}"
     found = problems(ir) + invented(ir, f"{text} {stem}")
@@ -494,11 +510,13 @@ async def generate_figure_question_draft(
         "The stem states every number of figure_source in words and refers to the figure "
         "only as an illustration. "
         if illustration
-        else "The stem restates the whole construction in words, then asks parts a), b), c). "
-        if scaffold
-        else "The student stem must refer to the figure and must not repeat its "
-        "formulas, coordinates, or numeric data. "
-        f"{shape} Do not reveal the figure data in student-facing text."
+        else (
+            "The stem restates the whole construction in words, then asks parts a), b), c). "
+            if scaffold
+            else "The student stem must refer to the figure and must not repeat its "
+            "formulas, coordinates, or numeric data. "
+            f"{shape} Do not reveal the figure data in student-facing text."
+        )
     )
     parsed = await llm.create_structured_completion(
         messages=[
@@ -509,8 +527,7 @@ async def generate_figure_question_draft(
                     f"{source_rule}"
                     "Use plain text without LaTeX for figure_source. "
                     "Then write the question from that exact figure_source. "
-                    f"{student_rule}"
-                    + (shape if scaffold else "")
+                    f"{student_rule}" + (shape if scaffold else "")
                 ),
             },
             {
@@ -664,7 +681,9 @@ def salvage_figure_question(
     """Keep a passed item when the reviewer only leaked the formula into the solution."""
     updates: dict[str, object] = {"stem": split_figure_data(question.stem)}
     if question.visual_role == VisualRole.SCAFFOLD:
-        return question.model_copy(update=updates)  # the stem states the data on purpose
+        return question.model_copy(
+            update=updates
+        )  # the stem states the data on purpose
     if isinstance(question, GeneratedMcq):
         updates["solution"] = strip_figure_data(question.solution, figure_source)
         if not updates["solution"]:
@@ -681,7 +700,9 @@ def salvage_figure_question(
 
 
 _VISUAL = r"(?:hình(?:\s+vẽ)?|đồ\s+thị|bảng(?:\s+(?:biến\s+thiên|xét\s+dấu))?|sơ\s+đồ)"
-_WHERE = r"(?:\s+(?:bên(?:\s+(?:dưới|cạnh))?|dưới(?:\s+đây)?|sau(?:\s+đây)?|trên|đã\s+cho))?"
+_WHERE = (
+    r"(?:\s+(?:bên(?:\s+(?:dưới|cạnh))?|dưới(?:\s+đây)?|sau(?:\s+đây)?|trên|đã\s+cho))?"
+)
 # Phrases that point the student at a figure; removed when the figure could not be drawn.
 _FIGURE_REFERENCES = (
     # "Cho hình vẽ bên (độ dài tính theo cm)." / "Cho đồ thị như hình bên, ..." as a lead-in.
@@ -701,7 +722,9 @@ def remove_figure_references(stem: str) -> str:
         cleaned = re.sub(pattern, " ", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
     cleaned = re.sub(r"\s+([.,;:?])", r"\1", cleaned)
-    cleaned = re.sub(r"([.!?:]\s*)([a-zà-ỹđ])", lambda m: m.group(1) + m.group(2).upper(), cleaned)
+    cleaned = re.sub(
+        r"([.!?:]\s*)([a-zà-ỹđ])", lambda m: m.group(1) + m.group(2).upper(), cleaned
+    )
     cleaned = cleaned.strip(" ,;")
     return cleaned[:1].upper() + cleaned[1:] if cleaned else cleaned
 
@@ -717,7 +740,9 @@ def demote_figure_question_to_text(
     """
     stem = remove_figure_references(split_figure_data(question.stem))
     source = summary_of(figure_source)
-    states_figure = question.visual_role == VisualRole.SCAFFOLD and stem_states_figure(stem, source)
+    states_figure = question.visual_role == VisualRole.SCAFFOLD and stem_states_figure(
+        stem, source
+    )
     if source and not states_figure and _compact(source) not in _compact(stem):
         source = source if source.endswith((".", "!", "?")) else f"{source}."
         stem = f"{source} {stem}".strip()
@@ -815,8 +840,16 @@ async def generate_figure_source(
         else:
             fix = "Chép đúng dạng câu mẫu, chỉ đổi số. "
         retry_hint = (
-            ("Lần trước hình vẽ được nhưng chưa đạt. " if too_simple else "Lần trước không đúng khuôn mẫu vẽ. ")
-            + (fix if not (described and not feedback) else "Mô tả lại hình trong figure_ir. ")
+            (
+                "Lần trước hình vẽ được nhưng chưa đạt. "
+                if too_simple
+                else "Lần trước không đúng khuôn mẫu vẽ. "
+            )
+            + (
+                fix
+                if not (described and not feedback)
+                else "Mô tả lại hình trong figure_ir. "
+            )
             + f"Bản trước: {summary_of(previous_failed)}\n"
         )
     user = (
@@ -843,9 +876,7 @@ async def generate_figure_source(
     system = (
         _CONSTRUCTION_SYSTEM.format(guide=family.guide)
         if family.guide
-        else _DESCRIBED_FIGURE_SYSTEM
-        if described
-        else _FIGURE_SYSTEM
+        else _DESCRIBED_FIGURE_SYSTEM if described else _FIGURE_SYSTEM
     )
     parsed = await llm.create_structured_completion(
         messages=[
@@ -857,4 +888,6 @@ async def generate_figure_source(
     )
     if not isinstance(parsed, FigureSourceDraft):
         raise TypeError("Figure source generator returned an unexpected payload")
-    return attach_figure_ir(parsed.figure_source, getattr(parsed, "figure_ir", None), family)
+    return attach_figure_ir(
+        parsed.figure_source, getattr(parsed, "figure_ir", None), family
+    )

@@ -31,13 +31,45 @@ from tests.unit.services.stem_visual.test_thpt_stem_visual_templates import (
 # ---------------------------------------------------------------------------
 
 PHRASINGS = {
-    "Từ điểm M ở ngoài (O; R) vẽ hai tiếp tuyến MA, MB tới đường tròn. Chứng minh MO vuông góc AB.": {"O", "M", "A", "B"},
-    "Cho hình thang cân ABCD (AB // CD) có AB = 4 cm, CD = 10 cm, AD = 5 cm. Kẻ đường cao AH.": {"A", "B", "C", "D", "H"},
-    "Cho tam giác ABC vuông tại A, đường cao AH. Biết AB = 6 cm, AC = 8 cm.": {"A", "B", "C", "H"},
-    "Cho tam giác ABC vuông tại A có đường cao AH, AB = 6 cm, AC = 8 cm.": {"A", "B", "C", "H"},
+    "Từ điểm M ở ngoài (O; R) vẽ hai tiếp tuyến MA, MB tới đường tròn. Chứng minh MO vuông góc AB.": {
+        "O",
+        "M",
+        "A",
+        "B",
+    },
+    "Cho hình thang cân ABCD (AB // CD) có AB = 4 cm, CD = 10 cm, AD = 5 cm. Kẻ đường cao AH.": {
+        "A",
+        "B",
+        "C",
+        "D",
+        "H",
+    },
+    "Cho tam giác ABC vuông tại A, đường cao AH. Biết AB = 6 cm, AC = 8 cm.": {
+        "A",
+        "B",
+        "C",
+        "H",
+    },
+    "Cho tam giác ABC vuông tại A có đường cao AH, AB = 6 cm, AC = 8 cm.": {
+        "A",
+        "B",
+        "C",
+        "H",
+    },
     "Cho (O; 5 cm), dây AB = 8 cm. Kẻ OH vuông góc với AB tại H.": {"O", "A", "B", "H"},
-    "Cho tam giác ABC có AB = 5 cm, AC = 12 cm, BC = 13 cm. Kẻ phân giác AD.": {"A", "B", "C", "D"},
-    "Cho tam giác nhọn ABC có AB=13, AC=15, BC=14. Kẻ đường cao AH xuống BC, trung tuyến AM và đường tròn ngoại tiếp.": {"A", "B", "C", "H", "M"},
+    "Cho tam giác ABC có AB = 5 cm, AC = 12 cm, BC = 13 cm. Kẻ phân giác AD.": {
+        "A",
+        "B",
+        "C",
+        "D",
+    },
+    "Cho tam giác nhọn ABC có AB=13, AC=15, BC=14. Kẻ đường cao AH xuống BC, trung tuyến AM và đường tròn ngoại tiếp.": {
+        "A",
+        "B",
+        "C",
+        "H",
+        "M",
+    },
 }
 
 
@@ -49,14 +81,18 @@ def test_textbook_phrasings_are_constructed(stem: str):
 
 
 def test_isosceles_trapezoid_uses_the_given_leg():
-    state, _ = run_construction("Cho hình thang cân ABCD có hai đáy AB = 4 cm, CD = 10 cm, cạnh bên 5 cm.")
+    state, _ = run_construction(
+        "Cho hình thang cân ABCD có hai đáy AB = 4 cm, CD = 10 cm, cạnh bên 5 cm."
+    )
     (ax, ay), (dx, dy) = state.points["A"], state.points["D"]
     assert ((ax - dx) ** 2 + (ay - dy) ** 2) ** 0.5 == pytest.approx(5.0)
     assert not state.free
 
 
 def test_altitude_to_side_lands_on_that_side():
-    state, _ = run_construction("Cho tam giác ABC có AB = 13, AC = 15, BC = 14. Kẻ đường cao AH xuống BC.")
+    state, _ = run_construction(
+        "Cho tam giác ABC có AB = 13, AC = 15, BC = 14. Kẻ đường cao AH xuống BC."
+    )
     assert state.points["H"] == pytest.approx((5.0, 0.0))
 
 
@@ -102,7 +138,9 @@ def test_auto_offers_optional_figure_for_multi_step_construction(key: str):
     ],
 )
 def test_auto_keeps_simple_questions_text_only(stem: str):
-    result = DefaultNeedAssessor().assess_need(make_snapshot(stem), policy=VisualPolicy.AUTO)
+    result = DefaultNeedAssessor().assess_need(
+        make_snapshot(stem), policy=VisualPolicy.AUTO
+    )
     assert result.status in (VisualStatus.NOT_REQUIRED, VisualStatus.UNSUPPORTED)
 
 
@@ -122,7 +160,10 @@ GOOD_REWRITE = [
 
 
 def test_odd_wording_is_not_parsed_by_rules_alone():
-    assert parse_plane_construction_evidence(ODD_STEM).match_status != TemplateMatchStatus.SUPPORTED
+    assert (
+        parse_plane_construction_evidence(ODD_STEM).match_status
+        != TemplateMatchStatus.SUPPORTED
+    )
 
 
 def test_guard_accepts_faithful_rewrite():
@@ -130,28 +171,47 @@ def test_guard_accepts_faithful_rewrite():
 
 
 def test_guard_rejects_invented_point():
-    assert accept_rewrite(ODD_STEM, [*GOOD_REWRITE, "Gọi H là giao điểm của OA và BC"]) is None
+    assert (
+        accept_rewrite(ODD_STEM, [*GOOD_REWRITE, "Gọi H là giao điểm của OA và BC"])
+        is None
+    )
 
 
 def test_guard_rejects_invented_number():
-    bad = ["Cho đường tròn (O; 5 cm)", "Điểm A nằm ngoài đường tròn (O) sao cho OA = 12 cm", GOOD_REWRITE[2]]
+    bad = [
+        "Cho đường tròn (O; 5 cm)",
+        "Điểm A nằm ngoài đường tròn (O) sao cho OA = 12 cm",
+        GOOD_REWRITE[2],
+    ]
     assert accept_rewrite(ODD_STEM, bad) is None
 
 
 def test_guard_rejects_dropped_data():
-    dropped = ["Cho đường tròn (O; 5 cm)", "Điểm A nằm ngoài đường tròn (O)", GOOD_REWRITE[2]]
+    dropped = [
+        "Cho đường tròn (O; 5 cm)",
+        "Điểm A nằm ngoài đường tròn (O)",
+        GOOD_REWRITE[2],
+    ]
     assert accept_rewrite(ODD_STEM, dropped) is None
 
 
 def test_guard_rejects_rewrite_the_solver_cannot_draw():
-    assert accept_rewrite(ODD_STEM, ["Cho đường tròn (O; 5 cm)", "A và O cách nhau 13 cm, B C tiếp xúc"]) is None
+    assert (
+        accept_rewrite(
+            ODD_STEM,
+            ["Cho đường tròn (O; 5 cm)", "A và O cách nhau 13 cm, B C tiếp xúc"],
+        )
+        is None
+    )
 
 
 class FakeLlm:
     def __init__(self, reply=None, error: Exception | None = None):
         self.reply, self.error, self.calls = reply, error, 0
 
-    async def create_structured_completion(self, messages, response_model, model=None, temperature=0.0):
+    async def create_structured_completion(
+        self, messages, response_model, model=None, temperature=0.0
+    ):
         self.calls += 1
         if self.error:
             raise self.error
@@ -163,9 +223,9 @@ async def test_pipeline_draws_odd_wording_through_guarded_rewrite():
     llm = FakeLlm(ConstructionRewrite(drawable=True, statements=GOOD_REWRITE))
     snapshot = make_snapshot(ODD_STEM)
     hash_before = compute_canonical_snapshot_hash(snapshot)
-    result = await StemVisualPipeline(construction_rewriter=LlmConstructionRewriter(llm)).run_pipeline(
-        snapshot, policy=VisualPolicy.REQUIRED
-    )
+    result = await StemVisualPipeline(
+        construction_rewriter=LlmConstructionRewriter(llm)
+    ).run_pipeline(snapshot, policy=VisualPolicy.REQUIRED)
     assert llm.calls == 1
     assert result.status == VisualStatus.SPEC_GENERATED
     assert result.problem_data.domain == "math.plane_construction"
@@ -182,15 +242,23 @@ async def test_pipeline_draws_odd_wording_through_guarded_rewrite():
         # The real client maps provider errors to typed AIServiceError subclasses.
         FakeLlm(error=RetryableJobError("llm down")),
         FakeLlm(ConstructionRewrite(drawable=False)),
-        FakeLlm(ConstructionRewrite(drawable=True, statements=["Cho đường tròn (O; 5 cm)"])),
-        FakeLlm(ConstructionRewrite(drawable=True, statements=[*GOOD_REWRITE, "Gọi K là trung điểm của BC"])),
+        FakeLlm(
+            ConstructionRewrite(drawable=True, statements=["Cho đường tròn (O; 5 cm)"])
+        ),
+        FakeLlm(
+            ConstructionRewrite(
+                drawable=True, statements=[*GOOD_REWRITE, "Gọi K là trung điểm của BC"]
+            )
+        ),
     ],
 )
 async def test_failed_or_rejected_rewrite_keeps_old_behaviour(llm):
-    result = await StemVisualPipeline(construction_rewriter=LlmConstructionRewriter(llm)).run_pipeline(
+    result = await StemVisualPipeline(
+        construction_rewriter=LlmConstructionRewriter(llm)
+    ).run_pipeline(make_snapshot(ODD_STEM), policy=VisualPolicy.REQUIRED)
+    baseline = await StemVisualPipeline().run_pipeline(
         make_snapshot(ODD_STEM), policy=VisualPolicy.REQUIRED
     )
-    baseline = await StemVisualPipeline().run_pipeline(make_snapshot(ODD_STEM), policy=VisualPolicy.REQUIRED)
     assert result.status == baseline.status
     assert result.status != VisualStatus.SPEC_GENERATED
 
@@ -199,8 +267,14 @@ async def test_failed_or_rejected_rewrite_keeps_old_behaviour(llm):
 async def test_no_llm_call_when_rules_already_draw_or_text_is_not_plane_geometry():
     llm = FakeLlm(ConstructionRewrite(drawable=True, statements=GOOD_REWRITE))
     rewriter = LlmConstructionRewriter(llm)
-    for stem in (HARD_FIGURES["tangent_secant"], "Giải phương trình x^2 - 5x + 6 = 0.", "Cho hình chóp S.ABCD có đáy là hình vuông."):
-        assert await rewriter.rewrite(make_snapshot(stem), VisualPolicy.REQUIRED) is None
+    for stem in (
+        HARD_FIGURES["tangent_secant"],
+        "Giải phương trình x^2 - 5x + 6 = 0.",
+        "Cho hình chóp S.ABCD có đáy là hình vuông.",
+    ):
+        assert (
+            await rewriter.rewrite(make_snapshot(stem), VisualPolicy.REQUIRED) is None
+        )
     assert await rewriter.rewrite(make_snapshot(ODD_STEM), VisualPolicy.OFF) is None
     assert llm.calls == 0
 
@@ -237,7 +311,9 @@ def test_guard_accepts_semantic_restatement_from_prompt_example():
 @pytest.mark.asyncio
 async def test_measured_trapezoid_is_drawn_to_scale_not_as_generic_schematic():
     stem = "Cho hình thang cân ABCD có hai đáy AB = 4 cm, CD = 10 cm, cạnh bên 5 cm. Tính đường cao."
-    result = await StemVisualPipeline().run_pipeline(make_snapshot(stem), policy=VisualPolicy.REQUIRED)
+    result = await StemVisualPipeline().run_pipeline(
+        make_snapshot(stem), policy=VisualPolicy.REQUIRED
+    )
     assert result.status == VisualStatus.SPEC_GENERATED
     assert result.problem_data.domain == "math.plane_construction"
 
@@ -245,7 +321,12 @@ async def test_measured_trapezoid_is_drawn_to_scale_not_as_generic_schematic():
 @pytest.mark.asyncio
 async def test_guard_not_flag_decides_when_model_says_not_drawable():
     llm = FakeLlm(ConstructionRewrite(drawable=False, statements=GOOD_REWRITE))
-    assert await LlmConstructionRewriter(llm).rewrite(make_snapshot(ODD_STEM), VisualPolicy.REQUIRED) is not None
+    assert (
+        await LlmConstructionRewriter(llm).rewrite(
+            make_snapshot(ODD_STEM), VisualPolicy.REQUIRED
+        )
+        is not None
+    )
 
 
 def test_perpendicular_dropped_from_a_point_is_not_an_angle_of_depression():

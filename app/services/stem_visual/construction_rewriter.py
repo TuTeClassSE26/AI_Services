@@ -96,8 +96,13 @@ class ConstructionRewrite(BaseModel):
     not this flag, decides whether they are used.
     """
 
-    statements: list[str] = Field(default_factory=list, description="One construction step per item.")
-    drawable: bool = Field(default=True, description="False when the figure cannot be stated with the given patterns.")
+    statements: list[str] = Field(
+        default_factory=list, description="One construction step per item."
+    )
+    drawable: bool = Field(
+        default=True,
+        description="False when the figure cannot be stated with the given patterns.",
+    )
 
 
 class StructuredLlmClient(Protocol):
@@ -117,13 +122,17 @@ class StructuredLlmClient(Protocol):
 class ConstructionRewriterProtocol(Protocol):
     """Optional pre-G3 step that restates the figure text for the solver."""
 
-    async def rewrite(self, snapshot: FinalQuestionSnapshot, policy: VisualPolicy) -> str | None:
+    async def rewrite(
+        self, snapshot: FinalQuestionSnapshot, policy: VisualPolicy
+    ) -> str | None:
         """Return grammar text for the figure, or None to keep the original."""
         ...
 
 
 def _figure_sentences(text: str) -> list[str]:
-    return [s for s in split_construction_sentences(text) if not _SKIP_SENTENCE.match(s)]
+    return [
+        s for s in split_construction_sentences(text) if not _SKIP_SENTENCE.match(s)
+    ]
 
 
 def _points(text: str) -> set[str]:
@@ -150,7 +159,10 @@ def accept_rewrite(source: str, statements: list[str]) -> str | None:
     if not _points(given) <= _points(text) or not _numbers(given) <= _numbers(text):
         return None  # dropped a point or a number of the figure
     evidence = parse_plane_construction_evidence(text)
-    if evidence.match_status != TemplateMatchStatus.SUPPORTED or len(evidence.statements) < 2:
+    if (
+        evidence.match_status != TemplateMatchStatus.SUPPORTED
+        or len(evidence.statements) < 2
+    ):
         return None
     return text
 
@@ -161,7 +173,10 @@ def wants_rewrite(source: str, policy: VisualPolicy) -> bool:
         return False
     if not _PLANE_HINT.search(source) or _OUT_OF_SCOPE.search(source):
         return False
-    if parse_plane_construction_evidence(source).match_status == TemplateMatchStatus.SUPPORTED:
+    if (
+        parse_plane_construction_evidence(source).match_status
+        == TemplateMatchStatus.SUPPORTED
+    ):
         return False
     if policy == VisualPolicy.AUTO:
         # Under AUTO only real construction problems (several drawing steps) get a figure.
@@ -175,7 +190,9 @@ class LlmConstructionRewriter:
     def __init__(self, llm: StructuredLlmClient, model: str | None = None) -> None:
         self.llm, self.model = llm, model
 
-    async def rewrite(self, snapshot: FinalQuestionSnapshot, policy: VisualPolicy) -> str | None:
+    async def rewrite(
+        self, snapshot: FinalQuestionSnapshot, policy: VisualPolicy
+    ) -> str | None:
         """Return guarded grammar text, or None when the LLM fails or the guard rejects it."""
         source = snapshot.visual_source
         if not wants_rewrite(source, policy):
@@ -185,8 +202,10 @@ class LlmConstructionRewriter:
         )
 
         extracted = await RuleBasedProblemExtractor().extract_problem_data(snapshot)
-        if extracted.is_successful and extracted.candidate_data is not None and (
-            extracted.candidate_data.domain not in _APPROXIMATE_DOMAINS
+        if (
+            extracted.is_successful
+            and extracted.candidate_data is not None
+            and (extracted.candidate_data.domain not in _APPROXIMATE_DOMAINS)
         ):
             return None  # an exact template already draws it
         try:
@@ -213,5 +232,7 @@ class LlmConstructionRewriter:
         # The guard is the authority: models often flag drawable=False on a faithful rewrite.
         accepted = accept_rewrite(source, result.statements)
         if accepted is None:
-            logger.info("construction rewrite rejected by guard job_id=%s", snapshot.job_id)
+            logger.info(
+                "construction rewrite rejected by guard job_id=%s", snapshot.job_id
+            )
         return accepted

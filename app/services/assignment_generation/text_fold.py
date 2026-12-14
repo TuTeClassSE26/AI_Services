@@ -15,7 +15,9 @@ def fold(text: str | None) -> str:
     Returns:
         The folded text ("Hình chóp đều" → "hinh chop deu"); "" for None.
     """
-    normalized = unicodedata.normalize("NFC", text or "").replace("đ", "d").replace("Đ", "D")
+    normalized = (
+        unicodedata.normalize("NFC", text or "").replace("đ", "d").replace("Đ", "D")
+    )
     decomposed = unicodedata.normalize("NFD", normalized)
     plain = "".join(ch for ch in decomposed if unicodedata.category(ch) != "Mn")
     return re.sub(r"\s+", " ", plain).casefold()

@@ -221,9 +221,15 @@ class AssignmentGenerationPipeline:
             drawn = drawn_by_family.setdefault(family_name, [])
             try:
                 figure_question = await self._generate_figure_question(
-                    request, slot, used_chunk_ids, variant=len(drawn), avoid=tuple(drawn)
+                    request,
+                    slot,
+                    used_chunk_ids,
+                    variant=len(drawn),
+                    avoid=tuple(drawn),
                 )
-            except Exception as error:  # noqa: BLE001 - one figure must not sink the assignment
+            except (
+                Exception
+            ) as error:  # noqa: BLE001 - one figure must not sink the assignment
                 logger.warning(
                     "Figure question failed for slot %s (%s); generating it as text: %s",
                     slot.sequence,
@@ -238,7 +244,10 @@ class AssignmentGenerationPipeline:
                 continue
             if figure_question.figure_source:
                 drawn.append(figure_question.figure_source)
-            if figure_question.figure_source and figure_question.visual_role == VisualRole.DATA:
+            if (
+                figure_question.figure_source
+                and figure_question.visual_role == VisualRole.DATA
+            ):
                 figure_question.text_fallback_stem = demote_figure_question_to_text(
                     figure_question, figure_question.figure_source
                 ).stem
@@ -296,7 +305,10 @@ class AssignmentGenerationPipeline:
                 await on_progress(completed, total)
 
         for question in questions:
-            if question.sequence in figure_fallbacks and FIGURE_NOT_DRAWN not in question.reject_reasons:
+            if (
+                question.sequence in figure_fallbacks
+                and FIGURE_NOT_DRAWN not in question.reject_reasons
+            ):
                 question.reject_reasons.append(FIGURE_NOT_DRAWN)
         questions.sort(key=lambda question: question.sequence)
         flag_in_assignment_duplicates(questions)
@@ -335,7 +347,9 @@ class AssignmentGenerationPipeline:
             return bool(scope_violations(text, request.grade, chapter, scope_topic))
 
         example_for = example_topic(slot.lesson or slot.topic, chapter)
-        example = pick_example(family, example_for, variant, slot.difficulty, out_of_scope)
+        example = pick_example(
+            family, example_for, variant, slot.difficulty, out_of_scope
+        )
         parsed_source: str | None = None
         previous_failed: str | None = None
         feedback: str | None = None
@@ -347,7 +361,9 @@ class AssignmentGenerationPipeline:
             """(drawable, why it is too simple or "")."""
             if await figure_domain(source, slot.question_type) not in family.domains:
                 return False, ""
-            outside = scope_feedback(summary_of(source), request.grade, chapter, scope_topic)
+            outside = scope_feedback(
+                summary_of(source), request.grade, chapter, scope_topic
+            )
             if outside:
                 # Drawn with a later chapter's knowledge: never kept, rewritten with the reason.
                 return False, outside
@@ -403,7 +419,11 @@ class AssignmentGenerationPipeline:
                     context,
                     family,
                     example=pick_example(
-                        family, example_for, variant + attempt + 1, slot.difficulty, out_of_scope
+                        family,
+                        example_for,
+                        variant + attempt + 1,
+                        slot.difficulty,
+                        out_of_scope,
                     ),
                     previous_failed=previous_failed,
                     avoid=avoid,

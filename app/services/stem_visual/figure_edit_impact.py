@@ -118,7 +118,9 @@ def figure_edit_reasons(
         return reasons
 
     added_points = new_points - old_points - figure_points
-    removed_points = (old_points & figure_points if figure_points else old_points) - new_points
+    removed_points = (
+        old_points & figure_points if figure_points else old_points
+    ) - new_points
     if added_points:
         reasons.append(f"Thêm điểm {_listed(added_points)}.")
     if removed_points:
@@ -133,11 +135,16 @@ def figure_edit_reasons(
         reasons.append(f"Đổi số liệu ({_listed(changed)}).")
     old_keywords, new_keywords = keywords(old_stem), keywords(new_stem)
     added_steps = new_keywords - old_keywords
-    removed_steps = (old_keywords & keywords(source) if source else old_keywords) - new_keywords
+    removed_steps = (
+        old_keywords & keywords(source) if source else old_keywords
+    ) - new_keywords
     if added_steps or removed_steps:
         reasons.append(
             "Đổi bước dựng hình ("
-            + _listed({f"+{step}" for step in added_steps} | {f"-{step}" for step in removed_steps})
+            + _listed(
+                {f"+{step}" for step in added_steps}
+                | {f"-{step}" for step in removed_steps}
+            )
             + ")."
         )
     return reasons

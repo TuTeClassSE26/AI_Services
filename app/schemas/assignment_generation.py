@@ -333,12 +333,14 @@ class GeneratedEssay(GeneratedQuestionBase):
     question_type: Literal[QuestionKind.ESSAY] = QuestionKind.ESSAY
     solution_method: SolutionMethod
     alternative_methods: list[SolutionMethod] = Field(
-        default_factory=list, description="Other accepted ways to solve it, each with its own checkpoints"
+        default_factory=list,
+        description="Other accepted ways to solve it, each with its own checkpoints",
     )
     final_answer: str = ""
     common_pitfalls: list[str] = Field(default_factory=list)
     review_warnings: list[str] = Field(
-        default_factory=list, description="Rubric self-check doubts left for the teacher to review"
+        default_factory=list,
+        description="Rubric self-check doubts left for the teacher to review",
     )
 
 

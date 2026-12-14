@@ -533,11 +533,16 @@ async def test_submission_batch_keeps_graded_questions_when_one_question_fails()
         TimeoutError("LLM timed out"),
     ]
     publisher_mock = AsyncMock()
-    handler = EssayGradingHandler(pipeline=pipeline_mock, event_publisher=publisher_mock)
+    handler = EssayGradingHandler(
+        pipeline=pipeline_mock, event_publisher=publisher_mock
+    )
 
     await handler.handle_submission_batch(job)
 
-    assert pipeline_mock.grade_submission_batch.call_args.kwargs["return_exceptions"] is True
+    assert (
+        pipeline_mock.grade_submission_batch.call_args.kwargs["return_exceptions"]
+        is True
+    )
     routing_key, event = publisher_mock.publish.call_args.args
     assert routing_key == SUBMISSION_GRADING_COMPLETED_ROUTING_KEY
     assert [q.question_id for q in event.graded_questions] == [ok_id]
@@ -560,7 +565,9 @@ async def test_submission_batch_raises_when_every_question_fails():
         RuntimeError("second"),
     ]
     publisher_mock = AsyncMock()
-    handler = EssayGradingHandler(pipeline=pipeline_mock, event_publisher=publisher_mock)
+    handler = EssayGradingHandler(
+        pipeline=pipeline_mock, event_publisher=publisher_mock
+    )
 
     with pytest.raises(TimeoutError, match="first"):
         await handler.handle_submission_batch(job)
@@ -579,7 +586,9 @@ def _rubric_batch_job(count: int):
     job = BatchRubricGenerationRequested(
         batch_job_id=str(uuid4()),
         questions=[
-            BatchRubricQuestionItem(question_id=qid, question_content=f"Câu {i}", max_score=5.0)
+            BatchRubricQuestionItem(
+                question_id=qid, question_content=f"Câu {i}", max_score=5.0
+            )
             for i, qid in enumerate(ids)
         ],
     )
@@ -596,7 +605,10 @@ async def test_batch_rubric_keeps_generated_rubrics_when_one_question_fails():
     good = MagicMock()
     good.model_dump.return_value = {"questionId": ok_id, "rubricId": "r1"}
     generator = AsyncMock()
-    generator.generate_rubrics_batch.return_value = [good, TimeoutError("LLM timed out")]
+    generator.generate_rubrics_batch.return_value = [
+        good,
+        TimeoutError("LLM timed out"),
+    ]
     publisher = AsyncMock()
     handler = EssayGradingHandler(
         pipeline=AsyncMock(), event_publisher=publisher, rubric_generator=generator
@@ -604,7 +616,9 @@ async def test_batch_rubric_keeps_generated_rubrics_when_one_question_fails():
 
     await handler.handle_batch_rubric_generation(job)
 
-    assert generator.generate_rubrics_batch.call_args.kwargs["return_exceptions"] is True
+    assert (
+        generator.generate_rubrics_batch.call_args.kwargs["return_exceptions"] is True
+    )
     routing_key, event = publisher.publish.call_args.args
     assert routing_key == RUBRIC_BATCH_GENERATION_COMPLETED_ROUTING_KEY
     payload = json.loads(event.model_dump_json(by_alias=True))
@@ -612,7 +626,11 @@ async def test_batch_rubric_keeps_generated_rubrics_when_one_question_fails():
     assert payload["successCount"] == 1
     assert [r["questionId"] for r in payload["rubrics"]] == [ok_id]
     assert payload["failedQuestions"] == [
-        {"questionId": failed_id, "errorCode": "TimeoutError", "errorMessage": "LLM timed out"}
+        {
+            "questionId": failed_id,
+            "errorCode": "TimeoutError",
+            "errorMessage": "LLM timed out",
+        }
     ]
 
 
@@ -620,7 +638,10 @@ async def test_batch_rubric_keeps_generated_rubrics_when_one_question_fails():
 async def test_batch_rubric_raises_when_every_question_fails():
     job, _ = _rubric_batch_job(2)
     generator = AsyncMock()
-    generator.generate_rubrics_batch.return_value = [RuntimeError("a"), RuntimeError("b")]
+    generator.generate_rubrics_batch.return_value = [
+        RuntimeError("a"),
+        RuntimeError("b"),
+    ]
     publisher = AsyncMock()
     handler = EssayGradingHandler(
         pipeline=AsyncMock(), event_publisher=publisher, rubric_generator=generator

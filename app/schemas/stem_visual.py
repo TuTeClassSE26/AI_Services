@@ -624,7 +624,9 @@ class FinalQuestionSnapshot(StrictStemModel):
     @property
     def draws_scaffold(self) -> bool:
         """True when the stem states the data and the figure source only fixes the drawing."""
-        return self.visual_role == "scaffold" and bool((self.figure_source or "").strip())
+        return self.visual_role == "scaffold" and bool(
+            (self.figure_source or "").strip()
+        )
 
 
 class VisualResultManifest(StrictStemModel):

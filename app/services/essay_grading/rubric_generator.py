@@ -367,7 +367,9 @@ _MATH_NOISE = re.compile(r"\\(?:left|right|displaystyle|,|;|!| )|[\s{}]")
 
 def _math_signature(text: str | None) -> str:
     """Formulas of a problem without spacing, braces or sizing commands: "x^{2} - 7x" and "x^2-7x" match."""
-    return "|".join(_MATH_NOISE.sub("", span) for span in _MATH_SPAN.findall(text or ""))
+    return "|".join(
+        _MATH_NOISE.sub("", span) for span in _MATH_SPAN.findall(text or "")
+    )
 
 
 def _same_problem_data(problem: str, stored_problem: str | None) -> bool:
@@ -377,12 +379,14 @@ def _same_problem_data(problem: str, stored_problem: str | None) -> bool:
     are different problems. Numbers (also those outside formulas, like "5,6 g") and every formula
     must match; a reworded statement of the same problem still passes.
     """
-    return _problem_numbers(problem) == _problem_numbers(stored_problem) and _math_signature(
-        problem
-    ) == _math_signature(stored_problem)
+    return _problem_numbers(problem) == _problem_numbers(
+        stored_problem
+    ) and _math_signature(problem) == _math_signature(stored_problem)
 
 
-def _question_scale_hint(max_score: float | None, total_score: float | None = None) -> str:
+def _question_scale_hint(
+    max_score: float | None, total_score: float | None = None
+) -> str:
     """Describe question size in words without leaking a numeric score.
 
     The LLM must not write fixed scores into checkpoints, so it only receives a qualitative scale
@@ -609,7 +613,9 @@ def _close(a: float, b: float) -> bool:
     return abs(a - b) <= 1e-6 * max(1.0, abs(a), abs(b))
 
 
-def validate_rubric_consistency(result: "LLMRubricSynthesisOutput | ChunkPayload") -> list[str]:
+def validate_rubric_consistency(
+    result: "LLMRubricSynthesisOutput | ChunkPayload",
+) -> list[str]:
     """Flag a rubric that contradicts itself.
 
     - an equality between two plain values that is false (``1\\sqrt{3} = 3``);
@@ -658,7 +664,9 @@ _EXPRESSION_NAME = re.compile(r"[A-Z]")
 _SUBSTITUTION = re.compile(r"(?:khi|tại|với|thay)\s*\$?\s*[a-z]\s*=", re.IGNORECASE)
 
 
-def _named_value_contradictions(result: "LLMRubricSynthesisOutput | ChunkPayload") -> list[str]:
+def _named_value_contradictions(
+    result: "LLMRubricSynthesisOutput | ChunkPayload",
+) -> list[str]:
     texts = [("final_answer", result.final_answer)]
     texts.extend(
         (f"bước {index}", cp.expected_outcome)
@@ -745,9 +753,13 @@ MAX_ALTERNATIVE_METHODS = 2
 class LLMAlternativeMethodDraft(BaseModel):
     """Another accepted way to solve the problem, with its own checkpoints reaching the same answer."""
 
-    method_name: str = Field(min_length=1, description="Tên ngắn của cách giải (VD: 'Cách 2: Dùng định lí Vi-ét')")
+    method_name: str = Field(
+        min_length=1,
+        description="Tên ngắn của cách giải (VD: 'Cách 2: Dùng định lí Vi-ét')",
+    )
     checkpoints: list[LLMRubricCheckpointDraft] = Field(
-        min_length=1, description="Các mốc barem riêng của cách này, cùng nguyên tắc với `checkpoints`"
+        min_length=1,
+        description="Các mốc barem riêng của cách này, cùng nguyên tắc với `checkpoints`",
     )
 
 
@@ -759,7 +771,9 @@ class LLMRubricDraftOutput(BaseModel):
     to a guessed answer upfront.
     """
 
-    core_concept: str = Field(description="1 câu ngắn nêu khái niệm/công thức trọng tâm")
+    core_concept: str = Field(
+        description="1 câu ngắn nêu khái niệm/công thức trọng tâm"
+    )
     method_name: str = Field(
         default="Phương pháp giải chuẩn",
         description="Tên ngắn gọn của phương pháp giải",
@@ -799,9 +813,7 @@ class LLMRubricSynthesisOutput(BaseModel):
     method_name: str = Field(
         default="Phương pháp giải chuẩn", description="Tên phương pháp"
     )
-    checkpoints: list[SemanticCheckpoint] = Field(
-        description="Danh sách các mốc barem"
-    )
+    checkpoints: list[SemanticCheckpoint] = Field(description="Danh sách các mốc barem")
     common_pitfalls: list[str] = Field(
         default_factory=list, description="Các lỗi học sinh hay mắc phải"
     )
@@ -810,7 +822,9 @@ class LLMRubricSynthesisOutput(BaseModel):
     )
 
 
-def _draft_checkpoints(drafts: list[LLMRubricCheckpointDraft]) -> list[SemanticCheckpoint]:
+def _draft_checkpoints(
+    drafts: list[LLMRubricCheckpointDraft],
+) -> list[SemanticCheckpoint]:
     """Lean LLM checkpoints → canonical checkpoints with weights normalized to 1 (scores come later)."""
     total_units = sum(max(1, cp.weight_units) for cp in drafts) or 1
     checkpoints: list[SemanticCheckpoint] = []
@@ -846,7 +860,9 @@ def _to_synthesis_output(
         strategy_steps=[cp.name for cp in checkpoints],
         method_name=raw_output.method_name.strip() or "Phương pháp giải chuẩn",
         checkpoints=checkpoints,
-        common_pitfalls=[p.strip() for p in (raw_output.common_pitfalls or []) if p.strip()][:MAX_COMMON_PITFALLS],
+        common_pitfalls=[
+            p.strip() for p in (raw_output.common_pitfalls or []) if p.strip()
+        ][:MAX_COMMON_PITFALLS],
         alternative_methods=[
             SolutionMethod(
                 method_id=f"M{index:02d}",
@@ -854,7 +870,9 @@ def _to_synthesis_output(
                 is_primary=False,
                 checkpoints=_draft_checkpoints(alt.checkpoints),
             )
-            for index, alt in enumerate(raw_output.alternative_methods[:MAX_ALTERNATIVE_METHODS], start=2)
+            for index, alt in enumerate(
+                raw_output.alternative_methods[:MAX_ALTERNATIVE_METHODS], start=2
+            )
         ],
     )
 
@@ -868,7 +886,11 @@ def _consistent_alternatives(result: LLMRubricSynthesisOutput) -> list[SolutionM
     final = _single_value(result.final_answer)
     kept: list[SolutionMethod] = []
     for method in result.alternative_methods:
-        last = _single_value(method.checkpoints[-1].expected_outcome) if method.checkpoints else None
+        last = (
+            _single_value(method.checkpoints[-1].expected_outcome)
+            if method.checkpoints
+            else None
+        )
         if final is not None and last is not None and not _close(final, last):
             logger.warning(
                 "Dropping alternative method %r: its last step %g contradicts the final answer %g",
@@ -1019,7 +1041,10 @@ class RubricGeneratorService:
                 matched_checkpoints = [
                     sanitize_checkpoint(cp)
                     for cp in self._apply_dynamic_step_scores(
-                        [cp.model_copy(deep=True) for cp in best_match.payload.checkpoints],
+                        [
+                            cp.model_copy(deep=True)
+                            for cp in best_match.payload.checkpoints
+                        ],
                         max_score,
                     )
                 ]
@@ -1107,18 +1132,25 @@ TRI THỨC THAM KHẢO TỪ SGK/CHUYÊN ĐỀ (ĐỘ TƯƠNG ĐỒNG: {similarit
 
         # 2. LLM Synthesis Prompt
         edu_level = _education_level(effective_grade)
-        subject_role = f"môn {effective_subject}" if effective_subject else "môn học của đề"
-        subject_line = effective_subject or "chưa rõ môn — tự xác định môn từ nội dung đề và chấm theo cách phổ biến của môn đó"
+        subject_role = (
+            f"môn {effective_subject}" if effective_subject else "môn học của đề"
+        )
+        subject_line = (
+            effective_subject
+            or "chưa rõ môn — tự xác định môn từ nội dung đề và chấm theo cách phổ biến của môn đó"
+        )
         if effective_grade and edu_level:
             teacher_role = f"{subject_role} lớp {effective_grade} ({edu_level}, Chương trình GDPT 2018)"
             grade_line = f"Lớp {effective_grade}"
         else:
             teacher_role = f"{subject_role} (Chương trình GDPT 2018)"
-            grade_line = (
-                "chưa rõ lớp — tự xác định lớp/cấp học phù hợp từ nội dung đề và trình bày barem theo đúng mức đó"
-            )
+            grade_line = "chưa rõ lớp — tự xác định lớp/cấp học phù hợp từ nội dung đề và trình bày barem theo đúng mức đó"
         subject_rules = _SUBJECT_RULES[subject_key]
-        wording = _QUANTITATIVE_PROMPT if subject_key in _QUANTITATIVE_SUBJECTS else _OUTLINE_PROMPT
+        wording = (
+            _QUANTITATIVE_PROMPT
+            if subject_key in _QUANTITATIVE_SUBJECTS
+            else _OUTLINE_PROMPT
+        )
         subject_rules += _subject_grade_rules(subject_key, effective_grade)
         system_prompt = (
             f"Bạn là Giáo viên chấm thi {teacher_role}, "
@@ -1207,7 +1239,10 @@ THÔNG TIN CÂU HỎI:
                     messages=[
                         {"role": "system", "content": system_prompt},
                         {"role": "user", "content": user_prompt},
-                        {"role": "assistant", "content": raw_llm_result.model_dump_json()},
+                        {
+                            "role": "assistant",
+                            "content": raw_llm_result.model_dump_json(),
+                        },
                         {"role": "user", "content": correction_prompt},
                     ],
                     response_model=LLMRubricDraftOutput,
@@ -1242,10 +1277,13 @@ THÔNG TIN CÂU HỎI:
         alternative_ms = [
             method.model_copy(
                 update={
-                    "method_name": sanitize_latex_text(method.method_name) or method.method_name,
+                    "method_name": sanitize_latex_text(method.method_name)
+                    or method.method_name,
                     "checkpoints": [
                         sanitize_checkpoint(cp)
-                        for cp in self._apply_dynamic_step_scores(method.checkpoints, max_score)
+                        for cp in self._apply_dynamic_step_scores(
+                            method.checkpoints, max_score
+                        )
                     ],
                 }
             )
@@ -1264,7 +1302,8 @@ THÔNG TIN CÂU HỎI:
                 sanitize_latex_text(s) or s for s in llm_result.strategy_steps
             ],
             common_pitfalls=[
-                sanitize_latex_text(p) or p for p in llm_result.common_pitfalls[:MAX_COMMON_PITFALLS]
+                sanitize_latex_text(p) or p
+                for p in llm_result.common_pitfalls[:MAX_COMMON_PITFALLS]
             ],
             review_warnings=review_warnings,
         )
@@ -1287,7 +1326,9 @@ THÔNG TIN CÂU HỎI:
                 cp.max_score = step_scores[idx]
                 if total > 0:
                     if idx == len(checkpoints) - 1:
-                        cp.relative_weight = round(min(1.0, max(0.0, 1.0 - weight_acc)), 6)
+                        cp.relative_weight = round(
+                            min(1.0, max(0.0, 1.0 - weight_acc)), 6
+                        )
                     else:
                         w = round(min(1.0, max(0.0, step_scores[idx] / total)), 6)
                         cp.relative_weight = w
@@ -1360,8 +1401,7 @@ THÔNG TIN CÂU HỎI:
             max_score=max_score,
             teacher_feedback=item.get("teacher_feedback"),
             current_rubric=item.get("current_rubric"),
-            raw_solution=item.get("raw_solution")
-            or item.get("existing_solution_key"),
+            raw_solution=item.get("raw_solution") or item.get("existing_solution_key"),
             owner_teacher_id=item.get("owner_teacher_id"),
             total_score=item.get("total_score"),
         )

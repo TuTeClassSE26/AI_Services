@@ -887,7 +887,9 @@ class BatchRubricGenerationRequested(JobMessageEnvelope):
     job_type: JobType = JobType.ESSAY_GRADING
     owner_teacher_id: str | None = Field(
         default=None,
-        validation_alias=AliasChoices("owner_teacher_id", "ownerTeacherId", "teacher_id", "teacherId"),
+        validation_alias=AliasChoices(
+            "owner_teacher_id", "ownerTeacherId", "teacher_id", "teacherId"
+        ),
         description="Giáo viên yêu cầu tạo barem (phạm vi RAG)",
     )
     batch_job_id: str = Field(
@@ -930,7 +932,10 @@ class BatchRubricGenerationRequested(JobMessageEnvelope):
         default=None,
         gt=0.0,
         validation_alias=AliasChoices(
-            "total_score", "totalScore", "assignment_total_score", "assignmentTotalScore"
+            "total_score",
+            "totalScore",
+            "assignment_total_score",
+            "assignmentTotalScore",
         ),
         description="Tổng điểm cả bài/đề, để ước lượng tỷ trọng từng câu (None khi chưa rõ)",
     )

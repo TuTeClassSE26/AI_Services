@@ -144,7 +144,10 @@ async def ingest_official_rubric(
     # A topic equal to the subject name ("Toán") carries no topic information:
     # treat it as missing so RAG inheritance / taxonomy can resolve the real chapter.
     effective_topic: str | None = request.topic
-    if effective_topic and effective_topic.strip().casefold() == effective_subject.strip().casefold():
+    if (
+        effective_topic
+        and effective_topic.strip().casefold() == effective_subject.strip().casefold()
+    ):
         effective_topic = None
     effective_sub_topic = request.sub_topic
     effective_difficulty = None

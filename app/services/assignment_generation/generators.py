@@ -325,9 +325,7 @@ def _figure_block(blueprint: QuestionBlueprint) -> str:
         )
 
         if not is_plane_construction(blueprint.figure_source):
-            return (
-                f"Dữ kiện của hình minh họa: {blueprint.figure_source}\n{ILLUSTRATION_RULES}"
-            )
+            return f"Dữ kiện của hình minh họa: {blueprint.figure_source}\n{ILLUSTRATION_RULES}"
 
         measurements = figure_measurements(blueprint.figure_source)
         return (

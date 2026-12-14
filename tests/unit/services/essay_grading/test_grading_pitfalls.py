@@ -43,7 +43,11 @@ def test_backend_reference_carries_pitfalls(key):
 
 def test_old_grading_notes_in_reference_are_ignored():
     request = _grading_request(
-        {"checkpoints": [{"step_order": 1, "name": "a"}], "gradingNotes": ["cũ"], "commonPitfalls": None}
+        {
+            "checkpoints": [{"step_order": 1, "name": "a"}],
+            "gradingNotes": ["cũ"],
+            "commonPitfalls": None,
+        }
     )
     assert request.reference_method.common_pitfalls == []
     assert "grading_notes" not in request.reference_method.model_dump()
@@ -53,7 +57,14 @@ def test_worker_reference_with_methods_keeps_root_pitfalls():
     method = EssayGradingPipeline._extract_solution_method(
         {
             "commonPitfalls": ["Quên ĐKXĐ"],
-            "methods": [{"isPrimary": True, "checkpoints": [{"step_order": 1, "name": "a", "expected_outcome": "b"}]}],
+            "methods": [
+                {
+                    "isPrimary": True,
+                    "checkpoints": [
+                        {"step_order": 1, "name": "a", "expected_outcome": "b"}
+                    ],
+                }
+            ],
         }
     )
     assert method is not None
@@ -62,7 +73,10 @@ def test_worker_reference_with_methods_keeps_root_pitfalls():
 
 def test_worker_reference_from_backend_steps_keeps_pitfalls():
     method = EssayGradingPipeline._extract_solution_method(
-        {"commonPitfalls": ["Quên ĐKXĐ"], "steps": [{"stepNumber": 1, "description": "a", "maxScore": 1}]}
+        {
+            "commonPitfalls": ["Quên ĐKXĐ"],
+            "steps": [{"stepNumber": 1, "description": "a", "maxScore": 1}],
+        }
     )
     assert method is not None
     assert method.common_pitfalls == ["Quên ĐKXĐ"]
@@ -72,7 +86,9 @@ def _method(pitfalls: list[str]) -> SolutionMethod:
     return SolutionMethod(
         method_id="M01",
         method_name="Chuẩn",
-        checkpoints=[SemanticCheckpoint(step_order=1, name="Giải", expected_outcome="$x=6$")],
+        checkpoints=[
+            SemanticCheckpoint(step_order=1, name="Giải", expected_outcome="$x=6$")
+        ],
         common_pitfalls=pitfalls,
     )
 
@@ -80,7 +96,9 @@ def _method(pitfalls: list[str]) -> SolutionMethod:
 def test_adjudicator_prompt_includes_pitfalls_only_when_present():
     adjudicator = LLMAdjudicator(llm_client=MagicMock())
 
-    with_pitfalls = adjudicator._build_prompt("Đề", _method(["Quên loại nghiệm $x=-1$"]), [])[0]["content"]
+    with_pitfalls = adjudicator._build_prompt(
+        "Đề", _method(["Quên loại nghiệm $x=-1$"]), []
+    )[0]["content"]
     without_pitfalls = adjudicator._build_prompt("Đề", _method([]), [])[0]["content"]
 
     assert "LỖI SAI HAY GẶP CỦA HỌC SINH" in with_pitfalls
@@ -99,7 +117,11 @@ async def test_generator_no_longer_asks_for_grading_notes():
         return_value=LLMRubricDraftOutput(
             core_concept="Phương trình",
             final_answer="$x = 6$",
-            checkpoints=[LLMRubricCheckpointDraft(step_order=1, name="Giải", expected_outcome="$x = 6$")],
+            checkpoints=[
+                LLMRubricCheckpointDraft(
+                    step_order=1, name="Giải", expected_outcome="$x = 6$"
+                )
+            ],
             common_pitfalls=["Quên loại nghiệm $x = 1$"],
         )
     )
@@ -110,7 +132,9 @@ async def test_generator_no_longer_asks_for_grading_notes():
 
     assert result.common_pitfalls == ["Quên loại nghiệm $x = 1$"]
     assert "gradingNotes" not in result.model_dump(by_alias=True)
-    system_prompt = llm.create_structured_completion.await_args.kwargs["messages"][0]["content"]
+    system_prompt = llm.create_structured_completion.await_args.kwargs["messages"][0][
+        "content"
+    ]
     assert "`grading_notes`" not in system_prompt
     assert "`common_pitfalls`" in system_prompt
 
@@ -132,7 +156,11 @@ async def _math_system_prompt(grade: int | None, subject: str = "Toán") -> str:
         return_value=LLMRubricDraftOutput(
             core_concept="c",
             final_answer="$x = 1$",
-            checkpoints=[LLMRubricCheckpointDraft(step_order=1, name="Giải", expected_outcome="$x = 1$")],
+            checkpoints=[
+                LLMRubricCheckpointDraft(
+                    step_order=1, name="Giải", expected_outcome="$x = 1$"
+                )
+            ],
         )
     )
     await RubricGeneratorService(retrieval, llm).generate_rubric_for_question(
@@ -148,14 +176,18 @@ async def test_math_prompt_uses_only_the_question_grade_conventions(grade):
     assert f"lớp {grade}" in prompt
     assert ("Trung học Cơ sở" if grade == 9 else "Trung học Phổ thông") in prompt
     assert _GRADE_MARKERS[grade] in prompt
-    assert all(marker not in prompt for g, marker in _GRADE_MARKERS.items() if g != grade)
+    assert all(
+        marker not in prompt for g, marker in _GRADE_MARKERS.items() if g != grade
+    )
     assert "KHÔNG phải danh sách đầy đủ" in prompt
     assert _EXCEPTION_MARKER in prompt
 
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("grade", [None, 7])
-async def test_math_prompt_without_grade_examples_still_gets_general_and_exception_rules(grade):
+async def test_math_prompt_without_grade_examples_still_gets_general_and_exception_rules(
+    grade,
+):
     prompt = await _math_system_prompt(grade)
     assert "NGUYÊN TẮC CHUNG cho MỌI dạng bài" in prompt
     assert _EXCEPTION_MARKER in prompt
@@ -192,7 +224,11 @@ def _stored_match(stored_problem: str):
         raw_problem=stored_problem,
         core_concept="Phương trình bậc hai",
         final_answer="$x = 1$ hoặc $x = 6$",
-        checkpoints=[SemanticCheckpoint(step_order=1, name="Kết luận", expected_outcome="$x = 1$; $x = 6$")],
+        checkpoints=[
+            SemanticCheckpoint(
+                step_order=1, name="Kết luận", expected_outcome="$x = 1$; $x = 6$"
+            )
+        ],
     )
     return RetrievalResultItem(
         chunk_id="q-stored_PARENT",
@@ -209,13 +245,19 @@ def _stored_match(stored_problem: str):
 
 async def _generate_with_match(problem: str, stored_problem: str):
     retrieval = MagicMock()
-    retrieval.retrieve_reference_rubrics = AsyncMock(return_value=[_stored_match(stored_problem)])
+    retrieval.retrieve_reference_rubrics = AsyncMock(
+        return_value=[_stored_match(stored_problem)]
+    )
     llm = MagicMock()
     llm.create_structured_completion = AsyncMock(
         return_value=LLMRubricDraftOutput(
             core_concept="c",
             final_answer="$x = 2$ hoặc $x = 5$",
-            checkpoints=[LLMRubricCheckpointDraft(step_order=1, name="Giải", expected_outcome="$x = 2$; $x = 5$")],
+            checkpoints=[
+                LLMRubricCheckpointDraft(
+                    step_order=1, name="Giải", expected_outcome="$x = 2$; $x = 5$"
+                )
+            ],
         )
     )
     result = await RubricGeneratorService(retrieval, llm).generate_rubric_for_question(
@@ -227,17 +269,22 @@ async def _generate_with_match(problem: str, stored_problem: str):
 @pytest.mark.asyncio
 async def test_variant_with_other_numbers_is_solved_again_not_copied():
     result, llm = await _generate_with_match(
-        "Giải phương trình $x^2 - 7x + 10 = 0$.", "Giải phương trình $x^2 - 7x + 6 = 0$."
+        "Giải phương trình $x^2 - 7x + 10 = 0$.",
+        "Giải phương trình $x^2 - 7x + 6 = 0$.",
     )
     llm.create_structured_completion.assert_awaited()
     assert result.final_answer == "$x = 2$ hoặc $x = 5$"
-    user_prompt = llm.create_structured_completion.await_args.kwargs["messages"][1]["content"]
+    user_prompt = llm.create_structured_completion.await_args.kwargs["messages"][1][
+        "content"
+    ]
     assert "x^2 - 7x + 6" in user_prompt  # still offered as a reference sample
 
 
 @pytest.mark.asyncio
 async def test_variant_with_other_signs_is_solved_again_not_copied():
-    _, llm = await _generate_with_match("Giải phương trình $x^2 + 7x + 6 = 0$.", "Giải phương trình $x^2 - 7x + 6 = 0$.")
+    _, llm = await _generate_with_match(
+        "Giải phương trình $x^2 + 7x + 6 = 0$.", "Giải phương trình $x^2 - 7x + 6 = 0$."
+    )
     llm.create_structured_completion.assert_awaited()
 
 
@@ -269,7 +316,11 @@ def test_open_answer_is_not_compared_with_last_step():
     rubric = LLMRubricSynthesisOutput(
         core_concept="c",
         final_answer="Đáp án mở: mọi $m > 2$. VD: $m = 3$",
-        checkpoints=[SemanticCheckpoint(step_order=1, name="Chọn m", expected_outcome="Mọi $m > 2$, VD: $m = 5$")],
+        checkpoints=[
+            SemanticCheckpoint(
+                step_order=1, name="Chọn m", expected_outcome="Mọi $m > 2$, VD: $m = 5$"
+            )
+        ],
     )
     assert validate_rubric_consistency(rubric) == []
 
@@ -285,7 +336,12 @@ def test_adjudicator_prompt_marks_optional_steps_and_explains_them():
     method = SolutionMethod(
         method_id="M01",
         checkpoints=[
-            SemanticCheckpoint(step_order=1, name="ĐKXĐ", expected_outcome="$x \\ge 0$", is_mandatory=False),
+            SemanticCheckpoint(
+                step_order=1,
+                name="ĐKXĐ",
+                expected_outcome="$x \\ge 0$",
+                is_mandatory=False,
+            ),
             SemanticCheckpoint(step_order=2, name="Giải", expected_outcome="$x = 1$"),
         ],
     )
@@ -314,10 +370,16 @@ async def test_unknown_grade_is_not_assumed_to_be_grade_10():
         return_value=LLMRubricDraftOutput(
             core_concept="c",
             final_answer="$x = 1$",
-            checkpoints=[LLMRubricCheckpointDraft(step_order=1, name="Giải", expected_outcome="$x = 1$")],
+            checkpoints=[
+                LLMRubricCheckpointDraft(
+                    step_order=1, name="Giải", expected_outcome="$x = 1$"
+                )
+            ],
         )
     )
-    await RubricGeneratorService(retrieval, llm).generate_rubric_for_question(raw_problem="Giải $x - 1 = 0$.")
+    await RubricGeneratorService(retrieval, llm).generate_rubric_for_question(
+        raw_problem="Giải $x - 1 = 0$."
+    )
     messages = llm.create_structured_completion.await_args.kwargs["messages"]
     assert user_prompt_marker in messages[1]["content"]
     assert retrieval.retrieve_reference_rubrics.await_args.kwargs["grade"] is None
@@ -332,7 +394,14 @@ def test_lesson_context_without_grade_stays_unknown():
 
 @pytest.mark.parametrize(
     ("grade", "level"),
-    [(3, "Tiểu học"), (6, "Trung học Cơ sở"), (9, "Trung học Cơ sở"), (10, "Trung học Phổ thông"), (None, None), (13, None)],
+    [
+        (3, "Tiểu học"),
+        (6, "Trung học Cơ sở"),
+        (9, "Trung học Cơ sở"),
+        (10, "Trung học Phổ thông"),
+        (None, None),
+        (13, None),
+    ],
 )
 def test_education_level(grade, level):
     from app.services.essay_grading.rubric_generator import _education_level
@@ -347,7 +416,11 @@ def test_education_level(grade, level):
         (2, 20, "Câu vừa"),  # same share as 1 of 10
         (10, 100, "Câu vừa"),
         (30, 100, "Câu lớn"),
-        (0.5, None, "Câu nhỏ"),  # no total: a score up to 10 is read on the 10-point scale
+        (
+            0.5,
+            None,
+            "Câu nhỏ",
+        ),  # no total: a score up to 10 is read on the 10-point scale
         (25, None, "Chưa rõ tỷ trọng"),  # no total and not on a 10-point scale
         (10, 10, "Chưa rõ tỷ trọng"),  # the question is the whole assignment
         (0, 10, "Chưa rõ tỷ trọng"),

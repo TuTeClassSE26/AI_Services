@@ -38,12 +38,20 @@ def _dot(a: Vec, b: Vec) -> float:
 
 
 def _cross(a: Vec, b: Vec) -> Vec:
-    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+    return (
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0],
+    )
 
 
 def _mean(points: list[Vec]) -> Vec:
     n = len(points)
-    return (sum(p[0] for p in points) / n, sum(p[1] for p in points) / n, sum(p[2] for p in points) / n)
+    return (
+        sum(p[0] for p in points) / n,
+        sum(p[1] for p in points) / n,
+        sum(p[2] for p in points) / n,
+    )
 
 
 def _norm(a: Vec) -> float:
@@ -57,7 +65,9 @@ def project(p: Vec) -> tuple[float, float]:
 
 class _Lengths:
     def __init__(self, figure: SolidFigure) -> None:
-        self.values = {frozenset(split_points(item.edge)): item.value for item in figure.lengths}
+        self.values = {
+            frozenset(split_points(item.edge)): item.value for item in figure.lengths
+        }
 
     def get(self, a: str, b: str) -> float | None:
         return self.values.get(frozenset((a, b)))
@@ -68,7 +78,11 @@ class _Lengths:
 
 def _triangle(figure: SolidFigure, lengths: _Lengths) -> list[tuple[float, float]]:
     a_name, b_name, c_name = figure.base_vertices[:3]
-    ab, bc, ca = lengths.get(a_name, b_name), lengths.get(b_name, c_name), lengths.get(c_name, a_name)
+    ab, bc, ca = (
+        lengths.get(a_name, b_name),
+        lengths.get(b_name, c_name),
+        lengths.get(c_name, a_name),
+    )
     if figure.base == "equilateral_triangle":
         side = ab or bc or ca or 4.0
         return [(0, 0), (side, 0), (side / 2, side * math.sqrt(3) / 2)]
@@ -88,7 +102,11 @@ def _triangle(figure: SolidFigure, lengths: _Lengths) -> list[tuple[float, float
         leg = lengths.get(corner, others[0]) or lengths.get(corner, others[1]) or 5.0
         base = lengths.get(others[0], others[1]) or 6.0
         height = math.sqrt(max(leg**2 - (base / 2) ** 2, 1.0))
-        local = {others[0]: (0.0, 0.0), others[1]: (base, 0.0), corner: (base / 2, height)}
+        local = {
+            others[0]: (0.0, 0.0),
+            others[1]: (base, 0.0),
+            corner: (base / 2, height),
+        }
         return [local[name] for name in names]
     return [(0, 0), (ab or 5.0, 0), (1.6, 3.4)]
 
@@ -100,7 +118,9 @@ def _triangle(figure: SolidFigure, lengths: _Lengths) -> list[tuple[float, float
 _LEANS = (60.0, 70.0, 75.0, 80.0, 50.0, 45.0)
 
 
-def _quad(figure: SolidFigure, lengths: _Lengths, lean: float = _LEANS[0]) -> list[tuple[float, float]]:
+def _quad(
+    figure: SolidFigure, lengths: _Lengths, lean: float = _LEANS[0]
+) -> list[tuple[float, float]]:
     a, b, c, d = figure.base_vertices[:4]
     first = lengths.first([(a, b), (c, d)])
     second = lengths.first([(b, c), (a, d)])
@@ -129,8 +149,16 @@ def _circumcenter(p: list[Vec]) -> Vec:
     d = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by))
     if abs(d) < 1e-9:
         return _mean(p)
-    ux = ((ax**2 + ay**2) * (by - cy) + (bx**2 + by**2) * (cy - ay) + (cx**2 + cy**2) * (ay - by)) / d
-    uy = ((ax**2 + ay**2) * (cx - bx) + (bx**2 + by**2) * (ax - cx) + (cx**2 + cy**2) * (bx - ax)) / d
+    ux = (
+        (ax**2 + ay**2) * (by - cy)
+        + (bx**2 + by**2) * (cy - ay)
+        + (cx**2 + cy**2) * (ay - by)
+    ) / d
+    uy = (
+        (ax**2 + ay**2) * (cx - bx)
+        + (bx**2 + by**2) * (ax - cx)
+        + (cx**2 + cy**2) * (bx - ax)
+    ) / d
     return (ux, uy, 0.0)
 
 
@@ -160,7 +188,9 @@ def _intersection(a: Vec, b: Vec, c: Vec, d: Vec) -> Vec:
     return _mean([_add(a, _mul(u, s)), _add(c, _mul(v, t))])
 
 
-def build_solid(figure: SolidFigure, lean: float = _LEANS[0]) -> tuple[dict[str, Vec], list[list[str]]]:
+def build_solid(
+    figure: SolidFigure, lean: float = _LEANS[0]
+) -> tuple[dict[str, Vec], list[list[str]]]:
     """3D positions of every named point and the faces (vertex names) of the solid.
 
     ``lean``: the angle at the first vertex of a rhombus or parallelogram base.
@@ -170,7 +200,10 @@ def build_solid(figure: SolidFigure, lean: float = _LEANS[0]) -> tuple[dict[str,
     flat = _quad(figure, lengths, lean) if quad else _triangle(figure, lengths)
     names = figure.base_vertices
     base = [(x, y, 0.0) for x, y in flat]
-    size = max(max(x for x, _ in flat) - min(x for x, _ in flat), max(y for _, y in flat) - min(y for _, y in flat))
+    size = max(
+        max(x for x, _ in flat) - min(x for x, _ in flat),
+        max(y for _, y in flat) - min(y for _, y in flat),
+    )
     points: dict[str, Vec] = dict(zip(names, base, strict=True))
     faces: list[list[str]] = [list(names)]
     center = _mean(base) if quad else _circumcenter(base)
@@ -180,9 +213,16 @@ def build_solid(figure: SolidFigure, lean: float = _LEANS[0]) -> tuple[dict[str,
         apex = figure.apex or ("S" if figure.kind == "pyramid" else "D")
         if figure.apex_over == "vertex" and figure.apex_ref in points:
             foot = points[figure.apex_ref]
-        elif figure.apex_over == "midpoint" and len(split_points(figure.apex_ref or "")) == 2:
+        elif (
+            figure.apex_over == "midpoint"
+            and len(split_points(figure.apex_ref or "")) == 2
+        ):
             first, second = split_points(figure.apex_ref or "")
-            foot = _mean([points[first], points[second]]) if first in points and second in points else center
+            foot = (
+                _mean([points[first], points[second]])
+                if first in points and second in points
+                else center
+            )
         elif figure.apex_over == "centroid":
             foot = _mean(base)
         else:
@@ -192,7 +232,8 @@ def build_solid(figure: SolidFigure, lean: float = _LEANS[0]) -> tuple[dict[str,
             height = lengths.get(apex, figure.apex_ref)
         if height is None:
             lateral = next(
-                (lengths.get(apex, name) for name in names if lengths.get(apex, name)), None
+                (lengths.get(apex, name) for name in names if lengths.get(apex, name)),
+                None,
             )
             reach = max(_norm(_sub(points[n], foot)) for n in names)
             if lateral and lateral > reach and figure.apex_over != "vertex":
@@ -201,17 +242,26 @@ def build_solid(figure: SolidFigure, lean: float = _LEANS[0]) -> tuple[dict[str,
         points[apex] = (foot[0], foot[1], height)
         if figure.foot and figure.foot not in points:
             points[figure.foot] = foot
-        faces += [[apex, names[i], names[(i + 1) % len(names)]] for i in range(len(names))]
+        faces += [
+            [apex, names[i], names[(i + 1) % len(names)]] for i in range(len(names))
+        ]
     else:
         tops = figure.top_vertices
-        vertical = lengths.first([(names[i], tops[i]) for i in range(min(len(names), len(tops)))])
-        height = figure.height or vertical or (size if figure.kind == "cube" else 1.1 * size)
+        vertical = lengths.first(
+            [(names[i], tops[i]) for i in range(min(len(names), len(tops)))]
+        )
+        height = (
+            figure.height or vertical or (size if figure.kind == "cube" else 1.1 * size)
+        )
         shift = (0.25 * size, 0.15 * size, 0.0) if figure.oblique else (0.0, 0.0, 0.0)
         for name, top in zip(names, tops, strict=False):
             p = points[name]
             points[top] = (p[0] + shift[0], p[1] + shift[1], height)
         faces.append(list(tops))
-        faces += [[names[i], names[(i + 1) % len(names)], tops[(i + 1) % len(names)], tops[i]] for i in range(len(names))]
+        faces += [
+            [names[i], names[(i + 1) % len(names)], tops[(i + 1) % len(names)], tops[i]]
+            for i in range(len(names))
+        ]
         if figure.foot and figure.foot not in points:
             points[figure.foot] = center
     for point in figure.points:
@@ -219,7 +269,9 @@ def build_solid(figure: SolidFigure, lean: float = _LEANS[0]) -> tuple[dict[str,
         if point.kind == "midpoint" and len(refs) == 2:
             points[point.name] = _mean(refs)
         elif point.kind == "on_segment" and len(refs) == 2:
-            points[point.name] = _add(refs[0], _mul(_sub(refs[1], refs[0]), point.ratio or 0.5))
+            points[point.name] = _add(
+                refs[0], _mul(_sub(refs[1], refs[0]), point.ratio or 0.5)
+            )
         elif point.kind == "centroid" and len(refs) == 3:
             points[point.name] = _mean(refs)
         elif point.kind == "center":
@@ -259,7 +311,9 @@ def _on_face(p: Vec, face: list[Vec]) -> bool:
     return all(s >= -1e-6 for s in signs) or all(s <= 1e-6 for s in signs)
 
 
-def _right_angles(figure: SolidFigure, points: dict[str, Vec]) -> list[tuple[str, str, str]]:
+def _right_angles(
+    figure: SolidFigure, points: dict[str, Vec]
+) -> list[tuple[str, str, str]]:
     """Right angles the description states: an edge perpendicular to the base, a right
     corner of the base, and the foot of a perpendicular on a line."""
     marks: list[tuple[str, str, str]] = []
@@ -273,13 +327,24 @@ def _right_angles(figure: SolidFigure, points: dict[str, Vec]) -> list[tuple[str
         marks.append((figure.right_at, others[0], others[1]))
     for point in figure.points:
         if point.kind == "foot" and len(point.of) == 3 and point.name in points:
-            source, end = point.of[0], next((n for n in point.of[1:] if math.dist(points[n], points[point.name]) > 1e-6), None)
+            source, end = point.of[0], next(
+                (
+                    n
+                    for n in point.of[1:]
+                    if math.dist(points[n], points[point.name]) > 1e-6
+                ),
+                None,
+            )
             if end and math.dist(points[source], points[point.name]) > 1e-6:
                 marks.append((point.name, source, end))
-    return [mark for mark in dict.fromkeys(marks) if all(name in points for name in mark)]
+    return [
+        mark for mark in dict.fromkeys(marks) if all(name in points for name in mark)
+    ]
 
 
-def _drawn_pairs(figure: SolidFigure, points: dict[str, Vec], faces: list[list[str]]) -> tuple[list[frozenset[str]], list[tuple[str, str]]]:
+def _drawn_pairs(
+    figure: SolidFigure, points: dict[str, Vec], faces: list[list[str]]
+) -> tuple[list[frozenset[str]], list[tuple[str, str]]]:
     """Edges of the solid and the extra segments (heights, given segments, sections)."""
     edges: list[frozenset[str]] = []
     for face in faces:
@@ -292,8 +357,14 @@ def _drawn_pairs(figure: SolidFigure, points: dict[str, Vec], faces: list[list[s
         extra.append((figure.apex, figure.foot))
     extra += [tuple(split_points(s)) for s in figure.segments if len(split_points(s)) == 2]  # type: ignore[misc]
     for section in figure.sections:
-        extra += [(section[i], section[(i + 1) % len(section)]) for i in range(len(section))]
-    extra = [(a, b) for a, b in extra if a in points and b in points and frozenset((a, b)) not in edges]
+        extra += [
+            (section[i], section[(i + 1) % len(section)]) for i in range(len(section))
+        ]
+    extra = [
+        (a, b)
+        for a, b in extra
+        if a in points and b in points and frozenset((a, b)) not in edges
+    ]
     return edges, extra
 
 
@@ -318,7 +389,11 @@ def _drawn_midpoints(
 def _segment_distance3(p: Vec, a: Vec, b: Vec) -> float:
     direction = _sub(b, a)
     length = _dot(direction, direction)
-    t = 0.0 if length < 1e-12 else max(0.0, min(1.0, _dot(_sub(p, a), direction) / length))
+    t = (
+        0.0
+        if length < 1e-12
+        else max(0.0, min(1.0, _dot(_sub(p, a), direction) / length))
+    )
     return _norm(_sub(p, _add(a, _mul(direction, t))))
 
 
@@ -328,7 +403,9 @@ def _hull(points: list[tuple[float, float]]) -> list[tuple[float, float]]:
     if len(ordered) < 3:
         return ordered
 
-    def turn(o: tuple[float, float], a: tuple[float, float], b: tuple[float, float]) -> float:
+    def turn(
+        o: tuple[float, float], a: tuple[float, float], b: tuple[float, float]
+    ) -> float:
         return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
 
     lower: list[tuple[float, float]] = []
@@ -344,7 +421,12 @@ def _hull(points: list[tuple[float, float]]) -> list[tuple[float, float]]:
     return lower[:-1] + upper[:-1]
 
 
-def _spread(points: dict[str, Vec], pairs: list[tuple[str, str]], turn: float, corners: list[str] | None = None) -> float:
+def _spread(
+    points: dict[str, Vec],
+    pairs: list[tuple[str, str]],
+    turn: float,
+    corners: list[str] | None = None,
+) -> float:
     """How readable the projection is once the solid is turned by ``turn`` about the vertical.
 
     Rewards points far apart, points far from lines they do not lie on, lines meeting at a
@@ -355,12 +437,20 @@ def _spread(points: dict[str, Vec], pairs: list[tuple[str, str]], turn: float, c
     cx, cy = sum(p[0] for p in base) / len(base), sum(p[1] for p in base) / len(base)
     c, s = math.cos(turn), math.sin(turn)
     flat = {
-        name: project((cx + (p[0] - cx) * c - (p[1] - cy) * s, cy + (p[0] - cx) * s + (p[1] - cy) * c, p[2]))
+        name: project(
+            (
+                cx + (p[0] - cx) * c - (p[1] - cy) * s,
+                cy + (p[0] - cx) * s + (p[1] - cy) * c,
+                p[2],
+            )
+        )
         for name, p in points.items()
     }
     xs, ys = [q[0] for q in flat.values()], [q[1] for q in flat.values()]
     diagonal = math.hypot(max(xs) - min(xs), max(ys) - min(ys)) or 1.0
-    size = max(_norm(_sub(a, b)) for a in points.values() for b in points.values()) or 1.0
+    size = (
+        max(_norm(_sub(a, b)) for a in points.values() for b in points.values()) or 1.0
+    )
     names = list(points)
     apart = min(
         (
@@ -374,19 +464,30 @@ def _spread(points: dict[str, Vec], pairs: list[tuple[str, str]], turn: float, c
     clear = 1.0
     for name in names:
         for a, b in pairs:
-            if name in (a, b) or _segment_distance3(points[name], points[a], points[b]) < 1e-6 * size:
+            if (
+                name in (a, b)
+                or _segment_distance3(points[name], points[a], points[b]) < 1e-6 * size
+            ):
                 continue
             (ax, ay), (bx, by), (px, py) = flat[a], flat[b], flat[name]
             vx, vy = bx - ax, by - ay
             length = vx * vx + vy * vy
-            t = 0.0 if length < 1e-12 else max(0.0, min(1.0, ((px - ax) * vx + (py - ay) * vy) / length))
-            clear = min(clear, math.dist((px, py), (ax + t * vx, ay + t * vy)) / diagonal)
+            t = (
+                0.0
+                if length < 1e-12
+                else max(0.0, min(1.0, ((px - ax) * vx + (py - ay) * vy) / length))
+            )
+            clear = min(
+                clear, math.dist((px, py), (ax + t * vx, ay + t * vy)) / diagonal
+            )
     sharpest = math.pi
     for name in names:
         ends = [b if a == name else a for a, b in pairs if name in (a, b)]
         for i, first in enumerate(ends):
             for second in ends[i + 1 :]:
-                u3, v3 = _sub(points[first], points[name]), _sub(points[second], points[name])
+                u3, v3 = _sub(points[first], points[name]), _sub(
+                    points[second], points[name]
+                )
                 if _norm(_cross(u3, v3)) < 1e-6 * _norm(u3) * _norm(v3):
                     continue  # the two lines are one line in space
                 u = (flat[first][0] - flat[name][0], flat[first][1] - flat[name][1])
@@ -400,7 +501,9 @@ def _spread(points: dict[str, Vec], pairs: list[tuple[str, str]], turn: float, c
     if corners:
         hull = _hull([flat[n] for n in corners if n in flat])
         outline = sum(
-            any(math.dist(flat[n], q) < 1e-6 * diagonal for q in hull) for n in corners if n in flat
+            any(math.dist(flat[n], q) < 1e-6 * diagonal for q in hull)
+            for n in corners
+            if n in flat
         ) / len(corners)
     return (
         min(1.0, apart / 0.12)
@@ -411,7 +514,9 @@ def _spread(points: dict[str, Vec], pairs: list[tuple[str, str]], turn: float, c
     )
 
 
-def _turn_for_view(figure: SolidFigure, points: dict[str, Vec], faces: list[list[str]]) -> dict[str, Vec]:
+def _turn_for_view(
+    figure: SolidFigure, points: dict[str, Vec], faces: list[list[str]]
+) -> dict[str, Vec]:
     """Turn a solid on a triangular base so no edge or point hides behind another.
 
     Boxes and solids on a four-sided base keep the textbook pose (AB in front, depth to the
@@ -421,7 +526,11 @@ def _turn_for_view(figure: SolidFigure, points: dict[str, Vec], faces: list[list
         return points
     edges, extra = _drawn_pairs(figure, points, faces)
     pairs = [tuple(sorted(key)) for key in edges] + extra
-    corners = [*figure.base_vertices, *figure.top_vertices, *([figure.apex] if figure.apex else [])]
+    corners = [
+        *figure.base_vertices,
+        *figure.top_vertices,
+        *([figure.apex] if figure.apex else []),
+    ]
     turns = [math.radians(d) for d in range(-180, 180, 15)]
     best = max(turns, key=lambda turn: _spread(points, pairs, turn, corners))  # type: ignore[arg-type]
     if abs(best) < 1e-9:
@@ -430,7 +539,11 @@ def _turn_for_view(figure: SolidFigure, points: dict[str, Vec], faces: list[list
     cx, cy = sum(p[0] for p in base) / 3, sum(p[1] for p in base) / 3
     c, s = math.cos(best), math.sin(best)
     return {
-        name: (cx + (p[0] - cx) * c - (p[1] - cy) * s, cy + (p[0] - cx) * s + (p[1] - cy) * c, p[2])
+        name: (
+            cx + (p[0] - cx) * c - (p[1] - cy) * s,
+            cy + (p[0] - cx) * s + (p[1] - cy) * c,
+            p[2],
+        )
         for name, p in points.items()
     }
 
@@ -442,10 +555,17 @@ def _build_for_view(figure: SolidFigure) -> tuple[dict[str, Vec], list[list[str]
     keeps lines apart: with the textbook 60° a diagonal can be drawn upright under the apex,
     so SB, SO and SD fall on one another. A triangle base is turned about the vertical.
     """
-    if figure.base not in ("rhombus", "parallelogram") or len(figure.base_vertices) != 4:
+    if (
+        figure.base not in ("rhombus", "parallelogram")
+        or len(figure.base_vertices) != 4
+    ):
         points, faces = build_solid(figure)
         return _turn_for_view(figure, points, faces), faces
-    corners = [*figure.base_vertices, *figure.top_vertices, *([figure.apex] if figure.apex else [])]
+    corners = [
+        *figure.base_vertices,
+        *figure.top_vertices,
+        *([figure.apex] if figure.apex else []),
+    ]
     best: tuple[float, dict[str, Vec], list[list[str]]] | None = None
     for rank, lean in enumerate(_LEANS):
         points, faces = build_solid(figure, lean)
@@ -464,7 +584,11 @@ def render_solid(figure: SolidFigure) -> Canvas:
     points, faces = _build_for_view(figure)
     visible = _visible_faces(points, faces)
     flat = {name: project(p) for name, p in points.items()}
-    fit = Fit([x for x, _ in flat.values()], [y for _, y in flat.values()], (150, 60, 650, 530))
+    fit = Fit(
+        [x for x, _ in flat.values()],
+        [y for _, y in flat.values()],
+        (150, 60, 650, 530),
+    )
     screen = {name: fit(*p) for name, p in flat.items()}
     canvas = Canvas()
     middle = _mean(list(points.values()))
@@ -477,28 +601,52 @@ def render_solid(figure: SolidFigure) -> Canvas:
             edges[key] = edges.get(key, False) or seen
     for key, seen in edges.items():
         a, b = sorted(key)
-        canvas.line(screen[a], screen[b], "solid" if seen else "dashed", f"edge_{a}{b}".replace("'", "p"))
+        canvas.line(
+            screen[a],
+            screen[b],
+            "solid" if seen else "dashed",
+            f"edge_{a}{b}".replace("'", "p"),
+        )
 
     def segment_style(a: str, b: str) -> str:
         pa, pb = points[a], points[b]
         mid = _mean([pa, pb])
         for face, seen in zip(faces, visible, strict=True):
             corners = [points[n] for n in face]
-            if _on_face(pa, corners) and _on_face(pb, corners) and _on_face(mid, corners):
+            if (
+                _on_face(pa, corners)
+                and _on_face(pb, corners)
+                and _on_face(mid, corners)
+            ):
                 if seen:
                     return "solid"
         return "dashed"
 
     _, extra = _drawn_pairs(figure, points, faces)
     for a, b in extra:
-        canvas.line(screen[a], screen[b], segment_style(a, b), f"seg_{a}{b}".replace("'", "p"))
+        canvas.line(
+            screen[a], screen[b], segment_style(a, b), f"seg_{a}{b}".replace("'", "p")
+        )
     drawn = {frozenset(key) for key in edges} | {frozenset(pair) for pair in extra}
-    for rank, (first, midpoint, second) in enumerate(_drawn_midpoints(figure, points, drawn)):
+    for rank, (first, midpoint, second) in enumerate(
+        _drawn_midpoints(figure, points, drawn)
+    ):
         # One stroke on both halves of the first midpoint's segment, two on the next, ...
         for end in (first, second):
-            canvas.equal_marks(screen[end], screen[midpoint], count=rank % 3 + 1, name=f"equal_{midpoint}".replace("'", "p"))
+            canvas.equal_marks(
+                screen[end],
+                screen[midpoint],
+                count=rank % 3 + 1,
+                name=f"equal_{midpoint}".replace("'", "p"),
+            )
     for vertex, first, second in _right_angles(figure, points):
-        canvas.right_angle(screen[vertex], screen[first], screen[second], size=10.0, name=f"right_{vertex}".replace("'", "p"))
+        canvas.right_angle(
+            screen[vertex],
+            screen[first],
+            screen[second],
+            size=10.0,
+            name=f"right_{vertex}".replace("'", "p"),
+        )
     for name, position in screen.items():
         canvas.point(name, *position, away=middle_screen)
     for vector in figure.vectors:
@@ -508,6 +656,11 @@ def render_solid(figure: SolidFigure) -> Canvas:
     for length in figure.lengths:
         ends = split_points(length.edge)
         if len(ends) == 2 and all(e in screen for e in ends):
-            canvas.edge_text(f"{fmt(length.value)} {figure.unit}", screen[ends[0]], screen[ends[1]], middle_screen)
+            canvas.edge_text(
+                f"{fmt(length.value)} {figure.unit}",
+                screen[ends[0]],
+                screen[ends[1]],
+                middle_screen,
+            )
     canvas.settle_labels()
     return canvas

@@ -38,7 +38,9 @@ class Anchor:
 def text_size(text: str) -> tuple[float, float]:
     """Approximate width and height of a label in the 18px textbook font."""
     # Brackets and spaces are wider than a dot in the textbook font: "A(2; 1; 1)" is ~72 px.
-    width = sum(_NARROW if ch in "'.,:;|" else 6.5 if ch in "() " else _CHAR for ch in text)
+    width = sum(
+        _NARROW if ch in "'.,:;|" else 6.5 if ch in "() " else _CHAR for ch in text
+    )
     return max(width, 8.0), _TEXT_HEIGHT
 
 
@@ -56,7 +58,11 @@ def _point_rect_distance(p: Point, r: Rect) -> float:
 def _point_segment_distance(p: Point, a: Point, b: Point) -> float:
     vx, vy = b[0] - a[0], b[1] - a[1]
     length = vx * vx + vy * vy
-    t = 0.0 if length < 1e-12 else max(0.0, min(1.0, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / length))
+    t = (
+        0.0
+        if length < 1e-12
+        else max(0.0, min(1.0, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / length))
+    )
     return math.dist(p, (a[0] + t * vx, a[1] + t * vy))
 
 
@@ -64,7 +70,12 @@ def _segment_hits_rect(a: Point, b: Point, r: Rect) -> bool:
     """Liang–Barsky: does the segment ab cross the rectangle?"""
     t0, t1 = 0.0, 1.0
     dx, dy = b[0] - a[0], b[1] - a[1]
-    for p, q in ((-dx, a[0] - r[0]), (dx, r[2] - a[0]), (-dy, a[1] - r[1]), (dy, r[3] - a[1])):
+    for p, q in (
+        (-dx, a[0] - r[0]),
+        (dx, r[2] - a[0]),
+        (-dy, a[1] - r[1]),
+        (dy, r[3] - a[1]),
+    ):
         if abs(p) < 1e-12:
             if q < 0:
                 return False
@@ -100,7 +111,9 @@ def _overlap(r: Rect, s: Rect, pad: float = 2.0) -> float:
 class _Field:
     """Strokes, dots and placed labels a new label must keep clear of."""
 
-    def __init__(self, strokes: Sequence[tuple[Point, Point]], dots: Sequence[Point]) -> None:
+    def __init__(
+        self, strokes: Sequence[tuple[Point, Point]], dots: Sequence[Point]
+    ) -> None:
         self.strokes = [(a, b) for a, b in strokes if math.dist(a, b) > 1e-6]
         self.dots = list(dots)
         self.placed: list[Rect] = []
@@ -138,7 +151,9 @@ def _angle_gap(a: Point, b: Point) -> float:
     return math.acos(max(-1.0, min(1.0, a[0] * b[0] + a[1] * b[1])))
 
 
-def _point_candidates(anchor: Anchor, size: tuple[float, float]) -> list[tuple[Point, float]]:
+def _point_candidates(
+    anchor: Anchor, size: tuple[float, float]
+) -> list[tuple[Point, float]]:
     prefer = _unit(anchor.prefer)
     w, h = size
     found: list[tuple[Point, float]] = []
@@ -147,13 +162,17 @@ def _point_candidates(anchor: Anchor, size: tuple[float, float]) -> list[tuple[P
             angle = step * math.pi / 12
             d = (math.cos(angle), math.sin(angle))
             # Push the box out until its nearest side is ``gap`` from the dot.
-            reach = gap + min(w / 2 / max(abs(d[0]), 1e-6), h / 2 / max(abs(d[1]), 1e-6))
+            reach = gap + min(
+                w / 2 / max(abs(d[0]), 1e-6), h / 2 / max(abs(d[1]), 1e-6)
+            )
             center = (anchor.at[0] + d[0] * reach, anchor.at[1] + d[1] * reach)
             found.append((center, 9.0 * _angle_gap(d, prefer) + 1.2 * (gap - 6.0)))
     return found
 
 
-def _edge_candidates(anchor: Anchor, size: tuple[float, float]) -> list[tuple[Point, float]]:
+def _edge_candidates(
+    anchor: Anchor, size: tuple[float, float]
+) -> list[tuple[Point, float]]:
     a, b = anchor.at, anchor.end or anchor.at
     along = _unit((b[0] - a[0], b[1] - a[1]))
     normal = (-along[1], along[0])
@@ -168,7 +187,10 @@ def _edge_candidates(anchor: Anchor, size: tuple[float, float]) -> list[tuple[Po
             base = (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
             for gap in (5.0, 9.0, 14.0):
                 reach = gap + half
-                center = (base[0] + side * normal[0] * reach, base[1] + side * normal[1] * reach)
+                center = (
+                    base[0] + side * normal[0] * reach,
+                    base[1] + side * normal[1] * reach,
+                )
                 shift = math.dist(base, middle)
                 found.append((center, side_cost + 0.35 * shift + 1.0 * (gap - 5.0)))
     return found
@@ -179,7 +201,15 @@ def _free_candidates(anchor: Anchor) -> list[tuple[Point, float]]:
     for radius in (5.0, 9.0, 14.0, 20.0):
         for step in range(12):
             angle = step * math.pi / 6
-            found.append(((anchor.at[0] + radius * math.cos(angle), anchor.at[1] + radius * math.sin(angle)), 1.6 * radius))
+            found.append(
+                (
+                    (
+                        anchor.at[0] + radius * math.cos(angle),
+                        anchor.at[1] + radius * math.sin(angle),
+                    ),
+                    1.6 * radius,
+                )
+            )
     return found
 
 
@@ -198,7 +228,9 @@ def settle(
     """
     field = _Field(strokes, dots)
     result: dict[str, Point] = {}
-    for label_id, text, anchor in sorted(labels, key=lambda item: _ORDER.get(item[2].kind, 3)):
+    for label_id, text, anchor in sorted(
+        labels, key=lambda item: _ORDER.get(item[2].kind, 3)
+    ):
         size = text_size(text)
         if anchor.kind == "fixed":
             result[label_id] = anchor.at

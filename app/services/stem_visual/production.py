@@ -208,22 +208,20 @@ class BoundArtifactStore:
             necessity=necessity,
             template_id=problem_data.visual_template
             or (
-
-                    "function_graph_v1"
-                    if problem_data.domain == "math.function_graph"
+                "function_graph_v1"
+                if problem_data.domain == "math.function_graph"
+                else (
+                    "variation_table_v1"
+                    if problem_data.domain == "math.variation_table"
                     else (
-                        "variation_table_v1"
-                        if problem_data.domain == "math.variation_table"
-                        else (
-                            "general_triangle_v1"
-                            if any(
-                                isinstance(c, AngleValueConstraint)
-                                for c in problem_data.constraints
-                            )
-                            else "right_triangle_two_legs_hypotenuse_v1"
+                        "general_triangle_v1"
+                        if any(
+                            isinstance(c, AngleValueConstraint)
+                            for c in problem_data.constraints
                         )
+                        else "right_triangle_two_legs_hypotenuse_v1"
                     )
-
+                )
             ),
             template_version="1",
             config_version=self.config_version,

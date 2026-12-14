@@ -53,7 +53,11 @@ CASES = {
         "points": {"A": (0.0, 0.0), "B": (6.0, 0.0), "M": (2.0, 0.0)},
         "vectors": {"AM", "AB"},
     },
-    "T10-C04-B10-L1": {"kind": "oxy", "points": {"A": (-2.0, 1.0), "B": (3.0, 4.0)}, "vectors": {"AB"}},
+    "T10-C04-B10-L1": {
+        "kind": "oxy",
+        "points": {"A": (-2.0, 1.0), "B": (3.0, 4.0)},
+        "vectors": {"AB"},
+    },
     "T10-C04-B10-L3": {"kind": "oxy", "vectors": {"AB", "AC"}},
     "T11-C06-B18-L1": {
         "kind": "oxy",
@@ -69,9 +73,17 @@ def _case(test_id: str):
 
 async def _figure(test_id: str):
     snapshot = _snapshot(_case(test_id)["request"], 1)
-    result = await StemVisualPipeline().run_pipeline(snapshot, policy=VisualPolicy.REQUIRED)
-    assert result.status == VisualStatus.SPEC_GENERATED, (result.reason, result.findings)
-    assert result.problem_data is not None and result.problem_data.domain == "math.figure_ir"
+    result = await StemVisualPipeline().run_pipeline(
+        snapshot, policy=VisualPolicy.REQUIRED
+    )
+    assert result.status == VisualStatus.SPEC_GENERATED, (
+        result.reason,
+        result.findings,
+    )
+    assert (
+        result.problem_data is not None
+        and result.problem_data.domain == "math.figure_ir"
+    )
     rendered = NativeSvgRenderer().render(result.spec)
     assert rendered.is_successful, rendered.detail_code
     reports = StrictTriangleSvgVerifier().verify_output(
@@ -95,7 +107,10 @@ async def test_coordinate_catalog_oracles(test_id: str):
     points = {p["name"]: _coordinates(p) for p in figure["points"]}
     for name, value in expected.get("points", {}).items():
         assert name in points, f"Point {name} missing from {points}"
-        assert all(math.isclose(a, b, abs_tol=1e-6) for a, b in zip(points[name], value, strict=True)), name
+        assert all(
+            math.isclose(a, b, abs_tol=1e-6)
+            for a, b in zip(points[name], value, strict=True)
+        ), name
     assert expected.get("vectors", set()) <= set(figure["vectors"])
 
 
@@ -105,7 +120,12 @@ async def test_projections_are_joined_to_their_points():
     points = {p["name"]: _coordinates(p) for p in figure["points"]}
     # A onto Ox, Oy and Oxy, B likewise: every foot is computed, none is invented.
     feet = {value for name, value in points.items() if name not in ("A", "B")}
-    assert {(3.0, 0.0, 0.0), (0.0, 0.0, 0.0), (3.0, 0.0, 0.0), (0.0, 4.0, 0.0)} <= feet | {(0.0, 0.0, 0.0)}
+    assert {
+        (3.0, 0.0, 0.0),
+        (0.0, 0.0, 0.0),
+        (3.0, 0.0, 0.0),
+        (0.0, 4.0, 0.0),
+    } <= feet | {(0.0, 0.0, 0.0)}
     assert (3.0, 0.0, 0.0) in feet and (0.0, 4.0, 0.0) in feet
     assert all(segment[0] in "AB" for segment in figure["segments"])
     ids = {element.id for element in result.spec.elements}
@@ -121,7 +141,9 @@ async def test_projections_are_joined_to_their_points():
         ("T12-C05-B16-L3", [(0.0, 0.0, 1.0, 0.0), (0.0, 1.0, 0.0, 0.0)]),
     ],
 )
-async def test_any_plane_equation_is_read(test_id: str, planes: list[tuple[float, ...]]):
+async def test_any_plane_equation_is_read(
+    test_id: str, planes: list[tuple[float, ...]]
+):
     kind, figure, _ = await _figure(test_id)
     assert kind == "oxyz"
     assert [(p["a"], p["b"], p["c"], p["d"]) for p in figure["planes"]] == planes
@@ -133,7 +155,9 @@ async def test_the_line_where_two_planes_meet_is_drawn():
     (line,) = figure["lines"]
     # The line lies in z = 2 and x + y = 4.
     for t in (0.0, 1.0):
-        x, y, z = (line[k] + t * line[d] for k, d in (("x0", "u"), ("y0", "v"), ("z0", "w")))
+        x, y, z = (
+            line[k] + t * line[d] for k, d in (("x0", "u"), ("y0", "v"), ("z0", "w"))
+        )
         assert math.isclose(z, 2.0) and math.isclose(x + y, 4.0)
 
 
@@ -141,7 +165,14 @@ async def test_the_line_where_two_planes_meet_is_drawn():
 async def test_lines_and_their_marked_parameters_are_read():
     _, figure, _ = await _figure("T12-C05-B15-L1")
     (line,) = figure["lines"]
-    assert (line["x0"], line["y0"], line["z0"], line["u"], line["v"], line["w"]) == (1, 0, 2, 2, 1, -1)
+    assert (line["x0"], line["y0"], line["z0"], line["u"], line["v"], line["w"]) == (
+        1,
+        0,
+        2,
+        2,
+        1,
+        -1,
+    )
     points = {p["name"]: _coordinates(p) for p in figure["points"]}
     assert points == {"M0": (1.0, 0.0, 2.0), "M1": (3.0, 1.0, 1.0)}
     _, both, _ = await _figure("T12-C05-B15-L3")

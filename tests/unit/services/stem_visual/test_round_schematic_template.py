@@ -39,4 +39,3 @@ async def test_round_diagrams_render_and_verify(stem, kind):
         snapshot, result.problem_data, result.requirement, result.spec, rendered
     )
     assert all(report.passed for report in reports), reports
-

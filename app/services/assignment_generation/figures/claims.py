@@ -42,7 +42,8 @@ _PERPENDICULAR = re.compile(
     rf"^{_PAIR}\s*(?:⊥|vuông\s+góc\s+(?:với\s+)?)\s*{_PAIR}$", re.IGNORECASE
 )
 _COLLINEAR = re.compile(
-    rf"^{_PAIR}\s*(?:cùng\s+phương|song\s+song|//|∥)\s*(?:với\s+)?{_PAIR}$", re.IGNORECASE
+    rf"^{_PAIR}\s*(?:cùng\s+phương|song\s+song|//|∥)\s*(?:với\s+)?{_PAIR}$",
+    re.IGNORECASE,
 )
 _SAME_DIRECTION = re.compile(
     rf"^{_PAIR}\s*(cùng|ngược)\s+hướng\s*(?:với\s+)?{_PAIR}$", re.IGNORECASE
@@ -60,12 +61,18 @@ def normalize_claim(text: str) -> str:
     text = re.sub(r"\\(?:left|right)\b", "", text)
     text = re.sub(r"\\[,;!: ]", " ", text)
     text = re.sub(
-        r"\\+(?:overrightarrow|vec)\s*\{\s*([A-Z]\d?'?)\s*([A-Z]\d?'?)\s*\}", r" vectơ \1\2 ", text
+        r"\\+(?:overrightarrow|vec)\s*\{\s*([A-Z]\d?'?)\s*([A-Z]\d?'?)\s*\}",
+        r" vectơ \1\2 ",
+        text,
     )
     text = re.sub(r"\\+(?:overrightarrow|vec)\s*\{\s*0\s*\}", " vectơ 0 ", text)
-    text = re.sub(r"\\+(?:overrightarrow|vec)\s*([A-Z]\d?)([A-Z]\d?)", r" vectơ \1\2 ", text)
     text = re.sub(
-        r"\\+[dt]?frac\s*\{\s*(\d+(?:[.,]\d+)?)\s*\}\s*\{\s*(\d+(?:[.,]\d+)?)\s*\}", r" \1/\2 ", text
+        r"\\+(?:overrightarrow|vec)\s*([A-Z]\d?)([A-Z]\d?)", r" vectơ \1\2 ", text
+    )
+    text = re.sub(
+        r"\\+[dt]?frac\s*\{\s*(\d+(?:[.,]\d+)?)\s*\}\s*\{\s*(\d+(?:[.,]\d+)?)\s*\}",
+        r" \1/\2 ",
+        text,
     )
     text = re.sub(r"\\+[dt]?frac\s*(\d)(\d)", r" \1/\2 ", text)
     text = text.replace("\\perp", "⊥").replace("\\parallel", "∥").replace("\\cdot", "·")
@@ -93,9 +100,17 @@ def judge_figure_claim(text: str, points: dict[str, Coordinates] | None) -> bool
     claim = normalize_claim(text)
     claim = re.sub(r"[\s.;]+$", "", claim)
     claim = _LEAD_IN.sub("", claim).strip()
-    if not claim or re.search(r"\b(?:và|hoặc|đồng\s+thời|nhưng)\b", claim, re.IGNORECASE):
+    if not claim or re.search(
+        r"\b(?:và|hoặc|đồng\s+thời|nhưng)\b", claim, re.IGNORECASE
+    ):
         return None
-    for judge in (_judge_point, _judge_vector_coordinates, _judge_relation, _judge_dot, _judge_equation):
+    for judge in (
+        _judge_point,
+        _judge_vector_coordinates,
+        _judge_relation,
+        _judge_dot,
+        _judge_equation,
+    ):
         verdict = judge(claim, points)
         if verdict is not None:
             return verdict
@@ -131,14 +146,21 @@ def _vector(points: dict[str, Coordinates], start: str, end: str) -> Coordinates
 
 def _close(first: Coordinates, second: Coordinates) -> bool:
     return len(first) == len(second) and all(
-        abs(a - b) <= 1e-6 * max(1.0, abs(b)) for a, b in zip(first, second, strict=True)
+        abs(a - b) <= 1e-6 * max(1.0, abs(b))
+        for a, b in zip(first, second, strict=True)
     )
 
 
 def _cross_zero(u: Coordinates, w: Coordinates) -> bool:
     if len(u) == 2:
-        return abs(u[0] * w[1] - u[1] * w[0]) <= 1e-6 * max(1.0, math.hypot(*u) * math.hypot(*w))
-    cross = (u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0])
+        return abs(u[0] * w[1] - u[1] * w[0]) <= 1e-6 * max(
+            1.0, math.hypot(*u) * math.hypot(*w)
+        )
+    cross = (
+        u[1] * w[2] - u[2] * w[1],
+        u[2] * w[0] - u[0] * w[2],
+        u[0] * w[1] - u[1] * w[0],
+    )
     return math.hypot(*cross) <= 1e-6 * max(1.0, math.hypot(*u) * math.hypot(*w))
 
 
@@ -155,7 +177,9 @@ def _judge_point(claim: str, points: dict[str, Coordinates]) -> bool | None:
     return None if stated is None else _close(stated, expected)
 
 
-def _judge_vector_coordinates(claim: str, points: dict[str, Coordinates]) -> bool | None:
+def _judge_vector_coordinates(
+    claim: str, points: dict[str, Coordinates]
+) -> bool | None:
     match = _VECTOR_COORD.match(claim)
     if not match:
         return None
@@ -167,7 +191,11 @@ def _judge_vector_coordinates(claim: str, points: dict[str, Coordinates]) -> boo
 
 
 def _judge_relation(claim: str, points: dict[str, Coordinates]) -> bool | None:
-    for pattern, kind in ((_PERPENDICULAR, "perp"), (_COLLINEAR, "collinear"), (_SAME_DIRECTION, "direction")):
+    for pattern, kind in (
+        (_PERPENDICULAR, "perp"),
+        (_COLLINEAR, "collinear"),
+        (_SAME_DIRECTION, "direction"),
+    ):
         match = pattern.match(claim)
         if not match:
             continue
@@ -178,11 +206,15 @@ def _judge_relation(claim: str, points: dict[str, Coordinates]) -> bool | None:
         if u is None or w is None or math.hypot(*u) < 1e-12 or math.hypot(*w) < 1e-12:
             return None
         if kind == "perp":
-            return abs(_dot_product(u, w)) <= 1e-6 * max(1.0, math.hypot(*u) * math.hypot(*w))
+            return abs(_dot_product(u, w)) <= 1e-6 * max(
+                1.0, math.hypot(*u) * math.hypot(*w)
+            )
         if kind == "collinear":
             return _cross_zero(u, w)
         dot = _dot_product(u, w)
-        return _cross_zero(u, w) and (dot > 0 if sense and sense.lower() == "cùng" else dot < 0)
+        return _cross_zero(u, w) and (
+            dot > 0 if sense and sense.lower() == "cùng" else dot < 0
+        )
     return None
 
 
@@ -224,7 +256,11 @@ def _combination(side: str, points: dict[str, Coordinates]) -> Coordinates | Non
                 return None
             vector = found
         scaled = tuple(sign * coefficient * value for value in vector)
-        total = scaled if total is None else tuple(a + b for a, b in zip(total, scaled, strict=True))
+        total = (
+            scaled
+            if total is None
+            else tuple(a + b for a, b in zip(total, scaled, strict=True))
+        )
         position, first = term.end(), False
         if side[position:].strip() == "":
             break

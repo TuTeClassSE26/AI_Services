@@ -58,10 +58,18 @@ async def test_box_diagonal_and_primed_height_are_preserved():
     )
     assert result.status == VisualStatus.SPEC_GENERATED
     solid = json.loads(result.problem_data.figure_ir)["solid"]
-    assert {item["edge"]: item["value"] for item in solid["lengths"]} == {"AB": 3.0, "BC": 4.0, "AA'": 5.0}
+    assert {item["edge"]: item["value"] for item in solid["lengths"]} == {
+        "AB": 3.0,
+        "BC": 4.0,
+        "AA'": 5.0,
+    }
     assert solid["unit"] == "" and "AC" in solid["segments"]
     elements = {element.id: element for element in result.spec.elements}
-    labels = {element.text.strip() for element in result.spec.elements if element.id.startswith("lbl_dim")}
+    labels = {
+        element.text.strip()
+        for element in result.spec.elements
+        if element.id.startswith("lbl_dim")
+    }
     assert labels == {"3", "4", "5"}
     assert "curve_seg_AC" in elements
     assert elements["p_A"].x == pytest.approx(elements["p_Ap"].x, abs=0.02)

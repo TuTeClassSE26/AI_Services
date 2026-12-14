@@ -27,7 +27,9 @@ class NativeSvgRenderer:
             return baseline
         return self._apply_sgk_style(baseline, spec)
 
-    def _apply_sgk_style(self, baseline: RenderResult, spec: VisualSpec) -> RenderResult:
+    def _apply_sgk_style(
+        self, baseline: RenderResult, spec: VisualSpec
+    ) -> RenderResult:
         """Black 1.5 strokes, 18px Latin Modern labels, white background."""
         root = ET.fromstring(baseline.output_bytes)
         root.set("style", "background-color: #ffffff")

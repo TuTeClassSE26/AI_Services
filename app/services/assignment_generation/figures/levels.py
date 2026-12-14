@@ -36,13 +36,29 @@ _M, _H, _VH = Difficulty.MEDIUM, Difficulty.HARD, Difficulty.VERY_HARD
 
 _TARGETS: dict[str, dict[Difficulty, LevelTarget]] = {
     # Plane constructions: sentences of the construction, advanced element kinds.
-    "plane_geometry": {_M: LevelTarget(3, 1), _H: LevelTarget(4, 2), _VH: LevelTarget(5, 3)},
+    "plane_geometry": {
+        _M: LevelTarget(3, 1),
+        _H: LevelTarget(4, 2),
+        _VH: LevelTarget(5, 3),
+    },
     # Pyramids and prisms: auxiliary points, joined segments, sections.
-    "solid_geometry": {_M: LevelTarget(1, 1), _H: LevelTarget(2, 2), _VH: LevelTarget(3, 3)},
+    "solid_geometry": {
+        _M: LevelTarget(1, 1),
+        _H: LevelTarget(2, 2),
+        _VH: LevelTarget(3, 3),
+    },
     # Oxy: points, lines, circles, conics, polygons, vectors.
-    "coordinate_plane": {_M: LevelTarget(3, 1), _H: LevelTarget(5, 2), _VH: LevelTarget(6, 3)},
+    "coordinate_plane": {
+        _M: LevelTarget(3, 1),
+        _H: LevelTarget(5, 2),
+        _VH: LevelTarget(6, 3),
+    },
     # Oxyz: points, planes, lines, spheres, polygons, vectors.
-    "coordinate_space": {_M: LevelTarget(3, 1), _H: LevelTarget(4, 2), _VH: LevelTarget(5, 3)},
+    "coordinate_space": {
+        _M: LevelTarget(3, 1),
+        _H: LevelTarget(4, 2),
+        _VH: LevelTarget(5, 3),
+    },
     # Round solids: solids in the object (a composite from "Vận dụng" on).
     "round_solid": {_H: LevelTarget(2, 1), _VH: LevelTarget(2, 2)},
 }
@@ -66,7 +82,9 @@ ELEMENT_HINTS: dict[str, str] = {
 }
 
 
-def level_target(family: str, difficulty: Difficulty, grade: int | None = None) -> LevelTarget | None:
+def level_target(
+    family: str, difficulty: Difficulty, grade: int | None = None
+) -> LevelTarget | None:
     """The construction a figure of ``family`` needs at ``difficulty`` for ``grade``.
 
     Args:
@@ -84,11 +102,14 @@ def level_target(family: str, difficulty: Difficulty, grade: int | None = None) 
     if not relief:
         return target
     return LevelTarget(
-        max(1, target.steps - relief), max(1 if target.kinds else 0, target.kinds - relief)
+        max(1, target.steps - relief),
+        max(1 if target.kinds else 0, target.kinds - relief),
     )
 
 
-def figure_level_rule(family: str, difficulty: Difficulty, grade: int | None = None) -> str:
+def figure_level_rule(
+    family: str, difficulty: Difficulty, grade: int | None = None
+) -> str:
     """Prompt line: how much the figure must contain at this level ("" when nothing).
 
     Args:
@@ -143,7 +164,9 @@ _KIND_RULES: dict[QuestionKind, dict[Difficulty, str]] = {
 }
 
 
-def question_level_rule(kind: QuestionKind, difficulty: Difficulty, grade: int | None = None) -> str:
+def question_level_rule(
+    kind: QuestionKind, difficulty: Difficulty, grade: int | None = None
+) -> str:
     """Prompt line: what a hard item of this kind looks like for this grade ("" below Vận dụng).
 
     Args:

@@ -40,7 +40,11 @@ _STACKS: dict[str, tuple[tuple[str, str], ...]] = {
     "cylinder_cone": (("cone", "up"), ("cylinder", "up")),
     "funnel": (("cylinder", "up"), ("cone", "down")),
     "cone_hemisphere": (("hemisphere", "up"), ("cone", "down")),
-    "cylinder_hemispheres": (("hemisphere", "up"), ("cylinder", "up"), ("hemisphere", "down")),
+    "cylinder_hemispheres": (
+        ("hemisphere", "up"),
+        ("cylinder", "up"),
+        ("hemisphere", "down"),
+    ),
     "cylinder_ring": (("cylinder", "up"),),
     "cylinder_cone_ring": (("cone", "up"), ("cylinder", "up")),
     "funnel_ring": (("cylinder", "up"), ("cone", "down")),
@@ -63,13 +67,19 @@ def parse_round_evidence(stem: str) -> ParsedFigureIREvidence:
         return ParsedFigureIREvidence()
     kind = round_composite_kind(text)
     if kind == "unsupported":
-        return ParsedFigureIREvidence(reason="Composite round solid has a part no drawing supports")
+        return ParsedFigureIREvidence(
+            reason="Composite round solid has a part no drawing supports"
+        )
     if kind is None:
         kind = next((name for name, pattern in _SINGLE if pattern.search(text)), None)
     if kind is None:
         return ParsedFigureIREvidence()
     figure = _figure(kind, dict(round_dimensions(text)))
-    return evidence_from_ir(FigureIR(kind="round", round=figure), "round_v2") if figure else ParsedFigureIREvidence()
+    return (
+        evidence_from_ir(FigureIR(kind="round", round=figure), "round_v2")
+        if figure
+        else ParsedFigureIREvidence()
+    )
 
 
 def _value(dims: dict[str, str], key: str) -> float | None:
@@ -94,7 +104,12 @@ def _segment(solid: str, apex: str, dims: dict[str, str]) -> RoundSegment:
 
 
 def _ring(dims: dict[str, str]) -> RoundSegment:
-    return RoundSegment(kind="ring", r=_value(dims, "ring.r_out"), r2=_value(dims, "ring.r_in"), h=_value(dims, "ring.h"))
+    return RoundSegment(
+        kind="ring",
+        r=_value(dims, "ring.r_out"),
+        r2=_value(dims, "ring.r_in"),
+        h=_value(dims, "ring.h"),
+    )
 
 
 def _body(kind: str, dims: dict[str, str]) -> RoundBody | None:
@@ -127,8 +142,19 @@ def _body(kind: str, dims: dict[str, str]) -> RoundBody | None:
                 )
             )
     if band:
-        on = next(index for index, segment in enumerate(segments) if segment.kind == "cylinder")
-        collars.append(RoundCollar(kind="band", on=on, from_top=_value(dims, "band.gap"), h=_value(dims, "band.h")))
+        on = next(
+            index
+            for index, segment in enumerate(segments)
+            if segment.kind == "cylinder"
+        )
+        collars.append(
+            RoundCollar(
+                kind="band",
+                on=on,
+                from_top=_value(dims, "band.gap"),
+                h=_value(dims, "band.h"),
+            )
+        )
     return RoundBody(segments=segments, collars=collars)
 
 
@@ -153,12 +179,27 @@ def _figure(kind: str, dims: dict[str, str]) -> RoundFigure | None:
         first = RoundBody(segments=[_segment(source, "up", _own(dims, source))])
         second = RoundBody(
             segments=[_segment(target, "up", _own(dims, target))],
-            collars=[RoundCollar(kind="ring", on=0, from_top=0.0, h=_value(dims, "ring.h"), r_out=_value(dims, "ring.r_out"))]
-            if ring
-            else [],
+            collars=(
+                [
+                    RoundCollar(
+                        kind="ring",
+                        on=0,
+                        from_top=0.0,
+                        h=_value(dims, "ring.h"),
+                        r_out=_value(dims, "ring.r_out"),
+                    )
+                ]
+                if ring
+                else []
+            ),
         )
-        return RoundFigure(arrangement="side_by_side", bodies=[first, second], arrow=True, unit=unit)
-    if kind not in ROUND_KIND_PARTS and kind.removesuffix("_band").removesuffix("_above") not in _STACKS:
+        return RoundFigure(
+            arrangement="side_by_side", bodies=[first, second], arrow=True, unit=unit
+        )
+    if (
+        kind not in ROUND_KIND_PARTS
+        and kind.removesuffix("_band").removesuffix("_above") not in _STACKS
+    ):
         return None
     body = _body(kind, dims)
     return RoundFigure(bodies=[body], unit=unit) if body else None
@@ -167,4 +208,8 @@ def _figure(kind: str, dims: dict[str, str]) -> RoundFigure | None:
 def _own(dims: dict[str, str], solid: str) -> dict[str, str]:
     """The lengths of one of two recast solids (each solid names its own)."""
     prefix = "sphere" if solid == "hemisphere" else solid
-    return {key: value for key, value in dims.items() if key.startswith(f"{prefix}.") or key.startswith(f"{solid}.")}
+    return {
+        key: value
+        for key, value in dims.items()
+        if key.startswith(f"{prefix}.") or key.startswith(f"{solid}.")
+    }

@@ -112,7 +112,10 @@ def _coordinate_complexity(figure: OxyFigure | OxyzFigure) -> FigureComplexity:
         ("đường thẳng", len(figure.lines)),
     ]
     if isinstance(figure, OxyFigure):
-        groups += [("đường tròn", len(figure.circles)), ("đường conic", len(figure.conics))]
+        groups += [
+            ("đường tròn", len(figure.circles)),
+            ("đường conic", len(figure.conics)),
+        ]
     else:
         groups += [("mặt phẳng", len(figure.planes)), ("mặt cầu", len(figure.spheres))]
     kinds = tuple(name for name, count in groups if count)

@@ -127,7 +127,9 @@ _PRISM_HARD_EXAMPLE = (
     "H là hình chiếu vuông góc của A trên A'M."
 )
 _COORDINATE_EXAMPLE = "Trong mặt phẳng Oxy, cho các điểm A(1; 2), B(4; 6), C(5; 1)."
-_SPACE_EXAMPLE = "Trong không gian Oxyz, cho các điểm A(1; 0; 2), B(0; 3; 1), C(2; 1; 0)."
+_SPACE_EXAMPLE = (
+    "Trong không gian Oxyz, cho các điểm A(1; 0; 2), B(0; 3; 1), C(2; 1; 0)."
+)
 _SPACE_HARD_EXAMPLE = (
     "Trong không gian Oxyz, cho tam giác ABC có A(1; 0; 2), B(0; 3; 1), C(2; 1; 0), "
     "điểm D(3; 2; 4) và mặt phẳng (P): x + y + z - 6 = 0."
@@ -145,7 +147,9 @@ _SPHERE_PLANE_EXAMPLE = (
     "Trong không gian Oxyz, cho mặt cầu (S) tâm I(1; 2; 2) bán kính 3 "
     "và mặt phẳng (P): 2x + y - 2z + 9 = 0."
 )
-_AREA_EXAMPLE = "Hình phẳng giới hạn bởi parabol y = x^2 và đường thẳng y = x + 2 được tô đậm."
+_AREA_EXAMPLE = (
+    "Hình phẳng giới hạn bởi parabol y = x^2 và đường thẳng y = x + 2 được tô đậm."
+)
 _REGION_EXAMPLE = "Cho miền nghiệm của bất phương trình x + 2y ≤ 4."
 _VARIATION_EXAMPLE = "Cho hàm số y = x^2 - 2x + 1 có bảng biến thiên."
 
@@ -247,6 +251,7 @@ def hard_variant(example: str) -> str:
         The richer configuration a hard slot starts from.
     """
     return _HARD_VARIANTS.get(example, example)
+
 
 FIGURE_FAMILIES: dict[str, FigureFamily] = {
     family.name: family
@@ -392,7 +397,10 @@ _PLANE_EXAMPLE_RULES: tuple[tuple[str, str], ...] = (
         _RIGHT_TRIANGLE_EXAMPLE,
     ),
     (r"dong\s+dang|thales|ta-?let|song\s+song|phan\s+giac", _SIMILAR_EXAMPLE),
-    (r"binh\s+hanh|chu\s+nhat|hinh\s+thoi|hinh\s+vuong|thang|tu\s+giac", _QUADRILATERAL_EXAMPLE),
+    (
+        r"binh\s+hanh|chu\s+nhat|hinh\s+thoi|hinh\s+vuong|thang|tu\s+giac",
+        _QUADRILATERAL_EXAMPLE,
+    ),
 )
 
 
@@ -424,18 +432,24 @@ def _matching_examples(family: FigureFamily, topic: str) -> list[str]:
     if family.name == "round_solid":
         order = [
             example
-            for pattern, example in zip((r"tru", r"non", r"cau"), family.examples, strict=True)
+            for pattern, example in zip(
+                (r"tru", r"non", r"cau"), family.examples, strict=True
+            )
             if re.search(pattern, folded)
         ]
         return order or list(family.examples)
     if family.name == "venn_diagram":
-        return [family.examples[1] if re.search(r"3\s+tap|ba\s+tap", folded) else family.example]
+        return [
+            (
+                family.examples[1]
+                if re.search(r"3\s+tap|ba\s+tap", folded)
+                else family.example
+            )
+        ]
     rules = (
         _PLANE_EXAMPLE_RULES
         if family.name == "plane_geometry"
-        else _GRAPH_EXAMPLE_RULES
-        if family.name == "function_graph"
-        else ()
+        else _GRAPH_EXAMPLE_RULES if family.name == "function_graph" else ()
     )
     matched: list[str] = []
     for pattern, example in rules:
@@ -446,7 +460,6 @@ def _matching_examples(family: FigureFamily, topic: str) -> list[str]:
         # chapter of its own, so start from a triangle or quadrilateral figure instead.
         return list(_PLANE_NO_CIRCLE_EXAMPLES)
     return matched or [family.example]
-
 
 
 def example_topic(topic: str, chapter: str | None) -> str:
@@ -506,7 +519,8 @@ def pick_example(
         if forbid is not None and forbid(harder):
             harder = (
                 _RIGHT_TRIANGLE_HARD_NO_CIRCLE
-                if example == _RIGHT_TRIANGLE_EXAMPLE and not forbid(_RIGHT_TRIANGLE_HARD_NO_CIRCLE)
+                if example == _RIGHT_TRIANGLE_EXAMPLE
+                and not forbid(_RIGHT_TRIANGLE_HARD_NO_CIRCLE)
                 else example
             )
         return harder
@@ -527,8 +541,8 @@ _ROUND_COMPOSITES: tuple[tuple[str, str], ...] = (
 def _matching_composites(topic: str) -> list[str]:
     """Composite round solids, those whose solids the topic names first."""
     folded = fold(topic)
-    matched = [example for pattern, example in _ROUND_COMPOSITES if re.search(pattern, folded)]
+    matched = [
+        example for pattern, example in _ROUND_COMPOSITES if re.search(pattern, folded)
+    ]
     rest = [example for _, example in _ROUND_COMPOSITES if example not in matched]
     return matched + rest
-
-

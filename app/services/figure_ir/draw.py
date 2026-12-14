@@ -41,9 +41,14 @@ class Canvas:
         self._used.add(candidate)
         return candidate
 
-    def path(self, points: Sequence[Point], style: str = "solid", name: str = "curve") -> None:
+    def path(
+        self, points: Sequence[Point], style: str = "solid", name: str = "curve"
+    ) -> None:
         """A polyline (at least two distinct points, clamped to the canvas)."""
-        clean = [(round(_clamp(x, 2, WIDTH - 2), 2), round(_clamp(y, 2, HEIGHT - 2), 2)) for x, y in points]
+        clean = [
+            (round(_clamp(x, 2, WIDTH - 2), 2), round(_clamp(y, 2, HEIGHT - 2), 2))
+            for x, y in points
+        ]
         deduped = [p for i, p in enumerate(clean) if i == 0 or p != clean[i - 1]]
         if len(deduped) < 2 or _length(deduped) < 0.5:
             return
@@ -59,12 +64,20 @@ class Canvas:
                     )
                 )
 
-    def line(self, p: Point, q: Point, style: str = "solid", name: str = "line") -> None:
+    def line(
+        self, p: Point, q: Point, style: str = "solid", name: str = "line"
+    ) -> None:
         """A straight segment."""
         self.path((p, q), style, name)
 
     def text(
-        self, text: str, x: float, y: float, name: str = "lbl", fixed: bool = False, beside: Point | None = None
+        self,
+        text: str,
+        x: float,
+        y: float,
+        name: str = "lbl",
+        fixed: bool = False,
+        beside: Point | None = None,
     ) -> None:
         """A free label (``fixed``: it keeps its place when labels are settled).
 
@@ -74,12 +87,16 @@ class Canvas:
         label_id = self._unique(f"lbl_{name}")
         x, y = round(_clamp(x, 14, WIDTH - 14), 2), round(_clamp(y, 12, HEIGHT - 10), 2)
         if beside is not None:
-            self.anchors[label_id] = Anchor("point", beside, prefer=(x - beside[0], y - beside[1]))
+            self.anchors[label_id] = Anchor(
+                "point", beside, prefer=(x - beside[0], y - beside[1])
+            )
         else:
             self.anchors[label_id] = Anchor("fixed" if fixed else "free", (x, y))
         self.elements.append(LabelElement(id=label_id, text=text, x=x, y=y))
 
-    def edge_text(self, text: str, p: Point, q: Point, away: Point, name: str = "dim") -> None:
+    def edge_text(
+        self, text: str, p: Point, q: Point, away: Point, name: str = "dim"
+    ) -> None:
         """A length written beside the middle of the segment pq, on the side away from ``away``."""
         mx, my = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
         label_id = self._unique(f"lbl_{name}")
@@ -96,7 +113,13 @@ class Canvas:
         )
 
     def point(
-        self, name: str, x: float, y: float, away: Point | None = None, dot: bool = True, caption: str | None = None
+        self,
+        name: str,
+        x: float,
+        y: float,
+        away: Point | None = None,
+        dot: bool = True,
+        caption: str | None = None,
     ) -> None:
         """A named point; its name (or ``caption``, e.g. "A(2; 1; 1)") is written on the side
         facing away from ``away``."""
@@ -105,7 +128,9 @@ class Canvas:
         x, y = round(_clamp(x, 6, WIDTH - 6), 2), round(_clamp(y, 6, HEIGHT - 6), 2)
         self.points[name] = (x, y)
         self.elements.append(
-            PointElement(id=point_id(name), x=x, y=y, label=None, visible=dot, bindings=(name,))
+            PointElement(
+                id=point_id(name), x=x, y=y, label=None, visible=dot, bindings=(name,)
+            )
         )
         dx, dy = (x - away[0], y - away[1]) if away else (1.0, -1.0)
         norm = math.hypot(dx, dy) or 1.0
@@ -123,7 +148,11 @@ class Canvas:
 
     def drop_ticks_near_points(self, distance: float = 14.0) -> None:
         """Remove axis numbers written where a named point (or its name) sits."""
-        spots = [(e.x, e.y) for e in self.elements if isinstance(e, LabelElement) and e.id.startswith("pt_")]
+        spots = [
+            (e.x, e.y)
+            for e in self.elements
+            if isinstance(e, LabelElement) and e.id.startswith("pt_")
+        ]
         spots += list(self.points.values())
         self.elements = [
             e
@@ -139,12 +168,16 @@ class Canvas:
         """Move every label to the free spot nearest where it belongs (see ``labels.settle``)."""
         strokes: list[tuple[Point, Point]] = []
         dots: list[Point] = []
-        positions = {e.id: (e.x, e.y) for e in self.elements if isinstance(e, PointElement)}
+        positions = {
+            e.id: (e.x, e.y) for e in self.elements if isinstance(e, PointElement)
+        }
         for element in self.elements:
             if isinstance(element, PolylineElement):
                 strokes += list(zip(element.points, element.points[1:], strict=False))
             elif isinstance(element, SegmentElement):
-                ends = positions.get(element.from_point), positions.get(element.to_point)
+                ends = positions.get(element.from_point), positions.get(
+                    element.to_point
+                )
                 if ends[0] and ends[1]:
                     strokes.append((ends[0], ends[1]))
             elif isinstance(element, PointElement) and element.visible:
@@ -156,14 +189,16 @@ class Canvas:
         ]
         placed = settle(labels, strokes, dots)
         self.elements = [
-            e.model_copy(
-                update={
-                    "x": round(_clamp(placed[e.id][0], 10, WIDTH - 10), 2),
-                    "y": round(_clamp(placed[e.id][1], 10, HEIGHT - 8), 2),
-                }
+            (
+                e.model_copy(
+                    update={
+                        "x": round(_clamp(placed[e.id][0], 10, WIDTH - 10), 2),
+                        "y": round(_clamp(placed[e.id][1], 10, HEIGHT - 8), 2),
+                    }
+                )
+                if isinstance(e, LabelElement) and e.id in placed
+                else e
             )
-            if isinstance(e, LabelElement) and e.id in placed
-            else e
             for e in self.elements
         ]
 
@@ -179,7 +214,14 @@ class Canvas:
             )
         )
 
-    def right_angle(self, at: Point, first: Point, second: Point, size: float = 11.0, name: str = "right") -> None:
+    def right_angle(
+        self,
+        at: Point,
+        first: Point,
+        second: Point,
+        size: float = 11.0,
+        name: str = "right",
+    ) -> None:
         """A right-angle mark at ``at`` between the directions to ``first`` and ``second``.
 
         The mark follows the drawn arms, so in an oblique view it is the projected square.
@@ -193,11 +235,23 @@ class Canvas:
             arms.append((dx / length * size, dy / length * size))
         (ux, uy), (vx, vy) = arms
         self.path(
-            [(at[0] + ux, at[1] + uy), (at[0] + ux + vx, at[1] + uy + vy), (at[0] + vx, at[1] + vy)],
+            [
+                (at[0] + ux, at[1] + uy),
+                (at[0] + ux + vx, at[1] + uy + vy),
+                (at[0] + vx, at[1] + vy),
+            ],
             name=name,
         )
 
-    def equal_marks(self, p: Point, q: Point, count: int = 1, size: float = 6.0, gap: float = 4.0, name: str = "equal") -> None:
+    def equal_marks(
+        self,
+        p: Point,
+        q: Point,
+        count: int = 1,
+        size: float = 6.0,
+        gap: float = 4.0,
+        name: str = "equal",
+    ) -> None:
         """Short strokes across the middle of pq: segments with the same number of strokes are equal."""
         dx, dy = q[0] - p[0], q[1] - p[1]
         length = math.hypot(dx, dy)
@@ -219,9 +273,18 @@ class Canvas:
         self.line(p, q, name=name)
         angle = math.atan2(q[1] - p[1], q[0] - p[0])
         for turn in (2.6, -2.6):
-            self.line(q, (q[0] + 12 * math.cos(angle + turn), q[1] + 12 * math.sin(angle + turn)), name=name)
+            self.line(
+                q,
+                (
+                    q[0] + 12 * math.cos(angle + turn),
+                    q[1] + 12 * math.sin(angle + turn),
+                ),
+                name=name,
+            )
 
-    def hatch(self, outline: Sequence[Point], spacing: float = 9.0, name: str = "hatch") -> None:
+    def hatch(
+        self, outline: Sequence[Point], spacing: float = 9.0, name: str = "hatch"
+    ) -> None:
         """Diagonal hatching inside a polygon (how textbooks shade a region)."""
         if len(outline) < 3:
             return
@@ -231,7 +294,9 @@ class Canvas:
         while c < stop:
             # Line x - y = c: intersect with each polygon edge.
             crossings: list[Point] = []
-            for (x1, y1), (x2, y2) in zip(outline, [*outline[1:], outline[0]], strict=True):
+            for (x1, y1), (x2, y2) in zip(
+                outline, [*outline[1:], outline[0]], strict=True
+            ):
                 f1, f2 = x1 - y1 - c, x2 - y2 - c
                 if (f1 <= 0 < f2) or (f2 <= 0 < f1):
                     t = f1 / (f1 - f2)
@@ -243,10 +308,21 @@ class Canvas:
             c += spacing
 
 
-def ellipse(cx: float, cy: float, rx: float, ry: float, start: float = 0.0, stop: float = 2 * math.pi, steps: int = 48) -> list[Point]:
+def ellipse(
+    cx: float,
+    cy: float,
+    rx: float,
+    ry: float,
+    start: float = 0.0,
+    stop: float = 2 * math.pi,
+    steps: int = 48,
+) -> list[Point]:
     """Points of an ellipse arc (angles measured with y downward: 0..π is the front half)."""
     return [
-        (cx + rx * math.cos(start + (stop - start) * i / steps), cy + ry * math.sin(start + (stop - start) * i / steps))
+        (
+            cx + rx * math.cos(start + (stop - start) * i / steps),
+            cy + ry * math.sin(start + (stop - start) * i / steps),
+        )
         for i in range(steps + 1)
     ]
 
@@ -254,7 +330,12 @@ def ellipse(cx: float, cy: float, rx: float, ry: float, start: float = 0.0, stop
 class Fit:
     """Maps world coordinates (y up) into the canvas box, keeping proportions."""
 
-    def __init__(self, xs: Iterable[float], ys: Iterable[float], box: tuple[float, float, float, float] = (LEFT, TOP, RIGHT, BOTTOM)) -> None:
+    def __init__(
+        self,
+        xs: Iterable[float],
+        ys: Iterable[float],
+        box: tuple[float, float, float, float] = (LEFT, TOP, RIGHT, BOTTOM),
+    ) -> None:
         xs, ys = list(xs), list(ys)
         self.x0, self.x1 = min(xs), max(xs)
         self.y0, self.y1 = min(ys), max(ys)
@@ -267,7 +348,10 @@ class Fit:
 
     def __call__(self, x: float, y: float) -> Point:
         """__call__."""
-        return (self.ox + (x - self.x0) * self.scale, self.oy + (self.y1 - y) * self.scale)
+        return (
+            self.ox + (x - self.x0) * self.scale,
+            self.oy + (self.y1 - y) * self.scale,
+        )
 
 
 def _clamp(value: float, low: float, high: float) -> float:

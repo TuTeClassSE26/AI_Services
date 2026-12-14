@@ -90,7 +90,10 @@ def is_multi_step_construction(stem: str) -> bool:
     )
 
     evidence = parse_plane_construction_evidence(stem)
-    return evidence.match_status == TemplateMatchStatus.SUPPORTED and len(evidence.statements) >= 2
+    return (
+        evidence.match_status == TemplateMatchStatus.SUPPORTED
+        and len(evidence.statements) >= 2
+    )
 
 
 class DefaultNeedAssessor(NeedAssessorProtocol):
@@ -227,7 +230,11 @@ class DefaultNeedAssessor(NeedAssessorProtocol):
         # Geometry alone does not make a figure necessary under AUTO policy, but a
         # multi-step construction (tangents, altitudes, intersections...) is hard to
         # follow without one: offer an optional figure the teacher may keep or remove.
-        if policy == VisualPolicy.AUTO and not has_figure_ref and is_multi_step_construction(stem):
+        if (
+            policy == VisualPolicy.AUTO
+            and not has_figure_ref
+            and is_multi_step_construction(stem)
+        ):
             return NeedAssessmentResult(
                 status=VisualStatus.PENDING,
                 is_required=False,

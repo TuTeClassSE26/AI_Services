@@ -446,7 +446,9 @@ async def test_rubric_generator_flexible_weight_scoring_and_prompt_metadata(
     assert [cp.max_score for cp in cps] == expected_scores
     assert round(sum(cp.max_score for cp in cps), 2) == max_score
     assert abs(sum(cp.relative_weight or 0.0 for cp in cps) - 1.0) <= 1e-5
-    messages = mock_llm_client.create_structured_completion.await_args.kwargs["messages"]
+    messages = mock_llm_client.create_structured_completion.await_args.kwargs[
+        "messages"
+    ]
     assert "Vật lý lớp 9" in messages[0]["content"]
     assert "Trung học Cơ sở" in messages[0]["content"]
     assert f"{max_score:g} điểm" not in messages[1]["content"]
@@ -521,7 +523,10 @@ async def test_partial_credit_grading_clean_and_fractional_steps_with_taxonomy()
         is_primary=True,
         checkpoints=[
             SemanticCheckpoint(
-                step_order=1, name="Điều kiện", expected_outcome="$x \\ge 2$", max_score=0.25
+                step_order=1,
+                name="Điều kiện",
+                expected_outcome="$x \\ge 2$",
+                max_score=0.25,
             ),
             SemanticCheckpoint(
                 step_order=2,
@@ -548,7 +553,9 @@ async def test_partial_credit_grading_clean_and_fractional_steps_with_taxonomy()
         raw_problem=r"Giải $\sqrt{2x-1}=x-2$.",
         student_steps=[
             ExtractedStudentStep(step_index=1, raw_text="ĐK: x >= 2"),
-            ExtractedStudentStep(step_index=2, raw_text="x^2 - 6x + 5 = 0 => x = 2, x = 3"),
+            ExtractedStudentStep(
+                step_index=2, raw_text="x^2 - 6x + 5 = 0 => x = 2, x = 3"
+            ),
         ],
         reference_method=method,
         max_possible_score=1.58,
@@ -612,7 +619,10 @@ async def test_atomic_step_partial_status_downgraded_when_clamped_to_zero():
         is_primary=True,
         checkpoints=[
             SemanticCheckpoint(
-                step_order=1, name="Điều kiện", expected_outcome="$x \\ge 2$", max_score=0.25
+                step_order=1,
+                name="Điều kiện",
+                expected_outcome="$x \\ge 2$",
+                max_score=0.25,
             )
         ],
     )
@@ -635,9 +645,15 @@ def test_calculate_step_max_scores_preserves_zero_point_teacher_step():
     from app.services.essay_grading.step_alignment_service import StepAlignmentService
 
     cps = [
-        SemanticCheckpoint(step_order=1, name="Ghi chú", expected_outcome="A", max_score=0.0),
-        SemanticCheckpoint(step_order=2, name="Bước 1", expected_outcome="B", max_score=0.5),
-        SemanticCheckpoint(step_order=3, name="Bước 2", expected_outcome="C", max_score=0.5),
+        SemanticCheckpoint(
+            step_order=1, name="Ghi chú", expected_outcome="A", max_score=0.0
+        ),
+        SemanticCheckpoint(
+            step_order=2, name="Bước 1", expected_outcome="B", max_score=0.5
+        ),
+        SemanticCheckpoint(
+            step_order=3, name="Bước 2", expected_outcome="C", max_score=0.5
+        ),
     ]
     assert StepAlignmentService.calculate_step_max_scores(cps, 2.0) == [0.0, 1.0, 1.0]
 
@@ -697,7 +713,13 @@ def test_normalize_subject_maps_vietnamese_variants(subject, expected):
 
 @pytest.mark.parametrize(
     ("max_score", "marker"),
-    [(0.5, "Câu nhỏ"), (1.0, "Câu vừa"), (1.33, "Câu vừa"), (2.5, "Câu lớn"), (5.0, "Câu rất lớn")],
+    [
+        (0.5, "Câu nhỏ"),
+        (1.0, "Câu vừa"),
+        (1.33, "Câu vừa"),
+        (2.5, "Câu lớn"),
+        (5.0, "Câu rất lớn"),
+    ],
 )
 def test_question_scale_hint_is_qualitative(max_score, marker):
     from app.services.essay_grading.rubric_generator import _question_scale_hint
@@ -724,7 +746,9 @@ async def test_rubric_prompt_injects_only_matching_subject_rules_and_scale(
         core_concept="Khái niệm",
         final_answer="$x = 2$",
         checkpoints=[
-            LLMRubricCheckpointDraft(step_order=1, name="Kết quả", expected_outcome="$x = 2$")
+            LLMRubricCheckpointDraft(
+                step_order=1, name="Kết quả", expected_outcome="$x = 2$"
+            )
         ],
     )
 
@@ -736,7 +760,9 @@ async def test_rubric_prompt_injects_only_matching_subject_rules_and_scale(
         max_score=2.5,
     )
 
-    messages = mock_llm_client.create_structured_completion.await_args.kwargs["messages"]
+    messages = mock_llm_client.create_structured_completion.await_args.kwargs[
+        "messages"
+    ]
     system_prompt, user_prompt = messages[0]["content"], messages[1]["content"]
     assert present in system_prompt
     assert absent not in system_prompt

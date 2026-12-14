@@ -27,13 +27,22 @@ async def test_midpoint_section_is_drawn_and_verified():
         "Cho tứ diện SABC. M, N, P lần lượt là trung điểm của SA, SB, SC. "
         "Vẽ thiết diện của mặt phẳng qua MNP."
     )
-    result = await StemVisualPipeline().run_pipeline(snapshot, policy=VisualPolicy.REQUIRED)
-    assert result.status == VisualStatus.SPEC_GENERATED, (result.reason, result.findings)
+    result = await StemVisualPipeline().run_pipeline(
+        snapshot, policy=VisualPolicy.REQUIRED
+    )
+    assert result.status == VisualStatus.SPEC_GENERATED, (
+        result.reason,
+        result.findings,
+    )
     solid = json.loads(result.problem_data.figure_ir)["solid"]
     assert solid["apex"] == "S" and solid["sections"] == [["M", "N", "P"]]
     points = {e.id: e for e in result.spec.elements if isinstance(e, PointElement)}
-    assert math.isclose(points["p_M"].x, (points["p_S"].x + points["p_A"].x) / 2, abs_tol=0.02)
-    assert math.isclose(points["p_M"].y, (points["p_S"].y + points["p_A"].y) / 2, abs_tol=0.02)
+    assert math.isclose(
+        points["p_M"].x, (points["p_S"].x + points["p_A"].x) / 2, abs_tol=0.02
+    )
+    assert math.isclose(
+        points["p_M"].y, (points["p_S"].y + points["p_A"].y) / 2, abs_tol=0.02
+    )
     lines = {e.id for e in result.spec.elements if isinstance(e, PolylineElement)}
     assert {"curve_seg_MN", "curve_seg_NP", "curve_seg_PM"} <= lines
     rendered = NativeSvgRenderer().render(result.spec)

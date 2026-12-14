@@ -242,9 +242,7 @@ async def test_strict_csharp_event_top_level_fields():
 async def test_native_renderer_contract():
     shared = SharedVisualStore(MemoryStorage())
     job = await request(shared)
-    _, event = await ProductionVisualExecutor(shared, NativeSvgRenderer()).execute(
-        job
-    )
+    _, event = await ProductionVisualExecutor(shared, NativeSvgRenderer()).execute(job)
     assert isinstance(event, VisualGenerationCompleted), event
     output = await shared.read(event.manifest.output_ref, job)
     assert hashlib.sha256(output).hexdigest() == event.manifest.output_hash

@@ -110,7 +110,9 @@ class _SolvedKey(BaseModel):
     choices: list[_SolvedChoice]
 
 
-def answer_needs_rekey(snapshot: QuestionEditSnapshot, proposal: QuestionEditProposal) -> bool:
+def answer_needs_rekey(
+    snapshot: QuestionEditSnapshot, proposal: QuestionEditProposal
+) -> bool:
     """The edited MCQ/true-false item asks something new: its key must be solved again."""
     if normalize_question_type(snapshot.question_type) != proposal.question_type:
         return True
@@ -221,8 +223,9 @@ def figure_action_for_edit(
         # The figure is drawn from its hidden data, which the proposal did not change:
         # redrawing would give the same picture.
         return "keep", (
-            "Hình hiện tại chưa khớp đề mới: " + " ".join(reasons)
-            + " Hãy yêu cầu AI sửa cả dữ kiện hình (ví dụ: \"sửa hình cho khớp đề\")."
+            "Hình hiện tại chưa khớp đề mới: "
+            + " ".join(reasons)
+            + ' Hãy yêu cầu AI sửa cả dữ kiện hình (ví dụ: "sửa hình cho khớp đề").'
         )
     return "redraw", None
 
@@ -252,7 +255,9 @@ _PLANE_CUES = re.compile(
     re.IGNORECASE,
 )
 
-_RICHER_FIGURE = re.compile(r"bài\s+hình|khó\s+hơn|nâng\s+cao|thêm\s+(?:\d+\s*-\s*\d+\s+)?bước", re.IGNORECASE)
+_RICHER_FIGURE = re.compile(
+    r"bài\s+hình|khó\s+hơn|nâng\s+cao|thêm\s+(?:\d+\s*-\s*\d+\s+)?bước", re.IGNORECASE
+)
 _RICHER_FIGURE_RULE = (
     "Giáo viên muốn bài hình thật sự: thêm ít nhất 3 câu dựng mới so với câu hiện tại, gồm ít nhất "
     "hai loại yếu tố THUỘC PHẠM VI KIẾN THỨC của câu (ví dụ đường cao/hình chiếu, trung điểm, song "
@@ -333,7 +338,9 @@ def _figure_ir_draft_model(kind: str) -> type[_FigureSourceDraft]:
     return _IR_DRAFT_MODELS[kind]
 
 
-def _invented_numbers(stem: str, source: str, snapshot: QuestionEditSnapshot) -> str | None:
+def _invented_numbers(
+    stem: str, source: str, snapshot: QuestionEditSnapshot
+) -> str | None:
     """A structured figure must use only the numbers of the question (None when it does)."""
     from app.services.figure_ir.check import invented
     from app.services.figure_ir.codec import decode, summary_of
@@ -342,7 +349,11 @@ def _invented_numbers(stem: str, source: str, snapshot: QuestionEditSnapshot) ->
     if ir is None:
         return None
     found = invented(ir, f"{stem} {summary_of(snapshot.figure_source)}")
-    return ("figure_ir có số không có trong đề: " + "; ".join(found[:4])) if found else None
+    return (
+        ("figure_ir có số không có trong đề: " + "; ".join(found[:4]))
+        if found
+        else None
+    )
 
 
 def _unknown_point_hint(reason: str, stem: str) -> str:
@@ -357,7 +368,9 @@ def _unknown_point_hint(reason: str, stem: str) -> str:
 
 
 def _sentences(source: str) -> list[str]:
-    return [part.strip() for part in re.split(r"(?<=\.)\s+", source.strip()) if part.strip()]
+    return [
+        part.strip() for part in re.split(r"(?<=\.)\s+", source.strip()) if part.strip()
+    ]
 
 
 async def _drawable_prefix(source: str, kind: QuestionKind) -> list[str]:
@@ -381,9 +394,7 @@ def _question_kind(question_type: str) -> QuestionKind:
     return (
         QuestionKind.MCQ
         if kind == "MCQ"
-        else QuestionKind.TRUE_FALSE
-        if kind == "TRUE_FALSE"
-        else QuestionKind.ESSAY
+        else QuestionKind.TRUE_FALSE if kind == "TRUE_FALSE" else QuestionKind.ESSAY
     )
 
 
@@ -400,7 +411,9 @@ def normalize_question_type(question_type: str | None) -> str:
 _TYPE_CHANGE = re.compile(r"đổi|chuyển|biến|thành|sang|dạng", re.IGNORECASE)
 _TO_ESSAY = re.compile(r"tự\s+luận", re.IGNORECASE)
 _TO_TRUE_FALSE = re.compile(r"đúng\s*(?:/|-|hoặc|hay)?\s*sai", re.IGNORECASE)
-_TO_MCQ = re.compile(r"trắc\s+nghiệm|\bTN\b|nhiều\s+lựa\s+chọn|4\s+phương\s+án", re.IGNORECASE)
+_TO_MCQ = re.compile(
+    r"trắc\s+nghiệm|\bTN\b|nhiều\s+lựa\s+chọn|4\s+phương\s+án", re.IGNORECASE
+)
 _TOGGLE = re.compile(r"↔|giữa\s+trắc\s+nghiệm\s+và\s+tự\s+luận", re.IGNORECASE)
 
 
@@ -417,7 +430,11 @@ def requested_question_type(prompt: str | None, current: str) -> str:
         return "MCQ" if current == "ESSAY" else "ESSAY"
     wanted = [
         kind
-        for kind, pattern in (("TRUE_FALSE", _TO_TRUE_FALSE), ("ESSAY", _TO_ESSAY), ("MCQ", _TO_MCQ))
+        for kind, pattern in (
+            ("TRUE_FALSE", _TO_TRUE_FALSE),
+            ("ESSAY", _TO_ESSAY),
+            ("MCQ", _TO_MCQ),
+        )
         if pattern.search(text)
     ]
     others = [kind for kind in wanted if kind != current]
@@ -440,7 +457,9 @@ def _type_ok(proposal: QuestionEditProposal, target: str) -> bool:
         return not proposal.choices
     if len(proposal.choices) < 2:
         return False
-    return target == "TRUE_FALSE" or any(choice.is_correct for choice in proposal.choices)
+    return target == "TRUE_FALSE" or any(
+        choice.is_correct for choice in proposal.choices
+    )
 
 
 async def _undrawable_reason(source: str, kind: QuestionKind) -> str | None:
@@ -455,7 +474,9 @@ async def _undrawable_reason(source: str, kind: QuestionKind) -> str | None:
 
     if MARKER in source:
         evidence = parse_figure_ir_evidence(source)
-        return None if evidence.ir_json else (evidence.reason or "figure_ir không hợp lệ.")
+        return (
+            None if evidence.ir_json else (evidence.reason or "figure_ir không hợp lệ.")
+        )
 
     try:
         if await figure_domain(source, kind) is not None:
@@ -463,7 +484,8 @@ async def _undrawable_reason(source: str, kind: QuestionKind) -> str | None:
     except Exception:  # noqa: BLE001 - a crashing parser is an undrawable source
         logger.exception("Question edit figure check failed")
     return figure_parse_feedback(source) or (
-        "Có câu dựng không đúng mẫu." if is_plane_construction(source)
+        "Có câu dựng không đúng mẫu."
+        if is_plane_construction(source)
         else "Không khớp mẫu dựng hình nào; viết lại từng câu theo đúng mẫu."
     )
 
@@ -496,20 +518,28 @@ async def render_figure_preview(
         if original.is_correct
     )
     answer = (proposal.explanation or "").strip() or "Xem lời giải."
-    is_true_false = proposal.question_type == "TRUE_FALSE" and len(proposal.choices) >= 2
-    statements = tuple(
-        SnapshotTrueFalseStatement(
-            id=choice.label or chr(ord("a") + index),
-            content=choice.content,
-            is_correct=choice.is_correct,
+    is_true_false = (
+        proposal.question_type == "TRUE_FALSE" and len(proposal.choices) >= 2
+    )
+    statements = (
+        tuple(
+            SnapshotTrueFalseStatement(
+                id=choice.label or chr(ord("a") + index),
+                content=choice.content,
+                is_correct=choice.is_correct,
+            )
+            for index, choice in enumerate(proposal.choices)
         )
-        for index, choice in enumerate(proposal.choices)
-    ) if is_true_false else ()
+        if is_true_false
+        else ()
+    )
     snapshot = FinalQuestionSnapshot(
         job_id="question-edit-preview",
         sequence=1,
         question_type=(
-            QuestionKind.MCQ if is_mcq else QuestionKind.TRUE_FALSE if is_true_false else QuestionKind.ESSAY
+            QuestionKind.MCQ
+            if is_mcq
+            else QuestionKind.TRUE_FALSE if is_true_false else QuestionKind.ESSAY
         ),
         stem=proposal.content,
         choices=choices if is_mcq else (),
@@ -525,7 +555,9 @@ async def render_figure_preview(
     snapshot = snapshot.model_copy(
         update={"snapshot_hash": compute_canonical_snapshot_hash(snapshot)}
     )
-    result = await StemVisualPipeline().run_pipeline(snapshot, policy=VisualPolicy.REQUIRED)
+    result = await StemVisualPipeline().run_pipeline(
+        snapshot, policy=VisualPolicy.REQUIRED
+    )
     if result.spec is None:
         return None
     rendered = NativeSvgRenderer().render(result.spec)
@@ -588,7 +620,11 @@ class QuestionEditor:
         target_type = requested_question_type(command.prompt, current_type)
         user_text = _build_user_prompt(command, document_notes) + (
             f"\n\nLoại câu sau khi sửa: {_TYPE_LABELS[target_type]}"
-            + (" (giữ nguyên loại câu hiện tại)." if target_type == current_type else " (giáo viên yêu cầu đổi loại).")
+            + (
+                " (giữ nguyên loại câu hiện tại)."
+                if target_type == current_type
+                else " (giáo viên yêu cầu đổi loại)."
+            )
         )
         # Figure first, as when generating: settle a drawable construction, then write the
         # stem and solution around it (a stem written first rarely fits the templates).
@@ -652,15 +688,15 @@ class QuestionEditor:
         )
         # A redraw reads the configuration (points, segments) off the figure the question shows.
         redraw = asks_for_redraw(command.prompt)
-        figure_source, figure_warning, drawable_stem = await self._drawable_figure_source(
-            command, proposal, needs_visual, images if redraw else (), redraw=redraw
+        figure_source, figure_warning, drawable_stem = (
+            await self._drawable_figure_source(
+                command, proposal, needs_visual, images if redraw else (), redraw=redraw
+            )
         )
         if drawable_stem:
             # The figure could only be drawn after rewording a step of the stem.
             proposal = proposal.model_copy(update={"content": drawable_stem})
-            figure_warning = (
-                "AI đã viết lại một bước dựng trong đề để vẽ được hình; kiểm tra lại lời giải."
-            )
+            figure_warning = "AI đã viết lại một bước dựng trong đề để vẽ được hình; kiểm tra lại lời giải."
         # The figure the students will see: the redrawn one, else the current one when the AI kept it.
         drawn_from = (
             figure_source
@@ -670,9 +706,13 @@ class QuestionEditor:
         figure_for_answer = drawn_from if needs_visual else None
         rekey_warning: str | None = None
         rekeyed = False
-        if proposal.question_type in ("MCQ", "TRUE_FALSE") and answer_needs_rekey(snapshot, proposal):
+        if proposal.question_type in ("MCQ", "TRUE_FALSE") and answer_needs_rekey(
+            snapshot, proposal
+        ):
             # The question changed: its key is solved again, as an essay gets a new barem.
-            solved, rekey_warning = await self._rekey_choices(proposal, figure_for_answer)
+            solved, rekey_warning = await self._rekey_choices(
+                proposal, figure_for_answer
+            )
             rekeyed = solved is not proposal
             proposal = solved
         answer_warning = (
@@ -706,7 +746,11 @@ class QuestionEditor:
                 figure_action = "keep" if had_figure else "none"
                 action_warning = (
                     "Chưa dựng được hình cho đề này; "
-                    + ("hình hiện tại được giữ." if had_figure else "đề được áp dụng không kèm hình.")
+                    + (
+                        "hình hiện tại được giữ."
+                        if had_figure
+                        else "đề được áp dụng không kèm hình."
+                    )
                     + " Hãy thử nêu rõ tên điểm, số đo và các bước dựng."
                 )
                 figure_source = None
@@ -778,7 +822,10 @@ class QuestionEditor:
         if again is not None and _type_ok(again, target):
             return again, None
         if target == "ESSAY" and proposal.question_type != "ESSAY":
-            return proposal.model_copy(update={"question_type": "ESSAY", "choices": []}), None
+            return (
+                proposal.model_copy(update={"question_type": "ESSAY", "choices": []}),
+                None,
+            )
         return proposal, (
             "AI chưa giữ được loại câu ban đầu; kiểm tra lại loại câu và các lựa chọn trước khi áp dụng."
         )
@@ -789,11 +836,15 @@ class QuestionEditor:
         """Solve the edited MCQ/true-false item and key its choices from that solution."""
         true_false = proposal.question_type == "TRUE_FALSE"
         labels = [
-            (choice.label or (chr(ord("a") + index) if true_false else chr(ord("A") + index)))
+            (
+                choice.label
+                or (chr(ord("a") + index) if true_false else chr(ord("A") + index))
+            )
             for index, choice in enumerate(proposal.choices)
         ]
         listed = "\n".join(
-            f"{label}. {choice.content}" for label, choice in zip(labels, proposal.choices, strict=True)
+            f"{label}. {choice.content}"
+            for label, choice in zip(labels, proposal.choices, strict=True)
         )
         figure = f"\n\nHình vẽ dựng theo: {figure_source}" if figure_source else ""
         try:
@@ -814,10 +865,18 @@ class QuestionEditor:
             )
         except AIServiceError:
             logger.exception("Question edit answer rekey failed")
-            return proposal, "AI chưa giải lại được đáp án cho đề mới; hãy kiểm tra đáp án trước khi áp dụng."
-        verdicts = {item.label.strip().casefold(): item.is_correct for item in solved.choices}
+            return (
+                proposal,
+                "AI chưa giải lại được đáp án cho đề mới; hãy kiểm tra đáp án trước khi áp dụng.",
+            )
+        verdicts = {
+            item.label.strip().casefold(): item.is_correct for item in solved.choices
+        }
         if not all(label.casefold() in verdicts for label in labels):
-            return proposal, "AI chưa giải lại được đáp án cho đề mới; hãy kiểm tra đáp án trước khi áp dụng."
+            return (
+                proposal,
+                "AI chưa giải lại được đáp án cho đề mới; hãy kiểm tra đáp án trước khi áp dụng.",
+            )
         keyed = [verdicts[label.casefold()] for label in labels]
         if not true_false and not any(keyed):
             return proposal, (
@@ -840,7 +899,12 @@ class QuestionEditor:
             if changed
             else None
         )
-        return proposal.model_copy(update={"choices": choices, "explanation": explanation}), warning
+        return (
+            proposal.model_copy(
+                update={"choices": choices, "explanation": explanation}
+            ),
+            warning,
+        )
 
     async def _figure_first_source(self, command: QuestionEditRequested) -> str | None:
         """A drawable plane construction for a figure the teacher asks for, or None.
@@ -891,7 +955,11 @@ class QuestionEditor:
                                 f"Câu hiện tại: {snapshot.content}\n"
                                 + (f"Dữ kiện hình hiện tại: {old}\n" if old else "")
                                 + retry
-                                + (_RICHER_FIGURE_RULE if _RICHER_FIGURE.search(prompt) else "")
+                                + (
+                                    _RICHER_FIGURE_RULE
+                                    if _RICHER_FIGURE.search(prompt)
+                                    else ""
+                                )
                                 + "Viết figureSource của câu SAU KHI sửa."
                             ),
                         },
@@ -901,7 +969,10 @@ class QuestionEditor:
                     model=self._figure_model,
                 )
             except AIServiceError:
-                logger.exception("Question edit figure-first source failed edit_id=%s", command.edit_id)
+                logger.exception(
+                    "Question edit figure-first source failed edit_id=%s",
+                    command.edit_id,
+                )
                 return None
             source = _clean_source(draft.figure_source)
             if not source:
@@ -911,7 +982,9 @@ class QuestionEditor:
                 # Drawn with a later chapter's knowledge: never offered, rewritten with the reason.
                 logger.info(
                     "Question edit figure-first out of scope edit_id=%s attempt=%s reason=%s",
-                    command.edit_id, attempt, reason,
+                    command.edit_id,
+                    attempt,
+                    reason,
                 )
                 continue
             tried.append(source)
@@ -920,7 +993,10 @@ class QuestionEditor:
                 return source
             logger.info(
                 "Question edit figure-first not drawable edit_id=%s attempt=%s reason=%s source=%s",
-                command.edit_id, attempt, reason, source,
+                command.edit_id,
+                attempt,
+                reason,
+                source,
             )
         # Every try broke at some step: keep the longest drawable start that still adds to the figure.
         floor = len(_sentences(old)) + 1 if old else 2
@@ -958,8 +1034,16 @@ class QuestionEditor:
         snapshot = command.snapshot
         source = _clean_source(proposal.figure_source)
         had_figure = snapshot.has_figure or bool(snapshot.figure_source)
-        if not source and had_figure and not redraw and not figure_edit_reasons(
-            snapshot.content, proposal.content, snapshot.figure_source, snapshot.visual_role
+        if (
+            not source
+            and had_figure
+            and not redraw
+            and not figure_edit_reasons(
+                snapshot.content,
+                proposal.content,
+                snapshot.figure_source,
+                snapshot.visual_role,
+            )
         ):
             return None, None, None
         kind = _question_kind(proposal.question_type)
@@ -977,7 +1061,10 @@ class QuestionEditor:
                 reason = problem
                 logger.info(
                     "Question edit figure source not drawable edit_id=%s attempt=%s reason=%s source_chars=%s",
-                    command.edit_id, attempt, reason, len(source),
+                    command.edit_id,
+                    attempt,
+                    reason,
+                    len(source),
                 )
             if attempt == FIGURE_SOURCE_ATTEMPTS - 1:
                 break
@@ -989,9 +1076,11 @@ class QuestionEditor:
             source = _clean_source(draft.figure_source)
             if draft.content and draft.content.strip() != proposal.content.strip():
                 content = draft.content.strip()
-        return None, (
-            "AI chưa viết được dữ kiện hình theo mẫu dựng hình được hỗ trợ."
-        ), None
+        return (
+            None,
+            ("AI chưa viết được dữ kiện hình theo mẫu dựng hình được hỗ trợ."),
+            None,
+        )
 
     async def _rewrite_figure_source(
         self,
@@ -1010,9 +1099,13 @@ class QuestionEditor:
         old = (command.snapshot.figure_source or "").strip()
         ir_kind = _figure_ir_kind(stem, old)
         if ir_kind is not None:
-            return await self._describe_figure(command, stem, previous, reason, ir_kind, images)
+            return await self._describe_figure(
+                command, stem, previous, reason, ir_kind, images
+            )
         if old and not is_plane_construction(old):
-            grammar = f"Giữ đúng dạng câu (từ khóa, cách viết số) của dữ kiện hình cũ: {old}"
+            grammar = (
+                f"Giữ đúng dạng câu (từ khóa, cách viết số) của dữ kiện hình cũ: {old}"
+            )
         else:
             # "|" in the guide only separates alternative patterns.
             grammar = (
@@ -1040,13 +1133,16 @@ class QuestionEditor:
                             "cho khớp (giữ nguyên các ý hỏi, số liệu và cách viết công thức); "
                             "không phải đổi gì thì content = null.\n"
                             "Tên điểm trong mẫu chỉ là ví dụ: luôn dùng tên điểm của đề (đường "
-                            "vuông góc từ tâm O: \"Kẻ OH vuông góc với AB tại H\").\n" + grammar
+                            'vuông góc từ tâm O: "Kẻ OH vuông góc với AB tại H").\n'
+                            + grammar
                         ),
                     },
                     {
                         "role": "user",
                         "content": (
-                            build_multimodal_user_content(text + _PLANE_FROM_IMAGE_RULE, list(images))
+                            build_multimodal_user_content(
+                                text + _PLANE_FROM_IMAGE_RULE, list(images)
+                            )
                             if images
                             else text
                         ),
@@ -1056,7 +1152,9 @@ class QuestionEditor:
                 model=self._figure_model,
             )
         except AIServiceError:
-            logger.exception("Question edit figure source rewrite failed edit_id=%s", command.edit_id)
+            logger.exception(
+                "Question edit figure source rewrite failed edit_id=%s", command.edit_id
+            )
             return None
         return draft
 
@@ -1092,7 +1190,9 @@ class QuestionEditor:
                     {
                         "role": "user",
                         "content": (
-                            build_multimodal_user_content(text + _FROM_IMAGE_RULE, list(images))
+                            build_multimodal_user_content(
+                                text + _FROM_IMAGE_RULE, list(images)
+                            )
                             if images
                             else text
                         ),
@@ -1134,7 +1234,9 @@ class QuestionEditor:
             await put(key, svg, "image/svg+xml")
             return key
         except Exception:  # noqa: BLE001 - no preview, no promised figure
-            logger.exception("Question edit figure preview failed edit_id=%s", command.edit_id)
+            logger.exception(
+                "Question edit figure preview failed edit_id=%s", command.edit_id
+            )
             return None
 
     async def _current_explanation(
@@ -1477,7 +1579,9 @@ def _stem_mismatch(stem: str, source: str) -> str | None:
 def _edit_scope_feedback(source: str, snapshot: QuestionEditSnapshot) -> str:
     from app.services.assignment_generation.curriculum import scope_feedback
 
-    return scope_feedback(source, snapshot.grade, snapshot.chapter_name, snapshot.lesson_name)
+    return scope_feedback(
+        source, snapshot.grade, snapshot.chapter_name, snapshot.lesson_name
+    )
 
 
 def _figure_block(snapshot: QuestionEditSnapshot, prompt: str) -> str:

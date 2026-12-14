@@ -83,7 +83,12 @@ def _hard_examples() -> list[tuple[str, str]]:
 
 
 @pytest.mark.parametrize(
-    "family", [name for name in _TARGETS if figure_ir_kind(FIGURE_FAMILIES[name]) in ("solid", "oxy", "oxyz")]
+    "family",
+    [
+        name
+        for name in _TARGETS
+        if figure_ir_kind(FIGURE_FAMILIES[name]) in ("solid", "oxy", "oxyz")
+    ],
 )
 def test_every_described_hard_example_has_a_description(family: str) -> None:
     # A pyramid, prism or coordinate figure is drawn from its description only: the hard
@@ -93,12 +98,18 @@ def test_every_described_hard_example_has_a_description(family: str) -> None:
 
 
 @pytest.mark.parametrize(("family", "example"), _hard_examples())
-def test_every_hard_example_reaches_the_hardest_level(family: str, example: str) -> None:
+def test_every_hard_example_reaches_the_hardest_level(
+    family: str, example: str
+) -> None:
     source = encode(EXAMPLE_IR[example]) if example in EXAMPLE_IR else example
     if figure_complexity(source) is None:
         pytest.skip("drawn from a template wording: no construction to count")
     for level in HARD_LEVELS:
-        assert figure_quality_feedback(source, level, family) == "", (family, level, example)
+        assert figure_quality_feedback(source, level, family) == "", (
+            family,
+            level,
+            example,
+        )
 
 
 @pytest.mark.parametrize("example", list(EXAMPLE_IR))
@@ -131,7 +142,9 @@ def test_a_bare_pyramid_is_too_simple_for_van_dung() -> None:
     assert figure_quality_feedback(bare, Difficulty.EASY, "solid_geometry", 11) == ""
 
 
-def test_hard_slots_start_from_the_exam_level_example_in_every_described_family() -> None:
+def test_hard_slots_start_from_the_exam_level_example_in_every_described_family() -> (
+    None
+):
     for family, topic in (
         ("solid_geometry", "Khoảng cách từ một điểm đến một mặt phẳng"),
         ("coordinate_plane", "Phương trình đường thẳng"),
@@ -157,7 +170,9 @@ def test_lower_secondary_figures_need_less_construction() -> None:
 @pytest.mark.parametrize("grade", range(6, 13))
 def test_every_secondary_grade_has_its_exam(grade: int) -> None:
     assert grade_profile(grade).exam != grade_profile(None).exam
-    assert "tốt nghiệp THPT" in question_level_rule(QuestionKind.MCQ, Difficulty.VERY_HARD, 12)
+    assert "tốt nghiệp THPT" in question_level_rule(
+        QuestionKind.MCQ, Difficulty.VERY_HARD, 12
+    )
 
 
 def test_hard_items_of_every_kind_get_a_level_rule() -> None:
@@ -306,13 +321,20 @@ def test_each_slot_keeps_its_own_chapter_and_lesson() -> None:
     # The requirement sentence names no figure; the lesson does.
     assert slots[0].visual_family == "plane_geometry"
     assert slots[0].visual_role != VisualRole.NONE
-    assert slot_place(slots[1], request.chapter) == ("Chương IV. Vectơ", "Bài 8. Tổng và hiệu của hai vectơ")
+    assert slot_place(slots[1], request.chapter) == (
+        "Chương IV. Vectơ",
+        "Bài 8. Tổng và hiệu của hai vectơ",
+    )
     assert knowledge_scope(10, *slot_place(slots[0], request.chapter)).name == "grade10_triangle"  # type: ignore[union-attr]
 
 
 def test_a_slot_without_a_place_keeps_the_request_chapter() -> None:
     slot = QuestionBlueprint(
-        sequence=1, question_type=QuestionKind.MCQ, topic="Ôn tập chương", difficulty=Difficulty.HARD, score=1
+        sequence=1,
+        question_type=QuestionKind.MCQ,
+        topic="Ôn tập chương",
+        difficulty=Difficulty.HARD,
+        score=1,
     )
     assert slot_place(slot, "Đường tròn") == ("Đường tròn", "Ôn tập chương")
     assert _slot_family(slot, "Đường tròn")[1] == "plane_geometry"
@@ -333,7 +355,9 @@ class _CapturingLLM:
 
 
 @pytest.mark.asyncio
-async def test_a_hard_described_figure_is_asked_with_its_target_and_example_description() -> None:
+async def test_a_hard_described_figure_is_asked_with_its_target_and_example_description() -> (
+    None
+):
     from app.services.assignment_generation.context_builder import GenerationContext
 
     llm = _CapturingLLM()
@@ -347,7 +371,12 @@ async def test_a_hard_described_figure_is_asked_with_its_target_and_example_desc
     )
     example = pick_example(family, slot.topic, 0, slot.difficulty)
     await generate_figure_source(
-        llm, slot, GenerationContext(prompt_text="", chunk_ids=[]), family, example=example, grade=11
+        llm,
+        slot,
+        GenerationContext(prompt_text="", chunk_ids=[]),
+        family,
+        example=example,
+        grade=11,
     )
     system, user = llm.messages[0]["content"], llm.messages[1]["content"]
     target = level_target("solid_geometry", Difficulty.VERY_HARD, 11)

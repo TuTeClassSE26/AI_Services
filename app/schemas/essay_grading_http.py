@@ -54,6 +54,7 @@ class GenerateRubricRequest(APIModel):
         if value is None or (isinstance(value, str) and not value.strip()):
             return "custom_q"
         return str(value)
+
     raw_problem: str = Field(
         ...,
         validation_alias=AliasChoices(
@@ -140,13 +141,18 @@ class GenerateRubricRequest(APIModel):
         default=None,
         gt=0.0,
         validation_alias=AliasChoices(
-            "total_score", "totalScore", "assignment_total_score", "assignmentTotalScore"
+            "total_score",
+            "totalScore",
+            "assignment_total_score",
+            "assignmentTotalScore",
         ),
         description="Tổng điểm cả bài/đề, để ước lượng tỷ trọng của câu (None khi chưa rõ)",
     )
     owner_teacher_id: str | None = Field(
         default=None,
-        validation_alias=AliasChoices("owner_teacher_id", "ownerTeacherId", "teacher_id", "teacherId"),
+        validation_alias=AliasChoices(
+            "owner_teacher_id", "ownerTeacherId", "teacher_id", "teacherId"
+        ),
         description="Giáo viên đang tạo barem: chỉ barem đã chốt của chính giáo viên này (và tri thức dùng chung) được dùng làm tham khảo RAG",
     )
 
@@ -168,7 +174,10 @@ class BatchGenerateRubricsRequest(APIModel):
         default=None,
         gt=0.0,
         validation_alias=AliasChoices(
-            "total_score", "totalScore", "assignment_total_score", "assignmentTotalScore"
+            "total_score",
+            "totalScore",
+            "assignment_total_score",
+            "assignmentTotalScore",
         ),
         description="Tổng điểm cả bài/đề, để ước lượng tỷ trọng của câu (None khi chưa rõ)",
     )
@@ -184,7 +193,9 @@ class BatchGenerateRubricsRequest(APIModel):
     )
     owner_teacher_id: str | None = Field(
         default=None,
-        validation_alias=AliasChoices("owner_teacher_id", "ownerTeacherId", "teacher_id", "teacherId"),
+        validation_alias=AliasChoices(
+            "owner_teacher_id", "ownerTeacherId", "teacher_id", "teacherId"
+        ),
         description="Giáo viên đang tạo barem: chỉ barem đã chốt của chính giáo viên này (và tri thức dùng chung) được dùng làm tham khảo RAG",
     )
 
@@ -257,7 +268,9 @@ class IngestOfficialRubricRequest(APIModel):
     )
     owner_teacher_id: str | None = Field(
         default=None,
-        validation_alias=AliasChoices("owner_teacher_id", "ownerTeacherId", "teacher_id", "teacherId"),
+        validation_alias=AliasChoices(
+            "owner_teacher_id", "ownerTeacherId", "teacher_id", "teacherId"
+        ),
         description="Giáo viên chốt barem; barem chỉ được dùng lại cho chính giáo viên này",
     )
     rubric: LLMRubricSynthesisOutput = Field(
@@ -506,7 +519,9 @@ class SingleQuestionGradingRequest(APIModel):
         if not value or not isinstance(value, dict):
             return value
         method = cls._coerce_method(value)
-        raw_alternatives = value.get("alternative_methods", value.get("alternativeMethods")) or []
+        raw_alternatives = (
+            value.get("alternative_methods", value.get("alternativeMethods")) or []
+        )
         if isinstance(method, dict) and isinstance(raw_alternatives, list):
             method = {
                 **method,

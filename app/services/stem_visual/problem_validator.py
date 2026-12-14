@@ -393,7 +393,9 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                 or ir_ev.match_status.value != "SUPPORTED"
                 or candidate_data.figure_ir != ir_ev.ir_json
             ):
-                findings.append("Figure description does not match the question figure text")
+                findings.append(
+                    "Figure description does not match the question figure text"
+                )
         elif candidate_data.domain == "math.round_schematic":
             from app.services.stem_visual.templates.round_schematic import (
                 parse_round_schematic_evidence,

@@ -24,7 +24,9 @@ _PYRAMID = re.compile(
     # "Cho S.ABCD có đáy ...": the dotted name alone is a pyramid.
     r"|(?<![A-Za-z'.])([A-Z])\.([A-Z]{3,4})(?![A-Za-z'.])"
 )
-_TETRAHEDRON = re.compile(r"(?:tứ\s+diện|khối\s+tứ\s+diện)\s+(?:đều\s+)?([A-Z])\s*\.?\s*([A-Z]{3})\b")
+_TETRAHEDRON = re.compile(
+    r"(?:tứ\s+diện|khối\s+tứ\s+diện)\s+(?:đều\s+)?([A-Z])\s*\.?\s*([A-Z]{3})\b"
+)
 _PRISM = re.compile(
     rf"(?:lăng\s+trụ|hình\s+hộp|lập\s+phương|hộp\s+chữ\s+nhật)[^.]*?\b([A-Z]{{3,4}})\s*\.\s*((?:{_V}){{3,4}})"
 )
@@ -33,7 +35,9 @@ _BARE = re.compile(
     r"lăng\s+trụ[^.]*?(?:tam\s+giác|tứ\s+giác|hình\s+(?:vuông|chữ\s+nhật|thoi|bình\s+hành|thang))",
 )
 # "đáy tam giác vuông cạnh góc vuông 3, 4": the legs of the right corner, in order.
-_LEGS = re.compile(r"cạnh\s+góc\s+vuông\s+(?:là\s+|bằng\s+)?(\d+(?:[.,]\d+)?)\s*(?:,|và|;)\s*(\d+(?:[.,]\d+)?)")
+_LEGS = re.compile(
+    r"cạnh\s+góc\s+vuông\s+(?:là\s+|bằng\s+)?(\d+(?:[.,]\d+)?)\s*(?:,|và|;)\s*(\d+(?:[.,]\d+)?)"
+)
 _LENGTH = re.compile(
     rf"(?<![A-Za-z])({_V}{_V})\s*(?:=|bằng)\s*(\d+(?:[.,]\d+)?)\s*(cm|mm|dm|m)?\b"
 )
@@ -47,13 +51,19 @@ _BASES: tuple[tuple[str, str], ...] = (
     (r"(?:hình\s+)?thoi", "rhombus"),
     (r"(?:hình\s+)?bình\s+hành", "parallelogram"),
     (r"(?:hình\s+)?thang", "trapezoid"),
-    (r"(?:tam\s+giác\s+)?(?:vuông\s+cân|vuông)(?:\s+tại\s+(?P<at>[A-Z]))?(?!\s+góc)", "right_triangle"),
+    (
+        r"(?:tam\s+giác\s+)?(?:vuông\s+cân|vuông)(?:\s+tại\s+(?P<at>[A-Z]))?(?!\s+góc)",
+        "right_triangle",
+    ),
     (r"(?:tam\s+giác\s+)?cân\s+tại\s+(?P<at>[A-Z])", "isosceles_triangle"),
     (r"(?:tam\s+giác\s+)?đều", "equilateral_triangle"),
 )
 _REGULAR_SOLID = (
     (r"chóp\s+tứ\s+giác\s+đều|lăng\s+trụ\s+tứ\s+giác\s+đều|lập\s+phương", "square"),
-    (r"chóp\s+(?:tam\s+giác\s+)?đều|tứ\s+diện\s+đều|lăng\s+trụ\s+(?:tam\s+giác\s+)?đều", "equilateral_triangle"),
+    (
+        r"chóp\s+(?:tam\s+giác\s+)?đều|tứ\s+diện\s+đều|lăng\s+trụ\s+(?:tam\s+giác\s+)?đều",
+        "equilateral_triangle",
+    ),
     (r"hộp\s+chữ\s+nhật", "rectangle"),
     (r"hình\s+hộp(?!\s+chữ)", "parallelogram"),
 )
@@ -65,23 +75,31 @@ _SIDE_FACE = re.compile(
     r"(?:mặt\s+phẳng\s+)?(?:\(\s*[A-Z]+\s*\)|đáy|mặt\s+đáy)"
 )
 _REGULAR = re.compile(r"chóp\s+(?:tứ\s+giác\s+|tam\s+giác\s+)?đều|tứ\s+diện\s+đều")
-_HEIGHT = re.compile(r"chiều\s+cao\s+(?:của\s+(?:hình|khối)\s+\w+\s+)?(?:bằng|là|=)?\s*(\d+(?:[.,]\d+)?)")
+_HEIGHT = re.compile(
+    r"chiều\s+cao\s+(?:của\s+(?:hình|khối)\s+\w+\s+)?(?:bằng|là|=)?\s*(\d+(?:[.,]\d+)?)"
+)
 _MIDPOINT_GROUP = re.compile(
     rf"(?<![A-Za-z])([A-Z](?:\s*,\s*[A-Z])+)\s+(?:lần\s+lượt\s+)?là\s+trung\s+điểm\s+(?:của\s+)?(?:các\s+cạnh\s+)?"
     rf"({_V}{_V}(?:\s*(?:,|và)\s*{_V}{_V})+)"
 )
-_MIDPOINT = re.compile(rf"(?<![A-Za-z])([A-Z])\s+(?:là\s+)?trung\s+điểm\s+(?:của\s+)?(?:cạnh\s+)?({_V}{_V})(?![A-Z'])")
+_MIDPOINT = re.compile(
+    rf"(?<![A-Za-z])([A-Z])\s+(?:là\s+)?trung\s+điểm\s+(?:của\s+)?(?:cạnh\s+)?({_V}{_V})(?![A-Z'])"
+)
 _ON_EDGE = re.compile(
     rf"(?<![A-Za-z])([A-Z])\s+(?:là\s+(?:một\s+)?điểm\s+)?(?:thuộc|nằm\s+trên|trên)\s+(?:cạnh|đoạn)\s+({_V}{_V})(?![A-Z'])"
 )
-_RATIO = re.compile(r"(?<![A-Za-z])([A-Z]'?)([A-Z])\s*=\s*(\d+)\s*([A-Z])([A-Z]'?)(?![A-Z'])")
+_RATIO = re.compile(
+    r"(?<![A-Za-z])([A-Z]'?)([A-Z])\s*=\s*(\d+)\s*([A-Z])([A-Z]'?)(?![A-Z'])"
+)
 _CENTER = re.compile(
     r"(?<![A-Za-z])([A-Z])\s+là\s+tâm\s+(?:của\s+)?(?:mặt\s+)?(?:đáy|hình\s+(?:vuông|chữ\s+nhật|thoi|bình\s+hành)|tam\s+giác)"
 )
 _DIAGONALS = re.compile(
     rf"(?<![A-Za-z])([A-Z])\s*(?:=|là\s+giao\s+điểm\s+(?:của\s+)?(?:hai\s+đường\s+chéo\s+)?)\s*({_V}{_V})\s*(?:\\cap|∩|và)\s*({_V}{_V})"
 )
-_CENTROID = re.compile(r"(?<![A-Za-z])([A-Z])\s+là\s+trọng\s+tâm\s+(?:của\s+)?(?:tam\s+giác\s+)?([A-Z]'?[A-Z]'?[A-Z]'?)")
+_CENTROID = re.compile(
+    r"(?<![A-Za-z])([A-Z])\s+là\s+trọng\s+tâm\s+(?:của\s+)?(?:tam\s+giác\s+)?([A-Z]'?[A-Z]'?[A-Z]'?)"
+)
 _FOOT = re.compile(
     rf"(?<![A-Za-z])([A-Z])\s+là\s+hình\s+chiếu(?:\s+vuông\s+góc)?\s+(?:của\s+)?({_V})\s+(?:lên|trên|xuống)\s+"
     rf"(?:đường\s+thẳng\s+|mặt\s+phẳng\s+|cạnh\s+)?\(?\s*((?:{_V}){{2,3}})\s*\)?"
@@ -99,7 +117,9 @@ _SECTION = re.compile(
     r"((?:[A-Z]'?)(?:\s*,?\s*[A-Z]'?){2,3})(?![A-Za-z'])"
 )
 _CLAIM = re.compile(r"(?:chứng\s+minh|chứng\s+tỏ|\bCMR)\b[^.;?]*", re.IGNORECASE)
-_VECTOR = re.compile(rf"\\overrightarrow\s*\{{\s*({_V}{_V})\s*\}}|vect[oơ]\s+({_V}{_V})(?![A-Z'])")
+_VECTOR = re.compile(
+    rf"\\overrightarrow\s*\{{\s*({_V}{_V})\s*\}}|vect[oơ]\s+({_V}{_V})(?![A-Z'])"
+)
 
 
 def parse_solid_evidence(text: str) -> ParsedFigureIREvidence:
@@ -133,7 +153,12 @@ def parse_solid_evidence(text: str) -> ParsedFigureIREvidence:
     points = _points(clean, named)
     extra_segments: list[str] = []
     centre = next(
-        (p for p in points if p.kind in ("center", "intersection") and figure.foot in (None, p.name)), None
+        (
+            p
+            for p in points
+            if p.kind in ("center", "intersection") and figure.foot in (None, p.name)
+        ),
+        None,
     )
     if figure.kind == "pyramid" and figure.apex_over == "center" and centre:
         # The centre of the base of a regular pyramid is the foot of its height.
@@ -150,7 +175,11 @@ def parse_solid_evidence(text: str) -> ParsedFigureIREvidence:
     for match in _LENGTH.finditer(clean):
         edge = match.group(1)
         ends = re.findall(r"[A-Z]'?", edge)
-        if len(set(ends)) == 2 and set(ends) <= named and all(item.edge != edge for item in lengths):
+        if (
+            len(set(ends)) == 2
+            and set(ends) <= named
+            and all(item.edge != edge for item in lengths)
+        ):
             value = float(match.group(2).replace(",", "."))
             if figure.apex and figure.foot and set(ends) == {figure.apex, figure.foot}:
                 figure.height = value
@@ -161,15 +190,27 @@ def parse_solid_evidence(text: str) -> ParsedFigureIREvidence:
         others = [name for name in figure.base_vertices if name != corner]
         for other, leg in zip(others, legs.groups(), strict=True):
             if all(set(_ends(item.edge)) != {corner, other} for item in lengths):
-                lengths.append(SolidLength(edge=corner + other, value=float(leg.replace(",", "."))))
+                lengths.append(
+                    SolidLength(edge=corner + other, value=float(leg.replace(",", ".")))
+                )
     height_value = _HEIGHT.search(clean)
     if height_value and figure.top_vertices and figure.kind == "prism":
         lateral = figure.base_vertices[0] + figure.top_vertices[0]
         if all(set(_ends(item.edge)) != set(_ends(lateral)) for item in lengths):
-            lengths.append(SolidLength(edge=lateral, value=float(height_value.group(1).replace(",", "."))))
+            lengths.append(
+                SolidLength(
+                    edge=lateral, value=float(height_value.group(1).replace(",", "."))
+                )
+            )
     figure.lengths = lengths[:8]
     edges = _edges(figure)
-    figure.segments = list(dict.fromkeys(extra_segments + _segments(clean, named, edges, figure.points) + _projections(clean, figure)))[:8]
+    figure.segments = list(
+        dict.fromkeys(
+            extra_segments
+            + _segments(clean, named, edges, figure.points)
+            + _projections(clean, figure)
+        )
+    )[:8]
     figure.sections = _sections(clean, named, figure.points)
     figure.vectors = list(
         dict.fromkeys(
@@ -184,7 +225,11 @@ def parse_solid_evidence(text: str) -> ParsedFigureIREvidence:
 
 def _frame(clean: str) -> SolidFigure | None:
     """The solid, its vertex names, base shape and where the apex stands."""
-    pyramid, tetrahedron, prism = _PYRAMID.search(clean), _TETRAHEDRON.search(clean), _PRISM.search(clean)
+    pyramid, tetrahedron, prism = (
+        _PYRAMID.search(clean),
+        _TETRAHEDRON.search(clean),
+        _PRISM.search(clean),
+    )
     if prism:
         bottom = list(prism.group(1))
         top = re.findall(r"[A-Z]'?", prism.group(2))
@@ -194,13 +239,19 @@ def _frame(clean: str) -> SolidFigure | None:
         base_shape, right_at = _base_shape(clean, bottom)
         cube = bool(re.search(r"lập\s+phương", clean))
         kind = "cube" if cube else "box" if re.search(r"hình\s+hộp", clean) else "prism"
-        base = "square" if cube else _fit(base_shape, quad, "rectangle" if kind == "box" else None)
+        base = (
+            "square"
+            if cube
+            else _fit(base_shape, quad, "rectangle" if kind == "box" else None)
+        )
         return SolidFigure(
             kind=kind,  # type: ignore[arg-type]
             base=base,  # type: ignore[arg-type]
             base_vertices=bottom,
             top_vertices=top,
-            right_at=right_at if right_at in bottom and base == "right_triangle" else None,
+            right_at=(
+                right_at if right_at in bottom and base == "right_triangle" else None
+            ),
             oblique=bool(re.search(r"lăng\s+trụ\s+xiên", clean)),
         )
     if pyramid or tetrahedron:
@@ -219,7 +270,12 @@ def _frame(clean: str) -> SolidFigure | None:
             base=base,  # type: ignore[arg-type]
             base_vertices=base_names,
             apex=apex,
-            right_at=right_at if right_at in base_names and base in ("right_triangle", "isosceles_triangle") else None,
+            right_at=(
+                right_at
+                if right_at in base_names
+                and base in ("right_triangle", "isosceles_triangle")
+                else None
+            ),
         )
         _stand_apex(clean, figure)
         return figure
@@ -244,7 +300,11 @@ def _frame(clean: str) -> SolidFigure | None:
     base_shape, right_at = _base_shape(clean, bottom)
     cube = "lập phương" in word
     kind = "cube" if cube else "box" if "hộp" in word else "prism"
-    base = "square" if cube else _fit(base_shape, quad, "rectangle" if kind == "box" else None)
+    base = (
+        "square"
+        if cube
+        else _fit(base_shape, quad, "rectangle" if kind == "box" else None)
+    )
     return SolidFigure(
         kind=kind,  # type: ignore[arg-type]
         base=base,  # type: ignore[arg-type]
@@ -257,7 +317,9 @@ def _frame(clean: str) -> SolidFigure | None:
 def _base_shape(clean: str, base: list[str]) -> tuple[str | None, str | None]:
     """The base shape the text states, and the right-angle (or apex) vertex of a triangle."""
     for pattern, shape in _REGULAR_SOLID:
-        if re.search(pattern, clean) and (shape == "equilateral_triangle") == (len(base) == 3):
+        if re.search(pattern, clean) and (shape == "equilateral_triangle") == (
+            len(base) == 3
+        ):
             return shape, None
     quads = ("square", "rectangle", "rhombus", "parallelogram", "trapezoid")
     for pattern, shape in _BASES:
@@ -267,7 +329,11 @@ def _base_shape(clean: str, base: list[str]) -> tuple[str | None, str | None]:
             name = (match.group("name") or "").strip()
             if not name or set(name) <= set(base):
                 return shape, match.groupdict().get("at")
-        for match in re.finditer(r"(?:tam\s+giác|tứ\s+giác|hình\s+\w+)?\s*(?P<name>[A-Z]{3,4})\s+(?:là\s+)?" + pattern, clean):
+        for match in re.finditer(
+            r"(?:tam\s+giác|tứ\s+giác|hình\s+\w+)?\s*(?P<name>[A-Z]{3,4})\s+(?:là\s+)?"
+            + pattern,
+            clean,
+        ):
             if set(match.group("name")) == set(base):
                 return shape, match.groupdict().get("at")
     return None, None
@@ -304,7 +370,11 @@ def _stand_apex(clean: str, figure: SolidFigure) -> None:
 
 
 def _vertices(figure: SolidFigure) -> set[str]:
-    return set(figure.base_vertices) | set(figure.top_vertices) | ({figure.apex} if figure.apex else set())
+    return (
+        set(figure.base_vertices)
+        | set(figure.top_vertices)
+        | ({figure.apex} if figure.apex else set())
+    )
 
 
 def _ends(edge: str) -> list[str]:
@@ -315,7 +385,11 @@ def _points(clean: str, named: set[str]) -> list[SolidPoint]:
     points: dict[str, SolidPoint] = {}
 
     def add(point: SolidPoint) -> None:
-        if point.name not in named and point.name not in points and set(point.of) <= named | set(points):
+        if (
+            point.name not in named
+            and point.name not in points
+            and set(point.of) <= named | set(points)
+        ):
             points[point.name] = point
 
     for match in _MIDPOINT_GROUP.finditer(clean):
@@ -325,7 +399,10 @@ def _points(clean: str, named: set[str]) -> list[SolidPoint]:
             add(SolidPoint(name=name, kind="midpoint", of=_ends(edge)))
     for match in _MIDPOINT.finditer(clean):
         add(SolidPoint(name=match.group(1), kind="midpoint", of=_ends(match.group(2))))
-    ratios = {(m.group(1), m.group(2), m.group(4), m.group(5)): int(m.group(3)) for m in _RATIO.finditer(clean)}
+    ratios = {
+        (m.group(1), m.group(2), m.group(4), m.group(5)): int(m.group(3))
+        for m in _RATIO.finditer(clean)
+    }
     for match in _ON_EDGE.finditer(clean):
         name, (start, end) = match.group(1), _ends(match.group(2))
         ratio = None
@@ -335,7 +412,13 @@ def _points(clean: str, named: set[str]) -> list[SolidPoint]:
                 ratio = k / (k + 1) if a == start else 1 / (k + 1)
         add(SolidPoint(name=name, kind="on_segment", of=[start, end], ratio=ratio))
     for match in _DIAGONALS.finditer(clean):
-        add(SolidPoint(name=match.group(1), kind="intersection", of=_ends(match.group(2)) + _ends(match.group(3))))
+        add(
+            SolidPoint(
+                name=match.group(1),
+                kind="intersection",
+                of=_ends(match.group(2)) + _ends(match.group(3)),
+            )
+        )
     for match in _CENTER.finditer(clean):
         add(SolidPoint(name=match.group(1), kind="center", of=[]))
     for match in _CENTROID.finditer(clean):
@@ -362,7 +445,10 @@ def _segments(
     found: list[str] = []
     candidates = [m.group(1) for m in _SEGMENT_WORDS.finditer(clean)]
     # Any segment through an auxiliary point the text names ("SO", "AH", "MN").
-    candidates += [m.group(0) for m in re.finditer(r"(?<![A-Za-z(])[A-Z]'?[A-Z]'?(?![A-Za-z'(])", clean)]
+    candidates += [
+        m.group(0)
+        for m in re.finditer(r"(?<![A-Za-z(])[A-Z]'?[A-Z]'?(?![A-Za-z'(])", clean)
+    ]
     for candidate in candidates:
         ends = _ends(candidate)
         if len(ends) != 2 or ends[0] == ends[1] or not set(ends) <= named:
@@ -370,7 +456,9 @@ def _segments(
         if frozenset(ends) in edges or _along_edge(ends, points):
             continue
         through_auxiliary = bool(set(ends) & auxiliary)
-        if through_auxiliary or candidate in [m.group(1) for m in _SEGMENT_WORDS.finditer(clean)]:
+        if through_auxiliary or candidate in [
+            m.group(1) for m in _SEGMENT_WORDS.finditer(clean)
+        ]:
             if candidate not in found and candidate[::-1] not in found:
                 found.append(candidate)
     for point in points:
@@ -402,15 +490,23 @@ def _projections(clean: str, figure: SolidFigure) -> list[str]:
 
 def _along_edge(ends: list[str], points: list[SolidPoint]) -> bool:
     """A piece of an edge (SM with M on SC) is already drawn by the edge."""
-    on_edge = {p.name: set(p.of) for p in points if p.kind in ("midpoint", "on_segment")}
+    on_edge = {
+        p.name: set(p.of) for p in points if p.kind in ("midpoint", "on_segment")
+    }
     first, second = ends
-    return (first in on_edge and second in on_edge[first]) or (second in on_edge and first in on_edge[second])
+    return (first in on_edge and second in on_edge[first]) or (
+        second in on_edge and first in on_edge[second]
+    )
 
 
 def _sections(clean: str, named: set[str], points: list[SolidPoint]) -> list[list[str]]:
     sections: list[list[str]] = []
     for match in _SECTION.finditer(clean):
         names = _ends(match.group(1).replace(",", "").replace(" ", ""))
-        if len(set(names)) == len(names) and set(names) <= named and set(names) & {p.name for p in points}:
+        if (
+            len(set(names)) == len(names)
+            and set(names) <= named
+            and set(names) & {p.name for p in points}
+        ):
             sections.append(names)
     return sections[:2]

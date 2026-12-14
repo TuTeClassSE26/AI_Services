@@ -90,7 +90,9 @@ def build_blueprint(request: TeacherRequest) -> list[QuestionBlueprint]:
         )
         for index in range(request.question_count)
     ]
-    return assign_visual_roles(slots, request.subject, request.grade, chapter=request.chapter)
+    return assign_visual_roles(
+        slots, request.subject, request.grade, chapter=request.chapter
+    )
 
 
 def _assign_difficulties(

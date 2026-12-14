@@ -19,15 +19,21 @@ from app.services.essay_grading.step_alignment_service import StepAlignmentServi
 _METHOD = SolutionMethod(
     method_id="M01",
     method_name="Chuẩn",
-    checkpoints=[SemanticCheckpoint(step_order=1, name="Kết quả", expected_outcome="$5$", max_score=1.0)],
+    checkpoints=[
+        SemanticCheckpoint(
+            step_order=1, name="Kết quả", expected_outcome="$5$", max_score=1.0
+        )
+    ],
 )
 _EXCEPTION = "TRƯỜNG HỢP NGOÀI CÁC QUY ƯỚC TRÊN"
 
 
-def _grading_prompt(subject: str | None, grade: int | None, problem: str = "Đề bài") -> str:
-    return LLMAdjudicator(llm_client=MagicMock())._build_prompt(problem, _METHOD, [], subject=subject, grade=grade)[0][
-        "content"
-    ]
+def _grading_prompt(
+    subject: str | None, grade: int | None, problem: str = "Đề bài"
+) -> str:
+    return LLMAdjudicator(llm_client=MagicMock())._build_prompt(
+        problem, _METHOD, [], subject=subject, grade=grade
+    )[0]["content"]
 
 
 @pytest.mark.parametrize(
@@ -39,7 +45,9 @@ def _grading_prompt(subject: str | None, grade: int | None, problem: str = "Đ�
         ("Hóa học", 11, "môn Hóa học lớp 11 (THPT)", "QUY ƯỚC CHẤM MÔN HÓA HỌC"),
     ],
 )
-def test_grading_prompt_names_the_subject_and_its_conventions(subject, grade, role, rules):
+def test_grading_prompt_names_the_subject_and_its_conventions(
+    subject, grade, role, rules
+):
     prompt = _grading_prompt(subject, grade)
     assert f"Tự luận {role}" in prompt
     assert rules in prompt
@@ -54,7 +62,9 @@ def test_physics_grading_checks_units_and_chemistry_checks_equations():
     assert "$24{,}79$" in chemistry
 
 
-@pytest.mark.parametrize(("subject", "grade"), [("Sinh học", 11), ("Toán", 7), ("Vật lý", None)])
+@pytest.mark.parametrize(
+    ("subject", "grade"), [("Sinh học", 11), ("Toán", 7), ("Vật lý", None)]
+)
 def test_other_subjects_and_grades_fall_back_to_the_exception_clause(subject, grade):
     prompt = _grading_prompt(subject, grade)
     assert _EXCEPTION in prompt
@@ -74,7 +84,9 @@ async def test_subject_and_grade_reach_the_grading_prompt():
     client = MagicMock()
     client.create_structured_completion = AsyncMock(
         return_value=LLMAdjudicationResponse(
-            decisions=[{"checkpoint_step_order": 1, "status": "CORRECT", "feedback": "Đúng"}],
+            decisions=[
+                {"checkpoint_step_order": 1, "status": "CORRECT", "feedback": "Đúng"}
+            ],
             reasoning_summary="OK",
         )
     )
@@ -86,7 +98,9 @@ async def test_subject_and_grade_reach_the_grading_prompt():
         subject="Hóa học",
         grade=12,
     )
-    system_prompt = client.create_structured_completion.await_args.kwargs["messages"][0]["content"]
+    system_prompt = client.create_structured_completion.await_args.kwargs["messages"][
+        0
+    ]["content"]
     assert "môn Hóa học lớp 12 (THPT)" in system_prompt
     assert "QUY ƯỚC CHẤM MÔN HÓA HỌC" in system_prompt
 
@@ -101,7 +115,11 @@ async def _rubric_prompt(subject: str, grade: int | None) -> str:
     llm.create_structured_completion = AsyncMock(
         return_value=LLMRubricDraftOutput(
             core_concept="c",
-            checkpoints=[LLMRubricCheckpointDraft(step_order=1, name="Kết quả", expected_outcome="$5$")],
+            checkpoints=[
+                LLMRubricCheckpointDraft(
+                    step_order=1, name="Kết quả", expected_outcome="$5$"
+                )
+            ],
             final_answer="$5$",
         )
     )
@@ -114,11 +132,15 @@ async def _rubric_prompt(subject: str, grade: int | None) -> str:
 @pytest.mark.asyncio
 @pytest.mark.parametrize("subject", ["Vật lý", "Hóa học"])
 @pytest.mark.parametrize("grade", [10, 11, 12])
-async def test_physics_and_chemistry_rubrics_get_only_their_grade_examples(subject, grade):
+async def test_physics_and_chemistry_rubrics_get_only_their_grade_examples(
+    subject, grade
+):
     prompt = await _rubric_prompt(subject, grade)
     label = "VẬT LÝ" if subject == "Vật lý" else "HÓA HỌC"
     assert f"{label} LỚP {grade}" in prompt
-    assert all(f"{label} LỚP {other}" not in prompt for other in (10, 11, 12) if other != grade)
+    assert all(
+        f"{label} LỚP {other}" not in prompt for other in (10, 11, 12) if other != grade
+    )
     assert "KHÔNG phải danh sách đầy đủ" in prompt
     assert "TRƯỜNG HỢP NGOÀI CÁC VÍ DỤ TRÊN" in prompt
 

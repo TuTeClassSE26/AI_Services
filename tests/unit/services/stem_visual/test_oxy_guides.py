@@ -56,5 +56,7 @@ def test_many_points_get_no_guides() -> None:
 
 def test_a_line_keeps_the_guides_of_the_points() -> None:
     # B(3; 2) on the line d is read off the axes as before: the line does not show its coordinates.
-    with_line = _guides([("A", 1, 0), ("B", 3, 2)], lines=[OxyLine(name="d", a=2, b=-1, c=-4)])
+    with_line = _guides(
+        [("A", 1, 0), ("B", 3, 2)], lines=[OxyLine(name="d", a=2, b=-1, c=-4)]
+    )
     assert with_line == {"guide_B_x", "guide_B_y"}

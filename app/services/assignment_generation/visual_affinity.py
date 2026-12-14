@@ -137,6 +137,7 @@ _READ_FROM_FIGURE_ASCII = re.compile(
     r"(?:hinh|do\s+thi|bang)"
 )
 
+
 def _normalize(text: str) -> str:
     return re.sub(r"\s+", " ", unicodedata.normalize("NFC", text)).casefold()
 
@@ -156,7 +157,9 @@ def classify_topic(topic: str) -> tuple[VisualAffinity, str | None]:
     generic = _generic_family(folded)
     if generic is not None:
         affinity, family = generic
-        if affinity == VisualAffinity.OPTIONAL and _READ_FROM_FIGURE_ASCII.search(folded):
+        if affinity == VisualAffinity.OPTIONAL and _READ_FROM_FIGURE_ASCII.search(
+            folded
+        ):
             affinity = VisualAffinity.REQUIRED
         return affinity, family
     if _PLANE_GEOMETRY_ASCII.search(folded) and not _NOT_PLANE_ASCII.search(folded):
@@ -224,7 +227,9 @@ def slot_place(slot: QuestionBlueprint, chapter: str | None) -> tuple[str | None
     return slot.chapter or chapter, slot.lesson or slot.topic
 
 
-def _slot_family(slot: QuestionBlueprint, chapter: str | None) -> tuple[VisualAffinity, str | None]:
+def _slot_family(
+    slot: QuestionBlueprint, chapter: str | None
+) -> tuple[VisualAffinity, str | None]:
     chapter = slot.chapter or chapter
     affinity, family = classify_topic(slot.topic)
     if family is None and slot.lesson:
@@ -326,9 +331,7 @@ def assign_visual_roles(
         return slots
     choices = teacher_choices or {}
     drawing_slots = sum(
-        1
-        for slot in slots
-        if _slot_family(slot, chapter)[0] == VisualAffinity.REQUIRED
+        1 for slot in slots if _slot_family(slot, chapter)[0] == VisualAffinity.REQUIRED
     )
     focused = drawing_slots >= FOCUSED_DRAWING_SHARE * len(slots)
     limit = (
