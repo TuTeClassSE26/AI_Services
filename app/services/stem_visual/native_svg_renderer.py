@@ -1,7 +1,8 @@
-"""Pure Native SVG renderer for STEM visual generation.
+"""Native SVG renderer for STEM visuals in the SGK (textbook) style.
 
-Uses TrustedSvgRenderer + SGK monochrome styling directly in Python.
-Does not require Docker, TeX Live, or external compiler subprocesses.
+Draws with TrustedSvgRenderer in pure Python, then applies the SGK monochrome
+style: black strokes, white background and the embedded Latin Modern font.
+No LaTeX compiler, Docker image or subprocess is involved.
 """
 
 from __future__ import annotations
@@ -16,34 +17,20 @@ from app.services.stem_visual.renderer import TrustedSvgRenderer
 from app.services.stem_visual_stages import RenderResult
 
 
-class TikzSvgRenderer:
-    """Pure Native SVG renderer for production deployment without Docker/TeX dependencies."""
-
-    def __init__(
-        self,
-        image: str = "",
-        timeout: int = 45,
-        prefer_native: bool | None = None,
-        force_native: bool | None = None,
-    ) -> None:
-        self.image = image or "native-svg"
-        self.timeout = timeout
-        self.prefer_native = True
-        self.force_native = True
+class NativeSvgRenderer:
+    """Production renderer: deterministic SVG with SGK monochrome styling."""
 
     def render(self, spec: VisualSpec) -> RenderResult:
-        """Render deterministic SVG using pure Python and SGK monochrome styling."""
+        """Render the spec to SVG and restyle it in the SGK format."""
         baseline = TrustedSvgRenderer().render(spec)
         if not baseline.is_successful:
             return baseline
-        return self._render_sgk_svg(baseline, spec)
+        return self._apply_sgk_style(baseline, spec)
 
-    def _render_native(self, spec: VisualSpec) -> RenderResult:
-        """Alias for pure native render."""
-        return self.render(spec)
-
-    def _render_sgk_svg(self, baseline: RenderResult, spec: VisualSpec) -> RenderResult:
-        """Native SGK monochrome styling using embedded Latin Modern font."""
+    def _apply_sgk_style(
+        self, baseline: RenderResult, spec: VisualSpec
+    ) -> RenderResult:
+        """Black 1.5 strokes, 18px Latin Modern labels, white background."""
         root = ET.fromstring(baseline.output_bytes)
         root.set("style", "background-color: #ffffff")
         for node in list(root):
@@ -72,12 +59,5 @@ class TikzSvgRenderer:
         return replace(
             baseline,
             output_bytes=ET.tostring(root, encoding="utf-8"),
-            source_tex=None,
             renderer_engine="native_svg",
         )
-
-    # Backward compatibility alias
-    _fallback_render = _render_sgk_svg
-
-
-NativeSvgRenderer = TikzSvgRenderer

@@ -73,8 +73,8 @@ class TrustedSvgRenderer(VisualRendererProtocol):
             for elem in spec.elements
         ):
             svg_parts.append(
-                '<marker id="vector-arrow" viewBox="0 0 10 10" refX="10" refY="5" '
-                'markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">'
+                '<marker id="vector-arrow" viewBox="0 0 10 10" refX="14" refY="5" '
+                'markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse">'
                 '<path d="M 0 0 L 10 5 L 0 10 Z" fill="black" /></marker>'
             )
         svg_parts.append("</defs>")
@@ -274,8 +274,12 @@ class TrustedSvgRenderer(VisualRendererProtocol):
 
         for elem in spec.elements:
             if isinstance(elem, LabelElement):
+                # Point names placed by a template keep the bold point-label style.
+                label_class = (
+                    "geom-point-label" if elem.id.startswith("pt_") else "geom-label"
+                )
                 svg_parts.append(
-                    f'<text id="{_sanitize_svg_text(elem.id)}" class="geom-label" '
+                    f'<text id="{_sanitize_svg_text(elem.id)}" class="{label_class}" '
                     f'x="{elem.x:.2f}" y="{elem.y:.2f}" text-anchor="middle" dominant-baseline="middle">'
                     f"{_sanitize_svg_text(elem.text)}</text>"
                 )

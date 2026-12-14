@@ -74,6 +74,13 @@ Return only the final result of each quantity the stem asks for, one line each,
 in LaTeX. Do not include derivations, the word "vì", or intermediate steps.
 Drop that working even when the supplied final_answer is already correct.
 Keep notes under 120 characters.
+
+Open-ended items (give an example, find ONE value or object that satisfies a
+condition, several valid answers, draw or represent, explain, comment) have no
+single answer. Their final_answer starts with "Đáp án mở:" and states the
+acceptance criteria plus one valid example. Mark it correct when the criteria
+are right and the example satisfies them, even if you would pick another
+example; never force it into one unique value.
 """
 
 
@@ -236,7 +243,7 @@ async def review_and_fix_mcq(
         return None, [LLM_REVIEW_FIX_FAILED]
 
     valid = _normalize_labels(result.valid_choice_labels, allowed)
-    reasons: list[str] = []
+    reasons = []
     if len(valid) > 1:
         reasons.append(MULTIPLE_VALID_CHOICES)
     elif len(valid) == 0 or label not in valid:

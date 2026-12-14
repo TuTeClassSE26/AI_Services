@@ -6,6 +6,7 @@ from app.schemas.stem_visual import (
     FinalQuestionSnapshot,
     Necessity,
     PointElement,
+    PolylineElement,
     SegmentElement,
     SnapshotMcqChoice,
     VisualPolicy,
@@ -42,101 +43,61 @@ def make_snapshot(stem: str) -> FinalQuestionSnapshot:
     return draft.model_copy(update={"snapshot_hash": correct_hash})
 
 
-@pytest.mark.asyncio
-async def test_solid_geometry_pyramid_quad_pipeline():
-    """Verify solid geometry S.ABCD template through extraction, spec, validation, and rendering."""
-    stem = "Cho hình chóp S.ABCD có đáy ABCD là hình vuông cạnh AB = 4 cm, SA vuông góc với đáy và SA = 3 cm. Tính SC."
+async def _solid_stages(stem: str):
+    """Run need, extraction, validation, spec, spec validation and SVG for a solid."""
     snap = make_snapshot(stem)
-
-    # 1. Need Assessor
-    assessor = DefaultNeedAssessor()
-    need = assessor.assess_need(snap, policy=VisualPolicy.REQUIRED)
-    assert need.status == VisualStatus.PENDING
-    assert need.is_required is True
-
-    # 2. Problem Extractor
-    extractor = RuleBasedProblemExtractor()
-    extracted = await extractor.extract_problem_data(snap)
+    need = DefaultNeedAssessor().assess_need(snap, policy=VisualPolicy.REQUIRED)
+    assert need.status == VisualStatus.PENDING and need.is_required is True
+    extracted = await RuleBasedProblemExtractor().extract_problem_data(snap)
     assert extracted.is_successful is True
     prob = extracted.candidate_data
-    assert prob is not None
-    assert prob.domain == "math.solid_geometry"
-    assert len(prob.objects) == 13  # 5 points + 8 segments
-
-    # 3. Problem Validator
-    p_validator = DefaultProblemValidator()
-    p_valid = p_validator.validate_problem(snap, prob)
-    assert p_valid.is_valid is True
-
-    # 4. Spec Generator
-    spec_gen = RuleBasedSpecGenerator()
+    assert prob is not None and prob.domain == "math.figure_ir"
+    assert DefaultProblemValidator().validate_problem(snap, prob).is_valid is True
     req = VisualRequirement(
         visual_type=VisualType.SOLID_GEOMETRY, necessity=Necessity.REQUIRED
     )
-    spec_res = await spec_gen.generate_spec(prob, req)
-    assert spec_res.is_successful is True
-    spec = spec_res.spec
-    assert spec is not None
-    assert len(spec.elements) == 13  # 5 points + 8 segments
-
-    # Check dashed vs solid
-    dashed_segs = [
-        e
-        for e in spec.elements
-        if isinstance(e, SegmentElement) and e.style == "dashed"
-    ]
-    solid_segs = [
-        e for e in spec.elements if isinstance(e, SegmentElement) and e.style == "solid"
-    ]
-    assert len(dashed_segs) >= 2  # Hidden edges are dashed
-    assert len(solid_segs) >= 4  # Visible edges are solid
-
-    # 5. Spec Validator
-    s_validator = DefaultSpecValidator()
-    s_valid = s_validator.validate_spec(spec, prob, req)
-    assert s_valid.is_valid is True
-
-    # 6. Trusted Svg Renderer
-    renderer = TrustedSvgRenderer()
-    render_res = renderer.render(spec)
+    spec_res = await RuleBasedSpecGenerator().generate_spec(prob, req)
+    assert spec_res.is_successful is True and spec_res.spec is not None
+    assert (
+        DefaultSpecValidator().validate_spec(spec_res.spec, prob, req).is_valid is True
+    )
+    render_res = TrustedSvgRenderer().render(spec_res.spec)
     assert render_res.is_successful is True
-    svg_text = render_res.output_bytes.decode("utf-8")
-    assert 'stroke-dasharray="6,4"' in svg_text
-    assert "<circle" in svg_text
-    assert "<line" in svg_text
+    return prob, spec_res.spec, render_res.output_bytes.decode("utf-8")
+
+
+def _edges(spec) -> dict[str, str]:
+    return {
+        e.id.removeprefix("curve_edge_"): e.style
+        for e in spec.elements
+        if isinstance(e, PolylineElement) and e.id.startswith("curve_edge_")
+    }
+
+
+@pytest.mark.asyncio
+async def test_solid_geometry_pyramid_quad_pipeline():
+    """S.ABCD with SA ⊥ base: 8 edges, hidden ones dashed, given lengths written."""
+    prob, spec, svg = await _solid_stages(
+        "Cho hình chóp S.ABCD có đáy ABCD là hình vuông cạnh AB = 4 cm, SA vuông góc với đáy và SA = 3 cm. Tính SC."
+    )
+    edges = _edges(spec)
+    assert len(edges) == 8
+    assert 1 <= sum(style == "dashed" for style in edges.values()) <= 3
+    assert {"p_S", "p_A", "p_B", "p_C", "p_D"} <= {
+        e.id for e in spec.elements if isinstance(e, PointElement)
+    }
+    assert 'stroke-dasharray="6,4"' in svg and "<circle" in svg
 
 
 @pytest.mark.asyncio
 async def test_solid_geometry_pyramid_tri_pipeline():
-    """Verify solid geometry S.ABC template through extraction and rendering."""
-    stem = "Cho hình chóp S.ABC có đáy là tam giác với AB = 3 cm, BC = 4 cm. Tính SA."
-    snap = make_snapshot(stem)
-
-    assessor = DefaultNeedAssessor()
-    need = assessor.assess_need(snap, policy=VisualPolicy.REQUIRED)
-    assert need.status == VisualStatus.PENDING
-
-    extractor = RuleBasedProblemExtractor()
-    extracted = await extractor.extract_problem_data(snap)
-    assert extracted.is_successful is True
-    prob = extracted.candidate_data
-    assert prob.domain == "math.solid_geometry"
-    assert len(prob.objects) == 10  # 4 points + 6 segments
-
-    spec_gen = RuleBasedSpecGenerator()
-    req = VisualRequirement(
-        visual_type=VisualType.SOLID_GEOMETRY, necessity=Necessity.REQUIRED
+    """S.ABC: 6 edges, one of them hidden behind the solid."""
+    _, spec, _ = await _solid_stages(
+        "Cho hình chóp S.ABC có đáy là tam giác với AB = 3 cm, BC = 4 cm. Tính SA."
     )
-    spec_res = await spec_gen.generate_spec(prob, req)
-    assert spec_res.is_successful is True
-
-    # In S.ABC, AC is dashed (the back edge)
-    ac_seg = next(
-        e
-        for e in spec_res.spec.elements
-        if isinstance(e, SegmentElement) and "AC" in e.id or "CA" in e.id
-    )
-    assert ac_seg.style == "dashed"
+    edges = _edges(spec)
+    assert len(edges) == 6
+    assert sum(style == "dashed" for style in edges.values()) == 1
 
 
 @pytest.mark.asyncio

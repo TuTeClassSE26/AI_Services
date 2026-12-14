@@ -3,13 +3,17 @@
 import pytest
 from app.core.config import Settings
 from app.schemas.assignment_generation import (
+    EssayBatchDraft,
+    EssayDraft,
     FigureSourceDraft,
     GeneratedMcq,
     McqBatchDraftWithSolution,
     McqChoice,
     McqDraftWithSolution,
+    PlannedQuestion,
     QuestionDistribution,
     QuestionKind,
+    SequencedEssayDraft,
     SequencedMcqDraftWithSolution,
     TeacherRequest,
     VerificationStatus,
@@ -25,20 +29,25 @@ from app.services.assignment_generation.figure_first import (
     FigureMcqDraftWithSolution,
     FigureTrueFalseDraftWithSolution,
     figure_domain,
+    figure_ir_kind,
     generate_figure_question_draft,
     salvage_figure_question,
     stem_is_figure_dependent,
     strip_figure_data,
 )
+from app.services.assignment_generation.figures.catalog import (
+    DESCRIBED_ONLY_EXAMPLES,
+    FIGURE_FAMILIES,
+    pick_example,
+)
 from app.services.assignment_generation.llm_review_fix import McqReviewFixResult
 from app.services.assignment_generation.pipeline import AssignmentGenerationPipeline
 from app.services.assignment_generation.verifiers import verify_mcq
 from app.services.assignment_generation.visual_affinity import (
-    FIGURE_FAMILIES,
+    MAX_FIGURES_FOCUSED_ASSIGNMENT,
+    MAX_FIGURES_PER_ASSIGNMENT,
     VisualAffinity,
     classify_topic,
-    pick_example,
-    visual_quota,
 )
 from app.services.essay_grading.retrieval_service import RetrievalResultItem
 from app.services.essay_grading.rubric_generator import GeneratedRubricResult
@@ -53,17 +62,29 @@ PARABOLA = "Cho parabol (P): y = x^2 - 4x + 3."
 
 
 def _request(
-    topics: list[str], count: int, subject: str = "Toán", grade: int = 12
+    topics: list[str],
+    count: int,
+    subject: str = "Toán",
+    grade: int = 12,
+    *,
+    essay: int = 0,
+    difficulty: tuple[float, float, float] = (1, 0, 0),
+    chapter: str | None = "Ứng dụng đạo hàm",
 ) -> TeacherRequest:
+    easy, medium, hard = difficulty
     return TeacherRequest.model_validate(
         {
             "subject": subject,
             "grade": grade,
-            "chapter": "Ứng dụng đạo hàm",
+            "chapter": chapter,
             "topics": topics,
             "question_count": count,
-            "question_distribution": {"mcq": count, "true_false": 0, "essay": 0},
-            "difficulty_distribution": {"easy": 1, "medium": 0, "hard": 0},
+            "question_distribution": {
+                "mcq": count - essay,
+                "true_false": 0,
+                "essay": essay,
+            },
+            "difficulty_distribution": {"easy": easy, "medium": medium, "hard": hard},
             "total_score": float(count),
         }
     )
@@ -71,7 +92,7 @@ def _request(
 
 def _figure_count(request: TeacherRequest) -> int:
     return sum(
-        1 for slot in build_blueprint(request) if slot.visual_role == VisualRole.DATA
+        1 for slot in build_blueprint(request) if slot.visual_role != VisualRole.NONE
     )
 
 
@@ -80,10 +101,14 @@ def test_topic_affinity_follows_the_learning_outcome() -> None:
     assert classify_topic(RULE_TOPIC) == (VisualAffinity.NONE, None)
     assert classify_topic(TRIANGLE_TOPIC) == (
         VisualAffinity.OPTIONAL,
-        "general_triangle",
+        "plane_geometry",
     )
     assert classify_topic("Dựa vào hình, giải tam giác")[0] == VisualAffinity.REQUIRED
-    assert classify_topic("Hai tam giác đồng dạng") == (VisualAffinity.NONE, None)
+    assert classify_topic("Hai tam giác đồng dạng") == (
+        VisualAffinity.REQUIRED,
+        "plane_geometry",
+    )
+    assert classify_topic("Đường tròn lượng giác") == (VisualAffinity.NONE, None)
     assert classify_topic("Nhận biết tọa độ của điểm") == (
         VisualAffinity.OPTIONAL,
         "coordinate_plane",
@@ -92,32 +117,180 @@ def test_topic_affinity_follows_the_learning_outcome() -> None:
         VisualAffinity.OPTIONAL,
         "coordinate_plane",
     )
+    # Oxyz figures are drawn from a structured description (coordinate_space).
     assert classify_topic("Phương pháp tọa độ trong không gian Oxyz") == (
-        VisualAffinity.NONE,
-        None,
+        VisualAffinity.OPTIONAL,
+        "coordinate_space",
     )
 
 
-def test_quota_is_between_ten_and_thirty_percent() -> None:
-    assert visual_quota(10) == (1, 3)
-    assert visual_quota(3) == (1, 1)
-    assert visual_quota(50) == (5, 15)
+PLANE_TOPICS = ["Tiếp tuyến của đường tròn", "Tứ giác nội tiếp"]
 
 
-def test_required_topics_fill_the_maximum() -> None:
-    assert _figure_count(_request([GRAPH_TOPIC], 10)) == 3
+def _figure_slots(request: TeacherRequest) -> list[tuple[str, str]]:
+    return [
+        (slot.difficulty.value, slot.question_type.value)
+        for slot in build_blueprint(request)
+        if slot.visual_role != VisualRole.NONE
+    ]
 
 
-def test_optional_topics_fill_only_the_minimum() -> None:
-    assert _figure_count(_request([TRIANGLE_TOPIC], 10)) == 1
+def test_easy_graph_reading_gets_a_figure_on_every_other_slot() -> None:
+    assert _figure_count(_request([GRAPH_TOPIC], 10)) == 5
+    assert _figure_count(_request([GRAPH_TOPIC], 3)) == 2
+
+
+def test_geometry_chapter_test_puts_figures_on_most_items_hardest_first() -> None:
+    request = _request(
+        PLANE_TOPICS, 10, grade=9, essay=4, difficulty=(0.4, 0.3, 0.3), chapter=None
+    )
+    slots = _figure_slots(request)
+    assert ("hard", "essay") in slots
+    assert sum(1 for level, _ in slots if level == "hard") == 3
+    assert sum(1 for level, _ in slots if level == "medium") == 3
+    # One geometry chapter: half of the recognition items are "cho hình vẽ..." items too.
+    assert sum(1 for level, _ in slots if level == "easy") == 2
+
+
+def test_easy_only_geometry_test_draws_every_other_item() -> None:
+    request = _request(["Góc nội tiếp"], 6, grade=9, chapter=None)
+    assert _figure_count(request) == 3
+
+
+def test_multi_chapter_exam_draws_only_the_geometry_chapter() -> None:
+    request = _request(
+        ["Phương trình bậc hai", "Hệ thức Vi-ét", "Góc nội tiếp"],
+        9,
+        grade=9,
+        essay=3,
+        difficulty=(1 / 3, 1 / 3, 1 / 3),
+        chapter=None,
+    )
+    slots = build_blueprint(request)
+    drawn = {slot.topic for slot in slots if slot.visual_role != VisualRole.NONE}
+    assert drawn == {"Góc nội tiếp"}
+
+
+def test_figures_are_capped_hardest_first() -> None:
+    request = _request(
+        PLANE_TOPICS[:1], 20, grade=9, essay=6, difficulty=(0.4, 0.3, 0.3), chapter=None
+    )
+    slots = _figure_slots(request)
+    # A one-chapter geometry test may carry more figures than a mixed test, still bounded.
+    assert MAX_FIGURES_PER_ASSIGNMENT < len(slots) <= MAX_FIGURES_FOCUSED_ASSIGNMENT
+    assert sum(1 for level, _ in slots if level == "hard") == 6
+    assert sum(1 for level, _ in slots if level == "medium") == 6
+
+
+def test_multi_chapter_test_gives_the_geometry_chapter_the_hard_slots() -> None:
+    request = _request(
+        ["Căn bậc hai", "Hệ phương trình bậc nhất hai ẩn", "Tiếp tuyến của đường tròn"],
+        9,
+        grade=9,
+        essay=3,
+        difficulty=(1 / 3, 1 / 3, 1 / 3),
+        chapter=None,
+    )
+    slots = build_blueprint(request)
+    geometry = [slot for slot in slots if slot.topic == "Tiếp tuyến của đường tròn"]
+    assert len(geometry) == 3  # each chapter keeps its share of the test
+    assert {slot.difficulty.value for slot in geometry} == {"easy", "medium", "hard"}
+    assert any(
+        slot.difficulty.value == "hard"
+        and slot.question_type.value == "essay"
+        and slot.visual_role != VisualRole.NONE
+        for slot in geometry
+    )
+
+
+def test_example_for_a_hard_slot_is_already_hard_enough() -> None:
+    from app.schemas.assignment_generation import Difficulty
+    from app.services.assignment_generation.figures.catalog import (
+        FIGURE_FAMILIES,
+        pick_example,
+    )
+    from app.services.assignment_generation.figures.complexity import (
+        figure_quality_feedback,
+    )
+
+    family = FIGURE_FAMILIES["plane_geometry"]
+    for topic in (
+        "Hệ thức lượng trong tam giác vuông",
+        "Hai tam giác đồng dạng",
+        "Hình chữ nhật",
+        "Tiếp tuyến của đường tròn",
+        "Góc nội tiếp",
+        "Nửa đường tròn",
+    ):
+        for level in (Difficulty.HARD, Difficulty.VERY_HARD):
+            example = pick_example(family, topic, 0, level)
+            assert figure_quality_feedback(example, level) == "", (topic, level)
+
+
+def test_optional_topics_draw_half_of_medium_and_hard_items_only() -> None:
+    assert _figure_count(_request([TRIANGLE_TOPIC], 10)) == 0
+    assert _figure_count(_request([TRIANGLE_TOPIC], 10, difficulty=(0, 0, 1))) == 5
+
+
+def test_generic_topic_falls_back_to_the_chapter() -> None:
+    generic = _request(
+        ["Ôn tập chương"], 4, grade=9, difficulty=(0, 0, 1), chapter="Đường tròn"
+    )
+    algebra = _request(
+        ["Phương trình bậc hai"], 4, grade=9, difficulty=(0, 0, 1), chapter="Đường tròn"
+    )
+    assert _figure_count(generic) == 4
+    assert _figure_count(algebra) == 0
+
+
+def test_teacher_plan_choice_overrides_the_table() -> None:
+    plan = [
+        {
+            "topic": "Góc nội tiếp",
+            "question_type": "mcq",
+            "difficulty": "easy",
+            "requires_visual": True,
+        },
+        {
+            "topic": "Góc nội tiếp",
+            "question_type": "mcq",
+            "difficulty": "hard",
+            "requires_visual": False,
+        },
+        {"topic": "Góc nội tiếp", "question_type": "mcq", "difficulty": "hard"},
+    ]
+    request = _request(["Góc nội tiếp"], 3, grade=9, chapter=None).model_copy(
+        update={
+            "question_plan": [PlannedQuestion.model_validate(item) for item in plan]
+        }
+    )
+    roles = [slot.visual_role for slot in build_blueprint(request)]
+    assert roles == [VisualRole.DATA, VisualRole.NONE, VisualRole.DATA]
+
+
+def test_hard_geometry_essays_are_composite_problems_with_a_scaffold_figure() -> None:
+    request = _request(
+        PLANE_TOPICS, 10, grade=9, essay=4, difficulty=(0.4, 0.3, 0.3), chapter=None
+    )
+    roles = {
+        (slot.difficulty.value, slot.question_type.value): slot.visual_role
+        for slot in build_blueprint(request)
+        if slot.visual_role != VisualRole.NONE
+    }
+    assert roles[("hard", "essay")] == VisualRole.SCAFFOLD
+    assert roles[("medium", "mcq")] == VisualRole.DATA
 
 
 def test_topics_without_a_figure_get_none() -> None:
     assert _figure_count(_request([RULE_TOPIC], 10)) == 0
 
 
-def test_short_exam_gets_one_figure() -> None:
-    assert _figure_count(_request([GRAPH_TOPIC], 3)) == 1
+def test_examples_rotate_within_the_topic() -> None:
+    family = FIGURE_FAMILIES["plane_geometry"]
+    first = pick_example(family, "Tiếp tuyến của đường tròn", 0)
+    second = pick_example(family, "Tiếp tuyến của đường tròn", 1)
+    assert first != second
+    assert pick_example(family, "Tiếp tuyến của đường tròn", 2) == first
 
 
 def test_other_subjects_get_no_figure() -> None:
@@ -152,6 +325,10 @@ def test_figure_slots_need_a_visual() -> None:
 )
 async def test_family_examples_parse_to_their_template(name: str, example: str) -> None:
     family = FIGURE_FAMILIES[name]
+    if example in DESCRIBED_ONLY_EXAMPLES:
+        # Drawn from the figure_ir the model writes with it, never from the wording.
+        assert figure_ir_kind(family) is not None
+        return
     assert await figure_domain(example, QuestionKind.MCQ) in family.domains
 
 
@@ -172,6 +349,19 @@ def _choices() -> list[McqChoice]:
             "ABCD", ["(2; -1)", "(-2; 1)", "(1; 0)", "(3; 0)"], strict=True
         )
     ]
+
+
+def _plain_model(model: type[BaseModel]) -> type[BaseModel]:
+    """The draft model without the family's optional figure_ir field (added per family)."""
+    base = model.__base__
+    if (
+        "figure_ir" in model.model_fields
+        and isinstance(base, type)
+        and issubclass(base, BaseModel)
+        and "figure_ir" not in base.model_fields
+    ):
+        return base
+    return model
 
 
 class _FigureLLM:
@@ -199,9 +389,10 @@ class _FigureLLM:
         temperature: float = 0.0,
     ) -> BaseModel:
         del model, temperature
+        response_model = _plain_model(response_model)
         self.response_models.append(response_model)
         self.user_prompts.append(str(messages[-1]["content"]))
-        if response_model is FigureMcqDraftWithSolution:
+        if _plain_model(response_model) is FigureMcqDraftWithSolution:
             return FigureMcqDraftWithSolution(
                 figure_source=self._figure_source,
                 stem=self._figure_stem,
@@ -209,7 +400,7 @@ class _FigureLLM:
                 solution=self._solution,
                 model_answer="A",
             )
-        if response_model is FigureTrueFalseDraftWithSolution:
+        if _plain_model(response_model) is FigureTrueFalseDraftWithSolution:
             return FigureTrueFalseDraftWithSolution.model_validate(
                 {
                     "figure_source": self._figure_source,
@@ -233,12 +424,14 @@ class _FigureLLM:
                     ],
                 }
             )
-        if response_model is FigureEssayDraft:
+        if _plain_model(response_model) is FigureEssayDraft:
             return FigureEssayDraft(
                 figure_source=self._figure_source, stem=self._figure_stem
             )
-        if response_model is FigureSourceDraft:
+        if _plain_model(response_model) is FigureSourceDraft:
             return FigureSourceDraft(figure_source=self._figure_source)
+        if response_model is EssayDraft:
+            return EssayDraft(stem=self._figure_stem)
         if response_model is McqDraftWithSolution:
             return McqDraftWithSolution(
                 stem=self._figure_stem,
@@ -262,7 +455,17 @@ class _FigureLLM:
                     )
                 ]
             )
+        if response_model is EssayBatchDraft:
+            return EssayBatchDraft(
+                items=[SequencedEssayDraft(sequence=1, stem=TEXT_ESSAY_STEM)]
+            )
         raise AssertionError(f"unexpected response model {response_model.__name__}")
+
+
+# The plain text item written when a figure item is dropped.
+TEXT_ESSAY_STEM = (
+    "Cho tam giác ABC vuông tại A có AB = 3 cm, AC = 4 cm. Tính độ dài BC."
+)
 
 
 class _EmptyRetrieval:
@@ -285,14 +488,31 @@ async def _run(
     checker: bool = False,
     llm_verifier: bool = False,
     kind: QuestionKind = QuestionKind.MCQ,
+    request: TeacherRequest | None = None,
+    final_answer: str = "Đỉnh của đồ thị là (2; -1).",
+    checkpoints: bool = False,
 ):
     class _Rubric:
         async def generate_rubric_for_question(self, **kwargs):
+            method = SolutionMethod(method_name="Đọc đồ thị")
+            if checkpoints:
+                method = SolutionMethod.model_validate(
+                    {
+                        "methodName": "Cách giải chính",
+                        "checkpoints": [
+                            {
+                                "stepOrder": 1,
+                                "name": "Kết luận",
+                                "expectedOutcome": final_answer,
+                            }
+                        ],
+                    }
+                )
             return GeneratedRubricResult(
                 question_id=kwargs["question_id"],
                 raw_problem=kwargs["raw_problem"],
-                solution_method=SolutionMethod(method_name="Đọc đồ thị"),
-                final_answer="Đỉnh của đồ thị là (2; -1).",
+                solution_method=method,
+                final_answer=final_answer,
             )
 
     pipeline = AssignmentGenerationPipeline(
@@ -308,6 +528,8 @@ async def _run(
         llm=llm,  # type: ignore[arg-type]
         rubric_generator=_Rubric() if kind == QuestionKind.ESSAY else _UnusedRubric(),  # type: ignore[arg-type]
     )
+    if request is not None:
+        return await pipeline.run(request)
     request = _request(["Đồ thị hàm số bậc hai"], 1)
     if kind != QuestionKind.MCQ:
         request = request.model_copy(
@@ -333,6 +555,9 @@ async def test_valid_figure_keeps_the_data_role() -> None:
     assert question.visual_role == VisualRole.DATA
     assert question.figure_source == PARABOLA
     assert FIGURE_DATA_MARKER not in question.stem
+    assert question.text_fallback_stem is not None
+    assert question.text_fallback_stem.startswith(PARABOLA)
+    assert "hình bên" not in question.text_fallback_stem
     assert llm.response_models == [FigureMcqDraftWithSolution]
     assert "Mẫu dữ kiện hình" in llm.user_prompts[0]
 
@@ -437,10 +662,10 @@ async def test_unverified_figure_question_falls_back_to_a_text_question() -> Non
     )
     result = await _run(llm, checker=True)
 
+    # A draft that failed verification is not published as text: the slot is written again.
     assert result.questions[0].visual_role == VisualRole.NONE
     assert result.questions[0].figure_source is None
-    assert McqBatchDraftWithSolution not in llm.response_models
-    assert "y = x^3 - 3x + 1" in result.questions[0].stem
+    assert McqBatchDraftWithSolution in llm.response_models
 
 
 @pytest.mark.asyncio
@@ -462,9 +687,9 @@ async def test_invalid_combined_figure_is_repaired_before_writing_question() -> 
         async def create_structured_completion(
             self, messages, response_model, model=None, temperature=0.0
         ):
-            if response_model is FigureMcqDraftWithSolution:
+            if _plain_model(response_model) is FigureMcqDraftWithSolution:
                 self._figure_source = "Một hình vẽ đẹp."
-            elif response_model is FigureSourceDraft:
+            elif _plain_model(response_model) is FigureSourceDraft:
                 self._figure_source = PARABOLA
             return await super().create_structured_completion(
                 messages, response_model, model=model, temperature=temperature
@@ -493,6 +718,39 @@ async def test_figure_provider_failure_is_not_hidden_by_fallback() -> None:
     llm = _FailingLLM(PARABOLA, "Quan sát đồ thị bên.")
     with pytest.raises(RuntimeError, match="provider unavailable"):
         await _run(llm)
+
+
+@pytest.mark.asyncio
+async def test_figure_only_failure_keeps_the_slot_as_flagged_text() -> None:
+    class _FigureFailsLLM(_FigureLLM):
+        async def create_structured_completion(
+            self, messages, response_model, model=None, temperature=0.0
+        ):
+            if response_model in (FigureMcqDraftWithSolution, FigureSourceDraft):
+                raise RuntimeError("figure prompt rejected")
+            return await super().create_structured_completion(
+                messages, response_model, model=model, temperature=temperature
+            )
+
+    llm = _FigureFailsLLM(PARABOLA, "Tìm tọa độ đỉnh của parabol y = x^2 - 4x + 3.")
+    result = await _run(llm)
+
+    question = result.questions[0]
+    assert question.visual_role == VisualRole.NONE
+    assert "figure_not_drawn" in question.reject_reasons
+
+
+@pytest.mark.asyncio
+async def test_demoted_figure_question_is_flagged_for_the_teacher() -> None:
+    llm = _FigureLLM(
+        PARABOLA, "Cho parabol y = x^2 - 4x + 3 như hình bên. Tìm tọa độ đỉnh."
+    )
+    result = await _run(llm)
+
+    question = result.questions[0]
+    assert question.visual_role == VisualRole.NONE
+    assert "figure_not_drawn" in question.reject_reasons
+    assert "như hình bên" not in question.stem
 
 
 def _snapshot(stem: str, figure_source: str | None, role: str) -> FinalQuestionSnapshot:
@@ -630,3 +888,191 @@ def test_parabola_checker_accepts_monotonicity_from_figure_data() -> None:
     question = verify_mcq(slot, draft, [])
     assert question.verification_status == VerificationStatus.PASSED
     assert question.correct_labels == ["B"]
+
+
+TANGENT_FIGURE = (
+    "Cho đường tròn (O; 5 cm). Lấy điểm A nằm ngoài (O) sao cho OA = 13 cm. "
+    "Kẻ các tiếp tuyến AB, AC với (O) (B, C là các tiếp điểm). "
+    "Gọi H là giao điểm của OA và BC."
+)
+SIMPLE_FIGURE = "Cho tam giác ABC vuông tại A có AB = 6 cm, AC = 8 cm. Kẻ đường cao AH của tam giác ABC."
+
+
+def _geometry_request(
+    kind: QuestionKind, difficulty: tuple[float, float, float]
+) -> TeacherRequest:
+    return _request(
+        ["Tiếp tuyến của đường tròn"],
+        1,
+        grade=9,
+        essay=int(kind == QuestionKind.ESSAY),
+        difficulty=difficulty,
+        chapter=None,
+    )
+
+
+def _length_choices(*values: str) -> list[McqChoice]:
+    return [
+        McqChoice(label=label, content=value)
+        for label, value in zip("ABCD", values, strict=True)
+    ]
+
+
+@pytest.mark.asyncio
+async def test_key_that_disagrees_with_the_figure_is_not_kept_as_a_figure_question() -> (
+    None
+):
+    llm = _FigureLLM(
+        TANGENT_FIGURE,
+        "Cho hình vẽ bên (độ dài tính theo cm), AB là tiếp tuyến của (O). Tính độ dài AB.",
+        solution="Từ hình, AB vuông góc với OB nên tính theo Pythagore.",
+        choices=_length_choices("10 cm", "12 cm", "13 cm", "11 cm"),
+    )
+    result = await _run(llm, request=_geometry_request(QuestionKind.MCQ, (0, 1, 0)))
+
+    # A key that disagrees with the figure fails verification: the slot is written
+    # again as a text item instead of publishing the wrong draft.
+    question = result.questions[0]
+    assert "figure_answer_mismatch" not in question.reject_reasons
+    assert question.visual_role == VisualRole.NONE
+    assert McqBatchDraftWithSolution in llm.response_models
+
+
+@pytest.mark.asyncio
+async def test_key_that_matches_the_figure_keeps_the_figure() -> None:
+    llm = _FigureLLM(
+        TANGENT_FIGURE,
+        "Cho hình vẽ bên (độ dài tính theo cm), AB là tiếp tuyến của (O). Tính độ dài AB.",
+        solution="Từ hình, AB vuông góc với OB nên tính theo Pythagore.",
+        choices=_length_choices("12 cm", "10 cm", "13 cm", "11 cm"),
+    )
+    result = await _run(llm, request=_geometry_request(QuestionKind.MCQ, (0, 1, 0)))
+
+    question = result.questions[0]
+    assert question.visual_role == VisualRole.DATA
+    assert question.reject_reasons == []
+
+
+@pytest.mark.asyncio
+async def test_too_simple_figure_for_a_hard_item_is_retried_then_flagged() -> None:
+    llm = _FigureLLM(
+        SIMPLE_FIGURE,
+        "Cho hình vẽ bên (độ dài tính theo cm). Tính độ dài AH.",
+        solution="Từ hình, dùng hệ thức lượng trong tam giác vuông.",
+        choices=_length_choices("4,8 cm", "5 cm", "6 cm", "3,6 cm"),
+    )
+    result = await _run(llm, request=_geometry_request(QuestionKind.MCQ, (0, 0, 1)))
+
+    question = result.questions[0]
+    assert question.visual_role == VisualRole.DATA
+    assert "figure_below_difficulty" in question.reject_reasons
+    assert llm.response_models.count(FigureSourceDraft) == 2
+    assert "chưa đủ độ khó" in llm.user_prompts[1]
+
+
+COMPOSITE_STEM = (
+    "Cho đường tròn (O; 5 cm) và điểm A nằm ngoài (O) sao cho OA = 13 cm. Kẻ các tiếp tuyến "
+    "AB, AC với (O) (B, C là các tiếp điểm). Gọi H là giao điểm của OA và BC.\n"
+    "a) Chứng minh tứ giác ABOC nội tiếp.\n"
+    "b) Chứng minh OA vuông góc với BC tại H và AB^2 = AH.AO.\n"
+    "c) Tính độ dài AB."
+)
+
+
+@pytest.mark.asyncio
+async def test_hard_geometry_essay_is_a_composite_problem_with_a_scaffold_figure() -> (
+    None
+):
+    llm = _FigureLLM(TANGENT_FIGURE, COMPOSITE_STEM)
+    result = await _run(
+        llm,
+        kind=QuestionKind.ESSAY,
+        request=_geometry_request(QuestionKind.ESSAY, (0, 0, 1)),
+        final_answer="AB = 12 cm",
+        checkpoints=True,
+    )
+
+    question = result.questions[0]
+    assert question.visual_role == VisualRole.SCAFFOLD
+    assert question.figure_source == TANGENT_FIGURE
+    assert question.stem.startswith("Cho đường tròn (O; 5 cm)")
+    assert question.text_fallback_stem is None
+    assert "bài hình học tổng hợp" in llm.user_prompts[0]
+
+
+@pytest.mark.asyncio
+async def test_composite_problem_with_a_wrong_final_answer_is_not_kept() -> None:
+    llm = _FigureLLM(TANGENT_FIGURE, COMPOSITE_STEM)
+    result = await _run(
+        llm,
+        kind=QuestionKind.ESSAY,
+        request=_geometry_request(QuestionKind.ESSAY, (0, 0, 1)),
+        final_answer="AB = 10 cm",
+        checkpoints=True,
+    )
+
+    # The wrong composite draft is dropped and the slot is written again as text.
+    question = result.questions[0]
+    assert "figure_answer_mismatch" not in question.reject_reasons
+    assert question.visual_role == VisualRole.NONE
+    assert question.stem == TEXT_ESSAY_STEM
+    assert EssayBatchDraft in llm.response_models
+
+
+def test_round_solids_are_illustrated_and_stated_in_words() -> None:
+    assert classify_topic("Hình trụ và hình nón") == (
+        VisualAffinity.REQUIRED,
+        "round_solid",
+    )
+    # A sphere equation is an Oxyz figure, never a round solid.
+    assert classify_topic("Phương trình mặt cầu") == (
+        VisualAffinity.OPTIONAL,
+        "coordinate_space",
+    )
+    request = _request(
+        ["Hình trụ, hình nón, hình cầu"],
+        4,
+        grade=9,
+        difficulty=(0, 0.5, 0.5),
+        chapter=None,
+    )
+    slots = [
+        slot for slot in build_blueprint(request) if slot.visual_role != VisualRole.NONE
+    ]
+    assert slots and all(slot.visual_role == VisualRole.SCAFFOLD for slot in slots)
+    assert {slot.visual_family for slot in slots} == {"round_solid"}
+
+
+def test_an_illustrated_solid_is_accepted_without_parts_when_the_stem_states_its_data() -> (
+    None
+):
+    from app.schemas.assignment_generation import (
+        GeneratedMcq,
+        McqChoice,
+        VerificationStatus,
+    )
+    from app.services.assignment_generation.figure_first import accepts_figure_question
+
+    source = "Cho hình trụ có bán kính đáy r = 3 cm và chiều cao h = 5 cm."
+
+    def item(stem: str) -> GeneratedMcq:
+        return GeneratedMcq(
+            sequence=1,
+            stem=stem,
+            difficulty="medium",
+            score=1,
+            verification_status=VerificationStatus.PASSED,
+            visual_role=VisualRole.SCAFFOLD,
+            figure_source=source,
+            choices=[McqChoice(label=label, content=label) for label in "ABCD"],
+        )
+
+    assert accepts_figure_question(
+        item(
+            "Một bồn nước hình trụ (hình minh họa bên) có bán kính đáy 3 cm, chiều cao 5 cm. Thể tích bồn là"
+        ),
+        source,
+    )
+    assert not accepts_figure_question(
+        item("Một bồn nước hình trụ như hình bên. Thể tích bồn là"), source
+    )

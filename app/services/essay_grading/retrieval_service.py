@@ -403,6 +403,7 @@ class RetrievalRequest(APIModel):
     topic: str | None = None
     doc_type: str | None = None
     top_k: int = 3
+    owner_teacher_id: str | None = None
 
 
 class RetrievalResultItem(APIModel):
@@ -480,11 +481,18 @@ class HybridRetrievalService:
         distinctive_subtopic: bool = False,
         chapter_titles: list[str] | None = None,
         question_type: str | None = None,
+        owner_teacher_id: str | None = None,
     ) -> list[RetrievalResultItem]:
         """Search reference rubrics matching query text and metadata constraints.
 
         ``question_type`` ("essay" or "mcq") keeps only chunks of that kind;
         chunks seeded before the field existed count as "essay".
+
+        Teacher-confirmed rubrics are private: a chunk with ``ownerTeacherId`` is
+        returned only to that teacher (``owner_teacher_id``). Shared knowledge
+        (seeds/SGK, no owner) is visible to everyone. Legacy teacher rubrics
+        indexed before ownership existed have no owner and stay hidden from all
+        until they are confirmed again.
         """
         if top_k <= 0:
             raise JobValidationError("top_k must be positive")
@@ -496,7 +504,7 @@ class HybridRetrievalService:
         cache_key = (
             f"{subject}:{grade}:{topic}:{token_key}:{min_topic_hits}:"
             f"{whole_word_topic}:{distinctive_subtopic}:{chapter_key}:"
-            f"{doc_type}:{question_type}:{top_k}:{query_text.strip()}"
+            f"{doc_type}:{question_type}:{owner_teacher_id}:{top_k}:{query_text.strip()}"
         )
         cached_result = self._cache.get(cache_key)
         if cached_result is not None:
@@ -528,6 +536,7 @@ class HybridRetrievalService:
                 distinctive_subtopic=distinctive_subtopic,
                 chapter_titles=chapter_titles,
                 question_type=question_type,
+                owner_teacher_id=owner_teacher_id,
             )
             if top_results:
                 self._cache.set(cache_key, top_results)
@@ -567,7 +576,10 @@ class HybridRetrievalService:
             topic = req.get("topic")
             doc_type = req.get("doc_type")
             top_k = req.get("top_k", 3)
-            cache_key = f"{subject}:{grade}:{topic}:{doc_type}:{top_k}:{query_text}"
+            owner = req.get("owner_teacher_id")
+            cache_key = (
+                f"{subject}:{grade}:{topic}:{doc_type}:{owner}:{top_k}:{query_text}"
+            )
             cached_result = self._cache.get(cache_key)
             if cached_result is not None:
                 logger.debug("Rubric cache hit batch_index=%d", idx)
@@ -606,6 +618,7 @@ class HybridRetrievalService:
                 topic = req.get("topic")
                 doc_type = req.get("doc_type")
                 top_k = req.get("top_k", 3)
+                owner = req.get("owner_teacher_id")
                 items = await self._retrieve_rubrics_with_vector(
                     conn=conn,
                     query_text=query_text,
@@ -615,8 +628,11 @@ class HybridRetrievalService:
                     topic=topic,
                     doc_type=doc_type,
                     top_k=top_k,
+                    owner_teacher_id=owner,
                 )
-                cache_key = f"{subject}:{grade}:{topic}:{doc_type}:{top_k}:{query_text}"
+                cache_key = (
+                    f"{subject}:{grade}:{topic}:{doc_type}:{owner}:{top_k}:{query_text}"
+                )
                 if items:
                     self._cache.set(cache_key, items)
                 results_by_index[original_idx] = items
@@ -641,6 +657,7 @@ class HybridRetrievalService:
         distinctive_subtopic: bool = False,
         chapter_titles: list[str] | None = None,
         question_type: str | None = None,
+        owner_teacher_id: str | None = None,
     ) -> list[RetrievalResultItem]:
         """Run the topic-filtered hybrid query for one already embedded text."""
         if topic_tokens is None:
@@ -679,6 +696,13 @@ class HybridRetrievalService:
                             $11::varchar IS NULL
                             OR COALESCE(kc."Metadata"->>'questionType', 'essay') = $11
                         )
+                        AND (
+                            CASE
+                                WHEN kc."Metadata"->>'ownerTeacherId' IS NOT NULL
+                                    THEN kc."Metadata"->>'ownerTeacherId' = $12::varchar
+                                ELSE COALESCE(kc."Metadata"->'extra'->>'source_provider', '') <> 'TeacherOfficial'
+                            END
+                        )
                     ORDER BY kce."Embedding" <=> $1
                     LIMIT 40
                 )
@@ -707,6 +731,7 @@ class HybridRetrievalService:
                 distinctive_subtopic,
                 chapter_titles,
                 question_type,
+                owner_teacher_id,
             )
         else:
             lexical_topic_hits = _topic_hit_count_sql("kc", "$4", "$6", "$7")
@@ -736,6 +761,13 @@ class HybridRetrievalService:
                         $9::varchar IS NULL
                         OR COALESCE(kc."Metadata"->>'questionType', 'essay') = $9
                     )
+                    AND (
+                        CASE
+                            WHEN kc."Metadata"->>'ownerTeacherId' IS NOT NULL
+                                THEN kc."Metadata"->>'ownerTeacherId' = $10::varchar
+                            ELSE COALESCE(kc."Metadata"->'extra'->>'source_provider', '') <> 'TeacherOfficial'
+                        END
+                    )
                 ORDER BY kc."Id"
                 LIMIT 50;
                 """
@@ -750,6 +782,7 @@ class HybridRetrievalService:
                 distinctive_subtopic,
                 chapter_titles,
                 question_type,
+                owner_teacher_id,
             )
 
         return map_retrieval_rows(

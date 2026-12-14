@@ -266,13 +266,13 @@ class ProblemData(StrictStemModel):
     graph_tangent_requested: bool = False
     graph_intersections_requested: bool = False
     variation_columns: tuple[tuple[str, str, str, str | None], ...] = ()
-    coordinate_points: tuple[tuple[str, tuple[float, ...]], ...] = ()
-    coordinate_projections: tuple[tuple[str, str], ...] = ()
-    coordinate_plane_kind: str | None = None
     visual_template: str | None = None
     linear_region: tuple[float, float, float, str] | None = None
     linear_system: tuple[tuple[float, float, float, str], ...] = ()
     schematic_kind: str | None = None
+    # Lengths the stem gives each round solid: ("cylinder.r", "3 cm"), ("cone.l", "5 cm")...
+    # A structured figure description (JSON) drawn by the generic renderer of its family.
+    figure_ir: str | None = None
     unit_circle_angle: float | tuple[float, ...] | None = None
     wheel_data: tuple[float, float, float, float, float] | None = None
     sphere_data: tuple[float, float, float, float, float | None] | None = None
@@ -286,9 +286,6 @@ class ProblemData(StrictStemModel):
     number_line_parabola: bool = False
     venn_data: tuple[tuple[str, ...], str] | None = None
     venn_cardinality: tuple[int, int, int, int] | None = None
-    spatial_relation_data: (
-        tuple[str, bool, bool, bool, tuple[tuple[str, float, str], ...]] | None
-    ) = None
     conic_chord: ConicChordData | None = None
     graph_expression: str | None = None
     graph_domain_interval: tuple[float, float] | None = None
@@ -306,17 +303,14 @@ class ProblemData(StrictStemModel):
     sign_quadratic: tuple[float, float, float] | None = None
     sign_graph_requested: bool = False
     sign_number_line_requested: bool = False
-    section_data: tuple[str, str, str, str, str, str, str] | None = None
     rational_sign: tuple[float, float, float, float] | None = None
     piecewise_data: tuple[str, str, float, bool] | None = None
     transformed_conic: tuple[str, float, float, float, float, float] | None = None
     arbitrary_section: tuple[str, ...] | None = None
-    solid_feature_points: tuple[tuple[str, str, str, float], ...] = ()
-    solid_center_triangle: bool = False
-    solid_height_at_center: bool = False
-    solid_vectors: tuple[tuple[str, str], ...] = ()
-    # (vertex, end_of_arm1, end_of_arm2) for perpendiculars stated in the stem.
-    solid_right_angles: tuple[tuple[str, str, str], ...] = ()
+    # Normalized construction sentences for math.plane_construction figures.
+    plane_construction: tuple[str, ...] | None = None
+    # Right angles the student must prove ("line:A,B,C,D" / "angle:X,V,Y"); not marked.
+    plane_claims: tuple[str, ...] = ()
 
 
 # --- 4. Visual Requirement ---
@@ -607,6 +601,9 @@ class FinalQuestionSnapshot(StrictStemModel):
     snapshot_hash: str = Field(min_length=1)
     figure_source: str | None = None
     visual_role: str = "none"
+    # Worker-only: the figure restated in the construction grammar (see
+    # construction_rewriter). Never serialized, so it cannot change the snapshot hash.
+    construction_text: str | None = Field(default=None, exclude=True)
 
     @property
     def carries_figure_data(self) -> bool:
@@ -615,11 +612,20 @@ class FinalQuestionSnapshot(StrictStemModel):
 
     @property
     def visual_source(self) -> str:
-        """Text the templates parse: hidden figure data, else the stem."""
+        """Text the templates parse: a guarded rewrite, hidden figure data, else the stem."""
+        if self.construction_text:
+            return self.construction_text
         return (
             (self.figure_source or "").strip()
-            if self.carries_figure_data
+            if self.carries_figure_data or self.draws_scaffold
             else self.stem
+        )
+
+    @property
+    def draws_scaffold(self) -> bool:
+        """True when the stem states the data and the figure source only fixes the drawing."""
+        return self.visual_role == "scaffold" and bool(
+            (self.figure_source or "").strip()
         )
 
 
@@ -642,7 +648,6 @@ class VisualResultManifest(StrictStemModel):
     snapshot_ref: ArtifactRef | None = None
     report_ref: ArtifactRef | None = None
     audit_ref: ArtifactRef | None = None
-    source_render_ref: ArtifactRef | None = None
     visual_version: int = Field(default=1, ge=1)
     question_id: str | None = None
     question_version: int = Field(default=1, ge=1)
@@ -667,6 +672,18 @@ class VisualResultManifest(StrictStemModel):
     )
     attempt: int = Field(default=1, ge=1)
     retryable: bool = False
+
+    @model_validator(mode="before")
+    @classmethod
+    def drop_legacy_source_render(cls, data: Any) -> Any:
+        """Manifests stored before native SVG carried an always-empty TeX source ref."""
+        if isinstance(data, dict):
+            data = {
+                key: value
+                for key, value in data.items()
+                if key not in ("sourceRenderRef", "source_render_ref")
+            }
+        return data
 
     @model_validator(mode="after")
     def validate_manifest_gates_and_status(self) -> VisualResultManifest:

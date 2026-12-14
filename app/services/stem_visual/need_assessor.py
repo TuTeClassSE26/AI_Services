@@ -11,33 +11,9 @@ from app.schemas.stem_visual import (
     VisualPolicy,
     VisualStatus,
 )
+from app.services.stem_visual.template_router import match_snapshot
 from app.services.stem_visual.templates import (
-    AnyParsedEvidence,
-    ParsedSectionEvidence,
     TemplateMatchStatus,
-    parse_arbitrary_section,
-    parse_conic_evidence,
-    parse_coordinate_evidence,
-    parse_extended_graph_evidence,
-    parse_function_graph_evidence,
-    parse_general_triangle_evidence,
-    parse_line_circle_evidence,
-    parse_linear_region_evidence,
-    parse_linear_system_evidence,
-    parse_number_line_evidence,
-    parse_piecewise,
-    parse_rational_sign,
-    parse_right_triangle_evidence,
-    parse_round_schematic_evidence,
-    parse_schematic_evidence,
-    parse_sign_table_evidence,
-    parse_solid_geometry_evidence,
-    parse_spatial_relations_evidence,
-    parse_tetrahedron_section_evidence,
-    parse_transformed_conic,
-    parse_variation_table_evidence,
-    parse_venn_cardinality_evidence,
-    parse_venn_evidence,
 )
 from app.services.stem_visual_stages import NeedAssessmentResult, NeedAssessorProtocol
 
@@ -71,6 +47,23 @@ def requests_visual(stem: str) -> bool:
     )
 
 
+# The student is asked to produce the drawing: the figure is the answer, not the question.
+_DRAW_TASK = re.compile(
+    r"\b(?:hãy\s+)?(?:vẽ|phác\s+(?:họa|thảo))\s+(?:(?:các\s+)?đồ\s+thị|parabol\b|\((?:P|C|d|H)\)|"
+    r"đường\s+thẳng\s+(?:d|Δ|y\s*=)|(?:các\s+)?vect[oơ]|bảng\s+biến\s+thiên)"
+    r"|\bbiểu\s+diễn\s+(?:hình\s+học\s+)?(?:(?:tập\s+)?miền\s+nghiệm|[^.?!]{0,60}?\btrên\s+(?:trục\s+số|"
+    r"(?:cùng\s+)?(?:một\s+)?(?:hệ\s+trục|mặt\s+phẳng)))"
+    r"|\blập\s+bảng\s+(?:biến\s+thiên|xét\s+dấu)",
+    re.IGNORECASE,
+)
+
+
+def asks_student_to_draw(stem: str) -> bool:
+    """The task is to draw a graph, region, table or number line (the figure is the answer)."""
+    normalized = re.sub(r"\s+", " ", stem)
+    return bool(_DRAW_TASK.search(normalized)) and not references_provided_visual(stem)
+
+
 # Unsupported scope keywords when not matched by a concrete supported template
 UNSUPPORTED_SCOPE_KEYWORDS = [
     r"hình\s+chóp",
@@ -90,6 +83,19 @@ UNSUPPORTED_SCOPE_KEYWORDS = [
 ]
 
 
+def is_multi_step_construction(stem: str) -> bool:
+    """A plane figure built in two or more construction steps, not a bare shape."""
+    from app.services.stem_visual.templates.plane_construction import (
+        parse_plane_construction_evidence,
+    )
+
+    evidence = parse_plane_construction_evidence(stem)
+    return (
+        evidence.match_status == TemplateMatchStatus.SUPPORTED
+        and len(evidence.statements) >= 2
+    )
+
+
 class DefaultNeedAssessor(NeedAssessorProtocol):
     """Assessor evaluating visual need, supportability, and policy constraints."""
 
@@ -103,9 +109,25 @@ class DefaultNeedAssessor(NeedAssessorProtocol):
         stem = snapshot.visual_source
         stem_lower = stem.lower()
 
+        # A figure handed to the student would give away a "draw the graph / region"
+        # task. Only an explicit teacher request (REQUIRED) draws it anyway.
+        if (
+            policy != VisualPolicy.REQUIRED
+            and not snapshot.carries_figure_data
+            and asks_student_to_draw(snapshot.stem)
+        ):
+            return NeedAssessmentResult(
+                status=VisualStatus.NOT_REQUIRED,
+                is_required=False,
+                necessity=Necessity.OPTIONAL,
+                reason="The student is asked to draw this figure; showing it would reveal the answer.",
+                detail_code="VISUAL_IS_ANSWER",
+            )
+
         # Check for explicit figure references in stem
         has_figure_ref = (
             snapshot.carries_figure_data
+            or snapshot.draws_scaffold
             or references_provided_visual(snapshot.stem)
             or requests_visual(snapshot.stem)
         )
@@ -115,65 +137,8 @@ class DefaultNeedAssessor(NeedAssessorProtocol):
             re.search(pattern, stem_lower) for pattern in UNSUPPORTED_SCOPE_KEYWORDS
         )
 
-        # Parse stem evidence across supported template family
-        evidence: AnyParsedEvidence = parse_right_triangle_evidence(stem)
-        if evidence.match_status != TemplateMatchStatus.SUPPORTED:
-            general_evidence = parse_general_triangle_evidence(stem)
-            if (
-                general_evidence.match_status == TemplateMatchStatus.SUPPORTED
-                or evidence.match_status == TemplateMatchStatus.UNSUPPORTED
-            ):
-                evidence = general_evidence
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_tetrahedron_section_evidence(stem)
-        if evidence.match_status in (
-            TemplateMatchStatus.UNSUPPORTED,
-            TemplateMatchStatus.AMBIGUOUS,
-        ) and isinstance(evidence, ParsedSectionEvidence):
-            alternate = parse_arbitrary_section(stem)
-            if (
-                alternate.match_status == TemplateMatchStatus.SUPPORTED
-                or evidence.match_status == TemplateMatchStatus.UNSUPPORTED
-            ):
-                evidence = alternate
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_spatial_relations_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_solid_geometry_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_rational_sign(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_sign_table_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_piecewise(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_function_graph_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_variation_table_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_extended_graph_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_line_circle_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_number_line_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_venn_cardinality_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_venn_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_coordinate_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_transformed_conic(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_conic_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_linear_region_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_linear_system_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_schematic_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_round_schematic_evidence(stem)
+        # The same template the extractor will draw with (parsed once, cached).
+        evidence = match_snapshot(snapshot).evidence
 
         # G0 Check: Policy OFF
         if policy == VisualPolicy.OFF:
@@ -262,7 +227,20 @@ class DefaultNeedAssessor(NeedAssessorProtocol):
                 ),
             )
 
-        # Geometry alone does not make a figure necessary under AUTO policy.
+        # Geometry alone does not make a figure necessary under AUTO policy, but a
+        # multi-step construction (tangents, altitudes, intersections...) is hard to
+        # follow without one: offer an optional figure the teacher may keep or remove.
+        if (
+            policy == VisualPolicy.AUTO
+            and not has_figure_ref
+            and is_multi_step_construction(stem)
+        ):
+            return NeedAssessmentResult(
+                status=VisualStatus.PENDING,
+                is_required=False,
+                necessity=Necessity.OPTIONAL,
+                reason="Multi-step plane construction: an optional figure helps the reader.",
+            )
         # A teacher can still request one explicitly with REQUIRED.
         if policy == VisualPolicy.AUTO and not has_figure_ref:
             return NeedAssessmentResult(

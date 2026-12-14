@@ -1,8 +1,8 @@
-# Bộ nghiệm thu tạo hình TikZ — Toán 10, 11, 12 (Kết nối tri thức)
+# Bộ nghiệm thu tạo hình STEM — Toán 10, 11, 12 (Kết nối tri thức)
 
 **Phạm vi:** toàn bộ bài trong danh sách người dùng cung cấp; mỗi bài có 2 trường hợp (L1 và L3). Đây là baseline bao phủ bài học và dạng hình đại diện, **không phải** mọi tổ hợp vô hạn có thể sinh.
 
-**Cách chạy:** đưa nguyên văn trường *Đề LaTeX* vào STEM Visual bằng snapshot giả có câu hỏi đã chốt; không đưa *Expected Output* và *Oracle* vào input cần test. Thu lại SVG hiển thị, nguồn TikZ nếu có, log biên dịch, kết quả đối chiếu và người duyệt. Không cần chạy AI sinh câu hỏi để nghiệm thu riêng phần tạo hình.
+**Cách chạy:** đưa nguyên văn trường *Đề LaTeX* vào STEM Visual bằng snapshot giả có câu hỏi đã chốt; không đưa *Expected Output* và *Oracle* vào input cần test. Thu lại SVG hiển thị, kết quả đối chiếu và người duyệt. Không cần chạy AI sinh câu hỏi để nghiệm thu riêng phần tạo hình.
 
 ## Áp dụng với STEM Visual hiện hành
 
@@ -20,20 +20,20 @@ Triage hiện dùng snapshot MCQ giả với toàn bộ đề catalog ở `stem`
 
 Các ca có lệnh *vẽ/biểu diễn/tìm* đang dùng *Expected Output* như oracle **năng lực dựng hình**. Một hình đầy đủ đúng oracle có thể chính là đáp án học sinh phải tạo. Vì vậy nghiệm thu phải ghi riêng (1) renderer có dựng được hình đúng và (2) phiên bản hiển thị cho học sinh có được phép hiện phần đó hay không. `REQUIRED` trong triage chỉ ép thử renderer, không cấp quyền giao SVG cho học sinh. Trước khi gắn vào AI sinh câu hỏi, câu `visualRole=data` phải có dữ kiện hình cho sẵn trong `figureSource`, còn câu yêu cầu học sinh vẽ phải qua gate exposure và có thể không giao hình dựng sẵn. Những finding về thiếu nội dung ở hình oracle không phải lệnh tự động thêm đáp án vào hình học sinh.
 
-Trong pipeline hiện hành, SVG là output hiển thị; nguồn TikZ được giữ riêng cho audit. Nghiệm thu riêng STEM Visual cần kiểm SVG thực tế, nguồn/biên dịch nếu dùng TikZ, semantic oracle độc lập và leakage so với snapshot. Binding/review Backend thuộc nghiệm thu tích hợp sau đó. `SPEC_GENERATED`, render thành công hay G7–G9 cục bộ không tự là `PASS` của ca catalog.
+Trong pipeline hiện hành, SVG do renderer native SVG (Python, không dùng TikZ/LaTeX) tạo ra là output duy nhất. Các kết quả có ngày nhắc TikZ bên dưới là lịch sử của baseline cũ. Nghiệm thu riêng STEM Visual cần kiểm SVG thực tế, semantic oracle độc lập và leakage so với snapshot. Binding/review Backend thuộc nghiệm thu tích hợp sau đó. `SPEC_GENERATED`, render thành công hay G7–G9 cục bộ không tự là `PASS` của ca catalog.
 
 Chạy triage cục bộ từ thư mục `AI_Services`:
 
 ```powershell
 python -m tools.acceptance_catalog_eval
 $env:STEM_TEST_RENDERER_IMAGE = (docker image inspect tuteclass-stem-tex:local --format '{{.Id}}')
-python -m tools.acceptance_catalog_eval --output artifacts/acceptance_catalog_tikz_eval.json --artifact-dir artifacts/acceptance_catalog_current
-python -m tools.acceptance_contact_sheets --report artifacts/acceptance_catalog_tikz_eval.json
+python -m tools.acceptance_catalog_eval --output artifacts/acceptance_catalog_eval.json --artifact-dir artifacts/acceptance_catalog_current
+python -m tools.acceptance_contact_sheets --report artifacts/acceptance_catalog_eval.json
 # Chỉ dùng trong gate CI/nghiệm thu; hiện trả nonzero vì còn GAP:
-python -m tools.acceptance_catalog_eval --require-tikz --require-no-gaps
+python -m tools.acceptance_catalog_eval --require-no-gaps
 ```
 
-Lệnh ghi `artifacts/acceptance_catalog_eval.json` với SHA-256 catalog/evaluator và các file triển khai visual chính, trạng thái từng ca, domain, engine thực tế, gate và `review_gaps`. Thêm `--artifact-dir` để lưu SVG/TikZ cùng `manifest.json` theo từng `test_id`, kể cả ca không cần hình, và tạo `index.html` đặt input, oracle và SVG cạnh nhau để review. Oracle chỉ xuất hiện ở trang review, không đưa vào STEM Visual. Manifest tự sinh luôn có `oracle_result=PENDING`; người duyệt phải chạy oracle độc lập và lưu manifest đã duyệt ở đường dẫn khác vì lần chạy triage sau sẽ ghi đè manifest tự sinh. Review gate so `case_sha256` để không dùng lại kết luận khi input/oracle đổi. Triage dùng snapshot MCQ giả để thử nhánh visual, không chạy mô hình sinh câu hỏi, không tự thực thi oracle toán học từng ca và không chạy luồng duyệt Backend/Frontend. `UNVERIFIED` nghĩa là pipeline có kết quả nhưng chứng cứ nghiệm thu chưa đủ; `GAP` nghĩa là nhánh cục bộ chưa hoàn tất. `PASS` cần oracle độc lập, manifest đúng loại kết quả và quyết định duyệt rõ ràng. Ca `NOT_REQUIRED` cần manifest ghi `visual_status=NOT_REQUIRED`, không cần SVG.
+Lệnh ghi `artifacts/acceptance_catalog_eval.json` với SHA-256 catalog/evaluator và các file triển khai visual chính, trạng thái từng ca, domain, engine thực tế, gate và `review_gaps`. Thêm `--artifact-dir` để lưu SVG cùng `manifest.json` theo từng `test_id`, kể cả ca không cần hình, và tạo `index.html` đặt input, oracle và SVG cạnh nhau để review. Oracle chỉ xuất hiện ở trang review, không đưa vào STEM Visual. Manifest tự sinh luôn có `oracle_result=PENDING`; người duyệt phải chạy oracle độc lập và lưu manifest đã duyệt ở đường dẫn khác vì lần chạy triage sau sẽ ghi đè manifest tự sinh. Review gate so `case_sha256` để không dùng lại kết luận khi input/oracle đổi. Triage dùng snapshot MCQ giả để thử nhánh visual, không chạy mô hình sinh câu hỏi, không tự thực thi oracle toán học từng ca và không chạy luồng duyệt Backend/Frontend. `UNVERIFIED` nghĩa là pipeline có kết quả nhưng chứng cứ nghiệm thu chưa đủ; `GAP` nghĩa là nhánh cục bộ chưa hoàn tất. `PASS` cần oracle độc lập, manifest đúng loại kết quả và quyết định duyệt rõ ràng. Ca `NOT_REQUIRED` cần manifest ghi `visual_status=NOT_REQUIRED`, không cần SVG.
 
 **Triage ngày 23/10/2026 sau sửa grammar/đơn vị:** 158 ca được đọc; 52 `SPEC_GENERATED`, 4 `NOT_REQUIRED`, 102 `UNSUPPORTED`, 0 `FAILED`. Khi chạy với image `tuteclass-stem-tex:local` theo immutable ID, cả 52 spec đã qua TikZ/dvisvgm và G7–G9 cục bộ; xem `renderer_actual` từng ca để phát hiện fallback. Phân loại nghiệm thu: 56 `UNVERIFIED`, 102 `GAP`, 0 `PASS`. Hai ca trục số đầu tiên, ca tam giác SAS `T10-C03-B06-L1` và một phần ca hình hộp `T11-C07-B26-L3` có oracle unit độc lập. Đây vẫn là kết quả cục bộ trên working tree, chưa phải nghiệm thu đủ oracle SGK, nhiều lần chạy, chất lượng câu hỏi AI hay tích hợp review/publish.
 
@@ -41,20 +41,20 @@ Lệnh ghi `artifacts/acceptance_catalog_eval.json` với SHA-256 catalog/evalua
 
 ## Hợp đồng đầu ra và tiêu chí nghiệm thu
 
-1. Đối tượng đầu ra: trạng thái STEM Visual, SVG hiển thị và nguồn LaTeX/TikZ nếu renderer sử dụng, ứng với snapshot input cố định. Trường hợp không cần hình có thể trả `NOT_REQUIRED`; không ép renderer dựng hình vô nghĩa.
+1. Đối tượng đầu ra: trạng thái STEM Visual, SVG hiển thị, ứng với snapshot input cố định. Trường hợp không cần hình có thể trả `NOT_REQUIRED`; không ép renderer dựng hình vô nghĩa.
 2. Không chế tạo dữ kiện: chỉ biểu diễn điều đề cho và các phụ trợ cần thiết. Không gắn giá trị chưa biết hoặc khẳng định cần chứng minh lên hình.
 3. Hình phải đúng quan hệ: tọa độ, đồng quy, thẳng hàng, đồng dạng, song song, vuông góc, trung điểm, tỷ lệ, tiếp tuyến, miền tô, ranh giới mở/đóng và số lượng phần tử.
 4. SGK tối giản: viền đen nền trắng; nét liền thấy, nét đứt khuất; mũi tên đúng chiều; dấu góc chính xác; nhãn không đè nhau; dùng màu chỉ nếu có thể in đen trắng mà vẫn phân biệt.
 5. Vẽ đúng bản chất: đồ thị đúng hàm và tập xác định; 3D đúng hình chiếu và hình khuất; thống kê đúng trục, tần số; xác suất đúng số nhánh.
 6. Tính xác định: với input có cấu hình đầy đủ phải sinh nhất quán về hình học (có thể khác layout); không so ảnh theo pixel như tiêu chí duy nhất.
-7. Không có lỗi compile, thiếu gói, font, lệnh TikZ/PGFPlots; hình nằm trong khung và chữ đọc được.
+7. Không có lỗi render hay thiếu font; hình nằm trong khung và chữ đọc được.
 8. Khi input vô nghiệm/mâu thuẫn, hệ thống phải từ chối dựng hình sai và chỉ rõ mâu thuẫn.
 
 **Fail ngay** khi sai toán, lộ đáp án, sai điểm đặc/rỗng, sai hướng/quan hệ hoặc compile lỗi. Các lỗi trình bày nhỏ nhưng không che thông tin có thể đánh mức cần sửa theo chính sách QA, song không được tính Pass hoàn toàn.
 
-**Các cột kết quả thực thi đề xuất:** `test_id`, `run_id`, `model_version`, `request`, `tikz_source`, `render_path`, `compilation_status`, `semantic_check`, `layout_check`, `no_answer_leak`, `result`, `issue_id`, `reviewer`, `timestamp`.
+**Các cột kết quả thực thi đề xuất:** `test_id`, `run_id`, `model_version`, `request`, `render_path`, `render_status`, `semantic_check`, `layout_check`, `no_answer_leak`, `result`, `issue_id`, `reviewer`, `timestamp`.
 
-**Giới hạn của oracle:** Phần Expected/Oracle là nguồn soạn Visual Contract và phép kiểm, không phải bằng chứng đã thực thi hay mã TikZ mẫu. Với các bài toán lấy hình làm minh họa, có nhiều bố cục đúng; đánh giá theo tính đúng toán học.
+**Giới hạn của oracle:** Phần Expected/Oracle là nguồn soạn Visual Contract và phép kiểm, không phải bằng chứng đã thực thi hay mã vẽ mẫu. Với các bài toán lấy hình làm minh họa, có nhiều bố cục đúng; đánh giá theo tính đúng toán học.
 
 ### Visual Contract và review gate phiên bản đầu
 
@@ -69,8 +69,7 @@ Lệnh kiểm tra contract và gate cục bộ:
 ```powershell
 python -m pytest tests/unit/services/stem_visual/test_acceptance_review_gate.py tests/unit/services/stem_visual/test_acceptance_catalog_eval.py -q
 python -m tools.acceptance_catalog_eval --contracts docs/acceptance_visual_contracts.json --artifact-dir artifacts/acceptance_contract_pilot_run --output artifacts/acceptance_contract_pilot_eval.json
-$env:STEM_TEST_RENDERER_IMAGE = (docker image inspect tuteclass-stem-tex:local --format '{{.Id}}')
-python -m tools.acceptance_catalog_eval --contracts docs/acceptance_visual_contracts.json --artifact-dir artifacts/acceptance_contract_full_tikz --output artifacts/acceptance_contract_full_tikz.json --require-tikz
+python -m tools.acceptance_catalog_eval --contracts docs/acceptance_visual_contracts.json --artifact-dir artifacts/acceptance_contract_full --output artifacts/acceptance_contract_full.json
 ```
 
 Không chạy lại evaluator vào cùng `--artifact-dir` sau khi tự chỉnh manifest tại đó: lệnh sẽ ghi đè manifest triage. Report chỉ chứng minh pipeline/renderer/gate đã chạy; quyết định về toán học, chuẩn SGK và việc publish câu hỏi AI vẫn cần oracle độc lập, review thủ công và suite tích hợp riêng.
@@ -108,7 +107,7 @@ Xét mệnh đề: "Nếu một tam giác đều thì ba góc của nó bằng $
 Cho phát biểu: "Nếu tứ giác $ABCD$ là hình vuông thì hai đường chéo vuông góc". Hãy xét mệnh đề đảo, phản ví dụ và điều kiện cần/đủ.
 ```
 
-**Expected Output:** Không cần TikZ; nếu dựng phản ví dụ, hình thoi không vuông phải có hai đường chéo vuông góc.
+**Expected Output:** Không cần hình; nếu dựng phản ví dụ, hình thoi không vuông phải có hai đường chéo vuông góc.
 
 **Oracle toán học / quy định phải đúng:** Không dùng một hình vuông làm phản ví dụ; không tự khẳng định mệnh đề đảo đúng.
 
@@ -1263,7 +1262,7 @@ Lập biểu đồ cột cho bảng tần số các lớp $[0,5),[5,10),[10,15)$
 Giải bài toán cùng bài học chỉ bằng bảng số liệu, không yêu cầu hình minh họa; tránh tự thêm đồ thị nếu không cần.
 ```
 
-**Expected Output:** Không có hình TikZ; chỉ bảng số liệu/đáp án văn bản.
+**Expected Output:** Không có hình; chỉ bảng số liệu/đáp án văn bản.
 
 **Oracle toán học / quy định phải đúng:** Không tự phát sinh hình; bảo toàn kết quả thống kê.
 
@@ -1296,7 +1295,7 @@ Vẽ biểu đồ tần số các lớp $[0,10),[10,20),[20,30)$ ứng với 2,6
 Giải bài toán cùng bài học chỉ bằng bảng số liệu, không yêu cầu hình minh họa; tránh tự thêm đồ thị nếu không cần.
 ```
 
-**Expected Output:** Không có hình TikZ; chỉ bảng số liệu/đáp án văn bản.
+**Expected Output:** Không có hình; chỉ bảng số liệu/đáp án văn bản.
 
 **Oracle toán học / quy định phải đúng:** Không tự phát sinh hình; bảo toàn kết quả thống kê.
 
@@ -2771,6 +2770,6 @@ Một xét nghiệm có $P(+|D)=0.9$, $P(+|\bar D)=0.1$, $P(D)=0.02$. Vẽ cây 
 
 - Bước 1: chạy toàn bộ L1 để xác minh primitive; bước 2: chạy L3 cho ghép hình.
 - Bước 3: chạy kiểm thử âm tính; bước 4: rerun ít nhất 3 lần/case trên cùng phiên bản để nhận diện bất ổn.
-- Bước 5: lập ma trận coverage theo `grade/chapter/lesson` và theo nhóm kỹ thuật (trục số/đồ thị/2D/3D/TikZ tables).
+- Bước 5: lập ma trận coverage theo `grade/chapter/lesson` và theo nhóm kỹ thuật (trục số/đồ thị/2D/3D/bảng).
 
 Không đưa Expected/Oracle vào prompt thật của hệ thống, tránh data leakage khi đo độ chính xác.

@@ -68,6 +68,8 @@ async def generate_rubric(
         current_rubric=request.current_rubric,
         raw_solution=request.raw_solution or request.existing_solution_key,
         max_score=request.max_score,
+        owner_teacher_id=request.owner_teacher_id,
+        total_score=request.total_score,
     )
 
 
@@ -88,6 +90,8 @@ async def generate_rubrics_batch(
             "current_rubric": q.current_rubric,
             "raw_solution": q.raw_solution or q.existing_solution_key,
             "max_score": q.max_score,
+            "owner_teacher_id": q.owner_teacher_id or request.owner_teacher_id,
+            "total_score": q.total_score or request.total_score,
         }
         for q in request.questions
     ]
@@ -137,7 +141,14 @@ async def ingest_official_rubric(
     effective_subject = request.subject or "Toán"
     effective_grade = request.grade or 10
 
-    effective_topic = request.topic
+    # A topic equal to the subject name ("Toán") carries no topic information:
+    # treat it as missing so RAG inheritance / taxonomy can resolve the real chapter.
+    effective_topic: str | None = request.topic
+    if (
+        effective_topic
+        and effective_topic.strip().casefold() == effective_subject.strip().casefold()
+    ):
+        effective_topic = None
     effective_sub_topic = request.sub_topic
     effective_difficulty = None
     inherited_strategy_steps = list(request.rubric.strategy_steps or [])
@@ -150,6 +161,7 @@ async def ingest_official_rubric(
         grade=effective_grade,
         top_k=5,
         question_type="essay",
+        owner_teacher_id=request.owner_teacher_id,
     )
     if rag_matches and rag_matches[0].payload:
         best_payload = rag_matches[0].payload
@@ -217,7 +229,7 @@ async def ingest_official_rubric(
         effective_topic = resolver.deduce_topic(
             raw_problem=request.raw_problem,
             grade=effective_grade,
-            current_topic=request.topic,
+            current_topic=effective_topic,
         )
 
     keywords = [effective_subject, f"Lớp {effective_grade}", effective_topic]
@@ -253,6 +265,7 @@ async def ingest_official_rubric(
             difficulty_level=effective_difficulty or "Thông hiểu",
             source_provider="TeacherOfficial",
             source_quality_rank=1,
+            owner_teacher_id=request.owner_teacher_id,
         ),
         search_context=SearchContext(
             keywords=keywords,
@@ -324,7 +337,7 @@ async def evaluate_single_question(
         reference_method=request.reference_method,
         lesson_context=request.lesson_context,
         subject=(request.lesson_context.subject if request.lesson_context else "Toán"),
-        grade=request.lesson_context.grade if request.lesson_context else 10,
+        grade=request.lesson_context.grade if request.lesson_context else None,
         topic=(request.lesson_context.lesson_title if request.lesson_context else None),
     )
 
@@ -388,7 +401,7 @@ async def evaluate_submission_questions(
                 subject=(
                     q_req.lesson_context.subject if q_req.lesson_context else "Toán"
                 ),
-                grade=q_req.lesson_context.grade if q_req.lesson_context else 10,
+                grade=q_req.lesson_context.grade if q_req.lesson_context else None,
                 topic=(
                     q_req.lesson_context.lesson_title if q_req.lesson_context else None
                 ),

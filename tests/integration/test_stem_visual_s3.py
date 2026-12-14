@@ -9,9 +9,9 @@ import boto3
 import pytest
 from app.clients.s3_client import S3Client
 from app.core.config import Settings
+from app.services.stem_visual.native_svg_renderer import NativeSvgRenderer
 from app.services.stem_visual.production import ProductionVisualExecutor
 from app.services.stem_visual.shared_store import SharedVisualStore
-from app.services.stem_visual.tikz_renderer import TikzSvgRenderer
 
 from tests.unit.services.stem_visual.test_production_contract import request
 
@@ -19,10 +19,9 @@ from tests.unit.services.stem_visual.test_production_contract import request
 @pytest.mark.requires_providers
 @pytest.mark.asyncio
 async def test_local_s3_conditional_commit_and_replay():
-    image = os.environ.get("STEM_TEST_RENDERER_IMAGE")
     storage_image = os.environ.get("STEM_TEST_MINIO_IMAGE")
-    if not image or not storage_image:
-        pytest.skip("Set immutable STEM_TEST_RENDERER_IMAGE and STEM_TEST_MINIO_IMAGE")
+    if not storage_image:
+        pytest.skip("Set immutable STEM_TEST_MINIO_IMAGE")
     name = "stem-s3-test-" + uuid4().hex
     try:
         subprocess.run(
@@ -88,11 +87,11 @@ async def test_local_s3_conditional_commit_and_replay():
         assert await storage.get_object("stem-visual/conditional.json") == b"first"
         shared = SharedVisualStore(storage)
         job = await request(shared)
-        executor = ProductionVisualExecutor(shared, TikzSvgRenderer(image))
+        executor = ProductionVisualExecutor(shared, NativeSvgRenderer())
         route, event = await executor.execute(job)
         assert route.endswith("completed"), event
         await shared.read(event.manifest_ref, job)
-        replay = await ProductionVisualExecutor(shared, TikzSvgRenderer(image)).execute(
+        replay = await ProductionVisualExecutor(shared, NativeSvgRenderer()).execute(
             job
         )
         assert replay[1].model_dump_json() == event.model_dump_json()

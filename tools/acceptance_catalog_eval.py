@@ -11,7 +11,6 @@ import asyncio
 import hashlib
 import html
 import json
-import os
 import re
 from collections import Counter
 from pathlib import Path
@@ -24,10 +23,10 @@ from app.schemas.stem_visual import (
     VisualPolicy,
     VisualStatus,
 )
+from app.services.stem_visual.native_svg_renderer import NativeSvgRenderer
 from app.services.stem_visual.pipeline import StemVisualPipeline
 from app.services.stem_visual.snapshot_adapter import compute_canonical_snapshot_hash
 from app.services.stem_visual.strict_svg_verifier import StrictTriangleSvgVerifier
-from app.services.stem_visual.tikz_renderer import TikzSvgRenderer
 from tools.acceptance_visual_contracts import (
     RULE_GROUPS,
     contract_sha256,
@@ -218,8 +217,7 @@ async def evaluate(
 ) -> list[dict[str, object]]:
     """Record supported local stages without declaring textbook acceptance."""
     pipeline = StemVisualPipeline()
-    renderer_image = os.getenv("STEM_TEST_RENDERER_IMAGE")
-    renderer = TikzSvgRenderer(renderer_image or "sha256:" + "0" * 64)
+    renderer = NativeSvgRenderer()
     verifier = StrictTriangleSvgVerifier()
     rows = []
     for sequence, case in enumerate(cases, start=1):
@@ -242,9 +240,7 @@ async def evaluate(
             "template_id": (
                 result.problem_data.visual_template if result.problem_data else None
             ),
-            "renderer_requested": (
-                "tikz_container" if renderer_image else "native_svg_fallback"
-            ),
+            "renderer_requested": "native_svg",
             "detail_code": result.detail_code,
             "gate_reports": {},
             "acceptance": (
@@ -264,20 +260,12 @@ async def evaluate(
             )
             if render.is_successful:
                 row["svg_sha256"] = hashlib.sha256(render.output_bytes).hexdigest()
-                if render.source_tex:
-                    row["tex_sha256"] = hashlib.sha256(
-                        render.source_tex.encode("utf-8")
-                    ).hexdigest()
             if render.is_successful and artifact_dir is not None:
                 case_dir = artifact_dir / case["test_id"]
                 case_dir.mkdir(parents=True, exist_ok=True)
                 svg_path = case_dir / "visual.svg"
                 svg_path.write_bytes(render.output_bytes)
                 row["svg_path"] = str(svg_path)
-                if render.source_tex:
-                    tex_path = case_dir / "visual.tex"
-                    tex_path.write_text(render.source_tex, encoding="utf-8")
-                    row["tex_path"] = str(tex_path)
             if render.is_successful and result.problem_data and result.requirement:
                 reports = verifier.verify_output(
                     snapshot,
@@ -318,8 +306,6 @@ async def evaluate(
                 "gate_reports": row["gate_reports"],
                 "svg_path": row.get("svg_path"),
                 "svg_sha256": row.get("svg_sha256"),
-                "tex_path": row.get("tex_path"),
-                "tex_sha256": row.get("tex_sha256"),
                 "oracle_result": "PENDING",
             }
             manifest_path = case_dir / "manifest.json"
@@ -428,11 +414,6 @@ def write_review_index(
                 f"<p><strong>Contract SHA-256:</strong> "
                 f"{contract_sha256(contract)}</p>" + "".join(sections) + "</details>"
             )
-        tex_link = (
-            f'<a href="{safe_id}/visual.tex">TikZ source</a> · '
-            if row.get("tex_path")
-            else ""
-        )
         cards.append(
             f"<article><h2>{safe_id} · {html.escape(str(row['acceptance']))}</h2>"
             f"<p><strong>Input:</strong> {html.escape(case['request'])}</p>"
@@ -443,7 +424,7 @@ def write_review_index(
             f"<strong>Gates:</strong> {html.escape(str(row.get('gate_reports')))}</p>"
             f"<p><strong>Review gaps:</strong> "
             f"{html.escape(', '.join(cast(list[str], row.get('review_gaps', []))))}</p>"
-            f"{finding}{checklist}{visual}<p>{tex_link}"
+            f"{finding}{checklist}{visual}<p>"
             f'<a href="{safe_id}/manifest.json">Manifest</a></p></article>'
         )
     page = (
@@ -483,7 +464,6 @@ def main() -> None:
     parser.add_argument(
         "--contracts", type=Path, default=Path("docs/acceptance_visual_contracts.json")
     )
-    parser.add_argument("--require-tikz", action="store_true")
     parser.add_argument("--artifact-dir", type=Path)
     args = parser.parse_args()
     cases = load_cases(args.catalog)
@@ -506,7 +486,6 @@ def main() -> None:
         "contracts_sha256": hashlib.sha256(args.contracts.read_bytes()).hexdigest(),
         "findings_sha256": _sha256_file(args.findings),
         "reviews_sha256": _sha256_file(args.reviews),
-        "renderer_image_id": os.getenv("STEM_TEST_RENDERER_IMAGE"),
         "contract_count": len(contracts),
         "reviewed_contract_count": sum(
             contract["review_state"] == "reviewed" for contract in contracts.values()
@@ -557,8 +536,7 @@ def main() -> None:
             "Synthetic MCQ shell; does not assess generated question/reference correctness.",
             "PASS requires per-case passing oracle evidence, saved artifact manifest, and explicit review approval; the evaluator does not execute oracle tests.",
             "No Backend/Frontend approval or publish integration.",
-            "Native SVG mode does not compile TikZ. Check renderer_actual for TikZ fallback.",
-            "Rendered bytes and optional TikZ source require --artifact-dir.",
+            "Rendered SVG bytes require --artifact-dir.",
         ],
         "cases": rows,
     }
@@ -582,14 +560,6 @@ def main() -> None:
             ensure_ascii=False,
         )
     )
-    if args.require_tikz and any(
-        row.get("renderer_actual") != "tikz_dvisvgm"
-        for row in rows
-        if row["pipeline_status"] == VisualStatus.SPEC_GENERATED.value
-    ):
-        raise SystemExit(
-            "TikZ acceptance gate failed: at least one render used fallback or failed"
-        )
     if args.require_no_gaps and any(row["acceptance"] != "PASS" for row in rows):
         raise SystemExit(
             "Catalog acceptance gate failed: GAP or UNVERIFIED cases remain"

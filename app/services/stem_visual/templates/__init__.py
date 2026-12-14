@@ -15,12 +15,15 @@ from app.services.stem_visual.templates.conic import (
     parse_conic_evidence,
 )
 from app.services.stem_visual.templates.coordinate import (
-    ParsedCoordinateEvidence,
     parse_coordinate_evidence,
 )
 from app.services.stem_visual.templates.extended_graph import (
     ParsedExtendedGraphEvidence,
     parse_extended_graph_evidence,
+)
+from app.services.stem_visual.templates.figure_ir import (
+    ParsedFigureIREvidence,
+    parse_figure_ir_evidence,
 )
 from app.services.stem_visual.templates.function_graph import (
     ParsedFunctionGraphEvidence,
@@ -44,6 +47,11 @@ from app.services.stem_visual.templates.number_line import (
     ParsedNumberLineEvidence,
     parse_number_line_evidence,
 )
+from app.services.stem_visual.templates.plane_construction import (
+    ParsedPlaneConstructionEvidence,
+    figure_point_names,
+    parse_plane_construction_evidence,
+)
 from app.services.stem_visual.templates.right_triangle import (
     ParsedTemplateEvidence,
     TemplateMatchStatus,
@@ -61,22 +69,9 @@ from app.services.stem_visual.templates.schematic import (
     ParsedSchematicEvidence,
     parse_schematic_evidence,
 )
-from app.services.stem_visual.templates.section_tetrahedron import (
-    ParsedSectionEvidence,
-    parse_tetrahedron_section_evidence,
-)
 from app.services.stem_visual.templates.sign_table import (
     ParsedSignTableEvidence,
     parse_sign_table_evidence,
-)
-from app.services.stem_visual.templates.solid_geometry import (
-    ParsedSolidGeometryEvidence,
-    SolidEdge,
-    parse_solid_geometry_evidence,
-)
-from app.services.stem_visual.templates.spatial_relations import (
-    ParsedSpatialRelationsEvidence,
-    parse_spatial_relations_evidence,
 )
 from app.services.stem_visual.templates.variation_table import (
     ParsedVariationTableEvidence,
@@ -98,8 +93,6 @@ AnyParsedEvidence = (
     | ParsedFunctionGraphEvidence
     | ParsedExtendedGraphEvidence
     | ParsedVariationTableEvidence
-    | ParsedSolidGeometryEvidence
-    | ParsedCoordinateEvidence
     | ParsedConicEvidence
     | ParsedLinearRegionEvidence
     | ParsedLinearSystemEvidence
@@ -107,15 +100,15 @@ AnyParsedEvidence = (
     | ParsedNumberLineEvidence
     | ParsedVennEvidence
     | ParsedVennCardinalityEvidence
-    | ParsedSpatialRelationsEvidence
     | ParsedSchematicEvidence
     | ParsedRoundSchematicEvidence
+    | ParsedFigureIREvidence
     | ParsedSignTableEvidence
-    | ParsedSectionEvidence
     | ParsedRationalSign
     | ParsedPiecewise
     | ParsedTransformedConic
     | ParsedArbitrarySection
+    | ParsedPlaneConstructionEvidence
 )
 
 __all__ = [
@@ -125,8 +118,6 @@ __all__ = [
     "ParsedFunctionGraphEvidence",
     "ParsedExtendedGraphEvidence",
     "ParsedVariationTableEvidence",
-    "ParsedSolidGeometryEvidence",
-    "ParsedCoordinateEvidence",
     "ParsedConicEvidence",
     "ParsedLinearRegionEvidence",
     "ParsedLinearSystemEvidence",
@@ -134,17 +125,16 @@ __all__ = [
     "ParsedNumberLineEvidence",
     "ParsedVennEvidence",
     "ParsedVennCardinalityEvidence",
-    "ParsedSpatialRelationsEvidence",
     "ParsedSchematicEvidence",
     "ParsedRoundSchematicEvidence",
+    "ParsedFigureIREvidence",
     "ParsedSignTableEvidence",
-    "ParsedSectionEvidence",
     "ParsedRationalSign",
     "ParsedPiecewise",
     "ParsedTransformedConic",
     "ParsedArbitrarySection",
+    "ParsedPlaneConstructionEvidence",
     "AnyParsedEvidence",
-    "SolidEdge",
     "VariationColumn",
     "normalize_point_id",
     "segment_semantic_key",
@@ -155,7 +145,6 @@ __all__ = [
     "parse_function_graph_evidence",
     "parse_extended_graph_evidence",
     "parse_variation_table_evidence",
-    "parse_solid_geometry_evidence",
     "parse_coordinate_evidence",
     "parse_conic_evidence",
     "parse_linear_region_evidence",
@@ -164,13 +153,14 @@ __all__ = [
     "parse_number_line_evidence",
     "parse_venn_evidence",
     "parse_venn_cardinality_evidence",
-    "parse_spatial_relations_evidence",
     "parse_schematic_evidence",
     "parse_round_schematic_evidence",
+    "parse_figure_ir_evidence",
     "parse_sign_table_evidence",
-    "parse_tetrahedron_section_evidence",
     "parse_rational_sign",
     "parse_piecewise",
     "parse_transformed_conic",
     "parse_arbitrary_section",
+    "figure_point_names",
+    "parse_plane_construction_evidence",
 ]

@@ -19,12 +19,13 @@ from app.schemas.stem_visual import (
     TypedGeometricObject,
     TypedProblemConstraint,
 )
+from app.services.stem_visual.template_router import match_snapshot
 from app.services.stem_visual.templates import (
     AnyParsedEvidence,
     ParsedArbitrarySection,
     ParsedConicEvidence,
-    ParsedCoordinateEvidence,
     ParsedExtendedGraphEvidence,
+    ParsedFigureIREvidence,
     ParsedFunctionGraphEvidence,
     ParsedGeneralTriangleEvidence,
     ParsedLinearRegionEvidence,
@@ -32,41 +33,17 @@ from app.services.stem_visual.templates import (
     ParsedLineCircleEvidence,
     ParsedNumberLineEvidence,
     ParsedPiecewise,
+    ParsedPlaneConstructionEvidence,
     ParsedRationalSign,
     ParsedRoundSchematicEvidence,
     ParsedSchematicEvidence,
-    ParsedSectionEvidence,
     ParsedSignTableEvidence,
-    ParsedSolidGeometryEvidence,
-    ParsedSpatialRelationsEvidence,
     ParsedTransformedConic,
     ParsedVariationTableEvidence,
     ParsedVennCardinalityEvidence,
     ParsedVennEvidence,
     TemplateMatchStatus,
-    parse_arbitrary_section,
-    parse_conic_evidence,
-    parse_coordinate_evidence,
     parse_extended_graph_evidence,
-    parse_function_graph_evidence,
-    parse_general_triangle_evidence,
-    parse_line_circle_evidence,
-    parse_linear_region_evidence,
-    parse_linear_system_evidence,
-    parse_number_line_evidence,
-    parse_piecewise,
-    parse_rational_sign,
-    parse_right_triangle_evidence,
-    parse_round_schematic_evidence,
-    parse_schematic_evidence,
-    parse_sign_table_evidence,
-    parse_solid_geometry_evidence,
-    parse_spatial_relations_evidence,
-    parse_tetrahedron_section_evidence,
-    parse_transformed_conic,
-    parse_variation_table_evidence,
-    parse_venn_cardinality_evidence,
-    parse_venn_evidence,
 )
 from app.services.stem_visual_stages import (
     ProblemExtractionResult,
@@ -74,6 +51,42 @@ from app.services.stem_visual_stages import (
 )
 
 SUPPORTED_UNITS = {"cm", "m", "mm", "dm"}
+
+
+def _stated_length(source: str, segment: str, value: float, unit: str) -> bool:
+    """Mirror the G3 validator: the length must be written as 'AB = 5 cm'."""
+    names = (segment, segment[::-1])
+    match = re.search(
+        r"(?<![A-Za-z0-9])(?:"
+        + "|".join(re.escape(name) for name in names)
+        + r")(?![A-Za-z0-9])\s*=\s*([0-9]+(?:[.,][0-9]+)?)\s*(?:(cm|dm|mm|m|km)\b)?",
+        source,
+    )
+    if not match:
+        return False
+    try:
+        stated = float(match.group(1).replace(",", "."))
+    except ValueError:
+        return False
+    return abs(stated - value) < 1e-6 and (match.group(2) or "").lower() == unit
+
+
+def _stated_angle(source: str, target: str, degrees: float) -> bool:
+    """Mirror the G3 validator: the angle must be written as 'góc AOB = 60'."""
+    shown = int(degrees) if float(degrees).is_integer() else degrees
+    pattern = (
+        r"(?:\\widehat\{"
+        + re.escape(target)
+        + r"\}|\\widehat\s+"
+        + re.escape(target)
+        + r"|\\angle\s*"
+        + re.escape(target)
+        + r"|góc\s+"
+        + re.escape(target)
+        + r")\s*=\s*"
+        + re.escape(str(shown))
+    )
+    return bool(re.search(pattern, source, re.IGNORECASE))
 
 
 class RuleBasedProblemExtractor(ProblemExtractorProtocol):
@@ -84,72 +97,9 @@ class RuleBasedProblemExtractor(ProblemExtractorProtocol):
         snapshot: FinalQuestionSnapshot,
     ) -> ProblemExtractionResult:
         """Extract candidate ProblemData containing objects, constraints, and unknowns."""
-        stem = snapshot.visual_source
-
-        # Try supported templates in priority order
-        evidence: AnyParsedEvidence = parse_right_triangle_evidence(stem)
-        if evidence.match_status != TemplateMatchStatus.SUPPORTED:
-            general_evidence = parse_general_triangle_evidence(stem)
-            if (
-                general_evidence.match_status == TemplateMatchStatus.SUPPORTED
-                or evidence.match_status == TemplateMatchStatus.UNSUPPORTED
-            ):
-                evidence = general_evidence
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_tetrahedron_section_evidence(stem)
-        if evidence.match_status in (
-            TemplateMatchStatus.UNSUPPORTED,
-            TemplateMatchStatus.AMBIGUOUS,
-        ) and isinstance(evidence, ParsedSectionEvidence):
-            alternate = parse_arbitrary_section(stem)
-            if alternate.match_status == TemplateMatchStatus.SUPPORTED:
-                evidence = alternate
-        elif evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_arbitrary_section(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_spatial_relations_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_solid_geometry_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_rational_sign(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_sign_table_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_variation_table_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_piecewise(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_function_graph_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_extended_graph_evidence(stem)
-        if (
-            evidence.match_status == TemplateMatchStatus.UNSUPPORTED
-            and re.search(r"z\s*=\s*2", stem)
-            and re.search(r"x\s*\+\s*y\s*=\s*4", stem)
-        ):
-            evidence = parse_coordinate_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_line_circle_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_number_line_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_venn_cardinality_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_venn_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_coordinate_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_transformed_conic(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_conic_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_linear_region_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_linear_system_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_schematic_evidence(stem)
-        if evidence.match_status == TemplateMatchStatus.UNSUPPORTED:
-            evidence = parse_round_schematic_evidence(stem)
+        match = match_snapshot(snapshot)
+        evidence: AnyParsedEvidence = match.evidence
+        stem = match.text
 
         if evidence.match_status != TemplateMatchStatus.SUPPORTED:
             return ProblemExtractionResult(
@@ -172,25 +122,24 @@ class RuleBasedProblemExtractor(ProblemExtractorProtocol):
         graph_tangent_requested = False
         graph_intersections_requested = False
         variation_columns: tuple[tuple[str, str, str, str | None], ...] = ()
-        coordinate_points: tuple[tuple[str, tuple[float, ...]], ...] = ()
-        coordinate_projections: tuple[tuple[str, str], ...] = ()
-        coordinate_plane_kind = None
         visual_template = None
         linear_region = None
         linear_system: tuple[tuple[float, float, float, str], ...] = ()
         schematic_kind = None
+        figure_ir: str | None = None
         unit_circle_angle = None
         wheel_data = None
         sphere_data: tuple[float, float, float, float, float | None] | None = None
         conic_data = None
         line_circle_data = None
+        plane_construction = None
+        plane_claims: tuple[str, ...] = ()
         number_line_data = None
         number_line_operation = ""
         number_line_result: tuple[tuple[float, float, bool, bool], ...] = ()
         number_line_parabola = False
         venn_data = None
         venn_cardinality = None
-        spatial_relation_data = None
         conic_chord = None
         graph_expression = None
         graph_domain_interval = None
@@ -208,16 +157,10 @@ class RuleBasedProblemExtractor(ProblemExtractorProtocol):
         sign_quadratic = None
         sign_graph_requested = False
         sign_number_line_requested = False
-        section_data = None
         rational_sign = None
         piecewise_data = None
         transformed_conic = None
         arbitrary_section = None
-        solid_feature_points: tuple[tuple[str, str, str, float], ...] = ()
-        solid_center_triangle = False
-        solid_height_at_center = False
-        solid_vectors: tuple[tuple[str, str], ...] = ()
-        solid_right_angles: tuple[tuple[str, str, str], ...] = ()
 
         # Claims from snapshot statements
         for st in snapshot.statements:
@@ -246,29 +189,6 @@ class RuleBasedProblemExtractor(ProblemExtractorProtocol):
             visual_template = evidence.template_id
             transformed_conic = evidence.data
             objects.append(PointObject(id="O"))
-
-        elif isinstance(evidence, ParsedSectionEvidence):
-            domain = "math.tetrahedron_section"
-            visual_template = evidence.template_id
-            section_data = (*evidence.vertices, *evidence.midpoints)
-            for name in section_data:
-                objects.append(PointObject(id=name))
-            apex, a, b, c = evidence.vertices
-            m, n, p = evidence.midpoints
-            for start, end in (
-                (a, b),
-                (b, c),
-                (a, c),
-                (apex, a),
-                (apex, b),
-                (apex, c),
-                (m, n),
-                (n, p),
-                (p, m),
-            ):
-                objects.append(
-                    SegmentObject(id=f"{start}{end}", endpoints=(start, end))
-                )
 
         elif isinstance(evidence, ParsedSignTableEvidence):
             domain = "math.sign_table"
@@ -361,6 +281,44 @@ class RuleBasedProblemExtractor(ProblemExtractorProtocol):
                     graph_second_expression = constant_rhs[1]
             objects.append(PointObject(id="O"))
 
+        elif isinstance(evidence, ParsedPlaneConstructionEvidence):
+            domain = "math.plane_construction"
+            visual_template = evidence.template_id
+            plane_construction = evidence.statements
+            from app.services.stem_visual.templates.plane_construction import (
+                proved_right_angles,
+            )
+
+            plane_claims = proved_right_angles(snapshot.stem)
+            for name in evidence.point_names:
+                objects.append(PointObject(id=name))
+            raw_source = stem.replace("$", "").replace(r"\'", "'")
+            for seg_name, value, unit in evidence.given_lengths:
+                if _stated_length(raw_source, seg_name, value, unit):
+                    objects.append(
+                        SegmentObject(id=seg_name, endpoints=(seg_name[0], seg_name[1]))
+                    )
+                    constraints.append(
+                        LengthConstraint(
+                            id=f"LEN_{seg_name}",
+                            target=seg_name,
+                            value=value,
+                            unit=unit,
+                            source=ConstraintSource.GIVEN,
+                        )
+                    )
+            for target, degrees in evidence.given_angles:
+                if 0 < degrees < 360 and _stated_angle(raw_source, target, degrees):
+                    constraints.append(
+                        AngleValueConstraint(
+                            id=f"ANG_{target}",
+                            target=target,
+                            value=degrees,
+                            unit="degree",
+                            source=ConstraintSource.GIVEN,
+                        )
+                    )
+
         elif isinstance(evidence, ParsedLineCircleEvidence):
             domain = "math.line_circle"
             visual_template = evidence.template_id
@@ -391,52 +349,6 @@ class RuleBasedProblemExtractor(ProblemExtractorProtocol):
             visual_template = evidence.template_id
             venn_cardinality = evidence.counts
 
-        elif isinstance(evidence, ParsedSpatialRelationsEvidence):
-            domain = "math.spatial_relations"
-            visual_template = evidence.template_id
-            spatial_relation_data = (
-                evidence.base,
-                evidence.midpoints,
-                evidence.height_sa,
-                evidence.right_base_a,
-                evidence.lengths,
-            )
-            for name in (
-                "S",
-                *evidence.base,
-                *(("M", "N") if evidence.midpoints else ()),
-            ):
-                objects.append(PointObject(id=name))
-            base_edges = (
-                (("A", "B"), ("B", "C"), ("C", "D"), ("D", "A"))
-                if evidence.base == "ABCD"
-                else (("A", "B"), ("B", "C"), ("A", "C"))
-            )
-            edges = (*base_edges, *(("S", v) for v in evidence.base))
-            if evidence.midpoints:
-                edges += (("M", "N"),)
-            for start, end in edges:
-                objects.append(SegmentObject(id=start + end, endpoints=(start, end)))
-            for name, value, unit in evidence.lengths:
-                constraints.append(
-                    LengthConstraint(
-                        id=f"LEN_{name}",
-                        target=name,
-                        value=value,
-                        unit=unit,
-                        source=ConstraintSource.GIVEN,
-                    )
-                )
-            if evidence.right_base_a:
-                constraints.append(
-                    RightAngleConstraint(
-                        id="RA_A",
-                        vertex="A",
-                        arms=("AB", "AC"),
-                        source=ConstraintSource.GIVEN,
-                    )
-                )
-
         elif isinstance(evidence, ParsedConicEvidence):
             domain = "math.conic"
             visual_template = evidence.template_id
@@ -458,6 +370,14 @@ class RuleBasedProblemExtractor(ProblemExtractorProtocol):
                         ),
                     )
                 )
+
+        elif isinstance(evidence, ParsedFigureIREvidence):
+            domain = "math.figure_ir"
+            visual_template = evidence.template_id
+            schematic_kind = evidence.kind
+            figure_ir = evidence.ir_json
+            for name in evidence.points:
+                objects.append(PointObject(id=name.replace("'", "p")))
 
         elif isinstance(evidence, ParsedRoundSchematicEvidence):
             domain = "math.round_schematic"
@@ -505,8 +425,6 @@ class RuleBasedProblemExtractor(ProblemExtractorProtocol):
             else:
                 center_name = "O"
             objects.append(PointObject(id=center_name))
-            if evidence.kind == "cone":
-                objects.append(PointObject(id="S"))
             if evidence.kind == "unit_circle_sine_equation":
                 objects.append(PointObject(id="M1"))
                 objects.append(PointObject(id="M2"))
@@ -553,215 +471,6 @@ class RuleBasedProblemExtractor(ProblemExtractorProtocol):
             domain = "math.linear_region"
             visual_template = evidence.template_id
             linear_region = (evidence.a, evidence.b, evidence.c, evidence.operator)
-
-        # 1. Explicit Oxy/Oxyz point and vector diagrams
-        elif isinstance(evidence, ParsedCoordinateEvidence):
-            from app.services.stem_visual.templates.coordinate import (
-                requested_coordinate_vectors,
-            )
-
-            visual_template = evidence.template_id
-            domain = (
-                "math.coordinate_space"
-                if evidence.template_id == "coordinate_space_v1"
-                else (
-                    "math.vector_coordinate"
-                    if evidence.vector_endpoints
-                    else "math.coordinate_plane"
-                )
-            )
-            coordinate_points = evidence.points
-            if evidence.template_id == "coordinate_space_v1":
-                if re.search(r"x\s*\+\s*y\s*\+\s*z\s*=\s*6", stem):
-                    coordinate_plane_kind = "intercepts"
-                elif re.search(r"z\s*=\s*2", stem) and re.search(
-                    r"x\s*\+\s*y\s*=\s*4", stem
-                ):
-                    coordinate_plane_kind = "intersecting"
-                elif re.search(r"P\s*:\s*z\s*=\s*0", stem) and re.search(
-                    r"Q\s*:\s*y\s*=\s*0", stem
-                ):
-                    coordinate_plane_kind = "orthogonal"
-                elif re.search(r"z\s*=\s*0", stem):
-                    coordinate_plane_kind = "horizontal"
-                if re.search(r"hình\s+chiếu", stem, re.I):
-                    requested = re.search(
-                        r"hình\s+chiếu\s+của\s+([A-Z](?:\s*,\s*[A-Z])*)\s+lên\s+(?:mặt\s+phẳng\s+)?(Oxy|Ox|Oy)(?:\s*,\s*(Oxy|Ox|Oy))?(?:\s*,\s*(Oxy|Ox|Oy))?",
-                        stem.replace("$", ""),
-                        re.I,
-                    )
-                    if requested:
-                        names = re.findall(r"[A-Z]", requested[1])
-                        axes = [axis for axis in requested.groups()[1:] if axis]
-                        coordinate_projections = tuple(
-                            dict.fromkeys(
-                                (name, axis)
-                                for name in names
-                                for axis in axes
-                                if name in dict(coordinate_points)
-                            )
-                        )
-            for name, _ in coordinate_points:
-                objects.append(PointObject(id=name))
-            requested_vectors = (
-                requested_coordinate_vectors(
-                    snapshot.stem, {name for name, _ in coordinate_points}
-                )
-                if snapshot.carries_figure_data
-                else ()
-            )
-            for start, end in dict.fromkeys((*evidence.vectors, *requested_vectors)):
-                objects.append(
-                    SegmentObject(id=f"{start}{end}", endpoints=(start, end))
-                )
-
-        # 2. Solid Geometry Template Extraction
-        elif isinstance(evidence, ParsedSolidGeometryEvidence):
-            from app.services.stem_visual.templates.solid_features import (
-                parse_solid_features,
-            )
-
-            domain = "math.solid_geometry"
-            solid_feature_points, feature_segments, _ = parse_solid_features(
-                stem, evidence.all_vertices
-            )
-            solid_center_triangle = evidence.solid_type == "pyramid_tri" and bool(
-                re.search(r"\bO\s+là\s+tâm\s+đáy", stem, re.I)
-            )
-            solid_height_at_center = bool(
-                re.search(r"\bSO\s*(?:\\perp|⊥|vuông\s+góc)", stem, re.I)
-            )
-            vector_tokens = re.findall(
-                r"\\overrightarrow\s*\{\s*([A-Z]'?)([A-Z]'?)\s*\}",
-                stem.replace(r"\'", "'"),
-            )
-            solid_vectors = tuple(
-                dict.fromkeys(
-                    (start.replace("'", "p"), end.replace("'", "p"))
-                    for start, end in vector_tokens
-                    if start.replace("'", "p") in evidence.all_vertices
-                    and end.replace("'", "p") in evidence.all_vertices
-                )
-            )
-            if (
-                re.search(r"tổng", stem, re.I)
-                and {("A", "B"), ("A", "D"), ("A", "Ap")} <= set(solid_vectors)
-                and "Cp" in evidence.all_vertices
-            ):
-                solid_vectors = (*solid_vectors, ("A", "Cp"))
-            right_angles: list[tuple[str, str, str]] = []
-            clean_stem = stem.replace("$", "").replace(r"\'", "'")
-            for match in re.finditer(
-                r"([A-Z]'?)([A-Z]'?)\s*(?:\\perp|⊥|vuông\s+góc(?:\s+với)?)\s*([A-Z]'?)([A-Z]'?)(?![A-Za-z(])",
-                clean_stem,
-            ):
-                a, b, c, d = (g.replace("'", "p") for g in match.groups())
-                shared = {a, b} & {c, d}
-                if len(shared) == 1:
-                    vertex = shared.pop()
-                    side_a = b if a == vertex else a
-                    side_b = d if c == vertex else c
-                    right_angles.append((vertex, side_a, side_b))
-            plane = re.search(
-                r"\bSA\s*(?:\\perp|⊥|vuông\s+góc(?:\s+với)?)\s*(?:mp\s*)?\(\s*([A-Z]{3,4})\s*\)",
-                clean_stem,
-            )
-            if plane and "S" in evidence.all_vertices:
-                for other in plane[1]:
-                    if other != "A":
-                        right_angles.append(("A", "S", other))
-            if re.search(r"\bA\s*\(\s*0\s*,\s*0\s*,\s*0\s*\)", clean_stem) and all(
-                p in evidence.all_vertices for p in ("A", "B", "C", "D")
-            ):
-                right_angles.extend(
-                    [
-                        ("A", "B", "C"),
-                        ("A", "C", "D"),
-                        ("A", "D", "B"),
-                    ]
-                )
-            if re.search(
-                r"tam\s+diện\s+vuông|đôi\s+một\s+vuông\s+góc", clean_stem, re.I
-            ):
-                m_td = re.search(
-                    r"(?:tam\s+diện\s+vuông|đôi\s+một\s+vuông\s+góc)(?:\s+tại\s+([A-Z]))?",
-                    clean_stem,
-                    re.I,
-                )
-                origin = (m_td.group(1) if m_td else None) or "A"
-                others = [v for v in evidence.all_vertices if v != origin][:3]
-                if len(others) == 3:
-                    o1, o2, o3 = others
-                    right_angles.extend(
-                        [
-                            (origin, o1, o2),
-                            (origin, o2, o3),
-                            (origin, o3, o1),
-                        ]
-                    )
-            if (
-                any(name == "O" for name, _, _, _ in solid_feature_points)
-                and "S" in evidence.all_vertices
-            ):
-                if "C" in evidence.all_vertices:
-                    right_angles.append(("O", "S", "C"))
-                elif "A" in evidence.all_vertices:
-                    right_angles.append(("O", "S", "A"))
-            solid_right_angles = tuple(dict.fromkeys(right_angles))
-            for v in evidence.all_vertices:
-                objects.append(PointObject(id=v))
-            for name, _, _, _ in solid_feature_points:
-                objects.append(PointObject(id=name))
-            if solid_center_triangle:
-                objects.append(PointObject(id="O"))
-            for edge in evidence.edges:
-                seg_id = f"{edge.from_vertex}{edge.to_vertex}"
-                objects.append(
-                    SegmentObject(
-                        id=seg_id, endpoints=(edge.from_vertex, edge.to_vertex)
-                    )
-                )
-            existing = {
-                frozenset((edge.from_vertex, edge.to_vertex)) for edge in evidence.edges
-            }
-            for start, end in feature_segments:
-                if frozenset((start, end)) not in existing:
-                    objects.append(
-                        SegmentObject(id=start + end, endpoints=(start, end))
-                    )
-                    existing.add(frozenset((start, end)))
-            if solid_center_triangle and solid_height_at_center:
-                objects.append(SegmentObject(id="SO", endpoints=("S", "O")))
-            for start, end in solid_vectors:
-                if frozenset((start, end)) not in existing:
-                    objects.append(
-                        SegmentObject(id=start + end, endpoints=(start, end))
-                    )
-                    existing.add(frozenset((start, end)))
-            if (
-                solid_height_at_center
-                and (
-                    solid_center_triangle
-                    or any(name == "O" for name, _, _, _ in solid_feature_points)
-                )
-                and re.search(r"góc\s+giữa\s+SC", stem.replace("$", ""), re.I)
-            ):
-                objects.append(SegmentObject(id="OC", endpoints=("O", "C")))
-            for seg_name, val, unit in evidence.given_lengths:
-                constraints.append(
-                    LengthConstraint(
-                        id=f"LEN_{seg_name}",
-                        target=seg_name,
-                        value=val,
-                        unit=unit,
-                        source=ConstraintSource.GIVEN,
-                    )
-                )
-            unknowns.append(
-                ProblemUnknown(
-                    target=evidence.unknown_target or "target", quantity="length"
-                )
-            )
 
         # 2. Function Graph Template Extraction
         elif isinstance(evidence, ParsedFunctionGraphEvidence):
@@ -898,25 +607,24 @@ class RuleBasedProblemExtractor(ProblemExtractorProtocol):
             graph_tangent_requested=graph_tangent_requested,
             graph_intersections_requested=graph_intersections_requested,
             variation_columns=variation_columns,
-            coordinate_points=coordinate_points,
-            coordinate_projections=coordinate_projections,
-            coordinate_plane_kind=coordinate_plane_kind,
             visual_template=visual_template,
             linear_region=linear_region,
             linear_system=linear_system,
             schematic_kind=schematic_kind,
+            figure_ir=figure_ir,
             unit_circle_angle=unit_circle_angle,
             wheel_data=wheel_data,
             sphere_data=sphere_data,
             conic_data=conic_data,
             line_circle_data=line_circle_data,
+            plane_construction=plane_construction,
+            plane_claims=plane_claims,
             number_line_data=number_line_data,
             number_line_operation=number_line_operation,
             number_line_result=number_line_result,
             number_line_parabola=number_line_parabola,
             venn_data=venn_data,
             venn_cardinality=venn_cardinality,
-            spatial_relation_data=spatial_relation_data,
             conic_chord=conic_chord,
             graph_expression=graph_expression,
             graph_domain_interval=graph_domain_interval,
@@ -934,16 +642,10 @@ class RuleBasedProblemExtractor(ProblemExtractorProtocol):
             sign_quadratic=sign_quadratic,
             sign_graph_requested=sign_graph_requested,
             sign_number_line_requested=sign_number_line_requested,
-            section_data=section_data,
             rational_sign=rational_sign,
             piecewise_data=piecewise_data,
             transformed_conic=transformed_conic,
             arbitrary_section=arbitrary_section,
-            solid_feature_points=solid_feature_points,
-            solid_center_triangle=solid_center_triangle,
-            solid_height_at_center=solid_height_at_center,
-            solid_vectors=solid_vectors,
-            solid_right_angles=solid_right_angles,
         )
 
         return ProblemExtractionResult(

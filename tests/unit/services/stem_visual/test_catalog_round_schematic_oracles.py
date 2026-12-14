@@ -36,10 +36,6 @@ CASES = {
         "domain": "math.round_schematic",
         "kind": "sphere",
     },
-    "T10-C03-B06-L3": {
-        "domain": "math.round_schematic",
-        "kind": "circle",
-    },
     "T10-C07-B21-L1": {
         "domain": "math.round_schematic",
         "kind": "circle",
@@ -166,3 +162,25 @@ async def test_round_schematic_catalog_oracles(test_id: str):
         assert {"curve_section_front", "curve_section_back"} <= {
             item.id for item in result.spec.elements
         }
+
+
+@pytest.mark.asyncio
+async def test_triangle_with_lines_is_not_drawn_as_a_bare_circle():
+    """T10-C03-B06-L3 used to render only a default circle; it must show the whole triangle."""
+    result = await StemVisualPipeline().run_pipeline(
+        _snapshot(_case("T10-C03-B06-L3")["request"], 1), policy=VisualPolicy.REQUIRED
+    )
+    assert result.status == VisualStatus.SPEC_GENERATED
+    assert result.problem_data.domain == "math.plane_construction"
+    labels = {e.text for e in result.spec.elements if isinstance(e, LabelElement)}
+    assert {"A", "B", "C", "H", "M"} <= labels
+    assert not any("12" in text for text in labels)  # AH is the unknown
+
+
+@pytest.mark.asyncio
+async def test_construction_step_that_cannot_be_drawn_is_unsupported_not_a_bare_circle():
+    stem = "Cho đường tròn (O; 5 cm). Vẽ hình xoắn ốc Archimedes quanh tâm O."
+    result = await StemVisualPipeline().run_pipeline(
+        _snapshot(stem, 1), policy=VisualPolicy.REQUIRED
+    )
+    assert result.status == VisualStatus.UNSUPPORTED

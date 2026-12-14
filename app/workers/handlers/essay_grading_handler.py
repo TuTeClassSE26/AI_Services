@@ -23,6 +23,7 @@ from app.schemas.essay_grading import (
     EssayGradingRequested,
     EssayGradingResult,
     QuestionGradingDetail,
+    QuestionGradingFailure,
     SubmissionGradingCompleted,
     SubmissionGradingFailed,
     SubmissionGradingRequested,
@@ -68,7 +69,7 @@ class EssayGradingHandler:
             reference_method=job.reference_method,
             lesson_context=job.lesson_context,
             subject=job.subject or "Toán",
-            grade=job.grade or 10,
+            grade=job.grade,
             topic=job.topic,
         )
 
@@ -149,22 +150,51 @@ class EssayGradingHandler:
                 reference_method=q.reference_method,
                 lesson_context=job.lesson_context,
                 subject=job.subject or "Toán",
-                grade=job.grade or 10,
+                grade=job.grade,
                 topic=job.topic,
             )
             for q in job.questions
         ]
 
-        # Execute all questions in parallel via Pipeline (Async Tasks)
-        results: list[EssayGradingResult] = await self._pipeline.grade_submission_batch(
-            grading_inputs
+        # Execute all questions in parallel; one failing question must not discard the others.
+        outcomes = await self._pipeline.grade_submission_batch(
+            grading_inputs, return_exceptions=True
         )
 
+        failures = [
+            (q_input, outcome)
+            for q_input, outcome in zip(job.questions, outcomes, strict=False)
+            if isinstance(outcome, Exception)
+        ]
+        if failures and len(failures) == len(outcomes):
+            # Nothing was graded: fail the job so the normal retry / terminal-failure path runs.
+            raise failures[0][1]
+
         graded_details: list[QuestionGradingDetail] = []
+        failed_details: list[QuestionGradingFailure] = []
         total_score = 0.0
         total_max_score = 0.0
 
-        for q_input, res in zip(job.questions, results, strict=False):
+        for q_input, failure in failures:
+            logger.warning(
+                "Question grading failed job_id=%s submission_id=%s question_id=%s: %s",
+                job.job_id,
+                job.submission_id,
+                q_input.question_id,
+                failure,
+                exc_info=failure,
+            )
+            failed_details.append(
+                QuestionGradingFailure(
+                    question_id=self._to_uuid(q_input.question_id),
+                    error_code=type(failure).__name__,
+                    error_message=str(failure) or "Question grading failed",
+                )
+            )
+
+        for q_input, res in zip(job.questions, outcomes, strict=False):
+            if isinstance(res, Exception):
+                continue
             step_breakdown = [
                 {
                     "step_index": se.step_index,
@@ -215,6 +245,7 @@ class EssayGradingHandler:
             total_score=round(total_score, 2),
             total_max_score=round(total_max_score, 2),
             graded_questions=graded_details,
+            failed_questions=failed_details,
             overall_feedback=f"Hoàn thành chấm bài nộp: {round(total_score, 2)}/{round(total_max_score, 2)} điểm.",
         )
 
@@ -264,11 +295,36 @@ class EssayGradingHandler:
                 "teacher_feedback": q.teacher_feedback,
                 "current_rubric": q.current_rubric,
                 "raw_solution": q.raw_solution or q.existing_solution_key,
+                "owner_teacher_id": job.owner_teacher_id,
+                "total_score": job.total_score,
             }
             for q in job.questions
         ]
-        res_list = await self._rubric_generator.generate_rubrics_batch(batch_items)
-        rubrics_output = [r.model_dump(mode="json", by_alias=True) for r in res_list]
+        outcomes = await self._rubric_generator.generate_rubrics_batch(
+            batch_items, return_exceptions=True
+        )
+        failures = [
+            (question, outcome)
+            for question, outcome in zip(job.questions, outcomes, strict=False)
+            if isinstance(outcome, Exception)
+        ]
+        if failures and len(failures) == len(outcomes):
+            # Nothing was generated: fail the job so the normal retry / terminal-failure path runs.
+            raise failures[0][1]
+        rubrics_output = [
+            r.model_dump(mode="json", by_alias=True)
+            for r in outcomes
+            if not isinstance(r, Exception)
+        ]
+        failed_questions = [
+            {
+                # camelCase like the rest of this event (published by_alias).
+                "questionId": str(question.question_id),
+                "errorCode": type(error).__name__,
+                "errorMessage": str(error) or "Rubric generation failed",
+            }
+            for question, error in failures
+        ]
 
         logger.info(
             "Rubrics generated batch_job_id=%s count=%s",
@@ -294,6 +350,7 @@ class EssayGradingHandler:
             total_count=len(job.questions),
             success_count=len(rubrics_output),
             rubrics=rubrics_output,
+            failed_questions=failed_questions,
         )
 
         await self._event_publisher.publish(

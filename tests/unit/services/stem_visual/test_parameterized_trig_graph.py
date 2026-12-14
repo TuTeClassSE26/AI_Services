@@ -4,12 +4,12 @@ import math
 
 import pytest
 from app.schemas.stem_visual import VisualPolicy, VisualStatus
+from app.services.stem_visual.native_svg_renderer import NativeSvgRenderer
 from app.services.stem_visual.pipeline import StemVisualPipeline
 from app.services.stem_visual.strict_svg_verifier import StrictTriangleSvgVerifier
 from app.services.stem_visual.templates.extended_graph import (
     parse_extended_graph_evidence,
 )
-from app.services.stem_visual.tikz_renderer import TikzSvgRenderer
 
 from tests.unit.services.stem_visual.test_thpt_stem_visual_templates import (
     make_snapshot,
@@ -52,7 +52,7 @@ async def test_parameterized_sine_graph_matches_interval_and_renders():
     assert "curve_graph_0" not in elements  # Drawing the graph is the student's task.
     assert {"curve_axis_x", "curve_axis_y", "lbl_formula"} <= elements.keys()
     assert "p_A" not in elements and "p_B" not in elements
-    rendered = TikzSvgRenderer("sha256:" + "0" * 64).render(result.spec)
+    rendered = NativeSvgRenderer().render(result.spec)
     assert rendered.is_successful, rendered.detail_code
     assert b"background-color: #ffffff" in rendered.output_bytes
     reports = StrictTriangleSvgVerifier().verify_output(

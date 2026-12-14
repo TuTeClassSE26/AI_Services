@@ -44,6 +44,9 @@ def parse_arbitrary_section(stem: str) -> ParsedArbitrarySection:
         return ParsedArbitrarySection()
     if len({frozenset(e) for e in edges}) != 3:
         return ParsedArbitrarySection()
+    if set.intersection(*(set(e) for e in edges)):
+        # Three edges from one vertex: a triangle, drawn by the solid reader.
+        return ParsedArbitrarySection()
     data = (*vertices, *names, *edges)
     try:
         section_polygon(data)

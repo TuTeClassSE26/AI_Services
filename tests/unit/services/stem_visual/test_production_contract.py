@@ -11,10 +11,10 @@ from xml.etree import ElementTree as ET
 import pytest
 from app.schemas.stem_visual import VisualGenerationCompleted, VisualGenerationRequested
 from app.services.stem_visual.font_profile import FONT_FAMILY, embedded_font_css
+from app.services.stem_visual.native_svg_renderer import NativeSvgRenderer
 from app.services.stem_visual.production import ProductionVisualExecutor, wire_dict
 from app.services.stem_visual.renderer import TrustedSvgRenderer
 from app.services.stem_visual.shared_store import SharedVisualStore
-from app.services.stem_visual.tikz_renderer import TikzSvgRenderer
 from app.services.stem_visual.wire_profile import (
     PROFILE_ID,
     canonical_bytes,
@@ -54,7 +54,6 @@ class FixtureRenderer:
         return replace(
             baseline,
             output_bytes=ET.tostring(root, encoding="utf-8"),
-            source_tex="\\documentclass{article}\n\\begin{document}fixture\\end{document}",
         )
 
 
@@ -240,15 +239,10 @@ async def test_strict_csharp_event_top_level_fields():
 
 
 @pytest.mark.asyncio
-async def test_real_tikz_container_contract():
-    image = os.environ.get("STEM_TEST_RENDERER_IMAGE")
-    if not image:
-        pytest.skip("Set STEM_TEST_RENDERER_IMAGE to built immutable TeX image ID")
+async def test_native_renderer_contract():
     shared = SharedVisualStore(MemoryStorage())
     job = await request(shared)
-    _, event = await ProductionVisualExecutor(shared, TikzSvgRenderer(image)).execute(
-        job
-    )
+    _, event = await ProductionVisualExecutor(shared, NativeSvgRenderer()).execute(job)
     assert isinstance(event, VisualGenerationCompleted), event
     output = await shared.read(event.manifest.output_ref, job)
     assert hashlib.sha256(output).hexdigest() == event.manifest.output_hash
@@ -328,20 +322,18 @@ async def test_publish_failure_replays_exact_persisted_terminal_event():
 
 
 @pytest.mark.asyncio
-async def test_production_visual_executor_native_only_without_source_tex():
-    class NativeOnlyRenderer(FixtureRenderer):
-        def render(self, spec):
-            res = super().render(spec)
-            return replace(res, source_tex=None)
-
+async def test_production_visual_executor_stores_no_render_source():
     shared = SharedVisualStore(MemoryStorage())
     req = await request(shared)
     routing_key, event = await ProductionVisualExecutor(
-        shared, NativeOnlyRenderer()
+        shared, NativeSvgRenderer()
     ).execute(req)
 
     assert isinstance(event, VisualGenerationCompleted)
-    assert event.manifest.source_render_ref is None
+    assert "sourceRenderRef" not in wire_dict(event.manifest)
     audit_bytes = await shared.read(event.manifest.audit_ref, req)
     audit = load_wire(audit_bytes)
-    assert audit.get("sourceRenderHash") is None
+    assert "sourceRenderHash" not in audit
+    # Manifests stored by older versions still parse.
+    legacy = {**wire_dict(event.manifest), "sourceRenderRef": None}
+    assert type(event.manifest).model_validate(legacy) == event.manifest

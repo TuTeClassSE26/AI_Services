@@ -18,6 +18,7 @@ from app.schemas.stem_visual import (
     VisualSpec,
 )
 from app.services.stem_visual.font_profile import FONT_FAMILY, embedded_font_css
+from app.services.stem_visual.native_svg import ARROW_MARKER_ATTRS, ARROW_PATH_ATTRS
 from app.services.stem_visual.verifier import DefaultVisualVerifier
 from app.services.stem_visual_stages import RenderResult, VerificationStageResult
 
@@ -116,21 +117,10 @@ class StrictTriangleSvgVerifier(DefaultVisualVerifier):
                         marker = node[1]
                         if (
                             not marker.tag.endswith("marker")
-                            or marker.attrib
-                            != {
-                                "id": "vector-arrow",
-                                "viewBox": "0 0 10 10",
-                                "refX": "10",
-                                "refY": "5",
-                                "markerWidth": "8",
-                                "markerHeight": "8",
-                                "orient": "auto",
-                                "markerUnits": "userSpaceOnUse",
-                            }
+                            or marker.attrib != ARROW_MARKER_ATTRS
                             or len(marker) != 1
                             or not marker[0].tag.endswith("path")
-                            or marker[0].attrib
-                            != {"d": "M 0 0 L 10 5 L 0 10 Z", "fill": "black"}
+                            or marker[0].attrib != ARROW_PATH_ATTRS
                         ):
                             raise ValueError("Unknown SVG arrow definition")
                         marker_paths.add(marker[0])

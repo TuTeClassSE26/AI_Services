@@ -14,7 +14,9 @@ from app.schemas.assignment_generation import (
     TrueFalseStatementDraft,
     VerificationStatus,
 )
+from app.services.assignment_generation.figure_first import FIGURE_DATA_MARKER
 from app.services.assignment_generation.llm_independent_verifier import (
+    LLM_VERIFIER_CONFLICT,
     LLM_VERIFIER_UNSURE,
     StructuredLLM,
     solve_true_false_independently,
@@ -149,8 +151,12 @@ async def _llm_true_false(
     statements: list[TrueFalseStatement] = []
     reasons: list[str] = []
     any_unsure = False
+    any_conflict = False
     # The independent verdict is the key. When it disagrees with the generator's
-    # model_is_correct, the verifier wins silently (model_is_correct stays for tracing).
+    # model_is_correct, the verifier wins silently (model_is_correct stays for tracing),
+    # except on a figure question: there both read the same hidden figure data and either
+    # may misread it, so a disagreement no exact check settles goes back for regeneration.
+    hidden_figure = FIGURE_DATA_MARKER in draft.stem
     for item in draft.statements:
         verdict = by_id.get(item.id)
         checked = judge_true_false_statement(item.content)
@@ -167,6 +173,14 @@ async def _llm_true_false(
         else:
             llm_correct = verdict.is_correct
         model_correct = getattr(item, "model_is_correct", None)
+        if (
+            hidden_figure
+            and checked is None
+            and llm_correct is not None
+            and model_correct is not None
+            and model_correct != llm_correct
+        ):
+            any_conflict = True
         statements.append(
             TrueFalseStatement(
                 id=item.id,
@@ -178,6 +192,8 @@ async def _llm_true_false(
 
     if any_unsure:
         reasons.append(LLM_VERIFIER_UNSURE)
+    if any_conflict:
+        reasons.append(LLM_VERIFIER_CONFLICT)
     deduped = list(dict.fromkeys(reasons))
     status = (
         VerificationStatus.PASSED if not deduped else VerificationStatus.NEEDS_REVIEW

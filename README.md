@@ -119,6 +119,34 @@ GET http://localhost:8000/api/v1/health
 - `schemas/`: Pydantic API, queue message, and internal data contracts.
 - `core/`: environment configuration, logging, exceptions, and constants.
 
+### Figure (STEM visual) and generation modules
+
+- `services/figure_ir/`: structured figure descriptions ("figure IR") the AI fills
+  (`models.py`), the checks a description must pass before drawing (`check.py`), the
+  `figure_source` text codec (`codec.py`), family detection from the wording
+  (`detect.py`), and one generic SVG renderer per family (`render_*.py`, `draw.py`,
+  `labels.py`, `graph_math.py`). Rendering is deterministic and native SVG; the old
+  TikZ/LaTeX renderer was removed.
+- `services/stem_visual/spec_builders/`: per-domain builders of `VisualSpec` elements and
+  the registry that picks one (`registry.py`).
+- `services/stem_visual/template_router.py`: the single ordered list of wording
+  templates; `templates/plane_construction.py` solves step-by-step plane constructions
+  and `templates/figure_ir.py` draws a figure IR.
+- `services/stem_visual/construction_rewriter.py`, `figure_ir_extractor.py`: optional,
+  guarded LLM steps that restate an unfamiliar figure text in the solver grammar or as a
+  figure IR. Only an `AIServiceError` from the LLM is absorbed (the question keeps its
+  original text); deterministic failures propagate to the pipeline.
+- `services/stem_visual/figure_edit_impact.py`: tells whether an edit of a question
+  changes what its figure must show (redraw needed or not).
+- `services/assignment_generation/curriculum/`: curriculum data per grade (knowledge
+  stages and difficulty profile); a new grade is a new module here, not a pipeline change.
+- `services/assignment_generation/figures/`: figure families, their examples by level and
+  the claim checks every generated figure goes through; `figure_checks.py` checks the
+  keyed answer of a figure question against the figure; `text_fold.py` folds Vietnamese
+  text for keyword rules.
+- `services/essay_grading/subjects.py`: subject detection shared by rubric generation and
+  grading.
+
 The shared runtime foundation and exam-import RabbitMQ behavior are implemented.
 Provider calls and feature-specific AI logic remain explicit stage interfaces for
 incremental implementation.

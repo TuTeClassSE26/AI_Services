@@ -6,6 +6,7 @@ from app.schemas.stem_visual import (
     VisualStatus,
     VisualType,
 )
+from app.services.stem_visual.native_svg_renderer import NativeSvgRenderer
 from app.services.stem_visual.pipeline import StemVisualPipeline
 from app.services.stem_visual.problem_extractor import RuleBasedProblemExtractor
 from app.services.stem_visual.problem_validator import DefaultProblemValidator
@@ -20,7 +21,6 @@ from app.services.stem_visual.templates.arbitrary_section import (
     parse_arbitrary_section,
     section_polygon,
 )
-from app.services.stem_visual.tikz_renderer import TikzSvgRenderer
 
 from tests.unit.services.stem_visual.test_thpt_stem_visual_templates import (
     make_snapshot,
@@ -71,7 +71,7 @@ async def test_advanced_template_pipeline(stem, domain, template):
         pipeline.reason,
         pipeline.findings,
     )
-    rendered = TikzSvgRenderer("sha256:" + "0" * 64).render(pipeline.spec)
+    rendered = NativeSvgRenderer().render(pipeline.spec)
     assert rendered.is_successful, rendered.detail_code
     reports = StrictTriangleSvgVerifier().verify_output(
         snapshot, pipeline.problem_data, pipeline.requirement, pipeline.spec, rendered

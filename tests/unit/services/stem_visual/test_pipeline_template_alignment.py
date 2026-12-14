@@ -7,10 +7,10 @@ from app.schemas.stem_visual import (
     VisualPolicy,
     VisualStatus,
 )
+from app.services.stem_visual.native_svg_renderer import NativeSvgRenderer
 from app.services.stem_visual.pipeline import StemVisualPipeline
 from app.services.stem_visual.snapshot_adapter import compute_canonical_snapshot_hash
 from app.services.stem_visual.strict_svg_verifier import StrictTriangleSvgVerifier
-from app.services.stem_visual.tikz_renderer import TikzSvgRenderer
 
 from tests.unit.services.stem_visual.test_thpt_stem_visual_templates import (
     make_snapshot,
@@ -146,7 +146,7 @@ async def test_true_false_parabola_variation_table_has_no_anchor_dots():
     assert (
         labels["lbl_extremum"].y == points["p_arr_d_end"].y == points["p_arr_u_start"].y
     )
-    rendered = TikzSvgRenderer("sha256:" + "0" * 64).render(result.spec)
+    rendered = NativeSvgRenderer().render(result.spec)
     assert rendered.is_successful, rendered.detail_code
     assert b"<circle" not in rendered.output_bytes
     assert rendered.output_bytes.count(b'marker-end="url(#vector-arrow)"') == 2
@@ -171,7 +171,7 @@ async def test_templates_pass_production_renderer_and_svg_gates(stem):
         snapshot, policy=VisualPolicy.REQUIRED
     )
     assert result.spec and result.problem_data and result.requirement
-    rendered = TikzSvgRenderer("sha256:" + "0" * 64).render(result.spec)
+    rendered = NativeSvgRenderer().render(result.spec)
     assert rendered.is_successful, rendered.detail_code
     reports = StrictTriangleSvgVerifier().verify_output(
         snapshot, result.problem_data, result.requirement, result.spec, rendered

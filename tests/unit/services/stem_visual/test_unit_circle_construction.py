@@ -2,12 +2,12 @@
 
 import pytest
 from app.schemas.stem_visual import VisualPolicy, VisualStatus
+from app.services.stem_visual.native_svg_renderer import NativeSvgRenderer
 from app.services.stem_visual.pipeline import StemVisualPipeline
 from app.services.stem_visual.strict_svg_verifier import StrictTriangleSvgVerifier
 from app.services.stem_visual.templates.round_schematic import (
     parse_round_schematic_evidence,
 )
-from app.services.stem_visual.tikz_renderer import TikzSvgRenderer
 
 from tests.unit.services.stem_visual.test_thpt_stem_visual_templates import (
     make_snapshot,
@@ -70,7 +70,7 @@ async def test_complete_unit_circle_construction():
     assert elements["p_T"].x == 550
     assert elements["p_S"].y == 150
     assert elements["curve_projection_H123"].style == "dashed"
-    rendered = TikzSvgRenderer("sha256:" + "0" * 64).render(result.spec)
+    rendered = NativeSvgRenderer().render(result.spec)
     assert rendered.is_successful, rendered.detail_code
     reports = StrictTriangleSvgVerifier().verify_output(
         snapshot, result.problem_data, result.requirement, result.spec, rendered

@@ -2,12 +2,12 @@
 
 import pytest
 from app.schemas.stem_visual import VisualPolicy, VisualStatus
+from app.services.stem_visual.native_svg_renderer import NativeSvgRenderer
 from app.services.stem_visual.pipeline import StemVisualPipeline
 from app.services.stem_visual.strict_svg_verifier import StrictTriangleSvgVerifier
 from app.services.stem_visual.templates.round_schematic import (
     parse_round_schematic_evidence,
 )
-from app.services.stem_visual.tikz_renderer import TikzSvgRenderer
 
 from tests.unit.services.stem_visual.test_thpt_stem_visual_templates import (
     make_snapshot,
@@ -48,7 +48,7 @@ async def test_trig_equation_chord_keeps_asked_roots_hidden():
         "lbl_given_equation",
     } <= elements.keys()
     assert {"p_M", "p_N", "p_H", "curve_MN"}.isdisjoint(elements)
-    rendered = TikzSvgRenderer("sha256:" + "0" * 64).render(result.spec)
+    rendered = NativeSvgRenderer().render(result.spec)
     assert rendered.is_successful, rendered.detail_code
     reports = StrictTriangleSvgVerifier().verify_output(
         make_snapshot(STEM),

@@ -38,7 +38,9 @@ def parse_quantity_with_unit(text: str) -> tuple[float, str] | None:
     if not text or not text.strip():
         return None
     match = re.search(
-        r"^\s*([0-9]+(?:[.,][0-9]+)?)\s*(cm|mm|dm|m)?\s*$", text.strip(), re.IGNORECASE
+        r"^\s*(?:[A-Z]'?\d?[A-Z]'?\d?\s*=\s*)?([0-9]+(?:[.,][0-9]+)?)\s*(cm|mm|dm|m)?\s*$",
+        text.strip(),
+        re.IGNORECASE,
     )
     if not match:
         return None
@@ -111,11 +113,6 @@ class DefaultSpecValidator(SpecValidatorProtocol):
             ):
                 findings.append(
                     f"VisualSpec inventory count invalid: expected exactly 3 points, 3 segments, {expected_markers} right angle marker (total {expected_total} elements); got {num_pts} points, {num_segs} segments, {num_markers} markers (total {len(spec.elements)})"
-                )
-        elif problem_data.domain == "math.solid_geometry":
-            if num_pts < 4 or num_segs < 6:
-                findings.append(
-                    f"VisualSpec inventory count invalid for solid geometry: expected at least 4 points and 6 segments, got {num_pts} points, {num_segs} segments"
                 )
         elif problem_data.domain in ("math.function_graph", "math.variation_table"):
             if num_pts < 1 or num_segs < 2:
