@@ -15,6 +15,28 @@ _INSCRIBED_STEPS: tuple[tuple[str, str], ...] = (
 )
 
 STAGES: tuple[Stage, ...] = (
+    # Last chapter of grade 9: solids of revolution ("Một số hình khối trong thực tiễn").
+    (
+        r"hinh\s+khoi|hinh\s+tru|hinh\s+non|hinh\s+cau|mat\s+cau|khoi\s+tron",
+        KnowledgeScope(
+            "grade9_solids",
+            "hình trụ, hình nón, hình cầu, nửa hình cầu và vật thể ghép từ chúng (diện tích xung "
+            "quanh, diện tích toàn phần, diện tích mặt cầu, thể tích), cùng hình học phẳng và đại "
+            "số đã học để tính toán",
+            "kiến thức lớp 10 trở lên (tọa độ trong không gian, mặt cầu (S) trong Oxyz)",
+            (
+                (
+                    "tọa độ trong không gian",
+                    r"Oxyz|tọa\s+độ\s+(?:trong\s+)?không\s+gian",
+                ),
+            ),
+            focus=(
+                "câu sau khi sửa vẫn là bài về hình khối (trụ, nón, cầu hoặc vật thể ghép từ chúng): "
+                "muốn khó hơn thì ghép thêm khối, khoét bớt, đổ nước/thả vật, nung chảy đúc lại, hỏi "
+                "nhiều bước; KHÔNG đổi thành bài hình học phẳng (đường tròn, tiếp tuyến, tam giác)"
+            ),
+        ),
+    ),
     (
         r"ngoai\s+tiep|noi\s+tiep|goc\s+noi\s+tiep|da\s+giac\s+deu",
         KnowledgeScope(

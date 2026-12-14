@@ -15,12 +15,15 @@ class KnowledgeScope:
         later: Shown to the model: what belongs to later chapters.
         forbidden: (Vietnamese name, regex) of elements of later chapters, matched on the
             figure as words (a construction, or the summary of a figure description).
+        focus: Shown to the model: what a question of this stage must still test, so a
+            harder question does not drift to an earlier chapter's kind of problem.
     """
 
     name: str
     allowed: str
     later: str
     forbidden: tuple[tuple[str, str], ...] = ()
+    focus: str = ""
 
 
 # A folded (accent-free) regex on the chapter or topic name, and the stage it selects.
