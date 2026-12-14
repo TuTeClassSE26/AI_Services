@@ -11,6 +11,7 @@ from app.services.stem_visual.pipeline import StemVisualPipeline
 from app.services.stem_visual.templates.round_schematic import (
     cone_position,
     figure_stem_mismatch,
+    inside_cone_apex,
     round_composite_kind,
 )
 
@@ -232,3 +233,97 @@ def test_the_band_and_ring_place_are_checked_and_labelled() -> None:
     labels = {e.id: e.text for e in result.spec.elements if e.id.startswith("lbl_dim")}
     assert labels["lbl_dim_band"] == "2 cm" and labels["lbl_dim_gap"] == "1 cm"
     assert {"4 cm", "5 cm"} <= set(labels.values())
+
+
+# "Ống trụ" here is just the cylinder the funnel fits in, not a hollow ring around it.
+FUNNEL_IN_TUBE = (
+    "Một chiếc phễu lọc bằng kim loại được đặt vừa khít bên trong một ống trụ minh họa bên. "
+    "Ống trụ có bán kính đáy $6\\text{ cm}$ và chiều cao $8\\text{ cm}$. Bên trong nó là một "
+    "khối nón có bán kính đáy cũng bằng $6\\text{ cm}$, chiều cao $8\\text{ cm}$, đỉnh nón "
+    "chúc xuống dưới. Hỏi thể tích phần không gian còn lại bên trong ống trụ nhưng ở ngoài "
+    "khối nón bằng bao nhiêu?"
+)
+
+
+def _described(stem: str) -> str:
+    """The figure source the round wording reader writes for ``stem``."""
+    from app.services.figure_ir.codec import encode
+    from app.services.figure_ir.models import FigureIR
+    from app.services.stem_visual.templates.round_wording import parse_round_evidence
+
+    evidence = parse_round_evidence(stem)
+    assert evidence.ir_json, evidence.reason
+    return encode(FigureIR.model_validate(json.loads(evidence.ir_json)))
+
+
+def _round_payload(figure_source: str) -> dict:
+    from app.services.figure_ir.codec import decode
+
+    ir = decode(figure_source)
+    assert ir is not None and ir.round is not None
+    return ir.round.model_dump(mode="json")
+
+
+def test_a_tube_without_a_wall_is_the_cylinder() -> None:
+    assert round_composite_kind(FUNNEL_IN_TUBE) == "cone_in_cylinder"
+    assert (
+        round_composite_kind(
+            "Một cốc hình trụ, miệng cốc lồng thêm một ống trụ rỗng có bán kính ngoài 4 cm."
+        )
+        == "cylinder_ring"
+    )
+
+
+@pytest.mark.parametrize(
+    ("stem", "apex"),
+    [
+        (FUNNEL_IN_TUBE, "down"),
+        ("Hình nón nằm trong hình trụ, đỉnh nón trùng với tâm đáy dưới.", "down"),
+        ("Hình nón có đỉnh là tâm đáy trên và đáy là đáy dưới của hình trụ.", "up"),
+        ("Một khối gỗ hình trụ bị khoét một hình nón bên trong.", "up"),
+    ],
+)
+def test_inside_cone_apex(stem: str, apex: str) -> None:
+    assert inside_cone_apex(stem) == apex
+
+
+def test_a_cone_inside_a_tube_points_the_way_the_stem_says() -> None:
+    bodies = _round_payload(_described(FUNNEL_IN_TUBE))["bodies"]
+    cone = bodies[1]["segments"][0]
+    assert cone["kind"] == "cone" and cone["apex"] == "down"
+    assert figure_stem_mismatch(FUNNEL_IN_TUBE, _described(FUNNEL_IN_TUBE)) == ""
+
+
+def test_the_guard_rejects_only_clear_contradictions() -> None:
+    from app.services.figure_ir.codec import encode
+    from app.services.figure_ir.models import FigureIR
+
+    def source(payload: dict) -> str:
+        return encode(FigureIR.model_validate({"kind": "round", "round": payload}))
+
+    good = _round_payload(_described(FUNNEL_IN_TUBE))
+    # The cone drawn upright although the stem turns it down.
+    flipped = json.loads(json.dumps(good))
+    flipped["bodies"][1]["segments"][0]["apex"] = "up"
+    assert "ngược chiều" in figure_stem_mismatch(FUNNEL_IN_TUBE, source(flipped))
+    # A sphere instead of the cone: a solid the stem names is missing.
+    swapped = json.loads(json.dumps(good))
+    swapped["bodies"][1]["segments"][0] = {"kind": "sphere", "r": 6.0}
+    assert "thiếu hình nón" in figure_stem_mismatch(FUNNEL_IN_TUBE, source(swapped))
+    # A ring the stem never names is invented.
+    ringed = json.loads(json.dumps(good))
+    ringed["bodies"][0]["collars"] = [{"kind": "ring", "on": 0, "from_top": 0.0}]
+    assert "thừa vành trụ" in figure_stem_mismatch(FUNNEL_IN_TUBE, source(ringed))
+    # A ring is read from loose wording: leaving it out is not a contradiction.
+    cup = "Một chiếc cốc hình trụ bán kính 3 cm, cao 8 cm, miệng cốc có một vành trụ."
+    plain_cup = _described("Một chiếc cốc hình trụ bán kính 3 cm, cao 8 cm.")
+    assert figure_stem_mismatch(cup, plain_cup) == ""
+
+
+@pytest.mark.parametrize("policy", [VisualPolicy.AUTO, VisualPolicy.REQUIRED])
+def test_a_funnel_in_a_tube_is_drawn(policy: VisualPolicy) -> None:
+    # "Minh họa bên" points to a supplied figure, so AUTO draws it too.
+    result = asyncio.run(
+        StemVisualPipeline().run_pipeline(make_snapshot(FUNNEL_IN_TUBE), policy=policy)
+    )
+    assert result.status == VisualStatus.SPEC_GENERATED

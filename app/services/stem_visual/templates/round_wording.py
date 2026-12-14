@@ -22,13 +22,14 @@ from app.services.stem_visual.templates.figure_ir import (
 )
 from app.services.stem_visual.templates.round_schematic import (
     ROUND_KIND_PARTS,
+    inside_cone_apex,
     round_composite_kind,
     round_dimensions,
 )
 
 _OUT_OF_SCOPE = re.compile(r"\bOxyz?\b|phương\s+trình\s+mặt\s+cầu|\(x\s*[-+]", re.I)
 _SINGLE = (
-    ("cylinder", re.compile(r"(?:hình|khối)\s+trụ", re.I)),
+    ("cylinder", re.compile(r"(?:hình|khối|ống)\s+trụ", re.I)),
     ("cone", re.compile(r"(?:hình|khối)\s+nón", re.I)),
     ("sphere", re.compile(r"(?:hình|khối)\s+cầu|quả\s+(?:bóng|cầu)|viên\s+bi", re.I)),
 )
@@ -74,7 +75,7 @@ def parse_round_evidence(stem: str) -> ParsedFigureIREvidence:
         kind = next((name for name, pattern in _SINGLE if pattern.search(text)), None)
     if kind is None:
         return ParsedFigureIREvidence()
-    figure = _figure(kind, dict(round_dimensions(text)))
+    figure = _figure(kind, dict(round_dimensions(text)), inside_cone_apex(text))
     return (
         evidence_from_ir(FigureIR(kind="round", round=figure), "round_v2")
         if figure
@@ -158,13 +159,16 @@ def _body(kind: str, dims: dict[str, str]) -> RoundBody | None:
     return RoundBody(segments=segments, collars=collars)
 
 
-def _figure(kind: str, dims: dict[str, str]) -> RoundFigure | None:
-    """The whole figure: one stack, a solid inside a cylinder, or a source and its recast."""
+def _figure(kind: str, dims: dict[str, str], apex: str = "up") -> RoundFigure | None:
+    """The whole figure: one stack, a solid inside a cylinder, or a source and its recast.
+
+    ``apex`` is where a cone inside a cylinder points ("down" for a funnel).
+    """
     unit = _unit(dims)
     if kind in _INSIDE:
         inner = _INSIDE[kind]
         outer = _segment("cylinder", "up", dims)
-        inside = _segment(inner, "up", dims)
+        inside = _segment(inner, apex if inner == "cone" else "up", dims)
         if inside.r is None:
             # A cone or a ball fitting the cylinder shares its radius.
             inside = inside.model_copy(update={"r": outer.r})

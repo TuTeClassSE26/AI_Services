@@ -112,6 +112,8 @@ def test_need_assessor_teacher_can_request_self_sufficient_figure():
         "Các độ dài trong hình bên cho biết rằng",
         "Dữ kiện trên hình cho biết rằng",
         "Tam giác ABC được minh họa trong hình bên.",
+        "Phễu được đặt vừa khít bên trong một ống trụ minh họa bên.",
+        "Chiếc cốc như minh họa bên dưới có bán kính đáy 3 cm.",
     ],
 )
 def test_reference_detector_accepts_paraphrases(reference: str):
@@ -126,6 +128,7 @@ def test_reference_detector_accepts_paraphrases(reference: str):
         "Trong hình học, hãy tính diện tích tam giác ABC.",
         "Vẽ hình tam giác ABC và tính cạnh BC từ AB = 3 cm, AC = 4 cm.",
         "Giải phương trình và biểu diễn nghiệm bằng sơ đồ.",
+        "Hình nón có bán kính đáy bên trong bằng 3 cm, minh họa cho bài toán thực tế.",
     ],
 )
 def test_reference_detector_does_not_treat_geometry_or_drawing_as_dependency(stem: str):

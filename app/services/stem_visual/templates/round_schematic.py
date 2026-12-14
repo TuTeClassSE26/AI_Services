@@ -33,8 +33,26 @@ _INSIDE = re.compile(
 )
 
 _RING = re.compile(
-    r"\bvành\b(?!\s+khăn)|trụ\s+rỗng|ống\s+trụ|vòng\s+đai|\bđai\s+(?:trụ|tròn)", re.I
+    r"\bvành\b(?!\s+khăn)|trụ\s+rỗng|vòng\s+đai|\bđai\s+(?:trụ|tròn)", re.I
 )
+# "Ống trụ" is a hollow ring only when the text gives it a wall (rỗng, two radii, a
+# thickness); otherwise it is just another name for the cylinder ("phễu đặt trong ống trụ").
+_TUBE = re.compile(r"ống\s+trụ", re.I)
+_HOLLOW = re.compile(
+    r"rỗng|bán\s+kính\s+(?:đáy\s+)?(?:trong|ngoài)|độ\s+dày|\bdày\b|thành\s+ống", re.I
+)
+_RING_OR_TUBE = re.compile(_RING.pattern + r"|" + _TUBE.pattern, re.I)
+
+
+def hollow_tube(text: str) -> bool:
+    """Whether "ống trụ" in the text names a hollow ring rather than a cylinder."""
+    return bool(_TUBE.search(text) and _HOLLOW.search(text))
+
+
+def _ring_pattern(text: str) -> re.Pattern[str]:
+    return _RING_OR_TUBE if hollow_tube(text) else _RING
+
+
 # A thin strip wrapped around the cylinder's wall (dải, băng, nhãn dán quanh lon).
 _BAND = re.compile(
     r"\bdải\b|\bbăng\s+(?:keo|giấy|vải|dính|trang\s+trí|kim\s+loại|nhựa)|\bnhãn\b", re.I
@@ -115,14 +133,15 @@ def round_solid_parts(text: str) -> frozenset[str]:
     """The round solids a text describes (cylinder, cone, sphere, hemisphere, ring)."""
     plain = text.replace("$", " ")
     hemisphere = bool(_HEMISPHERE.search(plain))
+    tube_cylinder = bool(_TUBE.search(plain)) and not hollow_tube(plain)
     parts = {
         name
         for name, found in (
-            ("cylinder", _CYLINDER.search(plain)),
+            ("cylinder", _CYLINDER.search(plain) or tube_cylinder),
             ("cone", _CONE.search(plain)),
             ("hemisphere", hemisphere),
             ("sphere", _SPHERE.search(plain) and not hemisphere),
-            ("ring", _RING.search(plain)),
+            ("ring", _ring_pattern(plain).search(plain)),
             ("band", _BAND.search(plain)),
         )
         if found
@@ -137,6 +156,21 @@ def cone_position(text: str) -> str | None:
     if below == above:
         return None
     return "below" if below else "above"
+
+
+# A cone standing inside a cylinder with its apex at the bottom ("đỉnh chúc xuống", a
+# funnel, "đỉnh trùng tâm đáy dưới"). "Đỉnh là tâm đáy trên" is the textbook upright cone.
+_APEX_DOWN = re.compile(
+    r"chúc\s+xuống|úp\s+ngược|lộn\s+ngược|\bphễu\b|"
+    r"đỉnh[^.;]{0,30}?(?:hướng|quay|chĩa)\s+xuống|"
+    r"đỉnh(?:(?!đáy)[^.;]){0,30}?(?:tâm\s+)?(?:của\s+)?(?:mặt\s+)?đáy\s+dưới",
+    re.I,
+)
+
+
+def inside_cone_apex(text: str) -> str:
+    """Which way a cone inside a cylinder points: "down" when the text says so, else "up"."""
+    return "down" if _APEX_DOWN.search(text.replace("$", " ")) else "up"
 
 
 def _first_position(pattern: re.Pattern[str], text: str) -> int:
@@ -285,10 +319,19 @@ def figure_stem_mismatch(stem: str, figure_source: str) -> str:
     return round_figure_mismatch(stem, figure_source)
 
 
+# Solids are named by plain words (hình trụ, hình nón...), so a difference is a real
+# contradiction. A ring or a band is inferred from looser wording (vành, ống, dải, nhãn):
+# the figure may not add one the stem never names, but leaving one out is the describer's
+# call, not something the wording proves wrong.
+_MAIN_SOLIDS = frozenset({"cylinder", "cone", "sphere", "hemisphere"})
+
+
 def _described_mismatch(stem: str, figure: object) -> str:
-    """Why a structured round figure differs from the solids the stem describes."""
+    """Why a structured round figure clearly contradicts the solids the stem describes."""
     drawn: set[str] = set()
     cone_after_cylinder: bool | None = None
+    inside_apexes: list[str] = []
+    inside = getattr(figure, "arrangement", None) == "inside"
     for body in figure.bodies:  # type: ignore[attr-defined]
         kinds = [segment.kind for segment in body.segments]
         for kind in kinds:
@@ -296,19 +339,24 @@ def _described_mismatch(stem: str, figure: object) -> str:
         drawn |= {collar.kind for collar in body.collars}
         if "cone" in kinds and "cylinder" in kinds:
             cone_after_cylinder = kinds.index("cone") > kinds.index("cylinder")
+        if inside:
+            inside_apexes += [s.apex for s in body.segments if s.kind == "cone"]
     described = round_solid_parts(stem)
-    if described and described != drawn:
-        missing = ", ".join(sorted(_PART_NAMES[p] for p in described - drawn))
-        extra = ", ".join(
-            sorted(_PART_NAMES[p] for p in drawn - described if p in _PART_NAMES)
-        )
-        return (
-            "Hình vẽ không khớp đề: "
-            + (f"thiếu {missing}" if missing else "")
-            + ("; " if missing and extra else "")
-            + (f"thừa {extra}" if extra else "")
-            + "."
-        )
+    if described:
+        missing = (described - drawn) & _MAIN_SOLIDS
+        extra = {p for p in drawn - described if p in _PART_NAMES}
+        if missing or extra:
+            missing_names = ", ".join(sorted(_PART_NAMES[p] for p in missing))
+            extra_names = ", ".join(sorted(_PART_NAMES[p] for p in extra))
+            return (
+                "Hình vẽ không khớp đề: "
+                + (f"thiếu {missing_names}" if missing else "")
+                + ("; " if missing and extra else "")
+                + (f"thừa {extra_names}" if extra else "")
+                + "."
+            )
+    if "up" in inside_apexes and inside_cone_apex(stem) == "down":
+        return "Hình nón vẽ ngược chiều: đề cho đỉnh nón chúc xuống, hình vẽ hướng lên."
     position = cone_position(stem)
     if (
         position
@@ -639,7 +687,7 @@ _DIMENSION_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ),
 )
 _PART_WORDS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("ring", _RING),
+    ("ring", _RING),  # widened to "ống trụ" for a hollow tube, see _segments
     ("hemisphere", _HEMISPHERE),
     ("sphere", _SPHERE),
     (
@@ -665,6 +713,8 @@ def _segments(text: str) -> list[tuple[str, str]]:
     """The text cut where a solid (or a strip, the paint, the question) is introduced."""
     starts: list[tuple[int, str]] = []
     for name, pattern in _PART_WORDS:
+        if name == "ring":
+            pattern = _ring_pattern(text)
         for match in pattern.finditer(text):
             if name != "skip" and _REFERENCE.search(
                 text[max(0, match.start() - 40) : match.start()]
