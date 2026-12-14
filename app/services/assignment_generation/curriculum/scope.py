@@ -85,7 +85,8 @@ def scope_rule(grade: int | None, chapter: str | None, topic: str | None = None)
     )
     if scope is None:
         return head + "\n"
-    return f"{head}\nĐược dùng: {scope.allowed}.\nKhông dùng: {scope.later}.\n"
+    focus = f"Trọng tâm: {scope.focus}.\n" if scope.focus else ""
+    return f"{head}\nĐược dùng: {scope.allowed}.\nKhông dùng: {scope.later}.\n{focus}"
 
 
 def scope_violations(

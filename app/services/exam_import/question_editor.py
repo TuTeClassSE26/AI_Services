@@ -629,6 +629,12 @@ class QuestionEditor:
         # Figure first, as when generating: settle a drawable construction, then write the
         # stem and solution around it (a stem written first rarely fits the templates).
         settled_source = await self._figure_first_source(command)
+        if (
+            not settled_source
+            and _RICHER_FIGURE.search(command.prompt or "")
+            and _solid_question(command.snapshot)
+        ):
+            user_text += _RICHER_SOLID_RULE
         if settled_source:
             user_text += (
                 "\n\nDữ kiện hình ĐÃ CHỐT (vẽ được, figureSource): "
@@ -923,6 +929,9 @@ class QuestionEditor:
 
         old = (snapshot.figure_source or "").strip()
         if old and not is_plane_construction(old):
+            return None
+        # A solid question keeps its solid: "bài hình" in the prompt does not make it plane.
+        if _solid_question(snapshot):
             return None
         if not old and not _PLANE_CUES.search(f"{snapshot.content} {prompt}"):
             return None
@@ -1566,7 +1575,48 @@ def figure_answer_warning(
 def _edit_scope_rule(snapshot: QuestionEditSnapshot) -> str:
     from app.services.assignment_generation.curriculum import scope_rule
 
-    return scope_rule(snapshot.grade, snapshot.chapter_name, snapshot.lesson_name)
+    rule = scope_rule(snapshot.grade, snapshot.chapter_name, snapshot.lesson_name)
+    lesson = (snapshot.lesson_name or "").strip()
+    knowledge = (snapshot.knowledge_name or "").strip()
+    if not (lesson or knowledge):
+        return rule
+    return (
+        rule
+        + "Câu sau khi sửa vẫn kiểm tra kiến thức trọng tâm"
+        + (f" của {lesson}" if lesson else "")
+        + (f" (yêu cầu cần đạt: {knowledge})" if knowledge else "")
+        + "; kiến thức của chương trước chỉ là công cụ tính toán, KHÔNG đổi thành dạng bài "
+        "của chương khác.\n"
+    )
+
+
+def _solid_question(snapshot: QuestionEditSnapshot) -> bool:
+    """The question is about solids (cylinder, cone, sphere, pyramid...), not a plane figure."""
+    from app.services.assignment_generation.curriculum import knowledge_scope
+    from app.services.figure_ir.detect import guess_kind
+
+    scope = knowledge_scope(snapshot.grade, snapshot.chapter_name, snapshot.lesson_name)
+    if scope is not None and scope.name.endswith("_solids"):
+        return True
+    for text in (snapshot.content, snapshot.lesson_name, snapshot.chapter_name):
+        kind = guess_kind(text or "")
+        if kind:
+            return kind in ("round", "solid")
+    return False
+
+
+_SOLID_FIGURE_GUIDE = (
+    "Nếu câu sau khi sửa cần hình (hình khối: trụ, nón, cầu, chóp, lăng trụ hoặc vật thể ghép), "
+    "giữ đúng loại khối của câu; figureSource là một-hai câu tiếng Việt tóm tắt vật thể: liệt kê "
+    "các khối từ trên xuống dưới cùng số đo đề đã cho (bán kính, chiều cao, độ dày), không có $ "
+    "hay LaTeX. KHÔNG đổi thành hình học phẳng (đường tròn, tiếp tuyến, tam giác).\n"
+)
+_RICHER_SOLID_RULE = (
+    "\n\nGiáo viên muốn bài hình khối khó hơn: giữ loại khối của câu và tăng số bước suy luận "
+    "bằng kiến thức của bài (ghép thêm một khối, khoét bớt một phần, đổ nước/thả vật vào, nung "
+    "chảy rồi đúc lại, hỏi tỉ lệ thể tích/diện tích cần sơn...). Đề nêu đủ số đo để vẽ và tính. "
+    "KHÔNG đổi thành bài hình học phẳng."
+)
 
 
 def _stem_mismatch(stem: str, source: str) -> str | None:
@@ -1589,9 +1639,12 @@ def _figure_block(snapshot: QuestionEditSnapshot, prompt: str) -> str:
     from app.services.assignment_generation.figures.catalog import FIGURE_FAMILIES
 
     guide = FIGURE_FAMILIES["plane_geometry"].guide
+    solid = _solid_question(snapshot)
     if not snapshot.figure_source:
         if not (snapshot.has_figure or _asks_for_figure(prompt)):
             return ""
+        if solid:
+            return f"\n\n{_edit_scope_rule(snapshot)}{_SOLID_FIGURE_GUIDE}"
         return (
             f"\n\n{_edit_scope_rule(snapshot)}"
             "Nếu câu sau khi sửa cần hình (hình học phẳng), figureSource viết theo mẫu sau. "
@@ -1613,7 +1666,11 @@ def _figure_block(snapshot: QuestionEditSnapshot, prompt: str) -> str:
     return (
         f"\n\n{_edit_scope_rule(snapshot)}"
         f"Dữ kiện hình hiện tại (figureSource): {snapshot.figure_source}\n{role}\n"
-        f"Giữ cách viết từng câu dựng theo mẫu:\n{guide}"
+        + (
+            _SOLID_FIGURE_GUIDE
+            if solid
+            else f"Giữ cách viết từng câu dựng theo mẫu:\n{guide}"
+        )
     )
 
 

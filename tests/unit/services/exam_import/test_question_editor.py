@@ -913,3 +913,62 @@ async def test_redraw_reads_the_original_figure_and_replaces_it() -> None:
     # The drawn figure replaces the picture of the stem.
     assert "![" not in result.content
     assert result.content.startswith("Quan sát hình vẽ bên")
+
+
+def _solid_snapshot() -> QuestionEditSnapshot:
+    return QuestionEditSnapshot(
+        content=(
+            "Một bể chứa gồm phần thân là hình trụ bán kính đáy 6 dm, chiều cao 10 dm "
+            "và phía trên là một nửa hình cầu cùng bán kính."
+        ),
+        question_type="TRUE_FALSE",
+        choices=[],
+        grade=9,
+        chapter_name="Chương 10: Một số hình khối trong thực tiễn",
+        lesson_name="Bài 32: Hình cầu",
+        knowledge_name="Tính diện tích mặt cầu, thể tích hình cầu.",
+    )
+
+
+_HARDER_FIGURE_PROMPT = (
+    "Tăng độ khó bài hình, giữ loại câu và loại hình của bài này: thêm 1-2 bước suy luận/dữ "
+    "kiện thuộc kiến thức của chương này và các chương trước; vẽ hình mới theo đề mới."
+)
+
+
+@pytest.mark.asyncio
+async def test_harder_figure_on_a_solid_keeps_the_solid() -> None:
+    # "bài hình" in the chip must not turn a sphere question into a plane construction.
+    llm = _FakeLlm(_proposal())
+    editor = QuestionEditor(_FakeStore({}), llm)
+    command = _command(
+        prompt=_HARDER_FIGURE_PROMPT, snapshot=_solid_snapshot(), image_keys=[]
+    )
+
+    assert await editor._figure_first_source(command) is None
+
+    await editor.edit(command)
+
+    assert llm.messages is not None
+    user = str(llm.messages[1]["content"])
+    assert "KHÔNG đổi thành bài hình học phẳng" in user
+    assert "Bài 32: Hình cầu" in user
+    assert "Tính diện tích mặt cầu, thể tích hình cầu." in user
+    assert "(hình học phẳng), figureSource viết theo mẫu" not in user  # no plane guide
+
+
+def test_grade9_solids_chapter_has_its_own_scope() -> None:
+    from app.services.assignment_generation.curriculum import (
+        knowledge_scope,
+        scope_rule,
+    )
+
+    scope = knowledge_scope(
+        9, "Chương 10: Một số hình khối trong thực tiễn", "Bài 32: Hình cầu"
+    )
+    assert scope is not None and scope.name == "grade9_solids"
+    rule = scope_rule(9, "Chương 10: Một số hình khối trong thực tiễn")
+    assert "Trọng tâm:" in rule
+    # Plane chapters of grade 9 still get their own stage.
+    circle = knowledge_scope(9, "Chương 5: Đường tròn")
+    assert circle is not None and circle.name == "grade9_circle"

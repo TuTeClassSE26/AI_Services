@@ -48,6 +48,8 @@ class QuestionEditSnapshot(APIModel):
     grade: int | None = None
     chapter_name: str | None = None
     lesson_name: str | None = None
+    # The learning requirement ("Yêu cầu cần đạt") the question tests.
+    knowledge_name: str | None = None
     cognitive_level: str | None = None
 
 
