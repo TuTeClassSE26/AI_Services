@@ -22,7 +22,7 @@ from openai import (
 )
 from pydantic import BaseModel, ValidationError
 
-from app.core import usage_meter
+from app.core import ai_log, usage_meter
 from app.core.config import Settings
 from app.core.exceptions import (
     ExternalServiceError,
@@ -229,8 +229,22 @@ class OpenAIClient:
             RetryableJobError: If a transient rate limit or timeout occurs.
             ExternalServiceError: If OpenAI service returns an unhandled error.
         """
-        client = self._require_client()
         selected_model = model or self._chat_model
+        with ai_log.capture(
+            provider="openai",
+            operation="chat_completion",
+            model=selected_model,
+            request={"messages": [{"role": "user", "content": prompt}]},
+        ) as call:
+            text = await self._chat_completion(prompt, selected_model, temperature)
+            if call:
+                call.set_output(text)
+            return text
+
+    async def _chat_completion(
+        self, prompt: str, selected_model: str, temperature: float
+    ) -> str:
+        client = self._require_client()
         try:
             response = await client.chat.completions.create(
                 **_completion_kwargs(
@@ -274,8 +288,28 @@ class OpenAIClient:
             JobValidationError: If the model output fails schema validation.
             ExternalServiceError: If an unexpected error occurs during completion.
         """
-        client = self._require_client()
         selected_model = model or self._chat_model
+        with ai_log.capture(
+            provider="openai",
+            operation=response_model.__name__,
+            model=selected_model,
+            request={"messages": messages},
+        ) as call:
+            parsed = await self._structured_completion(
+                messages, response_model, selected_model, temperature
+            )
+            if call:
+                call.set_output(parsed)
+            return parsed
+
+    async def _structured_completion(
+        self,
+        messages: list[dict[str, Any]],
+        response_model: type[T],
+        selected_model: str,
+        temperature: float,
+    ) -> T:
+        client = self._require_client()
         try:
             completion_kwargs = _completion_kwargs(
                 model=selected_model,
@@ -349,6 +383,15 @@ class OpenAIClient:
         self.last_usage = usage_from_response(response)
         log_token_usage(operation=operation, model=model, usage=self.last_usage)
         meter_usage(model, self.last_usage)
+        call = ai_log.current_call()
+        if call:
+            call.add_usage(
+                input_tokens=self.last_usage.input_tokens,
+                output_tokens=self.last_usage.output_tokens,
+                cached_tokens=self.last_usage.cached_tokens,
+                reasoning_tokens=self.last_usage.reasoning_tokens,
+                cost_usd=estimate_cost_usd(model, self.last_usage),
+            )
 
     async def create_embeddings(
         self,
@@ -368,6 +411,20 @@ class OpenAIClient:
             PermanentJobError: If API key is missing.
             RetryableJobError: If a transient error occurs.
         """
+        with ai_log.capture(
+            provider="openai",
+            operation="embeddings",
+            model=model or self._embedding_model,
+            request=ai_log.embedding_request(texts),
+        ) as call:
+            vectors = await self._embeddings(texts, model)
+            if call:
+                call.set_output(ai_log.vector_summary(vectors))
+            return vectors
+
+    async def _embeddings(
+        self, texts: list[str], model: str | None
+    ) -> list[list[float]]:
         client = self._require_client()
         try:
             response = await client.embeddings.create(
@@ -402,6 +459,24 @@ class OpenAIClient:
         client = self._require_client()
         selected_model = model or self._chat_model
 
+        with ai_log.capture(
+            provider="openai",
+            operation="create_batch_job",
+            model=selected_model,
+            request={"requests": requests and [r.get("messages") for r in requests]},
+            owner=("essay_grading", "BATCH_RUBRIC"),
+        ) as call:
+            batch_id = await self._submit_batch(client, requests, selected_model)
+            if call:
+                call.set_output({"batchId": batch_id})
+            return batch_id
+
+    async def _submit_batch(
+        self,
+        client: AsyncOpenAI,
+        requests: list[dict[str, Any]],
+        selected_model: str,
+    ) -> str:
         jsonl_lines: list[str] = []
         for req in requests:
             custom_id = str(req.get("custom_id") or "req_1")

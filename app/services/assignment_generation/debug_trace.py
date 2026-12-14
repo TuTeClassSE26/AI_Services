@@ -13,6 +13,7 @@ from typing import Any, Protocol
 
 from pydantic import BaseModel
 
+from app.core import ai_log
 from app.core.config import Settings
 
 logger = logging.getLogger(__name__)
@@ -179,6 +180,7 @@ class AssignmentGenDebugTrace:
                 path,
                 len(self.turns),
             )
+            ai_log.prune_old_logs(self.debug_dir)
             return path
         except Exception:
             logger.exception(

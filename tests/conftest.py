@@ -13,6 +13,7 @@ def _disable_student_assessment_debug_disk(monkeypatch: pytest.MonkeyPatch):
     Dedicated debug tests pass an explicit Settings(tmp_path) to maybe_start.
     """
     monkeypatch.setenv("STUDENT_ASSESSMENT_DEBUG", "false")
+    monkeypatch.setenv("AI_CALL_LOG_ENABLED", "false")
     get_settings.cache_clear()
     yield
     get_settings.cache_clear()

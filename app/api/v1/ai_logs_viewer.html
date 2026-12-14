@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AI Logs</title>
+<style>
+  :root { --bg:#0f1419; --panel:#1a2332; --panel2:#243044; --border:#2f3f56; --text:#e7eef8;
+          --muted:#93a4bb; --accent:#3d8bfd; --ok:#3dd68c; --warn:#f5a524; --bad:#f31260;
+          --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--text);
+         height:100vh; display:flex; flex-direction:column; }
+  header { padding:.75rem 1rem; border-bottom:1px solid var(--border); display:flex; gap:.75rem;
+           align-items:center; flex-wrap:wrap; }
+  h1 { margin:0; font-size:1.1rem; }
+  .meta { color:var(--muted); font-size:.85rem; }
+  input, button { background:var(--panel2); color:var(--text); border:1px solid var(--border);
+                  border-radius:8px; padding:.4rem .6rem; font:inherit; }
+  button { cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  #q { margin-left:auto; width:16rem; max-width:100%; }
+  .layout { flex:1; min-height:0; display:grid; grid-template-columns:270px 330px 1fr; }
+  .col { overflow:auto; border-right:1px solid var(--border); padding:.5rem; min-width:0; }
+  main { overflow:auto; padding:1rem; min-width:0; }
+  .node { width:100%; display:flex; justify-content:space-between; gap:.5rem; text-align:left;
+          background:none; border:1px solid transparent; }
+  .node.group { font-weight:600; margin-top:.4rem; }
+  .node.sub { padding-left:1.4rem; font-size:.88rem; }
+  .node.zero { color:var(--muted); opacity:.55; }
+  .node.active { background:var(--panel2); border-color:var(--accent); }
+  .count { color:var(--muted); font-family:var(--mono); font-size:.8rem; white-space:nowrap; }
+  .count b { color:var(--bad); }
+  .item { width:100%; text-align:left; background:var(--panel); margin-bottom:.4rem;
+          display:flex; flex-direction:column; gap:.2rem; }
+  .item.active { border-color:var(--accent); background:#22324a; }
+  .run { margin-bottom:.5rem; }
+  .run > .item { margin-bottom:.25rem; background:var(--panel2); }
+  .run > .item b { font-weight:600; }
+  .calls { margin-left:.6rem; border-left:2px solid var(--border); padding-left:.5rem; }
+  .when { font-family:var(--mono); font-size:.76rem; color:var(--muted); }
+  .badges { display:flex; flex-wrap:wrap; gap:.3rem; }
+  .badge { font-size:.72rem; padding:.05rem .4rem; border-radius:999px; border:1px solid var(--border);
+           color:var(--muted); }
+  .badge.ok { color:var(--ok); } .badge.warn { color:var(--warn); } .badge.bad { color:var(--bad); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.6rem; }
+  .kv { background:var(--panel); border-radius:8px; padding:.5rem .65rem; word-break:break-word; }
+  .kv span { display:block; color:var(--muted); font-size:.74rem; }
+  .block { border:1px solid var(--border); border-radius:8px; margin-top:.75rem; overflow:hidden; }
+  .head { display:flex; justify-content:space-between; align-items:center; background:var(--panel2);
+          padding:.3rem .6rem; color:var(--accent); font-size:.78rem; font-weight:600; }
+  .head button { font-size:.72rem; padding:.15rem .5rem; }
+  pre { margin:0; padding:.75rem; background:#0b1017; font:.8rem/1.45 var(--mono); white-space:pre-wrap;
+        word-break:break-word; max-height:60vh; overflow:auto; }
+  .empty { color:var(--muted); padding:.75rem; }
+  .err { margin-top:.75rem; color:var(--bad); border:1px solid var(--bad); border-radius:8px;
+         padding:.6rem; word-break:break-word; }
+  @media (max-width:900px) {
+    body { height:auto; }
+    .layout { grid-template-columns:1fr; }
+    .col { max-height:40vh; border-right:0; border-bottom:1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>AI Logs</h1>
+  <span class="meta" id="stats"></span>
+  <input id="q" placeholder="Lọc model / lỗi / job id / lần bấm…"/>
+  <button id="reload" type="button">↻ Tải lại</button>
+</header>
+<div class="layout">
+  <nav class="col" id="tree"></nav>
+  <div class="col" id="list"></div>
+  <main id="detail"><div class="empty">Chọn một lần gọi AI.</div></main>
+</div>
+<script>
+const API = location.pathname.includes("/student-assessment/")
+  ? "../../ai-logs/calls" : "calls";
+let catalog = [], items = [], recording = true;
+let feature = null, subCall = null, activeId = null;
+const opened = new Set();
+const runKey = (it) => it.runId || it.id;
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+  ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c]);
+const num = (n) => Number(n || 0).toLocaleString("vi-VN");
+const when = (iso) => iso ? new Date(iso).toLocaleString("vi-VN", { hour12:false }) : "—";
+const tone = (s) => s === "OK" || s === "READY" ? "ok" : s === "FAILED" ? "bad" : "warn";
+const group = (key) => catalog.find((g) => g.key === key);
+const subLabel = (f, s) => group(f)?.subCalls.find((x) => x.key === s)?.label || s;
+
+function selected() {
+  const q = $("q").value.trim().toLowerCase();
+  return items.filter((it) =>
+    (!feature || it.feature === feature) && (!subCall || it.subCall === subCall) &&
+    (!q || [it.model, it.operation, it.status, it.error, it.jobId, it.runId, it.trigger, it.subCall,
+            subLabel(it.feature, it.subCall)].join(" ").toLowerCase().includes(q)));
+}
+
+function node(label, rows, f, s, cls) {
+  const failed = rows.filter((r) => r.status === "FAILED").length;
+  const active = f === feature && s === subCall ? "active" : "";
+  return `<button type="button" class="node ${cls} ${active} ${rows.length ? "" : "zero"}"
+    data-f="${esc(f || "")}" data-s="${esc(s || "")}">
+    <span>${esc(label)}</span>
+    <span class="count">${failed ? `<b>${failed} lỗi</b> · ` : ""}${rows.length}</span></button>`;
+}
+
+function renderTree() {
+  let html = node("Tất cả", items, null, null, "group");
+  for (const g of catalog) {
+    const rows = items.filter((i) => i.feature === g.key);
+    if (g.key === "other" && !rows.length) continue;
+    html += node(g.label, rows, g.key, null, "group");
+    const known = g.subCalls.map((s) => s.key);
+    const extra = [...new Set(rows.map((r) => r.subCall))].filter((k) => !known.includes(k));
+    for (const s of [...g.subCalls, ...extra.map((k) => ({ key:k, label:k }))]) {
+      html += node(`${s.label}`, rows.filter((r) => r.subCall === s.key), g.key, s.key, "sub");
+    }
+  }
+  $("tree").innerHTML = html;
+}
+
+function renderList() {
+  const rows = selected();
+  const sum = (key) => rows.reduce((t, r) => t + (r.tokens?.[key] || 0), 0);
+  const cost = rows.reduce((t, r) => t + (r.costUsd || 0), 0);
+  $("stats").textContent = `${num(rows.length)} lần gọi · in ${num(sum("input"))} / out ${num(sum("output"))} token`
+    + (cost ? ` · ~$${cost.toFixed(4)}` : "") + (recording ? "" : " · đang TẮT ghi log mới");
+  // A run shows all of its calls, also those outside the chosen feature.
+  const runs = new Map(rows.map((r) => [runKey(r), []]));
+  for (const it of items) runs.get(runKey(it))?.push(it);
+  $("stats").textContent = `${num(runs.size)} lần bấm · ` + $("stats").textContent;
+  $("list").innerHTML = rows.length
+    ? [...runs].map(([key, calls]) => runCard(key, calls)).join("")
+    : '<div class="empty">Chưa có log cho mục này.</div>';
+}
+
+// Items arrive newest first; inside a run the calls read in the order they happened.
+function runCard(key, calls) {
+  const ordered = [...calls].reverse();
+  const names = [...new Set(ordered.map((c) => group(c.feature)?.label || c.feature))];
+  const failed = ordered.filter((c) => c.status === "FAILED").length;
+  const total = (k) => ordered.reduce((t, c) => t + (c.tokens?.[k] || 0), 0);
+  const isOpen = opened.has(key);
+  return `<div class="run">
+    <button type="button" class="item" data-run="${esc(key)}">
+      <span class="when">${esc(when(ordered[0].at))}</span>
+      <b>${isOpen ? "▾" : "▸"} ${esc(names.join(" + "))}</b>
+      <span class="badges">
+        <span class="badge">${num(ordered.length)} call</span>
+        ${failed ? `<span class="badge bad">${failed} lỗi</span>` : ""}
+        <span class="badge">in ${num(total("input"))} / out ${num(total("output"))}</span>
+        ${ordered[0].trigger ? `<span class="badge">${esc(ordered[0].trigger)}</span>` : ""}
+      </span>
+    </button>
+    ${isOpen ? `<div class="calls">${ordered.map(callCard).join("")}</div>` : ""}
+  </div>`;
+}
+
+function callCard(r) {
+  return `
+    <button type="button" class="item ${r.id === activeId ? "active" : ""}" data-id="${esc(r.id)}">
+      <span class="when">${esc(when(r.at))}</span>
+      <span>${esc(subLabel(r.feature, r.subCall))}</span>
+      <span class="badges">
+        <span class="badge">${esc(r.subCall)}</span>
+        <span class="badge ${tone(r.status)}">${esc(r.status)}</span>
+        <span class="badge">${esc(r.model || r.provider)}</span>
+        ${r.durationMs != null ? `<span class="badge">${num(r.durationMs)} ms</span>` : ""}
+        <span class="badge">in ${num(r.tokens?.input)} / out ${num(r.tokens?.output)}</span>
+      </span>
+    </button>`;
+}
+
+function block(label, value) {
+  if (value == null || value === "") return "";
+  const text = typeof value === "string" ? value : JSON.stringify(value, null, 2);
+  return `<div class="block"><div class="head"><span>${esc(label)}</span>
+    <button type="button" class="copy">Copy</button></div><pre>${esc(text)}</pre></div>`;
+}
+
+// Chat messages and named parts read better as separate blocks than as one JSON blob.
+function blocks(prefix, value) {
+  if (value == null) return "";
+  if (Array.isArray(value) && value.every((m) => m && m.role)) {
+    return value.map((m) => block(`${prefix} · ${m.role}`, m.content)).join("");
+  }
+  if (typeof value === "object" && !Array.isArray(value)) {
+    return Object.entries(value).map(([k, v]) =>
+      k === "messages" ? blocks(prefix, v) : block(`${prefix} · ${k}`, v)).join("");
+  }
+  return block(prefix, value);
+}
+
+async function open(id) {
+  activeId = id;
+  renderList();
+  $("detail").innerHTML = '<div class="empty">Đang tải…</div>';
+  const res = await fetch(`${API}/${encodeURIComponent(id)}`);
+  if (!res.ok) { $("detail").innerHTML = '<div class="empty">Không đọc được log.</div>'; return; }
+  const d = await res.json();
+  if (id !== activeId) return;
+  const kv = (k, v) => `<div class="kv"><span>${k}</span>${esc(v ?? "—")}</div>`;
+  const t = d.tokens || {};
+  $("detail").innerHTML = `<div class="grid">
+      ${kv("Thời gian", when(d.at))}
+      ${kv("Chức năng", group(d.feature)?.label || d.feature)}
+      ${kv("Call con", `${d.subCall} · ${subLabel(d.feature, d.subCall)}`)}
+      ${kv("Trạng thái", d.status)}
+      ${kv("Model", `${d.model || "—"} (${d.provider})`)}
+      ${kv("Thao tác", d.operation)}
+      ${kv("Thời lượng", d.durationMs != null ? num(d.durationMs) + " ms" : "—")}
+      ${kv("Token in / out", `${num(t.input)} / ${num(t.output)}`)}
+      ${kv("Cached / reasoning", `${num(t.cached)} / ${num(t.reasoning)}`)}
+      ${kv("Chi phí ước tính", d.costUsd != null ? "$" + d.costUsd.toFixed(6) : "—")}
+      ${kv("Job id", d.jobId)}
+      ${kv("Mã lần bấm", d.runId)}
+    </div>
+    ${d.error ? `<div class="err">${esc(d.error)}</div>` : ""}
+    ${blocks("Input", d.input)}${blocks("Output", d.output)}`;
+}
+
+async function reload() {
+  const res = await fetch(API);
+  if (!res.ok) { $("list").innerHTML = '<div class="empty">Không tải được log.</div>'; return; }
+  ({ catalog, items, recording } = await res.json());
+  renderTree();
+  renderList();
+}
+
+$("tree").addEventListener("click", (e) => {
+  const b = e.target.closest(".node");
+  if (!b) return;
+  feature = b.dataset.f || null;
+  subCall = b.dataset.s || null;
+  renderTree();
+  renderList();
+});
+$("list").addEventListener("click", (e) => {
+  const b = e.target.closest(".item");
+  if (!b) return;
+  if (b.dataset.id) return open(b.dataset.id);
+  if (!opened.delete(b.dataset.run)) opened.add(b.dataset.run);
+  renderList();
+});
+$("detail").addEventListener("click", async (e) => {
+  const b = e.target.closest(".copy");
+  if (!b) return;
+  await navigator.clipboard.writeText(b.closest(".block").querySelector("pre").textContent);
+  b.textContent = "Copied";
+  setTimeout(() => { b.textContent = "Copy"; }, 1200);
+});
+$("q").addEventListener("input", renderList);
+$("reload").addEventListener("click", reload);
+reload();
+</script>
+</body>
+</html>
