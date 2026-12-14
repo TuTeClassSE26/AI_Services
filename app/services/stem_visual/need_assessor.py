@@ -25,7 +25,8 @@ VISUAL_DEPENDENCY_PATTERNS = (
     # A diagram identified by its location or number is supplied with the question.
     rf"\b{VISUAL_NOUN}\s+(?:ở\s+)?(?:bên|dưới|trên|sau|đây|số\s*\d+|\d+)\b",
     rf"\b(?:trong|ở|như|trên)\s+{VISUAL_NOUN}\b(?!\s+(?:tam\s+giác|vuông|chóp|cầu|hộp|học|thang|tròn|chữ\s+nhật))",
-    r"\b(?:được\s+)?minh\s+họa\s+(?:ở|trong|bằng)\b",
+    # "Ống trụ minh họa bên", "như minh họa bên dưới": the figure sits next to the question.
+    r"\b(?:được\s+)?minh\s+họa\s+(?:ở|trong|bằng|bên)\b",
 )
 
 
