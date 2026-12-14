@@ -25,6 +25,7 @@ from app.schemas.stem_visual import (
     VisualStatus,
     VisualVerificationReport,
 )
+from app.services.stem_visual.construction_rewriter import ConstructionRewriterProtocol
 from app.services.stem_visual.font_profile import FONT_HASH
 from app.services.stem_visual.pipeline import StemVisualPipeline
 from app.services.stem_visual.shared_store import SharedVisualStore
@@ -130,13 +131,6 @@ class BoundArtifactStore:
         render = render_result
         if render.mime_type != "image/svg+xml":
             raise ValueError("Only SVG output is supported")
-        source_ref = None
-        if render.source_tex:
-            source_ref = await self.shared.commit(
-                prefix + "source.tex",
-                render.source_tex.encode("utf-8"),
-                "application/x-tex",
-            )
         output = await self.shared.commit(
             prefix + "output.svg",
             render.output_bytes,
@@ -193,7 +187,6 @@ class BoundArtifactStore:
             "configVersion": self.config_version,
             "rendererImageId": self.renderer_image_id,
             "fontSha256": FONT_HASH,
-            "sourceRenderHash": source_ref.checksum_sha256 if source_ref else None,
             "visualFamilies": [
                 family.value for family in classify_visual(problem_data)
             ],
@@ -215,9 +208,7 @@ class BoundArtifactStore:
             necessity=necessity,
             template_id=problem_data.visual_template
             or (
-                "solid_geometry_v1"
-                if problem_data.domain == "math.solid_geometry"
-                else (
+
                     "function_graph_v1"
                     if problem_data.domain == "math.function_graph"
                     else (
@@ -232,7 +223,7 @@ class BoundArtifactStore:
                             else "right_triangle_two_legs_hypotenuse_v1"
                         )
                     )
-                )
+
             ),
             template_version="1",
             config_version=self.config_version,
@@ -250,7 +241,6 @@ class BoundArtifactStore:
             report_ref=report_ref,
             audit_ref=audit_ref,
             output_ref=output,
-            source_render_ref=source_ref,
             verification_reports=reports,
         )
         self.manifest_ref = await self.shared.commit(
@@ -270,9 +260,11 @@ class ProductionVisualExecutor:
         renderer: VisualRendererProtocol,
         renderer_version: str = "1",
         config_version: str = "1",
+        construction_rewriter: ConstructionRewriterProtocol | None = None,
     ) -> None:
         self.shared, self.renderer = shared, renderer
         self.renderer_version, self.config_version = renderer_version, config_version
+        self.construction_rewriter = construction_rewriter
 
     async def execute(self, job: VisualGenerationRequested) -> tuple[str, Any]:
         """Recover committed outcomes or run against one exact snapshot reservation."""
@@ -342,7 +334,6 @@ class ProductionVisualExecutor:
                     event.manifest.spec_ref,
                     event.manifest.report_ref,
                     event.manifest.audit_ref,
-                    event.manifest.source_render_ref,
                 ):
                     if ref is not None:
                         await self.shared.read(ref, job)
@@ -405,6 +396,7 @@ class ProductionVisualExecutor:
                 renderer=self.renderer,
                 artifact_store=store,
                 verifier=StrictTriangleSvgVerifier(),
+                construction_rewriter=self.construction_rewriter,
             )
             result = await pipeline.run_full_pipeline(
                 snapshot=snapshot,

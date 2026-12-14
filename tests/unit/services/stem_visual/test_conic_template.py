@@ -2,11 +2,11 @@
 
 import pytest
 from app.schemas.stem_visual import PolylineElement, VisualPolicy, VisualStatus
+from app.services.stem_visual.native_svg_renderer import NativeSvgRenderer
 from app.services.stem_visual.pipeline import StemVisualPipeline
 from app.services.stem_visual.strict_svg_verifier import StrictTriangleSvgVerifier
 from app.services.stem_visual.templates.conic import parse_conic_evidence
 from app.services.stem_visual.templates.right_triangle import TemplateMatchStatus
-from app.services.stem_visual.tikz_renderer import TikzSvgRenderer
 
 from tests.unit.services.stem_visual.test_thpt_stem_visual_templates import (
     make_snapshot,
@@ -47,7 +47,7 @@ async def test_conic_rendered_from_explicit_equation(stem, kind):
         and e.id.startswith("curve_branch")
         for e in result.spec.elements
     )
-    rendered = TikzSvgRenderer("sha256:" + "0" * 64).render(result.spec)
+    rendered = NativeSvgRenderer().render(result.spec)
     assert rendered.is_successful, rendered.detail_code
     reports = StrictTriangleSvgVerifier().verify_output(
         snapshot, result.problem_data, result.requirement, result.spec, rendered
@@ -123,7 +123,7 @@ async def test_parabola_focal_chord_rendered():
         "lbl_val_y",
     }.issubset(elem_ids)
 
-    rendered = TikzSvgRenderer("sha256:" + "0" * 64).render(result.spec)
+    rendered = NativeSvgRenderer().render(result.spec)
     assert rendered.is_successful, rendered.detail_code
     reports = StrictTriangleSvgVerifier().verify_output(
         snapshot, result.problem_data, result.requirement, result.spec, rendered

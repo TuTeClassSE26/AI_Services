@@ -484,3 +484,174 @@ async def test_batch_rubric_generation_handler_contract():
     assert cps[0]["stepOrder"] == 1
     assert cps[0]["criteria"] == "Tính đúng Delta"
     assert cps[0]["maxScore"] == 4.0
+
+
+def _two_question_submission_job():
+    from uuid import uuid4
+
+    submission_id = uuid4()
+    question_ids = [uuid4(), uuid4()]
+    job = SubmissionGradingRequested(
+        job_id=uuid4(),
+        submissionId=str(submission_id),
+        studentId="student-01",
+        assignmentId="assignment-01",
+        questions=[
+            SubmissionQuestionAnswer(
+                questionId=str(question_id),
+                questionText=f"Câu {index}",
+                maxScore=5.0,
+                studentAnswer=StudentWorkExtraction(
+                    submission_id=str(submission_id),
+                    question_id=str(question_id),
+                    steps=[ExtractedStudentStep(step_index=1, raw_text="Lời giải")],
+                ),
+            )
+            for index, question_id in enumerate(question_ids, start=1)
+        ],
+    )
+    return job, submission_id, question_ids
+
+
+@pytest.mark.asyncio
+async def test_submission_batch_keeps_graded_questions_when_one_question_fails():
+    from app.schemas.essay_grading import EssayGradingResult
+
+    job, submission_id, (ok_id, failed_id) = _two_question_submission_job()
+    pipeline_mock = AsyncMock()
+    pipeline_mock.grade_submission_batch.return_value = [
+        EssayGradingResult(
+            submission_id=str(submission_id),
+            question_id=str(ok_id),
+            reference_id="REF",
+            reference_version=1,
+            max_possible_score=5.0,
+            suggested_score=4.0,
+            step_evaluations=[],
+            overall_feedback="Ổn",
+        ),
+        TimeoutError("LLM timed out"),
+    ]
+    publisher_mock = AsyncMock()
+    handler = EssayGradingHandler(pipeline=pipeline_mock, event_publisher=publisher_mock)
+
+    await handler.handle_submission_batch(job)
+
+    assert pipeline_mock.grade_submission_batch.call_args.kwargs["return_exceptions"] is True
+    routing_key, event = publisher_mock.publish.call_args.args
+    assert routing_key == SUBMISSION_GRADING_COMPLETED_ROUTING_KEY
+    assert [q.question_id for q in event.graded_questions] == [ok_id]
+    assert len(event.failed_questions) == 1
+    assert event.failed_questions[0].question_id == failed_id
+    assert event.failed_questions[0].error_code == "TimeoutError"
+    assert event.total_score == 4.0
+    assert event.total_max_score == 5.0
+    # The publisher sends submission events snake_case (by_alias=False), as the backend DTO expects.
+    payload = json.loads(event.model_dump_json(by_alias=False))
+    assert payload["failed_questions"][0]["question_id"] == str(failed_id)
+
+
+@pytest.mark.asyncio
+async def test_submission_batch_raises_when_every_question_fails():
+    job, _, _ = _two_question_submission_job()
+    pipeline_mock = AsyncMock()
+    pipeline_mock.grade_submission_batch.return_value = [
+        TimeoutError("first"),
+        RuntimeError("second"),
+    ]
+    publisher_mock = AsyncMock()
+    handler = EssayGradingHandler(pipeline=pipeline_mock, event_publisher=publisher_mock)
+
+    with pytest.raises(TimeoutError, match="first"):
+        await handler.handle_submission_batch(job)
+    publisher_mock.publish.assert_not_awaited()
+
+
+def _rubric_batch_job(count: int):
+    from uuid import uuid4
+
+    from app.schemas.essay_grading import (
+        BatchRubricGenerationRequested,
+        BatchRubricQuestionItem,
+    )
+
+    ids = [str(uuid4()) for _ in range(count)]
+    job = BatchRubricGenerationRequested(
+        batch_job_id=str(uuid4()),
+        questions=[
+            BatchRubricQuestionItem(question_id=qid, question_content=f"Câu {i}", max_score=5.0)
+            for i, qid in enumerate(ids)
+        ],
+    )
+    return job, ids
+
+
+@pytest.mark.asyncio
+async def test_batch_rubric_keeps_generated_rubrics_when_one_question_fails():
+    from unittest.mock import MagicMock
+
+    from app.schemas.essay_grading import RUBRIC_BATCH_GENERATION_COMPLETED_ROUTING_KEY
+
+    job, (ok_id, failed_id) = _rubric_batch_job(2)
+    good = MagicMock()
+    good.model_dump.return_value = {"questionId": ok_id, "rubricId": "r1"}
+    generator = AsyncMock()
+    generator.generate_rubrics_batch.return_value = [good, TimeoutError("LLM timed out")]
+    publisher = AsyncMock()
+    handler = EssayGradingHandler(
+        pipeline=AsyncMock(), event_publisher=publisher, rubric_generator=generator
+    )
+
+    await handler.handle_batch_rubric_generation(job)
+
+    assert generator.generate_rubrics_batch.call_args.kwargs["return_exceptions"] is True
+    routing_key, event = publisher.publish.call_args.args
+    assert routing_key == RUBRIC_BATCH_GENERATION_COMPLETED_ROUTING_KEY
+    payload = json.loads(event.model_dump_json(by_alias=True))
+    assert payload["totalCount"] == 2
+    assert payload["successCount"] == 1
+    assert [r["questionId"] for r in payload["rubrics"]] == [ok_id]
+    assert payload["failedQuestions"] == [
+        {"questionId": failed_id, "errorCode": "TimeoutError", "errorMessage": "LLM timed out"}
+    ]
+
+
+@pytest.mark.asyncio
+async def test_batch_rubric_raises_when_every_question_fails():
+    job, _ = _rubric_batch_job(2)
+    generator = AsyncMock()
+    generator.generate_rubrics_batch.return_value = [RuntimeError("a"), RuntimeError("b")]
+    publisher = AsyncMock()
+    handler = EssayGradingHandler(
+        pipeline=AsyncMock(), event_publisher=publisher, rubric_generator=generator
+    )
+
+    with pytest.raises(RuntimeError, match="a"):
+        await handler.handle_batch_rubric_generation(job)
+    publisher.publish.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_generator_batch_isolates_failing_question_only_when_asked():
+    from unittest.mock import MagicMock
+
+    from app.services.essay_grading.rubric_generator import RubricGeneratorService
+
+    generator = RubricGeneratorService.__new__(RubricGeneratorService)
+    made = MagicMock()
+    made.model_dump.return_value = {}
+
+    async def fake(idx, item):
+        if item["question_id"] == "bad":
+            raise ValueError("bad rubric")
+        return made
+
+    generator._generate_batch_item = fake  # type: ignore[method-assign]
+    items = [{"question_id": "bad"}, {"question_id": "ok"}]
+
+    outcomes = await generator.generate_rubrics_batch(items, return_exceptions=True)
+    assert isinstance(outcomes[0], ValueError)
+    assert outcomes[1] is made
+
+    with pytest.raises(ValueError):
+        await generator.generate_rubrics_batch(items)

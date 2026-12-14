@@ -11,11 +11,11 @@ from app.schemas.stem_visual import (
     VisualPolicy,
     VisualStatus,
 )
+from app.services.stem_visual.native_svg_renderer import NativeSvgRenderer
 from app.services.stem_visual.pipeline import StemVisualPipeline
 from app.services.stem_visual.strict_svg_verifier import StrictTriangleSvgVerifier
 from app.services.stem_visual.templates.right_triangle import TemplateMatchStatus
 from app.services.stem_visual.templates.schematic import parse_schematic_evidence
-from app.services.stem_visual.tikz_renderer import TikzSvgRenderer
 from tools.acceptance_catalog_eval import _snapshot, load_cases
 
 CASES = {
@@ -141,7 +141,7 @@ async def test_pascal_catalog_has_coefficients_not_point_ids(
         isinstance(item, PolylineElement) and item.id == "outline_pascal_row"
         for item in result.spec.elements
     )
-    rendered = TikzSvgRenderer("sha256:" + "0" * 64).render(result.spec)
+    rendered = NativeSvgRenderer().render(result.spec)
     reports = StrictTriangleSvgVerifier().verify_output(
         _snapshot(case_data["request"], 1),
         result.problem_data,

@@ -32,9 +32,18 @@ from app.services.assignment_generation.context_builder import (
     GenerationContext,
     build_generation_context,
 )
+from app.services.assignment_generation.curriculum import (
+    scope_feedback,
+    scope_rule,
+    scope_violations,
+)
 from app.services.assignment_generation.debug_trace import (
     AssignmentGenDebugTrace,
     TracingStructuredLLM,
+)
+from app.services.assignment_generation.figure_checks import (
+    FIGURE_BELOW_DIFFICULTY,
+    check_figure_answer,
 )
 from app.services.assignment_generation.figure_first import (
     FigureEssayDraft,
@@ -43,6 +52,7 @@ from app.services.assignment_generation.figure_first import (
     FigureTrueFalseDraft,
     FigureTrueFalseDraftWithSolution,
     accepts_figure_question,
+    attach_figure_ir,
     demote_figure_question_to_text,
     figure_domain,
     generate_figure_question_draft,
@@ -50,6 +60,14 @@ from app.services.assignment_generation.figure_first import (
     salvage_figure_question,
     split_figure_data,
     with_figure_data,
+)
+from app.services.assignment_generation.figures.catalog import (
+    FIGURE_FAMILIES,
+    example_topic,
+    pick_example,
+)
+from app.services.assignment_generation.figures.complexity import (
+    figure_quality_feedback,
 )
 from app.services.assignment_generation.generators import (
     RetryConstraints,
@@ -87,14 +105,12 @@ from app.services.assignment_generation.verifiers import (
     accept_true_false_unchecked,
     unverified_essay,
 )
-from app.services.assignment_generation.visual_affinity import (
-    FIGURE_FAMILIES,
-    pick_example,
-)
+from app.services.assignment_generation.visual_affinity import slot_place
 from app.services.essay_grading.rubric_generator import (
     FULL_RAG_CONTEXT_MIN_SIMILARITY,
     RubricGeneratorService,
 )
+from app.services.figure_ir.codec import summary_of
 
 logger = logging.getLogger(__name__)
 
@@ -106,6 +122,9 @@ _TDraft = TypeVar(
 )
 OPENAI_PROMPT_REJECTED = "openai_prompt_rejected"
 FIGURE_ATTEMPTS = 2
+# The slot was meant to carry a figure but none could be drawn: it is kept as a
+# self-contained text item and the teacher is told, never silently.
+FIGURE_NOT_DRAWN = "figure_not_drawn"
 
 
 def is_openai_prompt_rejected(error: BaseException) -> bool:
@@ -191,16 +210,38 @@ class AssignmentGenerationPipeline:
         completed = 0
 
         text_slots: list[QuestionBlueprint] = []
+        figure_fallbacks: set[int] = set()
+        # Figures already written per family, so later slots use other configurations.
+        drawn_by_family: dict[str, list[str]] = {}
         for slot in blueprints:
-            if slot.visual_role != VisualRole.DATA:
+            if slot.visual_role == VisualRole.NONE or not slot.visual_family:
                 text_slots.append(slot)
                 continue
-            figure_question = await self._generate_figure_question(
-                request, slot, used_chunk_ids
-            )
+            family_name = slot.visual_family or ""
+            drawn = drawn_by_family.setdefault(family_name, [])
+            try:
+                figure_question = await self._generate_figure_question(
+                    request, slot, used_chunk_ids, variant=len(drawn), avoid=tuple(drawn)
+                )
+            except Exception as error:  # noqa: BLE001 - one figure must not sink the assignment
+                logger.warning(
+                    "Figure question failed for slot %s (%s); generating it as text: %s",
+                    slot.sequence,
+                    family_name,
+                    error,
+                    exc_info=True,
+                )
+                figure_question = None
             if figure_question is None:
+                figure_fallbacks.add(slot.sequence)
                 text_slots.append(_without_figure(slot))
                 continue
+            if figure_question.figure_source:
+                drawn.append(figure_question.figure_source)
+            if figure_question.figure_source and figure_question.visual_role == VisualRole.DATA:
+                figure_question.text_fallback_stem = demote_figure_question_to_text(
+                    figure_question, figure_question.figure_source
+                ).stem
             questions.append(figure_question)
             completed += 1
             if on_progress is not None:
@@ -254,6 +295,9 @@ class AssignmentGenerationPipeline:
             if on_progress is not None:
                 await on_progress(completed, total)
 
+        for question in questions:
+            if question.sequence in figure_fallbacks and FIGURE_NOT_DRAWN not in question.reject_reasons:
+                question.reject_reasons.append(FIGURE_NOT_DRAWN)
         questions.sort(key=lambda question: question.sequence)
         flag_in_assignment_duplicates(questions)
         flag_in_assignment_pattern_collisions(questions)
@@ -264,8 +308,16 @@ class AssignmentGenerationPipeline:
         request: TeacherRequest,
         slot: QuestionBlueprint,
         used_chunk_ids: set[str],
+        *,
+        variant: int = 0,
+        avoid: tuple[str, ...] = (),
     ) -> GeneratedItem | None:
-        """Draft figure and question together, then repair only failed candidates."""
+        """Draft figure and question together, then repair only failed candidates.
+
+        ``variant`` picks a different starting configuration for each figure of the
+        same family, and every retry moves on to the next one; ``avoid`` lists the
+        figures already in the assignment so the model does not repeat them.
+        """
         family = FIGURE_FAMILIES.get(slot.visual_family or "")
         if family is None:
             return None
@@ -275,10 +327,40 @@ class AssignmentGenerationPipeline:
             slot,
             exclude_chunk_ids=set(used_chunk_ids),
         )
-        example = pick_example(family, slot.topic)
+        # The slot's own chapter and lesson, when the request names them per slot.
+        chapter, scope_topic = slot_place(slot, request.chapter)
+        scope = scope_rule(request.grade, chapter, scope_topic)
+
+        def out_of_scope(text: str) -> bool:
+            return bool(scope_violations(text, request.grade, chapter, scope_topic))
+
+        example_for = example_topic(slot.lesson or slot.topic, chapter)
+        example = pick_example(family, example_for, variant, slot.difficulty, out_of_scope)
         parsed_source: str | None = None
         previous_failed: str | None = None
+        feedback: str | None = None
+        # Drawable but too simple for the level: used only when nothing better comes.
+        simple_source: str | None = None
         last_question: GeneratedItem | None = None
+
+        async def judge(source: str) -> tuple[bool, str]:
+            """(drawable, why it is too simple or "")."""
+            if await figure_domain(source, slot.question_type) not in family.domains:
+                return False, ""
+            outside = scope_feedback(summary_of(source), request.grade, chapter, scope_topic)
+            if outside:
+                # Drawn with a later chapter's knowledge: never kept, rewritten with the reason.
+                return False, outside
+            # Every family is held to the construction its level needs (figures.levels).
+            return True, figure_quality_feedback(
+                source, slot.difficulty, family.name, request.grade
+            )
+
+        def checked(question: GeneratedItem, source: str) -> GeneratedItem:
+            question = salvage_figure_question(question, source)
+            # The key is measured on the figure whenever its data fix the asked value.
+            return check_figure_answer(question, source)
+
         self._set_trace_phase("figure_question", slot.sequence)
         draft = await generate_figure_question_draft(
             self._active_llm,
@@ -287,50 +369,97 @@ class AssignmentGenerationPipeline:
             family,
             include_solution=self._settings.assignment_generation_include_solution,
             example=example,
+            avoid=avoid,
+            scope=scope,
+            grade=request.grade,
         )
-        source = draft.figure_source.replace("$", "").strip()
-        if await figure_domain(source, slot.question_type) in family.domains:
+        source, ir_note = attach_figure_ir(
+            draft.figure_source, getattr(draft, "figure_ir", None), family, draft.stem
+        )
+        drawable, too_simple = await judge(source)
+        if drawable and not too_simple:
             parsed_source = source
             figure_slot = slot.model_copy(update={"figure_source": source})
             question = await self._finalize_figure_draft(
                 request, figure_slot, draft, context
             )
-            question = salvage_figure_question(question, source)
+            question = checked(question, source)
             last_question = question
             if accepts_figure_question(question, source):
                 used_chunk_ids.update(context.chunk_ids)
                 return question
         else:
             previous_failed = source
+            feedback = too_simple or (ir_note if not drawable else "") or None
+            if drawable:
+                simple_source = source
 
-        for _ in range(FIGURE_ATTEMPTS):
+        for attempt in range(FIGURE_ATTEMPTS):
             self._set_trace_phase("figure_source", slot.sequence)
             if parsed_source is None:
-                figure_source = await generate_figure_source(
+                figure_source, ir_note = await generate_figure_source(
                     self._active_llm,
                     slot,
                     context,
                     family,
-                    example=example,
+                    example=pick_example(
+                        family, example_for, variant + attempt + 1, slot.difficulty, out_of_scope
+                    ),
                     previous_failed=previous_failed,
+                    avoid=avoid,
+                    feedback=feedback,
+                    scope=scope,
+                    grade=request.grade,
                 )
-                if (
-                    await figure_domain(figure_source, slot.question_type)
-                    not in family.domains
-                ):
+                drawable, too_simple = await judge(figure_source)
+                if not drawable or too_simple:
                     previous_failed = figure_source
+                    feedback = too_simple or (ir_note if not drawable else "") or None
+                    if drawable and simple_source is None:
+                        simple_source = figure_source
                     continue
                 parsed_source = figure_source
             figure_slot = slot.model_copy(update={"figure_source": parsed_source})
-            question = await self._generate_once(request, figure_slot, context)
-            question = salvage_figure_question(question, parsed_source)
+            question = checked(
+                await self._generate_once(request, figure_slot, context), parsed_source
+            )
             last_question = question
             if accepts_figure_question(question, parsed_source):
                 used_chunk_ids.update(context.chunk_ids)
                 return question
-        if last_question is not None and parsed_source is not None:
+        if parsed_source is None and simple_source is not None:
+            # No figure reached the level: keep the drawable one and tell the teacher.
+            parsed_source = simple_source
+            figure_slot = slot.model_copy(update={"figure_source": parsed_source})
+            question = checked(
+                await self._generate_once(request, figure_slot, context), parsed_source
+            )
+            last_question = question
+            if accepts_figure_question(question, parsed_source):
+                used_chunk_ids.update(context.chunk_ids)
+                if FIGURE_BELOW_DIFFICULTY not in question.reject_reasons:
+                    question.reject_reasons.append(FIGURE_BELOW_DIFFICULTY)
+                return question
+        if (
+            last_question is not None
+            and parsed_source is not None
+            # A draft that failed verification (often a stem that contradicts its own
+            # construction) is not published as text: the slot is generated again as text.
+            and last_question.verification_status == VerificationStatus.PASSED
+        ):
             used_chunk_ids.update(context.chunk_ids)
-            return demote_figure_question_to_text(last_question, parsed_source)
+            demoted = demote_figure_question_to_text(last_question, parsed_source)
+            if FIGURE_NOT_DRAWN not in demoted.reject_reasons:
+                demoted.reject_reasons.append(FIGURE_NOT_DRAWN)
+            return demoted
+        if last_question is not None:
+            logger.warning(
+                "Figure draft dropped slot=%s family=%s verification=%s; "
+                "regenerating the slot as text",
+                slot.sequence,
+                family.name,
+                last_question.verification_status,
+            )
         return None
 
     async def _finalize_figure_draft(
@@ -346,7 +475,7 @@ class AssignmentGenerationPipeline:
         ),
         context: GenerationContext,
     ) -> GeneratedItem:
-        fields = draft.model_dump(exclude={"figure_source"})
+        fields = draft.model_dump(exclude={"figure_source", "figure_ir"})
         if isinstance(draft, (FigureMcqDraft, FigureMcqDraftWithSolution)):
             mcq_draft = (
                 McqDraftWithSolution.model_validate(fields)
@@ -751,6 +880,8 @@ class AssignmentGenerationPipeline:
                 grade=request.grade,
                 topic=blueprint.topic,
                 lesson_context=request.lesson_context,
+                max_score=blueprint.score,
+                total_score=request.total_score,
             )
         except Exception as error:
             logger.warning(
@@ -818,7 +949,11 @@ def _attach_figure(question: _TItem, blueprint: QuestionBlueprint) -> _TItem:
             update={
                 "stem": split_figure_data(question.stem),
                 "figure_source": blueprint.figure_source,
-                "visual_role": VisualRole.DATA,
+                "visual_role": (
+                    blueprint.visual_role
+                    if blueprint.visual_role != VisualRole.NONE
+                    else VisualRole.DATA
+                ),
             }
         ),
     )

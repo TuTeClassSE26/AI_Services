@@ -111,7 +111,7 @@ async def test_ranking_uses_quality_diversity_and_duplicate_penalty(caplog):
 @pytest.mark.asyncio
 async def test_cached_batch_does_not_open_database():
     service = HybridRetrievalService(embedding_service=AsyncMock(), settings=Settings())
-    service._cache.set("None:None:None:None:3:cached", [])
+    service._cache.set("None:None:None:None:None:3:cached", [])
     service.get_db_connection = AsyncMock()
     assert await service.retrieve_reference_rubrics_batch(
         [{"query_text": "cached"}]

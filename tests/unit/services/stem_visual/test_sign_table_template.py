@@ -9,9 +9,9 @@ from app.schemas.stem_visual import (
     VisualPolicy,
     VisualStatus,
 )
+from app.services.stem_visual.native_svg_renderer import NativeSvgRenderer
 from app.services.stem_visual.pipeline import StemVisualPipeline
 from app.services.stem_visual.strict_svg_verifier import StrictTriangleSvgVerifier
-from app.services.stem_visual.tikz_renderer import TikzSvgRenderer
 
 from tests.unit.services.stem_visual.test_thpt_stem_visual_templates import (
     make_snapshot,
@@ -49,7 +49,7 @@ async def test_sign_table_renders_correct_roots_and_signs(stem, expected):
         assert labels["p_sign_left"] == "-" and labels["p_sign_right"] == "-"
     else:
         assert labels["p_sign_all"] == "+"
-    rendered = TikzSvgRenderer("sha256:" + "0" * 64).render(result.spec)
+    rendered = NativeSvgRenderer().render(result.spec)
     assert rendered.is_successful, rendered.detail_code
     reports = StrictTriangleSvgVerifier().verify_output(
         snapshot, result.problem_data, result.requirement, result.spec, rendered
@@ -94,7 +94,7 @@ async def test_quadratic_graph_and_sign_lines_keep_unsolved_boundaries_symbolic(
     labels = [e.text for e in result.spec.elements if isinstance(e, LabelElement)]
     assert "f(x)>0" in labels and "f(x)<0" in labels and "f(x)=0" in labels
     assert "0.78" not in labels and "3.22" not in labels
-    rendered = TikzSvgRenderer("sha256:" + "0" * 64).render(result.spec)
+    rendered = NativeSvgRenderer().render(result.spec)
     assert rendered.is_successful, rendered.detail_code
     reports = StrictTriangleSvgVerifier().verify_output(
         snapshot, result.problem_data, result.requirement, result.spec, rendered

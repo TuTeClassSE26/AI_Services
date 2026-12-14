@@ -84,10 +84,15 @@ from app.services.exam_import_stages import (
     StoredExamImportArtifacts,
     StructureResolver,
 )
+from app.services.stem_visual.construction_rewriter import LlmConstructionRewriter
+from app.services.stem_visual.figure_ir_extractor import (
+    ChainedRewriter,
+    LlmFigureDescriber,
+)
+from app.services.stem_visual.native_svg_renderer import NativeSvgRenderer
 from app.services.stem_visual.pipeline import StemVisualPipeline
 from app.services.stem_visual.production import ProductionVisualExecutor
 from app.services.stem_visual.shared_store import SharedVisualStore
-from app.services.stem_visual.tikz_renderer import TikzSvgRenderer
 from app.workers.handlers.assignment_generation_handler import (
     AssignmentGenerationHandler,
 )
@@ -728,9 +733,17 @@ def build_worker_runtime(
             SharedVisualStore(
                 S3Client(settings), profile=settings.stem_visual_storage_profile
             ),
-            TikzSvgRenderer(),
+            NativeSvgRenderer(),
             renderer_version=settings.stem_visual_renderer_version,
             config_version=settings.stem_visual_config_version,
+            construction_rewriter=(
+                ChainedRewriter(
+                    LlmConstructionRewriter(rewrite_client := OpenAIClient(settings)),
+                    LlmFigureDescriber(rewrite_client),
+                )
+                if settings.stem_visual_llm_rewrite_enabled
+                else None
+            ),
         )
     runtime.register_visual_generation_handler(
         VisualGenerationHandler(
@@ -751,6 +764,7 @@ def build_worker_runtime(
     editor = question_editor or QuestionEditor(
         S3Client(settings),
         OpenAIClient(settings),
+        figure_model=settings.openai_assignment_chat_model.strip() or None,
     )
     runtime.register_question_edit_handler(
         QuestionEditHandler(

@@ -17,6 +17,7 @@ from app.schemas.stem_visual import (
     VisualStatus,
 )
 from app.services.stem_visual.artifact_store import LocalArtifactStore
+from app.services.stem_visual.construction_rewriter import ConstructionRewriterProtocol
 from app.services.stem_visual.need_assessor import DefaultNeedAssessor
 from app.services.stem_visual.problem_extractor import RuleBasedProblemExtractor
 from app.services.stem_visual.problem_validator import DefaultProblemValidator
@@ -80,6 +81,7 @@ class StemVisualPipeline:
         verifier: VisualVerifierProtocol | None = None,
         artifact_store: ArtifactStoreProtocol | None = None,
         max_spec_repairs: int = 2,
+        construction_rewriter: ConstructionRewriterProtocol | None = None,
     ) -> None:
         if (
             isinstance(max_spec_repairs, bool)
@@ -100,6 +102,7 @@ class StemVisualPipeline:
         self.verifier = verifier or DefaultVisualVerifier()
         self.artifact_store = artifact_store or LocalArtifactStore()
         self.max_spec_repairs = max_spec_repairs
+        self.construction_rewriter = construction_rewriter
 
     async def run_pipeline(
         self,
@@ -130,6 +133,14 @@ class StemVisualPipeline:
             )
 
         canonical_hash = g1_res.canonical_hash
+
+        # Optional: restate an unfamiliar plane-geometry text in the solver grammar.
+        # G1 already bound the original snapshot; the rewrite is guarded and only
+        # changes the text later stages parse, never the question or its hash.
+        if self.construction_rewriter is not None and policy != VisualPolicy.OFF:
+            rewritten = await self.construction_rewriter.rewrite(snapshot, policy)
+            if rewritten:
+                snapshot = snapshot.model_copy(update={"construction_text": rewritten})
 
         # --- Stage G0 / G2: Need & Capability Assessment ---
         g2_res = self.need_assessor.assess_need(

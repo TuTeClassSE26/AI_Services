@@ -1,9 +1,11 @@
 """Explicit trigonometry, number line, and pyramid relation diagrams."""
 
+import json
 import re
 
 import pytest
 from app.schemas.stem_visual import VisualPolicy, VisualStatus
+from app.services.stem_visual.native_svg_renderer import NativeSvgRenderer
 from app.services.stem_visual.pipeline import StemVisualPipeline
 from app.services.stem_visual.problem_extractor import RuleBasedProblemExtractor
 from app.services.stem_visual.snapshot_adapter import compute_canonical_snapshot_hash
@@ -13,7 +15,6 @@ from app.services.stem_visual.templates.venn import parse_venn_evidence
 from app.services.stem_visual.templates.venn_cardinality import (
     parse_venn_cardinality_evidence,
 )
-from app.services.stem_visual.tikz_renderer import TikzSvgRenderer
 
 from tests.unit.services.stem_visual.test_thpt_stem_visual_templates import (
     make_snapshot,
@@ -155,7 +156,7 @@ async def test_venn_cardinality_renders_only_given_counts():
     assert not any(
         element.id.startswith("venn_shade_") for element in result.spec.elements
     )
-    rendered = TikzSvgRenderer("sha256:" + "0" * 64).render(result.spec)
+    rendered = NativeSvgRenderer().render(result.spec)
     assert rendered.is_successful, rendered.detail_code
     assert rendered.renderer_engine == "native_svg"
     reports = StrictTriangleSvgVerifier().verify_output(
@@ -247,19 +248,19 @@ def test_venn_cardinality_rejects_missing_or_repeated_facts(source):
             "Cho hình chóp S.ABCD có đáy ABCD là hình bình hành. "
             "Gọi M, N lần lượt là trung điểm của các cạnh SA và SB. "
             "Chứng minh MN song song với AB và mặt phẳng (ABCD).",
-            "pyramid_relations_v1",
+            "solid_v2",
         ),
         (
             "Cho hình chóp S.ABC có đáy ABC là tam giác vuông tại A "
             "và SA vuông góc với mặt phẳng (ABC). "
             "Chứng minh BC vuông góc với mặt phẳng (SAB).",
-            "pyramid_relations_v1",
+            "solid_v2",
         ),
         (
             "Cho hình chóp S.ABC có SA vuông góc với mặt phẳng (ABC), "
             "tam giác ABC vuông tại A. Biết SA = 3 cm, AB = 4 cm. "
             "Xác định hình chiếu của SB lên (ABC) và tính góc giữa SB và (ABC).",
-            "pyramid_relations_v1",
+            "solid_v2",
         ),
     ],
 )
@@ -273,7 +274,7 @@ async def test_explicit_visual_family_renders_and_verifies(stem, template):
         result.findings,
     )
     assert result.problem_data.visual_template == template
-    rendered = TikzSvgRenderer("sha256:" + "0" * 64).render(result.spec)
+    rendered = NativeSvgRenderer().render(result.spec)
     assert rendered.is_successful, rendered.detail_code
     reports = StrictTriangleSvgVerifier().verify_output(
         snapshot, result.problem_data, result.requirement, result.spec, rendered
@@ -291,14 +292,13 @@ async def test_pyramid_diagram_only_labels_given_lengths():
     result = await StemVisualPipeline().run_pipeline(
         make_snapshot(stem), policy=VisualPolicy.REQUIRED
     )
-    elements = {element.id: element for element in result.spec.elements}
-    assert elements["s_SA"].label == "3 cm"
-    assert elements["s_AB"].label == "4 cm"
-    assert {"ram_RA_A", "s_SA", "s_AB"} <= elements.keys()
+    labels = [e.text for e in result.spec.elements if e.id.startswith("lbl_dim")]
+    assert sorted(labels) == ["3 cm", "4 cm"]
+    # SA ⊥ (ABC) and the right corner at A are marked.
+    assert any(e.id.startswith("curve_right_A") for e in result.spec.elements)
     assert all(
-        "45" not in (element.label or "")
+        "45" not in (getattr(element, "label", None) or getattr(element, "text", None) or "")
         for element in result.spec.elements
-        if hasattr(element, "label")
     )
 
 
@@ -312,7 +312,9 @@ async def test_spatial_claims_are_not_treated_as_given_right_angles():
         make_snapshot(stem), policy=VisualPolicy.REQUIRED
     )
     assert result.status == VisualStatus.SPEC_GENERATED
-    assert "ram_RA_A" not in {element.id for element in result.spec.elements}
+    solid = json.loads(result.problem_data.figure_ir)["solid"]
+    # SA ⊥ (ABC) is given (marked at A towards S); "ABC vuông tại A" is to be proved.
+    assert solid.get("right_at") is None and solid["base"] == "triangle"
 
 
 @pytest.mark.asyncio
@@ -407,7 +409,7 @@ async def test_rational_graph_draws_dashed_asymptotes_and_axis_intercepts():
     assert elements["p_y_intercept"].x == pytest.approx(400.0)
     assert elements["p_y_intercept"].y == pytest.approx(351.25)
     assert sum(item.startswith("curve_graph_") for item in elements) == 2
-    rendered = TikzSvgRenderer("sha256:" + "0" * 64).render(result.spec)
+    rendered = NativeSvgRenderer().render(result.spec)
     assert rendered.is_successful, rendered.detail_code
     reports = StrictTriangleSvgVerifier().verify_output(
         snapshot, result.problem_data, result.requirement, result.spec, rendered

@@ -37,6 +37,18 @@ class QuestionEditSnapshot(APIModel):
     score: float | None = None
     order_index: int | None = None
     choices: list[QuestionEditChoiceSnapshot] = Field(default_factory=list)
+    # The construction the current figure is drawn from ("data": the student reads the
+    # data only on the figure; "scaffold": the stem states it, the figure illustrates it).
+    figure_source: str | None = None
+    visual_role: str | None = None
+    # The question currently shows a generated figure.
+    has_figure: bool = False
+    # Where the question sits in the curriculum: a harder figure only uses this chapter and
+    # what was taught before it. Optional (older Backends do not send them).
+    grade: int | None = None
+    chapter_name: str | None = None
+    lesson_name: str | None = None
+    cognitive_level: str | None = None
 
 
 class QuestionEditRequested(BaseJobMessage):
@@ -67,10 +79,24 @@ class QuestionEditProposal(APIModel):
     """Structured LLM output and the completed-event payload body."""
 
     content: str
-    question_type: Literal["MCQ", "ESSAY"]
+    question_type: Literal["MCQ", "TRUE_FALSE", "ESSAY"]
     explanation: str | None = None
     warning: str | None = None
     choices: list[QuestionEditChoiceProposal] = Field(default_factory=list)
+    # True when the teacher asked for a figure or the edited question relies on one;
+    # the Backend/teacher then generates it with the STEM visual pipeline.
+    needs_visual: bool = False
+    # Construction sentences of the figure that matches the edited question; the
+    # Backend stores it so the new figure is drawn from the edited data.
+    figure_source: str | None = None
+    # Decided in code, not by the model: what the client does with the figure when the
+    # teacher applies the proposal. "redraw": draw the figure of the edited question;
+    # "keep": the current figure still fits (wording edit); "remove": drop the figure
+    # (the stem states its data); "none": the question has and needs no figure.
+    figure_action: Literal["none", "keep", "redraw", "remove"] = "none"
+    # Set in code: object key of the SVG drawn from figure_source, shown with the proposal
+    # before the teacher applies it (the applied figure is drawn from the same data).
+    figure_preview_key: str | None = None
 
 
 class QuestionEditCompleted(APIModel):

@@ -8,7 +8,10 @@ from app.schemas.assignment_generation import (
     QuestionKind,
     TeacherRequest,
 )
-from app.services.assignment_generation.visual_affinity import assign_visual_roles
+from app.services.assignment_generation.visual_affinity import (
+    assign_visual_roles,
+    spread_topics,
+)
 
 
 class BlueprintError(ValueError):
@@ -38,10 +41,22 @@ def build_blueprint(request: TeacherRequest) -> list[QuestionBlueprint]:
                 difficulty=item.difficulty,
                 score=scores[index],
                 requires_visual=False,
+                chapter=(item.chapter or "").strip() or None,
+                lesson=(item.lesson or "").strip() or None,
             )
             for index, item in enumerate(request.question_plan)
         ]
-        return assign_visual_roles(planned, request.subject, request.grade)
+        return assign_visual_roles(
+            planned,
+            request.subject,
+            request.grade,
+            chapter=request.chapter,
+            teacher_choices={
+                index + 1: item.requires_visual
+                for index, item in enumerate(request.question_plan)
+                if item.requires_visual is not None
+            },
+        )
 
     kinds = (
         [QuestionKind.MCQ] * distribution.mcq
@@ -59,18 +74,23 @@ def build_blueprint(request: TeacherRequest) -> list[QuestionBlueprint]:
     if not topics:
         raise BlueprintError("at least one topic is required")
 
+    # Several chapters: the drawing chapters (plane geometry, graphs) take the hard and essay
+    # slots of each round, so their questions carry hard figures instead of landing on easy MCQs.
+    slot_topics = spread_topics(
+        topics, kinds, difficulties, request.subject, request.grade, request.chapter
+    )
     slots = [
         QuestionBlueprint(
             sequence=index + 1,
             question_type=kinds[index],
-            topic=topics[index % len(topics)],
+            topic=slot_topics[index],
             difficulty=difficulties[index],
             score=scores[index],
             requires_visual=False,
         )
         for index in range(request.question_count)
     ]
-    return assign_visual_roles(slots, request.subject, request.grade)
+    return assign_visual_roles(slots, request.subject, request.grade, chapter=request.chapter)
 
 
 def _assign_difficulties(

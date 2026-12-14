@@ -1,11 +1,12 @@
 """Independent mathematical oracles for catalog general triangle and solid geometry cases."""
 
+import json
 from pathlib import Path
 
 import pytest
 from app.schemas.stem_visual import (
     PointElement,
-    SegmentElement,
+    PolylineElement,
     VisualPolicy,
     VisualStatus,
 )
@@ -39,6 +40,27 @@ async def test_triangle_solid_catalog_oracles(test_id: str):
     assert len(result.spec.elements) > 0
 
 
+def _solid(result) -> dict:
+    assert result.problem_data.domain == "math.figure_ir"
+    return json.loads(result.problem_data.figure_ir)["solid"]
+
+
+def _screen(result) -> dict[str, PointElement]:
+    return {
+        item.id[2:]: item
+        for item in result.spec.elements
+        if isinstance(item, PointElement) and item.id.startswith("p_")
+    }
+
+
+def _lines(result) -> set[str]:
+    return {
+        item.id.removeprefix("curve_seg_")
+        for item in result.spec.elements
+        if isinstance(item, PolylineElement) and item.id.startswith("curve_seg_")
+    }
+
+
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
     ("test_id", "features", "segments"),
@@ -60,26 +82,18 @@ async def test_explicit_solid_features(
         _snapshot(case_data["request"], 1), policy=VisualPolicy.REQUIRED
     )
     assert result.status == VisualStatus.SPEC_GENERATED
-    points = {
-        item.id[2:]: item
-        for item in result.spec.elements
-        if isinstance(item, PointElement) and item.id.startswith("p_")
-    }
+    points = _screen(result)
     assert features <= points.keys()
-    assert segments <= {
-        item.id[2:]
-        for item in result.spec.elements
-        if isinstance(item, SegmentElement) and item.id.startswith("s_")
-    }
-    for name, start, end, ratio in result.problem_data.solid_feature_points:
-        assert points[name].x == pytest.approx(
-            (1 - ratio) * points[start].x + ratio * points[end].x
-        )
-        assert points[name].y == pytest.approx(
-            (1 - ratio) * points[start].y + ratio * points[end].y
-        )
+    drawn = _lines(result)
+    assert all(seg in drawn or seg[::-1] in drawn for seg in segments), drawn
+    for point in _solid(result)["points"]:
+        if point["kind"] == "midpoint":
+            # The oblique projection keeps midpoints: M lies halfway on the screen too.
+            start, end = (points[name] for name in point["of"])
+            assert points[point["name"]].x == pytest.approx((start.x + end.x) / 2, abs=0.02)
+            assert points[point["name"]].y == pytest.approx((start.y + end.y) / 2, abs=0.02)
     if test_id == "T11-C04-B10-L1":
-        # The tetrahedron apex must not be coplanar in the oblique view.
+        # "Tứ diện ABCD": A stands above the face BCD.
         assert points["A"].y < min(points[name].y for name in "BCD")
 
 
@@ -91,10 +105,9 @@ async def test_solid_height_uses_center_of_base(test_id: str):
         _snapshot(case_data["request"], 1), policy=VisualPolicy.REQUIRED
     )
     assert result.status == VisualStatus.SPEC_GENERATED
-    points = {
-        item.id: item for item in result.spec.elements if isinstance(item, PointElement)
-    }
-    assert points["p_S"].x == points["p_O"].x
-    assert "s_SO" in {item.id for item in result.spec.elements}
+    points = _screen(result)
+    assert points["S"].x == pytest.approx(points["O"].x, abs=0.02)
+    assert "SO" in _lines(result)
     if test_id == "T11-C07-B24-L3":
-        assert "s_OC" in {item.id for item in result.spec.elements}
+        # The angle between SC and the base is read at C, along the projection OC.
+        assert "OC" in _lines(result)

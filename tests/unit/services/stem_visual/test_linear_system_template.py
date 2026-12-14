@@ -2,9 +2,9 @@
 
 import pytest
 from app.schemas.stem_visual import PolylineElement, VisualPolicy, VisualStatus
+from app.services.stem_visual.native_svg_renderer import NativeSvgRenderer
 from app.services.stem_visual.pipeline import StemVisualPipeline
 from app.services.stem_visual.strict_svg_verifier import StrictTriangleSvgVerifier
-from app.services.stem_visual.tikz_renderer import TikzSvgRenderer
 
 from tests.unit.services.stem_visual.test_thpt_stem_visual_templates import (
     make_snapshot,
@@ -33,7 +33,7 @@ async def test_linear_system_intersection_passes_render_gates():
             for px, py in hatch.points:
                 x, y = (px - 400) / 48, (300 - py) / 48
                 assert x + y <= 3 and x - y > 0
-    rendered = TikzSvgRenderer("sha256:" + "0" * 64).render(result.spec)
+    rendered = NativeSvgRenderer().render(result.spec)
     assert rendered.is_successful, rendered.detail_code
     reports = StrictTriangleSvgVerifier().verify_output(
         snapshot, result.problem_data, result.requirement, result.spec, rendered

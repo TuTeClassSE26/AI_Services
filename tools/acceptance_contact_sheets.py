@@ -182,7 +182,7 @@ def main() -> None:
         default=(
             Path("artifacts/acceptance_catalog_eval.json")
             if Path("artifacts/acceptance_catalog_eval.json").exists()
-            else Path("artifacts/acceptance_catalog_tikz_current.json")
+            else Path("artifacts/acceptance_catalog_current.json")
         ),
     )
     parser.add_argument(

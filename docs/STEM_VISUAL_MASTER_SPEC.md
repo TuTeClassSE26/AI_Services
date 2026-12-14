@@ -5,7 +5,7 @@ Ngày cập nhật: **23/10/2026**. Trạng thái: **Tài liệu hợp nhất ch
 > [!NOTE]
 > Tài liệu này hợp nhất toàn bộ 5 tài liệu thành viên của phân hệ STEM Visual:
 > 1. **Kiến trúc & Ràng buộc Pipeline** (Master Architecture Spec)
-> 2. **Quy chuẩn vẽ hình Toán THPT chuẩn SGK & TikZ** (nguồn từ `THPT_VISUAL_DRAWING_RULES.md`)
+> 2. **Quy chuẩn vẽ hình Toán THPT chuẩn SGK** (nguồn từ `THPT_VISUAL_DRAWING_RULES.md`)
 > 3. **Phạm vi bao phủ Template và Developer Workflow** (nguồn từ `THPT_VISUAL_TEMPLATE_COVERAGE.md`)
 > 4. **Hợp đồng tích hợp hệ thống AI Services – Backend – Frontend** (nguồn từ `STEM_VISUAL_AI_BACKEND_CONTRACT.md`)
 > 5. **Ma trận nghiệm thu 10 nhóm hình vẽ THPT với 64 ca mục tiêu** (nguồn từ `THPT_VISUAL_10_GROUP_ACCEPTANCE.md`)
@@ -173,7 +173,9 @@ Production phải có persisted question ID/version. Local preview có thể tem
 
 ---
 
-## 7. Quy chuẩn vẽ hình Toán THPT (Chuẩn SGK & TikZ)
+## 7. Quy chuẩn vẽ hình Toán THPT (Chuẩn SGK)
+
+> **Renderer hiện hành:** native SVG viết bằng Python (`native_svg_renderer.py`, class `NativeSvgRenderer`), không dùng TikZ/LaTeX, Docker image hay compiler. Các đoạn nhắc TikZ/dvisvgm trong log và kết quả có ngày bên dưới là lịch sử của baseline cũ.
 
 Tài liệu này đồng bộ bộ quy ước SGK do người dùng cung cấp với các gate và template hiện có. Đây là tiêu chí thiết kế và kiểm thử, **không phải tuyên bố rằng mọi dạng hình bên dưới đã được hỗ trợ**. Phạm vi parser và template thực tế nằm trong Mục 8 (Danh mục template bao phủ).
 
@@ -218,7 +220,7 @@ Các giá trị 0.8–1.0 pt cho nét chính, 0.5–0.7 pt cho nét phụ và 2�
 
 - `need_assessor.py` quyết định có cần hình và template có nhận diện được hay không. Một chủ đề nằm trong bảng trên **không** tự động thành `SUPPORTED`.
 - `problem_extractor.py` và `problem_validator.py` kiểm tra dữ kiện/quan hệ; `requirement_builder.py` đánh dấu yếu tố cần có và giá trị không được lộ.
-- `spec_generator.py` dựng hình từ dữ kiện; `spec_validator.py` kiểm tra schema, ràng buộc và nhãn. `tikz_renderer.py` xuất SVG bằng profile TikZ đơn sắc với font Latin Modern ghim phiên bản.
+- `spec_generator.py` dựng hình từ dữ kiện; `spec_validator.py` kiểm tra schema, ràng buộc và nhãn. `native_svg_renderer.py` vẽ SVG bằng Python thuần rồi áp style SGK đơn sắc với font Latin Modern ghim phiên bản.
 - Các gate G7–G9 và `strict_svg_verifier.py` kiểm tra SVG, số phần tử và chống lộ đáp án. Gate G9 không thể tự suy luận mọi lời giải toán; mỗi template mới vẫn cần test cho câu hỏi hỏi đúng yếu tố hình có thể tiết lộ.
 - Backend chỉ chấp nhận `template_id` và phiên bản trong `AcceptedTemplates`. Hình hiện được backend tự gắn `APPROVED` khi kết quả hoàn thành hợp lệ và còn khớp phiên bản câu hỏi; giáo viên xem/xóa/tạo lại trên giao diện.
 
@@ -245,7 +247,7 @@ Taxonomy G1–G10 và 64 ca nghiệm thu mục tiêu nằm tại Mục 16 (Ma tr
 > 1. **Parser đề bài**: Nhận diện chính xác cú pháp toán học tường minh từ văn bản đề (Snapshot Stem).
 > 2. **Kiểm định dữ liệu (Gate G3)**: Trích xuất đúng số liệu hình học, không suy diễn kích thước vô căn cứ.
 > 3. **Bộ sinh đặc tả (Spec Generator)**: Tạo cấu trúc hình học `VisualSpec` chuẩn xác.
-> 4. **Bộ dựng hình (TikZ Renderer)**: Biên dịch ra mã TikZ/LaTeX chất lượng cao và chuyển thành SVG chuẩn SGK.
+> 4. **Bộ vẽ hình (Native SVG Renderer)**: Vẽ trực tiếp SVG chuẩn SGK bằng Python từ `VisualSpec` đã kiểm tra.
 > 5. **Bộ kiểm duyệt chất lượng & an toàn (Gates G7–G9)**: Kiểm tra cấu trúc SVG, hình học thuộc phạm vi gate và các dạng lộ đáp án mà requirement xác định. Vẫn cần test theo từng loại câu hỏi; các gate không chứng minh tính đúng đắn của mọi bài toán.
 > 6. **Backend Allowlist**: Danh mục mẫu được cấu hình cho phép trong `Backend`.
 
@@ -253,7 +255,7 @@ Taxonomy G1–G10 và 64 ca nghiệm thu mục tiêu nằm tại Mục 16 (Ma tr
 
 ### 8.1. Nguyên Tắc An Toàn Toán Học & Tiêu Chuẩn Thẩm Mỹ
 
-1. **Chuẩn đồ họa SGK Việt Nam (TikZ)**:
+1. **Chuẩn đồ họa SGK Việt Nam**:
    - Màu sắc đơn sắc (đen trắng hoặc thang xám nhẹ), nền trong suốt/trắng.
    - SVG cuối dùng nét đen, font Latin Modern được nhúng, nhãn đỉnh in hoa ($A, B, C...$). Kích thước nét/điểm là token của renderer và verifier, chưa phải chuẩn pt thống nhất cho mọi hình.
    - Ký hiệu góc và cạnh khuất chỉ xuất hiện ở các template có dữ kiện và logic dựng tương ứng; cần kiểm tra trên từng hình.
@@ -431,7 +433,7 @@ Hệ thống quản lý từng loại hình vẽ thông qua một định danh m
 - **Cú pháp nhận diện**: Hàm số $y = f(x)$ thuộc danh mục các hàm THPT an toàn (đa thức, hữu tỉ, căn thức, mũ, logarit, lượng giác).
 - **Ví dụ đề bài**:
   > *"Cho hàm số $y = x^3 - 3x + 1$. Vẽ đồ thị hàm số."*
-- **Hình xuất ra**: Đường biểu diễn được lấy mẫu trong `VisualSpec` rồi render qua TikZ; mã hiện tại không dùng PGFPlots. Điểm uốn, cực trị và tiệm cận chỉ được thêm khi template có logic tương ứng và không tiết lộ điều đề hỏi.
+- **Hình xuất ra**: Đường biểu diễn được lấy mẫu trong `VisualSpec` rồi render bằng native SVG. Điểm uốn, cực trị và tiệm cận chỉ được thêm khi template có logic tương ứng và không tiết lộ điều đề hỏi.
 - **Parabol có dữ kiện phụ tường minh**: Với $y=ax^2+bx+c$, điểm $A(x;y)$ trên parabol và đường thẳng $d:y=mx+n$, hình có thể vẽ parabol, tiếp tuyến tại A và các giao điểm với d nếu đề yêu cầu. Các giao điểm chỉ có ký hiệu hình học, không ghi sẵn tọa độ hay phương trình tiếp tuyến. Nhận số mũ `²`, `^2`, `^{2}`.
 - **Hàm phân thức bậc nhất trên bậc nhất**: Với $y=(ax+b)/(cx+d)$, hình vẽ hai nhánh đồ thị, tiệm cận đứng/ngang bằng nét đứt và đánh dấu giao điểm với $Ox$, $Oy$ khi tồn tại. Hình chỉ ký hiệu các giao điểm, không ghi sẵn tọa độ hoặc phương trình tiệm cận.
 - **Giới hạn cụ thể**: Phân thức bậc cao hơn và các cấu hình parabol có đối tượng phụ ngoài grammar tường minh vẫn cần template riêng.
@@ -455,7 +457,7 @@ Hệ thống quản lý từng loại hình vẽ thông qua một định danh m
 - **Hình xuất ra**: Đồ thị gồm 2 nhánh nối liền hoặc gián đoạn, đầu mút có dấu chấm tròn đặc (khi lấy dấu bằng) hoặc tròn rỗng (khi lấy dấu ngặt).
 
 ##### 8.`variation_table_v1`, `quadratic_sign_table_v1` & `rational_sign_table_v1`
-- **Mục đích**: Dựng bảng biến thiên và bảng xét dấu theo bố cục SGK bằng các lệnh vẽ TikZ.
+- **Mục đích**: Dựng bảng biến thiên và bảng xét dấu theo bố cục SGK bằng native SVG.
 - **Đề kết hợp parabol và xét dấu trên trục số**: Hiển thị đồ thị, trục đối xứng, đỉnh và giao điểm ký hiệu `x1`, `x2`; trục số dùng biên rỗng cho bất đẳng thức nghiêm và biên đặc cho phương trình bằng không. Không điền sẵn nghiệm số hoặc tô khoảng nghiệm khi câu hỏi yêu cầu học sinh tự tìm.
 - **Hỗ trợ**:
   - Bảng biến thiên parabol: Hàng $x$ chứa $-\infty, x_0, +\infty$; hàng $y'$ chứa dấu; hàng $y$ chứa mũi tên biến thiên.
@@ -489,7 +491,7 @@ flowchart LR
     A["1. Grammar Parser"] --> B["2. Problem Extractor"]
     B --> C["3. Gate G3 Validator"]
     C --> D["4. Spec Generator"]
-    D --> E["5. TikZ Renderer"]
+    D --> E["5. Native SVG Renderer"]
     E --> F["6. Gate G7-G9 Verifier"]
     F --> G["7. Backend Allowlist"]
 ```
@@ -561,13 +563,13 @@ flowchart LR
 ---
 
 ## 13. Renderer, output và phong cách SGK
-**REN-01:** Năm templates trong bảng production accepted vẫn là baseline release ban đầu; các mẫu thêm ở Backend allowlist cần acceptance riêng. Trusted TikZ Template Renderer và Trusted Svg Renderer phải được đối chiếu trên identical fixtures về correctness, style và chi phí. Lý/Hóa và các môn khác cần task/contracts riêng; chỉ bật templates Toán đã accepted, không hứa hỗ trợ mọi bài. Renderer không được sửa câu hỏi đã chốt; nhánh figure-first của Question Generation được mô tả tại FIG-01.
+**REN-01:** Năm templates trong bảng production accepted vẫn là baseline release ban đầu; các mẫu thêm ở Backend allowlist cần acceptance riêng. Renderer duy nhất là native SVG (Trusted Svg Renderer + style SGK). Lý/Hóa và các môn khác cần task/contracts riêng; chỉ bật templates Toán đã accepted, không hứa hỗ trợ mọi bài. Renderer không được sửa câu hỏi đã chốt; nhánh figure-first của Question Generation được mô tả tại FIG-01.
 
 **REN-02:** Trusted compiler chỉ nhận validated spec; phát commands từ templates allowlist. Text escaped, math từ typed AST/compiler, không raw TeX/LaTeX do LLM/user sinh, arbitrary preamble/package/file include/macros. Renderer adapter không thực thi expression bằng eval/exec.
 
 **REN-03:** TeX runner cần isolation, no network, restricted filesystem, disabled shell escape, CPU/memory/time/output limits và bounded concurrency. Disable shell escape một mình không là sandbox. Pinned engine/package/font/compiler/template versions được ghi audit. Required fonts không có phải typed failure hoặc approved fallback version, không silently phụ thuộc máy.
 
-**REN-04:** SVG (`image/svg+xml`) là canonical rendered artifact và đầu ra hình duy nhất giao Backend/Frontend trong release Toán này: validated VisualSpec → trusted TikZ templates / Svg renderer → SVG. Source `.tex` giữ cho audit teacher/service, không cần teacher approval riêng. PDF/DVI nếu toolchain cần chỉ là intermediate nội bộ; không yêu cầu PDF/PNG deliverable. Canonical data/spec vẫn là source of truth về semantics. Manifest dùng `outputRef` cho exact SVG với checksum và snapshot/visual binding; source audit ref tách riêng. Renderer/conversion có version/hash/budget; kiểm spec trước render và actual SVG ở G7–G9, không suy output đúng vì source compile thành công. Teacher duyệt một candidate gắn với exact SVG. Backend/Frontend không compile TeX; Frontend dùng approved SVG cùng question DTO.
+**REN-04:** SVG (`image/svg+xml`) là canonical rendered artifact và đầu ra hình duy nhất giao Backend/Frontend trong release Toán này: validated VisualSpec → native SVG renderer → SVG. Không có source `.tex` hay PDF/DVI trung gian; manifest không còn trường `sourceRenderRef`. Canonical data/spec vẫn là source of truth về semantics. Manifest dùng `outputRef` cho exact SVG với checksum và snapshot/visual binding. Renderer/conversion có version/hash/budget; kiểm spec trước render và actual SVG ở G7–G9, không suy output đúng chỉ vì render thành công. Teacher duyệt một candidate gắn với exact SVG. Backend/Frontend không render lại hình; Frontend dùng approved SVG cùng question DTO.
 
 **REN-05:** Trước completed, verify MIME/bytes, dimensions, parseable format, namespaces, allowed tags/attributes, no scripts/external resources/unsafe markup; SVG transform/style phải thuộc supported emitted subset. Unknown output feature reject thay vì bỏ qua. Renderer success flag không thay checks này.
 
@@ -620,7 +622,7 @@ Không chờ tạo `AssignmentQuestion` để cấp identity. Review question re
 
 STEM Visual triển khai cho **Toán trước**. Năm templates của release baseline ở bảng dưới là phạm vi accepted ban đầu; `number_line_v1`, `venn_diagram_v1` và `venn_cardinality_v1` là mở rộng figure-first đang cần nghiệm thu exposure/semantic riêng. Lý/Hóa/các môn khác ngoài release này. Nhánh figure-first chọn slot và bổ sung `visualRole`/`figureSource` trong kết quả Question Generation; visual job độc lập chỉ đọc immutable final snapshot sau khi Backend cấp identity. Visual failure không sửa câu, đổi question verification status hoặc gọi lại generation để repair. Routing và schema version của Assignment v1 giữ nguyên.
 
-Renderer mục tiêu: validated VisualSpec → trusted TikZ / SVG compiler → SVG chuẩn SGK. **SVG là đầu ra hình duy nhất giao cho Backend/Frontend trong release này.** Style SGK đen trắng theo REN-06: nền trắng, nét/chữ đen (`#000000`), nét khuất đứt (`stroke-dasharray="6,4"`), font tiếng Việt chuẩn toán học `Be Vietnam Pro` và nhãn/ký hiệu đọc rõ, tuyệt đối không lộ đáp án số (Gate G9).
+Renderer: validated VisualSpec → native SVG renderer (Python) → SVG chuẩn SGK. **SVG là đầu ra hình duy nhất giao cho Backend/Frontend trong release này.** Style SGK đen trắng theo REN-06: nền trắng, nét/chữ đen (`#000000`), nét khuất đứt (`stroke-dasharray="6,4"`), font tiếng Việt chuẩn toán học `Be Vietnam Pro` và nhãn/ký hiệu đọc rõ, tuyệt đối không lộ đáp án số (Gate G9).
 
 | Template ID | Version | Domain | Đặc tả hình học / toán học chuẩn SGK |
 |---|---|---|---|
@@ -634,12 +636,11 @@ Renderer mục tiêu: validated VisualSpec → trusted TikZ / SVG compiler → S
 
 | Artifact mục tiêu | MIME | Vai trò |
 |---|---|---|
-| `.tex` | `application/x-tex` | Source audit teacher/service; Backend/Frontend không compile |
 | SVG | `image/svg+xml` | Canonical rendered artifact, hình approved hiển thị cùng stem |
 
-Manifest dùng `outputRef` cho SVG (`image/svg+xml`); không cần thêm `webOutputRef` cho cùng hình. `sourceRenderRef` cho TeX là source audit theo schema đã thống nhất, không phải hình cần duyệt riêng. Các refs giữ checksum/MIME và cùng exact question/visual binding. Nếu renderer cần PDF/DVI làm intermediate thì đó là chi tiết nội bộ, không có PDF/PNG deliverable hoặc approval riêng. Renderer/conversion profile/version nằm trong manifest/cache key; verify SVG thực tế trước completed. SVG từ TeX converter phải qua supported-output security/semantic/leakage checks; validator subset của SVG renderer hiện tại không mặc nhiên hỗ trợ converter output. Giáo viên duyệt một candidate gắn với exact SVG; kiểm spec trước render và SVG sau render không phải hai lượt teacher approval.
+Manifest dùng `outputRef` cho SVG (`image/svg+xml`); không cần thêm `webOutputRef` cho cùng hình. Các refs giữ checksum/MIME và cùng exact question/visual binding. Không có PDF/PNG deliverable hoặc approval riêng. Renderer/conversion profile/version nằm trong manifest/cache key; verify SVG thực tế trước completed. Giáo viên duyệt một candidate gắn với exact SVG; kiểm spec trước render và SVG sau render không phải hai lượt teacher approval.
 
-Backend trả approved web artifact qua signed URL trong cùng question response có questionId/version. Frontend không join hình theo index hoặc compile TikZ. Renderer choice không thay các nghĩa vụ mapping/version/hash/outbox/approval bên dưới.
+Backend trả approved web artifact qua signed URL trong cùng question response có questionId/version. Frontend không join hình theo index hoặc tự vẽ lại hình. Renderer choice không thay các nghĩa vụ mapping/version/hash/outbox/approval bên dưới.
 
 ### 15.2. Ownership và identity
 
@@ -941,9 +942,9 @@ Nhánh visual v2 độc lập, flag `STEM_VISUAL_V2_ENABLED=false` mặc định
 
 Nhánh v2 dùng `stem-snapshot-draft-1`: canonical JSON theo UTF-16 key order, C# decimal-safe numbers và SHA-256. Sáu golden vectors của Backend được lưu ở `tests/fixtures/stem_visual_golden_vectors.json`; Python và C# cùng kiểm canonical bytes/hash. Snapshot ref có storage profile/size/checksum và authorized key; raw bytes được kiểm trước parse/hash/schema. `python-json-v1` chỉ còn cho nhánh local/v1. Inline v2 chỉ dùng local/test và vẫn phải giữ exact hash/binding.
 
-ArtifactStore v2 dùng S3 conditional create và read-back checksum; keys nằm dưới operation/visual reservation. Manifest v2 có exact bindings, necessity, template/version, renderer/config version, canonical hashes, required refs và bound G7/G8/G9 reports. Event completed có `manifestRef` tới immutable JSON; `outputRef` chỉ trỏ SVG. Source `.tex` và audit là artifacts riêng. Terminal outcome được lưu theo operation trước khi publish broker; retry/restart gửi nguyên event đã lưu. Same reservation với request khác bị conflict. Storage phải dùng cùng bucket/profile Backend tại deployment.
+ArtifactStore v2 dùng S3 conditional create và read-back checksum; keys nằm dưới operation/visual reservation. Manifest v2 có exact bindings, necessity, template/version, renderer/config version, canonical hashes, required refs và bound G7/G8/G9 reports. Event completed có `manifestRef` tới immutable JSON; `outputRef` chỉ trỏ SVG. Audit là artifact riêng. Terminal outcome được lưu theo operation trước khi publish broker; retry/restart gửi nguyên event đã lưu. Same reservation với request khác bị conflict. Storage phải dùng cùng bucket/profile Backend tại deployment.
 
-Renderer v2 có Docker image riêng từ `tools/stem-tex`: trusted TikZ template vẽ **tam giác vuông trong phạm vi kiểm thử hiện tại** (điểm, cạnh, góc vuông), dvisvgm xuất SVG. Converter đọc geometry thực tế từ compiler paths. Plain labels của slice đi qua restricted SVG specials; font Latin Modern đóng gói, checksum pinned. G7–G9 kiểm actual SVG closed subset, tọa độ geometry/labels, màu đen và leakage. Chưa hỗ trợ arbitrary math labels hoặc templates graph/table/solid; registry/acceptance từng template vẫn bắt buộc. Worker phải có image theo immutable ID `sha256:...` và Docker daemon; thiếu image/daemon trả typed render failure.
+Renderer là `NativeSvgRenderer` viết bằng Python, chạy ngay trong worker, không cần Docker image hay TeX. Font Latin Modern được nhúng với checksum ghim. G7–G9 kiểm SVG thực tế trong tập con đóng: tọa độ geometry/nhãn, màu đen và việc lộ đáp án. Registry và acceptance của từng template vẫn bắt buộc; lỗi render trả typed render failure.
 
 Local evidence: real TeX container, local MinIO conditional writes/replay, RabbitMQ delivery/exact terminal resend, Python golden/profile negative cases, altered SVG negative cases, và C# harness deserialize DTO Backend thực tế + verify hashes/manifest/artifacts. Commands:
 
@@ -1154,14 +1155,50 @@ Definition of Done: contracts/version agreement, full required obligation eviden
 | ADR-01 | Registry IDs/legacy mapping, event/request schema migration | M0/integration |
 | ADR-02 | Hash normalization, unit/numeric equivalence/tolerances | M0/domain acceptance |
 | ADR-03 | Backend version reservation/CAS, idempotency/event identity | M0/M6 |
-| ADR-04 | Đã chọn TikZ → renderer → SVG duy nhất; còn chốt engine/packages/fonts, compiler/style profile và conversion nội bộ | M2 |
+| ADR-04 | Đã chọn native SVG (Python) → SVG duy nhất; bỏ TikZ/LaTeX | M2 |
 | ADR-05 | Per-capability exposure matrix, audience boundaries | M3–M5 |
 | ADR-06 | Resource/global retry/deadline/isolation/storage commit | M1/M2/pilot |
 | ADR-07 | Shared Problem Data upstream migration, nếu được triển khai | Future architecture riêng |
 
-Tham khảo package capabilities: [PGFPlots](https://ctan.org/pkg/pgfplots), [tkz-tab](https://ctan.org/pkg/tkz-tab), [tikz-3dplot](https://ctan.org/pkg/tikz-3dplot). Các packages dựng hình không tự bảo đảm semantic correctness, visibility hoặc absence of answer leakage.
+Renderer dựng hình không tự bảo đảm semantic correctness, visibility hoặc absence of answer leakage; các điều này do G7–G9 và oracle kiểm.
 
 ---
+
+## 23. Đề nằm ngoài template, lỗi và AI sửa câu (2026-12-12)
+
+**Luồng tạo hình khi tạo bài tập.** Câu `visual_role = data` (figure-first) chạy policy REQUIRED; các câu khác chạy AUTO.
+AUTO chỉ tạo hình khi đề nhắc tới hình, hoặc khi đề là bài **dựng hình nhiều bước** (plane construction ≥ 2 bước:
+tiếp tuyến, đường cao, giao điểm...). Hình này là `optional`: giáo viên giữ hoặc bỏ. Câu hình đơn giản
+("tam giác vuông AB = 3, AC = 4, tính BC") vẫn chỉ có chữ. Giáo viên luôn có thể bấm "Tạo hình" (REQUIRED).
+
+**Thứ tự thử khi dựng một đề hình phẳng.**
+1. Template cố định (tam giác vuông, tam giác thường...).
+2. Ngữ pháp dựng hình `plane_construction_v1`. Ngữ pháp này hiểu thêm các cách viết hay gặp: "Từ điểm M ở ngoài (O; R) vẽ
+   hai tiếp tuyến MA, MB", "Cho (O; 5 cm)", "tam giác nhọn ABC", "Kẻ đường cao AH xuống BC, trung tuyến AM và đường
+   tròn ngoại tiếp", "Biết AB = 6 cm, AC = 8 cm" (bổ sung số liệu cho hình nền), hình thang cân có cạnh bên.
+   Mỗi bước phải dùng hết tên điểm và số liệu của câu đó; nếu không, cả đề là UNSUPPORTED (không vẽ thiếu).
+3. **AI chuẩn hoá đề** (`construction_rewriter.py`, bật bằng `STEM_VISUAL_LLM_REWRITE_ENABLED`). LLM chỉ diễn đạt lại
+   phần mô tả hình theo ngữ pháp ở bước 2; LLM không vẽ và không thấy lời giải. Bản viết lại chỉ được dùng khi qua
+   **guard**: không thêm tên điểm hay số liệu, không bỏ tên điểm hay số liệu của câu mô tả hình, và bộ giải chấp nhận
+   toàn bộ. Bản viết lại nằm trong `construction_text` (không serialize, không đổi snapshot hash). Câu hỏi gốc không đổi.
+   G9 vẫn đối chiếu số liệu với đề gốc.
+4. Template sơ đồ chung (đường tròn trơn, hình vuông...) chỉ được dùng khi không bỏ sót bước dựng hay điểm có tên.
+   Một vòng tròn trơn cho đề có A, B, C là hình thiếu, nên kết quả là UNSUPPORTED.
+
+**Lỗi.**
+| Tình huống | Kết quả AI | Backend / giáo viên |
+|---|---|---|
+| Không dựng được (ngoài phạm vi) | UNSUPPORTED (decided) | Xuất bản dạng chữ; câu mang dữ liệu trong hình thì chặn |
+| Dữ kiện mâu thuẫn, render hoặc verify lỗi | FAILED ở G3–G10 | Như trên: câu không mang dữ liệu trong hình vẫn xuất bản dạng chữ, không báo issue |
+| Snapshot không tin cậy (binding, deadline) | FAILED ở G0/G1 | Chặn xuất bản (toàn vẹn dữ liệu) |
+| Lỗi nội bộ của bộ giải | UNSUPPORTED (không retry hay dead-letter) | Như dòng 1 |
+| LLM lỗi, timeout, hoặc guard từ chối | Bỏ qua bước 3, chạy như cũ | Không ảnh hưởng |
+
+**AI sửa câu hỏi.** `QuestionEditProposal.needsVisual` bật khi giáo viên yêu cầu hình ("thêm/vẽ/kèm hình minh họa")
+hoặc khi câu sau khi sửa dựa vào hình. Cờ này do LLM đặt, và một luật tất định làm lưới dự phòng. Backend lưu cờ
+vào kết quả sửa và trả trong DTO. Frontend hiện thông báo trong bản đề xuất. Sau khi giáo viên "Áp dụng" và câu đã
+lưu, frontend tự tạo hình cho phiên bản mới. Nếu việc này sẽ thay một hình đang có, hoặc câu cần xác nhận lại,
+frontend mở hộp thoại xác nhận như khi bấm "Tạo hình".
 
 ## Appendix A. Existing triangle contract
 Preserved from former section 15.11. Legacy section references below identify the source contract; shared current rules in sections 2-18 remain applicable. This appendix does not extend triangle support to other capabilities.

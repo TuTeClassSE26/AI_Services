@@ -10,6 +10,7 @@ from app.schemas.essay_grading import (
     ErrorVerificationStatus,
     EssayGradingResult,
     ExtractedStudentStep,
+    MathErrorCategory,
     ReviewRiskLevel,
     StepError,
     StepEvaluation,
@@ -126,16 +127,149 @@ def _reconcile_decisions(
 
     repaired: list[LLMStepDecision] = []
     for order in orders:
-        decision = unique.get(order)
-        if decision is None:
-            decision = LLMStepDecision(
-                checkpoint_step_order=order,
-                status=StepEvaluationStatus.AMBIGUOUS,
-                feedback="AI không đánh giá được mốc này; giáo viên cần kiểm tra lại.",
-                confidence=0.0,
-            )
+        found = unique.get(order)
+        decision = found if found is not None else LLMStepDecision(
+            checkpoint_step_order=order,
+            status=StepEvaluationStatus.AMBIGUOUS,
+            feedback="AI không đánh giá được mốc này; giáo viên cần kiểm tra lại.",
+            confidence=0.0,
+        )
         repaired.append(decision)
     return repaired
+
+
+_PARTIAL_CREDIT_RATIO = 0.5
+
+
+def _is_clean_multiple(value: float, unit: float) -> bool:
+    """Return True when value is an exact integer multiple of unit."""
+    if value <= 0 or unit <= 0:
+        return False
+    units = value / unit
+    return abs(units - round(units)) <= 1e-6
+
+
+def _pick_score_unit(max_possible_score: float, step_count: int) -> float:
+    """Choose the cleanest scoring increment that fits max_possible_score and step_count."""
+    if max_possible_score <= 0 or step_count <= 0:
+        return 0.01
+    for unit in (0.25, 0.1):
+        units = max_possible_score / unit
+        rounded_units = round(units)
+        if abs(units - rounded_units) <= 1e-6 and rounded_units >= step_count:
+            return unit
+    return 0.01
+
+
+def _allocate_scores_by_weights(
+    weights: list[float],
+    max_possible_score: float,
+) -> list[float]:
+    """Distribute max_possible_score across steps using adaptive clean units and Largest Remainder."""
+    step_count = len(weights)
+    if step_count == 0:
+        return []
+    if max_possible_score <= 0:
+        return [0.0] * step_count
+
+    positive_indices = [idx for idx, w in enumerate(weights) if w > 0]
+    if not positive_indices:
+        positive_indices = list(range(step_count))
+        active_weights = [1.0] * step_count
+    else:
+        active_weights = [weights[idx] for idx in positive_indices]
+
+    active_count = len(active_weights)
+    total_weight = sum(active_weights)
+
+    # Preserve exact 2-decimal proportional splits (e.g. weights 2:5:3 on 1.0 -> 0.2, 0.5, 0.3)
+    # without distorting them to a coarser grid.
+    raw_scores = [max_possible_score * (w / total_weight) for w in active_weights]
+    if all(abs(val * 100 - round(val * 100)) <= 1e-6 for val in raw_scores):
+        exact_two_dec = [round(val, 2) for val in raw_scores]
+        if abs(sum(exact_two_dec) - max_possible_score) <= 1e-6:
+            result = [0.0] * step_count
+            for pos, score in zip(positive_indices, exact_two_dec, strict=True):
+                result[pos] = score
+            return result
+
+    unit = _pick_score_unit(max_possible_score, active_count)
+    total_units = round(max_possible_score / unit)
+
+    if total_units <= 0:
+        return [0.0] * step_count
+
+    exact_units = [total_units * (w / total_weight) for w in active_weights]
+    allocated = [int(val) for val in exact_units]
+    remainder = total_units - sum(allocated)
+
+    if remainder > 0:
+        order = sorted(
+            range(active_count),
+            key=lambda idx: (-(exact_units[idx] - allocated[idx]), -active_weights[idx], idx),
+        )
+        for idx in order[:remainder]:
+            allocated[idx] += 1
+
+    # Ensure every active step gets at least 1 unit when total_units can cover all active steps.
+    if total_units >= active_count:
+        for idx in range(active_count):
+            if allocated[idx] == 0:
+                donor = max(range(active_count), key=lambda i: (allocated[i], -i))
+                if allocated[donor] > 1:
+                    allocated[donor] -= 1
+                    allocated[idx] += 1
+
+    active_scores = [round(units * unit, 2) for units in allocated]
+    diff = round(max_possible_score - sum(active_scores), 2)
+    if abs(diff) > 1e-4:
+        adjust_idx = (
+            active_count - 1
+            if active_scores[-1] + diff >= 0.0
+            else max(range(active_count), key=lambda i: active_scores[i])
+        )
+        active_scores[adjust_idx] = round(max(0.0, active_scores[adjust_idx] + diff), 2)
+
+    result = [0.0] * step_count
+    for pos, score in zip(positive_indices, active_scores, strict=True):
+        result[pos] = score
+    return result
+
+
+def _calculate_step_award(
+    step_max_score: float,
+    status: StepEvaluationStatus,
+) -> float:
+    """Compute deterministic step awarded score solely from status and step_max_score.
+
+    AI only classifies each checkpoint's pedagogical status; all score math lives here.
+    """
+    if step_max_score <= 0:
+        return 0.0
+    if status in (
+        StepEvaluationStatus.CORRECT,
+        StepEvaluationStatus.CONSEQUENTIAL_ERROR,
+    ):
+        return round(step_max_score, 2)
+    if status != StepEvaluationStatus.PARTIAL_CORRECT:
+        return 0.0
+
+    # Atomic small steps (<= 0.25 points) are scored binary (0 or full) to avoid noisy 0.06/0.12 awards.
+    if step_max_score <= 0.25 + 1e-6:
+        return 0.0
+
+    raw_award = step_max_score * _PARTIAL_CREDIT_RATIO
+    if step_max_score >= 0.5 and _is_clean_multiple(step_max_score, 0.25):
+        quarter_units = int(raw_award / 0.25 + 1e-9)
+        snapped = max(0.25, min(step_max_score - 0.25, quarter_units * 0.25))
+        return round(snapped, 2)
+
+    if step_max_score < 0.02:
+        return 0.0
+    # Conservative 2-decimal floor so partial credit on fractional steps never exceeds 50%.
+    cents = int(raw_award * 100 + 1e-9)
+    clamped = max(0.01, min(round(step_max_score - 0.01, 2), cents / 100.0))
+    return round(clamped, 2)
 
 
 class StepAlignmentService:
@@ -158,39 +292,29 @@ class StepAlignmentService:
         if not checkpoints:
             return []
 
-        total_steps = len(checkpoints)
-        step_scores: list[float] = []
-
         has_custom_scores = any(cp.max_score > 0.0 for cp in checkpoints)
-        has_custom_weights = any(cp.relative_weight is not None for cp in checkpoints)
+        has_custom_weights = any(
+            cp.relative_weight is not None and cp.relative_weight > 0.0
+            for cp in checkpoints
+        )
 
         if has_custom_scores:
             checkpoint_sum = sum(cp.max_score for cp in checkpoints)
-            if checkpoint_sum > 0:
-                scale_factor = max_possible_score / checkpoint_sum
-                step_scores = [
-                    round(cp.max_score * scale_factor, 2) for cp in checkpoints
-                ]
-            else:
-                equal_score = round(max_possible_score / total_steps, 2)
-                step_scores = [equal_score] * total_steps
-        elif has_custom_weights:
-            for cp in checkpoints:
-                weight = (
-                    cp.relative_weight
-                    if cp.relative_weight is not None
-                    else (1.0 / total_steps)
-                )
-                step_scores.append(round(max_possible_score * weight, 2))
-        else:
-            equal_score = round(max_possible_score / total_steps, 2)
-            step_scores = [equal_score] * total_steps
+            if checkpoint_sum > 0 and abs(checkpoint_sum - max_possible_score) <= 1e-4:
+                return [round(cp.max_score, 2) for cp in checkpoints]
+            weights = [max(0.0, cp.max_score) for cp in checkpoints]
+            return _allocate_scores_by_weights(weights, max_possible_score)
 
-        diff = max_possible_score - sum(step_scores)
-        if step_scores and abs(diff) > 1e-4:
-            step_scores[-1] = round(step_scores[-1] + diff, 2)
+        if has_custom_weights:
+            weights = [
+                cp.relative_weight
+                if cp.relative_weight is not None and cp.relative_weight > 0.0
+                else 1.0
+                for cp in checkpoints
+            ]
+            return _allocate_scores_by_weights(weights, max_possible_score)
 
-        return step_scores
+        return _allocate_scores_by_weights([1.0] * len(checkpoints), max_possible_score)
 
     async def evaluate_steps_tiered(
         self,
@@ -200,6 +324,8 @@ class StepAlignmentService:
         max_possible_score: float,
         submission_id: str = "SUB_DEMO",
         question_id: str = "Q_DEMO",
+        subject: str | None = None,
+        grade: int | None = None,
     ) -> EssayGradingResult:
         """Always route essay grading to Tier 2 LLM Adjudicator for deep pedagogical and mathematical logic reasoning."""
         if self._adjudicator:
@@ -215,6 +341,8 @@ class StepAlignmentService:
                 max_possible_score=max_possible_score,
                 submission_id=submission_id,
                 question_id=question_id,
+                subject=subject,
+                grade=grade,
             )
 
         raise GradingConfigurationError(
@@ -229,26 +357,36 @@ class StepAlignmentService:
         max_possible_score: float,
         submission_id: str = "SUB_DEMO",
         question_id: str = "Q_DEMO",
+        subject: str | None = None,
+        grade: int | None = None,
     ) -> EssayGradingResult:
         """Deep pedagogical evaluation using LLM Adjudicator with dynamic score scaling."""
         if not self._adjudicator:
             raise GradingConfigurationError("LLMAdjudicator is not configured.")
 
-        checkpoints = reference_method.checkpoints or []
-        step_max_scores = self.calculate_step_max_scores(
-            checkpoints, max_possible_score
-        )
+        for method in [reference_method, *reference_method.alternative_methods]:
+            method_orders = [cp.step_order for cp in method.checkpoints or []]
+            if len(set(method_orders)) != len(method_orders):
+                raise GradingValidationError("Rubric checkpoint orders must be unique")
 
         llm_response: LLMAdjudicationResponse = await self._adjudicator.adjudicate(
             raw_problem=raw_problem,
             student_steps=student_steps,
             method=reference_method,
+            subject=subject,
+            grade=grade,
+        )
+
+        # With several accepted methods the adjudicator grades against the one the student used;
+        # its checkpoints (scored on the whole question) are what the student is scored on.
+        graded_method = _graded_method(reference_method, llm_response)
+        checkpoints = graded_method.checkpoints or []
+        step_max_scores = self.calculate_step_max_scores(
+            checkpoints, max_possible_score
         )
 
         # The adjudicator classifies checkpoints; scoring remains deterministic here.
         orders = [cp.step_order for cp in checkpoints]
-        if len(set(orders)) != len(orders):
-            raise GradingValidationError("Rubric checkpoint orders must be unique")
 
         def _decisions_cover_rubric(response: LLMAdjudicationResponse) -> bool:
             returned = [d.checkpoint_step_order for d in response.decisions]
@@ -270,7 +408,17 @@ class StepAlignmentService:
                 raw_problem=raw_problem,
                 student_steps=student_steps,
                 method=reference_method,
+                subject=subject,
+                grade=grade,
             )
+            retried_method = _graded_method(reference_method, llm_response)
+            if retried_method is not graded_method:
+                graded_method = retried_method
+                checkpoints = graded_method.checkpoints or []
+                step_max_scores = self.calculate_step_max_scores(
+                    checkpoints, max_possible_score
+                )
+                orders = [cp.step_order for cp in checkpoints]
             if not llm_response.is_valid_alternative_solution and not (
                 _decisions_cover_rubric(llm_response)
             ):
@@ -299,6 +447,7 @@ class StepAlignmentService:
         step_evaluations: list[StepEvaluation] = []
         first_error_seen = False
         uncertain = False
+        partial_needs_review = False
         alternative = llm_response.is_valid_alternative_solution
         for idx, cp in enumerate([] if alternative else checkpoints):
             decision = decisions[cp.step_order]
@@ -308,7 +457,23 @@ class StepAlignmentService:
                 StepEvaluationStatus.CORRECT,
                 StepEvaluationStatus.CONSEQUENTIAL_ERROR,
             )
-            deduction = step_max_scores[idx] if penalized else 0.0
+            awarded_score = _calculate_step_award(
+                step_max_scores[idx],
+                status,
+            )
+            if status == StepEvaluationStatus.PARTIAL_CORRECT and awarded_score <= 0.0:
+                has_calc_error = any(
+                    err.category == MathErrorCategory.CALCULATION_ERROR
+                    for err in (decision.errors or [])
+                )
+                status = (
+                    StepEvaluationStatus.CALCULATION_ERROR
+                    if has_calc_error
+                    else StepEvaluationStatus.LOGIC_ERROR
+                )
+            deduction = round(max(0.0, step_max_scores[idx] - awarded_score), 2)
+            if 0.0 < awarded_score < step_max_scores[idx] and decision.confidence < 0.85:
+                partial_needs_review = True
             first_error = penalized and not first_error_seen
             first_error_seen = first_error_seen or penalized
             uncertain = (
@@ -325,8 +490,8 @@ class StepAlignmentService:
                     step_index=idx + 1,
                     step_name=cp.name,
                     matched_key_step_id=f"checkpoint_{cp.step_order}",
-                    matched_method_id=reference_method.method_id,
-                    awarded_score=round(step_max_scores[idx] - deduction, 2),
+                    matched_method_id=graded_method.method_id,
+                    awarded_score=awarded_score,
                     max_score=step_max_scores[idx],
                     status=status,
                     is_first_meaningful_error=first_error,
@@ -408,6 +573,11 @@ class StepAlignmentService:
                 "Các bước trước đều đúng nhưng bước cuối bị trừ điểm; "
                 "cần kiểm tra lại đáp số trong barem trước khi duyệt."
             )
+        elif partial_needs_review:
+            risk_level = ReviewRiskLevel.MEDIUM_RISK_REVIEW_RECOMMENDED
+            review_reasons.append(
+                "Có mốc được AI chấm điểm một phần; giáo viên nên kiểm tra nhanh trước khi duyệt."
+            )
 
         return EssayGradingResult(
             submission_id=submission_id,
@@ -417,13 +587,13 @@ class StepAlignmentService:
             detected_method_id=(
                 None
                 if alternative or not llm_response.overall_method_matched
-                else reference_method.method_id
+                else graded_method.method_id
             ),
             detected_method_name=(
                 llm_response.alternative_solution_explanation
                 if alternative
                 else (
-                    reference_method.method_name
+                    graded_method.method_name
                     if llm_response.overall_method_matched
                     else None
                 )
@@ -441,6 +611,18 @@ class StepAlignmentService:
             tier1_fully_resolved=False,
             llm_adjudication_used=True,
         )
+
+
+def _graded_method(
+    reference_method: SolutionMethod, response: LLMAdjudicationResponse
+) -> SolutionMethod:
+    """The accepted method the adjudicator graded against; the primary one when it named none it knows."""
+    wanted = (response.matched_method_id or "").strip().casefold()
+    if wanted:
+        for method in reference_method.alternative_methods:
+            if method.method_id.strip().casefold() == wanted and method.checkpoints:
+                return method
+    return reference_method
 
 
 def _only_final_step_marked_wrong(step_evaluations: list[StepEvaluation]) -> bool:

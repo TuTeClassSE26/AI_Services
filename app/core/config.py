@@ -131,8 +131,8 @@ class Settings(BaseSettings):
     essay_eval_severe_overgrading_max: float = Field(default=0.03, ge=0.0, le=1.0)
     essay_eval_severe_undergrading_max: float = Field(default=0.03, ge=0.0, le=1.0)
 
-    # RAG Direct Reuse Threshold (Bypass LLM call if high similarity)
-    rag_rubric_bypass_similarity_threshold: float = Field(default=0.80, ge=0.0, le=1.0)
+    # RAG Direct Reuse Threshold (Bypass LLM call only on near-exact match)
+    rag_rubric_bypass_similarity_threshold: float = Field(default=0.95, ge=0.0, le=1.0)
     use_openai_batch_for_rubrics: bool = Field(
         default=True,
         description="When true, use 50% discounted OpenAI Batch API for batch rubric generation",
@@ -166,12 +166,13 @@ class Settings(BaseSettings):
     )
     rabbitmq_visual_generate_queue: str = "ai.visual-generate.v1"
     stem_visual_v2_enabled: bool = True
+    # Let an LLM restate unfamiliar plane-geometry texts in the construction grammar
+    # (guarded: no new points or numbers; the deterministic solver still draws).
+    stem_visual_llm_rewrite_enabled: bool = True
     stem_visual_storage_profile: str = "stem-private-v1"
     stem_visual_renderer_image: str = ""
     stem_visual_renderer_version: str = "1"
     stem_visual_config_version: str = "1"
-    stem_visual_prefer_native: bool = True
-    stem_visual_force_native: bool = False
     rabbitmq_visual_generate_retry_queue: str = "ai.visual-generate.retry.v1"
 
     model_config = SettingsConfigDict(

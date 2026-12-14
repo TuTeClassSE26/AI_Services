@@ -84,9 +84,11 @@ Mỗi `topic` được bỏ dấu rồi so với các luật (nên "tọa độ"
 | parabol, hàm số bậc hai | `function_graph` |
 | giải tam giác, hệ thức lượng, định lí sin/côsin | `general_triangle` |
 
+Luật **bắt buộc** cho hình học phẳng lớp 8–10 (xét sau các luật trên, nhóm `plane_geometry`): tiếp tuyến, góc nội tiếp, tứ giác nội tiếp, đường tròn (trừ đường tròn lượng giác, phương trình đường tròn), hệ thức lượng/tỉ số lượng giác trong tam giác vuông, đồng dạng, Thales, Pythagore, đường trung bình, hình bình hành/chữ nhật/thoi/vuông/thang, trực tâm, đường cao. Bài Oxy/Oxyz, tọa độ và hình không gian bị loại khỏi nhóm này.
+
 Nếu `topic` khớp một luật tuỳ chọn và có cụm kiểu "dựa vào / quan sát / nhìn vào / đọc / chỉ ra … hình / đồ thị / bảng", slot được nâng lên mức bắt buộc.
 
-**Không cần hình (`none`)**: các trường hợp còn lại, ví dụ "quy tắc", "công thức", "giải phương trình", "tam giác đồng dạng", và bài Oxyz (chưa có mẫu vẽ không gian — không dùng Oxy 2D).
+**Không cần hình (`none`)**: các trường hợp còn lại, ví dụ "quy tắc", "công thức", "giải phương trình", và bài Oxyz (chưa có mẫu vẽ không gian — không dùng Oxy 2D).
 
 ### 4.3. Hạn mức theo số câu
 
@@ -145,6 +147,17 @@ Mẫu `number_line_v1` hiện nhận tối đa bốn khoảng/đoạn hữu hạ
 
 Mẫu `venn_cardinality_v1` nhận **hai tập** với đủ bốn số liệu `|U|`, `|A|`, `|B|`, `|A∩B|` nhất quán, hoặc cách diễn đạt số học sinh tương ứng. Hình chỉ ghi các số liệu đã cho ở hàng chú giải; không điền số từng vùng hay tô sẵn đáp án. Chưa hỗ trợ ba tập có lực lượng, dữ kiện thiếu/mâu thuẫn hoặc biểu thức lực lượng tổng quát.
 | `general_triangle` | `math.geometry2d` | Cho tam giác ABC có AB = 5 cm, AC = 7 cm và góc A = 60 độ. |
+| `plane_geometry` | `math.plane_construction`, `math.geometry2d` | Cho đường tròn (O; 5 cm) và điểm A nằm ngoài đường tròn sao cho OA = 13 cm. Kẻ các tiếp tuyến AB, AC với (O) (B, C là các tiếp điểm). Gọi H là giao điểm của OA và BC. |
+
+### 5.1. Mẫu dựng hình phẳng (`plane_construction_v1`)
+
+Mẫu này đọc đề hình lớp 9 theo câu chữ sách giáo khoa và dựng hình từng bước như GeoGebra (`templates/plane_construction.py`). Các câu được hỗ trợ gồm: tam giác (cạnh/góc, vuông, cân, đều, nội tiếp (O; R)); tứ giác đặc biệt (cả nội tiếp); đường tròn, nửa đường tròn, đường kính, dây; điểm nằm ngoài, điểm trên cung, trên đoạn, trên tia/tia đối; trung điểm; đường cao/trung tuyến/phân giác; hình chiếu; tiếp tuyến từ điểm ngoài và tại tiếp điểm; cát tuyến; đường qua một điểm song song/vuông góc; trực tâm, trọng tâm, tâm đường tròn ngoại/nội tiếp; giao điểm và nối điểm. Câu yêu cầu ("Chứng minh…", "Tính…") được bỏ qua khi dựng.
+
+- Câu dựng nào không đọc được thì cả đề bị từ chối (`UNSUPPORTED_SENTENCE`), để không có bước nào bị bỏ sót trên hình.
+- Khi đề không cho đủ số đo (ví dụ R chữ, điểm tuỳ ý trên cung), hình là bản phác hợp lý. Các điểm phụ thuộc vào lựa chọn tự do được đánh dấu và không đưa vào số đo chính xác.
+- Khi viết câu figure-first, `figure_measurements` đưa số đo chính xác của phần hình xác định (độ dài, góc; tính theo R nếu đề dùng R) cho người viết đề và người duyệt, để đáp án câu khó tính đúng.
+- Một hình cơ bản không có số liệu ("Cho tam giác ABC vuông tại A.") không được nhận. Phán quyết INVALID của mẫu cố định (thiếu đơn vị, dữ kiện mâu thuẫn) vẫn giữ nguyên, trừ khi đề có thêm ít nhất một bước dựng.
+- Backend phải có `plane_construction_v1` trong `StemVisual:AcceptedTemplates`.
 
 Pytest `test_family_examples_parse_to_their_template` đảm bảo mọi câu ví dụ đều được extractor đọc ra đúng domain của nhóm.
 

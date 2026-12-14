@@ -83,6 +83,7 @@ class StepEvaluationStatus(StrEnum):
     """Step correctness evaluation classification."""
 
     CORRECT = "CORRECT"
+    PARTIAL_CORRECT = "PARTIAL_CORRECT"
     CALCULATION_ERROR = "CALCULATION_ERROR"
     LOGIC_ERROR = "LOGIC_ERROR"
     CONSEQUENTIAL_ERROR = "CONSEQUENTIAL_ERROR"
@@ -381,12 +382,12 @@ class LessonContext(APIModel):
         validation_alias=AliasChoices("subject", "subject_name", "subjectName"),
         description="Môn học",
     )
-    grade: int = Field(
-        default=10,
+    grade: int | None = Field(
+        default=None,
         validation_alias=AliasChoices(
             "grade", "grade_level", "gradeLevel", "grade_number"
         ),
-        description="Khối lớp",
+        description="Khối lớp; None khi chưa rõ (không mặc định lớp 10)",
     )
 
 
@@ -581,7 +582,7 @@ class EssayGradingRequested(BaseJobMessage):
         min_length=1,
     )
     subject: str = Field(default="Toán", min_length=1)
-    grade: int | None = Field(default=10, ge=1, le=12)
+    grade: int | None = Field(default=None, ge=1, le=12)
     max_possible_score: float = Field(
         default=1.0,
         validation_alias=AliasChoices(
@@ -762,7 +763,7 @@ class SubmissionGradingRequested(BaseJobMessage):
         validation_alias=AliasChoices("assignment_id", "assignmentId"),
     )
     subject: str = Field(default="Toán", min_length=1)
-    grade: int | None = Field(default=10, ge=1, le=12)
+    grade: int | None = Field(default=None, ge=1, le=12)
     topic: str | None = None
     lesson_context: LessonContext | None = Field(
         default=None,
@@ -791,6 +792,14 @@ class QuestionGradingDetail(APIModel):
     step_evaluations: list[dict[str, Any]] = Field(default_factory=list)
 
 
+class QuestionGradingFailure(APIModel):
+    """A question that could not be graded while the rest of the submission succeeded."""
+
+    question_id: UUID
+    error_code: str = Field(default="AI_GRADING_FAILED")
+    error_message: str = Field(default="")
+
+
 class SubmissionGradingCompleted(APIModel):
     """Event published when an entire student submission (all N questions) finishes grading."""
 
@@ -802,6 +811,7 @@ class SubmissionGradingCompleted(APIModel):
     total_score: float = Field(default=0.0)
     total_max_score: float = Field(default=0.0)
     graded_questions: list[QuestionGradingDetail] = Field(default_factory=list)
+    failed_questions: list[QuestionGradingFailure] = Field(default_factory=list)
     overall_feedback: str | None = None
     occurred_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
@@ -875,6 +885,11 @@ class BatchRubricGenerationRequested(JobMessageEnvelope):
     """Command payload received from RabbitMQ when C# Backend publishes a batch rubric generation job."""
 
     job_type: JobType = JobType.ESSAY_GRADING
+    owner_teacher_id: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("owner_teacher_id", "ownerTeacherId", "teacher_id", "teacherId"),
+        description="Giáo viên yêu cầu tạo barem (phạm vi RAG)",
+    )
     batch_job_id: str = Field(
         ...,
         validation_alias=AliasChoices(
@@ -911,6 +926,14 @@ class BatchRubricGenerationRequested(JobMessageEnvelope):
             "lesson_context", "lessonContext", "session_info", "sessionInfo"
         ),
     )
+    total_score: float | None = Field(
+        default=None,
+        gt=0.0,
+        validation_alias=AliasChoices(
+            "total_score", "totalScore", "assignment_total_score", "assignmentTotalScore"
+        ),
+        description="Tổng điểm cả bài/đề, để ước lượng tỷ trọng từng câu (None khi chưa rõ)",
+    )
     questions: list[BatchRubricQuestionItem] = Field(..., min_length=1)
 
 
@@ -925,6 +948,8 @@ class BatchRubricGenerationCompleted(APIModel):
     total_count: int
     success_count: int
     rubrics: list[dict[str, Any]] = Field(default_factory=list)
+    # Questions whose rubric could not be generated while the others succeeded.
+    failed_questions: list[dict[str, Any]] = Field(default_factory=list)
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
 

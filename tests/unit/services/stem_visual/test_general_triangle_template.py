@@ -107,20 +107,19 @@ async def test_general_triangle_pipeline_execution():
     assert "120°" in svg_str
     assert "?" in svg_str
 
-    # Test TikzSvgRenderer fallback and StrictTriangleSvgVerifier (G6-G9)
+    # Test NativeSvgRenderer and StrictTriangleSvgVerifier (G6-G9)
+    from app.services.stem_visual.native_svg_renderer import NativeSvgRenderer
     from app.services.stem_visual.strict_svg_verifier import StrictTriangleSvgVerifier
-    from app.services.stem_visual.tikz_renderer import TikzSvgRenderer
 
-    renderer = TikzSvgRenderer("sha256:" + "0" * 64)
-    tikz_res = renderer.render(spec)
-    assert tikz_res.is_successful is True
-    assert tikz_res.source_tex is None
-    assert tikz_res.renderer_engine == "native_svg"
+    renderer = NativeSvgRenderer()
+    rendered_res = renderer.render(spec)
+    assert rendered_res.is_successful is True
+    assert rendered_res.renderer_engine == "native_svg"
 
     # G7-G9 verification
     verifier = StrictTriangleSvgVerifier()
     reports = verifier.verify_output(
-        snapshot, result.problem_data, result.requirement, spec, tikz_res
+        snapshot, result.problem_data, result.requirement, spec, rendered_res
     )
     for report in reports:
         assert (
@@ -235,12 +234,12 @@ async def test_general_triangle_without_requested_unknown_renders_given_diagram(
         getattr(element, "label", None) != "?" for element in result.spec.elements
     )
     if kind == QuestionKind.TRUE_FALSE and "120" in stem:
+        from app.services.stem_visual.native_svg_renderer import NativeSvgRenderer
         from app.services.stem_visual.strict_svg_verifier import (
             StrictTriangleSvgVerifier,
         )
-        from app.services.stem_visual.tikz_renderer import TikzSvgRenderer
 
-        output = TikzSvgRenderer("sha256:" + "0" * 64).render(result.spec)
+        output = NativeSvgRenderer().render(result.spec)
         assert output.is_successful
         reports = StrictTriangleSvgVerifier().verify_output(
             snapshot, result.problem_data, result.requirement, result.spec, output

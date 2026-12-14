@@ -5,7 +5,7 @@ from uuid import UUID
 
 from pydantic import AliasChoices, Field, field_validator, model_validator
 
-from app.schemas.chunk import SolutionMethod
+from app.schemas.chunk import MAX_COMMON_PITFALLS, SolutionMethod
 from app.schemas.common import APIModel
 from app.schemas.essay_grading import (
     EssayGradingResult,
@@ -16,6 +16,16 @@ from app.services.essay_grading.rubric_generator import (
     GeneratedRubricResult,
     LLMRubricSynthesisOutput,
 )
+
+
+def _clean_common_pitfalls(value: Any) -> list[str]:
+    """Keep non-empty common student mistakes; tolerate a single string or junk."""
+    if isinstance(value, str):
+        value = [value]
+    if not isinstance(value, list):
+        return []
+    pitfalls = [str(p).strip() for p in value if isinstance(p, str) and p.strip()]
+    return pitfalls[:MAX_COMMON_PITFALLS]
 
 
 def validate_entity_uuid(value: str) -> str:
@@ -36,6 +46,14 @@ class GenerateRubricRequest(APIModel):
         ),
         description="ID of the essay question in C# Backend",
     )
+
+    @field_validator("question_id", mode="before")
+    @classmethod
+    def _coerce_null_question_id(cls, value: Any) -> str:
+        """Accept null or blank question_id from standalone BackEnd calls."""
+        if value is None or (isinstance(value, str) and not value.strip()):
+            return "custom_q"
+        return str(value)
     raw_problem: str = Field(
         ...,
         validation_alias=AliasChoices(
@@ -118,6 +136,19 @@ class GenerateRubricRequest(APIModel):
         ),
         description="Điểm tối đa của câu hỏi",
     )
+    total_score: float | None = Field(
+        default=None,
+        gt=0.0,
+        validation_alias=AliasChoices(
+            "total_score", "totalScore", "assignment_total_score", "assignmentTotalScore"
+        ),
+        description="Tổng điểm cả bài/đề, để ước lượng tỷ trọng của câu (None khi chưa rõ)",
+    )
+    owner_teacher_id: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("owner_teacher_id", "ownerTeacherId", "teacher_id", "teacherId"),
+        description="Giáo viên đang tạo barem: chỉ barem đã chốt của chính giáo viên này (và tri thức dùng chung) được dùng làm tham khảo RAG",
+    )
 
 
 class BatchGenerateRubricsRequest(APIModel):
@@ -133,6 +164,14 @@ class BatchGenerateRubricsRequest(APIModel):
         validation_alias=AliasChoices("job_id", "jobId"),
         description="Alias for import job ID",
     )
+    total_score: float | None = Field(
+        default=None,
+        gt=0.0,
+        validation_alias=AliasChoices(
+            "total_score", "totalScore", "assignment_total_score", "assignmentTotalScore"
+        ),
+        description="Tổng điểm cả bài/đề, để ước lượng tỷ trọng của câu (None khi chưa rõ)",
+    )
     questions: list[GenerateRubricRequest] = Field(
         ..., min_length=1, description="List of essay questions to generate rubrics for"
     )
@@ -142,6 +181,11 @@ class BatchGenerateRubricsRequest(APIModel):
             "lesson_context", "lessonContext", "session_info", "sessionInfo"
         ),
         description="Thông tin buổi học áp dụng chung cho cả đề thi",
+    )
+    owner_teacher_id: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("owner_teacher_id", "ownerTeacherId", "teacher_id", "teacherId"),
+        description="Giáo viên đang tạo barem: chỉ barem đã chốt của chính giáo viên này (và tri thức dùng chung) được dùng làm tham khảo RAG",
     )
 
 
@@ -210,6 +254,11 @@ class IngestOfficialRubricRequest(APIModel):
         default=True,
         validation_alias=AliasChoices("is_official", "isOfficial"),
         description="Xác nhận barem chuẩn chính thức",
+    )
+    owner_teacher_id: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("owner_teacher_id", "ownerTeacherId", "teacher_id", "teacherId"),
+        description="Giáo viên chốt barem; barem chỉ được dùng lại cho chính giáo viên này",
     )
     rubric: LLMRubricSynthesisOutput = Field(
         ...,
@@ -453,12 +502,28 @@ class SingleQuestionGradingRequest(APIModel):
     @field_validator("reference_method", mode="before")
     @classmethod
     def coerce_reference_method(cls, value: Any) -> Any:
-        """Coerce dictionary with checkpoints into SolutionMethod object."""
+        """Coerce the backend reference (primary method + its other accepted methods) into SolutionMethod."""
         if not value or not isinstance(value, dict):
             return value
+        method = cls._coerce_method(value)
+        raw_alternatives = value.get("alternative_methods", value.get("alternativeMethods")) or []
+        if isinstance(method, dict) and isinstance(raw_alternatives, list):
+            method = {
+                **method,
+                "alternative_methods": [
+                    {**cls._coerce_method(alt, normalize=True), "is_primary": False}
+                    for alt in raw_alternatives
+                    if isinstance(alt, dict)
+                ],
+            }
+        return method
+
+    @staticmethod
+    def _coerce_method(value: dict, normalize: bool = False) -> Any:
+        """Coerce one method dictionary with checkpoints into SolutionMethod fields."""
 
         # If it's already a valid SolutionMethod dict
-        if "method_id" in value and "checkpoints" in value:
+        if not normalize and "method_id" in value and "checkpoints" in value:
             return value
 
         # If passed from Backend as { checkpoints: [...] }
@@ -528,6 +593,9 @@ class SingleQuestionGradingRequest(APIModel):
             or ("Phương pháp chuẩn"),
             "is_primary": value.get("is_primary", value.get("isPrimary", False)),
             "checkpoints": checkpoints,
+            "common_pitfalls": _clean_common_pitfalls(
+                value.get("common_pitfalls", value.get("commonPitfalls"))
+            ),
         }
 
     lesson_context: LessonContext | None = Field(

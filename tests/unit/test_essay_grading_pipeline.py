@@ -245,3 +245,37 @@ def test_calculate_step_max_scores_custom_max_scores():
     )
 
     assert scores == [4.0, 6.0]
+
+
+@pytest.mark.asyncio
+async def test_batch_with_return_exceptions_isolates_failing_question():
+    import asyncio
+
+    pipeline = EssayGradingPipeline(AsyncMock(), AsyncMock(), AsyncMock())
+    steps = [ExtractedStudentStep(step_index=1, raw_text="x=2", confidence=1.0)]
+    inputs = [
+        EssayGradingInput("s", "q1", "Problem", steps),
+        EssayGradingInput("s", "q2", "Problem", steps),
+    ]
+    sentinel = object()
+
+    async def fake_grade(grading_input):
+        if grading_input.question_id == "q2":
+            raise TimeoutError("LLM timed out")
+        return sentinel
+
+    pipeline.grade_single_question = fake_grade  # type: ignore[method-assign]
+
+    outcomes = await pipeline.grade_submission_batch(inputs, return_exceptions=True)
+    assert outcomes[0] is sentinel
+    assert isinstance(outcomes[1], TimeoutError)
+
+    with pytest.raises(TimeoutError):
+        await pipeline.grade_submission_batch(inputs)
+
+    async def cancelled(_):
+        raise asyncio.CancelledError
+
+    pipeline.grade_single_question = cancelled  # type: ignore[method-assign]
+    with pytest.raises(asyncio.CancelledError):
+        await pipeline.grade_submission_batch(inputs, return_exceptions=True)

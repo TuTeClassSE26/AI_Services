@@ -1,5 +1,6 @@
 """Catalog regressions for typed G2/G3 routing and unit provenance."""
 
+import json
 import math
 from pathlib import Path
 
@@ -56,17 +57,14 @@ async def test_box_diagonal_and_primed_height_are_preserved():
         policy=VisualPolicy.REQUIRED,
     )
     assert result.status == VisualStatus.SPEC_GENERATED
-    lengths = {
-        constraint.target: (constraint.value, constraint.unit)
-        for constraint in result.problem_data.constraints
-        if constraint.type == "length"
-    }
-    assert lengths == {"AB": (3.0, ""), "BC": (4.0, ""), "AAp": (5.0, "")}
+    solid = json.loads(result.problem_data.figure_ir)["solid"]
+    assert {item["edge"]: item["value"] for item in solid["lengths"]} == {"AB": 3.0, "BC": 4.0, "AA'": 5.0}
+    assert solid["unit"] == "" and "AC" in solid["segments"]
     elements = {element.id: element for element in result.spec.elements}
-    assert elements["s_AAp"].label == "5"
-    assert elements["s_AC"].label == "?"
-    assert {elements["s_AC"].from_point, elements["s_AC"].to_point} == {"p_A", "p_C"}
-    assert elements["p_A"].x == elements["p_Ap"].x
+    labels = {element.text.strip() for element in result.spec.elements if element.id.startswith("lbl_dim")}
+    assert labels == {"3", "4", "5"}
+    assert "curve_seg_AC" in elements
+    assert elements["p_A"].x == pytest.approx(elements["p_Ap"].x, abs=0.02)
 
 
 @pytest.mark.asyncio

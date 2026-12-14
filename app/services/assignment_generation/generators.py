@@ -25,6 +25,7 @@ from app.schemas.assignment_generation import (
     TrueFalseBatchDraftWithSolution,
     TrueFalseDraft,
     TrueFalseDraftWithSolution,
+    VisualRole,
 )
 from app.services.assignment_generation.context_builder import GenerationContext
 
@@ -315,9 +316,48 @@ def _messages(
 def _figure_block(blueprint: QuestionBlueprint) -> str:
     if not blueprint.figure_source:
         return ""
+    if blueprint.visual_role == VisualRole.SCAFFOLD:
+        from app.services.assignment_generation.figure_first import (
+            ILLUSTRATION_RULES,
+            SCAFFOLD_RULES,
+            figure_measurements,
+            is_plane_construction,
+        )
+
+        if not is_plane_construction(blueprint.figure_source):
+            return (
+                f"Dữ kiện của hình minh họa: {blueprint.figure_source}\n{ILLUSTRATION_RULES}"
+            )
+
+        measurements = figure_measurements(blueprint.figure_source)
+        return (
+            f"Cấu hình hình vẽ (các câu dựng): {blueprint.figure_source}\n"
+            f"{SCAFFOLD_RULES}"
+            + (
+                f"- Số đo chính xác của hình (để tính đúng đáp án ý c): {measurements}\n"
+                if measurements
+                else ""
+            )
+        )
+    geometry = ""
+    if blueprint.visual_family in ("plane_geometry", "general_triangle"):
+        from app.services.assignment_generation.figure_first import figure_measurements
+
+        measurements = figure_measurements(blueprint.figure_source)
+        geometry = (
+            "- Đây là hình học phẳng: đề có thể nêu quan hệ bằng lời (tiếp tuyến, vuông góc, "
+            "nội tiếp, trung điểm...) nhưng mọi số đo phải để học sinh đọc trên hình, ví dụ "
+            "'Cho hình vẽ bên (độ dài tính theo cm)'.\n"
+        )
+        if measurements:
+            geometry += (
+                "- Số đo chính xác của hình (chỉ để bạn tính đáp án; không chép vào đề, phương án "
+                f"hay lời giải nếu không suy ra được từ hình): {measurements}\n"
+            )
     return (
         "Câu này đi kèm một hình vẽ. Học sinh chỉ nhìn thấy hình, không thấy đoạn dữ kiện sau:\n"
         f"Dữ kiện của hình: {blueprint.figure_source}\n"
+        f"{geometry}"
         "- Đề bài phải yêu cầu học sinh đọc dữ kiện từ hình, ví dụ "
         "'Cho hàm số y = f(x) có bảng biến thiên như hình bên' hoặc 'Quan sát hình vẽ bên'.\n"
         "- Không chép công thức, hệ số, tọa độ, độ dài, khoảng hay bất phương trình của hình "

@@ -6,6 +6,7 @@ pipeline's gate identifiers, which also use G-prefixed numbers.
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from enum import StrEnum
 
@@ -53,19 +54,22 @@ FAMILIES = (
 def classify_visual(data: ProblemData) -> tuple[VisualFamily, ...]:
     """Classify an extracted visual by semantic content, allowing overlap."""
     domain = data.domain
-    if domain == "math.coordinate_space":
-        return (VisualFamily.G10,)
-    if domain in (
-        "math.spatial_relations",
-        "math.tetrahedron_section",
-        "math.arbitrary_section",
-    ):
+    if domain == "math.figure_ir":
+        if data.schematic_kind == "oxy" and data.figure_ir:
+            oxy = json.loads(data.figure_ir).get("oxy", {})
+            # Vectors in a plane figure are the vector chapter; without axes they are geometry.
+            if oxy.get("vectors"):
+                return (VisualFamily.G2, VisualFamily.G3) if oxy.get("axes", True) else (VisualFamily.G2,)
+        return {
+            "round": (VisualFamily.G8,),
+            "solid": (VisualFamily.G9, VisualFamily.G8),
+            "oxy": (VisualFamily.G3,),
+            "oxyz": (VisualFamily.G10,),
+            "graph": (VisualFamily.G5, VisualFamily.G6),
+        }.get(data.schematic_kind or "", ())
+    if domain == "math.arbitrary_section":
         return (VisualFamily.G9, VisualFamily.G8)
-    if (
-        domain == "math.solid_geometry"
-        or domain == "math.round_schematic"
-        and (data.schematic_kind in ("cylinder", "cone", "sphere"))
-    ):
+    if domain == "math.round_schematic" and data.schematic_kind == "sphere":
         return (VisualFamily.G8,)
     if domain == "math.round_schematic" and data.schematic_kind in (
         "unit_circle",
@@ -88,7 +92,6 @@ def classify_visual(data: ProblemData) -> tuple[VisualFamily, ...]:
     ):
         return (VisualFamily.G7,)
     if domain in (
-        "math.coordinate_plane",
         "math.conic",
         "math.transformed_conic",
         "math.line_circle",
@@ -96,8 +99,8 @@ def classify_visual(data: ProblemData) -> tuple[VisualFamily, ...]:
         "math.linear_system",
     ):
         return (VisualFamily.G3,)
-    if domain == "math.vector_coordinate":
-        return (VisualFamily.G2, VisualFamily.G3)
+    if domain == "math.plane_construction":
+        return (VisualFamily.G1, VisualFamily.G2)
     if (
         domain == "math.round_schematic"
         and data.schematic_kind == "ferris_wheel_motion"

@@ -3,7 +3,7 @@
 import asyncio
 import logging
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Literal, overload
 
 from pydantic import ValidationError
 
@@ -41,7 +41,7 @@ class EssayGradingInput:
     ) = None
     lesson_context: LessonContext | None = None
     subject: str = "Toán"
-    grade: int = 10
+    grade: int | None = None
     topic: str | None = None
 
 
@@ -141,6 +141,13 @@ class EssayGradingPipeline:
                 )
             )
             ref_method = generated_rubric.solution_method
+            if generated_rubric.common_pitfalls and not ref_method.common_pitfalls:
+                ref_method = ref_method.model_copy(
+                    update={"common_pitfalls": list(generated_rubric.common_pitfalls)}
+                )
+            generated_alternatives = [m for m in generated_rubric.methods if not m.is_primary and m.checkpoints]
+            if generated_alternatives and not ref_method.alternative_methods:
+                ref_method = ref_method.model_copy(update={"alternative_methods": generated_alternatives})
             if not ref_method.checkpoints:
                 raise GradingValidationError(
                     "Generated rubric has no usable checkpoints"
@@ -160,6 +167,8 @@ class EssayGradingPipeline:
                 max_possible_score=grading_input.max_possible_score,
                 submission_id=grading_input.submission_id,
                 question_id=grading_input.question_id,
+                subject=grading_input.subject,
+                grade=grading_input.grade,
             )
         )
 
@@ -191,19 +200,39 @@ class EssayGradingPipeline:
         )
         return grading_result
 
+    @overload
     async def grade_submission_batch(
         self,
         grading_inputs: list[EssayGradingInput],
         max_concurrency: int = 5,
-    ) -> list[EssayGradingResult]:
+        return_exceptions: Literal[False] = False,
+    ) -> list[EssayGradingResult]: ...
+
+    @overload
+    async def grade_submission_batch(
+        self,
+        grading_inputs: list[EssayGradingInput],
+        max_concurrency: int = 5,
+        *,
+        return_exceptions: Literal[True],
+    ) -> list[EssayGradingResult | Exception]: ...
+
+    async def grade_submission_batch(
+        self,
+        grading_inputs: list[EssayGradingInput],
+        max_concurrency: int = 5,
+        return_exceptions: bool = False,
+    ) -> list[EssayGradingResult] | list[EssayGradingResult | Exception]:
         """Evaluate all essay questions of a submission in parallel with concurrency limit.
 
         Args:
             grading_inputs: List of single question grading inputs.
             max_concurrency: Maximum number of concurrent grading tasks allowed.
+            return_exceptions: When True, a question that fails yields its exception in
+                place of a result instead of failing (and re-billing) the whole submission.
 
         Returns:
-            List of grading results corresponding to each input question.
+            List of grading results (or exceptions) corresponding to each input question.
         """
         logger.info(
             "Executing batch grading pipeline for %d questions (concurrency=%d)",
@@ -221,7 +250,18 @@ class EssayGradingPipeline:
                 return await self.grade_single_question(inp)
 
         tasks = [_grade_with_sem(inp) for inp in grading_inputs]
-        return await asyncio.gather(*tasks)
+        if not return_exceptions:
+            return await asyncio.gather(*tasks)
+
+        outcomes = await asyncio.gather(*tasks, return_exceptions=True)
+        results: list[EssayGradingResult | Exception] = []
+        for outcome in outcomes:
+            if isinstance(outcome, Exception) or not isinstance(outcome, BaseException):
+                results.append(outcome)
+            else:
+                # Cancellation and interpreter exits are not a question's failure: propagate them.
+                raise outcome
+        return results
 
     @staticmethod
     def _validate_student_work(grading_input: EssayGradingInput) -> None:
@@ -253,6 +293,11 @@ class EssayGradingPipeline:
                 raise GradingValidationError("Invalid reference rubric") from error
 
         if isinstance(raw_ref, dict):
+            root_pitfalls = [
+                str(p).strip()
+                for p in (raw_ref.get("commonPitfalls") or raw_ref.get("common_pitfalls") or [])
+                if isinstance(p, str) and p.strip()
+            ]
             # A full rubric may contain several methods. Prefer the explicit primary.
             methods = raw_ref.get("methods") or []
             if methods:
@@ -263,6 +308,24 @@ class EssayGradingPipeline:
                 for candidate in ordered:
                     method = EssayGradingPipeline._extract_solution_method(candidate)
                     if method and method.checkpoints:
+                        if root_pitfalls and not method.common_pitfalls:
+                            method = method.model_copy(update={"common_pitfalls": root_pitfalls})
+                        # The other methods of the rubric are accepted ways to solve it too.
+                        alternatives = [
+                            alt
+                            for other in ordered
+                            if other is not candidate
+                            for alt in [EssayGradingPipeline._extract_solution_method(other)]
+                            if alt and alt.checkpoints
+                        ]
+                        if alternatives and not method.alternative_methods:
+                            method = method.model_copy(
+                                update={
+                                    "alternative_methods": [
+                                        alt.model_copy(update={"is_primary": False}) for alt in alternatives
+                                    ]
+                                }
+                            )
                         return method
             # Attempt direct validation ONLY if checkpoints are present and non-empty
             try:
@@ -377,6 +440,15 @@ class EssayGradingPipeline:
                     method_name=str(method_name),
                     is_primary=True,
                     checkpoints=checkpoints,
+                    common_pitfalls=root_pitfalls,
+                    alternative_methods=[
+                        alt.model_copy(update={"is_primary": False})
+                        for raw_alt in (
+                            raw_ref.get("alternative_methods") or raw_ref.get("alternativeMethods") or []
+                        )
+                        for alt in [EssayGradingPipeline._extract_solution_method(raw_alt)]
+                        if alt and alt.checkpoints
+                    ],
                 )
 
         return None

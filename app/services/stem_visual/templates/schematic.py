@@ -13,7 +13,8 @@ _PATTERNS = (
         r"(?:quy\s+tắc\s+hình\s+bình\s+hành|vect[oơ].{0,35}hình\s+bình\s+hành)",
     ),
     ("ladder", r"thang\s+tựa\s+tường"),
-    ("shadow", r"(?:bóng\s+đổ|đo\s+chiều\s+cao|góc\s+nâng|góc\s+hạ)"),
+    # "góc hạ" is the angle of depression, not "(đường) vuông góc hạ từ N".
+    ("shadow", r"(?:bóng\s+đổ|đo\s+chiều\s+cao|góc\s+nâng|(?<!vuông )góc\s+hạ)"),
     ("trapezoid", r"hình\s+thang"),
     ("parallelogram", r"hình\s+bình\s+hành"),
     ("rectangle", r"hình\s+chữ\s+nhật"),

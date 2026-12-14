@@ -17,6 +17,10 @@ from app.schemas.common import APIModel, to_camel
 # ---------------------------------------------------------------------------
 
 
+# Common student mistakes per rubric: generation, ingest, grading and the backend all keep at most this many.
+MAX_COMMON_PITFALLS = 5
+
+
 class RubricMetadata(APIModel):
     """Metadata của bài toán gốc thu thập từ nguồn ngoài hoặc giáo viên"""
 
@@ -38,6 +42,10 @@ class RubricMetadata(APIModel):
         "essay", description="Dạng câu: essay (tự luận) hoặc mcq (trắc nghiệm)"
     )
     source_type: str | None = Field(None, description="Nguồn sách: SGK, SBT, CD...")
+    owner_teacher_id: str | None = Field(
+        None,
+        description="Giáo viên sở hữu barem đã chốt; None = tri thức dùng chung (seed/SGK)",
+    )
 
 
 class SearchContext(APIModel):
@@ -142,6 +150,20 @@ class SolutionMethod(APIModel):
     checkpoints: list[SemanticCheckpoint] = Field(
         default_factory=list, description="Danh sách các mốc đánh giá của phương pháp"
     )
+    common_pitfalls: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Lỗi sai hay gặp của học sinh, gửi kèm barem khi chấm để AI biết cần soi chỗ nào. "
+            "Ở kho tri thức, lỗi sai nằm ở cấp barem (DistilledRubric.common_pitfalls)."
+        ),
+    )
+    alternative_methods: list["SolutionMethod"] = Field(
+        default_factory=list,
+        description=(
+            "Khi chấm: các cách giải khác được chấp nhận của cùng đề (mỗi cách có mốc riêng); "
+            "AI chọn cách học sinh đã dùng. Để trống ở kho tri thức."
+        ),
+    )
 
 
 class DistilledRubric(APIModel):
@@ -210,6 +232,7 @@ class ChunkPayload(APIModel):
     checkpoints: list[SemanticCheckpoint] = Field(default_factory=list)
     strategy_steps: list[str] = Field(default_factory=list)
     common_pitfalls: list[str] = Field(default_factory=list)
+    owner_teacher_id: str | None = None
     keywords: list[str] = Field(default_factory=list)
     source_quality_rank: int = 4
     question_type: str = Field(

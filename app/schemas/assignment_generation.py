@@ -81,6 +81,13 @@ class PlannedQuestion(APIModel):
     topic: str = Field(min_length=1)
     question_type: QuestionKind
     difficulty: Difficulty
+    # Teacher's choice for this slot: True asks for a figure, False forbids one, None lets
+    # the topic/difficulty allocation decide.
+    requires_visual: bool | None = None
+    # Where the slot's knowledge sits in the curriculum tree (chapter and lesson names).
+    # Decide the figure family and the knowledge scope per slot when a test spans chapters.
+    chapter: str | None = None
+    lesson: str | None = None
 
 
 class TeacherRequest(APIModel):
@@ -133,6 +140,9 @@ class VisualRole(StrEnum):
 
     NONE = "none"
     DATA = "data"
+    # The stem states every datum in words (an exam-style composite geometry problem);
+    # the figure is drawn from the same construction to support the reasoning.
+    SCAFFOLD = "scaffold"
 
 
 class QuestionBlueprint(APIModel):
@@ -147,6 +157,9 @@ class QuestionBlueprint(APIModel):
     visual_role: VisualRole = VisualRole.NONE
     visual_family: str | None = None
     figure_source: str | None = None
+    # Chapter and lesson of the slot's knowledge, when the request names them per slot.
+    chapter: str | None = None
+    lesson: str | None = None
 
 
 class FigureSourceDraft(APIModel):
@@ -291,6 +304,9 @@ class GeneratedQuestionBase(APIModel):
     retrieved_chunk_ids: list[str] = Field(default_factory=list)
     visual_role: VisualRole = VisualRole.NONE
     figure_source: str | None = None
+    # The same item written without its figure (figure data in the stem, no "hình vẽ bên"):
+    # what the teacher publishes if the figure cannot be drawn or is rejected.
+    text_fallback_stem: str | None = None
 
 
 class GeneratedMcq(GeneratedQuestionBase):
@@ -316,8 +332,14 @@ class GeneratedEssay(GeneratedQuestionBase):
 
     question_type: Literal[QuestionKind.ESSAY] = QuestionKind.ESSAY
     solution_method: SolutionMethod
+    alternative_methods: list[SolutionMethod] = Field(
+        default_factory=list, description="Other accepted ways to solve it, each with its own checkpoints"
+    )
     final_answer: str = ""
     common_pitfalls: list[str] = Field(default_factory=list)
+    review_warnings: list[str] = Field(
+        default_factory=list, description="Rubric self-check doubts left for the teacher to review"
+    )
 
 
 GeneratedQuestion = Annotated[

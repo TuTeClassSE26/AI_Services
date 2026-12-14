@@ -41,7 +41,6 @@ def compute_canonical_problem_hash(data: ProblemData) -> str:
         "graphTangentRequested": data.graph_tangent_requested,
         "graphIntersectionsRequested": data.graph_intersections_requested,
         "variationColumns": data.variation_columns,
-        "coordinatePoints": data.coordinate_points,
         "visualTemplate": data.visual_template,
         "linearRegion": data.linear_region,
         "linearSystem": data.linear_system,
@@ -55,7 +54,6 @@ def compute_canonical_problem_hash(data: ProblemData) -> str:
         "numberLineResult": data.number_line_result,
         "vennData": data.venn_data,
         "vennCardinality": data.venn_cardinality,
-        "spatialRelationData": data.spatial_relation_data,
         "conicChord": (
             data.conic_chord.model_dump(by_alias=True) if data.conic_chord else None
         ),
@@ -65,12 +63,16 @@ def compute_canonical_problem_hash(data: ProblemData) -> str:
         "signQuadratic": data.sign_quadratic,
         "signGraphRequested": data.sign_graph_requested,
         "signNumberLineRequested": data.sign_number_line_requested,
-        "sectionData": data.section_data,
         "rationalSign": data.rational_sign,
         "piecewiseData": data.piecewise_data,
         "transformedConic": data.transformed_conic,
         "arbitrarySection": data.arbitrary_section,
     }
+    if data.plane_construction is not None:
+        # Added only when present so existing problem hashes stay unchanged.
+        canonical_dict["planeConstruction"] = data.plane_construction
+    if data.plane_claims:
+        canonical_dict["planeClaims"] = data.plane_claims
     encoded = json.dumps(canonical_dict, sort_keys=True, ensure_ascii=False).encode(
         "utf-8"
     )
@@ -145,15 +147,6 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                 findings.append(
                     f"Candidate ProblemData must contain {allowed_unknown_counts} unknown target(s), got {len(candidate_data.unknowns)}"
                 )
-        elif candidate_data.domain == "math.solid_geometry":
-            if num_points < 4 or num_segments < 6:
-                findings.append(
-                    f"Solid geometry objects inventory invalid: expected at least 4 points and 6 segments, got {num_points} points and {num_segments} segments"
-                )
-            if len(candidate_data.unknowns) != 1:
-                findings.append(
-                    f"Candidate ProblemData must contain exactly 1 unknown target, got {len(candidate_data.unknowns)}"
-                )
         elif candidate_data.domain == "math.function_graph":
             if num_points < 1 or num_segments < 2:
                 findings.append(
@@ -186,24 +179,6 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
             if len(candidate_data.variation_columns) != 3:
                 findings.append(
                     "Quadratic variation table requires three parsed columns"
-                )
-        elif candidate_data.domain in (
-            "math.coordinate_plane",
-            "math.vector_coordinate",
-            "math.coordinate_space",
-        ):
-            from app.services.stem_visual.templates.coordinate import (
-                parse_coordinate_evidence,
-            )
-
-            coord_ev = parse_coordinate_evidence(snapshot.visual_source)
-            if (
-                coord_ev.match_status.value != "SUPPORTED"
-                or candidate_data.coordinate_points != coord_ev.points
-                or candidate_data.visual_template != coord_ev.template_id
-            ):
-                findings.append(
-                    "Coordinate diagram facts do not match the question stem"
                 )
         elif candidate_data.domain == "math.linear_region":
             from app.services.stem_visual.templates.linear_region import (
@@ -330,26 +305,6 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                 or candidate_data.venn_cardinality != count_evidence.counts
             ):
                 findings.append("Venn given cardinalities do not match the question")
-        elif candidate_data.domain == "math.spatial_relations":
-            from app.services.stem_visual.templates.spatial_relations import (
-                parse_spatial_relations_evidence,
-            )
-
-            spatial_evidence = parse_spatial_relations_evidence(snapshot.visual_source)
-            if (
-                spatial_evidence.match_status.value != "SUPPORTED"
-                or candidate_data.spatial_relation_data
-                != (
-                    spatial_evidence.base,
-                    spatial_evidence.midpoints,
-                    spatial_evidence.height_sa,
-                    spatial_evidence.right_base_a,
-                    spatial_evidence.lengths,
-                )
-            ):
-                findings.append(
-                    "Spatial relation givens do not match the question stem"
-                )
         elif candidate_data.domain == "math.conic":
             from app.services.stem_visual.templates.conic import parse_conic_evidence
 
@@ -401,17 +356,6 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                 findings.append(
                     "Sign table coefficients do not match the question stem"
                 )
-        elif candidate_data.domain == "math.tetrahedron_section":
-            from app.services.stem_visual.templates.section_tetrahedron import (
-                parse_tetrahedron_section_evidence,
-            )
-
-            ts_ev = parse_tetrahedron_section_evidence(snapshot.visual_source)
-            if (
-                ts_ev.match_status.value != "SUPPORTED"
-                or candidate_data.section_data != (*ts_ev.vertices, *ts_ev.midpoints)
-            ):
-                findings.append("Section midpoints do not match the question stem")
         elif candidate_data.domain == "math.schematic_geometry":
             from app.services.stem_visual.templates.schematic import (
                 parse_schematic_evidence,
@@ -423,6 +367,33 @@ class DefaultProblemValidator(ProblemValidatorProtocol):
                 or candidate_data.schematic_kind != sch_ev.kind
             ):
                 findings.append("Schematic type does not match the question stem")
+        elif candidate_data.domain == "math.plane_construction":
+            from app.services.stem_visual.templates.plane_construction import (
+                parse_plane_construction_evidence,
+            )
+
+            plane_ev = parse_plane_construction_evidence(snapshot.visual_source)
+            if (
+                plane_ev.match_status.value != "SUPPORTED"
+                or candidate_data.plane_construction != plane_ev.statements
+            ):
+                findings.append(
+                    "Plane construction does not match the question figure text"
+                )
+        elif candidate_data.domain == "math.figure_ir":
+            from app.services.stem_visual.template_router import match_snapshot
+            from app.services.stem_visual.templates.figure_ir import (
+                ParsedFigureIREvidence,
+            )
+
+            # Described by the AI or read from the wording: the router gives the same figure.
+            ir_ev = match_snapshot(snapshot).evidence
+            if (
+                not isinstance(ir_ev, ParsedFigureIREvidence)
+                or ir_ev.match_status.value != "SUPPORTED"
+                or candidate_data.figure_ir != ir_ev.ir_json
+            ):
+                findings.append("Figure description does not match the question figure text")
         elif candidate_data.domain == "math.round_schematic":
             from app.services.stem_visual.templates.round_schematic import (
                 parse_round_schematic_evidence,
