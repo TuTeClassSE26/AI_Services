@@ -27,6 +27,7 @@ from app.schemas.assignment_generation import (
     VerificationStatus,
     VisualRole,
 )
+from app.schemas.chunk import SolutionMethod
 from app.services.assignment_generation.blueprint import BlueprintError, build_blueprint
 from app.services.assignment_generation.context_builder import (
     GenerationContext,
@@ -81,6 +82,7 @@ from app.services.assignment_generation.generators import (
     strip_sequence_prefix,
 )
 from app.services.assignment_generation.latex_repair import repair_generated_item
+from app.services.assignment_generation.llm_review_fix import solve_essay
 from app.services.assignment_generation.pattern_fingerprint import (
     PATTERN_DRIFT,
     fingerprints_similar,
@@ -108,6 +110,7 @@ from app.services.assignment_generation.verifiers import (
 from app.services.assignment_generation.visual_affinity import slot_place
 from app.services.essay_grading.rubric_generator import (
     FULL_RAG_CONTEXT_MIN_SIMILARITY,
+    GeneratedRubricResult,
     RubricGeneratorService,
 )
 from app.services.figure_ir.codec import summary_of
@@ -892,17 +895,21 @@ class AssignmentGenerationPipeline:
         stem: str,
         chunk_ids: list[str],
     ) -> GeneratedEssay:
+        include_rubric = self._settings.assignment_generation_include_rubric
         try:
-            rubric = await self._rubric_generator.generate_rubric_for_question(
-                raw_problem=stem,
-                question_id=f"generated-{blueprint.sequence}",
-                subject=request.subject,
-                grade=request.grade,
-                topic=blueprint.topic,
-                lesson_context=request.lesson_context,
-                max_score=blueprint.score,
-                total_score=request.total_score,
-            )
+            if include_rubric:
+                rubric = await self._rubric_generator.generate_rubric_for_question(
+                    raw_problem=stem,
+                    question_id=f"generated-{blueprint.sequence}",
+                    subject=request.subject,
+                    grade=request.grade,
+                    topic=blueprint.topic,
+                    lesson_context=request.lesson_context,
+                    max_score=blueprint.score,
+                    total_score=request.total_score,
+                )
+            else:
+                rubric = await self._answer_without_rubric(blueprint, stem)
         except Exception as error:
             logger.warning(
                 "Essay reference generation failed for sequence=%s: %s",
@@ -916,7 +923,10 @@ class AssignmentGenerationPipeline:
                 chunk_ids,
             )
         llm_on = self._settings.assignment_generation_enable_llm_verifier
-        sympy_on = self._settings.assignment_generation_enable_checker
+        # The rule checker judges rubric checkpoints: nothing to check without a rubric.
+        sympy_on = (
+            self._settings.assignment_generation_enable_checker and include_rubric
+        )
         used_ids = list(chunk_ids)
         rubric_chunk_id = rubric.matched_chunk_id
         if (
@@ -936,6 +946,20 @@ class AssignmentGenerationPipeline:
                 use_sympy=sympy_on,
             )
         return accept_essay_unchecked(blueprint, stem, rubric, used_ids)
+
+    async def _answer_without_rubric(
+        self, blueprint: QuestionBlueprint, stem: str
+    ) -> GeneratedRubricResult:
+        """Reference holding only the final answer; the rubric is left to the teacher."""
+        final_answer = await solve_essay(self._active_llm, stem)
+        if not final_answer:
+            raise ValueError("missing final answer")
+        return GeneratedRubricResult(
+            question_id=f"generated-{blueprint.sequence}",
+            raw_problem=stem,
+            solution_method=SolutionMethod(is_primary=True),
+            final_answer=final_answer,
+        )
 
 
 def _without_figure(slot: QuestionBlueprint) -> QuestionBlueprint:

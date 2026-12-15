@@ -83,6 +83,17 @@ are right and the example satisfies them, even if you would pick another
 example; never force it into one unique value.
 """
 
+_ESSAY_SOLVE_SYSTEM = """\
+Solve one Vietnamese high-school essay math item.
+Return only final_answer, in Vietnamese: the final result of each quantity the stem
+asks for, one line each, math in LaTeX between $ signs. No derivation.
+For a part that asks for a proof, state the proven conclusion in one line.
+For an open-ended item (give an example, explain, draw...), start with "Đáp án mở:"
+and state the acceptance criteria plus one valid example.
+If hidden figure data is provided, use it only to compute; never copy its formulas,
+coordinates or given lengths into final_answer.
+"""
+
 
 class StructuredLLM(Protocol):
     """Protocol for model calls returning structured responses."""
@@ -146,6 +157,15 @@ class EssayReviewFixResult(APIModel):
         ),
     )
     notes: str = ""
+
+
+class EssaySolveResult(APIModel):
+    """Final answer of an essay generated without a grading rubric."""
+
+    final_answer: str = Field(
+        default="",
+        description="Short final results only, one line per asked quantity.",
+    )
 
 
 def _student_stem_and_hidden(stem: str) -> tuple[str, str]:
@@ -255,6 +275,28 @@ async def review_and_fix_mcq(
         model_answer=label,
     )
     return fixed, reasons
+
+
+async def solve_essay(llm: StructuredLLM, stem: str) -> str:
+    """Short final answer of an essay, for items generated without a rubric.
+
+    Args:
+        llm: Structured model client.
+        stem: Essay stem, with the hidden figure data when the item has a figure.
+
+    Returns:
+        The final answer, or "" when the model gave none.
+    """
+    result = await llm.create_structured_completion(
+        [
+            {"role": "system", "content": _ESSAY_SOLVE_SYSTEM},
+            {"role": "user", "content": f"Stem:\n{stem}"},
+        ],
+        EssaySolveResult,
+        temperature=0.0,
+    )
+    assert isinstance(result, EssaySolveResult)
+    return result.final_answer.strip()
 
 
 async def review_and_fix_essay(

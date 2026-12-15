@@ -8,6 +8,7 @@ from app.schemas.assignment_generation import (
     DifficultyDistribution,
     EssayBatchDraft,
     EssayDraft,
+    GeneratedEssay,
     GeneratedMcq,
     McqBatchDraft,
     McqBatchDraftWithSolution,
@@ -36,7 +37,11 @@ from app.services.assignment_generation.context_builder import (
     select_generation_context,
 )
 from app.services.assignment_generation.generators import _batch_messages, _messages
-from app.services.assignment_generation.llm_review_fix import McqReviewFixResult
+from app.services.assignment_generation.llm_review_fix import (
+    EssayReviewFixResult,
+    EssaySolveResult,
+    McqReviewFixResult,
+)
 from app.services.assignment_generation.pipeline import (
     OPENAI_PROMPT_REJECTED,
     AssignmentGenerationPipeline,
@@ -1735,6 +1740,7 @@ async def test_essay_batch_uses_one_stem_call_and_per_item_rubric() -> None:
             assignment_generation_max_retries_per_question=0,
             assignment_generation_concurrency=1,
             assignment_generation_include_solution=False,
+            assignment_generation_include_rubric=True,
             assignment_generation_enable_checker=True,
             assignment_generation_enable_llm_verifier=False,
         ),
@@ -1755,6 +1761,47 @@ async def test_essay_batch_uses_one_stem_call_and_per_item_rubric() -> None:
     assert llm.response_models[0] is EssayBatchDraft
     assert rubric.calls == 2
     assert len(result.questions) == 2
+
+
+@pytest.mark.asyncio
+async def test_essay_gets_a_final_answer_but_no_rubric_by_default() -> None:
+    llm = _ScriptedLLM(
+        [
+            EssayBatchDraft(
+                items=[
+                    SequencedEssayDraft(sequence=1, stem="Giải phương trình $x^2=1$.")
+                ]
+            ),
+            EssaySolveResult(final_answer="$x=1$ hoặc $x=-1$"),
+            EssayReviewFixResult(is_correct=True, final_answer="$x=1$ hoặc $x=-1$"),
+        ]
+    )
+    pipeline = AssignmentGenerationPipeline(
+        settings=Settings(
+            _env_file=None,
+            assignment_generation_max_retries_per_question=0,
+            assignment_generation_enable_checker=False,
+            assignment_generation_enable_llm_verifier=True,
+        ),
+        retrieval=_EmptyRetrieval(),
+        llm=llm,
+        rubric_generator=_UnusedRubric(),  # type: ignore[arg-type]
+    )
+    result = await pipeline.run(
+        _request(
+            question_count=1,
+            question_distribution={"mcq": 0, "true_false": 0, "essay": 1},
+            difficulty_distribution={"easy": 1, "medium": 0, "hard": 0},
+            total_score=1,
+        )
+    )
+
+    question = result.questions[0]
+    assert isinstance(question, GeneratedEssay)
+    assert question.verification_status == VerificationStatus.PASSED
+    assert question.final_answer == "$x=1$ hoặc $x=-1$"
+    assert question.solution_method.checkpoints == []
+    assert question.alternative_methods == []
 
 
 def test_generated_essay_exposes_solution_checkpoints() -> None:

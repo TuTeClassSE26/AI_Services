@@ -5,6 +5,8 @@ from datetime import UTC, datetime
 from typing import Any, cast
 from uuid import NAMESPACE_URL, UUID, uuid5
 
+from pydantic import BaseModel
+
 from app.schemas.stem_visual import (
     VISUAL_GENERATE_COMPLETED_ROUTING_KEY,
     VISUAL_GENERATE_DECIDED_ROUTING_KEY,
@@ -14,6 +16,8 @@ from app.schemas.stem_visual import (
     FinalQuestionSnapshot,
     Necessity,
     ProblemData,
+    SnapshotSemanticCheckpoint,
+    SnapshotSolutionMethod,
     VisualGenerationCompleted,
     VisualGenerationDecided,
     VisualGenerationFailed,
@@ -52,6 +56,49 @@ from app.services.stem_visual_stages import (
 def wire_dict(model: Any) -> dict[str, Any]:
     """Serialize JSON-compatible DTO values without decimal/object repr conversion."""
     return cast(dict[str, Any], load_wire(model.model_dump_json()))
+
+
+def _wire_keys(model: type[BaseModel]) -> set[str]:
+    return {field.alias or name for name, field in model.model_fields.items()}
+
+
+def typed_snapshot_view(raw: dict[str, Any]) -> dict[str, Any]:
+    """Snapshot payload for the strict DTO, with the essay rubric cut to what it models.
+
+    The grading contract grows on its own (common pitfalls, alternative methods, grading
+    notes...) and nothing in the rubric is drawn, so a field this worker does not know must
+    not block the figure. The hash is checked on ``raw``, which is left untouched.
+
+    Args:
+        raw: Decoded snapshot whose hash has already been verified.
+
+    Returns:
+        A copy of ``raw`` accepted by ``FinalQuestionSnapshot``.
+
+    Raises:
+        ValueError: When a legacy checkpoint alias disagrees with ``expectedOutcome``.
+    """
+    view = cast(dict[str, Any], load_wire(canonical_bytes(raw)))
+    method = view.get("solutionMethod")
+    if not isinstance(method, dict):
+        return view
+    method_keys = _wire_keys(SnapshotSolutionMethod)
+    checkpoint_keys = _wire_keys(SnapshotSemanticCheckpoint)
+    checkpoints = []
+    for checkpoint in method.get("checkpoints") or []:
+        for alias in ("expected_outcome", "solutionKey"):
+            if alias in checkpoint and checkpoint[alias] != checkpoint.get(
+                "expectedOutcome"
+            ):
+                raise ValueError("CONFLICTING_CHECKPOINT_ALIAS")
+        checkpoints.append(
+            {k: v for k, v in checkpoint.items() if k in checkpoint_keys}
+        )
+    view["solutionMethod"] = {
+        **{k: v for k, v in method.items() if k in method_keys},
+        "checkpoints": checkpoints,
+    }
+    return view
 
 
 class BoundSnapshotAdapter(DefaultSnapshotAdapter):
@@ -369,16 +416,7 @@ class ProductionVisualExecutor:
                 raw.get(k) != v for k, v in expected.items()
             ):
                 raise ValueError("QUESTION_BINDING_MISMATCH")
-            # Upstream checkpoint emits two legacy aliases; validate equality then normalize only the typed view.
-            typed_raw = load_wire(canonical_bytes(raw))
-            for checkpoint in (typed_raw.get("solutionMethod") or {}).get(
-                "checkpoints", []
-            ):
-                for alias in ("expected_outcome", "solutionKey"):
-                    if alias in checkpoint and checkpoint.pop(alias) != checkpoint.get(
-                        "expectedOutcome"
-                    ):
-                        raise ValueError("CONFLICTING_CHECKPOINT_ALIAS")
+            typed_raw = typed_snapshot_view(raw)
             snapshot = FinalQuestionSnapshot.model_validate(typed_raw)
             store = BoundArtifactStore(
                 self.shared,
