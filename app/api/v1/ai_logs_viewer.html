@@ -19,7 +19,8 @@
                   border-radius:8px; padding:.4rem .6rem; font:inherit; }
   button { cursor:pointer; }
   button:hover { border-color:var(--accent); }
-  #q { margin-left:auto; width:16rem; max-width:100%; }
+  select { background:var(--panel2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:.4rem .5rem; font:inherit; margin-left:auto; max-width:14rem; }
+  #q { margin-left:0; width:16rem; max-width:100%; }
   .layout { flex:1; min-height:0; display:grid; grid-template-columns:270px 330px 1fr; }
   .col { overflow:auto; border-right:1px solid var(--border); padding:.5rem; min-width:0; }
   main { overflow:auto; padding:1rem; min-width:0; }
@@ -66,6 +67,7 @@
 <header>
   <h1>AI Logs</h1>
   <span class="meta" id="stats"></span>
+  <select id="model" title="Lọc theo model"></select>
   <input id="q" placeholder="Lọc model / lỗi / job id / lần bấm…"/>
   <button id="reload" type="button">↻ Tải lại</button>
 </header>
@@ -77,7 +79,7 @@
 <script>
 const API = location.pathname.includes("/student-assessment/")
   ? "../../ai-logs/calls" : "calls";
-let catalog = [], items = [], recording = true;
+let catalog = [], allItems = [], items = [], recording = true;
 let feature = null, subCall = null, activeId = null;
 const opened = new Set();
 const runKey = (it) => it.runId || it.id;
@@ -226,7 +228,31 @@ async function open(id) {
 async function reload() {
   const res = await fetch(API);
   if (!res.ok) { $("list").innerHTML = '<div class="empty">Không tải được log.</div>'; return; }
-  ({ catalog, items, recording } = await res.json());
+  ({ catalog, items: allItems, recording } = await res.json());
+  buildModelOptions();
+  applyModel();
+}
+
+// The model filter narrows everything: tree counts, runs and the calls inside a run.
+const PROVIDERS = { openai: "OpenAI (GPT)", voyage: "Voyage (embedding)", mathpix: "Mathpix (OCR)" };
+
+function buildModelOptions() {
+  const count = (pick) => allItems.filter(pick).length;
+  const providers = [...new Set(allItems.map((i) => i.provider))];
+  const models = [...new Set(allItems.map((i) => i.model).filter(Boolean))].sort();
+  const saved = localStorage.getItem("aiLogModel") || "all";
+  const options = [["all", `Tất cả model (${allItems.length})`],
+    ...providers.map((p) => [`provider:${p}`, `Chỉ ${PROVIDERS[p] || p} (${count((i) => i.provider === p)})`]),
+    ...models.map((m) => [`model:${m}`, `${m} (${count((i) => i.model === m)})`])];
+  $("model").innerHTML = options.map(([v, l]) =>
+    `<option value="${esc(v)}" ${v === saved ? "selected" : ""}>${esc(l)}</option>`).join("");
+}
+
+function applyModel() {
+  const v = $("model").value || "all";
+  localStorage.setItem("aiLogModel", v);
+  items = allItems.filter((it) => v === "all"
+    || (v.startsWith("provider:") ? it.provider === v.slice(9) : it.model === v.slice(6)));
   renderTree();
   renderList();
 }
@@ -254,6 +280,7 @@ $("detail").addEventListener("click", async (e) => {
   setTimeout(() => { b.textContent = "Copy"; }, 1200);
 });
 $("q").addEventListener("input", renderList);
+$("model").addEventListener("change", applyModel);
 $("reload").addEventListener("click", reload);
 reload();
 </script>

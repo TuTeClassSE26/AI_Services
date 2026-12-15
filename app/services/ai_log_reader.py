@@ -15,6 +15,8 @@ from app.core import ai_log
 from app.core.config import Settings
 from app.services.student_insight_debug import resolve_debug_dir
 
+_PIPELINES = ("assignment_generation", "exam_import")
+
 _SUMMARY_KEYS = (
     "id",
     "at",
@@ -50,7 +52,30 @@ def load_call(settings: Settings, call_id: str) -> dict[str, Any] | None:
     return next((c for c in _all_calls(settings, 10_000) if c["id"] == call_id), None)
 
 
-def _all_calls(settings: Settings, limit: int) -> Iterator[dict[str, Any]]:
+def _all_calls(settings: Settings, limit: int) -> list[dict[str, Any]]:
+    calls = list(_read_sources(settings, limit))
+    _reclassify_borrowed_calls(calls)
+    return calls
+
+
+def _reclassify_borrowed_calls(calls: list[dict[str, Any]]) -> None:
+    """Move calls logged as "other" into the pipeline that ran them.
+
+    Older files were written before embedding calls borrowed by a pipeline were
+    attributed to it; the other calls of the same run say which pipeline it was.
+    """
+    owners: dict[str, set[str]] = {}
+    for call in calls:
+        if call["feature"] in _PIPELINES and call.get("runId"):
+            owners.setdefault(call["runId"], set()).add(call["feature"])
+    for call in calls:
+        found = owners.get(call.get("runId") or "", set())
+        if call["feature"] == "other" and len(found) == 1:
+            call["feature"] = next(iter(found))
+            call["subCall"] = "EMBED" if call["operation"] == "embeddings" else "OTHER"
+
+
+def _read_sources(settings: Settings, limit: int) -> Iterator[dict[str, Any]]:
     logged_jobs: set[str] = set()
     if settings.ai_call_log_enabled:
         for _, data in _read_newest(ai_log.log_dir(), limit):

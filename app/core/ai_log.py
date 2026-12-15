@@ -53,6 +53,8 @@ CATALOG: dict[str, tuple[str, dict[str, str]]] = {
             "RUBRIC": "Sinh rubric câu tự luận",
             "VERIFY": "Giải lại để kiểm chứng",
             "REVIEW_FIX": "Rà soát và sửa câu",
+            "EMBED": "Embedding tìm rubric mẫu",
+            "OTHER": "Khác",
         },
     ),
     "essay_grading": (
@@ -73,6 +75,8 @@ CATALOG: dict[str, tuple[str, dict[str, str]]] = {
             "DOCUMENT_OCR": "OCR file đề",
             "CLASSIFY": "Phân loại câu đã cắt",
             "EXTRACT": "Tách cấu trúc câu hỏi",
+            "EMBED": "Embedding",
+            "OTHER": "Khác",
         },
     ),
     "question_edit": ("Sửa câu hỏi", {"EDIT": "Đề xuất chỉnh sửa"}),
@@ -211,8 +215,10 @@ def classify() -> tuple[str, str]:
         owner = pipelines[-1]
         if owner != feature:
             feature = owner
-            if sub not in CATALOG[owner][1]:
-                feature, sub = "other", "OTHER"
+            # A borrowed service's call stays under the pipeline that ran it.
+            owned = CATALOG[owner][1]
+            if sub not in owned:
+                sub = "EMBED" if sub.endswith("_EMBED") else "OTHER"
     return feature, sub
 
 

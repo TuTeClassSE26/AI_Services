@@ -181,3 +181,30 @@ def test_logs_past_retention_are_deleted(
     ai_log.prune_old_logs(tmp_path)
 
     assert (old.exists(), fresh.exists()) == (kept, True)
+
+
+def test_old_embedding_calls_move_to_the_pipeline_of_their_run(log_settings) -> None:
+    directory = ai_log.log_dir()
+    directory.mkdir(parents=True)
+    for index, (feature, sub, operation) in enumerate(
+        [
+            ("assignment_generation", "MCQ", "McqDraft"),
+            ("other", "OTHER", "embeddings"),
+        ]
+    ):
+        record = {
+            "id": f"2026010{index}",
+            "at": f"2026-01-01T00:00:0{index}",
+            "feature": feature,
+            "subCall": sub,
+            "operation": operation,
+            "runId": "run-1",
+        }
+        (directory / f"{record['id']}.json").write_text(
+            json.dumps(record), encoding="utf-8"
+        )
+
+    rows = {row["operation"]: row for row in list_calls(log_settings)}
+
+    assert rows["embeddings"]["feature"] == "assignment_generation"
+    assert rows["embeddings"]["subCall"] == "EMBED"
