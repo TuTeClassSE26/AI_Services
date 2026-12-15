@@ -793,13 +793,16 @@ def build_assignment_generation_pipeline(
     )
     retrieval_service = build_retrieval_service(settings)
     llm_client = OpenAIClient(assignment_settings)
+    # Rubric drafting is lighter work: keep it on the shared chat model
+    # (OPENAI_CHAT_MODEL) instead of the assignment model.
+    rubric_llm_client = OpenAIClient(settings)
     return AssignmentGenerationPipeline(
         settings=assignment_settings,
         retrieval=retrieval_service,
         llm=llm_client,
         rubric_generator=RubricGeneratorService(
             retrieval_service=retrieval_service,
-            llm_client=llm_client,
+            llm_client=rubric_llm_client,
         ),
     )
 

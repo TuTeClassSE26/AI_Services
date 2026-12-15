@@ -9,6 +9,7 @@ from uuid import uuid4
 from xml.etree import ElementTree as ET
 
 import pytest
+from app.schemas.chunk import SemanticCheckpoint, SolutionMethod
 from app.schemas.stem_visual import VisualGenerationCompleted, VisualGenerationRequested
 from app.services.stem_visual.font_profile import FONT_FAMILY, embedded_font_css
 from app.services.stem_visual.native_svg_renderer import NativeSvgRenderer
@@ -74,7 +75,7 @@ class MemoryStorage:
         return True
 
 
-async def request(shared):
+async def request(shared, **question):
     binding = dict(
         schema_version=2,
         operation_id=uuid4(),
@@ -107,6 +108,7 @@ async def request(shared):
         "solution": "BC = 5 cm",
         "verificationStatus": "passed",
         "rejectReasons": [],
+        **question,
     }
     raw["snapshotHash"] = canonical_hash(raw)
     ref = await shared.commit(
@@ -337,3 +339,53 @@ async def test_production_visual_executor_stores_no_render_source():
     # Manifests stored by older versions still parse.
     legacy = {**wire_dict(event.manifest), "sourceRenderRef": None}
     assert type(event.manifest).model_validate(legacy) == event.manifest
+
+
+def essay_question(**checkpoint):
+    """An essay item as the generator writes it, with the rubric fields grading added."""
+    method = SolutionMethod(
+        method_name="Dùng định lí Pythagore",
+        is_primary=True,
+        checkpoints=[
+            SemanticCheckpoint(
+                name="Tính BC", expected_outcome="$BC=5$ cm", max_score=1.0
+            )
+        ],
+        common_pitfalls=["Quên lấy căn bậc hai"],
+        alternative_methods=[SolutionMethod(method_name="Dùng lượng giác")],
+    ).model_dump(mode="json")
+    method["checkpoints"][0].update({"gradingNotes": "Chấp nhận 5,0 cm", **checkpoint})
+    return {
+        "questionType": "essay",
+        "choices": [],
+        "correctLabels": [],
+        "solutionMethod": method,
+        "finalAnswer": "$BC=5$ cm",
+        "solution": "",
+    }
+
+
+@pytest.mark.asyncio
+async def test_essay_rubric_fields_do_not_block_the_figure():
+    shared = SharedVisualStore(MemoryStorage())
+    job = await request(shared, **essay_question())
+    _, event = await ProductionVisualExecutor(shared, FixtureRenderer()).execute(job)
+    assert isinstance(event, VisualGenerationCompleted), event
+
+
+@pytest.mark.asyncio
+async def test_essay_generated_without_a_rubric_still_gets_its_figure():
+    question = essay_question()
+    question["solutionMethod"] = SolutionMethod(is_primary=True).model_dump(mode="json")
+    shared = SharedVisualStore(MemoryStorage())
+    job = await request(shared, **question)
+    _, event = await ProductionVisualExecutor(shared, FixtureRenderer()).execute(job)
+    assert isinstance(event, VisualGenerationCompleted), event
+
+
+@pytest.mark.asyncio
+async def test_conflicting_checkpoint_alias_is_still_refused():
+    shared = SharedVisualStore(MemoryStorage())
+    job = await request(shared, **essay_question(solutionKey="$BC=6$ cm"))
+    _, event = await ProductionVisualExecutor(shared, FixtureRenderer()).execute(job)
+    assert event.detail_code == "CONFLICTING_CHECKPOINT_ALIAS"

@@ -40,7 +40,10 @@ from app.services.assignment_generation.figures.catalog import (
     FIGURE_FAMILIES,
     pick_example,
 )
-from app.services.assignment_generation.llm_review_fix import McqReviewFixResult
+from app.services.assignment_generation.llm_review_fix import (
+    EssaySolveResult,
+    McqReviewFixResult,
+)
 from app.services.assignment_generation.pipeline import AssignmentGenerationPipeline
 from app.services.assignment_generation.verifiers import verify_mcq
 from app.services.assignment_generation.visual_affinity import (
@@ -430,6 +433,8 @@ class _FigureLLM:
             )
         if _plain_model(response_model) is FigureSourceDraft:
             return FigureSourceDraft(figure_source=self._figure_source)
+        if response_model is EssaySolveResult:
+            return EssaySolveResult(final_answer="Đỉnh của đồ thị là (2; -1).")
         if response_model is EssayDraft:
             return EssayDraft(stem=self._figure_stem)
         if response_model is McqDraftWithSolution:
@@ -491,6 +496,7 @@ async def _run(
     request: TeacherRequest | None = None,
     final_answer: str = "Đỉnh của đồ thị là (2; -1).",
     checkpoints: bool = False,
+    include_rubric: bool = True,
 ):
     class _Rubric:
         async def generate_rubric_for_question(self, **kwargs):
@@ -521,6 +527,7 @@ async def _run(
             assignment_generation_max_retries_per_question=0,
             assignment_generation_concurrency=1,
             assignment_generation_include_solution=True,
+            assignment_generation_include_rubric=include_rubric,
             assignment_generation_enable_checker=checker,
             assignment_generation_enable_llm_verifier=llm_verifier,
         ),
@@ -573,6 +580,22 @@ async def test_essay_uses_one_figure_draft_call() -> None:
     assert result.questions[0].visual_role == VisualRole.DATA
     assert result.questions[0].figure_source == PARABOLA
     assert llm.response_models == [FigureEssayDraft]
+
+
+@pytest.mark.asyncio
+async def test_figure_essay_without_rubric_keeps_its_figure_and_answer() -> None:
+    llm = _FigureLLM(
+        PARABOLA,
+        "Quan sát đồ thị parabol (P) trong hình bên. Hãy xác định tọa độ đỉnh của (P).",
+    )
+    result = await _run(llm, kind=QuestionKind.ESSAY, include_rubric=False)
+
+    question = result.questions[0]
+    assert question.figure_source == PARABOLA
+    assert question.final_answer == "Đỉnh của đồ thị là (2; -1)."
+    assert question.solution_method.checkpoints == []
+    assert llm.response_models == [FigureEssayDraft, EssaySolveResult]
+    assert FIGURE_DATA_MARKER.strip() in llm.user_prompts[-1]
 
 
 @pytest.mark.asyncio

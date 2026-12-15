@@ -15,9 +15,9 @@ class Settings(BaseSettings):
 
     openai_api_key: str | None = None
     openai_chat_model: str = "gpt-4o-mini"
-    # Assignment generation only. Exam import, question edit, and essay grading
-    # keep openai_chat_model.
-    openai_assignment_chat_model: str = "gpt-5.4"
+    # Assignment generation and figure work in question edit. Rubric drafting,
+    # exam import, non-figure question edit, and essay grading keep openai_chat_model.
+    openai_assignment_chat_model: str = "gpt-5.4-mini"
     openai_embedding_model: str | None = None
     # Optional override for reasoning models (gpt-5*, o-series). Leave empty to auto-pick
     # a value compatible with OPENAI_CHAT_MODEL (e.g. minimal vs none).
@@ -151,6 +151,9 @@ class Settings(BaseSettings):
     assignment_generation_max_retries_per_question: int = Field(default=2, ge=0)
     assignment_generation_concurrency: int = Field(default=3, ge=1)
     assignment_generation_include_solution: bool = True
+    # Write a grading rubric for every generated essay. Off: only the final answer is
+    # produced and the teacher asks for rubrics in the editor ("Tạo Barem AI").
+    assignment_generation_include_rubric: bool = False
     # SymPy/rule checker — off by default; prefer LLM independent verify.
     assignment_generation_enable_checker: bool = False
     assignment_generation_enable_llm_verifier: bool = True

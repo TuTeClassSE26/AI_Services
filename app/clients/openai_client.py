@@ -37,6 +37,9 @@ T = TypeVar("T", bound=BaseModel)
 
 # USD per 1M tokens: (uncached input, cached input, output).
 _MODEL_USD_PER_MILLION: tuple[tuple[str, tuple[float, float, float]], ...] = (
+    ("gpt-5.4-mini", (0.75, 0.075, 4.50)),
+    ("gpt-5.4-nano", (0.20, 0.02, 1.25)),
+    ("gpt-5.4", (2.50, 0.25, 15.00)),
     ("gpt-5-mini", (0.25, 0.025, 2.00)),
     ("gpt-4o-mini", (0.15, 0.075, 0.60)),
     ("gpt-4o", (2.50, 1.25, 10.00)),
