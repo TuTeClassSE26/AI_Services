@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Protocol
+from typing import ClassVar, Protocol
 
 from pydantic import BaseModel, Field
 
@@ -67,6 +67,8 @@ class StructuredLLM(Protocol):
 class McqIndependentSolveResult(APIModel):
     """Independent MCQ key. ``answer_label`` is null when unsure."""
 
+    reasoning_effort: ClassVar[str] = "medium"
+
     answer_label: str | None = None
     unsure: bool = False
     notes: str = ""
@@ -83,6 +85,8 @@ class TrueFalseStatementVerdict(APIModel):
 class TrueFalseIndependentSolveResult(APIModel):
     """Represent true false independent solve result data."""
 
+    reasoning_effort: ClassVar[str] = "medium"
+
     statements: list[TrueFalseStatementVerdict] = Field(default_factory=list)
     unsure: bool = False
     notes: str = ""
@@ -90,6 +94,8 @@ class TrueFalseIndependentSolveResult(APIModel):
 
 class EssayIndependentCheckResult(APIModel):
     """Light consistency check — not a full rewrite of the solution."""
+
+    reasoning_effort: ClassVar[str] = "medium"
 
     solvable: bool = True
     answer_consistent: bool = True

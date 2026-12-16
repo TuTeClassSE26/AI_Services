@@ -30,6 +30,7 @@ from app.core.exceptions import (
     PermanentJobError,
     RetryableJobError,
 )
+from app.core.latex_escapes import restore_latex_in_model
 
 logger = logging.getLogger(__name__)
 
@@ -319,9 +320,11 @@ class OpenAIClient:
                 temperature=temperature,
                 messages=messages,
                 response_format=response_model,
+                # A response model may ask for more reasoning than the default.
                 reasoning_effort=_resolve_reasoning_effort(
                     selected_model,
-                    override=self._reasoning_effort_override,
+                    override=getattr(response_model, "reasoning_effort", None)
+                    or self._reasoning_effort_override,
                 ),
             )
             output_budget = getattr(response_model, "completion_token_budget", None)
@@ -380,7 +383,7 @@ class OpenAIClient:
         parsed = response.choices[0].message.parsed if response.choices else None
         if parsed is None:
             raise JobValidationError("OpenAI structured output was empty.")
-        return parsed
+        return restore_latex_in_model(parsed)
 
     def _record_usage(self, response: Any, *, operation: str, model: str) -> None:
         self.last_usage = usage_from_response(response)

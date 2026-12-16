@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Protocol
+from typing import ClassVar, Protocol
 
 from pydantic import BaseModel, Field
 
@@ -116,6 +116,8 @@ class McqReviewFixResult(APIModel):
     only when the item must be replaced.
     """
 
+    reasoning_effort: ClassVar[str] = "medium"
+
     is_correct: bool = False
     stem: str = Field(
         default="",
@@ -147,6 +149,8 @@ class McqReviewFixResult(APIModel):
 class EssayReviewFixResult(APIModel):
     """Accepted or corrected essay final answer; may flag an invalid stem."""
 
+    reasoning_effort: ClassVar[str] = "medium"
+
     is_correct: bool = False
     stem_invalid: bool = False
     final_answer: str = Field(
@@ -161,6 +165,8 @@ class EssayReviewFixResult(APIModel):
 
 class EssaySolveResult(APIModel):
     """Final answer of an essay generated without a grading rubric."""
+
+    reasoning_effort: ClassVar[str] = "medium"
 
     final_answer: str = Field(
         default="",

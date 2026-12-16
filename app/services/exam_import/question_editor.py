@@ -11,7 +11,7 @@ import zipfile
 from collections.abc import Sequence
 from html import unescape
 from pathlib import Path
-from typing import TYPE_CHECKING, Protocol, TypeVar
+from typing import TYPE_CHECKING, ClassVar, Protocol, TypeVar
 from uuid import UUID
 from xml.etree import ElementTree
 
@@ -106,6 +106,7 @@ class _SolvedChoice(BaseModel):
 
 
 class _SolvedKey(BaseModel):
+    reasoning_effort: ClassVar[str] = "medium"
     explanation: str
     choices: list[_SolvedChoice]
 
