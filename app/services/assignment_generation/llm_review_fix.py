@@ -59,6 +59,16 @@ _ESSAY_SYSTEM = """\
 You review one Vietnamese high-school essay math item and its final_answer.
 Solve the stem yourself.
 
+First check every statement the stem asks the student to prove, show or deduce
+("chứng minh", "chứng tỏ", "suy ra"), one entry per statement in claims: each
+equality, similarity, parallel, perpendicular, concyclic or collinear statement
+is its own entry. Never assume a statement is true because the stem says so or
+because final_answer repeats it. Test it on a concrete case: place coordinates
+(or pick numbers) that satisfy only the givens, compute both sides or the angles
+or slopes in check, then set holds. With free givens, test one generic case, not
+a symmetric or special one. If any statement is false, the stem is wrong: set
+stem_invalid=true. A stem that asks for no proof has an empty claims list.
+
 If the stem asks the student to find/identify an object (intersection point,
 solution, maximum, minimum, a named point A, etc.) but that object does NOT
 exist given the stem data, set stem_invalid=true. Do NOT only rewrite
@@ -146,11 +156,24 @@ class McqReviewFixResult(APIModel):
     )
 
 
+class EssayClaimCheck(APIModel):
+    """One statement the stem asks to prove, tested with numbers."""
+
+    claim: str = ""
+    check: str = Field(
+        default="",
+        description="Coordinates or numbers chosen from the givens and the computed values.",
+    )
+    holds: bool = True
+
+
 class EssayReviewFixResult(APIModel):
     """Accepted or corrected essay final answer; may flag an invalid stem."""
 
     reasoning_effort: ClassVar[str] = "medium"
 
+    # First, so the model tests the statements before it judges the item.
+    claims: list[EssayClaimCheck] = Field(default_factory=list)
     is_correct: bool = False
     stem_invalid: bool = False
     final_answer: str = Field(
@@ -312,7 +335,8 @@ async def review_and_fix_essay(
 ) -> EssayReviewFixResult:
     """Accept, correct final_answer, or flag an invalid stem."""
     user = (
-        "Review this essay item. If the stem asks for a non-existent object, set "
+        "Review this essay item. First test every statement the stem asks to prove. "
+        "If one is false, or the stem asks for a non-existent object, set "
         "stem_invalid=true. Otherwise return is_correct and a corrected final_answer "
         "that contains only the final results, not the working.\n\n"
         f"Stem:\n{stem}\n\nFinal answer:\n{final_answer or '(empty)'}"
@@ -326,10 +350,11 @@ async def review_and_fix_essay(
         temperature=0.0,
     )
     assert isinstance(result, EssayReviewFixResult)
-    if result.stem_invalid:
+    if result.stem_invalid or any(not claim.holds for claim in result.claims):
         return result.model_copy(
             update={
                 "is_correct": False,
+                "stem_invalid": True,
                 "final_answer": (final_answer or "").strip(),
             }
         )

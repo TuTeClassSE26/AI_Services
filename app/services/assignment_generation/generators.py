@@ -395,6 +395,12 @@ def _constraint_block(constraints: RetryConstraints | None) -> str:
                 "- Đáp án đúng sau khi giải phải là đúng một trong bốn lựa chọn A–D; "
                 "model_answer khớp lựa chọn đó (không None/NONE)."
             )
+        if "essay_stem_invalid" in constraints.prior_reject_reasons:
+            lines.append(
+                "- Đề trước sai toán (bắt chứng minh điều không đúng hoặc hỏi đối tượng "
+                "không tồn tại). Viết lại giả thiết và các ý; chỉ bắt chứng minh điều "
+                "suy ra được từ giả thiết."
+            )
     return "\n".join(lines) + "\n"
 
 

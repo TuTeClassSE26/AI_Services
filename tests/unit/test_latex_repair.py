@@ -65,6 +65,14 @@ def test_spaced_command_name_is_joined_inside_math() -> None:
     assert repair_generation_latex(r"$\ frac{1}{2}$") == r"$\frac{1}{2}$"
 
 
+def test_backslash_space_before_a_segment_or_unit_is_not_joined() -> None:
+    choice = r"$AB=5\text{ cm},\ AC=5\sqrt{3}\text{ cm}$"
+    assert repair_generation_latex(choice) == (
+        r"$AB=5\text{ cm}, AC=5\sqrt{3}\text{ cm}$"
+    )
+    assert repair_generation_latex(r"$S=12\ cm^2$") == r"$S=12 cm^2$"
+
+
 def test_delimited_formula_stays_unchanged() -> None:
     stem = r"Tính $P=\sin 150^\circ+\cos 120^\circ-\tan 135^\circ$."
     choice = r"$6\sqrt{3}$"

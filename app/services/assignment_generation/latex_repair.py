@@ -27,6 +27,20 @@ _SPACED_COMMAND = re.compile(r"\\[ \t]+([A-Za-z]+)")
 # "\ " is a LaTeX space. Outside $...$ it shows as a literal backslash ("a)\ 6√5").
 _TEXT_LATEX_SPACE = re.compile(r"(?<!\\)\\ ")
 _FORMULA_CHAR = set("=+-*/<>|()[],:;!|&·")
+# "\ frac" is a command the model split; "\ AC" is a LaTeX space before segment AC.
+# Only a real command name may be joined back to the backslash.
+_COMMAND_NAMES = frozenset("""
+    frac dfrac tfrac sqrt vec overrightarrow overline underline widehat hat bar
+    text textbf mathrm mathbb mathbf mathcal left right begin end boxed
+    cdot times div pm mp le ge leq geq neq ne approx equiv sim cong
+    angle triangle perp parallel circ degree prime
+    in notin subset subseteq cup cap setminus emptyset varnothing forall exists
+    to rightarrow leftarrow Rightarrow Leftrightarrow mapsto implies iff
+    infty sum prod int lim limits log ln sin cos tan cot arcsin arccos arctan
+    min max cdots ldots dots quad qquad overset underset binom
+    alpha beta gamma delta epsilon varepsilon theta lambda mu pi rho sigma
+    tau phi varphi omega Delta Omega Sigma Phi Pi
+    """.split())
 
 
 def repair_generation_latex(text: str) -> str:
@@ -94,9 +108,7 @@ def _repair_text(text: str) -> str:
 def _collapse_spaced_commands(region: str) -> str:
     def replace(match: re.Match[str]) -> str:
         name = match.group(1)
-        if len(name) == 1:
-            return " " + name
-        return "\\" + name
+        return "\\" + name if name in _COMMAND_NAMES else " " + name
 
     return _SPACED_COMMAND.sub(replace, region)
 
