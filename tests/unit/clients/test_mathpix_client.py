@@ -278,3 +278,73 @@ async def test_process_image_maps_line_data_and_latex() -> None:
     assert result.line_data[0].line_type == "text"
     assert result.line_data[1].line_type == "diagram"
     assert result.line_data[1].polygon[0] == (20.0, 20.0)
+
+
+@pytest.mark.asyncio
+async def test_process_image_bills_vendor_cost_to_active_meter() -> None:
+    from app.core.usage_meter import metering
+
+    http_client = _FakeHttp(
+        {
+            ("POST", "https://api.mathpix.com/v3/text"): _FakeResponse(
+                200, json.dumps({"text": "x = 1"}).encode()
+            )
+        }
+    )
+    client = MathpixClient(_settings(), http_client=http_client)
+
+    with metering() as meter:
+        await client.process_image(b"\x89PNG\r\n\x1a\nimage", "image/png")
+
+    assert meter.cost_usd == pytest.approx(0.002)
+    assert meter.input_tokens == 0
+    assert not meter.is_empty
+
+
+@pytest.mark.asyncio
+async def test_process_document_bills_per_page_from_status_pages() -> None:
+    from app.core.usage_meter import metering
+
+    http_client = _FakeHttp(
+        {
+            ("POST", "https://api.mathpix.com/v3/pdf"): _FakeResponse(
+                200, json.dumps({"pdf_id": "pdf-1"}).encode()
+            ),
+            ("GET", "https://api.mathpix.com/v3/pdf/pdf-1"): _FakeResponse(
+                200, json.dumps({"status": "completed", "num_pages": 4}).encode()
+            ),
+            ("GET", "https://api.mathpix.com/v3/pdf/pdf-1.mmd"): _FakeResponse(
+                200, b"# mmd"
+            ),
+            ("GET", "https://api.mathpix.com/v3/pdf/pdf-1.lines.json"): _FakeResponse(
+                200, _lines_payload()
+            ),
+            ("GET", "https://api.mathpix.com/v3/pdf/pdf-1.mmd.zip"): _FakeResponse(
+                200, _zip_bytes()
+            ),
+        }
+    )
+    client = MathpixClient(_settings(), http_client=http_client)
+
+    with metering() as meter:
+        await client.process_document(b"%PDF-1.4", "exam.pdf")
+
+    assert meter.cost_usd == pytest.approx(0.005 * 4)
+
+
+@pytest.mark.asyncio
+async def test_failed_image_request_is_not_billed() -> None:
+    from app.core.usage_meter import metering
+
+    http_client = _FakeHttp(
+        {
+            ("POST", "https://api.mathpix.com/v3/text"): _FakeResponse(401, b"{}"),
+        }
+    )
+    client = MathpixClient(_settings(), http_client=http_client)
+
+    with metering() as meter:
+        with pytest.raises(PermanentJobError):
+            await client.process_image(b"\x89PNG\r\n\x1a\nimage", "image/png")
+
+    assert meter.cost_usd == 0
