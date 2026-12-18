@@ -65,10 +65,14 @@ class UsageMeter:
         else:
             self.cost_usd += max(0.0, cost_usd)
 
+    def add_cost(self, cost_usd: float) -> None:
+        """Add a per-request charge of a non-OpenAI vendor (e.g. Mathpix OCR)."""
+        self.cost_usd += max(0.0, cost_usd)
+
     @property
     def is_empty(self) -> bool:
-        """True when no tokens were recorded."""
-        return self.input_tokens == 0 and self.output_tokens == 0
+        """True when neither tokens nor vendor cost were recorded."""
+        return self.input_tokens == 0 and self.output_tokens == 0 and self.cost_usd <= 0
 
     def to_headers(self) -> dict[str, str]:
         """Serialize totals as HTTP / AMQP header values."""
@@ -139,6 +143,13 @@ def record_usage(
             cached_tokens=cached_tokens,
             cost_usd=cost_usd,
         )
+
+
+def record_vendor_cost(cost_usd: float) -> None:
+    """Add a non-token vendor charge to the active meter; no-op outside metered work."""
+    meter = _current.get()
+    if meter is not None and cost_usd > 0:
+        meter.add_cost(cost_usd)
 
 
 def strip_usage_headers(headers: Mapping[str, Any] | None) -> dict[str, Any]:

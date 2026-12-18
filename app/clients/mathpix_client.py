@@ -14,7 +14,7 @@ from typing import Any
 
 import httpx
 
-from app.core import ai_log
+from app.core import ai_log, usage_meter
 from app.core.config import Settings
 from app.core.exceptions import PermanentJobError, RetryableJobError
 
@@ -143,6 +143,8 @@ class MathpixClient:
         )
         self._timeout_seconds = settings.mathpix_timeout_seconds
         self._poll_interval_seconds = settings.mathpix_poll_interval_seconds
+        self._image_cost_usd = settings.mathpix_image_cost_usd
+        self._pdf_page_cost_usd = settings.mathpix_pdf_page_cost_usd
         self._http_client = http_client
 
     async def process_document(
@@ -181,11 +183,12 @@ class MathpixClient:
             raise PermanentJobError("Mathpix input is empty.")
 
         pdf_id = await self.submit_pdf(content, file_name)
-        await self.wait_until_completed(pdf_id)
+        reported_pages = await self.wait_until_completed(pdf_id)
         mmd = await self.download_mmd(pdf_id)
         lines_json = await self.download_lines(pdf_id)
         mmd_zip = await self.download_mmd_zip(pdf_id)
         pages = parse_lines_json(lines_json)
+        self._bill_pages(max(reported_pages, len(pages)))
         figures = extract_figures_from_zip(mmd_zip)
         logger.info(
             "Mathpix mapped pdf_id=%s pages=%s lines=%s figures=%s",
@@ -242,9 +245,10 @@ class MathpixClient:
             raise PermanentJobError("Mathpix input is empty.")
 
         pdf_id = await self.submit_pdf(content, file_name)
-        await self.wait_until_completed(pdf_id)
+        reported_pages = await self.wait_until_completed(pdf_id)
         mmd = await self.download_mmd(pdf_id)
         mmd_zip = await self.download_mmd_zip(pdf_id)
+        self._bill_pages(max(reported_pages, 1))
         figures = extract_figures_from_zip(mmd_zip)
         logger.info(
             "Mathpix document content mapped pdf_id=%s figures=%s mmd_chars=%s",
@@ -301,6 +305,8 @@ class MathpixClient:
             "include_line_data": True,
         }
         response = await self._request_json("POST", "/v3/text", json_body=payload)
+        # Mathpix bills the request even when the image holds no readable text.
+        usage_meter.record_vendor_cost(self._image_cost_usd)
         result = _map_image_result(response)
         logger.info(
             "Mathpix image OCR text_chars=%s latex=%s confidence=%s line_data=%s",
@@ -310,6 +316,10 @@ class MathpixClient:
             len(result.line_data),
         )
         return result
+
+    def _bill_pages(self, pages: int) -> None:
+        """Add the per-page Mathpix charge to the active usage meter."""
+        usage_meter.record_vendor_cost(self._pdf_page_cost_usd * max(0, pages))
 
     async def submit_pdf(self, content: bytes, file_name: str) -> str:
         """POST ``/v3/pdf`` and return ``pdf_id``."""
@@ -326,8 +336,8 @@ class MathpixClient:
         logger.info("Mathpix submitted pdf_id=%s", pdf_id)
         return pdf_id.strip()
 
-    async def wait_until_completed(self, pdf_id: str) -> None:
-        """Poll status until ``completed`` or the overall timeout elapses."""
+    async def wait_until_completed(self, pdf_id: str) -> int:
+        """Poll until ``completed`` or the overall timeout elapses; return the page count (0 if unknown)."""
         deadline = asyncio.get_event_loop().time() + self._timeout_seconds
         while True:
             remaining = deadline - asyncio.get_event_loop().time()
@@ -336,7 +346,7 @@ class MathpixClient:
             payload = await self._request_json("GET", f"/v3/pdf/{pdf_id}")
             status = str(payload.get("status") or "").strip().lower()
             if status == _COMPLETED_STATUS:
-                return
+                return _page_count(payload)
             if status in _ERROR_STATUSES:
                 raise _map_processing_error(payload)
             await asyncio.sleep(min(self._poll_interval_seconds, max(remaining, 0.1)))
@@ -423,6 +433,14 @@ class MathpixClient:
             return await self._http_client.request(method, url, **request_kwargs)
         async with httpx.AsyncClient(timeout=timeout) as client:
             return await client.request(method, url, **request_kwargs)
+
+
+def _page_count(payload: dict[str, Any]) -> int:
+    """Page count Mathpix reports on a completed document (0 when absent)."""
+    try:
+        return max(0, int(payload.get("num_pages") or 0))
+    except (TypeError, ValueError):
+        return 0
 
 
 def parse_lines_json(lines_json: bytes) -> tuple[MathpixPage, ...]:

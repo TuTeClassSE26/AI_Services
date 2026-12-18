@@ -31,6 +31,10 @@ class Settings(BaseSettings):
     mathpix_api_url: str = "https://api.mathpix.com"
     mathpix_timeout_seconds: float = Field(default=120.0, gt=0)
     mathpix_poll_interval_seconds: float = Field(default=2.0, gt=0)
+    # Vendor price per successful call, billed to the teacher as AI credits.
+    # Check against the Mathpix plan in use; 0 disables billing for that call type.
+    mathpix_image_cost_usd: float = Field(default=0.002, ge=0)
+    mathpix_pdf_page_cost_usd: float = Field(default=0.005, ge=0)
 
     exam_import_pipeline_mode: Literal["real", "fake"] = "real"
     exam_import_ocr_provider: Literal["mathpix", "azure"] = "mathpix"
